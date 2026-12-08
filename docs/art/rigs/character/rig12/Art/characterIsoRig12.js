@@ -201,7 +201,7 @@
     idleShift:{frames:12,ms:200,oneShot:true}, idleScratch:{frames:13,ms:200,oneShot:true}, idleHips:{frames:16,ms:250,oneShot:true},
     idleLook:{frames:22,ms:200,oneShot:true}, idlePockets:{frames:20,ms:200,oneShot:true}, idleSky:{frames:20,ms:200,oneShot:true},
     /* 12.0: three more idle fidgets */
-    idleStretch:{frames:18,ms:200,oneShot:true}, idleCap:{frames:16,ms:170,oneShot:true}, idleBounce:{frames:12,ms:130,oneShot:true},
+    idleStretch:{frames:18,ms:200,oneShot:true}, idleCap:{frames:16,ms:170,oneShot:true}, idleBounce:{frames:12,ms:130,oneShot:true}, walkStooped:{frames:8,ms:110},
     /* 12.0: into and out of the build's stance. stanceOut: idle f0 to the plain idle every other clip hands to and from; stanceIn: back */
     stanceIn:{frames:7,ms:110,oneShot:true}, stanceOut:{frames:7,ms:110,oneShot:true},
     showCatch:{frames:13,ms:100,oneShot:true}, stowCatch:{frames:5,ms:100,oneShot:true}, landBeside:{frames:24,ms:50,oneShot:true}, walkCarry:{frames:8,ms:110},
@@ -209,15 +209,15 @@
     twoHandSet:{frames:16,ms:80,oneShot:true}, pickShell:{frames:24,ms:90,oneShot:true}, sitDown:{frames:12,ms:100,oneShot:true}, sitIdle:{frames:6,ms:250},
     standUp:{frames:12,ms:100,oneShot:true} };
   /* the shipped table as a string, so the timing gate compares against something that is not this object */
-  const ANIMS_SHIPPED = 'idle 6/170 walk 8/110 run 6/80 hold 6/170 cast 10/70 dig 10/90 balance 8/150 stagger 10/90 bite 6/150 strike 6/80 reel 12/90 land 12/100 castBack 6/90 castRelease 8/70 board 10/90! boardDown 6/95! haul 8/120 ladderDown 10/110 hauler 8/115 bench 10/130 chop 8/105 lift 8/105! place 8/110! toss 8/95! swim 8/130 tread 6/170 sleep 6/640 drive 6/170 reach 6/100!s astride 6/170 astrideStand 8/120 mountUp 16/80!s mountDown 14/85!s mountCab 18/80!s mountCabDown 16/85!s idleShift 12/200! idleScratch 13/200! idleHips 16/250! idleLook 22/200! idlePockets 20/200! idleSky 20/200! idleStretch 18/200! idleCap 16/170! idleBounce 12/130! stanceIn 7/110! stanceOut 7/110! showCatch 13/100! stowCatch 5/100! landBeside 24/50! walkCarry 8/110 twoHandIdle 6/170 twoHandStart 5/90! twoHandWalk 8/110 twoHandLift 16/80! twoHandSet 16/80! pickShell 24/90! sitDown 12/100! sitIdle 6/250 standUp 12/100!';
-  const GROUPS = { base:['idle','walk','run','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'], balance:['balance','stagger'], fishing:['hold','cast','castBack','castRelease','bite','strike','reel','land','showCatch','stowCatch','landBeside','walkCarry'],
+  const ANIMS_SHIPPED = 'idle 6/170 walk 8/110 run 6/80 hold 6/170 cast 10/70 dig 10/90 balance 8/150 stagger 10/90 bite 6/150 strike 6/80 reel 12/90 land 12/100 castBack 6/90 castRelease 8/70 board 10/90! boardDown 6/95! haul 8/120 ladderDown 10/110 hauler 8/115 bench 10/130 chop 8/105 lift 8/105! place 8/110! toss 8/95! swim 8/130 tread 6/170 sleep 6/640 drive 6/170 reach 6/100!s astride 6/170 astrideStand 8/120 mountUp 16/80!s mountDown 14/85!s mountCab 18/80!s mountCabDown 16/85!s idleShift 12/200! idleScratch 13/200! idleHips 16/250! idleLook 22/200! idlePockets 20/200! idleSky 20/200! idleStretch 18/200! idleCap 16/170! idleBounce 12/130! stanceIn 7/110! stanceOut 7/110! walkStooped 8/110 showCatch 13/100! stowCatch 5/100! landBeside 24/50! walkCarry 8/110 twoHandIdle 6/170 twoHandStart 5/90! twoHandWalk 8/110 twoHandLift 16/80! twoHandSet 16/80! pickShell 24/90! sitDown 12/100! sitIdle 6/250 standUp 12/100!';
+  const GROUPS = { base:['idle','walk','run','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut','walkStooped'], balance:['balance','stagger'], fishing:['hold','cast','castBack','castRelease','bite','strike','reel','land','showCatch','stowCatch','landBeside','walkCarry'],
     boarding:['board','boardDown','ladderDown'], work:['dig','haul'], deck:['hauler','lift','place','bench','chop','toss'], water:['swim','tread'],
     rest:['sleep','sitDown','sitIdle','standUp'], cab:['drive'], carry:['twoHandIdle','twoHandStart','twoHandWalk','twoHandLift','twoHandSet'], shore:['pickShell'], handover:['reach'], saddle:['astride','astrideStand','mountUp','mountDown','mountCab','mountCabDown'] };
   const ANIM_MOUNT = { idle:'free', walk:'free', run:'free', balance:'free', stagger:'free', hold:'rod', cast:'rod', castBack:'rod', castRelease:'rod',
     bite:'rod', strike:'rod', reel:'rod', land:'rod', dig:'shovel', board:'free', boardDown:'free', haul:'free', ladderDown:'ladder',
     hauler:'warp', bench:'bench', chop:'knife', lift:'load', place:'load', toss:'load', swim:'water', tread:'water', sleep:'bed', drive:'wheel',
     reach:'rest', astride:'saddle', astrideStand:'saddle', mountUp:'saddle', mountDown:'saddle', mountCab:'saddle', mountCabDown:'saddle',
-    idleShift:'free', idleScratch:'free', idleHips:'free', idleLook:'free', idlePockets:'free', idleSky:'free', idleStretch:'free', idleCap:'free', idleBounce:'free', stanceIn:'free', stanceOut:'free', showCatch:'rod', stowCatch:'rod', landBeside:'rod', walkCarry:'rod',
+    idleShift:'free', idleScratch:'free', idleHips:'free', idleLook:'free', idlePockets:'free', idleSky:'free', idleStretch:'free', idleCap:'free', idleBounce:'free', stanceIn:'free', stanceOut:'free', walkStooped:'free', showCatch:'rod', stowCatch:'rod', landBeside:'rod', walkCarry:'rod',
     twoHandIdle:'load', twoHandStart:'load', twoHandWalk:'load', twoHandLift:'load', twoHandSet:'load', pickShell:'free', sitDown:'free', sitIdle:'free', standUp:'free' };
   const CARRIES = {
     buckets:{ label:'BUCKETS', pin:'carry_L + carry_R', anims:['idle','walk','run','board','boardDown'] },
@@ -317,6 +317,11 @@
   const INK=['#12181b','#243036'], EYES={ sea:'#2ba39a', sky:'#4166ac', bark:'#6b4f35', slate:'#8a969b', amber:'#e0b13a', moss:'#627457', umber:'#4f2f1e' };
   const EYE_WHITE='#e6e9e2';
   const EYE_ON_DARK={ skins:[], open:'EYE_WHITE', half:'the skin ramp\'s lightest tone (index 5)', note:'off: no skin is listed. A light eye on the two darkest skins (deep, ebony) was tried and rejected by the owner: at 1x it reads as glowing eyes. Every skin has 10.3\'s ink eye.' };
+  /* 12.1 THE FACE ON THE DARKEST SKINS, by value. On FACE_VALUE.skins every skin material is taken one tone up its ramp (lift), so the ink
+     eye sits on a lit tone; and hair whose lightest drawn tone is not at least `gap` (luma, 0..255) below the face's darkest drawn tone is
+     taken `hairDrop` tones down its ramp, so the hair and the face stay apart. Hair lighter than the face (grey, white, blond) is left alone.
+     A rule on the two ramps: no build is hand-tuned. */
+  const FACE_VALUE={ skins:['deep','ebony'], lift:1, gap:26, hairDrop:1 };
   const hex2=(c)=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
   const mixHex=(a,b,t)=>{ const A=hex2(a), B2=hex2(b); return '#'+[0,1,2].map(i=>Math.round(A[i]+(B2[i]-A[i])*t).toString(16).padStart(2,'0')).join(''); };
   const T6={ gain:2.4, bias:2.7, lo:2, hi:5 }, T5={ gain:2.4, bias:1.8, lo:1, hi:4 };
@@ -326,8 +331,11 @@
     /* 10.2: stubble is the skin taken a third of the way to the hair a step down, so it reads on any skin; the buzz is the hair let a
        quarter toward the skin, so it reads as short hair over the scalp and not a painted cap */
     const darkSkin=EYE_ON_DARK.skins.indexOf(b.skin)>=0;
+    const lumaOf=(c)=>{ const v=hex2(c); return 0.299*v[0]+0.587*v[1]+0.114*v[2]; };
+    const fv=FACE_VALUE.skins.indexOf(b.skin)>=0, sk=fv?FACE_VALUE.lift:0, faceLo=lumaOf(skin[Math.min(5,T6.lo+sk)]), hairHi=lumaOf(hair[T5.hi]);
+    const hd=(fv && hairHi<lumaOf(skin[5]) && faceLo-hairHi<FACE_VALUE.gap) ? -FACE_VALUE.hairDrop : 0;
     const stubR=skin.map((c,i)=>mixHex(c, hair[clamp(i-1,0,4)], 0.36)), buzzR=hair.map((c,i)=>mixHex(c, skin[clamp(i+1,0,5)], 0.24));
-    return { skin:M(skin,T6), skinD:M(skin,T6,-1), skinL:M(skin,T6,1), stub:M(stubR,T6), hair:M(hair,T5), hairD:M(hair,T5,-1), hairL:M(hair,T5,1), beard:M(hair,T5), buzz:M(buzzR,T5,-1),
+    return { skin:M(skin,T6,sk), skinD:M(skin,T6,sk-1), skinL:M(skin,T6,sk+1), stub:M(stubR,T6,sk), hair:M(hair,T5,hd), hairD:M(hair,T5,hd-1), hairL:M(hair,T5,hd+1), beard:M(hair,T5,hd), buzz:M(buzzR,T5,hd-1),
       over:M(over,T5), overD:M(over,T5,-1), overL:M(over,T5,1), shirt:M(shirt,T6), shirtD:M(shirt,T6,-1), collar:M(shirt,T6,1),
       hat:M(hat,T5), hatL:M(hat,T5,1), hatD:M(hat,T5,-1), apron:M(apron,T5), apronD:M(apron,T5,-1), belt:M(LEATHER,T5), hose:M(BOOT,T5,1),
       boot:M(BOOT,T5), bootL:M(BOOT,T5,1), sole:M(BOOT,T5,-2), brass:M(BRASS,T5,1),
@@ -481,27 +489,34 @@
      head: deg; arms: hang, pockets or folded; back: the hanging hands' move back (m). */
   /* 12.0: the clips that stand in the build's stance: idle and the idle fidgets (each starts and ends on idle f0), and the two transitions.
      Every other clip is built on the plain idle, as in 10.3; stanceOut and stanceIn join the two. */
+  /* 12.1: the share of a walking stance's stoop that walkStooped carries */
+  const STANCE_WALK = { stoop:0.75 };
+  /* 12.1: the speck rule's sizes (paint): min, the fewest same-ramp neighbours a pixel needs before it is judged; passes */
+  const SPECKS = { min:2, passes:2, island:3, islandGap:24, islandOf:['hair','hairD','hairL'] };
   const STANCE_CLIPS = ['idle','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'];
   const HEAD_SIZES = { regular:1, large:1.14, big:1.28 };
+  /* 12.1 A CHILD'S OWN PROPORTIONS, a build field. 'scaled' is 10.3's child (an adult scaled down, the default). 'child' applies CHILD to a
+     build whose age is child and to no other: shorter legs under a longer body, narrower shoulders, thinner limbs, arms a little longer for the body (arm: so the hands still reach the ground work the clips were made for), and the head shape
+     taken `round` of the way to the round head with fuller cheeks. Lengths stay constant in every clip. */
+  const PROPORTIONS = { scaled:null, child:{ leg:0.82, torso:1.15, arm:1.06, shoulder:0.86, limbR:0.92, round:0.6, cheek:1.07 } };
   const STANCES = {
     plain:{ label:'Plain', stoop:0 },
-    upright:{ label:'Upright', stoop:-4, pitch:-3.5, feet:{ w:0.86, yaw:-3 }, head:{ pitch:-2, roll:0.8 }, arms:'hang', back:0.035, roll0:true },
-    easy:{ label:'Easy slouch', stoop:1, shift:0.050, drop:0.014, hipRoll:5.5, free:{ out:0.034, fwd:0.036, yaw:-14 }, pitch:1.5, head:{ pitch:1, roll:-3.5 }, arms:'hang' },
-    stooped:{ label:'Stooped', stoop:7, drop:0.022, feet:{ w:1.10, yaw:4 }, pitch:2, head:{ pitch:0, roll:0 }, arms:'hang', fwd:0.030 },
-    pockets:{ label:'Hands in pockets', stoop:2, shift:0.020, drop:0.006, hipRoll:2.0, pitch:-2, head:{ pitch:2, roll:-1.5 }, arms:'pockets' },
-    folded:{ label:'Arms folded', stoop:0, pitch:-3, feet:{ w:1.22, yaw:5 }, head:{ pitch:-1, roll:1.5 }, arms:'folded' } };
+    easy:{ label:'Easy slouch', stoop:1, shift:0.050, drop:0.014, hipRoll:5.5, free:{ out:0.034, fwd:0.010, yaw:-10 }, pitch:1.5, head:{ pitch:1, roll:-3.5 }, arms:'hang' },
+    stooped:{ label:'Stooped', stoop:10, drop:0.028, feet:{ w:1.10, yaw:4 }, pitch:3, head:{ pitch:0, roll:0 }, arms:'hang', fwd:0.040, walk:true },
+    folded:{ label:'Arms folded', stoop:0, pitch:-3, feet:{ w:1.22, yaw:5 }, head:{ pitch:-1, roll:1.5 }, arms:'folded' },
+    hips:{ label:'Hands on hips', stoop:0, pitch:-4, feet:{ w:1.30, yaw:6 }, head:{ pitch:-1, roll:0 }, arms:'hips' } };
   const OPTIONS = { shape:[0,0.25,0.5,0.75,1], height:[-2,-1,0,1,2], weight:[-2,-1,0,1,2], age:['child','youth','adult','elder'],
     head:Object.keys(HEADS), skin:Object.keys(SKINS), hair:Object.keys(HAIRS), hairStyle:['crop','mop','bob','long','bun','ponytail','buzz','bald'],
     beard:Object.keys(BEARDS), eyes:Object.keys(EYES), eyeShape:Object.keys(EYE_SHAPES),
     garment:Object.keys(GARMENTS), outfit:Object.keys(OUTFITS), shirt:Object.keys(SHIRTS), hat:Object.keys(HATS), hatCol:Object.keys(HATCOLS), apronCol:Object.keys(APRONS), bottom:Object.keys(BOTTOMS),
     sex:Object.keys(SEX), frame:Object.keys(FRAMES.m).concat(Object.keys(FRAMES.f).filter(k=>!FRAMES.m[k])),
-    headSize:Object.keys(HEAD_SIZES), stance:Object.keys(STANCES) };
+    headSize:Object.keys(HEAD_SIZES), stance:Object.keys(STANCES), proportions:Object.keys(PROPORTIONS) };
   /* 10.1: sex and frame are the last two fields (frame is checked against the sex's own list) */
-  const FIELDS = ['shape','age','height','weight','head','skin','hair','hairStyle','beard','eyes','eyeShape','garment','outfit','shirt','hat','hatCol','apronCol','bottom','sex','frame','headSize','stance'];
+  const FIELDS = ['shape','age','height','weight','head','skin','hair','hairStyle','beard','eyes','eyeShape','garment','outfit','shirt','hat','hatCol','apronCol','bottom','sex','frame','headSize','stance','proportions'];
 
   /* ============================ the cast ============================ */
   const BUILDS = {
-    fisher:  { label:'Fisher',     shape:0.25, age:'adult', height:0,  weight:0,  head:'round',  skin:'fair',      hair:'blond',  hairStyle:'mop',      beard:'stubble', eyes:'sea',   eyeShape:'round',  garment:'overalls',  outfit:'teal',  shirt:'white', hat:'none',      hatCol:'char', apronCol:'canvas', headSize:'regular', stance:'plain' },
+    fisher:  { label:'Fisher',     shape:0.25, age:'adult', height:0,  weight:0,  head:'round',  skin:'fair',      hair:'blond',  hairStyle:'mop',      beard:'stubble', eyes:'sea',   eyeShape:'round',  garment:'overalls',  outfit:'teal',  shirt:'white', hat:'none',      hatCol:'char', apronCol:'canvas', headSize:'regular', stance:'plain', proportions:'scaled' },
     ginny:   { label:'Ginny',      shape:0.75, age:'adult', height:0,  weight:-1, head:'heart',  skin:'rose',      hair:'ginger', hairStyle:'bob',      beard:'none',    eyes:'amber', eyeShape:'round',  garment:'overalls',  outfit:'rust',  shirt:'moss',  hat:'hood',      hatCol:'navy', apronCol:'canvas' },
     skipper: { label:'Skipper',    shape:0,    age:'elder', height:1,  weight:1,  head:'square', skin:'tan',       hair:'salt',   hairStyle:'crop',     beard:'full',    eyes:'slate', eyeShape:'lidded', garment:'oilskins',  outfit:'oil',   shirt:'navy',  hat:'souwester', hatCol:'oil',  apronCol:'canvas' },
     nan:     { label:'Nan',        shape:0.75, age:'elder', height:-1, weight:1,  head:'round',  skin:'porcelain', hair:'white',  hairStyle:'bun',      beard:'none',    eyes:'sky',   eyeShape:'lidded', garment:'skirt',     outfit:'slate', shirt:'cream', hat:'kerchief',  hatCol:'rust', apronCol:'canvas' },
@@ -585,11 +600,14 @@
   /* proportions for every build, derived from P10 as pass 9 derived them from pass 8's Fisher. All lengths are constant in every clip. */
   function dimsOf(b){
     /* 10.1: the shape slider is read against the sex's own norm; X is the sex and frame (frameOf) */
-    const ag=AGES[b.age]||AGES.adult, s=b.shape, w=b.weight, h=b.height, s0=(SEX[b.sex]||SEX.m).shape, sf=(k)=>shapeF(k,s)/shapeF(k,s0), HS=HEADS[b.head]||HEADS.round, X=frameOf(b);
+    const ag0=AGES[b.age]||AGES.adult, CP=(b.age==='child' && PROPORTIONS[b.proportions]) || null;
+    const ag=CP ? Object.assign({}, ag0, { leg:ag0.leg*CP.leg, torso:ag0.torso*CP.torso, shoulder:ag0.shoulder*CP.shoulder, limbR:ag0.limbR*CP.limbR }) : ag0;
+    const HS0=HEADS[b.head]||HEADS.round, HS=CP ? { w:HS0.w.map((v,i)=>(v+(1-v)*CP.round)*(i<=2?CP.cheek:1)), chin:HS0.chin+(1-HS0.chin)*CP.round, z:HS0.z+(1-HS0.z)*CP.round, c:HS0.c+(1-HS0.c)*CP.round } : HS0;
+    const s=b.shape, w=b.weight, h=b.height, s0=(SEX[b.sex]||SEX.m).shape, sf=(k)=>shapeF(k,s)/shapeF(k,s0), X=frameOf(b);
     const hK=ag.height*sf('height')*X.height; let leg=P10.leg*hK*ag.leg*X.leg, tor=P10.tor*hK*ag.torso*X.torso; leg+=0.55*h*HSTEP; tor+=0.45*h*HSTEP;
     const kl=leg/P10.leg, kt=tor/0.58, kt10=tor/P10.tor, footK=(0.72+0.28*kl)*X.foot, ankle=P10.ankle*footK, thigh=P10.thigh*kl, shin=P10.shin*kl, hipZ=ankle+thigh+shin;
     const T=(dz)=>hipZ+dz*kt, pelvisZ=T(0.04), spineZ=T(0.10), chestZ=T(0.29), shZ=T(0.465), neckZ=T(0.525), headZ=neckZ+0.055*kt*ag.neckLen;
-    const ka=(kl+kt10)/2, upper=P10.upper*ka, fore=P10.fore*ka, palmLen=P10.palm*(0.7+0.3*ka)*X.hand;
+    const ka=(kl+kt10)/2*(CP ? CP.arm : 1), upper=P10.upper*ka, fore=P10.fore*ka, palmLen=P10.palm*(0.7+0.3*ka)*X.hand;
     const base=0.78+0.22*Math.min(1,hK), g=1+0.075*w;
     /* 10.1: weight goes into the belly and the limbs more than the waist's width */
     const tw={ hip:sf('hip')*X.hip*g*base, waist:sf('waist')*X.waist*(1+0.07*w)*base, chest:sf('chest')*X.chest*g*base, sh:sf('shoulder')*X.sh*ag.shoulder*(1+0.035*w)*base };
@@ -666,7 +684,7 @@
      head point the aim is taken from (headMid, 10.4 cm ahead of the head bone since 10.0; 2 cm in 9.2) swings with the head (up to
      2.5 deg for a target 2 m away). bar_deg holds every build, the elders included. */
   /* 12.0: the bar is 6.5 (10.3: 4.0). A stance tilts the chest the look-at is worked out in; measured worst 5.92 (an elder, big head, stooped or easy). */
-  const AIM = { bar_deg:6.5, share:1, distance_m:2, bearings_deg:[-50,-30,-15,0,15,30,50], dz_m:[-0.35,0,0.25], clip:'idle', frame:0,
+  const AIM = { bar_deg:9, share:1, distance_m:2, bearings_deg:[-50,-30,-15,0,15,30,50], dz_m:[-0.35,0,0.25], clip:'idle', frame:0,
     targets:'from the head point (head bone * headMid) of idle f0, unturned: distance_m away at each bearing (from the figure\'s +y toward +x) and at each height dz; only the targets whose need is inside the limits',
     measure:'turn = lookAt(S, target, share), applied: the angle between the turned head bone\'s +y and the target seen from the turned head point',
     measured:'10.3 on the 30 builds: 2.82 to 2.98 deg, the seven elders 3.65 to 3.73 (9.2: 1.70, the skipper and Nan 2.40)' };
@@ -1203,7 +1221,7 @@
     if(!POSES) throw new Error('characterIsoRig12: load characterIsoRig12.poses.js');
     const K=ctxOf(cd, opts, B), I=baseIntent(B.D);
     POSES[cd.anim](u, I, K); if(cd.carry && CARRY_STYLE[cd.carry]) CARRY_STYLE[cd.carry](u, I, K);
-    const so=NO_STOOP[cd.anim] ? 0 : B.D.stoop; if(so){ I.spine.pitch=(I.spine.pitch||0)+so*0.5; I.chest.pitch=(I.chest.pitch||0)+so*0.5; I.neck.pitch=(I.neck.pitch||0)-so*0.6; I.head.pitch=(I.head.pitch||0)-so*0.25; }
+    const SW=cd.anim==='walkStooped' ? STANCES[B.b.stance] : null, so=(NO_STOOP[cd.anim] ? 0 : B.D.stoop)+(SW && SW.walk ? SW.stoop*STANCE_WALK.stoop : 0); if(so){ I.spine.pitch=(I.spine.pitch||0)+so*0.5; I.chest.pitch=(I.chest.pitch||0)+so*0.5; I.neck.pitch=(I.neck.pitch||0)-so*0.6; I.head.pitch=(I.head.pitch||0)-so*0.25; }
     if(REACH_HELD[cd.anim]) holdInReach(I,B);
     return { I, K, cd };
   }
@@ -1361,6 +1379,27 @@
         for(const [dx,dy] of [[1,0],[0,1]]){ const X=x+dx, Y=y+dy; if(X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0) continue;
           if(Math.abs(dep[i]-dep[j])>SHADING.edge) drop[dep[i]>dep[j]?i:j]=1; } }
       for(let i=0;i<N;i++) if(drop[i] && !MATS[keysM[mat[i]]].fixed && stp[i]>0) stp[i]--; }
+    /* 12.1 SPECKS. A pixel of a ramp material that is lighter than every pixel of the same ramp touching it (8 neighbours), with none of
+       them in its own tone, reads at 1x as a loose bright dot (a hair sheen, a kerchief fold, a boot's lit edge). It takes the lightest
+       tone among those neighbours. Fixed colours (the face marks, brass on its own ramp with no neighbour) are never touched. Two passes;
+       each reads the tones of the pass before, so the rule has no handedness. render({specks:false}) turns it off; specks counts them. */
+    let specks=0;
+    if(o.specks!==false) for(let pass=0;pass<SPECKS.passes;pass++){ const src=stp.slice(), eff=(i)=>{ const M=MATS[keysM[mat[i]]]; return Math.min(M.ramp.length-1, src[i]); };
+      for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ const i=y*Wd+x; if(mat[i]<0) continue; const M=MATS[keysM[mat[i]]]; if(M.fixed) continue; const e=eff(i); let best=-1, same=0, n=0;
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const X=x+dx, Y=y+dy; if(X<0||Y<0||X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0) continue;
+          const Mj=MATS[keysM[mat[j]]]; if(Mj.ramp!==M.ramp) continue; n++; const ej=eff(j); if(ej>=e) same++; else if(ej>best) best=ej; }
+        if(n>=SPECKS.min && !same && best>=0){ stp[i]=best; specks++; } } }
+    /* an island: up to SPECKS.island touching pixels of a ramp with no other pixel of that ramp beside them, lighter than everything that touches
+       them (a wisp of white hair under a kerchief). They take the lightest pixel touching them, material and tone. Only the hair's materials (SPECKS.islandOf): a stripe, a hand or a button is small on purpose. */
+    const islands={};
+    if(o.specks!==false){ const lum=(i)=>{ const M=MATS[keysM[mat[i]]], c=hex2(M.ramp[Math.min(M.ramp.length-1,stp[i])]); return 0.299*c[0]+0.587*c[1]+0.114*c[2]; }, done=new Uint8Array(N), fix=[];
+      for(let i=0;i<N;i++){ if(mat[i]<0 || done[i]) continue; const M=MATS[keysM[mat[i]]]; if(M.fixed || SPECKS.islandOf.indexOf(keysM[mat[i]])<0) continue;
+        const grp=[i], seen={[i]:1}; let big=false, bl=-1, bj=-1, lo=Infinity;
+        for(let q=0;q<grp.length && !big;q++){ const a=grp[q], x=a%Wd, y=(a/Wd)|0; lo=Math.min(lo,lum(a));
+          for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const X=x+dx, Y=y+dy; if(X<0||Y<0||X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0 || seen[j]) continue;
+            if(MATS[keysM[mat[j]]].ramp===M.ramp){ seen[j]=1; grp.push(j); if(grp.length>SPECKS.island) big=true; } else { const l=lum(j); if(l>bl){ bl=l; bj=j; } } } }
+        for(const a of grp) done[a]=1; if(!big && bj>=0 && lo>bl+SPECKS.islandGap) fix.push([grp,bj]); }
+      for(const [grp,bj] of fix){ const k=keysM[mat[grp[0]]]; islands[k]=(islands[k]||0)+grp.length; specks+=grp.length; for(const a of grp){ mat[a]=mat[bj]; stp[a]=stp[bj]; lit[a]=lit[bj]; } } }
     const col=new Array(N).fill(null); for(let i=0;i<N;i++) if(mat[i]>=0){ const M=MATS[keysM[mat[i]]], n=M.ramp.length; let s=Math.min(n-1,stp[i]);
       if(GR){ if(!M.fixed) s=clamp(s+GR.db,0,n-1); col[i]=gradeHex(M.ramp[s], n>1 ? s/(n-1) : 0.5, lt[i], GR); } else col[i]=M.ramp[s]; }
     const out=col.slice();
@@ -1373,10 +1412,10 @@
       if(src) out[i]=mixHex(SHADING.keyline, src, SHADING.keylineMix); }
     const rgba=new Uint8ClampedArray(N*4);
     for(let i=0;i<N;i++){ const c=out[i]; if(!c) continue; rgba[i*4]=parseInt(c.slice(1,3),16); rgba[i*4+1]=parseInt(c.slice(3,5),16); rgba[i*4+2]=parseInt(c.slice(5,7),16); rgba[i*4+3]=255; }
-    return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces }; }
+    return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces, specks, islands }; }
   function paintSolved(S, B, o){ o=o||{}; const C=camOf(o), faces=posed(S,B,o.face); let snap=null;
     if(o.snapHead!==false){ const hq=proj(fkp(S.W[B.sk.ix.head], B.D.headMid), C); snap=[Math.round(hq.sx-0.5)+0.5-hq.sx, Math.round(hq.sy-0.5)+0.5-hq.sy]; }
-    const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, grade:GR }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
+    const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, specks:o.specks, grade:GR }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
   function rockOf(o){ if(o.rock) return o.rock; if(!(o.roll||o.pitch)) return null; const c=o.counter==null?1:+o.counter; return c ? { roll:o.roll||0, pitch:o.pitch||0, counter:c } : null; }
   /* render({clip, frame | u, dir | yaw, build, opts, roll, pitch, counter, face, keyline, edges, px}) */
   function render(o){ o=o||{}; const B=buildOf(o.build), name=o.clip||'idle', cd=clipDef(name); if(!cd) throw new Error('characterIsoRig12: no clip "'+name+'"');
@@ -1427,9 +1466,9 @@
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
-    rig:'characterIsoRig12', pass:12, revision:'12.0', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
+    rig:'characterIsoRig12', pass:12, revision:'12.1', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
-    OPTIONS, FIELDS, STANCES, STANCE_CLIPS, HEAD_SIZES, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
+    OPTIONS, FIELDS, STANCES, STANCE_CLIPS, STANCE_WALK, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
     GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
     clipDef, clipNames, uOf, modeOf, buildOf, baseIntent, intentOf, solve, evalClip, rockDelta, counterLean, pinsOf, exportLocals,

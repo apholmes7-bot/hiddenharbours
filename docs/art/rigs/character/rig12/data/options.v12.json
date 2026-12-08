@@ -2,9 +2,9 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig12.js",
  "exportSymbol": "CharacterIso12",
- "derivedFromRigSha256": "a8e447e5618d13dbf1d3450c04d854c5ef0f0064ed7ca1a1b2723d179e8e3a63",
- "posesDerivedFromRigSha256": "9a76af4f877a7d42f2ff0c6db52678b6e8a2f953f3d73bf2e427c57158c04a78",
- "revision": "12.0",
+ "derivedFromRigSha256": "9c0cb099efd6f5f16ff52115e168aa591db31ef23c12d8bec010ee98749cccc5",
+ "posesDerivedFromRigSha256": "c97c118cc11eca70894302c52cdd0394708f8b0965fefff54e96dbbe86e47148",
+ "revision": "12.1",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
  "options": {
   "shape": [
@@ -228,11 +228,14 @@
   ],
   "stance": [
    "plain",
-   "upright",
    "easy",
    "stooped",
-   "pockets",
-   "folded"
+   "folded",
+   "hips"
+  ],
+  "proportions": [
+   "scaled",
+   "child"
   ]
  },
  "fields": [
@@ -257,7 +260,8 @@
   "sex",
   "frame",
   "headSize",
-  "stance"
+  "stance",
+  "proportions"
  ],
  "garments": {
   "tee": {
@@ -1359,22 +1363,6 @@
    "label": "Plain",
    "stoop": 0
   },
-  "upright": {
-   "label": "Upright",
-   "stoop": -4,
-   "pitch": -3.5,
-   "feet": {
-    "w": 0.86,
-    "yaw": -3
-   },
-   "head": {
-    "pitch": -2,
-    "roll": 0.8
-   },
-   "arms": "hang",
-   "back": 0.035,
-   "roll0": true
-  },
   "easy": {
    "label": "Easy slouch",
    "stoop": 1,
@@ -1383,8 +1371,8 @@
    "hipRoll": 5.5,
    "free": {
     "out": 0.034,
-    "fwd": 0.036,
-    "yaw": -14
+    "fwd": 0.01,
+    "yaw": -10
    },
    "pitch": 1.5,
    "head": {
@@ -1395,32 +1383,20 @@
   },
   "stooped": {
    "label": "Stooped",
-   "stoop": 7,
-   "drop": 0.022,
+   "stoop": 10,
+   "drop": 0.028,
    "feet": {
     "w": 1.1,
     "yaw": 4
    },
-   "pitch": 2,
+   "pitch": 3,
    "head": {
     "pitch": 0,
     "roll": 0
    },
    "arms": "hang",
-   "fwd": 0.03
-  },
-  "pockets": {
-   "label": "Hands in pockets",
-   "stoop": 2,
-   "shift": 0.02,
-   "drop": 0.006,
-   "hipRoll": 2,
-   "pitch": -2,
-   "head": {
-    "pitch": 2,
-    "roll": -1.5
-   },
-   "arms": "pockets"
+   "fwd": 0.04,
+   "walk": true
   },
   "folded": {
    "label": "Arms folded",
@@ -1435,6 +1411,20 @@
     "roll": 1.5
    },
    "arms": "folded"
+  },
+  "hips": {
+   "label": "Hands on hips",
+   "stoop": 0,
+   "pitch": -4,
+   "feet": {
+    "w": 1.3,
+    "yaw": 6
+   },
+   "head": {
+    "pitch": -1,
+    "roll": 0
+   },
+   "arms": "hips"
   }
  },
  "stanceClips": [
@@ -1451,6 +1441,41 @@
   "stanceIn",
   "stanceOut"
  ],
+ "stanceWalk": {
+  "stoop": 0.75
+ },
+ "proportions": {
+  "scaled": null,
+  "child": {
+   "leg": 0.82,
+   "torso": 1.15,
+   "arm": 1.06,
+   "shoulder": 0.86,
+   "limbR": 0.92,
+   "round": 0.6,
+   "cheek": 1.07
+  }
+ },
+ "faceValue": {
+  "skins": [
+   "deep",
+   "ebony"
+  ],
+  "lift": 1,
+  "gap": 26,
+  "hairDrop": 1
+ },
+ "specks": {
+  "min": 2,
+  "passes": 2,
+  "island": 3,
+  "islandGap": 24,
+  "islandOf": [
+   "hair",
+   "hairD",
+   "hairL"
+  ]
+ },
  "eyeOnDark": {
   "skins": [],
   "open": "EYE_WHITE",

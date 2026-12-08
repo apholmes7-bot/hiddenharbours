@@ -1,8 +1,8 @@
 {
  "schema": "hidden-harbours/character-shading@3",
  "rig": "characterIsoRig12.js",
- "revision": "12.0",
- "derivedFromRigSha256": "a8e447e5618d13dbf1d3450c04d854c5ef0f0064ed7ca1a1b2723d179e8e3a63",
+ "revision": "12.1",
+ "derivedFromRigSha256": "9c0cb099efd6f5f16ff52115e168aa591db31ef23c12d8bec010ee98749cccc5",
  "build": "fisher",
  "key": [
   0,
@@ -494,7 +494,7 @@
   "eyeWhite": "#e6e9e2"
  },
  "aim": {
-  "bar_deg": 6.5,
+  "bar_deg": 9,
   "share": 1,
   "distance_m": 2,
   "bearings_deg": [

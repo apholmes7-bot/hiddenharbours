@@ -3,7 +3,7 @@
      node tools/villagers.cjs [--ref <git ref>] [--gates]
    Outfits are READ from docs/art/rigs/villager-outfits-kit/outfits.json: from disk when that kit is in the checkout, else from the
    git ref given (default origin/claude/new-session-3xrhmo-outfits, pull request 1685). Nothing of that kit is copied or edited.
-   BEFORE is rig 10.3 with each outfit. AFTER is rig 12.0 with the same outfit and data/villagers.proposal.json laid over it.
+   BEFORE is rig 10.3 with each outfit. AFTER is rig 12 with the same outfit and data/villagers.proposal.json laid over it.
    Writes renders/villagers/ and renders/villagers/report.json (the commit the outfits were read at, the silhouette count, every
    outfit that fights a head or a stance). --gates also runs rig 12's checks on every villager as proposed (about six minutes). */
 'use strict';
@@ -23,14 +23,16 @@ const PEOPLE = OUT.characters.map((d) => { let base = d.base, outfit = d.outfit;
 const problems = [];
 for (const p of PEOPLE) if (!PROP.people[p.key]) problems.push('no proposal row for ' + p.key); for (const k of Object.keys(PROP.people)) if (!PEOPLE.find((p) => p.key === k)) problems.push('proposal row ' + k + ' is not a villager in outfits.json');
 const before = (p) => A.normBuild(Object.assign({}, A.BUILDS[p.base], p.outfit, { label: p.name }));
-const after = (p) => { const q = PROP.people[p.key] || {}, o = Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name, headSize: q.headSize, stance: q.stance }); if (q.head) o.head = q.head; return C.normBuild(o); };
+const BODY = ['shape', 'age', 'height', 'weight', 'sex', 'frame'];
+const after = (p) => { const q = PROP.people[p.key] || {}, o = Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name, headSize: q.headSize, stance: q.stance, proportions: q.proportions });
+  if (q.body) { if (!C.BUILDS[q.body]) problems.push(p.key + ': body "' + q.body + '" is not a preset'); else for (const f of BODY) o[f] = C.BUILDS[q.body][f]; } if (q.head) o.head = q.head; return C.normBuild(o); };
 const plain = (p) => C.normBuild(Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name }));
 const CAPS = ['watchcap', 'ballcap', 'flatcap', 'captain', 'souwester', 'bucket', 'beret'];
 for (const p of PEOPLE) { const q = PROP.people[p.key], b = after(p); if (!q) continue;
   for (const [f, v] of [['head', q.head], ['headSize', q.headSize], ['stance', q.stance]]) if (v != null && b[f] !== v) problems.push(p.key + ': ' + f + ' "' + v + '" is not an option');
   for (const f of q.fidgets) { if (!C.ANIMS[f] || !FID[f]) problems.push(p.key + ': ' + f + ' is not a fidget'); if (f === 'idleCap' && CAPS.indexOf(b.hat) < 0) problems.push(p.key + ': idleCap and no cap (' + b.hat + ')');
     if (f === 'idleBounce' && b.age !== 'child') problems.push(p.key + ': bounces, not a child'); if (f === 'idleStretch' && b.age === 'child') problems.push(p.key + ': a child stretches');
-    if ((f === 'idleHips' || f === 'idlePockets') && (b.stance === 'folded' || b.stance === 'pockets')) problems.push(p.key + ': ' + f + ' with busy hands'); } }
+    if ((f === 'idleHips' || f === 'idlePockets') && (b.stance === 'folded' || b.stance === 'hips')) problems.push(p.key + ': ' + f + ' with busy hands'); } }
 /* ---- pixels ---- */
 const GREY = [128, 128, 128], WHITE = [255, 255, 255], T = { cw: 40, ch: 72, ox: 20, oy: 24 };
 const mk = (W, H, bg) => { const o = new Uint8Array(W * H * 4); for (let i = 0; i < W * H; i++) { o[i * 4] = bg[0]; o[i * 4 + 1] = bg[1]; o[i * 4 + 2] = bg[2]; o[i * 4 + 3] = 255; } return { W, H, rgba: o }; };
@@ -71,7 +73,9 @@ for (const p of PEOPLE) { const b = after(p), e = [2, 3, 4, 5, 6].map((d) => fac
   if (s2 - s0 >= 8) fights.push(Object.assign({ fight: 'the collar or beard covers ' + (s2 - s0) + ' px of the neck and jaw at S' }, row));
   if (s1 < 12) fights.push(Object.assign({ fight: 'only ' + s1 + ' px of face and neck skin show at S' }, row));
   (report.faces = report.faces || {})[p.key] = row; }
-report.fights = fights; report.stillAlike = report.silhouettes.after.pairs.map(([a, b, s]) => { const x = after(PEOPLE.find((p) => p.key === a)), y = after(PEOPLE.find((p) => p.key === b)); return { a, b, shared: s, sameHat: x.hat === y.hat, sameGarment: x.garment === y.garment, sameStance: x.stance === y.stance, sameBody: PEOPLE.find((p) => p.key === a).base === PEOPLE.find((p) => p.key === b).base }; });
+report.materials = K.materialsReport(C, PEOPLE.map((p) => [p.key, after(p)]));
+const bodyOf = (k) => (PROP.people[k] && PROP.people[k].body) || PEOPLE.find((p) => p.key === k).base;
+report.fights = fights; report.stillAlike = report.silhouettes.after.pairs.map(([a, b, s]) => { const x = after(PEOPLE.find((p) => p.key === a)), y = after(PEOPLE.find((p) => p.key === b)); return { a, b, shared: s, sameHat: x.hat === y.hat, sameGarment: x.garment === y.garment, sameStance: x.stance === y.stance, sameBody: bodyOf(a) === bodyOf(b) }; });
 /* 4. a wharf line-up of eight villagers */
 const LINE = [['basil', 3, 'idleSky', 9], ['alma_boudreau', 4, 'idleStretch', 8], ['sam_landry', 5, 'idleBounce', 4], ['rene_chiasson', 4, 'idle', 2], ['aunt_ginny', 3, 'idleHips', 7], ['hector_bernard', 5, 'idleCap', 8], ['lucie_landry', 4, 'idleLook', 5], ['hubert_gaudet', 3, 'idle', 0]].map(([k, d, c, f]) => [PEOPLE.find((p) => p.key === k), d, c, f]);
 const lineup = (cells) => { const img = mk(36 * 8 + 24, 84, GREY); cells.forEach((c, i) => put(img, c[0], c[0].render(c[1]), 12 + i * 36 - 22, 4 - 20, { cw: 80, ch: 104, ox: 0, oy: 0 })); return img; };

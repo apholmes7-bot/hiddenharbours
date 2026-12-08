@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-villagers-proposal@1",
  "rig": "characterIsoRig12.js",
  "status": "PROPOSAL for the local team to review, applied to nothing. Keyed by the villager keys of docs/art/rigs/villager-outfits-kit/outfits.json (pull request 1685), which this kit reads and does not copy or edit.",
- "howToRead": "per villager: head (one of rig 10.3's seven head shapes; absent = the body's own), headSize and stance (rig 12.0's two build fields), and two favourite fidgets. The fidget table, its weights and the transition rule are data/people.proposal.json's.",
+ "howToRead": "per villager: head (one of rig 10.3's seven head shapes; absent = the body's own), headSize, stance and proportions (rig 12's build fields), two favourite fidgets, and for six people body: the preset whose shape, age, height, weight, sex and frame the villager would take in place of the outfits kit's base (skin, hair, eyes, beard and the whole outfit stay the kit's). The fidget table, its weights and the transition rule are data/people.proposal.json's.",
  "basilBody": {
   "note": "outfits.json keeps Basil as 'current'; his build is read from CharacterOutfits.cs on main",
   "base": "skipper",
@@ -49,7 +49,8 @@
    "fidgets": [
     "idleBounce",
     "idleLook"
-   ]
+   ],
+   "proportions": "child"
   },
   "lucie_landry": {
    "head": "oval",
@@ -58,12 +59,13 @@
    "fidgets": [
     "idleBounce",
     "idleSky"
-   ]
+   ],
+   "proportions": "child"
   },
   "rose_macisaac": {
    "head": "heart",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "hips",
    "fidgets": [
     "idleLook",
     "idleShift"
@@ -81,7 +83,7 @@
   "eileen_doiron": {
    "head": "oval",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "hips",
    "fidgets": [
     "idleLook",
     "idleSky"
@@ -90,7 +92,7 @@
   "junior_poirier": {
    "head": "long",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "hips",
    "fidgets": [
     "idleCap",
     "idleScratch"
@@ -117,7 +119,7 @@
   "theresa_gillis": {
    "head": "round",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "hips",
    "fidgets": [
     "idleStretch",
     "idleLook"
@@ -144,7 +146,7 @@
   "paul_landry": {
    "head": "long",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "hips",
    "fidgets": [
     "idleStretch",
     "idleCap"
@@ -153,7 +155,7 @@
   "alban_doucet": {
    "head": "long",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "hips",
    "fidgets": [
     "idleSky",
     "idleLook"
@@ -162,11 +164,12 @@
   "odile_marchand": {
    "head": "oval",
    "headSize": "large",
-   "stance": "stooped",
+   "stance": "easy",
    "fidgets": [
     "idleSky",
     "idleLook"
-   ]
+   ],
+   "body": "lightkeeper"
   },
   "hubert_gaudet": {
    "head": "wide",
@@ -180,7 +183,7 @@
   "wendell_arsenault": {
    "head": "square",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "hips",
    "fidgets": [
     "idleCap",
     "idleLook"
@@ -189,11 +192,12 @@
   "claudette_boudreau": {
    "head": "heart",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "plain",
    "fidgets": [
     "idleHips",
     "idleLook"
-   ]
+   ],
+   "body": "postie"
   },
   "lionel_cormier": {
    "head": "wide",
@@ -225,7 +229,7 @@
   "yvette_doiron": {
    "head": "long",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "folded",
    "fidgets": [
     "idleShift",
     "idleCap"
@@ -238,7 +242,8 @@
    "fidgets": [
     "idleSky",
     "idleStretch"
-   ]
+   ],
+   "body": "lifeguard"
   },
   "celeste_bernard": {
    "head": "round",
@@ -252,7 +257,7 @@
   "alma_boudreau": {
    "head": "round",
    "headSize": "large",
-   "stance": "stooped",
+   "stance": "folded",
    "fidgets": [
     "idleStretch",
     "idleLook"
@@ -269,7 +274,7 @@
   "dan_peters": {
    "head": "heart",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "plain",
    "fidgets": [
     "idleScratch",
     "idleShift"
@@ -278,25 +283,27 @@
   "mara_fenwick": {
    "head": "oval",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "hips",
    "fidgets": [
     "idleLook",
     "idleSky"
-   ]
+   ],
+   "body": "tourist"
   },
   "tobin_rell": {
    "head": "long",
-   "headSize": "regular",
-   "stance": "pockets",
+   "headSize": "large",
+   "stance": "folded",
    "fidgets": [
     "idleScratch",
     "idleShift"
-   ]
+   ],
+   "body": "mechanic"
   },
   "elsi_brindle": {
    "head": "heart",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "hips",
    "fidgets": [
     "idleLook",
     "idleShift"
@@ -305,7 +312,7 @@
   "orrin_vale": {
    "head": "square",
    "headSize": "large",
-   "stance": "upright",
+   "stance": "stooped",
    "fidgets": [
     "idleCap",
     "idleSky"
@@ -314,7 +321,7 @@
   "nella_tarn": {
    "head": "heart",
    "headSize": "large",
-   "stance": "pockets",
+   "stance": "folded",
    "fidgets": [
     "idleLook",
     "idleSky"
@@ -322,8 +329,8 @@
   },
   "vey_corren": {
    "head": "wide",
-   "headSize": "regular",
-   "stance": "easy",
+   "headSize": "large",
+   "stance": "plain",
    "fidgets": [
     "idleShift",
     "idleScratch"
@@ -345,6 +352,35 @@
    "fidgets": [
     "idleCap",
     "idleLook"
+   ],
+   "body": "painter"
+  }
+ },
+ "bodyMoves": {
+  "why": "the owner's decision of 12-08: of the seven on the hand body and the six on the packer body, move two or three each onto other bodies",
+  "hand": {
+   "moved": [
+    "mara_fenwick",
+    "tobin_rell",
+    "pell_wickett"
+   ],
+   "stay": [
+    "junior_poirier",
+    "dougie_macneil",
+    "ross_macdonald",
+    "vey_corren"
+   ]
+  },
+  "packer": {
+   "moved": [
+    "odile_marchand",
+    "claudette_boudreau",
+    "marie_gallant"
+   ],
+   "stay": [
+    "marguerite_leblanc",
+    "theresa_gillis",
+    "celeste_bernard"
    ]
   }
  }

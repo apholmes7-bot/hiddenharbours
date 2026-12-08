@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..'), abs = (p) => path.join(ROOT, p), wan
 const load = (dir, n) => { for (const s of ['.js', '.poses.js']) vm.runInThisContext(fs.readFileSync(path.join(dir, 'Art/characterIsoRig' + n + s), 'utf8'), { filename: 'characterIsoRig' + n + s }); return globalThis['CharacterIso' + n]; };
 const A = load(path.resolve(ROOT, '../rig10'), 10), C = load(ROOT, 12), K = require('./kit.js');
 const PROP = JSON.parse(fs.readFileSync(abs('data/people.proposal.json'), 'utf8'));
-const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance });
+const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' });
 const GREY = [128, 128, 128], WHITE = [255, 255, 255], DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 /* ---- pixels ---- */
 const mk = (W, H, bg) => { const o = new Uint8Array(W * H * 4); for (let i = 0; i < W * H; i++) { o[i * 4] = bg[0]; o[i * 4 + 1] = bg[1]; o[i * 4 + 2] = bg[2]; o[i * 4 + 3] = 255; } return { W, H, rgba: o }; };
@@ -44,7 +44,7 @@ function gif(frames, delaysCs, file) { const W = frames[0].W, H = frames[0].H; l
     for (let i = 0; i < data.length; i += 255) { const n = Math.min(255, data.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(data[i + j]); } out.push(0); });
   out.push(0x3B); fs.mkdirSync(path.dirname(abs(file)), { recursive: true }); fs.writeFileSync(abs(file), Buffer.from(out)); written.push(file); }
 const frames = (R, clip) => R.ANIMS[R.clipDef(clip).anim].frames, eight = (R, b, clip, f) => [0, 1, 2, 3, 4, 5, 6, 7].map((d) => [R, { build: b, clip, frame: f, dir: d }]);
-const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.0 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
+const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.1 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
 
 /* ================= the audit: rig 10.3 as it ships ================= */
 if (want === 'all' || want === 'audit') {
@@ -58,13 +58,13 @@ if (want === 'all' || want === 'audit') {
 if (want === 'all' || want === 'proof') {
   /* 1. the three figures, idle at 8 headings: before over after */
   const THREE = ['fisher', 'boy', 'nan']; both(grid(THREE.flatMap((k) => [eight(A, k, 'idle', 0), eight(C, proposed(k), 'idle', 0)]), TIGHT), 'renders/proof/three.idle8.before-after');
-  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.0 as proposed, boy 10.3, boy 12.0, nan 10.3, nan 12.0; columns N NE E SE S SW W NW';
+  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.1 as proposed, boy 10.3, boy 12.1, nan 10.3, nan 12.1; columns N NE E SE S SW W NW';
   /* 2. the options on the three: head sizes, stances */
   for (const k of THREE) { both(grid(C.OPTIONS.headSize.map((h) => eight(C, Object.assign({}, C.normBuild(k), { preset: null, headSize: h }), 'idle', 0)), TIGHT), 'renders/proof/options.headSize.' + k);
     both(grid(C.OPTIONS.stance.map((s) => eight(C, Object.assign({}, proposed(k), { stance: s }), 'idle', 0)), TIGHT), 'renders/proof/options.stance.' + k); }
   report.sheets['proof/options.headSize.<key>'] = 'rows ' + C.OPTIONS.headSize.join(', ') + '; 8 headings'; report.sheets['proof/options.stance.<key>'] = 'rows ' + C.OPTIONS.stance.join(', ') + ' (at the proposed head size); 8 headings';
   /* 3. the clips: new ones, and the 10.3 fidgets started from a stance. rows = 8 headings, columns = frames */
-  const CLIPS = [['idleStretch', 'nan'], ['idleStretch', 'fisher'], ['idleCap', 'boy'], ['idleCap', 'oldsalt'], ['idleBounce', 'boy'], ['idleBounce', 'girl'], ['stanceOut', 'nan'], ['stanceIn', 'nan'], ['stanceOut', 'skipper'], ['stanceIn', 'paperboy'],
+  const CLIPS = [['idleStretch', 'nan'], ['idleStretch', 'fisher'], ['idleCap', 'boy'], ['idleCap', 'oldsalt'], ['idleBounce', 'boy'], ['idleBounce', 'girl'], ['stanceOut', 'nan'], ['stanceIn', 'nan'], ['stanceOut', 'skipper'], ['stanceIn', 'cutter'], ['walkStooped', 'nan'], ['walkStooped', 'oldsalt'], ['idleShift', 'fisher'],
     ['idleScratch', 'boatwright'], ['idleLook', 'nan'], ['idleSky', 'harbourmaster'], ['idleShift', 'girl'], ['idleHips', 'ginny'], ['idlePockets', 'fisher']];
   for (const [clip, k] of CLIPS) { const b = proposed(k), n = frames(C, clip), ms = C.ANIMS[clip].ms, stem = 'renders/proof/clip.' + clip + '.' + k;
     both(grid([0, 1, 2, 3, 4, 5, 6, 7].map((d) => Array.from({ length: n }, (_, f) => [C, { build: b, clip, frame: f, dir: d }])), TIGHT), stem, 3);
@@ -89,9 +89,16 @@ if (want === 'all' || want === 'proof') {
   { const T = 140, at = (k, clip, t, start) => { const idleF = Math.floor(t * 100 / C.ANIMS.idle.ms) % C.ANIMS.idle.frames; if (clip === 'idle') return ['idle', idleF]; const n = C.ANIMS[clip].frames, f = Math.floor((t - start) * 100 / C.ANIMS[clip].ms); return (f >= 0 && f < n) ? [clip, f] : ['idle', idleF]; };
     const fr = []; for (let t = 0; t < T; t++) fr.push(scale(lineup(LINE.map(([k, d, clip], i) => { const [c, f] = at(k, clip, t, 8 + ((i * 37) % 80)); return [C, { build: proposed(k), clip: c, frame: f, dir: d }]; })), 4)); gif(fr, [10], 'renders/proof/lineup.after.4x.gif');
     const fb = []; for (let t = 0; t < 6; t++) fb.push(scale(lineup(LINE.map(([k, d]) => [A, { build: k, clip: 'idle', frame: t, dir: d }])), 4)); gif(fb, [17], 'renders/proof/lineup.before.4x.gif'); }
-  /* 6. the thirty as proposed */
+  /* 6. the children, the faces on the darkest skins, the materials and the specks; then the thirty as proposed */
+  both(grid(['boy', 'girl', 'paperboy'].map((k) => eight(A, k, 'idle', 0).concat(eight(C, proposed(k), 'idle', 0))), TIGHT), 'renders/proof/children.before-after');
+  report.sheets['proof/children.before-after'] = 'rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)';
+  both(grid(['oldsalt', 'deckboss', 'girl', 'ferry', 'diver', 'swimmer'].map((k) => [2, 3, 4, 5, 6].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/faces.dark-skin.before-after');
+  report.sheets['proof/faces.dark-skin.before-after'] = 'rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (FACE_VALUE: skin a tone up, near-black hair a tone down)';
+  report.materials = require('./kit.js').materialsReport(C, C.CAST.map((k) => [k, proposed(k)]));
+  { const K2 = require('./kit.js'), per = {}; let total = 0; for (const k of C.CAST) { per[k] = K2.specksOf(C, proposed(k)); total += per[k]; }
+    report.specks = { counted: 'pixels the speck rule (SPECKS in the rig) flattened into the next tone, the thirty as proposed, idle frame 0 at 8 headings (240 renders)', total, perBuild: per }; }
   for (let p = 0; p < 3; p++) both(grid(C.CAST.slice(p * 10, p * 10 + 10).map((k) => eight(C, proposed(k), 'idle', 0)), TIGHT), 'renders/proof/proposed.idle8.' + (p + 1));
-  report.sheets['proof/proposed.idle8.N'] = 'rig 12.0 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
+  report.sheets['proof/proposed.idle8.N'] = 'rig 12.1 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
   fs.writeFileSync(abs('renders/proof/report.json'), JSON.stringify(report, null, 1)); written.push('renders/proof/report.json');
   console.log('silhouettes: before ' + report.silhouettes.before.standAlone + ' / 30 stand alone (' + report.silhouettes.before.alikePairs + ' alike pairs); after ' + report.silhouettes.after.standAlone + ' / 30 (' + report.silhouettes.after.alikePairs + ' alike pairs)'); }
 console.log(written.length + ' files written under renders/');

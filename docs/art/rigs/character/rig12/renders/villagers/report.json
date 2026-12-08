@@ -656,109 +656,44 @@
    ]
   },
   "after": {
-   "alikePairs": 51,
-   "standAlone": 3,
+   "alikePairs": 32,
+   "standAlone": 4,
    "of": 37,
    "pairs": [
     [
-     "basil",
-     "paul_landry",
-     0.927
-    ],
-    [
-     "junior_poirier",
+     "hector_bernard",
      "tobin_rell",
-     0.917
-    ],
-    [
-     "monique_landry",
-     "yvette_doiron",
-     0.906
-    ],
-    [
-     "dougie_macneil",
-     "vey_corren",
-     0.902
+     0.905
     ],
     [
      "junior_poirier",
-     "nella_tarn",
-     0.898
-    ],
-    [
-     "eileen_doiron",
-     "claudette_boudreau",
-     0.887
-    ],
-    [
      "mara_fenwick",
-     "pell_wickett",
-     0.882
-    ],
-    [
-     "junior_poirier",
-     "pell_wickett",
-     0.88
-    ],
-    [
-     "theresa_gillis",
-     "celeste_bernard",
-     0.878
-    ],
-    [
-     "monique_landry",
-     "elsi_brindle",
-     0.87
-    ],
-    [
-     "tobin_rell",
-     "nella_tarn",
      0.868
     ],
     [
+     "marguerite_leblanc",
+     "alma_boudreau",
+     0.86
+    ],
+    [
+     "paul_landry",
      "tobin_rell",
-     "pell_wickett",
-     0.866
+     0.86
+    ],
+    [
+     "ross_macdonald",
+     "nella_tarn",
+     0.858
     ],
     [
      "hector_bernard",
      "paul_landry",
-     0.862
+     0.848
     ],
     [
-     "basil",
-     "orrin_vale",
-     0.861
-    ],
-    [
-     "yvette_doiron",
-     "elsi_brindle",
-     0.858
-    ],
-    [
-     "marguerite_leblanc",
-     "odile_marchand",
-     0.854
-    ],
-    [
-     "nella_tarn",
-     "pell_wickett",
-     0.854
-    ],
-    [
-     "junior_poirier",
-     "mara_fenwick",
-     0.853
-    ],
-    [
-     "rose_macisaac",
-     "elsi_brindle",
-     0.852
-    ],
-    [
-     "rene_chiasson",
-     "wendell_arsenault",
-     0.845
+     "claudette_boudreau",
+     "celeste_bernard",
+     0.846
     ],
     [
      "basil",
@@ -766,78 +701,78 @@
      0.844
     ],
     [
-     "theresa_gillis",
-     "paul_landry",
-     0.838
+     "rose_macisaac",
+     "elsi_brindle",
+     0.843
     ],
     [
-     "paul_landry",
-     "orrin_vale",
-     0.835
-    ],
-    [
-     "eileen_doiron",
-     "odile_marchand",
-     0.831
-    ],
-    [
-     "alban_doucet",
      "dan_peters",
-     0.829
+     "pell_wickett",
+     0.843
     ],
     [
-     "marguerite_leblanc",
+     "aunt_ginny",
      "claudette_boudreau",
-     0.828
-    ],
-    [
-     "theresa_gillis",
-     "marie_gallant",
-     0.828
-    ],
-    [
-     "claudette_boudreau",
-     "celeste_bernard",
-     0.828
+     0.839
     ],
     [
      "sam_landry",
      "lucie_landry",
-     0.827
+     0.839
     ],
     [
-     "mara_fenwick",
+     "rene_chiasson",
+     "wendell_arsenault",
+     0.839
+    ],
+    [
+     "celeste_bernard",
      "tobin_rell",
-     0.826
+     0.836
     ],
     [
-     "theresa_gillis",
+     "angus_gillis",
+     "marie_gallant",
+     0.832
+    ],
+    [
+     "vey_corren",
+     "pell_wickett",
+     0.828
+    ],
+    [
+     "marguerite_leblanc",
      "claudette_boudreau",
-     0.823
+     0.825
     ],
     [
-     "mara_fenwick",
-     "nella_tarn",
-     0.82
+     "dougie_macneil",
+     "marie_gallant",
+     0.824
     ],
     [
-     "odile_marchand",
-     "claudette_boudreau",
-     0.819
-    ],
-    [
-     "odile_marchand",
-     "alma_boudreau",
+     "yvette_doiron",
+     "elsi_brindle",
      0.818
     ],
     [
-     "basil",
-     "theresa_gillis",
+     "aunt_ginny",
+     "odile_marchand",
      0.817
     ],
     [
-     "hector_bernard",
-     "theresa_gillis",
+     "monique_landry",
+     "bernadette_pitre",
+     0.817
+    ],
+    [
+     "basil",
+     "leo_arsenault",
+     0.815
+    ],
+    [
+     "marguerite_leblanc",
+     "eileen_doiron",
      0.815
     ],
     [
@@ -846,39 +781,24 @@
      0.813
     ],
     [
+     "eileen_doiron",
+     "claudette_boudreau",
+     0.812
+    ],
+    [
+     "theresa_gillis",
+     "mara_fenwick",
+     0.812
+    ],
+    [
      "hector_bernard",
      "celeste_bernard",
      0.811
     ],
     [
-     "alban_doucet",
-     "orrin_vale",
-     0.811
-    ],
-    [
-     "paul_landry",
-     "celeste_bernard",
+     "eileen_doiron",
+     "alma_boudreau",
      0.81
-    ],
-    [
-     "theresa_gillis",
-     "nella_tarn",
-     0.809
-    ],
-    [
-     "yvette_doiron",
-     "nella_tarn",
-     0.809
-    ],
-    [
-     "aunt_ginny",
-     "claudette_boudreau",
-     0.808
-    ],
-    [
-     "lionel_cormier",
-     "dan_peters",
-     0.807
     ],
     [
      "lionel_cormier",
@@ -886,34 +806,19 @@
      0.806
     ],
     [
-     "leo_arsenault",
-     "marie_gallant",
+     "basil",
+     "paul_landry",
+     0.804
+    ],
+    [
+     "monique_landry",
+     "yvette_doiron",
      0.803
     ],
     [
-     "marguerite_leblanc",
-     "eileen_doiron",
-     0.802
-    ],
-    [
-     "yvette_doiron",
-     "tobin_rell",
-     0.802
-    ],
-    [
-     "hubert_gaudet",
-     "wendell_arsenault",
-     0.801
-    ],
-    [
-     "aunt_ginny",
-     "odile_marchand",
-     0.8
-    ],
-    [
-     "dan_peters",
-     "orrin_vale",
-     0.8
+     "lionel_cormier",
+     "nella_tarn",
+     0.803
     ]
    ]
   }
@@ -979,9 +884,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 27,
-   "withoutTheHat": 29,
-   "bareheadedInATee": 29
+   "faceAndNeckSkinPxAtS": 28,
+   "withoutTheHat": 30,
+   "bareheadedInATee": 30
   },
   "lucie_landry": {
    "key": "lucie_landry",
@@ -995,9 +900,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 20,
-   "withoutTheHat": 20,
-   "bareheadedInATee": 20
+   "faceAndNeckSkinPxAtS": 30,
+   "withoutTheHat": 30,
+   "bareheadedInATee": 30
   },
   "rose_macisaac": {
    "key": "rose_macisaac",
@@ -1043,9 +948,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 24,
-   "withoutTheHat": 24,
-   "bareheadedInATee": 24
+   "faceAndNeckSkinPxAtS": 21,
+   "withoutTheHat": 21,
+   "bareheadedInATee": 21
   },
   "junior_poirier": {
    "key": "junior_poirier",
@@ -1059,9 +964,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 25,
-   "withoutTheHat": 25,
-   "bareheadedInATee": 25
+   "faceAndNeckSkinPxAtS": 29,
+   "withoutTheHat": 32,
+   "bareheadedInATee": 32
   },
   "monique_landry": {
    "key": "monique_landry",
@@ -1107,9 +1012,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 22,
-   "withoutTheHat": 27,
-   "bareheadedInATee": 27
+   "faceAndNeckSkinPxAtS": 28,
+   "withoutTheHat": 29,
+   "bareheadedInATee": 29
   },
   "dougie_macneil": {
    "key": "dougie_macneil",
@@ -1155,9 +1060,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 14,
-   "withoutTheHat": 17,
-   "bareheadedInATee": 26
+   "faceAndNeckSkinPxAtS": 15,
+   "withoutTheHat": 21,
+   "bareheadedInATee": 39
   },
   "alban_doucet": {
    "key": "alban_doucet",
@@ -1187,9 +1092,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 18,
-   "withoutTheHat": 18,
-   "bareheadedInATee": 18
+   "faceAndNeckSkinPxAtS": 13,
+   "withoutTheHat": 15,
+   "bareheadedInATee": 15
   },
   "hubert_gaudet": {
    "key": "hubert_gaudet",
@@ -1219,9 +1124,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 33,
-   "withoutTheHat": 38,
-   "bareheadedInATee": 47
+   "faceAndNeckSkinPxAtS": 36,
+   "withoutTheHat": 41,
+   "bareheadedInATee": 50
   },
   "claudette_boudreau": {
    "key": "claudette_boudreau",
@@ -1235,9 +1140,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 28,
-   "withoutTheHat": 28,
-   "bareheadedInATee": 28
+   "faceAndNeckSkinPxAtS": 25,
+   "withoutTheHat": 25,
+   "bareheadedInATee": 25
   },
   "lionel_cormier": {
    "key": "lionel_cormier",
@@ -1299,9 +1204,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 19,
-   "withoutTheHat": 21,
-   "bareheadedInATee": 21
+   "faceAndNeckSkinPxAtS": 22,
+   "withoutTheHat": 22,
+   "bareheadedInATee": 22
   },
   "marie_gallant": {
    "key": "marie_gallant",
@@ -1315,9 +1220,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 23,
-   "withoutTheHat": 30,
-   "bareheadedInATee": 30
+   "faceAndNeckSkinPxAtS": 24,
+   "withoutTheHat": 32,
+   "bareheadedInATee": 32
   },
   "celeste_bernard": {
    "key": "celeste_bernard",
@@ -1347,9 +1252,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 5,
-   "withoutTheHat": 11,
-   "bareheadedInATee": 11
+   "faceAndNeckSkinPxAtS": 22,
+   "withoutTheHat": 25,
+   "bareheadedInATee": 25
   },
   "ross_macdonald": {
    "key": "ross_macdonald",
@@ -1411,9 +1316,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 21,
-   "withoutTheHat": 21,
-   "bareheadedInATee": 21
+   "faceAndNeckSkinPxAtS": 41,
+   "withoutTheHat": 41,
+   "bareheadedInATee": 41
   },
   "elsi_brindle": {
    "key": "elsi_brindle",
@@ -1443,9 +1348,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 17,
-   "withoutTheHat": 17,
-   "bareheadedInATee": 36
+   "faceAndNeckSkinPxAtS": 11,
+   "withoutTheHat": 14,
+   "bareheadedInATee": 14
   },
   "nella_tarn": {
    "key": "nella_tarn",
@@ -1459,9 +1364,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 20,
-   "withoutTheHat": 20,
-   "bareheadedInATee": 20
+   "faceAndNeckSkinPxAtS": 21,
+   "withoutTheHat": 21,
+   "bareheadedInATee": 21
   },
   "vey_corren": {
    "key": "vey_corren",
@@ -1475,9 +1380,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 23,
-   "withoutTheHat": 23,
-   "bareheadedInATee": 23
+   "faceAndNeckSkinPxAtS": 30,
+   "withoutTheHat": 30,
+   "bareheadedInATee": 30
   },
   "ione_merrow": {
    "key": "ione_merrow",
@@ -1510,6 +1415,996 @@
    "faceAndNeckSkinPxAtS": 27,
    "withoutTheHat": 30,
    "bareheadedInATee": 30
+  }
+ },
+ "materials": {
+  "limit": 16,
+  "counted": "the material names on the faces of the build's mesh at idle frame 0 with the face at rest. rampMaterials are the shaded ones (a ramp, gain, bias and offset each; over, overD and overL are three materials on one ramp); fixedColours are the single colours (ink, white, lid and the like; other face states add iris, brow, lip and mouth). distinctRamps counts the colour ramps behind the ramp materials. The baker's own count was not run here.",
+  "over": [
+   "marguerite_leblanc (18)",
+   "angus_gillis (17)",
+   "dougie_macneil (18)",
+   "paul_landry (17)",
+   "alban_doucet (17)",
+   "hubert_gaudet (17)"
+  ],
+  "per": {
+   "aunt_ginny": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hat",
+     "hatD",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "basil": {
+    "rampMaterials": 14,
+    "fixedColours": 3,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "beard",
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hairD",
+     "hat",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "hector_bernard": {
+    "rampMaterials": 13,
+    "fixedColours": 3,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "beard",
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "sam_landry": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "lucie_landry": {
+    "rampMaterials": 15,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "rose_macisaac": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "marguerite_leblanc": {
+    "rampMaterials": 18,
+    "fixedColours": 2,
+    "distinctRamps": 9,
+    "over": true,
+    "ramp": [
+     "apron",
+     "apronD",
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "collar",
+     "hair",
+     "hat",
+     "hatD",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "eileen_doiron": {
+    "rampMaterials": 15,
+    "fixedColours": 3,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hat",
+     "hatD",
+     "hose",
+     "over",
+     "overD",
+     "overL",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "junior_poirier": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 8,
+    "over": false,
+    "ramp": [
+     "belt",
+     "brass",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "monique_landry": {
+    "rampMaterials": 12,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "angus_gillis": {
+    "rampMaterials": 17,
+    "fixedColours": 2,
+    "distinctRamps": 8,
+    "over": true,
+    "ramp": [
+     "apron",
+     "apronD",
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole",
+     "stub"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "theresa_gillis": {
+    "rampMaterials": 12,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "dougie_macneil": {
+    "rampMaterials": 18,
+    "fixedColours": 2,
+    "distinctRamps": 9,
+    "over": true,
+    "ramp": [
+     "apron",
+     "apronD",
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "rene_chiasson": {
+    "rampMaterials": 15,
+    "fixedColours": 2,
+    "distinctRamps": 8,
+    "over": false,
+    "ramp": [
+     "apron",
+     "beard",
+     "boot",
+     "bootL",
+     "buzz",
+     "collar",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "paul_landry": {
+    "rampMaterials": 17,
+    "fixedColours": 3,
+    "distinctRamps": 8,
+    "over": true,
+    "ramp": [
+     "beard",
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "alban_doucet": {
+    "rampMaterials": 17,
+    "fixedColours": 2,
+    "distinctRamps": 9,
+    "over": true,
+    "ramp": [
+     "apron",
+     "apronD",
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "overL",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole",
+     "stub"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "odile_marchand": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hat",
+     "hatD",
+     "hatL",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "hubert_gaudet": {
+    "rampMaterials": 17,
+    "fixedColours": 2,
+    "distinctRamps": 10,
+    "over": true,
+    "ramp": [
+     "apron",
+     "apronD",
+     "beard",
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "buzz",
+     "collar",
+     "hat",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "wendell_arsenault": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 8,
+    "over": false,
+    "ramp": [
+     "beard",
+     "boot",
+     "bootL",
+     "brass",
+     "buzz",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "overL",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "claudette_boudreau": {
+    "rampMaterials": 15,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hairD",
+     "hairL",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "lionel_cormier": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 8,
+    "over": false,
+    "ramp": [
+     "belt",
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "skin",
+     "skinD",
+     "sole",
+     "stub"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "bernadette_pitre": {
+    "rampMaterials": 14,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "leo_arsenault": {
+    "rampMaterials": 13,
+    "fixedColours": 3,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "beard",
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "yvette_doiron": {
+    "rampMaterials": 15,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "brass",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "marie_gallant": {
+    "rampMaterials": 11,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "celeste_bernard": {
+    "rampMaterials": 16,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "apron",
+     "apronD",
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hat",
+     "hatD",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "alma_boudreau": {
+    "rampMaterials": 13,
+    "fixedColours": 3,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hat",
+     "hatD",
+     "hose",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "ross_macdonald": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "dan_peters": {
+    "rampMaterials": 15,
+    "fixedColours": 2,
+    "distinctRamps": 7,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hat",
+     "hatD",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole",
+     "stub"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "mara_fenwick": {
+    "rampMaterials": 12,
+    "fixedColours": 2,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "tobin_rell": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "elsi_brindle": {
+    "rampMaterials": 12,
+    "fixedColours": 2,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "orrin_vale": {
+    "rampMaterials": 14,
+    "fixedColours": 3,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "beard",
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "nella_tarn": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "brass",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "overL",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "vey_corren": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   },
+   "ione_merrow": {
+    "rampMaterials": 12,
+    "fixedColours": 3,
+    "distinctRamps": 5,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "collar",
+     "hair",
+     "hairD",
+     "hairL",
+     "over",
+     "overD",
+     "shirt",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lid",
+     "lip"
+    ]
+   },
+   "pell_wickett": {
+    "rampMaterials": 13,
+    "fixedColours": 2,
+    "distinctRamps": 6,
+    "over": false,
+    "ramp": [
+     "boot",
+     "bootL",
+     "hair",
+     "hairD",
+     "hat",
+     "hatL",
+     "over",
+     "overD",
+     "shirt",
+     "shirtD",
+     "skin",
+     "skinD",
+     "sole"
+    ],
+    "fixed": [
+     "ink",
+     "lip"
+    ]
+   }
   }
  },
  "fights": [
@@ -1565,7 +2460,7 @@
    "bareheadedInATee": 54
   },
   {
-   "fight": "the collar or beard covers 9 px of the neck and jaw at S",
+   "fight": "the hat covers 6 px of the face at S",
    "key": "paul_landry",
    "hat": "flatcap",
    "garment": "workshirt",
@@ -1577,9 +2472,26 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 14,
-   "withoutTheHat": 17,
-   "bareheadedInATee": 26
+   "faceAndNeckSkinPxAtS": 15,
+   "withoutTheHat": 21,
+   "bareheadedInATee": 39
+  },
+  {
+   "fight": "the collar or beard covers 18 px of the neck and jaw at S",
+   "key": "paul_landry",
+   "hat": "flatcap",
+   "garment": "workshirt",
+   "beard": "full",
+   "eyes": {
+    "E": 1,
+    "SE": 2,
+    "S": 2,
+    "SW": 2,
+    "W": 1
+   },
+   "faceAndNeckSkinPxAtS": 15,
+   "withoutTheHat": 21,
+   "bareheadedInATee": 39
   },
   {
    "fight": "the hat covers 7 px of the face at S",
@@ -1628,9 +2540,9 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 33,
-   "withoutTheHat": 38,
-   "bareheadedInATee": 47
+   "faceAndNeckSkinPxAtS": 36,
+   "withoutTheHat": 41,
+   "bareheadedInATee": 50
   },
   {
    "fight": "the hat covers 10 px of the face at S",
@@ -1667,7 +2579,7 @@
    "bareheadedInATee": 31
   },
   {
-   "fight": "the hat covers 7 px of the face at S",
+   "fight": "the hat covers 8 px of the face at S",
    "key": "marie_gallant",
    "hat": "bucket",
    "garment": "oilskins",
@@ -1679,46 +2591,12 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 23,
-   "withoutTheHat": 30,
-   "bareheadedInATee": 30
+   "faceAndNeckSkinPxAtS": 24,
+   "withoutTheHat": 32,
+   "bareheadedInATee": 32
   },
   {
-   "fight": "the hat covers 6 px of the face at S",
-   "key": "alma_boudreau",
-   "hat": "kerchief",
-   "garment": "sweater",
-   "beard": "none",
-   "eyes": {
-    "E": 1,
-    "SE": 2,
-    "S": 2,
-    "SW": 2,
-    "W": 1
-   },
-   "faceAndNeckSkinPxAtS": 5,
-   "withoutTheHat": 11,
-   "bareheadedInATee": 11
-  },
-  {
-   "fight": "only 5 px of face and neck skin show at S",
-   "key": "alma_boudreau",
-   "hat": "kerchief",
-   "garment": "sweater",
-   "beard": "none",
-   "eyes": {
-    "E": 1,
-    "SE": 2,
-    "S": 2,
-    "SW": 2,
-    "W": 1
-   },
-   "faceAndNeckSkinPxAtS": 5,
-   "withoutTheHat": 11,
-   "bareheadedInATee": 11
-  },
-  {
-   "fight": "the collar or beard covers 19 px of the neck and jaw at S",
+   "fight": "only 11 px of face and neck skin show at S",
    "key": "orrin_vale",
    "hat": "ballcap",
    "garment": "sweater",
@@ -1730,191 +2608,74 @@
     "SW": 2,
     "W": 1
    },
-   "faceAndNeckSkinPxAtS": 17,
-   "withoutTheHat": 17,
-   "bareheadedInATee": 36
+   "faceAndNeckSkinPxAtS": 11,
+   "withoutTheHat": 14,
+   "bareheadedInATee": 14
   }
  ],
  "stillAlike": [
   {
-   "a": "basil",
-   "b": "paul_landry",
-   "shared": 0.927,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "tobin_rell",
-   "shared": 0.917,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": true
-  },
-  {
-   "a": "monique_landry",
-   "b": "yvette_doiron",
-   "shared": 0.906,
-   "sameHat": true,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "dougie_macneil",
-   "b": "vey_corren",
-   "shared": 0.902,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "nella_tarn",
-   "shared": 0.898,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "eileen_doiron",
-   "b": "claudette_boudreau",
-   "shared": 0.887,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "mara_fenwick",
-   "b": "pell_wickett",
-   "shared": 0.882,
-   "sameHat": false,
-   "sameGarment": true,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "pell_wickett",
-   "shared": 0.88,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "theresa_gillis",
-   "b": "celeste_bernard",
-   "shared": 0.878,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "monique_landry",
-   "b": "elsi_brindle",
-   "shared": 0.87,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "tobin_rell",
-   "b": "nella_tarn",
-   "shared": 0.868,
-   "sameHat": true,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "tobin_rell",
-   "b": "pell_wickett",
-   "shared": 0.866,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
    "a": "hector_bernard",
-   "b": "paul_landry",
-   "shared": 0.862,
-   "sameHat": true,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "basil",
-   "b": "orrin_vale",
-   "shared": 0.861,
-   "sameHat": false,
-   "sameGarment": true,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "yvette_doiron",
-   "b": "elsi_brindle",
-   "shared": 0.858,
+   "b": "tobin_rell",
+   "shared": 0.905,
    "sameHat": false,
    "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "marguerite_leblanc",
-   "b": "odile_marchand",
-   "shared": 0.854,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "nella_tarn",
-   "b": "pell_wickett",
-   "shared": 0.854,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
+   "sameStance": true,
    "sameBody": false
   },
   {
    "a": "junior_poirier",
    "b": "mara_fenwick",
-   "shared": 0.853,
+   "shared": 0.868,
    "sameHat": false,
    "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
+   "sameStance": true,
+   "sameBody": false
   },
   {
-   "a": "rose_macisaac",
-   "b": "elsi_brindle",
-   "shared": 0.852,
+   "a": "marguerite_leblanc",
+   "b": "alma_boudreau",
+   "shared": 0.86,
    "sameHat": true,
    "sameGarment": false,
    "sameStance": true,
-   "sameBody": true
+   "sameBody": false
   },
   {
-   "a": "rene_chiasson",
-   "b": "wendell_arsenault",
-   "shared": 0.845,
+   "a": "paul_landry",
+   "b": "tobin_rell",
+   "shared": 0.86,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": false
+  },
+  {
+   "a": "ross_macdonald",
+   "b": "nella_tarn",
+   "shared": 0.858,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
+   "a": "hector_bernard",
+   "b": "paul_landry",
+   "shared": 0.848,
    "sameHat": true,
    "sameGarment": false,
    "sameStance": false,
    "sameBody": true
+  },
+  {
+   "a": "claudette_boudreau",
+   "b": "celeste_bernard",
+   "shared": 0.846,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
   },
   {
    "a": "basil",
@@ -1926,36 +2687,126 @@
    "sameBody": true
   },
   {
-   "a": "theresa_gillis",
-   "b": "paul_landry",
-   "shared": 0.838,
+   "a": "rose_macisaac",
+   "b": "elsi_brindle",
+   "shared": 0.843,
+   "sameHat": true,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": true
+  },
+  {
+   "a": "dan_peters",
+   "b": "pell_wickett",
+   "shared": 0.843,
    "sameHat": false,
    "sameGarment": false,
    "sameStance": true,
    "sameBody": false
   },
   {
-   "a": "paul_landry",
-   "b": "orrin_vale",
-   "shared": 0.835,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "eileen_doiron",
-   "b": "odile_marchand",
-   "shared": 0.831,
+   "a": "aunt_ginny",
+   "b": "claudette_boudreau",
+   "shared": 0.839,
    "sameHat": false,
    "sameGarment": false,
    "sameStance": false,
    "sameBody": false
   },
   {
-   "a": "alban_doucet",
-   "b": "dan_peters",
-   "shared": 0.829,
+   "a": "sam_landry",
+   "b": "lucie_landry",
+   "shared": 0.839,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": false
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "wendell_arsenault",
+   "shared": 0.839,
+   "sameHat": true,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": true
+  },
+  {
+   "a": "celeste_bernard",
+   "b": "tobin_rell",
+   "shared": 0.836,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": false
+  },
+  {
+   "a": "angus_gillis",
+   "b": "marie_gallant",
+   "shared": 0.832,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
+   "a": "vey_corren",
+   "b": "pell_wickett",
+   "shared": 0.828,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "claudette_boudreau",
+   "shared": 0.825,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": false
+  },
+  {
+   "a": "dougie_macneil",
+   "b": "marie_gallant",
+   "shared": 0.824,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
+   "a": "yvette_doiron",
+   "b": "elsi_brindle",
+   "shared": 0.818,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": true
+  },
+  {
+   "a": "aunt_ginny",
+   "b": "odile_marchand",
+   "shared": 0.817,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
+   "a": "monique_landry",
+   "b": "bernadette_pitre",
+   "shared": 0.817,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": true
+  },
+  {
+   "a": "basil",
+   "b": "leo_arsenault",
+   "shared": 0.815,
    "sameHat": false,
    "sameGarment": false,
    "sameStance": false,
@@ -1963,97 +2814,7 @@
   },
   {
    "a": "marguerite_leblanc",
-   "b": "claudette_boudreau",
-   "shared": 0.828,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "theresa_gillis",
-   "b": "marie_gallant",
-   "shared": 0.828,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "claudette_boudreau",
-   "b": "celeste_bernard",
-   "shared": 0.828,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "sam_landry",
-   "b": "lucie_landry",
-   "shared": 0.827,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "mara_fenwick",
-   "b": "tobin_rell",
-   "shared": 0.826,
-   "sameHat": true,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "theresa_gillis",
-   "b": "claudette_boudreau",
-   "shared": 0.823,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "mara_fenwick",
-   "b": "nella_tarn",
-   "shared": 0.82,
-   "sameHat": true,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "odile_marchand",
-   "b": "claudette_boudreau",
-   "shared": 0.819,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": true
-  },
-  {
-   "a": "odile_marchand",
-   "b": "alma_boudreau",
-   "shared": 0.818,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "basil",
-   "b": "theresa_gillis",
-   "shared": 0.817,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "hector_bernard",
-   "b": "theresa_gillis",
+   "b": "eileen_doiron",
    "shared": 0.815,
    "sameHat": false,
    "sameGarment": false,
@@ -2070,6 +2831,24 @@
    "sameBody": false
   },
   {
+   "a": "eileen_doiron",
+   "b": "claudette_boudreau",
+   "shared": 0.812,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": false,
+   "sameBody": false
+  },
+  {
+   "a": "theresa_gillis",
+   "b": "mara_fenwick",
+   "shared": 0.812,
+   "sameHat": false,
+   "sameGarment": false,
+   "sameStance": true,
+   "sameBody": false
+  },
+  {
    "a": "hector_bernard",
    "b": "celeste_bernard",
    "shared": 0.811,
@@ -2079,54 +2858,9 @@
    "sameBody": false
   },
   {
-   "a": "alban_doucet",
-   "b": "orrin_vale",
-   "shared": 0.811,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "paul_landry",
-   "b": "celeste_bernard",
+   "a": "eileen_doiron",
+   "b": "alma_boudreau",
    "shared": 0.81,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "theresa_gillis",
-   "b": "nella_tarn",
-   "shared": 0.809,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "yvette_doiron",
-   "b": "nella_tarn",
-   "shared": 0.809,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "aunt_ginny",
-   "b": "claudette_boudreau",
-   "shared": 0.808,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "lionel_cormier",
-   "b": "dan_peters",
-   "shared": 0.807,
    "sameHat": false,
    "sameGarment": false,
    "sameStance": false,
@@ -2142,57 +2876,30 @@
    "sameBody": false
   },
   {
-   "a": "leo_arsenault",
-   "b": "marie_gallant",
-   "shared": 0.803,
-   "sameHat": false,
-   "sameGarment": true,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "marguerite_leblanc",
-   "b": "eileen_doiron",
-   "shared": 0.802,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": false,
-   "sameBody": false
-  },
-  {
-   "a": "yvette_doiron",
-   "b": "tobin_rell",
-   "shared": 0.802,
-   "sameHat": false,
-   "sameGarment": false,
-   "sameStance": true,
-   "sameBody": false
-  },
-  {
-   "a": "hubert_gaudet",
-   "b": "wendell_arsenault",
-   "shared": 0.801,
+   "a": "basil",
+   "b": "paul_landry",
+   "shared": 0.804,
    "sameHat": false,
    "sameGarment": false,
    "sameStance": false,
    "sameBody": true
   },
   {
-   "a": "aunt_ginny",
-   "b": "odile_marchand",
-   "shared": 0.8,
-   "sameHat": false,
+   "a": "monique_landry",
+   "b": "yvette_doiron",
+   "shared": 0.803,
+   "sameHat": true,
    "sameGarment": false,
    "sameStance": false,
-   "sameBody": false
+   "sameBody": true
   },
   {
-   "a": "dan_peters",
-   "b": "orrin_vale",
-   "shared": 0.8,
+   "a": "lionel_cormier",
+   "b": "nella_tarn",
+   "shared": 0.803,
    "sameHat": false,
    "sameGarment": false,
-   "sameStance": false,
+   "sameStance": true,
    "sameBody": false
   }
  ],
@@ -2213,7 +2920,7 @@
     "check": "look",
     "value": "1 px",
     "outfitAloneAlsoFails": true,
-    "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 1 px (walk at 315° turned 60/0). Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.95° of t"
+    "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 1 px (idle at 292.5° turned 60/-15). Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 7.59° "
    }
   ]
  }

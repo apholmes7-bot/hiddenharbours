@@ -31,7 +31,7 @@
     for (const [k, g] of Object.entries(JSON.parse(JSON.stringify(C.GARMENTS)))) garments[k] = Object.assign(g, { group: g.swim ? 'swimwear' : g.top ? 'top' : 'outfit' });
     return j1(Object.assign(head(C, st, 'hidden-harbours/character-options@2', "Generated from the rig's tables. Do not hand-edit."), {
       options: C.OPTIONS, fields: C.FIELDS, garments, bottoms: C.BOTTOMS, beards: C.BEARDS, hats: C.HATS, sex: C.SEX, frames: C.FRAMES, ages: C.AGES, heads: C.HEADS,
-      eyeShapes: Object.keys(C.EYE_SHAPES), headSizes: C.HEAD_SIZES, stances: C.STANCES, stanceClips: C.STANCE_CLIPS, eyeOnDark: C.EYE_ON_DARK, palettes: C.palettes, randomBuild: { call: 'CharacterIso12.randomBuild(rnd, { sex, age })', rules: RANDOM_RULES } })); }
+      eyeShapes: Object.keys(C.EYE_SHAPES), headSizes: C.HEAD_SIZES, stances: C.STANCES, stanceClips: C.STANCE_CLIPS, stanceWalk: C.STANCE_WALK, proportions: C.PROPORTIONS, faceValue: C.FACE_VALUE, specks: C.SPECKS, eyeOnDark: C.EYE_ON_DARK, palettes: C.palettes, randomBuild: { call: 'CharacterIso12.randomBuild(rnd, { sex, age })', rules: RANDOM_RULES } })); }
   function shadingFile(C, st) {
     return j1(Object.assign({ schema: 'hidden-harbours/character-shading@3', rig: 'characterIsoRig12.js', revision: C.revision, derivedFromRigSha256: st.rig, build: 'fisher' }, C.shadingContract('fisher'),
       { dither: C.DITHER, tolerance: C.TOL, ink: { colours: C.INK, roles: C.INK_ROLES, eyeWhite: C.EYE_WHITE }, aim: C.AIM })); }
@@ -120,6 +120,15 @@
   function randomSweep(C, n, from) { const out = []; for (let s = from || 1; s < (from || 1) + n; s++) { const b = C.randomBuild(mulberry32(s)), rows = runBuild(C, b);
     out.push({ seed: s, build: b, fails: rows.filter((r) => r.gate && !r.pass).map((r) => ({ id: r.id, value: r.value, detail: r.detail })) }); } return out; }
 
-  return { R7, mulberry32, buildFile, gameplayFile, presetsFile, optionsFile, shadingFile, runBuild, goldenFile, cellsOf, renderGrid, castGrid, renderPlan, manifestFile, STRIPS, LIMITS, TARGETS,
+  /* the materials a build's mesh uses (idle f0, the face at rest), ramp materials apart from the fixed colours; over = more ramp materials than `limit` */
+  function materialsOf(C, build, limit) { const B = C.buildOf(build), r = C.render({ build, clip: 'idle', frame: 0, dir: 4 }), used = []; for (const f of r.faces) if (used.indexOf(f.mat) < 0) used.push(f.mat);
+    const ramp = used.filter((m) => B.mats[m] && !B.mats[m].fixed).sort(), fixed = used.filter((m) => B.mats[m] && B.mats[m].fixed).sort(), ramps = []; for (const m of ramp) if (ramps.indexOf(B.mats[m].ramp) < 0) ramps.push(B.mats[m].ramp);
+    return { rampMaterials: ramp.length, fixedColours: fixed.length, distinctRamps: ramps.length, over: ramp.length > (limit || 16), ramp, fixed }; }
+  function materialsReport(C, rows, limit) { const per = {}, over = []; for (const [k, b] of rows) { per[k] = materialsOf(C, b, limit); if (per[k].over) over.push(k + ' (' + per[k].rampMaterials + ')'); }
+    return { limit: limit || 16, counted: 'the material names on the faces of the build\'s mesh at idle frame 0 with the face at rest. rampMaterials are the shaded ones (a ramp, gain, bias and offset each; over, overD and overL are three materials on one ramp); fixedColours are the single colours (ink, white, lid and the like; other face states add iris, brow, lip and mouth). distinctRamps counts the colour ramps behind the ramp materials. The baker\'s own count was not run here.',
+      over, per }; }
+  /* the pixels the speck rule flattens, idle f0 at the 8 headings */
+  function specksOf(C, build) { let n = 0; for (let d = 0; d < 8; d++) n += C.render({ build, clip: 'idle', frame: 0, dir: d }).specks; return n; }
+  return { materialsOf, materialsReport, specksOf, R7, mulberry32, buildFile, gameplayFile, presetsFile, optionsFile, shadingFile, runBuild, goldenFile, cellsOf, renderGrid, castGrid, renderPlan, manifestFile, STRIPS, LIMITS, TARGETS,
     scanlines, pngBytes, decodePNG, crc32, canon, randomSweep, RANDOM_RULES };
 });

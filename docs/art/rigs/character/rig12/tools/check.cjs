@@ -17,7 +17,7 @@ const C = globalThis.CharacterIso12, K = require('./kit.js'), st = { rig: shaFil
 say('character kit check — ' + C.rig + ' ' + C.revision + ', node ' + process.version + '\nrig ' + st.rig + '\nposes ' + st.poses + '\nchecks ' + st.checks);
 const t0 = Date.now(), secs = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
 const PROP = JSON.parse(fs.readFileSync(abs('data/people.proposal.json'), 'utf8')), THREE = ['fisher', 'boy', 'nan'];
-const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, label: C.normBuild(k).label, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance });
+const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, label: C.normBuild(k).label, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' });
 
 /* 1. the proposal's rows name real things */
 const CAPS = ['watchcap', 'ballcap', 'flatcap', 'captain', 'souwester', 'bucket', 'beret'];
@@ -28,7 +28,7 @@ for (const k of C.CAST) { const p = PROP.people[k], b = C.normBuild(k); if (!p) 
     if (f === 'idleCap' && CAPS.indexOf(b.hat) < 0) problems.push('proposal: ' + k + ' has idleCap and no cap (' + b.hat + ')');
     if (f === 'idleBounce' && b.age !== 'child') problems.push('proposal: ' + k + ' bounces and is not a child');
     if (f === 'idleStretch' && b.age === 'child') problems.push('proposal: ' + k + ' is a child and stretches');
-    if ((f === 'idleHips' || f === 'idlePockets') && (p.stance === 'folded' || p.stance === 'pockets')) problems.push('proposal: ' + k + ' ' + f + ' with busy hands (' + p.stance + ')'); } }
+    if ((f === 'idleHips' || f === 'idlePockets') && (p.stance === 'folded' || p.stance === 'hips')) problems.push('proposal: ' + k + ' ' + f + ' with busy hands (' + p.stance + ')'); } }
 for (const k of Object.keys(PROP.people)) if (C.CAST.indexOf(k) < 0) problems.push('proposal: ' + k + ' is not a preset');
 for (const f of Object.keys(PROP.fidgets)) if (!C.ANIMS[f]) problems.push('proposal: fidget ' + f + ' is not a clip');
 say('proposal: ' + Object.keys(PROP.people).length + ' people, ' + Object.keys(PROP.fidgets).length + ' fidgets (' + secs() + ')');
@@ -48,7 +48,7 @@ if (!QUICK) { const out = { schema: 'hidden-harbours/character-golden@4', rig: '
     proposalSha256: shaFile('data/people.proposal.json'), authoring: 'CharacterIso12.CHECKS run to the end on every CAST build as it is (asShipped) and with data/people.proposal.json laid over it (asProposed). tools/check.cjs.', summary: null, asShipped: {}, asProposed: {} }, failures = [];
   for (const [set, of] of [['asShipped', (k) => k], ['asProposed', proposed]]) for (const k of C.CAST) { const rows = K.runBuild(C, of(k)), g = rows.filter((r) => r.gate); gated += g.length; gPass += g.filter((r) => r.pass).length;
     for (const r of g) if (!r.pass) { failures.push(set + ' · ' + k + ' · ' + r.id + ' · ' + r.value); problems.push('golden: ' + set + ' · ' + k + ' · ' + r.id + ' fails (' + r.value + ')'); }
-    out[set][k] = { gated: g.filter((r) => r.pass).length + ' / ' + g.length, build: set === 'asProposed' ? { headSize: PROP.people[k].headSize, stance: PROP.people[k].stance } : undefined, checks: rows }; }
+    out[set][k] = { gated: g.filter((r) => r.pass).length + ' / ' + g.length, build: set === 'asProposed' ? { headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' } : undefined, checks: rows }; }
   out.summary = { builds: C.CAST.length, sets: 2, checks: C.CHECKS.length, gated, gatedPass: gPass, failures };
   const s = JSON.stringify(out, null, 1);
   if (WRITE) fs.writeFileSync(abs('golden-report.json'), s); else if (!fs.existsSync(abs('golden-report.json')) || fs.readFileSync(abs('golden-report.json'), 'utf8') !== s) problems.push('golden-report.json: DIFFERS from its regeneration');
