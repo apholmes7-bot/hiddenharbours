@@ -46,12 +46,12 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/picnicTable.gameplay.json", "4931956b2c988e78856ca721d8b0708cbacc3881c6ca8e650b50409e94e8fbac"),
             ("gameplay/riverDeck.gameplay.json", "c2bffba15e1bdedc72aadf02cbbf1b686bb11aeed1f21b3bd3d8a85bc0c76ae9"),
             ("gameplay/riverWall.gameplay.json", "dbd3a1e0842dde7516865ae40204807439129854b5db719337e3adf04507e3ac"),
-            ("gameplay/routeBridge.gameplay.json", "c8682435e645d5bf287266e3079a4a513d2f8f84e9d83e13e14638cbf59a97bc"),
+            ("gameplay/routeBridge.gameplay.json", "46b9988e57b908837cbb5c01c49edacb9fbf94ebdf077870764331de875ba5af"),
             ("gameplay/signBoard.gameplay.json", "5770bb419e7703fa44b135102ffebd0df36087cc84dee3f0f6dbda4c5c8db1fc"),
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "f46af2e212c17b51508825ddee4e7b3a4dcd86d073f2ec017d99880aa3fb274d"),
+            ("nmcSetPieces.js", "c31d32a9bde86bc28fc3073fb3d3dc0f3c2458f708a9183bb58eab2128af096c"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>

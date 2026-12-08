@@ -630,7 +630,7 @@
         if (o.gauge) { const gx0 = pl - 0.62, gx1 = pl - 0.34, gy = yp - pt - 0.012, z0 = 0.0, z1 = capZ - 0.42; panelY(out, gy, -1, gx0, gx1, z0, z1, 'lineW', 0.2, 'gauge.nmc_bridge_clearance');
           for (let z = z0 + 0.5; z < z1; z += 0.5) panelY(out, gy - 0.004, -1, gx0 + ((Math.round(z * 2) % 2) ? 0.12 : 0), gx1, z - 0.025, z + 0.025, 'cast', 0, 'gauge.tick'); } }
       // the abutments, under the deck's ends
-      for (const sy of [-1, 1]) boxT(out, -hw - 0.7, hw + 0.7, sy < 0 ? -hL - 1.2 : hL, sy < 0 ? -hL : hL + 1.2, 2.2, D - 0.27, 'granite', 'abutment.' + (sy < 0 ? 'S' : 'N'), 'ashlar');
+      for (const sy of [-1, 1]) boxT(out, -hw - 0.7, hw + 0.7, sy < 0 ? -hL : hL - 1.2, sy < 0 ? -hL + 1.2 : hL, 2.2, D - 0.27, 'granite', 'abutment.' + (sy < 0 ? 'S' : 'N'), 'ashlar');   // under the deck's ends, not past them: past the north end it drew a course across the road
       const ys = [-hL].concat(o.piers, [hL]), SP = []; for (let k = 0; k + 1 < ys.length; k++) SP.push({ from: ys[k], to: ys[k + 1], clearM: +(ys[k + 1] - ys[k] - (k > 0 ? pt : 0) - (k + 2 < ys.length ? pt : 0)).toFixed(2) });
       return { faces: out, mats: mats(['conc', 'railGreen', 'asphalt', 'lineY', 'lineW', 'granite', 'graniteWet', 'brick', 'cast', 'lampW', 'bronze', 'leaf', 'flowerR', 'flowerY']),
         anchors: { deck: { z: D, box: [-hw, hw, -hL, hL], roadway: [-hr, hr], sidewalks: [[-pw, -kb], [kb, pw]], note: 'the roadway carries Route 91; the sidewalks are walkable; the parapets block' },

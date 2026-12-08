@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "f46af2e212c17b51508825ddee4e7b3a4dcd86d073f2ec017d99880aa3fb274d"
+    "sha256Lf": "c31d32a9bde86bc28fc3073fb3d3dc0f3c2458f708a9183bb58eab2128af096c"
    }
   ]
  },
@@ -46,10 +46,10 @@
    "dir": 0,
    "optionsJson": "{}",
    "w": 446,
-   "h": 917,
+   "h": 892,
    "pivotX": 223,
    "pivotY": 576,
-   "rgbaSha256": "a0caa11584c22b10fe53a9cf75ccc852cd71b04bd0921965980129c5cf226256",
+   "rgbaSha256": "44fa04fda3f3b6c473d975908fab7c4888e398533de40d2ecd53fbe69264aa32",
    "usedBy": [
     "structure.nmc_route91_bridge"
    ]
@@ -1639,8 +1639,8 @@
      6.95
     ],
     "y": [
-     -19.2,
-     19.2
+     -18.06,
+     18.06
     ],
     "z": [
      0,
