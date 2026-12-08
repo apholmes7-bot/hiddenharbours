@@ -3,7 +3,7 @@
    Every fact the audit reports comes from a committed file named here, never from memory:
      NPCs            Assets/_Project/Data/NPCs/*.asset            (NpcDef: Id, DisplayName, Kind, Build -> CharacterBuildDef)
      builds          Assets/_Project/Data/Characters/Builds/*.asset (CharacterBuildDef: Preset + colour keys over it)
-     skippers        Assets/_Project/Data/Boats/Owners/*.asset    (BoatOwnerDef: Skipper -> CharacterVisualDef, no colour keys)
+     skippers        Assets/_Project/Data/Boats/Owners/*.asset and Data/Boats/Skippers/*.asset (BoatOwnerDef: Skipper -> CharacterVisualDef, no colour keys)
      visuals         Assets/_Project/Data/Characters/*.asset      (CharacterVisualDef: visual.<preset>_iso)
      the creator     Assets/_Project/Resources/CharacterBuilder10.asset (the bodies), CharacterContract10.asset (colour
                      fields and options, cast-only values), Resources/CharacterWardrobe.asset + Data/Characters/Outfits
@@ -44,7 +44,8 @@ function npcs() {
     return { path: rel, asset: path.basename(rel, '.asset'), id: field(t, 'Id'), name: field(t, 'DisplayName'), kind: +field(t, 'Kind'), build: refGuid(t, 'Build') }; });
 }
 function owners() {
-  return list('Assets/_Project/Data/Boats/Owners', '.asset').map((rel) => { const t = rd(rel);
+  /* Data/Boats/Skippers holds the island's own boats (the arrival skipper, Monique's boat): skippers like the rest */
+  return list('Assets/_Project/Data/Boats/Owners', '.asset').concat(list('Assets/_Project/Data/Boats/Skippers', '.asset')).map((rel) => { const t = rd(rel);
     return { path: rel, asset: path.basename(rel, '.asset'), id: field(t, 'Id'), name: field(t, 'DisplayName'), skipper: refGuid(t, 'Skipper'), prosperity: +field(t, 'Prosperity') }; });
 }
 

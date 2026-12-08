@@ -60,21 +60,24 @@ new Outfit(CharacterRigKit.Rig10, "bernadette_pitre", "BernadettePitre", "cutter
 // #23 Leo Arsenault
 new Outfit(CharacterRigKit.Rig10, "leo_arsenault", "LeoArsenault", "skipper", "Skipper", "Leo Arsenault",
            ("hat", "ballcap"), ("outfit", "navy"), ("shirt", "red"), ("hatCol", "rust")),
-// #24 Yvette Doiron
+// #24 Armand Chiasson
+new Outfit(CharacterRigKit.Rig10, "armand_chiasson", "ArmandChiasson", "skipper", "Skipper", "Armand Chiasson",
+           ("garment", "vest"), ("outfit", "rust"), ("shirt", "slate"), ("hatCol", "char")),
+// #25 Yvette Doiron
 new Outfit(CharacterRigKit.Rig10, "yvette_doiron", "YvetteDoiron", "cutter", "Cutter", "Yvette Doiron",
            ("garment", "overalls"), ("hat", "watchcap"), ("outfit", "wine"), ("shirt", "red"), ("hatCol", "navy")),
-// #25 Marie Gallant
+// #26 Marie Gallant
 new Outfit(CharacterRigKit.Rig10, "marie_gallant", "MarieGallant", "packer", "Packer", "Marie Gallant",
            ("garment", "oilskins"), ("hat", "bucket"), ("outfit", "teal"), ("hatCol", "char")),
-// #26 Celeste Bernard (from the build at run time: apronCol red)
+// #27 Celeste Bernard (from the build at run time: apronCol red)
 new Outfit(CharacterRigKit.Rig10, "celeste_bernard", "CelesteBernard", "packer", "Packer", "Celeste Bernard",
            ("garment", "lifevest"), ("bottom", "shorts"), ("hat", "sunhat"), ("outfit", "khaki"), ("hatCol", "straw")),
-// #27 Alma Boudreau
+// #28 Alma Boudreau
 new Outfit(CharacterRigKit.Rig10, "alma_boudreau", "AlmaBoudreau", "nan", "Nan", "Alma Boudreau",
            ("garment", "sweater"), ("bottom", "longskirt"), ("outfit", "char"), ("shirt", "red"), ("hatCol", "navy")),
-// #28 Ross MacDonald
+// #29 Ross MacDonald
 new Outfit(CharacterRigKit.Rig10, "ross_macdonald", "RossMacDonald", "hand", "Hand", "Ross MacDonald",
            ("garment", "hoodie"), ("outfit", "black"), ("shirt", "moss"), ("hatCol", "oil")),
-// #29 Dan Peters (from the build at run time: hair black)
+// #30 Dan Peters (from the build at run time: hair black)
 new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
            ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),

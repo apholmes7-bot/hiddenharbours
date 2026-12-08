@@ -16,9 +16,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(visual);
             string[] files = Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset");
             // The ten rig presets plus twenty-seven cast members' own outfits over a preset's body (charskin.basil,
-            // charskin.hubert the St Peters tavern keeper, and the twenty-five villagers' outfits in CharacterOutfits).
-            // Re-counted from the skin folder on 2026-12-08, after the seven held outfits were baked.
-            Assert.AreEqual(37, files.Length);
+            // charskin.hubert the St Peters tavern keeper, and the twenty-six villagers' outfits in CharacterOutfits).
+            // Re-counted from the skin folder on 2026-12-08, after Armand Chiasson's outfit was baked.
+            Assert.AreEqual(38, files.Length);
             foreach (string file in files)
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));

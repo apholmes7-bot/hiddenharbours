@@ -74,22 +74,23 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 21 | Lionel Cormier | Nine Mile Creek | `LionelCormier` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
 | 22 | Bernadette Pitre | Nine Mile Creek | `BernadettePitre` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 10 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
 | 23 | Leo Arsenault | Nine Mile Creek | `ArsenaultLeo`.Skipper -> `visual.leo_arsenault_iso` | leo_arsenault | oilskins / ballcap | outfit navy, shirt red, hat rust | - | no |
-| 24 | Yvette Doiron | Nine Mile Creek | `DoironYvette`.Skipper -> `visual.yvette_doiron_iso` | yvette_doiron | overalls / watchcap | outfit wine, shirt red, hat navy | - | no |
-| 25 | Marie Gallant | Nine Mile Creek | `GallantMarie`.Skipper -> `visual.marie_gallant_iso` | marie_gallant | oilskins / bucket | outfit teal, shirt white, hat char | - | no |
-| 26 | Celeste Bernard | Nine Mile Creek | `BernardCeleste`.Skipper -> `visual.celeste_bernard_iso` | celeste_bernard | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim canvas | - | no |
-| 27 | Alma Boudreau | Nine Mile Creek | `BoudreauAlma`.Skipper -> `visual.alma_boudreau_iso` | alma_boudreau | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | - | no |
-| 28 | Ross MacDonald | Nine Mile Creek | `MacdonaldRoss`.Skipper -> `visual.ross_macdonald_iso` | ross_macdonald | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | - | no |
-| 29 | Dan Peters | Nine Mile Creek | `PetersDan`.Skipper -> `visual.dan_peters_iso` | dan_peters | tee + cropped / bucket | outfit slate, shirt ochre, hat oat | - | no |
-| 30 | Mara Fenwick | Heron View golf | `MaraFenwick` -> `char_build.mara_fenwick` | hand | workshirt + trousers / ballcap | outfit cream, shirt moss, hat oat | - | `char_build.hand` + outfit cream, shirt moss, hatCol oat |
-| 31 | Tobin Rell | Heron View golf | `TobinRell` -> `char_build.tobin_rell` | hand | workshirt + trousers / ballcap | outfit slate, shirt red, hat char | - | `char_build.hand` + outfit slate, shirt red, hatCol char |
-| 32 | Elsi Brindle | Heron View golf | `ElsiBrindle` -> `char_build.elsi_brindle` | cutter | apron + trousers / no hat | outfit char, shirt sky, trim rubber | - | `char_build.cutter` + outfit char, shirt sky, apronCol rubber |
-| 33 | Orrin Vale | Heron View golf | `OrrinVale` -> `char_build.orrin_vale` | skipper | oilskins / souwester | outfit navy, shirt navy, hat oat | - | `char_build.skipper` + outfit navy, shirt navy, hatCol oat |
-| 34 | Nella Tarn | Heron View golf | `NellaTarn` -> `char_build.nella_tarn` | ginny | overalls / hood | outfit plum, shirt cream, hat char | - | `char_build.ginny` + outfit plum, shirt cream, hatCol char |
-| 35 | Vey Corren | Heron View golf | `VeyCorren` -> `char_build.vey_corren` | hand | workshirt + trousers / ballcap | outfit char, shirt moss, hat char | - | `char_build.hand` + outfit char, shirt moss, hatCol char |
-| 36 | Ione Merrow | Heron View golf | `IoneMerrow` -> `char_build.ione_merrow` | nan | skirt / kerchief | outfit khaki, shirt ochre, hat oat | - | `char_build.nan` + outfit khaki, shirt ochre, hatCol oat |
-| 37 | Pell Wickett | Heron View golf | `PellWickett` -> `char_build.pell_wickett` | hand | workshirt + trousers / ballcap | outfit cream, shirt cream, hat navy | - | `char_build.hand` + outfit cream, shirt cream, hatCol navy |
+| 24 | Armand Chiasson | St Peters | `StPetersArrivalSkipper`.Skipper -> `visual.armand_chiasson_iso` | armand_chiasson | vest + trousers / souwester | outfit rust, shirt slate, hat char | - | no |
+| 25 | Yvette Doiron | Nine Mile Creek | `DoironYvette`.Skipper -> `visual.yvette_doiron_iso` | yvette_doiron | overalls / watchcap | outfit wine, shirt red, hat navy | - | no |
+| 26 | Marie Gallant | Nine Mile Creek | `GallantMarie`.Skipper -> `visual.marie_gallant_iso` | marie_gallant | oilskins / bucket | outfit teal, shirt white, hat char | - | no |
+| 27 | Celeste Bernard | Nine Mile Creek | `BernardCeleste`.Skipper -> `visual.celeste_bernard_iso` | celeste_bernard | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim canvas | - | no |
+| 28 | Alma Boudreau | Nine Mile Creek | `BoudreauAlma`.Skipper -> `visual.alma_boudreau_iso` | alma_boudreau | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | - | no |
+| 29 | Ross MacDonald | Nine Mile Creek | `MacdonaldRoss`.Skipper -> `visual.ross_macdonald_iso` | ross_macdonald | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | - | no |
+| 30 | Dan Peters | Nine Mile Creek | `PetersDan`.Skipper -> `visual.dan_peters_iso` | dan_peters | tee + cropped / bucket | outfit slate, shirt ochre, hat oat | - | no |
+| 31 | Mara Fenwick | Heron View golf | `MaraFenwick` -> `char_build.mara_fenwick` | hand | workshirt + trousers / ballcap | outfit cream, shirt moss, hat oat | - | `char_build.hand` + outfit cream, shirt moss, hatCol oat |
+| 32 | Tobin Rell | Heron View golf | `TobinRell` -> `char_build.tobin_rell` | hand | workshirt + trousers / ballcap | outfit slate, shirt red, hat char | - | `char_build.hand` + outfit slate, shirt red, hatCol char |
+| 33 | Elsi Brindle | Heron View golf | `ElsiBrindle` -> `char_build.elsi_brindle` | cutter | apron + trousers / no hat | outfit char, shirt sky, trim rubber | - | `char_build.cutter` + outfit char, shirt sky, apronCol rubber |
+| 34 | Orrin Vale | Heron View golf | `OrrinVale` -> `char_build.orrin_vale` | skipper | oilskins / souwester | outfit navy, shirt navy, hat oat | - | `char_build.skipper` + outfit navy, shirt navy, hatCol oat |
+| 35 | Nella Tarn | Heron View golf | `NellaTarn` -> `char_build.nella_tarn` | ginny | overalls / hood | outfit plum, shirt cream, hat char | - | `char_build.ginny` + outfit plum, shirt cream, hatCol char |
+| 36 | Vey Corren | Heron View golf | `VeyCorren` -> `char_build.vey_corren` | hand | workshirt + trousers / ballcap | outfit char, shirt moss, hat char | - | `char_build.hand` + outfit char, shirt moss, hatCol char |
+| 37 | Ione Merrow | Heron View golf | `IoneMerrow` -> `char_build.ione_merrow` | nan | skirt / kerchief | outfit khaki, shirt ochre, hat oat | - | `char_build.nan` + outfit khaki, shirt ochre, hatCol oat |
+| 38 | Pell Wickett | Heron View golf | `PellWickett` -> `char_build.pell_wickett` | hand | workshirt + trousers / ballcap | outfit cream, shirt cream, hat navy | - | `char_build.hand` + outfit cream, shirt cream, hatCol navy |
 
-**15 pairs match or nearly match today (15 exact, 0 near), and 27 of 37 drawn characters are within the creator's reach.**
+**15 pairs match or nearly match today (15 exact, 0 near), and 27 of 38 drawn characters are within the creator's reach.**
 
 <details><summary>Every matching pair today</summary>
 
@@ -138,20 +139,21 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 21 | Lionel Cormier | changed | fisher | coveralls / ballcap | outfit slate, hat rust (hair brown) | a rust ball cap on slate coveralls | `char_build.lionel_cormier` new, NpcDef.Build points at it |
 | 22 | Bernadette Pitre | changed | cutter | longsleeve + trousers / bucket | outfit denim, shirt ochre, hat navy | a navy bucket hat | `char_build.bernadette_pitre` new, NpcDef.Build points at it |
 | 23 | Leo Arsenault | new | skipper | oilskins / ballcap | outfit navy, shirt red, hat rust | navy oilskins and a rust ball cap | `char_build.leo_arsenault` new, NpcDef.Build points at it |
-| 24 | Yvette Doiron | new | cutter | overalls / watchcap | outfit wine, shirt red, hat navy | wine fishing bibs and a navy toque | `char_build.yvette_doiron` new, NpcDef.Build points at it |
-| 25 | Marie Gallant | new | packer | oilskins / bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` new, NpcDef.Build points at it |
-| 26 | Celeste Bernard | changed | packer | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` new, NpcDef.Build points at it |
-| 27 | Alma Boudreau | changed | nan | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` new, NpcDef.Build points at it |
-| 28 | Ross MacDonald | changed | hand | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` new, NpcDef.Build points at it |
-| 29 | Dan Peters | changed | fisher | tee + cropped / bucket | outfit slate, shirt ochre, hat oat (hair black) | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` new, NpcDef.Build points at it |
-| 30 | Mara Fenwick | proposal | hand | sweater + trousers / no hat | outfit cream, shirt moss (hair grey) | a moss pullover (approved: short silver hair, moss pullover, cream slacks) | proposal only; `char_build.mara_fenwick` unchanged (golf lane) |
-| 31 | Tobin Rell | proposal | hand | tee + trousers / no hat | outfit slate, shirt red (hair black) | a rust polo (approved: dark curls, rust polo, slate slacks) | proposal only; `char_build.tobin_rell` unchanged (golf lane) |
-| 32 | Elsi Brindle | proposal | cutter | cardigan + trousers / no hat | outfit denim, shirt cream (hair ginger) | a blue cardigan (approved: copper braid, blue cardigan, dark slacks) | proposal only; `char_build.elsi_brindle` unchanged (golf lane) |
-| 33 | Orrin Vale | proposal | skipper | sweater + trousers / ballcap | outfit navy, shirt navy, hat oat (hair grey) | an ochre cap (approved: grey beard, ochre cap, navy pullover) | proposal only; `char_build.orrin_vale` unchanged (golf lane) |
-| 34 | Nella Tarn | proposal | ginny | peacoat + trousers / no hat | outfit plum, shirt cream (hair black) | a plum jacket (approved: dark bob, plum windbreaker, pale slacks) | proposal only; `char_build.nella_tarn` unchanged (golf lane) |
-| 35 | Vey Corren | proposal | hand | tee + trousers / no hat | outfit char, shirt moss (hair black) | a green polo (approved: close cropped hair, teal polo, charcoal slacks) | proposal only; `char_build.vey_corren` unchanged (golf lane) |
-| 36 | Ione Merrow | proposal | nan | cardigan + trousers / no hat | outfit orange, shirt white (hair white) | an amber cardigan (approved: white curls, amber cardigan, brown slacks) | proposal only; `char_build.ione_merrow` unchanged (golf lane) |
-| 37 | Pell Wickett | proposal | hand | sweater + trousers / ballcap | outfit cream, shirt cream, hat navy (hair sand) | a blue cap (approved: sandy hair, blue cap, cream pullover) | proposal only; `char_build.pell_wickett` unchanged (golf lane) |
+| 24 | Armand Chiasson | new | skipper | vest + trousers / souwester | outfit rust, shirt slate, hat char | a rust quilted vest over slate sleeves, under a charcoal sou'wester | `char_build.armand_chiasson` new, NpcDef.Build points at it |
+| 25 | Yvette Doiron | new | cutter | overalls / watchcap | outfit wine, shirt red, hat navy | wine fishing bibs and a navy toque | `char_build.yvette_doiron` new, NpcDef.Build points at it |
+| 26 | Marie Gallant | new | packer | oilskins / bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` new, NpcDef.Build points at it |
+| 27 | Celeste Bernard | changed | packer | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` new, NpcDef.Build points at it |
+| 28 | Alma Boudreau | changed | nan | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` new, NpcDef.Build points at it |
+| 29 | Ross MacDonald | changed | hand | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` new, NpcDef.Build points at it |
+| 30 | Dan Peters | changed | fisher | tee + cropped / bucket | outfit slate, shirt ochre, hat oat (hair black) | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` new, NpcDef.Build points at it |
+| 31 | Mara Fenwick | proposal | hand | sweater + trousers / no hat | outfit cream, shirt moss (hair grey) | a moss pullover (approved: short silver hair, moss pullover, cream slacks) | proposal only; `char_build.mara_fenwick` unchanged (golf lane) |
+| 32 | Tobin Rell | proposal | hand | tee + trousers / no hat | outfit slate, shirt red (hair black) | a rust polo (approved: dark curls, rust polo, slate slacks) | proposal only; `char_build.tobin_rell` unchanged (golf lane) |
+| 33 | Elsi Brindle | proposal | cutter | cardigan + trousers / no hat | outfit denim, shirt cream (hair ginger) | a blue cardigan (approved: copper braid, blue cardigan, dark slacks) | proposal only; `char_build.elsi_brindle` unchanged (golf lane) |
+| 34 | Orrin Vale | proposal | skipper | sweater + trousers / ballcap | outfit navy, shirt navy, hat oat (hair grey) | an ochre cap (approved: grey beard, ochre cap, navy pullover) | proposal only; `char_build.orrin_vale` unchanged (golf lane) |
+| 35 | Nella Tarn | proposal | ginny | peacoat + trousers / no hat | outfit plum, shirt cream (hair black) | a plum jacket (approved: dark bob, plum windbreaker, pale slacks) | proposal only; `char_build.nella_tarn` unchanged (golf lane) |
+| 36 | Vey Corren | proposal | hand | tee + trousers / no hat | outfit char, shirt moss (hair black) | a green polo (approved: close cropped hair, teal polo, charcoal slacks) | proposal only; `char_build.vey_corren` unchanged (golf lane) |
+| 37 | Ione Merrow | proposal | nan | cardigan + trousers / no hat | outfit orange, shirt white (hair white) | an amber cardigan (approved: white curls, amber cardigan, brown slacks) | proposal only; `char_build.ione_merrow` unchanged (golf lane) |
+| 38 | Pell Wickett | proposal | hand | sweater + trousers / ballcap | outfit cream, shirt cream, hat navy (hair sand) | a blue cap (approved: sandy hair, blue cap, cream pullover) | proposal only; `char_build.pell_wickett` unchanged (golf lane) |
 
 **After: 0 matching pairs between characters. Within the creator's reach: #18 Hubert Gaudet (`char_build.cutter` + outfit char, shirt white, apronCol canvas).**
 
@@ -159,8 +161,8 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 
 The owner's colour rulings:
 
-- #24 Yvette Doiron (not_the_creators_oilskins): outfit wine vs oil delta E 71.1, shirt red vs navy delta E 77.4, hat navy vs oil delta E 94.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
-- #36 Ione Merrow (not_the_creators_oilskins): outfit orange vs oil delta E 40.6, shirt white vs navy delta E 60.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+- #25 Yvette Doiron (not_the_creators_oilskins): outfit wine vs oil delta E 71.1, shirt red vs navy delta E 77.4, hat navy vs oil delta E 94.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+- #37 Ione Merrow (not_the_creators_oilskins): outfit orange vs oil delta E 40.6, shirt white vs navy delta E 60.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
 - #3 Hector Bernard (not_the_creators_oilskins): outfit drab vs oil delta E 46.1, shirt cream vs navy delta E 71, hat char vs oil delta E 75.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
 
 Cast-only colours (a ramp the creator does not offer, so no player can wear it; each held more than delta E 15 from every option of every creator colour field, skin and hair included, and from every other villager on its axis):
@@ -171,7 +173,7 @@ Cast-only colours (a ramp the creator does not offer, so no player can wear it; 
 
 Watch list (not a match by the rule: the same garment and main colour, but a different hat or bottom; listed so the owner can judge by eye):
 
-- #2 Basil Samson (sweater + trousers / captain) and #37 Pell Wickett (sweater + trousers / ballcap): shirt cream / cream, delta E 0
+- #2 Basil Samson (sweater + trousers / captain) and #38 Pell Wickett (sweater + trousers / ballcap): shirt cream / cream, delta E 0
 
 ## Why each outfit
 
@@ -198,20 +200,21 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 - **#21 Lionel Cormier** (Cormier Marine, the boat-gear wholesaler): Wore the player's own body and overalls. Brown hair takes him off the player's blond.
 - **#22 Bernadette Pitre** (the fishing-gear wholesaler): Was the cutter body exactly (shared with Rose, Monique and Yvette's figure).
 - **#23 Leo Arsenault** (lobster skipper, standard hardtop): His figure is the skipper body exactly (SkipperIso), the same as Hector's.
-- **#24 Yvette Doiron** (lobster skipper, standard open boat): Her figure is the cutter body exactly (CutterIso). Owner, 2026-12-05: her yellow bibs read as the creator's Oilskins, so the bibs are wine, far from every creator Oilskins colour.
-- **#25 Marie Gallant** (Cape Islander skipper, lobster and bluefin): Her figure was the deck boss (a man's body with mutton chops, DeckBossIso). Her outfit is drawn on a woman's body (packer).
-- **#26 Celeste Bernard** (rock crab, dory with an outboard): Her figure is the packer body exactly (PackerIso).
-- **#27 Alma Boudreau** (console skiff): Her figure is the nan body exactly (NanIso), the same as Eileen's.
-- **#28 Ross MacDonald** (lobster and rock crab, inshore hardtop): His figure is the deckhand body exactly (HandIso).
-- **#29 Dan Peters** (a punt, the poorest boat on the wall): His figure is the player's own body in the player's own overalls (FisherIso). Black hair takes him off the player's blond.
-- **#30 Mara Fenwick** (golf visitor): Today the deckhand body recoloured: a work shirt and a fixed cap the approved sentence never asked for.
-- **#31 Tobin Rell** (golf visitor): Today the deckhand body recoloured.
-- **#32 Elsi Brindle** (golf visitor): Today the cutter's apron recoloured.
-- **#33 Orrin Vale** (golf visitor): Today the skipper's oilskins and sou'wester recoloured: the creator's skipper body.
-- **#34 Nella Tarn** (golf visitor): Today Aunt Ginny's overalls and hood recoloured. Rig limit: a jacket's legs take the jacket's colour, so pale slacks under a plum top cannot be drawn (no plum shirt ramp).
-- **#35 Vey Corren** (golf visitor): Today the deckhand body recoloured. Rig limit: there is no teal shirt ramp; moss is the nearest.
-- **#36 Ione Merrow** (golf visitor): Today the nan's skirt, shawl and kerchief recoloured: the creator's nan body. Owner, 2026-12-05: the oil-yellow cardigan read as the creator's Oilskins, so the amber is the orange ramp, far from every creator Oilskins colour. Rig limit: the slacks take the cardigan's colour.
-- **#37 Pell Wickett** (golf visitor): Today the deckhand body recoloured.
+- **#24 Armand Chiasson** (Cape Islander skipper, brings the player over in the opening crossing): His figure was the skipper body exactly (SkipperIso): the creator's yellow oilskins and sou'wester. A working skipper at a wheelhouse helm in a quilted vest over his shirt; the sou'wester stays, in charcoal, so he keeps the shape of the man at the wheel while no other skipper or villager wears that cut, and no creator body has a vest under a sou'wester.
+- **#25 Yvette Doiron** (lobster skipper, standard open boat): Her figure is the cutter body exactly (CutterIso). Owner, 2026-12-05: her yellow bibs read as the creator's Oilskins, so the bibs are wine, far from every creator Oilskins colour.
+- **#26 Marie Gallant** (Cape Islander skipper, lobster and bluefin): Her figure was the deck boss (a man's body with mutton chops, DeckBossIso). Her outfit is drawn on a woman's body (packer).
+- **#27 Celeste Bernard** (rock crab, dory with an outboard): Her figure is the packer body exactly (PackerIso).
+- **#28 Alma Boudreau** (console skiff): Her figure is the nan body exactly (NanIso), the same as Eileen's.
+- **#29 Ross MacDonald** (lobster and rock crab, inshore hardtop): His figure is the deckhand body exactly (HandIso).
+- **#30 Dan Peters** (a punt, the poorest boat on the wall): His figure is the player's own body in the player's own overalls (FisherIso). Black hair takes him off the player's blond.
+- **#31 Mara Fenwick** (golf visitor): Today the deckhand body recoloured: a work shirt and a fixed cap the approved sentence never asked for.
+- **#32 Tobin Rell** (golf visitor): Today the deckhand body recoloured.
+- **#33 Elsi Brindle** (golf visitor): Today the cutter's apron recoloured.
+- **#34 Orrin Vale** (golf visitor): Today the skipper's oilskins and sou'wester recoloured: the creator's skipper body.
+- **#35 Nella Tarn** (golf visitor): Today Aunt Ginny's overalls and hood recoloured. Rig limit: a jacket's legs take the jacket's colour, so pale slacks under a plum top cannot be drawn (no plum shirt ramp).
+- **#36 Vey Corren** (golf visitor): Today the deckhand body recoloured. Rig limit: there is no teal shirt ramp; moss is the nearest.
+- **#37 Ione Merrow** (golf visitor): Today the nan's skirt, shawl and kerchief recoloured: the creator's nan body. Owner, 2026-12-05: the oil-yellow cardigan read as the creator's Oilskins, so the amber is the orange ramp, far from every creator Oilskins colour. Rig limit: the slacks take the cardigan's colour.
+- **#38 Pell Wickett** (golf visitor): Today the deckhand body recoloured.
 
 ## Not drawn, so not dressed
 
