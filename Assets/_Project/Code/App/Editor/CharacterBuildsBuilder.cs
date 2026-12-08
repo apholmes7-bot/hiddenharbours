@@ -53,6 +53,7 @@ namespace HiddenHarbours.App.Editor
             // A cast member's own outfit over a preset's body (CharacterOutfits): its own skin, its
             // own visual def, its own build.
             ("basil", "Basil"),
+            ("hubert", "Hubert"),
         };
 
         /// <summary>
@@ -94,6 +95,12 @@ namespace HiddenHarbours.App.Editor
             ("HectorBernard", "skipper",
              "the old boat-yard man among his tired outboards, in the skipper's oilskins. Basil wears " +
              "the same body in his own clothes (the basil outfit), so the two no longer read as one man"),
+
+            ("HubertGaudet", "hubert",
+             "the tavern keeper: the skipper's elder body, salt-grey crop and full beard, in a white " +
+             "shirt and a canvas bar apron, bareheaded (the hubert outfit), dressed to stand behind a " +
+             "counter until midnight. The third man on the skipper's body: Hector wears the sou'wester " +
+             "and oilskins, Basil the navy cap and cream jumper, Hubert no hat at all"),
 
             ("ClaudetteBoudreau", "packer",
              "the mainland storekeeper, in the same apron and kerchief as the island's. SHARES the " +

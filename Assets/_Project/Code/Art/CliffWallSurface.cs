@@ -384,6 +384,9 @@ namespace HiddenHarbours.Art
         /// <summary>The ground height at each station's toe, metres (empty for a scene saved before the waterline).</summary>
         public IReadOnlyList<float> ToeElevations => _toeElevations;
 
+        /// <summary>The chunk's brow in PLAN, one per station, world XY: the face blocker's upper edge.</summary>
+        public IReadOnlyList<Vector2> BrowPlan => _browPlan;
+
         /// <summary>The chunk's DRAWN toe, one point per station, world XY: the line its blocker stands on.</summary>
         public Vector2[] DrawnToe()
         {

@@ -194,7 +194,7 @@ MonoBehaviour:
   Family: rod
   Variant: deep
   SourceRigPath: docs/art/rigs/rodIsoRig.js
-  SourceRigSha256: befc9c0cf2e1e4b61cf2a2c8b5e55999c6fdc241ac7377c35423902e6ba1d116
+  SourceRigSha256: 86b2dcdbe2f9bb1cb19731097def9a4eee9ce6860f6e8aaea3b2bbf3b2e85402
   SourceFaceBuilder: held.faces('deep')
   SourceMaterials: held.mats('deep')
   SourcePose: 'held: pitch 56.0000 deg, yaw 16.0000 deg, bend 0, zOff 0'
@@ -717,3 +717,4 @@ MonoBehaviour:
   BucketTierId: 
   BucketFill: 
   BucketCatch: 
+  FlatTones: 1

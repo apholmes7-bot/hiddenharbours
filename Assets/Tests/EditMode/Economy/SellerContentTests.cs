@@ -110,7 +110,7 @@ namespace HiddenHarbours.Tests.Economy
         {
             var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
             var offers = Offers();
-            Assert.That(offers.Length, Is.EqualTo(73),
+            Assert.That(offers.Length, Is.EqualTo(78),
                 "including the four unlisted mending supplies, the starting headlamp and the two limited-class licences");
             var expected = new Dictionary<string, int>
             {
@@ -121,7 +121,7 @@ namespace HiddenHarbours.Tests.Economy
                 { "seller.nmc_fishing_gear_wholesaler", 13 },
                 { "seller.nmc_harbourmaster", 1 },
                 { "seller.nmc_industrial_yard", 4 },
-                { "seller.nmc_vehicle_dealer", 9 },
+                { "seller.nmc_vehicle_dealer", 14 },
                 { "seller.nmc_wharf_market", 0 },
                 { "seller.nmc_yard", 20 },
             };
@@ -129,7 +129,7 @@ namespace HiddenHarbours.Tests.Economy
             foreach (var row in expected)
                 Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Count(id => id == row.Key)),
                     Is.EqualTo(row.Value), row.Key);
-            Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Length), Is.EqualTo(80));
+            Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Length), Is.EqualTo(85));
         }
 
         // Main carries no classification or seller-region fields. Derive the same hardware rule from
@@ -313,7 +313,7 @@ namespace HiddenHarbours.Tests.Economy
             foreach (string type in new[] { "FuelStationDef", "HomeDef" })
             {
                 var assets = AssetDatabase.FindAssets("t:" + type, new[] { "Assets/_Project/Data" });
-                Assert.AreEqual(type == "FuelStationDef" ? 2 : 8, assets.Length);
+                Assert.AreEqual(type == "FuelStationDef" ? 2 : 10, assets.Length);
                 foreach (string guid in assets)
                 {
                     var asset = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid)));

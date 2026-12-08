@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b046c03655e04a4787301ffb1e38b672, type: 3}
+  m_Name: LobsterCrate
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.DeckContainerDef
+  Id: container.lobster_crate
+  DisplayName: Lobster crate
+  IceHoursPerUnit: 6
+  LidMeltFactor: 2
+  MaxIceUnits: 4
+  LidReachMeters: 1.2
+  FillSprites: []
+  HandsNeeded: 2
+  CarryCapacityUnits: 45
+  AcceptedSpeciesIds:
+  - fish.lobster
+  - fish.rock_crab
+  - fish.green_crab
+  EmptyWeightKg: 9
+  FullWeightKg: 45
+  FullAtOrAboveFraction: 0.75
+  CarryReachMeters: 1.5
+  StandingEmptySprites:
+  - {fileID: -8540088071274633811, guid: 967a0f401a62d8128156a13aed0b838a, type: 3}
+  - {fileID: -25756862874613680, guid: 6d020a33143a877cf20512b402157a9d, type: 3}
+  - {fileID: -5547911705090503281, guid: 3bd78ccda5ddb15e4441d8756d2698fa, type: 3}
+  - {fileID: 7128090566555679294, guid: 0d6b45e1c8ede6deb4158fd82cc91186, type: 3}
+  - {fileID: 4559819905161258224, guid: 4f121a25e2a9249b049887dbcc820620, type: 3}
+  - {fileID: -8964275095080718041, guid: 66bef05bc2341588e55e0c812c9f6394, type: 3}
+  - {fileID: -3080729733143905180, guid: 1cb9d13e06e2d9747a69bbf42509c645, type: 3}
+  - {fileID: 2876997982659352413, guid: d68fbc618c230abcf109c6dae09b4601, type: 3}
+  StandingPartSprites: []
+  StandingFullSprites: []
+  GripLeftMeters: {x: 0.45, y: 0, z: 0.25}
+  GripRightMeters: {x: -0.45, y: 0, z: 0.25}

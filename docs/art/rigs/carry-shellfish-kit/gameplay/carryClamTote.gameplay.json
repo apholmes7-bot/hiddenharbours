@@ -1,0 +1,1276 @@
+{
+  "schema": "hidden-harbours/carry-shellfish-piece@1",
+  "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+  "key": "carryClamTote",
+  "id": "prop.carry_clam_tote",
+  "name": "Clam tote",
+  "what": "vented plastic harvest tote, 0.56 x 0.38 x 0.28 m (a heaped bushel inside, about 44 litres), green, a hand hole in each end: empty, part full and full of soft-shell clams",
+  "kind": "carry",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the ground under the middle of the container (on a deck: the deck point under it)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "states": [
+    "empty",
+    "part",
+    "full"
+  ],
+  "dims": {
+    "length": 0.56,
+    "width": 0.38,
+    "height": 0.28,
+    "wall": 0.025,
+    "floor": 0.02,
+    "insideLitres": 44
+  },
+  "top": 0.28,
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "carry": {
+    "handsNeeded": 2,
+    "stance": "tray",
+    "emptyKg": 2,
+    "fullKg": 29,
+    "partFill": 0.5,
+    "weightKg": {
+      "empty": 2,
+      "part": 15.5,
+      "full": 29
+    },
+    "holds": "about 27 kg of soft-shell clams, a heaped bushel",
+    "grips": {
+      "gripL": [
+        0.28,
+        0,
+        0.215
+      ],
+      "gripR": [
+        -0.28,
+        0,
+        0.215
+      ]
+    },
+    "gripsAre": "metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end’s hand hold. gripL and gripR are the carrier’s left and right hand standing at the +y long side, facing the container (toward -y)",
+    "perPicture": "pictures[].grips: the two grips in each picture’s pixels from its top-left, and in metres (m)"
+  },
+  "standsOn": [
+    "ground",
+    "deck"
+  ],
+  "onDeck": "the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point",
+  "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+  "footprints": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "points": [
+        [
+          0.28,
+          0.19
+        ],
+        [
+          -0.28,
+          0.19
+        ],
+        [
+          -0.28,
+          -0.19
+        ],
+        [
+          0.28,
+          -0.19
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "points": [
+        [
+          0.0636,
+          0.3323
+        ],
+        [
+          -0.3323,
+          -0.0636
+        ],
+        [
+          -0.0636,
+          -0.3323
+        ],
+        [
+          0.3323,
+          0.0636
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "points": [
+        [
+          -0.19,
+          0.28
+        ],
+        [
+          -0.19,
+          -0.28
+        ],
+        [
+          0.19,
+          -0.28
+        ],
+        [
+          0.19,
+          0.28
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "points": [
+        [
+          -0.3323,
+          0.0636
+        ],
+        [
+          0.0636,
+          -0.3323
+        ],
+        [
+          0.3323,
+          -0.0636
+        ],
+        [
+          -0.0636,
+          0.3323
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "points": [
+        [
+          -0.28,
+          -0.19
+        ],
+        [
+          0.28,
+          -0.19
+        ],
+        [
+          0.28,
+          0.19
+        ],
+        [
+          -0.28,
+          0.19
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "points": [
+        [
+          -0.0636,
+          -0.3323
+        ],
+        [
+          0.3323,
+          0.0636
+        ],
+        [
+          0.0636,
+          0.3323
+        ],
+        [
+          -0.3323,
+          -0.0636
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "points": [
+        [
+          0.19,
+          -0.28
+        ],
+        [
+          0.19,
+          0.28
+        ],
+        [
+          -0.19,
+          0.28
+        ],
+        [
+          -0.19,
+          -0.28
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "points": [
+        [
+          0.3323,
+          -0.0636
+        ],
+        [
+          -0.0636,
+          0.3323
+        ],
+        [
+          -0.3323,
+          0.0636
+        ],
+        [
+          0.0636,
+          -0.3323
+        ]
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "name": "CarryClamTote_Empty_N",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_N.png",
+      "state": "empty",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "1e3413879794d8ce400be593cd767da5",
+      "fileID": "-8763649196942704213",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_NW",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_NW.png",
+      "state": "empty",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "22cb7e3ab23557808b22ef05e456cea2",
+      "fileID": "5144240801407923483",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_W",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_W.png",
+      "state": "empty",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "c41ec65234934956b085c648f30bd292",
+      "fileID": "3420514524482817070",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_SW",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_SW.png",
+      "state": "empty",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "882f7df3860fd5804e7e4f8abad84326",
+      "fileID": "1132742466337371541",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_S",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_S.png",
+      "state": "empty",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "c4502a9d7efec5c9fbee10b29a84f666",
+      "fileID": "4863239539531985258",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_SE",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_SE.png",
+      "state": "empty",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "e107086d7bc7558f1f6ffdc19073d7b2",
+      "fileID": "4818713259710643051",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_E",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_E.png",
+      "state": "empty",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "951d82da432450fcd70345b0eabd5b1a",
+      "fileID": "2543461078954739377",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Empty_NE",
+      "file": "DeckGear/Carry/CarryClamTote_Empty_NE.png",
+      "state": "empty",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "07ace549cdc09f6dd212e18d57f527e4",
+      "fileID": "-4100010562144128857",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_N",
+      "file": "DeckGear/Carry/CarryClamTote_Part_N.png",
+      "state": "part",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "6ca09b2cf2c35b0cf026100e53cac02a",
+      "fileID": "-7441385343943891766",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_NW",
+      "file": "DeckGear/Carry/CarryClamTote_Part_NW.png",
+      "state": "part",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "a34d751e003aa0404a1da7b9eb4cbf85",
+      "fileID": "-298818830969634306",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_W",
+      "file": "DeckGear/Carry/CarryClamTote_Part_W.png",
+      "state": "part",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "b6b7633421ff78b264cd3339af64a557",
+      "fileID": "6781953004891112752",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_SW",
+      "file": "DeckGear/Carry/CarryClamTote_Part_SW.png",
+      "state": "part",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "698ecdeaa2d099ca2c9d7b189972825e",
+      "fileID": "-2891399767316747932",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_S",
+      "file": "DeckGear/Carry/CarryClamTote_Part_S.png",
+      "state": "part",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "2c383e7735bb00b973f8f88ce49b93c9",
+      "fileID": "-3627033923947056530",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_SE",
+      "file": "DeckGear/Carry/CarryClamTote_Part_SE.png",
+      "state": "part",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "8a3fa5d201dc3044ccbe47841879104a",
+      "fileID": "9075198684905613204",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_E",
+      "file": "DeckGear/Carry/CarryClamTote_Part_E.png",
+      "state": "part",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "db25ee256fc3516e136652d4a565f578",
+      "fileID": "333002474604991825",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Part_NE",
+      "file": "DeckGear/Carry/CarryClamTote_Part_NE.png",
+      "state": "part",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "13dc19f07b6f31321e4e87873d36c785",
+      "fileID": "1205337403819885345",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_N",
+      "file": "DeckGear/Carry/CarryClamTote_Full_N.png",
+      "state": "full",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "761660188cf9f7affd05ba1e665dcfd4",
+      "fileID": "-2461202677455507482",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_NW",
+      "file": "DeckGear/Carry/CarryClamTote_Full_NW.png",
+      "state": "full",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "cda91a7afbfc1c6cddb4782e467eeced",
+      "fileID": "-333775340644702004",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_W",
+      "file": "DeckGear/Carry/CarryClamTote_Full_W.png",
+      "state": "full",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "236f6f2037710bced570ad7635d9c997",
+      "fileID": "2165511098063101775",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_SW",
+      "file": "DeckGear/Carry/CarryClamTote_Full_SW.png",
+      "state": "full",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "73dde38f1ffc6ba784a9736b4eae7d06",
+      "fileID": "-8601779120564005555",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_S",
+      "file": "DeckGear/Carry/CarryClamTote_Full_S.png",
+      "state": "full",
+      "w": 18,
+      "h": 15,
+      "pivotPx": [
+        9,
+        11
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2667
+      ],
+      "metres": [
+        0.5625,
+        0.4688
+      ],
+      "guid": "e6fd35b0854e217f09c5b2abc95907e5",
+      "fileID": "-5967412720204127083",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": 0.04,
+          "y": 5.7296,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.96,
+          "y": 5.7296,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_SE",
+      "file": "DeckGear/Carry/CarryClamTote_Full_SE.png",
+      "state": "full",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "4dea00afbdae11af1a0ae7762e774d46",
+      "fileID": "5809844663445090361",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 4.6643,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 17.3357,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_E",
+      "file": "DeckGear/Carry/CarryClamTote_Full_E.png",
+      "state": "full",
+      "w": 12,
+      "h": 19,
+      "pivotPx": [
+        6,
+        13
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3158
+      ],
+      "metres": [
+        0.375,
+        0.5938
+      ],
+      "guid": "5325724bec0d2733662bdff9cd019bf9",
+      "fileID": "-6440466019749401906",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 6,
+          "y": 13.489,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 6,
+          "y": 1.9702,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryClamTote_Full_NE",
+      "file": "DeckGear/Carry/CarryClamTote_Full_NE.png",
+      "state": "full",
+      "w": 22,
+      "h": 17,
+      "pivotPx": [
+        11,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2941
+      ],
+      "metres": [
+        0.6875,
+        0.5313
+      ],
+      "guid": "322d190302c3ff62d5500095c396ebf9",
+      "fileID": "8177541633690058726",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 17.3357,
+          "y": 9.8975,
+          "m": [
+            0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripR": {
+          "x": 4.6643,
+          "y": 3.5618,
+          "m": [
+            -0.28,
+            0,
+            0.215
+          ]
+        }
+      }
+    }
+  ]
+}

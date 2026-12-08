@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterRampsDef
   Id: ramps.character_iso10
   SourceRig: docs/art/rigs/character/rig10/Art/characterIsoRig10.js
-  SourceOptions: characterIsoRig10 10.3's own palettes, read in V8 (sha256 d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8)
+  SourceOptions: characterIsoRig10 10.3's own palettes, read in V8 (sha256 b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447)
   Axes:
   - Axis: skin
     DefaultKey: fair

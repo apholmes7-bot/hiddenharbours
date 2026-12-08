@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5e102a9fa614991b4c2946014a443d7, type: 3}
+  m_Name: LaidTool_clam_bucket_empty
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LaidToolDef
+  Id: laidtool.clam_bucket_empty
+  ForItem: container.bucket
+  Contents: 1
+  Facings:
+  - {fileID: -765365465, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: -1272887359, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: -299699241, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: -465060782, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: 461472861, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: -255586323, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: 1344561153, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  - {fileID: 265713502, guid: 0d09ed24e6af418784c95383754c5e25, type: 3}
+  Why: The bucket on its side, empty; cell d = the mouth at bearing 45 x d.

@@ -1,0 +1,221 @@
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
+using HiddenHarbours.Tools.RigBaking;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    /// <summary>
+    /// The keel-up dory yard prop: the sprite's import lock, the bake's stamps against the two rigs, the prefab
+    /// (one sprite at scale 1, sorted on her pivot, the kit's footprint as one solid polygon), the site Def's id, and
+    /// the St Peters step that would stand her: planned twice it gives the same patch, the scene file is untouched,
+    /// and the island yard's own step is not changed by her.
+    /// </summary>
+    public class KeelUpDoryTests
+    {
+        const string DoryRig = "docs/art/rigs/doryIsoRig.js";
+        const string KeelUpRig = "docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js";
+        static readonly Regex IdShape = new Regex(@"\A[a-z]+\.[a-z0-9_]+\z");
+
+        static string Sha256(byte[] bytes)
+        {
+            using var sha = SHA256.Create();
+            return string.Concat(sha.ComputeHash(bytes).Select(b => b.ToString("x2")));
+        }
+
+        /// <summary>sha256 with CRLF folded to LF: rigs are pinned on their bytes as written.</summary>
+        static string Lf256(string path)
+        {
+            byte[] raw = File.ReadAllBytes(path);
+            var lf = new System.Collections.Generic.List<byte>(raw.Length);
+            for (int i = 0; i < raw.Length; i++)
+            {
+                if (raw[i] == (byte)'\r' && i + 1 < raw.Length && raw[i + 1] == (byte)'\n') continue;
+                lf.Add(raw[i]);
+            }
+            return Sha256(lf.ToArray());
+        }
+
+        static Sprite TheSprite() =>
+            AssetDatabase.LoadAllAssetsAtPath(StPetersKeelUpDoryBuilder.SpritePath).OfType<Sprite>().Single();
+
+        static void SkipIfPointer()
+        {
+            byte[] head = File.ReadAllBytes(StPetersKeelUpDoryBuilder.SpritePath).Take(8).ToArray();
+            if (!head.SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }))
+                Assert.Ignore("SKIPPED, NOT VERIFIED: the sprite is an LFS pointer in this checkout.");
+        }
+
+        // ---- the import lock ---------------------------------------------------------------------------
+
+        [Test]
+        public void TheSprite_ImportsAtTheLock_Ppu32_Point_Uncompressed_NoMips_OneSpriteAtTheBakedPivot()
+        {
+            var imp = (TextureImporter)AssetImporter.GetAtPath(StPetersKeelUpDoryBuilder.SpritePath);
+            Assert.IsNotNull(imp, StPetersKeelUpDoryBuilder.SpritePath);
+            Assert.AreEqual(TextureImporterType.Sprite, imp.textureType);
+            Assert.AreEqual(SpriteImportMode.Single, imp.spriteImportMode);
+            Assert.AreEqual(32f, imp.spritePixelsPerUnit, "32 px = 1 m");
+            Assert.AreEqual(FilterMode.Point, imp.filterMode);
+            Assert.AreEqual(TextureImporterCompression.Uncompressed, imp.textureCompression);
+            Assert.IsFalse(imp.mipmapEnabled);
+            Assert.AreEqual(TextureImporterNPOTScale.None, imp.npotScale, "no resampling to a power of two");
+            foreach (string platform in StPetersKeelUpDoryBuilder.PlatformsWritten)
+            {
+                var p = imp.GetPlatformTextureSettings(platform);
+                Assert.IsTrue(!p.overridden || p.textureCompression == TextureImporterCompression.Uncompressed, platform);
+                Assert.AreEqual(TextureImporterCompression.Uncompressed, p.textureCompression, platform);
+            }
+            var s = new TextureImporterSettings();
+            imp.ReadTextureSettings(s);
+            Assert.AreEqual((int)SpriteAlignment.Custom, s.spriteAlignment);
+            var bake = StPetersKeelUpDoryBuilder.ReadBake();
+            Vector2 want = StPetersKeelUpDoryBuilder.NormalisedPivot(bake);
+            Assert.AreEqual(want.x, s.spritePivot.x, 1e-5f);
+            Assert.AreEqual(want.y, s.spritePivot.y, 1e-5f);
+
+            SkipIfPointer();
+            Sprite sprite = TheSprite();
+            Assert.AreEqual(32f, sprite.pixelsPerUnit);
+            Assert.AreEqual(bake.sprite.w, Mathf.RoundToInt(sprite.rect.width));
+            Assert.AreEqual(bake.sprite.h, Mathf.RoundToInt(sprite.rect.height));
+            Assert.AreEqual(bake.sprite.pivotPx[0], sprite.pivot.x, 1e-3f, "the pivot lands on a whole pixel");
+            Assert.AreEqual(bake.sprite.h - bake.sprite.pivotPx[1], sprite.pivot.y, 1e-3f);
+        }
+
+        // ---- the bake ----------------------------------------------------------------------------------
+
+        [Test]
+        public void TheBake_IsStampedWithBothRigs_AndThePngItWrote()
+        {
+            var bake = StPetersKeelUpDoryBuilder.ReadBake();
+            Assert.AreEqual(StPetersKeelUpDoryBuilder.PropId, bake.id);
+            object record = DeckSidecarJson.Parse(File.ReadAllText(StPetersKeelUpDoryBuilder.BakeRecordPath));
+            object stamps = DeckSidecarJson.Member(record, "rigSha256Lf");
+            Assert.AreEqual(Lf256(DoryRig), DeckSidecarJson.String(DeckSidecarJson.Member(stamps, DoryRig)),
+                "the dory rig moved since the bake: re-run node tools/rig-recipes/dory-keel-up.mjs");
+            Assert.AreEqual(Lf256(KeelUpRig), DeckSidecarJson.String(DeckSidecarJson.Member(stamps, KeelUpRig)),
+                "the keel-up rig moved since the bake: re-run node tools/rig-recipes/dory-keel-up.mjs");
+            Assert.AreEqual(false, DeckSidecarJson.Member(DeckSidecarJson.Member(record, "options"), "ground"),
+                "baked without the kit's painted shade and tufts");
+
+            object kit = DeckSidecarJson.Parse(File.ReadAllText(StPetersKeelUpDoryBuilder.KitSidecarPath));
+            Assert.AreEqual(bake.id, DeckSidecarJson.String(DeckSidecarJson.Member(kit, "id")));
+            Assert.AreEqual(bake.key, DeckSidecarJson.String(DeckSidecarJson.Member(kit, "key")));
+            Assert.AreEqual(Lf256(KeelUpRig), DeckSidecarJson.String(DeckSidecarJson.Member(kit, "derivedFromRigSha256")),
+                "the kit's own sidecar is stamped with the same rig");
+
+            SkipIfPointer();
+            Assert.AreEqual(DeckSidecarJson.String(DeckSidecarJson.Member(DeckSidecarJson.Member(record, "sprite"), "sha256")),
+                Sha256(File.ReadAllBytes(StPetersKeelUpDoryBuilder.SpritePath)), "the PNG is the one the bake wrote");
+        }
+
+        // ---- the prefab --------------------------------------------------------------------------------
+
+        [Test]
+        public void ThePrefab_IsOneSpriteAtScaleOne_SortedOnItsPivot_WithTheKitsFootprint()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersKeelUpDoryBuilder.PrefabPath);
+            Assert.IsNotNull(prefab, StPetersKeelUpDoryBuilder.PrefabPath);
+            Assert.AreEqual(0, prefab.transform.childCount, "one piece, no children");
+            Assert.AreEqual(Vector3.one, prefab.transform.localScale, "never scaled: no mixels");
+            Assert.AreEqual(Quaternion.identity, prefab.transform.localRotation);
+
+            var sr = prefab.GetComponent<SpriteRenderer>();
+            Assert.IsNotNull(sr);
+            Assert.AreEqual(StPetersKeelUpDoryBuilder.SpritePath, AssetDatabase.GetAssetPath(sr.sprite));
+            Assert.AreEqual(SpriteDrawMode.Simple, sr.drawMode, "drawn at its own pixel size");
+            Assert.IsFalse(sr.flipX || sr.flipY);
+
+            var sort = prefab.GetComponent<YSortSprite>();
+            Assert.IsNotNull(sort, "sorted by its ground line with the player");
+            Assert.IsFalse(sort.Dynamic, "static decor");
+            Assert.AreEqual(0f, sort.SortPivotYOffset, "sorts on her pivot, amidships");
+
+            Assert.IsNull(prefab.GetComponentInChildren<SpriteShadow>(true), "the yard pieces carry no game shadow; none is painted");
+            var colliders = prefab.GetComponentsInChildren<Collider2D>(true);
+            Assert.AreEqual(1, colliders.Length, "one footprint");
+            var poly = colliders[0] as PolygonCollider2D;
+            Assert.IsNotNull(poly);
+            Assert.IsFalse(poly.isTrigger, "the footprint blocks");
+            Assert.AreEqual(Vector2.zero, poly.offset);
+            Assert.AreEqual(1, poly.pathCount);
+
+            var bake = StPetersKeelUpDoryBuilder.ReadBake();
+            Vector2[] want = StPetersKeelUpDoryBuilder.FootprintScreen(bake.dir);
+            Vector2[] got = poly.GetPath(0);
+            Assert.AreEqual(want.Length, got.Length);
+            for (int i = 0; i < want.Length; i++)
+                Assert.That(Vector2.Distance(want[i], got[i]), Is.LessThan(1e-4f), $"point {i}");
+
+            // Baked broadside (her bow to the west): the footprint's long axis is east-west, so one level sort line
+            // through the pivot is right along her whole length; and it is the kit's 1.96 x 4.51 m footprint.
+            Assert.AreEqual(2, bake.dir);
+            float width = got.Max(p => p.x) - got.Min(p => p.x), depth = got.Max(p => p.y) - got.Min(p => p.y);
+            Assert.AreEqual(4.514f, width, 0.01f, "her length, east-west on screen");
+            Assert.AreEqual(1.96f * StPetersIslandYardBuilder.NorthToScreen, depth, 0.01f, "her beam, north-south foreshortened");
+            Assert.That(got.Min(p => p.y), Is.LessThan(0f));
+            Assert.That(got.Max(p => p.y), Is.GreaterThan(0f), "the sort line runs inside the footprint");
+        }
+
+        // ---- the site and its id -----------------------------------------------------------------------
+
+        [Test]
+        public void TheSite_HasAStableId_ThePrefab_AndAReason_AndStaysOutOfTheIslandYardStep()
+        {
+            var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(StPetersKeelUpDoryBuilder.SitePath);
+            Assert.IsNotNull(site, StPetersKeelUpDoryBuilder.SitePath);
+            Assert.AreEqual("yardsite.st_peters_dory_keel_up", site.Id);
+            Assert.That(IdShape.IsMatch(site.Id), site.Id + " is type.snake_case");
+            Assert.That(IdShape.IsMatch(StPetersKeelUpDoryBuilder.PropId), "the kit's prop id is type.snake_case");
+            Assert.AreEqual(StPetersIslandYardBuilder.RegionId, site.RegionId);
+            Assert.AreEqual("dory_keel_up", site.ObjectName);
+            Assert.AreEqual(StPetersKeelUpDoryBuilder.PrefabPath, AssetDatabase.GetAssetPath(site.Prefab));
+            Assert.AreEqual(StPetersKeelUpDoryBuilder.SiteAt, site.Position);
+            Assert.That(site.Why, Is.Not.Null.And.Length.GreaterThan(40));
+
+            CollectionAssert.AreEqual(new[] { site.Id }, StPetersLayerRefresh.PlacedKeelUpDorySites().Select(s => s.Id));
+            Assert.IsFalse(StPetersLayerRefresh.PlacedIslandYardSites().Any(s => s.Id == site.Id),
+                "the island yard step does not pick her up: its committed scene plans nothing");
+        }
+
+        // ---- the step's dry run ------------------------------------------------------------------------
+
+        [Test]
+        public void TheDryRun_IsStable_PlannedTwiceGivesTheSamePatch_AndTheSceneFileIsUntouched()
+        {
+            string path = StPetersLayerRefresh.ScenePath;
+            string hashBefore = Sha256(File.ReadAllBytes(path));
+            System.DateTime writtenBefore = File.GetLastWriteTimeUtc(path);
+            string text = File.ReadAllText(path);
+
+            var first = StPetersLayerRefresh.PlanKeelUpDory(text);
+            var second = StPetersLayerRefresh.PlanKeelUpDory(text);
+            Assert.AreEqual(first.ToYaml(), second.ToYaml(), "planned twice, the same patch");
+
+            Assert.AreEqual(hashBefore, Sha256(File.ReadAllBytes(path)), "planning wrote nothing to the scene");
+            Assert.AreEqual(writtenBefore, File.GetLastWriteTimeUtc(path));
+            Assert.That(text, Does.Not.Contain("m_Name: " + StPetersLayerRefresh.KeelUpDoryRootName + "\n"),
+                "the committed scene does not carry her yet: placing her is a separate decision");
+
+            Assert.AreEqual(4, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Add),
+                "a root, its transform, the instance and its stripped transform");
+            Assert.AreEqual(1, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Edit), "only SceneRoots is edited");
+            Assert.AreEqual(0, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Delete));
+
+            string after = first.ApplyTo(text);
+            StringAssert.Contains("propertyPath: m_Name\n      value: " + StPetersKeelUpDoryBuilder.SceneName + "\n", after);
+            Assert.IsTrue(StPetersLayerRefresh.PlanKeelUpDory(after).IsEmpty, "a second run over the result changes nothing");
+            Assert.IsTrue(StPetersLayerRefresh.IslandYard(StPetersLayerRefresh.SceneYaml.Parse(after),
+                StPetersLayerRefresh.IslandYardPieces(StPetersLayerRefresh.PlacedIslandYardSites())).IsEmpty,
+                "standing her leaves the island yard's own step with nothing to do");
+        }
+    }
+}

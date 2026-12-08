@@ -77,6 +77,26 @@ namespace HiddenHarbours.Core
         public const int Held = 20;
 
         /// <summary>
+        /// A loose thing at your feet that your FREE hand could take right now, while the other hand
+        /// already holds something (owner playtest 2026-12-05: "i couldnt carry a shovel and bucket with
+        /// clams at the same time").
+        ///
+        /// <para><b>Why this outranks <see cref="Held"/>.</b> The same inversion
+        /// <see cref="ToolTarget"/> fixes, one rung lower. With the shovel held (20) and the bucket on the
+        /// sand (10), E meant "put the shovel down" every time, so a second thing could never be picked up
+        /// while holding the first and the second hand was unreachable. "Take this into the hand that is
+        /// free" is more specific than "put down what you hold". Put-down is still one pace away: step out
+        /// of the loose thing's reach, as with a work-site.</para>
+        ///
+        /// <para>A loose thing claims this rung only through <see cref="CarryRung.Loose"/>, which says
+        /// yes when the hands would take it, and ALSO when it needs both hands and one is busy, so the
+        /// press answers "That one needs both hands." instead of silently setting the held thing down.
+        /// With both hands full it stays <see cref="Portable"/>: the press sets a held thing down, and the
+        /// line says the hands were full.</para>
+        /// </summary>
+        public const int Takeable = 25;
+
+        /// <summary>
         /// A work-site that the tool ALREADY IN YOUR HANDS operates — a bared clam hole with the shovel
         /// held, and later a bench, a net, a rack.
         ///

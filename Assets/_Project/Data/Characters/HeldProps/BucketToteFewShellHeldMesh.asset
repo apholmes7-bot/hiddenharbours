@@ -313,6 +313,7 @@ MonoBehaviour:
   BucketTierId: tote
   BucketFill: few
   BucketCatch: shell
+  FlatTones: 1
 --- !u!43 &3201656492534854773
 Mesh:
   m_ObjectHideFlags: 0
