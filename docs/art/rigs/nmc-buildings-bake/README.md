@@ -26,6 +26,7 @@ Output, in `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/`:
 |---|---|---|---|
 | `NmcFishPlant_exterior` | 1653 x 788 | 785, 471 | the fish plant's `Shell` |
 | `NmcFishPlant_cutaway` | 1549 x 619 | 773, 319 | the fish plant's `Interior` |
+| `NmcFishPlant_exterior_signglow` | 1653 x 788 | 785, 471 | over the fish plant's `Shell`, at night: the lit sign's glow (face and letters only, flat colour; data in the sidecar's `sprites.exterior.signs`) |
 | `NmcCommunityHall_exterior` | 463 x 581 | 250, 386 | the hall's `Shell` |
 | `NmcCommunityHall_cutaway` | 447 x 423 | 250, 228 | the hall's `Interior` |
 
@@ -64,6 +65,13 @@ For each building:
 
 The best place to make this change is a step in `NmcBuildingShells.BuildPrefab` that loads the sprites by path, so a
 prefab rebuild keeps them.
+
+## The fish plant at kit 1.1.0
+
+The plant now bakes despeckled (the kit's own render). Its boards carry gooseneck lamps, published as light anchors
+for the game to light; no lamp light is painted into the art. It has no night picture of its own: the warm window glass
+at night comes from the shared warm-glass pass. The full import list, including the lamp anchors and the interior
+pieces, is `docs/art/nmc-fish-plant-import-list.md`.
 
 ## Known limits
 

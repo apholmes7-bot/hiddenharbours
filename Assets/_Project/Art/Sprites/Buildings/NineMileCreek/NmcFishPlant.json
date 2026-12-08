@@ -1,7 +1,7 @@
 {
  "schema": "nmc-building-art@1",
  "building": "NmcFishPlant",
- "kit": "nmc-fish-plant-kit/nmcFishPlant.js 1.0.0",
+ "kit": "nmc-fish-plant-kit/nmcFishPlant.js 1.1.0",
  "bakeSky": {
   "time": 14,
   "cloud": 0.1,
@@ -44,7 +44,36 @@
    ],
    "words": [
     {
+     "id": "words.nmc_fish_plant_box",
+     "text": "NORTH SHORE PACKERS",
+     "lines": [
+      "NORTH SHORE",
+      "PACKERS"
+     ],
+     "sign": "sign.nmc_fish_plant_box",
+     "cornersPx": [
+      [
+       1388.2,
+       697.6
+      ],
+      [
+       1461.8,
+       697.6
+      ],
+      [
+       1461.8,
+       716.2
+      ],
+      [
+       1388.2,
+       716.2
+      ]
+     ],
+     "era": "mid"
+    },
+    {
      "id": "words.nmc_fish_plant",
+     "text": "NORTH SHORE PACKERS",
      "cornersPx": [
       [
        1309.8,
@@ -62,10 +91,12 @@
        1309.8,
        689.6
       ]
-     ]
+     ],
+     "era": "mid"
     },
     {
      "id": "words.nmc_fish_plant_notice",
+     "text": "",
      "cornersPx": [
       [
        1492.2,
@@ -83,10 +114,12 @@
        1492.2,
        730.6
       ]
-     ]
+     ],
+     "era": "mid"
     },
     {
      "id": "words.nmc_fish_plant_gable",
+     "text": "NORTH SHORE PACKERS",
      "cornersPx": [
       [
        1555.2,
@@ -104,7 +137,48 @@
        1555.2,
        330.2
       ]
-     ]
+     ],
+     "era": "mid"
+    }
+   ],
+   "lettered": [
+    {
+     "id": "words.nmc_fish_plant_box",
+     "text": "NORTH SHORE PACKERS",
+     "lines": [
+      "NORTH SHORE",
+      "PACKERS"
+     ],
+     "at": [
+      1392,
+      699
+     ],
+     "w": 65,
+     "h": 16,
+     "ink": "#894130",
+     "field": "#cecba9",
+     "boardPx": 1332,
+     "inkPx": 274,
+     "glow": {
+      "sign": "sign.nmc_fish_plant_box",
+      "field": "#fff6e0",
+      "ink": "#e0402e",
+      "px": 1332
+     }
+    },
+    {
+     "id": "words.nmc_fish_plant",
+     "text": "NORTH SHORE PACKERS",
+     "at": [
+      1365,
+      679
+     ],
+     "w": 113,
+     "h": 7,
+     "ink": "#16253a",
+     "field": "#7f7c65",
+     "boardPx": 3360,
+     "inkPx": 274
     }
    ],
    "lightsPx": [
@@ -113,51 +187,164 @@
      "atPx": [
       1425,
       702.1
-     ]
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.staff_door",
      "atPx": [
       497,
       702.1
-     ]
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.service_door",
      "atPx": [
       177,
       699.7
-     ]
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.intake1",
      "atPx": [
       1557.8,
       376.4
-     ]
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.intake2",
      "atPx": [
       1557.8,
       211.8
-     ]
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.outbound",
      "atPx": [
       1557.8,
       129.5
-     ]
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.gable_flood",
      "atPx": [
       1557.8,
       237
-     ]
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_1",
+     "atPx": [
+      1332.2,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_2",
+     "atPx": [
+      1421.8,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_3",
+     "atPx": [
+      1511.4,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.gable_sign_1",
+     "atPx": [
+      1566.1,
+      189.6
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.gable_sign_2",
+     "atPx": [
+      1566.1,
+      276
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     }
-   ]
+   ],
+   "pixelPass": "despeckle (the kit’s own render): 361 px",
+   "signs": [
+    {
+     "id": "sign.nmc_fish_plant_box",
+     "kind": "backlit box",
+     "era": "mid",
+     "words": "words.nmc_fish_plant_box",
+     "glowSprite": "NmcFishPlant_exterior_signglow",
+     "glowFile": "NmcFishPlant_exterior_signglow.png",
+     "colours": [
+      "#fff6e0",
+      "#e0402e"
+     ],
+     "cast": {
+      "colour": "#fff0d8",
+      "radiusM": 2,
+      "strength": 0.45
+     },
+     "when": "night",
+     "tubes": "fluorescent",
+     "atPx": [
+      1425,
+      706.9
+     ],
+     "glowPx": 1332
+    }
+   ],
+   "signGlow": {
+    "file": "NmcFishPlant_exterior_signglow.png",
+    "sprite": "NmcFishPlant_exterior_signglow",
+    "w": 1653,
+    "h": 788,
+    "pivotPx": [
+     785,
+     471
+    ],
+    "pivotUnity": [
+     0.475,
+     0.402
+    ],
+    "note": "lay it over the NmcFishPlant_exterior sprite, same position; shown when the sign is lit"
+   }
   },
   "cutaway": {
    "file": "NmcFishPlant_cutaway.png",
@@ -181,7 +368,8 @@
     631.7
    ],
    "words": [],
-   "lightsPx": []
+   "lightsPx": [],
+   "pixelPass": "despeckle (the kit’s own render): 85 px"
   }
  },
  "door": {
