@@ -33,6 +33,7 @@ export const BOATS = [
   { rig: 'paddleCraftIsoRig.js', sym: 'PaddleCraftIso', hull: 'sea_kayak' },
   { rig: 'paddleCraftIsoRig.js', sym: 'PaddleCraftIso', hull: 'canoe' },
   { rig: 'dinghyIsoRig.js', sym: 'DinghyIso', hull: 'sailing_dinghy' },
+  { rig: 'bankSchoonerIsoRig.js', sym: 'BankSchoonerIso', hull: 'banks_schooner' },
 ];
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',

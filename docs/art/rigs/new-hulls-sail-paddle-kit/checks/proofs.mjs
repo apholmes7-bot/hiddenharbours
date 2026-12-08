@@ -47,6 +47,9 @@ const SHOW = {
     schemeOpts: { hoist: 1, awa: -90, aws: 10, main: 0.17 },
     states: [['LOWERED (DEFAULT)', {}], ['HALF HOIST', { hoist: 0.5, awa: 60, aws: 8 }], ['HOISTED', { hoist: 1, awa: 60, aws: 8 }], ['BOARD UP (DEFAULT)', { board: 0 }], ['BOARD DOWN', { board: 1 }], ['UNDERBODY, BOARD DOWN', { board: 1, underbody: true }],
       ['RUDDER PORT', { rudder: -1 }], ['RUDDER STBD', { rudder: 1 }], ['RUDDER UP', { rudderUp: 1 }], ['BOOM PUT AT +45', { hoist: 1, boom: 45, aws: 0 }], ['HEEL PUT AT -15', { heelDeg: -15 }], ['ROCK FRAME 2', { rock: true, frame: 2 }]] },
+  banks_schooner: {
+    stateNotes: ['SAILS ARE FURLED IN EVERY STATE: THIS RIG HAS NO SET-SAIL STATE'],
+    states: [['DORIES NESTED (DEFAULT)', {}], ['DORY .25 LIFTED', { dory: 0.25 }], ['DORY .6 SWUNG OUT', { dory: 0.6 }], ['DORY 1 OVER THE SIDE', { dory: 1 }], ['DOORS OPEN', { doorOpen: 1 }], ['ROCK FRAME 2', { rock: true, frame: 2 }]] },
 };
 // the hulls the line-up stands ours beside, each painted by its own rig
 const NEIGHBOURS = [
@@ -105,12 +108,19 @@ function save(img, name, only1x) { const f = path.join(OUT, name + '.png'); writ
   for (let i = 0; i < n; i++) { const w = Math.min(per, img.w - i * per), b = img.crop(i * per, w).scale(4), nm = name + '-4x-' + String.fromCharCode(97 + i) + '.png'; writePng(path.join(OUT, nm), b.w, b.h, b.d); written.push(nm + ' ' + b.w + ' x ' + b.h); } }
 
 // a grid of rendered cells: rows of [label, rgba]; every cell W x H, a caption under it, a title over the sheet
-function grid(title, W, H, rows, notes) { const cols = Math.max.apply(null, rows.map((r) => r.length)), PAD = 4, CAP = 9, TOP = 10 + (notes ? notes.length * 7 : 0);
+// a big cell (the schooner's) is trimmed to the painted box of the sheet's cells, the same box for every cell
+function trimCells(W, H, rows) { let x0 = W, x1 = -1, y0 = H, y1 = -1;
+  for (const r of rows) for (const c of r) { const a = c[1]; if (!a) continue; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[(y * W + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  x0 = Math.max(0, x0 - 4); y0 = Math.max(0, y0 - 4); const w = Math.min(W, x1 + 5) - x0, h = Math.min(H, y1 + 5) - y0;
+  return { W: w, H: h, rows: rows.map((r) => r.map((c) => { if (!c[1]) return c; const b = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) b.set(c[1].subarray(((y + y0) * W + x0) * 4, ((y + y0) * W + x0 + w) * 4), y * w * 4); return [c[0], b, c[2]]; })) }; }
+const BIG = 600;
+function grid(title, W, H, rows, notes) { if (W > BIG) { const flat = [].concat(...rows), t = trimCells(W, H, wrap(flat, flat.length > 4 ? 4 : flat.length)); W = t.W; H = t.H; rows = t.rows; }
+  const cols = Math.max.apply(null, rows.map((r) => r.length)), PAD = 4, CAP = 9, TOP = 10 + (notes ? notes.length * 7 : 0);
   const img = new Img(Math.max(cols * (W + PAD) + PAD, textW(title) + 8, ...(notes || []).map((n) => textW(n) + 8)), TOP + rows.length * (H + CAP + PAD) + PAD, GREY);
   img.text(title, 4, 3, INK); (notes || []).forEach((n, i) => img.text(n, 4, 10 + i * 7, INK));
   rows.forEach((r, j) => r.forEach((c, i) => { const x = PAD + i * (W + PAD), y = TOP + j * (H + CAP + PAD); if (c[1]) img.blit(c[1], W, H, x, y, c[2]); img.text(c[0], x + 1, y + H + 2, INK); }));
   return img; }
-const wrap = (cells, n) => { const rows = []; for (let i = 0; i < cells.length; i += n) rows.push(cells.slice(i, i + n)); return rows; };
+function wrap(cells, n) { const rows = []; for (let i = 0; i < cells.length; i += n) rows.push(cells.slice(i, i + n)); return rows; }
 
 // ---- the deck plan, from the walk file alone (and the rig's loft for the sheer, drawn pale under it) -------------
 const AREA_TONES = [[196, 178, 120, 255], [150, 186, 160, 255], [176, 160, 196, 255], [200, 160, 140, 255], [150, 176, 204, 255], [190, 190, 150, 255]];
@@ -181,7 +191,7 @@ function sheets(boat) { const { H } = loadRig(boat), show = SHOW[boat.hull] || {
   const walk = JSON.parse(lfText(walkPath(boat)));
   save(planSheet(boat, H, walk), id + '-4-plan');
   // 5 cutaway (a ship)
-  if (walk.kind === 'ship' && H.geometry().cutaway) { const keys = Object.keys(H.geometry().cutaway.keys || H.geometry().cutaway);
+  if (walk.kind === 'ship' && H.geometry().cutaway) { const keys = Object.keys(H.geometry().cutaway.gate);
     save(grid(id + ' 5 CUTAWAY, EVERY KEY AT SE AND NW', W, Hh, [keys.map((k) => ['SE ' + k, H.renderCut(SE, k, show.cutOpts || {})]), keys.map((k) => ['NW ' + k, H.renderCut(NW, k, show.cutOpts || {})])]), id + '-5-cutaway'); }
   // 7 wear
   if (H.WEAR) { const wo = show.wearOpts || {};
