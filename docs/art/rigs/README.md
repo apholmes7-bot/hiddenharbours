@@ -175,8 +175,8 @@ has no heading, so its sheet axes are **variant × sway frame**, not direction.
 > `treeIsoRig4.js`.
 >
 > **PASS 6 is a proposal, drawn by nothing.** `treeIsoRig6.js` (`TreeRig6`) with its harness `_treeBake6.js`
-> (`TREE_BAKE6`) builds RedSpruce, RedMaple and Tamarack from clumps with stepped normals, a `_form` sheet, a ramp
-> table per state and a season function. Kit, checks and proof sheets: [`../tree-rig-kit-v6/`](../tree-rig-kit-v6/).
+> (`TREE_BAKE6`) builds all ten of pass 4's species on pass 4's own trees, with stepped normals, a `_form` sheet, a
+> ramp table per state and a season function. Kit, checks and proof sheets: [`../tree-rig-kit-v6/`](../tree-rig-kit-v6/).
 > Pass 4 stays the live rig and pass 5 stays as it was.
 
 **NOT A RIG AT ALL — the building lifecycle PASS (2026-08-19)** —

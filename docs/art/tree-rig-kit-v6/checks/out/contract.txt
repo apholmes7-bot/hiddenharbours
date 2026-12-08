@@ -19,6 +19,41 @@ ok    Tamarack true height m: 17
 ok    Tamarack true crown m: 5.2
 ok    Tamarack true dbh m: 0.4
 ok    Tamarack latin: "Larix laricina"
+ok    BlackSpruce is a pass 4 species key
+ok    BlackSpruce true height m: 11
+ok    BlackSpruce true crown m: 2.8
+ok    BlackSpruce true dbh m: 0.28
+ok    BlackSpruce latin: "Picea mariana"
+ok    BalsamFir is a pass 4 species key
+ok    BalsamFir true height m: 16
+ok    BalsamFir true crown m: 4.6
+ok    BalsamFir true dbh m: 0.4
+ok    BalsamFir latin: "Abies balsamea"
+ok    WhitePine is a pass 4 species key
+ok    WhitePine true height m: 27
+ok    WhitePine true crown m: 11
+ok    WhitePine true dbh m: 0.9
+ok    WhitePine latin: "Pinus strobus"
+ok    WhiteCedar is a pass 4 species key
+ok    WhiteCedar true height m: 13
+ok    WhiteCedar true crown m: 4.2
+ok    WhiteCedar true dbh m: 0.45
+ok    WhiteCedar latin: "Thuja occidentalis"
+ok    WhiteBirch is a pass 4 species key
+ok    WhiteBirch true height m: 17
+ok    WhiteBirch true crown m: 7
+ok    WhiteBirch true dbh m: 0.4
+ok    WhiteBirch latin: "Betula papyrifera"
+ok    RedOak is a pass 4 species key
+ok    RedOak true height m: 22
+ok    RedOak true crown m: 15
+ok    RedOak true dbh m: 0.85
+ok    RedOak latin: "Quercus rubra"
+ok    TremblingAspen is a pass 4 species key
+ok    TremblingAspen true height m: 18
+ok    TremblingAspen true crown m: 5
+ok    TremblingAspen true dbh m: 0.35
+ok    TremblingAspen latin: "Populus tremuloides"
 ok    RedSpruce/sapling cell 51x86 pivot 25,77 sway sheet 204x344 fits 2048
 ok    RedSpruce/sapling metres: 2.77
 ok    RedSpruce/young cell 81x152 pivot 41,147 sway sheet 324x608 fits 2048
@@ -43,5 +78,61 @@ ok    Tamarack/pole cell 105x187 pivot 52,182 sway sheet 420x748 fits 2048
 ok    Tamarack/pole metres: 7.14
 ok    Tamarack/mature cell 147x262 pivot 73,257 sway sheet 588x1048 fits 2048
 ok    Tamarack/mature metres: 10.2
+ok    BlackSpruce/sapling cell 47x55 pivot 24,45 sway sheet 188x220 fits 2048
+ok    BlackSpruce/sapling metres: 1.45
+ok    BlackSpruce/young cell 55x87 pivot 28,82 sway sheet 220x348 fits 2048
+ok    BlackSpruce/young metres: 2.97
+ok    BlackSpruce/pole cell 71x127 pivot 36,122 sway sheet 284x508 fits 2048
+ok    BlackSpruce/pole metres: 4.62
+ok    BlackSpruce/mature cell 90x175 pivot 46,170 sway sheet 360x700 fits 2048
+ok    BlackSpruce/mature metres: 6.6
+ok    BalsamFir/sapling cell 46x70 pivot 23,60 sway sheet 184x280 fits 2048
+ok    BalsamFir/sapling metres: 2.11
+ok    BalsamFir/young cell 65x120 pivot 32,113 sway sheet 260x480 fits 2048
+ok    BalsamFir/young metres: 4.32
+ok    BalsamFir/pole cell 97x175 pivot 48,170 sway sheet 388x700 fits 2048
+ok    BalsamFir/pole metres: 6.72
+ok    BalsamFir/mature cell 134x248 pivot 66,243 sway sheet 536x992 fits 2048
+ok    BalsamFir/mature metres: 9.6
+ok    WhitePine/sapling cell 69x105 pivot 37,100 sway sheet 276x420 fits 2048
+ok    WhitePine/sapling metres: 3.56
+ok    WhitePine/young cell 126x198 pivot 63,193 sway sheet 504x792 fits 2048
+ok    WhitePine/young metres: 7.29
+ok    WhitePine/pole cell 201x302 pivot 96,297 sway sheet 804x1208 fits 2048
+ok    WhitePine/pole metres: 11.34
+ok    WhitePine/mature cell 286x430 pivot 145,423 sway sheet 1144x1720 fits 2048
+ok    WhitePine/mature metres: 16.2
+ok    WhiteCedar/sapling cell 48x66 pivot 25,54 sway sheet 192x264 fits 2048
+ok    WhiteCedar/sapling metres: 1.72
+ok    WhiteCedar/young cell 63x108 pivot 31,97 sway sheet 252x432 fits 2048
+ok    WhiteCedar/young metres: 3.51
+ok    WhiteCedar/pole cell 94x156 pivot 45,144 sway sheet 376x624 fits 2048
+ok    WhiteCedar/pole metres: 5.46
+ok    WhiteCedar/mature cell 132x220 pivot 67,202 sway sheet 528x880 fits 2048
+ok    WhiteCedar/mature metres: 7.8
+ok    WhiteBirch/sapling cell 62x65 pivot 31,60 sway sheet 248x260 fits 2048
+ok    WhiteBirch/sapling metres: 2.24
+ok    WhiteBirch/young cell 99x116 pivot 50,111 sway sheet 396x464 fits 2048
+ok    WhiteBirch/young metres: 4.59
+ok    WhiteBirch/pole cell 145x173 pivot 72,168 sway sheet 580x692 fits 2048
+ok    WhiteBirch/pole metres: 7.14
+ok    WhiteBirch/mature cell 213x269 pivot 106,264 sway sheet 852x1076 fits 2048
+ok    WhiteBirch/mature metres: 10.2
+ok    RedOak/sapling cell 83x75 pivot 41,70 sway sheet 332x300 fits 2048
+ok    RedOak/sapling metres: 2.9
+ok    RedOak/young cell 160x144 pivot 80,139 sway sheet 640x576 fits 2048
+ok    RedOak/young metres: 5.94
+ok    RedOak/pole cell 242x224 pivot 117,219 sway sheet 968x896 fits 2048
+ok    RedOak/pole metres: 9.24
+ok    RedOak/mature cell 348x333 pivot 173,327 sway sheet 1392x1332 fits 2048
+ok    RedOak/mature metres: 13.2
+ok    TremblingAspen/sapling cell 56x68 pivot 27,63 sway sheet 224x272 fits 2048
+ok    TremblingAspen/sapling metres: 2.38
+ok    TremblingAspen/young cell 83x123 pivot 41,118 sway sheet 332x492 fits 2048
+ok    TremblingAspen/young metres: 4.86
+ok    TremblingAspen/pole cell 119x176 pivot 58,171 sway sheet 476x704 fits 2048
+ok    TremblingAspen/pole metres: 7.56
+ok    TremblingAspen/mature cell 166x287 pivot 83,282 sway sheet 664x1148 fits 2048
+ok    TremblingAspen/mature metres: 10.8
 ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
 ok    an unknown species key throws (pass 4 drew the default tree)

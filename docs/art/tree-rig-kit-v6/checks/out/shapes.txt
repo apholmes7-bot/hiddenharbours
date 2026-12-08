@@ -1,4 +1,4 @@
-ok    144 frames, 202 leaves a frame: 0 of 29361 leaf pieces cannot hold a 2 x 2 block of their leaf
-ok    0 of 522019 tree px are a single pixel of their own value (normal, material, step, self-shadow, turn order): lines allowed (wood may run diagonally), dots never
+ok    400 frames, 239 leaves a frame: 0 of 96596 leaf pieces cannot hold a 2 x 2 block of their leaf
+ok    0 of 1670320 tree px are a single pixel of their own value (normal, material, step, self-shadow, turn order): lines allowed (wood may run diagonally), dots never
 ok    snow on the leaves, 3 cover steps: 0 snowed foliage px outside a 2 x 2 block of snow
-ok    6728 px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)
+ok    12051 px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)

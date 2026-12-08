@@ -6,3 +6,20 @@ ok    RedMaple mid-turn, ten trees: turn runs 0.1875 to 0.8125
 ok    Tamarack: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout summer peak fall
 ok    Tamarack meets every state it has ramps for (bare leafout summer peak fall)
 ok    Tamarack mid-turn, ten trees: turn runs 0.1667 to 0.8333
+ok    BlackSpruce: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: summer flush
+ok    BlackSpruce meets every state it has ramps for (summer flush)
+ok    BalsamFir: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: summer flush
+ok    BalsamFir meets every state it has ramps for (summer flush)
+ok    WhitePine: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: summer flush
+ok    WhitePine meets every state it has ramps for (summer flush)
+ok    WhiteCedar: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: summer
+ok    WhiteCedar meets every state it has ramps for (summer)
+ok    WhiteBirch: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout summer peak fall
+ok    WhiteBirch meets every state it has ramps for (bare leafout summer peak fall)
+ok    WhiteBirch mid-turn, ten trees: turn runs 0.1667 to 0.8333
+ok    RedOak: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout summer peak fall
+ok    RedOak meets every state it has ramps for (bare leafout summer peak fall)
+ok    RedOak mid-turn, ten trees: turn runs 0.1875 to 0.8125
+ok    TremblingAspen: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout summer peak fall
+ok    TremblingAspen meets every state it has ramps for (bare leafout summer peak fall)
+ok    TremblingAspen mid-turn, ten trees: turn runs 0.1 to 0.9

@@ -9,12 +9,15 @@ game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three
     checks/run.js                                the checks, the sidecar writer, the checksum writer, a Node bake
     checks/render.js                             the proof sheets and the pass 4 audit sheets
     checks/out/                                  what the checks printed
-    proofs/                                      proof sheets at 1x and 4x nearest-neighbour
+    proofs/                                      proof sheets at 1x, and 4x nearest-neighbour where the sheet is
+                                                 at most 2400 px a side (the ten-species sheets are 1x only)
     audit/                                       the live pass 4, drawn by its own code, for the audit
     SHA256SUMS.txt                               every file above
 
-Species in this pass: **RedSpruce, RedMaple, Tamarack**, all four stages, four variants. The other seven are not
-built; an unknown key throws.
+Species in this pass: **all ten of pass 4's**, all four stages, four variants. RedSpruce, RedMaple and Tamarack were
+built and reviewed first (`proofs/compare.png`); BlackSpruce, BalsamFir, WhitePine, WhiteCedar, WhiteBirch, RedOak and
+TremblingAspen follow the same model with no rule of their own beyond colours, year and bark grain
+(`proofs/compare-7.png`). An unknown key throws.
 
 Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4.js` are loaded before
 `treeIsoRig6.js` (the checks, the proof script and the bake harness do this). None of the three is edited.
@@ -105,7 +108,9 @@ heart of the crown. Which side is lit comes from the normals, not from this.
 **Wood.** Limbs and the trunk are drawn from the skeleton. Across a limb the normal steps in fifths of its radius,
 2 px at a time, with the limb's axis snapped to 16 directions, so a limb is lit on one side and shaded on the other
 in flat strips along its length. The trunk tapers and flares at the foot (pass 4's flare). Bark grain is pass 4's own
-rule and noise on pass 4's own pixel grid: plates on maple and tamarack, scales on spruce, one step down or up,
+rule and noise on pass 4's own pixel grid, one step down or up (two down for knots and birch bands): plates on
+maple, tamarack and white pine; scales on the spruces; long furrows on the oak; strips on the cedar; rare dark knots
+on the smooth fir and aspen; dark bands across the birch's white bark (its trunk and limbs; its twigs stay brown);
 keyed to the rest pose so the grain rides the bark when the tree sways. Wood takes its self-shadow from the same
 trace where pass 4 drew wood, is two steps down where pass 4 drew leaves in front of it or where crown closes over
 it within 6 px, and takes the shade of the crown above it everywhere else. Snow lies on limb tops only, never on the
@@ -132,8 +137,8 @@ reads only those values. It is for proof sheets, not for the game.
 
 ## The year
 
-States: `bare`, `bud` (red maple only: flower clusters), `leafout`, `summer`, `flush` (spruce only: pale new growth),
-`peak`, `fall`. Shapes: `bare` → bare; `bud`, `leafout` → thin; `summer`, `flush`, `peak` → full; `fall` → fall.
+States: `bare`, `bud` (red maple only: flower clusters), `leafout`, `summer`, `flush` (spruces, fir and pine: pale
+new growth; the pine's candles), `peak`, `fall`. The cedar has one state (its flush does not read at 1x). Shapes: `bare` → bare; `bud`, `leafout` → thin; `summer`, `flush`, `peak` → full; `fall` → fall.
 One skeleton serves every shape of a tree, in one cell with one pivot, so nothing moves when the state does.
 
 `TreeRig6.seasonAt(key, day, u)` is the function: `day` is the day of the game's 112-day year (0 = the first day of
@@ -148,6 +153,13 @@ the snow byte, on any shape.
 | Red Maple | bare 0 · bud 6 · leafout 14 · summer 21 · peak 64 · fall 72 · bare 78 | 8 days | 5 days |
 | Tamarack | bare 0 · leafout 14 · summer 23 · peak 72 · fall 79 · bare 84 | 6 days | 4 days |
 | Red Spruce | summer 0 · flush 24 · summer 40 | 4 days | 3 days |
+| White Birch | bare 0 · leafout 12 · summer 20 · peak 64 · fall 72 · bare 80 | 6 days | 4 days |
+| Red Oak | bare 0 · leafout 18 · summer 26 · peak 70 · fall 80 · bare 96 (late to leaf, holds its brown leaves into winter) | 8 days | 5 days |
+| Trembling Aspen | bare 0 · leafout 13 · summer 21 · peak 66 · fall 74 · bare 80 | 5 days | 4 days |
+| Black Spruce | summer 0 · flush 26 · summer 42 | 4 days | 3 days |
+| Balsam Fir | summer 0 · flush 22 · summer 38 | 4 days | 3 days |
+| White Pine | summer 0 · flush 20 · summer 36 | 4 days | 3 days |
+| White Cedar | summer all year | | 3 days |
 
 ## The shadow
 
@@ -160,13 +172,29 @@ for the proof sheets.
 
 `TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set** (`PALETTE_EXTENSION`), for trees only.
 One shared deep tone `t0` `#13241D`; greens are pass 4's own (under the preview sky they grade to exactly the
-greens pass 4 shows), shade, mid and high per species (spruce `#19322C` `#284C3A` `#506E4F`; maple `#1D3622`
-`#305725` `#587939`; tamarack `#2C4025` `#43602A` `#789040`); bark, one ramp
-for all three, pass 4's shade grey, mid and lit browns (`#212525` `#382D24` `#6F5942`). Leaf colours: dark red
-`#7E2A20`, red `#A8432A`, orange `#C8752E`, yellow `#C1A040`, gold `#917A2C`. No ramp uses the master buoy red,
-orange or oilskin yellow, nor mint or lime tones. The master palette is not widened; that is decided once all ten
-species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
+greens pass 4 shows), shade, mid and high per species:
+
+| Species | shade | mid | high | autumn |
+|---|---|---|---|---|
+| Red Spruce | `sp1` `#19322C` | `sp2` `#284C3A` | `sp3` `#506E4F` | |
+| Black Spruce | `sp1` | `bs2` `#234237` | `bs3` `#4B634C` | |
+| Balsam Fir | `sp1` | `bf2` `#265033` | `bf3` `#4E7348` | |
+| White Pine | `wp1` `#213B2F` | `wp2` `#375F40` | `wp3` `#608356` | |
+| White Cedar, White Birch | `cb1` `#223824` | `cb2` `#3A5A29` | `cb3` `#647E3D` | birch: yellow, gold |
+| Red Maple | `mp1` `#1D3622` | `mp2` `#305725` | `mp3` `#587939` | dark red, red, orange |
+| Red Oak | `mp1` | `ro2` `#2C4A23` | `ro3` `#556C37` | russet `or1` `#6D4321`, `or2` `#9B6434` |
+| Tamarack, Trembling Aspen | `tm1` `#2C4025` | `tm2` `#43602A` | `tm3` `#789040` | yellow, gold |
+
+Where pass 4's own greens for two species differ by under about 10 a channel (cedar and birch; tamarack and aspen;
+the shade tone of the spruces and fir; maple and oak), they share one tone, so ten species take 21 greens, not 30.
+Bark: one brown ramp for eight species, pass 4's shade grey, mid and lit browns (`#212525` `#382D24` `#6F5942`);
+birch `navy` `stormG` `#7D7D77` `#C0BCAE` and aspen `navy` `stormG` `#6C7168` `#A9AB99`, pass 4's warm white and
+grey-green (both darker and warmer than snow, which is blue-white). Leaf colours: dark red `#7E2A20`, red `#A8432A`,
+orange `#C8752E`, yellow `#C1A040`, gold `#917A2C`. No ramp uses the master buoy red,
+orange or oilskin yellow, nor mint or lime tones. The master palette is not widened. All ten species are now drawn,
+so that decision is due: the tree set is 36 tones (the deep tone, 21 greens, 7 bark, 2 oak russet, 5 leaf colours);
+the pale barks also use the master `navy` and `stormG`. The checker refuses any ramp tone or albedo pixel off that list.
 
 Changed in this round: tamarack mid `#4D6C2C` → `#43602A` (summer tamarack is not lime; under the sun it grades to
 pass 4's own mid green). Spruce and maple high are back on pass 4's tones (a lighter try read as pale blotches); bark is its own ramp `bk1` `bk2` `bk3` (pass 4's bark tones; it was the master tar, wood and drift); summer's second foliage ramp is now the same as the first on
-all three species (the lighter one read as a pale patch against the ground).
+every species (the lighter one read as a pale patch against the ground).

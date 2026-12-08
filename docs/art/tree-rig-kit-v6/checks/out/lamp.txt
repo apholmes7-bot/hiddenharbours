@@ -1,3 +1,10 @@
 ok    RedSpruce: 1386 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    RedMaple: 1433 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    Tamarack: 987 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    BlackSpruce: 915 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    BalsamFir: 2412 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    WhitePine: 1088 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    WhiteCedar: 2042 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    WhiteBirch: 1150 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    RedOak: 1182 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    TremblingAspen: 826 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height

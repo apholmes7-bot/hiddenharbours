@@ -18,7 +18,7 @@ const CHECKS = {
     for (const k of KEYS) { const a = R.byKey[k], b = R4.byKey[k]; o.push([!!b, k + ' is a pass 4 species key']); if (b) { eq(k + ' true height m', a.real, b.real); eq(k + ' true crown m', a.crown, b.crown); eq(k + ' true dbh m', a.dbh, b.dbh); eq(k + ' latin', a.latin, b.latin); } }
     for (const k of KEYS) for (const st of R.STAGE_KEYS) { const s = R.sheetSpec(k, R.STAGES[st]); o.push([s.fits, k + '/' + st + ' cell ' + s.cell.join('x') + ' pivot ' + s.pivot.join(',') + ' sway sheet ' + s.w + 'x' + s.h + ' fits 2048']); eq(k + '/' + st + ' metres', s.metres, +(R4.byKey[k].real * R4.SCALE * R.STAGES[st]).toFixed(2)); }
     let threw = false; try { R.sheetSpec('RedMaple', 'mature'); } catch (e) { threw = true; } o.push([threw, 'sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)']);
-    threw = false; try { R.frame('RedOak'); } catch (e) { threw = true; } o.push([threw, 'an unknown species key throws (pass 4 drew the default tree)']);
+    threw = false; try { R.frame('NoSuchTree'); } catch (e) { threw = true; } o.push([threw, 'an unknown species key throws (pass 4 drew the default tree)']);
     return o;
   },
   palette() {    // every ramp tone and every albedo pixel is a palette tone
@@ -109,7 +109,7 @@ const CHECKS = {
     for (const k of KEYS) { const sp = R.byKey[k], c4 = R4.cellOf(R4.byKey[k], 1), px4 = c4.w * c4.h * 4, b4 = px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)), n4 = 12 + (R4.byKey[k].fall ? 1 : 0);
       const c6 = R.cellOf(k, 'mature'), px6 = c6.w * c6.h * 4, b6 = px6 * 17 * sp.shapes.length, b6l = px6 * 13 * sp.shapes.length; t4 += b4; t6 += b6; t6l += b6l;
       o.push([true, k + ': pass 4 cell ' + c4.w + 'x' + c4.h + ', ' + n4 + ' sheets, ' + px4 + ' px a sheet, ' + MB(b4) + ' MB for 3 seasons  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.MAT_KEYS.length * 4) + 'x' + sp.states.length + ' ramp table, ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
-    o.push([true, 'three species, mature: pass 4 ' + MB(t4) + ' MB  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
+    o.push([true, KEYS.length + ' species, mature: pass 4 ' + MB(t4) + ' MB  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
     return o;
   },
   sums() {
@@ -145,7 +145,7 @@ function sidecars() {
       YEAR: { year_days: R.YEAR_DAYS, day_0: 'the first day of EarlySpring', table: sp.year.map(([state, day]) => ({ state, first_day: day })), turn_days: sp.turnDays, stagger_days: sp.stagger,
         law: 'day_for_tree = day − (u − 0.5) · stagger_days, u the per-tree number 0–1. The state is the last table row at or before that day. Over the turn_days before a row whose shape is the same, turn = 1 − days_left / turn_days and a clump whose form.A byte ≤ turn · 255 wears the next state\'s ramp. A row with a different shape is a sheet swap on its day. TreeRig6.seasonAt is the reference.' },
       RAMPS: { materials: R.MAT_KEYS, bands: ['shade', 'half', 'lit', 'key'], by_state: ramps },
-      LIGHT: { baked: false, bands: R.BANDS, law: 'TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8, cut at 0.27 / 0.46 / 0.90 into four bands; tone = ramp[state][material][band] × the sky colour for the band.', sky_shade: [1, 0.84, 0.66], sun_shade: [1, 0.62, 0.3] },
+      LIGHT: { baked: false, bands: R.BANDS, law: 'TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8 (+ sun · 0.4 · (−N·L)^0.7 · sunShade[s] on foliage turned away), cut at ' + R.BAND_CUT.join(' / ') + ' into four bands; the form tone step moves the band (a step up never into key, none under snow); leaf edges from the normal sheet: away from the sun one band down, toward it on a key leaf the tip; tone = ramp[state][material][band] × the sky colour for the band. The kit README has the exact rule.', band_cut: R.BAND_CUT, sky_shade: [1, 0.80, 0.60], sun_shade: [1, 0.70, 0.40] },
       STAGES,
       WIND: { sway_rows: R.SWAY, foot_fixed: true, species: { bend: sp.wind[0], limb_sway_px_per_300px: sp.wind[1] }, state_share: 'STATES.*.wind_share', snow_share: R.SNOW_WIND, law: 'trunk ∝ (height / H)^1.8, zero at the ground; each limb group sways on its own phase; clumps move whole.' },
       SHADOW: { method: 'the game\'s SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked; the current shape\'s albedo alpha is the caster.', contact: 'ellipse on the foot, any weather', reference: 'TreeRig6.castShadow(frame, sky)' },

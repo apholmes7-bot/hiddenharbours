@@ -1,6 +1,6 @@
 /* Hidden Harbours — TREE RIG, PASS 6: pass 4's trees with light from the game, a year of states and a ground shadow.
    A NEW pass beside pass 4 (treeIsoRig4.js ships, the game bakes from it, its hashes are pinned) and beside the
-   pass 5 proposal (treeIsoRig5.js). Nothing reads this file yet. Species in this pass: RedSpruce, RedMaple, Tamarack.
+   pass 5 proposal (treeIsoRig5.js). Nothing reads this file yet. Species in this pass: all ten of pass 4's.
 
    What pass 6 changes, in one line each:
      FORM     Pass 4's own trees: its skeleton, its leaf masses and its leaves (TreeRig4 and TreeMaps4, read, never
@@ -64,8 +64,10 @@
   // ---- PALETTE ----------------------------------------------------------------------------------
   // Every tone a ramp may use, and nothing else: the checker refuses any albedo or ramp tone off this list.
   // The first block is the project's 22-colour master ramp (art bible 4.1), the ones a tree uses. The second is
-  // the TREE SET (PALETTE_EXTENSION): the master ramp has three greens, which cannot carry three species in four
-  // bands, and no dark red. sp/mp/tm are each species' greens, bk the bark, t0 the deep tone under them all. e6 and
+  // the TREE SET (PALETTE_EXTENSION): the master ramp has three greens, which cannot carry ten species in four
+  // bands, and no dark red. Two-letter tones are a species' greens (pass 4's own; two species share a tone where pass
+  // 4's differ by under ~10 a channel), bk the brown bark, pb/pa the birch and aspen bark, or the oak's russet, t0 the
+  // deep tone under them all. e6 and
   // e7 are the LEAF red and orange: duller and browner than the buoy red and orange, which stay reserved for man-made
   // things so a buoy is still the brightest thing on screen beside an autumn hillside. No ramp uses red or orange.
   const PALETTE = {
@@ -80,9 +82,18 @@
     mp1: '#1D3622', mp2: '#305725', mp3: '#587939',
     tm1: '#2C4025', tm2: '#43602A', tm3: '#789040',
     bk1: '#212525', bk2: '#382D24', bk3: '#6F5942',   // bark: pass 4's own shade grey, mid and lit browns
+    bs2: '#234237', bs3: '#4B634C',                   // black spruce mid, high (shade: sp1)
+    bf2: '#265033', bf3: '#4E7348',                   // balsam fir mid, high (shade: sp1)
+    wp1: '#213B2F', wp2: '#375F40', wp3: '#608356',   // white pine
+    cb1: '#223824', cb2: '#3A5A29', cb3: '#647E3D',   // white cedar and white birch (pass 4's two greens differ by under 10 a channel)
+    ro2: '#2C4A23', ro3: '#556C37',                   // red oak mid, high (shade: mp1)
+    or1: '#6D4321', or2: '#9B6434',                   // oak russet, mid and high
+    pb2: '#7D7D77', pb3: '#C0BCAE',                   // birch bark, mid and lit (shade: stormG, deep: navy)
+    pa2: '#6C7168', pa3: '#A9AB99',                   // aspen bark, mid and lit (shade: stormG, deep: navy)
     e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
   };
-  const PALETTE_EXTENSION = ['t0', 'sp1', 'sp2', 'sp3', 'mp1', 'mp2', 'mp3', 'tm1', 'tm2', 'tm3', 'bk1', 'bk2', 'bk3', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
+  const PALETTE_EXTENSION = ['t0', 'sp1', 'sp2', 'sp3', 'mp1', 'mp2', 'mp3', 'tm1', 'tm2', 'tm3', 'bk1', 'bk2', 'bk3', 'bs2', 'bs3', 'bf2', 'bf3', 'wp1', 'wp2', 'wp3',
+    'cb1', 'cb2', 'cb3', 'ro2', 'ro3', 'or1', 'or2', 'pb2', 'pb3', 'pa2', 'pa3', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
@@ -91,6 +102,9 @@
   const MAT_KEYS = ['none', 'folA', 'folB', 'bark', 'twig', 'snow'];
   const SNOW_RAMP = R4('fogG', 'haze', 'foam', 'foam');
   const BARK = R4('t0', 'bk1', 'bk2', 'bk3');                    // pass 4's bark: deep, shade grey, mid and lit browns; twigs alike
+  const BIRCH_BARK = R4('navy', 'stormG', 'pb2', 'pb3');          // pass 4's warm white birch bark (its twigs stay brown)
+  const ASPEN_BARK = R4('navy', 'stormG', 'pa2', 'pa3');          // pass 4's grey-green aspen bark
+  const ev = (folA, flushA) => ({ summer: { folA, folB: folA, bark: BARK, twig: BARK }, flush: { folA: flushA, folB: folA, bark: BARK, twig: BARK } });
 
   // ---- STATES: what a tree can be on a given day ------------------------------------------------
   // shape = which baked shape the state draws; wind = how much of the species' sway it keeps.
@@ -111,8 +125,7 @@
   // HardWinter). A state runs to the next start. turnDays and stagger are days too.
   const SPECIES = [
     { key: 'RedSpruce', name: 'Red Spruce', latin: 'Picea rubens', form: 'spire', evergreen: true,
-      real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4], envW: 0.7,
-      cb: 0.20, tiers: 10, taper: 0.80, droop: 0.34, gappy: 0.10, lean: 0.05, dead: 2, collar: true, plate: [0.56, 0.31, 0.21],
+      real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4],
       ramps: {
         summer: { folA: R4('t0', 'sp1', 'sp2', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: BARK, twig: BARK },
         flush: { folA: R4('sp1', 'sp2', 'sp3', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: BARK, twig: BARK },
@@ -120,7 +133,6 @@
       year: [['summer', 0], ['flush', 24], ['summer', 40]], turnDays: 4, stagger: 3 },
     { key: 'RedMaple', name: 'Red Maple', latin: 'Acer rubrum', form: 'round', evergreen: false,
       real: 20, crown: 9.0, dbh: 0.60, wind: [0.045, 3.0],
-      fork: 0.26, nP: 5, depthK: 0.62, trunkK: 1.2,
       ramps: {
         bare: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp3'), bark: BARK, twig: BARK },
         bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: BARK, twig: BARK },
@@ -131,8 +143,7 @@
       },
       year: [['bare', 0], ['bud', 6], ['leafout', 14], ['summer', 21], ['peak', 64], ['fall', 72], ['bare', 78]], turnDays: 8, stagger: 5 },
     { key: 'Tamarack', name: 'Tamarack', latin: 'Larix laricina', form: 'larch', evergreen: false,
-      real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0], envW: 0.9,
-      cb: 0.24, tiers: 9, taper: 0.72, droop: 0.10, gappy: 0.22, lean: 0.07, dead: 1, collar: false,
+      real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0],
       ramps: {
         bare: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: BARK, twig: BARK },
         leafout: { folA: R4('tm1', 'tm2', 'tm3', 'tm3'), folB: R4('tm1', 'tm2', 'tm2', 'tm3'), bark: BARK, twig: BARK },
@@ -141,6 +152,53 @@
         fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: BARK, twig: BARK },
       },
       year: [['bare', 0], ['leafout', 14], ['summer', 23], ['peak', 72], ['fall', 79], ['bare', 84]], turnDays: 6, stagger: 4 },
+    { key: 'BlackSpruce', name: 'Black Spruce', latin: 'Picea mariana', form: 'spire', evergreen: true,
+      real: 11, crown: 2.8, dbh: 0.28, wind: [0.050, 2.0],
+      ramps: ev(R4('t0', 'sp1', 'bs2', 'bs3'), R4('sp1', 'bs2', 'bs3', 'bs3')),
+      year: [['summer', 0], ['flush', 26], ['summer', 42]], turnDays: 4, stagger: 3 },
+    { key: 'BalsamFir', name: 'Balsam Fir', latin: 'Abies balsamea', form: 'spire', evergreen: true,
+      real: 16, crown: 4.6, dbh: 0.40, wind: [0.034, 2.0],
+      ramps: ev(R4('t0', 'sp1', 'bf2', 'bf3'), R4('sp1', 'bf2', 'bf3', 'bf3')),
+      year: [['summer', 0], ['flush', 22], ['summer', 38]], turnDays: 4, stagger: 3 },
+    { key: 'WhitePine', name: 'E. White Pine', latin: 'Pinus strobus', form: 'pine', evergreen: true,
+      real: 27, crown: 11, dbh: 0.90, wind: [0.050, 3.6],
+      ramps: ev(R4('t0', 'wp1', 'wp2', 'wp3'), R4('wp1', 'wp2', 'wp3', 'wp3')),   // flush: the pale candles of new growth
+      year: [['summer', 0], ['flush', 20], ['summer', 36]], turnDays: 4, stagger: 3 },
+    { key: 'WhiteCedar', name: 'E. White Cedar', latin: 'Thuja occidentalis', form: 'cedar', evergreen: true,
+      real: 13, crown: 4.2, dbh: 0.45, wind: [0.030, 1.4],
+      ramps: { summer: { folA: R4('t0', 'cb1', 'cb2', 'cb3'), folB: R4('t0', 'cb1', 'cb2', 'cb3'), bark: BARK, twig: BARK } },   // no flush that reads at 1x
+      year: [['summer', 0]], turnDays: 4, stagger: 3 },
+    { key: 'WhiteBirch', name: 'White Birch', latin: 'Betula papyrifera', form: 'oval', evergreen: false,
+      real: 17, crown: 7.0, dbh: 0.40, wind: [0.070, 3.6],
+      ramps: {
+        bare: { folA: R4('t0', 'cb1', 'cb2', 'cb3'), folB: R4('t0', 'cb1', 'cb2', 'cb3'), bark: BIRCH_BARK, twig: BARK },
+        leafout: { folA: R4('cb1', 'cb2', 'cb3', 'tm3'), folB: R4('cb1', 'cb2', 'cb3', 'cb3'), bark: BIRCH_BARK, twig: BARK },
+        summer: { folA: R4('t0', 'cb1', 'cb2', 'cb3'), folB: R4('t0', 'cb1', 'cb2', 'cb3'), bark: BIRCH_BARK, twig: BARK },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: BIRCH_BARK, twig: BARK },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: BIRCH_BARK, twig: BARK },
+      },
+      year: [['bare', 0], ['leafout', 12], ['summer', 20], ['peak', 64], ['fall', 72], ['bare', 80]], turnDays: 6, stagger: 4 },
+    { key: 'RedOak', name: 'Red Oak', latin: 'Quercus rubra', form: 'round', evergreen: false,
+      real: 22, crown: 15, dbh: 0.85, wind: [0.032, 2.4],
+      ramps: {
+        bare: { folA: R4('t0', 'mp1', 'ro2', 'ro3'), folB: R4('t0', 'mp1', 'ro2', 'ro3'), bark: BARK, twig: BARK },
+        leafout: { folA: R4('mp1', 'ro2', 'ro3', 'mp3'), folB: R4('mp1', 'ro2', 'ro3', 'ro3'), bark: BARK, twig: BARK },
+        summer: { folA: R4('t0', 'mp1', 'ro2', 'ro3'), folB: R4('t0', 'mp1', 'ro2', 'ro3'), bark: BARK, twig: BARK },
+        peak: { folA: R4('tar', 'bk2', 'or1', 'or2'), folB: R4('tar', 'bk2', 'or1', 'or1'), bark: BARK, twig: BARK },
+        fall: { folA: R4('tar', 'bk2', 'wood', 'or1'), folB: R4('tar', 'bk2', 'or1', 'or2'), bark: BARK, twig: BARK },
+      },
+      // late to leaf, late to turn, and slow to drop: an oak holds its brown leaves well into the winter
+      year: [['bare', 0], ['leafout', 18], ['summer', 26], ['peak', 70], ['fall', 80], ['bare', 96]], turnDays: 8, stagger: 5 },
+    { key: 'TremblingAspen', name: 'Trembling Aspen', latin: 'Populus tremuloides', form: 'oval', evergreen: false,
+      real: 18, crown: 5.0, dbh: 0.35, wind: [0.060, 2.8],
+      ramps: {
+        bare: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: ASPEN_BARK, twig: BARK },
+        leafout: { folA: R4('tm1', 'tm2', 'tm3', 'tm3'), folB: R4('tm1', 'tm2', 'tm2', 'tm3'), bark: ASPEN_BARK, twig: BARK },
+        summer: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: ASPEN_BARK, twig: BARK },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: ASPEN_BARK, twig: BARK },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: ASPEN_BARK, twig: BARK },
+      },
+      year: [['bare', 0], ['leafout', 13], ['summer', 21], ['peak', 66], ['fall', 74], ['bare', 80]], turnDays: 5, stagger: 4 },
   ];
   const byKey = {}; SPECIES.forEach(s => { byKey[s.key] = s; s.worldH = s.real * M2PX; s.states = Object.keys(s.ramps); s.shapes = s.evergreen ? ['full'] : SHAPES.slice(); });
   const need = (key) => { const sp = byKey[key]; if (!sp) throw new Error('TreeRig6: unknown species key "' + key + '" (pass 6 draws ' + SPECIES.map(s => s.key).join(', ') + ')'); return sp; };
@@ -329,6 +387,13 @@
     RedSpruce: { tone: 0.10, bark: 'scale', conifer: true },
     RedMaple:  { tone: 0.22, bark: 'plate', conifer: false },
     Tamarack:  { tone: 0.13, bark: 'plate', conifer: true },
+    BlackSpruce: { tone: 0.10, bark: 'scale', conifer: true },
+    BalsamFir: { tone: 0.09, bark: 'smooth', conifer: true },
+    WhitePine: { tone: 0.12, bark: 'plate', conifer: true },
+    WhiteCedar: { tone: 0.11, bark: 'shred', conifer: true },
+    WhiteBirch: { tone: 0.20, bark: 'paper', conifer: false },
+    RedOak:    { tone: 0.24, bark: 'furrow', conifer: false },
+    TremblingAspen: { tone: 0.20, bark: 'smooth', conifer: false },
   };
   function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
   const occOf = (sv, ao) => { const q = VIS_MIX * sv + (1 - VIS_MIX) * ao; return q >= VIS_OCC[0] ? 0 : q >= VIS_OCC[1] ? 1 : 2; };
@@ -441,9 +506,14 @@
     const vn = (x, y, q) => { const n = Math.sin(x * 127.1 + y * 311.7 + q * 74.7) * 43758.5453; return n - Math.floor(n); };
     for (let i = 0; i < N; i++) {
       if (part[i] < 0 || wr[i] < 1.6) continue; const x = gx[i] - gox, y = gy[i] - goy;
-      if (info.bark === 'plate') { const col = Math.floor((x + Math.floor(y / 14)) / 3), sn = vn(col, Math.floor(y / 14), sd + 11);
-        brk[i] = sn < 0.22 ? STEP.DARK : sn > 0.78 ? STEP.LIGHT : 0; if (((y + col * 5) % 14) === 0 && vn(col, 9, sd) > 0.4) brk[i] = STEP.DARK; }
-      else { const sn = vn(Math.floor(x / 2), Math.floor(y / 3), sd + 11); brk[i] = sn < 0.24 ? STEP.DARK : sn > 0.80 ? STEP.LIGHT : 0; }
+      const G = info.bark, md = (a, m) => ((a % m) + m) % m;
+      if (G === 'plate') { const col = Math.floor((x + Math.floor(y / 14)) / 3), sn = vn(col, Math.floor(y / 14), sd + 11);
+        brk[i] = sn < 0.22 ? STEP.DARK : sn > 0.78 ? STEP.LIGHT : 0; if (md(y + col * 5, 14) === 0 && vn(col, 9, sd) > 0.4) brk[i] = STEP.DARK; }
+      else if (G === 'scale') { const sn = vn(Math.floor(x / 2), Math.floor(y / 3), sd + 11); brk[i] = sn < 0.24 ? STEP.DARK : sn > 0.80 ? STEP.LIGHT : 0; }
+      else if (G === 'furrow') { const sn = vn(Math.floor((x + Math.floor(y / 11)) / 2), 3, sd + 11); brk[i] = sn < 0.30 ? STEP.DARK : sn > 0.62 ? STEP.LIGHT : 0; }   // oak: long ridges
+      else if (G === 'shred') { const sn = vn(Math.floor(x / 1.5), Math.floor(y / 22), sd + 11); brk[i] = sn < 0.18 ? STEP.DARK : sn > 0.84 ? STEP.LIGHT : 0; }   // cedar: strips
+      else if (G === 'smooth') { brk[i] = vn(Math.floor(x / 6), Math.floor(y / 9), sd + 11) > 0.93 && md(x, 6) < 2 && md(y, 9) < 2 ? STEP.DEEP : 0; }   // fir, aspen: rare dark knots
+      else if (G === 'paper' && mat[i] === MAT.BARK) { const bY = Math.floor(y / 5), seg = Math.floor((x + bY * 3) / 7); brk[i] = vn(seg, bY, sd + 23) > 0.74 && md(y, 5) < 2 ? STEP.DEEP : 0; }   // birch: dark bands on white
     }
     const wood = { depth: depth.slice(), part: part.slice(), face: face.slice(), mat: mat.slice(), hz: hz.slice(), nv: nv.slice(), brk: brk.slice() };
 
@@ -571,7 +641,9 @@
         const ns = nb(i).filter(j => j >= 0 && K[j] !== -1);
         if (fr.leaf[i] >= 0) { const j = ns.find(q => fr.leaf[q] === fr.leaf[i]); if (j != null) { fr.brk[i] = fr.brk[j]; K[i] = keyOf(fr, i); continue; } }
         const fol = isClump(i), cand = ns.filter(j => isClump(j) === fol);
-        if (!cand.length) { if (fol) { drop(i); K[i] = keyOf(fr, i); } else if (ns.length) { take(i, ns[0]); K[i] = K[ns[0]]; } continue; }
+        if (!cand.length) { if (fol) { drop(i); K[i] = keyOf(fr, i); } else if (ns.length) { take(i, ns[0]); K[i] = K[ns[0]]; }
+          else { part[i] = -1; fr.mat[i] = MAT.NONE; fr.leaf[i] = -1; fr.depth[i] = -1e9; K[i] = -1; }   // a twig tip cut off by itself: gone
+          continue; }
         let j = cand.find(q => size[run[q]] >= 2 && (fr.leaf[q] >= 0) === (fr.leaf[i] >= 0)); if (j == null) j = cand.find(q => size[run[q]] >= 2); if (j == null) j = cand[0];
         take(i, j); K[i] = K[j];
       }

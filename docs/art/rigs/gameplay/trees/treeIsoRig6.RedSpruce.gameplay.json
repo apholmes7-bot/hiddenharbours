@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "232e56b25848dd52f8944cd09c57be573418983ac340624a30c7ee6f33a68e37",
+  "derivedFromRigSha256": "6e575d218bb85b52771cf41eb2818cdc8165a90023506ca554b7a93d1ad036cc",
   "species": "RedSpruce",
   "frame": {
     "units": "metres (scene)",
@@ -157,16 +157,21 @@
   "LIGHT": {
     "baked": false,
     "bands": 4,
-    "law": "TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8, cut at 0.27 / 0.46 / 0.90 into four bands; tone = ramp[state][material][band] × the sky colour for the band.",
+    "law": "TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8 (+ sun · 0.4 · (−N·L)^0.7 · sunShade[s] on foliage turned away), cut at 0.28 / 0.64 / 0.8 into four bands; the form tone step moves the band (a step up never into key, none under snow); leaf edges from the normal sheet: away from the sun one band down, toward it on a key leaf the tip; tone = ramp[state][material][band] × the sky colour for the band. The kit README has the exact rule.",
+    "band_cut": [
+      0.28,
+      0.64,
+      0.8
+    ],
     "sky_shade": [
       1,
-      0.84,
-      0.66
+      0.8,
+      0.6
     ],
     "sun_shade": [
       1,
-      0.62,
-      0.3
+      0.7,
+      0.4
     ]
   },
   "STAGES": {
