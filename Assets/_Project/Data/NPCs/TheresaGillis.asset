@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 934823c73607483992214ae6b3ef6e98, type: 2}
   CompletionFlag: met_theresa
-  Build: {fileID: 11400000, guid: 5e5ff01b97c0c9b4b9c85f3f2e8a6415, type: 2}
+  Build: {fileID: 11400000, guid: 3d3d04820bc7285f12e8d5ee7a9d58ba, type: 2}
   Gifts:
     LovedItemIds:
     - fish.haddock

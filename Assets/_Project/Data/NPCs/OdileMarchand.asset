@@ -18,7 +18,7 @@ MonoBehaviour:
   Dialogue: {fileID: 11400000, guid: de518ea56612a9bce5ba80c779deca99, type: 2}
   CompletionFlag: 
   Voice: {fileID: 0}
-  Build: {fileID: 11400000, guid: 5e5ff01b97c0c9b4b9c85f3f2e8a6415, type: 2}
+  Build: {fileID: 11400000, guid: d6b2cf7d543ddd36370ac8a1d9c88772, type: 2}
   Gifts:
     LovedItemIds:
     - fish.mackerel
