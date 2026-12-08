@@ -14,12 +14,12 @@ function drawnElsewhere() { const out = {};
   for (const s of JSON.parse(fs.readFileSync(MB_MANIFEST, 'utf8')).sprites) { if (!s.replaces) continue; const dir = path.join(L.ROOT, s.folder);
     out[s.file.replace(/\.png$/, '')] = { by: MB + ' (pieces.cjs: ' + s.key + ')', key: s.key, day: path.join(dir, s.file), glow: s.glow ? path.join(dir, s.glow) : null, pivotPx: s.pivotPx, glowTones: Object.values(WARM) }; }
   return out; }
-/* the court's floodlights stand where that kit draws their heads: its sidecar's lamps (in the frame the row shows, dir 4) turned into
-   this kit's plan frame (the piece unturned, so east and north both flip). The colour stays the court floodlight's own in the
+/* the court's floodlights stand where that kit draws their heads: its sidecar's lamps, in the frame the row shows (dir 4), which is the
+   frame the key scene step reads a sidecar light in (it turns a light by the row's dir less 4). The colour stays the court floodlight's own in the
    region's fittings (KeySceneFittings.asset keys each light's look by its colour); the game's lamp palette tints it by kind. */
 const COURT_FLOOD_COLOUR = '#f6f0dc';
 function courtLights() { const side = JSON.parse(fs.readFileSync(path.join(L.ROOT, MB, 'gameplay/tennisCourt.gameplay.json'), 'utf8'));
-  return side.lights.map(l => ({ at: [-l.at[0], -l.at[1], l.heightM], kind: l.kind, colour: COURT_FLOOD_COLOUR, reachM: l.light.radiusM, intensity: l.light.intensity, when: 'dusk', castsShadows: true })); }
+  return side.lights.map(l => ({ at: [l.at[0], l.at[1], l.heightM], kind: l.kind, colour: COURT_FLOOD_COLOUR, reachM: l.light.radiusM, intensity: l.light.intensity, when: 'dusk', castsShadows: true })); }
 const CFG = {
   scene: 'keyscene.nmc_campground', prefix: 'NmcCamp', manifest: 'NmcCampground.sprites.json', generatedBy: 'campground/bake.cjs',
   record: path.join(L.ROOT, 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset'),
