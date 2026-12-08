@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/rig-sidecar@1",
  "rig": "Art/shellfishRig2.js",
  "exportSymbol": "Shellfish2",
- "derivedFromRigSha256": "9f219283d0d04b6ef1b286b2c77b5ce5bb99dbcad6cfed4225ad0255aad5d4d8",
+ "derivedFromRigSha256": "a928c224e1072222050e68f098b93c843c0c39cfc4337f3dfa6dc7313d451945",
  "generated": {
   "date": "2026-10-28T00:00:00.000Z",
   "by": "Art/_catchSidecars.js",

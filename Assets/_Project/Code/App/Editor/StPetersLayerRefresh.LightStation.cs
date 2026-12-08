@@ -40,6 +40,12 @@ namespace HiddenHarbours.App.Editor
             [Serializable] public sealed class Part
             {
                 public string name; public string sprite; public Xy pivot; public Xy offsetMetres; public Plan[] footprints;
+
+                /// <summary>The door the rig drew on a part, as its threshold from the part's ground centre (drawn
+                /// metres): the keepers' house's side door on its east wall. Absent on a part with no door to use.</summary>
+                public Xy doorMetres;
+
+                public bool HasDoor => doorMetres.x != 0f || doorMetres.y != 0f;
             }
             [Serializable] public sealed class Lantern { public float focalMetres, riseMetres, galleryRiseMetres, apexRiseMetres; }
 
@@ -68,14 +74,56 @@ namespace HiddenHarbours.App.Editor
             SpriteRef SpriteFor(string spriteFile);
             ObjRef Material { get; }
             ScriptRef ScriptFor(Type type);
+
+            /// <summary>The walk-in prefab a contract part stands as (the keepers' house, the tower: built by
+            /// <see cref="LightStationInteriors"/>), or null for a part that stays a solid block.</summary>
+            PrefabRef PrefabFor(string partName) => null;
         }
 
+        /// <summary>A prefab as its file holds it: the GUID and its root GameObject's and Transform's ids.</summary>
+        public sealed class PrefabRef
+        {
+            public string Path, Guid;
+            public long RootGameObject, RootTransform;
+
+            public static PrefabRef Read(string path)
+            {
+                if (!File.Exists(path) || !File.Exists(path + ".meta"))
+                    throw new Refusal($"{LightStationStep}: {path} is not built. Build it from Hidden Harbours/World/Light Station.");
+                var guid = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(path + ".meta"), @"(?m)^guid: ([0-9a-f]{32})\s*$");
+                if (!guid.Success) throw new Refusal($"{LightStationStep}: {path}.meta has no guid.");
+                SceneYaml prefab = SceneYaml.Parse(File.ReadAllText(path).Replace("\r\n", "\n"));
+                Doc rootTr = prefab.Docs.Single(d => d.ClassId == TransformClass && !d.Stripped && d.FieldRef("m_Father") == 0);
+                return new PrefabRef { Path = path, Guid = guid.Groups[1].Value, RootTransform = rootTr.FileId,
+                                       RootGameObject = rootTr.FieldRef("m_GameObject") };
+            }
+        }
+
+        /// <summary>
+        /// The editor's assets for the step. The keepers' house and the tower stand as their walk-in prefabs when
+        /// the station's Def ticks <see cref="LightStationDef.StandRoomsInScene"/>, or when <c>standRooms</c> asks
+        /// for them (the rooms dry run); otherwise every part stays the solid block the scene holds today.
+        /// </summary>
         public sealed class EditorLightStationAssets : ILightStationAssets
         {
             readonly EditorKeySceneAssets _shared = new EditorKeySceneAssets();
             readonly EditorVillageLightAssets _scripts = new EditorVillageLightAssets();
+            readonly bool _standRooms;
+
+            public EditorLightStationAssets(bool standRooms = false) { _standRooms = standRooms; }
+
             public ObjRef Material => _shared.SpriteMaterial;
             public ScriptRef ScriptFor(Type type) => _scripts.ScriptFor(type);
+
+            public PrefabRef PrefabFor(string partName)
+            {
+                bool rooms = _standRooms ||
+                             (AssetDatabase.LoadAssetAtPath<LightStationDef>(StPetersInteriors.LightStationDefPath)?.StandRoomsInScene ?? false);
+                if (!rooms) return null;
+                return partName == LightStationInteriors.TowerPartName ? PrefabRef.Read(LightStationInteriors.TowerPrefabPath)
+                    : partName == LightStationInteriors.ResidencePartName ? PrefabRef.Read(LightStationInteriors.PrefabPath)
+                    : null;
+            }
             public SpriteRef SpriteFor(string spriteFile)
             {
                 var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(LightStationSprites + "/" + spriteFile);
@@ -85,6 +133,48 @@ namespace HiddenHarbours.App.Editor
         }
 
         static string PartObjectName(string part) => char.ToUpperInvariant(part[0]) + part.Substring(1);
+
+        /// <summary>A part's prefab as the scene keeps an instance of it: its name and the root transform's place
+        /// (on the station's transform, at the part's offset), the records ordered by target.</summary>
+        static string PrefabInstanceYaml(long id, long parent, PrefabRef prefab, string name, Vector2 at)
+        {
+            var records = new List<(long target, string path, string value)>
+            {
+                (prefab.RootGameObject, "m_Name", Plain(name)),
+                (prefab.RootTransform, "m_LocalPosition.x", F(at.x)), (prefab.RootTransform, "m_LocalPosition.y", F(at.y)),
+                (prefab.RootTransform, "m_LocalPosition.z", "0"),
+                (prefab.RootTransform, "m_LocalRotation.w", "1"), (prefab.RootTransform, "m_LocalRotation.x", "0"),
+                (prefab.RootTransform, "m_LocalRotation.y", "0"), (prefab.RootTransform, "m_LocalRotation.z", "0"),
+                (prefab.RootTransform, "m_LocalEulerAnglesHint.x", "0"), (prefab.RootTransform, "m_LocalEulerAnglesHint.y", "0"),
+                (prefab.RootTransform, "m_LocalEulerAnglesHint.z", "0"),
+            };
+            var lines = new List<string>
+            {
+                $"--- !u!1001 &{Id(id)}", "PrefabInstance:", "  m_ObjectHideFlags: 0", "  serializedVersion: 2",
+                "  m_Modification:", "    serializedVersion: 3", $"    m_TransformParent: {{fileID: {Id(parent)}}}", "    m_Modifications:",
+            };
+            foreach (var r in records.OrderBy(r => r.target))
+            {
+                lines.Add($"    - target: {{fileID: {Id(r.target)}, guid: {prefab.Guid}, type: 3}}");
+                lines.Add("      propertyPath: " + r.path);
+                lines.Add("      value: " + r.value);
+                lines.Add("      objectReference: {fileID: 0}");
+            }
+            lines.Add("    m_RemovedComponents: []");
+            lines.Add("    m_RemovedGameObjects: []");
+            lines.Add("    m_AddedGameObjects: []");
+            lines.Add("    m_AddedComponents: []");
+            lines.Add($"  m_SourcePrefab: {{fileID: 100100000, guid: {prefab.Guid}, type: 3}}");
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>The instance's root transform as the scene lists it under its parent.</summary>
+        static string StrippedTransformYaml(long id, long instance, PrefabRef prefab) => string.Join("\n",
+            $"--- !u!4 &{Id(id)} stripped",
+            "Transform:",
+            $"  m_CorrespondingSourceObject: {{fileID: {Id(prefab.RootTransform)}, guid: {prefab.Guid}, type: 3}}",
+            $"  m_PrefabInstance: {{fileID: {Id(instance)}}}",
+            "  m_PrefabAsset: {fileID: 0}");
 
         static string ColourYaml(Color c) => "{r: " + F(c.r) + ", g: " + F(c.g) + ", b: " + F(c.b) + ", a: " + F(c.a) + "}";
 
@@ -137,6 +227,19 @@ namespace HiddenHarbours.App.Editor
                 foreach (var part in contract.parts)
                 {
                     string child = name + "/" + PartObjectName(part.name);
+
+                    // A part with rooms stands as its prefab (rule 3: author as prefabs), at the part's own place:
+                    // the prefab's root is the shell sprite, sorted on its own ground, with its walls and rooms.
+                    PrefabRef prefab = assets.PrefabFor(part.name);
+                    if (prefab != null)
+                    {
+                        long pi = Next(child, "PrefabInstance"), ps = Next(child, "PrefabTransform");
+                        wanted.Add(Want(PrefabInstanceYaml(pi, tr, prefab, PartObjectName(part.name), part.offsetMetres.V), child, "PrefabInstance"));
+                        wanted.Add(Want(StrippedTransformYaml(ps, pi, prefab), child, "PrefabTransform"));
+                        children.Add(ps);
+                        continue;
+                    }
+
                     long pg = Next(child, "GameObject"), pt = Next(child, "Transform"), sr = Next(child, "SpriteRenderer");
                     long sort = Next(child, "YSortSprite"), walls = Next(child, "PolygonCollider2D");
                     SpriteRef sprite = assets.SpriteFor(part.sprite);
@@ -346,7 +449,11 @@ namespace HiddenHarbours.App.Editor
             catch (Refusal r) { Debug.LogError(r.Message); }
         }
 
-        public static LayerPatch RunLightStation(bool apply)
+        public static LayerPatch RunLightStation(bool apply) => RunLightStation(apply, standRooms: false);
+
+        /// <summary>The step, with <paramref name="standRooms"/> standing the keepers' house and the tower as
+        /// their walk-in prefabs whatever the Def says (the rooms dry run). The patch file is named for which.</summary>
+        public static LayerPatch RunLightStation(bool apply, bool standRooms)
         {
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (apply && string.Equals(SceneManager.GetSceneAt(i).path, ScenePath, StringComparison.Ordinal))
@@ -354,10 +461,10 @@ namespace HiddenHarbours.App.Editor
 
             string text = File.ReadAllText(ScenePath);
             LayerPatch patch = LightStation(SceneYaml.Parse(text), LoadLightStations(), LoadLightStationContract(),
-                new EditorLightStationAssets());
+                new EditorLightStationAssets(standRooms));
             Directory.CreateDirectory(PatchFolder);
             var utf8 = new UTF8Encoding(false);
-            File.WriteAllText(Path.Combine(PatchFolder, patch.Step + ".patch.yaml"), patch.ToYaml(), utf8);
+            File.WriteAllText(Path.Combine(PatchFolder, patch.Step + (standRooms ? ".rooms" : "") + ".patch.yaml"), patch.ToYaml(), utf8);
             string after = patch.ApplyTo(text);
             if (apply && after != text) File.WriteAllText(ScenePath, after, utf8);
             Debug.Log($"[StPetersLayerRefresh] {(apply ? "applied to " + ScenePath : "dry run, nothing written to the scene")} " +

@@ -206,15 +206,39 @@ namespace HiddenHarbours.App.Editor
             foreach (Site site in Sites)
             {
                 if (!site.IsInterior || site.BuildingRoot != buildingRoot || site.Building != buildingGo.name) continue;
+                if (StandSite(buildingGo, interior, site)) placed++;
+            }
+            return placed;
+        }
+
+        /// <summary>
+        /// Stand the given interior <paramref name="sites"/> in <paramref name="buildingGo"/>, whatever their
+        /// building names say: for a building built as a PREFAB (the light keepers' house), whose rows name
+        /// the building's place in the scene but whose fixtures are stood once, inside the prefab.
+        /// </summary>
+        public static int StandInterior(GameObject buildingGo, IEnumerable<Site> sites)
+        {
+            if (buildingGo == null) return 0;
+            var interior = buildingGo.GetComponent<BuildingInterior>();
+            if (interior == null) return 0;
+            int placed = 0;
+            foreach (Site site in sites)
+                if (site.IsInterior && StandSite(buildingGo, interior, site)) placed++;
+            return placed;
+        }
+
+        static bool StandSite(GameObject buildingGo, BuildingInterior interior, Site site)
+        {
+            {
                 Transform parent = site.Level > 0
                     ? buildingGo.transform.Find(StPetersInteriors.UpperPropsChildName)
                     : buildingGo.transform.Find(StPetersInteriors.PropsChildName);
-                if (parent == null) continue;
+                if (parent == null) return false;
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(site.Prefab);
                 if (prefab == null)
                 {
                     Debug.LogWarning($"[InteriorFixturePlacement] {site.Prefab} is missing.");
-                    continue;
+                    return false;
                 }
                 Transform old = parent.Find(site.Name);
                 if (old != null) Object.DestroyImmediate(old.gameObject);
@@ -242,9 +266,8 @@ namespace HiddenHarbours.App.Editor
                     so.FindProperty("_id").stringValue = site.InteractId;
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
-                placed++;
+                return true;
             }
-            return placed;
         }
 
         /// <summary>The root component that serializes an <c>_id</c> (the interactable), or null.</summary>

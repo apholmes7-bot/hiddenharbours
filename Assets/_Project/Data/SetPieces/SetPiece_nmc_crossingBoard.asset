@@ -20,8 +20,8 @@ MonoBehaviour:
   Layer: raised
   Walk: solid
   Mount: ground
-  BoundsMin: {x: -1.55, y: -0.1, z: 0}
-  BoundsMax: {x: 1.883, y: 0.45, z: 2.65}
+  BoundsMin: {x: -1.55, y: -0.32, z: 0}
+  BoundsMax: {x: 1.883, y: 0.45, z: 2.67}
   Frames:
   - Sprite: {fileID: -1118330823032641042, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 0
@@ -37,64 +37,64 @@ MonoBehaviour:
     ShowFaces: NE
     BearingDeg: 45
     CameraSees: its back
-    NativeSize: {x: 91, y: 115}
-    NativePivot: {x: 41, y: 90}
-    Crop: {x: 5, y: 3}
-    Pivot: {x: 36, y: 87}
+    NativeSize: {x: 96, y: 116}
+    NativePivot: {x: 46, y: 91}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 42, y: 87}
   - Sprite: {fileID: -6622478286882903163, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 6
     ShowFaces: E
     BearingDeg: 90
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 25, y: 133}
-    NativePivot: {x: 7, y: 100}
-    Crop: {x: 4, y: 3}
-    Pivot: {x: 3, y: 97}
+    NativeSize: {x: 32, y: 133}
+    NativePivot: {x: 14, y: 101}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 10, y: 97}
   - Sprite: {fileID: 54119210371202405, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 5
     ShowFaces: SE
     BearingDeg: 135
     CameraSees: the show face
-    NativeSize: {x: 95, y: 118}
-    NativePivot: {x: 45, y: 92}
-    Crop: {x: 3, y: 3}
-    Pivot: {x: 42, y: 89}
+    NativeSize: {x: 95, y: 121}
+    NativePivot: {x: 46, y: 96}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 42, y: 92}
   - Sprite: {fileID: 7928623987300296505, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 4
     ShowFaces: S
     BearingDeg: 180
     CameraSees: the show face
-    NativeSize: {x: 117, y: 76}
-    NativePivot: {x: 64, y: 71}
+    NativeSize: {x: 117, y: 81}
+    NativePivot: {x: 64, y: 76}
     Crop: {x: 4, y: 4}
-    Pivot: {x: 60, y: 67}
+    Pivot: {x: 60, y: 72}
   - Sprite: {fileID: 8343562406915922949, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 3
     ShowFaces: SW
     BearingDeg: 225
     CameraSees: the show face
-    NativeSize: {x: 91, y: 118}
-    NativePivot: {x: 50, y: 92}
-    Crop: {x: 4, y: 3}
-    Pivot: {x: 46, y: 89}
+    NativeSize: {x: 96, y: 121}
+    NativePivot: {x: 50, y: 96}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 46, y: 92}
   - Sprite: {fileID: 7941655549354135989, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 2
     ShowFaces: W
     BearingDeg: 270
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 25, y: 133}
-    NativePivot: {x: 18, y: 100}
-    Crop: {x: 4, y: 3}
+    NativeSize: {x: 32, y: 133}
+    NativePivot: {x: 18, y: 101}
+    Crop: {x: 4, y: 4}
     Pivot: {x: 14, y: 97}
   - Sprite: {fileID: -6193145231898143526, guid: 0322941a7d31cd2484dd33c68b6b76b5, type: 3}
     RigDir: 1
     ShowFaces: NW
     BearingDeg: 315
     CameraSees: its back
-    NativeSize: {x: 95, y: 115}
-    NativePivot: {x: 49, y: 90}
-    Crop: {x: 5, y: 3}
-    Pivot: {x: 44, y: 87}
+    NativeSize: {x: 95, y: 116}
+    NativePivot: {x: 49, y: 91}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 45, y: 87}
   CellSize: {x: 110, y: 125}
   PixelsPerMetre: 32
   ElevationDeg: 40
@@ -136,7 +136,7 @@ MonoBehaviour:
     Emitters: []
     When: ''
   IsAnimated: 0
-  GameplayJson: '{"schema":"hidden-harbours/nmc-set-piece@1","generatedBy":"NmcSetPieces 1.3.0","key":"crossingBoard","id":"structure.nmc_crossing_board","name":"The crossing board","defType":"SetPieceDef","scene":"keyscene.nmc_landing","units":"metres, the piece\u2019s own frame: +x right, +y the show face, +z up from its ground point (the pivot)","bounds":{"x":[-1.55,1.883],"y":[-0.1,0.45],"z":[0,2.65]},"layer":"raised","walk":"solid","mount":"ground","colliders":[{"type":"polygon","blocks":"walk","pts":[[-1.4,-0.2],[1.4,-0.2],[1.4,0.2],[-1.4,0.2]]}],"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"the show face, edge-on or at a diagonal"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"the show face, edge-on or at a diagonal"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back"}],"cells":[{"dir":0,"w":117,"h":76,"pivot":[53,70]},{"dir":1,"w":95,"h":115,"pivot":[49,90]},{"dir":2,"w":25,"h":133,"pivot":[18,100]},{"dir":3,"w":91,"h":118,"pivot":[50,92]},{"dir":4,"w":117,"h":76,"pivot":[64,71]},{"dir":5,"w":95,"h":118,"pivot":[45,92]},{"dir":6,"w":25,"h":133,"pivot":[7,100]},{"dir":7,"w":91,"h":115,"pivot":[41,90]}],"anchors":{"bell":[1.75,0.1,1.95],"read":[0,1.1,0],"words":[{"id":"words.nmc_crossing_notice","text":"","note":"the crossing\u2019s notice: cross on the ebb, return before the flood; blank in pictures"},{"id":"words.nmc_crossing_tides","text":"","bind":"tide.today","note":"today\u2019s low and high waters from the game\u2019s tide table"}],"px":{"bell":[8,25.3],"read":[64,93.6]}},"options":{},"light":null,"notes":"Stand it at the head of the crossing with its face (local +Y) to the land, where walkers read it before they go down."}'
+  GameplayJson: '{"schema":"hidden-harbours/nmc-set-piece@1","generatedBy":"NmcSetPieces 1.3.0","key":"crossingBoard","id":"structure.nmc_crossing_board","name":"The crossing board","defType":"SetPieceDef","scene":"keyscene.nmc_landing","units":"metres, the piece\u2019s own frame: +x right, +y the show face, +z up from its ground point (the pivot)","bounds":{"x":[-1.55,1.883],"y":[-0.32,0.45],"z":[0,2.67]},"layer":"raised","walk":"solid","mount":"ground","colliders":[{"type":"polygon","blocks":"walk","pts":[[-1.4,-0.2],[1.4,-0.2],[1.4,0.2],[-1.4,0.2]]}],"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"the show face, edge-on or at a diagonal"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"the show face, edge-on or at a diagonal"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back"}],"cells":[{"dir":0,"w":117,"h":76,"pivot":[53,70]},{"dir":1,"w":95,"h":116,"pivot":[49,91]},{"dir":2,"w":32,"h":133,"pivot":[18,101]},{"dir":3,"w":96,"h":121,"pivot":[50,96]},{"dir":4,"w":117,"h":81,"pivot":[64,76]},{"dir":5,"w":95,"h":121,"pivot":[46,96]},{"dir":6,"w":32,"h":133,"pivot":[14,101]},{"dir":7,"w":96,"h":116,"pivot":[46,91]}],"anchors":{"bell":[1.75,0.1,1.95],"read":[0,1.1,0],"words":[{"id":"words.nmc_crossing_notice","text":"","note":"the crossing\u2019s notice: cross on the ebb, return before the flood; blank in pictures"},{"id":"words.nmc_crossing_tides","text":"","bind":"tide.today","note":"today\u2019s low and high waters from the game\u2019s tide table"}],"px":{"bell":[8,30.3],"read":[64,98.6]}},"options":{},"light":null,"notes":"Stand it at the head of the crossing with its face (local +Y) to the land, where walkers read it before they go down."}'
   State: ''
   Variants: []
   HasVendor: 0

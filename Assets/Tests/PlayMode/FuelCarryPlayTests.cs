@@ -461,8 +461,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator Boarding_while_carrying_keeps_hold_of_the_can()
         {
-            // A person stepping aboard does not drop what they are holding. Setting it down ON a deck is
-            // separate work — it would have to ride the hull, which is the deck-occupant seam's job.
+            // A person stepping aboard does not drop what they are holding. Setting it down ON a deck is a
+            // separate press (the deck set-down seam): boarding alone never puts it anywhere.
             CarriableFuelContainer can = RealContainer(AshorePos + new Vector3(0.6f, 0f, 0f));
             yield return null;
             HiddenHarbours.Tests.Support.TimedBoarding.BeginInteract(_switcher);
@@ -475,15 +475,20 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return null;
             Assert.IsTrue(can.IsCarried, "still in her hands");
+            Assert.IsFalse(can.OnDeck, "boarding set nothing down on the deck");
 
-            // That the DECK offers her nowhere to put it is the context rule, and it is proved without a
-            // boat in FuelCarryTests — asserting it through a second press here would really be testing
-            // where the helm is on this rig, which is a different suite's business.
+            // Since the deck set-down seam, a carried can answers the press on deck too (it used to be
+            // OnFoot only, and this case pinned "the deck offers her nowhere"). The NEXT press is what
+            // sets it down; resolving that press is not pressing it, so the can is still in hand after.
+            // Where it lands (or why it is refused) is DeckSetDownPlayTests' and FuelCarryTests' business.
             InteractActor onDeck = InteractActor.For(_hands.transform.position, Vector2.zero,
                                                      ControlMode.OnDeck);
-            Assert.IsFalse(InteractResolver.TryResolveNow(onDeck,
-                               InteractResolver.DefaultFacingArcDegrees, out _),
-                           "the deck offers her nowhere to set it down");
+            Assert.IsTrue(InteractResolver.TryResolveNow(onDeck,
+                              InteractResolver.DefaultFacingArcDegrees, out IInteractable offered),
+                          "the press on deck is offered something");
+            Assert.AreSame(can, offered, "and it is the carried can, to set down on the deck");
+            Assert.IsTrue(can.IsCarried, "still in her hands until that press");
+            Assert.IsFalse(can.OnDeck);
         }
     }
 }

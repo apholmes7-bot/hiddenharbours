@@ -180,6 +180,18 @@ namespace HiddenHarbours.World
             var interiors = new BuildingInterior[n];
             var hidden = new bool[n];
 
+            // ---- storeys (round 8 of the tavern: per-storey visibility). Every station before storeys is
+            //      on the ground floor, and for a day made only of those these stay all-ground: no stair is
+            //      ever walked and the pose's storey is always 0.
+            var leaveStorey = new int[n];
+            var arriveStorey = new int[n];
+            var leaveStairFrom = new float[n];
+            var leaveStairTo = new float[n];
+            var arriveStairFrom = new float[n];
+            var arriveStairTo = new float[n];
+            var enterOverride = new float[n];
+            bool anyStorey = false;
+
             for (int i = 0; i < n; i++)
             {
                 int from = (i - 1 + n) % n;
@@ -189,12 +201,45 @@ namespace HiddenHarbours.World
                 doings[i] = stops[i].Doing;
                 standHeading[i] = station[i].StandHeadingDegrees;
                 interiors[i] = station[i].Interior;
+                arriveStairFrom[i] = arriveStairTo[i] = float.PositiveInfinity;
+                enterOverride[i] = float.NaN;
 
                 if (station[from].OutOfSight && station[i].OutOfSight)
                 {
                     routeStart[i] = waypoints.Count;
                     waypoints.Add(station[i].Position);
                     routeCount[i] = 1;
+                    continue;
+                }
+
+                bool fromUp = station[from].Upstairs && !station[from].OutOfSight;
+                bool toUp = station[i].Upstairs && !station[i].OutOfSight;
+                if (fromUp || toUp) anyStorey = true;
+
+                // INSIDE ONE HOUSE, ONE END UPSTAIRS: walked indoors by the stair, never out of the front door
+                // and back in. (Two ground-floor places in one house keep the walk they always had.)
+                if ((fromUp || toUp) && station[from].Indoors && station[i].Indoors &&
+                    !station[from].OutOfSight && !station[i].OutOfSight &&
+                    ReferenceEquals(station[from].Interior, station[i].Interior))
+                {
+                    int houseSlice = waypoints.Count;
+                    routeStart[i] = houseSlice;
+                    Append(waypoints, houseSlice, station[from].Position);
+                    leaveStorey[i] = fromUp ? station[from].Storey : 0;
+                    arriveStorey[i] = toUp ? station[i].Storey : 0;
+                    if (fromUp && toUp && station[from].Storey == station[i].Storey)
+                    {
+                        // Across the one storey: no stair at all.
+                        leaveStairFrom[i] = leaveStairTo[i] = float.PositiveInfinity;
+                    }
+                    else
+                    {
+                        if (fromUp) WalkDown(waypoints, houseSlice, station[from], out leaveStairFrom[i], out leaveStairTo[i]);
+                        if (toUp) WalkUp(waypoints, houseSlice, station[i], out arriveStairFrom[i], out arriveStairTo[i]);
+                    }
+                    Append(waypoints, houseSlice, station[i].Position);
+                    routeCount[i] = waypoints.Count - houseSlice;
+                    enterOverride[i] = 0f;   // inside the house the whole way
                     continue;
                 }
 
@@ -245,9 +290,16 @@ namespace HiddenHarbours.World
                 else if (station[from].Indoors)
                 {
                     Append(waypoints, slice, station[from].Position);
+                    if (fromUp)
+                    {
+                        leaveStorey[i] = station[from].Storey;
+                        WalkDown(waypoints, slice, station[from], out leaveStairFrom[i], out leaveStairTo[i]);
+                    }
                     Vector2 door = station[from].Interior.DoorWorld;
                     Append(waypoints, slice, door);
-                    exitDistance = Vector2.Distance(station[from].Position, door);
+                    exitDistance = fromUp
+                        ? SliceLength(waypoints, slice)
+                        : Vector2.Distance(station[from].Position, door);
                 }
                 else
                 {
@@ -271,6 +323,12 @@ namespace HiddenHarbours.World
                 if (station[i].Indoors && !station[i].OutOfSight)
                 {
                     Append(waypoints, slice, station[i].Interior.DoorWorld);
+                    if (toUp)
+                    {
+                        enterOverride[i] = SliceLength(waypoints, slice);   // the door
+                        arriveStorey[i] = station[i].Storey;
+                        WalkUp(waypoints, slice, station[i], out arriveStairFrom[i], out arriveStairTo[i]);
+                    }
                     Append(waypoints, slice, station[i].Position);
                 }
                 else
@@ -289,7 +347,13 @@ namespace HiddenHarbours.World
             {
                 routeLength[i] = RoutineLaneTree.PolylineLength(flat, routeStart[i], routeCount[i]);
 
-                if (station[i].OutOfSight)
+                if (!float.IsNaN(enterOverride[i]))
+                {
+                    // Measured off this route as it was laid (the door, or 0 for a walk that never leaves the
+                    // house), because an upstairs station's way in is a stair, not a straight line.
+                    enterAt[i] = Mathf.Clamp(enterOverride[i], 0f, routeLength[i]);
+                }
+                else if (station[i].OutOfSight)
                 {
                     float nodeToStation = Vector2.Distance(lanes.NodePositions[node[i]], station[i].Position);
                     enterAt[i] = Mathf.Clamp(routeLength[i] - nodeToStation, 0f, routeLength[i]);
@@ -315,9 +379,51 @@ namespace HiddenHarbours.World
             }
 
             blockInteriors = interiors;
-            return new RoutinePlan(departures, flat, routeStart, routeCount, routeLength, activities,
-                                   standHeading, exitAt, enterAt, walkSpeedMetresPerSecond,
-                                   interruptible, catchUpSpeedMetresPerSecond, hidden, doings);
+            var plan = new RoutinePlan(departures, flat, routeStart, routeCount, routeLength, activities,
+                                       standHeading, exitAt, enterAt, walkSpeedMetresPerSecond,
+                                       interruptible, catchUpSpeedMetresPerSecond, hidden, doings);
+            if (anyStorey)
+                plan.SetStoreys(leaveStorey, leaveStairFrom, leaveStairTo, arriveStorey, arriveStairFrom, arriveStairTo);
+            return plan;
+        }
+
+        /// <summary>From an upstairs station down to the ground floor: its stair head, then its way back along
+        /// the ground floor, foot first. Out: where along this route the stair begins (the head) and ends (the
+        /// foot).</summary>
+        static void WalkDown(List<Vector2> waypoints, int slice, in RoutineStationEntry s, out float stairFrom,
+                             out float stairTo)
+        {
+            Append(waypoints, slice, s.StairHead);
+            stairFrom = SliceLength(waypoints, slice);
+            Vector2[] way = s.StairApproach ?? System.Array.Empty<Vector2>();
+            stairTo = stairFrom;
+            for (int k = way.Length - 1; k >= 0; k--)
+            {
+                Append(waypoints, slice, way[k]);
+                if (k == way.Length - 1) stairTo = SliceLength(waypoints, slice);
+            }
+        }
+
+        /// <summary>From the ground floor up to an upstairs station's storey: its way across the ground floor,
+        /// ending at the stair's foot, then the stair's head (the station itself is appended by the caller).
+        /// Out: where along this route the stair begins (the foot) and ends (the head).</summary>
+        static void WalkUp(List<Vector2> waypoints, int slice, in RoutineStationEntry s, out float stairFrom,
+                           out float stairTo)
+        {
+            Vector2[] way = s.StairApproach ?? System.Array.Empty<Vector2>();
+            for (int k = 0; k < way.Length; k++) Append(waypoints, slice, way[k]);
+            stairFrom = SliceLength(waypoints, slice);
+            Append(waypoints, slice, s.StairHead);
+            stairTo = SliceLength(waypoints, slice);
+        }
+
+        /// <summary>The walked length of this route so far (from <paramref name="slice"/> to the last point
+        /// appended). Build time only.</summary>
+        static float SliceLength(List<Vector2> waypoints, int slice)
+        {
+            float length = 0f;
+            for (int k = slice + 1; k < waypoints.Count; k++) length += Vector2.Distance(waypoints[k - 1], waypoints[k]);
+            return length;
         }
 
         /// <summary>

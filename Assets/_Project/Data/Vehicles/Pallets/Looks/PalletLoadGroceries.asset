@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c17610c095a44e3bb10d84ef62fd2b2b, type: 3}
+  m_Name: PalletLoadGroceries
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PalletLoadLookDef
+  Id: palletload.groceries
+  DisplayName: Pallet of groceries
+  Goods:
+  - {fileID: 11400000, guid: f95f5b361481478b8adc530394e0d777, type: 2}
+  FullFromFill: 0.48
+  FullFrames:
+  - {fileID: -1785419287258186448, guid: 18b35d51c6f7c9f2e6d331ebf4c5c1ea, type: 3}
+  - {fileID: 3925545113768589009, guid: 1795086756c7894027970de4bb1857ab, type: 3}
+  - {fileID: -2972798450107106447, guid: eda0aa0ae81beb04a0225e53caca16f5, type: 3}
+  - {fileID: -6480980216373111085, guid: 94f61ed5a918b238eab3a957b344525b, type: 3}
+  - {fileID: -6991661103853952665, guid: 2530c5c75bd8cfb3fdaddd2b9594f38f, type: 3}
+  - {fileID: -5437318068335781234, guid: ae96b5accf3417982e17a0339d07b7e9, type: 3}
+  - {fileID: -4834867846930679964, guid: b58bbb1f03c3acd0eddbd40b7e3a1e56, type: 3}
+  - {fileID: 1029874131997990251, guid: cadbe992f771b9522d76d741f7c92871, type: 3}
+  HalfFrames:
+  - {fileID: -5756596366441492457, guid: 19011a6303b2c5233cacbcb152049f37, type: 3}
+  - {fileID: 1613159353873246263, guid: 5335e5519288389c5e33fecc245ebe75, type: 3}
+  - {fileID: 1319814385133989972, guid: 39c6ba0bc6ca88725e19175390791525, type: 3}
+  - {fileID: -4722727236277176323, guid: 086ea44123ea73d4f223f2565746f1bb, type: 3}
+  - {fileID: -813760167344522574, guid: 2f80125da6bd054e3bba5eb32f22c938, type: 3}
+  - {fileID: 6089477801541473265, guid: 041065fe705e5a7aec37aeaf71ce1fa6, type: 3}
+  - {fileID: -2438981217429949740, guid: dc7cb4083a3dc271c1ce94bc99c680c8, type: 3}
+  - {fileID: 7137840358125939392, guid: 53e66c7a9ff70320c4b6d89603007688, type: 3}

@@ -80,6 +80,11 @@ namespace HiddenHarbours.Player
                  "storage rule of its own. Append-only int values.")]
         public StowageClass Stowage = StowageClass.General;
 
+        [Tooltip("How many hands it takes to carry this (Core.IHandsNeeded). 1 = one hand: it goes into " +
+                 "whichever hand is free and shares the pair with a bucket or a catch. 2 = both hands: it " +
+                 "can only be lifted when both are free. Every shipped tool is 1.")]
+        [Min(1)] public int HandsNeeded = 1;
+
         [Tooltip("Which of the character rig's HAND-PROP rows holds this tool — 'rodTrail' for the rod; " +
                  "Core.CarryPropKeys names all seven. EMPTY is legal and is the honest answer for the " +
                  "SHOVEL: the rig bakes no spade row, so the carrier keeps its own single offset for it. " +
@@ -123,6 +128,25 @@ namespace HiddenHarbours.Player
         [Tooltip("The carried aim's yaw (the rig's tool yaw, degrees, + toward his right): out from his side so " +
                  "the blank clears his leg and shoulder.")]
         [Range(-180f, 180f)] public float CarriedYawDeg = 35f;
+
+        [Tooltip("Held in a named hand beside something in the other hand (it cannot swap hands to stay " +
+                 "readable), the carried aim is stood up toward upright until the tool's length on screen is " +
+                 "at least this share of an upright tool's. 0 keeps CarriedPitchDeg at every heading.")]
+        [Range(0f, 1f)] public float CarriedMinScreenShare = 0.6f;
+
+        [Tooltip("The step (degrees) the carried pitch is raised, or the carried yaw opened, by while it does " +
+                 "not read (CarriedMinScreenShare, CarriedMinOutShare).")]
+        [Min(1f)] public float CarriedPitchStepDeg = 5f;
+
+        [Tooltip("Held in a named hand beside something in the other hand, the carried tool leans out on " +
+                 "screen from the side its hand is on: its yaw is opened toward his side until the tip is at " +
+                 "least this share of the tool's length out from the hand, so the body never hides it. 0 only " +
+                 "picks the outward of the yaw and its mirror.")]
+        [Range(0f, 1f)] public float CarriedMinOutShare = 0.2f;
+
+        [Tooltip("How far (m, on screen) the hand must be beside his chest for the lean-out rule to apply; " +
+                 "side-on, the hand is in front of or behind him and the Def's aim stands.")]
+        [Min(0f)] public float CarriedSideMinMetres = 0.05f;
 
         [Tooltip("On a clip that aims no tool, carry the held mesh in whichever hand is nearer the camera " +
                  "(HeldMeshMountBone or CarriedOffHandMountBone), so the hand holding it is the one you can " +
@@ -196,6 +220,22 @@ namespace HiddenHarbours.Player
             if (string.IsNullOrEmpty(clipKey) || CarriedInHandClips == null) return false;
             foreach (string k in CarriedInHandClips)
                 if (string.Equals(k, clipKey, System.StringComparison.Ordinal)) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// True when <paramref name="clipKey"/> is one of <see cref="CarriedInHandClips"/> under a carry stance
+        /// (<c>walk_bucket</c> is <c>walk</c> with a bucket in the OTHER hand): the gait is still free-handed on
+        /// the side this tool is in. Allocation-free.
+        /// </summary>
+        public bool CarriesInHandOnCarryOf(string clipKey)
+        {
+            if (string.IsNullOrEmpty(clipKey) || CarriedInHandClips == null) return false;
+            foreach (string k in CarriedInHandClips)
+            {
+                if (string.IsNullOrEmpty(k) || clipKey.Length <= k.Length + 1 || clipKey[k.Length] != '_') continue;
+                if (string.CompareOrdinal(clipKey, 0, k, 0, k.Length) == 0) return true;
+            }
             return false;
         }
 

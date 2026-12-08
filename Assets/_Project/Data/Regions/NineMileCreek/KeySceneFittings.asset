@@ -62,6 +62,11 @@ MonoBehaviour:
     FittingWidthMetres: 0.4
     IntensityAtPreset: 0.95
     Note: a lawn fire ring on the north creek
+  - Colour: '#ffcb7e'
+    Preset: Lightpost
+    FittingWidthMetres: 0.3
+    IntensityAtPreset: 0.55
+    Note: the town bridge's boardwalk lamps and Water Street's pole lamps
   RecordLightsCastShadows: 1
   PlaceWindowGlow: 1
   WindowGlowPreset: WindowGlow

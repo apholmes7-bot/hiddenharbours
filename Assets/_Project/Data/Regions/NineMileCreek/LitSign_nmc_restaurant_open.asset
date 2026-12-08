@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e35ee2ad6d453dbbb8729f3fe1a27e, type: 3}
+  m_Name: LitSign_nmc_restaurant_open
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LitSignDef
+  Id: sign.nmc_restaurant_open
+  DisplayName: The restaurant's OPEN sign
+  Style: 0
+  Era: 2
+  DaySprite: {fileID: 6646014414446506648, guid: 0907857d2e480bf48864bf2481145ca0, type: 3}
+  GlowSprite: {fileID: 6646014414446506648, guid: e9dbadcffd47691fb92ea2c5a1ee9ca9, type: 3}
+  DominantColours:
+  - {r: 1, g: 0.2901961, b: 0.22745098, a: 1}
+  CastColour: {r: 1, g: 0.41568628, b: 0.2901961, a: 1}
+  RadiusMetres: 0.7
+  Strength: 0.25
+  CastOffset: {x: 1.416875, y: -3.18}
+  CastHeightMetres: 1.83
+  Schedule: 2
+  OpenHour: 11
+  CloseHour: 23
+  GlowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  WallFacing: {x: 0, y: -1}
+  WallBackMetres: 0.1
+  GlowSortingOrder: 32767
+  Why: 'The patio restaurant''s OPEN in red tubes beside the takeout (owner, 2026-12-06: the sign is neon, so the
+    restaurant is a contemporary place). Day picture: the restaurant''s facing the wharf shows (frame 0); glow: the
+    kit''s glow sheet cut like it, only the tubes in flat red. Colours are the kit record''s (sign #ff4a3a, cast
+    #ff6a4a). Cast: the lit-sign guide''s neon values (0.25 strength, 0.7 m), hung 0.4 m in front of the wall under
+    the tubes at their height (the kit''s neonOpen anchor), the ground depth drawn foreshortened (4.945 m x sin 40
+    = 3.18 m down the picture). Lit at night while open; the hours are this record''s,
+    since no other record holds the restaurant''s hours.'

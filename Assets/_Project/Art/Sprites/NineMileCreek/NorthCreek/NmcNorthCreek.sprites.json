@@ -19,7 +19,7 @@
    },
    {
     "path": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
-    "sha256Lf": "2d37de4367be353afbb8fc98fe79fa4dcb757477fef073aac031a03e015cf3a9"
+    "sha256Lf": "12967bf51028f11314c03ec981071ddd8f39c4766e62182376a11cdbe6ccaedc"
    },
    {
     "path": "docs/art/rigs/plaza-stores/nmcStores.js",
@@ -9698,7 +9698,7 @@
     0.481481,
     0.276923
    ],
-   "rgbaSha256": "4c23bdfdaab427f0e1ef74f3f4d3216474c9288951d365e8e75b4614cc97671a",
+   "rgbaSha256": "76b4d89324a710ce429d23131b2ed5a0c1697a19a71a5818e9fcf887c4a5f9a0",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -9774,7 +9774,7 @@
     0.481481,
     0.361991
    ],
-   "rgbaSha256": "600075da2f4a341f65dbedcbe9c3033a63b5dc72aee4fbd85975e0f4da569e5c",
+   "rgbaSha256": "9d6cb7c6f4977226818f83ca4835532a896af9556696c86793e45ab5160a404f",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -9818,7 +9818,7 @@
     0.481481,
     0.347222
    ],
-   "rgbaSha256": "cda68ca9559f3c6c691c6163b280b8212a6e068014cc6e10c4902356ff656e88",
+   "rgbaSha256": "bdef3cdf93cafc673ec4376c9fd01e46960d30206bc952f44bad2aade7d6547e",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -9926,7 +9926,7 @@
     0.481481,
     0.410042
    ],
-   "rgbaSha256": "e9b93dc857669cce0c64b6231f89298b650ff93cbe34d080dae6e5e33b17c3f0",
+   "rgbaSha256": "96ecdc62b69788ef0be17c8aadf0f19d3a90636fdb3cbfef6131bd6796f4d218",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -10034,7 +10034,7 @@
     0.518519,
     0.071429
    ],
-   "rgbaSha256": "6d661f6ed56bfde6a8660d2e8d97679967315232e731fe80a04913e28352e826",
+   "rgbaSha256": "a02f953078cc582b580be3ac9a995b2b335c288c6a065964d0828e45f389a87d",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -10078,7 +10078,7 @@
     0.518519,
     0.183246
    ],
-   "rgbaSha256": "87a26bc5c49d3ee62e34eb81a3b2c1892d55e0b06cd1169bb48cafdf8b670ebb",
+   "rgbaSha256": "751b21de7f7d05c95baaa091e5a1e1a637f9cfda22e87fbe94e4f98926a217fd",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -10122,7 +10122,7 @@
     0.518519,
     0.071429
    ],
-   "rgbaSha256": "1d5359b1e7f5ee7f0aa899b5b0b4f11a733d8c3899b310d3aa58f24d23c0d55b",
+   "rgbaSha256": "4d2d2633bd6cec3c95262461e7d206cc49bf610a08a7ff8b7c1da9ca128e1824",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,

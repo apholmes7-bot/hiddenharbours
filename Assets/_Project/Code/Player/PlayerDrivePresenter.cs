@@ -79,6 +79,8 @@ namespace HiddenHarbours.Player
 
         private IDriveSeat _seat;
         private bool _showing;
+        private SpriteRenderer _body;
+        private IVehicleBodyPose _machinePicture;
 
         /// <summary>True while the driver is on screen at a wheel. Public so a test can watch her appear
         /// and disappear without a screen grab.</summary>
@@ -166,6 +168,7 @@ namespace HiddenHarbours.Player
 
             _showing = true;
             SeatDriver();                                  // seated on the first frame, not the second
+            SortDriver();
             return true;
         }
 
@@ -192,6 +195,27 @@ namespace HiddenHarbours.Player
             if (!_showing) return;
             if (!Alive()) { Stop(); return; }
             SeatDriver();
+            SortDriver();
+        }
+
+        /// <summary>
+        /// <b>Sort her one rung over her machine</b>, the order a body standing at the machine's root would
+        /// get from its Y-sort (her picture sorts one rung under her root, <c>OrderAt</c>), written here
+        /// AFTER the walker's Y-sort (execution order 0) has written one from wherever the seat put her.
+        /// The seat is lifted up the screen by its drawn height, so a Y-sort of the seated pivot reads
+        /// "further away" and puts the driver of a tall seat (the tractor's) BEHIND her whole machine;
+        /// and which of the switcher (root) and the Y-sort (last frame's seat) ran first at order 0 was
+        /// left to script order. Through Core (<see cref="IVehicleBodyPose"/>), never her driver class.
+        /// A machine with no posed picture keeps the Y-sort.
+        /// </summary>
+        private void SortDriver()
+        {
+            if (_body == null) _body = GetComponent<SpriteRenderer>();
+            if (_body == null) return;
+            if (_machinePicture is Object o && o == null) _machinePicture = null;
+            if (_machinePicture == null) _machinePicture = _seat.Root.GetComponentInChildren<IVehicleBodyPose>(true);
+            if (_machinePicture == null) return;
+            _body.sortingOrder = _machinePicture.SortingOrder + SortingBands.HullYieldRungs;
         }
 
         /// <summary>Where the machine is pointing, as the compass bearing her own renderer is drawn from
@@ -218,6 +242,7 @@ namespace HiddenHarbours.Player
         private void Stop()
         {
             _seat = null;
+            _machinePicture = null;
             if (!_showing) return;
             _showing = false;
 
