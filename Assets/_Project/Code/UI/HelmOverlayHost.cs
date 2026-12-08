@@ -291,6 +291,9 @@ namespace HiddenHarbours.UI
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
                 glance = WithFuel(in glance, GameServices.HelmInstruments);
+                // The wind and the speed are read only for a band that carries a piece to show them.
+                if (_bandCtl.ReadsWind) glance = WithWind(in glance, GameServices.HelmInstruments);
+                if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, GameServices.ActiveBoat);
                 _bandCtl.UpdateAndPaint(helm, in fit, SampleHeadingDegrees(), Time.deltaTime, in glance);
                 ApplyBand(sw, sh);
 
@@ -351,6 +354,26 @@ namespace HiddenHarbours.UI
             if (instruments == null || !instruments.TryReadFuel(out float fuel01))
                 return glance.WithFuel(false, 0f);
             return glance.WithFuel(true, fuel01);
+        }
+
+        /// <summary>Lay the fitted wind instrument's reading over the band's glance, through the Core
+        /// instrument seam (<see cref="IHelmInstruments.TryReadWind"/>, itself on the instruments'
+        /// throttled tick). No seam, no instrument or no reading leaves the wind unread.</summary>
+        public static HelmBandGlance WithWind(in HelmBandGlance glance, IHelmInstruments instruments)
+        {
+            if (instruments == null || !instruments.TryReadWind(out HelmWindReading reading))
+                return glance.WithWind(false, default);
+            return glance.WithWind(true, in reading);
+        }
+
+        /// <summary>Lay the hull's speed over the ground over the band's glance: the physics root's
+        /// velocity through the Core kinematics seam, the same probe the compass reads. No probe or no
+        /// boat leaves the speed unread.</summary>
+        public static HelmBandGlance WithSpeed(in HelmBandGlance glance, IActiveBoatService probe)
+        {
+            if (probe == null) return glance.WithSpeed(false, 0f);
+            BoatKinematics k = probe.Sample();
+            return glance.WithSpeed(k.HasBoat, k.SpeedOverGround);
         }
 
         // ---- layout -------------------------------------------------------------------------------

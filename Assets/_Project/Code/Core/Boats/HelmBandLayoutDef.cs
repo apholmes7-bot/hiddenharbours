@@ -21,6 +21,49 @@ namespace HiddenHarbours.Core
         GpsPlate = 7,       // the chartplotter's housing
         Fuel = 8,           // the fuel gauge, cut from the chrome
         Drive = 9,          // the lever through its window, and the gear letter
+        WindDial = 10,      // the apparent wind's angle off the bow (IHelmInstruments.TryReadWind)
+        WindSpeed = 11,     // the apparent wind's speed, knots
+        SpeedLog = 12,      // the hull's speed over the ground, knots
+    }
+
+    /// <summary>
+    /// How a band's dial instruments turn a reading into one of their baked frames. Frame counts and
+    /// full scales are the art's, so they are data: an angle dial's frames step evenly round the full
+    /// circle (72 frames = 5 degrees each), a speed dial's frames step evenly from zero to its full
+    /// scale (41 frames over 0..full).
+    /// </summary>
+    [Serializable]
+    public struct HelmBandDialSpec
+    {
+        [Tooltip("Frames round the wind dial's full circle, frame 0 = wind dead ahead, clockwise.")]
+        [Min(1)] public int WindDialFrames;
+
+        [Tooltip("Frames round the compass dial's full circle, frame 0 = north, clockwise.")]
+        [Min(1)] public int CompassFrames;
+
+        [Tooltip("Frames of the wind-speed dial, frame 0 = calm, the last = WindSpeedFullScaleKn.")]
+        [Min(2)] public int WindSpeedFrames;
+
+        [Tooltip("The wind speed, knots, the wind-speed dial's last frame shows (and anything above).")]
+        [Min(0.1f)] public float WindSpeedFullScaleKn;
+
+        [Tooltip("Frames of the speed log, frame 0 = stopped, the last = SpeedLogFullScaleKn.")]
+        [Min(2)] public int SpeedLogFrames;
+
+        [Tooltip("The speed over the ground, knots, the speed log's last frame shows (and anything above).")]
+        [Min(0.1f)] public float SpeedLogFullScaleKn;
+
+        /// <summary>The stock dials: 72-frame wind and compass dials, 41-frame speed dials. The two full
+        /// scales are placeholders until the instrument art is imported and are tuned in the layout.</summary>
+        public static HelmBandDialSpec Default => new HelmBandDialSpec
+        {
+            WindDialFrames = 72,
+            CompassFrames = 72,
+            WindSpeedFrames = 41,
+            WindSpeedFullScaleKn = 40f,
+            SpeedLogFrames = 41,
+            SpeedLogFullScaleKn = 20f,
+        };
     }
 
     /// <summary>One slot of a band side: which piece, and how wide it is in rig px (every piece is the
@@ -84,6 +127,11 @@ namespace HiddenHarbours.Core
         [Tooltip("The pieces right of the wheel, listed LEFT TO RIGHT: the piece that touches the wheel " +
                  "first, the right end cap last.")]
         public HelmBandSlot[] RightOfWheel = Array.Empty<HelmBandSlot>();
+
+        [Header("Dials")]
+        [Tooltip("How this band's dial pieces (wind dial, wind speed, speed log) map a reading to a frame. " +
+                 "Read only when the band carries such a piece.")]
+        public HelmBandDialSpec Dials = HelmBandDialSpec.Default;
 
         /// <summary>Does this layout name <paramref name="rig"/> as one it is the default band for?</summary>
         public bool IsDefaultFor(ConsoleRigKind rig)

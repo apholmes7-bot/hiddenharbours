@@ -34,3 +34,10 @@ MonoBehaviour:
     Width: 120
   - Kind: 0
     Width: 16
+  Dials:
+    WindDialFrames: 72
+    CompassFrames: 72
+    WindSpeedFrames: 41
+    WindSpeedFullScaleKn: 40
+    SpeedLogFrames: 41
+    SpeedLogFullScaleKn: 20

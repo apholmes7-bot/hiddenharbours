@@ -206,6 +206,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(7, (int)HelmBandPieceKind.GpsPlate);
             Assert.AreEqual(8, (int)HelmBandPieceKind.Fuel);
             Assert.AreEqual(9, (int)HelmBandPieceKind.Drive);
+            Assert.AreEqual(10, (int)HelmBandPieceKind.WindDial);
+            Assert.AreEqual(11, (int)HelmBandPieceKind.WindSpeed);
+            Assert.AreEqual(12, (int)HelmBandPieceKind.SpeedLog);
         }
 
         // ---- the data drives the band, and a bad layout falls back --------------------------------------
