@@ -268,6 +268,59 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static bool HasPublishedSea(Vector4 seaLevelWorld) => seaLevelWorld.w > 0.5f;
 
+        /// <summary>
+        /// ⭐ <b>Is water DRAWN at this screen point?</b> (owner 2026-12-07: <i>"look at the cliffs lower edge with
+        /// tide out, i think i still see the water line which should be out with the tide"</i>.)
+        ///
+        /// <para>The ground and the sea are drawn flat at their plan positions, but a face's toe is drawn pushed
+        /// down screen by its drop. So what shows behind the bottom of a face, and below its drawn toe, is the
+        /// ground several metres seaward of the toe in plan. At St Peters' south cliff the plan toe sits in the
+        /// plunge at about -3.2 m while the foreshore drawn in front of the face stands above -2.2 m: at low water
+        /// the face drew its foam collar at -2.2 m on the rock, over dry weed and sand, because it compared its own
+        /// elevation with the sea and never asked whether any water was drawn there.</para>
+        ///
+        /// <para>The shader now asks the seabed the water itself draws (<see cref="SeabedGlobals"/>, the same
+        /// texture, rect and decode): the foot drowns and dissolves only where water is drawn behind the cell, and
+        /// the line (foam, wet band, weed, barnacles) shows only where water is drawn where the line falls. Unbound,
+        /// or outside the seabed's rect, reads as deep, the water's own no-height-map contract, so a scene without
+        /// a seabed renders exactly as before. Presentation only; deterministic from the published sea. Pure.</para>
+        /// </summary>
+        public static bool SeaDrawnAt(Vector2 worldXY, float seaElevation, Vector4 seabedRect, Vector4 seabedRange,
+                                      System.Func<Vector2, float> bed01At)
+        {
+            if (seabedRange.w < 0.5f || bed01At == null) return true;
+            float u = (worldXY.x - seabedRect.x) / Mathf.Max(seabedRect.z, 1e-3f);
+            float v = (worldXY.y - seabedRect.y) / Mathf.Max(seabedRect.w, 1e-3f);
+            if (u < 0f || v < 0f || u > 1f || v > 1f) return true;
+            float bed = Mathf.Lerp(seabedRange.x, seabedRange.y, bed01At(new Vector2(u, v)));
+            return bed < seaElevation;
+        }
+
+        /// <summary>
+        /// The screen step (pixels) from a fragment to where its column meets the sea: elevation is linear across a
+        /// face quad, so the step along its screen gradient that changes it by <paramref name="submergenceMetres"/>
+        /// lands on the line. Zero on a flat gradient. Pure.
+        /// </summary>
+        public static Vector2 LineStep(Vector2 elevationGradient, float submergenceMetres)
+        {
+            float gg = Vector2.Dot(elevationGradient, elevationGradient);
+            return gg > 1e-12f ? elevationGradient * (submergenceMetres / gg) : Vector2.zero;
+        }
+
+        /// <summary>
+        /// How far under the line (metres of elevation) the face is also asked for drawn water before the line is
+        /// dressed: the wider of the material's dissolve depth and foam collar, so the line shows only where the foot
+        /// opens onto water you can see. A line row over water the solid rock hides carries no foam. Pure.
+        /// </summary>
+        public static float LineOpeningMetres(float wetFadeMetres, float foamCollarMetres)
+            => Mathf.Max(Mathf.Max(wetFadeMetres, foamCollarMetres), 0f);
+
+        /// <summary>
+        /// Whether the line (foam, wet band, weed, barnacles) is dressed: water is drawn at the line's own screen
+        /// point and at the opening row just under it (<see cref="LineOpeningMetres"/>). Pure.
+        /// </summary>
+        public static bool LineIsDressed(bool seaDrawnAtLine, bool seaDrawnAtOpening) => seaDrawnAtLine && seaDrawnAtOpening;
+
         // ==== MARINE GROWTH IN THE TIDAL BAND (owner 12 03) ========================================
         // "Place more moss and mussel beds/barnacles ... to make it more distinguishable from the
         // cliffs." Fixed to ELEVATION, not to the live line: weed lowest, mussel clusters above it,

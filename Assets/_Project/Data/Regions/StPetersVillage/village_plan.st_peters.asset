@@ -1152,7 +1152,7 @@ MonoBehaviour:
   - Id: "prop.stp_vl_common_garden_beds_03"
     Kit: "yardIso"
     Piece: "vegRows"
-    Position: {x: -12.5, y: 16}
+    Position: {x: -14.25, y: 16}
     Z: 6
     Dir: 4
     Pending: 0

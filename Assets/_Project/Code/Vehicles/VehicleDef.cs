@@ -44,6 +44,13 @@ namespace HiddenHarbours.Vehicles
                  "she cannot be drawn OR driven — the wheelbase and lock angles live there.")]
         public VehicleMeshDef Mesh;
 
+        [Tooltip("The paint jobs this model comes in (one VehiclePaintSchemeDef per file, baked against Mesh). " +
+                 "A placement that names none wears one of these, picked from the world seed and the " +
+                 "placement's stable key (VehiclePaintPick); empty means every one wears the mesh's own colours. " +
+                 "The list's length and order are part of the pick: editing it re-deals which parked truck wears which " +
+                 "paint (nothing is saved, so that is a look change, not a broken save).")]
+        public VehiclePaintSchemeDef[] PaintSchemes = System.Array.Empty<VehiclePaintSchemeDef>();
+
         [Header("Mass & power")]
         [Tooltip("Kerb mass. Not yet used by the kinematic drive model — recorded because the ferry, " +
                  "the wharf crane and any future load limit will all ask, and because a one-tonne " +
@@ -180,6 +187,26 @@ namespace HiddenHarbours.Vehicles
 
         [Tooltip("Degrees of heading error that mean full lock. Smaller is twitchier.")]
         [Min(0f)] public float RouteSteerGainDegrees = 20f;
+
+        [Header("Implement (pallet forks)")]
+        [Tooltip("The forks she carries (implement.*), or none. With none she is an ordinary machine and " +
+                 "the lift control does nothing.")]
+        public ForkImplementDef Forks;
+
+        [Tooltip("The name of the fork mount on her body: the anchor a body's rig and sidecar publish for the " +
+                 "fork heel. Recorded so a baker can fill ForkMountLocal from the art; a hand-placed value is " +
+                 "used until then.")]
+        public string ForkMountName = "fork_heel";
+
+        [Tooltip("Where the fork heel (the backrest face, centred between the blades) sits on her body, in " +
+                 "her own frame: metres, +y = her nose, +x = her right. The blades run forward from it.")]
+        public Vector2 ForkMountLocal;
+
+        [Tooltip("The sliding fittings on her body that rise with the forks, the carriage first. The first " +
+                 "travels the forks' own lift (metres above their lowest); each other one travels the same " +
+                 "share of its own baked path, which is how a telescoping mast's inner rails keep the rig's " +
+                 "ratio. Empty = nothing drawn moves with the lift.")]
+        public string[] ForkLiftSlots = System.Array.Empty<string>();
 
         [Header("Camera")]
         [Tooltip("How much world the camera shows while driving her, in metres of height. Wider than " +

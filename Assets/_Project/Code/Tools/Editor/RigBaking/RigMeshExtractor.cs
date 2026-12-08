@@ -996,6 +996,66 @@ namespace HiddenHarbours.Tools.RigBaking
                         "return out;})()",
                 },
 
+                // The sedan: the same per-pose `makeMats(s)` and the same used-set filter. On Node her
+                // rest build names 15 of 16 materials; `glow` is the night lamp and drops out.
+                ["sedanIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
+                // The family van: the sedan's per-pose `makeMats(s)` and the same used-set filter. On
+                // Node her rest build names 15 of 16 materials; `glow` is the night lamp and drops out.
+                ["familyVanIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
+                // The SUV: the same per-pose `makeMats(s)` and used-set filter. On Node her rest build
+                // also names 15 of 16 materials; `glow` is the night lamp and drops out.
+                ["suvIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
+                // The compact tractor: the same per-pose `makeMats(s)` and used-set filter. On Node her
+                // rest build names 11 of 13 materials; `glow` (night) and `lensA` drop out.
+                ["tractorIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
+                // The forklift: the same per-pose `makeMats(s)` and used-set filter. On Node her rest
+                // build names 12 of 13 materials; `glow` (night) drops out.
+                ["forkliftIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
                 // ---- the OTTER 8x8 — the second road vehicle, and the first amphibian ----------
                 // Same gap and the same fix as the Dually's above: no `MATS` const, because her table
                 // is built per-pose by `makeMats(s)` off her paint and weather axes. The expression is
@@ -1372,7 +1432,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Hosted by the crustacean rig because it is the one catch rig with a 3D light; the
                 // shellfish rig is a flat 2D stamper with no camera, gain or light of its own.
                 //   · lobster, crab — the rig's OWN builder at its OWN held pose, exactly the call its
-                //     render() makes for a held cell (crustaceanRig2.js:406: frame 0, scale 1, sway
+                //     render() makes for a held cell (crustaceanRig2.js:427: frame 0, scale 1, sway
                 //     -0.10, plus HELD_ROLL for the crab), the faces and plots moved so the grip the
                 //     builder returns is the origin (the bucket's pattern);
                 //   · green_crab — the crab, its ramps passed through the coast kit's OWN crabMap

@@ -97,7 +97,9 @@ namespace HiddenHarbours.App.Editor
                            "back behind the counter for the afternoon"),
                         At(18.00f, StPetersRoutines.StationGreenA, RoutineActivity.Recreation,
                            "the green in the evening — the half of the day the village is a place to be IN"),
-                        At(21.50f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
+                        At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
+                           "off the green and into the tavern for the last of the evening, a stool at the bar"),
+                        At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
 
@@ -115,9 +117,11 @@ namespace HiddenHarbours.App.Editor
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
                            "back behind the counter"),
-                        At(19.00f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
+                        At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
-                        At(21.00f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
+                        At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
+                           "her talk on the green done, across the road to the tavern, the round table by the stove"),
+                        At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
 
@@ -132,15 +136,17 @@ namespace HiddenHarbours.App.Editor
                            "out on the farmhouse step before school"),
                         At(8.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "down the lane and in — the schoolhouse door faces the green, so you see it open"),
-                        At(12.00f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
-                           "her dinner at the store, the first of the noon queue"),
+                        At(12.25f, StPetersRoutines.StationTavernTableB, RoutineActivity.Errand,
+                           "her dinner hour in the tavern, the one place open at noon with a table to sit at"),
                         At(13.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "afternoon lessons"),
                         At(17.50f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Recreation,
                            "out the painted dirt path west to the head of the flats: the sun goes down " +
                            "over the bar, and this is the only place on the island you can watch it"),
-                        At(20.50f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
-                           "the long walk back up the island in the dusk, and in"),
+                        At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
+                           "back up the island in the dusk and into the tavern on the way home"),
+                        At(22.25f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
+                           "up the lane and in"),
                     }),
 
             // -----------------------------------------------------------------------------------------
@@ -161,7 +167,9 @@ namespace HiddenHarbours.App.Editor
                            "back out west for the afternoon tide"),
                         At(19.00f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),
-                        At(21.00f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
+                        At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
+                           "off the green and into the tavern, the middle stool"),
+                        At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
 
@@ -182,8 +190,10 @@ namespace HiddenHarbours.App.Editor
                         At(15.00f, StPetersRoutines.StationWharfHead, RoutineActivity.Recreation,
                            "back out to the pier head with a rod. He is who is there when you come home " +
                            "under power", doingAsset: "WharfRodActivity"),
-                        At(19.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
-                           "the whole island again, in the dusk, and in"),
+                        At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
+                           "the whole island again in the dusk, and into the tavern at the end of it"),
+                        At(22.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
+                           "across the green and in"),
                     }),
 
             // -----------------------------------------------------------------------------------------
@@ -219,6 +229,29 @@ namespace HiddenHarbours.App.Editor
                            "south side, in the last of the light"),
                         At(20.00f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
                            "in off the garden onto her own step, on her own ground, for the night"),
+                    }),
+
+            // -----------------------------------------------------------------------------------------
+            new Day("HubertGaudet", "routine.hubert_gaudet", walkSpeed: 1.10f, jitterMinutes: 3f,
+                    why: "the tavern keeper LIVES OVER THE TAVERN (owner 2026-12-03: \"a new resident, create " +
+                         "an apartment above it\"). He opens the door at noon and keeps the bar until midnight, " +
+                         "then up the backroom stair to bed; his mornings are the island's like anyone's. " +
+                         "Since round 8 (owner 2026-12-04: the flat can be visited) his home is really upstairs: " +
+                         "his bed, his armchair and his stove are stations on the flat's storey",
+                    new[]
+                    {
+                        At(0.25f, StPetersRoutines.StationTavernFlatBed, RoutineActivity.Home,
+                           "the bar shut and swept, through the backroom and up the stair to bed"),
+                        At(8.00f, StPetersRoutines.StationTavernFlatArmchair, RoutineActivity.Home,
+                           "up with the light: his tea in the armchair by the front window"),
+                        At(8.75f, StPetersRoutines.StationStoreCustomerA, RoutineActivity.Errand,
+                           "his morning errand: down the lane to LeBlanc's while the counter is quiet"),
+                        At(9.25f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
+                           "and on to the post office for the mail before he opens"),
+                        At(9.75f, StPetersRoutines.StationTavernFlatKitchen, RoutineActivity.Home,
+                           "home through the back and up to his own stove for a bite before he opens"),
+                        At(12.00f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
+                           "behind the bar at noon when the door opens, and there until it shuts at midnight"),
                     }),
         };
 

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: contract.character_iso10
   SourceRig: docs/art/rigs/character/rig10/Art/characterIsoRig10.js (characterIsoRig10
     10.3)
-  SourceRigSha256: d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8
+  SourceRigSha256: b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447
   Fields:
   - Name: shape
     Kind: 0

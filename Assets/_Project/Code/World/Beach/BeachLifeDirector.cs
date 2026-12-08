@@ -210,7 +210,8 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>
-        /// This routine's place among the routines being lived in its region, by id. Ordering by id
+        /// This routine's place among the routines being lived in its region that could ever be given
+        /// an outing (<see cref="BeachPlanning.CouldEverGo"/>), by id. Ordering by id
         /// (not by scene order, which nothing promises) is what makes two people's lines the same on
         /// every run of the same day.
         /// </summary>
@@ -228,6 +229,8 @@ namespace HiddenHarbours.World
                     RoutineDef r = v != null ? v.Routine : null;
                     if (r == null || string.IsNullOrEmpty(r.Id)) continue;
                     if (!string.Equals(r.RegionId, routine.RegionId, System.StringComparison.Ordinal)) continue;
+                    // Only people whose day can reach the sand hold a place on the lines.
+                    if (!BeachPlanning.CouldEverGo(r, _activities, r.RegionId)) continue;
                     if (!_roster.Contains(r.Id)) _roster.Add(r.Id);
                 }
                 _roster.Sort(System.StringComparer.Ordinal);

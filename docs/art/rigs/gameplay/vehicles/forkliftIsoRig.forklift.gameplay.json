@@ -1,0 +1,142 @@
+{
+  "rig": "forkliftIsoRig.js",
+  "exportSymbol": "ForkliftIso",
+  "variant": "forklift",
+  "schema": "hidden-harbours-gameplay/forklift/v1",
+  "derivedFromRigSha256": "a0af4dcc1e4f561ab59d268f3d7e11219978438be5c425e60861a757964cc654",
+  "kind": "road_vehicle",
+  "label": "Forklift",
+  "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
+  "status": "Integration candidate: baked, driveable, not placed in any region. The carriage and tines slide as a fitting; nothing lifts with them yet.",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "origin": "ground beneath the centre of the wheelbase (z=0 is the ground)",
+    "axes": "+x curb/right side, +y toward the forks, +z up",
+    "at_rest": "steer 0, lift 0 (carriage and tines lowered, inner rails down)",
+    "pivot_px": { "x": 112, "y": 150, "cell": [224, 224] }
+  },
+  "BODY": {
+    "key": "forklift",
+    "label": "Forklift",
+    "kind": "sit-down counterbalance forklift, 1980s-2000s, LPG, open operator station under a slatted overhead guard, two-stage mast",
+    "loa_m": 2.4,
+    "loa_with_forks_m": 3.46,
+    "body_width_m": 1.15,
+    "width_over_hubs_m": 1.15,
+    "height_m": 2.1,
+    "height_over_beacon_m": 2.2,
+    "wheelbase_m": 1.6,
+    "wheels": 4,
+    "collider_bbox": {
+      "x": [-0.576, 0.576],
+      "y": [-1.172, 1.145],
+      "z": [0, 2.2],
+      "_note": "Node bounds at rest of everything except the carriage group: x over the body and hubs, y bumper back to the inner mast rails, z ground to the beacon. The carriage, backrest and tines are NOT in this box; their own box is FORKS.bbox_lowered."
+    },
+    "ground_clearance_m": { "frame": 0.14, "counterweight_bumper": 0.12, "steer_axle": 0.16, "tines_lowered": 0.04 },
+    "counterweight": { "y": [-1.16, -0.78], "z": [0.12, 1.02], "_note": "no cargo slot on the counterweight; the LPG bottle sits on it" },
+    "travelF": 0,
+    "travelR": 0,
+    "provenance": "BODIES.forklift + G; length G.cwt.y[0] .. G.forks.shankY[1]; width 2*G.hw"
+  },
+  "OPERATOR": {
+    "_what": "an open station: the driver sits on the engine cover under the overhead guard and is drawn, there is no cab",
+    "seat": { "id": "driver_seat", "seat_ref": [0, -0.28, 1.05] },
+    "steering_wheel": { "centre": [0, 0.42, 1.24], "radius": 0.17, "spinner_knob": true },
+    "levers": { "count": 2, "side": "curb (+x) of the column", "_note": "lift and tilt; drawn, not posed" },
+    "floor": { "z": 0.485, "y": [-0.08, 0.62] },
+    "step": { "side": "street (-x)", "centre": [-0.5375, 0.18, 0.3] },
+    "overhead_guard": { "posts_x_abs": [0.48, 0.53], "front_posts_y": [0.7, 0.76], "rear_posts_y": [-0.86, -0.8], "top_z": 2.1, "slats": 6, "_note": "obstruction: nothing may be carried through the posts" }
+  },
+  "SEATS": [
+    { "id": "driver_seat", "kind": "pan seat on the engine cover", "role": "driver", "seat_ref": [0, -0.28, 1.05] }
+  ],
+  "SUSPENSION": {
+    "travel_m": { "front": 0, "rear": 0 },
+    "formula": "none: solid tyres on rigid axles",
+    "applies_to": "nothing"
+  },
+  "WHEELS": {
+    "_per_axle": "Two radii: the front (driven) axle and the rear (steer) axle roll on different solid tyres. `roll` is revolutions of the FRONT wheel; the rear wheels turn roll * front/rear.",
+    "radius_m": { "front": 0.29, "rear": 0.23 },
+    "tire_width_m": { "front": 0.21, "rear": 0.16 },
+    "track_m": { "front": 0.88, "rear": 0.88 },
+    "list": [
+      { "id": "FL", "centre": [-0.44, 0.8, 0.29], "radius": 0.29, "role": "drive" },
+      { "id": "FR", "centre": [0.44, 0.8, 0.29], "radius": 0.29, "role": "drive" },
+      { "id": "RL", "centre": [-0.44, -0.8, 0.23], "radius": 0.23, "role": "steer" },
+      { "id": "RR", "centre": [0.44, -0.8, 0.23], "radius": 0.23, "role": "steer" }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [-1, 1],
+    "steered_axle": "rear",
+    "max_inner_degrees": 78,
+    "max_outer_degrees": 52.67,
+    "sign": "+1 is a full LEFT turn; the rear wheels then yaw NEGATIVE (leading edge to the right)",
+    "ackermann": true,
+    "ackermann_track_m": 0.88,
+    "turn_radius_to_front_axle_centre_m": 0.78,
+    "tail_swing_radius_m": 2.384,
+    "_note": "The front (drive) axle is fixed in yaw: the machine pivots about a centre on the front axle line and the counterweight swings OUT of the turn. Radii at full lock, measured from the rig's own lock angles."
+  },
+  "TOW": {
+    "_what": "a tow slot in the counterweight bumper is drawn; nothing couples to it.",
+    "tow_slot": { "pos": [0, -1.172, 0.36] },
+    "three_point_linkage": "absent"
+  },
+  "MAST": {
+    "_what": "two stages. The outer rails stand on the body; the inner rails slide up by half the lift; the carriage group (FORKS) slides up by the full lift. All on one axis.",
+    "lift_param": "lift",
+    "lift_axis": { "name": "z_up", "vector": [0, 0, 1] },
+    "outer_rails": { "x_abs": [0.27, 0.33], "y": [1.05, 1.13], "z": [0.1, 2.05], "moves": false },
+    "inner_rails": { "fitting_slot": "MastInner", "x_abs": [0.21, 0.265], "y": [1.065, 1.145], "z_lowered": [0.12, 2.02], "travel_m": 1.5 },
+    "tilt": "absent: no tilt is modelled; the tilt cylinders are drawn fixed",
+    "side_shift": "absent",
+    "provenance": "G.mast; inner travel G.forks.innerTravel = G.forks.travel / 2"
+  },
+  "FORKS": {
+    "_what": "the carriage (two bars and a plate), the load backrest and two tines, ONE rigid group. Slides along one axis.",
+    "fitting_slot": "Forks",
+    "lift_param": "lift",
+    "lift_axis": { "name": "z_up", "vector": [0, 0, 1] },
+    "travel_m": 3.0,
+    "rest": "lowered: lift 0, the tine undersides 0.04 m off the ground",
+    "fork_heel": [0, 1.24, 0.08],
+    "fork_heel_note": "anchor `fork_heel`: the carriage heel, where the shank face meets the tine top, on the centreline, at lift 0. At lift t it is fork_heel + [0, 0, 3.0*t]; at full lift the tine tops stand 3.08 m off the ground.",
+    "load_centre": [0, 1.74, 0.08],
+    "load_centre_m": 0.5,
+    "tines": { "x_centres": [-0.3, 0.3], "width": 0.1, "length": 1.07, "thickness": 0.04, "spacing": "fixed at 0.60 m centres; adjustment absent" },
+    "backrest": { "y": [1.16, 1.18], "top_z_lowered": 1.22 },
+    "bbox_lowered": { "x": [-0.42, 0.42], "y": [1.11, 2.3], "z": [0.04, 1.22] },
+    "carrier": null,
+    "carrier_note": "no forklift carrier exists in the island supply carrier data (only carrier.tractor_forks); none is invented here.",
+    "provenance": "G.forks; heel = [0, G.forks.shankY[1], G.forks.tineZ[1]]"
+  },
+  "LIGHTS": {
+    "work_lamps": [[-0.465, 0.804, 1.905], [0.465, 0.804, 1.905]],
+    "taillights": [[-0.45, -1.168, 0.88], [0.45, -1.168, 0.88]],
+    "beacon": [0.42, -0.86, 2.2],
+    "night_swap": "work lamp lenses paint head by day and glow at night; the mesh carries the day pass"
+  },
+  "INTERACT": [
+    { "id": "drive", "action": "enter_drive", "at": "driver_seat", "anchor": "step", "reach_point": [-1.09, 0.18, 0], "visible_facings": ["NE", "E", "SE"] }
+  ],
+  "_interact_notes": {
+    "reach_point": "a ground-level standing spot beside the step: x is the measured half-width over the body and hubs (0.576) plus 0.51 m, the fleet's door offset, rounded; y is the step's centre. Not validated against terrain."
+  },
+  "_excluded": {
+    "cab": "there is none; the driver is in the open under the guard and is drawn on the seat.",
+    "lifting": "the carriage and inner rails slide as poses and bake as fittings; nothing picks up, carries or sets down a load yet.",
+    "tilt": "no mast tilt is modelled.",
+    "FLOAT": "a forklift does not float.",
+    "badges": "no badges, decals or lettering anywhere."
+  },
+  "_integration": {
+    "seat": "SEATS.driver_seat is the open seat the drive interaction happens at, so the driver is shown (the seated drive pose).",
+    "forks": "the Forks and MastInner fittings are Slides on lift with no door group: they stay lowered until a lifting change drives both (MastInner at half the carriage's travel).",
+    "steering": "the mesh's SteeredAxle is Rear: the controller pivots her about the front axle and poses the rear wheels negated."
+  }
+}

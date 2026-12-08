@@ -1,0 +1,731 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-bake@1",
+ "scene": "keyscene.nmc_the_falls",
+ "record": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_the_falls.asset",
+ "recordSource": "HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_the_falls/scene.json, 24021 bytes, sha256 84a30ea30e0ae7a856446d6498468aed55e98eae625b3ae91be317bc41e3ead9",
+ "recordPlaced": 0,
+ "kit": {
+  "folder": "docs/art/rigs/nmc-set-pieces-kit",
+  "global": "NmcSetPieces",
+  "version": "1.4.0",
+  "scripts": [
+   {
+    "path": "lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "nmcSetPieces.js",
+    "sha256Lf": "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"
+   }
+  ]
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "ppu": 32,
+  "elevationDeg": 40
+ },
+ "folder": "Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TheFalls",
+ "held": [],
+ "sprites": [
+  {
+   "sprite": "nmc_the_falls_water",
+   "file": "nmc_the_falls_water.png",
+   "guid": "4335779d601924c4f3ffec73148e4ab3",
+   "spriteFileId": "2130097711884746315",
+   "piece": "cascade",
+   "dir": 0,
+   "optionsJson": "{\"edges\":[[-6,-2.72,2.58],[-5.75,-2.74,2.56],[-5.5,-2.75,2.53],[-5.25,-2.77,2.51],[-5,-2.79,2.49],[-4.75,-2.82,2.46],[-4.5,-2.84,2.44],[-4.25,-2.86,2.44],[-4,-2.89,2.41],[-3.75,-2.91,2.39],[-3.5,-2.91,2.39],[-3.25,-2.92,2.4],[-3,-2.94,2.4],[-2.75,-2.96,2.42],[-2.5,-2.97,2.43],[-2.25,-3,2.44],[-2,-3.01,2.47],[-1.75,-3.02,2.52],[-1.5,-3.04,2.56],[-1.25,-3.05,2.65],[-1,-3.04,2.76],[-0.75,-3.05,2.85],[-0.5,-3.07,2.93],[-0.25,-3.08,3.04],[0,-3.09,3.13],[0.25,-3.11,3.21],[0.5,-3.12,3.3],[0.75,-3.13,3.37],[1,-3.12,3.44],[1.25,-3.14,3.5],[1.5,-3.15,3.55],[1.75,-3.14,3.62],[2,-3.13,3.69],[2.25,-3.13,3.75],[2.5,-3.12,3.82],[2.75,-3.11,3.91],[3,-3.12,4],[3.25,-3.13,4.11],[3.5,-3.16,4.22],[3.75,-3.19,4.35],[4,-3.24,4.48],[4.25,-3.29,4.61],[4.5,-3.36,4.74],[4.75,-3.43,4.87],[5,-3.5,5],[5.25,-3.57,5.13],[5.5,-3.64,5.24],[5.75,-3.69,5.35],[6,-3.74,5.44],[6.25,-3.79,5.53],[6.5,-3.82,5.6],[6.75,-3.85,5.67],[7,-3.88,5.72],[7.25,-3.89,5.75],[7.5,-3.89,5.77],[7.75,-3.89,5.77],[8,-3.87,5.77],[8.25,-3.84,5.76],[8.5,-3.81,5.77],[8.75,-3.79,5.76],[9,-3.77,5.77]],\"x0\":-5.5,\"x1\":8.5,\"seed\":29}",
+   "w": 220,
+   "h": 244,
+   "pivotX": 169,
+   "pivotY": 159,
+   "rgbaSha256": "87002e46db645769a8610d55a052816ef1d2f27668516547a34c8037a0355b12",
+   "usedBy": [
+    "structure.nmc_the_falls_water"
+   ]
+  },
+  {
+   "sprite": "nmc_falls_deck",
+   "file": "nmc_falls_deck.png",
+   "guid": "ab93d5c258d72b2fe208ee307d61707d",
+   "spriteFileId": "8405139590509084358",
+   "piece": "fallsDeck",
+   "dir": 0,
+   "optionsJson": "{\"len\":7.211,\"width\":3,\"deck\":3.4,\"ground\":[1.99,1.65,1.26,0.9],\"yaw\":-146.31,\"side\":1}",
+   "w": 246,
+   "h": 237,
+   "pivotX": 123,
+   "pivotY": 184,
+   "rgbaSha256": "442126f8eeb2e6979527268996bb77e3110ba2a9b1227b54cfdb837456f3ec10",
+   "usedBy": [
+    "structure.nmc_falls_deck"
+   ]
+  },
+  {
+   "sprite": "nmc_falls_deck_landing",
+   "file": "nmc_falls_deck_landing.png",
+   "guid": "ca5be67c17f7211788016eb90cb709af",
+   "spriteFileId": "3035280394034399186",
+   "piece": "boardwalk",
+   "dir": 0,
+   "optionsJson": "{\"len\":4.24,\"width\":1.8,\"deck\":3.2,\"ground\":[2.7,2.7,2.54,2.27,1.99],\"rail\":-1,\"yaw\":-105.95}",
+   "w": 98,
+   "h": 164,
+   "pivotX": 49,
+   "pivotY": 154,
+   "rgbaSha256": "4ce444fc16c1e8f910fa76218918fec9cd93c9cbe91d812b5678a76404f608ed",
+   "usedBy": [
+    "structure.nmc_falls_deck_landing"
+   ]
+  },
+  {
+   "sprite": "nmc_lookout_rail",
+   "file": "nmc_lookout_rail.png",
+   "guid": "ed16316b60b2cdb2c9902e6c57884624",
+   "spriteFileId": "2306956511173558646",
+   "piece": "guardRail",
+   "dir": 0,
+   "optionsJson": "{\"len\":12,\"yaw\":0}",
+   "w": 388,
+   "h": 27,
+   "pivotX": 194,
+   "pivotY": 26,
+   "rgbaSha256": "96b6af4007559043ffd77583b01a4e5bc4df1f321f792739968a6ec264957106",
+   "usedBy": [
+    "prop.nmc_lookout_rail"
+   ]
+  },
+  {
+   "sprite": "nmc_lookout_bench",
+   "file": "nmc_lookout_bench.png",
+   "guid": "1d30b9585f635a0e45dba477a5e27694",
+   "spriteFileId": "1008914452976462738",
+   "piece": "bench",
+   "dir": 0,
+   "optionsJson": "{}",
+   "w": 58,
+   "h": 22,
+   "pivotX": 29,
+   "pivotY": 17,
+   "rgbaSha256": "c12c1e1d4dea62df6b27a347ad41ec9cea495868abb19ff3672c5428c079cffe",
+   "usedBy": [
+    "prop.nmc_lookout_bench"
+   ]
+  },
+  {
+   "sprite": "nmc_falls_sign",
+   "file": "nmc_falls_sign.png",
+   "guid": "8c941a996db3002d60cb3d340fe896da",
+   "spriteFileId": "3656064614128201775",
+   "piece": "signBoard",
+   "dir": 4,
+   "optionsJson": "{\"words\":\"words.nmc_falls_sign\"}",
+   "w": 52,
+   "h": 54,
+   "pivotX": 26,
+   "pivotY": 53,
+   "rgbaSha256": "1a212763b1748224a4eed3d948598e0844eec89a6074dac9291bbf9916dd4d03",
+   "usedBy": [
+    "prop.nmc_falls_sign"
+   ]
+  }
+ ],
+ "placements": [
+  {
+   "id": "structure.nmc_the_falls_water",
+   "sprite": "nmc_the_falls_water",
+   "piece": "cascade",
+   "atX": -275.5,
+   "atY": 197.3,
+   "z": 0,
+   "dir": 0,
+   "hasSortY": 1,
+   "sortY": 203.5,
+   "layer": "water",
+   "standsOn": "ground",
+   "walk": "the blocks and shelves are rock, standable; the water is not walkable",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  },
+  {
+   "id": "structure.nmc_falls_deck",
+   "sprite": "nmc_falls_deck",
+   "piece": "fallsDeck",
+   "atX": -266,
+   "atY": 206,
+   "z": 0,
+   "dir": 0,
+   "hasSortY": 1,
+   "sortY": 203,
+   "layer": "raised",
+   "standsOn": "ground",
+   "walk": "deck; the railing blocks on three sides; open to its landing",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  },
+  {
+   "id": "structure.nmc_falls_deck_landing",
+   "sprite": "nmc_falls_deck_landing",
+   "piece": "boardwalk",
+   "atX": -262.5,
+   "atY": 209.75,
+   "z": 0,
+   "dir": 0,
+   "hasSortY": 1,
+   "sortY": 208,
+   "layer": "raised",
+   "standsOn": "ground",
+   "walk": "deck; the rail blocks",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  },
+  {
+   "id": "prop.nmc_lookout_rail",
+   "sprite": "nmc_lookout_rail",
+   "piece": "guardRail",
+   "atX": -282,
+   "atY": 175.5,
+   "z": 5.4,
+   "dir": 0,
+   "hasSortY": 1,
+   "sortY": 175.5,
+   "layer": "raised",
+   "standsOn": "ground",
+   "walk": "solid",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  },
+  {
+   "id": "prop.nmc_lookout_bench",
+   "sprite": "nmc_lookout_bench",
+   "piece": "bench",
+   "atX": -285,
+   "atY": 174.2,
+   "z": 5.4,
+   "dir": 0,
+   "hasSortY": 0,
+   "sortY": 0,
+   "layer": "raised",
+   "standsOn": "ground",
+   "walk": "solid; sit",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  },
+  {
+   "id": "prop.nmc_falls_sign",
+   "sprite": "nmc_falls_sign",
+   "piece": "signBoard",
+   "atX": -281.2,
+   "atY": 172.6,
+   "z": 5.4,
+   "dir": 4,
+   "hasSortY": 0,
+   "sortY": 0,
+   "layer": "raised",
+   "standsOn": "ground",
+   "walk": "solid",
+   "lightsJson": "",
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
+  }
+ ],
+ "gameplay": [
+  {
+   "sprite": "nmc_the_falls_water",
+   "piece": "cascade",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/cascade.gameplay.json",
+   "id": "structure.nmc_the_falls_water",
+   "layer": "water",
+   "walk": "the blocks and shelves are rock, standable; the water is not walkable",
+   "mount": "river bed",
+   "bounds": {
+    "x": [
+     -5.272,
+     1.59
+    ],
+    "y": [
+     -4.475,
+     4.901
+    ],
+    "z": [
+     0,
+     3.366
+    ]
+   },
+   "colliders": [],
+   "anchors": {
+    "lip": [
+     -2.8,
+     0,
+     2.9
+    ],
+    "foot": [
+     1.75,
+     0,
+     0.58
+    ],
+    "levels": [
+     2.9,
+     2.15,
+     1.35,
+     0.58
+    ],
+    "lips": [
+     [
+      -2.8,
+      0.5
+     ],
+     [
+      -0.8,
+      0.45
+     ],
+     [
+      1.2,
+      0.55
+     ]
+    ],
+    "blocks": [
+     {
+      "lip": 0,
+      "at": [
+       -3.195,
+       -3.084
+      ],
+      "r": [
+       0.5,
+       0.832
+      ],
+      "top": 3.02
+     },
+     {
+      "lip": 0,
+      "at": [
+       -2.788,
+       -0.485
+      ],
+      "r": [
+       0.5,
+       0.382
+      ],
+      "top": 3.02
+     },
+     {
+      "lip": 0,
+      "at": [
+       -3.062,
+       2.517
+      ],
+      "r": [
+       0.5,
+       0.859
+      ],
+      "top": 3.02
+     },
+     {
+      "lip": 1,
+      "at": [
+       -1.197,
+       -3.292
+      ],
+      "r": [
+       0.5,
+       0.716
+      ],
+      "top": 2.27
+     },
+     {
+      "lip": 1,
+      "at": [
+       -1.015,
+       -1.46
+      ],
+      "r": [
+       0.5,
+       0.295
+      ],
+      "top": 2.27
+     },
+     {
+      "lip": 1,
+      "at": [
+       -0.928,
+       1.068
+      ],
+      "r": [
+       0.5,
+       0.472
+      ],
+      "top": 2.27
+     },
+     {
+      "lip": 2,
+      "at": [
+       1.117,
+       0.209
+      ],
+      "r": [
+       0.5,
+       0.358
+      ],
+      "top": 1.47
+     },
+     {
+      "lip": 2,
+      "at": [
+       0.825,
+       3.706
+      ],
+      "r": [
+       0.5,
+       0.742
+      ],
+      "top": 1.47
+     }
+    ],
+    "shelves": [
+     {
+      "lip": 0,
+      "bank": "south",
+      "at": [
+       -3.815,
+       -3.506
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 3.12
+     },
+     {
+      "lip": 0,
+      "bank": "north",
+      "at": [
+       -3.681,
+       3.016
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 3.2
+     },
+     {
+      "lip": 1,
+      "bank": "south",
+      "at": [
+       -1.748,
+       -3.598
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 2.37
+     },
+     {
+      "lip": 1,
+      "bank": "north",
+      "at": [
+       -1.588,
+       3.432
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 2.45
+     },
+     {
+      "lip": 2,
+      "bank": "south",
+      "at": [
+       0.25,
+       -3.686
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 1.57
+     },
+     {
+      "lip": 2,
+      "bank": "north",
+      "at": [
+       0.272,
+       4.088
+      ],
+      "r": [
+       0.95,
+       0.75
+      ],
+      "top": 1.65
+     }
+    ],
+    "note": "the blocks and shelves are rock (walkable, fishable from); the sound point sits at the foot (scene.json sound[])"
+   },
+   "light": null,
+   "notes": "Stand it at z 0 at the Falls (-275.5, 197.3). The rock is a collider; the water is the game’s. NmcSetPieces.paint(’cascade’, o) paints the water for pictures.",
+   "extra": {},
+   "surfaces": []
+  },
+  {
+   "sprite": "nmc_falls_deck",
+   "piece": "fallsDeck",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/fallsDeck.gameplay.json",
+   "id": "structure.nmc_falls_deck",
+   "layer": "raised",
+   "walk": "deck",
+   "mount": "piles",
+   "bounds": {
+    "x": [
+     -3.832,
+     3.842
+    ],
+    "y": [
+     -3.248,
+     3.248
+    ],
+    "z": [
+     0,
+     5.601
+    ]
+   },
+   "colliders": [],
+   "anchors": {
+    "deck": 3.4,
+    "fishFrom": [
+     0,
+     -1.9,
+     3.4
+    ],
+    "note": "fish from the river rail: the Falls pool below",
+    "words": [
+     {
+      "id": "words.nmc_falls_notice",
+      "text": "",
+      "note": "the fishing notice; the game’s rules for the Falls, blank in pictures"
+     }
+    ]
+   },
+   "light": null,
+   "notes": "Heights above mean sea level: stand it at z 0 on its line off the north boardwalk’s west end.",
+   "extra": {},
+   "surfaces": []
+  },
+  {
+   "sprite": "nmc_falls_deck_landing",
+   "piece": "boardwalk",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
+   "id": "structure.nmc_town_boardwalk",
+   "layer": "raised",
+   "walk": "deck",
+   "mount": "piles",
+   "bounds": {
+    "x": [
+     -1.539,
+     1.539
+    ],
+    "y": [
+     -2.418,
+     2.444
+    ],
+    "z": [
+     0,
+     4.25
+    ]
+   },
+   "colliders": [],
+   "anchors": {
+    "deck": 3.2,
+    "width": 1.8,
+    "len": 4.24,
+    "rail": -1
+   },
+   "light": null,
+   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
+   "extra": {},
+   "surfaces": []
+  },
+  {
+   "sprite": "nmc_lookout_rail",
+   "piece": "guardRail",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/guardRail.gameplay.json",
+   "id": "prop.nmc_guard_rail",
+   "layer": "raised",
+   "walk": "solid",
+   "mount": "ground",
+   "bounds": {
+    "x": [
+     -6.07,
+     6.07
+    ],
+    "y": [
+     -0.07,
+     0.07
+    ],
+    "z": [
+     0,
+     1
+    ]
+   },
+   "colliders": [],
+   "anchors": {
+    "len": 12
+   },
+   "light": null,
+   "notes": "Stand it on the ground (z = the ground), turned by o.yaw.",
+   "extra": {},
+   "surfaces": []
+  },
+  {
+   "sprite": "nmc_lookout_bench",
+   "piece": "bench",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/bench.gameplay.json",
+   "id": "prop.nmc_bench",
+   "layer": "raised",
+   "walk": "solid",
+   "mount": "ground",
+   "bounds": {
+    "x": [
+     -0.9,
+     0.9
+    ],
+    "y": [
+     -0.32,
+     0.22
+    ],
+    "z": [
+     0,
+     0.9
+    ]
+   },
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.9,
+       -0.3
+      ],
+      [
+       0.9,
+       -0.3
+      ],
+      [
+       0.9,
+       0.3
+      ],
+      [
+       -0.9,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "anchors": {
+    "sit": [
+     0,
+     0.05,
+     0.44
+    ]
+   },
+   "light": null,
+   "notes": "Stand it facing the view (local +Y).",
+   "extra": {},
+   "surfaces": []
+  },
+  {
+   "sprite": "nmc_falls_sign",
+   "piece": "signBoard",
+   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/signBoard.gameplay.json",
+   "id": "prop.nmc_sign_board",
+   "layer": "raised",
+   "walk": "solid",
+   "mount": "ground",
+   "bounds": {
+    "x": [
+     -0.82,
+     0.82
+    ],
+    "y": [
+     -0.06,
+     0.3
+    ],
+    "z": [
+     0,
+     2.14
+    ]
+   },
+   "colliders": [],
+   "anchors": {
+    "words": [
+     {
+      "id": "words.nmc_falls_sign",
+      "text": "",
+      "note": "blank in pictures"
+     }
+    ]
+   },
+   "light": null,
+   "notes": "Stand it with its face (local +Y) to the path.",
+   "extra": {},
+   "surfaces": []
+  }
+ ],
+ "otherKits": [
+  {
+   "id": "rock.nmc_falls_block_0",
+   "kit": "PxRockIso2 and PxRockIso3 (cliff rock kit v6)",
+   "piece": "block"
+  },
+  {
+   "id": "rock.nmc_falls_block_1",
+   "kit": "PxRockIso2 and PxRockIso3 (cliff rock kit v6)",
+   "piece": "block"
+  },
+  {
+   "id": "rock.nmc_falls_block_2",
+   "kit": "PxRockIso2 and PxRockIso3 (cliff rock kit v6)",
+   "piece": "block"
+  },
+  {
+   "id": "rock.nmc_falls_block_3",
+   "kit": "PxRockIso2 and PxRockIso3 (cliff rock kit v6)",
+   "piece": "block"
+  },
+  {
+   "id": "rock.nmc_falls_block_4",
+   "kit": "PxRockIso2 and PxRockIso3 (cliff rock kit v6)",
+   "piece": "block"
+  }
+ ]
+}

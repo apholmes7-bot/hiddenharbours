@@ -25,10 +25,10 @@ MonoBehaviour:
     Activity: 1
     Why: "down the lane and in \u2014 the schoolhouse door faces the green, so you
       see it open"
-  - StartHour: 12
-    StationId: station.st_peters.store_customer_c
+  - StartHour: 12.25
+    StationId: station.st_peters.tavern_table_b
     Activity: 2
-    Why: her dinner at the store, the first of the noon queue
+    Why: her dinner hour in the tavern, the one place open at noon with a table to sit at
   - StartHour: 13.25
     StationId: station.st_peters.school_desk
     Activity: 1
@@ -38,9 +38,13 @@ MonoBehaviour:
     Activity: 3
     Why: 'out the painted dirt path west to the head of the flats: the sun goes down
       over the bar, and this is the only place on the island you can watch it'
-  - StartHour: 20.5
+  - StartHour: 19.75
+    StationId: station.st_peters.tavern_table_b
+    Activity: 3
+    Why: back up the island in the dusk and into the tavern on the way home
+  - StartHour: 22.25
     StationId: station.st_peters.home_farmhouse
     Activity: 0
-    Why: the long walk back up the island in the dusk, and in
+    Why: up the lane and in
   WalkSpeedMetresPerSecond: 1.05
   ScheduleJitterMinutes: 4

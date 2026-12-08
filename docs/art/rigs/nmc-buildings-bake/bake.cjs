@@ -115,4 +115,4 @@ if (require.main === module) {
   for (const b of BUILDINGS) bake(ctx, b, OUT, metas);
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (metas ? '' : ' (no metas: a scratch out dir)'));
 }
-module.exports = { load, png, BUILDINGS, bake, spriteMeta, readOr, textMeta };
+module.exports = { load, png, BUILDINGS, bake, spriteMeta, textMeta, readOr };

@@ -117,7 +117,9 @@ namespace HiddenHarbours.Tests.PlayMode
             ShowCatchScript script = look.ShowCatch;
             var clips = new List<CharacterSkinDef.SkinClip>(rig.Skin.Clips);
             var states = new List<string>(rig.Skin.MeshStates);
-            foreach (string key in new[] { look.LandClipKey, script.TurnClipKey, script.ClipKey, script.StowClipKey })
+            var keys = new List<string> { look.LandClipKey, script.TurnClipKey, script.ClipKey, script.StowClipKey };
+            if (script.StowClipKeysByFacing != null) keys.AddRange(script.StowClipKeysByFacing);   // the stow per facing
+            foreach (string key in keys)
             {
                 if (string.IsNullOrEmpty(key) || states.Contains(key)) continue;
                 clips.Add(Clip(key, FishingFrames)); states.Add(key);

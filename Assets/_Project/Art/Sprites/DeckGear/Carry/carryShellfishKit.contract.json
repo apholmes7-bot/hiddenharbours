@@ -1,0 +1,4336 @@
+{
+  "schema": "hidden-harbours/carry-shellfish-kit-contract@1",
+  "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "alpha": "binary",
+  "keyline": false,
+  "pivot": "each picture’s pivot is its ground point (a container: the ground under its middle; a bed: the middle of its near edge)",
+  "files": "relative to Assets/_Project/Art/Sprites/",
+  "pieces": [
+    {
+      "schema": "hidden-harbours/carry-shellfish-piece@1",
+      "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+      "key": "carryFishTray",
+      "id": "prop.carry_fish_tray",
+      "name": "Fish tray",
+      "what": "moulded plastic stacking fish box, 0.80 x 0.50 x 0.20 m, faded blue, a hand hole in each end: empty, part full and full of whole groundfish (cod and haddock) on ice",
+      "kind": "carry",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the ground under the middle of the container (on a deck: the deck point under it)",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "states": [
+        "empty",
+        "part",
+        "full"
+      ],
+      "dims": {
+        "length": 0.8,
+        "width": 0.5,
+        "height": 0.2,
+        "wall": 0.03,
+        "floor": 0.02
+      },
+      "top": 0.2,
+      "sortLine": "y-sort at the pivot (its ground point)",
+      "carry": {
+        "handsNeeded": 2,
+        "stance": "tray",
+        "emptyKg": 3.5,
+        "fullKg": 25,
+        "partFill": 0.5,
+        "weightKg": {
+          "empty": 3.5,
+          "part": 14.25,
+          "full": 25
+        },
+        "holds": "about 21.5 kg of whole groundfish and ice",
+        "grips": {
+          "gripL": [
+            0.4,
+            0,
+            0.15
+          ],
+          "gripR": [
+            -0.4,
+            0,
+            0.15
+          ]
+        },
+        "gripsAre": "metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end’s hand hold. gripL and gripR are the carrier’s left and right hand standing at the +y long side, facing the container (toward -y)",
+        "perPicture": "pictures[].grips: the two grips in each picture’s pixels from its top-left, and in metres (m)"
+      },
+      "standsOn": [
+        "ground",
+        "deck"
+      ],
+      "onDeck": "the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point",
+      "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+      "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+      "footprints": [
+        {
+          "dir": 0,
+          "showFaces": "N",
+          "points": [
+            [
+              0.4,
+              0.25
+            ],
+            [
+              -0.4,
+              0.25
+            ],
+            [
+              -0.4,
+              -0.25
+            ],
+            [
+              0.4,
+              -0.25
+            ]
+          ]
+        },
+        {
+          "dir": 1,
+          "showFaces": "NW",
+          "points": [
+            [
+              0.1061,
+              0.4596
+            ],
+            [
+              -0.4596,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              -0.4596
+            ],
+            [
+              0.4596,
+              0.1061
+            ]
+          ]
+        },
+        {
+          "dir": 2,
+          "showFaces": "W",
+          "points": [
+            [
+              -0.25,
+              0.4
+            ],
+            [
+              -0.25,
+              -0.4
+            ],
+            [
+              0.25,
+              -0.4
+            ],
+            [
+              0.25,
+              0.4
+            ]
+          ]
+        },
+        {
+          "dir": 3,
+          "showFaces": "SW",
+          "points": [
+            [
+              -0.4596,
+              0.1061
+            ],
+            [
+              0.1061,
+              -0.4596
+            ],
+            [
+              0.4596,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              0.4596
+            ]
+          ]
+        },
+        {
+          "dir": 4,
+          "showFaces": "S",
+          "points": [
+            [
+              -0.4,
+              -0.25
+            ],
+            [
+              0.4,
+              -0.25
+            ],
+            [
+              0.4,
+              0.25
+            ],
+            [
+              -0.4,
+              0.25
+            ]
+          ]
+        },
+        {
+          "dir": 5,
+          "showFaces": "SE",
+          "points": [
+            [
+              -0.1061,
+              -0.4596
+            ],
+            [
+              0.4596,
+              0.1061
+            ],
+            [
+              0.1061,
+              0.4596
+            ],
+            [
+              -0.4596,
+              -0.1061
+            ]
+          ]
+        },
+        {
+          "dir": 6,
+          "showFaces": "E",
+          "points": [
+            [
+              0.25,
+              -0.4
+            ],
+            [
+              0.25,
+              0.4
+            ],
+            [
+              -0.25,
+              0.4
+            ],
+            [
+              -0.25,
+              -0.4
+            ]
+          ]
+        },
+        {
+          "dir": 7,
+          "showFaces": "NE",
+          "points": [
+            [
+              0.4596,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              0.4596
+            ],
+            [
+              -0.4596,
+              0.1061
+            ],
+            [
+              0.1061,
+              -0.4596
+            ]
+          ]
+        }
+      ],
+      "pictures": [
+        {
+          "name": "CarryFishTray_Empty_N",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_N.png",
+          "state": "empty",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "819ba31607ce5fc42c97f04caadfe55c",
+          "fileID": "-5983018917249133677",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_NW",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_NW.png",
+          "state": "empty",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "d8909c6f7f7e39df3b275888c7adbe07",
+          "fileID": "-199852599913195146",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_W",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_W.png",
+          "state": "empty",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "7aa98427427c983170a06b6e9b378768",
+          "fileID": "2870660738623113227",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_SW",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_SW.png",
+          "state": "empty",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "f70c5ec7547eda0883e33a8eea2540a5",
+          "fileID": "7407469547043797403",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_S",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_S.png",
+          "state": "empty",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "e69d7e32fa92ed50496137dae919589b",
+          "fileID": "-3218569804837271958",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_SE",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_SE.png",
+          "state": "empty",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "033ee98622e74067af15b202f5799c64",
+          "fileID": "-5647347839395062283",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_E",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_E.png",
+          "state": "empty",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "c75c2b569a7e47f11f7e1ff6857e67dd",
+          "fileID": "2767598972305465432",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Empty_NE",
+          "file": "DeckGear/Carry/CarryFishTray_Empty_NE.png",
+          "state": "empty",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "8d70d0cedf5fd26cee4aeb58a435869c",
+          "fileID": "3044444917128413233",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_N",
+          "file": "DeckGear/Carry/CarryFishTray_Part_N.png",
+          "state": "part",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "993b1498d0e5c9a33a1852605cd8b4e3",
+          "fileID": "7282088633640629816",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_NW",
+          "file": "DeckGear/Carry/CarryFishTray_Part_NW.png",
+          "state": "part",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "eb84c79e6d7e713f0e6e577851402642",
+          "fileID": "869398206117186791",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_W",
+          "file": "DeckGear/Carry/CarryFishTray_Part_W.png",
+          "state": "part",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "93b6480927415de4d51079909d7ec187",
+          "fileID": "-3185729785510563967",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_SW",
+          "file": "DeckGear/Carry/CarryFishTray_Part_SW.png",
+          "state": "part",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "ff37d46cfca1b317598505b8da1fb4e7",
+          "fileID": "-553162574388891387",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_S",
+          "file": "DeckGear/Carry/CarryFishTray_Part_S.png",
+          "state": "part",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "8add5fd3e30055e74ba310ee712ae140",
+          "fileID": "-3109984616063189299",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_SE",
+          "file": "DeckGear/Carry/CarryFishTray_Part_SE.png",
+          "state": "part",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "012859188488930b6f6993fe89fc3d21",
+          "fileID": "2853697159047489040",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_E",
+          "file": "DeckGear/Carry/CarryFishTray_Part_E.png",
+          "state": "part",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "54f353d6b61dc10cf7666ef56633ab76",
+          "fileID": "-6205323621837767568",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Part_NE",
+          "file": "DeckGear/Carry/CarryFishTray_Part_NE.png",
+          "state": "part",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "c7ecc34d92af7337d0e05a1eda7a1376",
+          "fileID": "8637653345451199955",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_N",
+          "file": "DeckGear/Carry/CarryFishTray_Full_N.png",
+          "state": "full",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "c9d6db2e0046eef46579c9e3311569d9",
+          "fileID": "-5153473956015470704",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_NW",
+          "file": "DeckGear/Carry/CarryFishTray_Full_NW.png",
+          "state": "full",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "3aac61524f049e7b1a67690baec67938",
+          "fileID": "-7619398699221857722",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_W",
+          "file": "DeckGear/Carry/CarryFishTray_Full_W.png",
+          "state": "full",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "d7fdd8b6fdc77693bbf82d7d1ebae1e0",
+          "fileID": "-8473383899399379039",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_SW",
+          "file": "DeckGear/Carry/CarryFishTray_Full_SW.png",
+          "state": "full",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "c9f97d693211eb5e742649cff271a9ad",
+          "fileID": "-4840495090855869119",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_S",
+          "file": "DeckGear/Carry/CarryFishTray_Full_S.png",
+          "state": "full",
+          "w": 26,
+          "h": 15,
+          "pivotPx": [
+            13,
+            10
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.8125,
+            0.4688
+          ],
+          "guid": "1752768328ae6179d3a1ba29b33b5498",
+          "fileID": "9080947673467345550",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.2,
+              "y": 6.323,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 25.8,
+              "y": 6.323,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_SE",
+          "file": "DeckGear/Carry/CarryFishTray_Full_SE.png",
+          "state": "full",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "9aee863fcb7c8f8b8de78e4e43167be7",
+          "fileID": "-6308887851071750579",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 5.949,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 24.051,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_E",
+          "file": "DeckGear/Carry/CarryFishTray_Full_E.png",
+          "state": "full",
+          "w": 16,
+          "h": 21,
+          "pivotPx": [
+            8,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.381
+          ],
+          "metres": [
+            0.5,
+            0.6563
+          ],
+          "guid": "a1c768a53a27e2980109a92aafb1449f",
+          "fileID": "3979517758520556021",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 8,
+              "y": 17.5507,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 8,
+              "y": 1.0953,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryFishTray_Full_NE",
+          "file": "DeckGear/Carry/CarryFishTray_Full_NE.png",
+          "state": "full",
+          "w": 30,
+          "h": 19,
+          "pivotPx": [
+            15,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3684
+          ],
+          "metres": [
+            0.9375,
+            0.5938
+          ],
+          "guid": "fbd4a0a7abdd404ad4fee0f6a6077c06",
+          "fileID": "5616760447724148432",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 24.051,
+              "y": 12.8485,
+              "m": [
+                0.4,
+                0,
+                0.15
+              ]
+            },
+            "gripR": {
+              "x": 5.949,
+              "y": 3.7975,
+              "m": [
+                -0.4,
+                0,
+                0.15
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schema": "hidden-harbours/carry-shellfish-piece@1",
+      "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+      "key": "carryClamTote",
+      "id": "prop.carry_clam_tote",
+      "name": "Clam tote",
+      "what": "vented plastic harvest tote, 0.56 x 0.38 x 0.28 m (a heaped bushel inside, about 44 litres), green, a hand hole in each end: empty, part full and full of soft-shell clams",
+      "kind": "carry",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the ground under the middle of the container (on a deck: the deck point under it)",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "states": [
+        "empty",
+        "part",
+        "full"
+      ],
+      "dims": {
+        "length": 0.56,
+        "width": 0.38,
+        "height": 0.28,
+        "wall": 0.025,
+        "floor": 0.02,
+        "insideLitres": 44
+      },
+      "top": 0.28,
+      "sortLine": "y-sort at the pivot (its ground point)",
+      "carry": {
+        "handsNeeded": 2,
+        "stance": "tray",
+        "emptyKg": 2,
+        "fullKg": 29,
+        "partFill": 0.5,
+        "weightKg": {
+          "empty": 2,
+          "part": 15.5,
+          "full": 29
+        },
+        "holds": "about 27 kg of soft-shell clams, a heaped bushel",
+        "grips": {
+          "gripL": [
+            0.28,
+            0,
+            0.215
+          ],
+          "gripR": [
+            -0.28,
+            0,
+            0.215
+          ]
+        },
+        "gripsAre": "metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end’s hand hold. gripL and gripR are the carrier’s left and right hand standing at the +y long side, facing the container (toward -y)",
+        "perPicture": "pictures[].grips: the two grips in each picture’s pixels from its top-left, and in metres (m)"
+      },
+      "standsOn": [
+        "ground",
+        "deck"
+      ],
+      "onDeck": "the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point",
+      "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+      "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+      "footprints": [
+        {
+          "dir": 0,
+          "showFaces": "N",
+          "points": [
+            [
+              0.28,
+              0.19
+            ],
+            [
+              -0.28,
+              0.19
+            ],
+            [
+              -0.28,
+              -0.19
+            ],
+            [
+              0.28,
+              -0.19
+            ]
+          ]
+        },
+        {
+          "dir": 1,
+          "showFaces": "NW",
+          "points": [
+            [
+              0.0636,
+              0.3323
+            ],
+            [
+              -0.3323,
+              -0.0636
+            ],
+            [
+              -0.0636,
+              -0.3323
+            ],
+            [
+              0.3323,
+              0.0636
+            ]
+          ]
+        },
+        {
+          "dir": 2,
+          "showFaces": "W",
+          "points": [
+            [
+              -0.19,
+              0.28
+            ],
+            [
+              -0.19,
+              -0.28
+            ],
+            [
+              0.19,
+              -0.28
+            ],
+            [
+              0.19,
+              0.28
+            ]
+          ]
+        },
+        {
+          "dir": 3,
+          "showFaces": "SW",
+          "points": [
+            [
+              -0.3323,
+              0.0636
+            ],
+            [
+              0.0636,
+              -0.3323
+            ],
+            [
+              0.3323,
+              -0.0636
+            ],
+            [
+              -0.0636,
+              0.3323
+            ]
+          ]
+        },
+        {
+          "dir": 4,
+          "showFaces": "S",
+          "points": [
+            [
+              -0.28,
+              -0.19
+            ],
+            [
+              0.28,
+              -0.19
+            ],
+            [
+              0.28,
+              0.19
+            ],
+            [
+              -0.28,
+              0.19
+            ]
+          ]
+        },
+        {
+          "dir": 5,
+          "showFaces": "SE",
+          "points": [
+            [
+              -0.0636,
+              -0.3323
+            ],
+            [
+              0.3323,
+              0.0636
+            ],
+            [
+              0.0636,
+              0.3323
+            ],
+            [
+              -0.3323,
+              -0.0636
+            ]
+          ]
+        },
+        {
+          "dir": 6,
+          "showFaces": "E",
+          "points": [
+            [
+              0.19,
+              -0.28
+            ],
+            [
+              0.19,
+              0.28
+            ],
+            [
+              -0.19,
+              0.28
+            ],
+            [
+              -0.19,
+              -0.28
+            ]
+          ]
+        },
+        {
+          "dir": 7,
+          "showFaces": "NE",
+          "points": [
+            [
+              0.3323,
+              -0.0636
+            ],
+            [
+              -0.0636,
+              0.3323
+            ],
+            [
+              -0.3323,
+              0.0636
+            ],
+            [
+              0.0636,
+              -0.3323
+            ]
+          ]
+        }
+      ],
+      "pictures": [
+        {
+          "name": "CarryClamTote_Empty_N",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_N.png",
+          "state": "empty",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "1e3413879794d8ce400be593cd767da5",
+          "fileID": "-8763649196942704213",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_NW",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_NW.png",
+          "state": "empty",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "22cb7e3ab23557808b22ef05e456cea2",
+          "fileID": "5144240801407923483",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_W",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_W.png",
+          "state": "empty",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "c41ec65234934956b085c648f30bd292",
+          "fileID": "3420514524482817070",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_SW",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_SW.png",
+          "state": "empty",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "882f7df3860fd5804e7e4f8abad84326",
+          "fileID": "1132742466337371541",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_S",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_S.png",
+          "state": "empty",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "c4502a9d7efec5c9fbee10b29a84f666",
+          "fileID": "4863239539531985258",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_SE",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_SE.png",
+          "state": "empty",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "e107086d7bc7558f1f6ffdc19073d7b2",
+          "fileID": "4818713259710643051",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_E",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_E.png",
+          "state": "empty",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "951d82da432450fcd70345b0eabd5b1a",
+          "fileID": "2543461078954739377",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Empty_NE",
+          "file": "DeckGear/Carry/CarryClamTote_Empty_NE.png",
+          "state": "empty",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "07ace549cdc09f6dd212e18d57f527e4",
+          "fileID": "-4100010562144128857",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_N",
+          "file": "DeckGear/Carry/CarryClamTote_Part_N.png",
+          "state": "part",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "6ca09b2cf2c35b0cf026100e53cac02a",
+          "fileID": "-7441385343943891766",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_NW",
+          "file": "DeckGear/Carry/CarryClamTote_Part_NW.png",
+          "state": "part",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "a34d751e003aa0404a1da7b9eb4cbf85",
+          "fileID": "-298818830969634306",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_W",
+          "file": "DeckGear/Carry/CarryClamTote_Part_W.png",
+          "state": "part",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "b6b7633421ff78b264cd3339af64a557",
+          "fileID": "6781953004891112752",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_SW",
+          "file": "DeckGear/Carry/CarryClamTote_Part_SW.png",
+          "state": "part",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "698ecdeaa2d099ca2c9d7b189972825e",
+          "fileID": "-2891399767316747932",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_S",
+          "file": "DeckGear/Carry/CarryClamTote_Part_S.png",
+          "state": "part",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "2c383e7735bb00b973f8f88ce49b93c9",
+          "fileID": "-3627033923947056530",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_SE",
+          "file": "DeckGear/Carry/CarryClamTote_Part_SE.png",
+          "state": "part",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "8a3fa5d201dc3044ccbe47841879104a",
+          "fileID": "9075198684905613204",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_E",
+          "file": "DeckGear/Carry/CarryClamTote_Part_E.png",
+          "state": "part",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "db25ee256fc3516e136652d4a565f578",
+          "fileID": "333002474604991825",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Part_NE",
+          "file": "DeckGear/Carry/CarryClamTote_Part_NE.png",
+          "state": "part",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "13dc19f07b6f31321e4e87873d36c785",
+          "fileID": "1205337403819885345",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_N",
+          "file": "DeckGear/Carry/CarryClamTote_Full_N.png",
+          "state": "full",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "761660188cf9f7affd05ba1e665dcfd4",
+          "fileID": "-2461202677455507482",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_NW",
+          "file": "DeckGear/Carry/CarryClamTote_Full_NW.png",
+          "state": "full",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "cda91a7afbfc1c6cddb4782e467eeced",
+          "fileID": "-333775340644702004",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_W",
+          "file": "DeckGear/Carry/CarryClamTote_Full_W.png",
+          "state": "full",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "236f6f2037710bced570ad7635d9c997",
+          "fileID": "2165511098063101775",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_SW",
+          "file": "DeckGear/Carry/CarryClamTote_Full_SW.png",
+          "state": "full",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "73dde38f1ffc6ba784a9736b4eae7d06",
+          "fileID": "-8601779120564005555",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_S",
+          "file": "DeckGear/Carry/CarryClamTote_Full_S.png",
+          "state": "full",
+          "w": 18,
+          "h": 15,
+          "pivotPx": [
+            9,
+            11
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2667
+          ],
+          "metres": [
+            0.5625,
+            0.4688
+          ],
+          "guid": "e6fd35b0854e217f09c5b2abc95907e5",
+          "fileID": "-5967412720204127083",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": 0.04,
+              "y": 5.7296,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.96,
+              "y": 5.7296,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_SE",
+          "file": "DeckGear/Carry/CarryClamTote_Full_SE.png",
+          "state": "full",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "4dea00afbdae11af1a0ae7762e774d46",
+          "fileID": "5809844663445090361",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 4.6643,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 17.3357,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_E",
+          "file": "DeckGear/Carry/CarryClamTote_Full_E.png",
+          "state": "full",
+          "w": 12,
+          "h": 19,
+          "pivotPx": [
+            6,
+            13
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3158
+          ],
+          "metres": [
+            0.375,
+            0.5938
+          ],
+          "guid": "5325724bec0d2733662bdff9cd019bf9",
+          "fileID": "-6440466019749401906",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 6,
+              "y": 13.489,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 6,
+              "y": 1.9702,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryClamTote_Full_NE",
+          "file": "DeckGear/Carry/CarryClamTote_Full_NE.png",
+          "state": "full",
+          "w": 22,
+          "h": 17,
+          "pivotPx": [
+            11,
+            12
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2941
+          ],
+          "metres": [
+            0.6875,
+            0.5313
+          ],
+          "guid": "322d190302c3ff62d5500095c396ebf9",
+          "fileID": "8177541633690058726",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 17.3357,
+              "y": 9.8975,
+              "m": [
+                0.28,
+                0,
+                0.215
+              ]
+            },
+            "gripR": {
+              "x": 4.6643,
+              "y": 3.5618,
+              "m": [
+                -0.28,
+                0,
+                0.215
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schema": "hidden-harbours/carry-shellfish-piece@1",
+      "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+      "key": "carryLobsterCrate",
+      "id": "prop.carry_lobster_crate",
+      "name": "Lobster crate",
+      "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, lid on: empty, part full and full (lobsters seen through the slats); the deck catch kit’s crate (#1686), same size and wood",
+      "kind": "carry",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the ground under the middle of the container (on a deck: the deck point under it)",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "states": [
+        "empty",
+        "part",
+        "full"
+      ],
+      "dims": {
+        "length": 0.9,
+        "width": 0.6,
+        "height": 0.35
+      },
+      "top": 0.35,
+      "sortLine": "y-sort at the pivot (its ground point)",
+      "carry": {
+        "handsNeeded": 2,
+        "stance": "tray",
+        "emptyKg": 9,
+        "fullKg": 45,
+        "partFill": 0.5,
+        "weightKg": {
+          "empty": 9,
+          "part": 27,
+          "full": 45
+        },
+        "holds": "about 36 kg of live lobster",
+        "grips": {
+          "gripL": [
+            0.45,
+            0,
+            0.25
+          ],
+          "gripR": [
+            -0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripsAre": "metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end’s hand hold. gripL and gripR are the carrier’s left and right hand standing at the +y long side, facing the container (toward -y)",
+        "perPicture": "pictures[].grips: the two grips in each picture’s pixels from its top-left, and in metres (m)"
+      },
+      "standsOn": [
+        "ground",
+        "deck"
+      ],
+      "onDeck": "the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point",
+      "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+      "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+      "footprints": [
+        {
+          "dir": 0,
+          "showFaces": "N",
+          "points": [
+            [
+              0.45,
+              0.3
+            ],
+            [
+              -0.45,
+              0.3
+            ],
+            [
+              -0.45,
+              -0.3
+            ],
+            [
+              0.45,
+              -0.3
+            ]
+          ]
+        },
+        {
+          "dir": 1,
+          "showFaces": "NW",
+          "points": [
+            [
+              0.1061,
+              0.5303
+            ],
+            [
+              -0.5303,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              -0.5303
+            ],
+            [
+              0.5303,
+              0.1061
+            ]
+          ]
+        },
+        {
+          "dir": 2,
+          "showFaces": "W",
+          "points": [
+            [
+              -0.3,
+              0.45
+            ],
+            [
+              -0.3,
+              -0.45
+            ],
+            [
+              0.3,
+              -0.45
+            ],
+            [
+              0.3,
+              0.45
+            ]
+          ]
+        },
+        {
+          "dir": 3,
+          "showFaces": "SW",
+          "points": [
+            [
+              -0.5303,
+              0.1061
+            ],
+            [
+              0.1061,
+              -0.5303
+            ],
+            [
+              0.5303,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              0.5303
+            ]
+          ]
+        },
+        {
+          "dir": 4,
+          "showFaces": "S",
+          "points": [
+            [
+              -0.45,
+              -0.3
+            ],
+            [
+              0.45,
+              -0.3
+            ],
+            [
+              0.45,
+              0.3
+            ],
+            [
+              -0.45,
+              0.3
+            ]
+          ]
+        },
+        {
+          "dir": 5,
+          "showFaces": "SE",
+          "points": [
+            [
+              -0.1061,
+              -0.5303
+            ],
+            [
+              0.5303,
+              0.1061
+            ],
+            [
+              0.1061,
+              0.5303
+            ],
+            [
+              -0.5303,
+              -0.1061
+            ]
+          ]
+        },
+        {
+          "dir": 6,
+          "showFaces": "E",
+          "points": [
+            [
+              0.3,
+              -0.45
+            ],
+            [
+              0.3,
+              0.45
+            ],
+            [
+              -0.3,
+              0.45
+            ],
+            [
+              -0.3,
+              -0.45
+            ]
+          ]
+        },
+        {
+          "dir": 7,
+          "showFaces": "NE",
+          "points": [
+            [
+              0.5303,
+              -0.1061
+            ],
+            [
+              -0.1061,
+              0.5303
+            ],
+            [
+              -0.5303,
+              0.1061
+            ],
+            [
+              0.1061,
+              -0.5303
+            ]
+          ]
+        }
+      ],
+      "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size, wood and drawing, so the pictures are the same pixels; this row is the crate the player lifts",
+      "pictures": [
+        {
+          "name": "CarryLobsterCrate_Empty_N",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_N.png",
+          "state": "empty",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "967a0f401a62d8128156a13aed0b838a",
+          "fileID": "-8540088071274633811",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_NW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_NW.png",
+          "state": "empty",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "d68fbc618c230abcf109c6dae09b4601",
+          "fileID": "2876997982659352413",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_W",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_W.png",
+          "state": "empty",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "1cb9d13e06e2d9747a69bbf42509c645",
+          "fileID": "-3080729733143905180",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_SW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_SW.png",
+          "state": "empty",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "66bef05bc2341588e55e0c812c9f6394",
+          "fileID": "-8964275095080718041",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_S",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_S.png",
+          "state": "empty",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "4f121a25e2a9249b049887dbcc820620",
+          "fileID": "4559819905161258224",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_SE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_SE.png",
+          "state": "empty",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "0d6b45e1c8ede6deb4158fd82cc91186",
+          "fileID": "7128090566555679294",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_E",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_E.png",
+          "state": "empty",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "3bd78ccda5ddb15e4441d8756d2698fa",
+          "fileID": "-5547911705090503281",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Empty_NE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Empty_NE.png",
+          "state": "empty",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "6d020a33143a877cf20512b402157a9d",
+          "fileID": "-25756862874613680",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_N",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_N.png",
+          "state": "part",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "bd280a35e68f0bd49236a82f343752cc",
+          "fileID": "9181496892147241088",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_NW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_NW.png",
+          "state": "part",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "db27544825d465613176fa74219b87f8",
+          "fileID": "-3130524368741181097",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_W",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_W.png",
+          "state": "part",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "dc93c973565025a12d4e429dbec6ccac",
+          "fileID": "4237568155878243798",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_SW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_SW.png",
+          "state": "part",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "0502e51af4345c650ae270b19d01b4e6",
+          "fileID": "-5894201144514202249",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_S",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_S.png",
+          "state": "part",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "57f86c6610794f6c50446b338428198a",
+          "fileID": "-5581590753255487583",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_SE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_SE.png",
+          "state": "part",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "3e6013558fdc8c17f05335c196a810f2",
+          "fileID": "-1026754252208112378",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_E",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_E.png",
+          "state": "part",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "31bf2b99448b8c36b3201bc2a490bf99",
+          "fileID": "-6238925836385163342",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Part_NE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Part_NE.png",
+          "state": "part",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "a77c972a61ecb2c9f170e9f037985bde",
+          "fileID": "-4870179272460159612",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_N",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_N.png",
+          "state": "full",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "4834012ffa010c75e8ebe8f7d191c910",
+          "fileID": "-2668054611993819048",
+          "dir": 0,
+          "showFaces": "N",
+          "grips": {
+            "gripL": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_NW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_NW.png",
+          "state": "full",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "21bfa67c51c000cf6d59ec66a7a876f8",
+          "fileID": "4681993303842268414",
+          "dir": 1,
+          "showFaces": "NW",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_W",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_W.png",
+          "state": "full",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "d52f65670c2adce51a7f68c37f3db612",
+          "fileID": "-2609240167706080083",
+          "dir": 2,
+          "showFaces": "W",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_SW",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_SW.png",
+          "state": "full",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "070f18e61d57a93988ad1bda26e86519",
+          "fileID": "6074523535706416926",
+          "dir": 3,
+          "showFaces": "SW",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_S",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_S.png",
+          "state": "full",
+          "w": 28,
+          "h": 21,
+          "pivotPx": [
+            14,
+            15
+          ],
+          "pivotUnity": [
+            0.5,
+            0.2857
+          ],
+          "metres": [
+            0.875,
+            0.6563
+          ],
+          "guid": "b09d1e26e8f502fcec2f036c86a04dd5",
+          "fileID": "-2158707329842953581",
+          "dir": 4,
+          "showFaces": "S",
+          "grips": {
+            "gripL": {
+              "x": -0.4,
+              "y": 8.8716,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 28.4,
+              "y": 8.8716,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_SE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_SE.png",
+          "state": "full",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "7b167f392c08ba74c157d5162aefd300",
+          "fileID": "3739195669686449798",
+          "dir": 5,
+          "showFaces": "SE",
+          "grips": {
+            "gripL": {
+              "x": 6.8177,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 27.1823,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_E",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_E.png",
+          "state": "full",
+          "w": 20,
+          "h": 27,
+          "pivotPx": [
+            10,
+            18
+          ],
+          "pivotUnity": [
+            0.5,
+            0.3333
+          ],
+          "metres": [
+            0.625,
+            0.8438
+          ],
+          "guid": "af0e31a2436a2ea9ac69213b12a2461f",
+          "fileID": "90400866742154908",
+          "dir": 6,
+          "showFaces": "E",
+          "grips": {
+            "gripL": {
+              "x": 10,
+              "y": 21.1278,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 10,
+              "y": 2.6155,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        },
+        {
+          "name": "CarryLobsterCrate_Full_NE",
+          "file": "DeckGear/Carry/CarryLobsterCrate_Full_NE.png",
+          "state": "full",
+          "w": 34,
+          "h": 25,
+          "pivotPx": [
+            17,
+            17
+          ],
+          "pivotUnity": [
+            0.5,
+            0.32
+          ],
+          "metres": [
+            1.0625,
+            0.7813
+          ],
+          "guid": "b3ecc80905486c31f43dc1f21a5f122a",
+          "fileID": "8295972255134275656",
+          "dir": 7,
+          "showFaces": "NE",
+          "grips": {
+            "gripL": {
+              "x": 27.1823,
+              "y": 15.9628,
+              "m": [
+                0.45,
+                0,
+                0.25
+              ]
+            },
+            "gripR": {
+              "x": 6.8177,
+              "y": 5.7805,
+              "m": [
+                -0.45,
+                0,
+                0.25
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schema": "hidden-harbours/carry-shellfish-piece@1",
+      "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+      "key": "stpMusselBed",
+      "id": "prop.stp_mussel_bed",
+      "name": "Mussel bed",
+      "what": "blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (spat and empty valves), three variants each",
+      "kind": "bed",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the middle of the piece’s near (south) edge, on the ground",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "states": [
+        "full",
+        "part",
+        "bare"
+      ],
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "groundMetres": [
+        2,
+        1.9447
+      ],
+      "tileStepPx": [
+        64,
+        40
+      ],
+      "turns": false,
+      "layer": "floor",
+      "sortLine": "floor: drawn under figures",
+      "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
+      "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+      "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
+      "pickingBeds": "pickingbed.st_peters_mussels (its data stands at the bar-head beach today)",
+      "pictures": [
+        {
+          "name": "MusselBed_Full_A",
+          "file": "Shore/ShellfishBeds/MusselBed_Full_A.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "05fad106fb3d75151e26153024ae1775",
+          "fileID": "-7501095880098758406",
+          "variant": "a",
+          "cover": 0.6297
+        },
+        {
+          "name": "MusselBed_Full_B",
+          "file": "Shore/ShellfishBeds/MusselBed_Full_B.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "c55d7e3bab852b9b0bba39d74eeb8120",
+          "fileID": "-4537585851998129812",
+          "variant": "b",
+          "cover": 0.7813
+        },
+        {
+          "name": "MusselBed_Full_C",
+          "file": "Shore/ShellfishBeds/MusselBed_Full_C.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "a33900d044a9537e4dabd4b38223ef6b",
+          "fileID": "5984704869803276860",
+          "variant": "c",
+          "cover": 0.6094
+        },
+        {
+          "name": "MusselBed_Part_A",
+          "file": "Shore/ShellfishBeds/MusselBed_Part_A.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "7ba2b36c10d98983a32835aa5f675f63",
+          "fileID": "-8991365719428334083",
+          "variant": "a",
+          "cover": 0.3586
+        },
+        {
+          "name": "MusselBed_Part_B",
+          "file": "Shore/ShellfishBeds/MusselBed_Part_B.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "165c992cdff2737bd94b5a1f3bc4d67b",
+          "fileID": "-7925592909407038610",
+          "variant": "b",
+          "cover": 0.5063
+        },
+        {
+          "name": "MusselBed_Part_C",
+          "file": "Shore/ShellfishBeds/MusselBed_Part_C.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "566e11a277963b9ecfdd47926e81a681",
+          "fileID": "3930185022287807252",
+          "variant": "c",
+          "cover": 0.3289
+        },
+        {
+          "name": "MusselBed_Bare_A",
+          "file": "Shore/ShellfishBeds/MusselBed_Bare_A.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "6a8d26d2499075aae4f681312be79487",
+          "fileID": "-3405048997177775673",
+          "variant": "a",
+          "cover": 0.1328
+        },
+        {
+          "name": "MusselBed_Bare_B",
+          "file": "Shore/ShellfishBeds/MusselBed_Bare_B.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "7acd3336a74f44556ceb2f4f52c5ef1d",
+          "fileID": "-5660539634097326788",
+          "variant": "b",
+          "cover": 0.2156
+        },
+        {
+          "name": "MusselBed_Bare_C",
+          "file": "Shore/ShellfishBeds/MusselBed_Bare_C.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "0b647cc3564d3946001eaf47b15d8d7b",
+          "fileID": "-452445139841677577",
+          "variant": "c",
+          "cover": 0.1047
+        }
+      ]
+    },
+    {
+      "schema": "hidden-harbours/carry-shellfish-piece@1",
+      "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+      "key": "stpOysterBed",
+      "id": "prop.stp_oyster_bed",
+      "name": "Oyster bed",
+      "what": "American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (dead shell), three variants each",
+      "kind": "bed",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the middle of the piece’s near (south) edge, on the ground",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "states": [
+        "full",
+        "part",
+        "bare"
+      ],
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "groundMetres": [
+        2,
+        1.9447
+      ],
+      "tileStepPx": [
+        64,
+        40
+      ],
+      "turns": false,
+      "layer": "floor",
+      "sortLine": "floor: drawn under figures",
+      "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
+      "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+      "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
+      "pickingBeds": "pickingbed.st_peters_oysters (its data stands at the bar-head beach today)",
+      "pictures": [
+        {
+          "name": "OysterBed_Full_A",
+          "file": "Shore/ShellfishBeds/OysterBed_Full_A.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "047745e7eae675d5d36f58d593b012a2",
+          "fileID": "-6085785168960758760",
+          "variant": "a",
+          "cover": 0.7734
+        },
+        {
+          "name": "OysterBed_Full_B",
+          "file": "Shore/ShellfishBeds/OysterBed_Full_B.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "07634d41ba74ffdcd4d28cfdb4c6a240",
+          "fileID": "793526254600044251",
+          "variant": "b",
+          "cover": 0.6781
+        },
+        {
+          "name": "OysterBed_Full_C",
+          "file": "Shore/ShellfishBeds/OysterBed_Full_C.png",
+          "state": "full",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "f5a3377e6cbdcfffff469213905d3cd4",
+          "fileID": "8369370847775786664",
+          "variant": "c",
+          "cover": 0.5938
+        },
+        {
+          "name": "OysterBed_Part_A",
+          "file": "Shore/ShellfishBeds/OysterBed_Part_A.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "6963c7f7daede8313213b4ea23ff8af7",
+          "fileID": "2657726752523583236",
+          "variant": "a",
+          "cover": 0.5266
+        },
+        {
+          "name": "OysterBed_Part_B",
+          "file": "Shore/ShellfishBeds/OysterBed_Part_B.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "43f505075fa1d34a309932a4f03025db",
+          "fileID": "-6557867122614352438",
+          "variant": "b",
+          "cover": 0.4297
+        },
+        {
+          "name": "OysterBed_Part_C",
+          "file": "Shore/ShellfishBeds/OysterBed_Part_C.png",
+          "state": "part",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "0536573efd98918af8f53476eb589efd",
+          "fileID": "-3805911061522417482",
+          "variant": "c",
+          "cover": 0.3453
+        },
+        {
+          "name": "OysterBed_Bare_A",
+          "file": "Shore/ShellfishBeds/OysterBed_Bare_A.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "d5e812e210b0ef0fe17027bb660fd669",
+          "fileID": "-5754201736213439125",
+          "variant": "a",
+          "cover": 0.2461
+        },
+        {
+          "name": "OysterBed_Bare_B",
+          "file": "Shore/ShellfishBeds/OysterBed_Bare_B.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "cc5abd6c56aaae75d5ee74c2578c3fe3",
+          "fileID": "2015529983572514141",
+          "variant": "b",
+          "cover": 0.2008
+        },
+        {
+          "name": "OysterBed_Bare_C",
+          "file": "Shore/ShellfishBeds/OysterBed_Bare_C.png",
+          "state": "bare",
+          "w": 64,
+          "h": 40,
+          "pivotPx": [
+            32,
+            40
+          ],
+          "pivotUnity": [
+            0.5,
+            0
+          ],
+          "metres": [
+            2,
+            1.25
+          ],
+          "guid": "1657afea773f5841c9de46e477c05817",
+          "fileID": "942553189459413793",
+          "variant": "c",
+          "cover": 0.175
+        }
+      ]
+    }
+  ]
+}
