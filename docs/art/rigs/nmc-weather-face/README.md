@@ -30,4 +30,5 @@ rocks at their rows' variant, mirror and tide, at twice size, on mid grey and on
 
 The sheets are committed unsliced. The existing Def builder names a Def by kind (`SetPiece_<kind>.asset`), which
 would collide with the fuel stop's bench, so these rows need a by-row build before the scene step can place them.
-Known art gap, in the shared kit and so not changed here: the life ring is drawn as a disc with no hole.
+The sheets were re-baked against the set pieces kit as it stands on main (its script hash moved): the life ring now
+has its hole, and its sheet grew from 224 x 52 to 240 x 56 (cell 30 x 56).
