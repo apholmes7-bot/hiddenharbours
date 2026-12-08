@@ -1,0 +1,29 @@
+{
+  "id": "laidtool.gas_can_20",
+  "forItem": "fuelstore.gas_jerry_s20",
+  "sheet": "LaidTool_gas_can_20.png",
+  "pixelsPerUnit": 32,
+  "cell": {
+    "w": 32,
+    "h": 32
+  },
+  "facings": 8,
+  "facingOrder": "left to right, dir 0..7 = compass bearing 0, 45, 90, 135, 180, 225, 270, 315 of the handles, clockwise from north (up the screen)",
+  "pivotPx": {
+    "x": 16,
+    "y": 16,
+    "from": "the top-left corner of each cell"
+  },
+  "pivotUnity": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "pivotIs": "the ground under the middle of the body",
+  "lies": "on the deck sole or the ground (z = 0); Y-sort by the pivot",
+  "sizeM": {
+    "length": 0.47,
+    "width": 0.348,
+    "height": 0.168
+  },
+  "source": "docs/art/rigs/hand-tools-flat-kit/handToolsFlatRig.js"
+}

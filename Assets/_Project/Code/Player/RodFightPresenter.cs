@@ -736,7 +736,11 @@ namespace HiddenHarbours.Player
             IsoCharacterFigureRenderer figure = LiveFigure();
             ToolDef carried = rod != null ? rod : _hands != null ? _hands.HeldFightRod : null;
             MeshFigureOwnsRod = !HeldRodMesh.SpriteMayDraw(on, carried, figure != null);
-            return _meshRod.TryDraw(on, rod, figure, width, use, Time.deltaTime);
+            // Sharing the pair (a bucket in the other hand), the rod is drawn in the hand it is IN; alone it
+            // keeps the Def's nearer-hand rule (null socket). Only a carried pose reads it: a clip that aims
+            // the rod (the cast, the fight) grips it in the rig's own rod hand.
+            string socket = _hands != null ? _hands.HeldFightRodSocket : null;
+            return _meshRod.TryDraw(on, rod, figure, width, use, Time.deltaTime, socket);
         }
 
         /// <summary>The figure drawing him this frame, or null while he is a sprite.</summary>

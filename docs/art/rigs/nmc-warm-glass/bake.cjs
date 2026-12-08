@@ -55,7 +55,7 @@ function lampRecord(m, sprites) {
 function entry(m, sprites) {
   const b = m.b, panes = m.cells.flatMap(c => c.panes), wins = m.cells.flatMap(c => c.windows);
   return { name: b.name, label: b.label, route: b.route, day: rel(BL.dayFile(b)), glow: rel(BL.glowFile(b)), sizePx: [m.w, m.h], sizeMetres: [r3(m.w / 32), r3(m.h / 32)],
-    sprites: sprites.map(s => ({ day: s.name, glow: s.name + '_glow', rectUnity: [s.x, s.y, s.w, s.h], pivotUnity: [s.px, s.py], pivotPx: s.pivotPx })),
+    sprites: sprites.map(s => ({ day: s.name, glow: BL.glowSprite(b, s.name), rectUnity: [s.x, s.y, s.w, s.h], pivotUnity: [s.px, s.py], pivotPx: s.pivotPx })),
     era: b.era || null, lampKinds: tally([...new Map(m.cells.flatMap(c => c.lamps.map(L => [L.key, L]))).values()], L => L.kind), lampsFile: rel(BL.lampsFile(b)), lamps: new Set(m.cells.flatMap(c => c.lamps.map(L => L.key))).size, strings: new Set(m.cells.flatMap(c => (c.strings || []).map(S => S.key))).size,
     cells: m.cells.map(c => ({ cell: c.cell, rigDir: c.dir, rectPx: [c.x, c.y, c.cw, c.ch], panes: c.panes.length, windows: c.windows.length, lampsShowing: c.lamps.filter(L => L.visible).length, stringsShowing: (c.strings || []).filter(S => S.visible).length,
       steps: tally(c.panes, p => (p.level === 2 ? 'dim ' : '') + p.steps + (p.steps === 1 ? ' step' : ' steps')), treatments: tally(c.windows, v => v.treat), unframedLeftUnlit: c.unframed.map(u => ({ boxNative: u.box, px: u.px })) })),
@@ -73,7 +73,7 @@ if (require.main === module) {
     if (!m.litPixels) { none.push({ name: b.name, label: b.label, day: rel(BL.dayFile(b)), why: 'its model has no window glass that shows in any facing' }); console.log('NONE  ' + b.name + ' (no glass in any facing)'); continue; }
     const sprites = daySprites(b, m.h), file = BL.glowFile(b);
     fs.writeFileSync(file, png(m.w, m.h, m.glow));
-    fs.writeFileSync(file + '.meta', M.sheetMeta(M.readOr(file + '.meta'), rel(file), sprites.map(s => ({ name: s.name + '_glow', x: s.x, y: s.y, w: s.w, h: s.h, px: s.px, py: s.py }))));
+    fs.writeFileSync(file + '.meta', M.sheetMeta(M.readOr(file + '.meta'), rel(file), sprites.map(s => ({ name: BL.glowSprite(b, s.name), x: s.x, y: s.y, w: s.w, h: s.h, px: s.px, py: s.py }))));
     const lf = BL.lampsFile(b); fs.writeFileSync(lf, JSON.stringify(lampRecord(m, sprites), null, 1) + '\n'); fs.writeFileSync(lf + '.meta', M.textMeta(M.readOr(lf + '.meta'), rel(lf)));
     const e = entry(m, sprites); done.push(e);
     console.log('WROTE ' + rel(file) + ' ' + m.w + 'x' + m.h + ', ' + e.cells.length + ' cell(s), ' + e.panesSeen + ' panes, ' + e.windowsSeen + ' windows, ' + e.lamps + ' lamps and ' + e.strings + ' strings recorded, ' + ((Date.now() - t) / 1000).toFixed(1) + ' s');

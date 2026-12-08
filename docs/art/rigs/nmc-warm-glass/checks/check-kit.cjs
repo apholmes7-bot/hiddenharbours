@@ -7,7 +7,7 @@
    kit and requires the committed overlay byte for byte (about two minutes). One PASS or FAIL line per check, then RESULT. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm');
 const KIT = path.resolve(__dirname, '..'), ROOT = path.resolve(KIT, '../../../..');
-const WG = require('../warmGlass.cjs'), { unpng } = require('../lib/png.cjs'), M = require('../lib/meta.cjs');
+const WG = require('../warmGlass.cjs'), { unpng } = require('../lib/png.cjs'), M = require('../lib/meta.cjs'), BL0 = require('../lib/buildings.cjs');
 let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
 const shaPx = (a) => crypto.createHash('sha256').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex');
 const shaLf = (f) => crypto.createHash('sha256').update(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
@@ -161,13 +161,19 @@ for (const e of man.buildings) {
   const gm = M.readOr(glowF + '.meta'), dm = M.readOr(dayF + '.meta'), gs = gm ? M.sheetSprites(gm) : [], ds = M.sheetSprites(dm);
   const lock = gm && /spritePixelsToUnits: 32\n/.test(gm) && /filterMode: 0\n/.test(gm) && /enableMipMap: 0\n/.test(gm) && /spriteMode: 2\n/.test(gm) && !/textureCompression: [1-9]/.test(gm) && /textureType: 8\n/.test(gm);
   row(!!lock, e.name + '.metaLock', 'PPU 32, point filter, uncompressed, no mipmaps, sprite mode multiple');
-  const same = gs.length === ds.length && gs.every((s, k) => s.name === ds[k].name + '_glow' && s.x === ds[k].x && s.y === ds[k].y && s.w === ds[k].w && s.h === ds[k].h && Math.abs(s.px - ds[k].px) < 1e-6 && Math.abs(s.py - ds[k].py) < 1e-6 && s.alignment === 9);
+  const bOf = BL0.list().find(x => x.name === e.name);
+  const same = !!bOf && gs.length === ds.length && gs.every((s, k) => s.name === BL0.glowSprite(bOf, ds[k].name) && s.x === ds[k].x && s.y === ds[k].y && s.w === ds[k].w && s.h === ds[k].h && Math.abs(s.px - ds[k].px) < 1e-6 && Math.abs(s.py - ds[k].py) < 1e-6 && s.alignment === 9);
   row(same, e.name + '.metaSprites', gs.length + ' sprite(s), each the day sprite’s rect and pivot, named <day sprite>_glow');
   row(gm && gm.match(/^guid: (\w+)/m)[1] !== dm.match(/^guid: (\w+)/m)[1], e.name + '.metaGuid', 'its own GUID');
 }
 // the day pictures' metas and pixels were not touched; every overlay is a new file beside its day picture
 { const glows = man.buildings.map(e => e.glow), lamps = man.buildings.map(e => e.lampsFile);
-  row(new Set(glows).size === glows.length && glows.every(f => /_glow\.png$/.test(f)) && lamps.every(f => /_lamps\.json$/.test(f)), 'kit.newFiles', glows.length + ' new <day name>_glow.png pictures and ' + lamps.length + ' <day name>_lamps.json records, one per building'); }
+  row(new Set(glows).size === glows.length && glows.every(f => /_glow\.png$/.test(f)) && lamps.every(f => /_lamps\.json$/.test(f)), 'kit.newFiles', glows.length + ' new <day name>_glow.png pictures and ' + lamps.length + ' <day name>_lamps.json records, one per building');
+  // no overlay may take the name of a lit sign's glow picture (the set pieces kit names those <sheet>_glow too)
+  const signs = new Set(), TODAY = path.join(ROOT, 'Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/nmcSetPieces.today.json');
+  if (fs.existsSync(TODAY)) for (const m of fs.readFileSync(TODAY, 'utf8').matchAll(/"glowSprite"\s*:\s*"([^"]+)"/g)) signs.add(m[1]);
+  const clash = glows.map(f => path.basename(f, '.png')).filter(s => signs.has(s));
+  row(clash.length === 0, 'kit.noSignClash', clash.length ? 'overlay(s) named like a lit sign glow: ' + clash.join(', ') : 'no overlay shares a name with any of the ' + signs.size + ' lit sign glow(s) the set pieces kit names'); }
 
 if (process.argv.includes('--rebake')) {
   const BL = require('../lib/buildings.cjs'), BK = require('../bake.cjs');

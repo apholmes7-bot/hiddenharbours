@@ -9,12 +9,22 @@ The room picture is ShopLevel_generalStore_ground.png at facing d4: 412 px per f
 32 px per metre, pivot at (206, 133) px from its bottom-left. Room rects below are in that facing's
 pixels, measured from the top-left.
 
-    python -I make_shelf_goods.py <path to Assets/_Project/Art/Sprites/Buildings/Shops/ShelfGoods>
+    python -I make_shelf_goods.py <path to Assets/_Project/Art/Sprites/Buildings/Shops/ShelfGoods> [--outline]
+
+No keyline (ADR 0031): the goods' drawn outlines ("D" wood, "K" chest) are stepped by the shared edge step
+(docs/art/rigs/_shared/edgeStep.js, through edge_step_png.py; needs node), each pixel taking the fill beside it
+one step darker. The empty gondola is NOT stepped: it repaints the room picture's own shelf rows, which carry
+no keyline. --outline keeps the old flat outlines for comparison.
 """
 import os
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rigs", "_shared"))
+import edge_step_png  # noqa: E402
+
+OUTLINE = "--outline" in sys.argv
 
 PPU = 32
 ROOM_H = 347
@@ -307,8 +317,13 @@ def offset_of(name):
     return ((x0 + px - ROOM_PIVOT[0]) / PPU, (bottom_from_bottom + py - ROOM_PIVOT[1]) / PPU)
 
 
+# Sprites whose outline colours are stepped; the empty gondola keeps the room's own pixels.
+OUTLINED = {"ShelfGondolaGoods", "ShelfIceChestEmpty", "ShelfBaitBox", "ShelfGondolaBread",
+            "ShelfGondolaOatcakes", "ShoppingBagPaper"}
+
+
 def main():
-    out = sys.argv[1]
+    out = [a for a in sys.argv[1:] if not a.startswith("--")][0]
     os.makedirs(out, exist_ok=True)
     made = {
         "ShelfGondolaEmpty": gondola_empty(),
@@ -322,6 +337,8 @@ def main():
         "ShoppingBagPaper": paper_bag(),
     }
     for name, im in made.items():
+        if name in OUTLINED and not OUTLINE:
+            im = edge_step_png.step(im, [P["D"], P["K"]], ring="all")
         im.save(os.path.join(out, name + ".png"))
         w, h = im.size
         px, py = PIVOT[name]

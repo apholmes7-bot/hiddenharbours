@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Cabover Box Truck
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 013479f527a666047a522d4e33ef0049, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 594afb27e2e34d12b847b47077fc288e, type: 2}
+  - {fileID: 11400000, guid: 55e00f425fe04e2584f821bb0d64f780, type: 2}
+  - {fileID: 11400000, guid: d48612788e4c4feaa194f714bd3a63d1, type: 2}
+  - {fileID: 11400000, guid: 197fa6beeb4445ac96bf38659dd3d158, type: 2}
   MassKg: 5200
   MaxSpeedMetersPerSecond: 10
   MaxReverseSpeedMetersPerSecond: 3.4

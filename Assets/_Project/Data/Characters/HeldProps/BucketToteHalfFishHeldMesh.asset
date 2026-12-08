@@ -315,6 +315,7 @@ MonoBehaviour:
   BucketTierId: tote
   BucketFill: half
   BucketCatch: fish
+  FlatTones: 1
 --- !u!43 &52944582645770690
 Mesh:
   m_ObjectHideFlags: 0

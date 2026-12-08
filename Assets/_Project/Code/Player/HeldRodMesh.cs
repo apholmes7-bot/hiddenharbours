@@ -54,6 +54,7 @@ namespace HiddenHarbours.Player
         private HeldPropMeshDef _def;
         private bool _defAimKnown, _defDrawable;
         private float _bakedPitch, _bakedYaw;
+        private Vector3 _tipLocal = Vector3.up;
         private CharacterSkinDef _skin;
         private string _mountBoneId;
         private int _mountBone = CharacterSkinDef.NoBone;
@@ -185,7 +186,7 @@ namespace HiddenHarbours.Player
 
         // The move between hand and back: the pose last drawn, and the blend under way. Presentation only:
         // it starts from what was drawn, so it never feeds the simulation.
-        private bool _hasLast, _lastStowed, _lastOffHand, _blending;
+        private bool _hasLast, _lastStowed, _lastOffHand, _lastFlipped, _blending;
         private Vector3 _lastGrip, _fromGrip;
         private Quaternion _lastAim = Quaternion.identity, _fromAim = Quaternion.identity;
         private float _blendClock;
@@ -195,7 +196,8 @@ namespace HiddenHarbours.Player
             float seconds = tool != null ? tool.StowBlendSeconds : 0f;
             // A move between his back and his hand, or from one hand to the other, is blended the same short
             // way, so the tool never jumps.
-            if (_hasLast && (Stowed != _lastStowed || CarriedInOffHand != _lastOffHand) && seconds > 0f)
+            if (_hasLast && (Stowed != _lastStowed || CarriedInOffHand != _lastOffHand || PairYawFlipped != _lastFlipped)
+                && seconds > 0f)
             {
                 _fromGrip = _lastGrip;
                 _fromAim = _lastAim;
@@ -214,6 +216,7 @@ namespace HiddenHarbours.Player
             _hasLast = true;
             _lastStowed = Stowed;
             _lastOffHand = CarriedInOffHand;
+            _lastFlipped = PairYawFlipped;
             _lastGrip = grip;
             _lastAim = aim;
         }
@@ -270,6 +273,7 @@ namespace HiddenHarbours.Player
             Carried = false;
             Stowed = false;
             CarriedInOffHand = false;
+            PairYawFlipped = false;
             if (!switchOn) return Refusal.SwitchOff;
             if (tool == null) return Refusal.NoTool;
             if (!tool.DrawHeldMeshOnFigure) return Refusal.ToolKeepsSprite;
@@ -295,8 +299,13 @@ namespace HiddenHarbours.Player
             // Stowed on his back: a rod he carries but is not using. Never while he fishes, never on a clip
             // that aims it; otherwise when his hands are busy or the clip is not a free-handed gait (the
             // oars, the helm, a carry, the swim).
+            // ⚠️ Sharing the pair (the caller names the hand it is IN), the body is drawn on the OTHER thing's
+            // carry clip (walk_bucket): that is still a free gait on the rod's side, so the rod stays in its
+            // hand. Owner playtest 2026-12-05: slung there, his rod hand was empty at every facing.
+            bool freeSide = tool.CarriesInHandOn(figure.DrawnStateKey)
+                            || (!string.IsNullOrEmpty(carriedMountBone) && tool.CarriesInHandOnCarryOf(figure.DrawnStateKey));
             bool stow = !aimed && tool.StowOnBack && use != Use.Fishing
-                        && (use == Use.HandsBusy || !tool.CarriesInHandOn(figure.DrawnStateKey));
+                        && (use == Use.HandsBusy || !freeSide);
             if (stow) return ResolveStowed(tool, figure, out gripLocal, out aimLocal);
 
             // In his hand: the grip is the palm socket on the frame drawn, every frame, so it follows the
@@ -307,6 +316,11 @@ namespace HiddenHarbours.Player
             {
                 ResolveCarriedBone(figure.SkinDef, carriedMountBone);
                 if (_carriedBone != CharacterSkinDef.NoBone) gripBone = _carriedBone;
+                // A tool that already swaps hands by the nearer-hand rule angles out from the side it is on
+                // (CarriedYawFor): named into that same other hand, it takes the same mirrored aim, or a rod in
+                // the left hand leans across his chest.
+                offHand = tool.CarryInNearerHand && _carriedBone != CharacterSkinDef.NoBone
+                          && string.Equals(carriedMountBone, tool.CarriedOffHandMountBone, System.StringComparison.Ordinal);
             }
             else if (!aimed && tool.CarryInNearerHand)
             {
@@ -331,10 +345,112 @@ namespace HiddenHarbours.Player
             if (!figure.TryBonePoint(gripBone, out gripLocal)) return Refusal.NoMeshFigure;
             Carried = !aimed;
             CarriedInOffHand = offHand;
+            float carriedYaw = CarriedYawFor(tool, offHand);
+            float carriedPitch = tool.CarriedPitchDeg;
+            // Held in a NAMED hand (sharing the pair) the hand cannot swap to keep the rod readable. Two things
+            // keep it reading in the hand that holds it at every heading: it leans OUT on screen from the side
+            // of him its hand is on (never back across his body, where the body hides it: south-east with it in
+            // the right hand, south-west in the left), and it is stood up where the carried aim would point it
+            // down the camera's line of sight. Only a tool that normally keeps itself readable by swapping
+            // hands (CarryInNearerHand) needs either.
+            PairYawFlipped = false;
+            if (!aimed && tool.CarryInNearerHand && !string.IsNullOrEmpty(carriedMountBone) && figure.FacetTransform != null)
+            {
+                ResolvePairChest(figure.SkinDef);
+                if (_pairChestBone != CharacterSkinDef.NoBone && figure.TryBonePoint(_pairChestBone, out Vector3 chest))
+                {
+                    Transform facet = figure.FacetTransform;
+                    float handOut = facet.TransformPoint(gripLocal).x - facet.TransformPoint(chest).x;
+                    LastHandOutX = handOut;
+                    carriedYaw = OutwardYaw(facet, _bakedPitch, _bakedYaw, _tipLocal, carriedPitch, carriedYaw, handOut,
+                                           tool.CarriedSideMinMetres, tool.CarriedMinOutShare,
+                                           tool.CarriedPitchStepDeg, out bool flipped);
+                    PairYawFlipped = flipped;
+                }
+                carriedPitch = ReadablePitch(tool, figure.FacetTransform, _bakedPitch, _bakedYaw, _tipLocal, carriedYaw);
+            }
+            LastCarriedPitch = aimed ? float.NaN : carriedPitch;
             aimLocal = aimed ? HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, key.Pitch, key.Yaw)
-                             : HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, tool.CarriedPitchDeg,
-                                                          CarriedYawFor(tool, offHand));
+                             : HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, carriedPitch, carriedYaw);
             return Refusal.None;
+        }
+
+        /// <summary>True when the last resolve turned a named-hand carry's yaw over so it leans out on screen
+        /// (<see cref="OutwardYaw"/>). For tests and plates.</summary>
+        public bool PairYawFlipped { get; private set; }
+
+        /// <summary>The named hand's screen x less the chest's on the last resolve. For plates.</summary>
+        public float LastHandOutX { get; private set; }
+
+        /// <summary>
+        /// The carried yaw for a tool held in a named hand, turned so the tool leans OUT on screen on the side
+        /// its hand is on (<paramref name="handOutX"/>: the hand's screen x less the chest's): of the yaw and its
+        /// mirror, the one that leans further out, then opened toward his side in <paramref name="stepDeg"/>
+        /// steps (up to 90 degrees, straight out from his side) until the tip is at least
+        /// <paramref name="minOutShare"/> of the tool's length out from the hand on screen. The given yaw when
+        /// the hand is not beside him on screen (side-on, |handOutX| under <paramref name="minSideMetres"/>).
+        /// Pure and allocation-free.
+        /// </summary>
+        public static float OutwardYaw(Transform facet, float bakedPitchDeg, float bakedYawDeg, Vector3 tipLocal,
+                                       float pitchDeg, float yawDeg, float handOutX, float minSideMetres,
+                                       float minOutShare, float stepDeg, out bool flipped)
+        {
+            flipped = false;
+            if (facet == null || Mathf.Abs(handOutX) < Mathf.Max(1e-4f, minSideMetres)) return yawDeg;
+            float side = Mathf.Sign(handOutX);
+            float sign = yawDeg >= 0f ? 1f : -1f;
+            float magnitude = Mathf.Abs(yawDeg);
+            float own = ScreenTip(facet, bakedPitchDeg, bakedYawDeg, tipLocal, pitchDeg, sign * magnitude).x * side;
+            float mirror = ScreenTip(facet, bakedPitchDeg, bakedYawDeg, tipLocal, pitchDeg, -sign * magnitude).x * side;
+            if (mirror > own) { sign = -sign; flipped = true; }
+            float need = Mathf.Max(0f, minOutShare) * tipLocal.magnitude;
+            float step = Mathf.Max(1f, stepDeg);
+            for (float m = magnitude; ; m = Mathf.Min(90f, m + step))
+            {
+                if (ScreenTip(facet, bakedPitchDeg, bakedYawDeg, tipLocal, pitchDeg, sign * m).x * side >= need || m >= 90f)
+                    return sign * m;
+            }
+        }
+        /// <summary>The mesh's tip from its grip, in world, at a carried aim: the exact turn the renderer is
+        /// given (<see cref="HeldPropPose.FromBakedPose"/>) applied to the mesh's own tip.</summary>
+        public static Vector3 ScreenTip(Transform facet, float bakedPitchDeg, float bakedYawDeg, Vector3 tipLocal,
+                                        float pitchDeg, float yawDeg)
+            => facet.TransformVector(HeldPropPose.FromBakedPose(bakedPitchDeg, bakedYawDeg, pitchDeg, yawDeg) * tipLocal);
+
+        private void ResolvePairChest(CharacterSkinDef skin)
+        {
+            if (ReferenceEquals(skin, _pairChestSkin)) return;
+            _pairChestSkin = skin;
+            _pairChestBone = skin.IndexOfBone(ChestBoneId);
+        }
+
+        private CharacterSkinDef _pairChestSkin;
+        private int _pairChestBone = CharacterSkinDef.NoBone;
+
+        /// <summary>The carried pitch the last resolve drew at (NaN on a clip that aims the tool). For plates.</summary>
+        public float LastCarriedPitch { get; private set; } = float.NaN;
+
+        /// <summary>
+        /// The carried pitch, raised in the Def's steps toward upright until the tool's length on screen is at
+        /// least <see cref="ToolDef.CarriedMinScreenShare"/> of an upright one's: the Def's own pitch whenever
+        /// that already reads. Pure and allocation-free; the Def's pitch when there is no facet frame.
+        /// </summary>
+        public static float ReadablePitch(ToolDef tool, Transform facet, float bakedPitchDeg, float bakedYawDeg,
+                                          Vector3 tipLocal, float yawDeg)
+        {
+            float pitch = tool.CarriedPitchDeg;
+            if (facet == null || tool.CarriedMinScreenShare <= 0f) return pitch;
+            Vector3 up = facet.TransformVector(Vector3.forward) * tipLocal.magnitude;
+            float upLength = new Vector2(up.x, up.y).magnitude;
+            if (upLength < 1e-6f) return pitch;
+            float step = Mathf.Max(1f, tool.CarriedPitchStepDeg);
+            while (pitch < 90f)
+            {
+                Vector3 d = ScreenTip(facet, bakedPitchDeg, bakedYawDeg, tipLocal, pitch, yawDeg);
+                if (new Vector2(d.x, d.y).magnitude >= tool.CarriedMinScreenShare * upLength) break;
+                pitch = Mathf.Min(90f, pitch + step);
+            }
+            return pitch;
         }
 
         /// <summary>
@@ -476,7 +592,7 @@ namespace HiddenHarbours.Player
             if (ReferenceEquals(tool, _tool) && _def != null) return;
             _tool = tool;
             _def = tool.HeldMeshFor(tool.HeldMeshVariant);
-            _defDrawable = _def != null && _def.IsUsable() && HeldPropPose.TryTipLocal(_def, out _);
+            _defDrawable = _def != null && _def.IsUsable() && HeldPropPose.TryTipLocal(_def, out _tipLocal);
             _defAimKnown = _def != null && HeldPropPose.TryParseSourcePose(_def.SourcePose, out _bakedPitch, out _bakedYaw);
         }
 

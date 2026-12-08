@@ -370,7 +370,9 @@ namespace HiddenHarbours.Core
             {
                 landing = 1f;
                 // Showing the catch, once the lift has put it in his hand: the beat's clip and scrub, and his facing.
-                if (ShowCatchBeat.Evaluate(in script.ShowCatch, inPhase - script.LandLiftSeconds, out ShowCatchPose show))
+                // Back round he faces his station again: the stow is that facing's.
+                if (ShowCatchBeat.Evaluate(in script.ShowCatch, inPhase - script.LandLiftSeconds, stationHeadingDegrees,
+                                           out ShowCatchPose show))
                 {
                     beat.StateKey = show.StateKey;
                     beat.Scrub01 = show.Scrub01;

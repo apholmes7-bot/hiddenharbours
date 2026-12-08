@@ -31,6 +31,10 @@ namespace HiddenHarbours.Core
         /// above it in the picture and <see cref="JuiceMomentCue.Dir"/> the way he throws, across the ground.
         /// Silent (the dig sound is the impact's). Strength = kg.</summary>
         DigToss = 5,
+        /// <summary>A kept pick at a shellfish bed: the shellfish is already in his hand (the pick is
+        /// instant), and the picking body clip starts here, facing the bed at the cue's point. Presentation
+        /// only; no burst, hit-stop or sound keys off it yet. Strength = 0.</summary>
+        ShellPick = 6,
     }
 
     /// <summary>

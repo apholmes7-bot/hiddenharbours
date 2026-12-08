@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb1d3cfeeda734478edbcc7009b70af, type: 3}
+  m_Name: tavern.st_peters
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.TavernDef
+  Id: tavern.st_peters
+  RegionId: region.st_peters
+  BuildingName: tavern
+  DisplayName: The Dory & Lantern
+  OpensHour: 12
+  ClosesHour: 24
+  CheckRealSeconds: 1
+  LampsLitFromHour: 20.5
+  LampGlowIntensityScale: 1.2
+  LampGlowReachMetres: 6
+  FrontLampGlowIntensityScale: 3
+  FrontLampGlowReachMetres: 7
+  NightGlassColour: {r: 0.08, g: 0.1, b: 0.14, a: 1}
+  BackroomLampGlowIntensityScale: 0.6
+  BackroomLampGlowReachMetres: 4
+  FlatLampGlowIntensityScale: 0.6
+  FlatLampGlowReachMetres: 4
+  FlatLampsOutHour: 0.75
+  FlatOpensAtStage: 1
+  FlatClosedLine: That's the keeper's own place up there. Not without being asked.
+  KeeperStaffed: 1
+  Keeper: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
+  Why: 'The village tavern on the road west of the green (owner 2026-12-03): open
+    noon to midnight, most of the village in of an evening, a few at midday. Kept by
+    Hubert Gaudet, who lives in the flat over it (round 5: a backroom behind the bar,
+    the flat above). Nothing is sold.'

@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87aa9cf63dad4c25a6fc3ee0f44404e4, type: 3}
+  m_Name: HightopVan_HarbourBlue
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.VehiclePaintSchemeDef
+  Id: vehiclepaint.hightop_van_harbour_blue
+  Label: Harbour Blue
+  VehicleMeshId: vehiclemesh.hightop_van
+  SourceRigPath: docs/art/rigs/road-fleet-kit/hightop-van/vanIsoRig.js
+  RigPaint: blue
+  RigTrim: 
+  RigWeather: 0.25
+  RigPaintRamp: []
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282926132
+    - serializedVersion: 2
+      rgba: 4284110660
+    - serializedVersion: 2
+      rgba: 4285492053
+    - serializedVersion: 2
+      rgba: 4287005290
+    - serializedVersion: 2
+      rgba: 4288584579
+    - serializedVersion: 2
+      rgba: 4290295201
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4287205258
+    - serializedVersion: 2
+      rgba: 4288587427
+    - serializedVersion: 2
+      rgba: 4290100923
+    - serializedVersion: 2
+      rgba: 4291482576
+    - serializedVersion: 2
+      rgba: 4292535266
+    - serializedVersion: 2
+      rgba: 4293324525
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285888370
+    - serializedVersion: 2
+      rgba: 4286809474
+    - serializedVersion: 2
+      rgba: 4287730576
+    - serializedVersion: 2
+      rgba: 4288586141
+    - serializedVersion: 2
+      rgba: 4289309608
+    - serializedVersion: 2
+      rgba: 4289770159
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279307787
+    - serializedVersion: 2
+      rgba: 4279768079
+    - serializedVersion: 2
+      rgba: 4280228372
+    - serializedVersion: 2
+      rgba: 4280819994
+    - serializedVersion: 2
+      rgba: 4281412129
+    - serializedVersion: 2
+      rgba: 4282004008
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702808
+    - serializedVersion: 2
+      rgba: 4280426530
+    - serializedVersion: 2
+      rgba: 4281412910
+    - serializedVersion: 2
+      rgba: 4282531133
+    - serializedVersion: 2
+      rgba: 4283715406
+    - serializedVersion: 2
+      rgba: 4285031523
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283979863
+    - serializedVersion: 2
+      rgba: 4285426795
+    - serializedVersion: 2
+      rgba: 4286874499
+    - serializedVersion: 2
+      rgba: 4288387994
+    - serializedVersion: 2
+      rgba: 4289835698
+    - serializedVersion: 2
+      rgba: 4291414731
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282004521
+    - serializedVersion: 2
+      rgba: 4284438343
+    - serializedVersion: 2
+      rgba: 4287859575
+    - serializedVersion: 2
+      rgba: 4290426532
+    - serializedVersion: 2
+      rgba: 4292533456
+    - serializedVersion: 2
+      rgba: 4293193452
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279768339
+    - serializedVersion: 2
+      rgba: 4280294682
+    - serializedVersion: 2
+      rgba: 4281017891
+    - serializedVersion: 2
+      rgba: 4281807148
+    - serializedVersion: 2
+      rgba: 4282662456
+    - serializedVersion: 2
+      rgba: 4283649094
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278848570
+    - serializedVersion: 2
+      rgba: 4279112282
+    - serializedVersion: 2
+      rgba: 4279508093
+    - serializedVersion: 2
+      rgba: 4280101541
+    - serializedVersion: 2
+      rgba: 4280958153
+    - serializedVersion: 2
+      rgba: 4282341348
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278660170
+    - serializedVersion: 2
+      rgba: 4278927981
+    - serializedVersion: 2
+      rgba: 4279392911
+    - serializedVersion: 2
+      rgba: 4280252336
+    - serializedVersion: 2
+      rgba: 4281571020
+    - serializedVersion: 2
+      rgba: 4283806949
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285229408
+    - serializedVersion: 2
+      rgba: 4285821285
+    - serializedVersion: 2
+      rgba: 4286544749
+    - serializedVersion: 2
+      rgba: 4287334262
+    - serializedVersion: 2
+      rgba: 4288979083
+    - serializedVersion: 2
+      rgba: 4291348400
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282926132
+    - serializedVersion: 2
+      rgba: 4284044611
+    - serializedVersion: 2
+      rgba: 4285294674
+    - serializedVersion: 2
+      rgba: 4286741862
+    - serializedVersion: 2
+      rgba: 4288189565
+    - serializedVersion: 2
+      rgba: 4289768601
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282398246
+    - serializedVersion: 2
+      rgba: 4285818704
+    - serializedVersion: 2
+      rgba: 4289438604
+    - serializedVersion: 2
+      rgba: 4292006079
+    - serializedVersion: 2
+      rgba: 4292995555
+    - serializedVersion: 2
+      rgba: 4293786623
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280885268
+    - serializedVersion: 2
+      rgba: 4282266659
+    - serializedVersion: 2
+      rgba: 4283779893
+    - serializedVersion: 2
+      rgba: 4285688141
+    - serializedVersion: 2
+      rgba: 4287925361
+    - serializedVersion: 2
+      rgba: 4290492578
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284304949
+    - serializedVersion: 2
+      rgba: 4286278734
+    - serializedVersion: 2
+      rgba: 4288319601
+    - serializedVersion: 2
+      rgba: 4289833614
+    - serializedVersion: 2
+      rgba: 4291545267
+    - serializedVersion: 2
+      rgba: 4292599250
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282003750
+    - serializedVersion: 2
+      rgba: 4283188280
+    - serializedVersion: 2
+      rgba: 4284702289
+    - serializedVersion: 2
+      rgba: 4286018922
+    - serializedVersion: 2
+      rgba: 4287533187
+    - serializedVersion: 2
+      rgba: 4288850593
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0

@@ -8,6 +8,8 @@ Since the first census at `f1b4ab2`, main added `Assets/_Project/Prefabs/Dwellin
 
 Checked again at `d46bde303e6aa256d23d47a05ede5d7d6f38e51e`: the same 149 prefab files and all seven users remain. Their source files are unchanged from the previous passing census run, so every renderer row and the shrinking allowlist are retained exactly. This refresh does not replace any pixel expectation.
 
+The two Nine Mile Creek wholesalers were dressed in their art: **116 rows now**, one fewer. The shell and the room quad of each now draw the building's own pictures (4 rows deleted: Interior and Shell on both). The art kit laid the shop floors out anew, so four shelf rows changed size in place (WallShelfWest, ShelfGondola, WallShelfEast, TackleGondola). Three greybox blocks were added under goods art: AntennaReels, FloatBins and OilskinRack. They are the same kind of row this census already holds for these two prefabs: a switched-off quad that keeps the layout's block, and its sort foot, under the drawn goods. They draw nothing. The three houses for sale beside them let go of the square entirely, so they are not listed.
+
 This records existing content debt; it does not accept a look or authorize more square placeholders. No asset was changed and no scene was rendered.
 
 ## Scope and maintenance
@@ -23,7 +25,7 @@ This records existing content debt; it does not accept a look or authorize more 
 
 | Prefab | Square renderers |
 | --- | ---: |
-| `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab` | 16 |
+| `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab` | 15 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab` | 22 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab` | 50 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab` | 24 |
@@ -37,18 +39,17 @@ This records existing content debt; it does not accept a look or authorize more 
 
 | Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
 | --- | --- | --- | --- |
+| 4282502906528602092 | AntennaReels | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.4, y: 2.7384095, z: 1} |
 | 2618399048685872483 | BackWallEast | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 9.4, y: 1.7645525, z: 1} |
 | 6070911562005069556 | BackWallWest | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 11.8, y: 1.7645525, z: 1} |
 | 8223387647860988626 | DoorStep | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 2.8, y: 1.2855754, z: 1} |
 | 3880670097960207906 | ElectronicsCase | {r: 0.62, g: 0.78, b: 0.82, a: 1} | {x: 6.3999996, y: 2.4812942, z: 1} |
-| 2713882331244760869 | Interior | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 24, y: 11.570176, z: 1} |
 | 3443998285198223625 | NorthWallFace | {r: 0.6, g: 0.67, b: 0.74, a: 1} | {x: 24, y: 4.0626855, z: 1} |
-| 4002036160097974045 | ShelfGondola | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 1.6000004, y: 4.8692837, z: 1} |
-| 201697677304615530 | Shell | {r: 0.6, g: 0.67, b: 0.74, a: 1} | {x: 24, y: 22.294798, z: 1} |
+| 4002036160097974045 | ShelfGondola | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.6, y: 2.8766422, z: 1} |
 | 8272235501631889335 | StockPallet | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 2.8000002, y: 3.0747793, z: 1} |
 | 2192634288928542523 | StockShelving | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 9.4, y: 4.1419406, z: 1} |
 | 3586615791120519512 | TradeCounter | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 5.2000003, y: 2.2514806, z: 1} |
-| 1550770456983379035 | WallShelfWest | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 1, y: 8.849266, z: 1} |
+| 1550770456983379035 | WallShelfWest | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.6000004, y: 3.6426866, z: 1} |
 | 1160489697257163432 | WashroomWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999999, y: 3.2429638, z: 1} |
 | 2070437347853515749 | Zone_ShopFloor | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 24, y: 7.327778, z: 1} |
 | 7733633093412484615 | Zone_StaffWashroom | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 4.8, y: 4.242398, z: 1} |
@@ -143,20 +144,20 @@ This records existing content debt; it does not accept a look or authorize more 
 | 1015893364989555222 | BackWallEast | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 12.6, y: 1.7645524, z: 1} |
 | 7053706542001052066 | BackWallWest | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 20.6, y: 1.7645524, z: 1} |
 | 6043640157007274232 | DoorStep | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 2.8000002, y: 1.2855749, z: 1} |
+| 525492130772400108 | FloatBins | {r: 0.36, g: 0.52, b: 0.38, a: 1} | {x: 3.999999, y: 2.5358977, z: 1} |
 | 6173661329888678113 | FloorPallets | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 8, y: 4.716075, z: 1} |
-| 5229649928033577464 | Interior | {r: 0.62, g: 0.63, b: 0.63, a: 1} | {x: 36, y: 17.998053, z: 1} |
 | 6599410194719937378 | NetBales | {r: 0.4, g: 0.42, b: 0.45, a: 1} | {x: 3.1999998, y: 3.6383116, z: 1} |
 | 8790302569345168544 | NorthWallFace | {r: 0.7, g: 0.66, b: 0.56, a: 1} | {x: 36, y: 4.062686, z: 1} |
+| 1019411916835559685 | OilskinRack | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.4000006, y: 3.3758962, z: 1} |
 | 6958464374102258231 | PalletRackNorth | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 20.6, y: 6.188259, z: 1} |
 | 2355078660607428516 | PalletRackWest | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 2.4000006, y: 12.87325, z: 1} |
 | 4344203944262331641 | PotStack | {r: 0.36, g: 0.52, b: 0.38, a: 1} | {x: 4, y: 5.32891, z: 1} |
 | 1077490831408201967 | RopeCoils | {r: 0.82, g: 0.72, b: 0.4, a: 1} | {x: 2.3999999, y: 2.7683616, z: 1} |
-| 6084162704334131669 | Shell | {r: 0.7, g: 0.66, b: 0.56, a: 1} | {x: 36, y: 27.190586, z: 1} |
 | 3863469990452846498 | StaffWallNorth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 7.8067555, z: 1} |
 | 8171721683289372206 | StaffWallSouth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 2.6001763, z: 1} |
-| 6384056944966096359 | TackleGondola | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 1.6, y: 5.6652803, z: 1} |
+| 6384056944966096359 | TackleGondola | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.6000001, y: 3.0298507, z: 1} |
 | 5666925445040185136 | TradeCounter | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 9, y: 2.3800383, z: 1} |
-| 8272459828999257428 | WallShelfEast | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 1, y: 10.312702, z: 1} |
+| 8272459828999257428 | WallShelfEast | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 3.6000004, y: 3.9491048, z: 1} |
 | 3717443078162433155 | WashroomWallEast | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 2.1999998, y: 1.7645526, z: 1} |
 | 2570395819222387240 | WashroomWallWest | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 3.6999998, y: 1.7645526, z: 1} |
 | 6697266851148396560 | Zone_BulkDisplay | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 16, y: 8.356238, z: 1} |

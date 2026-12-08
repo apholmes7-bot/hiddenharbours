@@ -81,30 +81,54 @@ namespace HiddenHarbours.Tests.PlayMode
             Scene scene = SceneManager.GetSceneByName(StPeters);
             Assert.IsTrue(scene.IsValid() && scene.isLoaded);
 
-            List<(string what, Vector2 at)> things = AuthoredThings(scene);
+            List<(string what, Vector2 at)> all = AuthoredThings(scene);
+            // The cliff-foot growth (rockweed, mussels, moss) is dressing planted ON the toe line by design: each site
+            // stands a few centimetres to a metre seaward of the toe, so the toe blocker, a band centred on that line,
+            // always holds some of them, and when the jag moves the line some go in and others come out. None is a
+            // thing a walker reaches or the cliff could swallow, so the toe blocker does not count them here. What
+            // WOULD be wrong is a decal under the drawn rock: it sorts under the face, so the face hides it. That
+            // stricter question is asked of the growth below, against the face blocker alone: with the jag on (as
+            // the game draws it) not one decal may stand under a face, newly buried or not.
+            List<(string what, Vector2 at)> growth = all.Where(t => t.what.StartsWith(ShoreGrowthRoot + "/")).ToList();
+            List<(string what, Vector2 at)> things = all.Where(t => !t.what.StartsWith(ShoreGrowthRoot + "/")).ToList();
             Assert.Greater(things.Count, 200, "too few authored things found to prove anything");
 
             float brow = mix.BrowJagMetres, foot = mix.FootJagMetres;
-            HashSet<string> before, after;
+            HashSet<string> before, after, growthUnderBefore, growthUnderAfter;
             try
             {
                 mix.BrowJagMetres = 0f; mix.FootJagMetres = 0f;
                 yield return RebuildWalls(scene);
-                before = Taken(things);
+                before = Taken(things, AnyBlocker);
+                growthUnderBefore = Taken(growth, FaceOnly);
             }
             finally { mix.BrowJagMetres = brow; mix.FootJagMetres = foot; }
             yield return RebuildWalls(scene);
-            after = Taken(things);
+            after = Taken(things, AnyBlocker);
+            growthUnderAfter = Taken(growth, FaceOnly);
 
             List<string> newly = after.Where(w => !before.Contains(w)).OrderBy(w => w).ToList();
+            List<string> newlyBuried = growthUnderAfter.Where(w => !growthUnderBefore.Contains(w)).OrderBy(w => w).ToList();
             var report = new StringBuilder();
             report.AppendLine($"[cliff-jag-clearance] {things.Count} authored things; cliff blockers take {before.Count} with the jag off, " +
                               $"{after.Count} with it on; newly taken {newly.Count}:");
             foreach (string w in newly) report.AppendLine("  " + w);
             foreach (string w in before.Where(w => !after.Contains(w)).OrderBy(w => w)) report.AppendLine("  freed: " + w);
+            report.AppendLine($"[cliff-jag-clearance] {growth.Count} shore-growth decals; under the drawn face {growthUnderBefore.Count} " +
+                              $"with the jag off, {growthUnderAfter.Count} with it on; newly buried {newlyBuried.Count}:");
+            foreach (string w in growthUnderAfter.OrderBy(w => w))
+                report.AppendLine("  " + (newlyBuried.Contains(w) ? "newly " : "") + "under the face: " + w);
             Debug.Log(report.ToString());
+            Assert.Greater(growth.Count, 0, "the shore growth was not found under its root: the split above proves nothing");
             Assert.AreEqual(0, newly.Count, report.ToString());
+            Assert.AreEqual(0, growthUnderAfter.Count, report.ToString());
         }
+
+        /// <summary>The scene root the cliff-foot growth step places its decals under.</summary>
+        const string ShoreGrowthRoot = "StPetersShoreGrowth";
+
+        static bool AnyBlocker(string n) => n == CliffWallSurface.BlockerChildName || n == CliffWallSurface.FaceBlockerChildName;
+        static bool FaceOnly(string n) => n == CliffWallSurface.FaceBlockerChildName;
 
         static IEnumerator RebuildWalls(Scene scene)
         {
@@ -117,7 +141,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Physics2D.SyncTransforms();
         }
 
-        static HashSet<string> Taken(List<(string what, Vector2 at)> things)
+        static HashSet<string> Taken(List<(string what, Vector2 at)> things, System.Func<string, bool> counts)
         {
             var taken = new HashSet<string>();
             var hits = new List<Collider2D>();
@@ -129,9 +153,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Physics2D.OverlapPoint(at, filter, hits);
                 foreach (Collider2D c in hits)
                 {
-                    string n = c.gameObject.name;
-                    if (n == CliffWallSurface.BlockerChildName || n == CliffWallSurface.FaceBlockerChildName)
-                    { taken.Add(what); break; }
+                    if (counts(c.gameObject.name)) { taken.Add(what); break; }
                 }
             }
             return taken;

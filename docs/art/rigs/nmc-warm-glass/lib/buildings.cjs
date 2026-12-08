@@ -51,17 +51,21 @@ function list() {
     { name: 'NmcFishPlant_exterior', route: 'plant', key: 'fishPlant', opts: { doors: 'closed' }, folder: SPR + '/Buildings/NineMileCreek', label: 'the fish plant', lights: 'work', era: 'mid' },
     { name: 'NmcCommunityHall_exterior', route: 'plant', key: 'communityHall', opts: {}, folder: SPR + '/Buildings/NineMileCreek', label: 'the community hall', era: 'rustic' },
   ];
-  // era (round 7), from each building's own age and look: the office trailer and the patio restaurant are 1960s-70s builds,
-  // the fish market an old buyer on the wharf
-  for (const [key, label, era] of [['officeTrailer', 'the harbourmaster’s office trailer', 'mid'], ['restaurant', 'the restaurant', 'mid'], ['fishMarket', 'the fish market', 'rustic']])
-    out.push({ name: 'SetPiece_' + key, route: 'setPiece', key, folder: SPR + '/NineMileCreek/SetPieces', label, era });
+  // era, from each building's own age and look: the office trailer is a 1960s-70s build, the fish market an old buyer on
+  // the wharf; the patio restaurant (The Sandbar) is ruled contemporary, with its neon OPEN sign.
+  // glowAs: the restaurant's sheet already has a lit-sign overlay on main, SetPiece_restaurant_glow.png (the OPEN sign, by
+  // the set pieces kit), so its window overlay takes its own stem and never overwrites the sign's picture
+  for (const [key, label, era, glowAs] of [['officeTrailer', 'the harbourmaster’s office trailer', 'mid'], ['restaurant', 'the restaurant', 'contemporary', 'SetPiece_restaurant_windows'], ['fishMarket', 'the fish market', 'rustic']])
+    out.push(Object.assign({ name: 'SetPiece_' + key, route: 'setPiece', key, folder: SPR + '/NineMileCreek/SetPieces', label, era }, glowAs ? { glowAs } : {}));
   for (const r of json(WH_RECORD).buildings)
     out.push({ name: r.sheet.replace(/\.png$/, ''), route: 'wharf', key: r.key, record: r, folder: SPR + '/Buildings/NineMileCreek', label: r.key, era: 'rustic' });   // the old wharf sheds and buyers
   out.push({ name: 'SetPiece_shed', route: 'shipyard', key: 'shed', glass: 'sy.glass', folder: SPR + '/NineMileCreek/Yard', label: 'the shipyard’s boat shed', lights: 'work', era: 'mid' });   // a corrugated steel work shed
   return out;
 }
 const dayFile = (b) => path.join(ROOT, b.folder, b.name + '.png');
-const glowName = (b) => b.name + '_glow';
+const glowName = (b) => (b.glowAs || b.name) + '_glow';
+/* the overlay sprite of one day sprite: <day sprite>_glow, or with the stem swapped where the building has glowAs */
+const glowSprite = (b, day) => (b.glowAs && day.startsWith(b.name) ? b.glowAs + day.slice(b.name.length) : day) + '_glow';
 const glowFile = (b) => path.join(ROOT, b.folder, glowName(b) + '.png');
 const lampsFile = (b) => path.join(ROOT, b.folder, b.name + '_lamps.json');
 
@@ -139,4 +143,4 @@ function make(b, o) {
 /* the scripts this kit loads, with their LF sha256 (for sources.json) */
 function scriptPins() { const all = new Set(); for (const r of Object.keys(SCRIPTS)) for (const f of scriptsOf(r)) all.add(f);
   return [...all].sort().map(f => ({ path: 'docs/art/rigs/' + f, sha256Lf: shaLf(path.join(RIGS, f)) })); }
-module.exports = { KIT, RIGS, ROOT, SPR, DAY_SKY, NIGHT_SKY, SHOW_DIR, list, cellsOf, make, dayFile, glowFile, lampsFile, glowName, scriptPins, shaLf, context, renderCell };
+module.exports = { KIT, RIGS, ROOT, SPR, DAY_SKY, NIGHT_SKY, SHOW_DIR, list, cellsOf, make, dayFile, glowFile, lampsFile, glowName, glowSprite, scriptPins, shaLf, context, renderCell };

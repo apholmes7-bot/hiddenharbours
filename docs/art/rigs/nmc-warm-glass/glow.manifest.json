@@ -521,14 +521,14 @@
    "windowsSeen": 24,
    "litPixels": 9247,
    "glowSha256Pixels": "a3443e6aa695723e76055b86aa993b05a9bb79a6a80602034d9bc1e5151367d2",
-   "daySha256Pixels": "e968c0fa175178626f2e0289d2b8adfca3f34e6dd182c448dfc33ac617507b9b"
+   "daySha256Pixels": "f743afaf0fd9ad09aec22876d31aaf8a8ae86cf296fa558969c152b52616a5c8"
   },
   {
    "name": "SetPiece_restaurant",
    "label": "the restaurant",
    "route": "setPiece",
    "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant.png",
-   "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_glow.png",
+   "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_windows_glow.png",
    "sizePx": [
     3532,
     1330
@@ -540,7 +540,7 @@
    "sprites": [
     {
      "day": "SetPiece_restaurant_0",
-     "glow": "SetPiece_restaurant_0_glow",
+     "glow": "SetPiece_restaurant_windows_0_glow",
      "rectUnity": [
       0,
       665,
@@ -558,7 +558,7 @@
     },
     {
      "day": "SetPiece_restaurant_1",
-     "glow": "SetPiece_restaurant_1_glow",
+     "glow": "SetPiece_restaurant_windows_1_glow",
      "rectUnity": [
       883,
       665,
@@ -576,7 +576,7 @@
     },
     {
      "day": "SetPiece_restaurant_2",
-     "glow": "SetPiece_restaurant_2_glow",
+     "glow": "SetPiece_restaurant_windows_2_glow",
      "rectUnity": [
       1766,
       665,
@@ -594,7 +594,7 @@
     },
     {
      "day": "SetPiece_restaurant_3",
-     "glow": "SetPiece_restaurant_3_glow",
+     "glow": "SetPiece_restaurant_windows_3_glow",
      "rectUnity": [
       2649,
       665,
@@ -612,7 +612,7 @@
     },
     {
      "day": "SetPiece_restaurant_4",
-     "glow": "SetPiece_restaurant_4_glow",
+     "glow": "SetPiece_restaurant_windows_4_glow",
      "rectUnity": [
       0,
       0,
@@ -630,7 +630,7 @@
     },
     {
      "day": "SetPiece_restaurant_5",
-     "glow": "SetPiece_restaurant_5_glow",
+     "glow": "SetPiece_restaurant_windows_5_glow",
      "rectUnity": [
       883,
       0,
@@ -648,7 +648,7 @@
     },
     {
      "day": "SetPiece_restaurant_6",
-     "glow": "SetPiece_restaurant_6_glow",
+     "glow": "SetPiece_restaurant_windows_6_glow",
      "rectUnity": [
       1766,
       0,
@@ -666,7 +666,7 @@
     },
     {
      "day": "SetPiece_restaurant_7",
-     "glow": "SetPiece_restaurant_7_glow",
+     "glow": "SetPiece_restaurant_windows_7_glow",
      "rectUnity": [
       2649,
       0,
@@ -683,13 +683,14 @@
      ]
     }
    ],
-   "era": "mid",
+   "era": "contemporary",
    "lampKinds": {
-    "incandescent": 3
+    "led": 3,
+    "neon": 4
    },
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_lamps.json",
-   "lamps": 3,
-   "strings": 3,
+   "lamps": 7,
+   "strings": 0,
    "cells": [
     {
      "cell": 0,
@@ -702,8 +703,8 @@
      ],
      "panes": 7,
      "windows": 4,
-     "lampsShowing": 0,
-     "stringsShowing": 3,
+     "lampsShowing": 4,
+     "stringsShowing": 0,
      "steps": {
       "3 steps": 7
      },
@@ -724,17 +725,16 @@
      ],
      "panes": 8,
      "windows": 6,
-     "lampsShowing": 2,
-     "stringsShowing": 3,
+     "lampsShowing": 4,
+     "stringsShowing": 0,
      "steps": {
       "1 step": 1,
       "3 steps": 7
      },
      "treatments": {
-      "blind 1/3": 1,
       "curtain right": 2,
       "curtains parted": 1,
-      "plain": 2
+      "plain": 3
      },
      "unframedLeftUnlit": []
     },
@@ -750,13 +750,13 @@
      "panes": 2,
      "windows": 2,
      "lampsShowing": 0,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {
       "3 steps": 2
      },
      "treatments": {
-      "blind 1/3": 1,
-      "curtains parted": 1
+      "curtains parted": 1,
+      "plain": 1
      },
      "unframedLeftUnlit": []
     },
@@ -772,13 +772,15 @@
      "panes": 15,
      "windows": 7,
      "lampsShowing": 2,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {
       "3 steps": 15
      },
      "treatments": {
-      "blind 1/3": 2,
-      "curtains parted": 2,
+      "blind 1/3": 1,
+      "curtain left": 1,
+      "curtain right": 1,
+      "curtains parted": 1,
       "plain": 3
      },
      "unframedLeftUnlit": []
@@ -795,14 +797,15 @@
      "panes": 13,
      "windows": 5,
      "lampsShowing": 2,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {
       "3 steps": 13
      },
      "treatments": {
       "blind 1/3": 1,
-      "curtains parted": 1,
-      "plain": 3
+      "curtain left": 1,
+      "curtain right": 1,
+      "plain": 2
      },
      "unframedLeftUnlit": []
     },
@@ -818,14 +821,15 @@
      "panes": 13,
      "windows": 5,
      "lampsShowing": 2,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {
       "3 steps": 13
      },
      "treatments": {
       "blind 1/3": 1,
-      "curtains parted": 1,
-      "plain": 3
+      "curtain left": 1,
+      "curtain right": 1,
+      "plain": 2
      },
      "unframedLeftUnlit": []
     },
@@ -841,7 +845,7 @@
      "panes": 0,
      "windows": 0,
      "lampsShowing": 0,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -858,7 +862,7 @@
      "panes": 6,
      "windows": 4,
      "lampsShowing": 2,
-     "stringsShowing": 3,
+     "stringsShowing": 0,
      "steps": {
       "1 step": 1,
       "3 steps": 5
@@ -872,9 +876,9 @@
    ],
    "panesSeen": 64,
    "windowsSeen": 33,
-   "litPixels": 43735,
-   "glowSha256Pixels": "9ecc47b07d104e8b73de536cd522753c8039d5c3598755a2a2e359d4ab7a9708",
-   "daySha256Pixels": "add81422cb8eb27fa906da58b7026581f68a9702c59307a3624ea720a682e9a4"
+   "litPixels": 43747,
+   "glowSha256Pixels": "20306200285993893f0e991b8cfb0d8556bd9c4a447f3b94f45c209d347aa59c",
+   "daySha256Pixels": "52770ccd77488950a28b3eaf59f5cd37dee71924ef0e2bd8913e6dd1338e7696"
   },
   {
    "name": "SetPiece_fishMarket",
@@ -1201,7 +1205,7 @@
    "windowsSeen": 6,
    "litPixels": 944,
    "glowSha256Pixels": "dc72977f6c2401a77ebbad475a5339dad9b2c453f7f17f57be9d91e5acdbf8f9",
-   "daySha256Pixels": "68f8e11a0f0cd540f8e1264774a613c6ae3171b0095e134b093d37b5564a47fb"
+   "daySha256Pixels": "e56bd61a67abb25410c0a12ede64c0ba147624050fa72cd2f2ee1a80d126f77c"
   },
   {
    "name": "NmcWharf_shed_leo",

@@ -1,0 +1,53 @@
+namespace HiddenHarbours.Tools.RigBaking
+{
+    /// <summary>
+    /// <b>A clip add-on for a character rig</b>: a separate script, landed beside the rig and never folded into
+    /// it, that registers more clips in the rig's tables and wraps its pose library, so it must run between the
+    /// rig and <c>poses.js</c>. The rig and its pose library stay as they ship (ADR 0021 §5).
+    ///
+    /// <para><b>The game takes only some of an add-on's clips.</b> An add-on can ship clips the game has no use
+    /// for yet; the skin bake keys every clip the rig names, so the rest would be baked into every skin for
+    /// nothing. <see cref="TakenClipsJs"/> names the ones the bake keeps; every other clip in
+    /// <see cref="AddedClipsJs"/> is left out of the clip list a skin host reads
+    /// (<see cref="CharacterSkinExtractor.ClipNames9"/>, <see cref="CharacterSkinExtractor.Anims9"/>).</para>
+    /// </summary>
+    public sealed class CharacterClipAddOn
+    {
+        /// <summary>Rig 10.3's stow add-on (<c>character/rig10-stow/</c>, <c>CharacterIso10.STOW</c> 1.3.0). The
+        /// game takes the eight <c>carryStow_&lt;facing&gt;</c> clips, the stow that starts from <c>walkCarry</c>
+        /// frame 0 where the show-catch beat steps back; the <c>landStow_*</c> and <c>land_*</c> clips are for a
+        /// landing without the beat, which the game does not play.</summary>
+        public static readonly CharacterClipAddOn Stow10 = new CharacterClipAddOn(
+            "rig10-stow",
+            "docs/art/rigs/character/rig10-stow/Art/characterIsoRig10.stow.js",
+            "typeof CharacterIso10.STOW==='object'&&CharacterIso10.STOW!==null&&CharacterIso10.STOW.VERSION==='1.3.0'",
+            "CharacterIso10.STOW.showClips.concat(CharacterIso10.STOW.clips,CharacterIso10.STOW.carryClips)",
+            "CharacterIso10.STOW.carryClips");
+
+        /// <summary>A short name, for messages.</summary>
+        public readonly string Name;
+
+        /// <summary>The add-on script, repo-relative.</summary>
+        public readonly string ScriptPath;
+
+        /// <summary>A JS expression true once the add-on has run (and is the version this reader is written for).</summary>
+        public readonly string LoadedJs;
+
+        /// <summary>A JS expression for the array of every clip name the add-on adds to the rig.</summary>
+        public readonly string AddedClipsJs;
+
+        /// <summary>A JS expression for the array of the clip names the skin bake keeps.</summary>
+        public readonly string TakenClipsJs;
+
+        CharacterClipAddOn(string name, string scriptPath, string loadedJs, string addedClipsJs, string takenClipsJs)
+        {
+            Name = name;
+            ScriptPath = scriptPath;
+            LoadedJs = loadedJs;
+            AddedClipsJs = addedClipsJs;
+            TakenClipsJs = takenClipsJs;
+        }
+
+        public override string ToString() => Name;
+    }
+}

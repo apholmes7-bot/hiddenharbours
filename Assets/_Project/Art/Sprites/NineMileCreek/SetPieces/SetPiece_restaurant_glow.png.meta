@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: b2dd4275168cd1f300c4fd9dc1982814
+guid: e9dbadcffd47691fb92ea2c5a1ee9ca9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7070042052400569299
-    second: SetPiece_restaurant_0_glow
+      213: 6646014414446506648
+    second: SetPiece_restaurant_glow_0
   - first:
-      213: -8803405153135595436
-    second: SetPiece_restaurant_1_glow
+      213: 5958747318043647652
+    second: SetPiece_restaurant_glow_1
   - first:
-      213: 7774342840940174783
-    second: SetPiece_restaurant_2_glow
+      213: 2508791803644663903
+    second: SetPiece_restaurant_glow_2
   - first:
-      213: -6999356686156669978
-    second: SetPiece_restaurant_3_glow
+      213: -4015991256204047607
+    second: SetPiece_restaurant_glow_3
   - first:
-      213: -1108767491030420557
-    second: SetPiece_restaurant_4_glow
+      213: 7976332186442409923
+    second: SetPiece_restaurant_glow_4
   - first:
-      213: -3516165346397274268
-    second: SetPiece_restaurant_5_glow
+      213: -1636665891158620980
+    second: SetPiece_restaurant_glow_5
   - first:
-      213: 261626585341645163
-    second: SetPiece_restaurant_6_glow
+      213: -4605766132231003593
+    second: SetPiece_restaurant_glow_6
   - first:
-      213: 2031124043970888860
-    second: SetPiece_restaurant_7_glow
+      213: -1849982567470546776
+    second: SetPiece_restaurant_glow_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +55,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 4096
+  maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
     filterMode: 0
@@ -70,7 +70,7 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
+  alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -106,10 +106,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -119,10 +119,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: iOS
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -134,7 +134,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SetPiece_restaurant_0_glow
+      name: SetPiece_restaurant_glow_0
       rect:
         serializedVersion: 2
         x: 0
@@ -147,16 +147,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 8401e3051dae16c7d1de437cf5db9722
-      internalID: -7070042052400569299
+      spriteID: 892b539d5e26b3c50800000000000000
+      internalID: 6646014414446506648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_1_glow
+      name: SetPiece_restaurant_glow_1
       rect:
         serializedVersion: 2
         x: 883
@@ -169,16 +169,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 4ada3f8cb1aa1bfc00451ddf4d102c6c
-      internalID: -8803405153135595436
+      spriteID: 4ae9d4e6d19b1b250800000000000000
+      internalID: 5958747318043647652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_2_glow
+      name: SetPiece_restaurant_glow_2
       rect:
         serializedVersion: 2
         x: 1766
@@ -191,16 +191,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 3f060d59bd0ba8b62d7d8c4e8ac4c12e
-      internalID: 7774342840940174783
+      spriteID: f58d6af6ad401d220800000000000000
+      internalID: 2508791803644663903
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_3_glow
+      name: SetPiece_restaurant_glow_3
       rect:
         serializedVersion: 2
         x: 2649
@@ -213,16 +213,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 277d3bf5790a69d1eba0003f7ac52511
-      internalID: -6999356686156669978
+      spriteID: 90b02e8ea355448c0800000000000000
+      internalID: -4015991256204047607
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_4_glow
+      name: SetPiece_restaurant_glow_4
       rect:
         serializedVersion: 2
         x: 0
@@ -235,16 +235,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 9fd46e5c81dd15a02e4eeac6caee8794
-      internalID: -1108767491030420557
+      spriteID: 3c72a67fcdf91be60800000000000000
+      internalID: 7976332186442409923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_5_glow
+      name: SetPiece_restaurant_glow_5
       rect:
         serializedVersion: 2
         x: 883
@@ -257,16 +257,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f9a8c104d463b7ed52ad6d4dc15fab11
-      internalID: -3516165346397274268
+      spriteID: cc40e7d1b056949e0800000000000000
+      internalID: -1636665891158620980
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_6_glow
+      name: SetPiece_restaurant_glow_6
       rect:
         serializedVersion: 2
         x: 1766
@@ -279,16 +279,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: d20f7b8f71e824e8e57db2e73f4e8193
-      internalID: 261626585341645163
+      spriteID: 732a8d9ea180510c0800000000000000
+      internalID: -4605766132231003593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SetPiece_restaurant_7_glow
+      name: SetPiece_restaurant_glow_7
       rect:
         serializedVersion: 2
         x: 2649
@@ -301,10 +301,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 969240d5d2c87041560d6a0b6ab33156
-      internalID: 2031124043970888860
+      spriteID: 8a0c04118aa8356e0800000000000000
+      internalID: -1849982567470546776
       vertices: []
       indices: 
       edges: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2407e9423483dc0a8393477f5fa5c7c7
+    spriteID: 6aa823430d63b474fb5b6fd45f13d5fe
     internalID: 0
     vertices: []
     indices: 
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SetPiece_restaurant_0_glow: -7070042052400569299
-      SetPiece_restaurant_1_glow: -8803405153135595436
-      SetPiece_restaurant_2_glow: 7774342840940174783
-      SetPiece_restaurant_3_glow: -6999356686156669978
-      SetPiece_restaurant_4_glow: -1108767491030420557
-      SetPiece_restaurant_5_glow: -3516165346397274268
-      SetPiece_restaurant_6_glow: 261626585341645163
-      SetPiece_restaurant_7_glow: 2031124043970888860
+      SetPiece_restaurant_glow_0: 6646014414446506648
+      SetPiece_restaurant_glow_1: 5958747318043647652
+      SetPiece_restaurant_glow_2: 2508791803644663903
+      SetPiece_restaurant_glow_3: -4015991256204047607
+      SetPiece_restaurant_glow_4: 7976332186442409923
+      SetPiece_restaurant_glow_5: -1636665891158620980
+      SetPiece_restaurant_glow_6: -4605766132231003593
+      SetPiece_restaurant_glow_7: -1849982567470546776
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

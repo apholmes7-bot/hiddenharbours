@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c17610c095a44e3bb10d84ef62fd2b2b, type: 3}
+  m_Name: PalletLoadFishTotes
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PalletLoadLookDef
+  Id: palletload.fish_totes
+  DisplayName: Pallet of fish totes
+  Goods:
+  - {fileID: 11400000, guid: 8c86cdb0e06d4829a003516973393a76, type: 2}
+  FullFromFill: 0.225
+  FullFrames:
+  - {fileID: 1590125739421942565, guid: a6257e184509be2aaa458ab0df87f252, type: 3}
+  - {fileID: 6696658248552779739, guid: 7b77659fc3586a5b4953ab25098edf9e, type: 3}
+  - {fileID: -9008473841654414223, guid: 50c118c400c053136ac0d373b457a4d6, type: 3}
+  - {fileID: 3573715799445165912, guid: ba68db01b4b72e57faecacd3cf6f7e5d, type: 3}
+  - {fileID: 1755087229075321076, guid: b259d4486dc960c2006a57962caf2fce, type: 3}
+  - {fileID: 356797066620926068, guid: 7120c5b66aa7d7e8da6fa788118f3063, type: 3}
+  - {fileID: -7954675661031906069, guid: 6b43b32c846425fbd547b35bc58896e7, type: 3}
+  - {fileID: 8411773617463664096, guid: 1eef137d89240447254cf3f799653bda, type: 3}
+  HalfFrames:
+  - {fileID: -8281768255514930767, guid: 61b0f484feb42b5f281e6b6a8c0e0b0e, type: 3}
+  - {fileID: -1807726101471826498, guid: 3558c18c9c6cefe0fc151767d6401000, type: 3}
+  - {fileID: -792662676767779981, guid: c5ecf7e4ff90001c403a502a130838fc, type: 3}
+  - {fileID: 4170431684850921452, guid: faa8c02b8434355ee32fadc803aab13a, type: 3}
+  - {fileID: -6688194678975987450, guid: 269c8d01697e98b1633ab99ebeb8467e, type: 3}
+  - {fileID: 6141484793847428901, guid: 3876800c58b1f94bec37950c915dd17f, type: 3}
+  - {fileID: 4015977489287128014, guid: 1841027fbbdf412616207e5e44299710, type: 3}
+  - {fileID: 7078877396580646457, guid: aad39f7862b1f7f2cdc42b84294a29fa, type: 3}

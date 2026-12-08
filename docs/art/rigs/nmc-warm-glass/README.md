@@ -199,7 +199,8 @@ it, and each string light as one string:
   y). Where two strings meet at a pole, the bulb there is the end of both: the kit hangs one bulb from each string at the
   pole, so the counts add up to the kit's bulbs. None of a string's bulbs is also in `lamps`.
 - Every other emitter that is not glass is a lamp, recorded with the kit's own emitter name (`lamp`, `lamp:door`,
-  `lamp:front`, `lamp:bay0..2`): 35 lamps and 3 string lights (48 bulbs, all on the restaurant's patio) in all.
+  `lamp:front`, `lamp:bay0..2`): 39 lamps and no string lights in all (main's re-bake of the restaurant took its patio
+  string lights away and gave it a neon OPEN sign, whose four tubes are recorded as `neon` lamps).
 - A fire is not recorded (the stoves inside the wharf sheds, `fire:stove`, which never show from outside).
 - **Kind and colour.** Every lamp has a `kind` and a hex `colour` (the light the game casts; the art never paints it), and
   every string a `kind` and `colours`, a list that repeats bulb by bulb along it. `fitting` is the kit's own tag for the
@@ -240,14 +241,19 @@ it, and each string light as one string:
   sodium (mid), and a rustic sodium lamp off a pole into a warm lamp. An era not in the list stops the bake.
 - The eras here: the fish plant `mid` (the ruling's own example); the community hall `rustic`; the harbourmaster's
   office trailer `mid` (a portable office of the 1960s and 70s; its four clearance lamps stay amber markers, which a
-  road trailer of any era carries); the restaurant `mid` (a waterfront restaurant with a patio, a diner of the 1960s);
+  road trailer of any era carries); the restaurant, The Sandbar, `contemporary` (ruled so, with its neon OPEN sign; the set pieces kit's
+  own anchors say the same);
   the fish market `rustic` (an old buyer on the wharf); the eight wharf sheds (Leo's, Marie's, Yvette's, Ross's,
   Hughie's, Celeste's, Alma's, Dan's), the bait shed, the trap store and the cold store `rustic`; the shipyard's boat shed `mid` (a corrugated steel work shed; it
   has no lamps).
-- Here: 24 incandescent (every door and porch lamp on the rustic buildings, the cold store's front and three dock lamps
-  (on the wall, not a pole), and the lamps over the office's, restaurant's and fish market's painted signs), 4 sodium (the
-  fish plant's floods), 3 fluorescent (the fish plant's public, staff and service doors), 4 markers (the office trailer's
-  amber clearance lamps); no metal halide, LED or neon. The restaurant's 3 strings are warm white. No lamp was guessed.
+- Here: 21 incandescent (every door and porch lamp on the rustic buildings, the cold store's front and three dock lamps
+  (on the wall, not a pole), and the lamps over the office's and fish market's painted signs), 4 sodium (the fish plant's
+  floods), 3 fluorescent (the fish plant's public, staff and service doors), 4 markers (the office trailer's amber
+  clearance lamps), 3 LED (the restaurant's porch lamp and the two lamps over its name board) and 4 neon (the tubes of the
+  restaurant's OPEN sign). No metal halide. No lamp was guessed.
+- The OPEN sign's picture is not this kit's: the set pieces kit draws it as `SetPiece_restaurant_glow.png` and a lit sign
+  row lights it. Its four tubes are still listed in the restaurant's lamp record (they are emitters of the model); whoever
+  wires the lamp records should skip `fitting: sign.neon` there, or the sign is lit twice.
 
 ## The overlays (all new files, beside their day pictures)
 
@@ -255,6 +261,11 @@ it, and each string light as one string:
 transparent everywhere else, at the day picture's exact size. It is shown over the day picture from dusk to dawn.
 Its `.meta` has one sprite per day sprite with the **same rect and pivot**, named `<day sprite name>_glow` (PPU 32, point
 filter, uncompressed, no mipmaps). Every picture is 32 px per metre at scale 1.
+
+One exception to the name: the restaurant's sheet already has a lit-sign overlay on `main`, `SetPiece_restaurant_glow.png`
+(the OPEN sign, by the set pieces kit, used by `LitSign_nmc_restaurant_open`). Its window overlay is therefore
+`SetPiece_restaurant_windows_glow.png`, sprites `SetPiece_restaurant_windows_<n>_glow` (`glowAs` in `lib/buildings.cjs`).
+The check `kit.noSignClash` stops any overlay from taking a name the set pieces kit gives a lit sign's glow.
 
 `<day name>_lamps.json` beside it is the piece's lamp record (rule 10), with a text-asset `.meta` (`TextScriptImporter`,
 its own GUID), so the game can read it as a `TextAsset`.
@@ -264,7 +275,7 @@ its own GUID), so the game can read it as a `TextAsset`.
 | `Buildings/NineMileCreek/NmcFishPlant_exterior_glow.png` | the fish plant | 1653 x 788 | 51.656 x 24.625 | 1 | 785, 471 (the building's centre on the ground) | 49 | 39 three-step windows, 10 dim three-step roof lights | 7 |
 | `Buildings/NineMileCreek/NmcCommunityHall_exterior_glow.png` | the community hall | 463 x 581 | 14.469 x 18.156 | 1 | 250, 386 (the building's centre on the ground) | 12 | 12 three-step | 1 |
 | `NineMileCreek/SetPieces/SetPiece_officeTrailer_glow.png` | the harbourmaster's office | 2544 x 271 | 79.5 x 8.469 | 8 | per cell, the day sheet's (cell 4: 1407, 99) | 27 | 27 three-step | 7 |
-| `NineMileCreek/SetPieces/SetPiece_restaurant_glow.png` | the restaurant | 3532 x 1330 | 110.375 x 41.563 | 8 | per cell (cell 4: 373, 880) | 64 | 62 three-step, 2 one-step | 3 + 3 string lights (48 bulbs) |
+| `NineMileCreek/SetPieces/SetPiece_restaurant_windows_glow.png` | the restaurant (The Sandbar) | 3532 x 1330 | 110.375 x 41.563 | 8 | per cell (cell 4: 373, 880) | 64 | 62 three-step, 2 one-step | 7 (3 LED, 4 neon tubes of the OPEN sign) |
 | `NineMileCreek/SetPieces/SetPiece_fishMarket_glow.png` | the fish market | 2352 x 266 | 73.5 x 8.313 | 8 | per cell (cell 4: 1287, 122) | 6 | 5 three-step, 1 one-step | 3 |
 | `Buildings/NineMileCreek/NmcWharf_shed_leo_glow.png` | Leo's shed | 3648 x 489 | 114 x 15.281 | 8 | per cell (cell 4: 2052, 344) | 96 | 96 three-step | 1 |
 | `Buildings/NineMileCreek/NmcWharf_shed_marie_glow.png` | Marie's shed | 2512 x 362 | 78.5 x 11.313 | 8 | per cell (cell 4: 1413, 261) | 96 | 96 three-step | 1 |
@@ -303,8 +314,9 @@ once with every emitter off (the unlit night the overlay sits on, shown as AFTER
 
 ## Choices made, and why
 
-- **New `_glow` overlays beside the day pictures; no picture overwritten.** No Nine Mile Creek building on `main` has a night
-  picture yet (the ones that exist are in open pull requests), so nothing pinned could be overwritten; no test pins any of
+- **New `_glow` overlays beside the day pictures; no picture overwritten.** No Nine Mile Creek building on `main` had a
+  window night picture when this was drawn (the restaurant's OPEN sign glow, which reached `main` later, keeps its own
+  file; see above), so nothing pinned could be overwritten; no test pins any of
   these pictures (`Assets/Tests/**`, `docs/art/rigs/**/sources.json`, `*.contract.json` searched). The overlay is the
   common brief's night convention, it is the smallest file, and it leaves the day picture and its `.meta` untouched.
 - **Every day `.meta` is read, never written.** Each new `.meta` takes its GUID and sprite ids from a hash of its own path

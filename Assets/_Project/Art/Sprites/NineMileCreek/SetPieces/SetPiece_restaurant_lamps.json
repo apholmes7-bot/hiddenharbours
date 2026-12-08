@@ -3,9 +3,9 @@
  "piece": "SetPiece_restaurant",
  "label": "the restaurant",
  "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant.png",
- "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_glow.png",
+ "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_windows_glow.png",
  "ppu": 32,
- "era": "mid",
+ "era": "contemporary",
  "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
  "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
  "lamps": [
@@ -13,9 +13,9 @@
    "id": "lamp.0",
    "emitter": "lamp",
    "fitting": "name.lens",
-   "kind": "incandescent",
-   "colour": "#ffbd6e",
-   "kindFrom": "a lamp over a painted sign, mid (name.lens)",
+   "kind": "led",
+   "colour": "#eef3ff",
+   "kindFrom": "a lamp over a painted sign, contemporary (name.lens)",
    "metres": [
     -2.6,
     -5.47
@@ -145,9 +145,9 @@
    "id": "lamp.1",
    "emitter": "lamp",
    "fitting": "porch.lens",
-   "kind": "incandescent",
-   "colour": "#ffbd6e",
-   "kindFrom": "a door or porch lamp, mid (porch.lens)",
+   "kind": "led",
+   "colour": "#eef3ff",
+   "kindFrom": "a door or porch lamp, contemporary (porch.lens)",
    "metres": [
     -0.45,
     -4.63
@@ -275,11 +275,539 @@
   },
   {
    "id": "lamp.2",
+   "emitter": "neon",
+   "fitting": "sign.neon",
+   "kind": "neon",
+   "colour": "#ff4a7a",
+   "kindFrom": "a neon fitting, contemporary (sign.neon)",
+   "metres": [
+    1.18,
+    -4.54
+   ],
+   "height": 1.83,
+   "sizeMetres": [
+    0.13,
+    0,
+    0.24
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_restaurant_0",
+     "atPx": [
+      322.8,
+      424.7
+     ],
+     "fromPivotPx": [
+      37.8,
+      48.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_restaurant_1",
+     "atPx": [
+      1107.9,
+      445.5
+     ],
+     "fromPivotPx": [
+      -76.1,
+      38.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_restaurant_2",
+     "atPx": [
+      1807.6,
+      312.5
+     ],
+     "fromPivotPx": [
+      -145.4,
+      -20.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_restaurant_3",
+     "atPx": [
+      2857.4,
+      189.3
+     ],
+     "fromPivotPx": [
+      -129.6,
+      -93.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_restaurant_4",
+     "atPx": [
+      335.2,
+      741.7
+     ],
+     "fromPivotPx": [
+      -37.8,
+      -138.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_restaurant_5",
+     "atPx": [
+      1541.1,
+      838.9
+     ],
+     "fromPivotPx": [
+      76.1,
+      -128.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_restaurant_6",
+     "atPx": [
+      2369.4,
+      928.9
+     ],
+     "fromPivotPx": [
+      145.4,
+      -69.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_restaurant_7",
+     "atPx": [
+      3279.6,
+      1129.1
+     ],
+     "fromPivotPx": [
+      129.6,
+      4.1
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.3",
+   "emitter": "neon",
+   "fitting": "sign.neon",
+   "kind": "neon",
+   "colour": "#ff4a7a",
+   "kindFrom": "a neon fitting, contemporary (sign.neon)",
+   "metres": [
+    1.34,
+    -4.54
+   ],
+   "height": 1.83,
+   "sizeMetres": [
+    0.13,
+    0,
+    0.24
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_restaurant_0",
+     "atPx": [
+      327.8,
+      424.7
+     ],
+     "fromPivotPx": [
+      42.8,
+      48.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_restaurant_1",
+     "atPx": [
+      1111.5,
+      447.8
+     ],
+     "fromPivotPx": [
+      -72.5,
+      40.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_restaurant_2",
+     "atPx": [
+      1807.6,
+      315.7
+     ],
+     "fromPivotPx": [
+      -145.4,
+      -17.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_restaurant_3",
+     "atPx": [
+      2853.9,
+      191.6
+     ],
+     "fromPivotPx": [
+      -133.1,
+      -91.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_restaurant_4",
+     "atPx": [
+      330.2,
+      741.7
+     ],
+     "fromPivotPx": [
+      -42.8,
+      -138.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_restaurant_5",
+     "atPx": [
+      1537.5,
+      836.6
+     ],
+     "fromPivotPx": [
+      72.5,
+      -130.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_restaurant_6",
+     "atPx": [
+      2369.4,
+      925.7
+     ],
+     "fromPivotPx": [
+      145.4,
+      -72.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_restaurant_7",
+     "atPx": [
+      3283.1,
+      1126.8
+     ],
+     "fromPivotPx": [
+      133.1,
+      1.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.4",
+   "emitter": "neon",
+   "fitting": "sign.neon",
+   "kind": "neon",
+   "colour": "#ff4a7a",
+   "kindFrom": "a neon fitting, contemporary (sign.neon)",
+   "metres": [
+    1.5,
+    -4.54
+   ],
+   "height": 1.83,
+   "sizeMetres": [
+    0.13,
+    0,
+    0.24
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_restaurant_0",
+     "atPx": [
+      332.8,
+      424.7
+     ],
+     "fromPivotPx": [
+      47.8,
+      48.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_restaurant_1",
+     "atPx": [
+      1115,
+      450
+     ],
+     "fromPivotPx": [
+      -69,
+      43
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_restaurant_2",
+     "atPx": [
+      1807.6,
+      318.9
+     ],
+     "fromPivotPx": [
+      -145.4,
+      -14.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_restaurant_3",
+     "atPx": [
+      2850.3,
+      193.8
+     ],
+     "fromPivotPx": [
+      -136.7,
+      -89.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_restaurant_4",
+     "atPx": [
+      325.2,
+      741.7
+     ],
+     "fromPivotPx": [
+      -47.8,
+      -138.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_restaurant_5",
+     "atPx": [
+      1534,
+      834.3
+     ],
+     "fromPivotPx": [
+      69,
+      -132.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_restaurant_6",
+     "atPx": [
+      2369.4,
+      922.4
+     ],
+     "fromPivotPx": [
+      145.4,
+      -75.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_restaurant_7",
+     "atPx": [
+      3286.7,
+      1124.6
+     ],
+     "fromPivotPx": [
+      136.7,
+      -0.4
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.5",
+   "emitter": "neon",
+   "fitting": "sign.neon",
+   "kind": "neon",
+   "colour": "#ff4a7a",
+   "kindFrom": "a neon fitting, contemporary (sign.neon)",
+   "metres": [
+    1.65,
+    -4.54
+   ],
+   "height": 1.83,
+   "sizeMetres": [
+    0.13,
+    0,
+    0.24
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_restaurant_0",
+     "atPx": [
+      337.8,
+      424.7
+     ],
+     "fromPivotPx": [
+      52.8,
+      48.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_restaurant_1",
+     "atPx": [
+      1118.5,
+      452.3
+     ],
+     "fromPivotPx": [
+      -65.5,
+      45.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_restaurant_2",
+     "atPx": [
+      1807.6,
+      322.2
+     ],
+     "fromPivotPx": [
+      -145.4,
+      -10.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_restaurant_3",
+     "atPx": [
+      2846.8,
+      196.1
+     ],
+     "fromPivotPx": [
+      -140.2,
+      -86.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_restaurant_4",
+     "atPx": [
+      320.2,
+      741.7
+     ],
+     "fromPivotPx": [
+      -52.8,
+      -138.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_restaurant_5",
+     "atPx": [
+      1530.5,
+      832.1
+     ],
+     "fromPivotPx": [
+      65.5,
+      -134.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_restaurant_6",
+     "atPx": [
+      2369.4,
+      919.2
+     ],
+     "fromPivotPx": [
+      145.4,
+      -78.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_restaurant_7",
+     "atPx": [
+      3290.2,
+      1122.3
+     ],
+     "fromPivotPx": [
+      140.2,
+      -2.7
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.6",
    "emitter": "lamp",
    "fitting": "name.lens",
-   "kind": "incandescent",
-   "colour": "#ffbd6e",
-   "kindFrom": "a lamp over a painted sign, mid (name.lens)",
+   "kind": "led",
+   "colour": "#eef3ff",
+   "kindFrom": "a lamp over a painted sign, contemporary (name.lens)",
    "metres": [
     2.6,
     -5.47
@@ -406,738 +934,5 @@
    ]
   }
  ],
- "strings": [
-  {
-   "id": "string.0",
-   "emitter": "lamp",
-   "fitting": "lights.bulb",
-   "kind": "incandescent",
-   "colours": [
-    "#ffd08a"
-   ],
-   "kindFrom": "a string-light bulb, mid (lights.bulb)",
-   "ends": [
-    {
-     "metres": [
-      -7.9,
-      13.9
-     ],
-     "height": 3.54
-    },
-    {
-     "metres": [
-      11.5,
-      13.9
-     ],
-     "height": 3.54
-    }
-   ],
-   "bulbs": 27,
-   "spacingMetres": 0.75,
-   "sagMetres": 0.35,
-   "bulbSizeMetres": [
-    0.09,
-    0.09,
-    0.08
-   ],
-   "cells": [
-    {
-     "cell": 0,
-     "rigDir": 0,
-     "sprite": "SetPiece_restaurant_0",
-     "atPx": [
-      [
-       32.2,
-       3.3
-      ],
-      [
-       653,
-       3.3
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -252.8,
-       -372.7
-      ],
-      [
-       368,
-       -372.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 1,
-     "rigDir": 7,
-     "sprite": "SetPiece_restaurant_1",
-     "atPx": [
-      [
-       1319.8,
-       3.1
-      ],
-      [
-       1758.7,
-       285.3
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       135.8,
-       -403.9
-      ],
-      [
-       574.7,
-       -121.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 2,
-     "rigDir": 6,
-     "sprite": "SetPiece_restaurant_2",
-     "atPx": [
-      [
-       2397.8,
-       83.7
-      ],
-      [
-       2397.8,
-       482.8
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       444.8,
-       -249.3
-      ],
-      [
-       444.8,
-       149.8
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 3,
-     "rigDir": 5,
-     "sprite": "SetPiece_restaurant_3",
-     "atPx": [
-      [
-       3480.3,
-       283.5
-      ],
-      [
-       3041.3,
-       565.7
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       493.3,
-       0.5
-      ],
-      [
-       54.3,
-       282.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 4,
-     "rigDir": 4,
-     "sprite": "SetPiece_restaurant_4",
-     "atPx": [
-      [
-       625.8,
-       1079.1
-      ],
-      [
-       5,
-       1079.1
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       252.8,
-       199.1
-      ],
-      [
-       -368,
-       199.1
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 5,
-     "rigDir": 3,
-     "sprite": "SetPiece_restaurant_5",
-     "atPx": [
-      [
-       1329.2,
-       1197.3
-      ],
-      [
-       890.3,
-       915.1
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -135.8,
-       230.3
-      ],
-      [
-       -574.7,
-       -51.9
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 6,
-     "rigDir": 2,
-     "sprite": "SetPiece_restaurant_6",
-     "atPx": [
-      [
-       1779.2,
-       1073.7
-      ],
-      [
-       1779.2,
-       674.7
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -444.8,
-       75.7
-      ],
-      [
-       -444.8,
-       -323.3
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 7,
-     "rigDir": 1,
-     "sprite": "SetPiece_restaurant_7",
-     "atPx": [
-      [
-       2656.7,
-       951
-      ],
-      [
-       3095.7,
-       668.8
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -493.3,
-       -174
-      ],
-      [
-       -54.3,
-       -456.2
-      ]
-     ],
-     "shows": true
-    }
-   ]
-  },
-  {
-   "id": "string.1",
-   "emitter": "lamp",
-   "fitting": "lights.bulb",
-   "kind": "incandescent",
-   "colours": [
-    "#ffd08a"
-   ],
-   "kindFrom": "a string-light bulb, mid (lights.bulb)",
-   "ends": [
-    {
-     "metres": [
-      7.9,
-      -3.1
-     ],
-     "height": 3.54
-    },
-    {
-     "metres": [
-      11.5,
-      -3.1
-     ],
-     "height": 3.54
-    }
-   ],
-   "bulbs": 6,
-   "spacingMetres": 0.72,
-   "sagMetres": 0.33,
-   "bulbSizeMetres": [
-    0.09,
-    0.09,
-    0.08
-   ],
-   "cells": [
-    {
-     "cell": 0,
-     "rigDir": 0,
-     "sprite": "SetPiece_restaurant_0",
-     "atPx": [
-      [
-       537.8,
-       353
-      ],
-      [
-       653,
-       353
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       252.8,
-       -23
-      ],
-      [
-       368,
-       -23
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 1,
-     "rigDir": 7,
-     "sprite": "SetPiece_restaurant_1",
-     "atPx": [
-      [
-       1292.6,
-       480.2
-      ],
-      [
-       1374.1,
-       532.6
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       108.6,
-       73.2
-      ],
-      [
-       190.1,
-       125.6
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 2,
-     "rigDir": 6,
-     "sprite": "SetPiece_restaurant_2",
-     "atPx": [
-      [
-       1853.8,
-       408.7
-      ],
-      [
-       1853.8,
-       482.8
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -99.2,
-       75.7
-      ],
-      [
-       -99.2,
-       149.8
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 3,
-     "rigDir": 5,
-     "sprite": "SetPiece_restaurant_3",
-     "atPx": [
-      [
-       2738.1,
-       266
-      ],
-      [
-       2656.6,
-       318.4
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -248.9,
-       -17
-      ],
-      [
-       -330.4,
-       35.4
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 4,
-     "rigDir": 4,
-     "sprite": "SetPiece_restaurant_4",
-     "atPx": [
-      [
-       120.2,
-       729.5
-      ],
-      [
-       5,
-       729.5
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -252.8,
-       -150.5
-      ],
-      [
-       -368,
-       -150.5
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 5,
-     "rigDir": 3,
-     "sprite": "SetPiece_restaurant_5",
-     "atPx": [
-      [
-       1356.4,
-       720.2
-      ],
-      [
-       1274.9,
-       667.9
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -108.6,
-       -246.8
-      ],
-      [
-       -190.1,
-       -299.1
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 6,
-     "rigDir": 2,
-     "sprite": "SetPiece_restaurant_6",
-     "atPx": [
-      [
-       2323.2,
-       748.7
-      ],
-      [
-       2323.2,
-       674.7
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       99.2,
-       -249.3
-      ],
-      [
-       99.2,
-       -323.3
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 7,
-     "rigDir": 1,
-     "sprite": "SetPiece_restaurant_7",
-     "atPx": [
-      [
-       3398.9,
-       968.4
-      ],
-      [
-       3480.4,
-       916
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       248.9,
-       -156.6
-      ],
-      [
-       330.4,
-       -209
-      ]
-     ],
-     "shows": true
-    }
-   ]
-  },
-  {
-   "id": "string.2",
-   "emitter": "lamp",
-   "fitting": "lights.bulb",
-   "kind": "incandescent",
-   "colours": [
-    "#ffd08a"
-   ],
-   "kindFrom": "a string-light bulb, mid (lights.bulb)",
-   "ends": [
-    {
-     "metres": [
-      11.5,
-      -3.1
-     ],
-     "height": 3.54
-    },
-    {
-     "metres": [
-      11.5,
-      13.9
-     ],
-     "height": 3.54
-    }
-   ],
-   "bulbs": 15,
-   "spacingMetres": 1.21,
-   "sagMetres": 0.35,
-   "bulbSizeMetres": [
-    0.09,
-    0.09,
-    0.08
-   ],
-   "cells": [
-    {
-     "cell": 0,
-     "rigDir": 0,
-     "sprite": "SetPiece_restaurant_0",
-     "atPx": [
-      [
-       653,
-       353
-      ],
-      [
-       653,
-       3.3
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       368,
-       -23
-      ],
-      [
-       368,
-       -372.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 1,
-     "rigDir": 7,
-     "sprite": "SetPiece_restaurant_1",
-     "atPx": [
-      [
-       1374.1,
-       532.6
-      ],
-      [
-       1758.7,
-       285.3
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       190.1,
-       125.6
-      ],
-      [
-       574.7,
-       -121.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 2,
-     "rigDir": 6,
-     "sprite": "SetPiece_restaurant_2",
-     "atPx": [
-      [
-       1853.8,
-       482.8
-      ],
-      [
-       2397.8,
-       482.8
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -99.2,
-       149.8
-      ],
-      [
-       444.8,
-       149.8
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 3,
-     "rigDir": 5,
-     "sprite": "SetPiece_restaurant_3",
-     "atPx": [
-      [
-       2656.6,
-       318.4
-      ],
-      [
-       3041.3,
-       565.7
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -330.4,
-       35.4
-      ],
-      [
-       54.3,
-       282.7
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 4,
-     "rigDir": 4,
-     "sprite": "SetPiece_restaurant_4",
-     "atPx": [
-      [
-       5,
-       729.5
-      ],
-      [
-       5,
-       1079.1
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -368,
-       -150.5
-      ],
-      [
-       -368,
-       199.1
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 5,
-     "rigDir": 3,
-     "sprite": "SetPiece_restaurant_5",
-     "atPx": [
-      [
-       1274.9,
-       667.9
-      ],
-      [
-       890.3,
-       915.1
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       -190.1,
-       -299.1
-      ],
-      [
-       -574.7,
-       -51.9
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 6,
-     "rigDir": 2,
-     "sprite": "SetPiece_restaurant_6",
-     "atPx": [
-      [
-       2323.2,
-       674.7
-      ],
-      [
-       1779.2,
-       674.7
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       99.2,
-       -323.3
-      ],
-      [
-       -444.8,
-       -323.3
-      ]
-     ],
-     "shows": true
-    },
-    {
-     "cell": 7,
-     "rigDir": 1,
-     "sprite": "SetPiece_restaurant_7",
-     "atPx": [
-      [
-       3480.4,
-       916
-      ],
-      [
-       3095.7,
-       668.8
-      ]
-     ],
-     "fromPivotPx": [
-      [
-       330.4,
-       -209
-      ],
-      [
-       -54.3,
-       -456.2
-      ]
-     ],
-     "shows": true
-    }
-   ]
-  }
- ]
+ "strings": []
 }

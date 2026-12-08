@@ -18,11 +18,21 @@ namespace HiddenHarbours.Core
         public readonly float Steer;
         public readonly bool Brake;
 
+        /// <summary>The implement control (forks), −1 (lower) … +1 (raise); 0 holds. Read only by a seat
+        /// that works an implement (<see cref="IImplementSeat"/>); every other machine ignores it.</summary>
+        public readonly float Lift;
+
         public DriveDemand(float throttle, float steer, bool brake)
+            : this(throttle, steer, brake, 0f)
+        {
+        }
+
+        public DriveDemand(float throttle, float steer, bool brake, float lift)
         {
             Throttle = throttle;
             Steer = steer;
             Brake = brake;
+            Lift = lift;
         }
 
         /// <summary>Nothing asked — throttle shut, wheel released, brake off. What a source with no
@@ -81,8 +91,13 @@ namespace HiddenHarbours.Core
         /// <summary>What is being asked right now.</summary>
         public DriveDemand Demand => _demand;
 
+        /// <summary>Set the wheel and pedals; the implement control is left as it was.</summary>
         public void Set(float throttle, float steer, bool brake) =>
-            _demand = new DriveDemand(throttle, steer, brake);
+            _demand = new DriveDemand(throttle, steer, brake, _demand.Lift);
+
+        /// <summary>Set the implement control (−1 lower … +1 raise); the wheel and pedals are left as they were.</summary>
+        public void SetLift(float lift) =>
+            _demand = new DriveDemand(_demand.Throttle, _demand.Steer, _demand.Brake, lift);
 
         public void Set(in DriveDemand demand) => _demand = demand;
 

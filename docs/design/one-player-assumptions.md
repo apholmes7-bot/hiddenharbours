@@ -142,13 +142,12 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Interact|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
 - `service-use|Economy/FuelPump.cs|FuelPump.HeldVessel|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Economy/WharfSellPoint.cs|WharfSellPoint.SellOverTheCounter|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
-- `service-use|Fishing/ClamDig.cs|ClamDig.CatchHandsAvailable|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
-- `service-use|Fishing/ClamDig.cs|ClamDig.EnsureBucket|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
-- `service-use|Fishing/ClamDig.cs|ClamDig.HandsAlreadyFull|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
-- `service-use|Fishing/ClamDig.cs|ClamDig.TryLandInHand|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|Fishing/DevFishingInput.cs|DevFishingInput.RodInHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/FishingController.cs|FishingController.CaptureRodAlone|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/FishingController.cs|FishingController.TryLandInHand|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
+- `service-use|Fishing/ShoreCatchHandOver.cs|ShoreCatchHandOver.CarriedHold|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage. Shared by the clam dig and the picking beds.
+- `service-use|Fishing/ShoreCatchHandOver.cs|ShoreCatchHandOver.TryGetCarrier|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving. Shared by the clam dig and the picking beds.
+- `service-use|Fishing/ShoreCatchHandOver.cs|ShoreCatchHandOver.TryGetCatchHands|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once. Shared by the clam dig (which read it in two members) and the picking beds.
 - `service-use|Player/CarriableBucket.cs|CarriableBucket.ResolveHands|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Player/CarriableFuelContainer.cs|CarriableFuelContainer.ResolveHands|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.PickUp|GameServices.BagHands` (1) -- PER PLAYER -- Pass the shopper's bag hands; the purchase must enter his actual carried bag.
@@ -368,6 +367,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Environment/Wildlife/SealHaulout.cs|SealHaulout.Tick|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Fishing/FishingController.cs|FishingController.EffectiveRegionId|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Fishing/IFishSchoolWorld.cs|LiveFishSchoolWorld.RegionId|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Fishing/ShoreCatchHandOver.cs|ShoreCatchHandOver.ActiveRegionOr|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation. Used by the picking beds; it takes the place of the clam dig's second catch-hands read, so the total is unchanged.
 - `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.StandsHere|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Player/CarryHands.ShoppingBag.cs|CarryHands.RestoreBag|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Player/CarryHands.ShoppingBag.cs|CarryHands.SetBagDown|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
@@ -541,6 +541,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Art/HullMeshReflection.cs|PacketOrder.Instance` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/LampMounts.cs|LampMounts.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Art/LampMounts.cs|LampMounts.s_Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/LampPalette.cs|LampPalette.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/LampPalette.cs|LampPalette.s_Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.s_Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampShadowSystem.cs|LampShadowSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
