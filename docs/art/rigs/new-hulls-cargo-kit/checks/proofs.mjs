@@ -116,6 +116,11 @@ function deckplan(boat, H) {
   const zs = Array.from(new Set(w.walk.areas.filter((a) => a.z != null).map((a) => a.cut))), cuts = Object.keys(H.geometry().cutaway.gate);
   const PW = Math.max(900, Math.ceil((y1 - y0) * K) + 2 * M), PH = Math.ceil((x1 - x0) * K) + 2 * M + 10;
   const sh = new Sheet(PW, TOP + cuts.length * PH + 70, '#a7b0b3');
+  // labels never overprint each other: one that would is moved down, a line at a time, until it is clear
+  const placed = [];
+  const lab = (t, x, y, col) => { const w = String(t).length * 4 + 2; let yy = y;
+    for (let n = 0; n < 40 && placed.some((r) => x < r.x + r.w && r.x < x + w && yy < r.y + 7 && r.y < yy + 7); n++) yy += 7;
+    placed.push({ x, y: yy, w }); sh.text(t, x, yy, col); };
   sh.text(boat.hull + ' - deck plan from the walk file - ' + K + ' px per m - bow to the right, starboard down', PAD, 5, DIM);
   const COL = { area: '#e8eef0', stair: '#e8b23a', ladder: '#e07b27', hole: '#a7b0b3', hull: '#6e7a80', edge: '#16242e', reach: '#c0392b', berth: '#4a8aa6', helm: '#2ba39a', cleat: '#241a14', wash: '#7fa87e', nav: '#f4d58d', cargo: '#8a6f4e', ex: '#b49a74' };
   cuts.forEach((cut, ci) => {
@@ -123,7 +128,7 @@ function deckplan(boat, H) {
     sh.text('cut key ' + cut + (ci === 0 ? ' (the open decks)' : ' (the room it shows)'), PAD, oy, DIM);
     for (const f of F) sh.fill(f.v.map((p) => P(p)), COL.hull);
     if (ci === 0) {
-      for (const e of w._excluded || []) if (e.poly) { sh.fill(e.poly.map(P), COL.ex); sh.text(e.id, P(e.poly[0])[0] + 2, P(e.poly[0])[1] + 2, DIM); }
+      for (const e of w._excluded || []) if (e.poly) { sh.fill(e.poly.map(P), COL.ex); lab(e.id, P(e.poly[0])[0] + 2, P(e.poly[0])[1] + 2, DIM); }
       for (const b of w.washboards || []) sh.poly(b.outer_edge.map(P), COL.wash);
       for (const s of ((w.anchors.cargo || {}).stacks) || []) { const q = [[s.x - s.w / 2, s.y - s.l / 2], [s.x + s.w / 2, s.y - s.l / 2], [s.x + s.w / 2, s.y + s.l / 2], [s.x - s.w / 2, s.y + s.l / 2]]; sh.cargoQ = sh.cargoQ || []; sh.cargoQ.push([q.map(P), s.id]); }
     }
@@ -132,14 +137,14 @@ function deckplan(boat, H) {
       sh.fill(a.poly.map(P), COL[kind], a.holes.map((h) => h.map(P))); sh.poly(a.poly.map(P), COL.edge); for (const h of a.holes) sh.poly(h.map(P), COL.edge); }
     if (ci === 0) for (const [q] of sh.cargoQ || []) sh.poly(q, COL.cargo);
     for (const a of w.walk.areas.filter(here)) { let sx = 0, sy = 0; for (const p of a.poly) { sx += P(p)[0] / a.poly.length; sy += P(p)[1] / a.poly.length; }
-      sh.text(a.id + (a.kind ? ' (' + a.kind + ')' : ''), Math.round(sx - a.id.length * 2), Math.round(sy - 2), DIM); }
+      lab(a.id + (a.kind ? ' (' + a.kind + ')' : ''), Math.round(sx - a.id.length * 2), Math.round(sy - 2), DIM); }
     const dot = (p, hex, r) => sh.rect(p[0] - r, p[1] - r, 2 * r + 1, 2 * r + 1, hex);
     const areaCut = new Map(w.walk.areas.map((a) => [a.id, a.cut]));
-    for (const b of w.anchors.berths || []) if (cut === 'below' || cuts.length === 1) { sh.poly(b.poly.map(P), COL.berth); sh.text(b.id, P(b.poly[0])[0] + 2, P(b.poly[0])[1] + 2, COL.berth); }
-    for (const i of w.interact || []) if ((areaCut.get(i.area) || cuts[0]) === cut) { const p = P([i.reach.x, i.reach.y]); dot(p, COL.reach, 1); sh.text(i.id, p[0] + 4, p[1] - 2, COL.reach); }
+    for (const b of w.anchors.berths || []) if (cut === 'below' || cuts.length === 1) { sh.poly(b.poly.map(P), COL.berth); lab(b.id, P(b.poly[0])[0] + 2, P(b.poly[0])[1] + 2, COL.berth); }
+    for (const i of w.interact || []) if ((areaCut.get(i.area) || cuts[0]) === cut) { const p = P([i.reach.x, i.reach.y]); dot(p, COL.reach, 1); lab(i.id, p[0] + 4, p[1] - 2, COL.reach); }
     if (w.anchors.helm && (areaCut.get((w.interact.find((i) => i.id === 'helm') || {}).area) || cuts[0]) === cut) { const p = P([w.anchors.helm.x, w.anchors.helm.y]); dot(p, COL.helm, 2); }
-    if (ci === 0) { for (const c of w.cleats || []) { const p = P(c.pos); dot(p, COL.cleat, 1); sh.text(c.id, p[0] - c.id.length * 2, p[1] + (c.pos[0] > 0 ? 4 : -8), COL.cleat); }
-      for (const [k, n] of Object.entries(w.anchors.nav || {})) { const p = P([n.x, n.y]); dot(p, COL.nav, 1); sh.text('nav ' + k, p[0] + 4, p[1] + 3, COL.nav); } }
+    if (ci === 0) { for (const c of w.cleats || []) { const p = P(c.pos); dot(p, COL.cleat, 1); lab(c.id, p[0] - c.id.length * 2, p[1] + (c.pos[0] > 0 ? 4 : -8), COL.cleat); }
+      for (const [k, n] of Object.entries(w.anchors.nav || {})) { const p = P([n.x, n.y]); dot(p, COL.nav, 1); lab('nav ' + k, p[0] + 4, p[1] + 3, COL.nav); } }
   });
   // the scale bar and the key
   const by = TOP + cuts.length * PH + 14; sh.rect(M, by, 5 * K, 3, DIM); for (let m = 0; m <= 5; m++) sh.rect(M + m * K, by - 3, 1, 9, DIM); sh.text('0', M - 1, by + 9, DIM); sh.text('5 m', M + 5 * K - 4, by + 9, DIM);

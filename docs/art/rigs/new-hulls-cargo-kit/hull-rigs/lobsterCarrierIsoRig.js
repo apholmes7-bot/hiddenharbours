@@ -25,7 +25,7 @@
      doorFaces(t)). */
 (function (root) {
   const PX = 32, S = 32;
-  const W = 512, H = 416, cx = 256, cy = 252;            // cell + pivot (projection of boat origin)
+  const W = 512, H = 448, cx = 256, cy = 284;            // cell + pivot (projection of boat origin)
   const DEG = Math.PI / 180;
   const DEFAULT_ELEV = 40;
   const KEYLINE_DEFAULT = false;                          // ADR 0031: the fleet draws no keyline
@@ -87,24 +87,25 @@
     return out;
   }
 
-  // ---- fixed ramps: the side dragger's, value for value ----------------------------------------------
+  // ---- fixed ramps: the side dragger's, value for value (her trawl net's ramp is left out: nothing here wears it) ----
   const HULL  = ['#3a1a14','#582a20','#7a382c','#9c4a3c','#b5604e','#c97a62','#d99678'];  // rust-red oxide topsides
   const BOOT  = ['#0e1114','#16191e','#20242a','#2b3338','#3a4450'];                       // near-black boot / bottom
   const CREAM = ['#8f8672','#a89c80','#c2b79c','#d8cdb4','#eae0c8','#f4ecd8'];             // house + cove line
   const DECKF = ['#3a3630','#46443a','#5a5248','#645c52','#7e756a','#8a8175','#9c937f'];  // taupe steel deck / bulwark liner
-  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // hatch coamings, pound boards, trawl doors
-  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey)
-  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel / gallows
-  const NET   = ['#16241d','#22362b','#2c4438','#3f5e4f','#5c7d6b'];                       // trawl net
+  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // posts, benches, pallets, the samson post
+  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey); tank water
+  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel
   const STEEL = ['#3a4148','#565f66','#7a858c','#9fabb1','#c3ced2'];                       // winch drums, rails, aerials
   const IRON  = ['#0e1114','#171b21','#232a32','#333c46'];                                 // dark fittings
-  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, floats, totes (new with the layout)
+  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, crates, drums
   const KEY   = '#140f0c';
 
 
   // ---- colourways: fleet paints (the Cape Islander's and the stern trawler's hexes), so every tone is the fleet's ----
-  // (slot cove is the stripe under the rail and the rail's cap; slot gear is the derrick, its mast and the pump's motor)
+  // (slot cove is the stripe under the rail and the rail's cap; slot gear is the derrick, its mast, the pump's motor and the tank chests' sides)
   const SCHEMES = {
+    'buyer-red':    { name:'Buyer Red',    hull:'#a8452f', house:'#e6ddc6', cove:'#eef0ea', gear:'#d8b548', bottom:'#2b3338',
+                      note:'the buyer’s own colours: a red hull with a white stripe and cap, a cream house, yellow tank chests and derrick, a black boot. Nothing else in the harbour is painted like her' },
     'buyer-white':  { name:'Buyer White',  hull:'#eef0ea', house:'#e6ddc6', cove:'#a8452f', gear:'#d8b548', bottom:'#6e2f25',
                       note:'a white hull with a red stripe and cap, a cream house, a yellow derrick, red oxide below: the buyer’s boat, seen a mile off' },
     'harbour-blue': { name:'Harbour Blue', hull:'#27456b', house:'#e2e3dc', cove:'#e2e3dc', gear:'#c9552f', bottom:'#6e2f25',
@@ -114,7 +115,7 @@
     'herring-gull': { name:'Herring Gull', hull:'#c8ccc6', house:'#f6f1e3', cove:'#a8452f', gear:'#cf7a35', bottom:'#2b3338',
                       note:'gull grey topsides, a red stripe and cap, a white house, an ochre derrick, a black boot' },
   };
-  const DEFAULT_SCHEME = 'buyer-white';
+  const DEFAULT_SCHEME = 'buyer-red';
   // ---- the paint table (sideDraggerIsoRig.js's palette(), its dither set to 0 on every paint: flat stepped tones) ----
   const SLOTS = ['hull','house','cove','gear','bottom'];
   const _pal={};
@@ -315,7 +316,9 @@
   const BERTHS = [BERTH_A];                               // (the room builders' own name for the athwartships ones)
   // the gear
   const MAST = { x:0, y:0.55, zt:ROOFZ+2.60, goose:ROOFZ+0.50 };
-  const BOOM = { len:4.30, slew:[0,82], elev:[18,30], hook:[DECK+1.90, 2.75] };
+  const BOOM = { len:5.60, slew:[0,90], elev:[16,22], hook:[DECK+1.90, 2.75] };   // 5.19 m of outreach abeam: the hook plumbs 2.69 m outside the rail, over a boat lying on the fenders
+  const CRATE_MATS = ['steel','safe','steel','buff','steel','steel','safe','steel','buff'];
+  const KEPT = { 0:2, 3:2, 1:1 };                         // the empties she always carries: stack index -> crates kept aboard at load 0
   const TANKS = [ { id:'tank_port', x0:-2.02, x1:-0.92 }, { id:'tank_star', x0:0.92, x1:2.02 } ];
   const TANK = { y0:-4.40, y1:-1.50, h:0.85, lidDeg:100 };
   const PUMP = { x0:-1.95, x1:-1.25, y0:-0.75, y1:-0.15, h:0.50 };
@@ -435,10 +438,12 @@
         pX(F,-side,side*HXw,WYa,FYb,DECK,shY(WYa)-0.02,'cream',-0.9); } }
     TAG('main_deck','fit',{ deck:'trim' });
     for(const s of [-1,1]) for(const [id,y] of CLEATS) cleatF(s*(hsIn(y)+0.03),y,shY(y)+0.012);
+    // ---- the empties she never lands: a few crates kept aboard, so she reads as a collector with her deck clear ----
+    STACKS.forEach(([x,y],i)=>{ for(let k=0;k<(KEPT[i]||0);k++) crate(F, x, y, DECK+k*CRATE.h, CRATE_MATS[(i*2+k)%CRATE_MATS.length], k%2?0.5:0.2); });
     // ---- the tank chests: two insulated seawater tanks, their rims; the water and what floats in it shows when the lids are thrown back ----
     for(const Tk of TANKS){ const z1=DECK+TANK.h, xm=(Tk.x0+Tk.x1)/2;
-      pY(F,-1,TANK.y0,Tk.x0,Tk.x1,DECK,z1,'steel',-0.2); pY(F,1,TANK.y1,Tk.x0,Tk.x1,DECK,z1,'steel',0.4);
-      pX(F,-1,Tk.x0,TANK.y0,TANK.y1,DECK,z1,'steel',0.1); pX(F,1,Tk.x1,TANK.y0,TANK.y1,DECK,z1,'steel',-0.4);
+      pY(F,-1,TANK.y0,Tk.x0,Tk.x1,DECK,z1,'buff',-0.2); pY(F,1,TANK.y1,Tk.x0,Tk.x1,DECK,z1,'buff',0.4);
+      pX(F,-1,Tk.x0,TANK.y0,TANK.y1,DECK,z1,'buff',0.1); pX(F,1,Tk.x1,TANK.y0,TANK.y1,DECK,z1,'buff',-0.4);
       for(const [xa,xb,ya,yb] of [[Tk.x0,Tk.x1,TANK.y0,TANK.y0+0.08],[Tk.x0,Tk.x1,TANK.y1-0.08,TANK.y1],[Tk.x0,Tk.x0+0.08,TANK.y0,TANK.y1],[Tk.x1-0.08,Tk.x1,TANK.y0,TANK.y1],[Tk.x0,Tk.x1,(TANK.y0+TANK.y1)/2-0.05,(TANK.y0+TANK.y1)/2+0.05]])
         pZ(F,1,z1,xa,xb,ya,yb,'steel',1.2);                                              // the rim and the bar between the two lids
       pZ(F,1,z1-0.14,Tk.x0+0.08,Tk.x1-0.08,TANK.y0+0.08,TANK.y1-0.08,'glas',2.4);         // the water
@@ -540,7 +545,7 @@
 
   // ================= THE PARTS THAT MOVE =================================================================
   const r3=(v)=>Math.round(v*1000)/1000;
-  const pushAll=(out,a)=>{ for(const f of a) out.push(f); };
+  function pushAll(out,a){ for(const f of a) out.push(f); }
   // one lobster crate at (x, y), its foot at z: a vented plastic crate, a dark band of slots round it, two lid flaps
   function crate(out, x, y, z, mat, b){
     const C=CRATE;
@@ -549,7 +554,6 @@
     for(const [xx,dir] of [[x-C.hw-0.004,-1],[x+C.hw+0.004,1]]) faceO(out,[[xx,y-C.hl+0.07,z+0.12],[xx,y+C.hl-0.07,z+0.12],[xx,y+C.hl-0.07,z+0.25],[xx,y-C.hl+0.07,z+0.25]],'iron',0.8,0.01,[dir,0,0]);
     faceO(out,[[x-0.035,y-C.hl+0.03,z+C.h+0.004],[x+0.035,y-C.hl+0.03,z+C.h+0.004],[x+0.035,y+C.hl-0.03,z+C.h+0.004],[x-0.035,y+C.hl-0.03,z+C.h+0.004]],'iron',1.4,0.01,[0,0,1]);
   }
-  const CRATE_MATS = ['steel','safe','steel','buff','steel','steel','safe','steel','buff'];
   // ---- the tank lids (tag 2; state lids 0..1): two to a chest, each hinged on the chest's outboard edge ----
   function lidFaces(t, out){
     const from=out.length, a=t*TANK.lidDeg*DEG, c=Math.cos(a), sn=Math.sin(a), z1=DECK+TANK.h+0.01, ym=(TANK.y0+TANK.y1)/2;
@@ -596,8 +600,8 @@
   // ---- the crate stacks aft (tag 4; state load, drawn from 0.5): empties going out, or the day's buying coming home ----
   function loadFaces(on, out){
     if(on<0.5) return;
-    const from=out.length; let n=0;
-    for(const [x,y,high] of STACKS) for(let k=0;k<high;k++) crate(out, x, y, DECK+k*CRATE.h, CRATE_MATS[(n++)%CRATE_MATS.length], k%2?0.5:0.2);
+    const from=out.length;
+    STACKS.forEach(([x,y,high],i)=>{ for(let k=KEPT[i]||0;k<high;k++) crate(out, x, y, DECK+k*CRATE.h, CRATE_MATS[(i*2+k)%CRATE_MATS.length], k%2?0.5:0.2); });
     stampTags(out, from, out.length, 'main_deck', 'part');
     for(let i=from;i<out.length;i++) out[i].tag=4;
   }
@@ -1159,7 +1163,7 @@
 
   // the crate stacks as the after deck carries them (the game's crates are its own props: these are where they stand)
   function cargoStacks(){
-    return STACKS.map(([x,y,high],i)=>({ id:'crates_'+(i+1), kind:'lobster_crate', x, y, z:DECK, w:q3(2*CRATE.hw), l:q3(2*CRATE.hl), h:q3(high*CRATE.h), high }));
+    return STACKS.map(([x,y,high],i)=>({ id:'crates_'+(i+1), kind:'lobster_crate', x, y, z:DECK, w:q3(2*CRATE.hw), l:q3(2*CRATE.hl), h:q3(high*CRATE.h), high, kept:KEPT[i]||0 }));
   }
   const tankSpec=(Tk)=>({ id:Tk.id, x0:Tk.x0, x1:Tk.x1, y0:TANK.y0, y1:TANK.y1, z0:DECK, z1:q3(DECK+TANK.h), waterZ:q3(DECK+TANK.h-0.14),
     inside_m:[q3(Tk.x1-Tk.x0-0.16), q3(TANK.y1-TANK.y0-0.16), q3(TANK.h-0.20)], volume_m3:q3((Tk.x1-Tk.x0-0.16)*(TANK.y1-TANK.y0-0.16)*(TANK.h-0.20)),
@@ -1296,7 +1300,7 @@
         lamps:{ deckFloods:[-1.05,1.05].map(x=>nlPt({ x, y:WYa-0.26, z:ROOFZ+0.09 })), searchlight:nlPt({ x:0.95, y:2.45, z:ROOFZ+0.40 }), cabin:nlPt({ x:0, y:1.4, z:BR.zt-0.05 }), cuddy:nlPt({ x:0, y:CU.y1-0.10, z:CU.zb+0.65 }) },
         tanks:TANKS.map(tankSpec), pump:nlPt({ x:(PUMP.x0+PUMP.x1)/2, y:(PUMP.y0+PUMP.y1)/2, z:DECK+0.35 }),
         scale:{ dial:nlPt({ x:SCALE.arm, y:SCALE.post.y, z:SCALE.top-0.42 }), pan:nlPt({ x:SCALE.arm, y:SCALE.post.y, z:DECK+0.65 }), bench:{ x0:SCALE.x0, x1:SCALE.x1, y0:SCALE.y0, y1:SCALE.y1, z:q3(DECK+0.36) } },
-        derrick:{ mast:{ x:MAST.x, y:MAST.y, z0:ROOFZ, z1:MAST.zt }, pivot:nlV(Q0.A), headIn:nlV(Q0.tip), headOut:nlV(Q1.tip), hookIn:nlV(Q0.hook), hookOut:nlV(Q1.hook), outreach_m:q3(Math.abs(Q1.tip[0])-2.5) },
+        derrick:{ mast:{ x:MAST.x, y:MAST.y, z0:ROOFZ, z1:MAST.zt }, pivot:nlV(Q0.A), headIn:nlV(Q0.tip), headOut:nlV(Q1.tip), hookIn:nlV(Q0.hook), hookOut:nlV(Q1.hook), outreach_m:q3(Math.abs(Q1.tip[0])-2.5), hookOutStarboard:nlV([-Q1.hook[0],Q1.hook[1],Q1.hook[2]]), sides:'either: the boom slews 90 deg to port or to starboard; state derrick draws it to port' },
         cargo:{ deck:{ x0:-2.0, x1:2.0, y0:q3(YS+TH), y1:q3(TANK.y0), z:DECK }, stacks, crate:{ w:q3(2*CRATE.hw), l:q3(2*CRATE.hl), h:CRATE.h },
           note:'stacks are the sample stacks’ footprints (centre x, y; w across, l fore and aft, h high; high = crates in the stack): a lobster_crate is 0.81 x 0.51 x 0.38 m lying athwartships' },
         fenders:[-1,1].flatMap(s=>FENDERS.map(y=>nlV([s*(station(uOf(y)).ws+0.14),y,shY(y)-0.66]))),

@@ -5,7 +5,7 @@
  "hull": "island_landing_craft",
  "label": "Island landing craft · 18 m",
  "kind": "cabin",
- "derivedFromRigSha256": "dba119ef75ca03958386b0700480b684a95d3586c126b0fe5515dffa302c50f1",
+ "derivedFromRigSha256": "222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71",
  "authoring": "Written by the rig: LandingCraftIso.byId('island_landing_craft').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -917,18 +917,18 @@
     1.4
    ],
    "width": 3.62,
-   "length": 2.5,
+   "length": 3,
    "upDeg": 78,
-   "downDeg": -16,
+   "downDeg": -12,
    "tipUp": {
     "x": 0,
-    "y": 9.526,
-    "z": 3.845
+    "y": 9.63,
+    "z": 4.334
    },
    "tipDown": {
     "x": 0,
-    "y": 11.409,
-    "z": 0.711
+    "y": 11.94,
+    "z": 0.776
    },
    "posts": [
     [
@@ -944,7 +944,7 @@
    ],
    "forefootZ": 0.85,
    "keelZAmidships": 0,
-   "note": "beaching: the toe lies 0.239 m under the waterline she floats at and 2.403 m ahead of the hinge; the bow’s foot is 0.85 above the keel line, so she grounds on her flat floor abaft the bow and the ramp bridges to the sand."
+   "note": "beaching: the toe lies 0.174 m under the waterline she floats at and 2.934 m ahead of the hinge; the bow’s foot is 0.85 above the keel line, so she grounds on her flat floor abaft the bow and the ramp bridges to the sand."
   },
   "crane": {
    "base": [
@@ -1720,21 +1720,21 @@
     ],
     [
      1.58,
-     11.409
+     11.94
     ],
     [
      -1.58,
-     11.409
+     11.94
     ]
    ],
    "ramp": {
     "axis": "y",
     "a0": 9.006,
-    "a1": 11.409,
+    "a1": 11.94,
     "z0": 1.4,
-    "z1": 0.711
+    "z1": 0.776
    },
-   "reason": "the bow ramp, down: the road ashore, 3.62 m wide and 2.5 m long, falling 0.689 m from the well deck to its toe. It lies outside the hull’s plan with the ramp up (the checker holds every walk area inside it) and only exists at ramp 1, so it is published here with its outline and its slope for the game to join to the beach, not as a walk area."
+   "reason": "the bow ramp, down: the road ashore, 3.62 m wide and 3 m long, falling 0.624 m from the well deck to its toe. It lies outside the hull’s plan with the ramp up (the checker holds every walk area inside it) and only exists at ramp 1, so it is published here with its outline and its slope for the game to join to the beach, not as a walk area."
   },
   {
    "id": "ramp_posts",

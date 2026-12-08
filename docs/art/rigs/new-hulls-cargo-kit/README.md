@@ -52,7 +52,7 @@ Met:
   `KEYLINE_DEFAULT = false`.
 - No single isolated pixel in any checked picture (see "Changes to copied code": the painter has one addition).
 - Every tone is on the master palette or is a tone a fleet rig already names. **No new tones were added.**
-- Default scheme plus three more on each hull.
+- Default scheme plus three more on each hull (four more on the collector).
 - The landing craft carries the wear block verbatim (181 lines, identical to the lobster boat's and the dory's).
 - Proof sheets for each hull at 1x and 4x: eight headings, schemes at SE, gear and load strip, deck plan drawn from
   the walk file, cutaways at every key at SE and NW plus all eight headings for the wheelhouse key, the silhouette
@@ -67,7 +67,7 @@ Not met, or met only in part:
   throws at `git show`. Without `--base`, `--boat landing` reports all checks pass.
 - **Ferry length.** The brief asked for about 65 m. Her hull is 58.0 m between the ramp hinges and 64.34 m over the
   lowered ramps. That is the longest that fits the coastal packet's 2112 x 1760 cell at every heading with the ramps
-  down. A true 65 m hull needs a bigger cell. Question 3 below.
+  down. A true 65 m hull needs a bigger cell. Ruled: she stays 58 m.
 - **Ferry's second wheelhouse is drawn, not usable.** The layout carries one helm and one aft-facing door leaf per
   wall. The south wheelhouse is a drawn mirror (outside and in), listed in `_excluded` with where its helm would
   stand. The lounge's north door is drawn shut for the same reason.
@@ -128,7 +128,8 @@ new for each hull.
 
 **One addition to the copied painter: `_tidy`.** After a picture is filled, a pixel with no neighbour of its own
 tone (eight neighbours) takes the most common tone among its neighbours. Pixels are recoloured in place and never
-removed, so the outline does not move. It is skipped for single-part layers and for raw output. It is there
+removed, so the outline does not move. It is skipped for single-part layers and for raw output. **It only cleans pictures the
+painter draws (the proof sheets and any sprite export). The baked mesh never passes through it.** It is there
 because the rule is no isolated pixels, and thin faces at shallow angles make them. For scale: the side dragger's
 eight plain headings hold about 5,360 such pixels by the same count; these rigs hold none. Whoever imports the
 rigs should know the pictures are not the fleet painter's output pixel for pixel. The bake path does not use the
@@ -145,7 +146,7 @@ them.
 | hull | default | others |
 |---|---|---|
 | landing craft | `gulf-blue` | `moss-green`, `coal-black`, `rust-red` |
-| collector | `buyer-white` | `harbour-blue`, `bottle-green`, `herring-gull` |
+| collector | `buyer-red` | `buyer-white`, `harbour-blue`, `bottle-green`, `herring-gull` |
 | ferry | `coal-black` | `harbour-blue`, `bank-green`, `north-grey` |
 
 ## The hulls
@@ -153,13 +154,20 @@ them.
 ### Island landing craft (`island_landing_craft`)
 
 - 18.0 m over all (17.7 m hull), 6.2 m beam, flat-floored, kind `cabin`.
-- DWL 0.95 m above the keel line, set so the ramp's toe lies 0.24 m under the water when lowered and the forefoot
-  (0.85 m above the keel line) takes the beach first.
+- DWL 0.95 m above the keel line: her loaded waterline, set so the ramp's toe hangs 0.17 m under the water at its
+  lowest and the forefoot (0.85 m above the keel line) draws only 0.10 m.
+- Draught: 0.95 m loaded, about 0.65 m light (an estimate), 0.10 m at the forefoot loaded.
+- Payload: about 20 tonnes (an estimate: 16.6 x 6.2 m on the water, 0.30 m between light and loaded draught,
+  block coefficient 0.75). Draught limits it, not deck room: deeper than 0.95 m and the forefoot and ramp no
+  longer reach a beach. The well would hold more than she can float.
 - 2 berths; worked by two or three on day runs.
 - Levels: well deck (1.40), side decks, wheelhouse (sole 2.62), below (sole 0.50: mess, two berths, galley corner,
   head), top. Cut keys: deck, bridge, below.
 - Doors: one (`wheelhouse_door`, hinged). Stairs: well to after deck, and down below.
-- Bow ramp 3.62 m wide, 2.50 m long, 78° up to 16° down. Small crane abaft the well. Kedge anchor aft for hauling
+- Bow ramp 3.62 m wide, 3.00 m long, 78° up to 12° down at its lowest. On a beach the toe rests on the sand near
+  the waterline and the ramp lies at about 9° (1 in 6.5). A light truck, a tractor, a rough-terrain forklift and
+  a hand pallet truck with two people can climb that; an ordinary warehouse forklift cannot (they are held to
+  about 1 in 8 loaded), so pallets come off with the crane or a tractor where there is no better machine. Small crane abaft the well. Kedge anchor aft for hauling
   off the beach.
 - 363 room faces. 6 cleats. Ramps: 10-11 hull, 6 room.
 - Cell 800 x 640, pivot (400, 368).
@@ -171,6 +179,10 @@ them.
 - DWL 0.80 m above the keel line: the lobster boat's draught scaled to her length, then lowered until the boot-top
   showed evenly with the tanks drawn full.
 - Crew 2; 2 berths.
+- Derrick: a 5.6 m boom on the mast, slewing 90° to either side; the hook plumbs 2.69 m outside the rail, over a
+  boat lying alongside on the fenders. The state draws it to port; the walk file gives the starboard hook too.
+- Default scheme `buyer-red`: red hull, white stripe, cream house, yellow tank chests and derrick. The chests
+  take the scheme's gear colour in every scheme. With no load she still carries five empty crates aft.
 - Levels: after deck (1.25), foredeck (2.45), wheelhouse forward (sole 1.27), cuddy below (sole 0.75), top.
   Cut keys: deck, bridge, below.
 - Doors: one (`wheelhouse_door`). Companion of three steps down to the cuddy.
@@ -178,23 +190,29 @@ them.
   circulating pump and hoses, a weighing bench under a gallows with a hanging scale, a derrick on a mast at the
   house's after end, nine stacks of crates (26), and big ball fenders for lying alongside other boats.
 - 262 room faces. 5 cleats.
-- Cell 512 x 416, pivot (256, 252).
+- Cell 512 x 448, pivot (256, 284): 32 px taller than first drawn, for the longer boom swung out.
 - States: lids, derrick, hook, load, doorOpen. Wear: none.
 
 ### Island car ferry (`island_ferry`)
 
-- 58.0 m between the ramp hinges, 64.34 m over the lowered ramps, 15.0 m beam, kind `ship`.
+- 58.0 m hull, between the ramp hinges (`loa_m` and `loh_m` in the walk file); 64.34 m over the lowered ramps
+  (`lengthOverRamps_m`); 15.0 m beam; kind `ship`.
 - DWL 2.50 m above the keel line, set to leave 1.50 m of freeboard to the car deck (4.00).
-- Crew 8 in the brief; 4 berths drawn (one watch sleeps aboard). Question 5 below.
+- Crew 8 in the brief; 4 berths drawn (one watch sleeps aboard). Ruled: four are enough.
 - Levels: car deck (4.00) running end to end between two side casings; passenger deck (9.00) bridging the middle
   26 m; the lounge on it (about 110 seats, a canteen counter); bridge deck (11.70) on the lounge with a wheelhouse
   at each end, two funnels and the mast; crew quarters under the car deck to starboard (sole 1.30: mess, galley,
   four berths). Cut keys: deck, car, lounge, bridge, below.
 - Doors: two (`lounge_door`, `wheelhouse_door`). Stairs: port casing up to the promenade (25 treads), starboard
   casing down to the crew (12), one athwartships to the bridge deck at each end.
-- Car deck 11.4 m clear between casings, 4.8 m clear under the passenger deck, four lanes of 2.7 m, 10 slots per
-  lane at 5.2 m (`anchors.cargo.lanes`). Ramps 6.8 m wide.
-- 902 room faces. 8 bollards.
+- Car deck 11.4 m clear between casings, 4.8 m clear under the passenger deck, four lanes of 2.7 m at a
+  5.2 m pitch: 9 slots in each centre lane, 8 in each outer lane, **34 cars** (`anchors.cargo.lanes`). The centre
+  pair lead straight onto the 6.8 m ramps; the outer lanes stop where the deck narrows and merge into the centre
+  pair over the last 8 m. The painted lines open from 2.7 m to the ramp's 3.4 m at each end.
+- Under cut key below: the tank top end to end, bulkhead stubs, an engine room (two engines, gearboxes, a
+  generator, a switchboard) and a propulsion room at each end, tanks and voids amidships round the crew's
+  quarters. Drawn, not walked.
+- 1,117 room faces. 8 bollards.
 - Cell 2112 x 1760 (the coastal packet's), pivot (1056, 1000).
 - States: rampBow, rampStern, vehicles, doorOpen. Wear: none.
 
@@ -214,18 +232,23 @@ Fixed after looking at them at 1x:
 - Deck plans were too small to read and the legend was clipped (drawn at 40 px/m, wider sheet); the cutaway sheet
   was missing the `deck` key.
 - Collector: a companion panel stood outside the raked house front; both berths were too short for the tallest
-  builds (cuddy lengthened); the cell was larger than she needed.
+  builds (cuddy lengthened).
+- After review: the collector's derrick was too short to reach a boat alongside (boom 4.3 m to 5.6 m); she read
+  as a plain white workboat when empty (new default colours, coloured chests, empties kept aboard); the ferry's
+  lanes overran the deck (recounted, 40 to 34); her below cutaway was an empty red shell (machinery and tanks
+  drawn); the promenade stairwell showed as a black slot (given a trunk); the landing craft's raised ramp was a
+  flat plate from the bow (stiffeners and a wearing plate); her ramp was steep (2.5 m at 16° to 3.0 m at 12°);
+  deck-plan labels overprinted each other (now moved clear); the template's trawl net ramp and comments removed.
 - Ferry: the crew stair's handrail stood above the car deck; the south wheelhouse's shut door was drawn beside its
   doorway instead of in it, so the room showed through from the north.
 
 ## What still reads wrong
 
-- Ferry at 1x: the vehicles are plain blocks with glass, right for scale and no more. The stair opening beside the
-  lounge reads as a black slot. Her bulwarks at the ends are low for a real ferry.
+- Ferry at 1x: the vehicles are plain blocks with glass, right for scale and no more. Her bulwarks at the ends are low for a real ferry.
 - Ferry in black silhouette at the cardinal headings is a long slab; the funnels and the two houses carry her.
-- Collector from dead astern: the crate stacks hide the tank chests, so she reads as "boat with boxes".
-- Landing craft with the ramp up, from the bow: the ramp is a flat plate; its stiffeners only show from inside.
-- Deck plan labels overlap where interacts sit close together (the ferry's bridge deck).
+
+- Collector: her lines were left as drawn. The review allowed them a little finer; that is not done.
+- Ferry below: the machinery is blocks at the right size and place, no more.
 
 ## Import list
 
@@ -267,13 +290,13 @@ my estimates in island-supply units, taking one unit as one standard pallet (abo
 
 | hull | where | capacity |
 |---|---|---|
-| landing craft | well 4.3 x 11.85 m, floor 1.40, ramp 3.7 m | 16 pallets in two rows of eight, or one light truck and 6 pallets, or the fuel tank skid and 8; crane lifts one pallet |
-| collector | after deck stacks at floor 1.25 | 26 crates on deck as drawn (about 45 kg each, about 1.2 units); two tanks, about 2 tonnes of live lobster together (2 units). She is a buyer, so her real number is weight bought per trip |
-| ferry | four lanes, 10 slots each | 40 cars, or 6 trucks in the two centre lanes and 20 cars; about 110 passengers seated. As freight, one truck is about 12 units |
+| landing craft | well 4.3 x 11.85 m, floor 1.40, ramp 3.7 m | about 20 tonnes, limited by draught: 16 pallets in two rows of eight (16 t), or one light truck and 6 pallets, or the fuel tank skid and 8; crane lifts one pallet |
+| collector | after deck stacks at floor 1.25 | 26 crates on deck as drawn (about 45 kg each, about 1.2 tonnes); two tanks of 1.67 cubic metres each, about 1 tonne of live lobster together (1 unit). She is a buyer, so her real number is weight bought per trip |
+| ferry | four lanes: 9 + 9 slots in the centre pair, 8 + 8 outside | 34 cars, or 4 trucks in the centre lanes (two slots each) and 26 cars; about 110 passengers seated. As freight, one truck is about 12 units |
 
-**Ramp beaching geometry** (landing craft, `anchors.ramp`): hinge at (0, 9.006, 1.40); 3.62 m wide, 2.50 m long;
-78° up, 16° down; toe down at (0, 11.409, 0.711), which is 0.24 m under her waterline and 2.40 m ahead of the
-hinge; forefoot 0.85 m above the keel line, so she grounds on her flat floor and the ramp bridges to the sand.
+**Ramp beaching geometry** (landing craft, `anchors.ramp`): hinge at (0, 9.006, 1.40); 3.62 m wide, 3.00 m long;
+78° up, 12° down at its lowest; toe down at (0, 11.94, 0.776), which is 0.17 m under her waterline and 2.93 m ahead
+of the hinge; resting on sand at the waterline it lies at about 9°; forefoot 0.85 m above the keel line, so she grounds on her flat floor and the ramp bridges to the sand.
 Ferry (`anchors.ramps`): one each end, 6.8 m wide, 3.2 m long, hinged at y ±29.0 on the car deck, 70° up to 8°
 down; the toe, down, is 1.06 m over her waterline. They land on a linkspan, not a beach.
 
@@ -291,7 +314,7 @@ becomes usable.
 | | landing craft | collector | ferry |
 |---|---|---|---|
 | minimum berth length | 20 m alongside; or 7 m of beach or slip, bows on | 16 m alongside; often rafted on another boat | 70 m, end on to a linkspan; she cannot lie at a plain wharf to load |
-| draught | 0.95 m aft, about 0.3 m at the forefoot | 0.80 m | 2.50 m |
+| draught | 0.95 m loaded (about 0.65 m light), 0.10 m at the forefoot | 0.80 m | 2.50 m |
 | water needed | 1.5 m alongside; none at the bow | 1.5 m | 4 m in the berth and its approach |
 | cargo on and off | own bow ramp for wheels and pallets; own crane for one pallet over the side | own derrick and crates by hand; lobster by scale basket | ramp to a shore linkspan only; drive on, drive off |
 | today's harbours | any that takes the coastal packet, and any beach or slip | any that takes a lobster boat | none as built: no harbour today has a linkspan or 70 m of berth. Rice Point's trawler face is the only berth of that order and has no ramp |
@@ -299,27 +322,15 @@ becomes usable.
 I could not open the scenes, so water depths in today's harbours were not measured. The last row is from the
 berth assets and the hull sizes only.
 
-## Questions for the project lead
+## Rulings received (were questions)
 
-1. **Sizes.** Landing craft 18 m and collector 14 m, as asked. Keep (recommended), or shorten the landing craft to
-   15 m so she fits the lobster boats' berths?
-2. **Landing craft as a player boat.** (a) Player boat, the step after the coastal packet for anyone supplying
-   islands with no wharf; (b) NPC only. Recommended: (a). She is the only hull that can deliver to a beach, which
-   is a new kind of job, not a bigger hold.
-3. **Ferry size.** (a) Keep 58 m hull in the packet's cell (recommended: no new cell size, and she already dwarfs
-   everything in the line-up); (b) true 65 m, which needs a cell of about 2368 x 1952 and a new bake size.
-4. **One wheelhouse or two.** Drawn with two, since she never turns round. Only one can be walked and steered
-   from under the present layout. (a) Keep two drawn, one usable (recommended for now); (b) extend the layout to
-   carry a second helm and a forward-facing door, then open the second; (c) redraw with one bridge amidships.
-5. **Ferry crew.** Crew 8 was asked; 4 berths are drawn. (a) Day boat, one watch aboard (recommended); (b) draw 8.
-6. **Ferry before the crossing ruling.** She is drawn but nothing uses her. Hold her out of the import until the
-   crossing and its linkspan berths are decided (recommended), or import all three together?
-7. **Colours.** Defaults are gulf blue, buyer white and coal black. Should the ferry wear a company livery shared
-   with the coastal packet?
-8. **What animates.** Drawn as states today: landing craft ramp and crane; collector lids, derrick and hook;
-   ferry ramps; all doors. Recommended to animate: the ramps (they are the point of both hulls) and the doors.
-   Leave crane, derrick and lids as two-state.
-9. **Collector cuddy headroom** is 1.64 m. Accept (recommended), or raise the foredeck 0.25 m?
+- Landing craft stays 18 m, a small-harbour boat, and becomes a player boat later.
+- Ferry stays 58 m, art only, held out of the import until the crossing is ruled. Two wheelhouses drawn, one
+  usable. Four crew berths are enough.
+- Collector's cuddy headroom (1.64 m) is accepted.
+- Animate only ramps and doors for now.
+
+Still open: whether the ferry wears a company livery shared with the coastal packet.
 
 ## Not verified without the editor
 
@@ -335,9 +346,9 @@ berth assets and the hull sizes only.
 `hull-walk.mjs` (no `--write`):
 
 ```
-same    docs/art/rigs/new-hulls-cargo-kit/gameplay/landingCraftIsoRig.island_landing_craft.walk.json  (34083 B, rig dba119ef75ca)
-same    docs/art/rigs/new-hulls-cargo-kit/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json  (28151 B, rig 3631adad7efc)
-same    docs/art/rigs/new-hulls-cargo-kit/gameplay/islandFerryIsoRig.island_ferry.walk.json  (49095 B, rig ed3c2df118f9)
+same    docs/art/rigs/new-hulls-cargo-kit/gameplay/landingCraftIsoRig.island_landing_craft.walk.json  (34074 B, rig 222bd9d95c9e)
+same    docs/art/rigs/new-hulls-cargo-kit/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json  (28458 B, rig 80b1772ce3f8)
+same    docs/art/rigs/new-hulls-cargo-kit/gameplay/islandFerryIsoRig.island_ferry.walk.json  (49151 B, rig 88cd6bc3b418)
 ```
 
 `hull-layout-check.mjs`:
@@ -345,13 +356,13 @@ same    docs/art/rigs/new-hulls-cargo-kit/gameplay/islandFerryIsoRig.island_ferr
 ```
 # tools/rig-recipes/hull-layout-check.mjs: ADR 0048 §8 A and B, on plain Node v22.23.5 (linux), no network
 # character rig 10.3 (docs/art/rigs/character/rig10/Art/characterIsoRig10.js, LF sha256 b6538bdc01a0); flotation table: Assets/Tests/EditMode/RigBaking/FleetFlotationTableTests.cs, 29 rows
-# landingCraftIsoRig.js LF sha256 dba119ef75ca03958386b0700480b684a95d3586c126b0fe5515dffa302c50f1
-# lobsterCarrierIsoRig.js LF sha256 3631adad7efc0020e81dc65ce56e798944e633cd5f1e2fdaf882c34e0a236e04
-# islandFerryIsoRig.js LF sha256 ed3c2df118f93e70d364b84f7ce06cb13359e060f70a7b17bdf09036056e283a
+# landingCraftIsoRig.js LF sha256 222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71
+# lobsterCarrierIsoRig.js LF sha256 80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5
+# islandFerryIsoRig.js LF sha256 88cd6bc3b4189b31e2b6167670b7f16980064b9cefdd33a0e2d44e021a375fca
 
 # landingCraftIsoRig.js · LandingCraftIso.byId('island_landing_craft')
 PASS A1 global LandingCraftIso, byId(island_landing_craft) — hullIds [island_landing_craft], Island landing craft · 18 m (cabin)
-PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 1404 faces; 10170 over 7 states (ramp 0, ramp 1, crane 0, crane 1, load 0, load 1)
+PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 1411 faces; 10219 over 7 states (ramp 0, ramp 1, crane 0, crane 1, load 0, load 1)
 PASS A3 interiorFaces(): the room, tagged it:true, inside the shell (fitCheck <= 0.01 m) — 363 faces; fitCheck 363 faces, 1470 vertices, 0 outside, worst 0 m
 PASS A4 doorFaces(t): the leaf, tagged like the exterior; t 0 and 1 differ — 11 faces at 0, 11 at 1, moved; lv bridge (geometry: bridge)
 PASS A5 geometry(): hidden-harbours/hull-geometry@1, ids, roles, ghostRoles, dwlZ, levels — dwlZ 0.95; levels main_deck (well_deck, open, sole 1.4), house (poop_deck, open, sole 2.6), bridge (bridge, hard, sole 2.62, ceil 4.74), below (below, hard, sole 0.5, ceil 2.5), top (wheelhouse_top, open, sole 4.86)
@@ -359,14 +370,14 @@ PASS A6 geometry().cutaway: ghost and gate, each gate list complete (§6.4) — 
 PASS A7 paints: every scheme, every mat named; hull <= 16 ramps, room <= 24 — 4 schemes, default gulf-blue; ramps hull+room: gulf-blue 10+11, moss-green 11+11, coal-black 11+11, rust-red 10+11
 PASS A8 shade: GAIN, BIAS, LN, BAYER — GAIN 3, BIAS 2.7, LN unit, the same on the global
 PASS A9 cell: PX, W, H, pivot, defaultElev — 32 px/m, 800 x 640, pivot (400, 368), elevation 40°
-PASS R1 render(dir): the eight facings draw — opaque px 89433 108884 111865 104570 84754 104095 110963 108411
+PASS R1 render(dir): the eight facings draw — opaque px 91201 110300 112296 104609 84754 104134 111394 109827
 PASS R2 qa.leakPx: room pixels in the closed, uncut picture (render vs renderCut at deck) — perHeading N..NW: 0 0 0 0 0 0 0 0
 PASS R3 the room inside the exterior's silhouette, every room face, eight facings — room px outside the exterior, N..NW: 0 0 0 0 0 0 0 0
 PASS R4 the gate off, true depth: no room face in front of the closed exterior (> 0.01 m) — room px seen, N..NW: 0 1 0 0 0 0 0 1; through 1-px cracks of the exterior 0 1 0 0 0 0 0 1, the rest ties at the shell; in front: 0 0 0 0 0 0 0 0
 PASS R5 renderCut(dir, key): nothing drawn outside the uncut render, 3 keys x 8 facings — px outside, N..NW: deck 0 0 0 0 0 0 0 0; bridge 0 0 0 0 0 0 0 0; below 0 0 0 0 0 0 0 0
-PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/landingCraftIsoRig.island_landing_craft.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 34083 B; hidden-harbours/hull-walk@1 · landingCraftIsoRig.js · LandingCraftIso · island_landing_craft
-PASS B2 derivedFromRigSha256: the rig's LF sha256 — dba119ef75ca03958386b0700480b684a95d3586c126b0fe5515dffa302c50f1
-PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (34083 B, LF)
+PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/landingCraftIsoRig.island_landing_craft.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 34074 B; hidden-harbours/hull-walk@1 · landingCraftIsoRig.js · LandingCraftIso · island_landing_craft
+PASS B2 derivedFromRigSha256: the rig's LF sha256 — 222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71
+PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (34074 B, LF)
 PASS B4 units, frame, loa_m, label, kind, authoring — loa_m 18 (rig 18), beam_m 6.2, "Island landing craft · 18 m", cabin
 PASS B5 DWL: the waterline the rig floats at; the flotation table — DWL 0.95 = geometry().dwlZ = byId().DWL; the flotation table has no row for island_landing_craft: this DWL becomes its row at the intake (note §6.7)
 PASS B6 cockpitZ: the cockpit sole — cockpitZ 1.4 = level main_deck sole
@@ -388,22 +399,22 @@ RESULT: all 34 checks pass (landingCraftIsoRig)
 
 # lobsterCarrierIsoRig.js · LobsterCarrierIso.byId('lobster_carrier')
 PASS A1 global LobsterCarrierIso, byId(lobster_carrier) — hullIds [lobster_carrier], Lobster collector boat · 14 m (cabin)
-PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 1115 faces; 10321 over 9 states (lids 0, lids 1, derrick 0, derrick 1, hook 0, hook 1, load 0, load 1)
+PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 1165 faces; 10721 over 9 states (lids 0, lids 1, derrick 0, derrick 1, hook 0, hook 1, load 0, load 1)
 PASS A3 interiorFaces(): the room, tagged it:true, inside the shell (fitCheck <= 0.01 m) — 262 faces; fitCheck 262 faces, 1060 vertices, 0 outside, worst 0 m
 PASS A4 doorFaces(t): the leaf, tagged like the exterior; t 0 and 1 differ — 11 faces at 0, 11 at 1, moved; lv bridge (geometry: bridge)
 PASS A5 geometry(): hidden-harbours/hull-geometry@1, ids, roles, ghostRoles, dwlZ, levels — dwlZ 0.8; levels main_deck (working_deck, open, sole 1.25), foredeck (foredeck, open, sole 2.45), bridge (bridge, hard, sole 1.27, ceil 3.49), below (below, hard, sole 0.75, ceil 2.39), top (wheelhouse_top, open, sole 3.61)
 PASS A6 geometry().cutaway: ghost and gate, each gate list complete (§6.4) — deck: gate [] ⊇ ghost []; bridge: gate [top] ⊇ ghost [top], shows bridge; below: gate [foredeck, bridge, top] ⊇ ghost [foredeck, bridge, top], shows below
-PASS A7 paints: every scheme, every mat named; hull <= 16 ramps, room <= 24 — 4 schemes, default buyer-white; ramps hull+room: buyer-white 12+11, harbour-blue 11+11, bottle-green 10+11, herring-gull 11+11
+PASS A7 paints: every scheme, every mat named; hull <= 16 ramps, room <= 24 — 5 schemes, default buyer-red; ramps hull+room: buyer-red 11+11, buyer-white 12+11, harbour-blue 11+11, bottle-green 10+11, herring-gull 11+11
 PASS A8 shade: GAIN, BIAS, LN, BAYER — GAIN 3, BIAS 2.7, LN unit, the same on the global
-PASS A9 cell: PX, W, H, pivot, defaultElev — 32 px/m, 512 x 416, pivot (256, 252), elevation 40°
-PASS R1 render(dir): the eight facings draw — opaque px 49123 57601 63389 56320 41941 56297 63307 57530
+PASS A9 cell: PX, W, H, pivot, defaultElev — 32 px/m, 512 x 448, pivot (256, 284), elevation 40°
+PASS R1 render(dir): the eight facings draw — opaque px 49123 57763 63628 56517 42069 56494 63543 57698
 PASS R2 qa.leakPx: room pixels in the closed, uncut picture (render vs renderCut at deck) — perHeading N..NW: 0 0 0 0 0 0 0 0
 PASS R3 the room inside the exterior's silhouette, every room face, eight facings — room px outside the exterior, N..NW: 0 0 0 0 0 0 0 0
 PASS R4 the gate off, true depth: no room face in front of the closed exterior (> 0.01 m) — room px seen, N..NW: 0 11 0 0 0 0 0 11; through 1-px cracks of the exterior 0 11 0 0 0 0 0 11, the rest ties at the shell; in front: 0 0 0 0 0 0 0 0
 PASS R5 renderCut(dir, key): nothing drawn outside the uncut render, 3 keys x 8 facings — px outside, N..NW: deck 0 0 0 0 0 0 0 0; bridge 0 0 0 0 0 0 0 0; below 0 0 0 0 0 0 0 0
-PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 28151 B; hidden-harbours/hull-walk@1 · lobsterCarrierIsoRig.js · LobsterCarrierIso · lobster_carrier
-PASS B2 derivedFromRigSha256: the rig's LF sha256 — 3631adad7efc0020e81dc65ce56e798944e633cd5f1e2fdaf882c34e0a236e04
-PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (28151 B, LF)
+PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 28458 B; hidden-harbours/hull-walk@1 · lobsterCarrierIsoRig.js · LobsterCarrierIso · lobster_carrier
+PASS B2 derivedFromRigSha256: the rig's LF sha256 — 80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5
+PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (28458 B, LF)
 PASS B4 units, frame, loa_m, label, kind, authoring — loa_m 14 (rig 14), beam_m 5, "Lobster collector boat · 14 m", cabin
 PASS B5 DWL: the waterline the rig floats at; the flotation table — DWL 0.8 = geometry().dwlZ = byId().DWL; the flotation table has no row for lobster_carrier: this DWL becomes its row at the intake (note §6.7)
 PASS B6 cockpitZ: the cockpit sole — cockpitZ 1.25 = level main_deck sole
@@ -425,11 +436,11 @@ RESULT: all 34 checks pass (lobsterCarrierIsoRig)
 
 # islandFerryIsoRig.js · IslandFerryIso.byId('island_ferry')
 PASS A1 global IslandFerryIso, byId(island_ferry) — hullIds [island_ferry], Island car ferry · 58 m (ship)
-PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 2985 faces; 22585 over 7 states (rampBow 0, rampBow 1, rampStern 0, rampStern 1, vehicles 0, vehicles 1)
-PASS A3 interiorFaces(): the room, tagged it:true, inside the shell (fitCheck <= 0.01 m) — 902 faces; fitCheck 902 faces, 3643 vertices, 0 outside, worst 0 m
+PASS A2 faceList(state): every face tagged v, mat, b, db, lv, ro, it:false — 2995 faces; 22379 over 7 states (rampBow 0, rampBow 1, rampStern 0, rampStern 1, vehicles 0, vehicles 1)
+PASS A3 interiorFaces(): the room, tagged it:true, inside the shell (fitCheck <= 0.01 m) — 1117 faces; fitCheck 1117 faces, 4515 vertices, 0 outside, worst 0 m
 PASS A4 doorFaces(t): the leaf, tagged like the exterior; t 0 and 1 differ — 22 faces at 0, 22 at 1, moved; lv house, bridge (geometry: house)
 PASS A5 geometry(): hidden-harbours/hull-geometry@1, ids, roles, ghostRoles, dwlZ, levels — dwlZ 2.5; levels main_deck (car_deck, open, sole 4), house (passenger_deck, hard, sole 9.02, ceil 11.5), foredeck (bridge_deck, open, sole 11.7), bridge (bridge, hard, sole 11.72, ceil 14.04), below (below, hard, sole 1.3, ceil 3.85), top (wheelhouse_tops, open, sole 14.16)
-PASS A6 geometry().cutaway: ghost and gate, each gate list complete (§6.4) — deck: gate [] ⊇ ghost []; car: gate [house, foredeck, bridge, top] ⊇ ghost [house, foredeck, bridge, top]; lounge: gate [foredeck, bridge, top] ⊇ ghost [foredeck, bridge, top], shows house; bridge: gate [top] ⊇ ghost [top], shows bridge; below: gate [main_deck, house, foredeck, bridge, top] ⊇ ghost [main_deck
+PASS A6 geometry().cutaway: ghost and gate, each gate list complete (§6.4) — deck: gate [] ⊇ ghost []; car: gate [house, foredeck, bridge, top] ⊇ ghost [house, foredeck, bridge, top]; lounge: gate [foredeck, bridge, top] ⊇ ghost [foredeck, bridge, top], shows house; bridge: gate [top] ⊇ ghost [top], shows bridge; below: gate [main_deck, house, foredeck, bridge, top] ⊇ ghost [main_deck, house, fore
 PASS A7 paints: every scheme, every mat named; hull <= 16 ramps, room <= 24 — 4 schemes, default coal-black; ramps hull+room: coal-black 11+12, harbour-blue 11+12, bank-green 11+12, north-grey 10+12
 PASS A8 shade: GAIN, BIAS, LN, BAYER — GAIN 3, BIAS 2.7, LN unit, the same on the global
 PASS A9 cell: PX, W, H, pivot, defaultElev — 32 px/m, 2112 x 1760, pivot (1056, 1000), elevation 40°
@@ -438,10 +449,10 @@ PASS R2 qa.leakPx: room pixels in the closed, uncut picture (render vs renderCut
 PASS R3 the room inside the exterior's silhouette, every room face, eight facings — room px outside the exterior, N..NW: 0 0 0 0 0 0 0 0
 PASS R4 the gate off, true depth: no room face in front of the closed exterior (> 0.01 m) — room px seen, N..NW: 0 0 0 15 22 7 0 0; through 1-px cracks of the exterior 0 0 0 15 22 7 0 0, the rest ties at the shell; in front: 0 0 0 0 0 0 0 0
 PASS R5 renderCut(dir, key): nothing drawn outside the uncut render, 5 keys x 8 facings — px outside, N..NW: deck 0 0 0 0 0 0 0 0; car 0 0 0 0 0 0 0 0; lounge 0 0 0 0 0 0 0 0; bridge 0 0 0 0 0 0 0 0; below 0 0 0 0 0 0 0 0
-PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/islandFerryIsoRig.island_ferry.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 49095 B; hidden-harbours/hull-walk@1 · islandFerryIsoRig.js · IslandFerryIso · island_ferry
-PASS B2 derivedFromRigSha256: the rig's LF sha256 — ed3c2df118f93e70d364b84f7ce06cb13359e060f70a7b17bdf09036056e283a
-PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (49095 B, LF)
-PASS B4 units, frame, loa_m, label, kind, authoring — loa_m 64.34 (rig 64.34), beam_m 15, "Island car ferry · 58 m", ship
+PASS B1 walk docs/art/rigs/new-hulls-cargo-kit/gameplay/islandFerryIsoRig.island_ferry.walk.json: hidden-harbours/hull-walk@1, rig, exportSymbol, hull — 49151 B; hidden-harbours/hull-walk@1 · islandFerryIsoRig.js · IslandFerryIso · island_ferry
+PASS B2 derivedFromRigSha256: the rig's LF sha256 — 88cd6bc3b4189b31e2b6167670b7f16980064b9cefdd33a0e2d44e021a375fca
+PASS B3 written by the rig: regenerated byte for byte by tools/rig-recipes/hull-walk.mjs — identical (49151 B, LF)
+PASS B4 units, frame, loa_m, label, kind, authoring — loa_m 58 (rig 58), beam_m 15, "Island car ferry · 58 m", ship
 PASS B5 DWL: the waterline the rig floats at; the flotation table — DWL 2.5 = geometry().dwlZ = byId().DWL; the flotation table has no row for island_ferry: this DWL becomes its row at the intake (note §6.7)
 PASS B6 cockpitZ: the cockpit sole — cockpitZ 4 = level main_deck sole
 PASS B7 tags {lv, ro, ghostRoles}: equal to the rig's — 8 lv, 10 ro, ghostRoles shell wall roof lining part tall trim
@@ -449,7 +460,7 @@ PASS B8 cell: the rig's — W, H, pivot, pxPerM, defaultElev, order N..NW
 PASS B9 house: door, levels, decks (a cabin boat) — hinge door lounge_door (aft, 0.9 x 2 m clear, 105°, swept arc of 10 points); levels house, bridge, below; decks main_deck, house, foredeck, bridge, below, top
 PASS B10 walk.radius, walk.stepTol; walk.areas: id, cut, CCW poly and holes, z or ramp — radius 0.23, stepTol 0.34; 14 areas (10 flat, 4 ramps), 21 holes, cuts car deck lounge bridge below
 PASS B11 climbs: kind stair or ladder, zMid, cutHi / cutLo, a ramp — crew_stair (stair, 4 → 1.3, zMid 2.65, car / below); passenger_stair (stair, 4 → 9, zMid 6.5, deck / car); bridge_stair_bow (stair, 9 → 11.7, zMid 10.35, deck / deck); bridge_stair_stern (stair, 9 → 11.7, zMid 10.35, deck / deck)
-PASS B12 every standing surface: an area, or an _excluded entry with its reason — main_deck 4: car_deck, casing_door_star …(3) | house 9.02: promenade, lounge_doorway …(3) | foredeck 11.7: bridge_deck, wheelhouse_doorway …(3) | bridge 11.72: bridge_deck, wheelhouse_doorway …(3) | below 1.3: crew_quarters | top 14.16: excluded wheelhouse_tops. _excluded: 1 washboards, 1 area, 4 room, 3 se
+PASS B12 every standing surface: an area, or an _excluded entry with its reason — main_deck 4: car_deck, casing_door_star …(3) | house 9.02: promenade, lounge_doorway …(3) | foredeck 11.7: bridge_deck, wheelhouse_doorway …(3) | bridge 11.72: bridge_deck, wheelhouse_doorway …(3) | below 1.3: crew_quarters | top 14.16: excluded wheelhouse_tops. _excluded: 1 washboards, 1 area, 4 room, 3 seat, 1 clea
 PASS B13 walk.spawn: on its area — (0, -9.83) on promenade
 PASS B14 interact[]: id, action, reach on its floor (an area, or offWalk an _excluded floor) — 15 points (15 on areas, 0 offWalk), incl. helm, lounge_door, berth_1, berth_2, berth_3, berth_4
 PASS B15 anchors: helm {x, y, z}; berths — helm (0, 7, 12.23); 4 berths (berth_1 top 1.85, deckhead 3.85; berth_2 top 1.85, deckhead 3.85; berth_3 top 1.85, deckhead 3.85; berth_4 top 1.85, deckhead 3.85); also wheel, pilot, helmReverse, nav, navReverse, lamps, ramps, cargo, counter, benches, galley, funnels, mast, liferafts
@@ -518,23 +529,23 @@ RESULT: all 102 checks pass (3 hulls)
 ```
 
 island_landing_craft  (landingCraftIsoRig.js, cell 800 x 640, pivot 400,368)
-PASS  T1  122 base tones named: 22 on the master palette, 100 fleet tones, 0 listed additions
+PASS  T1  117 base tones named: 22 on the master palette, 95 fleet tones, 0 listed additions
 PASS  T2  dith 0 on every paint in 4 schemes; BAYER exported: true
 PASS  T6  ramps hull+room per scheme: gulf-blue 10+6, moss-green 11+6, coal-black 11+6, rust-red 10+6 (limits 16 + 24)
 PASS  T3  104 pictures (schemes x headings; states, cutaways and worst wear on the default): 0 pixels off the ramps
 PASS  T4  0 lone pixels in those 104 pictures
-PASS  T5  384 frames (8 headings x 8 rock frames x 6 states): ink spans x 33..766, y 42..594 of 800 x 640; margin 33 px
+PASS  T5  384 frames (8 headings x 8 rock frames x 6 states): ink spans x 16..783, y 42..604 of 800 x 640; margin 16 px
 
-lobster_carrier  (lobsterCarrierIsoRig.js, cell 512 x 416, pivot 256,252)
-PASS  T1  103 base tones named: 0 on the master palette, 103 fleet tones, 0 listed additions
-PASS  T2  dith 0 on every paint in 4 schemes; BAYER exported: true
-PASS  T6  ramps hull+room per scheme: buyer-white 12+6, harbour-blue 11+6, bottle-green 10+6, herring-gull 11+6 (limits 16 + 24)
-PASS  T3  104 pictures (schemes x headings; states, cutaways and worst wear on the default): 0 pixels off the ramps
-PASS  T4  0 lone pixels in those 104 pictures
-PASS  T5  448 frames (8 headings x 8 rock frames x 7 states): ink spans x 24..487, y 20..394 of 512 x 416; margin 20 px
+lobster_carrier  (lobsterCarrierIsoRig.js, cell 512 x 448, pivot 256,284)
+PASS  T1  98 base tones named: 0 on the master palette, 98 fleet tones, 0 listed additions
+PASS  T2  dith 0 on every paint in 5 schemes; BAYER exported: true
+PASS  T6  ramps hull+room per scheme: buyer-red 11+6, buyer-white 12+6, harbour-blue 11+6, bottle-green 10+6, herring-gull 11+6 (limits 16 + 24)
+PASS  T3  112 pictures (schemes x headings; states, cutaways and worst wear on the default): 0 pixels off the ramps
+PASS  T4  0 lone pixels in those 112 pictures
+PASS  T5  448 frames (8 headings x 8 rock frames x 7 states): ink spans x 24..487, y 22..426 of 512 x 448; margin 21 px
 
 island_ferry  (islandFerryIsoRig.js, cell 2112 x 1760, pivot 1056,1000)
-PASS  T1  102 base tones named: 0 on the master palette, 102 fleet tones, 0 listed additions
+PASS  T1  97 base tones named: 0 on the master palette, 97 fleet tones, 0 listed additions
 PASS  T2  dith 0 on every paint in 4 schemes; BAYER exported: true
 PASS  T6  ramps hull+room per scheme: coal-black 11+6, harbour-blue 11+6, bank-green 11+6, north-grey 10+6 (limits 16 + 24)
 PASS  T3  112 pictures (schemes x headings; states, cutaways and worst wear on the default): 0 pixels off the ramps
@@ -557,11 +568,11 @@ shapes  scuff  px per heading 304 522 463 313 0 312 463 527; pieces without a 3x
 shapes  grime  px per heading 0 541 795 536 0 536 796 543; pieces without a 3x3 core: 0
 shapes  crust  px per heading 0 173 252 174 0 173 251 172; pieces without a 3x3 core: 0
 outline 32 renders, clean vs worst alpha: 0 px differ
-steps   grime  clean -> used: at SE at least 46335 px move, mean dE >= 0.043
-steps   grime  used -> dirty: at SE at least 24737 px move, mean dE >= 0.033
-steps   grime  dirty -> filthy: at SE at least 42882 px move, mean dE >= 0.068
-steps   finish polished -> dull: at SE at least 19794 px move, mean dE >= 0.051
-steps   finish dull -> chalked: at SE at least 23265 px move, mean dE >= 0.084
+steps   grime  clean -> used: at SE at least 45845 px move, mean dE >= 0.043
+steps   grime  used -> dirty: at SE at least 24640 px move, mean dE >= 0.033
+steps   grime  dirty -> filthy: at SE at least 42486 px move, mean dE >= 0.068
+steps   finish polished -> dull: at SE at least 19626 px move, mean dE >= 0.051
+steps   finish dull -> chalked: at SE at least 23433 px move, mean dE >= 0.087
 steps   paint  fresh -> worn: at SE at least 313 px move, mean dE >= 0.066
 steps   paint  worn -> peeling: at SE at least 313 px move, mean dE >= 0.178
 

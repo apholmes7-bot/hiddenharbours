@@ -87,18 +87,17 @@
     return out;
   }
 
-  // ---- fixed ramps: the side dragger's, value for value ----------------------------------------------
+  // ---- fixed ramps: the side dragger's, value for value (her trawl net's ramp is left out: nothing here wears it) ----
   const HULL  = ['#3a1a14','#582a20','#7a382c','#9c4a3c','#b5604e','#c97a62','#d99678'];  // rust-red oxide topsides
   const BOOT  = ['#0e1114','#16191e','#20242a','#2b3338','#3a4450'];                       // near-black boot / bottom
   const CREAM = ['#8f8672','#a89c80','#c2b79c','#d8cdb4','#eae0c8','#f4ecd8'];             // house + cove line
   const DECKF = ['#3a3630','#46443a','#5a5248','#645c52','#7e756a','#8a8175','#9c937f'];  // taupe steel deck / bulwark liner
-  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // hatch coamings, pound boards, trawl doors
-  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey)
-  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel / gallows
-  const NET   = ['#16241d','#22362b','#2c4438','#3f5e4f','#5c7d6b'];                       // trawl net
+  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // posts, benches, pallets, the samson post
+  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey); tank water
+  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel
   const STEEL = ['#3a4148','#565f66','#7a858c','#9fabb1','#c3ced2'];                       // winch drums, rails, aerials
   const IRON  = ['#0e1114','#171b21','#232a32','#333c46'];                                 // dark fittings
-  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, floats, totes (new with the layout)
+  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, crates, drums
   const KEY   = '#140f0c';
 
 
@@ -155,7 +154,7 @@
   const NSEG = 24;
   const RAKE = 0.30;                                      // the bow leans forward 0.30 m at the sheer: LOA 18.0
   const LOA = L + RAKE;
-  const DWL = 0.95;                                       // the waterline she floats at, loaded for the island (no flotation row yet: this becomes it)
+  const DWL = 0.95;                                       // the waterline she floats at, loaded for the island (no flotation row yet: this becomes it). Light, about 0.65 (an estimate)
   // ---- offsets table: stern(0) -> bow(8). [sheerHalf, bottomHalf, depth, keelZ] (m); sheerZ = kz+depth = 2.60 all along ----
   // a full box amidships (max beam 6.2 m), a flat floor, the bottom rising to the bow so she takes the beach
   const T = [
@@ -306,7 +305,7 @@
   const W_AFT   = [[-1.50,-0.40],[0.90,1.50]];
   const MAST = { y:-6.90, zt:ROOFZ+2.30, xtree:ROOFZ+1.50 };
   // the gear
-  const RAMP = { hw:RW-0.04, len:2.50, th:0.12, upDeg:78, downDeg:-16 };
+  const RAMP = { hw:RW-0.04, len:3.00, th:0.12, upDeg:78, downDeg:-12 };   // -12 deg is as low as it hangs; on a beach its toe rests on the sand near the waterline, about 9 deg (1 in 6.5)
   const CRANE = { x:1.95, y:-3.72, zc:SD+1.45, boom:3.30, jib:[0.50,2.30], slew:[0,40], elev:[6,30], knuckle:[0,40], hookZ:DECK+1.60 };
   const KEDGE = { y:-8.50 };                              // the kedge winch on the taffrail: she hauls herself off the beach by it
   const RAFT = { x:1.60, y:-8.50 };
@@ -529,6 +528,10 @@
     faceO(out,[P(-hw,0,-R.th),P(hw,0,-R.th),P(hw,len,-R.th),P(-hw,len,-R.th)],'hull',0.9,0,[0,sn,-c]);        // the outside: the bow's paint
     for(const s of [-1,1]) faceO(out,[P(s*hw,0,-R.th),P(s*hw,len,-R.th),P(s*hw,len,0.16),P(s*hw,0,0.16)],'hull',0.2,0,[s,0,0]);
     faceO(out,[P(-hw,len,-R.th),P(hw,len,-R.th),P(hw,len,0),P(-hw,len,0)],'iron',0.5,0,fw);                   // the toe
+    { const o=-R.th-0.05, n=[0,sn,-c];                                                                         // the outside's stiffeners: three girders and two cross webs, and the toe's wearing plate
+      for(const x of [-hw*0.62,0,hw*0.62]) faceO(out,[P(x-0.09,0.10,o),P(x+0.09,0.10,o),P(x+0.09,len-0.34,o),P(x-0.09,len-0.34,o)],'hull',-0.6,0.01,n);
+      for(const sv of [len*0.34,len*0.66]) faceO(out,[P(-hw+0.06,sv-0.07,o),P(hw-0.06,sv-0.07,o),P(hw-0.06,sv+0.07,o),P(-hw+0.06,sv+0.07,o)],'hull',-0.6,0.01,n);
+      faceO(out,[P(-hw,len-0.30,o),P(hw,len-0.30,o),P(hw,len,o),P(-hw,len,o)],'iron',0.6,0.01,n); }
     for(let s=0.30; s<len-0.2; s+=0.42)                                                                       // the tread bars
       faceO(out,[P(-hw+0.26,s,0.02),P(hw-0.26,s,0.02),P(hw-0.26,s+0.12,0.02),P(-hw+0.26,s+0.12,0.02)],'deck',1.3,0.02,up);
     for(const s of [-1,1]){                                                                                   // the side girders, the hinge lugs, the wires to the posts

@@ -87,18 +87,17 @@
     return out;
   }
 
-  // ---- fixed ramps: the side dragger's, value for value ----------------------------------------------
+  // ---- fixed ramps: the side dragger's, value for value (her trawl net's ramp is left out: nothing here wears it) ----
   const HULL  = ['#3a1a14','#582a20','#7a382c','#9c4a3c','#b5604e','#c97a62','#d99678'];  // rust-red oxide topsides
   const BOOT  = ['#0e1114','#16191e','#20242a','#2b3338','#3a4450'];                       // near-black boot / bottom
   const CREAM = ['#8f8672','#a89c80','#c2b79c','#d8cdb4','#eae0c8','#f4ecd8'];             // house + cove line
   const DECKF = ['#3a3630','#46443a','#5a5248','#645c52','#7e756a','#8a8175','#9c937f'];  // taupe steel deck / bulwark liner
-  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // hatch coamings, pound boards, trawl doors
-  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey)
-  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel / gallows
-  const NET   = ['#16241d','#22362b','#2c4438','#3f5e4f','#5c7d6b'];                       // trawl net
+  const WOOD  = ['#3a2c20','#5a4634','#6f5840','#8c6a45','#a5825a'];                       // posts, benches, pallets, the samson post
+  const GLAS  = ['#131c21','#213039','#33434e','#48657a','#6b91a1'];                       // window glass (sea-grey); tank water
+  const BUFF  = ['#6b4a22','#8c5e2c','#b06f32','#cf7a35','#e29a55','#f0b878'];             // ochre mast / derrick / funnel
   const STEEL = ['#3a4148','#565f66','#7a858c','#9fabb1','#c3ced2'];                       // winch drums, rails, aerials
   const IRON  = ['#0e1114','#171b21','#232a32','#333c46'];                                 // dark fittings
-  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, floats, totes (new with the layout)
+  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // lifering, liferaft, crates, drums
   const KEY   = '#140f0c';
 
 
@@ -325,7 +324,12 @@
   const BOLL = [ ['bow',27.3,4.25], ['fore_quarter',16.0,6.05], ['aft_quarter',-16.0,6.05], ['stern',-27.3,4.25] ];
   // the sample vehicles: four lanes, cars nose to tail, one truck
   const LANES = [-4.05,-1.35,1.35,4.05];
-  const CAR = { hw:0.88, hl:2.15, pitch:5.2, y0:-23.4, n:10 };
+  const CAR = { hw:0.88, hl:2.15, pitch:5.2 };
+  // slots a lane: the two centre lanes run to the stop lines and lead straight onto the 6.8 m ramps; the outer lanes
+  // stop where the deck begins to narrow and merge into the centre pair over the last 8.5 m. 8 + 9 + 9 + 8 = 34 cars.
+  const LANE_N = [8,9,9,8];
+  const slotY=(li,k)=>(k-(LANE_N[li]-1)/2)*CAR.pitch;
+  const laneEnd=(li)=>+(LANE_N[li]*CAR.pitch/2).toFixed(2);
   const CAR_MATS = ['safe','steel','cream','buff','wood','iron','steel','cream'];
   const TRUCK = { lane:2, y:20.8, hl:4.8, hw:1.25 };
 
@@ -421,7 +425,11 @@
       for(let i=0;i<N;i++){ const ya=lerp(YS,YE,i/N), yb=lerp(YS,YE,(i+1)/N), xa=dwY(ya)+0.05, xb=dwY(yb)+0.05;
         for(const [fa,fb,b] of [[-1,-0.5,-0.3],[-0.5,0,-0.5],[0,0.5,-0.5],[0.5,1,-0.3]])
           fo([[fa*xa,ya,DECK],[fb*xa,ya,DECK],[fb*xb,yb,DECK],[fa*xb,yb,DECK]],'deck',b,0,[0,0,1]); }
-      for(const x of [-2.70,0,2.70]) pZ(F,1,DECK+0.004,x-0.07,x+0.07,YS+3.0,YE-3.0,'cream',-0.6,0.01);     // the lane lines
+      pZ(F,1,DECK+0.004,-0.07,0.07,YS+3.0,YE-3.0,'cream',-0.6,0.01);                                       // the lane lines: the centre one end to end
+      { const ye=laneEnd(0), ym=YE-3.0;                                                                    // the pair either side of it: 2.7 m off the centreline along the lanes, opening to the ramp's 3.4 m at each end
+        for(const sx of [-1,1]){ pZ(F,1,DECK+0.004,Math.min(sx*2.63,sx*2.77),Math.max(sx*2.63,sx*2.77),-ye,ye,'cream',-0.6,0.01);
+          for(const e of [-1,1]){ const q=[[sx*2.63,e*ye,DECK+0.004],[sx*2.77,e*ye,DECK+0.004],[sx*3.47,e*ym,DECK+0.004],[sx*3.33,e*ym,DECK+0.004]];
+            fo(sx*e>0?q:q.slice().reverse(),'cream',-0.6,0.01,[0,0,1]); } } }
       for(const e of [-1,1]) pZ(F,1,DECK+0.004,-RW,RW,Math.min(e*(YE-2.2),e*(YE-1.9)),Math.max(e*(YE-2.2),e*(YE-1.9)),'cream',-0.6,0.01); }   // the stop lines
     TAG('main_deck','fit');
     for(const [id,y,x] of BOLL) for(const s of [-1,1]) bollard(s*x,y,DECK);
@@ -446,7 +454,8 @@
     TAG('house','floor',{ cream:'trim', dark:'trim' });
     { const X=CAS.x1, Y=CAS.y, A=ST_UP;
       pZ(F,1,PD,-X,A.x0,-Y,Y,'deck',0.35); pZ(F,1,PD,A.x0,A.x1,-Y,A.y0,'deck',0.35); pZ(F,1,PD,A.x0,A.x1,A.y1+0.30,Y,'deck',0.35); pZ(F,1,PD,A.x1,X,-Y,Y,'deck',0.35);
-      pZ(F,-1,PD-0.20,-X,X,-Y,Y,'dark',-0.5);                                                               // its under side, over the cars
+      pZ(F,-1,PD-0.20,-X,A.x0,-Y,Y,'dark',-0.5); pZ(F,-1,PD-0.20,A.x0,A.x1,-Y,A.y0,'dark',-0.5); pZ(F,-1,PD-0.20,A.x0,A.x1,A.y1+0.30,Y,'dark',-0.5); pZ(F,-1,PD-0.20,A.x1,X,-Y,Y,'dark',-0.5);
+      pX(F,1,A.x0,A.y0,A.y1+0.30,PD-1.60,PD,'cream',-0.5); pX(F,-1,A.x1,A.y0,A.y1+0.30,PD-1.60,PD,'cream',0.1); pY(F,-1,A.y1+0.30,A.x0,A.x1,PD-1.60,PD,'cream',-0.2);   // the stairwell's trunk, so the treads show and not the dark under it                                                               // its under side, over the cars
       pY(F,-1,-Y,-X,X,PD-0.20,PD,'cream',-0.3); pY(F,1,Y,-X,X,PD-0.20,PD,'cream',0.5);
       pX(F,-1,-X,-Y,Y,PD-0.20,PD,'cream',0.2); pX(F,1,X,-Y,Y,PD-0.20,PD,'cream',0.2); }
     TAG('house','fit',{ cream:'tall', wood:'fit' });
@@ -599,7 +608,7 @@
   }
   // the lanes' slots: [lane, y, kind]; a few left empty, as a ferry half full is
   const SLOTS_V = (()=>{ const out=[]; let n=0;
-    LANES.forEach((x,li)=>{ for(let k=0;k<CAR.n;k++){ const y=CAR.y0+k*CAR.pitch; n++;
+    LANES.forEach((x,li)=>{ for(let k=0;k<LANE_N[li];k++){ const y=slotY(li,k); n++;
       if(li===TRUCK.lane && Math.abs(y-TRUCK.y)<TRUCK.hl+CAR.hl+0.3) continue;
       if((li*7+k*3)%11===0) continue;
       out.push({ lane:li, x, y, kind:'car', mat:CAR_MATS[n%CAR_MATS.length] }); } });
@@ -1136,6 +1145,26 @@
       // the stair from the starboard casing: every tread under the car deck (no handrail drawn: it would stand in the casing, above the deck)
       rmStair(ft,Dn.x0+0.04,Dn.x1-0.04,Dn.y0,Dn.z0,Dn.y1,z0,Dn.n,z0,DECK,null);
       faceO(ft,[[Dn.x0,Dn.y0-0.3,zt-0.04],[Dn.x0,Dn.y1+0.3,z0],[Dn.x0,Dn.y0-0.3,z0]],'rm_join',-0.4,0,[-1,0,0]);
+      // ---- the rest of the hull under the car deck: the tank top from end to end, the bulkheads as stubs, an engine room
+      //      and a propulsion room at each end, tanks and voids amidships. Drawn, not walked (see _excluded engine_room).
+      { const zf=z0-0.03, hx=(y)=>halfAt(y,zf+0.05,1)-0.30, zb=z0+0.90;
+        for(let y=-25;y<25-1e-6;y+=1){ const ya=y, yb=y+1;
+          faceO(fl,[[-hx(ya),ya,zf],[hx(ya),ya,zf],[hx(yb),yb,zf],[-hx(yb),yb,zf]],'steel',(Math.abs(y+0.5)>12?-0.9:-0.5),0,[0,0,1]); }
+        for(const y of [-25,-21.5,-12,12,21.5,25]){ const h=hx(y); pY(ft,-1,y-0.04,-h,h,zf,zb,'steel',-0.2); pY(ft,1,y+0.04,-h,h,zf,zb,'steel',0.3); pZ(ft,1,zb,-h,h,y-0.04,y+0.04,'steel',0.9); }
+        for(const e of [-1,1]){
+          for(const x of [-2.6,2.6]){                                                                   // the main engines, a pair each end
+            rbox(ft,x-0.55,x+0.55,Math.min(e*13.4,e*17.6),Math.max(e*13.4,e*17.6),zf,z0+1.15,'iron',0.5,0);
+            rbox(ft,x-0.30,x+0.30,Math.min(e*13.9,e*17.1),Math.max(e*13.9,e*17.1),z0+1.15,z0+1.40,'buff',0.6,0);
+            rbox(ft,x-0.35,x+0.35,Math.min(e*17.6,e*19.4),Math.max(e*17.6,e*19.4),zf,z0+0.80,'steel',0.4,0); }      // their gearboxes
+          rbox(ft,-0.45,0.45,Math.min(e*19.6,e*21.0),Math.max(e*19.6,e*21.0),zf,z0+0.95,'iron',0.4,0);              // a generator
+          rbox(ft,-5.2,-4.2,Math.min(e*12.6,e*14.6),Math.max(e*12.6,e*14.6),zf,z0+1.30,'cream',0.5,0);               // the switchboard
+          faceO(ft,ngon(10,1.15,(a,b)=>[a,e*23.3+b,z0+0.55]),'steel',0.7,0,[0,0,1]);                                 // the propulsion unit's well, in the room at the end
+          for(let k=0;k<10;k++){ const a0=k/10*2*Math.PI, a1=(k+1)/10*2*Math.PI, P=(a,z)=>[1.15*Math.cos(a),e*23.3+1.15*Math.sin(a),z];
+            faceO(ft,[P(a0,zf),P(a1,zf),P(a1,z0+0.55),P(a0,z0+0.55)],'iron',0.2+0.5*Math.cos((a0+a1)/2-0.8),0,[Math.cos((a0+a1)/2),Math.sin((a0+a1)/2),0]); }
+          rbox(ft,-0.40,0.40,e*23.3-0.40,e*23.3+0.40,z0+0.55,z0+1.25,'buff',0.6,0); }
+        // amidships: the fuel and fresh water tanks to port, the ballast tanks' tops either end of the crew's quarters
+        for(const [x0,x1,y0,y1,h,m] of [[-6.2,-3.4,-10.5,-5.5,1.1,'cream'],[-6.2,-3.4,-4.5,0.5,1.1,'cream'],[-6.2,-3.4,1.5,6.5,1.1,'cream'],[-2.6,-0.4,-10.5,-6.5,0.8,'steel'],[-2.6,-0.4,7.0,11.0,0.8,'steel'],[1.6,6.0,-10.8,-4.2,0.5,'iron'],[1.6,6.0,8.6,11.2,0.5,'iron']])
+          rbox(ft,x0,x1,y0,y1,zf,z0+h,m,0.5,0); }
       put(fl,'below','floor'); put(wl,'below','lining'); put(ft,'below','fit'); put(tl,'below','tall');
     })();
     return all;
@@ -1337,7 +1366,7 @@
         'Its helm would stand at x 0, y '+q3(-HELM.y)+', z '+q3(HELM.z)+' (anchors.helmReverse), facing -y.' },
       { id:'lounge_door_north', of:'room', reason:'the lounge’s +y end door: drawn shut, for the same reason (a leaf in a wall that faces +y). The +y end deck is reached round the promenade.' },
       { id:'casings', of:'room', reason:'the side casings’ other spaces (the uptakes, the lockers, the engine room’s escapes): not drawn. Their two stairs are walk areas.' },
-      { id:'engine_room', of:'room', reason:'the engine rooms and the thrusters’ spaces, in the hull under the car deck at each end: not drawn.' },
+      { id:'engine_room', of:'room', reason:'the engine rooms and the propulsion rooms at each end, and the tanks and voids amidships: drawn under cut key below (the tank top, the bulkheads as stubs, four engines, two propulsion units, the tanks), not walked. No stair or hatch to them is drawn.' },
       { id:'seat_helm', of:'seat', at:nlPt(HELM), reason:'the helm chair: taken by the helm interact (drive).' },
       { id:'lounge_benches', of:'seat', at:{ x:q3((BENCH.xa+BENCH.xb)/2), y:q3(BENCH.rows[4]+BENCH.d/2), z:q3(LR.z0+0.42) }, waitsOn:['sit'], reason:'the lounge’s eighteen benches (nine rows each side of the aisle, about 110 seats) and the four on the end decks: sitting on them waits on a sit clip. anchors.benches gives each one’s seat line.' },
       { id:'mess_settee', of:'seat', at:{ x:q3(CR.x0+0.22), y:-1.50, z:q3(CR.z0+0.45) }, waitsOn:['sit'], reason:'the crew mess’s settee, round the table: sitting at it waits on a sit clip.' },
@@ -1346,7 +1375,7 @@
     const benches=[]; for(const s of [-1,1]) for(const y of BENCH.rows) benches.push({ side:s<0?'port':'starboard', x0:q3(s*BENCH.xa), x1:q3(s*BENCH.xb), y:q3(y+BENCH.d/2), z:q3(LR.z0+0.42), faces:'+y' });
     return {
       schema:'hidden-harbours/hull-walk@1', rig:RIG_FILE, exportSymbol:EXPORT_SYMBOL, hull:HULL_ID, label:HULL_LABEL,
-      kind:'ship', units:'metres', frame:NL_FRAME, loa_m:LOA, loh_m:L, beam_m:15.0, DWL, cockpitZ:DECK,
+      kind:'ship', units:'metres', frame:NL_FRAME, loa_m:L, loh_m:L, lengthOverRamps_m:LOA, beam_m:15.0, DWL, cockpitZ:DECK,
       cell:{ W, H, pivot:{ x:cx, y:cy }, pxPerM:PX, defaultElev:DEFAULT_ELEV, order:['N','NE','E','SE','S','SW','W','NW'] },
       tags:{ lv:Object.assign({}, LV), ro:Object.assign({}, RO), ghostRoles:GHOST_ROLES.slice() },
       walk:{ radius:R, stepTol:NL_WALK.stepTol, rule:NL_RULE, spawn:{ x:0, y:q3(-LY-R-0.60), area:'promenade', note:'on the -y end deck, outside the lounge door' }, areas },
@@ -1361,8 +1390,8 @@
         ramps:{ bow:rampAnchor(1,tipB), stern:rampAnchor(-1,tipS),
           note:'each ramp’s toe, down, lies '+q3(tipB.z-DWL)+' m over the waterline she floats at and '+q3(tipB.y-YE)+' m outside its hinge: the linkspan’s lip meets it there. She cannot beach: her keel is '+DWL+' m under the waterline.' },
         cargo:{ deck:{ x0:-CAS.x0, x1:CAS.x0, y0:YS, y1:YE, z:DECK, clearHeight:q3(PD-0.20-DECK), rampWidth:q3(2*RAMP.hw) },
-          lanes:LANES.map((x,i)=>({ id:'lane_'+(i+1), x, width:q3(LANES[1]-LANES[0]), y0:q3(CAR.y0-CAR.hl), y1:q3(CAR.y0+(CAR.n-1)*CAR.pitch+CAR.hl), slots:CAR.n, pitch:CAR.pitch })), stacks,
-          note:'four lanes of ten car slots (5.2 m pitch): 40 car spaces, or a truck in place of two cars. stacks are the sample vehicles’ footprints (centre x, y; w across, l fore and aft, h high)' },
+          lanes:LANES.map((x,i)=>({ id:'lane_'+(i+1), x, width:q3(LANES[1]-LANES[0]), y0:-laneEnd(i), y1:laneEnd(i), slots:LANE_N[i], pitch:CAR.pitch, slotY:Array.from({length:LANE_N[i]},(_,k)=>q3(slotY(i,k))), leadsTo:(i===1||i===2)?'the ramp, straight':'the ramp, by merging into the centre pair past the lane’s end' })), carSpaces:LANE_N.reduce((a,b)=>a+b,0), stacks,
+          note:'four lanes at a 5.2 m pitch: 9 slots in each centre lane and 8 in each outer one, 34 car spaces; a truck takes two slots, in the centre lanes only (they alone lead straight onto the 6.8 m ramps). stacks are the sample vehicles’ footprints (centre x, y; w across, l fore and aft, h high)' },
         counter:{ x0:-COUNTER.x, x1:COUNTER.x, y0:COUNTER.y0, y1:COUNTER.y1, z:q3(LR.z0+1.0) }, benches,
         galley:{ range:{ x:q3(GALLEY.x0+0.30), y:-2.56, z:q3(CR.z0+0.90) }, sink:{ x:q3(GALLEY.x0+0.30), y:-0.25, z:q3(CR.z0+0.93) }, table:{ x:q3((MESS.tx0+MESS.tx1)/2), y:q3((MESS.ty0+MESS.ty1)/2), z:q3(CR.z0+0.76) } },
         funnels:[-1,1].map(s=>({ x:s*FUNNEL.x, y:FUNNEL.y, z0:RZ, z1:q3(FUNNEL.zt), r:FUNNEL.r })), mast:{ x:0, y:MAST.y, z0:RZ, z1:MAST.zt },
@@ -1375,7 +1404,7 @@
 
   const HULL_OBJ={ id:HULL_ID, label:HULL_LABEL, kind:'ship', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV },
-    schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL, cockpitZ:DECK, loa:LOA,
+    schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL, cockpitZ:DECK, loa:L, lengthOverRamps:LOA,
     DIRS:8, navMounts, station };
   const HULLS={ island_ferry:HULL_OBJ };
   function byId(id){ return HULLS[id]||null; }
@@ -1392,6 +1421,6 @@
     PAINTS:Object.keys(SCHEMES).map(id=>({ id, name:SCHEMES[id].name })),
     // the hull layout (ADR 0048 §8 A): one hull, through byId('island_ferry'); the same names for the default hull
     byId, HULLS, hullIds:Object.keys(HULLS), defaultHull:HULL_ID, id:HULL_ID, label:HULL_LABEL, LV, RO, GHOST_ROLES, kind:'ship',
-    faceList, partFaces, interiorFaces, matsFor, walk, fitCheck, DWL, cockpitZ:DECK, loa:LOA,
+    faceList, partFaces, interiorFaces, matsFor, walk, fitCheck, DWL, cockpitZ:DECK, loa:L, lengthOverRamps:LOA,
     GAIN, BIAS, LN, BAYER, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV } };
 })(typeof window !== 'undefined' ? window : globalThis);

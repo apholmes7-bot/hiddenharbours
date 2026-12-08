@@ -5,7 +5,7 @@
  "hull": "lobster_carrier",
  "label": "Lobster collector boat · 14 m",
  "kind": "cabin",
- "derivedFromRigSha256": "3631adad7efc0020e81dc65ce56e798944e633cd5f1e2fdaf882c34e0a236e04",
+ "derivedFromRigSha256": "80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5",
  "authoring": "Written by the rig: LobsterCarrierIso.byId('lobster_carrier').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -16,10 +16,10 @@
  "cockpitZ": 1.25,
  "cell": {
   "W": 512,
-  "H": 416,
+  "H": 448,
   "pivot": {
    "x": 256,
-   "y": 252
+   "y": 284
   },
   "pxPerM": 32,
   "defaultElev": 40,
@@ -759,25 +759,31 @@
    ],
    "headIn": [
     0,
-    -3.64,
-    5.439
+    -4.933,
+    5.654
    ],
    "headOut": [
-    -3.688,
-    -0.068,
-    6.26
+    -5.192,
+    0.45,
+    6.208
    ],
    "hookIn": [
     0,
-    -3.64,
+    -4.933,
     3.15
    ],
    "hookOut": [
-    -3.688,
-    -0.068,
+    -5.192,
+    0.45,
     2.75
    ],
-   "outreach_m": 1.188
+   "outreach_m": 2.692,
+   "hookOutStarboard": [
+    5.192,
+    0.45,
+    2.75
+   ],
+   "sides": "either: the boom slews 90 deg to port or to starboard; state derrick draws it to port"
   },
   "cargo": {
    "deck": {
@@ -797,7 +803,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.52,
-     "high": 4
+     "high": 4,
+     "kept": 2
     },
     {
      "id": "crates_2",
@@ -808,7 +815,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.52,
-     "high": 4
+     "high": 4,
+     "kept": 1
     },
     {
      "id": "crates_3",
@@ -819,7 +827,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.14,
-     "high": 3
+     "high": 3,
+     "kept": 0
     },
     {
      "id": "crates_4",
@@ -830,7 +839,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.52,
-     "high": 4
+     "high": 4,
+     "kept": 2
     },
     {
      "id": "crates_5",
@@ -841,7 +851,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.14,
-     "high": 3
+     "high": 3,
+     "kept": 0
     },
     {
      "id": "crates_6",
@@ -852,7 +863,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 0.76,
-     "high": 2
+     "high": 2,
+     "kept": 0
     },
     {
      "id": "crates_7",
@@ -863,7 +875,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 1.14,
-     "high": 3
+     "high": 3,
+     "kept": 0
     },
     {
      "id": "crates_8",
@@ -874,7 +887,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 0.76,
-     "high": 2
+     "high": 2,
+     "kept": 0
     },
     {
      "id": "crates_9",
@@ -885,7 +899,8 @@
      "w": 0.81,
      "l": 0.51,
      "h": 0.38,
-     "high": 1
+     "high": 1,
+     "kept": 0
     }
    ],
    "crate": {
@@ -1126,12 +1141,12 @@
    "state": "hook",
    "at": {
     "x": 0,
-    "y": -3.64,
+    "y": -4.933,
     "z": 3.15
    },
    "reach": {
     "x": 0,
-    "y": -3.64,
+    "y": -4.933,
     "z": 1.25
    },
    "area": "working_deck"
