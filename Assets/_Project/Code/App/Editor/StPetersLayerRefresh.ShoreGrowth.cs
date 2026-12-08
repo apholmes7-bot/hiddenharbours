@@ -40,6 +40,132 @@ namespace HiddenHarbours.App.Editor
             public List<StPetersShoreGrowth.WallToe> Walls = new List<StPetersShoreGrowth.WallToe>();
             public List<StPetersShoreGrowth.Decal> Decals = new List<StPetersShoreGrowth.Decal>();
             public ITidalTerrain Terrain;
+            /// <summary>The painted ground at a point (<see cref="PaintedGround"/>).</summary>
+            public Func<Vector2, string> Ground;
+            /// <summary>Where the region's own shore plants stand (<see cref="StPetersShorePlants.Scatter"/>).</summary>
+            public List<Vector2> Plants = new List<Vector2>();
+            /// <summary>The live cliff faces as the scene draws them (<see cref="DrawnCliffFaces"/>).</summary>
+            public List<Vector2[]> Faces = new List<Vector2[]>();
+        }
+
+        // The faces read from one version of the scene file, so the tests' repeated loads open it once.
+        static (DateTime written, long length, List<Vector2[]> faces) _facesRead;
+
+        /// <summary>
+        /// <b>The cliff faces as they are DRAWN</b>: for every live <see cref="CliffWallSurface"/> chunk in StPeters.unity,
+        /// the ground from its brow down to its drawn toe, the toe pushed out by the region's rough-edges jag exactly as
+        /// the chunk's face blocker stands it (<see cref="CliffWallSurface.DrawnToe"/>, <see cref="CliffWallGeometry.FacePieces"/>).
+        /// The growth sorts under the face, so a site in here would be drawn under rock. The jag reads the kit's profile
+        /// and the chunk's own run, which only the built chunk knows, so the scene is opened alongside whatever is open,
+        /// read and closed again unsaved (left open if it already was).
+        /// </summary>
+        public static List<Vector2[]> DrawnCliffFaces()
+        {
+            var file = new FileInfo(ScenePath);
+            if (_facesRead.faces != null && _facesRead.written == file.LastWriteTimeUtc && _facesRead.length == file.Length)
+                return _facesRead.faces;
+
+            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            var faces = new List<Vector2[]>();
+            try
+            {
+                var chunks = new List<HiddenHarbours.Art.CliffWallSurface>();
+                foreach (GameObject root in scene.GetRootGameObjects())
+                    chunks.AddRange(root.GetComponentsInChildren<HiddenHarbours.Art.CliffWallSurface>(false));
+                foreach (HiddenHarbours.Art.CliffWallSurface c in chunks.Where(c => c.enabled)
+                             .OrderBy(c => c.transform.position.x).ThenBy(c => c.transform.position.y))
+                {
+                    IReadOnlyList<Vector2> brow = c.BrowPlan;
+                    Vector2[] toe = c.DrawnToe();
+                    int n = Mathf.Min(brow.Count, toe.Length);
+                    for (int s = 0; s + 1 < n; s++)
+                        faces.AddRange(HiddenHarbours.Art.CliffWallGeometry.FacePieces(brow[s], brow[s + 1], toe[s + 1], toe[s]));
+                }
+            }
+            finally
+            {
+                if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+            if (faces.Count == 0) throw new Refusal($"{ShoreGrowthStep}: {ScenePath} has no live cliff face to keep the growth off.");
+            _facesRead = (file.LastWriteTimeUtc, file.Length, faces);
+            return faces;
+        }
+
+        /// <summary>True when <paramref name="p"/> lies inside any of <paramref name="faces"/> (even-odd per piece).</summary>
+        public static bool UnderAFace(IReadOnlyList<Vector2[]> faces, Vector2 p)
+        {
+            foreach (Vector2[] poly in faces)
+            {
+                bool inside = false;
+                for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+                {
+                    Vector2 a = poly[i], b = poly[j];
+                    if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+                }
+                if (inside) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// <b>The ground the player sees at a point</b>, by the terrain's material names
+        /// (<see cref="TerrainSplatBrush.MaterialNames"/>): the strongest layer painted in St Peters' committed splat
+        /// maps there, or, where nothing is painted, the band ladder's own material (<see cref="StPetersShoreMap.MaterialAt"/>,
+        /// the classifier the ground shader mirrors). "None" past the paint floor. Pure over the committed maps: the
+        /// same files always answer the same.
+        /// </summary>
+        public sealed class PaintedGround
+        {
+            readonly Color32[][] _maps;
+            readonly int _w, _h;
+            readonly Vector2 _min, _size;
+            readonly ITidalTerrain _terrain;
+
+            public PaintedGround(Color32[][] maps, int width, int height, Vector2 worldMin, Vector2 worldSize, ITidalTerrain terrain)
+            {
+                _maps = maps; _w = width; _h = height; _min = worldMin; _size = worldSize; _terrain = terrain;
+            }
+
+            /// <summary>St Peters' committed splat maps over the region's world rectangle.</summary>
+            public static PaintedGround StPeters(ITidalTerrain terrain)
+            {
+                var maps = new Color32[TerrainSplatBrush.TextureCount][];
+                int w = 0, h = 0;
+                for (int i = 0; i < maps.Length; i++)
+                {
+                    string path = TerrainSplatAssets.PathOf(i);
+                    var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path)
+                              ?? throw new Refusal($"{ShoreGrowthStep}: {path} is not an imported splat map.");
+                    if (!tex.isReadable) throw new Refusal($"{ShoreGrowthStep}: {path} is not readable.");
+                    if (i == 0) { w = tex.width; h = tex.height; }
+                    else if (tex.width != w || tex.height != h) throw new Refusal($"{ShoreGrowthStep}: {path} is not {w}x{h}.");
+                    maps[i] = tex.GetPixels32();
+                }
+                Vector2 size = StPetersBuilder.RegionWorldSize;
+                return new PaintedGround(maps, w, h, StPetersBuilder.RegionWorldCenter - size * 0.5f, size, terrain);
+            }
+
+            public string At(Vector2 p)
+            {
+                int x = Mathf.FloorToInt((p.x - _min.x) / _size.x * _w);
+                int y = Mathf.FloorToInt((p.y - _min.y) / _size.y * _h);
+                if (x >= 0 && y >= 0 && x < _w && y < _h)
+                {
+                    int best = -1, bestWeight = 0;
+                    for (int m = 0; m < TerrainSplatBrush.MaterialCount; m++)
+                    {
+                        Color32 c = _maps[TerrainSplatBrush.TextureOf(m)][y * _w + x];
+                        int ch = TerrainSplatBrush.ChannelOf(m);
+                        int v = ch == 0 ? c.r : ch == 1 ? c.g : ch == 2 ? c.b : c.a;
+                        if (v > bestWeight) { bestWeight = v; best = m; }
+                    }
+                    if (best >= 0) return TerrainSplatBrush.MaterialNames[best];
+                }
+                ShoreMaterial band = StPetersShoreMap.MaterialAt(_terrain, p);
+                return band == ShoreMaterial.None ? "None" : TerrainSplatBrush.MaterialNames[(int)band - 1];
+            }
         }
 
         /// <summary>The scatter, its pieces (ordinal id order), the live walls and the map.</summary>
@@ -78,13 +204,45 @@ namespace HiddenHarbours.App.Editor
 
             inputs.Terrain = AssetDatabase.LoadAssetAtPath<PaintedHeightMap>(StPetersTerrainPlan.SeabedPath)
                              ?? throw new Refusal($"{ShoreGrowthStep}: {StPetersTerrainPlan.SeabedPath} is not imported.");
+            inputs.Ground = PaintedGround.StPeters(inputs.Terrain).At;
+            inputs.Plants = StPetersShorePlants.Scatter(inputs.Terrain).Select(p => p.Position).ToList();
+            inputs.Faces = DrawnCliffFaces();
             return inputs;
         }
 
-        /// <summary>The plan over the loaded inputs, kept off the shore's own clearings.</summary>
-        public static List<StPetersShoreGrowth.Site> PlanShoreGrowth(ShoreGrowthInputs inputs) =>
-            StPetersShoreGrowth.Plan(inputs.Walls, inputs.Terrain, inputs.Decals, inputs.Scatter,
-                StPetersShorePlants.IsPlantableShore);
+        /// <summary>The plan over the loaded inputs, kept off the shore's own clearings and out from under the drawn
+        /// cliff faces (a site's centre under the rock it sorts beneath would be a picture nobody sees).</summary>
+        public static List<StPetersShoreGrowth.Site> PlanShoreGrowth(ShoreGrowthInputs inputs)
+        {
+            Func<Vector2, bool> clearOfPlants = ClearOfPoints(inputs.Plants, inputs.Scatter.ShorePlantClearanceMetres);
+            List<Vector2[]> faces = inputs.Faces ?? new List<Vector2[]>();
+            return StPetersShoreGrowth.Plan(inputs.Walls, inputs.Terrain, inputs.Decals, inputs.Scatter,
+                p => StPetersShorePlants.IsPlantableShore(p) && clearOfPlants(p) && !UnderAFace(faces, p), inputs.Ground);
+        }
+
+        /// <summary>A test that a point lies at least <paramref name="clearance"/> from every one of
+        /// <paramref name="points"/> (bucketed, so it stays cheap over a thousand plants). 0 clears every point.</summary>
+        public static Func<Vector2, bool> ClearOfPoints(IReadOnlyList<Vector2> points, float clearance)
+        {
+            if (points == null || points.Count == 0 || clearance <= 0f) return _ => true;
+            var buckets = new Dictionary<(int, int), List<Vector2>>();
+            foreach (Vector2 q in points)
+            {
+                var k = (Mathf.FloorToInt(q.x / clearance), Mathf.FloorToInt(q.y / clearance));
+                if (!buckets.TryGetValue(k, out var list)) buckets[k] = list = new List<Vector2>();
+                list.Add(q);
+            }
+            return p =>
+            {
+                int bx = Mathf.FloorToInt(p.x / clearance), by = Mathf.FloorToInt(p.y / clearance);
+                for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (buckets.TryGetValue((bx + dx, by + dy), out var list))
+                        foreach (Vector2 q in list)
+                            if ((p - q).sqrMagnitude < clearance * clearance) return false;
+                return true;
+            };
+        }
 
         /// <summary>The patch that stands the planned sites under <see cref="ShoreGrowthRootName"/>.</summary>
         public static LayerPatch ShoreGrowth(SceneYaml scene, IReadOnlyList<StPetersShoreGrowth.Site> sites,
@@ -164,6 +322,16 @@ namespace HiddenHarbours.App.Editor
                 .Select(g => $"{g.Key.Replace(ShoreGrowthDefBuilder.IdPrefix, "")} {g.Count()}"))).Append('\n');
             sb.Append($"Mirrored {sites.Count(s => s.FlipX)}, satellites {sites.Count(s => s.Satellite)}, walls dressed {sites.Select(s => s.WallId).Distinct().Count()}.\n");
 
+            // The painted ground under each picture's centre, by kind: where they land (rock, sand, weed).
+            foreach (var g in sites.GroupBy(s => s.Kind).OrderBy(g => g.Key, StringComparer.Ordinal))
+                sb.Append($"  {g.Key} on ").Append(string.Join(", ", g.GroupBy(s => s.Ground ?? inputs.Ground?.Invoke(s.At) ?? "?")
+                    .OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => $"{x.Key} {x.Count()}"))).Append('\n');
+            // Elevation, by kind, against the tide's +-2.2 m: the zonation as planned.
+            foreach (var g in sites.GroupBy(s => s.Kind).OrderBy(g => g.Key, StringComparer.Ordinal))
+                sb.Append($"  {g.Key} ground {g.Min(s => s.Elevation).ToString("0.00", inv)}..{g.Max(s => s.Elevation).ToString("0.00", inv)} m, " +
+                          $"quartiles {Quantile(g, 0.25f).ToString("0.00", inv)} / {Quantile(g, 0.5f).ToString("0.00", inv)} / " +
+                          $"{Quantile(g, 0.75f).ToString("0.00", inv)} m\n");
+
             // Where: by compass sector about the island's centre, with each sector's box.
             string[] names = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
             foreach (var g in sites.GroupBy(s => Sector(s.At - StPetersBuilder.IslandCenter)).OrderBy(g => g.Key))
@@ -210,6 +378,12 @@ namespace HiddenHarbours.App.Editor
             const float plantReach = 0.5f;
             sb.Append(OverlapLine("shore plants (the planned automatic pass)", sites, plants, plantReach));
             return sb.ToString();
+        }
+
+        static float Quantile(IEnumerable<StPetersShoreGrowth.Site> sites, float q)
+        {
+            var e = sites.Select(s => s.Elevation).OrderBy(x => x).ToList();
+            return e[Mathf.Clamp(Mathf.FloorToInt(q * e.Count), 0, e.Count - 1)];
         }
 
         static int Sector(Vector2 d)

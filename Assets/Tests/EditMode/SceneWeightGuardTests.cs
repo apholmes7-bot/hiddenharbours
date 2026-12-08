@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_306_664;
+            const long MeasuredStPetersSceneBytes = 5_522_390;
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -201,12 +201,23 @@ namespace HiddenHarbours.Tests.EditMode
             // 5,279,716 after the pier named the underside its calm-water reflection shows (one 82-byte line).
             // 5,280,177 measured on the merged scene file with the pier lanterns' wharf record and the inner pair's
             // harbour-marker look on top of that (454 bytes over main's 5,279,723).
-            // 5,306,664 measured with the keel-up dory placed in the Whelps cottage yard by the KeelUpDory step (her
-            // prefab instance, its stripped transform, her root and its transform: 95 lines, 3,514 bytes over main's
-            // 5,303,150 with the light station rooms).
+            // 5,599,052 measured with the cliff-foot shore growth scattered along the cliff toes (114 decals, three
+            // documents each under one root: 344 documents, 292,427 bytes over main's 5,306,625, which had drifted
+            // 26 KB over the line above). Re-measured from the applied scene file, not raised to fit.
+            // 5,573,492 after the barnacles were kept to bare rock and drawn as low crust strips (104 decals, 314
+            // documents under the root): 25,560 bytes lighter, re-measured from the applied scene file.
+            // 5,547,928 with the barnacles not planted (their band's weight 0; 94 decals, 284 documents under the
+            // root): 25,564 bytes lighter again, re-measured from the applied scene file.
+            // 5,544,453 after merging main (main's scene 5,303,150, 3,475 bytes lighter than the 5,306,625 above) and
+            // re-applying the same 94 decals to it: 241,303 bytes of growth, re-measured from the applied scene file.
+            // 5,518,876 after the growth was kept out from under the drawn cliff faces (84 decals, 254 documents under
+            // the root; 215,726 bytes of growth over main's 5,303,150), re-measured from the applied scene file.
+            // 5,522,390 with the keel-up dory placed in the Whelps cottage yard by the KeelUpDory step on top of the
+            // shore growth (her prefab instance, its stripped transform, her root and its transform: 95 lines, 3,514
+            // bytes over main's 5,518,876), re-measured from the applied scene file.
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove
-            // retirement. It sits about 779 KB below the measured weight.
+            // retirement. It sits about 1,019 KB below the measured weight.
             Assert.LessOrEqual(weight.Bytes, MeasuredStPetersSceneBytes + SharedSceneHeadroomBytes,
                 "the named plant retirement must retain its saving with shared-scene headroom");
             Assert.Greater(weight.Bytes, MinimumPopulatedSceneBytes, "the remaining scene must stay populated");
