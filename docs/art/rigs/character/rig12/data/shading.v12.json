@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-shading@3",
  "rig": "characterIsoRig12.js",
  "revision": "12.4",
- "derivedFromRigSha256": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
+ "derivedFromRigSha256": "b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7",
  "build": "fisher",
  "key": [
   0,
@@ -71,12 +71,12 @@
   },
   "stub": {
    "ramp": [
-    "#704924",
-    "#84572d",
-    "#a16c38",
-    "#c0874b",
-    "#e0ac67",
-    "#f1cb8e"
+    "#8a5636",
+    "#8a5636",
+    "#8a5636",
+    "#8a5636",
+    "#8a5636",
+    "#8a5636"
    ],
    "gain": 2.4,
    "bias": 2.7,
@@ -518,13 +518,51 @@
   "measured": "10.3 on the 30 builds: 2.82 to 2.98 deg, the seven elders 3.65 to 3.73 (9.2: 1.70, the skipper and Nan 2.40)"
  },
  "lone": {
-  "px": 3,
+  "px": 0,
   "passes": 2,
-  "rule": "THE ONE RULE THE BAKE MUST ADD. After the contour pass, repeat `passes` times, each pass reading the tones of the pass before: for every face that is not a point mark and not a fixed colour, of which at most `px` pixels show, take mine = its lightest shown tone and top = the lightest tone among the pixels touching its pixels (8 neighbours) that belong to another face whose material has the same ramp; tones are step indices clamped to the ramp. If there is such a pixel and mine > top, every pixel of the face above top becomes top."
+  "rule": "NOT FOR THE BAKE: the game does not take this rule. It is off in the rig (px 0) and in every proof sheet, and kept only as a measuring tool (set LONE_TONE.px to 3). What it does: after the contour pass, repeat `passes` times, each pass reading the tones of the pass before: for every face that is not a point mark and not a fixed colour, of which at most `px` pixels show, take mine = its lightest shown tone and top = the lightest tone among the pixels touching its pixels (8 neighbours) that belong to another face whose material has the same ramp; tones are step indices clamped to the ramp. If there is such a pixel and mine > top, every pixel of the face above top becomes top."
  },
  "loneFacets": {
   "note": "ALREADY IN THE MESH: nothing to copy if the bake takes faces from the rig. Per face, first matching rule: part and material by pattern, `up` = range of the rest normal z, `hat` = only on builds with that hat; then flat (lit on its normal laid level: sn), b (added to the tone bias), to (material).",
   "rules": [
+   {
+    "part": "^(fore|upper)_",
+    "mat": "^apron"
+   },
+   {
+    "part": "^hair$",
+    "up": [
+     0.9,
+     2
+    ],
+    "area": [
+     0,
+     0.0035
+    ],
+    "b": -1
+   },
+   {
+    "part": "^strap$",
+    "up": [
+     0.5,
+     2
+    ],
+    "flat": true,
+    "b": -1
+   },
+   {
+    "part": "^neck$",
+    "b": -1
+   },
+   {
+    "part": "^fore_",
+    "up": [
+     0.5,
+     2
+    ],
+    "flat": true,
+    "b": -2
+   },
    {
     "part": "^pelvis$",
     "up": [
@@ -552,7 +590,30 @@
     "to": "boot"
    },
    {
-    "part": "^torso$",
+    "part": "^boot_",
+    "mat": "^bootL$",
+    "area": [
+     0,
+     0.0035
+    ],
+    "to": "boot"
+   },
+   {
+    "part": "^hand_",
+    "flat": true,
+    "b": -1
+   },
+   {
+    "part": "^(fore|upper)_",
+    "up": [
+     0.25,
+     2
+    ],
+    "flat": true,
+    "b": -1
+   },
+   {
+    "part": "^(torso|strap|collar|neck|ear|nose)$",
     "up": [
      0.5,
      2
@@ -560,21 +621,22 @@
     "flat": true
    },
    {
-    "part": "^fore_",
-    "up": [
-     0.5,
-     2
+    "part": "^collar$",
+    "area": [
+     0,
+     0.0035
     ],
-    "b": -4
+    "flat": true,
+    "b": -2
    },
    {
-    "part": "^collar$",
-    "mat": "^shirt",
-    "up": [
-     0.5,
-     2
+    "part": "^(fore_|upper_|strap|shin_|thigh_|torso|pelvis|neck|apron|shawl|ear|nose)",
+    "area": [
+     0,
+     0.0035
     ],
-    "b": -3
+    "flat": true,
+    "b": -1
    },
    {
     "part": "^head$",

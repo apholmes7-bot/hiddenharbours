@@ -18,8 +18,8 @@ With a person row at its defaults (`regular`, `plain`) every 10.3 clip puts ever
 every build but a child (whose proportions are now the child's own). The pixels differ from 10.3 on the two darkest
 skins (new ramps) and where a shape rule below acts.
 
-Every colour effect is a ramp. The speck clean-up is **deleted**: the lone lit pixels are fixed in the mesh and by one
-shading rule the bake has to carry (see 7).
+Every colour effect is a ramp. The speck clean-up is **deleted**: the lone lit pixels are fixed in the mesh only (see 7).
+The bake has no shading rule to add.
 
 ## What is new
 
@@ -59,21 +59,16 @@ shading rule the bake has to carry (see 7).
    one step down). The five presets with black hair on these skins use it (deck boss, wharf girl; ferry, diver,
    swimmer). The eye is 10.3's ink eye on every skin.
 7. **Lone lit pixels (12.4).** The pixel clean-up is deleted; `render({ countSpecks:true })` only counts what is left
-   and changes no pixel. Two fixes replace it, both on by default:
+   and changes no pixel.
    * **In the mesh** (`LONE`, applied in `meshOf`): the facets that caught the light alone get numbers the bake
-     already reads per face, the smooth normal `sn`, the tone bias `b` and the material. The waist cap and the
-     shoulder cap are lit on their normal laid level (like the wall beside them), a toe's top is two tones down, a
-     boot's mouth is dark and in the boot's material, a forearm's end cap and a shirt collar's top edge are biased
-     down, and the scalp under a hood is the hood's lining. Nothing to copy if the bake takes faces from the rig.
-   * **One shading rule** (`LONE_TONE`, in `paint` after the contour pass; `lone` in `data/shading.v12.json`, with
-     the rule spelled out): a face of which at most `px` (3) pixels show, lighter than every pixel of its ramp on
-     another face touching them, takes the lightest such tone. Two passes. It changes a face's tone, never a single
-     pixel's. **This is the one thing the bake's paint port must add.**
+     already reads per face, the smooth normal `sn`, the tone bias `b` and the material. The rules, with what each
+     is for, are in the rig beside `LONE` and in `data/shading.v12.json` under `loneFacets`. Nothing to copy if the
+     bake takes faces from the rig.
+   * **`LONE_TONE` is not for the game.** It is a view rule (a face of which at most `px` pixels show takes its
+     neighbours' tone); the game does not take it. It is **off** (`px: 0`) in the rig and in every proof sheet, so
+     the sheets show what the game will show, and it is kept only as a measuring tool.
    The count left per person and heading is in `renders/proof/report.json` and `renders/villagers/report.json`
-   under `specks`.
-   What was turned into a shape: the hair under a kerchief (9), the ear on a narrowing head (11). The rest are
-   single lit pixels on facet joins (sleeve cuffs, hat crowns, hair) and are listed, not fixed.
-
+   under `specks`. It is not zero: see Open.
 8. **The brim and the beard** (`BRIM_BEARD`). On a build with a `full` or `long` beard and a brimmed hat or cap, the
    hat's front edge is one row higher, the beard puts nothing on the eye row, and the row under the eyes is skin with only
    the moustache and the edge by the ear; the beard is solid from the mouth row down. So the eye row has a clear skin
@@ -104,11 +99,16 @@ shading rule the bake has to carry (see 7).
       grey), each tone mixed 0.38 / 0.70 of the way to the same tone of `grey` (`GREYING`). Ramps, appended after
       all base colours.
     * Hair styles `fade` (short back and sides: hair on top, the back and sides painted on the skull, so it reads
-      from behind and under a cap), `shoulder` (between the bob and the long), `receding` (the crop with the front
-      line and corners taken back), `thin` (a ring of short hair, the crown bare).
-    * Beards `short` (trimmed close, no mass), `walrus` (a moustache over the mouth), `curtain` (under the jaw from
-      ear to ear, lip and cheeks bare). 10.3's `stubble` is already a flat tone (the jaw rings in the `stub`
-      material, no dots) and `moustache` is already a moustache alone.
+      from behind and under a cap), `shoulder` (between the bob and the long), `receding` (no hair on the front or
+      the corners, a bare temple band on each side, the crown's hair cut back behind the brow but for a middle
+      tongue), `thin` (a ring of short hair, the crown bare).
+    * Beards `walrus` (a moustache over the mouth), `curtain` (under the jaw from ear to ear, lip and cheeks bare).
+      `short` was tried and retired before it was saved anywhere: at 1x it could not be told from no beard.
+    * `stubble` is one tone of the skin ramp (`STUBBLE.tone`), the same on every facet and at every heading;
+      `tools/sweep.cjs` checks that the stubble material shows exactly one colour (`stubble` in `sweep.json`), and
+      `proof/creator.stubble` shows it on every skin.
+    * Where a hat meets the hair (the sides and the back of its lower edge) it carries a band one tone down its own
+      ramp (`HAT_BAND`, mesh data). `proof/creator.hair-vs-hats` shows it, `.before` the same sheet without it.
     * A cap must sit well away from every hair colour or it reads as hair or a bald head at 1x. Every hair colour is
       measured against the nine hat colours; the pairs that read as one are in `renders/proof/report.json` under
       `creator.hairVsHat`, with the sheet `proof/creator.hair-vs-hats`.
@@ -124,6 +124,9 @@ shading rule the bake has to carry (see 7).
     above.** The changes that clear it are clothes only, existing colours only, in `data/villagers.proposal.json`
     under `likeness.changes`; the sheets draw them and `renders/villagers/report.json` `importList` lists them for the
     outfits table, which this kit does not edit. Results and the ranked tables: `renders/villagers/likeness.json`.
+    Odile Marchand wears rose (plum was Marguerite's, of the same place; `likeness.odile-marguerite` shows teal, plum
+    and rose beside her); Claudette Boudreau's signature line becomes a plum vest and skirt; two golf visitors get
+    hats that already exist (Mara a straw sun hat, Vey an oat flat cap).
 
 Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `lookAt()` (`LOOK`), seven head shapes
 (`HEADS`), and the fidgets shift, scratch, hands on hips, look around, hands in pockets and shade the eyes.
@@ -204,7 +207,7 @@ None of this ran in Unity. No bake, no import, no C# test was run.
 ## Using it
 
 ```
-const C = CharacterIso12;                                       // C.revision === '12.3'
+const C = CharacterIso12;                                       // C.revision === '12.4'
 const b = C.normBuild('nan', { headSize:'big', stance:'stooped' });   // the build is the twenty fields; the person row rides beside it
 C.render({ build:b, clip:'idleStretch', frame:8, dir:4 });
 C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK; C.HEAD_SIZES; C.PROPORTIONS;
@@ -221,7 +224,10 @@ C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK
 * The packer at `huge`; Basil's and Orrin's neck at the head's turn limit (above).
 * Tone slots: counted the baker's way (every material name on the mesh, every face state), under the 32 slots of
   `CharacterSkinDef.V9RampSlots`; `materials.highest` in the two reports.
-* Lone lit pixels are not at zero on every core body: see `specks.per` in `renders/proof/report.json`.
+* Lone lit pixels are not at zero with the view rule off: see `specks` in the two reports. What is left is mostly a
+  larger facet of which one to three pixels show past another part at one heading; a per-face number cannot settle
+  that for every heading at once.
+* The sun hat's and the bowler's brim hide most of the darker band; the hood has none.
 * Orrin Vale is drawn with a teal cap (owner decision); main's outfits row still says `oat`.
   `renders/villagers/report.json` `importList` holds that and the rows whose hair colour should move to the person
   row. This kit does not edit the outfits table.

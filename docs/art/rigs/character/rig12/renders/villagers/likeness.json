@@ -14,32 +14,32 @@
  },
  "gate": {
   "sameplaceAtOrAbove": 0.62,
-  "why": "Before the changes the five pairs named as the same person or the same kind of person on the same or a like body are the top five of the whole table, from 0.777 down to 0.635, and the highest same-place pair nobody named is 0.617. The gate sits between the two. It is a narrow gap: a pair just under it is still worth a look.",
+  "why": "Before the changes the five pairs named as the same person or the same kind of person on the same or a like body are the top five of the whole table, from 0.787 down to 0.634, and the highest same-place pair nobody named is 0.619. The gate sits between the two. It is a narrow gap: a pair just under it is still worth a look.",
   "before": [
    {
     "a": "Wendell Arsenault",
     "b": "Lionel Cormier",
-    "score": 0.777
+    "score": 0.787
    },
    {
     "a": "Monique Landry",
     "b": "Dougie MacNeil",
-    "score": 0.739
+    "score": 0.749
    },
    {
     "a": "Yvette Doiron",
     "b": "Alma Boudreau",
-    "score": 0.704
+    "score": 0.689
    },
    {
     "a": "Basil Samson",
     "b": "Armand Chiasson",
-    "score": 0.665
+    "score": 0.669
    },
    {
     "a": "Hector Bernard",
     "b": "Claudette Boudreau",
-    "score": 0.635
+    "score": 0.634
    }
   ],
   "after": []
@@ -49,210 +49,225 @@
    "a": "Wendell Arsenault",
    "b": "Lionel Cormier",
    "samePlace": true,
-   "before": 0.777,
-   "after": 0.592
+   "before": 0.787,
+   "after": 0.602
   },
   {
    "a": "Wendell Arsenault",
    "b": "Leo Arsenault",
    "samePlace": true,
-   "before": 0.567,
-   "after": 0.567
+   "before": 0.569,
+   "after": 0.569
   },
   {
    "a": "Lionel Cormier",
    "b": "Leo Arsenault",
    "samePlace": true,
-   "before": 0.596,
-   "after": 0.422
+   "before": 0.594,
+   "after": 0.426
   },
   {
    "a": "Monique Landry",
    "b": "Dougie MacNeil",
    "samePlace": true,
-   "before": 0.739,
-   "after": 0.481
+   "before": 0.749,
+   "after": 0.501
   },
   {
    "a": "Basil Samson",
    "b": "Armand Chiasson",
    "samePlace": true,
-   "before": 0.665,
-   "after": 0.577
+   "before": 0.669,
+   "after": 0.582
   },
   {
    "a": "Yvette Doiron",
    "b": "Alma Boudreau",
    "samePlace": true,
-   "before": 0.704,
-   "after": 0.534
+   "before": 0.689,
+   "after": 0.522
   },
   {
    "a": "Hector Bernard",
    "b": "Claudette Boudreau",
    "samePlace": true,
-   "before": 0.635,
-   "after": 0.38
+   "before": 0.634,
+   "after": 0.379
   },
   {
    "a": "Mara Fenwick",
    "b": "Vey Corren",
    "samePlace": true,
-   "before": 0.423,
-   "after": 0.366
+   "before": 0.416,
+   "after": 0.42
   },
   {
    "a": "Mara Fenwick",
    "b": "Tobin Rell",
    "samePlace": true,
    "before": 0.273,
-   "after": 0.273
+   "after": 0.262
   },
   {
    "a": "Mara Fenwick",
    "b": "Pell Wickett",
    "samePlace": true,
-   "before": 0.39,
-   "after": 0.39
+   "before": 0.398,
+   "after": 0.391
   },
   {
    "a": "Tobin Rell",
    "b": "Vey Corren",
    "samePlace": true,
-   "before": 0.585,
-   "after": 0.585
+   "before": 0.586,
+   "after": 0.397
   },
   {
    "a": "Tobin Rell",
    "b": "Pell Wickett",
    "samePlace": true,
-   "before": 0.316,
-   "after": 0.316
+   "before": 0.319,
+   "after": 0.319
   },
   {
    "a": "Vey Corren",
    "b": "Pell Wickett",
    "samePlace": true,
-   "before": 0.344,
-   "after": 0.344
+   "before": 0.347,
+   "after": 0.295
   },
   {
    "a": "Odile Marchand",
    "b": "The default player",
    "samePlace": true,
-   "before": 0.508,
+   "before": 0.511,
    "after": 0.276
+  },
+  {
+   "a": "Odile Marchand",
+   "b": "Marguerite LeBlanc",
+   "samePlace": true,
+   "before": 0.277,
+   "after": 0.333
   },
   {
    "a": "Leo Arsenault",
    "b": "Orrin Vale",
    "samePlace": false,
-   "before": 0.636,
-   "after": 0.636
+   "before": 0.634,
+   "after": 0.634
   }
  ],
+ "odileBesideMarguerite": {
+  "note": "score of the pair with Odile's cardigan and skirt in each colour; Marguerite wears plum",
+  "score": {
+   "teal": 0.277,
+   "plum": 0.391,
+   "rose": 0.333
+  }
+ },
  "rankedBefore": [
   {
    "a": "Wendell Arsenault",
    "b": "Lionel Cormier",
-   "score": 0.777,
+   "score": 0.787,
    "samePlace": true,
-   "rank": 1.554
+   "rank": 1.574
   },
   {
    "a": "Monique Landry",
    "b": "Dougie MacNeil",
-   "score": 0.739,
+   "score": 0.749,
    "samePlace": true,
-   "rank": 1.478
+   "rank": 1.498
   },
   {
    "a": "Yvette Doiron",
    "b": "Alma Boudreau",
-   "score": 0.704,
+   "score": 0.689,
    "samePlace": true,
-   "rank": 1.408
+   "rank": 1.378
   },
   {
    "a": "Basil Samson",
    "b": "Armand Chiasson",
-   "score": 0.665,
+   "score": 0.669,
    "samePlace": true,
-   "rank": 1.33
+   "rank": 1.338
   },
   {
    "a": "Hector Bernard",
    "b": "Claudette Boudreau",
-   "score": 0.635,
+   "score": 0.634,
    "samePlace": true,
-   "rank": 1.27
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Eileen Doiron",
-   "score": 0.617,
-   "samePlace": true,
-   "rank": 1.234
+   "rank": 1.268
   },
   {
    "a": "Claudette Boudreau",
    "b": "Marie Gallant",
-   "score": 0.611,
+   "score": 0.619,
    "samePlace": true,
-   "rank": 1.222
+   "rank": 1.238
   },
   {
-   "a": "Marguerite LeBlanc",
-   "b": "Hubert Gaudet",
-   "score": 0.606,
+   "a": "Basil Samson",
+   "b": "Eileen Doiron",
+   "score": 0.613,
    "samePlace": true,
-   "rank": 1.212
+   "rank": 1.226
   },
   {
    "a": "Eileen Doiron",
    "b": "Hubert Gaudet",
-   "score": 0.606,
+   "score": 0.605,
    "samePlace": true,
-   "rank": 1.212
+   "rank": 1.21
+  },
+  {
+   "a": "Marguerite LeBlanc",
+   "b": "Hubert Gaudet",
+   "score": 0.603,
+   "samePlace": true,
+   "rank": 1.206
   },
   {
    "a": "Lionel Cormier",
    "b": "Leo Arsenault",
-   "score": 0.596,
+   "score": 0.594,
    "samePlace": true,
-   "rank": 1.192
+   "rank": 1.188
   },
   {
    "a": "Tobin Rell",
    "b": "Vey Corren",
-   "score": 0.585,
+   "score": 0.586,
    "samePlace": true,
-   "rank": 1.17
+   "rank": 1.172
   },
   {
    "a": "Angus Gillis",
    "b": "Armand Chiasson",
-   "score": 0.581,
+   "score": 0.58,
    "samePlace": true,
-   "rank": 1.162
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Hubert Gaudet",
-   "score": 0.572,
-   "samePlace": true,
-   "rank": 1.144
+   "rank": 1.16
   },
   {
    "a": "Rene Chiasson",
    "b": "Armand Chiasson",
-   "score": 0.571,
+   "score": 0.575,
    "samePlace": true,
-   "rank": 1.142
+   "rank": 1.15
   },
   {
    "a": "Wendell Arsenault",
    "b": "Leo Arsenault",
+   "score": 0.569,
+   "samePlace": true,
+   "rank": 1.138
+  },
+  {
+   "a": "Basil Samson",
+   "b": "Hubert Gaudet",
    "score": 0.567,
    "samePlace": true,
    "rank": 1.134
@@ -260,90 +275,83 @@
   {
    "a": "Paul Landry",
    "b": "Hubert Gaudet",
+   "score": 0.566,
+   "samePlace": true,
+   "rank": 1.132
+  },
+  {
+   "a": "Basil Samson",
+   "b": "Angus Gillis",
+   "score": 0.563,
+   "samePlace": true,
+   "rank": 1.126
+  },
+  {
+   "a": "Lionel Cormier",
+   "b": "Ross MacDonald",
    "score": 0.562,
    "samePlace": true,
    "rank": 1.124
   },
   {
+   "a": "Basil Samson",
+   "b": "Lucie Landry",
+   "score": 0.559,
+   "samePlace": true,
+   "rank": 1.118
+  },
+  {
    "a": "Rene Chiasson",
    "b": "Alban Doucet",
-   "score": 0.559,
+   "score": 0.558,
    "samePlace": true,
-   "rank": 1.118
-  },
-  {
-   "a": "Lionel Cormier",
-   "b": "Ross MacDonald",
-   "score": 0.559,
-   "samePlace": true,
-   "rank": 1.118
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Angus Gillis",
-   "score": 0.557,
-   "samePlace": true,
-   "rank": 1.114
+   "rank": 1.116
   },
   {
    "a": "Hubert Gaudet",
    "b": "Armand Chiasson",
-   "score": 0.552,
+   "score": 0.549,
    "samePlace": true,
-   "rank": 1.104
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Lucie Landry",
-   "score": 0.551,
-   "samePlace": true,
-   "rank": 1.102
+   "rank": 1.098
   },
   {
    "a": "Elsi Brindle",
    "b": "Orrin Vale",
-   "score": 0.534,
+   "score": 0.536,
    "samePlace": true,
-   "rank": 1.068
+   "rank": 1.072
   },
   {
    "a": "Wendell Arsenault",
    "b": "Ross MacDonald",
-   "score": 0.529,
+   "score": 0.53,
    "samePlace": true,
-   "rank": 1.058
-  },
-  {
-   "a": "Bernadette Pitre",
-   "b": "Dan Peters",
-   "score": 0.529,
-   "samePlace": true,
-   "rank": 1.058
+   "rank": 1.06
   },
   {
    "a": "Lucie Landry",
    "b": "Armand Chiasson",
-   "score": 0.523,
+   "score": 0.52,
    "samePlace": true,
-   "rank": 1.046
+   "rank": 1.04
   },
   {
-   "a": "Claudette Boudreau",
-   "b": "Ross MacDonald",
-   "score": 0.516,
+   "a": "Bernadette Pitre",
+   "b": "Dan Peters",
+   "score": 0.518,
    "samePlace": true,
-   "rank": 1.032
-  },
-  {
-   "a": "Marie Gallant",
-   "b": "The default player",
-   "score": 0.513,
-   "samePlace": true,
-   "rank": 1.026
+   "rank": 1.036
   },
   {
    "a": "Nella Tarn",
    "b": "Vey Corren",
+   "score": 0.515,
+   "samePlace": true,
+   "rank": 1.03
+  },
+  {
+   "a": "Marie Gallant",
+   "b": "The default player",
    "score": 0.512,
    "samePlace": true,
    "rank": 1.024
@@ -358,48 +366,62 @@
   {
    "a": "Odile Marchand",
    "b": "The default player",
-   "score": 0.508,
+   "score": 0.511,
    "samePlace": true,
-   "rank": 1.016
+   "rank": 1.022
   },
   {
    "a": "Eileen Doiron",
    "b": "The default player",
-   "score": 0.504,
+   "score": 0.51,
    "samePlace": true,
-   "rank": 1.008
+   "rank": 1.02
   },
   {
-   "a": "Basil Samson",
-   "b": "Marguerite LeBlanc",
-   "score": 0.503,
+   "a": "Claudette Boudreau",
+   "b": "Ross MacDonald",
+   "score": 0.51,
    "samePlace": true,
-   "rank": 1.006
-  },
-  {
-   "a": "Junior Poirier",
-   "b": "Armand Chiasson",
-   "score": 0.5,
-   "samePlace": true,
-   "rank": 1
+   "rank": 1.02
   },
   {
    "a": "Tobin Rell",
    "b": "Nella Tarn",
-   "score": 0.498,
+   "score": 0.499,
    "samePlace": true,
-   "rank": 0.996
+   "rank": 0.998
   },
   {
    "a": "Bernadette Pitre",
    "b": "Alma Boudreau",
+   "score": 0.497,
+   "samePlace": true,
+   "rank": 0.994
+  },
+  {
+   "a": "Basil Samson",
+   "b": "Marguerite LeBlanc",
    "score": 0.496,
    "samePlace": true,
    "rank": 0.992
   },
   {
+   "a": "Junior Poirier",
+   "b": "Armand Chiasson",
+   "score": 0.494,
+   "samePlace": true,
+   "rank": 0.988
+  },
+  {
    "a": "Celeste Bernard",
    "b": "Dan Peters",
+   "score": 0.491,
+   "samePlace": true,
+   "rank": 0.982
+  },
+  {
+   "a": "Ross MacDonald",
+   "b": "The default player",
    "score": 0.488,
    "samePlace": true,
    "rank": 0.976
@@ -407,27 +429,20 @@
   {
    "a": "Basil Samson",
    "b": "Rene Chiasson",
-   "score": 0.484,
+   "score": 0.487,
    "samePlace": true,
-   "rank": 0.968
+   "rank": 0.974
   },
   {
-   "a": "Ross MacDonald",
-   "b": "The default player",
-   "score": 0.48,
+   "a": "Lucie Landry",
+   "b": "Eileen Doiron",
+   "score": 0.478,
    "samePlace": true,
-   "rank": 0.96
+   "rank": 0.956
   },
   {
    "a": "Alban Doucet",
    "b": "Armand Chiasson",
-   "score": 0.476,
-   "samePlace": true,
-   "rank": 0.952
-  },
-  {
-   "a": "Theresa Gillis",
-   "b": "Paul Landry",
    "score": 0.474,
    "samePlace": true,
    "rank": 0.948
@@ -437,69 +452,55 @@
   {
    "a": "Basil Samson",
    "b": "Eileen Doiron",
-   "score": 0.617,
+   "score": 0.613,
    "samePlace": true,
-   "rank": 1.234
-  },
-  {
-   "a": "Marguerite LeBlanc",
-   "b": "Hubert Gaudet",
-   "score": 0.606,
-   "samePlace": true,
-   "rank": 1.212
+   "rank": 1.226
   },
   {
    "a": "Eileen Doiron",
    "b": "Hubert Gaudet",
-   "score": 0.606,
+   "score": 0.605,
    "samePlace": true,
-   "rank": 1.212
+   "rank": 1.21
+  },
+  {
+   "a": "Marguerite LeBlanc",
+   "b": "Hubert Gaudet",
+   "score": 0.603,
+   "samePlace": true,
+   "rank": 1.206
   },
   {
    "a": "Wendell Arsenault",
    "b": "Lionel Cormier",
-   "score": 0.592,
+   "score": 0.602,
    "samePlace": true,
-   "rank": 1.184
-  },
-  {
-   "a": "Tobin Rell",
-   "b": "Vey Corren",
-   "score": 0.585,
-   "samePlace": true,
-   "rank": 1.17
+   "rank": 1.204
   },
   {
    "a": "Basil Samson",
    "b": "Armand Chiasson",
-   "score": 0.577,
+   "score": 0.582,
    "samePlace": true,
-   "rank": 1.154
+   "rank": 1.164
   },
   {
    "a": "Lucie Landry",
    "b": "Armand Chiasson",
-   "score": 0.577,
+   "score": 0.576,
    "samePlace": true,
-   "rank": 1.154
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Hubert Gaudet",
-   "score": 0.572,
-   "samePlace": true,
-   "rank": 1.144
-  },
-  {
-   "a": "Nella Tarn",
-   "b": "Vey Corren",
-   "score": 0.568,
-   "samePlace": true,
-   "rank": 1.136
+   "rank": 1.152
   },
   {
    "a": "Wendell Arsenault",
    "b": "Leo Arsenault",
+   "score": 0.569,
+   "samePlace": true,
+   "rank": 1.138
+  },
+  {
+   "a": "Basil Samson",
+   "b": "Hubert Gaudet",
    "score": 0.567,
    "samePlace": true,
    "rank": 1.134
@@ -507,100 +508,100 @@
   {
    "a": "Paul Landry",
    "b": "Hubert Gaudet",
-   "score": 0.562,
+   "score": 0.566,
    "samePlace": true,
-   "rank": 1.124
-  },
-  {
-   "a": "Lionel Cormier",
-   "b": "Dan Peters",
-   "score": 0.562,
-   "samePlace": true,
-   "rank": 1.124
-  },
-  {
-   "a": "Rene Chiasson",
-   "b": "Alban Doucet",
-   "score": 0.559,
-   "samePlace": true,
-   "rank": 1.118
-  },
-  {
-   "a": "Lionel Cormier",
-   "b": "Ross MacDonald",
-   "score": 0.559,
-   "samePlace": true,
-   "rank": 1.118
+   "rank": 1.132
   },
   {
    "a": "Basil Samson",
    "b": "Angus Gillis",
-   "score": 0.557,
+   "score": 0.563,
    "samePlace": true,
-   "rank": 1.114
+   "rank": 1.126
+  },
+  {
+   "a": "Lionel Cormier",
+   "b": "Dan Peters",
+   "score": 0.563,
+   "samePlace": true,
+   "rank": 1.126
+  },
+  {
+   "a": "Lionel Cormier",
+   "b": "Ross MacDonald",
+   "score": 0.562,
+   "samePlace": true,
+   "rank": 1.124
   },
   {
    "a": "Basil Samson",
    "b": "Lucie Landry",
-   "score": 0.551,
+   "score": 0.559,
    "samePlace": true,
-   "rank": 1.102
+   "rank": 1.118
+  },
+  {
+   "a": "Rene Chiasson",
+   "b": "Alban Doucet",
+   "score": 0.558,
+   "samePlace": true,
+   "rank": 1.116
   },
   {
    "a": "Elsi Brindle",
    "b": "Vey Corren",
-   "score": 0.54,
+   "score": 0.555,
    "samePlace": true,
-   "rank": 1.08
-  },
-  {
-   "a": "Yvette Doiron",
-   "b": "Alma Boudreau",
-   "score": 0.534,
-   "samePlace": true,
-   "rank": 1.068
+   "rank": 1.11
   },
   {
    "a": "Elsi Brindle",
    "b": "Orrin Vale",
-   "score": 0.534,
+   "score": 0.536,
    "samePlace": true,
-   "rank": 1.068
-  },
-  {
-   "a": "Junior Poirier",
-   "b": "Armand Chiasson",
-   "score": 0.532,
-   "samePlace": true,
-   "rank": 1.064
+   "rank": 1.072
   },
   {
    "a": "Wendell Arsenault",
    "b": "Ross MacDonald",
-   "score": 0.529,
+   "score": 0.53,
    "samePlace": true,
-   "rank": 1.058
+   "rank": 1.06
   },
   {
-   "a": "Bernadette Pitre",
-   "b": "Dan Peters",
-   "score": 0.529,
-   "samePlace": true,
-   "rank": 1.058
-  },
-  {
-   "a": "Hubert Gaudet",
+   "a": "Junior Poirier",
    "b": "Armand Chiasson",
+   "score": 0.526,
+   "samePlace": true,
+   "rank": 1.052
+  },
+  {
+   "a": "Yvette Doiron",
+   "b": "Alma Boudreau",
    "score": 0.522,
    "samePlace": true,
    "rank": 1.044
   },
   {
+   "a": "Hubert Gaudet",
+   "b": "Armand Chiasson",
+   "score": 0.519,
+   "samePlace": true,
+   "rank": 1.038
+  },
+  {
+   "a": "Bernadette Pitre",
+   "b": "Dan Peters",
+   "score": 0.518,
+   "samePlace": true,
+   "rank": 1.036
+  },
+  {
    "a": "Marie Gallant",
    "b": "The default player",
-   "score": 0.513,
+   "score": 0.512,
    "samePlace": true,
-   "rank": 1.026
+   "rank": 1.024
   },
   {
    "a": "Angus Gillis",
@@ -612,41 +613,62 @@
   {
    "a": "Eileen Doiron",
    "b": "The default player",
-   "score": 0.504,
+   "score": 0.51,
    "samePlace": true,
-   "rank": 1.008
+   "rank": 1.02
   },
   {
-   "a": "Basil Samson",
-   "b": "Marguerite LeBlanc",
-   "score": 0.503,
+   "a": "Monique Landry",
+   "b": "Dougie MacNeil",
+   "score": 0.501,
    "samePlace": true,
-   "rank": 1.006
+   "rank": 1.002
   },
   {
    "a": "Tobin Rell",
    "b": "Nella Tarn",
-   "score": 0.498,
+   "score": 0.499,
    "samePlace": true,
-   "rank": 0.996
+   "rank": 0.998
   },
   {
-   "a": "Angus Gillis",
-   "b": "Armand Chiasson",
-   "score": 0.492,
+   "a": "Basil Samson",
+   "b": "Marguerite LeBlanc",
+   "score": 0.496,
    "samePlace": true,
-   "rank": 0.984
+   "rank": 0.992
   },
   {
    "a": "Rose MacIsaac",
    "b": "Dougie MacNeil",
-   "score": 0.489,
+   "score": 0.496,
    "samePlace": true,
-   "rank": 0.978
+   "rank": 0.992
+  },
+  {
+   "a": "Mara Fenwick",
+   "b": "The default player",
+   "score": 0.495,
+   "samePlace": true,
+   "rank": 0.99
+  },
+  {
+   "a": "Angus Gillis",
+   "b": "Armand Chiasson",
+   "score": 0.494,
+   "samePlace": true,
+   "rank": 0.988
   },
   {
    "a": "Celeste Bernard",
    "b": "Dan Peters",
+   "score": 0.491,
+   "samePlace": true,
+   "rank": 0.982
+  },
+  {
+   "a": "Ross MacDonald",
+   "b": "The default player",
    "score": 0.488,
    "samePlace": true,
    "rank": 0.976
@@ -654,69 +676,63 @@
   {
    "a": "Basil Samson",
    "b": "Rene Chiasson",
-   "score": 0.484,
+   "score": 0.487,
    "samePlace": true,
-   "rank": 0.968
+   "rank": 0.974
   },
   {
-   "a": "Monique Landry",
-   "b": "Dougie MacNeil",
-   "score": 0.481,
+   "a": "Lucie Landry",
+   "b": "Eileen Doiron",
+   "score": 0.478,
    "samePlace": true,
-   "rank": 0.962
+   "rank": 0.956
   },
   {
-   "a": "Ross MacDonald",
-   "b": "The default player",
-   "score": 0.48,
-   "samePlace": true,
-   "rank": 0.96
-  },
-  {
-   "a": "Theresa Gillis",
-   "b": "Paul Landry",
+   "a": "Rene Chiasson",
+   "b": "Armand Chiasson",
    "score": 0.474,
    "samePlace": true,
    "rank": 0.948
   },
   {
-   "a": "Lucie Landry",
-   "b": "Eileen Doiron",
+   "a": "Orrin Vale",
+   "b": "Nella Tarn",
+   "score": 0.474,
+   "samePlace": true,
+   "rank": 0.948
+  },
+  {
+   "a": "Theresa Gillis",
+   "b": "Paul Landry",
    "score": 0.473,
    "samePlace": true,
    "rank": 0.946
   },
   {
-   "a": "Orrin Vale",
-   "b": "Nella Tarn",
-   "score": 0.472,
+   "a": "Lucie Landry",
+   "b": "Hubert Gaudet",
+   "score": 0.47,
    "samePlace": true,
-   "rank": 0.944
+   "rank": 0.94
   },
   {
    "a": "Marguerite LeBlanc",
    "b": "Rene Chiasson",
-   "score": 0.471,
-   "samePlace": true,
-   "rank": 0.942
-  },
-  {
-   "a": "Lucie Landry",
-   "b": "Hubert Gaudet",
    "score": 0.469,
    "samePlace": true,
    "rank": 0.938
   },
   {
-   "a": "Rene Chiasson",
-   "b": "Hubert Gaudet",
-   "score": 0.469,
+   "a": "Claudette Boudreau",
+   "b": "Leo Arsenault",
+   "score": 0.464,
    "samePlace": true,
-   "rank": 0.938
+   "rank": 0.928
   }
  ],
  "sheets": {
   "likeness.pairs.before-after": "one row per named group; left: before, each person at S then SE; right: after, the same order. Rows: Wendell, Lionel, Leo; Monique, Dougie; Basil, Armand; Yvette, Alma; Hector, Claudette; Mara, Tobin, Vey, Pell; Odile, the default player",
+  "likeness.odile-marguerite": "Marguerite at S, SE; then Odile at S, SE in teal (main), in plum (the proposal before), in rose (now)",
   "likeness.by-place.before|after": "rows: St Peters at S, at SE; Nine Mile Creek at S, at SE; the golf course at S, at SE; the default player at S, at SE"
  },
  "changes": {
@@ -742,25 +758,35 @@
    "clothes": {
     "outfit": "plum"
    },
-   "why": "Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Her line says moss green, so this one changes a signature."
+   "why": "Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Plum is accepted, so her signature line changes with it.",
+   "signature": "a plum quilted vest and skirt"
   },
   "vey_corren": {
    "clothes": {
-    "shirt": "sky"
+    "shirt": "sky",
+    "hat": "flatcap",
+    "hatCol": "oat"
    },
-   "why": "Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella."
+   "why": "Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella. Vey also gets an oat flat cap, far from the black cropped hair, so Tobin is the one bare dark head of the four."
   },
   "odile_marchand": {
    "clothes": {
-    "outfit": "plum"
+    "outfit": "rose"
    },
-   "why": "Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to plum."
+   "why": "Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to rose. Plum was tried first, but Marguerite wears plum in St Peters; rose is worn by nobody there."
   },
   "armand_chiasson": {
    "clothes": {
     "outfit": "moss"
    },
    "why": "Basil and Armand share the skipper body, a jumper and charcoal trousers; only Armand may change. Denim, navy and slate trousers made him read as Angus or Rene; moss trousers do not."
+  },
+  "mara_fenwick": {
+   "clothes": {
+    "hat": "sunhat",
+    "hatCol": "straw"
+   },
+   "why": "The four golf visitors on the deckhand body were two bare heads of black hair and one of grey. Mara gets a straw sun hat over her moss pullover; her short silver hair still shows under the brim."
   }
  }
 }

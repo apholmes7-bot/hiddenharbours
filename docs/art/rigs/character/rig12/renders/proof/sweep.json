@@ -44,19 +44,23 @@
   "fails": []
  },
  "options": {
-  "runs": 1064,
+  "runs": 912,
   "fails": []
  },
  "optionsAllChecks": {
-  "runs": 133,
+  "runs": 114,
   "fails": []
+ },
+ "stubble": {
+  "cells": 1440,
+  "moreThanOneColour": 0
  },
  "summary": {
   "heads": "the ten core bodies x 7 head shapes x 4 head sizes x 2 checks",
   "hats": "the fisher x every hat x every head shape x every head size x 2 checks",
   "options": "each new hair style and beard on the fisher x (every head shape bareheaded + every hat) x every head size x 2 checks",
   "optionsAllChecks": "every gated check of the rig on the fisher wearing each new option, big head",
-  "pass": 2425,
-  "of": 2429
+  "pass": 2254,
+  "of": 2258
  }
 }

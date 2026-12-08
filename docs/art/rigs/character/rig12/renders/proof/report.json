@@ -19,6 +19,199 @@
   "NW"
  ],
  "sheets": {
+  "audit/idle8.N": "rig 10.3, ten builds a sheet in CAST order, idle f0, columns N NE E SE S SW W NW",
+  "audit/clips.deckboss": {
+   "rows": [
+    "idle",
+    "walk",
+    "run",
+    "hold",
+    "cast",
+    "dig",
+    "balance",
+    "stagger",
+    "bite",
+    "strike",
+    "reel",
+    "land",
+    "castBack",
+    "castRelease",
+    "board",
+    "boardDown",
+    "haul",
+    "ladderDown",
+    "hauler",
+    "bench",
+    "chop",
+    "lift",
+    "place",
+    "toss",
+    "swim",
+    "tread",
+    "sleep",
+    "drive",
+    "reach",
+    "astride",
+    "astrideStand",
+    "mountUp",
+    "mountDown",
+    "mountCab",
+    "mountCabDown",
+    "idleShift",
+    "idleScratch",
+    "idleHips",
+    "idleLook",
+    "idlePockets",
+    "idleSky",
+    "showCatch",
+    "stowCatch",
+    "landBeside",
+    "walkCarry",
+    "twoHandIdle",
+    "twoHandStart",
+    "twoHandWalk",
+    "twoHandLift",
+    "twoHandSet",
+    "pickShell",
+    "sitDown",
+    "sitIdle",
+    "standUp"
+   ],
+   "cell": [
+    80,
+    104
+   ],
+   "dir": "SE",
+   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
+  },
+  "audit/clips.boy": {
+   "rows": [
+    "idle",
+    "walk",
+    "run",
+    "hold",
+    "cast",
+    "dig",
+    "balance",
+    "stagger",
+    "bite",
+    "strike",
+    "reel",
+    "land",
+    "castBack",
+    "castRelease",
+    "board",
+    "boardDown",
+    "haul",
+    "ladderDown",
+    "hauler",
+    "bench",
+    "chop",
+    "lift",
+    "place",
+    "toss",
+    "swim",
+    "tread",
+    "sleep",
+    "drive",
+    "reach",
+    "astride",
+    "astrideStand",
+    "mountUp",
+    "mountDown",
+    "mountCab",
+    "mountCabDown",
+    "idleShift",
+    "idleScratch",
+    "idleHips",
+    "idleLook",
+    "idlePockets",
+    "idleSky",
+    "showCatch",
+    "stowCatch",
+    "landBeside",
+    "walkCarry",
+    "twoHandIdle",
+    "twoHandStart",
+    "twoHandWalk",
+    "twoHandLift",
+    "twoHandSet",
+    "pickShell",
+    "sitDown",
+    "sitIdle",
+    "standUp"
+   ],
+   "cell": [
+    80,
+    104
+   ],
+   "dir": "SE",
+   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
+  },
+  "audit/clips.nan": {
+   "rows": [
+    "idle",
+    "walk",
+    "run",
+    "hold",
+    "cast",
+    "dig",
+    "balance",
+    "stagger",
+    "bite",
+    "strike",
+    "reel",
+    "land",
+    "castBack",
+    "castRelease",
+    "board",
+    "boardDown",
+    "haul",
+    "ladderDown",
+    "hauler",
+    "bench",
+    "chop",
+    "lift",
+    "place",
+    "toss",
+    "swim",
+    "tread",
+    "sleep",
+    "drive",
+    "reach",
+    "astride",
+    "astrideStand",
+    "mountUp",
+    "mountDown",
+    "mountCab",
+    "mountCabDown",
+    "idleShift",
+    "idleScratch",
+    "idleHips",
+    "idleLook",
+    "idlePockets",
+    "idleSky",
+    "showCatch",
+    "stowCatch",
+    "landBeside",
+    "walkCarry",
+    "twoHandIdle",
+    "twoHandStart",
+    "twoHandWalk",
+    "twoHandLift",
+    "twoHandSet",
+    "pickShell",
+    "sitDown",
+    "sitIdle",
+    "standUp"
+   ],
+   "cell": [
+    80,
+    104
+   ],
+   "dir": "SE",
+   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
+  },
   "proof/three.idle8.before-after": "rows: fisher 10.3, fisher 12.3 as proposed, boy 10.3, boy 12.3, nan 10.3, nan 12.3; columns N NE E SE S SW W NW",
   "proof/options.headSize.<key>": "rows regular, large, big, huge; 8 headings",
   "proof/options.stance.<key>": "rows plain, easy, stooped, folded, hips (at the proposed head size); 8 headings",
@@ -419,10 +612,12 @@
   "proof/faces.nine-skins.fisher.before-after": "rows porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.4 at the big head",
   "proof/hats.headSize.<size>": "one sheet per head size (regular, large, big, huge); rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings",
   "proof/garments.<headSize>.<stance>": "one sheet per head size (regular, large, big) and stance (plain, easy, stooped, folded, hips): fifteen sheets; rows every garment (tee, longsleeve, workshirt, sweater, vest, apron, breton, hoodie, cardigan, peacoat, lifevest, singlet, overalls, oilskins, skirt, suit, tux, dress, gown, waders, coveralls, greatcoat, wetsuit, sundress, pinafore, trunks, briefs, swimsuit, bikini), on the fisher, or on ginny where the garment is marked fem; bareheaded; 8 headings",
-  "proof/creator.styles-beards": "rows: hair styles fade, shoulder, receding, thin, then beards short, walrus, curtain; columns: fisher, skipper, deckboss, hand, each at SE, S, SW and N (from behind); bareheaded, big head",
+  "proof/creator.styles-beards": "rows: hair styles fade, shoulder, receding, thin, then beards walrus, curtain; columns: fisher, skipper, deckboss, hand, each at SE, S, SW and N (from behind); bareheaded, big head",
   "proof/creator.greying": "rows: blond, sand, black, brown, auburn, ginger, jet, chestnut, strawberry, ash; columns: fisher, skipper, deckboss, hand, each in the colour, its first grey (_g1) and mostly grey (_g2), facing S, bareheaded (the deck boss in a crop so the hair shows)",
   "proof/creator.colours": "rows: the new colours chestnut, strawberry, ash; columns: fisher, skipper, deckboss, hand at SE, S, SW, N",
   "proof/creator.hats.<option>": "one sheet per new hair style and beard; rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings; big head",
+  "proof/creator.hair-vs-hats.before": "the same sheet without the darker band where the hat meets the hair (HAT_BAND off): what it was",
+  "proof/creator.stubble": "rows: every skin (porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony); columns: the hand then the skipper in stubble at the 8 headings, bareheaded, big head",
   "proof/creator.hair-vs-hats": "rows: every 12.4 hair colour (chestnut, strawberry, ash, blond_g1, sand_g1, black_g1, brown_g1, auburn_g1, ginger_g1, jet_g1, chestnut_g1, strawberry_g1, ash_g1, blond_g2, sand_g2, black_g2, brown_g2, auburn_g2, ginger_g2, jet_g2, chestnut_g2, strawberry_g2, ash_g2); columns: a ball cap in each hat colour (oil, navy, rust, teal, char, oat, black, white, straw); the fisher in a crop, facing SE, big head",
   "proof/proposed.idle8.N": "rig 12.4 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
  },
@@ -574,7 +769,7 @@
     },
     "nan": {
      "to": "mender",
-     "shared": 0.783
+     "shared": 0.782
     },
     "deckboss": {
      "to": "boatwright",
@@ -614,11 +809,11 @@
     },
     "monger": {
      "to": "baker",
-     "shared": 0.784
+     "shared": 0.785
     },
     "mender": {
      "to": "cafe",
-     "shared": 0.812
+     "shared": 0.814
     },
     "boatwright": {
      "to": "skipper",
@@ -642,7 +837,7 @@
     },
     "cafe": {
      "to": "baker",
-     "shared": 0.875
+     "shared": 0.877
     },
     "swimmer": {
      "to": "hand",
@@ -670,7 +865,7 @@
     },
     "baker": {
      "to": "cafe",
-     "shared": 0.875
+     "shared": 0.877
     },
     "tourist": {
      "to": "postie",
@@ -691,14 +886,13 @@
   "over": [],
   "per": {
    "fisher": {
-    "slots": 22,
-    "rampMaterials": 15,
+    "slots": 21,
+    "rampMaterials": 14,
     "fixedColours": 2,
     "distinctRamps": 7,
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -719,14 +913,13 @@
     ]
    },
    "ginny": {
-    "slots": 21,
-    "rampMaterials": 14,
+    "slots": 20,
+    "rampMaterials": 13,
     "fixedColours": 2,
     "distinctRamps": 7,
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -754,10 +947,10 @@
     "ramp": [
      "beard",
      "boot",
-     "bootL",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -773,14 +966,13 @@
     ]
    },
    "nan": {
-    "slots": 22,
-    "rampMaterials": 15,
+    "slots": 21,
+    "rampMaterials": 14,
     "fixedColours": 3,
     "distinctRamps": 6,
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hat",
@@ -830,8 +1022,8 @@
     ]
    },
    "packer": {
-    "slots": 24,
-    "rampMaterials": 17,
+    "slots": 23,
+    "rampMaterials": 16,
     "fixedColours": 2,
     "distinctRamps": 9,
     "over": false,
@@ -840,7 +1032,6 @@
      "apronD",
      "belt",
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -860,8 +1051,8 @@
     ]
    },
    "cutter": {
-    "slots": 23,
-    "rampMaterials": 17,
+    "slots": 22,
+    "rampMaterials": 16,
     "fixedColours": 2,
     "distinctRamps": 8,
     "over": false,
@@ -870,7 +1061,6 @@
      "apronD",
      "belt",
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -898,12 +1088,12 @@
     "ramp": [
      "belt",
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -926,10 +1116,10 @@
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -945,15 +1135,14 @@
     ]
    },
    "girl": {
-    "slots": 22,
-    "rampMaterials": 15,
+    "slots": 21,
+    "rampMaterials": 14,
     "fixedColours": 2,
     "distinctRamps": 7,
     "over": false,
     "ramp": [
      "belt",
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -973,15 +1162,14 @@
     ]
    },
    "harbourmaster": {
-    "slots": 21,
-    "rampMaterials": 14,
+    "slots": 20,
+    "rampMaterials": 13,
     "fixedColours": 3,
     "distinctRamps": 7,
     "over": false,
     "ramp": [
      "beard",
      "boot",
-     "bootL",
      "brass",
      "hair",
      "hairD",
@@ -1001,8 +1189,8 @@
     ]
    },
    "lightkeeper": {
-    "slots": 22,
-    "rampMaterials": 16,
+    "slots": 21,
+    "rampMaterials": 15,
     "fixedColours": 2,
     "distinctRamps": 8,
     "over": false,
@@ -1010,7 +1198,6 @@
      "apron",
      "apronD",
      "boot",
-     "bootL",
      "brass",
      "hair",
      "hat",
@@ -1030,15 +1217,14 @@
     ]
    },
    "ferry": {
-    "slots": 21,
-    "rampMaterials": 14,
+    "slots": 20,
+    "rampMaterials": 13,
     "fixedColours": 2,
     "distinctRamps": 8,
     "over": false,
     "ramp": [
      "belt",
      "boot",
-     "bootL",
      "brass",
      "hair",
      "hairD",
@@ -1089,14 +1275,13 @@
     ]
    },
    "mender": {
-    "slots": 20,
-    "rampMaterials": 13,
+    "slots": 19,
+    "rampMaterials": 12,
     "fixedColours": 3,
     "distinctRamps": 6,
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hat",
@@ -1116,15 +1301,14 @@
     ]
    },
    "boatwright": {
-    "slots": 18,
-    "rampMaterials": 12,
+    "slots": 17,
+    "rampMaterials": 11,
     "fixedColours": 2,
     "distinctRamps": 5,
     "over": false,
     "ramp": [
      "beard",
      "boot",
-     "bootL",
      "hair",
      "hairD",
      "hairL",
@@ -1141,14 +1325,13 @@
     ]
    },
    "postie": {
-    "slots": 22,
-    "rampMaterials": 15,
+    "slots": 21,
+    "rampMaterials": 14,
     "fixedColours": 2,
     "distinctRamps": 6,
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hairD",
@@ -1169,15 +1352,14 @@
     ]
    },
    "grocer": {
-    "slots": 19,
-    "rampMaterials": 12,
+    "slots": 18,
+    "rampMaterials": 11,
     "fixedColours": 3,
     "distinctRamps": 6,
     "over": false,
     "ramp": [
      "beard",
      "boot",
-     "bootL",
      "buzz",
      "collar",
      "over",
@@ -1215,8 +1397,8 @@
     ]
    },
    "lobsterman": {
-    "slots": 21,
-    "rampMaterials": 15,
+    "slots": 22,
+    "rampMaterials": 16,
     "fixedColours": 2,
     "distinctRamps": 9,
     "over": false,
@@ -1227,6 +1409,7 @@
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -1243,15 +1426,14 @@
     ]
    },
    "cafe": {
-    "slots": 22,
-    "rampMaterials": 15,
+    "slots": 21,
+    "rampMaterials": 14,
     "fixedColours": 2,
     "distinctRamps": 6,
     "over": false,
     "ramp": [
      "apron",
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hairD",
@@ -1299,11 +1481,11 @@
     "ramp": [
      "beard",
      "boot",
-     "bootL",
      "brass",
      "buzz",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -1341,8 +1523,8 @@
     ]
    },
    "painter": {
-    "slots": 23,
-    "rampMaterials": 16,
+    "slots": 22,
+    "rampMaterials": 15,
     "fixedColours": 2,
     "distinctRamps": 7,
     "over": false,
@@ -1350,7 +1532,6 @@
      "apron",
      "beard",
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hairD",
@@ -1379,11 +1560,11 @@
      "apron",
      "apronD",
      "boot",
-     "bootL",
      "collar",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -1399,8 +1580,8 @@
     ]
    },
    "mechanic": {
-    "slots": 17,
-    "rampMaterials": 11,
+    "slots": 16,
+    "rampMaterials": 10,
     "fixedColours": 2,
     "distinctRamps": 7,
     "over": false,
@@ -1408,7 +1589,6 @@
      "beard",
      "belt",
      "boot",
-     "bootL",
      "brass",
      "buzz",
      "over",
@@ -1423,8 +1603,8 @@
     ]
    },
    "baker": {
-    "slots": 25,
-    "rampMaterials": 18,
+    "slots": 24,
+    "rampMaterials": 17,
     "fixedColours": 2,
     "distinctRamps": 9,
     "over": false,
@@ -1433,7 +1613,6 @@
      "apronD",
      "belt",
      "boot",
-     "bootL",
      "brass",
      "collar",
      "hair",
@@ -1461,10 +1640,10 @@
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -1485,10 +1664,10 @@
     "over": false,
     "ramp": [
      "boot",
-     "bootL",
      "hair",
      "hairD",
      "hat",
+     "hatD",
      "hatL",
      "over",
      "overD",
@@ -1506,21 +1685,79 @@
   }
  },
  "specks": {
-  "cleanUp": "DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) and by one shading rule (LONE_TONE, data/shading.v12.json `lone`). render({ countSpecks: true }) only counts what is left; it changes no pixel",
+  "cleanUp": "DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) only. The view rule LONE_TONE is OFF here and in every sheet (the game does not take it), so the sheets show what the game will show. render({ countSpecks: true }) only counts what is left; it changes no pixel",
   "counted": "every pixel the clean-up would flatten: the thirty as proposed, idle frame 0 at 8 headings (240 renders), as cell pixels [x, y] per heading",
-  "total": 65,
-  "core": 14,
+  "total": 408,
+  "core": 99,
   "per": {
    "fisher": {
-    "total": 0,
-    "at": {}
+    "total": 5,
+    "at": {
+     "E": [
+      [
+       36,
+       70
+      ],
+      [
+       37,
+       72
+      ]
+     ],
+     "S": [
+      [
+       35,
+       83
+      ]
+     ],
+     "SW": [
+      [
+       41,
+       54
+      ]
+     ],
+     "NW": [
+      [
+       41,
+       54
+      ]
+     ]
+    }
    },
    "ginny": {
-    "total": 0,
-    "at": {}
+    "total": 5,
+    "at": {
+     "NE": [
+      [
+       38,
+       54
+      ],
+      [
+       45,
+       71
+      ]
+     ],
+     "SE": [
+      [
+       40,
+       58
+      ]
+     ],
+     "W": [
+      [
+       42,
+       71
+      ]
+     ],
+     "NW": [
+      [
+       42,
+       53
+      ]
+     ]
+    }
    },
    "skipper": {
-    "total": 2,
+    "total": 13,
     "at": {
      "E": [
       [
@@ -1528,17 +1765,85 @@
        69
       ]
      ],
+     "SE": [
+      [
+       45,
+       51
+      ]
+     ],
+     "S": [
+      [
+       35,
+       52
+      ],
+      [
+       43,
+       52
+      ],
+      [
+       35,
+       67
+      ],
+      [
+       45,
+       82
+      ]
+     ],
+     "SW": [
+      [
+       34,
+       50
+      ],
+      [
+       38,
+       59
+      ],
+      [
+       33,
+       63
+      ]
+     ],
      "W": [
       [
        35,
        55
+      ],
+      [
+       37,
+       55
+      ]
+     ],
+     "NW": [
+      [
+       41,
+       56
+      ],
+      [
+       39,
+       57
       ]
      ]
     }
    },
    "nan": {
-    "total": 7,
+    "total": 15,
     "at": {
+     "N": [
+      [
+       43,
+       86
+      ]
+     ],
+     "NE": [
+      [
+       46,
+       56
+      ],
+      [
+       47,
+       62
+      ]
+     ],
      "E": [
       [
        42,
@@ -1557,9 +1862,17 @@
       [
        34,
        70
+      ],
+      [
+       45,
+       70
       ]
      ],
      "W": [
+      [
+       41,
+       87
+      ],
       [
        35,
        58
@@ -1572,12 +1885,52 @@
        37,
        58
       ]
+     ],
+     "NW": [
+      [
+       33,
+       55
+      ],
+      [
+       38,
+       58
+      ],
+      [
+       32,
+       62
+      ]
      ]
     }
    },
    "deckboss": {
-    "total": 2,
+    "total": 9,
     "at": {
+     "N": [
+      [
+       32,
+       59
+      ]
+     ],
+     "NE": [
+      [
+       40,
+       53
+      ],
+      [
+       49,
+       57
+      ],
+      [
+       46,
+       63
+      ]
+     ],
+     "E": [
+      [
+       45,
+       59
+      ]
+     ],
      "SW": [
       [
        30,
@@ -1587,60 +1940,368 @@
        42,
        65
       ]
+     ],
+     "W": [
+      [
+       34,
+       56
+      ]
+     ],
+     "NW": [
+      [
+       39,
+       53
+      ]
      ]
     }
    },
    "packer": {
-    "total": 0,
-    "at": {}
-   },
-   "cutter": {
-    "total": 1,
+    "total": 12,
     "at": {
+     "N": [
+      [
+       40,
+       56
+      ],
+      [
+       39,
+       57
+      ],
+      [
+       42,
+       57
+      ]
+     ],
+     "NE": [
+      [
+       43,
+       55
+      ]
+     ],
+     "E": [
+      [
+       36,
+       50
+      ],
+      [
+       36,
+       70
+      ]
+     ],
+     "SE": [
+      [
+       36,
+       55
+      ],
+      [
+       44,
+       62
+      ],
+      [
+       44,
+       83
+      ]
+     ],
      "S": [
       [
        36,
+       63
+      ]
+     ],
+     "SW": [
+      [
+       42,
+       55
+      ]
+     ],
+     "NW": [
+      [
+       34,
+       53
+      ]
+     ]
+    }
+   },
+   "cutter": {
+    "total": 13,
+    "at": {
+     "N": [
+      [
+       38,
+       60
+      ]
+     ],
+     "E": [
+      [
+       37,
+       59
+      ],
+      [
+       35,
+       60
+      ]
+     ],
+     "SE": [
+      [
+       35,
+       63
+      ],
+      [
+       33,
+       64
+      ],
+      [
+       30,
+       66
+      ]
+     ],
+     "S": [
+      [
+       33,
+       61
+      ],
+      [
+       36,
        82
+      ]
+     ],
+     "SW": [
+      [
+       41,
+       60
+      ]
+     ],
+     "W": [
+      [
+       42,
+       59
+      ],
+      [
+       44,
+       59
+      ]
+     ],
+     "NW": [
+      [
+       38,
+       59
+      ],
+      [
+       38,
+       60
       ]
      ]
     }
    },
    "hand": {
-    "total": 1,
+    "total": 13,
     "at": {
-     "SE": [
+     "NE": [
+      [
+       42,
+       57
+      ],
       [
        44,
-       69
+       71
+      ]
+     ],
+     "E": [
+      [
+       44,
+       52
+      ],
+      [
+       41,
+       58
+      ]
+     ],
+     "S": [
+      [
+       42,
+       53
+      ],
+      [
+       33,
+       63
+      ]
+     ],
+     "SW": [
+      [
+       40,
+       52
+      ],
+      [
+       42,
+       68
+      ]
+     ],
+     "W": [
+      [
+       36,
+       52
+      ]
+     ],
+     "NW": [
+      [
+       41,
+       56
+      ],
+      [
+       45,
+       63
+      ],
+      [
+       37,
+       68
+      ],
+      [
+       36,
+       72
       ]
      ]
     }
    },
    "boy": {
-    "total": 1,
+    "total": 8,
     "at": {
+     "N": [
+      [
+       35,
+       68
+      ],
+      [
+       44,
+       68
+      ]
+     ],
+     "NE": [
+      [
+       35,
+       66
+      ],
+      [
+       41,
+       85
+      ]
+     ],
      "E": [
       [
        38,
        85
       ]
+     ],
+     "W": [
+      [
+       38,
+       67
+      ]
+     ],
+     "NW": [
+      [
+       42,
+       66
+      ],
+      [
+       44,
+       66
+      ]
      ]
     }
    },
    "girl": {
-    "total": 0,
-    "at": {}
-   },
-   "harbourmaster": {
-    "total": 4,
+    "total": 6,
     "at": {
+     "N": [
+      [
+       36,
+       68
+      ]
+     ],
+     "E": [
+      [
+       36,
+       69
+      ]
+     ],
      "SE": [
       [
-       45,
-       54
+       36,
+       69
       ]
      ],
      "S": [
+      [
+       33,
+       71
+      ]
+     ],
+     "W": [
+      [
+       40,
+       86
+      ],
+      [
+       39,
+       90
+      ]
+     ]
+    }
+   },
+   "harbourmaster": {
+    "total": 22,
+    "at": {
+     "NE": [
+      [
+       38,
+       49
+      ],
+      [
+       45,
+       49
+      ]
+     ],
+     "E": [
+      [
+       45,
+       59
+      ]
+     ],
+     "SE": [
+      [
+       37,
+       50
+      ],
+      [
+       40,
+       52
+      ],
+      [
+       45,
+       54
+      ],
+      [
+       43,
+       56
+      ],
+      [
+       35,
+       57
+      ],
+      [
+       36,
+       68
+      ]
+     ],
+     "S": [
+      [
+       48,
+       56
+      ],
+      [
+       29,
+       57
+      ],
       [
        42,
        60
@@ -1648,26 +2309,76 @@
       [
        41,
        62
+      ],
+      [
+       34,
+       66
+      ],
+      [
+       45,
+       66
+      ],
+      [
+       37,
+       86
       ]
      ],
      "SW": [
       [
        34,
        54
+      ],
+      [
+       44,
+       57
+      ],
+      [
+       43,
+       68
+      ]
+     ],
+     "W": [
+      [
+       41,
+       50
+      ]
+     ],
+     "NW": [
+      [
+       34,
+       49
+      ],
+      [
+       41,
+       49
       ]
      ]
     }
    },
    "lightkeeper": {
-    "total": 3,
+    "total": 7,
     "at": {
      "E": [
+      [
+       36,
+       49
+      ],
       [
        44,
        52
       ]
      ],
+     "SE": [
+      [
+       40,
+       54
+      ]
+     ],
      "S": [
+      [
+       35,
+       85
+      ],
       [
        43,
        53
@@ -1678,45 +2389,249 @@
        34,
        51
       ]
+     ],
+     "W": [
+      [
+       43,
+       49
+      ]
      ]
     }
    },
    "ferry": {
-    "total": 1,
+    "total": 22,
     "at": {
+     "N": [
+      [
+       44,
+       52
+      ]
+     ],
+     "NE": [
+      [
+       38,
+       57
+      ],
+      [
+       40,
+       57
+      ]
+     ],
+     "E": [
+      [
+       44,
+       50
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       39,
+       57
+      ],
+      [
+       45,
+       60
+      ]
+     ],
+     "SE": [
+      [
+       35,
+       50
+      ],
+      [
+       38,
+       56
+      ],
+      [
+       44,
+       63
+      ]
+     ],
+     "S": [
+      [
+       37,
+       86
+      ]
+     ],
+     "SW": [
+      [
+       42,
+       51
+      ],
+      [
+       41,
+       56
+      ],
+      [
+       34,
+       63
+      ]
+     ],
      "W": [
+      [
+       35,
+       50
+      ],
+      [
+       45,
+       50
+      ],
+      [
+       40,
+       57
+      ],
       [
        36,
        68
+      ]
+     ],
+     "NW": [
+      [
+       38,
+       52
+      ],
+      [
+       39,
+       57
+      ],
+      [
+       41,
+       57
+      ],
+      [
+       33,
+       60
       ]
      ]
     }
    },
    "monger": {
-    "total": 3,
+    "total": 26,
     "at": {
      "NE": [
       [
+       44,
+       54
+      ],
+      [
+       39,
+       55
+      ],
+      [
+       42,
+       56
+      ],
+      [
+       47,
+       58
+      ],
+      [
        48,
        65
+      ],
+      [
+       38,
+       79
+      ]
+     ],
+     "E": [
+      [
+       38,
+       56
+      ],
+      [
+       45,
+       60
       ]
      ],
      "SE": [
+      [
+       41,
+       51
+      ],
+      [
+       43,
+       82
+      ],
       [
        39,
        83
       ]
      ],
+     "S": [
+      [
+       35,
+       49
+      ],
+      [
+       36,
+       50
+      ],
+      [
+       40,
+       56
+      ],
+      [
+       37,
+       84
+      ],
+      [
+       46,
+       84
+      ]
+     ],
      "SW": [
+      [
+       36,
+       50
+      ],
+      [
+       37,
+       50
+      ],
       [
        34,
        54
+      ],
+      [
+       32,
+       58
+      ]
+     ],
+     "W": [
+      [
+       35,
+       49
+      ],
+      [
+       39,
+       80
+      ]
+     ],
+     "NW": [
+      [
+       37,
+       49
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       38,
+       54
+      ],
+      [
+       34,
+       57
       ]
      ]
     }
    },
    "mender": {
-    "total": 9,
+    "total": 18,
     "at": {
      "NE": [
       [
@@ -1726,12 +2641,30 @@
      ],
      "E": [
       [
+       36,
+       52
+      ],
+      [
+       47,
+       63
+      ],
+      [
+       46,
+       66
+      ],
+      [
        45,
        55
       ],
       [
        42,
        57
+      ]
+     ],
+     "SE": [
+      [
+       45,
+       67
       ]
      ],
      "S": [
@@ -1746,11 +2679,27 @@
      ],
      "SW": [
       [
+       33,
+       67
+      ],
+      [
        36,
        68
+      ],
+      [
+       42,
+       89
       ]
      ],
      "W": [
+      [
+       43,
+       52
+      ],
+      [
+       32,
+       63
+      ],
       [
        34,
        55
@@ -1763,86 +2712,422 @@
        38,
        57
       ]
+     ],
+     "NW": [
+      [
+       35,
+       56
+      ]
      ]
     }
    },
    "boatwright": {
-    "total": 0,
-    "at": {}
+    "total": 12,
+    "at": {
+     "E": [
+      [
+       44,
+       63
+      ]
+     ],
+     "SE": [
+      [
+       47,
+       62
+      ]
+     ],
+     "S": [
+      [
+       39,
+       65
+      ],
+      [
+       34,
+       86
+      ],
+      [
+       37,
+       86
+      ],
+      [
+       42,
+       87
+      ],
+      [
+       45,
+       87
+      ]
+     ],
+     "SW": [
+      [
+       31,
+       61
+      ],
+      [
+       35,
+       63
+      ],
+      [
+       35,
+       65
+      ]
+     ],
+     "NW": [
+      [
+       32,
+       60
+      ],
+      [
+       31,
+       64
+      ]
+     ]
+    }
    },
    "postie": {
-    "total": 4,
+    "total": 16,
     "at": {
+     "N": [
+      [
+       43,
+       61
+      ]
+     ],
+     "NE": [
+      [
+       45,
+       52
+      ],
+      [
+       37,
+       85
+      ],
+      [
+       41,
+       87
+      ]
+     ],
+     "E": [
+      [
+       44,
+       61
+      ]
+     ],
      "SE": [
+      [
+       39,
+       53
+      ],
+      [
+       41,
+       54
+      ],
       [
        38,
        56
       ],
       [
-       39,
-       58
+       43,
+       85
       ]
      ],
      "SW": [
       [
-       37,
-       87
+       36,
+       53
+      ],
+      [
+       42,
+       53
+      ],
+      [
+       34,
+       61
+      ]
+     ],
+     "W": [
+      [
+       41,
+       52
       ]
      ],
      "NW": [
       [
        43,
        50
+      ],
+      [
+       40,
+       61
+      ],
+      [
+       35,
+       68
       ]
      ]
     }
    },
    "grocer": {
-    "total": 0,
-    "at": {}
+    "total": 1,
+    "at": {
+     "S": [
+      [
+       42,
+       87
+      ]
+     ]
+    }
    },
    "diver": {
-    "total": 1,
+    "total": 14,
     "at": {
      "NE": [
       [
+       40,
+       59
+      ],
+      [
        44,
        85
+      ]
+     ],
+     "E": [
+      [
+       42,
+       86
+      ]
+     ],
+     "SE": [
+      [
+       40,
+       60
+      ],
+      [
+       43,
+       83
+      ],
+      [
+       38,
+       87
+      ]
+     ],
+     "S": [
+      [
+       35,
+       85
+      ],
+      [
+       37,
+       85
+      ],
+      [
+       42,
+       86
+      ]
+     ],
+     "SW": [
+      [
+       35,
+       83
+      ],
+      [
+       41,
+       87
+      ]
+     ],
+     "W": [
+      [
+       35,
+       86
+      ]
+     ],
+     "NW": [
+      [
+       41,
+       58
+      ],
+      [
+       36,
+       61
       ]
      ]
     }
    },
    "lobsterman": {
-    "total": 4,
+    "total": 31,
     "at": {
      "N": [
+      [
+       34,
+       58
+      ],
+      [
+       45,
+       58
+      ],
+      [
+       48,
+       58
+      ],
       [
        48,
        60
       ]
      ],
+     "NE": [
+      [
+       48,
+       63
+      ],
+      [
+       45,
+       78
+      ]
+     ],
+     "E": [
+      [
+       38,
+       53
+      ],
+      [
+       43,
+       56
+      ],
+      [
+       41,
+       80
+      ]
+     ],
      "SE": [
+      [
+       37,
+       47
+      ],
+      [
+       48,
+       58
+      ],
       [
        35,
        66
+      ],
+      [
+       46,
+       77
+      ],
+      [
+       44,
+       78
       ],
       [
        37,
        79
       ]
      ],
+     "S": [
+      [
+       43,
+       46
+      ],
+      [
+       37,
+       47
+      ],
+      [
+       41,
+       47
+      ],
+      [
+       35,
+       62
+      ]
+     ],
+     "SW": [
+      [
+       35,
+       59
+      ],
+      [
+       34,
+       77
+      ],
+      [
+       37,
+       77
+      ]
+     ],
+     "W": [
+      [
+       37,
+       46
+      ],
+      [
+       42,
+       51
+      ],
+      [
+       36,
+       57
+      ],
+      [
+       35,
+       80
+      ]
+     ],
      "NW": [
+      [
+       37,
+       47
+      ],
+      [
+       41,
+       53
+      ],
       [
        44,
        55
+      ],
+      [
+       39,
+       75
+      ],
+      [
+       33,
+       77
       ]
      ]
     }
    },
    "cafe": {
-    "total": 6,
+    "total": 27,
     "at": {
+     "NE": [
+      [
+       43,
+       53
+      ],
+      [
+       41,
+       62
+      ],
+      [
+       47,
+       62
+      ],
+      [
+       42,
+       63
+      ],
+      [
+       42,
+       65
+      ]
+     ],
      "E": [
+      [
+       40,
+       63
+      ],
       [
        44,
        64
@@ -1854,31 +3139,123 @@
      ],
      "SE": [
       [
+       35,
+       52
+      ],
+      [
+       44,
+       57
+      ],
+      [
+       39,
+       58
+      ],
+      [
        45,
        59
       ],
       [
+       35,
+       60
+      ],
+      [
+       46,
+       60
+      ],
+      [
        34,
        68
+      ],
+      [
+       47,
+       78
+      ]
+     ],
+     "S": [
+      [
+       34,
+       50
+      ],
+      [
+       44,
+       50
       ]
      ],
      "SW": [
       [
+       44,
+       52
+      ],
+      [
+       35,
+       57
+      ],
+      [
        34,
        59
+      ],
+      [
+       44,
+       60
+      ],
+      [
+       34,
+       64
       ]
      ],
      "W": [
       [
+       39,
+       63
+      ],
+      [
        38,
        65
+      ]
+     ],
+     "NW": [
+      [
+       35,
+       60
+      ],
+      [
+       38,
+       62
       ]
      ]
     }
    },
    "swimmer": {
-    "total": 2,
+    "total": 7,
     "at": {
+     "NE": [
+      [
+       40,
+       76
+      ]
+     ],
+     "E": [
+      [
+       41,
+       62
+      ]
+     ],
+     "SE": [
+      [
+       43,
+       52
+      ],
+      [
+       37,
+       89
+      ]
+     ],
+     "S": [
+      [
+       44,
+       89
+      ]
+     ],
      "SW": [
       [
        36,
@@ -1894,30 +3271,175 @@
     }
    },
    "oldsalt": {
-    "total": 2,
+    "total": 16,
     "at": {
+     "E": [
+      [
+       36,
+       58
+      ],
+      [
+       43,
+       63
+      ]
+     ],
      "SE": [
+      [
+       42,
+       55
+      ],
       [
        46,
        58
+      ],
+      [
+       45,
+       61
+      ],
+      [
+       43,
+       64
+      ]
+     ],
+     "S": [
+      [
+       44,
+       54
+      ],
+      [
+       35,
+       86
+      ],
+      [
+       37,
+       86
+      ],
+      [
+       42,
+       87
+      ],
+      [
+       44,
+       87
       ]
      ],
      "SW": [
       [
+       36,
+       55
+      ],
+      [
        32,
+       58
+      ],
+      [
+       36,
+       64
+      ]
+     ],
+     "W": [
+      [
+       35,
+       52
+      ],
+      [
+       43,
        58
       ]
      ]
     }
    },
    "lifeguard": {
-    "total": 0,
-    "at": {}
+    "total": 15,
+    "at": {
+     "NE": [
+      [
+       38,
+       54
+      ],
+      [
+       43,
+       89
+      ]
+     ],
+     "E": [
+      [
+       43,
+       52
+      ],
+      [
+       41,
+       60
+      ],
+      [
+       42,
+       85
+      ],
+      [
+       40,
+       90
+      ]
+     ],
+     "SE": [
+      [
+       44,
+       54
+      ],
+      [
+       38,
+       89
+      ]
+     ],
+     "S": [
+      [
+       37,
+       87
+      ]
+     ],
+     "SW": [
+      [
+       37,
+       86
+      ],
+      [
+       42,
+       90
+      ]
+     ],
+     "W": [
+      [
+       36,
+       52
+      ],
+      [
+       38,
+       60
+      ],
+      [
+       41,
+       84
+      ]
+     ],
+     "NW": [
+      [
+       42,
+       86
+      ]
+     ]
+    }
    },
    "painter": {
-    "total": 5,
+    "total": 37,
     "at": {
      "N": [
+      [
+       35,
+       56
+      ],
+      [
+       46,
+       56
+      ],
       [
        46,
        59
@@ -1929,49 +3451,278 @@
      ],
      "NE": [
       [
+       39,
+       54
+      ],
+      [
        35,
        56
+      ],
+      [
+       43,
+       60
+      ],
+      [
+       33,
+       61
+      ],
+      [
+       43,
+       63
+      ],
+      [
+       42,
+       65
+      ],
+      [
+       42,
+       66
+      ]
+     ],
+     "E": [
+      [
+       43,
+       60
+      ],
+      [
+       41,
+       61
+      ],
+      [
+       39,
+       71
       ]
      ],
      "SE": [
       [
+       38,
+       55
+      ],
+      [
+       34,
+       59
+      ],
+      [
+       37,
+       60
+      ],
+      [
+       32,
+       64
+      ],
+      [
        37,
        71
+      ],
+      [
+       46,
+       79
       ]
      ],
      "S": [
       [
        33,
+       62
+      ],
+      [
+       33,
+       65
+      ],
+      [
+       33,
        66
+      ],
+      [
+       44,
+       66
+      ]
+     ],
+     "SW": [
+      [
+       40,
+       54
+      ],
+      [
+       44,
+       58
+      ],
+      [
+       36,
+       83
+      ]
+     ],
+     "W": [
+      [
+       40,
+       59
+      ],
+      [
+       38,
+       60
+      ],
+      [
+       38,
+       62
+      ],
+      [
+       33,
+       79
+      ]
+     ],
+     "NW": [
+      [
+       45,
+       53
+      ],
+      [
+       37,
+       58
+      ],
+      [
+       37,
+       59
+      ],
+      [
+       38,
+       63
+      ],
+      [
+       38,
+       64
+      ],
+      [
+       36,
+       69
       ]
      ]
     }
    },
    "coastguard": {
-    "total": 2,
+    "total": 13,
     "at": {
+     "N": [
+      [
+       34,
+       59
+      ],
+      [
+       45,
+       59
+      ]
+     ],
      "NE": [
       [
        37,
        58
       ]
      ],
+     "SE": [
+      [
+       38,
+       52
+      ],
+      [
+       39,
+       57
+      ]
+     ],
+     "S": [
+      [
+       35,
+       86
+      ],
+      [
+       42,
+       87
+      ],
+      [
+       44,
+       87
+      ]
+     ],
+     "SW": [
+      [
+       41,
+       52
+      ]
+     ],
      "NW": [
+      [
+       45,
+       56
+      ],
+      [
+       39,
+       57
+      ],
       [
        42,
        58
+      ],
+      [
+       46,
+       62
       ]
      ]
     }
    },
    "mechanic": {
-    "total": 0,
-    "at": {}
-   },
-   "baker": {
     "total": 3,
     "at": {
+     "NE": [
+      [
+       39,
+       58
+      ],
+      [
+       41,
+       58
+      ]
+     ],
+     "NW": [
+      [
+       40,
+       58
+      ]
+     ]
+    }
+   },
+   "baker": {
+    "total": 12,
+    "at": {
+     "NE": [
+      [
+       44,
+       53
+      ],
+      [
+       39,
+       57
+      ]
+     ],
+     "E": [
+      [
+       35,
+       49
+      ],
+      [
+       36,
+       55
+      ],
+      [
+       41,
+       57
+      ],
+      [
+       38,
+       69
+      ]
+     ],
      "S": [
+      [
+       47,
+       62
+      ],
       [
        33,
        64
@@ -1986,19 +3737,37 @@
        37,
        63
       ]
+     ],
+     "W": [
+      [
+       44,
+       49
+      ],
+      [
+       43,
+       55
+      ]
      ]
     }
    },
    "tourist": {
-    "total": 2,
+    "total": 4,
     "at": {
      "W": [
+      [
+       37,
+       54
+      ],
       [
        38,
        54
       ]
      ],
      "NW": [
+      [
+       35,
+       59
+      ],
       [
        34,
        69
@@ -2007,8 +3776,41 @@
     }
    },
    "paperboy": {
-    "total": 0,
-    "at": {}
+    "total": 6,
+    "at": {
+     "N": [
+      [
+       35,
+       68
+      ],
+      [
+       44,
+       68
+      ]
+     ],
+     "NE": [
+      [
+       35,
+       66
+      ]
+     ],
+     "E": [
+      [
+       38,
+       85
+      ]
+     ],
+     "NW": [
+      [
+       44,
+       66
+      ],
+      [
+       42,
+       80
+      ]
+     ]
+    }
    }
   }
  },
@@ -2459,7 +4261,6 @@
    "thin"
   ],
   "beards": [
-   "short",
    "walrus",
    "curtain"
   ],

@@ -116,10 +116,10 @@ if (want === 'all' || want === 'proof') {
     for (const hs of ['regular', 'large', 'big']) for (const stn of C.PERSON_OPTIONS.stance) both(grid(GK.map((g) => eight(C, C.normBuild(Object.assign({}, C.BUILDS[onWho(g)], { garment: g, hat: 'none' }), { headSize: hs, stance: stn }), 'idle', 0)), TIGHT), 'renders/proof/garments.' + hs + '.' + stn, 3);
     report.sheets['proof/garments.<headSize>.<stance>'] = 'one sheet per head size (regular, large, big) and stance (' + C.PERSON_OPTIONS.stance.join(', ') + '): fifteen sheets; rows every garment (' + GK.join(', ') + '), on the fisher, or on ginny where the garment is marked fem; bareheaded; 8 headings'; }
   { const K2 = require('./kit.js'), per = {}; let total = 0; for (const k of C.CAST) { per[k] = K2.specksList(C, proposed(k)); total += per[k].total; }
-    report.specks = { cleanUp: 'DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) and by one shading rule (LONE_TONE, data/shading.v12.json `lone`). render({ countSpecks: true }) only counts what is left; it changes no pixel', counted: 'every pixel the clean-up would flatten: the thirty as proposed, idle frame 0 at 8 headings (240 renders), as cell pixels [x, y] per heading', total, core: C.CAST10.reduce((n, k) => n + per[k].total, 0), per }; }
+    report.specks = { cleanUp: 'DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) only. The view rule LONE_TONE is OFF here and in every sheet (the game does not take it), so the sheets show what the game will show. render({ countSpecks: true }) only counts what is left; it changes no pixel', counted: 'every pixel the clean-up would flatten: the thirty as proposed, idle frame 0 at 8 headings (240 renders), as cell pixels [x, y] per heading', total, core: C.CAST10.reduce((n, k) => n + per[k].total, 0), per }; }
   for (let p = 0; p < 3; p++) both(grid(C.CAST.slice(p * 10, p * 10 + 10).map((k) => eight(C, proposed(k), 'idle', 0)), TIGHT), 'renders/proof/proposed.idle8.' + (p + 1));
   /* 12.4: the creator's new hair colours, greying steps, hair styles and beards, on the four bodies the player can pick */
-  { const WHO = ['fisher', 'skipper', 'deckboss', 'hand'], NS = ['fade', 'shoulder', 'receding', 'thin'], NB = ['short', 'walrus', 'curtain'], NC = ['chestnut', 'strawberry', 'ash'];
+  { const WHO = ['fisher', 'skipper', 'deckboss', 'hand'], NS = ['fade', 'shoulder', 'receding', 'thin'], NB = ['walrus', 'curtain'], NC = ['chestnut', 'strawberry', 'ash'];
     const on = (k, o) => C.normBuild(Object.assign({}, C.BUILDS[k], o), { headSize: 'big' }), HATS = C.OPTIONS.hat.filter((h) => h !== 'none');
     const bases = C.OPTIONS.hair.filter((h) => !/_g[12]$/.test(h) && C.GREYING.greys.indexOf(h) < 0);
     both(grid(NS.map((h) => ({ hairStyle: h, hat: 'none' })).concat(NB.map((bd) => ({ beard: bd, hat: 'none' }))).map((o) => [].concat(...WHO.map((k) => [3, 4, 5, 0].map((d) => [C, { build: on(k, o), clip: 'idle', frame: 0, dir: d }])))), TIGHT), 'renders/proof/creator.styles-beards');
@@ -139,6 +139,12 @@ if (want === 'all' || want === 'proof') {
     close.sort((a, b) => a.distance - b.distance);
     const NEWH = C.OPTIONS.hair.filter((h) => /_g[12]$/.test(h) || NC.indexOf(h) >= 0);
     both(grid(NEWH.map((h) => HC.map((c) => [C, { build: on('fisher', { hair: h, hairStyle: 'crop', hat: 'ballcap', hatCol: c }), clip: 'idle', frame: 0, dir: 3 }])), TIGHT), 'renders/proof/creator.hair-vs-hats');
+    C.HAT_BAND.on = false; C.clearCache();
+    both(grid(NEWH.map((h) => HC.map((c) => [C, { build: on('fisher', { hair: h, hairStyle: 'crop', hat: 'ballcap', hatCol: c }), clip: 'idle', frame: 0, dir: 3 }])), TIGHT), 'renders/proof/creator.hair-vs-hats.before');
+    C.HAT_BAND.on = true; C.clearCache();
+    report.sheets['proof/creator.hair-vs-hats.before'] = 'the same sheet without the darker band where the hat meets the hair (HAT_BAND off): what it was';
+    both(grid(C.OPTIONS.skin.map((sk) => [].concat(...['hand', 'skipper'].map((k) => eight(C, on(k, { skin: sk, beard: 'stubble', hat: 'none' }), 'idle', 0)))), TIGHT), 'renders/proof/creator.stubble', 3);
+    report.sheets['proof/creator.stubble'] = 'rows: every skin (' + C.OPTIONS.skin.join(', ') + '); columns: the hand then the skipper in stubble at the 8 headings, bareheaded, big head';
     report.sheets['proof/creator.hair-vs-hats'] = 'rows: every 12.4 hair colour (' + NEWH.join(', ') + '); columns: a ball cap in each hat colour (' + HC.join(', ') + '); the fisher in a crop, facing SE, big head';
     report.creator = { hairVsHat: { method: 'mean redmean distance between tones 1 to 3 of the hair ramp and of the hat ramp', limit, limitFrom: { 'grey hair, oat cap': far('grey', 'oat'), 'blond hair, straw hat': far('blond', 'straw') }, readAsOne: close }, hairColours: NC, greying: { steps: ['_g1', '_g2'], of: bases, mix: C.GREYING }, hairStyles: NS, beards: NB, villagerOnly: [] }; }
   report.sheets['proof/proposed.idle8.N'] = 'rig 12.4 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';

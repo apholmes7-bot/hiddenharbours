@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-golden@4",
  "rig": "characterIsoRig12.js",
  "revision": "12.4",
- "derivedFromRigSha256": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
+ "derivedFromRigSha256": "b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7",
  "posesDerivedFromRigSha256": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
  "proposalSha256": "39b67786b64e8d60a93ac28172a5b4b9411d1cf9ff967e17578de0bd945e86c7",
@@ -310,7 +310,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hat · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -326,7 +326,7 @@
      "gate": false,
      "pass": false,
      "value": "1154 tris",
-     "detail": "1154 tris (547 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2083 KB of clip JSON against 2,155 KB for 35 · bind mesh 158 KB against 235 KB."
+     "detail": "1154 tris (547 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2083 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -371,7 +371,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2792 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.093 m (and the bib or apron edge that rides it)."
+     "detail": "2840 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.093 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -475,7 +475,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -490,8 +490,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1396 tris",
-     "detail": "1396 tris (698 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2104 KB of clip JSON against 2,155 KB for 35 · bind mesh 199 KB against 235 KB."
+     "value": "1416 tris",
+     "detail": "1416 tris (712 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2104 KB of clip JSON against 2,155 KB for 35 · bind mesh 203 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -536,7 +536,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2408 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
+     "detail": "2472 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -640,7 +640,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -655,8 +655,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1204 tris",
-     "detail": "1204 tris (602 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 172 KB against 235 KB."
+     "value": "1228 tris",
+     "detail": "1228 tris (622 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 177 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -701,7 +701,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2119 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.269 m (and the bib or apron edge that rides it)."
+     "detail": "2151 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.269 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -805,7 +805,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hat · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -820,8 +820,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1081 tris",
-     "detail": "1081 tris (519 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 150 KB against 235 KB."
+     "value": "1097 tris",
+     "detail": "1097 tris (527 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 153 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -866,7 +866,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2181 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.091 m (and the bib or apron edge that rides it)."
+     "detail": "2245 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.091 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -970,7 +970,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -985,8 +985,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1101 tris",
-     "detail": "1101 tris (540 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "value": "1125 tris",
+     "detail": "1125 tris (560 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1196,7 +1196,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2175 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.127 m (and the bib or apron edge that rides it)."
+     "detail": "2207 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.127 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -1300,7 +1300,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f4 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1315,8 +1315,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1107 tris",
-     "detail": "1107 tris (534 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 153 KB against 235 KB."
+     "value": "1123 tris",
+     "detail": "1123 tris (542 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1465,7 +1465,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1481,7 +1481,7 @@
      "gate": false,
      "pass": false,
      "value": "1152 tris",
-     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
+     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 165 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1646,7 +1646,7 @@
      "gate": false,
      "pass": false,
      "value": "1142 tris",
-     "detail": "1142 tris (552 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2096 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
+     "detail": "1142 tris (552 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2096 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1795,7 +1795,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1960,7 +1960,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1976,7 +1976,7 @@
      "gate": false,
      "pass": false,
      "value": "1200 tris",
-     "detail": "1200 tris (597 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2106 KB of clip JSON against 2,155 KB for 35 · bind mesh 170 KB against 235 KB."
+     "detail": "1200 tris (597 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2106 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -2125,7 +2125,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2186,7 +2186,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2412 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.193 m (and the bib or apron edge that rides it)."
+     "detail": "2444 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.193 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -2290,7 +2290,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2305,8 +2305,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1236 tris",
-     "detail": "1236 tris (588 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2053 KB of clip JSON against 2,155 KB for 35 · bind mesh 166 KB against 235 KB."
+     "value": "1252 tris",
+     "detail": "1252 tris (596 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2053 KB of clip JSON against 2,155 KB for 35 · bind mesh 169 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -2351,7 +2351,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2384 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
+     "detail": "2448 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -2455,7 +2455,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2470,8 +2470,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1192 tris",
-     "detail": "1192 tris (596 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 170 KB against 235 KB."
+     "value": "1216 tris",
+     "detail": "1216 tris (616 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 175 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -2801,7 +2801,7 @@
      "gate": false,
      "pass": false,
      "value": "1142 tris",
-     "detail": "1142 tris (553 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
+     "detail": "1142 tris (553 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -3131,7 +3131,7 @@
      "gate": false,
      "pass": true,
      "value": "974 tris",
-     "detail": "974 tris (467 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2097 KB of clip JSON against 2,155 KB for 35 · bind mesh 135 KB against 235 KB."
+     "detail": "974 tris (467 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2097 KB of clip JSON against 2,155 KB for 35 · bind mesh 136 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -3176,7 +3176,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2216 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.241 m (and the bib or apron edge that rides it)."
+     "detail": "2248 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.241 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -3295,8 +3295,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1126 tris",
-     "detail": "1126 tris (545 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
+     "value": "1142 tris",
+     "detail": "1142 tris (553 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2095 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -3461,7 +3461,7 @@
      "gate": false,
      "pass": false,
      "value": "1279 tris",
-     "detail": "1279 tris (626 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2097 KB of clip JSON against 2,155 KB for 35 · bind mesh 179 KB against 235 KB."
+     "detail": "1279 tris (626 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2097 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -3610,7 +3610,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -3775,7 +3775,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -3791,7 +3791,7 @@
      "gate": false,
      "pass": false,
      "value": "1292 tris",
-     "detail": "1292 tris (635 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 182 KB against 235 KB."
+     "detail": "1292 tris (635 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 183 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -3836,7 +3836,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2145 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.155 m (and the bib or apron edge that rides it)."
+     "detail": "2177 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.155 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -3940,7 +3940,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f2 SW). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -3955,8 +3955,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1095 tris",
-     "detail": "1095 tris (525 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2099 KB of clip JSON against 2,155 KB for 35 · bind mesh 151 KB against 235 KB."
+     "value": "1111 tris",
+     "detail": "1111 tris (533 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2099 KB of clip JSON against 2,155 KB for 35 · bind mesh 154 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4105,7 +4105,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hair · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4166,7 +4166,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2449 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
+     "detail": "2481 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -4285,8 +4285,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1251 tris",
-     "detail": "1251 tris (599 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "value": "1267 tris",
+     "detail": "1267 tris (607 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 175 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4435,7 +4435,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4451,7 +4451,7 @@
      "gate": false,
      "pass": false,
      "value": "1005 tris",
-     "detail": "1005 tris (483 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2099 KB of clip JSON against 2,155 KB for 35 · bind mesh 139 KB against 235 KB."
+     "detail": "1005 tris (483 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2099 KB of clip JSON against 2,155 KB for 35 · bind mesh 140 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4496,7 +4496,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2189 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
+     "detail": "2253 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -4600,7 +4600,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4615,8 +4615,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1101 tris",
-     "detail": "1101 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2082 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "value": "1125 tris",
+     "detail": "1125 tris (564 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2082 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4765,7 +4765,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4930,7 +4930,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5117,7 +5117,7 @@
      "gate": false,
      "pass": false,
      "value": "1165 tris",
-     "detail": "1165 tris (565 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2073 KB of clip JSON against 2,155 KB for 35 · bind mesh 154 KB against 235 KB."
+     "detail": "1165 tris (565 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2073 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5270,7 +5270,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hat · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5335,7 +5335,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2888 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.093 m (and the bib or apron edge that rides it)."
+     "detail": "2936 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.093 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -5439,7 +5439,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5454,8 +5454,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1444 tris",
-     "detail": "1444 tris (722 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 207 KB against 235 KB."
+     "value": "1464 tris",
+     "detail": "1464 tris (736 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 211 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5504,7 +5504,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2416 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
+     "detail": "2480 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -5623,8 +5623,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1208 tris",
-     "detail": "1208 tris (604 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "value": "1232 tris",
+     "detail": "1232 tris (624 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 178 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5673,7 +5673,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2119 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.269 m (and the bib or apron edge that rides it)."
+     "detail": "2151 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.269 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -5777,7 +5777,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5792,8 +5792,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1081 tris",
-     "detail": "1081 tris (519 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2127 KB of clip JSON against 2,155 KB for 35 · bind mesh 151 KB against 235 KB."
+     "value": "1097 tris",
+     "detail": "1097 tris (527 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2127 KB of clip JSON against 2,155 KB for 35 · bind mesh 153 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5842,7 +5842,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2181 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.091 m (and the bib or apron edge that rides it)."
+     "detail": "2245 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.091 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -5946,7 +5946,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5961,8 +5961,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1101 tris",
-     "detail": "1101 tris (540 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "value": "1125 tris",
+     "detail": "1125 tris (560 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 161 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6131,7 +6131,7 @@
      "gate": false,
      "pass": false,
      "value": "1141 tris",
-     "detail": "1141 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2126 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "detail": "1141 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2126 KB of clip JSON against 2,155 KB for 35 · bind mesh 158 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6180,7 +6180,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2183 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.127 m (and the bib or apron edge that rides it)."
+     "detail": "2215 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.127 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -6284,7 +6284,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f2 NW). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6299,8 +6299,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1111 tris",
-     "detail": "1111 tris (536 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2131 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "value": "1127 tris",
+     "detail": "1127 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2131 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6453,7 +6453,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6469,7 +6469,7 @@
      "gate": false,
      "pass": false,
      "value": "1152 tris",
-     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
+     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 165 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6638,7 +6638,7 @@
      "gate": false,
      "pass": false,
      "value": "1146 tris",
-     "detail": "1146 tris (554 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "detail": "1146 tris (554 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 161 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6960,7 +6960,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7129,7 +7129,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7194,7 +7194,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2492 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.193 m (and the bib or apron edge that rides it)."
+     "detail": "2524 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.193 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -7313,8 +7313,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1276 tris",
-     "detail": "1276 tris (608 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2088 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "value": "1292 tris",
+     "detail": "1292 tris (616 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2088 KB of clip JSON against 2,155 KB for 35 · bind mesh 176 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7363,7 +7363,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2392 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
+     "detail": "2456 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.014 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -7467,7 +7467,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7482,8 +7482,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1196 tris",
-     "detail": "1196 tris (598 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
+     "value": "1220 tris",
+     "detail": "1220 tris (618 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 176 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7990,7 +7990,7 @@
      "gate": false,
      "pass": false,
      "value": "1115 tris",
-     "detail": "1115 tris (538 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
+     "detail": "1115 tris (538 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8159,7 +8159,7 @@
      "gate": false,
      "pass": true,
      "value": "970 tris",
-     "detail": "970 tris (465 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 135 KB against 235 KB."
+     "detail": "970 tris (465 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 136 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8208,7 +8208,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2224 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.241 m (and the bib or apron edge that rides it)."
+     "detail": "2256 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.241 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -8327,8 +8327,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1130 tris",
-     "detail": "1130 tris (547 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "value": "1146 tris",
+     "detail": "1146 tris (555 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8650,7 +8650,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -8884,7 +8884,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2149 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.155 m (and the bib or apron edge that rides it)."
+     "detail": "2181 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.155 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -9003,8 +9003,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1097 tris",
-     "detail": "1097 tris (526 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 152 KB against 235 KB."
+     "value": "1113 tris",
+     "detail": "1113 tris (534 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 154 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9157,7 +9157,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hair · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -9173,7 +9173,7 @@
      "gate": false,
      "pass": false,
      "value": "1375 tris",
-     "detail": "1375 tris (668 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2109 KB of clip JSON against 2,155 KB for 35 · bind mesh 191 KB against 235 KB."
+     "detail": "1375 tris (668 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2109 KB of clip JSON against 2,155 KB for 35 · bind mesh 192 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9222,7 +9222,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2453 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
+     "detail": "2485 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -9341,8 +9341,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1253 tris",
-     "detail": "1253 tris (600 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2114 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "value": "1269 tris",
+     "detail": "1269 tris (608 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2114 KB of clip JSON against 2,155 KB for 35 · bind mesh 176 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9560,7 +9560,7 @@
      "gate": true,
      "pass": true,
      "value": "10 blended",
-     "detail": "2197 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
+     "detail": "2261 vertices, 0 with weights that do not sum to 1. 10 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 1.108 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -9679,8 +9679,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1105 tris",
-     "detail": "1105 tris (546 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2113 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
+     "value": "1129 tris",
+     "detail": "1129 tris (566 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2113 KB of clip JSON against 2,155 KB for 35 · bind mesh 161 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9833,7 +9833,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -10002,7 +10002,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · walk f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",

@@ -485,7 +485,7 @@
   "note": "Drawn for the likeness check only, from the description sent on the project lead's behalf: mustard jumper (shirt ochre) over charcoal trousers under a charcoal sou'wester, on the skipper body. His look is the local team's; he is not in the outfits table and not on the cast sheets."
  },
  "likeness": {
-  "note": "Changes proposed so that no two people of one place read as the same person at 1x (tools/likeness.cjs). clothes: fields of the outfits row; person: fields of the person row (core = a different core body). Applied to the sheets; the outfits table is not edited.",
+  "note": "Changes proposed so that no two people of one place read as the same person at 1x (tools/likeness.cjs). clothes: fields of the outfits row; signature: the new signature line where a change alters it; person: fields of the person row (core = a different core body). Applied to the sheets; the outfits table is not edited.",
   "changes": {
    "lionel_cormier": {
     "clothes": {
@@ -509,25 +509,35 @@
     "clothes": {
      "outfit": "plum"
     },
-    "why": "Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Her line says moss green, so this one changes a signature."
+    "why": "Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Plum is accepted, so her signature line changes with it.",
+    "signature": "a plum quilted vest and skirt"
    },
    "vey_corren": {
     "clothes": {
-     "shirt": "sky"
+     "shirt": "sky",
+     "hat": "flatcap",
+     "hatCol": "oat"
     },
-    "why": "Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella."
+    "why": "Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella. Vey also gets an oat flat cap, far from the black cropped hair, so Tobin is the one bare dark head of the four."
    },
    "odile_marchand": {
     "clothes": {
-     "outfit": "plum"
+     "outfit": "rose"
     },
-    "why": "Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to plum."
+    "why": "Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to rose. Plum was tried first, but Marguerite wears plum in St Peters; rose is worn by nobody there."
    },
    "armand_chiasson": {
     "clothes": {
      "outfit": "moss"
     },
     "why": "Basil and Armand share the skipper body, a jumper and charcoal trousers; only Armand may change. Denim, navy and slate trousers made him read as Angus or Rene; moss trousers do not."
+   },
+   "mara_fenwick": {
+    "clothes": {
+     "hat": "sunhat",
+     "hatCol": "straw"
+    },
+    "why": "The four golf visitors on the deckhand body were two bare heads of black hair and one of grey. Mara gets a straw sun hat over her moss pullover; her short silver hair still shows under the brim."
    }
   }
  }

@@ -346,7 +346,8 @@
     const lumaOf=(c)=>{ const v=hex2(c); return 0.299*v[0]+0.587*v[1]+0.114*v[2]; };
     const fv=FACE_VALUE.skins.indexOf(b.skin)>=0, sk=fv?FACE_VALUE.lift:0, faceLo=lumaOf(skin[Math.min(5,T6.lo+sk)]), hairHi=lumaOf(hair[T5.hi]);
     const hd=(fv && hairHi<lumaOf(skin[5]) && faceLo-hairHi<FACE_VALUE.gap) ? -FACE_VALUE.hairDrop : 0;
-    const stubR=skin.map((c,i)=>mixHex(c, hair[clamp(i-1,0,4)], 0.36)), buzzR=hair.map((c,i)=>mixHex(c, skin[clamp(i+1,0,5)], 0.24));
+    /* 12.4: stubble is ONE tone of the skin ramp (STUBBLE.tone, with the dark skins' lift), the same on every facet and at every heading: no mix, no dither */
+    const stubR=skin.map(()=>skin[clamp(STUBBLE.tone+sk,0,5)]), buzzR=hair.map((c,i)=>mixHex(c, skin[clamp(i+1,0,5)], 0.24));
     return { skin:M(skin,T6,sk), skinD:M(skin,T6,sk-1), skinL:M(skin,T6,sk+1), stub:M(stubR,T6,sk), hair:M(hair,T5,hd), hairD:M(hair,T5,hd-1), hairL:M(hair,T5,hd+1), beard:M(hair,T5,hd), buzz:M(buzzR,T5,hd-1),
       over:M(over,T5), overD:M(over,T5,-1), overL:M(over,T5,1), shirt:M(shirt,T6), shirtD:M(shirt,T6,-1), collar:M(shirt,T6,1),
       hat:M(hat,T5), hatL:M(hat,T5,1), hatD:M(hat,T5,-1), apron:M(apron,T5), apronD:M(apron,T5,-1), belt:M(LEATHER,T5), hose:M(BOOT,T5,1),
@@ -468,9 +469,10 @@
   const HAIRLINES = { crop:{ F:1.452, C:1.39, N:1.245 }, mop:{ C:1.39, N:1.225 }, bob:{ C:1.39, N:1.20 }, long:{ C:1.39, N:1.20 }, bun:{ C:1.39, N:1.26 }, ponytail:{ C:1.39, N:1.26 },
     buzz:{ F:1.425, C:1.425, N:1.30, mat:'buzz' }, bald:{ horseshoe:[1.30,1.425], mat:'buzz' },
     /* 12.4, appended. fade: short back and sides (the top is hair, the back and sides the skull painted in the buzz material down to N, so it
-       reads from behind and under a cap). shoulder: between the bob and the long. receding: the crop with the front line and the corners
-       taken back. thin: a ring of short hair round the back and sides, the crown bare. */
-    fade:{ F:1.452, C:1.39, N:1.285, mat:'buzz' }, shoulder:{ C:1.39, N:1.20 }, receding:{ F:1.482, C:1.445, N:1.245 }, thin:{ horseshoe:[1.245,1.425], mat:'hairD' } };
+       reads from behind and under a cap). shoulder: between the bob and the long. receding: the crop with no hair on the front or the corners, the side planes' hair starting `temple` m behind their front
+       edge (a bare temple), and the crown's hair cut back to that line but for a middle tongue `peakW` of the crown wide that stops `peak` m short
+       of the crown's front edge. thin: a ring of short hair round the back and sides, the crown bare. */
+    fade:{ F:1.452, C:1.39, N:1.285, mat:'buzz' }, shoulder:{ C:1.39, N:1.20 }, receding:{ F:9, C:9, N:1.245, temple:0.042, peak:0.020, peakW:0.50 }, thin:{ horseshoe:[1.245,1.425], mat:'hairD' } };
   const HAIR_T = 1.425;
   /* 12.3 HAIR UNDER A KERCHIEF. The kerchief's back corners end at (S+B)/2 = 1.325 and the bun's hair ran down to 1.26, so a patch of hair
      showed on each side of the knot: on a white-haired elder with a large head, two white dots on the back of the head. Under a hat listed
@@ -480,10 +482,11 @@
   function underHat(HL, hat){ const U=HAIR_UNDER[hat]; if(HL && U && HL.N!=null) HL.N=Math.max(HL.N, U.nape); return HL; }
   function hairlineOf(style, fringeZ, earTop){ const h=HAIRLINES[style]; if(!h) return null;
     if(h.horseshoe) return { style, horseshoe:h.horseshoe.slice(), mat:h.mat, E:earTop, earFront:EAR.front, earBack:EAR.back };
-    return { style, F:h.F!=null?h.F:fringeZ, C:h.C, T:HAIR_T, E:earTop, N:h.N, mat:h.mat||'hair', earFront:EAR.front, earBack:EAR.back }; }
+    return { style, F:h.F!=null?h.F:fringeZ, C:h.C, T:HAIR_T, E:earTop, N:h.N, mat:h.mat||'hair', earFront:EAR.front, earBack:EAR.back, templeY:null, bareTop:h.temple!=null }; }
   /* skull side k (0..7 the octagon sides, 8 the top): front 1, corners 0 and 2, sides 3 and 7, back 4 to 6 */
   const hairSide=(k)=>k===8?'top':k===1?'front':(k===0||k===2)?'corner':(k>=4&&k<=6)?'back':'side';
-  function hairBound(HL, side, y){ if(!HL || HL.horseshoe) return null; if(side==='top') return -Infinity; if(side==='front') return HL.F; if(side==='corner') return HL.C; if(side==='back') return HL.N;
+  function hairBound(HL, side, y){ if(!HL || HL.horseshoe) return null; if(side==='top') return HL.bareTop ? Infinity : -Infinity; if(side==='front') return HL.F; if(side==='corner') return HL.C; if(side==='back') return HL.N;
+    if(HL.templeY!=null && y>HL.templeY) return Infinity;
     return y>HL.earFront ? HL.T : y>=HL.earBack ? HL.E : HL.N; }
   function inHair(HL, side, y, zc){ if(!HL) return false; if(HL.horseshoe) return side==='back' && zc>=HL.horseshoe[0] && zc<=HL.horseshoe[1]; return zc>=hairBound(HL,side,y); }
   /* 10.2: BEARDS. A beard is up to three things. The skull's two lower rings painted: r0 the chin ring (1.135-1.195), r1 the jaw ring
@@ -493,6 +496,7 @@
      A every column the camera sees on the skull; tache the moustache's material where a row is filled). And a mass: a solid from the
      mouth row down past the chin, proud of the jaw, so at 40 deg a chin beard stands in front of the collar (w the jaw's half-width
      at its top, wMid and wEnd half-widths in pixels at the chin and the end, drop the end's rows below the chin row, fwd its lean). */
+  const STUBBLE = { tone:1 };
   const BEARDS = {
     none:{ label:'None' },
     stubble:{ label:'Stubble', r0:[0,1,2,3,4,5,6,7], r1:[0,1,2,3,7], mat:'stub', bot:'stub' },
@@ -504,9 +508,8 @@
     mutton:{ label:'Mutton chops', r0:[3,7], r1:[0,2,3,7], marks:{ '-1':'E', 0:'E', 1:'ET' } },
     full:{ label:'Full', r0:[0,1,2,3,7], r1:[0,1,2,3,7], bot:'beard', marks:{ 0:'E', 1:'A', 2:'A' }, tache:'hairD', mass:{ w:0.94, wMid:1.8, wEnd:1.3, drop:1.4, fwd:0.012 } },
     long:{ label:'Long', r0:[0,1,2,3,7], r1:[0,1,2,3,7], bot:'beard', marks:{ 0:'E', 1:'A', 2:'A' }, tache:'hairD', mass:{ w:0.94, wMid:1.8, wEnd:0.6, drop:3.6, fwd:0.020 } },
-    /* 12.4, appended. short: a trimmed beard close to the jaw, no mass. walrus: a heavy moustache that hangs over the mouth. curtain: a
+    /* 12.4, appended. (short, a trimmed beard with no mass, was tried and retired before it was saved anywhere: at 1x it could not be told from no beard.) walrus: a heavy moustache that hangs over the mouth. curtain: a
        beard under the jaw from ear to ear with the lip and cheeks bare (the fisherman's chin curtain). */
-    short:{ label:'Short beard', r0:[0,1,2,3,7], r1:[0,1,2,3,7], bot:'beard', marks:{ 1:'T', 2:'A' } },
     walrus:{ label:'Walrus moustache', marks:{ 1:'T', 2:'T' } },
     curtain:{ label:'Chin curtain', r0:[0,1,2,3,7], r1:[3,7], bot:'beard', mass:{ w:0.86, wMid:1.5, wEnd:1.2, drop:0.9, fwd:0.006 } } };
   /* 12.2 THE BRIM AND THE BEARD. A full beard under a brimmed hat left the face one skin row with the eyes in it: at 1x the eyes sat in a
@@ -534,6 +537,11 @@
   /* 12.3: every hat's shell but the hood's is HAT_EDGE (m) thicker (a thicker hood hides the brows at one facing). On the long head the flat cap's lower edge ran exactly through pixel centres at the
      big size, and the pixel fell to the cap at E and to the hair at W (the E-is-W-mirrored check, 1 px) */
   const HAT_EDGE = 0.0015;
+  /* 12.4: where a hat meets the hair (the sides and the back of its lower edge: HAT_BAND.sides) it carries a band HAT_BAND.dz m tall in
+     HAT_BAND.mat, one tone down the hat's own ramp, so a pale hat over pale hair still has an edge. In the mesh: nothing for the bake to add.
+     The hood has none (no hair shows under it); the sun hat's and the bucket's band is the crown's foot above the brim. `on` is for the
+     before and after proof sheet only. */
+  const HAT_BAND = { on:true, dz:0.035, mat:'hatD', sides:[3,4,5,6,7] };
   /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
   /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
   /* 12.2: the neck's top goes up into a larger skull (m per unit of head scale past 1), so a turned big head opens no gap behind the jaw */
@@ -542,17 +550,26 @@
   const STANCE_WALK = { stoop:1, drop:0, sink:0.35, stride:0.58, lift:0.40, foot:0.45, arm:0.40, hip:0.50, bob:0.60, lean:0.3 };
   /* 12.1: the speck rule's sizes (paint): min, the fewest same-ramp neighbours a pixel needs before it is judged; passes */
   /* 12.4: the lone-facet fixes. LONE is mesh data (see meshOf): it only sets numbers the bake already reads per face (sn, b, material).
-     LONE_TONE is the one new shading rule (see paint): the bake has to carry it; data/shading.v12.json holds both as `loneFacets` and `lone`. */
+     LONE_TONE is a view rule (see paint) the game does NOT take: it is off (px 0) and kept only to measure what it would change;
+     data/shading.v12.json holds both as `loneFacets` and `lone`. */
   const LONE = [
+    { part:/^(fore|upper)_/, mat:/^apron/ },                              /* a sleeve's stripes are left as they are (a stripe sliver a tone down made a fifth shirt tone on folded arms) */
+    { part:/^hair$/, up:[0.9,2], area:[0,0.0035], b:-1 },                 /* a small level facet on top of the hair: a tone down, with the hair round it */
+    { part:/^strap$/, up:[0.5,2], flat:true, b:-1 },                      /* a strap's top over the shoulder */
+    { part:/^neck$/, b:-1 },                                              /* the neck sits in the head's shade */
+    { part:/^fore_/, up:[0.5,2], flat:true, b:-2 },                       /* a forearm's end cap at the cuff: two tones down (a fifth shirt tone on folded arms otherwise) */
     { part:/^pelvis$/, up:[0.5,2], flat:true },                          /* the waist cap peeking over the trousers: lit like the hip beside it */
     { part:/^foot_/, up:[0.5,2], b:-2 },                                  /* a toe's top: two tones down, with the foot's sides */
     { part:/^boot_/, mat:/^bootL$/, up:[0.5,2], b:-3, to:'boot' },        /* the boot's mouth: dark, in the boot's own material */
-    { part:/^torso$/, up:[0.5,2], flat:true },                            /* the shoulder cap under a strap or a collar */
-    { part:/^fore_/, up:[0.5,2], b:-4 },                                  /* a forearm's end cap at the cuff */
-    { part:/^collar$/, mat:/^shirt/, up:[0.5,2], b:-3 },                  /* a shirt collar's top edge */
+    { part:/^boot_/, mat:/^bootL$/, area:[0,0.0035], to:'boot' },         /* the boot cuff's slivers: the boot's own material */
+    { part:/^hand_/, flat:true, b:-1 },                                   /* a hand is one mass: lit level, a tone down */
+    { part:/^(fore|upper)_/, up:[0.25,2], flat:true, b:-1 },              /* an arm's upward facets (shoulder cap, cuff end, elbow) */
+    { part:/^(torso|strap|collar|neck|ear|nose)$/, up:[0.5,2], flat:true },   /* caps under a strap or a collar, the ear's and the nose's top */
+    { part:/^collar$/, area:[0,0.0035], flat:true, b:-2 },                /* a collar's slivers */
+    { part:/^(fore_|upper_|strap|shin_|thigh_|torso|pelvis|neck|apron|shawl|ear|nose)/, area:[0,0.0035], flat:true, b:-1 },   /* any body sliver under 35 cm2 (never hair, hat or head: there it made dark dots) */
     { part:/^head$/, mat:/^hair/, hat:['hood'], to:'hat' }                /* the scalp under a hood is the hood's lining, not hair */
   ];
-  const LONE_TONE = { px:3, passes:2 };
+  const LONE_TONE = { px:0, passes:2 };   /* 12.4: OFF (px 0). The game does not take this rule; it stays as a measuring tool only (set px to 3 to see what it would change) */
   const SPECKS = { min:2, passes:2, island:3, islandGap:24, islandOf:['hair','hairD','hairL'] };
   const STANCE_CLIPS = ['idle','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'];
   const HEAD_SIZES = { regular:1, large:1.14, big:1.28, huge:1.42 };   /* 12.2: huge, one step past big, for the side-by-side the owner asked for */
@@ -948,6 +965,7 @@
     const topF = HAT ? HAT.F : 9;
     const fringeZ = Math.max(1.425, zcOf(fz(1.427)));               // never below the raised-brow row
     const EA = zcOf(fz(EAR.top)), HL = underHat(hairlineOf(HSt, fringeZ, EA), b.hat);
+    if(HL && HL.bareTop) HL.templeY = fEdge(fz(1.47)) - HAIRLINES[HSt].temple;
     const BS0=BEARDS[BD]||BEARDS.none, BS=BB ? Object.assign({}, BS0, { marks:BRIM_BEARD.marks }) : BS0, bmat=BS.mat||'beard';
     const skullMat=(i,k)=>{
       if(i===0) return BS.r0 && BS.r0.indexOf(k)>=0 ? bmat : 'skin';
@@ -965,7 +983,8 @@
     for(let i=0;i<5;i++){ const A=SKR[i], Bq=SKR[i+1], za=HRb[i][0], zb=HRb[i+1][0];
       for(let k=0;k<8;k++){ const k2=(k+1)%8, base=skullMat(i,k), sd=hairSide(k); let pieces=[[A[k],A[k2],Bq[k2],Bq[k]]];
         if(HL && !HL.horseshoe){
-          if(sd==='side' && za<sideZones[1]-1e-6 && zb>sideZones[0]+1e-6) for(const yv of [EAR.front,EAR.back]){ const o=[]; for(const P of pieces) o.push(...cutPoly(P,1,yv)); pieces=o; }
+          if(sd==='side' && HL.templeY!=null && !(za<sideZones[1]-1e-6)){ const o=[]; for(const P of pieces) o.push(...cutPoly(P,1,HL.templeY)); pieces=o; }
+          if(sd==='side' && za<sideZones[1]-1e-6 && zb>sideZones[0]+1e-6) for(const yv of (HL.templeY!=null ? [EAR.front,EAR.back,HL.templeY] : [EAR.front,EAR.back])){ const o=[]; for(const P of pieces) o.push(...cutPoly(P,1,yv)); pieces=o; }
           const o=[]; for(const P of pieces){ const zc=hairBound(HL, sd, cen(P)[1]); if(zc>za+1e-6 && zc<zb-1e-6) o.push(...cutPoly(P,2,hz(zc))); else o.push(P); } pieces=o; }
         for(const P of pieces){ const c=cen(P); put(P, same(P.length,HD), inHair(HL, sd, c[1], zcOf(c[2])) ? HL.mat : base, 'head', {}); } } }
     put(SKR[5], same(8,HD), inHair(HL,'top',0,1.522) ? HL.mat : 'skin', 'head', {});
@@ -1020,8 +1039,18 @@
         slab(M(ring(zc0,0)), M(ring(zc1,0.012)));
         if(drop){ const zb=hz(zc1), X=xo(zc1,0.012), w=0.072, z2=zb-drop, yF=yf(zc1)-0.010, yB=yb(zc1)*0.4;
           slab(M([[X-w,yB,zb],[X,yB,zb],[X,yF,zb],[X-w,yF,zb]]), M([[X-w*0.9,yB+0.012,z2],[X-0.006,yB+0.012,z2],[X-0.006,yF-0.024,z2],[X-w*0.9,yF-0.024,z2]]), 'hair', true); } } };
-    if(HSt==='crop'||HSt==='receding'){ const e=0.010, RC=HSt==='receding', fq=Math.max(fringeZ,HAIRLINES[HSt].F); if(fq<topF-0.004) band(fq,1.50,e,[0,1,2]); band(1.425,1.50,e,[3,4,5,6,7]); band(1.36,1.425,e,[4,5,6],'hairD'); band(HAIRLINES[HSt].C,Math.max(chamfTop,fq),e,[0,2],'hairD'); sidePart(1.36,1.425,e,yEye(fz(1.39))-(RC?0.055:0.03),'hairD');
+    if(HSt==='crop'){ const e=0.010, fq=Math.max(fringeZ,HAIRLINES[HSt].F); if(fq<topF-0.004) band(fq,1.50,e,[0,1,2]); band(1.425,1.50,e,[3,4,5,6,7]); band(1.36,1.425,e,[4,5,6],'hairD'); band(HAIRLINES[HSt].C,Math.max(chamfTop,fq),e,[0,2],'hairD'); sidePart(1.36,1.425,e,yEye(fz(1.39))-0.03,'hairD');
       band(1.30,1.36,e,[4,5,6],'hairD'); overEar(1.36,e,'hairD'); behindEar(1.30,EA,e,'hairD'); behindEar(1.245,1.30,e,'hairD'); band(1.245,1.30,e,[4,5,6],'hairD'); hairCap(e); sheen(e); }   /* 10.2: short back and sides a tone down */
+    else if(HSt==='receding'){ const e=0.010, R=HAIRLINES.receding, yT=HL.templeY;
+      /* 12.4: nothing on the front or the corners; the sides start at the temple line yT; the crown is cut back to yT but for the middle tongue */
+      band(1.425,1.50,e,[4,5,6]); sidePart(1.425,1.50,e,yT); band(1.36,1.425,e,[4,5,6],'hairD'); sidePart(1.36,1.425,e,Math.min(yT,yEye(fz(1.39))-0.055),'hairD');
+      band(1.30,1.36,e,[4,5,6],'hairD'); overEar(1.36,e,'hairD'); behindEar(1.30,EA,e,'hairD'); behindEar(1.245,1.30,e,'hairD'); band(1.245,1.30,e,[4,5,6],'hairD');
+      if(!HAT){ const A=ringAt(1.500,e), Bq=oct(0,0,hz(1.522)+e*0.95, hwAt(1.522)+e*0.7, fAt(1.522)+e*0.7, kAt(1.522)+e*0.7, cAt(1.522)+0.006), zl=Bq[0][2];
+        const clipY=(P,v)=>{ const o=[]; for(let i=0;i<P.length;i++){ const a=P[i], c=P[(i+1)%P.length], da=a[1]-v, dc=c[1]-v; if(da<=0) o.push(a); if((da<0&&dc>0)||(da>0&&dc<0)){ const t=da/(da-dc); o.push([a[0]+(c[0]-a[0])*t, v, a[2]+(c[2]-a[2])*t]); } } return o.length>=3 && vlen(newell(o))>1e-9 ? o : null; };
+        for(let k=0;k<8;k++){ const k2=(k+1)%8, q=clipY([A[k],A[k2],Bq[k2],Bq[k]],yT); if(q) put(q, same(q.length,HD), 'hair', 'hair', { inside:[0,0,hz(1.47)] }); }
+        const lid=clipY(Bq,yT); if(lid) put(lid, same(lid.length,HD), 'hair', 'hair', { inside:[0,0,hz(1.40)] });
+        const yF=Math.max(...Bq.map(p=>p[1])), xw=Math.max(...Bq.map(p=>p[0]))*R.peakW, yC=yF-R.peak;
+        if(yC>yT+0.004) put([[-xw,yT,zl],[xw,yT,zl],[xw*0.7,yC,zl],[-xw*0.7,yC,zl]], same(4,HD), 'hair', 'hair', { inside:[0,0,hz(1.40)] }); } }
     else if(HSt==='mop'){ const e=0.022;
       if(!hood){ band(1.425,1.50,e,[3,4,5,6,7]); band(1.36,1.425,e,[4,5,6]); band(1.39,chamfTop,e,[0,2]); sidePart(1.36,1.425,e,yEye(fz(1.39))-0.035);
         band(1.28,1.36,e,[4,5,6]); overEar(1.36,e); behindEar(1.28,EA,e); behindEar(1.225,1.28,e,'hairD'); band(1.225,1.28,e,[4,5,6],'hairD'); hairCap(e);
@@ -1065,15 +1094,19 @@
       const top=(zc,dz,ee,mat,fw)=>{ const P=oct(0,(fw||0)/2,hz(zc)+dz, hwAt(zc)+ee, fAt(zc)+ee+(fw||0)/2, kAt(zc)+ee-(fw||0)/2, cAt(zc)+ee*0.4); return P; };
       const cap=(A,P,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; put([A[k],A[k2],P[k2],P[k]], same(4,HD), mat, 'hat', { inside:[0,0,hz(1.44)], db:0.004 }); } put(P, same(8,HD), mat, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); };
       const up=(zl,d)=>zl.map(z=>Math.min(1.50,z+d));
-      if(b.hat==='watchcap'){ const c1=up(lowZ,0.035); shell(lowZ,c1,e+0.004,'hatL'); const A=shell(c1,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.030,e*0.6,hm), hm); }
-      else if(b.hat==='souwester'){ const A=shell(lowZ,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.024,e*0.7,hm), hm);
+      const HB=HAT_BAND.on, bandZ=up(lowZ,HAT_BAND.dz), rest=[0,1,2,3,4,5,6,7].filter(k=>HAT_BAND.sides.indexOf(k)<0);
+      /* the shell from the lower edge up to zlB, its foot in the band's material on the band's sides */
+      const shellB=(zlB,ee,mat)=>{ if(!HB) return shell(lowZ,zlB,ee,mat); shell(lowZ,bandZ,ee,HAT_BAND.mat,HAT_BAND.sides); shell(lowZ,bandZ,ee,mat,rest); return shell(bandZ,zlB,ee,mat); };
+      const wallB=(A,Bq,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], HB && HAT_BAND.sides.indexOf(k)>=0 ? HAT_BAND.mat : mat); } };
+      if(b.hat==='watchcap'){ const c1=up(lowZ,0.035); if(HB){ shell(lowZ,c1,e+0.004,HAT_BAND.mat,HAT_BAND.sides); shell(lowZ,c1,e+0.004,'hatL',rest); } else shell(lowZ,c1,e+0.004,'hatL'); const A=shell(c1,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.030,e*0.6,hm), hm); }
+      else if(b.hat==='souwester'){ const A=shellB([1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.024,e*0.7,hm), hm);
         const R=ringV(lowZ,e), out=[0.034,0.022,0.022,0.034,0.080,0.100,0.100,0.080], drop=[0.012,0.006,0.006,0.012,0.032,0.040,0.040,0.032], O=R.map((p,i)=>{ const d=vnorm([p[0],p[1],0]); return [p[0]+d[0]*out[i], p[1]+d[1]*out[i], p[2]-drop[i]]; });
         for(let k=0;k<8;k++){ const k2=(k+1)%8, q=[R[k],R[k2],O[k2],O[k]], m=cen(q); for(let i=0;i<4;i++) put([q[i],q[(i+1)%4],m], same(3,HD), 'hatL', 'hat', { inside:[m[0],m[1],m[2]-0.2] }); } }
-      else if(b.hat==='ballcap'){ const A=shell(lowZ,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.020,e*0.7,hm), hm);
+      else if(b.hat==='ballcap'){ const A=shellB([1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.020,e*0.7,hm), hm);
         const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.075,yb-0.004,zb],[0.075,yb-0.004,zb],[0.062,yb+0.056,zb+0.006],[-0.062,yb+0.056,zb+0.006]], same(4,HD), 'hatL', 'hat', { inside:[0,yb,zb-0.2] }); }
-      else if(b.hat==='kerchief'){ const A=shell(lowZ,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.010,e*0.8,hm), hm);
+      else if(b.hat==='kerchief'){ const A=shellB([1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.010,e*0.8,hm), hm);
         const yk=-(kAt(1.28)+e), zk=hz(1.28); tet([[-0.035,yk,zk+0.02],[0.035,yk,zk+0.02],[0,yk-0.025,zk+0.03]],[0,yk-0.012,zk-0.045],'hatD'); }
-      else if(b.hat==='flatcap'){ const A=shell(lowZ,[1.49,1.49,1.49,1.49,1.49,1.49,1.49,1.49],e,hm); cap(A, top(1.50,0.022*zs+0.008,e+0.004,hm,0.05), hm);
+      else if(b.hat==='flatcap'){ const A=shellB([1.49,1.49,1.49,1.49,1.49,1.49,1.49,1.49],e,hm); cap(A, top(1.50,0.022*zs+0.008,e+0.004,hm,0.05), hm);
         const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.068,yb-0.004,zb+0.004],[0.068,yb-0.004,zb+0.004],[0.056,yb+0.050,zb-0.006],[-0.056,yb+0.050,zb-0.006]], same(4,HD), 'hatD', 'hat', { inside:[0,yb,zb-0.2] }); }
       else if(b.hat==='hood'){ const Z=(v)=>[v,v,v,v,v,v,v,v];
         shell([1.16,1.16,1.16,1.16,1.16,1.16,1.16,1.16].map((z,i)=>z),Z(1.425),e,hm,[4,5,6]);
@@ -1093,13 +1126,13 @@
         const lid=(T,mat)=>put(T, same(8,HD), mat, 'hat', { inside:[0,0,T[0][2]-0.2], db:0.004 });
         const brim=(A,O,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8, q=[A[k],A[k2],O[k2],O[k]], m=cen(q); put(q, same(4,HD), mat, 'hat', { inside:[m[0],m[1],m[2]-0.2], db:0.004 }); } };
         if(b.hat==='tophat'){ const A1=O8(z0+0.034,0), T=O8(z0+HAT.h,0.008); wall(O8(z0,0),A1,'hatD'); wall(A1,T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0+0.004,0.050,0.026),hm); }
-        else if(b.hat==='bowler'){ const A1=O8(z0+0.040,0.004); wall(O8(z0,0),A1,hm); cap(A1, top(1.522,0.040,e*0.5,hm), hm); brim(O8(z0+0.004,0),O8(z0+0.010,0.030,0.024),hm); }
+        else if(b.hat==='bowler'){ const A1=O8(z0+0.040,0.004); wallB(O8(z0,0),A1,hm); cap(A1, top(1.522,0.040,e*0.5,hm), hm); brim(O8(z0+0.004,0),O8(z0+0.010,0.030,0.024),hm); }
         else if(b.hat==='captain'){ const A1=O8(z0+0.066,0), T=O8(Math.max(zTop+0.014,z0+0.100),0.020,0.026,0.014);
           wall(O8(z0,0),A1,'boot'); wall(A1,T,hm); lid(T,hm);
           put([[-0.068,P.f-0.004,z0+0.004],[0.068,P.f-0.004,z0+0.004],[0.056,P.f+0.050,z0-0.010],[-0.056,P.f+0.050,z0-0.010]], same(4,HD), 'boot', 'hat', { inside:[0,P.f,z0-0.2] });
           put([[-0.020,P.f+0.002,z0+0.014],[0.020,P.f+0.002,z0+0.014],[0.020,P.f+0.002,z0+0.056],[-0.020,P.f+0.002,z0+0.056]], same(4,HD), 'brass', 'hat', { inside:[0,0,z0], db:0.012 }); }
-        else if(b.hat==='sunhat'){ const A1=O8(z0+0.034,-0.004); wall(O8(z0,0),A1,hm); cap(A1, top(1.522,0.026,e*0.6,hm), hm); brim(O8(z0+0.004,0),O8(z0-0.008,0.080,0.034,0.074),'hatL'); }
-        else if(b.hat==='bucket'){ const T=O8(zTop+0.016,-0.014); wall(O8(z0,0),T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0-0.026,0.046,0.026,0.044),'hatD'); }
+        else if(b.hat==='sunhat'){ const A1=O8(z0+0.034,-0.004); wallB(O8(z0,0),A1,hm); cap(A1, top(1.522,0.026,e*0.6,hm), hm); brim(O8(z0+0.004,0),O8(z0-0.008,0.080,0.034,0.074),'hatL'); }
+        else if(b.hat==='bucket'){ const T=O8(zTop+0.016,-0.014), Tb=HB ? O8(z0+HAT_BAND.dz,-0.014*HAT_BAND.dz/(zTop+0.016-z0)) : null; if(HB){ wallB(O8(z0,0),Tb,hm); wall(Tb,T,hm); } else wall(O8(z0,0),T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0-0.026,0.046,0.026,0.044),'hatD'); }
         else if(b.hat==='beret'){ const A1=O8(z0+0.018,0), W1=O8(z0+0.048,0.040,0.030,0.046), T=O8(zTop+0.022,-0.010);
           wall(O8(z0,0),A1,'hatD'); wall(A1,W1,hm); wall(W1,T,hm); lid(T,hm); } } }
     /* ---------------- 10.2: the beard's mass (BEARDS); its marks are laid with the face's, below ---------------- */
@@ -1182,19 +1215,19 @@
       for(const f of F.concat(FG)) if(HP[f.part]) f.v=f.v.map(p=>[p[0]*k, p[1]*k, hz0+(p[2]-hz0)*k]); }
     /* 12.4 LONE: the facets that caught the light alone (a part's end cap peeking past the part it joins, a toe's top, a cuff's rim, a
        finger-sized facet) are fixed in the mesh, in the two numbers the bake already reads per face: the smooth normal `sn` it is lit on and
-       the tone bias `b`. Each rule: { part, mat, up:[lo,hi] (rest normal z), area:[lo,hi] (m2), then flat (lit on its normal laid level, or
+       the tone bias `b`. Each rule: { part, mat, up:[lo,hi] (rest normal z), area:[lo,hi] (m2), dir:[x,y] (rest normal within about 25 deg of that level direction), then flat (lit on its normal laid level, or
        outward from the part's middle where it has no level part), b (added to the bias), to (material) }. First matching rule wins. */
     if(LONE.length){ const mid={}, cnt={}; for(const f of F){ const m=mid[f.part]||(mid[f.part]=[0,0,0]); for(const p of f.v){ m[0]+=p[0]; m[1]+=p[1]; m[2]+=p[2]; cnt[f.part]=(cnt[f.part]||0)+1; } }
       for(const f of F){ if(f.pt || f.group) continue; let n=null, A=0;
         for(const r of LONE){ if(!r.part.test(f.part) || (r.mat && !r.mat.test(f.mat)) || (r.hat && r.hat.indexOf(b.hat)<0)) continue;
           if(!n){ const w=newell(f.v); A=Math.hypot(w[0],w[1],w[2])/2; n=vnorm(w); }
-          if(r.up && (n[2]<r.up[0] || n[2]>r.up[1])) continue; if(r.area && (A<r.area[0] || A>r.area[1])) continue;
+          if(r.up && (n[2]<r.up[0] || n[2]>r.up[1])) continue; if(r.dir && n[0]*r.dir[0]+n[1]*r.dir[1]<0.9) continue; if(r.area && (A<r.area[0] || A>r.area[1])) continue;
           if(r.flat){ let hx=n[0], hy=n[1], hh=Math.hypot(hx,hy); if(hh<0.2){ const m=mid[f.part], c=cnt[f.part]; let cx=0, cy=0; for(const p of f.v){ cx+=p[0]; cy+=p[1]; } hx=cx/f.v.length-m[0]/c; hy=cy/f.v.length-m[1]/c; hh=Math.hypot(hx,hy); }
             if(hh>1e-6) f.sn=[hx/hh,hy/hh,0]; }
           if(r.b) f.b=(f.b||0)+r.b; if(r.to) f.mat=r.to; break; } } }
     const faces=F.slice(), groups={};
     for(const gname of GROUP_ORDER){ const list=FG.filter(f=>f.group===gname); groups[gname]=[faces.length, list.length]; faces.push(...list); }
-    return { faces, groups, slots:FACE_SLOTS };
+    return { faces, groups, slots:FACE_SLOTS, hairline:HL };
   }
 
   /* ============================ build cache ============================ */
@@ -1475,7 +1508,7 @@
        tone among those neighbours. Fixed colours (the face marks, brass on its own ramp with no neighbour) are never touched. Two passes;
        each reads the tones of the pass before, so the rule has no handedness. render({specks:false}) turns it off; specks counts them. */
     /* 12.2: a material laid flat on some parts (FOLD_FLAT: the Breton's stripes on the forearms while the arms are folded across the chest) */
-    /* 12.4 LONE_TONE (shading data, always on): a facet of which no more than LONE_TONE.px pixels show, lighter than every pixel of its
+    /* 12.4 LONE_TONE (a measuring tool, off unless LONE_TONE.px is set above 0; never on in a proof sheet): a facet of which no more than LONE_TONE.px pixels show, lighter than every pixel of its
        ramp on another facet touching them, takes the lightest such tone. It is a facet's tone that changes, never a single pixel's.
        LONE_TONE.passes passes, each reading the tones of the pass before. Fixed colours and the face marks are never touched. */
     if(LONE_TONE.px>0) for(let pass=0;pass<LONE_TONE.passes;pass++){ const src=stp.slice(), own={}, eff=(i)=>Math.min(MATS[keysM[mat[i]]].ramp.length-1, src[i]);
@@ -1568,13 +1601,13 @@
   const project=(p,o)=>{ const q=proj(p, camOf(o)); return { x:q.sx, y:q.sy, d:q.d }; };
   /* the build's hair region (THE HAIR REGION above), with its fringe and ear heights resolved */
   function hairline(build){ const B=buildOf(build), D=B.D, zcOf=(zb)=>1.31+(zb-D.eyeZ)/D.zs, fz=(zc)=>D.eyeZ-pOf(zc)*RS/D.kH;
-    const HL=underHat(hairlineOf(B.b.hairStyle, Math.max(1.425, zcOf(fz(1.427))), zcOf(fz(EAR.top))), B.b.hat); return HL ? Object.assign(HL, { earBottom:zcOf(fz(EAR.bottom)) }) : null; }
+    const HL=underHat(hairlineOf(B.b.hairStyle, Math.max(1.425, zcOf(fz(1.427))), zcOf(fz(EAR.top))), B.b.hat); if(HL && B.mesh.hairline && B.mesh.hairline.templeY!=null) HL.templeY=B.mesh.hairline.templeY; return HL ? Object.assign(HL, { earBottom:zcOf(fz(EAR.bottom)) }) : null; }
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
     rig:'characterIsoRig12', pass:12, revision:'12.4', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
-    OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_TONE, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
+    OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_TONE, STUBBLE, HAT_BAND, clearCache:()=>{ for(const k in _cache) delete _cache[k]; }, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
     GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, HAIR_UNDER, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
     clipDef, clipNames, uOf, modeOf, buildOf, baseIntent, intentOf, solve, evalClip, rockDelta, counterLean, pinsOf, exportLocals,
