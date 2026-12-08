@@ -117,6 +117,13 @@ shading rule the bake has to carry (see 7).
 15. **Anchors** (`tools/anchors.cjs`): the head, crown, palm, carry, back and seat marks on the ten core bodies at
     every head size (8 headings) and in every stance over the idle loop, with the measurements in
     `renders/proof/anchors.json`. Head size scales the mesh on the head bone, not a bone: no socket moves.
+16. **Who reads as the same person** (`tools/likeness.cjs`, 12.4). Every pair of the cast across cuts (the villagers
+    of the outfits table, Armand Chiasson from `armandBody`, the default player), at S and SE, 1x: 0.30 x silhouette
+    overlap + 0.70 x the colour of three bands (head and hat, torso, legs). Two people of one place count double in
+    the ranking, and the default player is of every place. **Gate: no two people of the same place at 0.62 or
+    above.** The changes that clear it are clothes only, existing colours only, in `data/villagers.proposal.json`
+    under `likeness.changes`; the sheets draw them and `renders/villagers/report.json` `importList` lists them for the
+    outfits table, which this kit does not edit. Results and the ranked tables: `renders/villagers/likeness.json`.
 
 Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `lookAt()` (`LOOK`), seven head shapes
 (`HEADS`), and the fidgets shift, scratch, hands on hips, look around, hands in pockets and shade the eyes.

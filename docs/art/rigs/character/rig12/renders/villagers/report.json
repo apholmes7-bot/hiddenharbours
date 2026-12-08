@@ -2495,66 +2495,115 @@
  "importList": [
   {
    "key": "orrin_vale",
+   "kind": "clothes",
    "change": "set outfit.hatCol to \"teal\" (the row says \"oat\")",
    "why": "owner decision"
   },
   {
+   "key": "lionel_cormier",
+   "kind": "clothes",
+   "change": "set outfit.hatCol to \"white\" (the row says \"rust\")",
+   "why": "likeness: Wendell, Lionel and Leo were three dark blue-greys under a rust cap at Nine Mile Creek. Lionel is the one whose line is least tied to the cap: slate coveralls stay; a white ball cap sits far from his brown hair."
+  },
+  {
+   "key": "dougie_macneil",
+   "kind": "clothes",
+   "change": "set outfit.apronCol to \"rubber\" (the row says \"orange\")",
+   "why": "likeness: Monique and Dougie were both orange under teal at St Peters. Monique keeps the orange oilskins and teal toque of her line; Dougie's gutting apron goes to dark rubber, over the same red shirt and teal cap."
+  },
+  {
+   "key": "alma_boudreau",
+   "kind": "clothes",
+   "change": "set outfit.hatCol to \"teal\" (the row says \"navy\")",
+   "why": "likeness: Yvette and Alma were both red under navy at Nine Mile Creek. Alma keeps her red knit jumper; her kerchief goes to teal. Oat scored the same but on her white hair it read as a bald head."
+  },
+  {
+   "key": "claudette_boudreau",
+   "kind": "clothes",
+   "change": "set outfit.outfit to \"plum\" (the row says \"moss\")",
+   "why": "likeness: Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Her line says moss green, so this one changes a signature."
+  },
+  {
+   "key": "vey_corren",
+   "kind": "clothes",
+   "change": "set outfit.shirt to \"sky\" (the row says \"moss\")",
+   "why": "likeness: Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella."
+  },
+  {
+   "key": "odile_marchand",
+   "kind": "clothes",
+   "change": "set outfit.outfit to \"plum\" (the row says \"teal\")",
+   "why": "likeness: Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to plum."
+  },
+  {
    "key": "angus_gillis",
+   "kind": "person data",
    "change": "move hair \"ginger\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "alban_doucet",
+   "kind": "person data",
    "change": "move hair \"salt\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "lionel_cormier",
+   "kind": "person data",
    "change": "move hair \"brown\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "dan_peters",
+   "kind": "person data",
    "change": "move hair \"black\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "mara_fenwick",
+   "kind": "person data",
    "change": "move hair \"grey\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "tobin_rell",
+   "kind": "person data",
    "change": "move hair \"black\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "elsi_brindle",
+   "kind": "person data",
    "change": "move hair \"ginger\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "orrin_vale",
+   "kind": "person data",
    "change": "move hair \"grey\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "nella_tarn",
+   "kind": "person data",
    "change": "move hair \"black\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "vey_corren",
+   "kind": "person data",
    "change": "move hair \"black\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "ione_merrow",
+   "kind": "person data",
    "change": "move hair \"white\" to the person row",
    "why": "a person trait on a clothes row"
   },
   {
    "key": "pell_wickett",
+   "kind": "person data",
    "change": "move hair \"sand\" to the person row",
    "why": "a person trait on a clothes row"
   }

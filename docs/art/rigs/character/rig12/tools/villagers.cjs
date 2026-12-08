@@ -26,7 +26,8 @@ const before = (p) => A.normBuild(Object.assign({}, A.BUILDS[p.base], p.outfit, 
 const BODY = ['shape', 'age', 'height', 'weight', 'sex', 'frame'];
 /* 12.4: clothes decided by the owner that main's row does not hold yet (Orrin's ochre cap), and the colours they need. In memory only. */
 for (const [axis, ramps] of Object.entries(PROP.castRampsToAdd || {})) for (const [key, ramp] of Object.entries(ramps)) { C.palettes[TABLE[axis]][key] = ramp.slice(); if (C.OPTIONS[axis].indexOf(key) < 0) C.OPTIONS[axis].push(key); }
-const DECIDED = PROP.outfitDecisions || {};
+/* 12.4: with the clothes proposed by the likeness check (data `likeness.changes`, tools/likeness.cjs) laid over them */
+const LIKE = (PROP.likeness || {}).changes || {}, DECIDED = Object.assign({}, PROP.outfitDecisions || {}); for (const [k, c] of Object.entries(LIKE)) if (c.clothes) DECIDED[k] = Object.assign({}, DECIDED[k] || {}, c.clothes);
 const after = (p) => { const q = PROP.people[p.key] || {}, o = Object.assign({}, C.BUILDS[p.base], p.outfit, DECIDED[p.key] || {}, { label: p.name });
   if (q.body) { if (q.body.core !== p.base || C.CAST10.indexOf(q.body.core) < 0) problems.push(p.key + ': body.core "' + q.body.core + '" is not the core body the outfits table gives (' + p.base + ')'); for (const f of BODY) { if (q.body[f] == null) problems.push(p.key + ': body.' + f + ' missing'); o[f] = q.body[f]; } } if (q.head) o.head = q.head; return C.normBuild(o, { headSize: q.headSize, stance: q.stance }); };
 const plain = (p) => C.normBuild(Object.assign({}, C.BUILDS[p.base], p.outfit, DECIDED[p.key] || {}, { label: p.name }));
@@ -80,9 +81,9 @@ report.materials = K.materialsReport(C, PEOPLE.map((p) => [p.key, after(p)]));
 { const per = {}; let total = 0; for (const p of PEOPLE) { per[p.key] = K.specksList(C, after(p)); total += per[p.key].total; }
   /* 12.4: what the local team changes on main's outfits table when person data is split out (this kit does not edit that table) */
   { const TRAITS = ['hair', 'hairStyle', 'beard', 'skin', 'eyes', 'eyeShape', 'head', 'shape', 'age', 'height', 'weight', 'sex', 'frame'], list = [];
-    for (const [k, d] of Object.entries(DECIDED)) for (const [f, v] of Object.entries(d)) { const row = OUT.characters.find((c) => c.key === k); list.push({ key: k, change: 'set outfit.' + f + ' to "' + v + '" (the row says "' + (row && row.outfit && row.outfit[f]) + '")', why: 'owner decision' }); }
+    for (const [k, d] of Object.entries(DECIDED)) for (const [f, v] of Object.entries(d)) { const row = OUT.characters.find((c) => c.key === k); if (!row) continue; list.push({ key: k, kind: 'clothes', change: 'set outfit.' + f + ' to "' + v + '" (the row says "' + (row && row.outfit && row.outfit[f]) + '")', why: LIKE[k] && LIKE[k].clothes && LIKE[k].clothes[f] === v ? 'likeness: ' + LIKE[k].why : 'owner decision' }); }
     for (const [axis, ramps] of Object.entries(PROP.castRampsToAdd || {})) for (const [key, ramp] of Object.entries(ramps)) list.push({ key: 'castRamps', change: 'add ' + axis + ' "' + key + '"', ramp, why: 'the colour the decision above needs; cast only, not offered to the creator' });
-    for (const c of OUT.characters) if (c.outfit && typeof c.outfit === 'object') for (const f of TRAITS) if (c.outfit[f] != null) list.push({ key: c.key, change: 'move ' + f + ' "' + c.outfit[f] + '" to the person row', why: 'a person trait on a clothes row' });
+    for (const c of OUT.characters) if (c.outfit && typeof c.outfit === 'object') for (const f of TRAITS) if (c.outfit[f] != null) list.push({ key: c.key, kind: 'person data', change: 'move ' + f + ' "' + c.outfit[f] + '" to the person row', why: 'a person trait on a clothes row' });
     report.importList = list; }
   report.specks = { cleanUp: 'DELETED in 12.4; these are the lone lit pixels still in the picture after the mesh fixes (LONE) and the shading rule (LONE_TONE)', counted: 'idle frame 0 at 8 headings per villager as proposed, cell pixels [x, y] per heading', total, per }; }
 /* the cap-and-beard faces, like for like: the same outfit on rig 10.3 (left) and on rig 12.4 as proposed (right), E SE S SW W */
