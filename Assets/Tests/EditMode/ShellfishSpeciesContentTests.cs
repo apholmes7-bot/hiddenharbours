@@ -164,7 +164,14 @@ namespace HiddenHarbours.Tests.EditMode
         public void PickingBeds_HaveValidTuningUniqueIdsAndKnownRegions()
         {
             var beds = LoadAll<PickingBedDef>();
-            Assert.AreEqual(2, beds.Count, "the first shore-picking content is exactly two beds");
+            // The two first-slice beds on the bar-head flats, plus the four placed on the south-west ledge
+            // run with stand-in wrack markers (PickingBedHostTests pins those).
+            CollectionAssert.AreEquivalent(new[]
+            {
+                "pickingbed.st_peters_mussels", "pickingbed.st_peters_oysters",
+                "pickingbed.st_peters_west_trail_mussels", "pickingbed.st_peters_west_ledge_mussels",
+                "pickingbed.st_peters_ledge_bench_mussels", "pickingbed.st_peters_west_trail_oysters",
+            }, beds.ConvertAll(bed => bed.Id), "the shore-picking content is exactly these beds");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var regions = LoadAll<RegionDef>();
             foreach (PickingBedDef bed in beds)

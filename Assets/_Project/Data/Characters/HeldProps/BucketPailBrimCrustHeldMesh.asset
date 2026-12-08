@@ -324,6 +324,7 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: brim
   BucketCatch: crust
+  FlatTones: 1
 --- !u!43 &8843413606185777036
 Mesh:
   m_ObjectHideFlags: 0

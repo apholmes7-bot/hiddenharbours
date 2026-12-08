@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Aero Sleeper Semi
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: a958a2d33bd1a9b48a14d42c3619d9ee, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: a9f3ee8d4a3343f5a5967264a42483cf, type: 2}
+  - {fileID: 11400000, guid: b7b9750ea00742b6bff5763abdfbc42f, type: 2}
+  - {fileID: 11400000, guid: 27996a8fd2884d2aa753aaad22750f9e, type: 2}
+  - {fileID: 11400000, guid: 1706c547c4bf4123822ab471d1a2443c, type: 2}
   MassKg: 8200
   MaxSpeedMetersPerSecond: 12
   MaxReverseSpeedMetersPerSecond: 3.5

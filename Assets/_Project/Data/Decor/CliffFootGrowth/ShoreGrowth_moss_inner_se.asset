@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d2e4ed009149c590d08ff629d7dad4, type: 3}
+  m_Name: ShoreGrowth_moss_inner_se
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ShoreGrowthDef
+  Id: decor.cliff_foot_moss_inner_se
+  Kind: moss
+  Piece: inner_se
+  Role: tile
+  Sprite: {fileID: 21300000, guid: 10f75aedbcbc1054f9c4f6a762dfe503, type: 3}
+  SizePx: {x: 64, y: 64}
+  Corners: 01000000010000000000000001000000
+  Coverage: 0.74

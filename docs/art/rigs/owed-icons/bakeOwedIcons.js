@@ -11,7 +11,7 @@
      olive), trimmed.
    · soft-shell clam: Shellfish2.renderPlate, the rig's own clam plate with its siphon, trimmed.
    · oyster, blue mussel, sea scallop: the rig has no plate for them, so shellPlate() draws each by the clam
-     plate's law (lit from the upper left down the kind's own Shellfish2 PAL ramp, the 4x4 dither, growth
+     plate's law (lit from the upper left down the kind's own Shellfish2 PAL ramp in flat steps (the 4x4 dither before the 2026-12-05 ruling), growth
      lines as the margin scaled about the beak, a step darker), on the kind's own outline: the oyster long,
      rough and irregular; the mussel a dark blue-black wedge from a pointed beak with a pale sheen; the
      scallop a ribbed fan with two ears at the hinge. Sizes follow Shellfish2.SIZES at SHELL_SCALE (the mussel larger, so it is not a smudge).
@@ -67,7 +67,9 @@ const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), pa
 const hsh = (x, y, s) => { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1274126177)) | 0; h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 // spec: inside(u, v) on u, v in [-1, 1] (u along the length, v across, +v the hinge side, drawn up);
 // beak [u, v]; rings (gauge fractions); tone(u, v, x, y, base) may shift a pixel's ramp step (ribs, sheen)
+// flat (the shellfish rig's FLAT_TONES, owner ruling 2026-12-05): each pixel takes its NEARER ramp step, no dither
 function shellPlate(kind, spec) {
+  const ft = !!(S.FLAT_TONES && S.FLAT_TONES.on);
   const Z = S.SIZES[kind], k = 32 * SHELL_SCALE[kind], rx = Z.len / 2 * k, ry = Z.wid / 2 * k;
   const W = Math.ceil(rx * 2 + 8), H = Math.ceil(ry * 2 + 8), cx = W / 2, cy = H / 2, ramp = S.PAL ? S.PAL[kind] : null;
   const R = (spec.ramp || ramp).map(hex);
@@ -81,7 +83,7 @@ function shellPlate(kind, spec) {
     tg[i] = gauge(px, py); const [u, v] = uv(px, py);
     let pos = 2.2 - 1.6 * (0.55 * u - 0.75 * v) - 0.6 * (u * u + v * v);
     if (spec.tone) pos += spec.tone(u, v, x, y, tg[i]);
-    const b = Math.floor(pos); lo[i] = Math.max(1, Math.min(3, b)); kk[i] = Math.max(0, Math.min(4, b + ((pos - b) > BAYER[x & 3][y & 3] ? 1 : 0)));
+    const b = Math.floor(pos); lo[i] = Math.max(1, Math.min(3, b)); kk[i] = Math.max(0, Math.min(4, ft ? Math.round(pos) : b + ((pos - b) > BAYER[x & 3][y & 3] ? 1 : 0)));
   }
   const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && kk[y * W + x] >= 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -129,13 +131,18 @@ const SHELLS = {
       const a = Math.atan2(u, 0.98 - v); return (Math.floor((a + 2) * 9) % 2 === 0) ? 0.5 : -0.5; } },
 };
 
-const done = [];
-for (const sp of Object.keys(ICON_SCALE)) {
-  const rgba = F.render(2, { species: sp, rest: 'deck', frame: 0, scale: ICON_SCALE[sp] });
-  done.push(writePng(path.join(ROOT, ICON_CELLS, `FishIconCell_${sp}.png`), F.W, F.H, rgba));
+// every picture this bake draws, { file (repo-relative), w, h, rgba }, without writing (tools/flat-tones/bake-catch-pictures.cjs
+// compares them with the committed icons)
+function pictures() {
+  const out = [], put = (file, w, h, rgba) => out.push({ file, w, h, rgba });
+  const iconOf = (leaf, img, W, H) => { const t = trim(img, W, H, 1); put(`${ICONS}/ShellIcon_${leaf}.png`, t.w, t.h, t.rgba); };
+  for (const sp of Object.keys(ICON_SCALE))
+    put(`${ICON_CELLS}/FishIconCell_${sp}.png`, F.W, F.H, F.render(2, { species: sp, rest: 'deck', frame: 0, scale: ICON_SCALE[sp] }));
+  iconOf('lobster', C.renderPlate('lobster', LOBSTER_SCALE), C.PW, C.PH);
+  iconOf('rock_crab', recolour(C.renderPlate('crab', CRAB_SCALE), CRAB_TO_DECK), C.PW, C.PH);
+  iconOf('soft_shell_clam', S.renderPlate('clam', CLAM_SCALE), S.PW, S.PH);
+  for (const [leaf, spec] of Object.entries(SHELLS)) { const p = shellPlate(spec.kind, spec); iconOf(leaf, p.rgba, p.W, p.H); }
+  return out;
 }
-done.push(icon('lobster', C.renderPlate('lobster', LOBSTER_SCALE), C.PW, C.PH));
-done.push(icon('rock_crab', recolour(C.renderPlate('crab', CRAB_SCALE), CRAB_TO_DECK), C.PW, C.PH));
-done.push(icon('soft_shell_clam', S.renderPlate('clam', CLAM_SCALE), S.PW, S.PH));
-for (const [leaf, spec] of Object.entries(SHELLS)) { const p = shellPlate(spec.kind, spec); done.push(icon(leaf, p.rgba, p.W, p.H)); }
-console.log(done.join('\n'));
+module.exports = { pictures, shellPlate, SHELLS };
+if (require.main === module) console.log(pictures().map(p => writePng(path.join(ROOT, p.file), p.w, p.h, p.rgba)).join('\n'));

@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Utility Quad 4x4
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 65940ec0a9c03aa4db75a8373e137abe, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 70cb38e3ee704133aba23aabc643ee44, type: 2}
+  - {fileID: 11400000, guid: e9f137fe6dfc436fa9d60c0e0cd38515, type: 2}
+  - {fileID: 11400000, guid: 014a079f6c4d4603b689f68896919b1e, type: 2}
+  - {fileID: 11400000, guid: 7c44e6dae994429f8e608c0675f315fb, type: 2}
   MassKg: 300
   MaxSpeedMetersPerSecond: 9
   MaxReverseSpeedMetersPerSecond: 3

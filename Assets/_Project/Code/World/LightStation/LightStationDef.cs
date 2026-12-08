@@ -135,5 +135,26 @@ namespace HiddenHarbours.World
 
         [Tooltip("Steps the spill falls off in, for the pixel look.")]
         [Range(1, 8)] public int GlassSpillBands = 3;
+
+        [Header("The rooms inside (seamless interiors, ADR 0036)")]
+        [Tooltip("The interior room (an Interiors.json key) the keepers' house ground floor draws: sitting room, hall " +
+                 "and stair, kitchen, bathroom. Changing the art is changing this key and rebuilding the prefab.")]
+        public string ResidenceRoomKey = "";
+
+        [Tooltip("The interior room the keepers' house upper storey draws: two bedrooms and the landing round the " +
+                 "stairwell.")]
+        public string ResidenceUpperRoomKey = "";
+
+        [Tooltip("The interior room the tower's ground room draws: the round room, the spiral stair up to a closed " +
+                 "hatch (no lamp room). Empty leaves the tower solid.")]
+        public string TowerRoomKey = "";
+
+        [Tooltip("The keepers' house is entered by knocking: its side doorway is built closed, and only the keeper " +
+                 "relationship opens it (owner ruling). Copied into the prefab by its builder; rebuild after changing.")]
+        public bool ResidenceDoorShut = true;
+
+        [Tooltip("Stand the keepers' house and the tower as their walk-in prefabs in the scene, in place of the solid " +
+                 "buildings. Read by the St Peters light station layer-refresh step: tick, then apply that step.")]
+        public bool StandRoomsInScene;
     }
 }

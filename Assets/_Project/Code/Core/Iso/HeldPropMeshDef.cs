@@ -162,6 +162,18 @@ namespace HiddenHarbours.Core
         [Tooltip("The bucket rig's catch group: fish / shell / crust. Empty when the fill is empty.")]
         public string BucketCatch = "";
 
+        [Header("Look")]
+        [Tooltip("Flat stepped tones (owner ruling 2026-12-05: no dots on any art). True packs the flat " +
+                 "dither weight for every face ramp, which the facet shader reads as 'take the nearer " +
+                 "step', so each face shows one ramp colour; a tone build's DitherScale cannot bring the " +
+                 "dither back. False keeps the rig's own weights: the old look, and the default, so a def " +
+                 "is unchanged until it is switched.")]
+        public bool FlatTones;
+
+        /// <summary>The dither weight a <see cref="FlatTones"/> def packs: the facet shader and the reference
+        /// rasteriser read weight 0 as the half-step threshold, the nearer ramp step whatever the Bayer cell.</summary>
+        public const float FlatToneDitherWeight = 0f;
+
         /// <summary>One plotted line, sampled the way its rig samples it.</summary>
         [Serializable]
         public struct Line

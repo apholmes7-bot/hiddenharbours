@@ -1,0 +1,213 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcBoatGearWholesaler",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "boatGearWholesaler",
+ "id": "structure.nmc_boat_gear_wholesaler",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 32,
+  "sunRes": 64
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": [
+  -148.4,
+  235.9
+ ],
+ "footprintMetres": {
+  "eastWest": 12,
+  "northSouth": 9
+ },
+ "seller": "seller.nmc_boat_gear_wholesaler",
+ "home": null,
+ "structure": null,
+ "shell": "NmcBuildingShells.BoatGearWholesaler (step 22)",
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -2.893,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcBoatGearWholesaler_exterior.png",
+   "sprite": "NmcBoatGearWholesaler_exterior",
+   "w": 413,
+   "h": 414,
+   "pivotPx": [
+    206,
+    305
+   ],
+   "pivotUnity": [
+    0.499,
+    0.263
+   ],
+   "worldUnits": [
+    12.906,
+    12.938
+   ],
+   "doorPx": [
+    206,
+    422.2
+   ],
+   "words": [
+    {
+     "id": "words.nmc_boat_gear_wholesaler",
+     "cornersPx": [
+      [
+       298.8,
+       298.4
+      ],
+      [
+       113.2,
+       298.4
+      ],
+      [
+       113.2,
+       315.6
+      ],
+      [
+       298.8,
+       315.6
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "lamp.sign0",
+     "atPx": [
+      271.6,
+      295.4
+     ]
+    },
+    {
+     "id": "lamp.sign1",
+     "atPx": [
+      140.4,
+      295.4
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcBoatGearWholesaler_night.png",
+   "sprite": "NmcBoatGearWholesaler_night",
+   "w": 413,
+   "h": 414,
+   "pivotPx": [
+    206,
+    305
+   ],
+   "pivotUnity": [
+    0.499,
+    0.263
+   ],
+   "worldUnits": [
+    12.906,
+    12.938
+   ],
+   "litPixels": 17066,
+   "note": "windows lit and lamps on: over the exterior from sunset to sunrise while the place is open or lived in"
+  },
+  "nightLamps": {
+   "file": "NmcBoatGearWholesaler_nightLamps.png",
+   "sprite": "NmcBoatGearWholesaler_nightLamps",
+   "w": 413,
+   "h": 414,
+   "pivotPx": [
+    206,
+    305
+   ],
+   "pivotUnity": [
+    0.499,
+    0.263
+   ],
+   "worldUnits": [
+    12.906,
+    12.938
+   ],
+   "litPixels": 8839,
+   "note": "the sign and its lamps only, windows dark: the shop shut for the night"
+  },
+  "cutaway": {
+   "file": "NmcBoatGearWholesaler_cutaway.png",
+   "sprite": "NmcBoatGearWholesaler_cutaway",
+   "w": 394,
+   "h": 252,
+   "pivotPx": [
+    197,
+    148
+   ],
+   "pivotUnity": [
+    0.5,
+    0.413
+   ],
+   "worldUnits": [
+    12.313,
+    7.875
+   ],
+   "doorPx": [
+    197,
+    265.2
+   ]
+  }
+ },
+ "lettering": [
+  {
+   "sprite": "exterior",
+   "id": "words.nmc_boat_gear_wholesaler",
+   "text": "BOAT GEAR WHOLESALE",
+   "lines": [
+    "BOAT GEAR WHOLESALE"
+   ],
+   "boardPx": [
+    113,
+    298,
+    298,
+    315
+   ],
+   "painted": 278,
+   "ink": "#2a3d53"
+  }
+ ],
+ "specksCleaned": {
+  "exterior": 237,
+  "cutaway": 2
+ },
+ "door": {
+  "wall": "S",
+  "world": [
+   -148.4,
+   231.4
+  ],
+  "note": "the shell’s DoorWorld (NmcBuildingShells): the threshold; the art’s door lands on it"
+ },
+ "anchors": {
+  "door": [
+   0,
+   5.7,
+   0
+  ],
+  "threshold": [
+   0,
+   4.5,
+   0.15
+  ],
+  "laneDoor": null,
+  "backDoor": null,
+  "loading": [
+   -3.25,
+   5.7,
+   0
+  ],
+  "note": "local X = -(shell x), local Y = -(shell y); the pivot is the shell centre, world (-148.4, 235.9)"
+ }
+}

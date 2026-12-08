@@ -24,14 +24,15 @@
   });
   // ---- surfaces: u along the face (or e), v up it (or n), metres ---------------------------------------------------------------------------
   Object.assign(TEX, {
-    boardsE: (u, v) => { const j = fl(v / 0.14); if (md(v, 0.14) < 0.016) return -1; const h = hsh(j, fl(u / 2.4 + j * 0.37), 301); return h < 0.2 ? -1 : h > 0.86 ? 1 : 0; },
-    boardsN: (u, v) => { const i = fl(u / 0.14); if (md(u, 0.14) < 0.016) return -1; const h = hsh(i, fl(v / 2.4 + i * 0.37), 302); return h < 0.2 ? -1 : h > 0.86 ? 1 : 0; },
-    clap: (u, v) => { const m = md(v, 0.13); return m < 0.022 ? -1 : m > 0.112 ? 1 : 0; },
-    shingle: (u, v) => { const r = fl(v / 0.15), uo = u + hsh(r, 5, 303) * 0.4, w = 0.13 + 0.1 * hsh(fl(uo / 0.2), r, 304), i = fl(uo / w); if (md(v, 0.15) < 0.022) return -2; if (md(uo, w) < 0.02) return -1; const h = hsh(i, r, 305); return h < 0.26 ? -1 : h > 0.8 ? 1 : 0; },
-    roofSh: (u, v) => { const r = fl(v / 0.18), uo = u + (r & 1) * 0.16; if (md(v, 0.18) < 0.022) return -1; const h = hsh(fl(uo / 0.32), r, 306); return h < 0.22 ? -1 : h > 0.84 ? 1 : 0; },
-    fieldstone: (u, v) => { const j = fl(v / 0.24), uo = u + hsh(j, 6, 307) * 0.6, w = 0.24 + 0.32 * hsh(fl(uo / 0.4), j, 308), i = fl(uo / w); if (md(v, 0.24) < 0.03 || md(uo, w) < 0.03) return -2; const h = hsh(i, j, 309); return h < 0.3 ? -1 : h > 0.72 ? 1 : 0; },
-    flag: (u, v) => { const j = fl(v / 0.62), uo = u + hsh(j, 9, 310) * 0.9, w = 0.5 + 0.55 * hsh(fl(uo / 0.8), j, 311), i = fl(uo / w); if (md(v, 0.62) < 0.03 || md(uo, w) < 0.03) return -2; const h = hsh(i, j, 312); return h < 0.24 ? -1 : h > 0.8 ? 1 : 0; },
-    cover: (u, v) => (Math.abs(u) < 0.02 || md(v, 0.55) < 0.018) ? -1 : 0,
+    // flat tones (ruled 12-05): texture is whole boards, courses and stones one step lighter or darker, never a joint line or a single pixel
+    boardsE: (u, v) => { const j = fl(v / 0.14), h = hsh(j, fl(u / 2.4 + j * 0.37), 301); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    boardsN: (u, v) => { const i = fl(u / 0.14), h = hsh(i, fl(v / 2.4 + i * 0.37), 302); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    clap: (u, v) => md(v, 0.26) < 0.13 ? 0 : -1,
+    shingle: (u, v) => { const r = fl(v / 0.15), uo = u + hsh(r, 5, 303) * 0.4, w = 0.2 + 0.14 * hsh(fl(uo / 0.34), r, 304), i = fl(uo / w), h = hsh(i, r, 305); return h < 0.3 ? -1 : h > 0.78 ? 1 : 0; },
+    roofSh: (u, v) => { const r = fl(v / 0.18), uo = u + (r & 1) * 0.16, h = hsh(fl(uo / 0.32), r, 306); return h < 0.28 ? -1 : h > 0.8 ? 1 : 0; },
+    fieldstone: (u, v) => { const j = fl(v / 0.24), uo = u + hsh(j, 6, 307) * 0.6, w = 0.24 + 0.32 * hsh(fl(uo / 0.4), j, 308), i = fl(uo / w), h = hsh(i, j, 309); return h < 0.34 ? -1 : h > 0.7 ? 1 : 0; },
+    flag: (u, v) => { const j = fl(v / 0.62), uo = u + hsh(j, 9, 310) * 0.9, w = 0.5 + 0.55 * hsh(fl(uo / 0.8), j, 311), i = fl(uo / w), h = hsh(i, j, 312); return h < 0.3 ? -1 : h > 0.76 ? 1 : 0; },
+    cover: (u, v) => md(v, 1.1) < 0.55 ? 0 : -1,
   });
 
   // ---- walls with openings: the stores' wall(), on any outline --------------------------------------------------------------------------
@@ -140,7 +141,7 @@
   function umbrella(C, e, n, z, r, h, m, m2) { cyl(C, e, n, 0.03, z, z + h, 6, 'wood', { tag: 'umbrella.pole' }); const k = 8, zr = z + h - 0.5, zs = zr - 0.16, Q = [];
     for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI; Q.push([e + Math.cos(a) * r, n + Math.sin(a) * r]); }
     for (let i = 0; i < k; i++) { const a = Q[i], b = Q[(i + 1) % k], mm = i % 2 ? (m2 || m) : m; F(C, [[a[0], a[1], zr], [b[0], b[1], zr], [e, n, z + h - 0.04]], mm, { tag: 'umbrella.canopy' });
-      F(C, [[a[0], a[1], zs], [b[0], b[1], zs], [b[0], b[1], zr], [a[0], a[1], zr]], mm, { tag: 'umbrella.valance', b: -1 }); F(C, [[b[0], b[1], zr], [a[0], a[1], zr], [e, n, z + h - 0.04]], mm, { tag: 'umbrella.under', b: -2 }); } }
+      F(C, [[a[0], a[1], zs], [b[0], b[1], zs], [b[0], b[1], zr], [a[0], a[1], zr]], mm, { tag: 'umbrella.valance', b: -1 }); } }   // one face a panel: faces are two-sided, and a second one laid on the first fights it for every other pixel
   function plant(C, e, n, z, s, bloom) { s = s || 1; cyl(C, e, n, 0.2 * s, z, z + 0.32 * s, 8, 'terra', { tag: 'plant.pot', top: 'soil' }); cyl(C, e, n, 0.3 * s, z + 0.3 * s, z + 0.62 * s, 8, 'leaf', { tag: 'plant.leaf', top: 'leaf' }); cyl(C, e, n, 0.2 * s, z + 0.62 * s, z + 0.82 * s, 7, 'leaf', { tag: 'plant.leaf', top: bloom || 'leaf', topB: bloom ? 1 : 0 }); }
   /* a corner board at [e, n], out to the sides se, sn (each -1 or 1) */
   function corner(C, e, n, z0, z1, se, sn, m) { box(C, e - 0.075 + 0.04 * se, e + 0.075 + 0.04 * se, n - 0.075 + 0.04 * sn, n + 0.075 + 0.04 * sn, z0, z1, m || 'trimW', { tag: 'wall.corner' }); }

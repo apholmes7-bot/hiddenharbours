@@ -175,7 +175,9 @@ namespace HiddenHarbours.Tests.EditMode
             // hold that to the serialized BuildingInterior (facing and door wall), turned onto the ground.
             SceneYaml scene = Scene(RoomFixturePlan.Scene);
             float step = 360f / RoomFixturePlan.CompassPoints;
-            foreach (var b in RoomFixturePlan.Rows.Select(r => (r.BuildingKey, r.BuildingRoot, r.Building, r.Door)).Distinct())
+            // A building built as a prefab (the light keepers' house) is held to its prefab below.
+            foreach (var b in RoomFixturePlan.Rows.Where(r => r.InPrefab == null)
+                                                  .Select(r => (r.BuildingKey, r.BuildingRoot, r.Building, r.Door)).Distinct())
             {
                 Doc go = scene.ChildNamed(scene.TransformOf(scene.RootNamed(b.BuildingRoot)), b.Building);
                 Doc bi = scene.ComponentsOf(go).Single(d => d.IsScript("HiddenHarbours.World.BuildingInterior"));
@@ -188,6 +190,32 @@ namespace HiddenHarbours.Tests.EditMode
                 var scenes = (RoomFixturePlan.Compass)(((Mathf.RoundToInt(bearing / step) % points) + points) % points);
                 Assert.AreEqual(scenes, b.Door, $"{b.BuildingKey}: the scene's door faces {scenes} (bearing {bearing:0.#})");
             }
+        }
+
+        [Test]
+        public void EachPrefabBuildingsDoorCompassIsItsPrefabs()
+        {
+            // The same reading as the scene's, from the prefab the rows are stood inside.
+            float step = 360f / RoomFixturePlan.CompassPoints;
+            int held = 0;
+            foreach (var b in RoomFixturePlan.Rows.Where(r => r.InPrefab != null).Select(r => (r.BuildingKey, r.InPrefab, r.Door)).Distinct())
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(b.InPrefab);
+                Assert.IsNotNull(prefab, b.InPrefab);
+                var bi = prefab.GetComponent<BuildingInterior>();
+                Assert.IsNotNull(bi, b.InPrefab + " has no BuildingInterior on its root");
+                using var so = new SerializedObject(bi);
+                float doorSign = so.FindProperty("_doorOnPlusY").boolValue ? 1f : -1f;
+                var footprint = new InteriorFootprint(Vector2.zero, 1f, 1f,
+                    so.FindProperty("_facing").intValue, so.FindProperty("_facings").intValue, 1f, doorSign);
+                Vector2 ground = footprint.ModelToWorld(new Vector2(0f, doorSign));
+                float bearing = Mathf.Atan2(ground.x, ground.y) * Mathf.Rad2Deg;
+                int points = RoomFixturePlan.CompassPoints;
+                var prefabs = (RoomFixturePlan.Compass)(((Mathf.RoundToInt(bearing / step) % points) + points) % points);
+                Assert.AreEqual(prefabs, b.Door, $"{b.BuildingKey}: the prefab's door faces {prefabs} (bearing {bearing:0.#})");
+                held++;
+            }
+            Assert.Greater(held, 0, "no plan row is stood inside a prefab");
         }
 
         [Test]

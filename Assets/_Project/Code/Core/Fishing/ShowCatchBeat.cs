@@ -57,6 +57,23 @@ namespace HiddenHarbours.Core
         public float StowSeconds;
         public float StowScrub01;
 
+        /// <summary>The stow clip per facing he stands at once back round, in the rig's order: N, NE, E, SE, S,
+        /// SW, W, NW (compass, clockwise from North; the camera looks North). Each puts the fish away on the
+        /// side of him the camera sees (the rig's <c>carryStow_&lt;facing&gt;</c>, from the turn clip's first
+        /// frame, where the step back ends). Empty = <see cref="StowClipKey"/> at every facing.</summary>
+        public string[] StowClipKeysByFacing;
+
+        /// <summary>The stow clip for the facing he stands at once back round (<paramref name="homeHeadingDegrees"/>,
+        /// compass): the nearest of <see cref="StowClipKeysByFacing"/>, else <see cref="StowClipKey"/> (also for a
+        /// NaN heading: a caller that does not know it).</summary>
+        public string StowClipFor(float homeHeadingDegrees)
+        {
+            if (StowClipKeysByFacing == null || StowClipKeysByFacing.Length == 0 || float.IsNaN(homeHeadingDegrees))
+                return StowClipKey;
+            string key = StowClipKeysByFacing[IsoFacing.HeadingToFacingIndex(homeHeadingDegrees, StowClipKeysByFacing.Length, 0f)];
+            return string.IsNullOrEmpty(key) ? StowClipKey : key;
+        }
+
         /// <summary>The seconds the whole beat takes (0 when off).</summary>
         public float SecondsNeeded => Enabled ? 2f * TurnSeconds + 2f * RaiseSeconds + ShowSeconds + StowSeconds : 0f;
 
@@ -67,6 +84,8 @@ namespace HiddenHarbours.Core
             if (!Enabled) return true;
             if (TurnSteps < 1 || WalkStepsPerCycle < 1) why = "the turn needs at least one step, the walk one footfall";
             else if (string.IsNullOrEmpty(ClipKey) || string.IsNullOrEmpty(StowClipKey)) why = "the show or the stow names no clip";
+            else if (StowClipKeysByFacing != null && Array.Exists(StowClipKeysByFacing, string.IsNullOrEmpty))
+                why = "a facing's stow names no clip";
             else if (!(TurnSeconds > 0f) || RaiseSeconds < 0f || ShowSeconds < 0f || LiftSeconds < 0f || StowSeconds < 0f)
                 why = "a show-catch length is negative (or the turn takes no time)";
             else if (LiftSeconds > ShowSeconds) why = "the lift takes longer than the show";
@@ -110,6 +129,14 @@ namespace HiddenHarbours.Core
         /// Done) it holds the stowed pose, turned home, for as long as the landing runs.
         /// </summary>
         public static bool Evaluate(in ShowCatchScript script, float seconds, out ShowCatchPose pose)
+            => Evaluate(in script, seconds, float.NaN, out pose);
+
+        /// <summary>
+        /// As <see cref="Evaluate(in ShowCatchScript, float, out ShowCatchPose)"/>, knowing the compass heading he
+        /// stands at once back round (<paramref name="homeHeadingDegrees"/>): the stow plays that facing's clip
+        /// (<see cref="ShowCatchScript.StowClipFor"/>). NaN = the one <see cref="ShowCatchScript.StowClipKey"/>.
+        /// </summary>
+        public static bool Evaluate(in ShowCatchScript script, float seconds, float homeHeadingDegrees, out ShowCatchPose pose)
         {
             pose = default;
             if (!script.Enabled || !script.IsValid(out _) || !(seconds >= 0f))
@@ -170,7 +197,7 @@ namespace HiddenHarbours.Core
             // Home again: the fish goes in front of him, out of the camera's sight, and stays there to the end of
             // the landing (the stow holds past the beat's own length).
             pose.Stage = t < script.StowSeconds ? ShowCatchStage.Stow : ShowCatchStage.Done;
-            pose.StateKey = script.StowClipKey;
+            pose.StateKey = script.StowClipFor(homeHeadingDegrees);
             float stow = script.StowSeconds > 0f ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / script.StowSeconds)) : 1f;
             pose.Scrub01 = script.StowScrub01 * stow;
             Facing(in script, 0f, ref pose);

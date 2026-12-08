@@ -24,6 +24,8 @@ MonoBehaviour:
     MeshTier: pail
     MeshSwingDegPerMetrePerSecond: 12
     MeshSwingMaxDeg: 10
+    BetweenHands: 0
+    RestGripMetres: {x: 0, y: 0, z: 0}
   - CarriableDefId: shoppingbag.paper
     Carry: buckets
     SocketLeft: carry_L
@@ -34,3 +36,24 @@ MonoBehaviour:
     MeshTier: 
     MeshSwingDegPerMetrePerSecond: 0
     MeshSwingMaxDeg: 0
+    BetweenHands: 0
+    RestGripMetres: {x: 0, y: 0, z: 0}
+  TwoHandIdleState: twoHandIdle
+  TwoHandWalkState: twoHandWalk
+  TwoHandLiftState: twoHandLift
+  TwoHandSetState: twoHandSet
+  TwoHandItem:
+    CarriableDefId: 
+    Carry: 
+    SocketLeft: carry_L
+    SocketRight: carry_R
+    BodyBone: pelvis
+    GripAbovePivotMeters: 0.26
+    DepthDeadbandMeters: 0.03
+    MeshTier: 
+    MeshSwingDegPerMetrePerSecond: 0
+    MeshSwingMaxDeg: 0
+    BetweenHands: 1
+    RestGripMetres: {x: 0, y: 0.3994, z: 0.26}
+  TwoHandLiftGripFrame: 7
+  TwoHandSetReleaseFrame: 8

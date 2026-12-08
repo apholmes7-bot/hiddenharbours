@@ -24,13 +24,16 @@
    10.3 dig blade (2026-11-20): the dig's hand keys, lean and yaw are re-authored as a stab, a lever and a lift, with a knee-bend track
    (drop), so the shovel's blade reaches the ground at the low point at every facing; its keys are laid out so each phase owns its
    share of the game's even strike sweep (stab 1 frame, blade in the ground 2, lever 2, lift 3, recovery 1). Only the dig clip changed.
+   10.3 idle pass 2 (2026-12-03): three idle fidgets added (idleLook, idlePockets, idleSky) and two re-authored in place (idleShift, idleScratch,
+   same ids and timing). Every idle fidget starts and ends on idle frame 0 and keeps both feet on their ground points (the rock in
+   idlePockets lifts a heel or a toe about the other end of the sole, which holds). idleHips and every other clip are unchanged.
    */
 (function (root) {
   'use strict';
   const C8 = root.CharacterIso10;
   if(!C8){ console.warn('characterIsoRig10.poses.js: load Art/characterIsoRig10.js first'); return; }
   C8.definePoses(function (L) {
-    const { DEG, TAU, vadd, vsub, vmul, vlen, vnorm, vlerp, vcross, clamp01, lerp, sm, seg, frac, sn, cs, bez, keys, ftab, hangC, baseIntent, bodyOf, blendIntent, fkp, mV, mTV } = L;
+    const { DEG, TAU, vadd, vsub, vmul, vlen, vnorm, vlerp, vcross, clamp01, lerp, sm, seg, frac, sn, cs, bez, keys, ftab, hangC, baseIntent, bodyOf, blendIntent, fkp, mV, mTV, mM, Rx, Rz, eul } = L;
     const G=(s)=>s==='L'?-1:1;
     const face=(I,e,b,m)=>{ I.face={ eyes:e||'open', brows:b||'flat', mouth:m||'flat' }; };
     const breath=(I,u,k)=>{ k=k==null?1:k; I.chest.pitch=(I.chest.pitch||0)-1.1*k*sn(u); I.pelvis.p[2]+=0.002*k*sn(u); I.head.pitch=(I.head.pitch||0)+0.6*k*sn(u,0.1); };
@@ -71,9 +74,37 @@
     /* the idle fidgets' clock: 0 on frame 0, 1 on the last frame (a one-shot's last frame is u = (n-1)/n) */
     const fidgetT=(u,K)=>{ const n=C8.ANIMS[K.anim].frames; return clamp01(u*n/Math.max(1,n-1)); };
     /* the idle fidgets' sizes, metres and degrees: a pixel or two at 32 px/m */
-    const IDLE_FX={ shiftX:0.030, shiftDrop:0.006, hipRoll:2.5, stepOut:0.035, stepFwd:0.020, stepLift:0.030,
-      scratchX:-0.040, scratchBack:0.260, scratchUp:-0.020, rub:0.018, scratchElLow:[0.05,-0.8,-0.6], scratchElEar:[0.3,0.45,-1], scratchEl:[0.4,0.2,1], scratchChest:[-0.06,0.12,0.30], scratchEar:[0.12,-0.05,-0.08], scratchNod:6, scratchTilt:5,
+    /* 10.3 idle pass 2 (2026-12-03): the shift is foot to foot with both feet planted (shiftKeys: -1 the weight on the left foot, +1 on the
+       right). The scratch's hand rides up the front of the chest to the jaw with the elbow low and out (not back: in profile a back pole
+       stuck it out behind the body), then over the temple to behind the crown, the elbow rising out to the side only over the last
+       stretch (armPath: even speed along the path). Before, the pole flipped from down to up past the ear: 80 deg at the shoulder in one
+       frame, and the frame before it held the arm out level like a pointing arm. */
+    const IDLE_FX={ shiftX:0.034, shiftDrop:0.008, hipRoll:3.0, shiftKeys:[[0,0],[0.27,-1],[0.40,-1],[0.64,1],[0.78,1],[1,0]],
+      scratchX:-0.040, scratchBack:0.260, scratchUp:0.020, rub:0.018, scratchElLow:[0.6,0,-0.8], scratchElEar:[0.6,0.6,-0.5], scratchEl:[0.9,0.3,-0.2], scratchChest:[-0.04,0.08,0.30], scratchEar:[0.14,0.04,0.04], scratchNod:6, scratchTilt:5,
       hipsOut:0.060, hipsBack:0.020, hipsUp:0.060, hipsEl:[1,-0.5,0.1], leanBack:5, hipsFwd:0.012 };
+    /* idleLook: the turn in degrees (+ the figure's right), keyed over the clip: to the left, across to the right, on round over the right shoulder,
+       back; split over the body from the hips up (the shares sum to 1), the eyes leading past eyesAt deg */
+    const IDLE_LOOK={ keys:[[0,0],[0.14,-55],[0.29,-55],[0.48,50],[0.57,50],[0.69,125],[0.81,125],[1,0]],
+      split:{ pelvis:0.08, spine:0.16, chest:0.20, neck:0.24, head:0.32 }, eyesAt:20, outUp:-2, backDown:4 };
+    /* idlePockets: hands in, one rock up onto the toes and back onto the heels (rock: +1 the heels up by toe deg, -1 the toes up by heel deg),
+       hands out. The palm sits in the front pocket: from the hip joint, out, forward and down (m). */
+    const IDLE_POCKETS={ handsIn:[0.03,0.24], handsOut:[0.76,0.97], rock:[[0,0],[0.24,0],[0.36,1],[0.48,0],[0.59,-1],[0.71,0],[1,0]],
+      toe:14, heel:11, fwd:0.024, back:0.022, lean:2.5, pocket:[0.035,0.065,-0.055], el:[0.7,-0.8,-0.1], elHang:[0.12,-1,-0.1] };
+    /* idleSky: the right hand up to the brow as a visor, the head tipped up, a look along the sky to the left and the right, then down.
+       brow: the palm's place from the head centre (m: the figure's right, forward, up); chest (from the hanging hand) and chin (from the brow): the hand's
+       path on the way up, with an elbow pole at each (chest frame) */
+    const IDLE_SKY={ up:[0.03,0.38], down:[0.68,0.97], pitch:-14, neckShare:0.4, lean:3, scan:[[0,0],[0.38,0],[0.48,-18],[0.60,16],[0.68,16],[0.78,0],[1,0]],
+      brow:[0.03,0.075,0.06], chest:[-0.04,0.14,0.26], chin:[0.03,0.06,-0.13], elHang:[0.12,-1,-0.1], elChest:[0.35,-0.6,-0.7], elChin:[0.8,-0.1,-0.6], elBrow:[1,0.05,-0.15], eyesAt:8 };
+    /* a planted foot rocked about its toe (pitch > 0, the heel up) or its heel (pitch < 0, the toe up): the ankle that keeps that ground
+       point where it was, the foot's yaw included (the sole lengths are footPivot's) */
+    function rockFoot(p,yaw,pitch,fk,h){ if(!pitch) return p.slice(); fk=fk||1; const o=[0, pitch>0 ? 0.178*fk : -0.083*fk, -h], Ry0=Rz(-(yaw||0)*DEG);
+      return vadd(p, vsub(mV(Ry0,o), mV(mM(Ry0, Rx(-pitch*DEG)), o))); }
+    /* a hand raised along a path of chest-frame points P with elbow poles E, at share q of the path's length: an even speed along the whole
+       path (keys() eases every segment, which bunched a lift's travel into one frame), the pole blended by the same measure. q is eased once
+       over the whole lift, half smoothstep, so the arm starts and stops softly without a fast middle. */
+    function armPath(up,P,E){ const q=lerp(up, sm(up), 0.5), d=[0]; for(let i=1;i<P.length;i++) d.push(d[i-1]+vlen(vsub(P[i],P[i-1])));
+      const at=d[d.length-1]*clamp01(q); let i=1; while(i<P.length-1 && at>d[i]) i++;
+      const f=clamp01((at-d[i-1])/((d[i]-d[i-1])||1e-9)); return { c:vlerp(P[i-1],P[i],f), el:vlerp(E[i-1],E[i],f) }; }
     /* show the catch: the share of the clip the raise takes (the rest is the lift), the left palm's path on the Fisher (mid, top, peak),
        its elbow pole from the hang to the top, the rod's grip and pitch from the landing's last to the show, and the lean and chin */
     const SHOW_FX={ topAt:8/12, mid:[-0.36,0.18,1.10], top:[-0.42,0.05,1.57], peak:[-0.42,0.05,1.69], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
@@ -248,6 +279,54 @@
       I.meta.handoff = rev ? { from:cab?'astride(bench) f0':'astride f0', to:'idle f0 at xOff' } : { from:'idle f0 at xOff', to:cab?'astride(bench) f0':'astride f0' };
     }
 
+    /* ================= 10.3 player clips (2026-12-06): the two-hand carry, picking shellfish, the bench ================= */
+    /* the elbow pole the solver takes when a clip gives none (an arm in its idle hang) */
+    const hangEl=(s)=>[G(s)*0.12,-1,-0.1];
+    /* a crouch toward the ground with the feet where they stand, at weight c: the pelvis down (sink) and back, tipped forward (tilt), the
+       spine and chest bowed over (lean, chest), the neck lifting the face back (neck) and the head looking down at the work (chin) */
+    function crouchBody(I,K,c,T){ if(!(c>0)) return;
+      I.pelvis.p=[I.pelvis.p[0], I.pelvis.p[1]-T.back*K.k.l*c, I.pelvis.p[2]-T.sink*K.k.l*c]; I.pelvis.pitch=(I.pelvis.pitch||0)+T.tilt*c;
+      I.spine.pitch=(I.spine.pitch||0)+T.lean*c; I.chest.pitch=(I.chest.pitch||0)+T.chest*c; I.neck.pitch=(I.neck.pitch||0)-T.neck*c; I.head.pitch=(I.head.pitch||0)+T.chin*c; }
+    /* lengths below are in the rig's canonical body, as the other tables are: a build scales them by its k (out by k.x, along the arm
+       by k.a, along the leg by k.l; the Fisher's k is 0.93, 1.33 and 1.64). Heights of things in the world (a seat, a rock, a load on the
+       ground) are metres and do not scale. */
+    /* the two-hand front carry: a tray, tote or crate held by its two sides in front of the belly. The palms from the chest joint (x out;
+       y forward and down from the shoulder line) and their elbow pole, the chest leaning back a touch for the weight; the load on the
+       ground: its grip height (m) and how far ahead of the pivot it sits; the crouch to it */
+    const HOLD2={ x:0.170, y:0.250, down:0.24, el:[0.35,-0.9,-0.3], leanBack:2, groundZ:0.26, groundY:0.243,
+      crouch:{ sink:0.22, back:0.05, tilt:10, lean:24, chest:8, neck:10, chin:6 } };
+    /* picking shellfish off a low rock with the right hand, the bucket in the left: the rock face where the shellfish sits and the pull back
+       off it (x out, y ahead, z up in m), the left palm holding the bucket out low in front, the right palm over its mouth from that palm,
+       the elbow poles, the crouch, and the clock (shares of the clip) */
+    const PICK={ rock:[0.086,0.243,0.24], pull:[0.129,0.182,0.32], bucket:[-0.065,0.170,0.42], drop:[0.108,0.012,-0.06], elR:[0.6,-0.8,-0.3], elL:[-0.5,-0.9,-0.2],
+      crouch:{ sink:0.22, back:0.06, tilt:10, lean:26, chest:8, neck:8, chin:12 },
+      at:{ down:[0,0.25], reach:[0.14,0.40], grip:0.42, pull:[0.44,0.58], stow:[0.58,0.74], let:0.76, home:[0.78,0.98], bucket:[0.36,0.56], back:[0.78,0.96], up:[0.76,1] } };
+    /* sitting on a bench behind him: the seat height (m, a park bench), the pelvis joint over the seat and where it sits behind the pivot
+       (the feet stay where idle has them), the pelvis tipped back and the spine and chest that set the back upright, the lean forward that
+       carries his weight over his feet as he lowers and as he rises, the palms on the thighs (out, ahead of the pelvis, over the seat) and
+       their elbow pole, the seated breath, and the clocks of the sit and the stand */
+    const SIT={ seatZ:0.44, over:0.061, back:-0.225, tilt:-12, spine:7, chest:2, lean:30, hand:[0.14,0.146,0.091], el:[0.5,-0.9,-0.3], breath:1.2,
+      down:{ drop:[0.10,0.85], lean:[0,0.9], hands:[0.45,0.95] }, up:{ rise:[0.20,0.90], lean:[0.05,1], hands:[0.05,0.55] } };
+    /* the carry hold on any intent */
+    function hold2(I,K){ const D=K.D; I.chest.pitch=(I.chest.pitch||0)-HOLD2.leanBack;
+      for(const s of ['L','R']){ const g=G(s); I.arms[s]={ c:[g*HOLD2.x*K.k.x, HOLD2.y*K.k.a, (D.shZ-D.chestZ)-HOLD2.down*K.k.a], el:[g*HOLD2.el[0],HOLD2.el[1],HOLD2.el[2]] }; } }
+    const holdAt=(K)=>{ const J=idleAt(K,0,0); hold2(J,K); return J; };
+    const groundGrip=(K,s)=>[G(s)*HOLD2.x*K.k.x, HOLD2.groundY*K.k.l, HOLD2.groundZ];
+    /* the load layer's pins: the grips themselves are the solved palms (POST), or where the load rests while he is not holding it */
+    function loadPins(I,K,holding,phase,t,extra){ I.pins.work=Object.assign({ layer:'load', grip:'sides', hold:holding?1:0, holding, phase, progress:+t.toFixed(3),
+      restL:groundGrip(K,'L'), restR:groundGrip(K,'R') }, extra||{}); }
+    /* the seated pose: the pelvis on the seat, the back upright, the feet where idle has them, the palms on the thighs */
+    function seatPose(I,K){ const D=K.D, k=K.k;
+      I.pelvis.p=[0, SIT.back*k.l, SIT.seatZ+SIT.over*k.l]; I.pelvis.pitch=SIT.tilt; I.spine.pitch=SIT.spine; I.chest.pitch=SIT.chest;
+      I.legs.L={ p:K.ft(-0.100,0.024), yaw:-8 }; I.legs.R={ p:K.ft(0.092,-0.012), yaw:7 };
+      for(const s of ['L','R']){ const g=G(s); I.arms[s]={ w:thighHand(K,s), el:[g*SIT.el[0],SIT.el[1],SIT.el[2]] }; } }
+    const thighHand=(K,s)=>[G(s)*SIT.hand[0]*K.k.x, (SIT.back+SIT.hand[1])*K.k.l, SIT.seatZ+SIT.hand[2]*K.k.l];
+    function seatPins(I,K,seated,phase,t){ I.pins.seat={ seatZ:SIT.seatZ, at:[0,+(SIT.back*K.k.l).toFixed(4),SIT.seatZ], seated:+seated.toFixed(3), phase, progress:+t.toFixed(3) }; }
+    function sitIdle(u,I,K){ seatPose(I,K); breath(I,u,SIT.breath); seatPins(I,K,1,'sit',u); }
+    const seatedAt=(K)=>{ const J=baseIntent(K.D); sitIdle(0,J,K); return J; };
+    /* the carry walk's frame 0, for the walk start to land on */
+    const holdWalkAt=(K)=>{ const J=baseIntent(K.D); gait(0,J,K,WALK); hold2(J,K); return J; };
+
     const POSES = {
       idle,
       walk(u,I,K){ gait(u,I,K,WALK); },
@@ -299,18 +378,19 @@
         face(I,'wide','up','open'); },
 
       /* ---- idle fidgets: one-shots built on idle f0, so their first and last frames are idle f0 bone for bone ---- */
-      idleShift(u,I,K){ const D=K.D, a=D.ankle, t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
-        const w=seg(t,0,0.28)*(1-seg(t,0.74,1)), out=seg(t,0.30,0.44)*(1-seg(t,0.58,0.72)), hop=Math.sin(Math.PI*seg(t,0.30,0.44))+Math.sin(Math.PI*seg(t,0.58,0.72));
-        const P0=I0.pelvis.p; I.pelvis.p=[P0[0]+IDLE_FX.shiftX*K.k.x*w, P0[1], P0[2]-IDLE_FX.shiftDrop*w];
-        I.pelvis.roll+=IDLE_FX.hipRoll*w; I.spine.roll-=IDLE_FX.hipRoll*0.7*w; I.chest.roll-=IDLE_FX.hipRoll*0.3*w; I.head.roll+=IDLE_FX.hipRoll*0.25*w;
-        const L0=I0.legs.L.p; I.legs.L={ p:[L0[0]-IDLE_FX.stepOut*K.k.l*out, L0[1]+IDLE_FX.stepFwd*K.k.l*out, L0[2]+IDLE_FX.stepLift*K.k.l*hop], yaw:I0.legs.L.yaw-6*out };
-        I.plant.L=hop<1e-6; },
+      /* the weight goes onto the left foot, across onto the right, and back to the middle; the hips slide over the foot that takes it and the
+         free hip drops, so the free knee softens. Both feet keep idle f0's ankles, so neither leaves its ground point. */
+      idleShift(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
+        const w=keys(t,IDLE_FX.shiftKeys), aw=Math.abs(w), P0=I0.pelvis.p;
+        I.pelvis.p=[P0[0]+IDLE_FX.shiftX*K.k.x*w, P0[1], P0[2]-IDLE_FX.shiftDrop*K.k.l*aw];
+        I.pelvis.roll-=IDLE_FX.hipRoll*w; I.spine.roll+=IDLE_FX.hipRoll*0.7*w; I.chest.roll+=IDLE_FX.hipRoll*0.3*w; I.head.roll-=IDLE_FX.hipRoll*0.25*w;
+        I.plant={ L:true, R:true }; },
       idleScratch(u,I,K){ const D=K.D, t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
         const up=Math.min(clamp01(t/0.46), clamp01((1-t)/0.46)), rub=(t>0.40 && t<0.60) ? (fr(u,C8.ANIMS[K.anim].frames)%2 ? 1 : -1) : 0, sk=K.B.sk, ix=sk.ix;
         const headC=vadd(vadd(sk.rest[ix.neck], sk.rest[ix.head]), D.headMid), back=vadd(headC, [IDLE_FX.scratchX+0.5*IDLE_FX.rub*rub, -IDLE_FX.scratchBack, IDLE_FX.scratchUp+IDLE_FX.rub*rub]);
         /* the elbow leads: the hand rides up close to the chest, past the ear, to behind the crown, the arm bent the whole way */
         const chestFront=vadd(I0.arms.R.c, vmul(IDLE_FX.scratchChest, K.k.a)), ear=vadd(headC, vmul(IDLE_FX.scratchEar, K.k.a));
-        I.arms.R={ c:keys(up, [[0,I0.arms.R.c],[0.30,chestFront],[0.62,ear],[1,back]]), el:keys(up, [[0,[0.12,-1,-0.1]],[0.30,IDLE_FX.scratchElLow],[0.62,IDLE_FX.scratchElEar],[1,IDLE_FX.scratchEl]]) };
+        I.arms.R=armPath(up, [I0.arms.R.c, chestFront, ear, back], [[0.12,-1,-0.1], IDLE_FX.scratchElLow, IDLE_FX.scratchElEar, IDLE_FX.scratchEl]);
         I.head.pitch+=IDLE_FX.scratchNod*up; I.head.roll+=IDLE_FX.scratchTilt*up; I.neck.pitch+=IDLE_FX.scratchNod*0.5*up; I.chest.roll-=1.5*up;
         if(up>0.5) face(I,'open','knit','flat'); },
       idleHips(u,I,K){ const D=K.D, t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
@@ -321,6 +401,39 @@
         for(const s of ['L','R']){ const g=G(s), hip=fkp(Wp, sk.rest[ix['hip_'+s]]), w=vadd(hip, [g*IDLE_FX.hipsOut*K.k.x, -IDLE_FX.hipsBack, IDLE_FX.hipsUp]);
           blendArm(I,K,s,I0.arms[s].c,w,on,vlerp([g*0.12,-1,-0.1],[g*IDLE_FX.hipsEl[0],IDLE_FX.hipsEl[1],IDLE_FX.hipsEl[2]],on)); }
         if(lean>0.8) face(I,'open','up','flat'); },
+      /* a look to the left, across to the right, and on round over the right shoulder (the chest and hips come round with it), then back.
+         The feet stay as idle f0 has them. */
+      idleLook(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0), S=IDLE_LOOK.split; copyIntent(I,I0);
+        const a=keys(t,IDLE_LOOK.keys), back=Math.max(0, a-55)/70;
+        I.pelvis.yaw+=S.pelvis*a; I.spine.yaw+=S.spine*a; I.chest.yaw+=S.chest*a; I.neck.yaw+=S.neck*a; I.head.yaw+=S.head*a;
+        I.head.pitch+=IDLE_LOOK.outUp*Math.min(1,Math.abs(a)/55)*(1-back)+IDLE_LOOK.backDown*back;
+        I.plant={ L:true, R:true };
+        if(a<-IDLE_LOOK.eyesAt) face(I,'left','flat','flat'); else if(a>IDLE_LOOK.eyesAt) face(I,'right','flat','flat'); },
+      /* hands into the front pockets, a rock up onto the toes and back onto the heels, hands out. A rocked foot turns about the ground point it
+         keeps (the toe or the heel); the hips rise and lean with the ankles, and the hands ride the hips. */
+      idlePockets(u,I,K){ const D=K.D, t=fidgetT(u,K), I0=idleAt(K,0,0), X=IDLE_POCKETS, sk=K.B.sk, ix=sk.ix; copyIntent(I,I0);
+        const on=seg(t,X.handsIn[0],X.handsIn[1])*(1-seg(t,X.handsOut[0],X.handsOut[1])), r=keys(t,X.rock), pitch = r>0 ? X.toe*r : X.heel*r;
+        let rise=0;
+        for(const s of ['L','R']){ const L0=I0.legs[s], p=rockFoot(L0.p, L0.yaw, pitch, D.footK, D.ankle); rise+=(p[2]-L0.p[2])/2; I.legs[s]={ p, yaw:L0.yaw, pitch }; }
+        const P0=I0.pelvis.p; I.pelvis.p=[P0[0], P0[1]+(r>0 ? X.fwd*r : X.back*r)*K.k.l, P0[2]+rise];
+        I.spine.pitch+=X.lean*Math.abs(r)*(r>0 ? -0.5 : 1); I.head.pitch-=X.lean*0.5*Math.abs(r)*(r>0 ? -0.5 : 1);
+        I.plant={ L:true, R:true };
+        const Wp=bodyOf(stooped(I,K),K.B).Wp;
+        /* the pocket on a short-armed body (a child) is held in the arm's reach: the hand stops at the pocket's mouth */
+        for(const s of ['L','R']){ const g=G(s), hip=fkp(Wp, sk.rest[ix['hip_'+s]]), w=inReach(I,K,s,vadd(hip, [g*X.pocket[0]*K.k.x, X.pocket[1]*K.k.l, X.pocket[2]*K.k.l]));
+          blendArm(I,K,s,I0.arms[s].c,w,on,vlerp([g*X.elHang[0],X.elHang[1],X.elHang[2]],[g*X.el[0],X.el[1],X.el[2]],on)); }
+        if(on>0.5 && r>0.5) face(I,'open','up','flat'); },
+      /* checks the sky: the right hand comes up the chest to the chin, elbow low, and the elbow rises as it goes on to the brow as a visor
+         while the head tips up; a look along the sky to the left and the right, then the head comes level and the hand goes down. The brow
+         is found through the neck and head as this frame turns them. */
+      idleSky(u,I,K){ const D=K.D, t=fidgetT(u,K), I0=idleAt(K,0,0), X=IDLE_SKY, sk=K.B.sk, ix=sk.ix; copyIntent(I,I0);
+        const lift=seg(t,X.up[0],X.up[1])*(1-seg(t,X.down[0],X.down[1])), look=keys(t,X.scan);
+        I.neck.pitch+=X.pitch*X.neckShare*lift; I.head.pitch+=X.pitch*(1-X.neckShare)*lift; I.neck.yaw+=X.neckShare*look; I.head.yaw+=(1-X.neckShare)*look;
+        I.spine.pitch-=X.lean*0.6*lift; I.chest.pitch-=X.lean*0.4*lift; I.plant={ L:true, R:true };
+        const off=vmul(X.brow, K.k.a), brow=vadd(sk.rest[ix.neck], mV(eul(I.neck), vadd(sk.rest[ix.head], mV(eul(I.head), vadd(D.headMid, off)))));
+        const chest=vadd(I0.arms.R.c, vmul(X.chest, K.k.a)), chin=vadd(brow, vmul(X.chin, K.k.a));
+        I.arms.R=armPath(lift, [I0.arms.R.c, chest, chin, brow], [X.elHang, X.elChest, X.elChin, X.elBrow]);
+        if(lift>0.6){ face(I, look<-X.eyesAt ? 'left' : look>X.eyesAt ? 'right' : 'open', 'knit', 'flat'); } },
 
       /* ---- show the catch (the game scrubs it, ShowCatchBeat): built on idle f0, square to whoever he faces. The right palm keeps the
          rod up beside him; the left hand brings the fish from the carry at his hip, up in front, to beside his left shoulder, held out clear of
@@ -342,6 +455,66 @@
         const Bf=bodyOf(stooped(I,K),K.B), c0=K.bp(CARRY_FX.hand);
         I.arms.L={ w:inReach(I,K,'L',bez(c0,K.bp(STOW_FX.mid),K.bp(STOW_FX.front),s)), el:vlerp(SHOW_FX.el0,STOW_FX.el1,s) };
         I.head.pitch+=STOW_FX.chinDown*s; },
+
+      /* ---- 10.3 the two-hand carry (mount load: the load rides between work.gripL and work.gripR, level and square to him) ---- */
+      twoHandIdle(u,I,K){ idle(u,I,K); hold2(I,K); loadPins(I,K,true,'carry',u); },
+      twoHandWalk(u,I,K){ gait(u,I,K,WALK); hold2(I,K); loadPins(I,K,true,'carry',u); },
+      /* the first step: from the hold standing to the carry walk's frame 0. The right foot stays where it stands while the figure moves
+         off (work.travel_m: its travel since frame 0, from rest to the walk speed), its heel peeling up onto the toe; the left steps
+         through to the walk's heel strike; the body blends from the stand to the walk. */
+      twoHandStart(u,I,K){ const t=fidgetT(u,K), D=K.D, k=K.k, J0=holdAt(K), J1=holdWalkAt(K); copyIntent(I,J0); blendIntent(I,J1,sm(t));
+        const v=WALK.v*k.l, Dst=v*WALK.beta*WALK.T, yR1=Dst/2-Dst*(0.5/WALK.beta), pR1=WALK.toeOff*sm((0.5/WALK.beta-0.6)/0.4), w=WALK.width*k.f;
+        const R0=J0.legs.R, L0=J0.legs.L, s=(R0.p[1]-yR1)*t*t, pR=pR1*seg(t,0.35,1);
+        I.legs.R={ p:footPivot([R0.p[0], R0.p[1]-s, D.ankle], pR, D.ankle, D.footK), yaw:lerp(R0.yaw, WALK.toeOut, sm(t)), pitch:pR };
+        const a=sm(clamp01((t-0.10)/0.90)), pL=-WALK.strike*seg(t,0.55,1);
+        I.legs.L={ p:footPivot([lerp(L0.p[0],-w,a), lerp(L0.p[1],Dst/2,a), D.ankle+WALK.lift*k.l*Math.sin(Math.PI*a)], pL, D.ankle, D.footK), yaw:lerp(L0.yaw,-WALK.toeOut,a), pitch:pL };
+        I.plant={ L:a<=0 || t>=1, R:true };
+        loadPins(I,K,true,'start',t,{ travel_m:+s.toFixed(4), walk_mps:+v.toFixed(3) }); I.meta.handoff={ from:'twoHandIdle f0', to:'twoHandWalk f0' }; },
+      /* the lift: from idle, crouch, grip the load's sides on the ground ahead, and rise into the hold */
+      twoHandLift(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0), J1=holdAt(K); copyIntent(I,I0);
+        const c=seg(t,0,0.40)*(1-seg(t,0.52,1)), kr=seg(t,0.04,0.40), up=seg(t,0.50,1);
+        crouchBody(I,K,c,HOLD2.crouch); I.chest.pitch-=HOLD2.leanBack*up;
+        for(const s of ['L','R']) reachDown(I,K,s,groundGrip(K,s),c);
+        for(const s of ['L','R']){ const g=G(s), el=[g*HOLD2.el[0],HOLD2.el[1],HOLD2.el[2]];
+          if(t<0.50) blendArm(I,K,s,I0.arms[s].c,groundGrip(K,s),kr,vlerp(hangEl(s),el,kr)); else blendArm(I,K,s,J1.arms[s].c,groundGrip(K,s),1-up,el); }
+        const holding=t>=0.46; loadPins(I,K,holding,t<0.40?'reach':t<0.50?'grip':t<0.9?'lift':'carry',t); I.meta.handoff={ from:'idle f0', to:'twoHandIdle f0' };
+        if(up>0.05 && up<0.8) face(I,'open','knit','flat'); },
+      /* the set-down: from the hold, crouch and put the load on the ground ahead, let go, and stand */
+      twoHandSet(u,I,K){ const t=fidgetT(u,K), J0=holdAt(K), I1=idleAt(K,0,0); copyIntent(I,J0);
+        const c=seg(t,0,0.48)*(1-seg(t,0.60,1)), down=seg(t,0,0.46), up=seg(t,0.56,1);
+        crouchBody(I,K,c,HOLD2.crouch); I.chest.pitch+=HOLD2.leanBack*seg(t,0,0.46);
+        for(const s of ['L','R']) reachDown(I,K,s,groundGrip(K,s),c);
+        for(const s of ['L','R']){ const g=G(s), el=[g*HOLD2.el[0],HOLD2.el[1],HOLD2.el[2]];
+          if(t<0.54) blendArm(I,K,s,J0.arms[s].c,groundGrip(K,s),down,el); else blendArm(I,K,s,I1.arms[s].c,groundGrip(K,s),1-up,vlerp(hangEl(s),el,1-up)); }
+        const holding=t<0.52; loadPins(I,K,holding,t<0.46?'lower':t<0.56?'release':'stand',t); I.meta.handoff={ from:'twoHandIdle f0', to:'idle f0' }; },
+
+      /* ---- 10.3 picking shellfish off a low rock (mount free; the bucket hangs from carry_L): from idle with the bucket in the left
+         hand, crouch, reach to the rock face, pull the shellfish off, drop it in the bucket the left hand holds out low, and rise ---- */
+      pickShell(u,I,K){ const t=fidgetT(u,K), A=PICK.at, I0=idleAt(K,0,0), k=K.k; copyIntent(I,I0);
+        const c=seg(t,A.down[0],A.down[1])*(1-seg(t,A.up[0],A.up[1]));
+        const rock=[PICK.rock[0]*k.x, PICK.rock[1]*k.l, PICK.rock[2]], pull=[PICK.pull[0]*k.x, PICK.pull[1]*k.l, PICK.pull[2]];
+        const bucket=[PICK.bucket[0]*k.x, PICK.bucket[1]*k.l, PICK.bucket[2]], drop=vadd(bucket,[PICK.drop[0]*k.x, PICK.drop[1]*k.l, PICK.drop[2]]);
+        crouchBody(I,K,c,PICK.crouch); reachDown(I,K,'R',rock,c); reachDown(I,K,'L',bucket,c);
+        const kR=seg(t,A.reach[0],A.reach[1])*(1-seg(t,A.home[0],A.home[1])), kL=seg(t,A.bucket[0],A.bucket[1])*(1-seg(t,A.back[0],A.back[1]));
+        const w = t<A.pull[0] ? rock : t<A.stow[0] ? vlerp(rock,pull,seg(t,A.pull[0],A.pull[1])) : vlerp(pull,drop,seg(t,A.stow[0],A.stow[1]));
+        blendArm(I,K,'R',I0.arms.R.c,w,kR,vlerp(hangEl('R'),PICK.elR,kR)); blendArm(I,K,'L',I0.arms.L.c,bucket,kL,vlerp(hangEl('L'),PICK.elL,kL));
+        const holding=t>=A.grip && t<A.let;
+        I.pins.pick={ hand:'R', bucketHand:'L', rock, holding, dropped:t>=A.let, phase:t<A.reach[1]?'reach':t<A.pull[0]?'grip':t<A.stow[0]?'pull':t<A.let?'stow':'rise', progress:+t.toFixed(3) };
+        I.meta.handoff={ from:'idle f0 (the bucket in the left hand)', to:'idle f0' };
+        if(holding && t<A.pull[1]) face(I,'open','knit','flat'); },
+
+      /* ---- 10.3 the bench (mount free; the seat is behind him, pins.seat): sit down, sit, stand up ---- */
+      sitIdle,
+      sitDown(u,I,K){ const t=fidgetT(u,K), D=SIT.down, I0=idleAt(K,0,0), J1=seatedAt(K); copyIntent(I,I0);
+        const d=sm(seg(t,D.drop[0],D.drop[1])), lean=Math.sin(Math.PI*seg(t,D.lean[0],D.lean[1])), kh=seg(t,D.hands[0],D.hands[1]);
+        blendIntent(I,J1,d); I.spine.pitch+=0.65*SIT.lean*lean; I.chest.pitch+=0.35*SIT.lean*lean; I.neck.pitch-=0.6*SIT.lean*lean;
+        for(const s of ['L','R']){ const g=G(s); blendArm(I,K,s,I0.arms[s].c,thighHand(K,s),kh,vlerp(hangEl(s),[g*SIT.el[0],SIT.el[1],SIT.el[2]],kh)); }
+        seatPins(I,K,d,t<D.drop[1]?'lower':'sit',t); I.meta.handoff={ from:'idle f0, the seat behind him', to:'sitIdle f0' }; },
+      standUp(u,I,K){ const t=fidgetT(u,K), U=SIT.up, I0=idleAt(K,0,0), J0=seatedAt(K); copyIntent(I,J0);
+        const d=sm(seg(t,U.rise[0],U.rise[1])), lean=Math.sin(Math.PI*seg(t,U.lean[0],U.lean[1])), kh=1-seg(t,U.hands[0],U.hands[1]);
+        blendIntent(I,I0,d); I.spine.pitch+=0.65*SIT.lean*lean; I.chest.pitch+=0.35*SIT.lean*lean; I.neck.pitch-=0.6*SIT.lean*lean;
+        for(const s of ['L','R']){ const g=G(s); blendArm(I,K,s,I0.arms[s].c,thighHand(K,s),kh,vlerp(hangEl(s),[g*SIT.el[0],SIT.el[1],SIT.el[2]],kh)); }
+        seatPins(I,K,1-d,t<U.rise[0]?'lean':t<U.rise[1]?'rise':'stand',t); I.meta.handoff={ from:'sitIdle f0', to:'idle f0' }; },
 
       /* ---- boarding: built from idle at the dock and idle on the deck ---- */
       board(u,I,K){ const D=K.D, Rz=K.railZ, a=D.ankle, carried=!!K.carry, t=clamp01(u/0.9), I0=idleAt(K,0,0), I1=idleAt(K,Rz,0); copyIntent(I,I0);
@@ -535,7 +708,12 @@
       const oL=reachOf('L'), oR=reachOf('R'), gap=(side)=>Math.round(((S.err['foot'+side])||0)*1000);
       s.overreach={ L:oL, R:oR, worst_mm:Math.max(oL.over_mm,oR.over_mm), fits:Math.max(oL.over_mm,oR.over_mm)===0 };
       s.footgap={ L:{ short_mm:gap('L') }, R:{ short_mm:gap('R') }, worst_mm:Math.max(gap('L'),gap('R')), onPegs:Math.max(gap('L'),gap('R'))<=6 }; }
+    /* the two-hand carry: the load's grips are the solved palms while he holds it, else where it rests; its middle, span and up */
+    function loadPost(S,P,H){ const w=P.work; if(!w) return; w.gripL = w.holding ? P.handL : w.restL; w.gripR = w.holding ? P.handR : w.restR;
+      w.mid=H.r4(H.vlerp(w.gripL,w.gripR,0.5)); w.span_m=+H.vdist(w.gripL,w.gripR).toFixed(4); w.up=[0,0,1]; }
     const POST = {
+      twoHandIdle:loadPost, twoHandWalk:loadPost, twoHandStart:loadPost, twoHandLift:loadPost, twoHandSet:loadPost,
+      pickShell(S,P){ const k=P.pick; if(!k) return; k.grab=P.handR; k.bucket=P.handL; },
       swim(S,P){ const w=S.I.meta.water; P.water=Object.assign({}, w, { headClear:+(P.head[2]-w.waterZ).toFixed(3) }); },
       tread(S,P){ const ix=S.B.sk.ix, wz=+((S.W[ix.shoulder_L].p[2]+S.W[ix.shoulder_R].p[2])/2-0.05).toFixed(4);
         P.water={ waterZ:wz, waterRow:Math.round(82-wz*Math.cos(40*DEG)*32), phase:'tread', surge:0, kick:+(0.5+0.5*sn(S.u)).toFixed(3), bob:+S.I.meta.water.bob.toFixed(4), speed:0, headClear:+(P.head[2]-wz).toFixed(3) }; },

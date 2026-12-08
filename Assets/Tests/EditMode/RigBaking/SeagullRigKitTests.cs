@@ -36,10 +36,13 @@ namespace HiddenHarbours.Tests.RigBaking
         /// which is NOT committed — the charter landed two files, not three, and the manifest's third
         /// line names a sheet this PR holds. Transcribed here so the drop's claim about the bytes and
         /// this repo's copy of the bytes can still be compared without the supplier's file.
+        /// <para>Re-pinned on purpose for the 2026-12-05 flat-tones ruling: the rig gained FLAT_TONES (painter only;
+        /// the drop was 3cbfa37b…, its sidecar 6cc9ed53…), and the sidecar's only change is its derivedFromRigSha256
+        /// line, its gameplay values still exactly what <c>SeagullIso.gameplayGeometry()</c> generates.</para>
         /// </summary>
-        const string DropRigSha = "3cbfa37bf5424e144068cc1d841b562774f135dff81ffca289d20a29ee48da9e";
+        const string DropRigSha = "b66f1b55e6695c384491323920e1fd5d11668529e9b754f47897e6d152ab7477";
 
-        const string DropSidecarSha = "6cc9ed53bfd9186c00bf44d57dcd298245515abcdbedb76ac18e0dcddb04cd46";
+        const string DropSidecarSha = "77ca3e4285676fe16e1075279834ed4f5a7f1b924a59fe0cf40a9d9008d471fa";
 
         static string Full(string repoRelative) => Path.Combine(RigCatalog.RepoRoot, repoRelative);
 
