@@ -162,6 +162,19 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 1. **The cut (one editor bake).** Paste `owed/CharacterOutfits.entries.cs.txt` into `CharacterOutfits.All`, add each key to
    `CharacterBuildsBuilder.Presets`, run the outfits bake, then move each villager build's `Preset` and `Visual` to its
    outfit (same asset, same id).
+   **Not one bake yet, three things first** (found landing this kit on main):
+   - `CharacterOutfitsTests.EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody` holds every baked outfit to its base's
+     person, and `hair`, `apronCol` and `bottom` are on that list. Eleven outfits change one of them (the check prints
+     them under "not bakeable through CharacterOutfits today"): each needs either a different base preset that already
+     has that hair, trim or bottom, or the editor's outfit rule widened by its owner. Thirteen bake as they stand.
+   - A villager build's id is `char_build.<key>`, and `CharacterBuildsBuilder.BuildOne` writes `Builds/<Stem>Build.asset`
+     with the same id for every key in `Presets`: adding the keys as the paste says would make two assets per id. The
+     builder has to move the villager build in place instead (and `VillagerBuildContentTests`' "stands on its body"
+     rule, plus `data.cjs`, learn the outfit's own visual).
+   - The two region scenes hold each placed villager's visual themselves (`NpcBodyDresser` runs when the scene is
+     built), so a baked outfit reaches St Peters and Nine Mile Creek only through a named layer-refresh step per
+     villager, not through the build. The boat skippers (`BoatOwnerDef.Skipper`) are read at run time and change with
+     the data alone.
 2. **Tests that pin today's counts.** Adding outfit presets touches `HeronViewCatalogTests` (19 builds) and the core-preset
    checks; their owners raise the counts.
 3. **NPC rows.** Hubert Gaudet came to main with the tavern, his `NpcDef` and his own baked outfit (`char_build.hubert`,

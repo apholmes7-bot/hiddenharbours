@@ -71,6 +71,30 @@ const S = CAST.load(), { C } = S;
   info('creator bodies counted', S.bodies.map((b) => b.body.preset).join(', ') + ' (the committed CharacterBuilder10; the owner is removing ginny, nan, packer and cutter locally)');
 }
 
+/* ---- bakeable: what the editor's outfit bake (CharacterOutfits.Install) can take as it stands ----
+   CharacterOutfitsTests.EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody holds an outfit to its base preset's person:
+   these fields must answer exactly as the base's do. An outfit that changes one of them cannot be baked through
+   CharacterOutfits until that rule or the outfit changes; a value outside the rig's OPTIONS cannot be baked at all. */
+{
+  const STRUCTURAL = ['shape', 'age', 'height', 'weight', 'head', 'skin', 'hair', 'hairStyle', 'beard', 'eyes',
+    'eyeShape', 'apronCol', 'bottom', 'sex', 'frame'];
+  const ok = [], blocked = [];
+  for (const p of S.people) {
+    if (!p.outfit || p.outfit === 'current' || p.status === 'proposal') continue;
+    const changes = p.outfit, base = C.normBuild(p.base);
+    /* a cast-only ramp is registered in the kit's own copy of the rig only; the shipped rig does not offer it yet */
+    const castOnly = (f, v) => (S.DESIGN.castRamps || []).some((r) => r.axis === f && r.key === v);
+    const notOffered = Object.entries(changes).filter(([f, v]) => castOnly(f, v) || !(Array.isArray(C.OPTIONS[f]) && C.OPTIONS[f].indexOf(v) >= 0)).map(([f, v]) => f + ' ' + v);
+    const probe = '__bakeable_' + p.key; C.BUILDS[probe] = Object.assign({}, C.BUILDS[p.base], changes);
+    const after = C.normBuild(probe); delete C.BUILDS[probe];
+    const person = STRUCTURAL.filter((f) => String(base[f]) !== String(after[f]));
+    if (!notOffered.length && !person.length) ok.push(p.name);
+    else blocked.push(p.name + ' (' + [].concat(person.map((f) => 'changes ' + f), notOffered.map((x) => 'no ramp ' + x)).join(', ') + ')');
+  }
+  info('bakeable through CharacterOutfits today', ok.length + ': ' + ok.join(', '));
+  info('not bakeable through CharacterOutfits today', blocked.length + ': ' + blocked.join('; '));
+}
+
 /* ---- rulings ---- */
 {
   const ruled = CAST.rulings(S), near = ruled.filter((r) => r.near);
