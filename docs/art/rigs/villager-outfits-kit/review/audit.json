@@ -1799,7 +1799,7 @@
     "colours": {
      "outfit": "navy",
      "shirt": "navy",
-     "hatCol": "straw"
+     "hatCol": "rust"
     },
     "matches": [],
     "creator": [
@@ -1808,7 +1808,7 @@
       "recipe": {
        "outfit": "navy",
        "shirt": "navy",
-       "hatCol": "straw"
+       "hatCol": "rust"
       }
      }
     ]
@@ -1822,7 +1822,7 @@
     "colours": {
      "outfit": "navy",
      "shirt": "navy",
-     "hatCol": "straw"
+     "hatCol": "rust"
     },
     "hair": "grey",
     "matches": [],

@@ -110,7 +110,7 @@
     "outfit": { "garment": "cardigan", "bottom": "trousers", "hat": "none", "outfit": "denim", "shirt": "cream", "hair": "ginger" }, "signature": "a blue cardigan (approved: copper braid, blue cardigan, dark slacks)",
     "why": "Today the cutter's apron recoloured." },
   { "key": "orrin_vale", "name": "Orrin Vale", "where": "Heron View golf", "role": "golf visitor", "source": { "npc": "OrrinVale" }, "was": "char_build.orrin_vale", "status": "proposal", "base": "skipper",
-    "outfit": { "garment": "sweater", "bottom": "trousers", "hat": "ballcap", "outfit": "navy", "shirt": "navy", "hatCol": "straw", "hair": "grey" }, "signature": "an ochre cap (approved: grey beard, ochre cap, navy pullover)",
+    "outfit": { "garment": "sweater", "bottom": "trousers", "hat": "ballcap", "outfit": "navy", "shirt": "navy", "hatCol": "rust", "hair": "grey" }, "signature": "a rust cap (approved: grey beard, navy pullover; the cap is rust, chosen 2026-12-08 over the ochre first approved)",
     "why": "Today the skipper's oilskins and sou'wester recoloured: the creator's skipper body." },
   { "key": "nella_tarn", "name": "Nella Tarn", "where": "Heron View golf", "role": "golf visitor", "source": { "npc": "NellaTarn" }, "was": "char_build.nella_tarn", "status": "proposal", "base": "ginny",
     "outfit": { "garment": "peacoat", "bottom": "trousers", "hat": "none", "outfit": "plum", "shirt": "cream", "hair": "black" }, "signature": "a plum jacket (approved: dark bob, plum windbreaker, pale slacks)",
