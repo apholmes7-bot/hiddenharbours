@@ -38,6 +38,15 @@ const SHOW = {
   canoe: {
     states: [['PADDLE STOWED', {}], ['NO PADDLE', { paddle: false }], ['STROKE 0', { stroke: 0 }], ['STROKE .25', { stroke: 0.25 }], ['STROKE .5', { stroke: 0.5 }], ['STROKE .75', { stroke: 0.75 }],
       ['PORT STROKE 0', { stroke: 0, paddleSide: -1 }], ['PORT STROKE .5', { stroke: 0.5, paddleSide: -1 }], ['ROCK FRAME 2', { rock: true, frame: 2 }], ['ROCK FRAME 6', { rock: true, frame: 6 }]] },
+  sailing_dinghy: {
+    sail: { furled: { hoist: 0 }, set: { hoist: 1, awa: 90, aws: 12, main: 0.12, board: 0.5 },
+      points: [['IN IRONS AWA 4', { hoist: 1, awa: 4, aws: 10, main: 1, frame: 2, board: 1 }], ['CLOSE HAULED AWA 38', { hoist: 1, awa: 38, aws: 12, main: 0.76, board: 1 }], ['CLOSE REACH AWA 60', { hoist: 1, awa: 60, aws: 12, main: 0.54, board: 1 }],
+        ['BEAM REACH AWA 90', { hoist: 1, awa: 90, aws: 10, main: 0.17, board: 0.5 }], ['BROAD REACH AWA 130', { hoist: 1, awa: 130, aws: 10, main: 0 }], ['RUN AWA 172', { hoist: 1, awa: 172, aws: 8, main: 0 }],
+        ['PORT TACK AWA -38', { hoist: 1, awa: -38, aws: 12, main: 0.76, board: 1 }], ['PORT TACK AWA -90', { hoist: 1, awa: -90, aws: 10, main: 0.17, board: 0.5 }], ['PORT TACK AWA -172', { hoist: 1, awa: -172, aws: 8, main: 0 }],
+        ['BECALMED', { hoist: 1, awa: 60, aws: 0 }], ['SHEET HARD AWS 20', { hoist: 1, awa: 38, aws: 20, main: 1, board: 1 }], ['HEEL HELD 25', { hoist: 1, awa: -80, aws: 22, main: 0.3, heelDeg: 25 }]] },
+    schemeOpts: { hoist: 1, awa: -90, aws: 10, main: 0.17 },
+    states: [['LOWERED (DEFAULT)', {}], ['HALF HOIST', { hoist: 0.5, awa: 60, aws: 8 }], ['HOISTED', { hoist: 1, awa: 60, aws: 8 }], ['BOARD UP (DEFAULT)', { board: 0 }], ['BOARD DOWN', { board: 1 }], ['UNDERBODY, BOARD DOWN', { board: 1, underbody: true }],
+      ['RUDDER PORT', { rudder: -1 }], ['RUDDER STBD', { rudder: 1 }], ['RUDDER UP', { rudderUp: 1 }], ['BOOM PUT AT +45', { hoist: 1, boom: 45, aws: 0 }], ['HEEL PUT AT -15', { heelDeg: -15 }], ['ROCK FRAME 2', { rock: true, frame: 2 }]] },
 };
 // the hulls the line-up stands ours beside, each painted by its own rig
 const NEIGHBOURS = [

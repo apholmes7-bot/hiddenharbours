@@ -1,0 +1,582 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "dinghyIsoRig.js",
+ "exportSymbol": "DinghyIso",
+ "hull": "sailing_dinghy",
+ "label": "SAILING DINGHY",
+ "kind": "open",
+ "derivedFromRigSha256": "b1c33cb955faf0764af252341d0dc75741af01c5aefba9ecc6edc33ee991b279",
+ "authoring": "Written by the rig: DinghyIso.byId('sailing_dinghy').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 4.2,
+ "beam_m": 1.4,
+ "DWL": 0.14,
+ "cockpitZ": 0.11,
+ "cell": {
+  "W": 256,
+  "H": 288,
+  "pivot": {
+   "x": 128,
+   "y": 214
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0,
+   "y": -0.6,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "id": "cockpit",
+    "cut": "deck",
+    "z": 0.11,
+    "poly": [
+     [
+      0.136,
+      -1.553
+     ],
+     [
+      0.176,
+      -1.257
+     ],
+     [
+      0.204,
+      -0.96
+     ],
+     [
+      0.22,
+      -0.664
+     ],
+     [
+      0.213,
+      -0.367
+     ],
+     [
+      0.183,
+      -0.071
+     ],
+     [
+      0.138,
+      0.225
+     ],
+     [
+      0.067,
+      0.522
+     ],
+     [
+      0.02,
+      0.818
+     ],
+     [
+      -0.02,
+      0.818
+     ],
+     [
+      -0.067,
+      0.522
+     ],
+     [
+      -0.138,
+      0.225
+     ],
+     [
+      -0.183,
+      -0.071
+     ],
+     [
+      -0.213,
+      -0.367
+     ],
+     [
+      -0.22,
+      -0.664
+     ],
+     [
+      -0.204,
+      -0.96
+     ],
+     [
+      -0.176,
+      -1.257
+     ],
+     [
+      -0.136,
+      -1.553
+     ]
+    ],
+    "holes": [],
+    "note": "the cockpit sole between the side tanks, aft bulkhead to fore bulkhead: 2.371 m long, 0.44 m of centre room at its widest. Whole: the centreboard trunk and the thwart (0.29 m over the sole) stand in it and are stepped over, under stepTol. The boom sweeps 1.056 m over the sole: a standing figure is taller than that, so under sail the crew sit (sit)."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0.572,
+   "y": -0.95,
+   "z": 0.504
+  },
+  "pilot": {
+   "x": 0,
+   "y": -0.95,
+   "z": 0.11
+  },
+  "tiller": {
+   "x": 0,
+   "y": -1.035,
+   "z": 0.66
+  },
+  "tillerExtension": {
+   "x": 0,
+   "y": -1.785,
+   "z": 0.695
+  },
+  "seats": [
+   {
+    "id": "helm_port",
+    "x": -0.572,
+    "y": -0.95,
+    "z": 0.504
+   },
+   {
+    "id": "helm_stbd",
+    "x": 0.572,
+    "y": -0.95,
+    "z": 0.504
+   },
+   {
+    "id": "crew_port",
+    "x": -0.545,
+    "y": 0.1,
+    "z": 0.546
+   },
+   {
+    "id": "crew_stbd",
+    "x": 0.545,
+    "y": 0.1,
+    "z": 0.546
+   },
+   {
+    "id": "thwart",
+    "x": 0.22,
+    "y": 0.55,
+    "z": 0.4
+   }
+  ],
+  "mast": {
+   "x": 0,
+   "y": 1.3,
+   "z": 0.6386
+  },
+  "gooseneck": {
+   "x": 0,
+   "y": 1.255,
+   "z": 1.2
+  },
+  "sheetBlock": {
+   "x": 0,
+   "y": 0.04,
+   "z": 0.43
+  },
+  "boardHead": {
+   "x": 0,
+   "y": 0.36,
+   "z": 0.4
+  },
+  "rudderHead": {
+   "x": 0,
+   "y": -2.135,
+   "z": 0.64
+  },
+  "painter": {
+   "x": 0,
+   "y": 1.94,
+   "z": 0.7526
+  },
+  "sternEye": {
+   "x": 0.36,
+   "y": -2,
+   "z": 0.52
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Helm",
+   "prompt": "Take the tiller",
+   "at": {
+    "x": 0,
+    "y": -1.035,
+    "z": 0.66
+   },
+   "reach": {
+    "x": 0,
+    "y": -0.95,
+    "z": 0.11
+   },
+   "area": "cockpit",
+   "seat": {
+    "x": 0.572,
+    "y": -0.95,
+    "z": 0.504
+   },
+   "stand": {
+    "x": 0,
+    "y": -0.95,
+    "z": 0.11
+   },
+   "waitsOn": [
+    "sit"
+   ],
+   "note": "steered from the windward side deck with the tiller extension in hand; anchors.helm is the starboard seat, helm_port its twin. Sitting waits on sit; until then the helm stands at stand."
+  },
+  {
+   "id": "mainsheet",
+   "action": "trim_main",
+   "label": "Mainsheet",
+   "prompt": "Trim",
+   "at": {
+    "x": 0,
+    "y": 0.04,
+    "z": 0.43
+   },
+   "reach": {
+    "x": 0,
+    "y": -0.35,
+    "z": 0.11
+   },
+   "area": "cockpit",
+   "drives": "main"
+  },
+  {
+   "id": "halyard",
+   "action": "hoist_main",
+   "label": "Halyard",
+   "prompt": "Hoist",
+   "at": {
+    "x": 0,
+    "y": 1.24,
+    "z": 0.9386
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.798,
+    "z": 0.11
+   },
+   "area": "cockpit",
+   "drives": "hoist"
+  },
+  {
+   "id": "centreboard",
+   "action": "toggle_centreboard",
+   "label": "Centreboard",
+   "prompt": "Lower the board",
+   "at": {
+    "x": 0,
+    "y": 0.36,
+    "z": 0.4
+   },
+   "reach": {
+    "x": 0.08,
+    "y": 0.2,
+    "z": 0.11
+   },
+   "area": "cockpit",
+   "drives": "board"
+  },
+  {
+   "id": "rudder_lift",
+   "action": "toggle_rudder",
+   "label": "Rudder",
+   "prompt": "Drop the blade",
+   "at": {
+    "x": 0,
+    "y": -2.135,
+    "z": 0.64
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.533,
+    "z": 0.11
+   },
+   "area": "cockpit",
+   "drives": "rudderUp"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "eye",
+   "pos": [
+    0,
+    1.94,
+    0.7526
+   ],
+   "note": "the eye on the foredeck at the stem: the painter lives on it"
+  },
+  {
+   "id": "stern_1",
+   "type": "eye",
+   "pos": [
+    0.36,
+    -2,
+    0.52
+   ],
+   "note": "the starboard eye on the aft deck"
+  },
+  {
+   "id": "stern_2",
+   "type": "eye",
+   "pos": [
+    -0.36,
+    -2,
+    0.52
+   ],
+   "note": "the port eye on the aft deck"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "side_decks",
+   "of": "area",
+   "z": 0.524,
+   "reason": "the side decks, 0.24 m wide over the tanks: sat on, never walked. 0.414 m over the sole and 0.384 m over the water; stepped over to board. She has no ladder: a swimmer comes aboard over the side deck or the transom (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "foredeck",
+   "of": "area",
+   "z": 0.658,
+   "reason": "the foredeck: 1.05 m long, drawing in to the stem round the mast. Not stood on afloat; the painter is reached from the cockpit or the dock."
+  },
+  {
+   "id": "aft_deck",
+   "of": "area",
+   "z": 0.5,
+   "reason": "the aft deck over the stern tank, 0.315 m long, under the tiller: not stood on."
+  },
+  {
+   "id": "helm_port",
+   "of": "seat",
+   "at": {
+    "x": -0.572,
+    "y": -0.95,
+    "z": 0.504
+   },
+   "reason": "the helm’s place on the port side deck. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "helm_stbd",
+   "of": "seat",
+   "at": {
+    "x": 0.572,
+    "y": -0.95,
+    "z": 0.504
+   },
+   "reason": "the helm’s place on the starboard side deck. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "crew_port",
+   "of": "seat",
+   "at": {
+    "x": -0.545,
+    "y": 0.1,
+    "z": 0.546
+   },
+   "reason": "the crew’s place on the port side deck. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "crew_stbd",
+   "of": "seat",
+   "at": {
+    "x": 0.545,
+    "y": 0.1,
+    "z": 0.546
+   },
+   "reason": "the crew’s place on the starboard side deck. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "thwart",
+   "of": "seat",
+   "at": {
+    "x": 0.22,
+    "y": 0.55,
+    "z": 0.4
+   },
+   "reason": "the thwart across the trunk. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "her side decks are seats, 0.24 m wide: nobody works along them (side_decks)."
+  },
+  {
+   "id": "nav_lamps",
+   "of": "note",
+   "reason": "she carries no fixed lamps: a torch after dark, which the game’s light draws, not this rig."
+  },
+  {
+   "id": "boom",
+   "of": "note",
+   "reason": "the boom crosses the cockpit 1.056 m over the sole on every tack and gybe. No clip ducks under it yet.",
+   "waitsOn": [
+    "sit"
+   ]
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 4,
+  "pitchA": 1.8,
+  "heaveA": 1.4,
+  "period": 2.4
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "flotation": {
+   "designKg": 250,
+   "note": "the boat 85 kg, two aboard 150, gear 15: the loft under DWL, sea water",
+   "draft_m": 0.14,
+   "volume_m3": 0.2418,
+   "displacement_kg": 248,
+   "lwl_m": 4.165,
+   "bwl_m": 1.146
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto side_decks, 0.384 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded side_decks)",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "seats",
+     "what": "sit as a passenger (helm_port, helm_stbd, crew_port, crew_stbd, thwart)",
+     "clip": null,
+     "waitsOn": [
+      "sit"
+     ],
+     "note": "10.3 has no sit clip: drive is its only seated clip, and its hands hold a wheel",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "ladderOn",
+    "sit"
+   ]
+  }
+ }
+}
