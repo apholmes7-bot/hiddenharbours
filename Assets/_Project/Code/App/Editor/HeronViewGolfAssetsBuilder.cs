@@ -16,7 +16,7 @@ namespace HiddenHarbours.App.Editor
             ("Hand", "grey", "cream", "moss", "oat"),
             ("Hand", "black", "slate", "red", "char"),
             ("Cutter", "ginger", "char", "sky", "navy"),
-            ("Skipper", "grey", "navy", "navy", "oat"),
+            ("Skipper", "grey", "navy", "navy", "straw"),   // Orrin: an ochre cap (straw is the hat ramp nearest ochre)
             ("Ginny", "black", "plum", "cream", "char"),
             ("Hand", "black", "char", "moss", "char"),
             ("Nan", "white", "khaki", "ochre", "oat"),

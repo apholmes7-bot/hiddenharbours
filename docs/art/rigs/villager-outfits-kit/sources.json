@@ -22,7 +22,7 @@
     "docs/art/rigs/villager-outfits-kit/lib/png.cjs": "093a91b111ab2e81919079f14343fadc53faa559ab78986f126bdc4ffc65cb5c",
     "docs/art/rigs/villager-outfits-kit/lib/repo.cjs": "47a2bbd2b41d369c6302c02b541049d8eb430e81847ee54576f5ffbce25e8e6a",
     "docs/art/rigs/villager-outfits-kit/lib/rig.cjs": "29e1ae6134eb670ba518070ab2a3f0848ba1b5ff88963d980bd5a7e3ae113a5a",
-    "docs/art/rigs/villager-outfits-kit/outfits.json": "583c76bb02aeb70febd82e8f0dbab24bed8b18ce96063da2b90a6afbf6f894bb",
+    "docs/art/rigs/villager-outfits-kit/outfits.json": "95dbdd83b4681db1d5af5b450080fb34fc6ec1b08f89dcfbbd1d844553ec6b9b",
     "docs/art/rigs/villager-outfits-kit/review/contact-sheet.cjs": "177835d346f3859c890ad19e5ae3148abc10749ef27ae3462e21b3cb22e050b0"
   },
   "outputs": {
@@ -151,9 +151,9 @@
     "Assets/_Project/Data/NPCs/ReneChiasson.asset": "f07ffc4c5ece124002011afc092d47a95e9b0bc30350901703bd45bbd53dd2d1",
     "Assets/_Project/Data/NPCs/TheresaGillis.asset": "3026057647cee80291d65a731a744541cac1607b5c3f736edb385ac945131698",
     "docs/art/rigs/villager-outfits-kit/owed/CharacterOutfits.entries.cs.txt": "3d92dbc5f2179e3374a71958e6f82f3139c3b67179a6cf45b0a12457b9ed978e",
-    "docs/art/rigs/villager-outfits-kit/review/audit.json": "fe1eed29dad0c023d1788bd98c588940c7fd512d3899bf379d9204c5fa4bfc25",
-    "docs/art/rigs/villager-outfits-kit/review/before-after.png": "031833ed6ea1dcb2de68dafb043cfb0f8eaa528a2f9bf8755aae037624104120",
-    "docs/art/rigs/villager-outfits-kit/review/contact-sheet.png": "9678ae98d922b83c1b2073e803d19246cb36b48b2147aba8e71653143fedacdd",
-    "docs/art/villager-outfit-audit.md": "92f065b66bb910f8f863e0681eef0cbeccaa581c840066a99731113c9b22d50a"
+    "docs/art/rigs/villager-outfits-kit/review/audit.json": "405a6dcc021eb91a2c76df9c4a614a3cb0e971ee8f898991ea37c2e524940bb0",
+    "docs/art/rigs/villager-outfits-kit/review/before-after.png": "172202d4d40b7951b06fccbe37334416d84db53c2c1df9a207abad0fcc3553d5",
+    "docs/art/rigs/villager-outfits-kit/review/contact-sheet.png": "072844fb002109508ace7634ea18619d07dd2c514357cdd2c78dc31bee020f2c",
+    "docs/art/villager-outfit-audit.md": "8bfba704580c4aa739d624f8591146481b72f09110f9abe1e14cc1b95b2f72bd"
   }
 }
