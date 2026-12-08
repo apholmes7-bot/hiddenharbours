@@ -64,6 +64,7 @@ ok(man.ppu === 32 && man.elevationDeg === 40, 'manifest: 32 px a metre at 40 deg
 ok(man.sprites.length === P.length, 'manifest: one entry a piece');
 for (const p of P) {
   const s = man.sprites.find(q => q.key === p.key); if (!s) { ok(false, p.key + ': not in the manifest'); continue; }
+  const folder = path.join(ROOT, s.folder || SPRITES); ok(s.folder === p.folder, p.key + ': the manifest names its folder (' + p.folder + ')');
   const side = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', p.key + '.gameplay.json'), 'utf8'));
   const day = H.unpng(fs.readFileSync(path.join(folder, s.file)));
   ok(day.w === s.w && day.h === s.h, p.key + ': picture size is the manifest’s');
@@ -186,7 +187,9 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.is
 for (const f of walk(KIT).filter(f => /\.(c?js|json|md)$/.test(f))) ok(!new RegExp('\\bp' + 'ails?\\b', 'i').test(fs.readFileSync(f, 'utf8')), path.basename(f) + ': the word is bucket');
 try { const base = cp.execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf8' }).trim();
   const changed = cp.execFileSync('git', ['diff', '--name-only', base, '--', 'docs/art/rigs'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
-  ok(changed.every(f => f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')), 'no rig file outside this folder differs from where this branch left main: ' + changed.filter(f => !f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')).join(' ')); } catch (e) { console.log('note: git not available, the pinned-folder diff is not checked'); }
+  // this kit lands together with the north creek and campground re-bake, whose rig folders it reads its replacements into
+  const OWN = ['nmc-missing-buildings-kit', 'campground', 'north-creek-bake', 'camper-iso-kit', 'nmc-set-pieces-kit', 'gameplay/dwellings'].map(d => 'docs/art/rigs/' + d + '/'), mine = (f) => OWN.some(d => f.startsWith(d));
+  ok(changed.every(mine), 'no rig file outside this landing’s folders differs from where this branch left main: ' + changed.filter(f => !mine(f)).join(' ')); } catch (e) { console.log('note: git not available, the pinned-folder diff is not checked'); }
 if (!QUICK) { const r = cp.spawnSync(process.execPath, [path.join(KIT, 'bake.cjs'), '--check'], { encoding: 'utf8' }); const last = (r.stdout || '').trim().split('\n').pop();
   ok(r.status === 0, 'the re-bake writes the same bytes: ' + last); console.log(last); }
 console.log((fails ? 'FAIL' : 'PASS') + ': ' + passes + ' checks passed, ' + fails + ' failed');

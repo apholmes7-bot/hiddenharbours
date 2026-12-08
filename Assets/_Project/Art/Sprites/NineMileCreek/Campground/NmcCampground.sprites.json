@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-key-scene-sprites@1",
  "scene": "keyscene.nmc_campground",
- "note": "The campground’s pieces as sprites, baked by node from the rig sources. Flat tones, no outline; a glow sprite is lit window glass only and every lamp is a recorded position.",
+ "note": "The campground’s pieces as sprites, baked by node from the rig sources. Flat tones, no outline; a glow sprite is lit window glass only and every lamp is a recorded position. A sprite with drawnBy is drawn by that kit and read here.",
  "record": {
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset",
   "sha256Lf": "b73c9ea0deab63ae992cb4bfc97aa4920e2fa3263ef30dd598cdb639b8768737",
@@ -322,10 +322,10 @@
     0.405405,
     0.385246
    ],
-   "rgbaSha256": "2024b29d1074865688d81acc48ee88f50bd871d17b2afcfad6f8a8c8e7404094",
+   "rgbaSha256": "1858ab61e886d10f2d827022b10da04c53af2c48debb84d2ca5da4b2a1816f55",
    "glow": "NmcCamp_CamperIso_d6_6bc915c2_glow.png",
-   "glowPixels": 224,
-   "glowRgbaSha256": "5531ca84a52b658119786e18c1a6478f9e3a1913dd5484a4873f97d38064501d",
+   "glowPixels": 87,
+   "glowRgbaSha256": "f3400ac5827038d1927e38ccd71f9161c418c572fd586f6d6bb7e542fae6e069",
    "era": "mid",
    "lamps": [
     {
@@ -346,7 +346,8 @@
    "strings": [],
    "ids": [
     "camper.nmc_camp_a6"
-   ]
+   ],
+   "drawnBy": "docs/art/rigs/nmc-missing-buildings-kit (pieces.cjs: camperA6)"
   },
   {
    "sprite": "NmcCamp_campChairs_d4_a63105a2",
@@ -738,10 +739,10 @@
     0.427046,
     0.417266
    ],
-   "rgbaSha256": "f4cbf63810a275f1384c4470838315805b95f83ed9a9b6f2b45a3f333b6c5f82",
-   "glow": "NmcCamp_CamperIso_d6_2843d0ac_glow.png",
-   "glowPixels": 375,
-   "glowRgbaSha256": "20a435562253fde090fe4d6cddb235a789e6a028f6541d499b46c3a413fb2ccb",
+   "rgbaSha256": "a09ddf93488f3c7cd02fc7ff1c3528d20f5999f84af1a0aafcc28012b11062b0",
+   "glow": null,
+   "glowPixels": 0,
+   "glowRgbaSha256": null,
    "era": "mid",
    "lamps": [
     {
@@ -762,7 +763,8 @@
    "strings": [],
    "ids": [
     "camper.nmc_camp_a10"
-   ]
+   ],
+   "drawnBy": "docs/art/rigs/nmc-missing-buildings-kit (pieces.cjs: camperA10)"
   },
   {
    "sprite": "NmcCamp_campChairs_d4_cf8b47c0",
@@ -1363,10 +1365,10 @@
     0.572954,
     0.173228
    ],
-   "rgbaSha256": "3289beb9896887a1d0f11d45e1ca927cc34409fa749c55638601b57d20db9a0e",
+   "rgbaSha256": "7f8737c7ae19d65a312e788ed6b0c600cba12dde85806d3b42a0420943aee811",
    "glow": "NmcCamp_CamperIso_d2_0d892f39_glow.png",
-   "glowPixels": 868,
-   "glowRgbaSha256": "2034a1c3d3e0b59ea4e60e1b0ae8b6a851bac0f7c39d02598d50faff45a2e247",
+   "glowPixels": 1041,
+   "glowRgbaSha256": "520ee2a17cc7f4a2b671f55b0811bf54b7abb4b222749f3a0675fd111bc946c6",
    "era": "mid",
    "lamps": [
     {
@@ -1387,7 +1389,8 @@
    "strings": [],
    "ids": [
     "camper.nmc_camp_a24"
-   ]
+   ],
+   "drawnBy": "docs/art/rigs/nmc-missing-buildings-kit (pieces.cjs: camperA24)"
   },
   {
    "sprite": "NmcCamp_boxCamper_d0_936b638e",
@@ -1453,10 +1456,10 @@
     0.5,
     0.397321
    ],
-   "rgbaSha256": "40c5e9e874e7890b42684e348f3f7283ae8bfea1dc977e4bb99b9665262595ff",
-   "glow": null,
-   "glowPixels": 0,
-   "glowRgbaSha256": null,
+   "rgbaSha256": "aa3858856d811f5bf0af86af33bcbda7faefe16d4583e410ddfe4f064787060e",
+   "glow": "NmcCamp_comfortStation_d4_4f53cda1_glow.png",
+   "glowPixels": 1176,
+   "glowRgbaSha256": "00c33f22d85424164979c6de30ba7f76aa37930ffcf860a1b25f4eb82a8181b3",
    "era": "mid",
    "lamps": [
     {
@@ -1491,7 +1494,8 @@
    "strings": [],
    "ids": [
     "structure.nmc_camp_comfort_a"
-   ]
+   ],
+   "drawnBy": "docs/art/rigs/nmc-missing-buildings-kit (pieces.cjs: comfortStation)"
   },
   {
    "sprite": "NmcCamp_bench_d2_4f53cda1",
@@ -3213,73 +3217,74 @@
     0.467372,
     0.450475
    ],
-   "rgbaSha256": "f674e7a2312cd79ce59621a463a2a8135a771a15d999461dce1948314fcf0269",
+   "rgbaSha256": "697b4230a07051cac618230033819b9da643ee8cb8d7da34180655c6463437a0",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
-   "era": "mid",
+   "era": "contemporary",
    "lamps": [
     {
      "at": [
-      -4.95,
-      -7.5,
-      6.6
+      6.65,
+      7.81,
+      6.74
      ],
      "px": [
-      423.4,
-      88.942
+      52.2,
+      400.425
      ],
-     "kind": "incandescent",
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#e4edff",
      "reach": 9
     },
     {
      "at": [
-      4.95,
-      -7.5,
-      6.6
+      -6.65,
+      7.81,
+      6.74
      ],
      "px": [
-      106.6,
-      88.942
+      477.8,
+      400.425
      ],
-     "kind": "incandescent",
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#e4edff",
      "reach": 9
     },
     {
      "at": [
-      -4.95,
-      7.5,
-      6.6
+      6.65,
+      -7.19,
+      6.74
      ],
      "px": [
-      423.4,
-      397.48
+      52.2,
+      91.887
      ],
-     "kind": "incandescent",
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#e4edff",
      "reach": 9
     },
     {
      "at": [
-      4.95,
-      7.5,
-      6.6
+      -6.65,
+      -7.19,
+      6.74
      ],
      "px": [
-      106.6,
-      397.48
+      477.8,
+      91.887
      ],
-     "kind": "incandescent",
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#e4edff",
      "reach": 9
     }
    ],
    "strings": [],
    "ids": [
     "structure.nmc_camp_tennis"
-   ]
+   ],
+   "drawnBy": "docs/art/rigs/nmc-missing-buildings-kit (pieces.cjs: tennisCourt)"
   },
   {
    "sprite": "NmcCamp_poolArea_d4_4f53cda1",

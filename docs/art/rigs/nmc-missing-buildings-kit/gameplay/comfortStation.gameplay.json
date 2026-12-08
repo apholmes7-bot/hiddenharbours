@@ -36,8 +36,8 @@
   "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
-  "file": "NmcMissing_comfortStation.png",
-  "glow": "NmcMissing_comfortStation_glow.png",
+  "file": "NmcCamp_comfortStation_d4_4f53cda1.png",
+  "glow": "NmcCamp_comfortStation_d4_4f53cda1_glow.png",
   "w": 274,
   "h": 224,
   "sizeM": [

@@ -59,5 +59,11 @@ const TRAILER = {
   camperA24: { pitch: 'pitch.nmc_camp_a24', at: [-19.02, -36.38], z: 6, dir: 2, facing: 'its hitch west, its door and awning north (its road side to the camera)', recordName: 'a 26 ft clipper (cream paint)', household: 'a painter from Baddeck in a cream clipper', bodyStyle: 'a riveted aluminium travel trailer with rounded nose and tail: a clipper, the long model', modelEra: '1950s to 1960s' },
 };
 for (const p of P) { if (p.kind === 'camper') { if (!TRAILER[p.key]) throw new Error('pieces.cjs: no trailer data for ' + p.key); p.trailer = Object.assign({ source: 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset', moves: 'towable_later' }, TRAILER[p.key]); } }
-for (const p of P) { p.file = 'NmcMissing_' + p.key; if (!ERA[p.key]) throw new Error('pieces.cjs: no era for ' + p.key); [p.era, p.eraWhy] = ERA[p.key]; }
-module.exports = { P, COURSES, SPRITES };
+/* a replacement takes the place of the campground picture it replaces: the same folder, file name, .meta, GUID and sprite ids, so
+   the campground's scene keeps its references. The campground bake (campground/bake.cjs) reads these pictures instead of drawing
+   its own for those sprites (its drawnElsewhere list); every other piece lands in this kit's own folder. */
+const CAMPGROUND = 'Assets/_Project/Art/Sprites/NineMileCreek/Campground';
+for (const p of P) {
+  if (p.replaces) { p.folder = CAMPGROUND; p.file = p.replaces.file.replace(/\.png$/, ''); } else { p.folder = SPRITES; p.file = 'NmcMissing_' + p.key; }
+  if (!ERA[p.key]) throw new Error('pieces.cjs: no era for ' + p.key); [p.era, p.eraWhy] = ERA[p.key]; }
+module.exports = { P, COURSES, SPRITES, CAMPGROUND };

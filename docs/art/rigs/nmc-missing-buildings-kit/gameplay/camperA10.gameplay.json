@@ -33,7 +33,7 @@
   "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
-  "file": "NmcMissing_camperA10.png",
+  "file": "NmcCamp_CamperIso_d6_2843d0ac.png",
   "glow": null,
   "w": 281,
   "h": 139,

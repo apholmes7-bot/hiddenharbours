@@ -89,13 +89,20 @@ function glowOf(day, mask) { const w = day.w, h = day.h, g = new Uint8Array(w * 
   for (let i = 0; i < w * h; i++) if (mask[i] && day.rgba[i * 4 + 3]) { const k = hi - lo < 1 ? 1 : Math.min(2, Math.floor((lum(i) - lo) / (hi - lo) * 3)), c = GLOW_STEPS[k]; g[i * 4] = c[0]; g[i * 4 + 1] = c[1]; g[i * 4 + 2] = c[2]; g[i * 4 + 3] = 255; }
   flatten(g, w, h); return { g, n }; }
 /* one job's pictures: the day sprite, the glow (lit window glass) or null, the lamps, and a night preview for the review sheet */
+/* a sprite another kit draws (cfg.drawnElsewhere[sprite]: { by, day, glow, glowTones }): the rig still renders the piece, for its frame,
+   lamps and sidecar, but the pictures are read from the other kit's committed files, which must have the rig's crop size and pivot */
+function elsewhere(cfg, job, c) { const de = (cfg.drawnElsewhere || {})[job.sprite]; if (!de) return null; const im = L.readPng(fs.readFileSync(de.day));
+  if (im.w !== c.w || im.h !== c.h || de.pivotPx[0] !== c.px || de.pivotPx[1] !== c.py) throw new Error(job.sprite + ': ' + de.by + ' draws it ' + im.w + 'x' + im.h + ' pivot ' + de.pivotPx + ', the rig crops ' + c.w + 'x' + c.h + ' pivot ' + [c.px, c.py]);
+  let glow = null, n = 0; if (de.glow) { const g = L.readPng(fs.readFileSync(de.glow)); if (g.w !== c.w || g.h !== c.h) throw new Error(job.sprite + ': its glow is not its size'); glow = g.rgba; for (let i = 3; i < glow.length; i += 4) if (glow[i]) n++; }
+  return { de, rgba: im.rgba, glow, n }; }
 function draw(ctx, cfg, job) { const D = DRIVERS[job.driver], p = job.sample, day = D.render(ctx, p, job.opts, 'day'); flatten(day.rgba, day.w, day.h); const c = crop(day);
-  const mask = D.glass ? D.glass(ctx, p, job.opts, day) : null, G = mask ? glowOf(day, mask) : { n: 0 }, glow = G.n >= (cfg.minGlowPx || 4) ? cropTo({ w: day.w, h: day.h, rgba: G.g }, c) : null;
+  const mask = D.glass ? D.glass(ctx, p, job.opts, day) : null, X = elsewhere(cfg, job, c); let G = mask && !X ? glowOf(day, mask) : { n: 0 }, glow = G.n >= (cfg.minGlowPx || 4) ? cropTo({ w: day.w, h: day.h, rgba: G.g }, c) : null;
+  if (X) { c.rgba = X.rgba; glow = X.glow; G = { n: X.n }; }
   const lamps = (D.lamps ? D.lamps(ctx, p, job.opts, day, cfg) : []).map(l => ({ at: l.p, px: [r3(l.x - c.x0), r3(l.y - c.y0)], kind: l.kind, colour: l.colour, reach: l.reach }));
   const strings = (D.strings ? D.strings(ctx, p, job.opts, day, cfg) : []).map(t => ({ id: t.id, from: t.from, to: t.to, fromPx: [r3(t.a[0] - c.x0), r3(t.a[1] - c.y0)], toPx: [r3(t.b[0] - c.x0), r3(t.b[1] - c.y0)], bulbs: t.bulbs, colours: t.colours, kind: t.kind }));
   const night = new Uint8Array(c.rgba.length); for (let i = 0; i < c.w * c.h; i++) { const k = i * 4; if (!c.rgba[k + 3]) continue; const lit = glow && glow[k + 3];
     for (let q = 0; q < 3; q++) night[k + q] = lit ? glow[k + q] : Math.round(c.rgba[k + q] * NIGHT_TINT[q]); night[k + 3] = 255; }
-  return { c, glow, lit: glow ? G.n : 0, lamps, strings, night }; }
+  return { c, glow, lit: glow ? G.n : 0, lamps, strings, night, drawnBy: X ? X.de.by : null }; }
 
 function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg), t0 = Date.now(), write = o.write !== false, metas = write && !o.noMetas;
   if (write) fs.mkdirSync(cfg.out, { recursive: true });
@@ -105,8 +112,9 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
     const s = { sprite: job.sprite, file: job.sprite + '.png', kit: job.kit, piece: job.piece, dir: job.dir, options: job.opts, w: d.c.w, h: d.c.h, pivotPx: [d.c.px, d.c.py], pivot: [+(d.c.px / d.c.w).toFixed(6), +((d.c.h - d.c.py) / d.c.h).toFixed(6)],
       rgbaSha256: L.sha(Buffer.from(d.c.rgba.buffer, d.c.rgba.byteOffset, d.c.rgba.byteLength)), glow: d.glow ? job.sprite + '_glow.png' : null, glowPixels: d.glow ? d.lit : 0,
       glowRgbaSha256: d.glow ? L.sha(Buffer.from(d.glow.buffer)) : null, era: cfg.eraOf ? cfg.eraOf(job.sample, job.opts) : null, lamps: d.lamps, strings: d.strings, ids: job.ids.slice() };
+    if (d.drawnBy) s.drawnBy = d.drawnBy;                                       // its pictures and .metas are the other kit's to write
     Object.defineProperty(s, 'px', { value: d, enumerable: false }); sprites.push(s); byPixels.set(job.piece + '|' + sha, s); byKey.set(job.key, s);
-    if (write) { const f = path.join(cfg.out, s.file); fs.writeFileSync(f, L.png(s.w, s.h, d.c.rgba)); if (metas) fs.writeFileSync(f + '.meta', L.spriteMeta(L.readOr(f + '.meta'), s.sprite, s.w, s.h, s.pivot[0], s.pivot[1]));
+    if (write && (!d.drawnBy || o.noMetas)) { const f = path.join(cfg.out, s.file); fs.writeFileSync(f, L.png(s.w, s.h, d.c.rgba)); if (metas) fs.writeFileSync(f + '.meta', L.spriteMeta(L.readOr(f + '.meta'), s.sprite, s.w, s.h, s.pivot[0], s.pivot[1]));
       if (d.glow) { const g = path.join(cfg.out, s.glow); fs.writeFileSync(g, L.png(s.w, s.h, d.glow)); if (metas) fs.writeFileSync(g + '.meta', L.spriteMeta(L.readOr(g + '.meta'), s.sprite + '_glow', s.w, s.h, s.pivot[0], s.pivot[1])); } }
     const D = DRIVERS[job.driver], g = D.gameplay(ctx, job.sample, job.opts, cfg); (gp[job.piece] = gp[job.piece] || []).push(Object.assign({ sprite: s.sprite, dir: job.dir, options: job.opts }, s.era ? { era: s.era } : {}, g)); }
   /* the placements: each piece id, its sprite, where its origin stands and the line it sorts on */

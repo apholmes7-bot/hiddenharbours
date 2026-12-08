@@ -60,7 +60,9 @@ function check(cfg, o) { o = o || {}; let n = 0, bad = 0; const lines = [], row 
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = (Y * w + X) * 4; if (a[j + 3] && a[j] === a[i] && a[j + 1] === a[i + 1] && a[j + 2] === a[i + 2]) same++; }
       if (!same) n++; }
     lone += n; if (n / (w * h) > worstLone.n) worstLone = { n: n / (w * h), s: s.sprite };
-    if (s.px.glow) { const g = s.px.glow; for (let i = 0; i < g.length; i += 4) if (g[i + 3] && !STEPS.has(g[i] + ',' + g[i + 1] + ',' + g[i + 2])) glowOk = false; } }
+    // a picture another kit draws keeps that kit's warm-glass tones (cfg.drawnElsewhere[sprite].glowTones)
+    const tones = s.drawnBy ? new Set(cfg.drawnElsewhere[s.sprite].glowTones.map(h => L.hexRgb(h).join(','))) : STEPS;
+    if (s.px.glow) { const g = s.px.glow; for (let i = 0; i < g.length; i += 4) if (g[i + 3] && !tones.has(g[i] + ',' + g[i + 1] + ',' + g[i + 2])) { glowOk = false; why.push(s.sprite + ' glow ' + g[i] + ',' + g[i + 1] + ',' + g[i + 2]); break; } } }
   row(lone / opaque <= LONE_SHARE, 'look.flat_tones', 'lone pixels: ' + lone + ' of ' + opaque + ' (' + (lone / opaque * 100).toFixed(3) + '%; the limit ' + LONE_SHARE * 100 + '%); no dither, no speckle');
   row(glowOk, 'look.glow_glass_only', 'every glow pixel is window glass in one of ' + STEPS.size + ' warm flat steps; no lamp, sign light or pool of light is painted');
   const HEX = /^#[0-9a-f]{6}$/i, lampOk = (l) => l.at.length === 3 && l.px.length === 2 && SB.LAMP_KINDS.includes(l.kind) && HEX.test(l.colour), strOk = (t) => t.from.length === 3 && t.to.length === 3 && t.fromPx.length === 2 && t.toPx.length === 2 && t.bulbs >= 2 && t.colours.length > 0 && t.colours.every(c => HEX.test(c)) && SB.LAMP_KINDS.includes(t.kind);

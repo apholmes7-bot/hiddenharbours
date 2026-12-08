@@ -8,6 +8,7 @@
   {
    "key": "restaurantBar",
    "id": "structure.nmc_restaurant_bar",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings",
    "file": "NmcMissing_restaurantBar.png",
    "glow": "NmcMissing_restaurantBar_glow.png",
    "w": 448,
@@ -35,6 +36,7 @@
   {
    "key": "canneryLofts",
    "id": "structure.nmc_plaza_cannery",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings",
    "file": "NmcMissing_canneryLofts.png",
    "glow": "NmcMissing_canneryLofts_glow.png",
    "w": 994,
@@ -62,6 +64,7 @@
   {
    "key": "walkup",
    "id": "structure.nmc_plaza_walkup",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings",
    "file": "NmcMissing_walkup.png",
    "glow": "NmcMissing_walkup_glow.png",
    "w": 832,
@@ -89,6 +92,7 @@
   {
    "key": "terrace",
    "id": "structure.nmc_plaza_terrace",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings",
    "file": "NmcMissing_terrace.png",
    "glow": "NmcMissing_terrace_glow.png",
    "w": 910,
@@ -116,8 +120,9 @@
   {
    "key": "comfortStation",
    "id": "structure.nmc_camp_comfort_a",
-   "file": "NmcMissing_comfortStation.png",
-   "glow": "NmcMissing_comfortStation_glow.png",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
+   "file": "NmcCamp_comfortStation_d4_4f53cda1.png",
+   "glow": "NmcCamp_comfortStation_d4_4f53cda1_glow.png",
    "w": 274,
    "h": 224,
    "sizeM": [
@@ -150,7 +155,8 @@
   {
    "key": "tennisCourt",
    "id": "structure.nmc_camp_tennis",
-   "file": "NmcMissing_tennisCourt.png",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
+   "file": "NmcCamp_tennisCourt_d4_4f53cda1.png",
    "glow": null,
    "w": 567,
    "h": 737,
@@ -184,8 +190,9 @@
   {
    "key": "camperA6",
    "id": "camper.nmc_camp_a6",
-   "file": "NmcMissing_camperA6.png",
-   "glow": "NmcMissing_camperA6_glow.png",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
+   "file": "NmcCamp_CamperIso_d6_6bc915c2.png",
+   "glow": "NmcCamp_CamperIso_d6_6bc915c2_glow.png",
    "w": 185,
    "h": 122,
    "sizeM": [
@@ -218,7 +225,8 @@
   {
    "key": "camperA10",
    "id": "camper.nmc_camp_a10",
-   "file": "NmcMissing_camperA10.png",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
+   "file": "NmcCamp_CamperIso_d6_2843d0ac.png",
    "glow": null,
    "w": 281,
    "h": 139,
@@ -252,8 +260,9 @@
   {
    "key": "camperA24",
    "id": "camper.nmc_camp_a24",
-   "file": "NmcMissing_camperA24.png",
-   "glow": "NmcMissing_camperA24_glow.png",
+   "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
+   "file": "NmcCamp_CamperIso_d2_0d892f39.png",
+   "glow": "NmcCamp_CamperIso_d2_0d892f39_glow.png",
    "w": 281,
    "h": 127,
    "sizeM": [

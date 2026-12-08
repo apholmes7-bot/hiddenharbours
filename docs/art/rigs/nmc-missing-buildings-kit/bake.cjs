@@ -2,7 +2,9 @@
 /* bake.cjs: re-bakes everything this folder delivers, byte for byte. Node 18+, built-ins only.
      node docs/art/rigs/nmc-missing-buildings-kit/bake.cjs            write every file
      node docs/art/rigs/nmc-missing-buildings-kit/bake.cjs --check    write nothing; exit 1 if any file would change
-   For each piece in pieces.cjs (render: lib/render.cjs, the look pass: lib/look.cjs):
+   For each piece in pieces.cjs (render: lib/render.cjs, the look pass: lib/look.cjs), into the kit's folder below, or, for a piece
+   that replaces a campground picture, into Assets/_Project/Art/Sprites/NineMileCreek/Campground under that picture's own name
+   (its .meta, GUID and sprite ids kept; campground/bake.cjs then reads it instead of drawing it):
      Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>.png         the piece by day; its pivot is its foot point
      Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>_glow.png    window glass only (the lit panes), same size and pivot
      Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>_sign.png    a lit sign's tubes alone in full colour, flat, same size and pivot
@@ -114,15 +116,18 @@ function main() {
   for (const f of ['pieces.cjs', 'bake.cjs', 'lib/host.cjs', 'lib/look.cjs', 'lib/fonts.cjs', 'lib/render.cjs', 'lib/meta.cjs']) sources.scripts[rel(path.join(KIT, f))] = H.shaText(path.join(KIT, f));
   for (const p of P) {
     const R = renderPiece(p), cv = R.cv, files = { day: p.file + '.png', glow: R.glow.n ? p.file + '_glow.png' : null, signs: R.signGlows.map((g, k) => p.file + '_sign' + (k ? '_' + (k + 1) : '') + '.png') };
-    const dayF = path.join(folder, files.day); out(dayF, H.png(cv.w, cv.h, R.day.rgba));
-    const old = readOr(dayF + '.meta'), meta = M.spriteMeta(old, p.file, cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h); out(dayF + '.meta', meta);
-    if (files.glow) { const gF = path.join(folder, files.glow); out(gF, H.png(cv.w, cv.h, R.glow.rgba)); out(gF + '.meta', M.spriteMeta(readOr(gF + '.meta'), p.file + '_glow', cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h)); }
-    R.signGlows.forEach((g, k) => { const sF = path.join(folder, files.signs[k]); out(sF, H.png(cv.w, cv.h, g.rgba));
-      out(sF + '.meta', M.spriteMeta(readOr(sF + '.meta'), files.signs[k].replace(/\.png$/, ''), cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h)); });
+    const dir = abs(p.folder);
+    // a replacement's pivot is written as the campground bake writes it (six places), so the .meta it takes over keeps its bytes
+    const pvx = p.replaces ? +(cv.px / cv.w).toFixed(6) : cv.px / cv.w, pvy = p.replaces ? +((cv.h - cv.py) / cv.h).toFixed(6) : (cv.h - cv.py) / cv.h;
+    const dayF = path.join(dir, files.day); out(dayF, H.png(cv.w, cv.h, R.day.rgba));
+    const old = readOr(dayF + '.meta'), meta = M.spriteMeta(old, p.file, cv.w, cv.h, pvx, pvy); out(dayF + '.meta', meta);
+    if (files.glow) { const gF = path.join(dir, files.glow); out(gF, H.png(cv.w, cv.h, R.glow.rgba)); out(gF + '.meta', M.spriteMeta(readOr(gF + '.meta'), p.file + '_glow', cv.w, cv.h, pvx, pvy)); }
+    R.signGlows.forEach((g, k) => { const sF = path.join(dir, files.signs[k]); out(sF, H.png(cv.w, cv.h, g.rgba));
+      out(sF + '.meta', M.spriteMeta(readOr(sF + '.meta'), files.signs[k].replace(/\.png$/, ''), cv.w, cv.h, pvx, pvy)); });
     sources.pictures[files.day] = H.shaPixels(R.day.rgba); if (files.glow) sources.pictures[files.glow] = H.shaPixels(R.glow.rgba);
     R.signGlows.forEach((g, k) => { sources.pictures[files.signs[k]] = H.shaPixels(g.rgba); });
     const side = sidecar(p, R, files); out(path.join(KIT, 'gameplay', p.key + '.gameplay.json'), asciiJson(side, 1) + '\n');
-    manifest.push({ key: p.key, id: p.id, file: files.day, glow: files.glow, w: cv.w, h: cv.h, sizeM: side.sprite.sizeM, pivotPx: side.sprite.pivotPx, pivot: side.sprite.pivotUnity, rowDir: p.rowDir,
+    manifest.push({ key: p.key, id: p.id, folder: p.folder, file: files.day, glow: files.glow, w: cv.w, h: cv.h, sizeM: side.sprite.sizeM, pivotPx: side.sprite.pivotPx, pivot: side.sprite.pivotUnity, rowDir: p.rowDir,
       rgbaSha256: sources.pictures[files.day], glowPixels: R.glow.n, glowRgbaSha256: files.glow ? sources.pictures[files.glow] : null,
       signs: R.signGlows.map((g, k) => ({ file: files.signs[k], id: 'sign_' + (k + 1), pixels: g.n, rgbaSha256: sources.pictures[files.signs[k]] })), replaces: side.replaces, setPieceDef: p.def ? 'SetPiece_nmc_' + p.key + '.asset' : null });
     if (p.def) { const g = /^guid: ([0-9a-f]{32})/m.exec(meta)[1], internalID = /^      internalID: (-?\d+)/m.exec(meta)[1];

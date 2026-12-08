@@ -85,7 +85,10 @@ Trailers (round 8 of 12-05): the three trailers stay sprites (campers are not on
 
 The five replacements keep the size, pivot and id of the pictures they replace (open PR #1673's `NmcCamp_comfortStation_d4_4f53cda1.png`,
 `NmcCamp_tennisCourt_d4_4f53cda1.png`, `NmcCamp_CamperIso_d6_6bc915c2.png`, `NmcCamp_CamperIso_d6_2843d0ac.png`,
-`NmcCamp_CamperIso_d2_0d892f39.png`), so a scene that places those can take these instead.
+`NmcCamp_CamperIso_d2_0d892f39.png`) and take their place: the bake writes them into the campground's folder under those names,
+keeping each picture's .meta, GUID and sprite ids, so the campground scene's references hold. `campground/bake.cjs` reads them
+there (its `drawnElsewhere` list) instead of drawing its own, and takes the tennis court's four floodlights from this kit's sidecar,
+so the lights stand where the drawn heads are. Run this bake before the campground's.
 
 ## How it is drawn
 
@@ -117,6 +120,8 @@ carry everything a row would.
 ## Files written
 
 - `Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/NmcMissing_<key>.png`, `..._glow.png`, `..._sign.png` (a lit sign; none at present), their metas, the folder meta,
-  and `NmcMissingBuildings.sprites.json` (every picture, size, pivot and pixels' sha256)
+  and `NmcMissingBuildings.sprites.json` (every picture, its folder, size, pivot and pixels' sha256)
+- for the five replacements: `Assets/_Project/Art/Sprites/NineMileCreek/Campground/<the replaced name>.png` and its `_glow.png`
+  (the comfort station, a6 and a24; the court and a10 show no lit glass), their metas kept
 - `gameplay/<key>.gameplay.json`, `sources.json` (the sha256 of every script loaded and every picture's pixels)
 - the six set piece rows and fixtures above; `review/contact-sheet.png`

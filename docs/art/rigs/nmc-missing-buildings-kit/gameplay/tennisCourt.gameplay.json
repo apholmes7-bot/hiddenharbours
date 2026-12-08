@@ -36,7 +36,7 @@
   "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck, mesh tint"
  },
  "sprite": {
-  "file": "NmcMissing_tennisCourt.png",
+  "file": "NmcCamp_tennisCourt_d4_4f53cda1.png",
   "glow": null,
   "w": 567,
   "h": 737,
