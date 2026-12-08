@@ -1,0 +1,515 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "paddleCraftIsoRig.js",
+ "exportSymbol": "PaddleCraftIso",
+ "hull": "canoe",
+ "label": "CANOE",
+ "kind": "open",
+ "derivedFromRigSha256": "b4d27105db53355e05654c835cb4925b3cf5cf6f32c6fe89dbdcf713c3c44cbe",
+ "authoring": "Written by the rig: PaddleCraftIso.byId('canoe').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 4.9,
+ "beam_m": 0.9,
+ "DWL": 0.14,
+ "cockpitZ": 0.03,
+ "cell": {
+  "W": 192,
+  "H": 164,
+  "pivot": {
+   "x": 96,
+   "y": 94
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0,
+   "y": 0.4,
+   "area": "bottom"
+  },
+  "areas": [
+   {
+    "id": "bottom",
+    "cut": "deck",
+    "z": 0.03,
+    "poly": [
+     [
+      0.02,
+      -1.337
+     ],
+     [
+      0.067,
+      -1.094
+     ],
+     [
+      0.1,
+      -0.851
+     ],
+     [
+      0.1,
+      -0.608
+     ],
+     [
+      0.1,
+      -0.365
+     ],
+     [
+      0.1,
+      -0.122
+     ],
+     [
+      0.1,
+      0.122
+     ],
+     [
+      0.1,
+      0.365
+     ],
+     [
+      0.1,
+      0.608
+     ],
+     [
+      0.1,
+      0.851
+     ],
+     [
+      0.067,
+      1.094
+     ],
+     [
+      0.02,
+      1.337
+     ],
+     [
+      -0.02,
+      1.337
+     ],
+     [
+      -0.067,
+      1.094
+     ],
+     [
+      -0.1,
+      0.851
+     ],
+     [
+      -0.1,
+      0.608
+     ],
+     [
+      -0.1,
+      0.365
+     ],
+     [
+      -0.1,
+      0.122
+     ],
+     [
+      -0.1,
+      -0.122
+     ],
+     [
+      -0.1,
+      -0.365
+     ],
+     [
+      -0.1,
+      -0.608
+     ],
+     [
+      -0.1,
+      -0.851
+     ],
+     [
+      -0.067,
+      -1.094
+     ],
+     [
+      -0.02,
+      -1.337
+     ]
+    ],
+    "holes": [],
+    "note": "her bottom along the centreline, stern seat to bow seat and a little past each: 2.674 m long, 0.2 m of centre room. Whole: the seats (0.22 m over the bottom), the thwart and the yoke (0.295 m) cross it and are stepped over, under stepTol. A figure keeps to her centreline, as anyone does in a canoe."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0,
+   "y": -1.5,
+   "z": 0.25
+  },
+  "pilot": {
+   "x": 0,
+   "y": -1.05,
+   "z": 0.03
+  },
+  "seats": [
+   {
+    "id": "stern_seat",
+    "x": 0,
+    "y": -1.5,
+    "z": 0.25
+   },
+   {
+    "id": "bow_seat",
+    "x": 0,
+    "y": 1.05,
+    "z": 0.25
+   }
+  ],
+  "yoke": {
+   "x": 0,
+   "y": 0,
+   "z": 0.325
+  },
+  "paddle": {
+   "kind": "single-bladed",
+   "length": 1.45,
+   "stowed": {
+    "a": {
+     "x": 0.17,
+     "y": -0.68,
+     "z": 0.13
+    },
+    "b": {
+     "x": 0.17,
+     "y": 0.77,
+     "z": 0.13
+    }
+   },
+   "top": {
+    "x": 0.3,
+    "y": -1.15,
+    "z": 1.02
+   },
+   "grips": [
+    {
+     "x": 0.3,
+     "y": -1.15,
+     "z": 1.02
+    },
+    {
+     "x": 0.489,
+     "y": -0.9004,
+     "z": 0.4848
+    }
+   ],
+   "note": "the stroke arc, phase by phase, is geometry().parts[paddle].strokeArc"
+  },
+  "sparePaddle": {
+   "a": {
+    "x": -0.17,
+    "y": 1.3,
+    "z": 0.13
+   },
+   "b": {
+    "x": -0.17,
+    "y": -0.15,
+    "z": 0.13
+   }
+  },
+  "painter": {
+   "x": 0,
+   "y": 2.15,
+   "z": 0.5012
+  },
+  "sternEye": {
+   "x": 0,
+   "y": -2.15,
+   "z": 0.5012
+  },
+  "rodRest": {
+   "x": 0.45,
+   "y": 0.35,
+   "z": 0.352
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Paddle",
+   "prompt": "Take the stern paddle",
+   "at": {
+    "x": 0,
+    "y": -1.5,
+    "z": 0.25
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.05,
+    "z": 0.03
+   },
+   "area": "bottom",
+   "seat": {
+    "x": 0,
+    "y": -1.5,
+    "z": 0.25
+   },
+   "stand": {
+    "x": 0,
+    "y": -1.05,
+    "z": 0.03
+   },
+   "waitsOn": [
+    "sit",
+    "paddle"
+   ],
+   "note": "she is steered from the stern seat. Sitting waits on sit; the paddle in hand waits on a paddle clip and on a paddling propulsion the game does not have."
+  },
+  {
+   "id": "seat_bow",
+   "action": "enter_ride",
+   "label": "Bow seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0,
+    "y": 1.05,
+    "z": 0.25
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.6,
+    "z": 0.03
+   },
+   "area": "bottom",
+   "seat": {
+    "x": 0,
+    "y": 1.05,
+    "z": 0.25
+   },
+   "waitsOn": [
+    "sit"
+   ]
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "eye",
+   "pos": [
+    0,
+    2.15,
+    0.5012
+   ],
+   "note": "the iron ring on the bow deck: the painter lives on it"
+  },
+  {
+   "id": "stern_1",
+   "type": "eye",
+   "pos": [
+    0,
+    -2.15,
+    0.5012
+   ],
+   "note": "the ring on the stern deck: the stern line when she lies alongside"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "gunwales",
+   "of": "area",
+   "z": 0.34,
+   "reason": "the gunwales: 0.31 m over the bottom and 0.2 m over the water. Stepped over to board, never stood on. She has no ladder: a swimmer comes aboard over them (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "ends",
+   "of": "area",
+   "z": 0.03,
+   "reason": "beyond each seat she draws in under her end deck: no centre point fits."
+  },
+  {
+   "id": "stern_seat",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": -1.5,
+    "z": 0.25
+   },
+   "reason": "the stern seat, caned, 0.22 m over the bottom: the steering paddler’s place (anchors.helm). Sitting waits on sit, the stroke on paddle.",
+   "waitsOn": [
+    "sit",
+    "paddle"
+   ]
+  },
+  {
+   "id": "bow_seat",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": 1.05,
+    "z": 0.25
+   },
+   "reason": "the bow seat, caned: the second paddler, or a passenger. Sitting waits on sit.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "an open canoe: no side deck. The gunwales are stepped over, not walked (gunwales)."
+  },
+  {
+   "id": "yoke",
+   "of": "cleat",
+   "reason": "the yoke and the thwart carry her and brace her; a line is never made fast to them. She lies to the ring on her bow deck (bow_1)."
+  },
+  {
+   "id": "nav_lamps",
+   "of": "note",
+   "reason": "she carries no fixed lamps: a lantern after dark, which the game’s light draws, not this rig."
+  },
+  {
+   "id": "paddling",
+   "of": "note",
+   "reason": "the game has no paddle propulsion. The paddle is a part group (tag 6) with its grips and stroke arc published; moving the boat by it is new work.",
+   "waitsOn": [
+    "paddle"
+   ]
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 5,
+  "pitchA": 2,
+  "heaveA": 1.4,
+  "period": 2.2
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "flotation": {
+   "designKg": 212,
+   "note": "the boat 32 kg, two paddlers 160, gear 20: the loft under DWL, sea water",
+   "draft_m": 0.14,
+   "volume_m3": 0.2026,
+   "displacement_kg": 208,
+   "lwl_m": 4.9,
+   "bwl_m": 0.762
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto gunwales, 0.2 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded gunwales)",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "seats",
+     "what": "sit as a passenger (stern_seat, bow_seat)",
+     "clip": null,
+     "waitsOn": [
+      "sit"
+     ],
+     "note": "10.3 has no sit clip: drive is its only seated clip, and its hands hold a wheel",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "ladderOn",
+    "paddle",
+    "sit"
+   ]
+  }
+ }
+}
