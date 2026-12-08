@@ -18,6 +18,7 @@ The villagers' own outfits now reach the villagers in the engine. Eighteen of th
   - For each placed villager whose build wears a villager outfit, it re-points the `IsoCharacterSprite` visual and the renderer's first cell.
   - It adds or removes `CastFigureColours` where the build needs it.
   - Nothing else in the scene is touched, and a second plan is empty.
+- Seated tiller pose (RowingPoseSolver): when the clear step turns his shoulders to make room for an arm, the head now turns back by the same angle about the vertical. The shoulders make room; the head keeps looking into the turn. This applies to every skin at the tiller and at the oars.
 
 ### Held, not baked (7)
 - **Hector Bernard:** his outfit needs the cast-only `drab` ramp, which the rig and `CharacterRamps10` do not carry yet.
@@ -34,7 +35,7 @@ Until then, each of the seven wears their body exactly as before.
 Alban stands under the light keepers' root, which the keepers step writes whole, so that step now carries `CastFigureColours` for a keeper whose build needs it, and the runner re-plans it. Placed villagers whose outfit is held (Marguerite, Odile, Hector) are untouched. Monique, Angus, Theresa, Dougie, Rene, Paul and Claudette are not placed in either scene.
 
 ## How I tested
-- Full EditMode suite: 26,038 total, 25,972 passed, 43 failed, 23 skipped. Of the 43, 36 are the known graphics-device-only tests. The other 7 are open, see "Still red" below.
+- Full EditMode suite: 26,040 total, 25,977 passed, 40 failed, 23 skipped. Of the 40, 36 are the known graphics-device-only tests. The other 4 are open, see "Still red" below. The head-turn cases of `TillerStationTests` now pass on every skin, and the rowing tests are unchanged.
 - New EditMode tests (`VillagerOutfitsRefreshTests`):
   - the step's edits on a synthetic scene, with every other document byte-identical;
   - a second plan is empty, and applying twice changes nothing;
@@ -64,16 +65,17 @@ Alban stands under the light keepers' root, which the keepers step writes whole,
 
 ### Still red (not fixed here)
 - `StPetersKeepersTests.TheScene_HoldsExactlyTheKeepersTheirStepWouldWrite_AndTheInteractorTalksToThem`: Alban's build now wears his outfit, but the scene still holds his old visual until this step is applied. `VillagerOutfitsRefreshTests.TheRealScenes_PlanCleanly_AndASecondPlanIsEmpty` applies the dry run in memory and proves the keepers step then has nothing left to write.
-- `TillerStationTests` (6 cases, dory and both punts):
-  - Seven of the new skins turn the head only 2.0 degrees into a hard-over turn against the 3 the test asks: Alban, Angus, Monique, Rene, Rose, Wendell and Yvette.
-  - Four put an arm or the tiller up to 2.4 cm inside the body: Angus, Rene, Wendell and Alban.
-  - The base bodies pass; the bulkier garments change the body volume the seated solver works from.
-  - The fix belongs in the tiller solver or its data, so the test is left as it is.
-
+- `TillerStationTests.NoSelfClip_HisArmsAndTheTillerStayOutsideHisBody_AcrossTheWholeSweep` (dory and both punts):
+  - Angus Gillis and Rene Chiasson, on every hull: the tiller grip is up to 1.7 cm (dory) and 2.7 cm (punts) inside the torso, mostly near amidships.
+  - Wendell Arsenault, on the dory and the punts; Alban Doucet, on the punts only, by under 0.1 cm.
+  - The cause: with the tiller amidships, the grip sits at his waist, about 11.5 cm off his centreline. On the base bodies the trunk volume has a gap at the waist, between the top of the spine slab and the bottom of the chest. The grip passes through that gap. A life vest, a breton top or a coat is weighted to the spine and fills the gap, so its hull holds the grip.
+  - Turning the shoulders up to 45 degrees and leaning back up to 20 degrees was tried; neither clears it. The intrusion is in the spine slab, right at the pivot of both moves. Shifting the pelvis 4 cm along the bench clears Alban but not the others.
+  - The fix has to move either where he sits on the bench or the tiller grip, and the station's tests pin both. No clip changes, and the test is left as it is.
+- Close plates of four of them at the dory's tiller, before and after the head change (`VillagerTillerPlatePlayTests`, opt-in): `tiller/tiller-before-after.png`.
 ## Definition of Done
 - [x] Meets the item's acceptance criteria (outfits in the engine without weakening the outfit rule)
 - [x] Obeys the ten project rules
-- [ ] Tests pass locally: the new tests pass; 7 existing reds are listed under "Still red"
+- [ ] Tests pass locally: the new tests pass; 4 existing reds are listed under "Still red"
 - [x] `Data/` changed: content validation passes
 - [x] No stray files; new binaries are LFS-tracked
 - [x] Docs updated (outfit kit README and audit)

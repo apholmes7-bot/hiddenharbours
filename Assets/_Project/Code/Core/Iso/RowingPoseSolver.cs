@@ -325,6 +325,11 @@ namespace HiddenHarbours.Core
             if (_body != null && t.BodyClearanceMeters > 0f && (armL || armR))
                 Clear(world, in t, armL, handL, restL, armR, handR, restR, ref r);
 
+            // 6b. The head keeps its look: a clearing turn of the shoulders is the body making room for
+            // the arm, not where he is looking, so the head turns back by it about the vertical.
+            if (_neck >= 0 && r.ClearTwistDegrees != 0f)
+                Rotate(world, _neck, Pos(world, _neck), Quaternion.AngleAxis(-r.ClearTwistDegrees, Vector3.forward));
+
             r.Solved = true;
             return r;
         }
