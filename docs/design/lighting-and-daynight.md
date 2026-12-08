@@ -357,7 +357,7 @@ that missing term: sky occlusion under and just beside a footprint.
 - **Opt in:** add `ContactShade` to the prop. Footprint, first that applies: the authored
   `FootprintSize`/`FootprintCentre` (drawn units, prop-local; a bake fills them from its sidecar with
   `ContactShadeMath.FootprintFromGroundPolygon`), else the prop's own `Collider2D`, else its drawn width at
-  the profile's fallback depth. Per prop: `Roundness` (0 square, 1 rounded ends) and `Weight` (lower for a
+  the profile's fallback depth, centred on its pivot. Per prop: `Roundness` (0 square, 1 rounded ends) and `Weight` (lower for a
   thing on legs).
 - **Look:** `Resources/ContactShadeProfile.asset` — core alpha, colour, ambient floor (what is left at
   night / full overcast: the shade is scaled by `lerp(floor, 1, _ShadowStrength)`), number of flat tones,
@@ -366,8 +366,8 @@ that missing term: sky occlusion under and just beside a footprint.
   dithered, and it is drawn on the ground only, never on the prop.
 - **Sorting and cost:** one fixed rung, `SortingBands.ContactShade` (= `DecorFloor + 1`): over terrain,
   wharf deck, interior floors and floor pieces; under every Y-sorted sprite, figure and hull. One shared
-  material, one shared quad texture, no property block (size from derivatives, per-prop dials as vertex
-  colour), so all shades batch; no per-frame script work for a static prop.
+  material, one shared quad texture, no property block (size from derivatives, per-prop dials as the
+  renderer colour), so all shades batch; no per-frame script work for a static prop.
 
 ## 6. Night lights — additive 2D lights + the boat spotlight — SHIPPED (ADR 0016)
 
