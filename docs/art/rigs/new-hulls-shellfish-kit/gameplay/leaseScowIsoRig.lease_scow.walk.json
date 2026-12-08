@@ -1,0 +1,934 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "leaseScowIsoRig.js",
+ "exportSymbol": "LeaseScowIso",
+ "hull": "lease_scow",
+ "label": "Lease scow 26",
+ "kind": "open",
+ "derivedFromRigSha256": "7c708f019f2911dbf56b79f7b1590caf81d9a53b10f4fa6f420111b1575a5da0",
+ "authoring": "Written by the rig: LeaseScowIso.byId('lease_scow').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 8,
+ "beam_m": 3,
+ "bottom_m": 2.9,
+ "DWL": 0.3,
+ "cockpitZ": 0.55,
+ "cell": {
+  "W": 340,
+  "H": 234,
+  "pivot": {
+   "x": 170,
+   "y": 132
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0.2,
+   "y": 0.3,
+   "area": "deck"
+  },
+  "areas": [
+   {
+    "id": "deck",
+    "cut": "deck",
+    "z": 0.55,
+    "poly": [
+     [
+      1.16,
+      -3.72
+     ],
+     [
+      1.174,
+      -3.47
+     ],
+     [
+      1.187,
+      -3.22
+     ],
+     [
+      1.196,
+      -2.97
+     ],
+     [
+      1.2,
+      -2.72
+     ],
+     [
+      1.2,
+      -2.47
+     ],
+     [
+      1.2,
+      -2.22
+     ],
+     [
+      1.2,
+      -1.97
+     ],
+     [
+      1.2,
+      -1.72
+     ],
+     [
+      1.2,
+      -1.47
+     ],
+     [
+      1.2,
+      -1.22
+     ],
+     [
+      1.2,
+      -0.97
+     ],
+     [
+      1.2,
+      -0.72
+     ],
+     [
+      1.2,
+      -0.47
+     ],
+     [
+      1.2,
+      -0.22
+     ],
+     [
+      1.2,
+      0.03
+     ],
+     [
+      1.2,
+      0.28
+     ],
+     [
+      1.2,
+      0.53
+     ],
+     [
+      1.2,
+      0.78
+     ],
+     [
+      1.2,
+      1.03
+     ],
+     [
+      1.2,
+      1.28
+     ],
+     [
+      1.201,
+      1.53
+     ],
+     [
+      1.201,
+      1.78
+     ],
+     [
+      1.199,
+      2.03
+     ],
+     [
+      1.195,
+      2.28
+     ],
+     [
+      1.19,
+      2.53
+     ],
+     [
+      1.181,
+      2.78
+     ],
+     [
+      1.166,
+      3.03
+     ],
+     [
+      1.139,
+      3.28
+     ],
+     [
+      -0.002,
+      3.456
+     ],
+     [
+      0.002,
+      3.456
+     ],
+     [
+      -1.139,
+      3.28
+     ],
+     [
+      -1.166,
+      3.03
+     ],
+     [
+      -1.181,
+      2.78
+     ],
+     [
+      -1.19,
+      2.53
+     ],
+     [
+      -1.195,
+      2.28
+     ],
+     [
+      -1.199,
+      2.03
+     ],
+     [
+      -1.201,
+      1.78
+     ],
+     [
+      -1.201,
+      1.53
+     ],
+     [
+      -1.2,
+      1.28
+     ],
+     [
+      -1.2,
+      1.03
+     ],
+     [
+      -1.2,
+      0.78
+     ],
+     [
+      -1.2,
+      0.53
+     ],
+     [
+      -1.2,
+      0.28
+     ],
+     [
+      -1.2,
+      0.03
+     ],
+     [
+      -1.2,
+      -0.22
+     ],
+     [
+      -1.2,
+      -0.47
+     ],
+     [
+      -1.2,
+      -0.72
+     ],
+     [
+      -1.2,
+      -0.97
+     ],
+     [
+      -1.2,
+      -1.22
+     ],
+     [
+      -1.2,
+      -1.47
+     ],
+     [
+      -1.2,
+      -1.72
+     ],
+     [
+      -1.2,
+      -1.97
+     ],
+     [
+      -1.2,
+      -2.22
+     ],
+     [
+      -1.2,
+      -2.47
+     ],
+     [
+      -1.2,
+      -2.72
+     ],
+     [
+      -1.196,
+      -2.97
+     ],
+     [
+      -1.187,
+      -3.22
+     ],
+     [
+      -1.174,
+      -3.47
+     ],
+     [
+      -1.16,
+      -3.72
+     ]
+    ],
+    "holes": [
+     [
+      [
+       0.09,
+       -4.23
+      ],
+      [
+       1.69,
+       -4.23
+      ],
+      [
+       1.69,
+       -3.05
+      ],
+      [
+       0.09,
+       -3.05
+      ]
+     ],
+     [
+      [
+       -1.69,
+       -4.23
+      ],
+      [
+       -0.23,
+       -4.23
+      ],
+      [
+       -0.23,
+       -3.1
+      ],
+      [
+       -1.69,
+       -3.1
+      ]
+     ],
+     [
+      [
+       -1.69,
+       -3.18
+      ],
+      [
+       -0.04,
+       -3.18
+      ],
+      [
+       -0.04,
+       -1.6
+      ],
+      [
+       -1.69,
+       -1.6
+      ]
+     ],
+     [
+      [
+       0.42,
+       -3.15
+      ],
+      [
+       1.69,
+       -3.15
+      ],
+      [
+       1.69,
+       -0.11
+      ],
+      [
+       0.42,
+       -0.11
+      ]
+     ],
+     [
+      [
+       -1.69,
+       -1.05
+      ],
+      [
+       -0.42,
+       -1.05
+      ],
+      [
+       -0.42,
+       0.15
+      ],
+      [
+       -1.69,
+       0.15
+      ]
+     ],
+     [
+      [
+       -1.69,
+       0.42
+      ],
+      [
+       -0.41,
+       0.42
+      ],
+      [
+       -0.41,
+       2.48
+      ],
+      [
+       -1.69,
+       2.48
+      ]
+     ],
+     [
+      [
+       0.81,
+       1.08
+      ],
+      [
+       1.69,
+       1.08
+      ],
+      [
+       1.69,
+       1.82
+      ],
+      [
+       0.81,
+       1.82
+      ]
+     ],
+     [
+      [
+       0.11,
+       2.11
+      ],
+      [
+       0.99,
+       2.11
+      ],
+      [
+       0.99,
+       2.99
+      ],
+      [
+       0.11,
+       2.99
+      ]
+     ]
+    ],
+    "note": "the working deck, transom to bow apron: 7.176 m long, flat, inside a 0.3 m bulwark. Holes: the helm box, the fuel tank, the four mooring anchors, the buoy bundle and coils to starboard, the buoy bundle to port, the sock-netting reels, the davit’s foot, the capstan (each grown by the walker’s radius)."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0.62,
+   "y": -3.5,
+   "z": 1
+  },
+  "pilot": {
+   "x": 0,
+   "y": -3.5,
+   "z": 0.55
+  },
+  "seats": [
+   {
+    "id": "helm_box",
+    "x": 0.62,
+    "y": -3.5,
+    "z": 1
+   }
+  ],
+  "tiller": {
+   "x": 0.075,
+   "y": -3.23,
+   "z": 1.092
+  },
+  "driveMounts": [
+   {
+    "x": 0,
+    "y": -4.05,
+    "z": 0.882
+   }
+  ],
+  "davit": {
+   "post": {
+    "x": 1.18,
+    "y": 1.45,
+    "z": 2.3
+   },
+   "hookInboard": {
+    "x": 0.13,
+    "y": 1.45,
+    "z": 1.68
+   },
+   "hookOut": {
+    "x": 2.23,
+    "y": 1.45,
+    "z": 1.68
+   }
+  },
+  "capstan": {
+   "x": 0.55,
+   "y": 2.55,
+   "z": 1.01
+  },
+  "bowRoller": {
+   "x": 0,
+   "y": 3.96,
+   "z": 1.092
+  },
+  "mooringAnchors": [
+   {
+    "id": "block_1",
+    "x": -1.08,
+    "y": -2.7,
+    "z": 0.55
+   },
+   {
+    "id": "block_2",
+    "x": -0.52,
+    "y": -2.7,
+    "z": 0.55
+   },
+   {
+    "id": "block_3",
+    "x": -1.08,
+    "y": -2.08,
+    "z": 0.55
+   },
+   {
+    "id": "block_4",
+    "x": -0.52,
+    "y": -2.08,
+    "z": 0.55
+   }
+  ],
+  "buoyBundles": [
+   {
+    "id": "star",
+    "count": 4,
+    "x": 1.02,
+    "y": -2.55,
+    "z": 0.55
+   },
+   {
+    "id": "port",
+    "count": 4,
+    "x": -1.02,
+    "y": -0.45,
+    "z": 0.55
+   }
+  ],
+  "ropeCoils": [
+   {
+    "id": "coil_1",
+    "count": 2,
+    "x": 1.02,
+    "y": -1.45,
+    "z": 0.55
+   },
+   {
+    "id": "coil_2",
+    "count": 1,
+    "x": 1.02,
+    "y": -0.62,
+    "z": 0.55
+   }
+  ],
+  "sockReels": [
+   {
+    "id": "aft",
+    "x": -0.98,
+    "y": 1.05,
+    "z": 1.03
+   },
+   {
+    "id": "forward",
+    "x": -0.98,
+    "y": 1.85,
+    "z": 1.03
+   }
+  ],
+  "fuelTank": {
+   "x": -0.62,
+   "y": -3.55,
+   "z": 0.55
+  },
+  "painter": {
+   "x": 1.2896,
+   "y": 3.35,
+   "z": 0.85
+  },
+  "sternEyes": [
+   {
+    "x": -1.3075,
+    "y": -3.55,
+    "z": 0.85
+   },
+   {
+    "x": 1.3075,
+    "y": -3.55,
+    "z": 0.85
+   }
+  ]
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Tiller",
+   "prompt": "Take the tiller",
+   "at": {
+    "x": 0.075,
+    "y": -3.23,
+    "z": 1.092
+   },
+   "reach": {
+    "x": 0,
+    "y": -3.5,
+    "z": 0.55
+   },
+   "area": "deck",
+   "seat": {
+    "x": 0.62,
+    "y": -3.5,
+    "z": 1
+   },
+   "stand": {
+    "x": 0,
+    "y": -3.5,
+    "z": 0.55
+   },
+   "note": "she is steered by the outboard’s tiller, standing in the stern or sitting on the helm box to starboard of it."
+  },
+  {
+   "id": "davit",
+   "action": "davit",
+   "label": "Davit",
+   "prompt": "Swing out · in",
+   "state": "davit",
+   "at": {
+    "x": 1.18,
+    "y": 1.45,
+    "z": 1.55
+   },
+   "reach": {
+    "x": 0.62,
+    "y": 1.45,
+    "z": 0.55
+   },
+   "area": "deck",
+   "note": "the slewing davit at the starboard rail: it lifts a mooring anchor off the deck and lowers it over the side"
+  },
+  {
+   "id": "capstan",
+   "action": "heave",
+   "label": "Capstan",
+   "prompt": "Heave · veer",
+   "at": {
+    "x": 0.55,
+    "y": 2.55,
+    "z": 1.01
+   },
+   "reach": {
+    "x": 0,
+    "y": 2.55,
+    "z": 0.55
+   },
+   "area": "deck",
+   "note": "the capstan: it takes the davit’s fall and the mooring lines led over the bow roller"
+  },
+  {
+   "id": "bow_roller",
+   "action": "haul_line",
+   "label": "Bow roller",
+   "prompt": "Lift the line",
+   "at": {
+    "x": 0,
+    "y": 3.96,
+    "z": 1.092
+   },
+   "reach": {
+    "x": 0,
+    "y": 3.426,
+    "z": 0.55
+   },
+   "area": "deck",
+   "note": "the roller on the bow apron: a lease line is lifted over it and worked along the deck"
+  },
+  {
+   "id": "anchors",
+   "action": "take_anchor",
+   "label": "Mooring anchors",
+   "prompt": "Sling an anchor",
+   "at": {
+    "x": -0.27,
+    "y": -2.39,
+    "z": 0.89
+   },
+   "reach": {
+    "x": 0.25,
+    "y": -2.39,
+    "z": 0.55
+   },
+   "area": "deck"
+  },
+  {
+   "id": "buoys",
+   "action": "take_buoys",
+   "label": "Lease buoys",
+   "prompt": "Take a bundle",
+   "at": {
+    "x": -0.65,
+    "y": -0.45,
+    "z": 0.91
+   },
+   "reach": {
+    "x": -0.37,
+    "y": -0.45,
+    "z": 0.55
+   },
+   "area": "deck"
+  },
+  {
+   "id": "sock_reels",
+   "action": "take_sock",
+   "label": "Sock netting",
+   "prompt": "Draw off sock",
+   "at": {
+    "x": -0.74,
+    "y": 1.45,
+    "z": 1.03
+   },
+   "reach": {
+    "x": -0.36,
+    "y": 1.45,
+    "z": 0.55
+   },
+   "area": "deck"
+  },
+  {
+   "id": "outboard",
+   "action": "tilt",
+   "label": "Outboard",
+   "prompt": "Tilt · lower",
+   "state": "tilt",
+   "at": {
+    "x": 0,
+    "y": -3.98,
+    "z": 1.022
+   },
+   "reach": {
+    "x": 0,
+    "y": -3.69,
+    "z": 0.55
+   },
+   "area": "deck",
+   "note": "tilted clear before she takes the ground on the lease at low water"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_port",
+   "type": "bitt",
+   "pos": [
+    -1.2896,
+    3.35,
+    0.85
+   ],
+   "note": "a pair of posts and a cross pin inside the bulwark at the bow port corner"
+  },
+  {
+   "id": "bow_star",
+   "type": "bitt",
+   "pos": [
+    1.2896,
+    3.35,
+    0.85
+   ],
+   "note": "a pair of posts and a cross pin inside the bulwark at the bow starboard corner"
+  },
+  {
+   "id": "stern_port",
+   "type": "bitt",
+   "pos": [
+    -1.3075,
+    -3.55,
+    0.85
+   ],
+   "note": "a pair of posts and a cross pin inside the bulwark at the stern port corner"
+  },
+  {
+   "id": "stern_star",
+   "type": "bitt",
+   "pos": [
+    1.3075,
+    -3.55,
+    0.85
+   ],
+   "note": "a pair of posts and a cross pin inside the bulwark at the stern starboard corner"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "rail",
+   "of": "area",
+   "z": 0.862,
+   "reason": "the bulwark’s rail cap: 0.14 m wide, 0.3 m over the deck and 0.55 m over the water. Stepped over to board and worked over, not walked. She has no ladder: a swimmer comes aboard over it (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "helm_box",
+   "of": "seat",
+   "at": {
+    "x": 0.62,
+    "y": -3.5,
+    "z": 1
+   },
+   "reason": "the helm box in the starboard quarter (anchors.helm): a locker, and the seat of whoever has the tiller, 0.45 m over the deck. A seat, not a standing surface."
+  },
+  {
+   "id": "deck_cargo",
+   "of": "area",
+   "z": 0.55,
+   "reason": "the deck under the mooring anchors, the buoy bundles, the rope coils and the sock-netting reels: the day’s load. It is the holes of the deck area; an emptied scow would give it back (see the import list).",
+   "waitsOn": [
+    "cargoStates"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "a decked scow inside a low bulwark: the whole deck is the walk; there is no side deck outside it."
+  },
+  {
+   "id": "house",
+   "of": "room",
+   "reason": "an open boat: no house, no room, no door."
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 2.4,
+  "pitchA": 1.2,
+  "heaveA": 1,
+  "period": 2.8
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto rail, 0.562 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded rail)",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "cargoStates",
+    "ladderOn"
+   ]
+  }
+ }
+}
