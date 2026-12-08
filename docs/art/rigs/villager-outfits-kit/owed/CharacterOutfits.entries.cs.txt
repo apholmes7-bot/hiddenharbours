@@ -62,7 +62,7 @@ new Outfit(CharacterRigKit.Rig10, "leo_arsenault", "LeoArsenault", "skipper", "S
            ("hat", "ballcap"), ("outfit", "navy"), ("shirt", "red"), ("hatCol", "rust")),
 // #24 Armand Chiasson
 new Outfit(CharacterRigKit.Rig10, "armand_chiasson", "ArmandChiasson", "skipper", "Skipper", "Armand Chiasson",
-           ("garment", "vest"), ("outfit", "rust"), ("shirt", "slate"), ("hatCol", "char")),
+           ("garment", "sweater"), ("outfit", "char"), ("shirt", "ochre"), ("hatCol", "char")),
 // #25 Yvette Doiron
 new Outfit(CharacterRigKit.Rig10, "yvette_doiron", "YvetteDoiron", "cutter", "Cutter", "Yvette Doiron",
            ("garment", "overalls"), ("hat", "watchcap"), ("outfit", "wine"), ("shirt", "red"), ("hatCol", "navy")),

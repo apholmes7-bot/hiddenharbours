@@ -150,6 +150,11 @@ const S = CAST.load(), { C } = S;
     if (r.preset !== p.base && r.preset !== r.key) npcProblems.push(rel + ' would change body ' + p.base + ' -> ' + r.preset);
     if (mappedPreset.has(n.asset) && mappedPreset.get(n.asset) !== r.key) npcProblems.push(rel + " is CastMapping's and the mapping does not name " + r.key);
   }
+  /* a skipper NPC's boat (source.boat) wears her outfit's visual on deck */
+  for (const r of plan.rows.filter((x) => x.boat)) {
+    const o = REPO.owners().find((x) => x.path === r.boat);
+    if (!o || !S.visuals[o.skipper] || S.visuals[o.skipper].preset !== r.key) npcProblems.push(r.boat + ' does not wear ' + r.key + "'s visual");
+  }
   const planned = new Set(plan.rows.map((r) => r.asset)), orphans = REPO.list(IDS.FOLDER, '.asset').filter((rel) => !planned.has(rel));
   const buildGuids = new Set(); for (const dir of ['Assets/_Project/Data/Characters/Builds', IDS.FOLDER]) for (const rel of REPO.list(dir, '.asset')) buildGuids.add(REPO.guidOf(rel));
   const orphanFx = REPO.list(IDS.FIXTURES, '.json').map((rel) => ({ rel, j: JSON.parse(REPO.rd(rel)) }))

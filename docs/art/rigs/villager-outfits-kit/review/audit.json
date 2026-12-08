@@ -1354,13 +1354,13 @@
    "base": "skipper",
    "before": {
     "structure": {
-     "garment": "vest",
+     "garment": "sweater",
      "bottom": "trousers",
      "hat": "souwester"
     },
     "colours": {
-     "outfit": "rust",
-     "shirt": "slate",
+     "outfit": "char",
+     "shirt": "ochre",
      "hatCol": "char"
     },
     "matches": [],
@@ -1368,13 +1368,13 @@
    },
    "after": {
     "structure": {
-     "garment": "vest",
+     "garment": "sweater",
      "bottom": "trousers",
      "hat": "souwester"
     },
     "colours": {
-     "outfit": "rust",
-     "shirt": "slate",
+     "outfit": "char",
+     "shirt": "ochre",
      "hatCol": "char"
     },
     "hair": null,

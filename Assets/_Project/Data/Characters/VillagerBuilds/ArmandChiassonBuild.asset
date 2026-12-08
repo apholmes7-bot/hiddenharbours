@@ -18,8 +18,8 @@ MonoBehaviour:
   Visual: {fileID: 11400000, guid: d1c7181d88d1ca64681621c3a3693198, type: 2}
   Skin: 
   Hair: 
-  Outfit: rust
-  Shirt: slate
+  Outfit: char
+  Shirt: ochre
   HatCol: char
   ApronCol: 
   Eyes: 

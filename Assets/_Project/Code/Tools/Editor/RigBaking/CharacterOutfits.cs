@@ -62,11 +62,10 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>
         /// The outfits whose resting arms the oars' seat cannot keep clear of their own clothes (2026-12-08:
-        /// Claudette Boudreau's vest, facing aft with the oars let go; Armand Chiasson's quilted vest the same way, his
-        /// forearms 1.8 cm inside it at the rest). Baked <c>KeptOffTheOars</c>: aboard a rowed hull the figure stands
-        /// braced instead. Armand skippers from a wheelhouse, so he is never at the oars in play.
+        /// Claudette Boudreau's vest, facing aft with the oars let go). Baked <c>KeptOffTheOars</c>: aboard a rowed
+        /// hull the figure stands braced instead.
         /// </summary>
-        public static readonly string[] KeptOffTheOarsKeys = { "claudette_boudreau", "armand_chiasson" };
+        public static readonly string[] KeptOffTheOarsKeys = { "claudette_boudreau" };
 
         /// <summary>
         /// The outfits the game bakes. Owner, 2026-11-25: Basil wears outfit A, a cream knit jumper,
@@ -150,7 +149,7 @@ namespace HiddenHarbours.Tools.RigBaking
                        ("hat", "ballcap"), ("outfit", "navy"), ("shirt", "red"), ("hatCol", "rust")),
             // #24 Armand Chiasson
             new Outfit(CharacterRigKit.Rig10, "armand_chiasson", "ArmandChiasson", "skipper", "Skipper", "Armand Chiasson",
-                       ("garment", "vest"), ("outfit", "rust"), ("shirt", "slate"), ("hatCol", "char")),
+                       ("garment", "sweater"), ("outfit", "char"), ("shirt", "ochre"), ("hatCol", "char")),
             // #25 Yvette Doiron
             new Outfit(CharacterRigKit.Rig10, "yvette_doiron", "YvetteDoiron", "cutter", "Cutter", "Yvette Doiron",
                        ("garment", "overalls"), ("hat", "watchcap"), ("outfit", "wine"), ("shirt", "red"), ("hatCol", "navy")),
