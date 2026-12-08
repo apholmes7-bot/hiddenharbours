@@ -51344,3 +51344,5 @@ MonoBehaviour:
   - carryStow_SW
   - carryStow_W
   - carryStow_NW
+  KeptOffTheTiller: 0
+  KeptOffTheOars: 0

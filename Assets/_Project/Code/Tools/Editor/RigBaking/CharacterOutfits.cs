@@ -42,7 +42,30 @@ namespace HiddenHarbours.Tools.RigBaking
                 Kit = kit; Key = key; Stem = stem; BasePreset = basePreset; BaseStem = baseStem;
                 Label = label; Changes = changes;
             }
+
+            /// <summary>True when this outfit is never sat at a tiller (<see cref="KeptOffTheTillerKeys"/>).</summary>
+            public bool KeptOffTheTiller => Array.IndexOf(KeptOffTheTillerKeys, Key) >= 0;
+
+            /// <summary>True when this outfit is never sat at the oars (<see cref="KeptOffTheOarsKeys"/>).</summary>
+            public bool KeptOffTheOars => Array.IndexOf(KeptOffTheOarsKeys, Key) >= 0;
         }
+
+        /// <summary>
+        /// The outfits whose coat or life vest the tiller arm passes through even after the seat's girth slide
+        /// (2026-12-08: the slide is capped at 6 cm, TillerStationConfig.GirthSlideMaxMeters, and these still clip
+        /// at the cap on the dory or the punts). Their skins are baked <c>KeptOffTheTiller</c>: at a tiller hull's
+        /// helm the figure stands at the standing helm instead of sitting with the tiller inside it. The base
+        /// presets are never here: every body the creator offers sits at the tiller.
+        /// </summary>
+        public static readonly string[] KeptOffTheTillerKeys =
+            { "angus_gillis", "rene_chiasson", "wendell_arsenault", "celeste_bernard" };
+
+        /// <summary>
+        /// The outfits whose resting arms the oars' seat cannot keep clear of their own clothes (2026-12-08:
+        /// Claudette Boudreau's vest, facing aft with the oars let go). Baked <c>KeptOffTheOars</c>: aboard a rowed
+        /// hull the figure stands braced instead.
+        /// </summary>
+        public static readonly string[] KeptOffTheOarsKeys = { "claudette_boudreau" };
 
         /// <summary>
         /// The outfits the game bakes. Owner, 2026-11-25: Basil wears outfit A, a cream knit jumper,
@@ -70,9 +93,15 @@ namespace HiddenHarbours.Tools.RigBaking
             // #1 Aunt Ginny
             new Outfit(CharacterRigKit.Rig10, "aunt_ginny", "AuntGinny", "ginny", "Ginny", "Aunt Ginny",
                        ("garment", "pinafore")),
+            // #3 Hector Bernard
+            new Outfit(CharacterRigKit.Rig10, "hector_bernard", "HectorBernard", "skipper", "Skipper", "Hector Bernard",
+                       ("hat", "flatcap"), ("outfit", "drab"), ("shirt", "cream"), ("hatCol", "char")),
             // #6 Rose MacIsaac
             new Outfit(CharacterRigKit.Rig10, "rose_macisaac", "RoseMacIsaac", "cutter", "Cutter", "Rose MacIsaac",
                        ("garment", "pinafore"), ("outfit", "wine"), ("shirt", "cream")),
+            // #7 Marguerite LeBlanc (from the build at run time: apronCol white)
+            new Outfit(CharacterRigKit.Rig10, "marguerite_leblanc", "MargueriteLeBlanc", "packer", "Packer", "Marguerite LeBlanc",
+                       ("bottom", "longskirt"), ("outfit", "plum"), ("shirt", "cream"), ("hatCol", "oat")),
             // #8 Eileen Doiron
             new Outfit(CharacterRigKit.Rig10, "eileen_doiron", "EileenDoiron", "nan", "Nan", "Eileen Doiron",
                        ("hat", "beret"), ("outfit", "moss"), ("shirt", "white"), ("hatCol", "navy")),
@@ -100,9 +129,15 @@ namespace HiddenHarbours.Tools.RigBaking
             // #16 Alban Doucet (from the build at run time: apronCol red, hair salt)
             new Outfit(CharacterRigKit.Rig10, "alban_doucet", "AlbanDoucet", "fisher", "Fisher", "Alban Doucet",
                        ("garment", "greatcoat"), ("hat", "watchcap"), ("outfit", "navy"), ("hatCol", "black")),
+            // #17 Odile Marchand
+            new Outfit(CharacterRigKit.Rig10, "odile_marchand", "OdileMarchand", "packer", "Packer", "Odile Marchand",
+                       ("garment", "cardigan"), ("bottom", "longskirt"), ("hat", "sunhat"), ("outfit", "teal"), ("shirt", "cream"), ("hatCol", "straw")),
             // #19 Wendell Arsenault
             new Outfit(CharacterRigKit.Rig10, "wendell_arsenault", "WendellArsenault", "deckboss", "DeckBoss", "Wendell Arsenault",
                        ("garment", "peacoat"), ("outfit", "char"), ("shirt", "white"), ("hatCol", "rust")),
+            // #20 Claudette Boudreau
+            new Outfit(CharacterRigKit.Rig10, "claudette_boudreau", "ClaudetteBoudreau", "packer", "Packer", "Claudette Boudreau",
+                       ("garment", "vest"), ("bottom", "skirt"), ("hat", "none"), ("outfit", "moss")),
             // #21 Lionel Cormier (from the build at run time: hair brown)
             new Outfit(CharacterRigKit.Rig10, "lionel_cormier", "LionelCormier", "fisher", "Fisher", "Lionel Cormier",
                        ("garment", "coveralls"), ("hat", "ballcap"), ("outfit", "slate"), ("hatCol", "rust")),
@@ -118,9 +153,43 @@ namespace HiddenHarbours.Tools.RigBaking
             // #25 Marie Gallant
             new Outfit(CharacterRigKit.Rig10, "marie_gallant", "MarieGallant", "packer", "Packer", "Marie Gallant",
                        ("garment", "oilskins"), ("hat", "bucket"), ("outfit", "teal"), ("hatCol", "char")),
+            // #26 Celeste Bernard (from the build at run time: apronCol red)
+            new Outfit(CharacterRigKit.Rig10, "celeste_bernard", "CelesteBernard", "packer", "Packer", "Celeste Bernard",
+                       ("garment", "lifevest"), ("bottom", "shorts"), ("hat", "sunhat"), ("outfit", "khaki"), ("hatCol", "straw")),
+            // #27 Alma Boudreau
+            new Outfit(CharacterRigKit.Rig10, "alma_boudreau", "AlmaBoudreau", "nan", "Nan", "Alma Boudreau",
+                       ("garment", "sweater"), ("bottom", "longskirt"), ("outfit", "char"), ("shirt", "red"), ("hatCol", "navy")),
             // #28 Ross MacDonald
             new Outfit(CharacterRigKit.Rig10, "ross_macdonald", "RossMacDonald", "hand", "Hand", "Ross MacDonald",
                        ("garment", "hoodie"), ("outfit", "black"), ("shirt", "moss"), ("hatCol", "oil")),
+            // #29 Dan Peters (from the build at run time: hair black)
+            new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
+                       ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),
+        };
+
+        /// <summary>A colour ramp the cast wears and the rig does not ship: installed, like an outfit,
+        /// into a host's copy of the rig only (its palette table and the field's OPTIONS), so the rig paints
+        /// it and its file keeps its pin. The builder contract lists it as cast-only
+        /// (<see cref="CharacterBuilderContractBaker.CastOnly"/>), so the character creator never offers it.</summary>
+        public sealed class CastRamp
+        {
+            public readonly string Axis;
+            public readonly string Table;
+            public readonly string Key;
+            public readonly string[] Ramp;
+
+            public CastRamp(string axis, string table, string key, params string[] ramp)
+            {
+                Axis = axis; Table = table; Key = key; Ramp = ramp;
+            }
+        }
+
+        /// <summary>The cast's own ramps, as the villager-outfits kit states them (outfits.json
+        /// <c>castRamps</c>). Owner, 2026-12-05: Hector's oilskins are olive drab, a colour the creator
+        /// does not offer.</summary>
+        public static readonly CastRamp[] CastRamps =
+        {
+            new CastRamp("outfit", "OUTFITS", "drab", "#2d3400", "#3b450f", "#4b581c", "#5a6b2a", "#697f39"),
         };
 
         /// <summary>The outfit baked under <paramref name="key"/> from <paramref name="kit"/>, or null.</summary>
@@ -150,6 +219,7 @@ namespace HiddenHarbours.Tools.RigBaking
             if (host == null) throw new ArgumentNullException(nameof(host));
             if (kit == null) throw new ArgumentNullException(nameof(kit));
             string g = kit.GlobalName;
+            if (kit == CharacterRigKit.Rig10) InstallCastRamps(host, g);
             foreach (Outfit o in All)
             {
                 if (o.Kit != kit) continue;
@@ -182,6 +252,37 @@ namespace HiddenHarbours.Tools.RigBaking
                     if (host.EvaluateString($"String({g}.normBuild({Js(o.Key)})[{Js(field)}])") != value)
                         throw new InvalidOperationException(
                             $"{kit}'s normBuild('{o.Key}') does not answer {field} = '{value}'.");
+            }
+        }
+
+        /// <summary>Install <see cref="CastRamps"/> into <paramref name="host"/>'s copy of the rig.
+        /// Idempotent. Refuses a ramp the rig already ships under the same key with other steps, a table the
+        /// rig does not export, or steps whose count is not the table's.</summary>
+        static void InstallCastRamps(IRigScriptHost host, string g)
+        {
+            foreach (CastRamp r in CastRamps)
+            {
+                string table = $"{g}.palettes[{Js(r.Table)}]";
+                if (!host.EvaluateBool($"!!{table} && Array.isArray({g}.OPTIONS[{Js(r.Axis)}])"))
+                    throw new InvalidOperationException(
+                        $"Cast ramp '{r.Key}' names {r.Axis} / {r.Table}, which the rig does not export.");
+                string steps = string.Join(",", r.Ramp);
+                if (host.EvaluateBool($"!!{table}[{Js(r.Key)}]"))
+                {
+                    if (host.EvaluateString($"{table}[{Js(r.Key)}].join(',')") != steps)
+                        throw new InvalidOperationException(
+                            $"The rig already has a {r.Axis} ramp '{r.Key}' with other steps; a cast ramp never shadows one.");
+                }
+                else
+                {
+                    int n = (int)host.EvaluateNumber($"{table}[Object.keys({table})[0]].length");
+                    if (r.Ramp.Length != n)
+                        throw new InvalidOperationException($"Cast ramp '{r.Key}' has {r.Ramp.Length} steps; {r.Table} ramps have {n}.");
+                    var arr = new StringBuilder("[");
+                    for (int i = 0; i < r.Ramp.Length; i++) arr.Append(i > 0 ? "," : "").Append(Js(r.Ramp[i]));
+                    host.Execute($"{table}[{Js(r.Key)}]={arr}];");
+                }
+                host.Execute($"if({g}.OPTIONS[{Js(r.Axis)}].indexOf({Js(r.Key)})<0){g}.OPTIONS[{Js(r.Axis)}].push({Js(r.Key)});");
             }
         }
 

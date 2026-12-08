@@ -122,7 +122,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             byte[] frame = _stage.Capture();
-            _stage.SavePlate("lineup-game-zoom.png", frame);
+            SavePng("lineup-game-zoom.png", frame, _stage.Width, _stage.Height);
 
             // Each row cropped round its figures from the same frame, then 3x nearest-neighbour.
             Camera cam = _stage.Camera;
@@ -190,7 +190,10 @@ namespace HiddenHarbours.Tests.PlayMode
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
             tex.LoadRawTextureData(rgbaBottomLeft);
             tex.Apply();
-            string dir = System.IO.Path.Combine(Application.temporaryCachePath, PlateDir);
+            // HH_VILLAGER_OUTFIT_PLATE_DIR sends the plates to a folder of the run's own: temporaryCachePath is
+            // shared by every worktree of the project.
+            string dir = System.Environment.GetEnvironmentVariable("HH_VILLAGER_OUTFIT_PLATE_DIR") is string d && d.Length > 0
+                ? d : System.IO.Path.Combine(Application.temporaryCachePath, PlateDir);
             System.IO.Directory.CreateDirectory(dir);
             string path = System.IO.Path.Combine(dir, name);
             System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());

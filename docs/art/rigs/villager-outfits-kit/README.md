@@ -138,10 +138,10 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 - Each build names the character's **body** (`Preset` + `Visual`: a preset the editor already bakes, the same one the
   character stands on today) and the outfit's **colour keys**. The cut is baked art (ADR 0029), so the garment and hat
   are baked art (Owed 1); a baked outfit's build names the outfit's own `Preset` and `Visual` on the same asset, so the id never changed.
-  `HectorBernardBuild` leaves `Outfit` empty until the cast-only `drab` ramp ships (Owed 8); its other keys are set.
+  `HectorBernardBuild` names the cast-only `drab` ramp (item 8).
 - **10 `NpcDef.Build` rewires** (Monique Landry, Angus Gillis, Theresa Gillis, Dougie MacNeil, Rene Chiasson, Paul Landry,
   Alban Doucet, Odile Marchand, Lionel Cormier, Bernadette Pitre). Each wears its own outfit once that outfit is
-  baked (Owed 1); Odile, held, keeps her body.
+  baked (Owed 1).
 - A new EditMode test, `Assets/Tests/EditMode/VillagerBuildContentTests.cs`: ids, bodies, ramps, the creator never offers
   a villager build, and every NPC wearing one wears its own.
 
@@ -159,17 +159,18 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 
 ## Owed
 
-1. **The cut (baked).** `CharacterOutfits.All` carries the clothes half of the 18 outfits `lib/bakeplan.cjs` can bake
-   (garment, hat, outfit, shirt, hatCol); the person stays the base preset's, so `CharacterOutfitsTests` holds. The
+1. **The cut (baked).** `CharacterOutfits.All` carries the clothes half of all 25 outfits `lib/bakeplan.cjs` plans
+   (garment, bottom, hat, outfit, shirt, hatCol); the person stays the base preset's, so `CharacterOutfitsTests` holds. The
    outfits bake made each visual (`<Stem>Iso`) and skin (`charskin.<key>`); `CharacterBuildsBuilder.VillagerOutfitBuilds`
    links the existing `VillagerBuilds/<Name>Build.asset` (same id, never a second asset), and `data.cjs` moved its `Preset`
    and `Visual` to the outfit. Where a build keeps a person colour the base does not have (Angus Gillis' ginger hair and
    yellow trim, Dougie MacNeil's orange trim, Rene Chiasson's and Alban Doucet's red trim, Alban's salt hair, Lionel
    Cormier's brown hair), `CastFigureColours` paints it over the outfit at run time (`CharacterBuilder.TryRepaint`).
-   **Held, not baked (7):** Hector Bernard (the cast-only `drab` ramp, item 8) and six whose outfit changes `bottom`,
-   which `CharacterOutfitsTests` holds to the base: Marguerite LeBlanc, Odile Marchand, Claudette Boudreau, Celeste
-   Bernard, Alma Boudreau, Dan Peters. Each needs a base preset that already has that bottom, or the outfit rule
-   widened by its owner. Until then each wears its body.
+   `bottom` is clothes (2026-12-08): the rig draws it as the lower garment of a top, the creator offers it with the
+   garment and hat, and the clothing schema has a slot for it, so `CharacterOutfitsTests` no longer holds it to the base
+   and the six outfits that change it (Marguerite LeBlanc, Odile Marchand, Claudette Boudreau, Celeste Bernard, Alma
+   Boudreau, Dan Peters) are baked; Marguerite, Celeste and Dan keep a person colour of their own (white trim, red trim,
+   black hair) painted at run time. Hector Bernard is baked with the cast-only `drab` ramp (item 8).
    **The scenes.** St Peters and Nine Mile Creek hold each placed villager's visual themselves, so the outfits reach them
    through the named layer-refresh step `VillagerOutfits` (`VillagerOutfitsRefresh`, menu `Hidden Harbours > World >
    Villager Outfits (dry run)`), which re-points `_visual` and the first cell and places `CastFigureColours` where needed.
@@ -179,24 +180,23 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
    `charskin.hubert`); he keeps it. Its cut (apron over trousers, bare head) is also the creator's cutter body, one of
    the four women's bodies being removed, so the check lists him as an open decision, not a failure. The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05):
    outfit, build and `NpcDef` follow once he is named.
-4. **Builder-owned NPCs.** `CharacterBuildsBuilder.CastMapping` now names the outfit key for Aunt Ginny, Rose MacIsaac,
-   Eileen Doiron, Junior Poirier and Wendell Arsenault. Hector Bernard, Marguerite LeBlanc and Claudette Boudreau keep
-   their mapping until their outfits bake (item 1).
-5. **Skippers on deck.** `data.cjs` points Leo Arsenault, Yvette Doiron, Marie Gallant and Ross MacDonald at their outfit
-   visuals; Celeste Bernard, Alma Boudreau and Dan Peters wait on item 1.
+4. **Builder-owned NPCs.** `CharacterBuildsBuilder.CastMapping` names the outfit key for Aunt Ginny, Rose MacIsaac,
+   Marguerite LeBlanc, Eileen Doiron, Junior Poirier, Wendell Arsenault, Hector Bernard and Claudette Boudreau.
+5. **Skippers on deck.** `data.cjs` points Leo Arsenault, Yvette Doiron, Marie Gallant, Celeste Bernard, Alma Boudreau,
+   Ross MacDonald and Dan Peters at their outfit visuals.
 6. **Golf visitors.** The eight proposals are a golf-lane change (`HeronViewGolferColours` needs a core preset).
 7. **The creator's women's bodies** are being removed locally by the owner; nothing here depends on it.
-8. **The cast-only ramp `drab`.** Add it to the rig's `OUTFITS` (art-director lane, then re-pin the rig sha), to
-   `CharacterRamps10`, and `("outfit", "drab")` to `CharacterBuilderContractBaker.CastOnly` so the creator refuses it.
-   Then re-run `data.cjs`, which writes `Outfit: drab` on `HectorBernardBuild`. Until then the build leaves the key off (a
-   key with no ramp fails content validation), and the owed `CharacterOutfits` entry for Hector needs the ramp first.
+8. **The cast-only ramp `drab` (done).** The rig file is pinned, so it is not edited: `CharacterOutfits.CastRamps`
+   installs the ramp into the editor's own copy of the rig (its `OUTFITS` table and `OPTIONS.outfit`), as `lib/cast.cjs`
+   does for this kit, the builder tables were re-baked so `CharacterRamps10` carries `ramp.outfit.drab`, and
+   `CharacterBuilderContractBaker.CastOnly` lists `("outfit", "drab")`, so the creator refuses it and the cast may wear it.
+   `data.cjs` writes `Outfit: drab` on `HectorBernardBuild`.
 
 ## Known limits
 
 - At 32 px/m some cuts differ by little more than a collar and a hem: work shirt, tee and sweater in the same colours read
   close (Pell Wickett's cream pullover and cap against the creator's deckhand body; Basil Samson and Pell share a cream
   sweater under different hats, listed on the audit's watch list).
-- Hector Bernard's oilskins are drawn in the kit's sheets but not yet in the game: `drab` ships with owed item 8.
 - The rig draws each material's darkest shading step and the boot sole on the silhouette's edge (at most 11% of any
   figure's edge); that is tone, not a ring, and the check fails a figure at 25%.
 - The rig has no teal or plum shirt ramp, and a jacket's legs take the jacket's colour, so two golf sentences are drawn

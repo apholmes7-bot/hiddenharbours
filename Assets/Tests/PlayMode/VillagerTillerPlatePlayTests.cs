@@ -25,7 +25,12 @@ namespace HiddenHarbours.Tests.PlayMode
     /// </summary>
     public class VillagerTillerPlatePlayTests
     {
-        static readonly string[] Skins = { "fisher", "angus_gillis", "rene_chiasson", "wendell_arsenault", "alban_doucet" };
+        /// <summary>The player's own body, the broadest dressed figures, and the three long skirts. HH_TILLER_PLATE_SKINS
+        /// (comma-separated skin keys) draws another list.</summary>
+        static string[] Skins => System.Environment.GetEnvironmentVariable("HH_TILLER_PLATE_SKINS") is string s && s.Length > 0
+            ? s.Split(',')
+            : new[] { "fisher", "angus_gillis", "rene_chiasson", "wendell_arsenault", "alban_doucet",
+                      "marguerite_leblanc", "odile_marchand", "alma_boudreau" };
 
         /// <summary>The close crop around the boat, plate pixels, and its block scale.</summary>
         const int CropPx = 140, Scale = 4;
@@ -132,19 +137,25 @@ namespace HiddenHarbours.Tests.PlayMode
             var follow = Object.FindFirstObjectByType<CameraFollow>(); if (follow != null) follow.enabled = false;
 
             var log = new StringBuilder($"tag {Tag}, hull {hull.Id}, seated state {hull.Visual.Tiller.SeatedState}, steer 0 (amidships)\n");
-            foreach (string key in Skins)
+            string[] skins = Skins;
+            foreach (string key in skins)
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>($"Assets/_Project/Data/Characters/Skin/{key}.asset");
                 Assert.IsNotNull(skin, key);
                 presenter.Configure(skin);
                 for (int i = 0; i < 8; i++) yield return null;
-                Assert.AreEqual(hull.Visual.Tiller.SeatedState, presenter.DrawnStateKey, $"{key}: {presenter.NotDrawingReason}");
+                // A figure kept off the tiller stands at the standing helm; every other one sits at it.
+                if (skin.KeptOffTheTiller)
+                    Assert.AreNotEqual(hull.Visual.Tiller.SeatedState, presenter.DrawnStateKey, $"{key} is kept off the tiller");
+                else
+                    Assert.AreEqual(hull.Visual.Tiller.SeatedState, presenter.DrawnStateKey, $"{key}: {presenter.NotDrawingReason}");
                 Assert.IsTrue(presenter.DrawsInsteadOfSprite, $"{key}: {presenter.NotDrawingReason}");
+                log.Append($"{key}: drawn as {presenter.DrawnStateKey}{(skin.KeptOffTheTiller ? " (kept off the tiller)" : "")}\n");
                 for (int i = 0; i < 3; i++) yield return null;
                 // The game's own framing at its own zoom; the close plate is a crop of it, each art pixel
                 // drawn as a Scale x Scale block, so nothing is resampled.
                 var bytes = _stage.Capture();
-                if (key == Skins[0])
+                if (key == skins[0])
                 {
                     var wide = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
                     wide.LoadRawTextureData(bytes); wide.Apply();

@@ -30,6 +30,11 @@ namespace HiddenHarbours.Tests.EditMode
 
         private const float Rigid = 1e-4f;
 
+        /// <summary>The rig's own ten presets: their bodies sit exactly on the station point. Every other
+        /// seated skin is an outfit over one of them, which the girth rule may slide along the bench.</summary>
+        private static readonly HashSet<string> BasePresets = new HashSet<string>
+            { "fisher", "ginny", "skipper", "nan", "hand", "cutter", "packer", "deckboss", "boy", "girl" };
+
         /// <summary>Steering samples across the engine's range, each side.</summary>
         private const int SteerSteps = 16;
 
@@ -89,6 +94,9 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));
                 if (skin == null || !skin.TryGetClip(state, out var clip) || clip.FrameCount <= 0) continue;
+                // A figure kept off the tiller is never sat there (it stands at the standing helm), so the
+                // seated solve is not its pose; CharacterOutfitsTests holds which skins those are.
+                if (skin.KeptOffTheTiller) continue;
                 yield return skin;
             }
         }
@@ -230,6 +238,8 @@ namespace HiddenHarbours.Tests.EditMode
             RowingPoseSolver.Targets t = RowingPoseSolver.ToFigure(oars, Vector3.zero, 180f, 0.5f);
             Assert.That(t.TurnDegrees, Is.EqualTo(0f));
             Assert.That(t.HeadTurnDegrees, Is.EqualTo(0f));
+            Assert.That(t.HasTillerBar, Is.False, "a rower holds no tiller");
+            Assert.That(t.GirthSlideMaxMeters, Is.EqualTo(0f), "a rower sits on his thwart, never slid");
             // And a turn toward starboard is clockwise seen from above, whichever way he faces.
             var look = new RowingTargets { TurnStarboardDegrees = 5f, HeadTurnStarboardDegrees = 9f };
             foreach (float yaw in new[] { 0f, 25f, -25f, 180f })
@@ -292,6 +302,15 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(d.Tiller.StarboardFootBraceLocalMeters.z, Is.LessThan(seat.z), $"{hull}: his feet are below the bench");
             Assert.That(d.Tiller.PortFootBraceLocalMeters.y, Is.GreaterThan(hull.BenchForeY), $"{hull}: his feet are ahead of the bench");
             Assert.That(d.Tiller.StarboardFootBraceLocalMeters.y, Is.GreaterThan(hull.BenchForeY), $"{hull}: his feet are ahead of the bench");
+            // The girth rule's cap: a few centimetres at most, and slid to it he is still on the bench.
+            Assert.That(d.Tiller.GirthSlideMaxMeters, Is.InRange(0f, 0.06f), $"{hull}: the girth slide is capped at 6 cm");
+            RowingTargets atRest = Station(d, 0f, 0f);
+            Vector3 slid = seat + d.Tiller.GirthSlideMaxMeters * atRest.GirthSlideDirection;
+            Assert.That(Mathf.Abs(slid.x), Is.LessThan(hull.BenchHalfWidth), $"{hull}: slid to the cap, still on the bench");
+            Assert.That(atRest.GirthSlideDirection.y, Is.EqualTo(0f), $"{hull}: the slide runs along the bench, athwartships");
+            Assert.That(atRest.GirthSlideDirection.z, Is.EqualTo(0f), $"{hull}: the slide never lifts him");
+            Assert.That(Vector3.Dot(atRest.GirthSlideDirection, atRest.StarboardGripValid ? atRest.StarboardGrip - seat : atRest.PortGrip - seat),
+                Is.LessThan(0f), $"{hull}: the slide is away from the tiller");
             Assert.That(d.PilotDeckBearingDegrees(PropulsionType.Engine),
                 Is.EqualTo(d.Tiller.FacingDeckBearingDegrees).Within(Rigid), $"{hull}: he faces the station's bearing");
         }
@@ -334,7 +353,22 @@ namespace HiddenHarbours.Tests.EditMode
                                                       d.Tiller.FloorOriginLocalMeters, Yaw(skin, d, 0f), 0f);
                     solver.Solve(world, in t);
                     string at = $"{hull} {skin.Id} step {i}";
-                    if ((P(world, solver.PelvisBone) - t.Pelvis).magnitude > Rigid) failures.AppendLine($"{at}: pelvis off the seat");
+                    Vector3 off = P(world, solver.PelvisBone) - t.Pelvis;
+                    if (BasePresets.Contains(skin.Preset))
+                    {
+                        // A rig preset's own body: exactly on the station point, as before the girth rule.
+                        if (off.magnitude > Rigid) failures.AppendLine($"{at}: pelvis off the seat");
+                    }
+                    else
+                    {
+                        // A dressed figure (an outfit over a preset's body): the girth rule may slide him along
+                        // the bench, away from the tiller, by no more than the station's cap, and no other way.
+                        float along = Vector3.Dot(off, t.GirthSlideDirection);
+                        Vector3 across = off - along * t.GirthSlideDirection;
+                        if (across.magnitude > Rigid) failures.AppendLine($"{at}: pelvis {across.magnitude:0.0000} m off the bench line");
+                        if (along < -Rigid || along > d.Tiller.GirthSlideMaxMeters + Rigid)
+                            failures.AppendLine($"{at}: pelvis slid {along:0.0000} m, outside 0..{d.Tiller.GirthSlideMaxMeters:0.000}");
+                    }
                     if (Mathf.Abs(P(world, solver.PelvisBone).z - (seatZ + RowingPoseSolver.PelvisAboveSeatMeters)) > Rigid)
                         failures.AppendLine($"{at}: pelvis height wrong");
                     float footL = (P(world, solver.FootLeft) - (t.BraceLeft + new Vector3(0f, 0f, ankleL))).magnitude;

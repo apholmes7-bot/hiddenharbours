@@ -22,4 +22,4 @@ MonoBehaviour:
   LotIndex: 7
   Moorage: 1
   BerthIndex: 6
-  Skipper: {fileID: 11400000, guid: cc7e4619e6983df4c8922f506e46b7ae, type: 2}
+  Skipper: {fileID: 11400000, guid: 7e31f165aaf68ce4cb5cb402b3741ae7, type: 2}

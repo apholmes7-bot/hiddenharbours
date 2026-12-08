@@ -778,6 +778,9 @@ namespace HiddenHarbours.Player
                 _character == null || _character.IsSuspended ||
                 !skin.DrawsAsMesh(key) || !skin.TryGetClip(key, out _))
                 return false;
+            // A figure kept off the tiller (a dressed villager the tiller arm would pass through) keeps the
+            // standing route, as missing art does.
+            if (tiller && skin.KeptOffTheTiller) return false;
             state = key;
             floorOrigin = tiller ? visual.Tiller.FloorOriginLocalMeters : visual.SeatedHelmFloorOrigin;
             return true;
@@ -1363,7 +1366,16 @@ namespace HiddenHarbours.Player
             if (_mode == ControlMode.OnDeck) return CharacterStance.Balance;
 
             BoatVisualDef visual = _boat != null && _boat.Hull != null ? _boat.Hull.Visual : null;
-            return visual != null ? visual.PilotStanceFor(_boat.Hull.Propulsion) : CharacterStance.Free;
+            CharacterStance stance = visual != null ? visual.PilotStanceFor(_boat.Hull.Propulsion) : CharacterStance.Free;
+            // A figure kept off the oars (a dressed villager whose resting arms the seat cannot clear) stands
+            // braced in the boat instead of sitting at oars that would go through its clothes.
+            if (stance == CharacterStance.Oars)
+            {
+                var presenter = _figure as DeckRiderMeshPresenter;
+                CharacterSkinDef skin = presenter != null ? presenter.EffectiveSkin : _character?.Visual?.Skin;
+                if (skin != null && skin.KeptOffTheOars) return CharacterStance.Balance;
+            }
+            return stance;
         }
 
         /// <summary>

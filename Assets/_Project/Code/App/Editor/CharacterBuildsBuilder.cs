@@ -72,9 +72,10 @@ namespace HiddenHarbours.App.Editor
              "the young neighbour on the green — the first face you meet, and someone who plainly works " +
              "for a living. Her own outfit (rose_macisaac): a wine pinafore over a cream blouse"),
 
-            ("MargueriteLeBlanc", "packer",
+            ("MargueriteLeBlanc", "marguerite_leblanc",
              "the storekeeper: a grown woman in an apron and a kerchief, dressed to stand behind a " +
-             "counter all day"),
+             "counter all day. Her own outfit (marguerite_leblanc): a white apron over a plum long " +
+             "skirt and a cream blouse, an oat kerchief"),
 
             ("EileenDoiron", "eileen_doiron",
              "the schoolteacher — the one woman in the cast NOT dressed for the wet, in a skirt and " +
@@ -94,22 +95,21 @@ namespace HiddenHarbours.App.Editor
              "the fish buyer at his truck, the one person on the wharf not dressed to get wet because he " +
              "never leaves it. His own outfit (wendell_arsenault): a charcoal pea jacket and a rust flat cap"),
 
-            ("HectorBernard", "skipper",
-             "the old boat-yard man among his tired outboards, in the skipper's oilskins. Basil wears " +
+            ("HectorBernard", "hector_bernard",
+             "the old boat-yard man among his tired outboards. His own outfit (hector_bernard): olive " +
+             "drab oilskins (a cast-only ramp), a cream collar and a charcoal flat cap. Basil wears " +
              "the same body in his own clothes (the basil outfit), so the two no longer read as one man"),
 
             ("HubertGaudet", "hubert",
              "the tavern keeper: the skipper's elder body, salt-grey crop and full beard, in a white " +
              "shirt and a canvas bar apron, bareheaded (the hubert outfit), dressed to stand behind a " +
-             "counter until midnight. The third man on the skipper's body: Hector wears the sou'wester " +
-             "and oilskins, Basil the navy cap and cream jumper, Hubert no hat at all"),
+             "counter until midnight. The third man on the skipper's body: Hector wears the flat cap " +
+             "and drab oilskins, Basil the navy cap and cream jumper, Hubert no hat at all"),
 
-            ("ClaudetteBoudreau", "packer",
-             "the mainland storekeeper, in the same apron and kerchief as the island's. SHARES the " +
-             "packer body with Marguerite on Hector's rule — different region, never on screen " +
-             "together — and for the same reason: a second counter body is art nobody has cut yet. " +
-             "⚠ THE TWO STOREKEEPERS ARE THE ONLY SHARE WHERE BOTH FIGURES ARE FOREGROUND, talked to " +
-             "and bought from. Their voices carry the difference until a body can"),
+            ("ClaudetteBoudreau", "claudette_boudreau",
+             "the mainland storekeeper. She shares the packer body with Marguerite, and her own outfit " +
+             "(claudette_boudreau) tells them apart: a moss vest over a skirt and a white blouse, " +
+             "bareheaded, where Marguerite wears her apron, long skirt and kerchief"),
         };
 
         [MenuItem(MenuPath, priority = 233)]

@@ -564,6 +564,20 @@ MonoBehaviour:
         rgba: 4280968148
       - serializedVersion: 2
         rgba: 4283073512
+    - Id: ramp.outfit.drab
+      Key: drab
+      Label: Drab
+      Shades:
+      - serializedVersion: 2
+        rgba: 4278203437
+      - serializedVersion: 2
+        rgba: 4279190843
+      - serializedVersion: 2
+        rgba: 4280047691
+      - serializedVersion: 2
+        rgba: 4280970074
+      - serializedVersion: 2
+        rgba: 4281958249
   - Axis: shirt
     DefaultKey: white
     Ramps:

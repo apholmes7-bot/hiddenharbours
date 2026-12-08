@@ -50628,6 +50628,8 @@ MonoBehaviour:
   - carryStow_SW
   - carryStow_W
   - carryStow_NW
+  KeptOffTheTiller: 1
+  KeptOffTheOars: 0
 --- !u!43 &2457975723960016402
 Mesh:
   m_ObjectHideFlags: 0

@@ -272,12 +272,8 @@
     "id": "char_build.hector_bernard",
     "guid": "8e375d38f8cbf0450e858771d743d7b5",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (skipper) until CharacterOutfits carries the outfit and the editor bakes it",
-     "cast-only ramp not in CharacterRamps10 yet (outfit drab): write it on this build once the rig, CharacterRamps10 and the contract's CastOnly carry it",
-     "CharacterBuildsBuilder.CastMapping owns HectorBernard.Build: map it to this build"
-    ]
+    "wired": "Assets/_Project/Data/NPCs/HectorBernard.asset (by CharacterBuildsBuilder.CastMapping)",
+    "owed": []
    }
   },
   {
@@ -427,8 +423,7 @@
     "matches": [
      12,
      17,
-     20,
-     26
+     20
     ],
     "creator": [
      {
@@ -462,11 +457,8 @@
     "id": "char_build.marguerite_leblanc",
     "guid": "b082a965adfac82d018a8e1447278354",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/MargueriteLeBlancBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (packer) until CharacterOutfits carries the outfit and the editor bakes it",
-     "CharacterBuildsBuilder.CastMapping owns MargueriteLeBlanc.Build: map it to this build"
-    ]
+    "wired": "Assets/_Project/Data/NPCs/MargueriteLeBlanc.asset (by CharacterBuildsBuilder.CastMapping)",
+    "owed": []
    }
   },
   {
@@ -486,9 +478,7 @@
      "shirt": "cream",
      "hatCol": "rust"
     },
-    "matches": [
-     27
-    ],
+    "matches": [],
     "creator": [
      {
       "body": "char_build.nan",
@@ -650,8 +640,7 @@
     },
     "matches": [
      16,
-     21,
-     29
+     21
     ],
     "creator": [
      {
@@ -715,8 +704,7 @@
     "matches": [
      7,
      17,
-     20,
-     26
+     20
     ],
     "creator": [
      {
@@ -934,8 +922,7 @@
     },
     "matches": [
      11,
-     21,
-     29
+     21
     ],
     "creator": [
      {
@@ -999,8 +986,7 @@
     "matches": [
      7,
      12,
-     20,
-     26
+     20
     ],
     "creator": [
      {
@@ -1034,9 +1020,7 @@
     "guid": "d6b2cf7d543ddd36370ac8a1d9c88772",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/OdileMarchandBuild.asset",
     "wired": "Assets/_Project/Data/NPCs/OdileMarchand.asset",
-    "owed": [
-     "not baked: the build wears its body (packer) until CharacterOutfits carries the outfit and the editor bakes it"
-    ]
+    "owed": []
    }
   },
   {
@@ -1169,8 +1153,7 @@
     "matches": [
      7,
      12,
-     17,
-     26
+     17
     ],
     "creator": [
      {
@@ -1202,11 +1185,8 @@
     "id": "char_build.claudette_boudreau",
     "guid": "3a7a94e3856b1a7f610fcb33df1575b7",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/ClaudetteBoudreauBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (packer) until CharacterOutfits carries the outfit and the editor bakes it",
-     "CharacterBuildsBuilder.CastMapping owns ClaudetteBoudreau.Build: map it to this build"
-    ]
+    "wired": "Assets/_Project/Data/NPCs/ClaudetteBoudreau.asset (by CharacterBuildsBuilder.CastMapping)",
+    "owed": []
    }
   },
   {
@@ -1227,8 +1207,7 @@
     },
     "matches": [
      11,
-     16,
-     29
+     16
     ],
     "creator": [
      {
@@ -1461,33 +1440,18 @@
    "base": "packer",
    "before": {
     "structure": {
-     "garment": "apron",
-     "bottom": "trousers",
-     "hat": "kerchief"
+     "garment": "lifevest",
+     "bottom": "shorts",
+     "hat": "sunhat"
     },
     "colours": {
-     "outfit": "slate",
+     "outfit": "khaki",
      "shirt": "white",
-     "hatCol": "teal",
+     "hatCol": "straw",
      "apronCol": "canvas"
     },
-    "matches": [
-     7,
-     12,
-     17,
-     20
-    ],
-    "creator": [
-     {
-      "body": "char_build.packer",
-      "recipe": {
-       "outfit": "slate",
-       "shirt": "white",
-       "hatCol": "teal",
-       "apronCol": "canvas"
-      }
-     }
-    ]
+    "matches": [],
+    "creator": []
    },
    "after": {
     "structure": {
@@ -1509,11 +1473,8 @@
     "id": "char_build.celeste_bernard",
     "guid": "e53bde211f4b838500714338fed01504",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/CelesteBernardBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (packer) until CharacterOutfits carries the outfit and the editor bakes it",
-     "BernardCeleste.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
-    ]
+    "wired": "Assets/_Project/Data/Boats/Owners/BernardCeleste.asset",
+    "owed": []
    }
   },
   {
@@ -1524,28 +1485,17 @@
    "base": "nan",
    "before": {
     "structure": {
-     "garment": "skirt",
-     "bottom": "-",
+     "garment": "sweater",
+     "bottom": "longskirt",
      "hat": "kerchief"
     },
     "colours": {
-     "outfit": "slate",
-     "shirt": "cream",
-     "hatCol": "rust"
+     "outfit": "char",
+     "shirt": "red",
+     "hatCol": "navy"
     },
-    "matches": [
-     8
-    ],
-    "creator": [
-     {
-      "body": "char_build.nan",
-      "recipe": {
-       "outfit": "slate",
-       "shirt": "cream",
-       "hatCol": "rust"
-      }
-     }
-    ]
+    "matches": [],
+    "creator": []
    },
    "after": {
     "structure": {
@@ -1566,11 +1516,8 @@
     "id": "char_build.alma_boudreau",
     "guid": "3f967c999c95b5e9d5d3d7c5256b6215",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/AlmaBoudreauBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (nan) until CharacterOutfits carries the outfit and the editor bakes it",
-     "BoudreauAlma.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
-    ]
+    "wired": "Assets/_Project/Data/Boats/Owners/BoudreauAlma.asset",
+    "owed": []
    }
   },
   {
@@ -1624,35 +1571,17 @@
    "base": "fisher",
    "before": {
     "structure": {
-     "garment": "overalls",
-     "bottom": "-",
-     "hat": "none"
+     "garment": "tee",
+     "bottom": "cropped",
+     "hat": "bucket"
     },
     "colours": {
-     "outfit": "teal",
-     "shirt": "white"
+     "outfit": "slate",
+     "shirt": "ochre",
+     "hatCol": "oat"
     },
-    "matches": [
-     11,
-     16,
-     21
-    ],
-    "creator": [
-     {
-      "body": "char_build.fisher",
-      "recipe": {
-       "outfit": "teal",
-       "shirt": "white"
-      }
-     },
-     {
-      "starter": "outfit.harbour_teal",
-      "distances": {
-       "outfit": 0,
-       "shirt": 0
-      }
-     }
-    ]
+    "matches": [],
+    "creator": []
    },
    "after": {
     "structure": {
@@ -1673,11 +1602,8 @@
     "id": "char_build.dan_peters",
     "guid": "87329a60663f14d13bcc6aed4993c0fd",
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/DanPetersBuild.asset",
-    "wired": null,
-    "owed": [
-     "not baked: the build wears its body (fisher) until CharacterOutfits carries the outfit and the editor bakes it",
-     "PetersDan.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
-    ]
+    "wired": "Assets/_Project/Data/Boats/Owners/PetersDan.asset",
+    "owed": []
    }
   },
   {
@@ -2108,27 +2034,6 @@
    }
   },
   {
-   "a": "marguerite_leblanc",
-   "b": "celeste_bernard",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0,
-    "hatCol": 0,
-    "apronCol": 0
-   }
-  },
-  {
-   "a": "eileen_doiron",
-   "b": "alma_boudreau",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0,
-    "hatCol": 0
-   }
-  },
-  {
    "a": "junior_poirier",
    "b": "dougie_macneil",
    "exact": true,
@@ -2167,15 +2072,6 @@
    }
   },
   {
-   "a": "angus_gillis",
-   "b": "dan_peters",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0
-   }
-  },
-  {
    "a": "theresa_gillis",
    "b": "odile_marchand",
    "exact": true,
@@ -2189,17 +2085,6 @@
   {
    "a": "theresa_gillis",
    "b": "claudette_boudreau",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0,
-    "hatCol": 0,
-    "apronCol": 0
-   }
-  },
-  {
-   "a": "theresa_gillis",
-   "b": "celeste_bernard",
    "exact": true,
    "distances": {
     "outfit": 0,
@@ -2228,15 +2113,6 @@
    }
   },
   {
-   "a": "alban_doucet",
-   "b": "dan_peters",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0
-   }
-  },
-  {
    "a": "odile_marchand",
    "b": "claudette_boudreau",
    "exact": true,
@@ -2245,37 +2121,6 @@
     "shirt": 0,
     "hatCol": 0,
     "apronCol": 0
-   }
-  },
-  {
-   "a": "odile_marchand",
-   "b": "celeste_bernard",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0,
-    "hatCol": 0,
-    "apronCol": 0
-   }
-  },
-  {
-   "a": "claudette_boudreau",
-   "b": "celeste_bernard",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0,
-    "hatCol": 0,
-    "apronCol": 0
-   }
-  },
-  {
-   "a": "lionel_cormier",
-   "b": "dan_peters",
-   "exact": true,
-   "distances": {
-    "outfit": 0,
-    "shirt": 0
    }
   }
  ],

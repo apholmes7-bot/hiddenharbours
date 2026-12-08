@@ -95,6 +95,13 @@ namespace HiddenHarbours.Boats
         [Tooltip("How far his head turns further than his shoulders with the tiller hard over, degrees.")]
         [Range(0f, 45f)] public float HeadLookIntoTurnDegrees;
 
+        [Tooltip("The most he slides along the bench, away from the tiller, when his own girth (a coat or a " +
+                 "life vest over the body) would take his arm or the tiller inside him, metres. He slides only " +
+                 "as far as the arm and the tiller need, and a body they already clear sits exactly on the " +
+                 "seat. 0 = never slides. A figure still clipped at this cap is kept off the tiller instead " +
+                 "(CharacterSkinDef.KeptOffTheTiller) rather than the cap raised.")]
+        [Range(0f, 0.06f)] public float GirthSlideMaxMeters;
+
         /// <summary>Off: no hull sits at a tiller until her visual says so.</summary>
         public static TillerStationConfig Default => new TillerStationConfig
         {

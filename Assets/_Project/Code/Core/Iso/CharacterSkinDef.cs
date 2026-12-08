@@ -652,6 +652,16 @@ namespace HiddenHarbours.Core
                  "inspectable but nothing draws from it yet — which is this PR's shipped state.")]
         public string[] MeshStates = Array.Empty<string>();
 
+        [Header("Small-boat seats (written by the bake from CharacterOutfits)")]
+        [Tooltip("True when this figure is never sat at a tiller: a dressed figure whose coat or life vest the " +
+                 "tiller arm passes through even after the seat's girth slide (TillerStationConfig." +
+                 "GirthSlideMaxMeters). At a tiller hull's helm it stands at the standing helm instead.")]
+        public bool KeptOffTheTiller;
+
+        [Tooltip("True when this figure is never sat at the oars: a dressed figure whose resting arms the oars' " +
+                 "seat cannot keep clear of its own clothes. Aboard a rowed hull it stands braced instead.")]
+        public bool KeptOffTheOars;
+
         // -----------------------------------------------------------------------------------
 
         /// <summary>Bones in the skeleton — the stride of every clip's <see cref="SkinClip.Keys"/>.</summary>

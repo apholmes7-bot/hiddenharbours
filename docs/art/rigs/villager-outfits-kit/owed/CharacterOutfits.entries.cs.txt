@@ -6,9 +6,15 @@
 // #1 Aunt Ginny
 new Outfit(CharacterRigKit.Rig10, "aunt_ginny", "AuntGinny", "ginny", "Ginny", "Aunt Ginny",
            ("garment", "pinafore")),
+// #3 Hector Bernard
+new Outfit(CharacterRigKit.Rig10, "hector_bernard", "HectorBernard", "skipper", "Skipper", "Hector Bernard",
+           ("hat", "flatcap"), ("outfit", "drab"), ("shirt", "cream"), ("hatCol", "char")),
 // #6 Rose MacIsaac
 new Outfit(CharacterRigKit.Rig10, "rose_macisaac", "RoseMacIsaac", "cutter", "Cutter", "Rose MacIsaac",
            ("garment", "pinafore"), ("outfit", "wine"), ("shirt", "cream")),
+// #7 Marguerite LeBlanc (from the build at run time: apronCol white)
+new Outfit(CharacterRigKit.Rig10, "marguerite_leblanc", "MargueriteLeBlanc", "packer", "Packer", "Marguerite LeBlanc",
+           ("bottom", "longskirt"), ("outfit", "plum"), ("shirt", "cream"), ("hatCol", "oat")),
 // #8 Eileen Doiron
 new Outfit(CharacterRigKit.Rig10, "eileen_doiron", "EileenDoiron", "nan", "Nan", "Eileen Doiron",
            ("hat", "beret"), ("outfit", "moss"), ("shirt", "white"), ("hatCol", "navy")),
@@ -36,9 +42,15 @@ new Outfit(CharacterRigKit.Rig10, "paul_landry", "PaulLandry", "skipper", "Skipp
 // #16 Alban Doucet (from the build at run time: apronCol red, hair salt)
 new Outfit(CharacterRigKit.Rig10, "alban_doucet", "AlbanDoucet", "fisher", "Fisher", "Alban Doucet",
            ("garment", "greatcoat"), ("hat", "watchcap"), ("outfit", "navy"), ("hatCol", "black")),
+// #17 Odile Marchand
+new Outfit(CharacterRigKit.Rig10, "odile_marchand", "OdileMarchand", "packer", "Packer", "Odile Marchand",
+           ("garment", "cardigan"), ("bottom", "longskirt"), ("hat", "sunhat"), ("outfit", "teal"), ("shirt", "cream"), ("hatCol", "straw")),
 // #19 Wendell Arsenault
 new Outfit(CharacterRigKit.Rig10, "wendell_arsenault", "WendellArsenault", "deckboss", "DeckBoss", "Wendell Arsenault",
            ("garment", "peacoat"), ("outfit", "char"), ("shirt", "white"), ("hatCol", "rust")),
+// #20 Claudette Boudreau
+new Outfit(CharacterRigKit.Rig10, "claudette_boudreau", "ClaudetteBoudreau", "packer", "Packer", "Claudette Boudreau",
+           ("garment", "vest"), ("bottom", "skirt"), ("hat", "none"), ("outfit", "moss")),
 // #21 Lionel Cormier (from the build at run time: hair brown)
 new Outfit(CharacterRigKit.Rig10, "lionel_cormier", "LionelCormier", "fisher", "Fisher", "Lionel Cormier",
            ("garment", "coveralls"), ("hat", "ballcap"), ("outfit", "slate"), ("hatCol", "rust")),
@@ -54,14 +66,15 @@ new Outfit(CharacterRigKit.Rig10, "yvette_doiron", "YvetteDoiron", "cutter", "Cu
 // #25 Marie Gallant
 new Outfit(CharacterRigKit.Rig10, "marie_gallant", "MarieGallant", "packer", "Packer", "Marie Gallant",
            ("garment", "oilskins"), ("hat", "bucket"), ("outfit", "teal"), ("hatCol", "char")),
+// #26 Celeste Bernard (from the build at run time: apronCol red)
+new Outfit(CharacterRigKit.Rig10, "celeste_bernard", "CelesteBernard", "packer", "Packer", "Celeste Bernard",
+           ("garment", "lifevest"), ("bottom", "shorts"), ("hat", "sunhat"), ("outfit", "khaki"), ("hatCol", "straw")),
+// #27 Alma Boudreau
+new Outfit(CharacterRigKit.Rig10, "alma_boudreau", "AlmaBoudreau", "nan", "Nan", "Alma Boudreau",
+           ("garment", "sweater"), ("bottom", "longskirt"), ("outfit", "char"), ("shirt", "red"), ("hatCol", "navy")),
 // #28 Ross MacDonald
 new Outfit(CharacterRigKit.Rig10, "ross_macdonald", "RossMacDonald", "hand", "Hand", "Ross MacDonald",
            ("garment", "hoodie"), ("outfit", "black"), ("shirt", "moss"), ("hatCol", "oil")),
-
-// #3 Hector Bernard: not baked (no ramp outfit drab)
-// #7 Marguerite LeBlanc: not baked (changes bottom)
-// #17 Odile Marchand: not baked (changes bottom)
-// #20 Claudette Boudreau: not baked (changes bottom)
-// #26 Celeste Bernard: not baked (changes bottom)
-// #27 Alma Boudreau: not baked (changes bottom)
-// #29 Dan Peters: not baked (changes bottom)
+// #29 Dan Peters (from the build at run time: hair black)
+new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
+           ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),
