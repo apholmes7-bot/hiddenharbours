@@ -648,10 +648,10 @@
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck: the roadway drivable, the sidewalks walkable; the parapets block",
-   "lightsJson": "[{\"at\":[-5.07,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-3.99,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[3.99,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[5.07,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-5.07,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-3.99,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[3.99,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[5.07,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,-17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,-17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"}]",
+   "lightsJson": "[{\"at\":[-4.53,-0.03,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,-0.03,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.53,7.36,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,7.36,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"}]",
    "emits": "o.lit from the lamp rule (dusk to dawn)",
    "lampKind": "incandescent",
-   "lampColour": "#ffcf86",
+   "lampColour": "#ffcb7e",
    "era": "rustic"
   },
   {
