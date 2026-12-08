@@ -95,9 +95,16 @@ MonoBehaviour:
     AllowOutsideBands: 0
   - Id: legacy_tree
     Names: ['Tree*']
-    CastsGroundContact: 1
+    CastsGroundContact: 0
+    CastsTrunkFoot: 1
     FootOffset: 0
     AllowOutsideBands: 1
+  - Id: tree
+    Names: ['BalsamFir*', 'BlackSpruce*', 'RedMaple*', 'RedOak*', 'RedSpruce*', 'Tamarack*', 'TremblingAspen*', 'WhiteBirch*', 'WhiteCedar*', 'WhitePine*']
+    CastsGroundContact: 0
+    CastsTrunkFoot: 1
+    FootOffset: 0
+    AllowOutsideBands: 0
   - Id: plant
     Names: ['*Kelp*', '*Wrack*', '*Grass*', '*Rose*', '*Raspberry*', '*Gale*', '*Shrub*', '*Hay*', '*Rush*', '*Moss*', '*Lettuce*', '*Flower*', '*Hazelnut*', '*Blueberry*']
     CastsGroundContact: 1

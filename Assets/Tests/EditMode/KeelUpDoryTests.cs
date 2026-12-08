@@ -171,6 +171,22 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(Inside(got, Vector2.zero), "her pivot, where she sorts, is inside her footprint");
         }
 
+        [Test]
+        public void ThePrefab_CarriesAContactShade_SizedByItsFootprintCollider_RoundedLikeAHull()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersKeelUpDoryBuilder.PrefabPath);
+            Assert.IsNotNull(prefab, StPetersKeelUpDoryBuilder.PrefabPath);
+            var shades = prefab.GetComponentsInChildren<ContactShade>(true);
+            Assert.AreEqual(1, shades.Length, "one contact shade, on her root, so she does not hover on the grass");
+            ContactShade shade = shades[0];
+            Assert.AreSame(prefab, shade.gameObject);
+            Assert.AreEqual(Vector2.zero, shade.FootprintSize, "no authored footprint: the shade takes her polygon collider, the kit's footprint");
+            Assert.IsNotNull(prefab.GetComponent<PolygonCollider2D>(), "the footprint the shade is sized from");
+            Assert.AreEqual(1f, shade.Roundness, "a hull: fully rounded ends");
+            Assert.AreEqual(1f, shade.Weight, "solid on the grass, not on legs");
+            Assert.AreEqual(0, prefab.transform.childCount, "the shade's renderer is made at run time, never saved in the prefab");
+        }
+
         /// <summary>Even-odd point in polygon.</summary>
         static bool Inside(Vector2[] poly, Vector2 p)
         {

@@ -135,6 +135,20 @@ Shader "HiddenHarbours/SpriteShadow"
         // radial pool with NO shear, this value being its edge softness as a fraction of the radius. Per
         // RENDERER through the property block, because one caster draws both.
         [HideInInspector] _GroundContact ("Ground contact mode (0 = silhouette, >0 = pool softness)", Float) = 0
+        // TRUNK FOOT: 0 = off; > 0 = draw this renderer as the narrow shade at a trunk's foot (the pool child
+        // takes this mode instead of the round pool). The shape is read from the CASTER's own sheet (_FootTex):
+        // the opaque columns a few pixels up from its pivot are the trunk, and the shade is those columns,
+        // widened a little, in a short band at the foot, dragged toward the shadow side. Never a disc.
+        [HideInInspector] _FootShade ("Trunk foot mode (0 = off, >0 = on)", Float) = 0
+        [HideInInspector] _FootTex ("Caster sheet for the trunk foot (published per renderer)", 2D) = "white" {}
+        // xy = this quad's world size (m), zw = the caster's pivot in sheet uv.
+        [HideInInspector] _FootMap ("Trunk foot quad size and caster pivot uv", Vector) = (1, 1, 0.5, 0)
+        // x = sheet uv per metre (signed for a flipped caster), y = sheet uv per metre up, z = the sample row's
+        // height above the pivot (m), w = the art grid (pixels per metre).
+        [HideInInspector] _FootUV ("Trunk foot uv per metre, sample height, grid", Vector) = (1, 1, 0.125, 32)
+        // x = reach in front of the foot (m), y = reach behind it, z = spread past the trunk each side,
+        // w = how far it is dragged toward the shadow side.
+        [HideInInspector] _FootShape ("Trunk foot front, back, spread, lean (m)", Vector) = (0.0625, 0.09375, 0.125, 0.375)
         // PUBLISHED per renderer beside _ShadowUV: uv per OBJECT unit (ppu / texture size), which is what
         // converts the vertex shear back into texture space so the shade arm can find the caster's own
         // texel under this fragment. The default (1,1) is the unit-square case.
@@ -223,6 +237,8 @@ Shader "HiddenHarbours/SpriteShadow"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            TEXTURE2D(_FootTex);
+            SAMPLER(sampler_FootTex);
 
             // Globals published by DayNightController (read-only here).
             float4 _SunDir;
@@ -242,6 +258,11 @@ Shader "HiddenHarbours/SpriteShadow"
                 float  _HHWaterBreak;
                 float4 _HHWaterGrid;
                 float4 _HHWaterEdge;
+                float  _FootShade;
+                float4 _FootMap;
+                float4 _FootUV;
+                float4 _FootShape;
+                float4 _FootTex_ST;
             CBUFFER_END
 
             // The sea level and the seabed the water is drawing (WaterSurface / SeabedGlobals): globals, the
@@ -262,6 +283,30 @@ Shader "HiddenHarbours/SpriteShadow"
                 return bed < _HHSeaLevelWorld.x;
             }
 
+            // ── THE TRUNK FOOT ──
+            // The caster's alpha at a point given in metres from its pivot (y up), bounded by its own cell.
+            half FootCasterAlpha(float2 metres)
+            {
+                float2 uv = _FootMap.zw + metres * _FootUV.xy;
+                if (any(uv < _ShadowSelfRect.xy) || any(uv > _ShadowSelfRect.zw)) return 0.0;
+                return SAMPLE_TEXTURE2D_LOD(_FootTex, sampler_FootTex, uv, 0).a;
+            }
+
+            // Is there trunk within the spread of this column: on the sample row a few pixels up the trunk, or
+            // on this point's own row (the root flare at the very foot is wider than the trunk above it)?
+            bool FootTrunkNear(float2 q)
+            {
+                float h = _FootUV.z, s = _FootShape.z;
+                return FootCasterAlpha(float2(q.x, h)) > 0.5 || FootCasterAlpha(float2(q.x - s, h)) > 0.5 ||
+                       FootCasterAlpha(float2(q.x + s, h)) > 0.5 || FootCasterAlpha(float2(q.x - s, q.y)) > 0.5 ||
+                       FootCasterAlpha(float2(q.x + s, q.y)) > 0.5 || FootCasterAlpha(float2(q.x, q.y + s)) > 0.5;
+            }
+
+            // The un-dragged band: the trunk's columns, from a little in front of the foot to a little behind.
+            bool FootBand(float2 q)
+            {
+                return q.y >= -_FootShape.x && q.y <= _FootShape.y && FootTrunkNear(q);
+            }
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
@@ -313,7 +358,26 @@ Shader "HiddenHarbours/SpriteShadow"
             half4 frag(Varyings IN) : SV_Target
             {
                 half mask;
-                if (_GroundContact > 0.0)
+                if (_GroundContact > 0.0 && _FootShade > 0.0)
+                {
+                    // THE TRUNK FOOT (pool child, ground mode: no shear, no self-exclusion by the cast path).
+                    // Metres from the foot, at the CENTRE of the art pixel this fragment is in: the shape is
+                    // decided once per art pixel, so at 3x every art pixel is one flat colour (no mixels).
+                    float2 p = (IN.uv - 0.5) * _FootMap.xy;
+                    p = (floor(p * _FootUV.w) + 0.5) / _FootUV.w;
+                    // Never on the caster itself (the trunk's own pixels stay lit).
+                    if (FootCasterAlpha(p) > 0.5) discard;
+                    // Dragged toward the shadow side: the band, the band half way along, the band at the end.
+                    // Only its EAST-WEST part: dragged north it climbs the trunk's sides as a dark box (a north
+                    // drag lies behind the trunk anyway), so the band stays at the foot and leans sideways.
+                    float2 dir = _ShadowDir.xy;
+                    float dl = length(dir);
+                    dir = (dl > 1e-5) ? dir / dl : float2(0.0, 1.0);
+                    float2 lean = float2(dir.x * _FootShape.w, 0.0);
+                    if (!(FootBand(p) || FootBand(p - 0.5 * lean) || FootBand(p - lean))) discard;
+                    mask = 1.0;   // flat: one tone
+                }
+                else if (_GroundContact > 0.0)
                 {
                     // GROUND CONTACT: a soft radial pool over the quad, which the component has already
                     // scaled into the ground-plane ellipse. d is 0 at the centre and 1 at the rim; the

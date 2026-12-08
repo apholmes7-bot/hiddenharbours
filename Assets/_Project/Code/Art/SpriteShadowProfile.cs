@@ -97,6 +97,34 @@ namespace HiddenHarbours.Art
                  "feathered rim.")]
         [Range(0f, 1f)] [SerializeField] private float _groundContactSoftness = 0.55f;
 
+        [Header("The shade at a trunk's foot")]
+        [Tooltip("A caster whose class asks for it (the trees) gets a NARROW shade at its foot instead of the " +
+                 "round pool: the trunk's own columns, read off its sprite a few pixels above the pivot, " +
+                 "widened a little and dragged toward the shadow side. It is what meets the trunk to the " +
+                 "ground at noon, when the cast shadow lies behind the trunk. Its darkness as a fraction of " +
+                 "the cast shadow's alpha at the same moment; 0 = off.")]
+        [Range(0f, 1f)] [SerializeField] private float _trunkFootAlpha = 1f;
+
+        [Tooltip("How far the foot shade reaches IN FRONT of the foot (metres; 1 art pixel = 0.03125).")]
+        [Min(0f)] [SerializeField] private float _trunkFootFront = 0.0625f;
+
+        [Tooltip("How far it reaches BEHIND the foot before it is dragged (metres).")]
+        [Min(0f)] [SerializeField] private float _trunkFootBack = 0.09375f;
+
+        [Tooltip("How far past the trunk's own edge it spreads on each side (metres).")]
+        [Min(0f)] [SerializeField] private float _trunkFootSpread = 0.125f;
+
+        [Tooltip("How far it is dragged SIDEWAYS toward the shadow side (metres, times the shadow direction's east-west part): what makes it lopsided, never a disc.")]
+        [Min(0f)] [SerializeField] private float _trunkFootLean = 0.375f;
+
+        [Tooltip("The row the trunk's width is read from, this far above the pivot (metres), so a root flare " +
+                 "or a stray grass pixel at the very foot does not set the width.")]
+        [Min(0f)] [SerializeField] private float _trunkFootSampleHeight = 0.125f;
+
+        [Tooltip("The widest a trunk is looked for either side of the pivot (metres). Bounds the quad the " +
+                 "foot shade draws on, which is what it costs.")]
+        [Min(0f)] [SerializeField] private float _trunkFootMaxHalfWidth = 1f;
+
         [Header("Where a shadow lands")]
         [Tooltip("Sort a shadow by its FAR END rather than by the caster's feet. A rake runs NORTH, which " +
                  "is up-screen and therefore BEHIND — so sorted by its far end a shadow slides under " +
@@ -183,6 +211,13 @@ namespace HiddenHarbours.Art
         public float GroundContactAlpha { get => _groundContactAlpha; set => _groundContactAlpha = Mathf.Clamp01(value); }
         public float GroundContactMinHeight { get => _groundContactMinHeight; set => _groundContactMinHeight = Mathf.Max(0f, value); }
         public float GroundContactSoftness { get => _groundContactSoftness; set => _groundContactSoftness = Mathf.Clamp01(value); }
+        public float TrunkFootAlpha { get => _trunkFootAlpha; set => _trunkFootAlpha = Mathf.Clamp01(value); }
+        public float TrunkFootFront { get => _trunkFootFront; set => _trunkFootFront = Mathf.Max(0f, value); }
+        public float TrunkFootBack { get => _trunkFootBack; set => _trunkFootBack = Mathf.Max(0f, value); }
+        public float TrunkFootSpread { get => _trunkFootSpread; set => _trunkFootSpread = Mathf.Max(0f, value); }
+        public float TrunkFootLean { get => _trunkFootLean; set => _trunkFootLean = Mathf.Max(0f, value); }
+        public float TrunkFootSampleHeight { get => _trunkFootSampleHeight; set => _trunkFootSampleHeight = Mathf.Max(0f, value); }
+        public float TrunkFootMaxHalfWidth { get => _trunkFootMaxHalfWidth; set => _trunkFootMaxHalfWidth = Mathf.Max(0f, value); }
         public bool SortByFarEnd { get => _sortByFarEnd; set => _sortByFarEnd = value; }
 
         /// <summary>

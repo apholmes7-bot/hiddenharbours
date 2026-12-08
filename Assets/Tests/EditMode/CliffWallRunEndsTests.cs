@@ -194,9 +194,10 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Measure(NineMileCreekCliffWalls.LoadDefs(), NineMileCreekCliffWalls.ChunkToeSpanMetres,
                     out int open, out List<(Vector2 From, float Gap)> bridges);
-            Assert.AreEqual(4, open, "Nine Mile Creek open run ends.");
-            Assert.AreEqual(1, bridges.Count, "Nine Mile Creek slits: " + string.Join(", ", bridges));
-            Assert.Less(bridges[0].Gap, 0.5f);
+            // The banked walls (024 to 045, 088) retired, and their run with them: its two open ends and the one slit
+            // go too.
+            Assert.AreEqual(2, open, "Nine Mile Creek open run ends.");
+            Assert.AreEqual(0, bridges.Count, "Nine Mile Creek slits: " + string.Join(", ", bridges));
         }
 
         static void Measure(List<CliffWallDef> defs, float toeSpanMetres, out int open, out List<(Vector2, float)> bridges)

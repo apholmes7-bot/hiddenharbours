@@ -21,6 +21,13 @@ MonoBehaviour:
   _groundContactAlpha: 1
   _groundContactMinHeight: 3
   _groundContactSoftness: 0.55
+  _trunkFootAlpha: 1
+  _trunkFootFront: 0.0625
+  _trunkFootBack: 0.09375
+  _trunkFootSpread: 0.125
+  _trunkFootLean: 0.375
+  _trunkFootSampleHeight: 0.125
+  _trunkFootMaxHalfWidth: 1
   _sortByFarEnd: 1
   _screenSpaceShade: 1
   _edgeSoftness: 0
