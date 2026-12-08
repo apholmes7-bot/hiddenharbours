@@ -483,10 +483,66 @@
       }
       occ[i] = n;
     }
-    const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell, depth, part, face, mat, hz, occ, parts, removed: 0, merged: 0 };
+    const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell, depth, part, face, mat, hz, occ, parts, removed: 0, merged: 0, brk: new Uint8Array(N), leaf: new Int32Array(N), leaves: 0 };
     tidy(fr);
+    if (o.leaf !== false) leaves(fr);
     finish(fr);
     return fr;
+  }
+
+  // ---- LEAVES: pass 4's leaf read, on the clump form ------------------------------------------------
+  // Each clump's surface is laid with leaf stamps (pass 4's stencils and grain, per species) on a jittered lattice
+  // that rides the clump, lower stamps over upper. A leaf is FLAT: it takes the one face and self-shadow step
+  // under its own centre, and may carry a tone break of one step (darker, or more rarely lighter). What shows
+  // between leaves is the clump's base, one step darker. Leaves overhang whatever is behind their clump, so the
+  // outline of a crown and of every clump in it is cut by leaf shapes. Nothing here is light: the break is a
+  // step offset the lighter applies (form B bits 2-3: 0 none, 1 one step darker, 2 one step lighter).
+  const LEAF_ST = {
+    needle: [['..o..o.', 'ooooooo', '.oooooo'], ['.o..o..', 'oooooo.', 'ooooooo', '..o.o..'], ['o.o....', 'oooooo.', '.oooooo']],
+    tuft:   [['.o.o.', 'ooooo', '.ooo.', '.o.o.'], ['.o.', 'ooo', 'ooo', '.o.'], ['o.o.', '.oo.', 'oooo', '.o.o']],
+    maple:  [['o.o.o', 'ooooo', '.ooo.', '..o..'], ['.o.o', 'oooo', 'oooo', '.oo.'], ['o.o.o', 'ooooo', 'ooooo', '.ooo.', '..o..']],
+  };
+  const LEAF_SH = {};
+  for (const k in LEAF_ST) { LEAF_SH[k] = []; for (const rows of LEAF_ST[k]) for (const mir of [false, true]) { const h = rows.length, w = rows[0].length, px = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][mir ? w - 1 - x : x] !== '.') px.push([x - (w >> 1), y - (h >> 1)]); LEAF_SH[k].push(px); } }
+  const GRAINS = {   // lattice pitch px · rotation · jitter · share of leaves a step darker · share a step lighter
+    RedSpruce: { st: 'needle', w: 4.6, h: 2.6, rot: -0.62, jit: 0.60, dark: 0.16, light: 0.05 },
+    RedMaple:  { st: 'maple',  w: 4.3, h: 3.2, rot: -0.30, jit: 0.75, dark: 0.24, light: 0.10 },
+    Tamarack:  { st: 'tuft',   w: 2.9, h: 2.8, rot:  0.60, jit: 0.80, dark: 0.18, light: 0.06 },
+  };
+  function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+  function leaves(fr) {
+    const G = GRAINS[fr.key]; if (!G) return;
+    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, face = fr.face, occ = fr.occ, mat = fr.mat, depth = fr.depth, hz = fr.hz, parts = fr.parts, brk = fr.brk, leaf = fr.leaf;
+    const part0 = part.slice(), face0 = face.slice(), occ0 = occ.slice(), depth0 = depth.slice(), hz0 = hz.slice(), shapes = LEAF_SH[G.st];
+    const box = new Map();
+    for (let i = 0; i < N; i++) { const p = part0[i]; if (p < 0 || parts[p].kind !== 'clump') continue; brk[i] = 1;
+      let b = box.get(p); if (!b) { b = [1e9, 1e9, -1e9, -1e9]; box.set(p, b); } const x = i % W, y = (i / W) | 0; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }
+    const ca = Math.cos(G.rot), sa = Math.sin(G.rot), px = fr.pivot[0], py = fr.pivot[1];
+    const order = Array.from(box.keys()).sort((a, b) => (parts[a].c[1] * CE + parts[a].c[2] * SE) - (parts[b].c[1] * CE + parts[b].c[2] * SE));
+    let n = 0;
+    for (const pid of order) {
+      const P = parts[pid], b = box.get(pid), seed = P.clump.idx * 131 + fr.variant * 7 + 3;
+      const cx = Math.round(px + P.c[0]), cy = Math.round(py - P.c[2] * CE + P.c[1] * SE), R = Math.hypot(Math.max(cx - b[0], b[2] - cx), Math.max(cy - b[1], b[3] - cy)) + 6;
+      const sites = [];
+      for (let j = Math.floor(-R / G.h); j <= Math.ceil(R / G.h); j++) for (let i = Math.floor(-R / G.w); i <= Math.ceil(R / G.w); i++) {
+        const rx = (i + 0.5 + G.jit * (lh(i, j, seed) - 0.5)) * G.w, ry = (j + 0.5 + G.jit * (lh(i, j, seed + 1) - 0.5)) * G.h;
+        const x = Math.round(rx * ca - ry * sa) + cx, y = Math.round(rx * sa + ry * ca) + cy;
+        if (x < 1 || y < 1 || x >= W - 1 || y >= Hh - 1) continue;
+        let s = -1; for (const d of [0, -1, 1, -W, W]) if (part0[y * W + x + d] === pid) { s = y * W + x + d; break; }
+        if (s >= 0) sites.push({ x, y, s, i, j });
+      }
+      sites.sort((A, B) => A.y - B.y || A.x - B.x);
+      for (const S of sites) {
+        const sh = shapes[Math.floor(lh(S.i, S.j, seed + 2) * shapes.length) % shapes.length], t = lh(S.i, S.j, seed + 5), d = depth0[S.s], sid = ++n;
+        const bk = t < G.dark ? 1 : t > 1 - G.light ? 2 : 0;
+        for (const q of sh) { const x = S.x + q[0], y = S.y + q[1]; if (x < 0 || y < 0 || x >= W || y >= Hh) continue; const j = y * W + x;
+          if (part0[j] === pid ? part[j] !== pid : !(depth[j] < d - 1.5)) continue;
+          if (part0[j] !== pid) { if (y > py - 2) continue; depth[j] = d; hz[j] = hz0[S.s]; }
+          part[j] = pid; face[j] = face0[S.s]; occ[j] = occ0[S.s]; mat[j] = P.mat; brk[j] = bk; leaf[j] = sid; }
+      }
+    }
+    fr.leaves = n;
   }
 
   // ---- TIDY: no shape under 3 x 3 ----------------------------------------------------------------
@@ -619,7 +675,7 @@
       else if (name === 'normal') { const n = faceNormalView(fr, i); r = Math.round((n[0] * 0.5 + 0.5) * 255); g = Math.round((-n[1] * 0.5 + 0.5) * 255); b = Math.round((n[2] * 0.5 + 0.5) * 255); }
       else if (name === 'mask') {
         const n = faceNormalView(fr, i);
-        r = bandOf(exposure(n, fr.occ[i], KEY_V, 1, 0.6)) * 85;
+        r = clamp(bandOf(exposure(n, fr.occ[i], KEY_V, 1, 0.6)) + (fr.brk[i] === 1 ? -1 : fr.brk[i] === 2 ? 1 : 0), 0, 3) * 85;
         g = (n[0] * RIM_V[0] + n[1] * RIM_V[1] + n[2] * RIM_V[2]) > 0.62 && fr.occ[i] === 0 ? 255 : 0;
         b = Math.round(clamp(((fol ? p.depth : fr.depth[i]) - fr.zmin) / zr, 0, 1) * 255);
       }
@@ -627,7 +683,7 @@
         const X = (i % W) - fr.pivot[0];
         const east = fol ? p.c[0] : Math.round(X / (M2PX * 0.5)) * (M2PX * 0.5), up = fol ? p.c[2] : Math.round(fr.hz[i] / (M2PX * 0.5)) * (M2PX * 0.5);
         r = clamp(128 + Math.round(east / M8), 0, 255); g = clamp(Math.round(Math.max(0, up) / M8), 0, 255);
-        b = (fr.mat[i] << 4) | fr.occ[i]; a = fol ? p.orderByte : 0;
+        b = (fr.mat[i] << 4) | (fr.brk[i] << 2) | fr.occ[i]; a = fol ? p.orderByte : 0;
         out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = a; continue;
       }
       else if (name === 'snow') { r = g = b = fr.snow[i]; }
@@ -688,6 +744,7 @@
       const ob = fol ? p.orderByte : 0, R = (ob && ob <= turnByte) || !ob ? to : from;
       const tones = snowed ? SNOW_RAMP : R[MAT_KEYS[fr.mat[i]]];
       let band = bandOf((exposure(nv, oc, sunV, sunI, skyI)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1));
+      if (!snowed && fr.brk[i]) band = clamp(band + (fr.brk[i] === 1 ? -1 : 1), 0, 3);
       // lamps: read back from the channels' own quantities — clump east and height (form R, G), flat depth (mask B)
       let lr = 0, lg = 0, lb = 0, lift = 0;
       if (lamps.length) {

@@ -10,7 +10,7 @@ for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeIsoRig6.js', '_treeBake
 const R = globalThis.TreeRig6, R4 = globalThis.TreeRig4, WS = globalThis.WeatherSky;
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const KEYS = R.SPECIES.map(s => s.key), DEF = { full: 'summer', thin: 'leafout', fall: 'fall', bare: 'bare' };
-const eachFrame = (fn, sway) => { for (const k of KEYS) for (const st of R.STAGE_KEYS) for (const sh of R.byKey[k].shapes) for (let v = 0; v < R.VARIANTS; v++) for (const f of (sway ? [0, 1, 2, 3] : [0])) fn(R.frame(k, { stage: st, shape: sh, variant: v, sway: f, wind: 0.8 }), k, st, sh, v, f); };
+const eachFrame = (fn, sway, extra) => { for (const k of KEYS) for (const st of R.STAGE_KEYS) for (const sh of R.byKey[k].shapes) for (let v = 0; v < R.VARIANTS; v++) for (const f of (sway ? [0, 1, 2, 3] : [0])) fn(R.frame(k, { stage: st, shape: sh, variant: v, sway: f, wind: 0.8, ...(extra || {}) }), k, st, sh, v, f); };
 // connected regions of one label; returns those that cannot hold a 3 x 3 square
 function thin(w, h, lab) {
   const seen = new Uint8Array(w * h), bad = []; const st = [];
@@ -41,14 +41,18 @@ const CHECKS = {
     o.push([true, 'tones used: ' + used.size + ' (' + (used.size - ext.length) + ' from the 22-colour master ramp, ' + ext.length + ' tree extension: ' + ext.join(' ') + ')']);
     return o;
   },
-  shapes() {     // no foliage shape under 3 x 3, in the channels and in the snow at each step
+  shapes() {     // the clump FORM under the leaves holds 3 x 3 (leaf: false); the leaf layer on top is measured, not judged
     const o = []; let frames = 0, bad = 0, badSnow = 0, removed = 0;
     eachFrame((fr) => { frames++; removed += fr.removed; const N = fr.w * fr.h, lab = new Int32Array(N).fill(-1);
       for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump') lab[i] = fr.part[i] * 64 + fr.face[i] * 4 + fr.occ[i];
       bad += thin(fr.w, fr.h, lab).length;
-      for (const cover of [64, 128, 200]) { const l2 = new Int32Array(N).fill(-1); for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump' && fr.snow[i] <= cover) l2[i] = 1; badSnow += thin(fr.w, fr.h, l2).length; } });
-    o.push([bad === 0, frames + ' frames: ' + bad + ' foliage regions (one clump face at one self-shadow step) that cannot hold a 3 x 3 square']);
+      for (const cover of [64, 128, 200]) { const l2 = new Int32Array(N).fill(-1); for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump' && fr.snow[i] <= cover) l2[i] = 1; badSnow += thin(fr.w, fr.h, l2).length; } }, false, { leaf: false });
+    let lone = 0, fol = 0, lv = 0, lf = 0;
+    eachFrame((fr) => { lf++; lv += fr.leaves; const W = fr.w, N = W * fr.h, k = (i) => fr.part[i] < 0 ? -1 : fr.part[i] * 256 + fr.face[i] * 16 + fr.occ[i] * 4 + fr.brk[i];
+      for (let i = W; i < N - W; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; fol++; const c = k(i); if (k(i - 1) !== c && k(i + 1) !== c && k(i - W) !== c && k(i + W) !== c) lone++; } });
+    o.push([bad === 0, frames + ' frames: ' + bad + ' clump-form regions under the leaves (one clump face at one self-shadow step) that cannot hold a 3 x 3 square']);
     o.push([badSnow === 0, frames + ' frames x 3 snow steps: ' + badSnow + ' snow shapes on foliage that cannot hold a 3 x 3 square']);
+    o.push([true, 'leaf layer (owner\'s choice, breaks the 3 x 3 rule on purpose): ' + Math.round(lv / lf) + ' leaves a frame; ' + lone + ' of ' + fol + ' foliage px (' + (100 * lone / fol).toFixed(1) + '%) are single pixels of their own tone']);
     o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into']);
     return o;
   },

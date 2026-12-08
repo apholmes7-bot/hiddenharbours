@@ -58,6 +58,13 @@ A and mask B.
 
 ## The light, in plain words
 
+**Leaves.** Crowns carry pass 4's leaf read (the owner preferred it to bare clumps): each clump's surface is laid
+with pass 4's leaf stencils on a jittered lattice that rides the clump. A leaf is flat: it takes the one face and
+self-shadow step under its centre, and may carry a tone break of one step, stored in `_form` blue bits 2-3 (0 none,
+1 one step darker, 2 one step lighter; the base between leaves is one step darker). Leaves overhang what is behind
+their clump, so outlines are cut by leaf shapes. This breaks the 3 x 3 rule on purpose; the `shapes` check judges the
+clump form under the leaves (`frame(key, { leaf: false })`) and reports the leaf layer's single-pixel share.
+
 Nothing is lit in the colour sheet. A crown is a modest number of clumps; each clump has five flat faces (top, left,
 front, right, under); every pixel of a face carries that face's single normal, tilted by where the clump sits on the
 crown, so the sun side of the tree is lighter as a whole. Per pixel the engine has:

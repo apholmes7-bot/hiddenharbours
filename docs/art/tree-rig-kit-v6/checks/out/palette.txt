@@ -258,5 +258,5 @@ ok    Tamarack fall snow tone fogG
 ok    Tamarack fall snow tone haze
 ok    Tamarack fall snow tone foam
 ok    Tamarack fall snow tone foam
-ok    1726416 albedo pixels over every species, stage, shape, state and variant: 0 off the palette or not binary alpha
+ok    1832311 albedo pixels over every species, stage, shape, state and variant: 0 off the palette or not binary alpha
 ok    tones used: 19 (12 from the 22-colour master ramp, 7 tree extension: e1 e2 e3 e5 e6 e7 e4)
