@@ -7,6 +7,7 @@ using HiddenHarbours.Core;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -175,6 +176,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator PropsOnGrassSandAndPlanksAtNoonDuskAndNight()
         {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("SKIPPED, NOT VERIFIED: no graphics device, so nothing rendered.");
             Directory.CreateDirectory(OutDir);
             var profile = AssetDatabase.LoadAssetAtPath<DayNightProfile>("Assets/_Project/Resources/DayNightProfile.asset");
             Assert.IsNotNull(profile);
@@ -282,6 +285,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator TheShaderDrawsTheShapeTheMathDescribes()
         {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("SKIPPED, NOT VERIFIED: no graphics device, so nothing rendered.");
             Shader.SetGlobalVector("_SunDir", Vector4.zero);   // no day cycle: full strength, no sun shift
             Shader.SetGlobalFloat("_SunElevation", 0f);
             var go = new GameObject("MirrorProp");
