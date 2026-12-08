@@ -124,6 +124,7 @@ MonoBehaviour:
   BucketTierId: tray
   BucketFill: brim
   BucketCatch: shell
+  FlatTones: 1
 --- !u!43 &5921269357911945690
 Mesh:
   m_ObjectHideFlags: 0

@@ -354,8 +354,9 @@ namespace HiddenHarbours.Tests.EditMode
         /// separate "open" state to keep in sync with anything.
         ///
         /// <para>Read off the shipped routine through the engine's own block rule
-        /// (<see cref="RoutineSchedule.BlockIndexAt"/>), not a transcription of it: at nine at night she
-        /// is upstairs over the shop, and the counter she was standing at is empty ground.</para>
+        /// (<see cref="RoutineSchedule.BlockIndexAt"/>), not a transcription of it: after nine at night she
+        /// is at the tavern's round table, then upstairs over the shop, and the counter she was standing at
+        /// is empty ground the whole time.</para>
         /// </summary>
         [Test]
         public void AfterNine_TheStorekeeperIsUpstairs_AndTheCounterIsEmpty()
@@ -369,7 +370,11 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreEqual("station.st_peters.store_counter", StationAt(9f),
                             "mid-morning she is behind the counter");
-            foreach (float hour in new[] { 21.5f, 23f, 2f, 5f })
+            // The evening she spends at the tavern's round table: the counter is still empty ground.
+            foreach (float hour in new[] { 21.5f, 23f })
+                Assert.AreEqual("station.st_peters.tavern_table_a", StationAt(hour),
+                                $"at {hour:0.0} she is out at the tavern, and the counter is empty");
+            foreach (float hour in new[] { 23.75f, 2f, 5f })
                 Assert.AreEqual("station.st_peters.home_store", StationAt(hour),
                                 $"at {hour:0.0} she is in, upstairs, and the storefront is dark");
         }

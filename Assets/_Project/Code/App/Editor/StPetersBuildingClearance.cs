@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using HiddenHarbours.Art;
 using HiddenHarbours.World;
 using UnityEditor;
@@ -94,7 +95,7 @@ namespace HiddenHarbours.App.Editor
         public static List<Zone> ReadZones(StPetersLayerRefresh.SceneYaml scene)
         {
             var zones = new List<Zone>();
-            foreach (var interior in scene.Docs.Where(d => d.IsScript("HiddenHarbours.World.BuildingInterior")))
+            foreach (var interior in scene.Docs.Where(d => !d.Stripped && d.IsScript("HiddenHarbours.World.BuildingInterior")))
             {
                 var go = scene.Get(interior.FieldRef("m_GameObject"));
                 var tr = scene.TransformOf(go);
@@ -113,9 +114,78 @@ namespace HiddenHarbours.App.Editor
                     Rise = StPetersLayerRefresh.ParseFloat(interior.Field("_upperLevelY")),
                 });
             }
+            zones.AddRange(PrefabInstanceZones(scene));
             // A building drawn whole carries no room; its plan comes from the step that stands it.
             zones.AddRange(StPetersLayerRefresh.KeeperCottageZones(scene));
             return zones;
+        }
+
+        static readonly Regex ModificationRx = new Regex(
+            @"    - target: \{fileID: (-?\d+), guid: ([0-9a-f]{32}), type: 3\}\n      propertyPath: ([^\n]+)\n      value: ([^\n]*)\n",
+            RegexOptions.CultureInvariant);
+        static readonly Regex ParentRx = new Regex(@"\n    m_TransformParent: (\{[^}\n]*\})", RegexOptions.CultureInvariant);
+
+        /// <summary>A building that stands as a prefab instance (the tavern): its room read from the prefab's
+        /// root, placed where the instance's overrides put it under its parent.</summary>
+        static IEnumerable<Zone> PrefabInstanceZones(StPetersLayerRefresh.SceneYaml scene)
+        {
+            foreach (var pi in scene.Docs.Where(d => d.ClassId == 1001))
+            {
+                string guid = StPetersLayerRefresh.ObjRef.Parse(pi.Field("m_SourcePrefab")).Guid;
+                string path = string.IsNullOrEmpty(guid) ? null : AssetDatabase.GUIDToAssetPath(guid);
+                if (string.IsNullOrEmpty(path) || !File.Exists(path)) continue;
+                var prefab = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(path).Replace("\r\n", "\n"));
+                var rootTr = prefab.Docs.FirstOrDefault(d => d.ClassId == 4 && !d.Stripped && d.FieldRef("m_Father") == 0);
+                if (rootTr == null) continue;
+                var go = prefab.Get(rootTr.FieldRef("m_GameObject"));
+                var interior = go == null ? null : prefab.ComponentsOf(go)
+                    .FirstOrDefault(d => d.IsScript("HiddenHarbours.World.BuildingInterior"));
+                if (interior == null) continue;
+
+                var mods = new Dictionary<(long, string), string>();
+                foreach (Match m in ModificationRx.Matches(pi.Text))
+                    if (m.Groups[2].Value == guid)
+                        mods[(long.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), m.Groups[3].Value)] = m.Groups[4].Value;
+                string Of(StPetersLayerRefresh.Doc d, string field) =>
+                    mods.TryGetValue((d.FileId, field), out string v) ? v : d.Field(field);
+                Vector3 local = StPetersLayerRefresh.ParseVec3(rootTr.Field("m_LocalPosition"));
+                float x = mods.TryGetValue((rootTr.FileId, "m_LocalPosition.x"), out string sx) ? StPetersLayerRefresh.ParseFloat(sx) : local.x;
+                float y = mods.TryGetValue((rootTr.FileId, "m_LocalPosition.y"), out string sy) ? StPetersLayerRefresh.ParseFloat(sy) : local.y;
+
+                Match parentRef = ParentRx.Match(pi.Text);
+                var parent = parentRef.Success ? scene.Get(StPetersLayerRefresh.ParseRef(parentRef.Groups[1].Value)) : null;
+                Vector2 origin = parent != null ? InteriorFixturePlacement.WorldOf(scene, parent) : Vector2.zero;
+                string name = mods.TryGetValue((go.FileId, "m_Name"), out string n) ? n : go.Field("m_Name");
+
+                var floor = new InteriorFootprint(
+                    origin + new Vector2(x, y),
+                    StPetersLayerRefresh.ParseFloat(Of(interior, "_widthMetres")),
+                    StPetersLayerRefresh.ParseFloat(Of(interior, "_lengthMetres")),
+                    StPetersLayerRefresh.ParseInt(Of(interior, "_facing")),
+                    StPetersLayerRefresh.ParseInt(Of(interior, "_facings")),
+                    StPetersLayerRefresh.ParseFloat(Of(interior, "_groundDepthScale")));
+                Vector2[] corners = floor.Corners();
+                yield return new Zone
+                {
+                    Path = (parent != null ? PathOf(scene, parent) + "/" : "") + name,
+                    Corners = corners,
+                    Wall = StPetersLayerRefresh.ParseFloat(Of(interior, "_wallThicknessMetres")),
+                    Rise = Mathf.Max(StPetersLayerRefresh.ParseFloat(Of(interior, "_upperLevelY")),
+                                     DrawnRiseBehind(path, corners.Max(c => c.y) - (origin.y + y))),
+                };
+            }
+        }
+
+        /// <summary>How far the prefab's shell picture stands above its back wall: the roof the camera sees
+        /// over the ground behind the building. A plant rooted there is hidden by the roof but its shadow and
+        /// its top are drawn over it, so that ground is kept clear the way an upper storey's rise is.
+        /// <paramref name="backWallAbovePivot"/> is the floor's far edge above the building's ground point.</summary>
+        static float DrawnRiseBehind(string prefabPath, float backWallAbovePivot)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            var sr = prefab != null ? prefab.GetComponent<SpriteRenderer>() : null;
+            if (sr == null || sr.sprite == null) return 0f;
+            return Mathf.Max(0f, sr.sprite.bounds.max.y - backWallAbovePivot);
         }
 
         static string PathOf(StPetersLayerRefresh.SceneYaml scene, StPetersLayerRefresh.Doc tr)
@@ -134,7 +204,16 @@ namespace HiddenHarbours.App.Editor
         /// Close the ground grid under every held building's zone. Idempotent: a second run changes
         /// nothing. Batch: <c>-executeMethod HiddenHarbours.App.Editor.StPetersBuildingClearance.ApplyToGround</c>.
         /// </summary>
-        public static void ApplyToGround()
+        public static void ApplyToGround() => Run(apply: true);
+
+        /// <summary>
+        /// The same step as <see cref="ApplyToGround"/>, writing nothing: it logs the cells it would close and the
+        /// hand-placed plants it would remove, by id. Batch: <c>-executeMethod
+        /// HiddenHarbours.App.Editor.StPetersBuildingClearance.DryRunToGround</c>.
+        /// </summary>
+        public static void DryRunToGround() => Run(apply: false);
+
+        static void Run(bool apply)
         {
             var scene = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
             var zones = ReadZones(scene).Where(z => !IsException(z.Path)).ToList();
@@ -167,7 +246,7 @@ namespace HiddenHarbours.App.Editor
                 }
                 log.AppendLine($"{zone.Path}: {here} cell(s) closed");
             }
-            if (changed > 0)
+            if (apply && changed > 0)
             {
                 ground.Payload = Encode(map);
                 EditorUtility.SetDirty(ground);
@@ -177,17 +256,22 @@ namespace HiddenHarbours.App.Editor
             var uprooted = definition.Authored.Where(a => zones.Any(z => z.Contains(a.At))).ToArray();
             if (uprooted.Length > 0)
             {
-                var gone = new HashSet<string>(uprooted.Select(a => a.Id));
-                definition.Authored = definition.Authored.Where(a => !gone.Contains(a.Id)).ToArray();
-                EditorUtility.SetDirty(definition);
-                AssetDatabase.SaveAssetIfDirty(definition);
+                if (apply)
+                {
+                    var gone = new HashSet<string>(uprooted.Select(a => a.Id));
+                    definition.Authored = definition.Authored.Where(a => !gone.Contains(a.Id)).ToArray();
+                    EditorUtility.SetDirty(definition);
+                    AssetDatabase.SaveAssetIfDirty(definition);
+                }
                 foreach (var zone in zones)
                 {
                     var here = uprooted.Where(a => zone.Contains(a.At)).Select(a => a.Id).ToArray();
                     if (here.Length > 0) log.AppendLine($"{zone.Path}: {here.Length} authored plant(s) removed: {string.Join(", ", here)}");
                 }
             }
-            log.AppendLine($"total {changed} cell(s) closed, {uprooted.Length} authored plant(s) removed, {definition.Authored.Length} kept");
+            log.AppendLine((apply ? "" : "DRY RUN, nothing written: ") +
+                           $"total {changed} cell(s) closed, {uprooted.Length} authored plant(s) removed, " +
+                           $"{definition.Authored.Length - (apply ? 0 : uprooted.Length)} kept");
             Debug.Log("[StPetersBuildingClearance]\n" + log);
         }
 

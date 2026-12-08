@@ -139,6 +139,13 @@ namespace HiddenHarbours.Art
             set { _library = value; _libraryAssigned = true; }
         }
 
+        /// <summary>
+        /// The figure is not drawn this frame (stood down, hidden by its owner, gone ashore or back aboard).
+        /// Its idle ends here, so when it is drawn again it settles before a fidget plays, as after any move,
+        /// and never opens on a fidget already under way.
+        /// </summary>
+        public void EndIdle() => _fidgets.Reset();
+
         /// <summary>The fidget playing as of the last step (tests, plates).</summary>
         public IdleFidgetMoment Fidget => _fidgets.Current;
 

@@ -168,6 +168,12 @@ namespace HiddenHarbours.Player
     public static class PlayerLandingBeat
     {
         public static PlayerLandingPose Evaluate(PlayerRodLookDef look, float secondsLanded)
+            => Evaluate(look, secondsLanded, float.NaN);
+
+        /// <summary>As <see cref="Evaluate(PlayerRodLookDef, float)"/>, knowing his own heading (compass), which is
+        /// the one he stands at once back round: the stow plays that facing's clip
+        /// (<see cref="ShowCatchScript.StowClipFor"/>). NaN = the script's one stow clip.</summary>
+        public static PlayerLandingPose Evaluate(PlayerRodLookDef look, float secondsLanded, float homeHeadingDegrees)
         {
             var pose = new PlayerLandingPose { Stage = ShowCatchStage.Off };
             if (look == null || !(secondsLanded >= 0f) || !look.IsValid(out _)) return pose;
@@ -179,7 +185,8 @@ namespace HiddenHarbours.Player
                 pose.Scrub01 = Mathf.Clamp01(secondsLanded / look.LandLiftSeconds);
                 return pose;
             }
-            if (!ShowCatchBeat.Evaluate(in look.ShowCatch, secondsLanded - look.LandLiftSeconds, out ShowCatchPose show))
+            if (!ShowCatchBeat.Evaluate(in look.ShowCatch, secondsLanded - look.LandLiftSeconds, homeHeadingDegrees,
+                                        out ShowCatchPose show))
             {
                 // No beat: he holds the lift's last frame for as long as the result is shown.
                 pose.Running = false;

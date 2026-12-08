@@ -190,11 +190,30 @@ namespace HiddenHarbours.Art.Editor
 
             public readonly string Why;
 
+            /// <summary>
+            /// Optional: a JS object literal laid over the preset for the SHELL, e.g. <c>{patio:false}</c>.
+            /// Null for every build that takes its preset whole. Only keys the rig's own option table
+            /// already reads belong here (<c>ShopKitBakeTests</c> checks each one against
+            /// <c>Shopfront.PRESETS</c>), and the size and trade can never be overridden: they are the
+            /// registration contract with the interior.
+            /// </summary>
+            public readonly string ShellOverrides;
+
             public Build(string key, string label, string trade, string preset, double size,
-                         string[] levels, string why)
+                         string[] levels, string why, string shellOverrides = null)
             {
                 Key = key; Label = label; Trade = trade; Preset = preset;
-                Size = size; Levels = levels; Why = why;
+                Size = size; Levels = levels; Why = why; ShellOverrides = shellOverrides;
+            }
+
+            /// <summary>The exact options expression the shell is rendered from: the preset, with
+            /// <see cref="ShellOverrides"/> laid over it when there are any.</summary>
+            public string ShellOptionsJs(string globalName)
+            {
+                string preset = $"{globalName}.PRESETS['{Preset.Replace("'", "\\'")}']";
+                return string.IsNullOrEmpty(ShellOverrides)
+                    ? $"Object.assign({{}},{preset})"
+                    : $"Object.assign({{}},{preset},{ShellOverrides})";
             }
         }
 
@@ -278,6 +297,22 @@ namespace HiddenHarbours.Art.Editor
                       "B2: Nine Mile Creek is the working wharf, and P3's living coast is a place where " +
                       "what the fleet lands is sold — the trade the kit has always carried, asked for at " +
                       "last by a placement"),
+
+            // The owner's 2026-12-03 ask: "add a tavern to the st peters village ... a place for villagers to
+            // congregate at night and some through the day, its open 12-12". The kit's own tavern trade and
+            // preset (red shingle, a shield sign on a bracket, a barroom with a bar, tables and a potbelly
+            // stove), placed by StPetersTavern. Ground level only, like every shop here: the flat above
+            // has no stair anyone can climb yet.
+            // ⚠ Two of the preset's street pieces are turned off for the shell. The patio's café umbrellas
+            // are not a North Atlantic outport, and the rig's bracket sign stands off the wall on a post
+            // at most facings; the owner's 2026-11-25 ruling puts a sign ON the building with its lamp, so
+            // the bracket, board and lamp come from the tavern's StoreFrontDef instead, where the lamp
+            // gives real light and casts its shadow.
+            new Build("tavern", "Tavern", "tavern", "theAnchorInn", 0.48,
+                      new[] { GroundLevel },
+                      "the owner's 2026-12-03 ask: P3's living coast needs a place the village gathers in " +
+                      "the evening, open noon to midnight",
+                      shellOverrides: "{patio:false,bracket:false}"),
         };
 
         public static Build? FindBuild(string key)

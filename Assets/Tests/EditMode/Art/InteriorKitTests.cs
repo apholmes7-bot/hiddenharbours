@@ -296,6 +296,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                    Array.Exists(Directory.GetFiles(ownShell, $"Village_{room.Key}.json", SearchOption.AllDirectories),
                                                 p => Path.GetFileName(Path.GetDirectoryName(p)) != "Village");
                 if (hasOwnShell) continue;
+                // ...and the storey above such a building names the same shell's sidecar (the St Peters
+                // tavern's flat, stPetersTavernUpper, stands inside Village_stPetersTavern.json).
+                string sidecar = InteriorKit.OwnShellSidecarFor(room.Key);
+                if (sidecar != null && File.Exists(sidecar)) continue;
                 Assert.IsNotNull(VillageBuildingKit.FindBuild(room.Key),
                                  $"room '{room.Key}' has no village building of the same key, so " +
                                  "nothing will ever place it. Name a room after the building it is " +

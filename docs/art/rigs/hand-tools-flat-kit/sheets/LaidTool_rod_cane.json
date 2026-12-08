@@ -1,0 +1,29 @@
+{
+  "id": "laidtool.rod_cane",
+  "forItem": "tool.rod",
+  "sheet": "LaidTool_rod_cane.png",
+  "pixelsPerUnit": 32,
+  "cell": {
+    "w": 64,
+    "h": 48
+  },
+  "facings": 8,
+  "facingOrder": "left to right, dir 0..7 = compass bearing 0, 45, 90, 135, 180, 225, 270, 315 of the rod tip, clockwise from north (up the screen)",
+  "pivotPx": {
+    "x": 32,
+    "y": 24,
+    "from": "the top-left corner of each cell"
+  },
+  "pivotUnity": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "pivotIs": "the ground under the middle of the tool",
+  "lies": "on the deck sole or the ground (z = 0); Y-sort by the pivot",
+  "sizeM": {
+    "length": 1.121,
+    "width": 0.072,
+    "height": 0.072
+  },
+  "source": "docs/art/rigs/hand-tools-flat-kit/handToolsFlatRig.js"
+}

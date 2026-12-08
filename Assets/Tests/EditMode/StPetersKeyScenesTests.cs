@@ -661,6 +661,15 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>The island boats' root (<c>StPetersIslandBoats</c>'s transform: Monique Landry's moored lobster boat), added after the seals.</summary>
         const long IslandBoatsRoot = 688398618L;
 
+        /// <summary>The picking beds' host root (<c>StPetersPickingBeds</c>'s transform: the shellfish beds on the south-west ledge run), added after the island boats.</summary>
+        const long PickingBedsRoot = 103250484L;
+
+        /// <summary>The island yard's root (<c>StPetersIslandYard</c>'s transform: the henhouse and run, the fuel shed and the kitchen garden), added after the picking beds.</summary>
+        const long IslandYardRoot = 1836623124L;
+
+        /// <summary>The cliff-foot shore growth's root (<c>StPetersShoreGrowth</c>'s transform: the rockweed, mussel, barnacle and moss decals along the cliff toes), added after the island yard.</summary>
+        const long ShoreGrowthRoot = 706392482L;
+
         /// <summary>The step re-adds its root LAST: SceneRoots must be the committed list with only the key
         /// root moved from index 53 to the end, every other root in its committed order, nothing else changed.</summary>
         static void AssertOnlyTheKeyRootMovesToTheEnd(string committed, string rebuilt)
@@ -677,12 +686,16 @@ namespace HiddenHarbours.Tests.EditMode
             // fixtures root the interior-fixtures step adds for the camper's shore power lead (storage, owner 11-17);
             // then the north-east light station's root, then the keepers', then the Whelps' rocks, then the
             // footbridges' root (the plank bridge over the Gap brook); then the slip dory's prefab instance (mend
-            // and launch Basil's dory); then the seals' haul-out host on the Whelps; then the island boats' root.
-            CollectionAssert.AreEqual(new[] { 1757780506L, 866884044L, 910510002L, 1709556905L, 1132627356L, 527077028L, 2079165773L, 1464805096L, SlipDoryInstance, SealsRoot, IslandBoatsRoot }, before.Skip(54).ToArray(),
+            // and launch Basil's dory); then the seals' haul-out host on the Whelps; then the island boats' root;
+            // then the picking beds' host; then the island yard's root; then the cliff-foot shore growth's root.
+            CollectionAssert.AreEqual(new[] { 1757780506L, 866884044L, 910510002L, 1709556905L, 1132627356L, 527077028L, 2079165773L, 1464805096L, SlipDoryInstance, SealsRoot, IslandBoatsRoot, PickingBedsRoot, IslandYardRoot, ShoreGrowthRoot }, before.Skip(54).ToArray(),
                                       "the committed roots after the key root");
             Assert.AreEqual(1464805096L, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.FootbridgesRootName)));
             Assert.AreEqual(SealsRoot, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.SealsRootName)));
             Assert.AreEqual(IslandBoatsRoot, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.IslandBoatsRootName)));
+            Assert.AreEqual(PickingBedsRoot, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.PickingBedsRootName)));
+            Assert.AreEqual(IslandYardRoot, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.IslandYardRootName)));
+            Assert.AreEqual(ShoreGrowthRoot, c.TransformOf(c.RootGameObject(StPetersLayerRefresh.ShoreGrowthRootName)));
             Assert.AreEqual(1757780506L, c.TransformOf(c.RootGameObject(StPetersVillageDressing.CommonsRoot)));
             Assert.AreEqual(866884044L, c.TransformOf(c.RootGameObject(StPetersVillageLights.RootName)));
             Assert.AreEqual(1709556905L, c.TransformOf(c.RootGameObject(InteriorFixturePlacement.StPetersOpenAirRootName)));

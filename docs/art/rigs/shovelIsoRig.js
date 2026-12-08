@@ -96,8 +96,30 @@
   }
   function shadeOf(nn, se, ce){ return nn[0]*LN[0] + (nn[1]*se+nn[2]*ce)*LN[1] + (-nn[1]*ce+nn[2]*se)*LN[2]; }
 
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines on props), the prop rig's
+  // mechanism (interiorPropRig.js FLAT_TONES): every facet lands on its NEARER ramp step (the ordered dither never
+  // fires), a pixel unlike all four neighbours takes the tone they share (a diagonal twin makes it a line, so the
+  // blank and its wrap are kept), and the near-black keyline becomes a ring one ramp step darker than the surface it
+  // borders, so the silhouette and the cell stay the same. {flat:false} renders exactly as before.
+  const FLAT_TONES = { on:true, despecklePasses:2, rimStep:1 };
+  const flatOf=(o)=>!!(o && o.flat!=null ? o.flat : FLAT_TONES.on);
+  function flatFinish(out, RINDEX){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]], ring=[];
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue;
+      for(const [dx,dy] of N4){ const nx=x+dx, ny=y+dy; if(nx<0||nx>=W||ny<0||ny>=H) continue; const c=out[ny*W+nx]; if(!c) continue;
+        const e=RINDEX[c]; ring.push([i, e ? e.r[Math.max(0,e.i-FLAT_TONES.rimStep)] : c]); break; } }
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x, c=out[i]; if(!c) continue;
+        const js=N4.map(([dx,dy])=>(y+dy)*W+(x+dx)); if(js.some(j=>!out[j]||out[j]===c)) continue;
+        if(N8.some(([dx,dy])=>out[(y+dy)*W+(x+dx)]===c)) continue;
+        let best=js[0], bn=0; for(const j of js){ let n=0; for(const k of js) if(out[k]===out[j]) n++; if(n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; changed++; }
+      if(!changed) break; }
+    for(const [i,c] of ring) out[i]=c;
+    return out;
+  }
   function _paint(o, pitch, yaw, zOff){
-    const B=camBasis(o);
+    const B=camBasis(o), ft=flatOf(o);
     const fr=frameOf(pitch,yaw,zOff);
     const faces=facesOf(fr);
     const zbuf=new Float32Array(W*H).fill(Infinity);
@@ -128,7 +150,7 @@
           if(deff<zbuf[i]){
             zbuf[i]=deff; dep[i]=d;
             let base=Math.floor(fidx);
-            let idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            let idx=(ft ? Math.round(fidx) : base+((fidx-base)>BAYER[x&3][y&3]?1:0))+M.off;
             col[i]=M.ramp[Math.max(0,Math.min(M.ramp.length-1,idx))];
           }
         }
@@ -163,6 +185,7 @@
         }
       }
     }
+    if(ft) return flatFinish(out, RINDEX);
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){
       const i=y*W+x; if(out[i]) continue;
       let touch=false;
@@ -217,7 +240,7 @@
 
   root.ShovelIso = { W, H, pivot:{x:cx,y:cy}, SPEC, DIG, SPOIL, REST:['ground','stored'],
     behind:[7,0,1],   // shovel layers under the sprite for the away facings (NW / N / NE)
-    defaultElev:DEFAULT_ELEV, KEY,
+    defaultElev:DEFAULT_ELEV, KEY, FLAT_TONES,
     ramps:{ WOOD, GRAPH, STEEL },
     render, tip, tipLocal, project };
 })(typeof globalThis!=='undefined'?globalThis:window);

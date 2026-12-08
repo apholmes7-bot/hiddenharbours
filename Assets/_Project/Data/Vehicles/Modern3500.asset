@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Modern 3500
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: ae7a0226f1905ba41823b8b6ab7259fb, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 677476c37a1f44d8a9605fc17707160b, type: 2}
+  - {fileID: 11400000, guid: 612cdc24253b4f6d9374fbd8bb8f6e0e, type: 2}
+  - {fileID: 11400000, guid: 266250bbb96b4f84a1b67d318d024d83, type: 2}
+  - {fileID: 11400000, guid: 92bf5c09f2dc446db2f67debbc86f86a, type: 2}
   MassKg: 3800
   MaxSpeedMetersPerSecond: 11
   MaxReverseSpeedMetersPerSecond: 3.6

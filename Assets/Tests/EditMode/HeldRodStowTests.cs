@@ -485,8 +485,13 @@ namespace HiddenHarbours.Tests.EditMode
             _made.Add(pailGo);
             var pail = pailGo.AddComponent<CarriableBucket>();
             pail.Configure(20, pailGo.AddComponent<SpriteRenderer>(), "container.test.rodstow");
+            Assert.IsNull(hands.HeldFightRodSocket, "alone, the rod keeps the Def's nearer-hand rule");
             Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(pail), "harness: the pail would not share with the rod");
-            Assert.IsTrue(hands.FightRodHandsBusy, "rod and pail: both hands are busy");
+            // Owner playtest 2026-12-05 ("same goes for rods"): a rod beside a bucket is IN A HAND, drawn in
+            // the hand it is in, not slung on his back. It used to assert busy here.
+            Assert.IsFalse(hands.FightRodHandsBusy, "rod and pail: the rod is still in its own hand");
+            Assert.AreEqual(HeldPropSockets.RightHandTool, hands.HeldFightRodSocket,
+                            "the rod took the right hand first, so it is drawn from the right hand's socket");
 
             var cod = new CatchItem("fish.atlantic_cod", "Atlantic cod", FishCategory.InshoreGroundfish,
                                     1.75f, 17, 0.23f, 0.42f, new FreshnessState(0.19f, 716.5d, StorageMode.Ambient));

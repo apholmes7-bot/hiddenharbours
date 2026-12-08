@@ -110,7 +110,8 @@ namespace HiddenHarbours.Art
             {
                 ramps.Add(r.Colors);
                 offsets.Add(r.Offset);
-                dither.Add(options.Tone ? r.DitherWeight * Mathf.Max(0f, options.DitherScale) : r.DitherWeight);
+                dither.Add(def.FlatTones ? HeldPropMeshDef.FlatToneDitherWeight
+                    : options.Tone ? r.DitherWeight * Mathf.Max(0f, options.DitherScale) : r.DitherWeight);
             }
 
             var verts = new List<Vector3>(src.vertices);

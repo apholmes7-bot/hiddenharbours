@@ -1,0 +1,249 @@
+{
+  "schema": "hidden-harbours/carry-shellfish-piece@1",
+  "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+  "key": "stpMusselBed",
+  "id": "prop.stp_mussel_bed",
+  "name": "Mussel bed",
+  "what": "blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (spat and empty valves), three variants each",
+  "kind": "bed",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the middle of the piece’s near (south) edge, on the ground",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "states": [
+    "full",
+    "part",
+    "bare"
+  ],
+  "variants": [
+    "a",
+    "b",
+    "c"
+  ],
+  "groundMetres": [
+    2,
+    1.9447
+  ],
+  "tileStepPx": [
+    64,
+    40
+  ],
+  "turns": false,
+  "layer": "floor",
+  "sortLine": "floor: drawn under figures",
+  "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
+  "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+  "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
+  "pickingBeds": "pickingbed.st_peters_mussels (its data stands at the bar-head beach today)",
+  "pictures": [
+    {
+      "name": "MusselBed_Full_A",
+      "file": "Shore/ShellfishBeds/MusselBed_Full_A.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "05fad106fb3d75151e26153024ae1775",
+      "fileID": "-7501095880098758406",
+      "variant": "a",
+      "cover": 0.6297
+    },
+    {
+      "name": "MusselBed_Full_B",
+      "file": "Shore/ShellfishBeds/MusselBed_Full_B.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "c55d7e3bab852b9b0bba39d74eeb8120",
+      "fileID": "-4537585851998129812",
+      "variant": "b",
+      "cover": 0.7813
+    },
+    {
+      "name": "MusselBed_Full_C",
+      "file": "Shore/ShellfishBeds/MusselBed_Full_C.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "a33900d044a9537e4dabd4b38223ef6b",
+      "fileID": "5984704869803276860",
+      "variant": "c",
+      "cover": 0.6094
+    },
+    {
+      "name": "MusselBed_Part_A",
+      "file": "Shore/ShellfishBeds/MusselBed_Part_A.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "7ba2b36c10d98983a32835aa5f675f63",
+      "fileID": "-8991365719428334083",
+      "variant": "a",
+      "cover": 0.3586
+    },
+    {
+      "name": "MusselBed_Part_B",
+      "file": "Shore/ShellfishBeds/MusselBed_Part_B.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "165c992cdff2737bd94b5a1f3bc4d67b",
+      "fileID": "-7925592909407038610",
+      "variant": "b",
+      "cover": 0.5063
+    },
+    {
+      "name": "MusselBed_Part_C",
+      "file": "Shore/ShellfishBeds/MusselBed_Part_C.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "566e11a277963b9ecfdd47926e81a681",
+      "fileID": "3930185022287807252",
+      "variant": "c",
+      "cover": 0.3289
+    },
+    {
+      "name": "MusselBed_Bare_A",
+      "file": "Shore/ShellfishBeds/MusselBed_Bare_A.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "6a8d26d2499075aae4f681312be79487",
+      "fileID": "-3405048997177775673",
+      "variant": "a",
+      "cover": 0.1328
+    },
+    {
+      "name": "MusselBed_Bare_B",
+      "file": "Shore/ShellfishBeds/MusselBed_Bare_B.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "7acd3336a74f44556ceb2f4f52c5ef1d",
+      "fileID": "-5660539634097326788",
+      "variant": "b",
+      "cover": 0.2156
+    },
+    {
+      "name": "MusselBed_Bare_C",
+      "file": "Shore/ShellfishBeds/MusselBed_Bare_C.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "0b647cc3564d3946001eaf47b15d8d7b",
+      "fileID": "-452445139841677577",
+      "variant": "c",
+      "cover": 0.1047
+    }
+  ]
+}

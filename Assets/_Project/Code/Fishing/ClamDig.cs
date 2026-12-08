@@ -481,7 +481,7 @@ namespace HiddenHarbours.Fishing
         /// <summary>Are there hands to land a clam into? False in EditMode, a bare art scene, or a region
         /// played with no persistent core — and then the dig falls back to the pail exactly as it always
         /// did.</summary>
-        private static bool CatchHandsAvailable() => GameServices.CatchHands != null;
+        private static bool CatchHandsAvailable() => ShoreCatchHandOver.TryGetCatchHands(out _);
 
         /// <summary>Is she already holding a landed catch of THIS species — in either hand? Asked of the
         /// READ side (<see cref="ICarrier"/>) so this file needs nothing from Player but the Core
@@ -493,15 +493,15 @@ namespace HiddenHarbours.Fishing
             // ⚠️ CarriedItem.InHand, not hands.Carried: she has TWO hands now, and the single-slot read
             // answers only for the one she filled last — so a clam in the off hand would read as "hands
             // empty" and the next press would dig a second one she has nowhere to put.
-            return CarriedItem.InHand(GameServices.Hands, id);
+            ShoreCatchHandOver.TryGetCarrier(out ICarrier carrier);
+            return CarriedItem.InHand(carrier, id);
         }
 
         /// <summary>Offer the clam to her hands. False means the hands refused (or were not there), and
         /// the caller lands it in the pail instead.</summary>
         private static bool TryLandInHand(in CatchItem clam)
         {
-            ICatchHands hands = GameServices.CatchHands;
-            return hands != null && hands.TryPutInHand(clam);
+            return ShoreCatchHandOver.TryGetCatchHands(out ICatchHands hands) && hands.TryPutInHand(clam);
         }
 
         /// <summary>
@@ -630,7 +630,7 @@ namespace HiddenHarbours.Fishing
             // game playable; the warning is what stops it from quietly papering over the next hole that
             // loses its wiring. Only when the pail actually answers: a context with no hold at all
             // (EditMode, a bare art scene) is not a fault and earns no warning — it gets the sentence.
-            _bucket = GameServices.PlayerHold;
+            _bucket = ShoreCatchHandOver.CarriedHold();
             if (_bucket == null || _saidNoProvider) return;
 
             _saidNoProvider = true;

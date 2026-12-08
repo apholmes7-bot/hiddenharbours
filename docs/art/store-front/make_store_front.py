@@ -3,7 +3,12 @@
 Drawn at the village's pixel scale (32 px a metre), point filtered, each pivoted at its bottom centre so it
 stands on the ground (or, for the board and its lamps, is fixed to the store's face) where the store front data puts it (Data/Resources/StoreFronts/StPetersGeneralStoreFront).
 
-    python make_store_front.py <out_dir>
+    python make_store_front.py <out_dir> [--outline]
+
+No keyline (ADR 0031): the dark-wood outline "D" is drawn, then stepped by the shared edge step
+(docs/art/rigs/_shared/edgeStep.js, through edge_step_png.py; needs node) so each of its pixels takes the fill
+beside it one step darker. --outline keeps the old flat outline for comparison. The lamps are thin iron and
+have no outline to step.
 
 StoreFront_Sign          the name board on the face above the awning: "LeBlanc's", hidden while inside
 StoreFront_SignNight     the board as its lamps light it after sunset, drawn over the night like a lit pane
@@ -17,6 +22,11 @@ import os
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rigs", "_shared"))
+import edge_step_png  # noqa: E402
+
+OUTLINE = "--outline" in sys.argv
 
 P = {
     "D": (52, 36, 28),      # outline, dark wood
@@ -56,6 +66,11 @@ P = {
     "N": (84, 124, 92),     # lamp shade light
     "u": (240, 228, 188),   # bulb glass
 }
+
+def unkeyed(img):
+    """The drawn outline stepped into the fill beside it, unless --outline."""
+    return img if OUTLINE else edge_step_png.step(img, [P["D"]], ring="all")
+
 
 def canvas(w, h):
     return Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -119,7 +134,7 @@ def sign():
     write(img, name, HAND, (w - tw) // 2, 3, "c")
     for cx in (5, w - 6):
         put(img, cx, 4, "C"); put(img, cx - 1, 5, "C"); put(img, cx, 5, "c"); put(img, cx + 1, 5, "C"); put(img, cx, 6, "C")
-    return img
+    return unkeyed(img)
 
 
 def sign_night():
@@ -143,6 +158,39 @@ def sign_night():
             warm = (1.0, 0.86, 0.62)
             img.putpixel((x, y), tuple(min(255, int(round(c * lit * k))) for c, k in zip((r, g, b), warm)) + (255,))
     return img
+
+
+# Neon tube colours for a lit sign's GLOW picture (owner 2026-12-05: "i want the cool neon colours"). Flat and
+# full-bright: the game draws the glow over the night's darkness and casts the light itself, so no halo is painted.
+NEON = {
+    "t": (64, 232, 255),    # cyan tube, the letters
+    "f": (255, 48, 84),     # red tube, the frame and the diamonds
+}
+
+
+def sign_glow():
+    # The name board's glow picture, the neon demonstration of a lit sign (test fixture LitSignDef sign.test_neon_demo,
+    # never hung on the store: LeBlanc's is an old store and keeps its lamp-lit board):
+    # the same 60x13 rect and bottom-centre pivot as StoreFront_Sign, transparent except what burns. The letters
+    # are the day lettering's own pixels at native size, in cyan; one red tube runs round the wood frame and the
+    # two diamonds burn red. No dots, no outline, no soft edge.
+    day = sign()
+    w, h = day.size
+    img = canvas(w, h)
+    cream = P["c"] + (255,)
+    for y in range(h):
+        for x in range(w):
+            on_frame = (x in (1, w - 2) and 1 <= y <= h - 2) or (y in (1, h - 2) and 1 <= x <= w - 2)
+            px = day.getpixel((x, y))
+            if on_frame:
+                img.putpixel((x, y), NEON["f"] + (255,))
+            elif px == cream and not (x <= 7 or x >= w - 8):
+                img.putpixel((x, y), NEON["t"] + (255,))
+    for cx in (5, w - 6):
+        for dx, dy in ((0, 4), (-1, 5), (0, 5), (1, 5), (0, 6)):
+            img.putpixel((cx + dx, dy), NEON["f"] + (255,))
+    return img
+
 
 # A gooseneck lamp: a plate on the wall, an iron arm curving up and over, a green enamel shade hung from its
 # end with the bulb under it. Drawn for the lamp on the board's left (its plate outside the board, its shade
@@ -193,7 +241,7 @@ def potato_crate():
         rect(img, sx + 1, sy + 4, sx + 3, sy + 4, "o")
         put(img, sx + 1, sy + 1, "P"); put(img, sx + 2, sy + 1, "P")
         put(img, sx + 3, sy + 3, "o")
-    return img
+    return unkeyed(img)
 
 
 def buoy(img, x, y, top, top_light):
@@ -272,7 +320,7 @@ def bucket_stand():
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
+    for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_SignGlow", sign_glow()),("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
                       ("StoreFront_PotatoCrate", potato_crate()),
                       ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand())):
         img.save(os.path.join(out, name + ".png"))
@@ -280,4 +328,5 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else ".")

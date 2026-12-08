@@ -16,6 +16,11 @@ namespace HiddenHarbours.Boats
     /// <para>Rendered by <see cref="DeckContainerPresenter"/>, a pure READ of the hold — it owns no
     /// state, gates nothing, and saves nothing.</para>
     ///
+    /// <para><b>Lifted by hand.</b> The same container can also stand on the ground or a wharf and be picked up
+    /// (<see cref="HandsNeeded"/>, <see cref="CarryCapacityUnits"/>, the standing pictures): the owner's ruling
+    /// that a full fish tray, a tote of clams and a lobster crate need both hands. The carrying itself is the
+    /// Player module's pail component reading these fields; nothing here knows about hands.</para>
+    ///
     /// Create via Assets &gt; Create &gt; Hidden Harbours &gt; Deck Container, save in Data/Boats/Containers.
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/Deck Container", fileName = "DeckContainer")]
@@ -59,5 +64,123 @@ namespace HiddenHarbours.Boats
                  "EMPTY, the container draws NOTHING on deck until the painted art lands — the art " +
                  "drops in here with ZERO code change.")]
         public Sprite[] FillSprites;
+
+        [Header("Lifted by hand (a full fish tray, a tote of clams, a lobster crate)")]
+        [Min(0)]
+        [Tooltip("How many hands it takes to lift this container off the ground: 0 = it is not lifted by hand " +
+                 "(it stays where it is fitted), 1 = one hand, 2 = both hands, and only when both are free. " +
+                 "The same for an empty one and a full one.")]
+        public int HandsNeeded;
+
+        [Min(0)]
+        [Tooltip("How many catch units it holds when carried (one fish, one clam, one lobster each).")]
+        public int CarryCapacityUnits;
+
+        [Tooltip("Species ids (fish.*) this container takes when carried. Empty = it takes any catch, like the " +
+                 "pail. The clam tote takes clams, mussels and oysters; the lobster crate lobster and crab.")]
+        public string[] AcceptedSpeciesIds = System.Array.Empty<string>();
+
+        [Min(0f)]
+        [Tooltip("Weight of the empty container, kg.")]
+        public float EmptyWeightKg;
+
+        [Min(0f)]
+        [Tooltip("Weight of the container full to Carry Capacity Units, kg.")]
+        public float FullWeightKg;
+
+        [Range(0f, 1f)]
+        [Tooltip("Fraction of Carry Capacity Units at or above which the standing picture is the full one. " +
+                 "Empty shows only when nothing is in it; anything between shows the part-full picture.")]
+        public float FullAtOrAboveFraction = 0.75f;
+
+        [Min(0f)]
+        [Tooltip("How close (m) he must stand to lift it.")]
+        public float CarryReachMeters = 1.5f;
+
+        [Tooltip("The empty container standing, one picture per facing, clockwise from north: N, NE, E, SE, " +
+                 "S, SW, W, NW (the set-piece frame order). Required for it to be liftable.")]
+        public Sprite[] StandingEmptySprites;
+
+        [Tooltip("Part full, same facings. Empty or a missing facing falls back to the empty picture.")]
+        public Sprite[] StandingPartSprites;
+
+        [Tooltip("Full, same facings. Empty or a missing facing falls back to the part-full, then the empty picture.")]
+        public Sprite[] StandingFullSprites;
+
+        [Tooltip("Left hand grip, metres from the pivot (x across, y along the ground, z up), for a carrier " +
+                 "standing at the +y side and facing it. For the two-hand carry pose when that art lands.")]
+        public Vector3 GripLeftMeters;
+
+        [Tooltip("Right hand grip, metres from the pivot, same frame as the left.")]
+        public Vector3 GripRightMeters;
+
+        /// <summary>Facings the standing pictures are drawn in.</summary>
+        public const int StandingFacings = 8;
+
+        /// <summary>True when it can be picked up: hands, a capacity and the empty standing pictures.</summary>
+        public bool IsLiftable => HandsNeeded > 0 && CarryCapacityUnits > 0
+                                  && StandingEmptySprites != null && StandingEmptySprites.Length == StandingFacings;
+
+        /// <summary>True when it takes a catch of <paramref name="speciesId"/>: always with no list, else only the
+        /// listed species (ordinal match on the stable id).</summary>
+        public bool Accepts(string speciesId)
+        {
+            if (AcceptedSpeciesIds == null || AcceptedSpeciesIds.Length == 0) return true;
+            if (string.IsNullOrEmpty(speciesId)) return false;
+            for (int i = 0; i < AcceptedSpeciesIds.Length; i++)
+                if (string.Equals(AcceptedSpeciesIds[i], speciesId, System.StringComparison.Ordinal)) return true;
+            return false;
+        }
+
+        /// <summary>Its weight with <paramref name="units"/> catch units in it, between empty and full.</summary>
+        public float WeightKgFor(int units)
+            => CarryCapacityUnits <= 0 ? EmptyWeightKg
+               : Mathf.Lerp(EmptyWeightKg, FullWeightKg, Mathf.Clamp01((float)units / CarryCapacityUnits));
+
+        /// <summary>Which standing picture <paramref name="units"/> in it shows.</summary>
+        public CarriedContainerFill FillFor(int units) => CarriedContainerFillMath.FillFor(units, CarryCapacityUnits, FullAtOrAboveFraction);
+
+        /// <summary>
+        /// The standing frame for a CARRIER facing <paramref name="carrierFacing"/> (0 = north, clockwise, the
+        /// carried-item facing convention). The frames are drawn with the carrier on the container's north side
+        /// facing south, so a carrier facing south sees frame 0 and every other heading turns with him: half a
+        /// turn of facings apart.
+        /// </summary>
+        public static int FrameForCarrierFacing(int carrierFacing)
+            => (((carrierFacing + StandingFacings / 2) % StandingFacings) + StandingFacings) % StandingFacings;
+
+        /// <summary>The standing picture for a fill and a frame, falling back toward the empty picture; null
+        /// only when the empty pictures are missing too.</summary>
+        public Sprite StandingSpriteFor(CarriedContainerFill fill, int frame)
+        {
+            int f = ((frame % StandingFacings) + StandingFacings) % StandingFacings;
+            Sprite pick = null;
+            if (fill == CarriedContainerFill.Full) pick = At(StandingFullSprites, f);
+            if (pick == null && fill != CarriedContainerFill.Empty) pick = At(StandingPartSprites, f);
+            return pick != null ? pick : At(StandingEmptySprites, f);
+        }
+
+        private static Sprite At(Sprite[] sprites, int i) => sprites != null && i < sprites.Length ? sprites[i] : null;
+    }
+
+    /// <summary>The three standing pictures of a container lifted by hand.</summary>
+    public enum CarriedContainerFill
+    {
+        Empty = 0,
+        Part = 1,
+        Full = 2,
+    }
+
+    /// <summary>The fill rule as pure maths: allocation-free, read whenever the contents change.</summary>
+    public static class CarriedContainerFillMath
+    {
+        /// <summary>Empty only when nothing is in it; full at or above <paramref name="fullAtOrAbove"/> of
+        /// <paramref name="capacity"/> (and always when at capacity); part full between.</summary>
+        public static CarriedContainerFill FillFor(int units, int capacity, float fullAtOrAbove)
+        {
+            if (units <= 0) return CarriedContainerFill.Empty;
+            if (capacity <= 0 || units >= capacity) return CarriedContainerFill.Full;
+            return (double)units / capacity >= fullAtOrAbove ? CarriedContainerFill.Full : CarriedContainerFill.Part;
+        }
     }
 }

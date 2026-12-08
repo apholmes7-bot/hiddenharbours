@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_TavernKeg
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.tavern_keg
+  DisplayName: Keg
+  Layer: raised
+  Sprites:
+  - {fileID: -1551506186, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: -1164716168, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: -932629997, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: -789834016, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: 1574649320, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: 1719324770, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: -1688905054, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  - {fileID: -1207680556, guid: 90ff8d6bf106f9f42934ae88357034c6, type: 3}
+  DirectionStepDegrees: 0
+  PlanLengthMetres: 0
+  HeightMetres: 0.82
+  RunColliderThicknessMetres: 0
+  Colliders:
+  - Points:
+    - {x: -0.32, y: -0.20569202}
+    - {x: 0.32, y: -0.20569202}
+    - {x: 0.32, y: 0.20569202}
+    - {x: -0.32, y: 0.20569202}
+  CastsShadow: 0
