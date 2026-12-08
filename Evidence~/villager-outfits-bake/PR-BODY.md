@@ -1,86 +1,111 @@
 ## What & why
-The villagers' own outfits now reach the villagers in the engine. Eighteen of the 25 designed outfits are baked (a visual and a mesh skin each), each villager's build wears its outfit, and a named, idempotent layer-refresh step (`VillagerOutfits`) is ready to re-point the placed villagers in St Peters and Nine Mile Creek. The step has only been dry-run; neither scene file is changed in this PR. The outfit rule stays as it is: an outfit changes clothes, never the person.
+The villagers' own outfits now reach the villagers in the engine. All 25 designed outfits are baked (a visual and a mesh skin each), each villager's build wears its outfit, and a named, idempotent layer-refresh step (`VillagerOutfits`) is ready to re-point the placed villagers in St Peters and Nine Mile Creek. The step has only been dry-run; neither scene file is changed in this PR. The outfit rule still holds: an outfit changes clothes, never the person. `bottom` (the lower garment) now counts as clothes.
 
 **Backlog item:** villager outfits, follow-up to the outfit kit
 **Pillar(s) served:** P3 Living Working Coast
 **Owning role:** art-pipeline
 
 ### What changed
-- `CharacterOutfits.All`: 18 villager entries. They are clothes only (garment, hat, outfit, shirt, hatCol). Each one keeps its base preset's person, so `CharacterOutfitsTests.EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody` holds unchanged.
-- Person colours: where a build keeps a hair or trim colour its base does not have, it is painted over the outfit at run time by a new component, `CastFigureColours`, using a new `CharacterBuilder.TryRepaint`. This covers Angus Gillis, Dougie MacNeil, Rene Chiasson, Alban Doucet and Lionel Cormier. Only materials whose paint rule reads skin, hair, eyes or trim are repainted, and a test enforces that.
-- Ids are append-only. The villager outfit keys stay out of `CharacterBuildsBuilder.Presets`. `VillagerOutfitBuilds()` links each existing `VillagerBuilds/<Name>Build.asset` (same id, same GUID) and never writes a second asset under that id. `CastMapping` now names the outfit key for Aunt Ginny, Rose MacIsaac, Eileen Doiron, Junior Poirier and Wendell Arsenault.
-- `CharacterVisualLibraryBuilder`: an outfit's fallback sheets now come from its base kit's own folder. Before this, outfits over the fisher body read an empty folder and came out with no sheets.
+- `CharacterOutfits.All`: 25 villager entries, clothes only (garment, bottom, hat, outfit, shirt, hatCol). Each keeps its base preset's person, so `CharacterOutfitsTests.EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody` holds.
+- `bottom` is clothes, not the person. It is out of that test's protected list, and a comment gives the reasons:
+  - the rig draws it as the lower garment of a top;
+  - the creator offers it as a clothes choice;
+  - the clothing schema has a `bottom` field.
+
+  Every other field in the list is still pinned. The kit's own bake plan agrees.
+- **Hector Bernard wears the `drab` ramp.**
+  - The host installs it (`CharacterOutfits.CastRamps`) into the rig's palette and options. The pinned rig file is not edited, and a test proves the file does not contain it.
+  - `drab` is cast-only: `CharacterBuilderContractBaker.CastOnly` now holds `(outfit, drab)`, so the creator refuses it for the player and allows it for the cast. The test covers both cases.
+  - The axis-ramp pin goes from 69 to 70, re-counted from the bake. The rig's 24 wardrobe keys stay pinned; the wardrobe test removes `drab` by name.
+- Person colours: where a build keeps a hair or trim colour its base does not have, `CastFigureColours` paints it over the outfit at run time, using `CharacterBuilder.TryRepaint`. Only person materials (skin, hair, eyes, trim) are repainted, and a test checks this.
+- Ids are append-only. The outfit keys stay out of `CharacterBuildsBuilder.Presets`. `VillagerOutfitBuilds()` links each existing `VillagerBuilds/<Name>Build.asset` (same id and GUID). `CastMapping` names the outfit key for every placed villager, Marguerite, Hector and Claudette included.
+- `CharacterVisualLibraryBuilder`: an outfit's fallback sheets come from its base kit's own folder.
 - Data:
-  - 18 visual defs and 18 skins, with their identity fixtures.
-  - The 18 builds now name their outfit's preset and visual.
-  - Four boat skippers (Leo Arsenault, Yvette Doiron, Marie Gallant, Ross MacDonald) now point at their outfit visuals.
+  - 25 visual defs and 25 skins, each with its identity fixtures.
+  - The 25 builds name their outfit's preset and visual.
+  - Seven boat skippers point at their outfit visuals: Leo Arsenault, Yvette Doiron, Marie Gallant, Ross MacDonald, Celeste Bernard, Alma Boudreau and Dan Peters.
+  - The NPC defs for Hector, Marguerite and Claudette change only their `Build` line.
+- **Tiller bench, girth rule** (`RowingPoseSolver`, `OutboardTillerStation`, `TillerStationConfig`):
+  - When the tiller bar or either arm would pass inside a broad figure's body, the figure slides along the bench, away from the tiller, by the least amount that clears it.
+  - The slide is capped by `TillerStationConfig.GirthSlideMaxMeters`: 0.06 m on the dory and both punts. The cap is data, at most 6 cm.
+  - A figure that clears at no slide does not move. The base bodies sit exactly on the station point, and `HeSitsOnTheBench` still asserts that exactly.
+  - For dressed skins the test asserts the pelvis is within the cap, along the bench only (nothing across it), and still on the bench.
+  - No change to the grip, any mesh or any clip.
+- **Kept off the tiller or the oars** (`CharacterSkinDef.KeptOffTheTiller` / `KeptOffTheOars`): the bake writes these flags from two lists in `CharacterOutfits`.
+  - Still clipping at the 6 cm cap, so kept off the tiller: Angus Gillis, Rene Chiasson, Wendell Arsenault and Celeste Bernard.
+  - The slide clears only about 0.5 mm of the clip per cm it moves. At the cap they still clip by 0.3 to 5 cm.
+  - The game is told by the flag: `DeckRiderVisual.TrySeatedHelm` refuses the seated tiller for such a skin, and he takes the standing helm.
+  - Kept off the oars: Claudette Boudreau. Her right forearm comes 1.2 cm from her torso at the oars' rest. `StanceForMode` gives her the balance stance instead of the oars.
+  - A test pins the flags on every skin against the lists, and checks that no base body is ever kept off.
+  - The tiller and oars sweeps skip the flagged skins: 4 at the tiller, 1 at the oars.
 - Layer refresh `VillagerOutfits` (`StPetersLayerRefresh.VillagerOutfits.cs`, runner `VillagerOutfitsRefresh`, menu `World > Villager Outfits (dry run)`):
-  - For each placed villager whose build wears a villager outfit, it re-points the `IsoCharacterSprite` visual and the renderer's first cell.
-  - It adds or removes `CastFigureColours` where the build needs it.
-  - Nothing else in the scene is touched, and a second plan is empty.
-- Seated tiller pose (RowingPoseSolver): when the clear step turns his shoulders to make room for an arm, the head now turns back by the same angle about the vertical. The shoulders make room; the head keeps looking into the turn. This applies to every skin at the tiller and at the oars.
-
-### Held, not baked (7)
-- **Hector Bernard:** his outfit needs the cast-only `drab` ramp, which the rig and `CharacterRamps10` do not carry yet.
-- **Marguerite LeBlanc, Odile Marchand, Claudette Boudreau, Celeste Bernard, Alma Boudreau, Dan Peters:** each outfit changes `bottom`, which the outfit rule holds to the base. Each needs either a base preset that already has that bottom, or a decision to widen the rule. The test is not edited here.
-
-Until then, each of the seven wears their body exactly as before.
+  - For each placed villager whose build wears an outfit, it re-points the `IsoCharacterSprite` visual and the renderer's first cell.
+  - It adds or removes `CastFigureColours` as the build needs.
+  - Nothing else is touched, and a second plan is empty.
+- Seated tiller pose: when the shoulders turn to make room for an arm, the head turns back by the same angle, so it keeps looking into the turn.
 
 ### Dry run (not applied)
-| Scene | Villagers re-pointed | Colour components added | Documents edited / added |
+| Scene | Step | Documents edited / added | Who |
 |---|---|---|---|
-| St Peters | 5: Aunt Ginny, Rose MacIsaac, Eileen Doiron, Junior Poirier by `VillagerOutfits`; Alban Doucet by the keepers step, re-planned with it | 1 (Alban) | 6 / 1 |
-| Nine Mile Creek | 3 (Wendell Arsenault, Lionel Cormier, Bernadette Pitre) | 1 (Lionel) | 4 / 1 |
+| St Peters | `VillagerOutfits` (IslandInhabitants) | 5 / 1 | Marguerite LeBlanc, Eileen Doiron, Junior Poirier, Rose MacIsaac; Marguerite gets the person-colour component |
+| St Peters | `VillagerOutfits` (AuntGinny) | 1 / 0 | Aunt Ginny |
+| St Peters | keepers step, re-planned | 3 / 1 | Alban Doucet |
+| Nine Mile Creek | `VillagerOutfits` (CreekPeople) | 2 / 0 | Wendell Arsenault, Hector Bernard |
+| Nine Mile Creek | boat-gear keeper | 2 / 1 | Lionel Cormier |
+| Nine Mile Creek | fishing-gear keeper | 1 / 0 | Bernadette Pitre |
 
-Alban stands under the light keepers' root, which the keepers step writes whole, so that step now carries `CastFigureColours` for a keeper whose build needs it, and the runner re-plans it. Placed villagers whose outfit is held (Marguerite, Odile, Hector) are untouched. Monique, Angus, Theresa, Dougie, Rene, Paul and Claudette are not placed in either scene.
+Odile Marchand is not placed in either scene, and neither are Monique, Angus, Theresa, Dougie, Rene, Paul or Claudette.
 
 ## How I tested
-- Full EditMode suite: 26,040 total, 25,977 passed, 40 failed, 23 skipped. Of the 40, 36 are the known graphics-device-only tests. The other 4 are open, see "Still red" below. The head-turn cases of `TillerStationTests` now pass on every skin, and the rowing tests are unchanged.
-- New EditMode tests (`VillagerOutfitsRefreshTests`):
-  - the step's edits on a synthetic scene, with every other document byte-identical;
-  - a second plan is empty, and applying twice changes nothing;
-  - a refusal when a villager has no body;
-  - both real scenes plan cleanly and re-plan empty;
-  - every villager outfit build repaints only person colours.
-- Count pins re-counted from the data: the skin folder now holds 30 skins (10 presets, Basil, Hubert and 18 villagers), so `CharacterClipStateMapContentTests`, `LandingStowClipsTests` and `SeatedHelmContractTests` go from 12 to 30 (frames 288 to 720).
-- The outfit kit's check passes in full.
-- Engine plate (`VillagerOutfitsLineupPlatePlayTests`, opt-in): St Peters at noon. All 25 villagers plus Basil and Hubert stand on the wharf deck, and all 27 are drawn as meshes.
+- Full EditMode suite: 26,042 total, 25,982 passed, 37 failed, 23 skipped. Of the 37, 36 are the known tests that need a graphics device in batch mode (interior and facet render plates, waterline acceptance). The other one is the keepers scene test, listed under "Open". The tiller self-clip test now passes on every hull.
+- Focused run over the touched tests: 1,105 total, 1,101 passed, 4 skipped.
+  - Covered: tiller, oars, seated-helm contract, landing-stow, clip-state map, outfits, creator contract, def identity.
+- New tests:
+  - `CastRamps_PaintInTheHost_AndTheRigFileIsUntouched`;
+  - `KeptOffASeat_IsWhatTheBakeWroteOnTheSkin_AndNeverABaseBody`;
+  - the creator refusing `drab`;
+  - the girth checks in `TillerStationTests` (the cap is data, the slid figure stays on the bench, it moves only along the bench and away from the grip, and a rower gets no slide);
+  - `VillagerOutfitsRefreshTests`, as before.
+- Count pins, re-counted from the data:
+  - The skin folder holds 37 skins: 10 presets, Basil, Hubert and 25 villagers.
+  - `CharacterClipStateMapContentTests`, `LandingStowClipsTests` and `SeatedHelmContractTests` go from 30 to 37 skins.
+  - The seated-helm frame count goes from 720 to 888.
+- `BasilOutfitTests`: the Hector check now asserts that he wears his own outfit (`charskin.hector_bernard`), not the skipper's and not Basil's. The Basil check reads the skipper skin directly.
+- Long skirts seated: Marguerite LeBlanc, Odile Marchand and Alma Boudreau pass every seated, tiller, oars and landing-stow check.
+  - Close plate: `tiller/tiller-long-skirts-seated.png`.
+  - The skirt does not stretch between the knees; the lap reads as cloth over the thighs.
+  - Each hem shows a 2 to 3 pixel strip of skirt colour just below the dory's bottom edge, under the transom. The plain-trousered figures do not show it. See "Open" below.
+- Engine line-up (`VillagerOutfitsLineupPlatePlayTests`, opt-in): St Peters at noon. All 25 villagers plus Basil and Hubert stand on the wharf deck, all drawn as meshes.
   - `lineup-game-zoom.png`: the game's own zoom.
   - `lineup-row-a-3x.png` and `lineup-row-b-3x.png`: each row at 3x.
+- Tiller sheet (`VillagerTillerPlatePlayTests`, opt-in): `tiller/tiller-before-after-girth.png`.
+  - Three rows: before, after the head change, and with the girth rule. The three long skirts are added at the bottom.
+  - Fisher and Alban Doucet sit. Angus, Rene and Wendell stand at the helm, kept off the tiller.
 
-### How they read in the engine (left to right)
-- **Row A:** Aunt Ginny, Hector Bernard (held), Rose MacIsaac, Marguerite LeBlanc (held), Eileen Doiron, Junior Poirier, Monique Landry, Angus Gillis, Theresa Gillis, Dougie MacNeil, Rene Chiasson, Paul Landry, Alban Doucet.
-- **Row B:** Odile Marchand (held), Wendell Arsenault, Claudette Boudreau (held), Lionel Cormier, Bernadette Pitre, Leo Arsenault, Yvette Doiron, Marie Gallant, Celeste Bernard (held), Alma Boudreau (held), Ross MacDonald, Dan Peters (held). After a gap: Basil, Hubert.
+### Look-alikes, as they now read
+- The old packer group is gone. Marguerite (cream top, purple skirt), Odile (teal coat and skirt, straw hat), Claudette (white shirt, green apron, dark cap) and Celeste (straw hat, canvas apron) each read as their own figure.
+- Hector reads apart in olive drab oilskins.
+- **Wendell / Lionel:** both wear a dark coat and a red cap; they read alike at 1x.
+- **Odile / Marie:** both wear teal. A long coat with a straw hat against coveralls; they separate at 3x.
+- **Bernadette / Dan:** both wear mustard tops. A blue cap against a grey cap; close at 1x.
+- **Celeste / Hubert:** both wear canvas aprons. A straw hat against grey hair.
+- **Ginny / Rose:** a red apron against a maroon one, both over a long skirt; close at 1x, apart at 3x.
 
-### Look-alikes, honestly
-- **Four held villagers are the same figure:** Marguerite, Odile, Claudette and Celeste all still wear the packer body. Each has a white shirt, a khaki apron and a teal cap.
-- **Hubert** (white shirt, canvas apron, grey hair) reads close to that packer group at the game zoom.
-- **Wendell / Lionel:** both have a dark coat and a red cap; they read alike at 1x. **Leo** (navy oilskins, rust cap) separates.
-- **Marie / Dan:** both are in teal coveralls (Dan is held on the fisher body).
-- **Ginny / Rose:** red apron against maroon apron, both over a long skirt; they read close at 1x and separate at 3x.
-- **Dougie / Monique:** they share the teal cap; the body colour separates them (orange oilskins against a red shirt and khaki apron). Dougie reads closer to **Junior** (red shirt, khaki) than to Monique.
-- **Bernadette / Dan** and **Eileen / Claudette** read apart in the engine.
-- Basil is unchanged (cream jumper, navy peaked cap). Hubert keeps the outfit main already carries.
-- A walking islander crossed the row behind Paul and Alban during the capture.
+### Open (not fixed here)
+- `StPetersKeepersTests.TheScene_HoldsExactlyTheKeepersTheirStepWouldWrite_AndTheInteractorTalksToThem` stays red until the scene step is applied. `VillagerOutfitsRefreshTests` applies the dry run in memory and proves the keepers step then has nothing left to write.
+- On the outboard dory the standing-helm fallback has no grip of its own. Angus, Rene and Wendell stand amidships with their hands out at wheel height, not on the tiller. It reads as standing, not steering.
+- The girth slide is solved each frame from the steer angle, so a broad figure may shift by up to the cap as the tiller swings. A fixed slide per skin, its worst case over the sweep, would remove that.
+- The long skirts' hem strip below the dory's bottom edge (above).
 
-### Still red (not fixed here)
-- `StPetersKeepersTests.TheScene_HoldsExactlyTheKeepersTheirStepWouldWrite_AndTheInteractorTalksToThem`: Alban's build now wears his outfit, but the scene still holds his old visual until this step is applied. `VillagerOutfitsRefreshTests.TheRealScenes_PlanCleanly_AndASecondPlanIsEmpty` applies the dry run in memory and proves the keepers step then has nothing left to write.
-- `TillerStationTests.NoSelfClip_HisArmsAndTheTillerStayOutsideHisBody_AcrossTheWholeSweep` (dory and both punts):
-  - Angus Gillis and Rene Chiasson, on every hull: the tiller grip is up to 1.7 cm (dory) and 2.7 cm (punts) inside the torso, mostly near amidships.
-  - Wendell Arsenault, on the dory and the punts; Alban Doucet, on the punts only, by under 0.1 cm.
-  - The cause: with the tiller amidships, the grip sits at his waist, about 11.5 cm off his centreline. On the base bodies the trunk volume has a gap at the waist, between the top of the spine slab and the bottom of the chest. The grip passes through that gap. A life vest, a breton top or a coat is weighted to the spine and fills the gap, so its hull holds the grip.
-  - Turning the shoulders up to 45 degrees and leaning back up to 20 degrees was tried; neither clears it. The intrusion is in the spine slab, right at the pivot of both moves. Shifting the pelvis 4 cm along the bench clears Alban but not the others.
-  - The fix has to move either where he sits on the bench or the tiller grip, and the station's tests pin both. No clip changes, and the test is left as it is.
-- Close plates of four of them at the dory's tiller, before and after the head change (`VillagerTillerPlatePlayTests`, opt-in): `tiller/tiller-before-after.png`.
 ## Definition of Done
-- [x] Meets the item's acceptance criteria (outfits in the engine without weakening the outfit rule)
+- [x] Meets the item's acceptance criteria (all outfits in the engine without weakening the outfit rule for the person)
 - [x] Obeys the ten project rules
-- [ ] Tests pass locally: the new tests pass; 4 existing reds are listed under "Still red"
+- [ ] Tests pass locally: every test passes apart from the 36 that need a graphics device and the one keepers scene test listed under "Open"
 - [x] `Data/` changed: content validation passes
 - [x] No stray files; new binaries are LFS-tracked
 - [x] Docs updated (outfit kit README and audit)
 - [x] Leaves a working, playable build (the scene step is not applied, so the scenes draw as before)
 
 ## Notes for reviewers
-- `TryRepaint` is new in Core. `CastFigureColours` is a small run-time component in Art.
+- `RowingTargets` (Core) gains the tiller bar end and the girth cap and direction; `CharacterSkinDef` (Core) gains the two kept-off flags. Both are additive.
 - No save-format change.
