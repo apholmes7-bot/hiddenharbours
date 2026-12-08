@@ -286,6 +286,10 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The <c>-executeMethod</c> entry for the dry run. Exits 1 on any refusal.</summary>
         public static void DryRunBatch() => HeronViewRoutinesBuilder.RunCli(() => Run(false));
 
+        /// <summary>The <c>-executeMethod</c> entry that applies the patches to both scene files as text. Exits 1 on any
+        /// refusal; a second dry run afterwards must plan nothing.</summary>
+        public static void ApplyBatch() => HeronViewRoutinesBuilder.RunCli(() => Run(true));
+
         /// <summary>The step's patches on one scene. On St Peters the keepers step is re-planned with them: its root is
         /// written whole by that step, which dresses its keepers from their NpcDef the same way.</summary>
         public static List<StPetersLayerRefresh.LayerPatch> Plan(StPetersLayerRefresh.SceneYaml scene, string key,

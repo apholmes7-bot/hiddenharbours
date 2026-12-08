@@ -13165,6 +13165,7 @@ GameObject:
   - component: {fileID: 238807302}
   - component: {fileID: 238807298}
   - component: {fileID: 238807297}
+  - component: {fileID: 277598178}
   m_Layer: 0
   m_Name: MargueriteLeBlanc
   m_TagString: Untagged
@@ -13252,7 +13253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  _visual: {fileID: 11400000, guid: 97453692e8a0e1e48a7ab65e29de4764, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -20953,7 +20954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: cc7e4619e6983df4c8922f506e46b7ae, type: 2}
+  _visual: {fileID: 11400000, guid: bf1c6354fe7a4554781e219c0fcd44d6, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -50076,7 +50077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
+  _visual: {fileID: 11400000, guid: 7576258c38ac8ba4fb34e7a7509186f2, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -87401,7 +87402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: e31275373da33fb4d9829f65374f5296, type: 2}
+  _visual: {fileID: 11400000, guid: 5fd4f7e14ae8afd4ca6ade7fd79128a8, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -94499,7 +94500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 6613f1354213bb5488acab6f36b4fabd, type: 2}
+  _visual: {fileID: 11400000, guid: 65e26ca7d78aca449ac6955a4b681ee0, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -164740,6 +164741,7 @@ GameObject:
   - component: {fileID: 1268957643}
   - component: {fileID: 1370360754}
   - component: {fileID: 1830772899}
+  - component: {fileID: 1786200125}
   m_Layer: 0
   m_Name: AlbanDoucet
   m_TagString: Untagged
@@ -164834,7 +164836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: d18a2f3452843654099637d9cf859b95, type: 2}
+  _visual: {fileID: 11400000, guid: e1d8b9e75a8ee3e4698234a00001ed57, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -165179,7 +165181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  _visual: {fileID: 11400000, guid: 636eeb4babbb09940b6972420d87df27, type: 2}
   _initialHeadingDegrees: 135
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -186516,6 +186518,34 @@ Transform:
   - {fileID: 1668405795}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &277598178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238807295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4e97e3df2c08044a4ce32187dd348a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.CastFigureColours
+  _build: {fileID: 11400000, guid: b082a965adfac82d018a8e1447278354, type: 2}
+  _basePreset: packer
+--- !u!114 &1786200125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684113360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4e97e3df2c08044a4ce32187dd348a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.CastFigureColours
+  _build: {fileID: 11400000, guid: e9947671edf61bb2afb6284eebb90dbd, type: 2}
+  _basePreset: fisher
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
