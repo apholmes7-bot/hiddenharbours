@@ -1,0 +1,248 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_15b4bd",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_east_block"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "east_block",
+  "w": 12.6,
+  "d": 12.4,
+  "fl": [
+   4.3,
+   3.35,
+   3.35
+  ],
+  "clad": "brickD",
+  "top": {
+   "t": "flat",
+   "par": 1.3,
+   "cor": "corbel",
+   "plaque": 1,
+   "raise": 0.5
+  },
+  "up": "seg",
+  "bays": [
+   {
+    "w": 6.4,
+    "n": 3,
+    "s": {
+     "id": "seafood",
+     "word": "SEAFOOD",
+     "sign": "navy",
+     "ink": "trimW",
+     "frame": "navy",
+     "door": "L",
+     "disp": "shelves",
+     "aw": {
+      "t": "stripe",
+      "m": [
+       "navy",
+       "trimW"
+      ],
+      "word": "FRESH FISH",
+      "ink": "trimW",
+      "val": "navy"
+     },
+     "goose": true,
+     "open": 1
+    }
+   },
+   {
+    "w": 2.2,
+    "door": 1,
+    "dw": 1.05,
+    "dh": 2.45,
+    "n": 1
+   },
+   {
+    "w": 4,
+    "gw": 2,
+    "gww": 1.05,
+    "gwh": 2,
+    "n": 2
+   }
+  ],
+  "roof": {
+   "hvac": [
+    [
+     -3,
+     8,
+     1.3,
+     1,
+     0.9
+    ]
+   ],
+   "chim": [
+    [
+     -5.9,
+     12
+    ],
+    [
+     0.4,
+     12
+    ],
+    [
+     5.9,
+     12
+    ]
+   ],
+   "hatch": [
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  "walk": [
+   {
+    "k": "sandwich",
+    "e": -2.2,
+    "n": -1.3
+   },
+   {
+    "k": "planter",
+    "e": 5.7,
+    "n": -0.5
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_15b4bd.png",
+  "w": 425,
+  "h": 638,
+  "pivotPx": [
+   212,
+   599
+  ],
+  "pivotUnity": [
+   0.499,
+   0.061
+  ],
+  "inkPx": [
+   7,
+   6,
+   416,
+   629
+  ],
+  "night": "msBlock_15b4bd_night.png",
+  "nightPanes": 43
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 8096,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 12.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6.3,
+     0
+    ],
+    [
+     6.3,
+     0
+    ],
+    [
+     6.3,
+     12.4
+    ],
+    [
+     -6.3,
+     12.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.seafood",
+   "verb": "enter",
+   "at": [
+    -5.45,
+    0.3
+   ],
+   "stand": [
+    -5.45,
+    -0.9
+   ],
+   "atPx": [
+    38,
+    589
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -4.7,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    62,
+    505
+   ]
+  },
+  {
+   "at": [
+    -1.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    164,
+    505
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 17,
+ "emitters": [
+  "dim",
+  "neon",
+  "win"
+ ],
+ "lit": true,
+ "words": [
+  {
+   "id": "east_block",
+   "board": "blank: no ruled wording"
+  }
+ ]
+}

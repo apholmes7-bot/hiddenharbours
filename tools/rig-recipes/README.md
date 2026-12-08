@@ -70,6 +70,19 @@ node tools/rig-recipes/reach-continuity.mjs --all        # every iso character s
 node tools/rig-recipes/reach-continuity.mjs --json       # the measurements, machine-readable
 ```
 
+```bash
+# BOAT WEAR (docs/art/boat-wear-and-upkeep.md). For the lobster boat and the dory: the shared wear block is the
+#   same text in both rigs · without opts.wear every render, face list, table and geometry equals --base · clean
+#   wear moves no pixel but a depth near-tie · every table of every scheme x 36 conditions is in slot order,
+#   dark->light and on the palette pool · every piece of every mark holds a 3x3 core (upright or following a
+#   slope) at all 8 headings in every build · the outline never changes · every step reads at the
+#   three-quarter bow heading.
+node tools/rig-recipes/boat-wear.mjs --base origin/main
+node tools/rig-recipes/boat-wear.mjs --boat dory                         # one boat
+node tools/rig-recipes/boat-wear.mjs --sheets docs/art/proofs/boat-wear  # also write the 1x and 4x proof sheets
+node tools/rig-recipes/boat-wear.mjs --json                              # the measurements, machine-readable
+```
+
 > `restLift()` is REPORTED beside the reach clip's lifts and never asserted against them. The rod's
 > number is how far a settled rod holds its GRIP above whatever it rests on; the character's is that
 > surface's own HEIGHT. They meet at the ground, where the surface is the floor and both rigs say
@@ -106,6 +119,7 @@ mismatch throws rather than being compared. `check-slices.mjs` needs none of thi
 | `rod-continuity.mjs` | the rod is ONE rod: every hold ↔ cast ↔ rest seam, measured off the render |
 | `reach-continuity.mjs` | the reach sheets re-render byte for byte, and the two rigs agree about the hand-over |
 | `fisher-rod-mount.mjs` | regenerates (or `--check`s) the rod-mount handoff sidecar from the rigs |
+| `boat-wear.mjs` | the boat wear axis (lobster, dory): byte-identity vs a base rev, clean invisibility, tables on palette, 3x3 marks, outline, step legibility; `--sheets <dir>` writes the proof sheets (the one script here that writes PNGs, and only into the directory you name) |
 | `boat-ladders.mjs` | regenerates (or `--check`s) the boarding-ladder sidecar from the ladder rig, the hull rigs and the deck assets; `--plates <dir>` writes before/after previews |
 | `camper-interior.mjs` | regenerates (or `--check`s) the camper room sidecar from `camperInteriorRig.js` measured against the shell rig; refuses to write when the rig's own `validate()` fails; `--plates <dir>` writes the eight cut facings and the plan |
 | `small-shed.mjs` | regenerates (or `--check`s) the camper lot's small shed sidecar from `smallShedRig.js`; refuses to write when the rig's own `validate()` fails; `--plates <dir>` writes the closed, door-open and cut facings and the plan |

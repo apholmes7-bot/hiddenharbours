@@ -1,0 +1,3111 @@
+{
+ "schema": "hidden-harbours/nmc-town-today@1",
+ "scene": "keyscene.nmc_main_street",
+ "record": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_main_street.asset",
+ "recordSha256Lf": "b6e25371874531141b30a9bd5731ef33a8e51567e596016b2e5f57aba0b62025",
+ "placedInRecord": false,
+ "spriteFolder": "Assets/_Project/Art/Sprites/NineMileCreek/Town",
+ "ppu": 32,
+ "note": "One row per piece of the record, in its order. sprite is the picture under spriteFolder (pivot = the piece’s ground point, so the place is the position); null where another route draws the piece.",
+ "rows": [
+  {
+   "id": "structure.nmc_main_street_outfitter",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -262,
+    241.11
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.71,
+   "sprite": "msBlock_66b94d",
+   "night": "msBlock_66b94d_night",
+   "glow": null,
+   "sortY": 241.11,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       11
+      ],
+      [
+       -4,
+       11
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_flowers",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -255,
+    241.38
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 239.38,
+   "sprite": "msBlock_ede51f",
+   "night": "msBlock_ede51f_night",
+   "glow": null,
+   "sortY": 241.38,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       10.5
+      ],
+      [
+       -3,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_antiques",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -249,
+    241.61
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 240.11,
+   "sprite": "msBlock_681a30",
+   "night": "msBlock_681a30_night",
+   "glow": null,
+   "sortY": 241.61,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       11
+      ],
+      [
+       -3,
+       11
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_west_block",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -239.5,
+    241.95
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 239.95,
+   "sprite": "msBlock_087cf2",
+   "night": "msBlock_087cf2_night",
+   "glow": null,
+   "sortY": 241.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6.5,
+       0
+      ],
+      [
+       6.5,
+       0
+      ],
+      [
+       6.5,
+       12.5
+      ],
+      [
+       -6.5,
+       12.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_corner_block",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -194.3,
+    240.88
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.58,
+   "sprite": "msBlock_1b52f9",
+   "night": "msBlock_1b52f9_night",
+   "glow": null,
+   "sortY": 240.88,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -5.7,
+       0
+      ],
+      [
+       5.7,
+       0
+      ],
+      [
+       5.7,
+       13.5
+      ],
+      [
+       -5.7,
+       13.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_gallery",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -240,
+    270.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 268.5,
+   "sprite": "msBlock_3776fa",
+   "night": "msBlock_3776fa_night",
+   "glow": null,
+   "sortY": 270.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       9.6
+      ],
+      [
+       -6,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_pharmacy",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -228,
+    270.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 268.7,
+   "sprite": "msBlock_29a797",
+   "night": "msBlock_29a797_night",
+   "glow": null,
+   "sortY": 270.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -5,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       9.6
+      ],
+      [
+       -5,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_wine",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -218.5,
+    270.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 269,
+   "sprite": "msBlock_20c0b6",
+   "night": "msBlock_20c0b6_night",
+   "glow": null,
+   "sortY": 270.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       9.6
+      ],
+      [
+       -4,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_visitor",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -207.75,
+    270.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 266.7,
+   "sprite": "msBlock_df0c7b",
+   "night": "msBlock_df0c7b_night",
+   "glow": null,
+   "sortY": 270.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       9.6
+      ],
+      [
+       -6,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_post_office",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -196.37,
+    270.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 268.3,
+   "sprite": "msBlock_1471e2",
+   "night": "msBlock_1471e2_night",
+   "glow": null,
+   "sortY": 270.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4.375,
+       0
+      ],
+      [
+       4.375,
+       0
+      ],
+      [
+       4.375,
+       9.6
+      ],
+      [
+       -4.375,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_east_corner",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -168.9,
+    233.74
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 231.34,
+   "sprite": "msBlock_6c2360",
+   "night": "msBlock_6c2360_night",
+   "glow": null,
+   "sortY": 233.74,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4.1,
+       0
+      ],
+      [
+       4.1,
+       0
+      ],
+      [
+       4.1,
+       12.6
+      ],
+      [
+       -4.1,
+       12.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_east_block",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -148.9,
+    232.16
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 230.16,
+   "sprite": "msBlock_15b4bd",
+   "night": "msBlock_15b4bd_night",
+   "glow": null,
+   "sortY": 232.16,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6.3,
+       0
+      ],
+      [
+       6.3,
+       0
+      ],
+      [
+       6.3,
+       12.4
+      ],
+      [
+       -6.3,
+       12.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_east_decker",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -134.8,
+    231.2
+   ],
+   "z": 5.66,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 227.9,
+   "sprite": "msBlock_e596ca",
+   "night": "msBlock_e596ca_night",
+   "glow": null,
+   "sortY": 231.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4.2,
+       0
+      ],
+      [
+       4.2,
+       0
+      ],
+      [
+       4.2,
+       12
+      ],
+      [
+       -4.2,
+       12
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_east_captains",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -123.6,
+    231
+   ],
+   "z": 5.84,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 227.9,
+   "sprite": "msBlock_f5d9c2",
+   "night": "msBlock_f5d9c2_night",
+   "glow": null,
+   "sortY": 231,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       11
+      ],
+      [
+       -6,
+       11
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_main_street_east_row",
+   "kind": "building",
+   "kit": "NmcMainStreet.msBlock",
+   "piece": "msBlock",
+   "at": [
+    -161.2,
+    257.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.4,
+   "sprite": "msBlock_173970",
+   "night": "msBlock_173970_night",
+   "glow": null,
+   "sortY": 257.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -11.2,
+       0
+      ],
+      [
+       11.2,
+       0
+      ],
+      [
+       11.2,
+       10.5
+      ],
+      [
+       -11.2,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_restaurant_bar",
+   "kind": "building",
+   "kit": "ManorIso (docs/art/rigs/village-return/houses-kit/Art/manorIsoRig.js), its harbourmaster preset",
+   "piece": "ManorIso",
+   "at": [
+    -226,
+    241.26
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": null,
+   "sprite": null,
+   "drawnBy": "the village houses kit (docs/art/rigs/village-return/houses-kit)"
+  },
+  {
+   "id": "structure.nmc_restaurant_terrace",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msPatio",
+   "piece": "msPatio",
+   "at": [
+    -217.4,
+    250.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 245,
+   "sprite": "msPatio_f3fd95",
+   "night": null,
+   "glow": null,
+   "sortY": 245.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.7,
+       -5
+      ],
+      [
+       1.7,
+       -5
+      ],
+      [
+       1.7,
+       -4.9
+      ],
+      [
+       -1.7,
+       -4.9
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.7,
+       -5
+      ],
+      [
+       -1.6,
+       -5
+      ],
+      [
+       -1.6,
+       5
+      ],
+      [
+       -1.7,
+       5
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       1.6,
+       -5
+      ],
+      [
+       1.7,
+       -5
+      ],
+      [
+       1.7,
+       5
+      ],
+      [
+       1.6,
+       5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_square_fountain",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msFountain",
+   "piece": "msFountain",
+   "at": [
+    -207.75,
+    246.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 244.3,
+   "sprite": "msFountain_1a1184",
+   "night": null,
+   "glow": null,
+   "sortY": 244.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2,
+       -2
+      ],
+      [
+       2,
+       -2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       -2,
+       2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_town_sign",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msTownSign",
+   "piece": "msTownSign",
+   "at": [
+    -212.6,
+    243.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 242.1,
+   "sprite": "msTownSign_8735d6",
+   "night": null,
+   "glow": null,
+   "sortY": 242.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2,
+       -0.7
+      ],
+      [
+       2,
+       -0.7
+      ],
+      [
+       2,
+       0.7
+      ],
+      [
+       -2,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_square_kiosk",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msKiosk",
+   "piece": "msKiosk",
+   "at": [
+    -202.6,
+    243.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 243.6,
+   "sprite": "msKiosk_361af5",
+   "night": null,
+   "glow": null,
+   "sortY": 243.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.2,
+       -0.5
+      ],
+      [
+       1.2,
+       -0.5
+      ],
+      [
+       1.2,
+       0.5
+      ],
+      [
+       -1.2,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_bandstand",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msBandstand",
+   "piece": "msBandstand",
+   "at": [
+    -204.6,
+    256.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 251.8,
+   "sprite": "msBandstand_54dfcb",
+   "night": null,
+   "glow": null,
+   "sortY": 253.3,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.9,
+       -2.9
+      ],
+      [
+       2.9,
+       -2.9
+      ],
+      [
+       2.9,
+       2.9
+      ],
+      [
+       -2.9,
+       2.9
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_tot_lot",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msPlay",
+   "piece": "msPlay",
+   "at": [
+    -212.3,
+    253
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 250.8,
+   "sprite": "msPlay_01cc40",
+   "night": null,
+   "glow": null,
+   "sortY": 251,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.5,
+       -2
+      ],
+      [
+       2.5,
+       -2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       -2.5,
+       2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bench_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -207.75,
+    249.7
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 249.7,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_bench_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -211.6,
+    248.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 248.2,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_bench_3",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -203.9,
+    248.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 248.2,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_bench_4",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -202,
+    258.6
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 258.6,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_picnic_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, picnicTable",
+   "piece": "picnicTable",
+   "at": [
+    -213.6,
+    257.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.6,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_picnicTable): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_picnic_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, picnicTable",
+   "piece": "picnicTable",
+   "at": [
+    -210.4,
+    258.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 258.4,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_picnicTable): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_square_drink",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp drink",
+   "piece": "msProp",
+   "at": [
+    -209.6,
+    249.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 249.9,
+   "sprite": "msProp_296828",
+   "night": null,
+   "glow": null,
+   "sortY": 249.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bins",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp bin",
+   "piece": "msProp",
+   "at": [
+    -201.2,
+    250.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 250.6,
+   "sprite": "msProp_913a53",
+   "night": null,
+   "glow": null,
+   "sortY": 250.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_hoops",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp hoops",
+   "piece": "msProp",
+   "at": [
+    -201.6,
+    261
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 261,
+   "sprite": "msProp_e3e7ec",
+   "night": null,
+   "glow": null,
+   "sortY": 260.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bed_1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -214.2,
+    247
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 247,
+   "sprite": "gardenBed_dab394",
+   "night": null,
+   "glow": null,
+   "sortY": 246.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.5
+      ],
+      [
+       1.1,
+       -0.5
+      ],
+      [
+       1.1,
+       0.5
+      ],
+      [
+       -1.1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bed_2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -201.3,
+    247
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 247,
+   "sprite": "gardenBed_ee0614",
+   "night": null,
+   "glow": null,
+   "sortY": 246.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.5
+      ],
+      [
+       1.1,
+       -0.5
+      ],
+      [
+       1.1,
+       0.5
+      ],
+      [
+       -1.1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bed_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -205.2,
+    251.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 251.4,
+   "sprite": "gardenBed_652bff",
+   "night": null,
+   "glow": null,
+   "sortY": 250.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.3,
+       -0.45
+      ],
+      [
+       1.3,
+       -0.45
+      ],
+      [
+       1.3,
+       0.45
+      ],
+      [
+       -1.3,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_square_bed_4",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -214,
+    250
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 250,
+   "sprite": "gardenBed_112011",
+   "night": null,
+   "glow": null,
+   "sortY": 249.6,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.8,
+       -0.4
+      ],
+      [
+       0.8,
+       -0.4
+      ],
+      [
+       0.8,
+       0.4
+      ],
+      [
+       -0.8,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -264.4,
+    238.012
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 237.812,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -249.6,
+    238.581
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.381,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_3",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -236,
+    238.893
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.693,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_4",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -231.2,
+    238.824
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.624,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_5",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -219,
+    238.65
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.45,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_6",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -214.6,
+    233.387
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 233.187,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_lamp_7",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -200.8,
+    233.022
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 232.822,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_route_91_town_lamp_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -185.737,
+    249.5
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 249.3,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_route_91_town_lamp_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -189.355,
+    277
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 276.8,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_main_street_lot_lamp_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -262.6,
+    274.9
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 274.7,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_main_street_lot_lamp_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -249.2,
+    274.9
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 274.7,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_main_street_lot_lamp_3",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -226,
+    261.5
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 261.3,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_tree_1",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp grate",
+   "piece": "msProp",
+   "at": [
+    -233.4,
+    238.81
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.01,
+   "sprite": "msProp_3e3be4",
+   "night": null,
+   "glow": null,
+   "sortY": 238.81,
+   "colliders": [],
+   "walk": "walkable"
+  },
+  {
+   "id": "prop.nmc_water_street_tree_2",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp grate",
+   "piece": "msProp",
+   "at": [
+    -217.2,
+    233.97
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 233.17,
+   "sprite": "msProp_3e3be4",
+   "night": null,
+   "glow": null,
+   "sortY": 233.97,
+   "colliders": [],
+   "walk": "walkable"
+  },
+  {
+   "id": "prop.nmc_water_street_tree_3",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp grate",
+   "piece": "msProp",
+   "at": [
+    -197.8,
+    233.41
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 232.61,
+   "sprite": "msProp_3e3be4",
+   "night": null,
+   "glow": null,
+   "sortY": 233.41,
+   "colliders": [],
+   "walk": "walkable"
+  },
+  {
+   "id": "prop.nmc_route_91_town_tree",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp grate",
+   "piece": "msProp",
+   "at": [
+    -187.43,
+    261.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 260.8,
+   "sprite": "msProp_3e3be4",
+   "night": null,
+   "glow": null,
+   "sortY": 261.6,
+   "colliders": [],
+   "walk": "walkable"
+  },
+  {
+   "id": "prop.nmc_main_street_bench_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -215.2,
+    233.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 233.9,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_main_street_bench_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "at": [
+    -199.4,
+    233.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 233.4,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_main_street_bins_w",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp bin",
+   "piece": "msProp",
+   "at": [
+    -218,
+    233.59
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 233.59,
+   "sprite": "msProp_913a53",
+   "night": null,
+   "glow": null,
+   "sortY": 233.09,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_main_street_bins_e",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp bin",
+   "piece": "msProp",
+   "at": [
+    -189.9,
+    238.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 238.6,
+   "sprite": "msProp_913a53",
+   "night": null,
+   "glow": null,
+   "sortY": 238.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_main_street_hoops_w",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp hoops",
+   "piece": "msProp",
+   "at": [
+    -229.6,
+    239.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 239.25,
+   "sprite": "msProp_a74c5e",
+   "night": null,
+   "glow": null,
+   "sortY": 238.75,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_bus_shelter",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msShelter",
+   "piece": "msShelter",
+   "at": [
+    -186.93,
+    258.2
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "recordSortY": 256.2,
+   "sprite": "msShelter_f4d12e",
+   "night": null,
+   "glow": null,
+   "sortY": 256,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       0.75,
+       -2.2
+      ],
+      [
+       0.75,
+       2.2
+      ],
+      [
+       -0.75,
+       2.2
+      ],
+      [
+       -0.75,
+       -2.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_outfitter_kayaks_1",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp kayaks",
+   "piece": "msProp",
+   "at": [
+    -268,
+    247.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 247.6,
+   "sprite": "msProp_f16c08",
+   "night": null,
+   "glow": null,
+   "sortY": 247.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_outfitter_kayaks_2",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp kayaks",
+   "piece": "msProp",
+   "at": [
+    -268,
+    251.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 251.4,
+   "sprite": "msProp_aa654b",
+   "night": null,
+   "glow": null,
+   "sortY": 250.9,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_outfitter_canoe",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), canoe",
+   "piece": "canoe",
+   "at": [
+    -268,
+    244
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 244,
+   "sprite": "canoe_7e36bc",
+   "night": null,
+   "glow": null,
+   "sortY": 243.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.4,
+       -0.45
+      ],
+      [
+       2.4,
+       -0.45
+      ],
+      [
+       2.4,
+       0.45
+      ],
+      [
+       -2.4,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_post_office_flag",
+   "kind": "setPiece",
+   "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), flagpole",
+   "piece": "flagpole",
+   "at": [
+    -191.5,
+    269.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 269.6,
+   "sprite": "flagpole_5f8bfb",
+   "night": null,
+   "glow": null,
+   "sortY": 269.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.25
+      ],
+      [
+       1.1,
+       -0.25
+      ],
+      [
+       1.1,
+       0.25
+      ],
+      [
+       -1.1,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_lot_chargers",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCharger",
+   "piece": "msCharger",
+   "at": [
+    -251.6,
+    274.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 274.3,
+   "sprite": "msCharger_825f2f",
+   "night": null,
+   "glow": "msCharger_825f2f_glow",
+   "sortY": 274.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.5,
+       -0.5
+      ],
+      [
+       3.5,
+       -0.5
+      ],
+      [
+       3.5,
+       0.5
+      ],
+      [
+       -3.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_10",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStoresProps.js), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -239.12,
+    256.55
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 256.55,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 256.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_11",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStoresProps.js), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -236.37,
+    256.55
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 256.55,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 256.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a1",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -256.68,
+    234.86
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 232.66,
+   "sprite": "msCar_3a337f",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 232.721,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.795,
+       2.139
+      ],
+      [
+       -2.139,
+       0.795
+      ],
+      [
+       0.795,
+       -2.139
+      ],
+      [
+       2.139,
+       -0.795
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a2",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -253,
+    235
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 232.8,
+   "sprite": "msCar_e2e5d1",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 232.702,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.955,
+       2.298
+      ],
+      [
+       -2.298,
+       0.955
+      ],
+      [
+       0.955,
+       -2.298
+      ],
+      [
+       2.298,
+       -0.955
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a4",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -245.64,
+    235.28
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 233.08,
+   "sprite": "msCar_c6f63d",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 232.929,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.008,
+       2.351
+      ],
+      [
+       -2.351,
+       1.008
+      ],
+      [
+       1.008,
+       -2.351
+      ],
+      [
+       2.351,
+       -1.008
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a5",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -241.96,
+    235.42
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 233.22,
+   "sprite": "msCar_9dda3c",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 233.281,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.795,
+       2.139
+      ],
+      [
+       -2.139,
+       0.795
+      ],
+      [
+       0.795,
+       -2.139
+      ],
+      [
+       2.139,
+       -0.795
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a6",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -238.28,
+    235.48
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 233.28,
+   "sprite": "msCar_cec1a4",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 233.182,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.955,
+       2.298
+      ],
+      [
+       -2.298,
+       0.955
+      ],
+      [
+       0.955,
+       -2.298
+      ],
+      [
+       2.298,
+       -0.955
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_b1",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -223.68,
+    235.27
+   ],
+   "z": 6,
+   "dir": 1,
+   "standsOn": "ground",
+   "recordSortY": 233.07,
+   "sprite": "msCar_9dda3c",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 233.131,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.795,
+       2.139
+      ],
+      [
+       -2.139,
+       0.795
+      ],
+      [
+       0.795,
+       -2.139
+      ],
+      [
+       2.139,
+       -0.795
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s0",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -266.62,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_56e0b3",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 256.875,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       2.375
+      ],
+      [
+       -0.95,
+       2.375
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s1",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -263.87,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_6035e5",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 257.175,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.075
+      ],
+      [
+       0.95,
+       -2.075
+      ],
+      [
+       0.95,
+       2.075
+      ],
+      [
+       -0.95,
+       2.075
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s3",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -258.37,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_44930b",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 256.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       2.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s4",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -255.62,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_fc4079",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 256.875,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       2.375
+      ],
+      [
+       -0.95,
+       2.375
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s6",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -250.12,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_8da84d",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 257.175,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.075
+      ],
+      [
+       0.95,
+       -2.075
+      ],
+      [
+       0.95,
+       2.075
+      ],
+      [
+       -0.95,
+       2.075
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s8",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -244.62,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_f93505",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 256.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       2.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s11",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -236.37,
+    259.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 257.05,
+   "sprite": "msCar_56e0b3",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 256.875,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       2.375
+      ],
+      [
+       -0.95,
+       2.375
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n0",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -266.5,
+    271.65
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "recordSortY": 269.45,
+   "sprite": "msCar_e4dfbd",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 269.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       -2.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n2",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -260.5,
+    271.65
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "recordSortY": 269.45,
+   "sprite": "msCar_1316c8",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 269.275,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       0.95,
+       2.375
+      ],
+      [
+       -0.95,
+       2.375
+      ],
+      [
+       -0.95,
+       -2.375
+      ],
+      [
+       0.95,
+       -2.375
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n3",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -257.5,
+    271.65
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "recordSortY": 269.45,
+   "sprite": "msCar_9425c6",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 269.575,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       0.95,
+       2.075
+      ],
+      [
+       -0.95,
+       2.075
+      ],
+      [
+       -0.95,
+       -2.075
+      ],
+      [
+       0.95,
+       -2.075
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n5",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msCar",
+   "piece": "msCar",
+   "at": [
+    -251.5,
+    271.65
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "recordSortY": 269.45,
+   "sprite": "msCar_18ee94",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 269.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       2.3
+      ],
+      [
+       -0.95,
+       -2.3
+      ],
+      [
+       0.95,
+       -2.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_bakery_van",
+   "kind": "vehicle",
+   "kit": "VanIso (Art/vanIsoRig.js), courier",
+   "piece": "VanIso",
+   "at": [
+    -195.6,
+    256.95
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 256.95,
+   "sprite": null,
+   "drawnBy": "the road fleet (docs/art/rigs/road-fleet-kit/hightop-van)"
+  },
+  {
+   "id": "vehicle.nmc_outfitter_van",
+   "kind": "vehicle",
+   "kit": "VanIso (Art/vanIsoRig.js), beachBus",
+   "piece": "VanIso",
+   "at": [
+    -268,
+    254.3
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 254.3,
+   "sprite": null,
+   "drawnBy": "the road fleet (docs/art/rigs/road-fleet-kit/hightop-van)"
+  },
+  {
+   "id": "vehicle.nmc_lot_pickup",
+   "kind": "vehicle",
+   "kit": "VehicleIso (Art/vehicleIsoRig.js), its dually3500",
+   "piece": "VehicleIso",
+   "at": [
+    -246.3,
+    256.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 256.15,
+   "sprite": null,
+   "drawnBy": "the road fleet (Vehicles module meshes, docs/art/rigs/dually-iso-kit)"
+  },
+  {
+   "id": "prop.nmc_water_street_east_lamp_1",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -170,
+    231.21
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 231.01,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_east_lamp_2",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -157,
+    230.261
+   ],
+   "z": 6.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 230.061,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_water_street_east_lamp_3",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.4.0, boardwalkLamp",
+   "piece": "boardwalkLamp",
+   "at": [
+    -144.4,
+    228.732
+   ],
+   "z": 6.01,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 228.532,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
+  },
+  {
+   "id": "prop.nmc_east_court_bins",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp bin",
+   "piece": "msProp",
+   "at": [
+    -155.2,
+    246
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 246,
+   "sprite": "msProp_913a53",
+   "night": null,
+   "glow": null,
+   "sortY": 245.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_main_street_hoops_e",
+   "kind": "setPiece",
+   "kit": "NmcMainStreet (main-street/nmcMainStreet.js), msProp hoops",
+   "piece": "msProp",
+   "at": [
+    -153.6,
+    230.66
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 230.66,
+   "sprite": "msProp_a74c5e",
+   "night": null,
+   "glow": null,
+   "sortY": 230.16,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -0.5
+      ],
+      [
+       1,
+       -0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       -1,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_chandlery",
+   "kind": "setPiece",
+   "kit": "NmcSetPieces 1.2.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)",
+   "piece": "chandlery",
+   "at": [
+    -160,
+    237.26
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": null,
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_chandlery): one copy, not baked again here"
+  },
+  {
+   "id": "vehicle.nmc_water_street_truck",
+   "kind": "vehicle",
+   "kit": "VehicleIso (Art/vehicleIsoRig.js), its dually3500",
+   "piece": "VehicleIso",
+   "at": [
+    0,
+    -3.7
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 227.62,
+   "sprite": null,
+   "drawnBy": "the road fleet (Vehicles module meshes, docs/art/rigs/dually-iso-kit)"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "note": "Vehicles are built as driveable meshes, not sprites (ruled 12-05). The pictures this kit bakes of them are reference only. Length, width and height are the rig's own model sizes; wheelbase, wheel diameter and model era are not in the rig and are suggestions for the mesh builder. Read by bake.cjs, which writes vehicles.json.",
+ "msCar": {
+  "hatch": { "bodyStyle": "five-door hatchback", "lengthM": 4.15, "widthM": 1.78, "heightM": 1.5, "wheelbaseM": 2.55, "wheelDiameterM": 0.62, "modelEra": "1990s to 2000s" },
+  "sedan": { "bodyStyle": "four-door sedan", "lengthM": 4.75, "widthM": 1.78, "heightM": 1.42, "wheelbaseM": 2.8, "wheelDiameterM": 0.65, "modelEra": "1990s to 2000s" },
+  "suv": { "bodyStyle": "five-door SUV", "lengthM": 4.6, "widthM": 1.86, "heightM": 1.72, "wheelbaseM": 2.7, "wheelDiameterM": 0.72, "modelEra": "2000s to 2010s" }
+ },
+ "forklift": { "bodyStyle": "counterbalance forklift, overhead guard, two forks", "lengthM": 2.8, "bodyLengthM": 1.65, "forkLengthM": 1.0, "widthM": 1.1, "heightM": 2.16, "mastHeightM": 2.5, "wheelbaseM": 1.3, "wheelDiameterM": 0.5, "modelEra": "1990s to 2000s", "paint": "yel", "secondPaint": "dark" },
+ "defaults": { "msCarBody": "hatch", "msCarPaint": "carS", "trimPaint": "carK" }
+}

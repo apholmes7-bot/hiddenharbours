@@ -1,0 +1,87 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "mailbox_23254b",
+ "piece": "mailbox",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_terrace_mailbox_1"
+ ],
+ "dir": 4,
+ "options": {
+  "style": "white"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "mailbox_23254b.png",
+  "w": 22,
+  "h": 49,
+  "pivotPx": [
+   10,
+   40
+  ],
+  "pivotUnity": [
+   0.455,
+   0.184
+  ],
+  "inkPx": [
+   6,
+   6,
+   13,
+   40
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 45,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.4,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.25,
+     -0.25
+    ],
+    [
+     0.25,
+     -0.25
+    ],
+    [
+     0.25,
+     0.25
+    ],
+    [
+     -0.25,
+     0.25
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.25,
+  "pivotToSouthEdgePx": 5,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

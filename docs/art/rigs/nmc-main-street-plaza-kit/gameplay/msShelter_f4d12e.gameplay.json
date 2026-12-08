@@ -1,0 +1,104 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msShelter_f4d12e",
+ "piece": "msShelter",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_bus_shelter"
+ ],
+ "dir": 6,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msShelter_f4d12e.png",
+  "w": 71,
+  "h": 167,
+  "pivotPx": [
+   58,
+   125
+  ],
+  "pivotUnity": [
+   0.817,
+   0.251
+  ],
+  "inkPx": [
+   6,
+   6,
+   62,
+   158
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 6)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 134,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.9,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     0.75,
+     -2.2
+    ],
+    [
+     0.75,
+     2.2
+    ],
+    [
+     -0.75,
+     2.2
+    ],
+    [
+     -0.75,
+     -2.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2.2,
+  "pivotToSouthEdgePx": 45,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    -0.75,
+    0
+   ],
+   "z": 2.25,
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#f4f1e2",
+   "strength": 0.4,
+   "radiusMetres": 3,
+   "atPx": [
+    34,
+    70
+   ]
+  }
+ ],
+ "era": "mid",
+ "strings": [],
+ "windows": 0,
+ "emitters": [
+  "glow"
+ ],
+ "lit": true,
+ "words": []
+}

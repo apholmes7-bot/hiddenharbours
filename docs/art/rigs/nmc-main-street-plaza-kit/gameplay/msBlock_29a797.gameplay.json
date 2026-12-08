@@ -1,0 +1,206 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_29a797",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_pharmacy"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "pharmacy",
+  "w": 10,
+  "d": 9.6,
+  "fl": [
+   4.7
+  ],
+  "clad": "brickD",
+  "top": {
+   "t": "flat",
+   "par": 1,
+   "cor": "corbel"
+  },
+  "bays": [
+   {
+    "w": 10,
+    "n": 0,
+    "s": {
+     "id": "pharmacy",
+     "word": "PHARMACY",
+     "sign": "white",
+     "ink": "awnG",
+     "frame": "white",
+     "door": "C",
+     "dw": 1.8,
+     "disp": "shelves",
+     "lit": 1,
+     "goose": true
+    }
+   }
+  ],
+  "cross": [
+   4.2,
+   3.95
+  ],
+  "roof": {
+   "hvac": [
+    [
+     -2.5,
+     5.5,
+     1.6,
+     1.2,
+     1
+    ],
+    [
+     2.8,
+     6.8,
+     1.2,
+     1,
+     0.8
+    ]
+   ],
+   "hatch": [
+    [
+     0,
+     7.5
+    ]
+   ]
+  },
+  "walk": [
+   {
+    "k": "bench",
+    "e": -3.8,
+    "n": -0.8
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_29a797.png",
+  "w": 342,
+  "h": 379,
+  "pivotPx": [
+   170,
+   350
+  ],
+  "pivotUnity": [
+   0.497,
+   0.077
+  ],
+  "inkPx": [
+   6,
+   6,
+   333,
+   370
+  ],
+  "night": "msBlock_29a797_night.png",
+  "nightPanes": 28
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 4254,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 5.7,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -5,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     9.6
+    ],
+    [
+     -5,
+     9.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.pharmacy",
+   "verb": "enter",
+   "at": [
+    0,
+    0.3
+   ],
+   "stand": [
+    0,
+    -0.9
+   ],
+   "atPx": [
+    170,
+    340
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -2.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    90,
+    256
+   ]
+  },
+  {
+   "at": [
+    2.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    250,
+    256
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 3,
+ "emitters": [
+  "glow",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}
