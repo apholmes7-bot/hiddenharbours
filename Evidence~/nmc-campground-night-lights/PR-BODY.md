@@ -32,11 +32,11 @@ Not changed, causes only:
 - First apply:
   - campground: 44 documents deleted, 48 edited, 56 added
   - north creek: 0 deleted, 48 edited, 32 added
-  - shore lane: 4 deleted, 20 edited, 24 added
+  - the shore street key scene: 4 deleted, 20 edited, 24 added
   - south shore: 4 deleted, 90 edited, 80 added
   - landing: none
 - The court strength change then edited 8 campground documents. A dry run after that is empty for every root.
-- The shore lane and south shore roots change too, because their buildings also have overlays and walls. They get the same lit glass, spill feet and clearance. If another change to this scene conflicts, re-run step 21 (dry run, then apply) instead of hand-merging these roots.
+- The shore street and south shore roots change too, because their buildings also have overlays and walls. They get the same lit glass, spill feet and clearance. If another change to this scene conflicts, re-run step 21 (dry run, then apply) instead of hand-merging these roots.
 - No prefab changes. No pictures changed. The campground bake re-ran, and only the court's reach and strength moved in `NmcCampground.sprites.json` and its court sidecar.
 
 ## How I tested
