@@ -128,7 +128,7 @@ def demo(key):
              'off': [('channel_knob', 9, None), ('mic', 0, None)], 'broken': [('channel_knob', 9, None), ('mic', 1, None)]}
     elif key in ('hauler', 'winch'):
         levers = ['lever'] if key == 'hauler' else ['lever_port', 'lever_stbd']
-        f = (0, 4, 8) if key == 'hauler' else (0, 1, 2)       # haul, stop, pay out
+        f = (0, 4, 8)                                         # haul, stop, pay out
         D = {'day': [(lv, f[0], None) for lv in levers] + [('needle', 13, None), ('pto_lamp', 0, None)],
              'off': [(lv, f[1], None) for lv in levers] + [('needle', 0, None)],
              'broken': [(lv, f[2], None) for lv in levers] + [('needle', 20, None)]}
@@ -145,9 +145,6 @@ def demo(key):
              'off': [('handle', 3, None)], 'broken': [('handle', 6, None)]}
     elif key == 'portable_tank':
         D = {'day': [('needle', 6, None)], 'off': [('needle', 6, None)], 'broken': [('needle', 0, None)]}
-    elif key in ('punt_tiller', 'dory_tiller'):
-        D = {'day': [('arm_half', 2, None)], 'night': [('arm_full', 4, None)], 'off': [('arm_idle', 4, None)],
-             'broken': [('arm_broken', 6, None)]}
     elif key == 'wheel':
         p = piece(key)
         king = next(x for x in p['parts'] if x['name'] == 'king')
@@ -168,7 +165,39 @@ def demo(key):
     return D
 
 
+TILLERS = ('dory_tiller', 'punt_tiller')
+# per state: (lean frame, lit throttle segments, run lamps lit, arm part)
+TILLER_DEMO = {'day': (2, 4, True, 'arm'), 'night': (4, 8, True, 'arm'), 'off': (4, 0, False, 'arm'),
+               'broken': (6, 0, False, 'arm_broken')}
+
+
+def tiller_card(key, state, show=None):
+    """A tiller frame placed by its own pivot in a box that holds every lean (pivot at the box's (L, T)), with
+    its lit throttle segments and run lamps stamped at their at_each. Returns the image and the pivot."""
+    p = piece(key)
+    arm = next(x for x in p['parts'] if x['name'] == 'arm')
+    pv, (cw, ch) = arm['pivot_each'], arm['cell']
+    L, R = max(x for x, _ in pv), max(cw - x for x, _ in pv)
+    T, B = max(y for _, y in pv), max(ch - y for _, y in pv)
+    i, nseg, lamps, part = show or TILLER_DEMO[state]
+    out = Image.new('RGBA', (L + R, T + B), (0, 0, 0, 0))
+    ox, oy = L - pv[i][0], T - pv[i][1]
+    paste(out, cell(load(p['body']['sheet']), STATES.index(state), cw, ch), ox, oy)
+    paste(out, frame(p, part, i, state)[0], ox, oy)
+    seg = next(x for x in p['parts'] if x['name'] == 'throttle_seg')
+    for j in range(nseg):
+        k = i * 8 + j
+        paste(out, frame(p, 'throttle_seg', k, state)[0], ox + seg['at_each'][k][0], oy + seg['at_each'][k][1])
+    if lamps:
+        lam = next(x for x in p['parts'] if x['name'] == 'run_lamps')
+        paste(out, frame(p, 'run_lamps', i, state)[0], ox + lam['at_each'][i][0], oy + lam['at_each'][i][1])
+    paste(out, cell(load(p['overlay']['sheet']), STATES.index(state), cw, ch), ox, oy)
+    return out, (L, T)
+
+
 def compose(key, state, D=None):
+    if key in TILLERS and D is None:
+        return tiller_card(key, state)[0]
     p = piece(key)
     w, h = p['size']
     out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -255,9 +284,13 @@ CLASSES = [
      [CAP, 'switches', 'tach', 'temp_oil', 'sounder', '*wheel', 'compass_white', 'speed', 'fuel', '*drive', CAP],
      'open boat, white card; inboard engines: temperature and oil, a speed log. No autopilot (ruled out)'),
     ('5_novi', 'Novi lobster boats (19 hulls)',
+     [CAP, 'switches', 'tach', 'sounder', 'radar', '*wheel', 'compass', 'plotter', 'fuel', '*drive', CAP],
+     'wheelhouse, black card: the pilot band\'s own set, with the plotter the Novi carries and works today. No '
+     'Loran (ruled out). Left out for want of room: hauler (see 5b), temp_oil, vhf, autopilot'),
+    ('5b_novi_hauler', 'Novi lobster boats, once a hauler can be driven',
      [CAP, 'switches', 'tach', 'sounder', 'radar', '*wheel', 'compass', 'hauler', 'fuel', '*drive', CAP],
-     'wheelhouse, black card: the pilot band\'s own set with the hauler where the plotter housing was. No Loran '
-     '(ruled out). Left out for want of room: temp_oil, vhf, autopilot'),
+     'the review of 12-08: the Novi keeps its plotter until the game can drive a hauler; this is the later band, '
+     'the hauler in the plotter\'s place. Left out: plotter, temp_oil, vhf, autopilot'),
     ('6_cape', 'Cape Islander (1982 wheelhouse: the Loran hull)',
      [CAP, 'switches', 'tach', 'sounder', 'loran', '*wheel', 'compass', 'radar', 'fuel', '*drive', CAP],
      'wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: '
@@ -426,13 +459,19 @@ def sounder_bottoms():
     return grid(tiles, 3)
 
 
+def upright_tiller(key):
+    """The upright tiller at half throttle, cut to TillerRig's 120 x 244 card about the same pivot (60, 214)."""
+    img, (L, T) = tiller_card(key, 'day', (4, 4, True, 'arm'))
+    return img.crop((L - 60, T - 214, L + 60, T + 30))
+
+
 def beside_existing():
     """Top: the existing rig renders (reference/). Bottom: each one redrawn in the band pieces' hand, with a
     new gauge beside them for the bezel and pixel match."""
     tops = [existing('wheel', False), existing('drive', False), existing('wind', False),
             existing('compass_ritchie', False), existing('tiller', False)]
     bots = [compose('wheel', 'day'), new_drive(False), compose('wind', 'day'), compose('compass_white', 'day'),
-            compose('dory_tiller', 'day', {'day': [('arm_half', 4, None)]}).crop((108, 0, 228, 244))]
+            upright_tiller('dory_tiller')]
     hh = max(im.height for im in tops + bots)
     tiles = []
     for im in tops + bots:

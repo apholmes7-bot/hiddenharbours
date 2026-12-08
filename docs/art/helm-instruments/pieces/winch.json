@@ -40,18 +40,18 @@
     {
       "name": "lever_port",
       "at": [
-        16,
-        24
+        12,
+        22
       ],
       "cell": [
-        20,
-        96
+        28,
+        104
       ],
-      "drive": "frame 0 = pulled (haul in), 1 = stop, 2 = pushed (reverse)",
-      "value": "the brief's winch param (-1/0/1)",
+      "drive": "frame = round((drive + 1) / 2 * 8): 0 = handle down (haul), 4 = level (stop), 8 = handle up (pay out). The handle comes out of the valve toward the skipper and is drawn at each angle; the in-between frames are its travel from one detent to the next",
+      "value": "the warp winch drive, port (-1 haul .. +1 pay out)",
       "sheet": "sheets/winch_lever_port.png",
-      "frames": 3,
-      "columns": 3,
+      "frames": 9,
+      "columns": 9,
       "lines_per_state": 1,
       "rows": [
         "day",
@@ -61,18 +61,18 @@
     {
       "name": "lever_stbd",
       "at": [
-        44,
-        24
+        40,
+        22
       ],
       "cell": [
-        20,
-        96
+        28,
+        104
       ],
-      "drive": "frame 0 = pulled (haul in), 1 = stop, 2 = pushed (reverse)",
-      "value": "the brief's winch param (-1/0/1)",
+      "drive": "frame = round((drive + 1) / 2 * 8): 0 = handle down (haul), 4 = level (stop), 8 = handle up (pay out). The handle comes out of the valve toward the skipper and is drawn at each angle; the in-between frames are its travel from one detent to the next",
+      "value": "the warp winch drive, starboard (-1 haul .. +1 pay out)",
       "sheet": "sheets/winch_lever_stbd.png",
-      "frames": 3,
-      "columns": 3,
+      "frames": 9,
+      "columns": 9,
       "lines_per_state": 1,
       "rows": [
         "day",
@@ -139,7 +139,8 @@
       "h": 104
     }
   },
-  "reads": "the lever's ball high = pushed (pay out), middle = stop, low = pulled (haul); the painted chevrons say which way is which; the gauge is the strain on the line",
+  "reads": "one handle per warp, in the hauler's hand: the ball up = pay out, level over the boss = stop, down = haul; the chevrons say which way is which; the gauge is the strain on the line, the amber lamp the pump engaged",
   "carried_by": "the draggers and stern trawlers (trawl warps)",
+  "replaces": "the first pass's slot levers, which read as a slider",
   "source_note": "the haul itself is a deck station (fishing-methods.md); this is its helm-side control"
 }

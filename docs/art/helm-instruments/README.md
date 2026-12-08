@@ -25,6 +25,14 @@ You need Python 3.10+, Pillow and numpy. The first command writes `sheets/` and 
 writes `contact/`. Both are byte-identical from run to run: nothing is random, and every irregular shape
 (a rocky bottom, a crack) comes from a fixed seed.
 
+**Versions used for the committed sheets:** Python 3.13.18, numpy 2.5.3, Pillow 13.0.0. Every position is
+snapped to a 2^-20 pixel grid before it is rounded to a pixel (`helmpx.snap`, `rsnap`, `snap_np`), so a
+point that should land exactly on a half pixel rounds the same way when another Python, numpy or C library
+puts it an ulp either side. Before that snap, a run on Python 3.14 with Pillow 12.2 gave 7 of the 134 sheets
+2 to 24 pixels different (the compass cards, the autopilot knob and rudder needle, the radar body). The
+snap has not been tried on 3.14 here: no other version is installed in this environment. Pillow only writes
+the PNGs, so its version changes the file bytes at most, never a pixel.
+
 `reference/` holds renders of the existing rigs (wheel, lever, flush compass, wind dial, tiller), made by
 `reference/render_reference.cjs` (Node + Playwright) from `docs/art/rigs/ui`. They are committed so
 `contact.py` runs on Python alone, and they are used only for the before-and-after sheet. Re-run the Node
@@ -119,12 +127,12 @@ two marks on a dark dial or screen, which is not a keyline.
 | `helm_piece.autopilot` | 112×144 | Course knob, mode lamp, auto/standby lever, rudder-angle meter | knob 36, needle 15, lever 2, lamp 2 |
 | `helm_piece.vhf` | 112×144 | Twelve-channel crystal VHF: channel knob, transmit and receive lamps, mic on a hook | knob 12, mic 2, lamps |
 | `helm_piece.hauler` | 88×144 | Pot hauler valve: a red-ball handle out of a cast block, swinging up (pay out) or down (haul) about its boss; pressure gauge, pump lamp | handle 9 frames (detents 0, 4, 8), needle 21 |
-| `helm_piece.winch` | 112×144 | Trawl winch: port and starboard valve levers, pressure gauge, pump lamp | levers 3 each, needle 21 |
+| `helm_piece.winch` | 112×144 | Trawl winch: a valve per warp, each with the hauler's red-ball handle out of a cast block; pressure gauge, pump lamp | handles 9 frames each (detents 0, 4, 8), needle 21 |
 | `helm_piece.twin_levers` | 120×144 | Twin binnacle levers with a gear-lamp column each | levers 9 frames each (LeverRig's nine-step throw) |
 | `helm_piece.telegraph` | 88×144 | Engine order telegraph: handle on seven detents, order and answer windows | handle 7, lamps 7 |
 | `helm_piece.portable_tank` | 112×144 card | Six-gallon outboard tank, with a gauge in the cap and a primer bulb | needle, 9 frames |
-| `helm_piece.punt_tiller` | 336×244 card | The heavier punt tiller, drawn at nine leans × three throttle steps | arm frames (no raster rotation) |
-| `helm_piece.dory_tiller` | 336×244 card | The dory outboard's small tiller, redrawn the same way: nine leans × three throttle steps, arrows on the gear rocker instead of F and R | arm frames (no raster rotation) |
+| `helm_piece.punt_tiller` | 195×228 card | The heavier punt tiller: TillerRig's parts on a wider grip and arm, a steel ferrule, a bigger collar with two bolts and a bigger cowl; drawn at nine leans | arm 9 frames (a pivot per frame), throttle segments 8 stamps per lean, run lamps 1 per lean |
+| `helm_piece.dory_tiller` | 179×216 card | The dory outboard's tiller, TillerRig's parts kept: end cap, ribbed twist grip with the stop button, trim rocker, throttle channel, gear rocker with chevrons (no F and R), telltale pod, ribbed boot, kill switch and cord, clamp collar, cowl; drawn at nine leans | as the punt's |
 | `helm_piece.wheel` | 256×144 | The destroyer wheel's top half, redrawn with WheelRig's geometry and light, no keyline, a night row | spokes 24 frames at 1.875° (eight spokes repeat every 45°) + the gold king spoke, 192 stamps |
 | `helm_piece.lever` | 96×144 | The binnacle lever through the drive window, chrome or graphite, the throw re-centred | lever 25 frames, full astern to full ahead |
 | `helm_piece.wind` | 112×144 | Wind dial without digits: red port half, green starboard half, bright close-hauled sectors, hull in the middle | needle, 72 frames at 5° |
@@ -181,7 +189,8 @@ two marks on a dark dial or screen, which is not a keyline.
 | Console skiffs and RIBs | cap, switches, tach, sounder, wheel, compass_white, fuel, lever (graphite) + gear, cap | 944 | — |
 | Twin skiffs and RIBs | cap, switches, tach_twin, sounder, wheel, compass_white, fuel, twin_levers, cap | 920 | — |
 | Runabouts | cap, switches, tach, temp_oil, sounder, wheel, compass_white, speed, fuel, lever + gear, cap | 1096 | autopilot (ruled out) |
-| Novi lobster boats | cap, switches, tach, sounder, radar, wheel, compass, hauler, fuel, lever + gear, cap | 1144 | Loran (ruled out); temp_oil, vhf, autopilot |
+| Novi lobster boats | cap, switches, tach, sounder, radar, wheel, compass, plotter, fuel, lever + gear, cap | 1176 | Loran (ruled out); hauler (see the next row), temp_oil, vhf, autopilot |
+| Novi lobster boats, once a hauler can be driven (`5b_novi_hauler`) | cap, switches, tach, sounder, radar, wheel, compass, hauler, fuel, lever + gear, cap | 1144 | plotter, temp_oil, vhf, autopilot |
 | Cape Islander | cap, switches, tach, sounder, loran, wheel, compass, radar, fuel, lever + gear, cap | 1176 | plotter (ruled out); temp_oil, vhf, autopilot. The radar holds the hauler's place until a hauler can be driven |
 | Cape Islander, once a hauler can be driven | cap, switches, tach, sounder, loran, wheel, compass, hauler, fuel, lever + gear, cap | 1152 | radar (ruled: the hauler takes its place); temp_oil, vhf, autopilot |
 | Sport fishers | cap, switches, tach_twin, sounder, radar, wheel, compass, plotter, tanks, twin_levers, cap | 1128 | temp_oil, vhf, autopilot |

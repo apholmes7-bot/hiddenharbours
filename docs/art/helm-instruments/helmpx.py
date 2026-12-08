@@ -76,6 +76,26 @@ PALETTE.update(ECHO.values())
 PALETTE.update(PLATE.values())
 PALETTE.update(POP.values())
 
+# Version-proof rounding. A position that should land exactly on a half pixel can come out a hair either side
+# of it on another Python, numpy or C library (an ulp in a sine or an arctangent), and then rounds the other way.
+# Every value is snapped to a 2^-20 grid before it is rounded to a pixel, so the same drawing comes out on any
+# version.
+SNAP = 1048576.0
+
+
+def snap(v):
+    return round(v * SNAP) / SNAP
+
+
+def rsnap(v):
+    """round(), after the snap."""
+    return round(snap(v))
+
+
+def snap_np(a):
+    return np.round(np.asarray(a, dtype=np.float64) * SNAP) / SNAP
+
+
 # The fixed key light: up and to the left (wheelRig.js LIGHT).
 _L = (-0.60, -0.72)
 _LN = math.hypot(*_L)
@@ -85,7 +105,7 @@ LIGHT = (_L[0] / _LN, _L[1] / _LN)
 def step(ramp, t):
     """Snap t in [0, 1] to one step of a ramp (dark to light)."""
     t = 0.0 if t < 0 else 1.0 if t > 1 else t
-    return ramp[min(len(ramp) - 1, int(t * len(ramp)))]
+    return ramp[min(len(ramp) - 1, int(snap(t * len(ramp))))]
 
 
 def lit(nx, ny):
@@ -103,7 +123,7 @@ class Canvas:
 
     # -- pixels
     def px(self, x, y, c):
-        x, y = int(round(x)), int(round(y))
+        x, y = int(rsnap(x)), int(rsnap(y))
         if 0 <= x < self.w and 0 <= y < self.h:
             if c is None:
                 self.a[y, x] = (0, 0, 0, 0)
@@ -153,13 +173,13 @@ class Canvas:
                 yield x + u, y + v
 
     def circle(self, cx, cy, r, c):
-        cx, cy = int(round(cx)), int(round(cy))
+        cx, cy = int(rsnap(cx)), int(rsnap(cy))
         for dy in range(-r, r + 1):
             dx = int(math.floor(math.sqrt(max(0, r * r - dy * dy))))
             self.rect(cx - dx, cy + dy, 2 * dx + 1, 1, c)
 
     def ring(self, cx, cy, ro, ri, c):
-        cx, cy = int(round(cx)), int(round(cy))
+        cx, cy = int(rsnap(cx)), int(rsnap(cy))
         for dy in range(-ro, ro + 1):
             xo = int(math.floor(math.sqrt(max(0, ro * ro - dy * dy))))
             if abs(dy) < ri:
@@ -183,7 +203,7 @@ class Canvas:
         tone = {}
         for x, y in self.disc_pixels(cx, cy, r):
             dx, dy = x - cx, y - cy
-            d = math.hypot(dx, dy)
+            d = snap(math.hypot(dx, dy))
             if ri >= 0 and d <= ri + 0.5 and int(math.floor(math.sqrt(max(0, ri * ri - dy * dy)))) >= abs(dx):
                 continue
             if d < 0.5:
@@ -207,7 +227,7 @@ class Canvas:
         holes. A one-pixel line, and any stroke square to the grid, comes out exactly as thickLine."""
         dx, dy = x1 - x0, y1 - y0
         L = max(1.0, math.hypot(dx, dy))
-        n = int(math.ceil(L))
+        n = int(math.ceil(snap(L)))
         px_, py_ = -dy / L, dx / L
         hw = (w - 1) / 2.0
         js = []
@@ -225,7 +245,7 @@ class Canvas:
         """The rigs' thickLine, verbatim."""
         dx, dy = x1 - x0, y1 - y0
         L = max(1.0, math.hypot(dx, dy))
-        n = int(math.ceil(L))
+        n = int(math.ceil(snap(L)))
         px_, py_ = -dy / L, dx / L
         hw = (w - 1) / 2.0
         js = []
@@ -242,7 +262,7 @@ class Canvas:
     def poly(self, pts, c):
         """Scanline fill of a polygon, pixel-centre sampling (even-odd)."""
         ys = [p[1] for p in pts]
-        y0, y1 = int(math.floor(min(ys))), int(math.ceil(max(ys)))
+        y0, y1 = int(math.floor(snap(min(ys)))), int(math.ceil(snap(max(ys))))
         n = len(pts)
         for y in range(y0, y1 + 1):
             yc = y + 0.5
@@ -251,7 +271,7 @@ class Canvas:
                 ax, ay = pts[i]
                 bx, by = pts[(i + 1) % n]
                 if (ay <= yc < by) or (by <= yc < ay):
-                    xs.append(ax + (yc - ay) * (bx - ax) / (by - ay))
+                    xs.append(snap(ax + (yc - ay) * (bx - ax) / (by - ay)))
             xs.sort()
             for k in range(0, len(xs) - 1, 2):
                 xa = int(math.ceil(xs[k] - 0.5))
@@ -266,7 +286,7 @@ class Canvas:
             d = math.hypot(dx, dy)
             if d < ri - 0.5:
                 continue
-            b = math.degrees(math.atan2(dx, -dy))
+            b = snap(math.degrees(math.atan2(dx, -dy)))
             if _in_arc(b, a0, a1):
                 self.px(x, y, c)
 
@@ -376,7 +396,7 @@ class Canvas:
 
 def _jsround(v):
     """JavaScript Math.round (halves go up), so needles land where the rigs put them."""
-    return int(math.floor(v + 0.5))
+    return int(math.floor(snap(v) + 0.5))
 
 
 def _in_arc(b, a0, a1):

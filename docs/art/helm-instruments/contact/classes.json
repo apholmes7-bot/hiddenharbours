@@ -19,7 +19,7 @@
       "gear",
       "portable_tank"
     ],
-    "band_width": 808,
+    "band_width": 748,
     "band_pieces": 4,
     "left_width": 0,
     "right_width": 0,
@@ -102,6 +102,29 @@
       "radar",
       "*wheel",
       "compass",
+      "plotter",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1176,
+    "band_pieces": 11,
+    "left_width": 464,
+    "right_width": 456,
+    "fits_band": true,
+    "note": "wheelhouse, black card: the pilot band's own set, with the plotter the Novi carries and works today. No Loran (ruled out). Left out for want of room: hauler (see 5b), temp_oil, vhf, autopilot"
+  },
+  {
+    "class": "5b_novi_hauler",
+    "title": "Novi lobster boats, once a hauler can be driven",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "radar",
+      "*wheel",
+      "compass",
       "hauler",
       "fuel",
       "*drive",
@@ -112,7 +135,7 @@
     "left_width": 464,
     "right_width": 424,
     "fits_band": true,
-    "note": "wheelhouse, black card: the pilot band's own set with the hauler where the plotter housing was. No Loran (ruled out). Left out for want of room: temp_oil, vhf, autopilot"
+    "note": "the review of 12-08: the Novi keeps its plotter until the game can drive a hauler; this is the later band, the hauler in the plotter's place. Left out: plotter, temp_oil, vhf, autopilot"
   },
   {
     "class": "6_cape",
