@@ -18,6 +18,8 @@ The villagers' own outfits now reach the villagers in the engine. All 25 designe
   - `drab` is cast-only: `CharacterBuilderContractBaker.CastOnly` now holds `(outfit, drab)`, so the creator refuses it for the player and allows it for the cast. The test covers both cases.
   - The axis-ramp pin goes from 69 to 70, re-counted from the bake. The rig's 24 wardrobe keys stay pinned; the wardrobe test removes `drab` by name.
 - Person colours: where a build keeps a hair or trim colour its base does not have, `CastFigureColours` paints it over the outfit at run time, using `CharacterBuilder.TryRepaint`. Only person materials (skin, hair, eyes, trim) are repainted, and a test checks this.
+  - It paints from the ashore figure's own skin (`IsoCharacterFigureRenderer.SkinDef`). The presenter's `Skin` names only the figure aboard a boat, and is null for a villager who has only stood ashore. Reading it refused every placed villager with "No skin to paint", on any device.
+  - `VillagerCastColoursPlayTests` loads each scene as the game does and checks the three villagers who carry person colours (Marguerite, Alban, Lionel): none logs a refusal and all three paint. It stands the player beside Lionel at noon, because his figure is only built once he is seen. It passes on a GPU and with `-nographics`. Against the old code it fails exactly as CI did.
 - Ids are append-only. The outfit keys stay out of `CharacterBuildsBuilder.Presets`. `VillagerOutfitBuilds()` links each existing `VillagerBuilds/<Name>Build.asset` (same id and GUID). `CastMapping` names the outfit key for every placed villager, Marguerite, Hector and Claudette included.
 - `CharacterVisualLibraryBuilder`: an outfit's fallback sheets come from its base kit's own folder.
 - Data:
