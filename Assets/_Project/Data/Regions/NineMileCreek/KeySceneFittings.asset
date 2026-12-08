@@ -77,6 +77,9 @@ MonoBehaviour:
   GlowMergeMetres: 1.5
   MaxGlowsPerPiece: 3
   MinGlowPixels: 24
+  WindowGlowFootAtWalls: 1
+  WindowGlowLampClearanceMetres: 2.5
+  PlaceLitGlass: 1
   DeckWalkWords:
   - deck
   DeckUnderside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}

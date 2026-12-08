@@ -3235,7 +3235,7 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reach": 9
+     "reach": 13.3
     },
     {
      "at": [
@@ -3249,7 +3249,7 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reach": 9
+     "reach": 13.3
     },
     {
      "at": [
@@ -3263,7 +3263,7 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reach": 9
+     "reach": 13.3
     },
     {
      "at": [
@@ -3277,7 +3277,7 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reach": 9
+     "reach": 13.3
     }
    ],
    "strings": [],

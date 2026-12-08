@@ -52,6 +52,54 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void WallFoot_IsTheNearestFrontFaceBelowTheGlass_NeverABackEdge()
+        {
+            // A house body, a terrace in front of its middle, a garage to the east (the creek houses' blocks).
+            var walls = new List<Vector2[]>
+            {
+                new[] { new Vector2(-7f, -4.5f), new Vector2(7f, -4.5f), new Vector2(7f, 4.5f), new Vector2(-7f, 4.5f) },
+                new[] { new Vector2(-2.8f, -5.8f), new Vector2(2.8f, -5.8f), new Vector2(2.8f, -1.5f), new Vector2(-2.8f, -1.5f) },
+            };
+            Assert.That(Step.WallFootMetres(walls, -5f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "a main-floor window: the body's front");
+            Assert.That(Step.WallFootMetres(walls, 0f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "the nearer front under the doors");
+            Assert.That(Step.WallFootMetres(walls, 0f, -5f), Is.EqualTo(-5.8f).Within(1e-4f), "a walkout window: the terrace's front");
+            Assert.That(Step.WallFootMetres(walls, -5f, -5f), Is.Null, "no wall under a window below the body's front");
+            Assert.That(Step.WallFootMetres(walls, 9f, 2f), Is.Null, "no block under it");
+            Assert.That(Step.WallFootMetres(null, 0f, 2f), Is.Null);
+        }
+
+        [Test]
+        public void ClearOfLamps_DropsASpillOnALampsGround_AndZeroKeepsThemAll()
+        {
+            var sites = new List<Step.GlowSite>
+            {
+                new Step.GlowSite { Foot = new Vector2(0f, -2.3f) }, new Step.GlowSite { Foot = new Vector2(-6f, -2f) },
+            };
+            var lamps = new List<Vector2> { new Vector2(-2f, -3.4f), new Vector2(2f, -3.4f) };
+            List<Step.GlowSite> kept = Step.ClearOfLamps(sites, lamps, 2.5f);
+            Assert.That(kept.Count, Is.EqualTo(1));
+            Assert.That(kept[0].Foot.x, Is.EqualTo(-6f));
+            Assert.That(Step.ClearOfLamps(sites, lamps, 0f).Count, Is.EqualTo(2));
+            Assert.That(Step.ClearOfLamps(sites, new List<Vector2>(), 2.5f).Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void NightGlass_WithNoClock_ShowsTheGlassLit()
+        {
+            var go = new GameObject("glass");
+            try
+            {
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.enabled = false;
+                var glass = go.AddComponent<NightGlass>();
+                glass.Bind(sr);
+                Assert.That(glass.IsLit, Is.True);
+                Assert.That(sr.enabled, Is.True);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void AFootprint_TurnsWithTheFacing()
         {
             Vector2[] east = Step.FootprintWall(4f, 2f, 6);
@@ -133,6 +181,30 @@ namespace HiddenHarbours.Tests.EditMode
                     foreach (Step.GlowSite s in sites) Assert.That(s.Rise, Is.GreaterThanOrEqualTo(0f), row.Id);
                 }
             Assert.That(overlays, Is.GreaterThan(0), "no placed row has a lit-window overlay");
+        }
+
+        [Test]
+        public void EveryLitOverlay_IsLitGlassOverTheNight_HiddenInTheSceneFile()
+        {
+            Assert.That(Step.Fittings().PlaceLitGlass, Is.True);
+            SceneYaml scene = SceneYaml.Parse(Text);
+            int glass = 0;
+            foreach (Step.ScenePlan plan in Step.PlanScenes())
+                foreach (var (row, art) in plan.Placed)
+                {
+                    if (art.Glow == null) continue;
+                    Doc piece = scene.Docs.Single(d => d.ClassId == 1 && !d.Stripped && d.Field("m_Name") == row.Id);
+                    HashSet<long> under = scene.SubtreeOf(piece.FileId);
+                    Doc go = scene.Docs.SingleOrDefault(d => d.ClassId == 1 && under.Contains(d.FileId) && d.Field("m_Name") == Step.LitGlassName);
+                    Assert.That(go, Is.Not.Null, row.Id + " has no lit glass");
+                    Doc sr = scene.Docs.Single(d => d.ClassId == 212 && d.Text.Contains("m_GameObject: {fileID: " + go.FileId + "}"));
+                    Assert.That(sr.Field("m_Enabled"), Is.EqualTo("0"), row.Id + ": the scene file shows the day");
+                    Assert.That(sr.Field("m_SortingOrder"), Is.EqualTo(SceneLight.MaxSortingOrder.ToString()), row.Id + ": over the darkness");
+                    Assert.That(scene.Docs.Any(d => d.ClassId == 114 && d.Text.Contains("m_GameObject: {fileID: " + go.FileId + "}")
+                        && d.Text.Contains("_glass: {fileID: " + sr.FileId + "}")), Is.True, row.Id + ": no NightGlass drives it");
+                    glass++;
+                }
+            Assert.That(glass, Is.GreaterThan(0), "no placed row draws lit glass");
         }
 
         [Test]

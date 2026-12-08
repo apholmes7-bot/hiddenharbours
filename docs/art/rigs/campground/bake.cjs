@@ -16,10 +16,18 @@ function drawnElsewhere() { const out = {};
   return out; }
 /* the court's floodlights stand where that kit draws their heads: its sidecar's lamps, in the frame the row shows (dir 4), which is the
    frame the key scene step reads a sidecar light in (it turns a light by the row's dir less 4). The colour stays the court floodlight's own in the
-   region's fittings (KeySceneFittings.asset keys each light's look by its colour); the game's lamp palette tints it by kind. */
+   region's fittings (KeySceneFittings.asset keys each light's look by its colour); the game's lamp palette tints it by kind.
+   Reach: a court flood throws its light across the court to the nearest pole opposite (the sidecar's 9 m stopped short of the court's middle,
+   which every pole stands about 10 m from, so the corners were lit and the middle dark). With the flood's near-linear fall-off the four pools
+   then overlap over the whole playing surface. Strength: the same lamp spread over the wider pool, so the sidecar's strength scales by the
+   ratio of the two pools' areas (its reach over the new reach, squared); four overlapping pools at the sidecar's full strength blew the
+   middle of the court to white. */
 const COURT_FLOOD_COLOUR = '#f6f0dc';
+function courtFloodReach(l, all) { return Math.min(...all.filter(o => o !== l).map(o => Math.hypot(o.at[0] - l.at[0], o.at[1] - l.at[1]))); }
 function courtLights() { const side = JSON.parse(fs.readFileSync(path.join(L.ROOT, MB, 'gameplay/tennisCourt.gameplay.json'), 'utf8'));
-  return side.lights.map(l => ({ at: [l.at[0], l.at[1], l.heightM], kind: l.kind, colour: COURT_FLOOD_COLOUR, reachM: l.light.radiusM, intensity: l.light.intensity, when: 'dusk', castsShadows: true })); }
+  return side.lights.map(l => { const reach = courtFloodReach(l, side.lights);
+    return { at: [l.at[0], l.at[1], l.heightM], kind: l.kind, colour: COURT_FLOOD_COLOUR, reachM: +reach.toFixed(2),
+      intensity: +(l.light.intensity * (l.light.radiusM / reach) ** 2).toFixed(3), when: 'dusk', castsShadows: true }; }); }
 const CFG = {
   scene: 'keyscene.nmc_campground', prefix: 'NmcCamp', manifest: 'NmcCampground.sprites.json', generatedBy: 'campground/bake.cjs',
   record: path.join(L.ROOT, 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset'),

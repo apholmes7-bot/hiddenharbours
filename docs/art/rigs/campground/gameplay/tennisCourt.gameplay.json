@@ -28,8 +28,8 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
@@ -41,8 +41,8 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
@@ -54,8 +54,8 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
@@ -67,8 +67,8 @@
      ],
      "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     }
