@@ -1,5 +1,5 @@
 ## What & why
-The villagers' own outfits now reach the villagers in the engine. All 25 designed outfits are baked (a visual and a mesh skin each), each villager's build wears its outfit, and a named, idempotent layer-refresh step (`VillagerOutfits`) is ready to re-point the placed villagers in St Peters and Nine Mile Creek. The step has only been dry-run; neither scene file is changed in this PR. The outfit rule still holds: an outfit changes clothes, never the person. `bottom` (the lower garment) now counts as clothes.
+The villagers' own outfits now reach the villagers in the engine. All 25 designed outfits are baked (a visual and a mesh skin each), each villager's build wears its outfit, and a named, idempotent layer-refresh step (`VillagerOutfits`) re-points the ten placed villagers in St Peters and Nine Mile Creek. The step is applied to both scene files in this PR, as text patches; nothing else in either scene changes. The outfit rule still holds: an outfit changes clothes, never the person. `bottom` (the lower garment) now counts as clothes.
 
 **Backlog item:** villager outfits, follow-up to the outfit kit
 **Pillar(s) served:** P3 Living Working Coast
@@ -38,13 +38,13 @@ The villagers' own outfits now reach the villagers in the engine. All 25 designe
   - Kept off the oars: Claudette Boudreau. Her right forearm comes 1.2 cm from her torso at the oars' rest. `StanceForMode` gives her the balance stance instead of the oars.
   - A test pins the flags on every skin against the lists, and checks that no base body is ever kept off.
   - The tiller and oars sweeps skip the flagged skins: 4 at the tiller, 1 at the oars.
-- Layer refresh `VillagerOutfits` (`StPetersLayerRefresh.VillagerOutfits.cs`, runner `VillagerOutfitsRefresh`, menu `World > Villager Outfits (dry run)`):
+- Layer refresh `VillagerOutfits` (`StPetersLayerRefresh.VillagerOutfits.cs`, runner `VillagerOutfitsRefresh`, menus `World > Villager Outfits (dry run)` and `(apply)`, batch entries `DryRunBatch` and `ApplyBatch`):
   - For each placed villager whose build wears an outfit, it re-points the `IsoCharacterSprite` visual and the renderer's first cell.
   - It adds or removes `CastFigureColours` as the build needs.
   - Nothing else is touched, and a second plan is empty.
 - Seated tiller pose: when the shoulders turn to make room for an arm, the head turns back by the same angle, so it keeps looking into the turn.
 
-### Dry run (not applied)
+### Applied to the scenes
 | Scene | Step | Documents edited / added | Who |
 |---|---|---|---|
 | St Peters | `VillagerOutfits` (IslandInhabitants) | 5 / 1 | Marguerite LeBlanc, Eileen Doiron, Junior Poirier, Rose MacIsaac; Marguerite gets the person-colour component |
@@ -54,12 +54,12 @@ The villagers' own outfits now reach the villagers in the engine. All 25 designe
 | Nine Mile Creek | boat-gear keeper | 2 / 1 | Lionel Cormier |
 | Nine Mile Creek | fishing-gear keeper | 1 / 0 | Bernadette Pitre |
 
-Odile Marchand is not placed in either scene, and neither are Monique, Angus, Theresa, Dougie, Rene, Paul or Claudette.
+Ten villagers re-pointed: six in St Peters, four in Nine Mile Creek. A second plan after applying is empty on both scenes. Odile Marchand is not placed in either scene, and neither are Monique, Angus, Theresa, Dougie, Rene, Paul or Claudette.
 
 ## How I tested
-- Full EditMode suite: 26,042 total, 25,982 passed, 37 failed, 23 skipped. Of the 37, 36 are the known tests that need a graphics device in batch mode (interior and facet render plates, waterline acceptance). The other one is the keepers scene test, listed under "Open". The tiller self-clip test now passes on every hull.
-- Focused run over the touched tests: 1,105 total, 1,101 passed, 4 skipped.
-  - Covered: tiller, oars, seated-helm contract, landing-stow, clip-state map, outfits, creator contract, def identity.
+- Full EditMode suite, before the scenes were applied: 26,042 total, 25,982 passed, 37 failed, 23 skipped. Of the 37, 36 are the known tests that need a graphics device in batch mode (interior and facet render plates, waterline acceptance). The 37th was the keepers scene test, which waited on the scene step.
+- Focused run after applying the scenes, on the latest main: 1,027 total, 1,023 passed, 0 failed, 4 skipped.
+  - Covered: content validation, def identity, outfits, the villager-outfits step, tiller, oars, seated-helm contract, landing-stow, clip-state map, creator contract, Basil outfit, `StPetersKeepersTests` (5 of 5, now passing) and `RegionSeamAuditTests` (44 of 44).
 - New tests:
   - `CastRamps_PaintInTheHost_AndTheRigFileIsUntouched`;
   - `KeptOffASeat_IsWhatTheBakeWroteOnTheSkin_AndNeverABaseBody`;
@@ -78,6 +78,15 @@ Odile Marchand is not placed in either scene, and neither are Monique, Angus, Th
 - Engine line-up (`VillagerOutfitsLineupPlatePlayTests`, opt-in): St Peters at noon. All 25 villagers plus Basil and Hubert stand on the wharf deck, all drawn as meshes.
   - `lineup-game-zoom.png`: the game's own zoom.
   - `lineup-row-a-3x.png` and `lineup-row-b-3x.png`: each row at 3x.
+- Villagers in place (`VillagersInPlacePlatePlayTests`, opt-in): each of the ten where its scene puts it at noon, with the player stood a step beside so an indoor villager is seen through the room's cutaway. All ten are drawn as meshes.
+  - `in-place/in-place-sheet-3x.png`: all ten at 3x.
+  - `in-place/<scene>-<name>-game-zoom.png` and `-3x.png`: one pair each.
+- What reads badly in place:
+  - Rose MacIsaac: maroon apron on the dark slate floor of her kitchen; low contrast, she reads as a dark shape.
+  - Wendell Arsenault: dark coat on dark gravel; only his red cap carries him at 1x.
+  - Junior Poirier: stands in tall grass at the field edge; the grass hides his legs.
+  - Lionel Cormier and Bernadette Pitre: the counter hides each of them below the waist, so they read by cap and top alone. Lionel's red cap and dark coat read like Wendell's.
+  - Marguerite, Eileen, Ginny, Alban and Hector read cleanly.
 - Tiller sheet (`VillagerTillerPlatePlayTests`, opt-in): `tiller/tiller-before-after-girth.png`.
   - Three rows: before, after the head change, and with the girth rule. The three long skirts are added at the bottom.
   - Fisher and Alban Doucet sit. Angus, Rene and Wendell stand at the helm, kept off the tiller.
@@ -92,19 +101,18 @@ Odile Marchand is not placed in either scene, and neither are Monique, Angus, Th
 - **Ginny / Rose:** a red apron against a maroon one, both over a long skirt; close at 1x, apart at 3x.
 
 ### Open (not fixed here)
-- `StPetersKeepersTests.TheScene_HoldsExactlyTheKeepersTheirStepWouldWrite_AndTheInteractorTalksToThem` stays red until the scene step is applied. `VillagerOutfitsRefreshTests` applies the dry run in memory and proves the keepers step then has nothing left to write.
 - On the outboard dory the standing-helm fallback has no grip of its own. Angus, Rene and Wendell stand amidships with their hands out at wheel height, not on the tiller. It reads as standing, not steering.
-- The girth slide is solved each frame from the steer angle, so a broad figure may shift by up to the cap as the tiller swings. A fixed slide per skin, its worst case over the sweep, would remove that.
+- Known limit: Alban Doucet shuffles slightly along the bench on the two punts as the tiller swings. He is the only figure that slides at all (on the dory nobody slides), by 0 to 3 cm with the steer. A fixed slide does not work for him: held at his worst case of 3 cm, the tiller passes up to 3 mm inside him at 6 to 8 degrees of steer.
 - The long skirts' hem strip below the dory's bottom edge (above).
 
 ## Definition of Done
 - [x] Meets the item's acceptance criteria (all outfits in the engine without weakening the outfit rule for the person)
 - [x] Obeys the ten project rules
-- [ ] Tests pass locally: every test passes apart from the 36 that need a graphics device and the one keepers scene test listed under "Open"
+- [x] Tests pass locally: the focused run is green; the full suite's only failures are the 36 tests that need a graphics device
 - [x] `Data/` changed: content validation passes
 - [x] No stray files; new binaries are LFS-tracked
 - [x] Docs updated (outfit kit README and audit)
-- [x] Leaves a working, playable build (the scene step is not applied, so the scenes draw as before)
+- [x] Leaves a working, playable build (both scenes load and draw the ten in their outfits)
 
 ## Notes for reviewers
 - `RowingTargets` (Core) gains the tiller bar end and the girth cap and direction; `CharacterSkinDef` (Core) gains the two kept-off flags. Both are additive.

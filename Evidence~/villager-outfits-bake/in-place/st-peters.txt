@@ -1,0 +1,7 @@
+StPeters at 12.00 h
+MargueriteLeBlanc: active True, at (2.03, 27.91), mesh charskin.marguerite_leblanc, visual visual.marguerite_leblanc_iso, person colours
+EileenDoiron: active True, at (-11.40, 33.74), mesh charskin.eileen_doiron, visual visual.eileen_doiron_iso
+JuniorPoirier: active True, at (-55.00, 2.50), mesh charskin.junior_poirier, visual visual.junior_poirier_iso
+RoseMacIsaac: active True, at (16.68, 41.04), mesh charskin.rose_macisaac, visual visual.rose_macisaac_iso
+AuntGinny: active True, at (4.00, 11.00), mesh charskin.aunt_ginny, visual visual.aunt_ginny_iso
+AlbanDoucet: active True, at (207.40, 56.90), mesh charskin.alban_doucet, visual visual.alban_doucet_iso, person colours

@@ -1,0 +1,5 @@
+NineMileCreek at 12.00 h
+WendellArsenault: active True, at (93.41, 123.15), mesh charskin.wendell_arsenault, visual visual.wendell_arsenault_iso
+HectorBernard: active True, at (198.00, 88.50), mesh charskin.hector_bernard, visual visual.hector_bernard_iso
+LionelCormier: active True, at (-146.50, 236.09), mesh charskin.lionel_cormier, visual visual.lionel_cormier_iso, person colours
+BernadettePitre: active True, at (-298.10, 123.91), mesh charskin.bernadette_pitre, visual visual.bernadette_pitre_iso
