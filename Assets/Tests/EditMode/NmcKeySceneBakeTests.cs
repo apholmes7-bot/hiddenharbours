@@ -33,11 +33,11 @@ namespace HiddenHarbours.Tests.EditMode
             "structure.nmc_the_falls_water", "structure.nmc_falls_deck", "structure.nmc_falls_deck_landing",
             "prop.nmc_lookout_rail", "prop.nmc_lookout_bench", "prop.nmc_falls_sign",
         };
-        // Re-counted from the manifest: the record has 52 kit pieces on 34 sprites; 12 sprites (12 pieces) are held back
-        // until the kit draws them to the look rules (the eleven boardwalk runs, the river deck), so 40 pieces on 22 sprites.
-        const int TownBridgePlacements = 40;
-        const int TownBridgeSprites = 22;
-        const int TownBridgeHeld = 12;
+        // Re-counted from the manifest: the record has 52 kit pieces on 34 sprites. The twelve once held back (the eleven
+        // boardwalk runs, the river deck) are drawn to the look rules now, so none is held.
+        const int TownBridgePlacements = 52;
+        const int TownBridgeSprites = 34;
+        const int TownBridgeHeld = 0;
         const string BridgeId = "structure.nmc_route91_bridge";
 
         [Serializable]

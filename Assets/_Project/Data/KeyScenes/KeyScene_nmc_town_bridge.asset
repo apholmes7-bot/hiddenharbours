@@ -52,7 +52,7 @@ MonoBehaviour:
     - Key: nmc.emits
       Value: '"o.lit from the lamp rule (dusk to dawn)"'
     - Key: nmc.lights
-      Value: '[{"at":[-5.07,-7.2,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[-3.99,-7.2,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[3.99,-7.2,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[5.07,-7.2,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[-5.07,4.3,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[-3.99,4.3,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[3.99,4.3,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[5.07,4.3,10.08],"reachM":6.5,"intensity":0.85,"colour":"#ffcf86","when":"dusk"},{"at":[-4.51,-17.5,8.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[4.51,-17.5,8.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[-4.51,17.5,8.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[4.51,17.5,8.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"}]'
+      Value: '[{"at":[-4.53,-0.03,4.08],"reachM":7,"intensity":0.8,"colour":"#ffcb7e","when":"dusk"},{"at":[4.53,-0.03,4.08],"reachM":7,"intensity":0.8,"colour":"#ffcb7e","when":"dusk"},{"at":[-4.53,7.36,4.08],"reachM":7,"intensity":0.8,"colour":"#ffcb7e","when":"dusk"},{"at":[4.53,7.36,4.08],"reachM":7,"intensity":0.8,"colour":"#ffcb7e","when":"dusk"},{"at":[-4.51,-6.65,2.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[4.51,-6.65,2.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[-4.51,15.85,2.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"},{"at":[4.51,15.85,2.16],"reachM":4,"intensity":0.7,"colour":"#ffcf86","when":"dusk"}]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_town_bridge
     - Key: nmc.type
@@ -2331,135 +2331,91 @@ MonoBehaviour:
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
-    ReachMetres: 6.5
-    At: {x: -5.07, y: -7.2, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
+    ReachMetres: 7
+    At: {x: -4.53, y: -0.03, z: 4.08}
+    Colour: '#ffcb7e'
+    Intensity: 0.8
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
-    ReachMetres: 6.5
-    At: {x: -3.99, y: -7.2, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
+    ReachMetres: 7
+    At: {x: 4.53, y: -0.03, z: 4.08}
+    Colour: '#ffcb7e'
+    Intensity: 0.8
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
-    ReachMetres: 6.5
-    At: {x: 3.99, y: -7.2, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
+    ReachMetres: 7
+    At: {x: -4.53, y: 7.36, z: 4.08}
+    Colour: '#ffcb7e'
+    Intensity: 0.8
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
-    ReachMetres: 6.5
-    At: {x: 5.07, y: -7.2, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
+    ReachMetres: 7
+    At: {x: 4.53, y: 7.36, z: 4.08}
+    Colour: '#ffcb7e'
+    Intensity: 0.8
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
-  - PieceId: structure.nmc_route91_bridge
-    Preset: 
-    Pool: 0
-    ReachMetres: 6.5
-    At: {x: -5.07, y: 4.3, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
-    When: dusk
-    WhoLights: 
-    Budget: 0
-    Note: 
-  - PieceId: structure.nmc_route91_bridge
-    Preset: 
-    Pool: 0
-    ReachMetres: 6.5
-    At: {x: -3.99, y: 4.3, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
-    When: dusk
-    WhoLights: 
-    Budget: 0
-    Note: 
-  - PieceId: structure.nmc_route91_bridge
-    Preset: 
-    Pool: 0
-    ReachMetres: 6.5
-    At: {x: 3.99, y: 4.3, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
-    When: dusk
-    WhoLights: 
-    Budget: 0
-    Note: 
-  - PieceId: structure.nmc_route91_bridge
-    Preset: 
-    Pool: 0
-    ReachMetres: 6.5
-    At: {x: 5.07, y: 4.3, z: 10.08}
-    Colour: '#ffcf86'
-    Intensity: 0.85
-    When: dusk
-    WhoLights: 
-    Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
     ReachMetres: 4
-    At: {x: -4.51, y: -17.5, z: 8.16}
+    At: {x: -4.51, y: -6.65, z: 2.16}
     Colour: '#ffcf86'
     Intensity: 0.7
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
     ReachMetres: 4
-    At: {x: 4.51, y: -17.5, z: 8.16}
+    At: {x: 4.51, y: -6.65, z: 2.16}
     Colour: '#ffcf86'
     Intensity: 0.7
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
     ReachMetres: 4
-    At: {x: -4.51, y: 17.5, z: 8.16}
+    At: {x: -4.51, y: 15.85, z: 2.16}
     Colour: '#ffcf86'
     Intensity: 0.7
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_route91_bridge
     Preset: 
     Pool: 0
     ReachMetres: 4
-    At: {x: 4.51, y: 17.5, z: 8.16}
+    At: {x: 4.51, y: 15.85, z: 2.16}
     Colour: '#ffcf86'
     Intensity: 0.7
     When: dusk
     WhoLights: 
     Budget: 0
-    Note: 
+    Note: at the drawn deck (ADR 0042), where the picture puts the lamp, and its height above the deck
   - PieceId: structure.nmc_river_deck
     Preset: 
     Pool: 0
