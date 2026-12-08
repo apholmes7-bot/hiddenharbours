@@ -174,11 +174,13 @@ namespace HiddenHarbours.App.Editor
                 root = PrefabUtility.LoadPrefabContents(PrefabPath);
                 for (int i = root.transform.childCount - 1; i >= 0; i--)
                     UnityEngine.Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
-                // Keep the one SpriteRenderer, YSortSprite and PolygonCollider2D in place (their file ids too, so a
-                // re-bake changes only what the art changed); anything else, and any extra copy, goes.
+                // Keep the one SpriteRenderer, YSortSprite, PolygonCollider2D and ContactShade in place (their file
+                // ids and the shade's tuned values too, so a re-bake changes only what the art changed); anything
+                // else, and any extra copy, goes.
                 var keep = new HashSet<Component>
                 {
                     root.GetComponent<SpriteRenderer>(), root.GetComponent<YSortSprite>(), root.GetComponent<PolygonCollider2D>(),
+                    root.GetComponent<ContactShade>(),
                 };
                 foreach (Component c in root.GetComponents<Component>().Where(c => !(c is Transform) && !keep.Contains(c)).ToArray())
                     UnityEngine.Object.DestroyImmediate(c);
@@ -198,6 +200,10 @@ namespace HiddenHarbours.App.Editor
             poly.offset = Vector2.zero;
             poly.pathCount = 1;
             poly.SetPath(0, FootprintScreen(bake.dir));
+            // Her contact shade: no authored footprint, so the shade takes the polygon above, the kit's own
+            // footprint. Roundness and weight are the component's data (a hull: fully rounded ends, solid on the
+            // grass); a kept shade keeps whatever they were tuned to.
+            GetOrAdd<ContactShade>(root).FootprintSize = Vector2.zero;
 
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool ok);
             if (existed) PrefabUtility.UnloadPrefabContents(root);
