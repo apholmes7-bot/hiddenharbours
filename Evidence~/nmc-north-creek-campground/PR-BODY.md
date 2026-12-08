@@ -66,7 +66,7 @@ Kit checks (node, no Unity), on the merged tip:
 - campground kit: 26/26
 - missing buildings kit: 344/344, re-bake byte-identical
 
-EditMode, focused, on the applied scene and merged tip: 990 run, 989 passed, 0 failed, 4 skipped (the one failure on the first pass was the set piece intake pin of the comfort station sidecar; fixed, and that class re-ran 25/25). The run covered:
+EditMode, focused, on the applied scene and merged tip: 990 run: 986 passed, 0 failed, 4 skipped (the one failure on the first pass was the set piece intake pin of the comfort station sidecar; fixed, and that class re-ran 25/25). The run covered:
 - key scene pieces, fittings and bake
 - region seams
 - night colour
