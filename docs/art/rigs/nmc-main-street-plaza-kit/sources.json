@@ -12,7 +12,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
-   "sha256Lf": "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"
+   "sha256Lf": "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"
   },
   {
    "path": "docs/art/rigs/plaza-stores/nmcStores.js",
@@ -40,7 +40,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-main-street-plaza-kit/nmcTownProps.js",
-   "sha256Lf": "f94e8b96873a923fb556bb4e8b96cddb61b3b2bc00bb2fce31b9893466709bd7"
+   "sha256Lf": "c9bf1a832bd1e7b2bf9689b76a39370ceccea865e2c1d3b3c69e02f10a25952a"
   }
  ],
  "records": [
@@ -74,7 +74,7 @@
   "msBlock_20c0b6_night.png": "1cc0c3b40751b79afeea8d7ae1b4fffaaa3eb0628701017bb8e81c5036965e08",
   "msBlock_df0c7b.png": "fa6a81f7eed8a8eb101f4902804eebb6c6af81c6df937766e33a4cc8d79ddda9",
   "msBlock_df0c7b_night.png": "c1c194fe7936ae868f616520679878cb681bdb1d08549d413b5d615fc344f8e5",
-  "msBlock_1471e2.png": "758cb78ae728e9de80f3511384a2255df34597b9199558ef78f5452b60c3fb8b",
+  "msBlock_1471e2.png": "49c119d99dbb7e4c793500db7c972645da98dfbce8a3bb367df2a45bbbcde39f",
   "msBlock_1471e2_night.png": "ca04cc538e1487274690af79038c6f731c477ba42f16869bd22d8a8d672b76a4",
   "msBlock_6c2360.png": "e6636ee285e26e467e144e23139805b1fe57cf1adbb3c5fe58e271b224919721",
   "msBlock_6c2360_night.png": "451b703a840824b577b5afd833a29ca54922d88749d728b698ef5aecce46ff78",

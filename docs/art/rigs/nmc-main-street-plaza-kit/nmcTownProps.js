@@ -242,11 +242,12 @@
   for (const kind of Object.keys(STORE_SIGNS)) { const own = B[kind]; if (!own || own.signLamps) continue;
     B[kind] = function (C) { own(C); redrawWords(C, kind); if (C.s.cut || C.s.o.signLamps === false) return; for (const [e, n, z] of STORE_SIGNS[kind]) goose(C, e, n, z + 0.3); }; B[kind].signLamps = true; }
 
-  /* a main-street block whose sign is a frieze board across its front (the post office): the same two goosenecks over the board.
+  /* a main-street block whose sign is a frieze board across its front (the post office): the same two goosenecks over the board,
+     at three eighths of its span either side of the middle, clear of the centred word (at a quarter they hung over its first and last letters).
      The board's place is the delivered builder's own: its head at the first floor's height less 0.13, on the front at n -0.12. */
   { const own = B.msBlock; if (own && !own.signLamps) { B.msBlock = function (C) { own(C); const o = C.s.o; if (!o.frieze || o.signLamps === false) return;
       const w = o.w || 8, z = ((o.fl || [4.3])[0]) - 0.13, span = w - 0.8 - (o.cham || 0) - (o.chamW || 0), mid = ((o.chamW || 0) - (o.cham || 0)) / 2;
-      for (const t of [-0.25, 0.25]) goose(C, mid + span * t, -0.12, z + 0.3); }; B.msBlock.signLamps = true; } }
+      for (const t of [-0.375, 0.375]) goose(C, mid + span * t, -0.12, z + 0.3); }; B.msBlock.signLamps = true; } }
 
   /* String lights (ruled 12-05): the game draws the bulbs and their light, from two end points, a count and a colour list. So each
      delivered builder's bulbs and their little lamps come out of its model here, and what they were is kept on C.strings. A run of

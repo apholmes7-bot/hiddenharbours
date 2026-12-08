@@ -97,7 +97,7 @@
   0,
   0
  ],
- "dotsFlattened": 2758,
+ "dotsFlattened": 2766,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 6.4,
  "walk": "solid",
@@ -134,7 +134,7 @@
  "lights": [
   {
    "at": [
-    -1.987,
+    -2.981,
     -0.7
    ],
    "z": 4.57,
@@ -144,13 +144,13 @@
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
-    86,
+    55,
     257
    ]
   },
   {
    "at": [
-    1.988,
+    2.981,
     -0.7
    ],
    "z": 4.57,
@@ -160,7 +160,7 @@
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
-    214,
+    245,
     257
    ]
   }
