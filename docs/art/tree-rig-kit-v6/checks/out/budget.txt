@@ -1,6 +1,6 @@
 ok    RGBA32 = 4 B/px, snow as R8 = 1 B/px. Pass 4 per season with its own maps: albedo mask normal wind phase + snow = 21 B/px; a borrowed-map autumn = 4 B/px.
 ok    Pass 6 per shape: albedo mask normal form + snow = 17 B/px (lean: 13 B/px once the engine colours from the ramp table and drops the albedo sheet).
-ok    RedSpruce: pass 4 cell 244x332, 12 sheets, 324032 px a sheet, 12.98 MB for 3 seasons  ->  pass 6 cell 168x317, 5 sheets + a 24x2 ramp table, 213024 px a sheet, 3.45 MB (lean 2.64 MB) for 2 states
-ok    RedMaple: pass 4 cell 301x321, 13 sheets, 386484 px a sheet, 16.95 MB for 3 seasons  ->  pass 6 cell 231x306, 20 sheets + a 24x6 ramp table, 282744 px a sheet, 18.34 MB (lean 14.02 MB) for 6 states
-ok    Tamarack: pass 4 cell 207x269, 13 sheets, 222732 px a sheet, 9.77 MB for 3 seasons  ->  pass 6 cell 139x258, 20 sheets + a 24x5 ramp table, 143448 px a sheet, 9.30 MB (lean 7.11 MB) for 5 states
-ok    three species, mature: pass 4 39.70 MB  ->  pass 6 31.09 MB (lean 23.78 MB)
+ok    RedSpruce: pass 4 cell 244x332, 12 sheets, 324032 px a sheet, 12.98 MB for 3 seasons  ->  pass 6 cell 176x321, 5 sheets + a 24x2 ramp table, 225984 px a sheet, 3.66 MB (lean 2.80 MB) for 2 states
+ok    RedMaple: pass 4 cell 301x321, 13 sheets, 386484 px a sheet, 16.95 MB for 3 seasons  ->  pass 6 cell 239x310, 20 sheets + a 24x6 ramp table, 296360 px a sheet, 19.22 MB (lean 14.70 MB) for 6 states
+ok    Tamarack: pass 4 cell 207x269, 13 sheets, 222732 px a sheet, 9.77 MB for 3 seasons  ->  pass 6 cell 147x262, 20 sheets + a 24x5 ramp table, 154056 px a sheet, 9.99 MB (lean 7.64 MB) for 5 states
+ok    three species, mature: pass 4 39.70 MB  ->  pass 6 32.87 MB (lean 25.14 MB)

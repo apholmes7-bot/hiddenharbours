@@ -1,2 +1,3 @@
-ok    most distinct normals on one clump: 5 (5 faces)
+ok    most distinct normals on one leaf: 1 (one)
+ok    most distinct normals on one mass's dark between the leaves: 1 (one)
 ok    most distinct lit tones of one material on one tree, over five skies: 4 (bands: 4)

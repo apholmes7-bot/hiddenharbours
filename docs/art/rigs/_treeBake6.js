@@ -1,5 +1,6 @@
 /* Hidden Harbours — TREE BAKE harness, PASS 6.  Beside _treeBake.js (pass 3's harness, untouched).
      (0,eval)(await readFile('Art/treeIsoRig4.js'));   // pass 6 takes its tree forms from the live rig
+     (0,eval)(await readFile('Art/treeMaps4.js'));     // ... and its leaves and their traced shadow from the live rig's maps
      (0,eval)(await readFile('Art/treeIsoRig6.js'));
      (0,eval)(await readFile('Art/_treeBake6.js'));
      await TREE_BAKE6({ writePng, writeText, log });            // Node: raw RGBA buffers

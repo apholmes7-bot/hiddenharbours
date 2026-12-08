@@ -16,6 +16,9 @@ game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three
 Species in this pass: **RedSpruce, RedMaple, Tamarack**, all four stages, four variants. The other seven are not
 built; an unknown key throws.
 
+Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4.js` are loaded before
+`treeIsoRig6.js` (the checks, the proof script and the bake harness do this). None of the three is edited.
+
 ## Run it (Node 18+, no packages, no Unity)
 
     node docs/art/tree-rig-kit-v6/checks/run.js             # every check; exit 1 on a failure
@@ -42,7 +45,7 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 
 | Addition | Where | What it is |
 |---|---|---|
-| `_form` sheet | per shape | R: the clump centre's east offset from the trunk, 128 = on the trunk, one step = 1/8 true metre. G: the clump centre's height above the ground, same step. B: material index in the high four bits, self-shadow step (0, 1, 2) in the low four. A: the clump's turn order, 1 first to 254 last; 0 on wood. Wood writes its own pixel's east and height in half-metre steps. |
+| `_form` sheet | per shape | R: the leaf mass's centre, east offset from the trunk, 128 = on the trunk, one step = 1/8 true metre. G: the mass centre's height above the ground, same step. B: material index in bits 4-7, tone step in bits 2-3 (0 none, 1 one down, 2 two down, 3 one up), self-shadow step (0, 1, 2) in bits 0-1. A: the turn order, 1 first to 254 last; 0 on wood. Wood writes its own pixel's east and height in half-metre steps. |
 | ramp table `<Key>_ramps.png` | per species | 24 px wide, a row per state: four tones (shade, half, lit, key) for each of six materials (none, folA, folB, bark, twig, snow). |
 | shapes in place of seasons | sheet names | `<Key>_<stage>_<shape>` with shape `full`, `thin`, `fall`, `bare`. An evergreen has `full` only. |
 | states, year table, turn and stagger days | sidecar `STATES`, `YEAR`; `Trees6.json` | see The year below |
@@ -50,50 +53,68 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 | `CANOPY` keyed by shape | sidecar | pass 4 keyed it by season group |
 
 Changed meaning, same channel, same reader: mask R is the light BAND under the afternoon key (0, 85, 170, 255), not a
-ramp; mask B is flat per clump; the normal has one value per clump face; the snow byte takes three values (64, 128,
-200) plus 255 never; the albedo holds local colour only. Not produced: pass 4's packed wind word (leaf class, gap and
+ramp; mask B is flat per leaf mass; the normal has one value per leaf (and one per mass for the dark between its
+leaves); the snow byte takes three values (64, 128, 200) plus 255 never; the albedo holds local colour only. Not produced: pass 4's packed wind word (leaf class, gap and
 stamp ids in wind B, A and phase A). `TreeRig6.channel(fr, 'wind' | 'phase')` gives pass 4's lean, sway, wave, play
 and depth, flat per clump, on request; pass 6 does not need the sheets, since the same numbers come out of form R, G,
 A and mask B.
 
 ## The light, in plain words
 
-**Form.** Pass 6 does not grow its own trees. It asks the live rig (`treeIsoRig4.js`, loaded first, never edited) for
-the summer tree of the same species, variant and size and takes its limbs and leaf masses as they are; each pass 4
-leaf mass is one pass 6 clump. So silhouette, fork, visible limbs, sky gaps, root flare and true height are pass 4's:
-measured over ten height slices they agree to a pixel or two (mature maple 262 px against 263; spruce 308 against
-308; tamarack 242 against 242). The bare, thin and fall shapes are the same skeleton with a twig to each leaf mass.
+**Form.** Pass 6 does not grow its own trees. It asks the live rig (`treeIsoRig4.js`, never edited) for the summer
+tree of the same species, variant and size and takes its limbs as they are, and asks `treeMaps4.js` for that tree's
+rest frame and takes its leaf masses and its leaves as they are. So silhouette, fork, visible limbs, sky gaps, root
+flare and true height are pass 4's: mature variant 0 measures 308 x 120 px for the spruce, 263 x 176 for the maple
+and 242 x 75 for the tamarack in both passes, to the pixel. The bare, thin and fall shapes are the same skeleton with
+a twig to each leaf mass (fall keeps whole masses, thin keeps whole leaves).
 
-**Leaves.** Each clump is laid with pass 4's leaf stencils on a jittered lattice that rides the clump. A leaf is
-flat: it takes the one face and self-shadow step under its centre, and may be one step darker (never lighter),
-stored in `_form` blue bits 2-3. Then the no-single-pixel rule: every foliage pixel must sit in a 2 x 2 block of its
-own value or it takes a neighbour's, and an overhanging leaf pixel outside any 2 x 2 block of tree is removed. The
-`shapes` check fails on any single pixel of its own value; about 0.004% of foliage pixels remain as a one-pixel tab
-where four clusters meet at a point. Snow on foliage follows the same 2 x 2 rule.
+**Leaves.** Every leaf of pass 4 is a leaf of pass 6, at the same place, moved with its mass by the wind. A leaf is
+flat: one normal and one self-shadow step for the whole leaf. Pass 4's leaf detail comes across as tone steps in
+`_form` blue bits 2-3, applied by the lighter, never painted: a leaf's bottom row over another leaf is one step down
+(its seam); a contour where a nearer floret overlaps is one step down (two on a conifer, across masses); pass 4's
+tone break, leaf by leaf, is one step down or, less often, one step up; the dark between the leaves is its mass's
+normal one step down. Then the tidy: every leaf piece holds a 2 x 2 block of itself, or it folds into its neighbour;
+nothing the engine can tell apart is a single pixel (normal, material, step, self-shadow, turn order). Lines are
+allowed, dots never. The `shapes` check counts both and fails on either; both are 0 on every frame.
 
-**Light, by side.** A clump's face directions lean hard toward where the clump sits on the crown, so a tree has one
-lit side and one shaded side that follow the sun, and under-faces and clumps beneath others are a step darker.
+**One lit side, one shaded side.** A leaf's normal is BENT: its own facing blended with its mass's (a sphere fitted
+to the mass) and the crown's. Each species has its own blend (conifers lean harder on the mass, so each tier of a
+spruce and each tuft of a tamarack reads as a shelf, lit on top and shaded under). Under any sun the tree has one lit side and one shaded
+side, each mass is lit on the side the sun is on, and leaves turned away from the sun still pass a little light
+through (foliage only, never wood).
 
-Nothing is lit in the colour sheet. A crown is a modest number of clumps; each clump has five flat faces (top, left,
-front, right, under); every pixel of a face carries that face's single normal, tilted by where the clump sits on the
-crown, so the sun side of the tree is lighter as a whole. Per pixel the engine has:
+**Self-shadow.** Pass 4 traces a sun shadow through its own crown. Pass 6 takes that trace for five suns across a
+summer day (east, south-east, south, south-west, west), weights each by how much the leaf faces it, and mixes it
+with pass 4's sky visibility. Cut twice, that is the self-shadow step, 0, 1 or 2, in `_form` blue bits 0-1. It is
+the same under every sun, so it carries what a sun from above always does: the shade under each tier and in the
+heart of the crown. Which side is lit comes from the normals, not from this.
 
-- the face normal (`_normal`);
-- a self-shadow step, 0, 1 or 2: how many clumps stand over that point (`_form` B, low bits). Flat shapes cast by the
-  clumps above. It stays under cloud;
-- the material index (`_form` B, high bits) into the ramp table;
-- the clump's centre: east offset and height (`_form` R, G) and depth (`_mask` B). They are the same across the whole
-  clump, so any light that depends on position (a lamp) changes in whole clumps;
-- the clump's turn order (`_form` A), and the snow byte (`_snow`).
+**Wood.** Limbs and the trunk are drawn from the skeleton. Across a limb the normal steps in fifths of its radius,
+2 px at a time, with the limb's axis snapped to 16 directions, so a limb is lit on one side and shaded on the other
+in flat strips along its length. The trunk tapers and flares at the foot (pass 4's flare). Bark grain is pass 4's own
+rule and noise on pass 4's own pixel grid: plates on maple and tamarack, scales on spruce, one step down or up,
+keyed to the rest pose so the grain rides the bark when the tree sways. Wood takes its self-shadow from the same
+trace where pass 4 drew wood, is two steps down where pass 4 drew leaves in front of it or where crown closes over
+it within 6 px, and takes the shade of the crown above it everywhere else. Snow lies on limb tops only, never on the
+side of an upright bole.
 
-The sum: `exposure = sky x (how much the face sees the sky) x skyShade[step] + sun x max(0, normal . sun) x
-sunShade[step]`, cut at three thresholds into **four bands**: shade, half, lit, key. The tone is
-`ramp[state][material][band]`, times the sky's colour for that band (the shade colour in the low bands, the sun's
-colour in the high ones). That is the only quantisation and there is no gradient anywhere. A lamp lifts a face one or two
-bands and pulls its colour toward the lamp's own (a flat share per band, so lamp-lit foliage reads warm, not
-green) by the clump's distance and facing; a clump more than half a metre beyond the trunk, seen
-from the lamp, takes none. `TreeRig6.light()` is the reference: it reads only those values. It is for proof sheets,
-not for the game.
+**The sum.** Per pixel the engine has the normal (`_normal`), the self-shadow step and tone step and material index
+(`_form` B), the mass centre (`_form` R, G and `_mask` B, flat across the mass, so a lamp changes whole masses), the
+turn order (`_form` A) and the snow byte (`_snow`). Then
+
+    exposure = sky x (0.56 + 0.30 x up) x skyShade[shadow]
+             + sun x max(0, normal . sun) x sunShade[shadow] x 0.8
+             + (foliage turned away from the sun) sun x 0.40 x (-normal . sun)^0.7 x sunShade[shadow]
+
+with skyShade 1, 0.80, 0.60 and sunShade 1, 0.70, 0.40, cut at 0.28, 0.64 and 0.90 into **four bands**: shade, half,
+lit, key. The tone step moves the band: a step down always; a step up never lifts a leaf into the key band (the key
+is only for leaves the sun itself reaches, so no pale leaf sits alone in the shade) and is not applied under snow. The tone is
+`ramp[state][material][band]`, times the sky's colour for that band (the shade colour in the two low bands, the
+sun's colour in the two high ones). That is the only quantisation and there is no gradient anywhere. A lamp lifts a
+mass one or two bands and pulls its colour toward the lamp's own (a flat share per band, so lamp-lit foliage reads
+warm, not green), by the mass's distance and facing, never past 1.1 of the tone (so lamp-lit snow does not glare);
+a mass more than half a metre beyond the trunk, seen from the lamp, takes none. `TreeRig6.light()` is the reference: it
+reads only those values. It is for proof sheets, not for the game.
 
 ## The year
 
@@ -123,9 +144,15 @@ for the proof sheets.
 
 ## Palette
 
-`TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set**, for trees only. Its greens are pass 4's
-own ramp tones: one shared deep tone `t0` `#13241D`, then shade, mid and high per species (spruce `#19322C` `#284C3A`
-`#506E4F`; maple `#1D3622` `#305725` `#587939`; tamarack `#2C4025` `#4D6C2C` `#789040`). Leaf colours: dark red
+`TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set** (`PALETTE_EXTENSION`), for trees only.
+One shared deep tone `t0` `#13241D`; greens near pass 4's own, shade, mid and high per species (spruce `#19322C`
+`#284C3A` `#607655`; maple `#1D3622` `#305725` `#6E8345`; tamarack `#2C4025` `#43602A` `#789040`); bark, one ramp
+for all three, pass 4's shade grey, mid and lit browns (`#212525` `#382D24` `#6F5942`). Leaf colours: dark red
 `#7E2A20`, red `#A8432A`, orange `#C8752E`, yellow `#C1A040`, gold `#917A2C`. No ramp uses the master buoy red,
-orange or oilskin yellow, nor the old mint and lime tones. The master palette is not widened; that is decided once
-all ten species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
+orange or oilskin yellow, nor mint or lime tones. The master palette is not widened; that is decided once all ten
+species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
+
+Changed since the last version of this pull request: spruce high `#506E4F` → `#607655`, maple high `#587939` →
+`#6E8345`, tamarack mid `#4D6C2C` → `#43602A` (so a lit side reads under the game's light, and summer tamarack is
+not lime); bark is its own ramp `bk1` `bk2` `bk3` (pass 4's bark tones; it was the master tar, wood and drift); summer's second foliage ramp is now the same as the first on
+all three species (the lighter one read as a pale patch against the ground).

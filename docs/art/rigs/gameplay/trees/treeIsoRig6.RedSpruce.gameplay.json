@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "d0fc958b5738bd04e6aa1b1b85448701b7ed309cf2e6a7669951b7131b15ad4b",
+  "derivedFromRigSha256": "de0639c30a1e0a435c9a0e149c7db220b82568f67f13de5583a00757a7703d57",
   "species": "RedSpruce",
   "frame": {
     "units": "metres (scene)",
@@ -93,25 +93,25 @@
           "#13241D",
           "#19322C",
           "#284C3A",
-          "#506E4F"
+          "#607655"
         ],
         "folB": [
           "#13241D",
           "#19322C",
           "#284C3A",
-          "#284C3A"
+          "#607655"
         ],
         "bark": [
-          "#241A14",
-          "#241A14",
-          "#5A4632",
-          "#8A6F4E"
+          "#13241D",
+          "#212525",
+          "#382D24",
+          "#6F5942"
         ],
         "twig": [
-          "#241A14",
-          "#241A14",
-          "#5A4632",
-          "#8A6F4E"
+          "#13241D",
+          "#212525",
+          "#382D24",
+          "#6F5942"
         ],
         "snow": [
           "#6E7A80",
@@ -124,26 +124,26 @@
         "folA": [
           "#19322C",
           "#284C3A",
-          "#506E4F",
-          "#506E4F"
+          "#607655",
+          "#607655"
         ],
         "folB": [
           "#13241D",
           "#19322C",
           "#284C3A",
-          "#506E4F"
+          "#607655"
         ],
         "bark": [
-          "#241A14",
-          "#241A14",
-          "#5A4632",
-          "#8A6F4E"
+          "#13241D",
+          "#212525",
+          "#382D24",
+          "#6F5942"
         ],
         "twig": [
-          "#241A14",
-          "#241A14",
-          "#5A4632",
-          "#8A6F4E"
+          "#13241D",
+          "#212525",
+          "#382D24",
+          "#6F5942"
         ],
         "snow": [
           "#6E7A80",
@@ -176,25 +176,25 @@
       "true_height_m": 4.62,
       "SPRITE": {
         "cell_px": [
-          43,
-          82
+          51,
+          86
         ],
         "pivot_px": [
-          21,
-          73
+          25,
+          77
         ],
         "pad_below_px": 8,
         "rest_sheet_px": [
-          172,
-          82
+          204,
+          86
         ],
         "sway_sheet_px": [
-          172,
-          328
+          204,
+          344
         ],
         "fits_2048": true,
         "wind_pad_px": 6,
-        "trunk_anchor": 0.1098
+        "trunk_anchor": 0.1047
       },
       "TRUNK": {
         "shape": "circle",
@@ -233,25 +233,25 @@
       "true_height_m": 9.45,
       "SPRITE": {
         "cell_px": [
-          73,
-          148
+          81,
+          152
         ],
         "pivot_px": [
-          37,
-          143
+          41,
+          147
         ],
         "pad_below_px": 4,
         "rest_sheet_px": [
-          292,
-          148
+          324,
+          152
         ],
         "sway_sheet_px": [
-          292,
-          592
+          324,
+          608
         ],
         "fits_2048": true,
         "wind_pad_px": 11,
-        "trunk_anchor": 0.0338
+        "trunk_anchor": 0.0329
       },
       "TRUNK": {
         "shape": "circle",
@@ -275,7 +275,7 @@
           "base_m": 0.242,
           "top_m": 5.558,
           "walk_under": false,
-          "parts": 135
+          "parts": 132
         }
       },
       "LIGHT": {
@@ -290,25 +290,25 @@
       "true_height_m": 14.7,
       "SPRITE": {
         "cell_px": [
-          115,
-          225
+          123,
+          229
         ],
         "pivot_px": [
-          57,
-          220
+          61,
+          224
         ],
         "pad_below_px": 4,
         "rest_sheet_px": [
-          460,
-          225
+          492,
+          229
         ],
         "sway_sheet_px": [
-          460,
-          900
+          492,
+          916
         ],
         "fits_2048": true,
         "wind_pad_px": 15,
-        "trunk_anchor": 0.0222
+        "trunk_anchor": 0.0218
       },
       "TRUNK": {
         "shape": "circle",
@@ -326,13 +326,13 @@
           "plan_rect_m": [
             -1.23,
             1.234,
-            -0.99,
+            -0.819,
             0.687
           ],
-          "base_m": 1.127,
+          "base_m": 1.13,
           "top_m": 8.684,
           "walk_under": false,
-          "parts": 304
+          "parts": 267
         }
       },
       "LIGHT": {
@@ -347,25 +347,25 @@
       "true_height_m": 21,
       "SPRITE": {
         "cell_px": [
-          168,
-          317
+          176,
+          321
         ],
         "pivot_px": [
-          86,
-          312
+          90,
+          316
         ],
         "pad_below_px": 4,
         "rest_sheet_px": [
-          672,
-          317
+          704,
+          321
         ],
         "sway_sheet_px": [
-          672,
-          1268
+          704,
+          1284
         ],
         "fits_2048": true,
         "wind_pad_px": 20,
-        "trunk_anchor": 0.0158
+        "trunk_anchor": 0.0156
       },
       "TRUNK": {
         "shape": "circle",
@@ -383,13 +383,13 @@
           "plan_rect_m": [
             -1.956,
             1.805,
-            -1.379,
+            -0.905,
             1.043
           ],
           "base_m": 2.11,
           "top_m": 12.455,
           "walk_under": true,
-          "parts": 456
+          "parts": 368
         }
       },
       "LIGHT": {

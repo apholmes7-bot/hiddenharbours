@@ -1,24 +1,29 @@
-/* Hidden Harbours — TREE RIG, PASS 6: clump-built trees with stepped light, a year of states and a ground shadow.
+/* Hidden Harbours — TREE RIG, PASS 6: pass 4's trees with light from the game, a year of states and a ground shadow.
    A NEW pass beside pass 4 (treeIsoRig4.js ships, the game bakes from it, its hashes are pinned) and beside the
    pass 5 proposal (treeIsoRig5.js). Nothing reads this file yet. Species in this pass: RedSpruce, RedMaple, Tamarack.
 
    What pass 6 changes, in one line each:
-     FORM     A crown is a modest number of CLUMPS. Each clump has flat faces (top, three sides, under) and every
-              pixel of a face carries the face's one normal, so a moving sun gives three or four flat bands and
-              never a gradient. No leaf stencils, no per-pixel grain: the smallest foliage shape is 3 x 3 px.
-     LIGHT    Nothing is lit in the albedo. The engine gets, per pixel: a stepped normal, the clump's centre
-              (east offset and height above ground, the same value across the whole clump, so a lamp or any
-              other positional light bands per clump), a stepped self-shadow (clumps above shade clumps below),
-              and a material index into a small ramp table. light() below is the REFERENCE lighter the proof
-              sheets are drawn with; it reads only the baked channels.
+     FORM     Pass 4's own trees: its skeleton, its leaf masses and its leaves (TreeRig4 and TreeMaps4, read, never
+              edited), so silhouettes, forks, sky gaps and true heights are pass 4's. Every leaf is a flat cluster
+              of at least 2 x 2 px with one normal; nothing is a single pixel. The trunk tapers and flares.
+     LIGHT    Nothing is lit in the albedo. The engine gets, per pixel: a stepped normal (leaves BENT toward their
+              mass and crown, so any sun gives one lit side and one shaded side and shade under each tier), the
+              clump's centre (east offset and height above ground, the same value across the whole clump, so a
+              lamp or any other positional light bands per clump), a stepped self-shadow (pass 4's traced shadow
+              averaged over a day of suns), tone steps (seams, contours, bark plates) and a material index into
+              a small ramp table. light() below is the REFERENCE lighter the proof sheets are drawn with; it reads
+              only the baked channels.
      SEASONS  One skeleton per tree, the same in every state, so the tree never moves when the season does.
               Shapes: full, thin (leaf-out), fall (half the clumps gone, whole clumps), bare. Colour comes from a
               ramp table per state; a tree turns clump by clump (each clump carries its turn order), so no
               in-between sheet is baked. seasonAt() is the pure function of (species, year fraction, tree number).
-     SNOW     One threshold map per shape (pass 4's encoding), in three flat steps, on top faces and limb tops.
+     SNOW     One threshold map per shape (pass 4's encoding), in three flat steps, leaf by leaf on each leaf's
+              2 x 2 core and on limb tops; never on the side of an upright bole.
      SHADOW   The game's own way (SpriteShadow: the sprite's alpha sheared from the pivot). Each state's silhouette
               is its shadow shape; one cell and one pivot for every state keeps it on the trunk. castShadow().
-     WIND     The skeleton is re-posed and re-rasterised; clumps move as whole shapes; the foot never moves.
+     WIND     The skeleton is re-posed and re-rasterised; leaf masses move as whole shapes; the foot never moves.
+
+   Needs treeIsoRig4.js and treeMaps4.js loaded first (pass 6 reads pass 4's trees from them).
 
    Unchanged from pass 4, on purpose (the contract): PPU 32 · bake scale 0.6 of true height · one view, 3/4 from
    the south at 40 deg · trunk-foot pivot · binary alpha, no AA, no keyline (ADR 0031) · species keys · stage keys
@@ -59,23 +64,25 @@
   // ---- PALETTE ----------------------------------------------------------------------------------
   // Every tone a ramp may use, and nothing else: the checker refuses any albedo or ramp tone off this list.
   // The first block is the project's 22-colour master ramp (art bible 4.1), the ones a tree uses. The second is
-  // the tree EXTENSION: the master ramp has three greens, which cannot carry three species in four bands, and
-  // no dark red. e1-e3 are pass 4's own species greens (spruce, maple, tamarack); e4 new leaf, e5 dark red. e6 and e7
-  // are the LEAF red and orange: duller and browner than the buoy red and orange, which stay reserved for man-made
+  // the TREE SET (PALETTE_EXTENSION): the master ramp has three greens, which cannot carry three species in four
+  // bands, and no dark red. sp/mp/tm are each species' greens, bk the bark, t0 the deep tone under them all. e6 and
+  // e7 are the LEAF red and orange: duller and browner than the buoy red and orange, which stay reserved for man-made
   // things so a buoy is still the brightest thing on screen beside an autumn hillside. No ramp uses red or orange.
   const PALETTE = {
     navy: '#16242E', stormG: '#3A4248', fogG: '#6E7A80', mist: '#A7B0B3', haze: '#A9C7D4', foam: '#E8EEF0',
     tar: '#241A14', wood: '#5A4632', drift: '#8A6F4E', sand: '#B49A74', canvas: '#D8C39A',
     kelp: '#243A2E', glass: '#4F8A6B', moss: '#7FA87E',
     red: '#C0392B', orange: '#E07B27', yellow: '#E8B23A', warm: '#F4D58D',
-    // THE TREE SET (trees only). Greens are pass 4's own ramp tones, shade - mid - high, per species, over one deep tone.
+    // THE TREE SET (trees only). Greens near pass 4's own, shade - mid - high, per species, over one deep tone; the
+    // high tones are set so a lit side reads under the game's light without going mint or lime.
     t0: '#13241D',
-    sp1: '#19322C', sp2: '#284C3A', sp3: '#506E4F',
-    mp1: '#1D3622', mp2: '#305725', mp3: '#587939',
-    tm1: '#2C4025', tm2: '#4D6C2C', tm3: '#789040',
+    sp1: '#19322C', sp2: '#284C3A', sp3: '#607655',
+    mp1: '#1D3622', mp2: '#305725', mp3: '#6E8345',
+    tm1: '#2C4025', tm2: '#43602A', tm3: '#789040',
+    bk1: '#212525', bk2: '#382D24', bk3: '#6F5942',   // bark: pass 4's own shade grey, mid and lit browns
     e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
   };
-  const PALETTE_EXTENSION = ['t0', 'sp1', 'sp2', 'sp3', 'mp1', 'mp2', 'mp3', 'tm1', 'tm2', 'tm3', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
+  const PALETTE_EXTENSION = ['t0', 'sp1', 'sp2', 'sp3', 'mp1', 'mp2', 'mp3', 'tm1', 'tm2', 'tm3', 'bk1', 'bk2', 'bk3', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
@@ -83,6 +90,7 @@
   const MAT = { NONE: 0, FOL_A: 1, FOL_B: 2, BARK: 3, TWIG: 4, SNOW: 5 };
   const MAT_KEYS = ['none', 'folA', 'folB', 'bark', 'twig', 'snow'];
   const SNOW_RAMP = R4('fogG', 'haze', 'foam', 'foam');
+  const BARK = R4('t0', 'bk1', 'bk2', 'bk3');                    // pass 4's bark: deep, shade grey, mid and lit browns; twigs alike
 
   // ---- STATES: what a tree can be on a given day ------------------------------------------------
   // shape = which baked shape the state draws; wind = how much of the species' sway it keeps.
@@ -103,34 +111,34 @@
   // HardWinter). A state runs to the next start. turnDays and stagger are days too.
   const SPECIES = [
     { key: 'RedSpruce', name: 'Red Spruce', latin: 'Picea rubens', form: 'spire', evergreen: true,
-      real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4],
+      real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4], envW: 0.7,
       cb: 0.20, tiers: 10, taper: 0.80, droop: 0.34, gappy: 0.10, lean: 0.05, dead: 2, collar: true, plate: [0.56, 0.31, 0.21],
       ramps: {
-        summer: { folA: R4('t0', 'sp1', 'sp2', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        flush: { folA: R4('sp1', 'sp2', 'sp3', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        summer: { folA: R4('t0', 'sp1', 'sp2', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: BARK, twig: BARK },
+        flush: { folA: R4('sp1', 'sp2', 'sp3', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: BARK, twig: BARK },
       },
       year: [['summer', 0], ['flush', 24], ['summer', 40]], turnDays: 4, stagger: 3 },
     { key: 'RedMaple', name: 'Red Maple', latin: 'Acer rubrum', form: 'round', evergreen: false,
       real: 20, crown: 9.0, dbh: 0.60, wind: [0.045, 3.0],
       fork: 0.26, nP: 5, depthK: 0.62, trunkK: 1.2,
       ramps: {
-        bare: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        leafout: { folA: R4('mp1', 'mp2', 'mp3', 'tm3'), folB: R4('mp1', 'mp2', 'mp3', 'mp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        summer: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        peak: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        bare: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp3'), bark: BARK, twig: BARK },
+        bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: BARK, twig: BARK },
+        leafout: { folA: R4('mp1', 'mp2', 'mp3', 'tm3'), folB: R4('mp1', 'mp2', 'mp3', 'mp3'), bark: BARK, twig: BARK },
+        summer: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp3'), bark: BARK, twig: BARK },
+        peak: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: BARK, twig: BARK },
+        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: BARK, twig: BARK },
       },
       year: [['bare', 0], ['bud', 6], ['leafout', 14], ['summer', 21], ['peak', 64], ['fall', 72], ['bare', 78]], turnDays: 8, stagger: 5 },
     { key: 'Tamarack', name: 'Tamarack', latin: 'Larix laricina', form: 'larch', evergreen: false,
-      real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0],
+      real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0], envW: 0.9,
       cb: 0.24, tiers: 9, taper: 0.72, droop: 0.10, gappy: 0.22, lean: 0.07, dead: 1, collar: false,
       ramps: {
-        bare: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        leafout: { folA: R4('tm1', 'tm2', 'tm3', 'tm3'), folB: R4('tm1', 'tm2', 'tm2', 'tm3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        summer: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        bare: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: BARK, twig: BARK },
+        leafout: { folA: R4('tm1', 'tm2', 'tm3', 'tm3'), folB: R4('tm1', 'tm2', 'tm2', 'tm3'), bark: BARK, twig: BARK },
+        summer: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: BARK, twig: BARK },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: BARK, twig: BARK },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: BARK, twig: BARK },
       },
       year: [['bare', 0], ['leafout', 14], ['summer', 23], ['peak', 72], ['fall', 79], ['bare', 84]], turnDays: 6, stagger: 4 },
   ];
@@ -209,7 +217,7 @@
       const lobes = list.filter(q => q !== main).map(q => ({ o: sub(W3(q.x, q.y, q.z), c), r: [q.rx, q.rz, q.ry] }));
       const e = [(c[0] - T.env.c[0]) / T.env.r[0], (c[1] - T.env.c[1]) / T.env.r[1], (c[2] - T.env.c[2]) / T.env.r[2]];
       const rank = clamp(c[2] / T.H, 0, 1) * 0.6 + clamp(Math.hypot(e[0], e[1]), 0, 1.2) * 0.3 + 0.1 * ((m * 0.618) % 1);
-      clump(T, c, [main.rx, main.rz, main.ry], 0, m % 3 === 1 ? MAT.FOL_B : MAT.FOL_A, 1 + m, { lobes, env: e, rank });
+      clump(T, c, [main.rx, main.rz, main.ry], 0, m % 3 === 1 ? MAT.FOL_B : MAT.FOL_A, 1 + m, { lobes, env: e, rank }).m = m;
       // deciduous: a twig to each lobe, so the bare and thin shapes keep the crown's outline in wood
       if (!sp.evergreen) for (const l of lobes) { const b = add(c, mul(l.o, 0.9)); limb(T, c, add(mul(add(c, b), 0.5), [0, 0, -1]), b, 1.0, 0.7, MAT.TWIG, 1 + m, 2).spray = true; }
     }
@@ -220,15 +228,6 @@
   function rankClumps(T) {
     const s = T.clumps.slice().sort((a, b) => b.rank - a.rank || a.idx - b.idx), n = Math.max(1, s.length - 1);
     s.forEach((c, i) => { c.order = i / n; c.orderByte = 1 + Math.round(c.order * 253); });
-  }
-
-  // a SHAPE of the tree: the same skeleton, a different set of clumps
-  function shapeClumps(T, shape) {
-    if (shape === 'bare') return [];
-    if (shape === 'full') return T.clumps;
-    if (shape === 'thin') return T.clumps.map(c => Object.assign({}, c, { r: mul(c.r, 0.56).map(v => Math.max(2.4, v)), lobes: c.lobes.map(l => ({ o: l.o, r: mul(l.r, 0.56).map(v => Math.max(2.0, v)) })) }));
-    if (shape === 'fall') return T.clumps.filter(c => c.order > 0.5).map(c => Object.assign({}, c, { r: mul(c.r, 0.9), lobes: c.lobes.filter((l, i) => i % 2 === 0) }));
-    throw new Error('TreeRig6: unknown shape "' + shape + '"');
   }
 
   const MODELS = new Map();
@@ -274,7 +273,7 @@
     let c = CELLS.get(id); if (c) return c;
     let x0 = 0, x1 = 0, y0 = 0, y1 = 0;
     for (let v = 0; v < VARIANTS; v++) { const b = boundsOf(model(key, { size, variant: v })); x0 = Math.min(x0, b.x0); x1 = Math.max(x1, b.x1); y0 = Math.min(y0, b.y0); y1 = Math.max(y1, b.y1); }
-    const reach = windReach(sp, size), left = Math.ceil(-x0) + reach + 2, right = Math.ceil(x1) + reach + 2, up = Math.ceil(-y0) + 3, pad = Math.ceil(y1) + 2;
+    const reach = windReach(sp, size), left = Math.ceil(-x0) + reach + 2 + LEAF_PAD, right = Math.ceil(x1) + reach + 2 + LEAF_PAD, up = Math.ceil(-y0) + 3 + LEAF_PAD, pad = Math.ceil(y1) + 2;
     c = { w: left + right + 1, h: up + pad + 1, pivot: [left, up], pad, windPad: reach };
     CELLS.set(id, c); return c;
   }
@@ -287,308 +286,329 @@
   }
 
   // ---- RASTER: the G-buffer ---------------------------------------------------------------------
+  // WOOD is drawn here from the pass 4 skeleton that every shape shares: spheres sampled along each limb, the
+  // nearest wins. A pixel's normal is set across the limb's axis (the axis snapped to 16 directions, the place
+  // across it to 2 px and to fifths of the radius), so a limb is lit on one side and shaded on the other in flat
+  // strips along its length, never a gradient and never a 1 px stripe. Bark grain is pass 4's own rule and noise on
+  // pass 4's own pixel grid (plates on maple and tamarack, scales on spruce), keyed to the REST pose so it rides
+  // the bark when the tree sways. Wood self-shadow is pass 4's traced crown shadow on its limbs (see SELF-SHADOW);
+  // wood seen through a gap in the crown is buried, two steps down.
+  // LEAVES are pass 4's own: its summer rest frame (TreeMaps4.rest, wind 0) gives every leaf (stamp), the dark
+  // between the leaves, and each pixel's leaf mass. They are placed by the pivot, kept or dropped by shape (whole
+  // masses for `fall`, whole leaves for `thin`), and moved with their mass by the wind pose. Each leaf is lit by
+  // its one BENT normal (its own facing blended with its mass's and the crown's: see THE LEAF NORMAL) and its one
+  // self-shadow step. Pass 4's leaf detail comes with it as structure the lighter applies as tone steps (form B
+  // bits 2-3), never as painted light:
+  //   a leaf's seam (its bottom row, over another leaf)         its own tone, one step down
+  //   a contour where a nearer floret overlaps it                one step down (two on a conifer, across masses)
+  //   pass 4's tone break, leaf by leaf                          one step down, or (fewer) one step up
+  //   the dark between the leaves                                its MASS's normal, one step down
+  // Then the clean-up (TIDY): every leaf is a cluster holding a 2 x 2 block, and nothing the engine can tell apart
+  // is a single pixel (lines are allowed, dots never). Pass 4's single-pixel tip highlight is not carried.
   const FACE = { TOP: 0, LEFT: 1, FRONT: 2, RIGHT: 3, UNDER: 4 };
-  const FACE_N = [[0, 0.12, 1], [-0.86, 0.42, 0.12], [0, 1, 0.16], [0.86, 0.42, 0.12], [0, 0.55, -0.84]];
-  const LOBE_W = 0.6;                                                   // how much a lobe bends the face boundary
-  const ENV_W = 1.5;                                                    // how much of a clump's normal is the crown's
-  const WOOD_N = [[0, 0.3, 1], [-0.80, 0.56, 0.16], [0, 1, 0.12], [0.80, 0.56, 0.16], [0, 0.6, -0.8]];
+  const STEP = { NONE: 0, DARK: 1, DEEP: 2, LIGHT: 3 };             // form B bits 2-3: tone steps the lighter applies
+  const STEP_OF = [0, -1, -2, 1];
+  // a tone step moves the light band. A step UP never lifts a leaf into the key band (the key is only for leaves the
+  // sun itself reaches: no pale leaf alone in the shade) and is not applied under snow; a step down always is.
+  const stepBand = (band, brk, fol, snowed) => { const s = STEP_OF[brk]; return s > 0 && (snowed || (fol && band + s >= 3)) ? band : clamp(band + s, 0, 3); };
+  const THIN_KEEP = 0.42;                                            // share of its leaves a thin (bud, leaf-out) crown keeps
+  const TURN_SPREAD = 64;                                            // a leaf turns up to half this many order steps either side of its mass
+  const AXIS_STEP = Math.PI / 8;                                     // a limb's axis is snapped to 16 directions, so its faces are flat along it
+  const LEAF_PAD = 4;                                                // cell room for leaves overhanging their mass
+  const LIGHT_SHARE = 0.35;                                          // a lighter tone break is this share as common as a darker one
+  // SELF-SHADOW (form B low bits): how much of a day's sun and sky reaches a leaf, taken from pass 4's own traced
+  // shadow (its sun transmission, averaged over a day of suns from east to west) and its sky visibility. It is the
+  // same under every sun, so it carries what a sun from above always does: the shade under each tier and in the heart
+  // of the crown. Which SIDE is lit comes from the bent normals.
+  const DAY_SUNS = [[70, 30], [125, 50], [180, 62], [235, 50], [290, 30]];   // [azimuth, elevation] degrees, averaged
+  const VIS_MIX = 0.6, VIS_OCC = [0.62, 0.42];                       // leaf: sun share of the mix; mix -> self-shadow step 0 | 1 | 2
+  const WOOD_VIS_OCC = [0.50, 0.26];                                // wood: the same mix, cut lower (limbs live inside the crown)
+  const BURY_PX = 6;                                                 // wood with crown within this many px left, right and above is buried: two steps down
+  const WOOD_REACH = 24, WOOD_OCC = [0.25, 0.55];                    // wood: px of cone above it, crown share -> self-shadow step 1 | 2
+  const LEAF4 = {   // pass 4's per species leaf read: its tone-break share, its bark grain
+    RedSpruce: { tone: 0.10, bark: 'scale', conifer: true },
+    RedMaple:  { tone: 0.22, bark: 'plate', conifer: false },
+    Tamarack:  { tone: 0.13, bark: 'plate', conifer: true },
+  };
+  function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+  const occOf = (sv, ao) => { const q = VIS_MIX * sv + (1 - VIS_MIX) * ao; return q >= VIS_OCC[0] ? 0 : q >= VIS_OCC[1] ? 1 : 2; };
+
+  // pass 4's leaves for one species, size and variant, read once: per pass 4 pixel its step and whether it wears
+  // its mass's normal; per leaf (stamp) and per mass the normal pass 6 lights it by.
+  // THE LEAF NORMAL. Pass 4 shades its crown with a shadow map traced for each sun; the channels cannot carry that,
+  // so pass 6 bends the normals instead: each leaf's own facing is blended with the facing of the round mass it sits
+  // on and the facing of the whole crown at that spot (a dome for a round crown, a cone for a spire). Under any sun
+  // the crown then has one lit side and one shaded side, each mass is shaded underneath, and the leaves still break
+  // the light up leaf by leaf. A conifer leans hardest on its mass (a bough), so each tier is lit on top and shaded
+  // under. One normal per leaf; the dark between the leaves wears its mass's.
+  const BEND = { round: { leaf: 0.80, mass: 0.50, crown: 1.0 }, cone: { leaf: 0.30, mass: 1.40, crown: 0.6 } };   // the blend: the leaf's own facing, its mass's, the crown's
+  const LEAVES4 = new Map();
+  function leaves4(key, size, variant) {
+    const id = key + '|' + size + '|' + variant; let L = LEAVES4.get(id); if (L) return L;
+    const M4 = root.TreeMaps4, R4 = root.TreeRig4;
+    if (!M4 || !R4) throw new Error('TreeRig6: load treeIsoRig4.js and treeMaps4.js first; pass 6 takes its leaves from pass 4');
+    const f4 = M4.rest(key, { size, season: 'summer', variant }), v = f4.v, W4 = v.w, H4 = v.h, N4 = W4 * H4, FOL = R4.M.FOLIAGE, info = LEAF4[key];
+    const isF = (j) => v.a[j] && v.mat[j] === FOL;
+    const step = new Uint8Array(N4), useMass = new Uint8Array(N4), mass = new Map(), stamp = new Map(), sv = new Float32Array(N4);
+    const suns = DAY_SUNS.map(([az, el]) => { const V = R4.toView(R4.dirOf(az, el)); return { V, T: R4.sunTrans(f4, { sunV: V, sunI: 1 }) }; });
+    for (const S of suns) for (let j = 0; j < N4; j++) sv[j] += S.T[j] / suns.length;
+    // a leaf's reach: the day's suns it FACES, weighted by how squarely, and how much of each gets through to it
+    const reach = (n, js) => { let a = 0, w = 0; for (const S of suns) { const f = Math.max(0.05, n[0] * S.V[0] + n[1] * S.V[1] + n[2] * S.V[2]); let t = 0; for (const j of js) t += S.T[j]; a += f * t / js.length; w += f; } return a / w; };
+    // the crown: per row its foliage extent, smoothed over a band of rows; its overall top and bottom
+    const rl = new Float32Array(H4).fill(NaN), rr = new Float32Array(H4).fill(NaN); let cy0 = H4, cy1 = -1;
+    for (let j = 0; j < N4; j++) { if (!isF(j)) continue; const x = j % W4, y = (j / W4) | 0;
+      if (!(rl[y] <= x)) rl[y] = x; if (!(rr[y] >= x)) rr[y] = x; if (y < cy0) cy0 = y; if (y > cy1) cy1 = y;
+      const m = v.mid[j]; let M = mass.get(m); if (!M) { M = { n: [0, 0, 0], ao: 0, k: 0, x0: x, x1: x, y0: y, y1: y, js: [] }; mass.set(m, M); } M.js.push(j);
+      M.x0 = Math.min(M.x0, x); M.x1 = Math.max(M.x1, x); M.y0 = Math.min(M.y0, y); M.y1 = Math.max(M.y1, y);
+      const s = v.st[j]; if (s < 0) continue;
+      M.n[0] += v.nx[j]; M.n[1] += v.ny[j]; M.n[2] += v.nz[j]; M.ao += v.ao[j]; M.k++;
+      let S = stamp.get(s); if (!S) { S = { n: [0, 0, 0], x: 0, y: 0, k: 0, m, sv: 0, ao: 0, js: [] }; stamp.set(s, S); } S.js.push(j);
+      S.n[0] += v.nx[j]; S.n[1] += v.ny[j]; S.n[2] += v.nz[j]; S.x += x; S.y += y; S.ao += v.ao[j]; S.k++; }
+    const SM = Math.max(3, Math.round((cy1 - cy0) / 12)), cxr = new Float32Array(H4), hwr = new Float32Array(H4);
+    for (let y = cy0; y <= cy1; y++) { let l = 0, r = 0, k = 0;
+      for (let d = -SM; d <= SM; d++) { const q = y + d; if (q < cy0 || q > cy1 || isNaN(rl[q])) continue; l += rl[q]; r += rr[q]; k++; }
+      cxr[y] = k ? (l + r) / (2 * k) : W4 / 2; hwr[y] = k ? Math.max(4, (r - l) / (2 * k) + 1) : 4; }
+    const cyc = (cy0 + cy1) / 2, ryc = Math.max(4, (cy1 - cy0) / 2), cone = info.conifer;
+    const crownN = (x, y) => { const yy = clamp(Math.round(y), cy0, cy1), u = clamp((x - cxr[yy]) / hwr[yy], -1, 1);
+      const w = cone ? -0.30 : clamp((y - cyc) / ryc, -1, 1) * 0.45 - 0.20; return norm3([u * 0.95, w, Math.sqrt(Math.max(0.06, 1 - u * u * 0.9 - w * w))]); };
+    const massN = (M, x, y) => { const u = clamp((x - M.cx) / M.rx, -1, 1), w = clamp((y - M.cy) / M.ry, -1, 1), d = u * u + w * w, k = d > 1 ? 1 / Math.sqrt(d) : 1;
+      return [u * k, w * k, Math.sqrt(Math.max(0, 1 - d * k * k))]; };
+    const B = cone ? BEND.cone : BEND.round, bend = (a, b, c) => norm3([0, 1, 2].map(q => a[q] * B.leaf + b[q] * B.mass + c[q] * B.crown));
+    for (const M of mass.values()) { M.cx = (M.x0 + M.x1) / 2; M.cy = (M.y0 + M.y1) / 2; M.rx = Math.max(3, (M.x1 - M.x0) / 2 + 1); M.ry = Math.max(3, (M.y1 - M.y0) / 2 + 1);
+      M.ao = M.k ? M.ao / M.k : 0.5; M.n = bend(M.k ? norm3(M.n) : [0, 0, 1], [0, 0, 1], crownN(M.cx, M.cy)); M.occ = occOf(reach(M.n, M.js), M.ao); delete M.js; }
+    for (const S of stamp.values()) { const x = S.x / S.k, y = S.y / S.k, M = mass.get(S.m); S.n = bend(norm3(S.n), massN(M, x, y), crownN(x, y)); S.occ = occOf(reach(S.n, S.js), S.ao / S.k); delete S.js; }
+    for (let y = 0; y < H4; y++) for (let x = 0; x < W4; x++) {
+      const j = y * W4 + x; if (!isF(j)) continue; const s = v.st[j];
+      if (s < 0) { step[j] = STEP.DARK; useMass[j] = 1; continue; }
+      let crev = 0;
+      for (const k of [x > 0 ? j - 1 : -1, x < W4 - 1 ? j + 1 : -1, y > 0 ? j - W4 : -1, y < H4 - 1 ? j + W4 : -1]) {
+        if (k < 0 || !v.a[k] || v.id[k] === v.id[j] || !(v.z[k] > v.z[j] + 1.0)) continue;
+        crev = Math.max(crev, info.conifer && v.mid[k] !== v.mid[j] && v.z[k] > v.z[j] + 2.5 ? 2 : 1);
+      }
+      if (crev) { step[j] = crev; continue; }                       // a contact crevice: the leaf's own tone, one or two down
+      const b = j + W4; if (y > 0 && y < H4 - 1 && isF(b) && v.st[b] !== s && v.st[j - W4] === s) { step[j] = STEP.DARK; continue; }   // the seam: a leaf's own bottom edge, a step down, where it has a row above
+      const hj = lh(s, 19, 77); step[j] = hj < info.tone ? STEP.DARK : hj > 1 - info.tone * LIGHT_SHARE ? STEP.LIGHT : STEP.NONE;   // pass 4's tone break, a leaf at a time
+    }
+    L = { f4, v, pivot: f4.mdl.pivot, step, useMass, mass, stamp, sv, suns, FOL };
+    LEAVES4.set(id, L); return L;
+  }
 
   function frame(key, o) {
     o = o || {};
-    const sp = need(key), size = sizeOf(o), T = model(key, o);
+    const sp = need(key), size = sizeOf(o), T = model(key, o), info = LEAF4[key];
     const state = o.state || null, shape = o.shape || (state ? STATES[state].shape : 'full');
     if (sp.shapes.indexOf(shape) < 0) throw new Error('TreeRig6: ' + key + ' has no shape "' + shape + '"');
     const stiff = (state ? STATES[state].wind : shape === 'bare' ? STATES.bare.wind : shape === 'fall' ? STATES.fall.wind : shape === 'thin' ? STATES.leafout.wind : 1) * (1 - (1 - SNOW_WIND) * clamp(o.snow || 0, 0, 1));
     const pose = poseFn(T, o.sway | 0, o.wind, stiff);
     const cell = cellOf(key, size), W = cell.w, Hh = cell.h, px = cell.pivot[0], py = cell.pivot[1], N = W * Hh;
     const depth = new Float32Array(N).fill(-1e9), part = new Int16Array(N).fill(-1), face = new Uint8Array(N), mat = new Uint8Array(N), hz = new Float32Array(N);
-    const parts = [];   // {kind, mat, c (centre), n[5] (face normals, world), order, g}
+    const nv = new Float32Array(N * 3), occ = new Uint8Array(N), brk = new Uint8Array(N), leaf = new Int32Array(N).fill(-1), order = new Uint8Array(N);
+    const wr = new Float32Array(N), gx = new Int16Array(N), gy = new Int16Array(N);
+    const parts = [];
+    const setN = (i, a, b, c) => { nv[i * 3] = a; nv[i * 3 + 1] = b; nv[i * 3 + 2] = c; };
 
-    // limbs first: sampled spheres
+    // WOOD
     for (const L of T.limbs) {
       if (L.spray && shape === 'full') continue;                       // the twig spray shows only where leaves are thin or gone
       const a = L.a, c = L.c, b = L.b, lg = L.level > 0 ? L.g : 0;   // each sampled point is posed, so the foot is exactly still
-      const pid = parts.length; parts.push({ kind: 'limb', mat: L.mat, limb: L, n: WOOD_N.map(norm3), c: pose.at(bez(a, c, b, 0.5), lg), orderByte: 0, g: L.g, level: L.level });
+      const pid = parts.length; parts.push({ kind: 'limb', mat: L.mat, limb: L, c: pose.at(bez(a, c, b, 0.5), lg), orderByte: 0, g: L.g, level: L.level });
       const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) + Math.hypot(c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, c[2] - (a[2] + b[2]) / 2);
-      const steps = Math.max(2, Math.ceil(len * 2.2)), flat = Math.abs(b[2] - a[2]) < 1.2 * Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const steps = Math.max(2, Math.ceil(len * 2.2));
       for (let s = 0; s <= steps; s++) {
-        const t = s / steps, P = pose.at(bez(a, c, b, t), lg); let r = lerp(L.r0, L.r1, t);
+        const t = s / steps, R0 = bez(a, c, b, t), P = pose.at(R0, lg), r = lerp(L.r0, L.r1, t);
         const sx = px + P[0], sy = py - P[2] * CE + P[1] * SE, dP = P[1] * CE + P[2] * SE;
-        if (r < 0.8) {
-          const X = Math.round(sx), Y = Math.round(sy); if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
-          const i = Y * W + X; if (dP > depth[i]) { depth[i] = dP; part[i] = pid; face[i] = FACE.FRONT; mat[i] = L.mat; hz[i] = P[2]; }
-          continue;
-        }
-        const rr = Math.max(r, 1.0), x0 = Math.floor(sx - rr), x1 = Math.ceil(sx + rr), y0 = Math.floor(sy - rr), y1 = Math.ceil(sy + rr);
+        const shx = Math.round(sx - (px + R0[0])), shy = Math.round(sy - (py - R0[2] * CE + R0[1] * SE));
+        const Tg = [2 * (1 - t) * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), 2 * (1 - t) * (c[1] - a[1]) + 2 * t * (b[1] - c[1]), 2 * (1 - t) * (c[2] - a[2]) + 2 * t * (b[2] - c[2])];
+        let tx = Tg[0], ty = -Tg[2] * CE + Tg[1] * SE; { const an = Math.round(Math.atan2(ty, tx) / AXIS_STEP) * AXIS_STEP; tx = Math.cos(an); ty = Math.sin(an); }   // the limb's axis on screen, in 16 directions
+        const rr = Math.max(r, 0.6), x0 = Math.floor(sx - rr), x1 = Math.ceil(sx + rr), y0 = Math.floor(sy - rr), y1 = Math.ceil(sy + rr), snap = rr >= 2.5;
         for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) {
           if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
-          if (Y > py + 1) continue;   // the foot is cut flat, one row under the pivot as in pass 4
-          const dx = X + 0.5 - sx - 0.5, dy = Y + 0.5 - sy - 0.5, d2 = dx * dx + dy * dy; if (d2 > rr * rr) continue;
-          const i = Y * W + X, dd = dP + Math.sqrt(rr * rr - d2); if (dd <= depth[i]) continue;
-          const nx = dx / rr, ny = dy / rr;
-          let f = rr < 1.5 ? FACE.FRONT : rr >= 4.5 ? (nx < -0.3 ? FACE.LEFT : nx > 0.3 ? FACE.RIGHT : FACE.FRONT) : (nx < 0 ? FACE.LEFT : FACE.RIGHT);
-          if (flat && rr >= 1.0 && ny < -0.35 && L.level > 0) f = FACE.TOP;
-          depth[i] = dd; part[i] = pid; face[i] = f; mat[i] = L.mat; hz[i] = P[2];
+          if (Y > py + 1) continue;                                      // the foot is cut flat, one row under the pivot as in pass 4
+          const dx = X - sx, dy = Y - sy, d2 = dx * dx + dy * dy; if (d2 > rr * rr && !(rr < 1 && Math.round(sx) === X && Math.round(sy) === Y)) continue;
+          const i = Y * W + X, dd = dP + Math.sqrt(Math.max(0, rr * rr - d2)); if (dd <= depth[i]) continue;
+          let nx, ny;
+          if (!snap) { nx = 0; ny = -0.45; }                              // a twig is one tone: it faces the camera, a little up
+          else { const e = dx * -ty + dy * tx, es = Math.round(clamp(Math.floor(e / 2) * 2 + 1, -rr, rr) / rr * 5) / 5; nx = -ty * es; ny = tx * es; }   // across the axis, in 2 px steps
+          const l2 = nx * nx + ny * ny, k = l2 > 0.92 ? Math.sqrt(0.92 / l2) : 1; nx *= k; ny *= k;
+          depth[i] = dd; part[i] = pid; face[i] = ny < -0.35 ? FACE.TOP : FACE.FRONT; mat[i] = L.mat; hz[i] = P[2];
+          setN(i, nx, ny, Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny))); wr[i] = r; gx[i] = X - shx; gy[i] = Y - shy;
         }
       }
     }
-    // clumps: ray-cast ellipsoid lobes, nearest hit wins, the hit's own normal picks the FACE
-    const CL = shapeClumps(T, shape), ell = [];
-    for (const C of CL) {
-      const cc = pose.at(C.c, C.g), pid = parts.length, e = norm3(C.env);
-      const stock = C.kind === 'plate' ? [[0, 0.1, 1], [-0.8, 0.45, 0.25], [0, 1, 0.2], [0.8, 0.45, 0.25], [0, 0.5, -0.86]] : FACE_N;
-      const wEnv = C.kind === 'collar' ? 0.3 : ENV_W;
-      parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, n: stock.map(n => norm3([n[0] + e[0] * wEnv, n[1] + e[1] * wEnv * 0.8, n[2] + Math.max(0, e[2]) * wEnv * 0.3])), orderByte: C.orderByte, g: C.g });
-      const lobes = [{ o: [0, 0, 0], r: C.r }].concat(C.lobes);
-      for (const l of lobes) ell.push({ pid, mc: cc, mr: C.r, c: add(cc, rot(l.o, C.yaw)), r: l.r, yaw: C.yaw, main: l.o[0] === 0 && l.o[1] === 0 && l.o[2] === 0 });
+    // bark grain: pass 4's own rule and noise, on pass 4's own pixel grid at the rest pose, so a trunk carries pass 4's
+    // plates (or scales) exactly, both ways, and they ride the limb as it sways
+    const sd = (key.length * 13 + Math.round(sp.real * 7)) % 97, P4 = leaves4(key, size, T.variant).pivot, gox = px - P4.x, goy = py - P4.y;
+    const vn = (x, y, q) => { const n = Math.sin(x * 127.1 + y * 311.7 + q * 74.7) * 43758.5453; return n - Math.floor(n); };
+    for (let i = 0; i < N; i++) {
+      if (part[i] < 0 || wr[i] < 1.6) continue; const x = gx[i] - gox, y = gy[i] - goy;
+      if (info.bark === 'plate') { const col = Math.floor((x + Math.floor(y / 14)) / 3), sn = vn(col, Math.floor(y / 14), sd + 11);
+        brk[i] = sn < 0.22 ? STEP.DARK : sn > 0.78 ? STEP.LIGHT : 0; if (((y + col * 5) % 14) === 0 && vn(col, 9, sd) > 0.4) brk[i] = STEP.DARK; }
+      else { const sn = vn(Math.floor(x / 2), Math.floor(y / 3), sd + 11); brk[i] = sn < 0.24 ? STEP.DARK : sn > 0.80 ? STEP.LIGHT : 0; }
     }
-    for (const E of ell) {
-      const cy = Math.cos(-E.yaw), syw = Math.sin(-E.yaw), rm = Math.max(E.r[0], E.r[1], E.r[2]);
-      const sx = px + E.c[0], sy = py - E.c[2] * CE + E.c[1] * SE;
-      const x0 = Math.max(0, Math.floor(sx - rm - 1)), x1 = Math.min(W - 1, Math.ceil(sx + rm + 1)), y0 = Math.max(0, Math.floor(sy - rm - 1)), y1 = Math.min(Hh - 1, Math.ceil(sy + rm + 1));
-      // view direction (toward the camera) in the lobe's own frame
-      const Vx = CE * -syw, Vy = CE * cy, Vz = SE, vx = (0 * cy) + Vx, vyl = Vy;
-      const ax = vx / E.r[0], ay = vyl / E.r[1], az = Vz / E.r[2], A = ax * ax + ay * ay + az * az;
-      for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) {
-        const u = X + 0.5 - px - 0.5, v = Y + 0.5 - py - 0.5;
-        // the point of this pixel's ray at view depth 0: (u, v SE, -v CE)
-        const ox = u - E.c[0], oy = v * SE - E.c[1], oz = -v * CE - E.c[2];
-        const lx = (ox * cy - oy * syw) / E.r[0], ly = (ox * syw + oy * cy) / E.r[1], lz = oz / E.r[2];
-        const B = 2 * (lx * ax + ly * ay + lz * az), Cq = lx * lx + ly * ly + lz * lz - 1, disc = B * B - 4 * A * Cq;
-        if (disc < 0) continue;
-        const t = (-B + Math.sqrt(disc)) / (2 * A), i = Y * W + X;
-        if (t <= depth[i]) continue;
-        // the FACE comes from where the hit sits on the CLUMP (not on its lobe), so a clump has one top, one
-        // under and three sides however many lobes shape its outline
-        const wx = u - E.mc[0], wy = v * SE + t * CE - E.mc[1], wz = -v * CE + t * SE - E.mc[2];
-        const qx = (wx * cy - wy * syw) / (E.mr[0] * E.mr[0]), qy = (wx * syw + wy * cy) / (E.mr[1] * E.mr[1]), qz = wz / (E.mr[2] * E.mr[2]);
-        const c2 = Math.cos(E.yaw), s2 = Math.sin(E.yaw); let nx = qx * c2 - qy * s2, ny = qx * s2 + qy * c2, nz = qz; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
-        { const lx2 = (lx + ax * t) / E.r[0], ly2 = (ly + ay * t) / E.r[1], lz2 = (lz + az * t) / E.r[2], ll = Math.hypot(lx2, ly2, lz2) || 1, k = LOBE_W / ll;
-          nx += (lx2 * c2 - ly2 * s2) * k; ny += (lx2 * s2 + ly2 * c2) * k; nz += lz2 * k; const n2 = Math.hypot(nx, ny, nz) || 1; nx /= n2; ny /= n2; nz /= n2; }
-        const f = nz > 0.62 ? FACE.TOP : nz < -0.3 ? FACE.UNDER : nx < -0.45 ? FACE.LEFT : nx > 0.45 ? FACE.RIGHT : FACE.FRONT;
-        depth[i] = t; part[i] = E.pid; face[i] = f; mat[i] = parts[E.pid].mat; hz[i] = -v * CE * 0 + (E.c[2] + (lz + az * t) * E.r[2]);
+    const wood = { depth: depth.slice(), part: part.slice(), face: face.slice(), mat: mat.slice(), hz: hz.slice(), nv: nv.slice(), brk: brk.slice() };
+
+    // LEAVES
+    let kept = 0;
+    if (shape !== 'bare') {
+      const L4 = leaves4(key, size, T.variant), v = L4.v, W4 = v.w, H4 = v.h, ox = px - L4.pivot.x, oy = py - L4.pivot.y, byM = new Map();
+      for (const C of T.clumps) {
+        if (shape === 'fall' && !(C.order > 0.5)) continue;           // leaf-fall by whole masses
+        const M = L4.mass.get(C.m); if (!M) continue;
+        const cc = pose.at(C.c, C.g), pid = parts.length;
+        parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, orderByte: C.orderByte, g: C.g, m: C.m, nm: M.n, occ: M.occ,
+          dx: Math.round(cc[0] - C.c[0]), dy: Math.round(-(cc[2] - C.c[2]) * CE + (cc[1] - C.c[1]) * SE), dz: (cc[1] - C.c[1]) * CE + (cc[2] - C.c[2]) * SE });
+        byM.set(C.m, pid);
+      }
+      for (let y = 0; y < H4; y++) for (let x = 0; x < W4; x++) {
+        const j = y * W4 + x; if (!v.a[j] || v.mat[j] !== L4.FOL) continue;
+        const pid = byM.get(v.mid[j]); if (pid == null) continue;
+        const s = v.st[j]; if (shape === 'thin' && (s < 0 || lh(s, 7, 991) >= THIN_KEEP)) continue;
+        const P = parts[pid], X = x + ox + P.dx, Y = y + oy + P.dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
+        const i = Y * W + X, d = v.z[j] + P.dz; if (d <= depth[i]) continue;
+        depth[i] = d; part[i] = pid; face[i] = FACE.FRONT; mat[i] = P.mat; hz[i] = P.c[2]; brk[i] = L4.step[j]; wr[i] = 0;
+        if (L4.useMass[j]) { setN(i, P.nm[0], P.nm[1], P.nm[2]); occ[i] = P.occ; leaf[i] = -1; order[i] = P.orderByte; }
+        else { const S = L4.stamp.get(s), sn = S.n; setN(i, sn[0], sn[1], sn[2]); occ[i] = S.occ; leaf[i] = s; order[i] = clamp(Math.round(P.orderByte + (lh(s, 3, 555) - 0.5) * TURN_SPREAD), 1, 254); }
       }
     }
-    // self-shadow: how many clumps stand over this point (0, 1, 2+). A ray straight up, against the main lobes.
-    const occ = new Uint8Array(N), mains = ell.filter(e => e.main);
+    // wood self-shadow. A full crown: pass 4's own day-sun reach at the limb's rest position (its crown shadow on its
+    // limbs; wood that pass 4 hides under leaves is buried, two steps). Any other shape: the share of a cone above
+    // the pixel that is crown, so a limb under what leaves remain is a step or two down and the open trunk is not.
+    const L4w = shape === 'full' ? leaves4(key, size, T.variant) : null;
     for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W; X++) {
-      const i = Y * W + X; if (part[i] < 0) continue;
-      const d = depth[i], u = X - px, v = Y - py, P = [u, v * SE + d * CE, -v * CE + d * SE]; let n = 0;
-      for (const E of mains) {
-        if (E.pid === part[i] || E.c[2] + E.r[2] < P[2] + 1) continue;
-        const cy = Math.cos(-E.yaw), sw = Math.sin(-E.yaw), ox = P[0] - E.c[0], oy = P[1] - E.c[1];
-        const lx = (ox * cy - oy * sw) / (E.r[0] * 0.92), ly = (ox * sw + oy * cy) / (E.r[1] * 0.92); if (lx * lx + ly * ly >= 1) continue;
-        if (E.c[2] > P[2] && E.c[2] - E.r[2] - P[2] < 2.2 * E.r[2] + 8) { n++; if (n >= 2) break; }
-      }
-      occ[i] = n;
+      const i = Y * W + X; if (part[i] < 0 || parts[part[i]].kind !== 'limb') continue; let n = 0, t = 0;
+      { const fol = (x, y) => x >= 0 && y >= 0 && x < W && y < Hh && part[y * W + x] >= 0 && parts[part[y * W + x]].kind === 'clump'; let l = 0, r = 0, u = 0;   // BURIED: wood seen through a gap in the crown
+        for (let d = 1; d <= BURY_PX; d++) { if (fol(X - d, Y)) l = 1; if (fol(X + d, Y)) r = 1; if (fol(X, Y - d)) u = 1; }
+        if (l && r && u) { occ[i] = 2; continue; } }
+      if (L4w) { const v4 = L4w.v, x4 = gx[i] - (px - L4w.pivot.x), y4 = gy[i] - (py - L4w.pivot.y);
+        if (x4 >= 0 && y4 >= 0 && x4 < v4.w && y4 < v4.h) { const j = y4 * v4.w + x4;
+          if (v4.a[j]) { if (v4.mat[j] === L4w.FOL) { occ[i] = 2; continue; }
+            let a = 0, w = 0; for (const S of L4w.suns) { const f = Math.max(0.05, nv[i * 3] * S.V[0] + nv[i * 3 + 1] * S.V[1] + nv[i * 3 + 2] * S.V[2]); a += f * S.T[j]; w += f; }
+            const q = a / w; occ[i] = q >= WOOD_VIS_OCC[0] ? 0 : q >= WOOD_VIS_OCC[1] ? 1 : 2; continue; } } }
+      for (let k = 2; k <= WOOD_REACH; k += 2) { const y = Y - k; if (y < 0) break;
+        for (const f of [-0.5, 0, 0.5]) { const x = X + Math.round(f * k); if (x < 0 || x >= W) continue; t++; const j = y * W + x; if (part[j] >= 0 && parts[part[j]].kind === 'clump') n++; } }
+      const sh = t ? n / t : 0; occ[i] = sh >= WOOD_OCC[1] ? 2 : sh >= WOOD_OCC[0] ? 1 : 0;
     }
-    const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell, depth, part, face, mat, hz, occ, parts, removed: 0, merged: 0, brk: new Uint8Array(N), leaf: new Int32Array(N), leaves: 0 };
+    const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell,
+      depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0 };
     tidy(fr);
-    if (o.leaf !== false) leaves(fr);
     finish(fr);
     return fr;
   }
 
-  // ---- LEAVES: pass 4's leaf read, on the clump form ------------------------------------------------
-  // Each clump's surface is laid with leaf stamps (pass 4's stencils and grain, per species) on a jittered lattice
-  // that rides the clump, lower stamps over upper. A leaf is FLAT: it takes the one face and self-shadow step
-  // under its own centre, and may carry a tone break of one step (darker, or more rarely lighter). What shows
-  // between leaves is the clump's base, one step darker. Leaves overhang whatever is behind their clump, so the
-  // outline of a crown and of every clump in it is cut by leaf shapes. Nothing here is light: the break is a
-  // step offset the lighter applies (form B bits 2-3: 0 none, 1 one step darker, 2 one step lighter).
-  const LEAF_ST = {
-    needle: [['..o..o.', 'ooooooo', '.oooooo'], ['.o..o..', 'oooooo.', 'ooooooo', '..o.o..'], ['o.o....', 'oooooo.', '.oooooo']],
-    tuft:   [['.o.o.', 'ooooo', '.ooo.', '.o.o.'], ['.o.', 'ooo', 'ooo', '.o.'], ['o.o.', '.oo.', 'oooo', '.o.o']],
-    maple:  [['o.o.o', 'ooooo', '.ooo.', '..o..'], ['.o.o', 'oooo', 'oooo', '.oo.'], ['o.o.o', 'ooooo', 'ooooo', '.ooo.', '..o..']],
-  };
-  const LEAF_SH = {};
-  for (const k in LEAF_ST) { LEAF_SH[k] = []; for (const rows of LEAF_ST[k]) for (const mir of [false, true]) { const h = rows.length, w = rows[0].length, px = [];
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][mir ? w - 1 - x : x] !== '.') px.push([x - (w >> 1), y - (h >> 1)]); LEAF_SH[k].push(px); } }
-  const GRAINS = {   // lattice pitch px · rotation · jitter · share of leaves a step darker · share a step lighter
-    RedSpruce: { st: 'needle', w: 4.6, h: 2.6, rot: -0.62, jit: 0.60, dark: 0.13, light: 0 },
-    RedMaple:  { st: 'maple',  w: 4.3, h: 3.2, rot: -0.30, jit: 0.75, dark: 0.15, light: 0 },
-    Tamarack:  { st: 'tuft',   w: 2.9, h: 2.8, rot:  0.60, jit: 0.80, dark: 0.13, light: 0 },
-  };
-  function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
-  function leaves(fr) {
-    const G = GRAINS[fr.key]; if (!G) return;
-    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, face = fr.face, occ = fr.occ, mat = fr.mat, depth = fr.depth, hz = fr.hz, parts = fr.parts, brk = fr.brk, leaf = fr.leaf;
-    const part0 = part.slice(), face0 = face.slice(), occ0 = occ.slice(), depth0 = depth.slice(), hz0 = hz.slice(), shapes = LEAF_SH[G.st];
-    const box = new Map();
-    for (let i = 0; i < N; i++) { const p = part0[i]; if (p < 0 || parts[p].kind !== 'clump') continue; brk[i] = 1;
-      let b = box.get(p); if (!b) { b = [1e9, 1e9, -1e9, -1e9]; box.set(p, b); } const x = i % W, y = (i / W) | 0; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }
-    const ca = Math.cos(G.rot), sa = Math.sin(G.rot), px = fr.pivot[0], py = fr.pivot[1];
-    const order = Array.from(box.keys()).sort((a, b) => (parts[a].c[1] * CE + parts[a].c[2] * SE) - (parts[b].c[1] * CE + parts[b].c[2] * SE));
-    let n = 0;
-    for (const pid of order) {
-      const P = parts[pid], b = box.get(pid), seed = P.clump.idx * 131 + fr.variant * 7 + 3;
-      const cx = Math.round(px + P.c[0]), cy = Math.round(py - P.c[2] * CE + P.c[1] * SE), R = Math.hypot(Math.max(cx - b[0], b[2] - cx), Math.max(cy - b[1], b[3] - cy)) + 6;
-      const sites = [];
-      for (let j = Math.floor(-R / G.h); j <= Math.ceil(R / G.h); j++) for (let i = Math.floor(-R / G.w); i <= Math.ceil(R / G.w); i++) {
-        const rx = (i + 0.5 + G.jit * (lh(i, j, seed) - 0.5)) * G.w, ry = (j + 0.5 + G.jit * (lh(i, j, seed + 1) - 0.5)) * G.h;
-        const x = Math.round(rx * ca - ry * sa) + cx, y = Math.round(rx * sa + ry * ca) + cy;
-        if (x < 1 || y < 1 || x >= W - 1 || y >= Hh - 1) continue;
-        let s = -1; for (const d of [0, -1, 1, -W, W]) if (part0[y * W + x + d] === pid) { s = y * W + x + d; break; }
-        if (s >= 0) sites.push({ x, y, s, i, j });
-      }
-      sites.sort((A, B) => A.y - B.y || A.x - B.x);
-      for (const S of sites) {
-        const sh = shapes[Math.floor(lh(S.i, S.j, seed + 2) * shapes.length) % shapes.length], t = lh(S.i, S.j, seed + 5), d = depth0[S.s], sid = ++n;
-        const bk = t < G.dark ? 1 : t > 1 - G.light ? 2 : 0;
-        for (const q of sh) { const x = S.x + q[0], y = S.y + q[1]; if (x < 0 || y < 0 || x >= W || y >= Hh) continue; const j = y * W + x;
-          if (part0[j] === pid ? part[j] !== pid : !(depth[j] < d - 1.5)) continue;
-          if (part0[j] !== pid) { if (y > py - 2) continue; depth[j] = d; hz[j] = hz0[S.s]; }
-          part[j] = pid; face[j] = face0[S.s]; occ[j] = occ0[S.s]; mat[j] = P.mat; brk[j] = bk; leaf[j] = sid; }
-      }
-    }
-    // NO SINGLE PIXELS. (1) a leaf pixel that overhangs the clump must sit in a 2 x 2 block of tree, or it goes;
-    // (2) every foliage pixel must sit in a 2 x 2 block of its own value (clump, face, self-shadow, break), or it
-    // takes the value of a neighbour that does.
-    const op = (i) => part[i] >= 0;
-    for (let pass = 0; pass < 3; pass++) { const kill = [];
-      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (part[i] < 0 || part0[i] >= 0) continue;
-        const l = op(i - 1), r = op(i + 1), u = op(i - W), d = op(i + W);
-        if (!((l && u && op(i - W - 1)) || (r && u && op(i - W + 1)) || (l && d && op(i + W - 1)) || (r && d && op(i + W + 1)))) kill.push(i); }
-      for (const i of kill) { part[i] = -1; mat[i] = 0; depth[i] = -1e9; leaf[i] = 0; brk[i] = 0; }
-      if (!kill.length) break; }
-    const isF = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
-    const K = new Int32Array(N).fill(-1), setK = (i) => { K[i] = isF(i) ? part[i] * 256 + face[i] * 16 + occ[i] * 4 + brk[i] : -1; };
-    for (let i = 0; i < N; i++) setK(i);
-    // would pixel i, holding value k, sit in a 2 x 2 block of k?
-    const fits = (i, k) => { const l = K[i - 1] === k, r = K[i + 1] === k, u = K[i - W] === k, d = K[i + W] === k;
-      return (l && u && K[i - W - 1] === k) || (r && u && K[i - W + 1] === k) || (l && d && K[i + W - 1] === k) || (r && d && K[i + W + 1] === k); };
-    const take = (i, j) => { part[i] = part[j]; face[i] = face[j]; occ[i] = occ[j]; brk[i] = brk[j]; leaf[i] = leaf[j]; mat[i] = mat[j]; K[i] = K[j]; };
-        const drop = (i) => { leaf[i] = 0; brk[i] = 0; K[i] = -1;   // what a leaf hid comes back if it was wood
-      if (part0[i] >= 0 && parts[part0[i]].kind === 'limb') { part[i] = part0[i]; face[i] = face0[i]; occ[i] = occ0[i]; depth[i] = depth0[i]; hz[i] = hz0[i]; mat[i] = parts[part0[i]].mat; }
-      else { part[i] = -1; mat[i] = 0; depth[i] = -1e9; } };
-    let left = 0;
-    for (let pass = 0; pass < 24; pass++) { left = 0;
-      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue;
-        let best = -1, fb = -1;
-        for (const j of [i - 1, i + 1, i - W, i + W]) { if (K[j] < 0 || K[j] === K[i]) continue; if (fits(i, K[j])) { if (best < 0 || part[j] === part[i]) best = j; } else if (fits(j, K[j]) && fb < 0) fb = j; }
-        if (best >= 0) take(i, best);
-        else if (pass >= 3 && (part[i - 1] < 0 || part[i + 1] < 0 || part[i - W] < 0 || part[i + W] < 0) && y < py - 2) drop(i);   // a lone pixel on the outline
-        else if (pass >= 6) { left++;   // stuck: make the fullest 2 x 2 block round it one value
-          let bb = null, bn = 0;
-          for (const q of [[i - W - 1, i - W, i - 1], [i - W, i - W + 1, i + 1], [i - 1, i + W - 1, i + W], [i + 1, i + W, i + W + 1]]) { if (K[q[0]] < 0 || K[q[1]] < 0 || K[q[2]] < 0) continue;
-            for (const j of q) { let n = 0; for (const t of q) if (K[t] === K[j]) n++; if (n > bn) { bn = n; bb = [q, j]; } } }
-          if (bb) { const src = bb[1]; for (const t of bb[0]) if (K[t] !== K[src]) take(t, src); take(i, src); } }
-        else { if (fb >= 0 && pass >= 2) take(i, fb); left++; } }
-      if (!left) break; }
-    for (let pass = 0; pass < 12 && left; pass++) { left = 0;   // what is still loose and on the outline goes
-      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue;
-        let j = -1; for (const t of [i - W, i + W, i - 1, i + 1]) if (K[t] >= 0 && K[t] !== K[i] && fits(i, K[t])) { j = t; break; }
-        if (j >= 0) take(i, j); else if (part[i - 1] < 0 || part[i + 1] < 0 || part[i - W] < 0 || part[i + W] < 0 || (part0[i] >= 0 && parts[part0[i]].kind === 'limb')) drop(i); else {
-          let done = false; for (const t of [i - 1, i + 1, i - W, i + W]) if (part[t] >= 0 && K[t] < 0) { take(i, t); depth[i] = depth[t]; hz[i] = hz[t]; brk[i] = 0; leaf[i] = 0; K[i] = -1; done = true; break; }
-          if (!done) for (const t of [i - W, i + W, i - 1, i + 1]) if (K[t] >= 0 && K[t] !== K[i]) { take(i, t); break; } }
-        left++; } }
-    for (let pass = 0; pass < 8 && left; pass++) { left = 0;    // the last few: one value over the fullest 2 x 2 block round each
-      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue; left++;
-        let bb = null, bn = -1;
-        for (const q of [[i - W - 1, i - W, i - 1], [i - W, i - W + 1, i + 1], [i - 1, i + W - 1, i + W], [i + 1, i + W, i + W + 1]]) { if (K[q[0]] < 0 || K[q[1]] < 0 || K[q[2]] < 0) continue;
-          let n = 0; for (const t of q) if (K[t] === K[i]) n++; if (n > bn) { bn = n; bb = q; } }
-        if (bb) { for (const t of bb) if (K[t] !== K[i]) take(t, i); } else drop(i); } }
-    fr.leaves = n; fr.loose = left;
+  // ---- TIDY: leaves are clusters, nothing is a dot ---------------------------------------------------
+  // What decides a pixel's tone under ANY sky is its key: a leaf pixel's is its leaf (one normal, one sky
+  // visibility, one turn order) and its step (body, seam, crevice, tone break); the dark between the leaves is
+  // its mass's normal and step; wood's is its normal, self-shadow and step. Two rules:
+  //   CLUSTER  every connected piece of one leaf holds a 2 x 2 block of that leaf (a leaf is a cluster, its seam
+  //            and crevice lines part of it; never a sliver). A piece that fails first grows into the dark of its
+  //            own mass beside it; else it joins the neighbouring leaf it shares most border with (taking that
+  //            leaf's normal, keeping its own steps); else it becomes the dark between the leaves.
+  //   NO DOTS  every run of one key is 2 px or more (lines are allowed, wood's diagonally too; dots never). A lone pixel takes the step
+  //            of its own leaf beside it, else the key of its best neighbour; foliage with no foliage beside it
+  //            is dropped and the wood under it, if any, shows again.
+  function keyOf(fr, i) {
+    const p = fr.part[i]; if (p < 0) return -1;
+    if (fr.parts[p].kind === 'clump') return fr.leaf[i] >= 0 ? 2 + (fr.leaf[i] * 4 + fr.brk[i]) * 2 : 3 + ((fr.parts[p].m + 1) * 4 + fr.brk[i]) * 2;
+    const q = (v) => Math.round((v + 1) * 127.5);                     // the normal channel's own 8-bit step
+    return -2 - (((q(fr.nv[i * 3]) * 256 + q(fr.nv[i * 3 + 1])) * 3 + fr.occ[i]) * 4 + fr.brk[i]) * 4 - fr.mat[i];
   }
-
-  // ---- TIDY: no shape under 3 x 3 ----------------------------------------------------------------
-  // Regions are 4-connected runs of one (part, face, self-shadow). A foliage region that cannot hold a 3 x 3
-  // square is folded into the neighbour it shares most edge with; one with no foliage neighbour is removed.
   function tidy(fr) {
-    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, face = fr.face, occ = fr.occ, mat = fr.mat, parts = fr.parts;
-    const isFol = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
-    // wood self-shadow: majority over a 5 x 5 of the same limb, so a twig does not flicker along its length
-    { const o2 = occ.slice();
-      for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W; X++) { const i = Y * W + X; if (part[i] < 0 || isFol(i)) continue; let c = [0, 0, 0];
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = X + dx, y = Y + dy; if (x < 0 || y < 0 || x >= W || y >= Hh) continue; const j = y * W + x; if (part[j] === part[i]) c[occ[j]]++; }
+    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, K = new Float64Array(N);
+    const isClump = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
+    // wood self-shadow: majority over a 5 x 5 of the same limb, so a limb does not flicker along its length
+    { const o2 = fr.occ.slice();
+      for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W; X++) { const i = Y * W + X; if (part[i] < 0 || parts[part[i]].kind !== 'limb') continue; const c = [0, 0, 0];
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = X + dx, y = Y + dy; if (x < 0 || y < 0 || x >= W || y >= Hh) continue; const j = y * W + x; if (part[j] === part[i]) c[fr.occ[j]]++; }
         o2[i] = c[2] >= c[1] && c[2] >= c[0] ? 2 : c[1] >= c[0] ? 1 : 0; }
-      occ.set(o2); }
-    // wood faces by the row: each run of one limb across a row is split left | right (thirds when 9 px or wider), so
-    // the edge between a limb's lit and shaded face is a clean line and not a ladder of alternating pixels
-    for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W;) {
-      const i = Y * W + X, p = part[i]; if (p < 0 || parts[p].kind !== 'limb') { X++; continue; }
-      let e = X; while (e < W && part[Y * W + e] === p) e++;
-      const n = e - X;
-      for (let x = X; x < e; x++) { const j = Y * W + x; if (face[j] === 0) continue; const t = (x - X + 0.5) / n; face[j] = n < 3 ? 2 : n >= 9 ? (t < 0.34 ? 1 : t > 0.66 ? 3 : 2) : (t < 0.5 ? 1 : 3); }
-      X = e;
-    }
-    for (let pass = 0; pass < 4; pass++) {
-      const lab = new Int32Array(N).fill(-1), comps = []; const stack = [];
-      const keyOf = (i) => part[i] * 64 + face[i] * 4 + occ[i];
+      fr.occ.set(o2); }
+    for (let i = 0; i < N; i++) K[i] = keyOf(fr, i);
+    const nb = (i) => { const x = i % W; return [i >= W ? i - W : -1, i < N - W ? i + W : -1, x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1]; };
+    const copyN = (i, j) => { fr.nv[i * 3] = fr.nv[j * 3]; fr.nv[i * 3 + 1] = fr.nv[j * 3 + 1]; fr.nv[i * 3 + 2] = fr.nv[j * 3 + 2]; };
+    const asLeaf = (i, j) => { part[i] = part[j]; fr.mat[i] = fr.mat[j]; fr.hz[i] = fr.hz[j]; fr.leaf[i] = fr.leaf[j]; fr.occ[i] = fr.occ[j]; fr.order[i] = fr.order[j]; copyN(i, j); if (!(fr.depth[i] > fr.depth[j])) fr.depth[i] = fr.depth[j]; fr.merged++; };
+    const asDark = (i) => { const P = parts[part[i]]; fr.leaf[i] = -1; fr.brk[i] = STEP.DARK; fr.occ[i] = P.occ; fr.order[i] = P.orderByte; fr.nv[i * 3] = P.nm[0]; fr.nv[i * 3 + 1] = P.nm[1]; fr.nv[i * 3 + 2] = P.nm[2]; fr.merged++; };
+    const take = (i, j) => { asLeaf(i, j); fr.face[i] = fr.face[j]; fr.brk[i] = fr.brk[j]; };
+    const drop = (i) => { const w = fr.wood; part[i] = w.part[i]; fr.face[i] = w.face[i]; fr.mat[i] = w.mat[i]; fr.hz[i] = w.hz[i]; fr.brk[i] = w.brk[i]; fr.depth[i] = w.depth[i]; fr.leaf[i] = -1; fr.order[i] = 0;
+      fr.nv[i * 3] = w.nv[i * 3]; fr.nv[i * 3 + 1] = w.nv[i * 3 + 1]; fr.nv[i * 3 + 2] = w.nv[i * 3 + 2]; fr.removed++; };
+    let left = 0;
+    for (let pass = 0; pass < 16; pass++) {
+      let bad = 0;
+      // CLUSTER
+      const lab = new Int32Array(N).fill(-1), st = []; let nl = 0;
       for (let i0 = 0; i0 < N; i0++) {
-        if (part[i0] < 0 || lab[i0] >= 0) continue;
-        const k = keyOf(i0), id = comps.length, px_ = []; lab[i0] = id; stack.push(i0);
-        while (stack.length) { const i = stack.pop(); px_.push(i); const x = i % W, y = (i / W) | 0;
-          if (x > 0 && lab[i - 1] < 0 && part[i - 1] >= 0 && keyOf(i - 1) === k) { lab[i - 1] = id; stack.push(i - 1); }
-          if (x < W - 1 && lab[i + 1] < 0 && part[i + 1] >= 0 && keyOf(i + 1) === k) { lab[i + 1] = id; stack.push(i + 1); }
-          if (y > 0 && lab[i - W] < 0 && part[i - W] >= 0 && keyOf(i - W) === k) { lab[i - W] = id; stack.push(i - W); }
-          if (y < Hh - 1 && lab[i + W] < 0 && part[i + W] >= 0 && keyOf(i + W) === k) { lab[i + W] = id; stack.push(i + W); } }
-        comps.push({ px: px_, fol: isFol(i0), ok: false });
+        if (fr.leaf[i0] < 0 || lab[i0] >= 0 || !isClump(i0)) continue; const L = fr.leaf[i0], id = nl++, pxs = []; lab[i0] = id; st.push(i0);
+        while (st.length) { const i = st.pop(); pxs.push(i); for (const j of nb(i)) if (j >= 0 && lab[j] < 0 && fr.leaf[j] === L && isClump(j)) { lab[j] = id; st.push(j); } }
+        const has2 = () => pxs.some(i => (i % W) < W - 1 && i < N - W && lab[i + 1] === id && lab[i + W] === id && lab[i + W + 1] === id);
+        if (has2()) continue;
+        bad++;
+        // grow into the dark of its own mass
+        const m = parts[part[i0]].m; let grown = false;
+        for (const i of pxs) { if (grown) break; const x = i % W;
+          for (const q of [[i, i + 1, i + W, i + W + 1], [i - 1, i, i + W - 1, i + W], [i - W, i - W + 1, i, i + 1], [i - W - 1, i - W, i - 1, i]]) {
+            if ((x === 0 && (q[0] === i - 1 || q[0] === i - W - 1)) || (x === W - 1 && (q[1] === i + 1 || q[1] === i - W + 1))) continue;
+            if (q.some(t => t < 0 || t >= N || !(lab[t] === id || (isClump(t) && fr.leaf[t] < 0 && parts[part[t]].m === m)))) continue;
+            for (const t of q) if (lab[t] !== id) { take(t, i); lab[t] = id; }
+            grown = true; break; } }
+        if (grown) continue;
+        // join the neighbouring leaf it shares most border with
+        const tally = new Map();
+        for (const i of pxs) for (const j of nb(i)) if (j >= 0 && lab[j] !== id && fr.leaf[j] >= 0 && isClump(j)) { const k = fr.leaf[j]; const t = tally.get(k) || [0, j]; t[0] += parts[part[j]].m === m ? 2 : 1; tally.set(k, t); }
+        let best = null; for (const t of tally.values()) if (!best || t[0] > best[0]) best = t;
+        if (best) { for (const i of pxs) asLeaf(i, best[1]); continue; }
+        // else the dark between the leaves, or gone
+        const touchesDark = pxs.some(i => nb(i).some(j => j >= 0 && isClump(j) && fr.leaf[j] < 0));
+        for (const i of pxs) { if (touchesDark) asDark(i); else drop(i); }
       }
-      // does the region hold a MIN_SHAPE square?
-      for (const c of comps) {
-        if (!c.fol) { c.ok = true; continue; }
-        if (c.px.length < MIN_SHAPE * MIN_SHAPE) continue;
-        const id = lab[c.px[0]];
-        for (const i of c.px) { const x = i % W, y = (i / W) | 0; if (x + 2 >= W || y + 2 >= Hh) continue; let all = true;
-          for (let dy = 0; dy < 3 && all; dy++) for (let dx = 0; dx < 3; dx++) if (lab[i + dy * W + dx] !== id) { all = false; break; }
-          if (all) { c.ok = true; break; } }
+      for (let i = 0; i < N; i++) K[i] = keyOf(fr, i);
+      // NO DOTS
+      const run = new Int32Array(N).fill(-1), size = []; let nr = 0;
+      for (let i0 = 0; i0 < N; i0++) { if (K[i0] === -1 || run[i0] >= 0) continue; const k = K[i0], id = nr++; let n = 0; run[i0] = id; st.push(i0);
+        while (st.length) { const i = st.pop(); n++; for (const j of nb(i)) if (j >= 0 && run[j] < 0 && K[j] === k) { run[j] = id; st.push(j); } }
+        size.push(n); }
+      for (let i = 0; i < N; i++) {
+        if (K[i] === -1 || size[run[i]] >= 2) continue;
+        if (!isClump(i)) { const x = i % W, d8 = [x > 0 ? i - W - 1 : -1, x < W - 1 ? i - W + 1 : -1, x > 0 ? i + W - 1 : -1, x < W - 1 ? i + W + 1 : -1]; if (d8.some(j => j >= 0 && j < N && K[j] === K[i])) continue; }   // a twig's diagonal stroke is a line
+        bad++;
+        const ns = nb(i).filter(j => j >= 0 && K[j] !== -1);
+        if (fr.leaf[i] >= 0) { const j = ns.find(q => fr.leaf[q] === fr.leaf[i]); if (j != null) { fr.brk[i] = fr.brk[j]; K[i] = keyOf(fr, i); continue; } }
+        const fol = isClump(i), cand = ns.filter(j => isClump(j) === fol);
+        if (!cand.length) { if (fol) { drop(i); K[i] = keyOf(fr, i); } else if (ns.length) { take(i, ns[0]); K[i] = K[ns[0]]; } continue; }
+        let j = cand.find(q => size[run[q]] >= 2 && (fr.leaf[q] >= 0) === (fr.leaf[i] >= 0)); if (j == null) j = cand.find(q => size[run[q]] >= 2); if (j == null) j = cand[0];
+        take(i, j); K[i] = K[j];
       }
-      let changed = 0;
-      const small = comps.filter(c => !c.ok).sort((a, b) => a.px.length - b.px.length);
-      for (const c of small) {
-        const id = lab[c.px[0]], tally = new Map();
-        for (const i of c.px) { const x = i % W, y = (i / W) | 0;
-          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < Hh - 1 ? i + W : -1]) {
-            if (j < 0 || part[j] < 0 || lab[j] === id || !isFol(j)) continue;
-            tally.set(lab[j], (tally.get(lab[j]) || 0) + (part[j] === part[i] ? 2 : 1) * (comps[lab[j]].ok ? 3 : 1)); } }
-        let best = -1, bv = 0; for (const [k, v] of tally) if (v > bv) { bv = v; best = k; }
-        if (best < 0) { for (const i of c.px) { part[i] = -1; mat[i] = 0; fr.depth[i] = -1e9; } fr.removed += c.px.length; changed++; continue; }
-        const src = comps[best].px[0], sp_ = part[src], sf = face[src], so = occ[src];
-        for (const i of c.px) { part[i] = sp_; face[i] = sf; occ[i] = so; mat[i] = parts[sp_].mat; lab[i] = best; }
-        comps[best].px = comps[best].px.concat(c.px); fr.merged += c.px.length; changed++;
-      }
-      if (!changed) break;
+      left = bad;
+      if (!bad) break;
     }
+    fr.loose = left;
+    const seen = new Set(); for (let i = 0; i < N; i++) if (fr.leaf[i] >= 0) seen.add(fr.leaf[i]); fr.leaves = seen.size;
   }
 
   // ---- FINISH: the per-pixel values the channels are packed from -----------------------------------
+  // Snow, three flat steps (pass 4's encoding: the cover x 254 at which the pixel turns): a whole leaf by its own
+  // facing and sky visibility, with pass 4's per-leaf jitter, so snow lies leaf by leaf; limb tops by their facing.
+  // Seams, gaps and contours never take snow: they stay dark under the snowed leaves.
+  const UPV = toView([0, 0, 1]);
   function finish(fr) {
-    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, face = fr.face, occ = fr.occ, parts = fr.parts, T = fr.T, px = fr.pivot[0], py = fr.pivot[1];
-    // depth range, and the flat depth of each part
+    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts;
     let zmin = 1e9, zmax = -1e9; for (let i = 0; i < N; i++) if (part[i] >= 0) { if (fr.depth[i] < zmin) zmin = fr.depth[i]; if (fr.depth[i] > zmax) zmax = fr.depth[i]; }
     if (zmin > zmax) { zmin = 0; zmax = 1; }
     fr.zmin = zmin; fr.zmax = zmax;
     for (const p of parts) p.depth = p.c[1] * CE + p.c[2] * SE;
-    // snow thresholds, three flat steps: 64 the heart of an open top face, 128 the whole open top face and limb tops,
-    // 200 the drape (two px down the side under a snowed top) and the half-sheltered tops. 255 never.
-    const snow = new Uint8Array(N).fill(255), top = new Uint8Array(N);
-    for (let i = 0; i < N; i++) if (part[i] >= 0 && face[i] === FACE.TOP) top[i] = 1;
-    for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W; X++) {
-      const i = Y * W + X; if (part[i] < 0) continue; const p = parts[part[i]];
-      if (top[i]) {
-        if (occ[i] >= 2) continue;
-        if (p.kind !== 'clump') { snow[i] = occ[i] ? 200 : 128; continue; }
-        if (occ[i] === 1) { snow[i] = 200; continue; }
-        let inner = X > 1 && X < W - 2 && Y > 1 && Y < Hh - 2;
-        if (inner) for (let dy = -2; dy <= 2 && inner; dy++) for (let dx = -2; dx <= 2; dx++) if (!top[i + dy * W + dx]) { inner = false; break; }
-        snow[i] = inner ? 64 : 128;
-      } else if (p.kind === 'clump' && face[i] !== FACE.UNDER && occ[i] === 0 && Y > 1) {
-        if ((top[i - W] && part[i - W] === part[i] && occ[i - W] === 0) || (top[i - 2 * W] && part[i - 2 * W] === part[i] && part[i - W] === part[i] && occ[i - 2 * W] === 0)) snow[i] = 200;
-      }
+    const snow = new Uint8Array(N).fill(255);
+    // snow lies on a leaf's CORE: the pixels inside a 2 x 2 block of that leaf (its seam and any tail stay dark under it)
+    const same = (i, j) => j >= 0 && j < N && fr.leaf[j] === fr.leaf[i] && part[j] === part[i];
+    const core = (i) => { const x = i % W; return (x > 0 && same(i, i - 1) && same(i, i - W) && same(i, i - W - 1)) || (x < W - 1 && same(i, i + 1) && same(i, i - W) && same(i, i - W + 1)) ||
+      (x > 0 && same(i, i - 1) && same(i, i + W) && same(i, i + W - 1)) || (x < W - 1 && same(i, i + 1) && same(i, i + W) && same(i, i + W + 1)); };
+    for (let i = 0; i < N; i++) {
+      if (part[i] < 0) continue; const p = parts[part[i]], up = fr.nv[i * 3] * UPV[0] + fr.nv[i * 3 + 1] * UPV[1] + fr.nv[i * 3 + 2] * UPV[2], o = fr.occ[i];
+      if (p.kind === 'clump') { if (fr.leaf[i] < 0 || !core(i)) continue; const u = up + (lh(fr.leaf[i], 7, 91) - 0.5) * 0.2;
+        snow[i] = o === 0 && u > 0.70 ? 64 : o <= 1 && u > 0.52 ? 128 : o <= 1 && u > 0.34 ? 200 : 255; }
+      else if (fr.face[i] === FACE.TOP) snow[i] = o === 0 && up > 0.62 ? 128 : o <= 1 && up > 0.45 ? 200 : 255;   // wood: only a limb's upper face, never the side of an upright bole
     }
-    // a heart of snow that cannot hold 3 x 3 waits for the whole face
-    { const seen = new Uint8Array(N), st = [];
-      for (let i0 = 0; i0 < N; i0++) { if (snow[i0] !== 64 || seen[i0]) continue; const pxs = []; seen[i0] = 1; st.push(i0);
-        while (st.length) { const i = st.pop(); pxs.push(i); const x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && snow[j] === 64 && !seen[j]) { seen[j] = 1; st.push(j); } }
-        let ok = false; for (const i of pxs) { let all = (i % W) + 2 < W && i + 2 * W + 2 < N; for (let dy = 0; dy < 3 && all; dy++) for (let dx = 0; dx < 3; dx++) if (snow[i + dy * W + dx] !== 64) { all = false; break; } if (all) { ok = true; break; } }
-        if (!ok) for (const i of pxs) snow[i] = 128; } }
-    // snow on foliage keeps the leaf rule: a snowed pixel outside a 2 x 2 block of snow waits for the next step
-    for (const cover of [64, 128, 200]) for (let pass = 0; pass < 4; pass++) { const up = [], s = (i) => snow[i] <= cover && part[i] >= 0;
-      for (let Y = 1; Y < Hh - 1; Y++) for (let X = 1; X < W - 1; X++) { const i = Y * W + X; if (snow[i] > cover || part[i] < 0 || parts[part[i]].kind !== 'clump') continue;
-        const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W);
-        if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) up.push(i); }
-      if (!up.length) break; for (const i of up) snow[i] = cover === 64 ? 128 : cover === 128 ? 200 : 255; }
+    // wood snow keeps the no-dot rule: a snowed wood pixel with no snowed 4-neighbour waits for the next step
+    for (const cover of [128, 200]) for (let pass = 0; pass < 3; pass++) { const up = [], s = (j) => j >= 0 && j < N && part[j] >= 0 && snow[j] <= cover;
+      for (let i = 0; i < N; i++) { if (snow[i] > cover || part[i] < 0 || parts[part[i]].kind !== 'limb') continue; const x = i % W;
+        if (!((x > 0 && s(i - 1)) || (x < W - 1 && s(i + 1)) || s(i - W) || s(i + W))) up.push(i); }
+      if (!up.length) break; for (const i of up) snow[i] = cover === 128 ? 200 : 255; }
     fr.snow = snow;
   }
 
@@ -606,13 +626,15 @@
   //   phase   RGBA  R wave, position across the crown · G play, the clump's own phase · B depth
   const REF_KEY = dirOf(290, 55), REF_RIM = [0.55, -0.55, 0.62];   // pass 4's afternoon key; the back light is its mirror, behind
   const KEY_V = toView(REF_KEY), RIM_V = toView(norm3(REF_RIM));
-  function faceNormalView(fr, i) { return toView(fr.parts[fr.part[i]].n[fr.face[i]]); }
-  function bandOf(e) { return e < 0.27 ? 0 : e < 0.46 ? 1 : e < 0.90 ? 2 : 3; }
-  const SKY_OCC = [1, 0.84, 0.66], SUN_OCC = [1, 0.62, 0.3];
-  function exposure(nv, occ, sunV, sunI, skyI) {
+  function faceNormalView(fr, i) { return [fr.nv[i * 3], fr.nv[i * 3 + 1], fr.nv[i * 3 + 2]]; }
+  const BAND_CUT = [0.28, 0.64, 0.90];                                 // exposure -> band: shade | half | lit | key
+  function bandOf(e) { return e < BAND_CUT[0] ? 0 : e < BAND_CUT[1] ? 1 : e < BAND_CUT[2] ? 2 : 3; }
+  const SKY_OCC = [1, 0.80, 0.60], SUN_OCC = [1, 0.70, 0.40];
+  const TRANS = 0.40;                                                   // sun through a leaf turned away from it (foliage only)
+  function exposure(nv, occ, sunV, sunI, skyI, fol) {
     const up = -nv[1] * CE + nv[2] * SE;                                    // how much the face looks at the sky
-    const d = Math.max(0, nv[0] * sunV[0] + nv[1] * sunV[1] + nv[2] * sunV[2]);
-    return skyI * (0.56 + 0.30 * up) * SKY_OCC[occ] + sunI * d * SUN_OCC[occ] * 0.80;
+    const nl = nv[0] * sunV[0] + nv[1] * sunV[1] + nv[2] * sunV[2], d = Math.max(0, nl);
+    return skyI * (0.56 + 0.30 * up) * SKY_OCC[occ] + sunI * d * SUN_OCC[occ] * 0.80 + (fol && nl < 0 ? sunI * TRANS * Math.pow(-nl, 0.7) * SUN_OCC[occ] : 0);
   }
   function channel(fr, name, o) {
     o = o || {};
@@ -627,7 +649,7 @@
       else if (name === 'normal') { const n = faceNormalView(fr, i); r = Math.round((n[0] * 0.5 + 0.5) * 255); g = Math.round((-n[1] * 0.5 + 0.5) * 255); b = Math.round((n[2] * 0.5 + 0.5) * 255); }
       else if (name === 'mask') {
         const n = faceNormalView(fr, i);
-        r = clamp(bandOf(exposure(n, fr.occ[i], KEY_V, 1, 0.6)) + (fr.brk[i] === 1 ? -1 : fr.brk[i] === 2 ? 1 : 0), 0, 3) * 85;
+        r = stepBand(bandOf(exposure(n, fr.occ[i], KEY_V, 1, 0.6, fol)), fr.brk[i], fol, false) * 85;
         g = (n[0] * RIM_V[0] + n[1] * RIM_V[1] + n[2] * RIM_V[2]) > 0.62 && fr.occ[i] === 0 ? 255 : 0;
         b = Math.round(clamp(((fol ? p.depth : fr.depth[i]) - fr.zmin) / zr, 0, 1) * 255);
       }
@@ -635,7 +657,7 @@
         const X = (i % W) - fr.pivot[0];
         const east = fol ? p.c[0] : Math.round(X / (M2PX * 0.5)) * (M2PX * 0.5), up = fol ? p.c[2] : Math.round(fr.hz[i] / (M2PX * 0.5)) * (M2PX * 0.5);
         r = clamp(128 + Math.round(east / M8), 0, 255); g = clamp(Math.round(Math.max(0, up) / M8), 0, 255);
-        b = (fr.mat[i] << 4) | (fr.brk[i] << 2) | fr.occ[i]; a = fol ? p.orderByte : 0;
+        b = (fr.mat[i] << 4) | (fr.brk[i] << 2) | fr.occ[i]; a = fol ? fr.order[i] : 0;
         out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = a; continue;
       }
       else if (name === 'snow') { r = g = b = fr.snow[i]; }
@@ -661,15 +683,25 @@
   //   e     = sky x (how much the face sees the sky) x skyShade[self-shadow]  +  sun x max(0, N.L) x sunShade[self-shadow]
   //   band  = e cut at three thresholds -> 0 shade · 1 half · 2 lit · 3 key        (the only quantisation)
   //   tone  = ramp[state][material][band]; a clump at or under the turn wears the `to` ramp, the rest `from`
-  //   out   = tone x the sky's light colour for that band (cool ambient in the low bands, the sun's colour in the high)
-  //   lamps = the nearest-acting lamp lifts a face one or two steps and pulls its colour toward the lamp's own (warm),
-  //           by the CLUMP's distance and facing, so it bands per clump;
-  //           a clump more than half a metre beyond the trunk, seen from the lamp, takes none
+  //   out   = pass 4's grade (the game's harmony grade): the tone moves toward the sky's ambient colour by
+  //           aa x (1 - u) x (1 - 0.35 amb), then toward the sun's colour by ka x u (x 0.3 in the three low bands,
+  //           pass 4's unlit share, so one band is one colour), then toward the wash by wa. u is the tone's place on pass 4's five-step ramp
+  //           (deep 0, shade .25, mid .5, lit .75), so a pass 6 tree under a sky takes the colours pass 4 takes.
+  //   lamps = the nearest-acting lamp lifts a pixel one or two steps and pulls its colour toward the lamp's own (warm),
+  //           by its leaf MASS's distance and facing, so it bands per mass;
+  //           a mass more than half a metre beyond the trunk, seen from the lamp, takes none
   // sky: { sunV (view), sunW (world), sunI, skyI, kc (sun colour) ka (its share), ac (shade colour) aa (its share),
   // tgt (brightness, 0.62 = afternoon) } — the fields WeatherSky.at() returns.
-  const LAMP_SHARE = [0, 0.4, 0.6], LAMP_GAIN = [0, 1.7, 2.4];   // per lamp step: how far toward the lamp's colour, how bright
+  const LAMP_SHARE = [0, 0.4, 0.6], LAMP_GAIN = [0, 1.7, 2.4], LAMP_CAP = 1.1;   // per lamp step: how far toward the lamp's colour, how bright; never brighter than LAMP_CAP (lamp-lit snow is warm cream, not glare)
   const REF_SKY = { name: 'reference afternoon', sunW: REF_KEY, sunV: KEY_V, sunI: 1, skyI: 0.6, kc: '#fff0cf', ac: '#1d3b4a', ka: 0.16, aa: 0.30, tgt: 0.62 };
   const hex = (c) => typeof c === 'string' ? h2r(c) : c;
+  const GRADE_U = [0, 0.25, 0.5, 0.75];   // each band's place on pass 4's ramp (deep, shade, mid, lit; pass 4's pale key is not used)
+  function grade(c, band, lit, sky) {
+    const ac = hex(sky.ac || '#1d3b4a'), kc = hex(sky.kc || '#fff0cf'), u = GRADE_U[band];
+    const ta = (sky.aa || 0) * (1 - u) * (1 - (sky.amb || 0) * 0.35), tk = (sky.ka || 0) * u * (lit ? 1 : 0.3), wc = sky.wa ? hex(sky.wash || '#ffffff') : null, o = [0, 0, 0];
+    for (let k = 0; k < 3; k++) { let v = c[k]; v += (ac[k] - v) * ta; v += (kc[k] - v) * tk; if (wc) v += (wc[k] - v) * sky.wa; o[k] = v; }
+    return o;
+  }
   // the four flat multipliers a sky gives the four bands: ambient colour low, sun colour high, times exposure
   function lightColours(sky) {
     sky = sky || REF_SKY; const kc = hex(sky.kc || '#fff0cf'), ac = hex(sky.ac || '#1d3b4a');
@@ -685,18 +717,17 @@
     const from = rampOf(fr.key, o.from || st), to = rampOf(fr.key, o.to || st), turnByte = Math.round(clamp(o.turn == null ? 1 : o.turn, 0, 1) * 255);
     const sunV = sky.sunV || KEY_V, sunI = sky.sunI == null ? 1 : sky.sunI, skyI = sky.skyI == null ? 0.6 : sky.skyI;
     const snowByte = Math.round(clamp(o.snow == null ? (sky.snow || 0) : o.snow, 0, 1) * 254);
-    // light colour by band: the low bands take the ambient colour, the high ones the sun's. Four flat multipliers.
-    const dayness = clamp(sunI * 1.2 + skyI * 0.5, 0, 1), LC = lightColours(sky);
+    const dayness = clamp(sunI * 1.2 + skyI * 0.5, 0, 1);
     const lamps = (o.lamps || []).map(l => ({ p: [l.east * PPU, l.south * PPU, (l.up == null ? 2.4 : l.up) * PPU], range: (l.range || 6) * PPU, c: hex(l.colour || '#ffb964'), i: l.intensity == null ? 1 : l.intensity }));
     const zr = Math.max(1, fr.zmax - fr.zmin), M8 = M2PX * HEIGHT_STEP_M;
     for (let i = 0; i < N; i++) {
       if (fr.part[i] < 0) continue;
       const p = parts[fr.part[i]], q = i * 4, fol = p.kind === 'clump', nv = faceNormalView(fr, i), oc = fr.occ[i];
       const snowed = snowByte > 0 && fr.snow[i] <= snowByte;
-      const ob = fol ? p.orderByte : 0, R = (ob && ob <= turnByte) || !ob ? to : from;
+      const ob = fol ? fr.order[i] : 0, R = (ob && ob <= turnByte) || !ob ? to : from;
       const tones = snowed ? SNOW_RAMP : R[MAT_KEYS[fr.mat[i]]];
-      let band = bandOf((exposure(nv, oc, sunV, sunI, skyI)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1));
-      if (!snowed && fr.brk[i]) band = clamp(band + (fr.brk[i] === 1 ? -1 : 1), 0, 3);
+      let band = bandOf((exposure(nv, oc, sunV, sunI, skyI, fol)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1));
+      band = stepBand(band, fr.brk[i], fol, snowed);   // under snow a seam still shows; a lighter break does not
       // lamps: read back from the channels' own quantities — clump east and height (form R, G), flat depth (mask B)
       let lr = 0, lg = 0, lb = 0, lift = 0;
       if (lamps.length) {
@@ -715,9 +746,9 @@
       // A lamp does not pick a brighter tone of the leaf (that only made lit foliage a brighter green). It lifts
       // the face to at least `half` (one step) or `lit` (two), then moves the colour toward the LAMP's colour at
       // the tone's own brightness, by a flat share per step. So lamp-lit foliage reads warm, in two flat steps.
-      const lb2 = lift ? Math.max(band, lift) : band, c = PAL_RGB[tones[lb2]], m = LC[band];
-      let r = c[0] * m[0], g = c[1] * m[1], b = c[2] * m[2];
-      if (lift) { const lum = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255 * LAMP_GAIN[lift], w = LAMP_SHARE[lift]; r = lerp(r, lr * lum, w); g = lerp(g, lg * lum, w); b = lerp(b, lb * lum, w); }
+      const lb2 = lift ? Math.max(band, lift) : band, c = PAL_RGB[tones[lb2]], gc = grade(c, band, band >= 3, sky);
+      let r = gc[0], g = gc[1], b = gc[2];
+      if (lift) { const lum = Math.min(LAMP_CAP, (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255 * LAMP_GAIN[lift]), w = LAMP_SHARE[lift]; r = lerp(r, lr * lum, w); g = lerp(g, lg * lum, w); b = lerp(b, lb * lum, w); }
       out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = 255;
     }
     return out;
@@ -765,7 +796,7 @@
   root.TreeRig6 = {
     PASS: 6, PPU, SCALE, M2PX, ELEV, CE, SE, VARIANTS, SWAY, KEYLINE_DEFAULT, MIN_SHAPE, BANDS, HEIGHT_STEP_M, EAST_STEP_M,
     STAGES, STAGE_KEYS, SHAPES, STATES, SNOW_WIND, SPECIES, byKey, PALETTE, PALETTE_EXTENSION, YEAR_DAYS, MAT, MAT_KEYS, SNOW_RAMP, FACE, CHANNELS, REF_SKY, REF_KEY,
-    sizeOf, stageName, toView, dirOf, rampOf, seasonAt, model, frame, channel, light, lightColours, castShadow, shearOf,
+    sizeOf, stageName, toView, dirOf, rampOf, seasonAt, model, frame, channel, light, lightColours, grade, BAND_CUT, castShadow, shearOf,
     sheetSpec, cellOf, windReach, report, bandOf, exposure, clearCache,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

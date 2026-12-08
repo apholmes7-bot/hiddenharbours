@@ -19,29 +19,29 @@ ok    Tamarack true height m: 17
 ok    Tamarack true crown m: 5.2
 ok    Tamarack true dbh m: 0.4
 ok    Tamarack latin: "Larix laricina"
-ok    RedSpruce/sapling cell 43x82 pivot 21,73 sway sheet 172x328 fits 2048
+ok    RedSpruce/sapling cell 51x86 pivot 25,77 sway sheet 204x344 fits 2048
 ok    RedSpruce/sapling metres: 2.77
-ok    RedSpruce/young cell 73x148 pivot 37,143 sway sheet 292x592 fits 2048
+ok    RedSpruce/young cell 81x152 pivot 41,147 sway sheet 324x608 fits 2048
 ok    RedSpruce/young metres: 5.67
-ok    RedSpruce/pole cell 115x225 pivot 57,220 sway sheet 460x900 fits 2048
+ok    RedSpruce/pole cell 123x229 pivot 61,224 sway sheet 492x916 fits 2048
 ok    RedSpruce/pole metres: 8.82
-ok    RedSpruce/mature cell 168x317 pivot 86,312 sway sheet 672x1268 fits 2048
+ok    RedSpruce/mature cell 176x321 pivot 90,316 sway sheet 704x1284 fits 2048
 ok    RedSpruce/mature metres: 12.6
-ok    RedMaple/sapling cell 60x67 pivot 28,62 sway sheet 240x268 fits 2048
+ok    RedMaple/sapling cell 68x71 pivot 32,66 sway sheet 272x284 fits 2048
 ok    RedMaple/sapling metres: 2.64
-ok    RedMaple/young cell 103x124 pivot 53,119 sway sheet 412x496 fits 2048
+ok    RedMaple/young cell 111x128 pivot 57,123 sway sheet 444x512 fits 2048
 ok    RedMaple/young metres: 5.4
-ok    RedMaple/pole cell 156x185 pivot 78,180 sway sheet 624x740 fits 2048
+ok    RedMaple/pole cell 164x189 pivot 82,184 sway sheet 656x756 fits 2048
 ok    RedMaple/pole metres: 8.4
-ok    RedMaple/mature cell 231x306 pivot 114,300 sway sheet 924x1224 fits 2048
+ok    RedMaple/mature cell 239x310 pivot 118,304 sway sheet 956x1240 fits 2048
 ok    RedMaple/mature metres: 12
-ok    Tamarack/sapling cell 43x65 pivot 21,58 sway sheet 172x260 fits 2048
+ok    Tamarack/sapling cell 51x69 pivot 25,62 sway sheet 204x276 fits 2048
 ok    Tamarack/sapling metres: 2.24
-ok    Tamarack/young cell 62x121 pivot 30,116 sway sheet 248x484 fits 2048
+ok    Tamarack/young cell 70x125 pivot 34,120 sway sheet 280x500 fits 2048
 ok    Tamarack/young metres: 4.59
-ok    Tamarack/pole cell 97x183 pivot 48,178 sway sheet 388x732 fits 2048
+ok    Tamarack/pole cell 105x187 pivot 52,182 sway sheet 420x748 fits 2048
 ok    Tamarack/pole metres: 7.14
-ok    Tamarack/mature cell 139x258 pivot 69,253 sway sheet 556x1032 fits 2048
+ok    Tamarack/mature cell 147x262 pivot 73,257 sway sheet 588x1048 fits 2048
 ok    Tamarack/mature metres: 10.2
 ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
 ok    an unknown species key throws (pass 4 drew the default tree)

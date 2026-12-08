@@ -1,6 +1,4 @@
-ok    144 frames: 0 clump-form regions under the leaves that cannot hold a 3 x 3 square
-ok    144 frames x 3 snow steps: 38 snow shapes on the clump form that cannot hold a 3 x 3 square (measured)
-ok    leaf layer: 313 leaves a frame; 0 of 447820 foliage px are a single pixel of their own value (clump, face, self-shadow, tone break)
-ok    20 foliage px (0.004%) are a one-pixel tab on a cluster, outside any 2 x 2 block of their value (where four clusters meet at a point)
-ok    snow on the leaf layer, 3 cover steps: 0 snowed foliage px outside a 2 x 2 block of snow
-ok    1536 px of foliage dropped by the tidy for having no foliage neighbour to fold into
+ok    144 frames, 202 leaves a frame: 0 of 29361 leaf pieces cannot hold a 2 x 2 block of their leaf
+ok    0 of 522019 tree px are a single pixel of their own value (normal, material, step, self-shadow, turn order): lines allowed (wood may run diagonally), dots never
+ok    snow on the leaves, 3 cover steps: 0 snowed foliage px outside a 2 x 2 block of snow
+ok    6728 px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)

@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), L = require('./lib.js');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..', 'rigs');
-for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeIsoRig6.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
 const R = globalThis.TreeRig6, WS = globalThis.WeatherSky;
 const GROUND = [86, 122, 72], SNOWG = [207, 221, 225], DARK = [40, 40, 48];
 const out = (name, im, big) => { L.save(path.join(KIT, name + '.png'), im); if (big !== false) L.save(path.join(KIT, name + '-4x.png'), L.up(im, 4)); console.log(name, im.w + 'x' + im.h); };
@@ -25,6 +25,10 @@ function plate(key, o, sky, lo) {
   if (lo.lamp) drawLamp(im, ox + fr.pivot[0] + lo.lamp.east * R.PPU, oy + fr.pivot[1] + lo.lamp.south * R.PPU * R.SE, g);
   L.blit(im, { w: fr.w, h: fr.h, rgba: R.light(fr, sky, Object.assign({}, lo.light, lo.lamp ? { lamps: [lo.lamp] } : null)) }, ox, oy);
   return im;
+}
+function albedoPlate(key, sky) {   // the unlit colour sheet on the same ground, no shadow
+  const fr = R.frame(key, { stage: 'mature', variant: 0, state: 'summer' }), g = groundOf(sky, GROUND), im = L.img(fr.w + 60, fr.h + 26, g);
+  L.blit(im, { w: fr.w, h: fr.h, rgba: R.channel(fr, 'albedo') }, 30, 0); return im;
 }
 function drawShadow(im, fr, sky, fx, fy, tone) {
   const dim = sky.sunI < 0.15, c = R.castShadow(fr, dim ? { sunW: [0, 0, -1] } : sky);
@@ -112,15 +116,14 @@ const SHEETS = {
     const sw = KEYS.map(k => L.row([0, 1, 2, 3].map(f => plate(k, { stage: 'mature', variant: 0, state: 'summer', sway: f, wind: 0.8 }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false })), GROUND, 0));
     out('proofs/sway', L.stack(sw, GROUND));
   },
-  // side by side, one species a row: pass 4 (live, its own light) | pass 6 clumps only | pass 6 with leaves
-  compare() {   // like for like: one sky, one ground, one shadow rule
-    for (const f of ['treeMaps4.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+  // side by side, one species a row: pass 4 under the preview sky | pass 6 colour sheet (unlit, as baked) | pass 6 under the same sky
+  compare() {   // pass 4 under the preview sky | pass 6's colour sheet (what is baked: no light in it) | pass 6 under the same sky   // like for like: one sky, one ground, one shadow rule
     const R4 = globalThis.TreeRig4, M4 = globalThis.TreeMaps4, sky = WS.at({ time: 15 }), lo = { ground: GROUND }, g = groundOf(sky, GROUND);
     const rows = KEYS.map(k => { const f4 = M4.rest(k, { stage: 'mature', season: 'summer', variant: 0 }), V = f4.v, pv = f4.mdl.pivot, a = L.img(V.w + 60, V.h + 26, g);
       const part = new Int16Array(V.w * V.h).fill(-1); for (let i = 0; i < part.length; i++) if (V.a[i]) part[i] = 0;
       drawShadow(a, { w: V.w, h: V.h, pivot: [pv.x, pv.y], part, T: { trunkR: f4.mdl.g.trunkR } }, sky, 30 + pv.x, pv.y, shadeOf(g, sky));
       L.blit(a, { w: V.w, h: V.h, rgba: new Uint8ClampedArray(R4.relight(f4, sky)) }, 30, 0);
-      return L.row([a, plate(k, { stage: 'mature', variant: 0, state: 'summer', leaf: false }, sky, lo), plate(k, { stage: 'mature', variant: 0, state: 'summer' }, sky, lo)], DARK, 6); });
+      return L.row([a, albedoPlate(k, sky), plate(k, { stage: 'mature', variant: 0, state: 'summer' }, sky, lo)], DARK, 6); });
     out('proofs/compare', L.stack(rows, DARK));
   },
   // THE LIVE PASS (4), drawn by its own code, for the audit

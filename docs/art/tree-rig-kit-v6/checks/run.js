@@ -6,21 +6,11 @@
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), L = require('./lib.js');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..', 'rigs');
-for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeIsoRig6.js', '_treeBake6.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js', '_treeBake6.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
 const R = globalThis.TreeRig6, R4 = globalThis.TreeRig4, WS = globalThis.WeatherSky;
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const KEYS = R.SPECIES.map(s => s.key), DEF = { full: 'summer', thin: 'leafout', fall: 'fall', bare: 'bare' };
 const eachFrame = (fn, sway, extra) => { for (const k of KEYS) for (const st of R.STAGE_KEYS) for (const sh of R.byKey[k].shapes) for (let v = 0; v < R.VARIANTS; v++) for (const f of (sway ? [0, 1, 2, 3] : [0])) fn(R.frame(k, { stage: st, shape: sh, variant: v, sway: f, wind: 0.8, ...(extra || {}) }), k, st, sh, v, f); };
-// connected regions of one label; returns those that cannot hold a 3 x 3 square
-function thin(w, h, lab) {
-  const seen = new Uint8Array(w * h), bad = []; const st = [];
-  for (let i0 = 0; i0 < w * h; i0++) { if (lab[i0] < 0 || seen[i0]) continue; const px = []; seen[i0] = 1; st.push(i0);
-    while (st.length) { const i = st.pop(); px.push(i); const x = i % w; for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < w * h && !seen[j] && lab[j] === lab[i0]) { seen[j] = 1; st.push(j); } }
-    let ok = false; const S = new Set(px);
-    for (const i of px) { if ((i % w) + 2 >= w) continue; let all = true; for (let dy = 0; dy < 3 && all; dy++) for (let dx = 0; dx < 3; dx++) if (!S.has(i + dy * w + dx)) { all = false; break; } if (all) { ok = true; break; } }
-    if (!ok) bad.push(px.length); }
-  return bad;
-}
 const CHECKS = {
   contract() {   // what the game depends on is what pass 4 has
     const o = []; const eq = (n, a, b) => o.push([JSON.stringify(a) === JSON.stringify(b), n + ': ' + JSON.stringify(a) + (JSON.stringify(a) === JSON.stringify(b) ? '' : ' != pass 4 ' + JSON.stringify(b))]);
@@ -41,34 +31,36 @@ const CHECKS = {
     o.push([true, 'tones used: ' + used.size + ' (' + (used.size - ext.length) + ' from the 22-colour master ramp, ' + ext.length + ' tree extension: ' + ext.join(' ') + ')']);
     return o;
   },
-  shapes() {     // the clump FORM under the leaves holds 3 x 3 (leaf: false); the leaf layer on top is measured, not judged
-    const o = []; let frames = 0, bad = 0, badSnow = 0, removed = 0;
-    eachFrame((fr) => { frames++; removed += fr.removed; const N = fr.w * fr.h, lab = new Int32Array(N).fill(-1);
-      for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump') lab[i] = fr.part[i] * 64 + fr.face[i] * 4 + fr.occ[i];
-      bad += thin(fr.w, fr.h, lab).length;
-      for (const cover of [64, 128, 200]) { const l2 = new Int32Array(N).fill(-1); for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump' && fr.snow[i] <= cover) l2[i] = 1; badSnow += thin(fr.w, fr.h, l2).length; } }, false, { leaf: false });
-    o.push([bad === 0, frames + ' frames: ' + bad + ' clump-form regions under the leaves that cannot hold a 3 x 3 square']);
-    o.push([true, frames + ' frames x 3 snow steps: ' + badSnow + ' snow shapes on the clump form that cannot hold a 3 x 3 square (measured)']);
-    let lone = 0, fol = 0, lv = 0, lf = 0, loneSnow = 0, alone = 0;
-    eachFrame((fr) => { lf++; lv += fr.leaves; const W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump', k = (i) => isF(i) ? fr.part[i] * 256 + fr.face[i] * 16 + fr.occ[i] * 4 + fr.brk[i] : -1;
-      for (let i = W + 1; i < N - W - 1; i++) { if (!isF(i)) continue; fol++; const c = k(i), l = k(i - 1) === c, r = k(i + 1) === c, u = k(i - W) === c, d = k(i + W) === c;
-        if (!((l && u && k(i - W - 1) === c) || (r && u && k(i - W + 1) === c) || (l && d && k(i + W - 1) === c) || (r && d && k(i + W + 1) === c))) { lone++; if (!l && !r && !u && !d) alone++; } }
-      for (const cover of [64, 128, 200]) { const s0 = (i) => isF(i) && fr.snow[i] <= cover, s = (i) => fr.part[i] >= 0 && fr.snow[i] <= cover; for (let i = W + 1; i < N - W - 1; i++) { if (!s0(i)) continue; const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W); if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) loneSnow++; } } });
-    o.push([alone === 0, 'leaf layer: ' + Math.round(lv / lf) + ' leaves a frame; ' + alone + ' of ' + fol + ' foliage px are a single pixel of their own value (clump, face, self-shadow, tone break)']);
-    o.push([lone / fol < 0.0005, lone + ' foliage px (' + (100 * lone / fol).toFixed(3) + '%) are a one-pixel tab on a cluster, outside any 2 x 2 block of their value (where four clusters meet at a point)']);
-    o.push([loneSnow === 0, 'snow on the leaf layer, 3 cover steps: ' + loneSnow + ' snowed foliage px outside a 2 x 2 block of snow']);
-    o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into']);
+  shapes() {     // leaves are clusters; nothing the engine can tell apart is a single pixel
+    const o = []; let frames = 0, pieces = 0, sliver = 0, dots = 0, px = 0, lv = 0, loneSnow = 0, removed = 0;
+    eachFrame((fr) => { frames++; lv += fr.leaves; removed += fr.removed; const W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump';
+      // CLUSTER: every connected piece of one leaf holds a 2 x 2 block of that leaf
+      const lab = new Int32Array(N).fill(-1), st = []; let id = 0;
+      for (let i0 = 0; i0 < N; i0++) { if (!isF(i0) || fr.leaf[i0] < 0 || lab[i0] >= 0) continue; const L = fr.leaf[i0], P = []; lab[i0] = id; st.push(i0);
+        while (st.length) { const i = st.pop(); P.push(i); const x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && lab[j] < 0 && isF(j) && fr.leaf[j] === L) { lab[j] = id; st.push(j); } }
+        pieces++; if (!P.some(i => (i % W) < W - 1 && lab[i + 1] === id && lab[i + W] === id && lab[i + W + 1] === id)) sliver++; id++; }
+      // NO DOTS: the engine tells pixels apart by normal, form B (material, step, self-shadow) and form A (turn order)
+      const nrm = R.channel(fr, 'normal'), form = R.channel(fr, 'form'), key = (i) => fr.part[i] < 0 ? -1 : ((nrm[i * 4] * 256 + nrm[i * 4 + 1]) * 256 + nrm[i * 4 + 2]) * 65536 + form[i * 4 + 2] * 256 + form[i * 4 + 3];
+      for (let i = 0; i < N; i++) { if (fr.part[i] < 0) continue; px++; const k = key(i), x = i % W, wood = !isF(i), at = (j, ok) => ok && j >= 0 && j < N && key(j) === k;   // wood: a diagonal stroke is a line too
+        if (!(at(i - 1, x > 0) || at(i + 1, x < W - 1) || at(i - W, true) || at(i + W, true) || (wood && (at(i - W - 1, x > 0) || at(i - W + 1, x < W - 1) || at(i + W - 1, x > 0) || at(i + W + 1, x < W - 1))))) dots++; }
+      for (const cover of [64, 128, 200]) { const s0 = (i) => isF(i) && fr.snow[i] <= cover, s = (i) => i >= 0 && i < N && fr.part[i] >= 0 && fr.snow[i] <= cover; for (let i = W + 1; i < N - W - 1; i++) { if (!s0(i)) continue; const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W); if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) loneSnow++; } } });
+    o.push([sliver === 0, frames + ' frames, ' + Math.round(lv / frames) + ' leaves a frame: ' + sliver + ' of ' + pieces + ' leaf pieces cannot hold a 2 x 2 block of their leaf']);
+    o.push([dots === 0, dots + ' of ' + px + ' tree px are a single pixel of their own value (normal, material, step, self-shadow, turn order): lines allowed (wood may run diagonally), dots never']);
+    o.push([loneSnow === 0, 'snow on the leaves, 3 cover steps: ' + loneSnow + ' snowed foliage px outside a 2 x 2 block of snow']);
+    o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)']);
     return o;
   },
-  steps() {      // light is stepped: one normal per face, four bands at most, under every proof sky
-    const o = []; let maxN = 0, maxTones = 0;
+  steps() {      // light is stepped: one normal per leaf and per mass's dark, four tones at most, under every proof sky
+    const o = []; let maxN = 0, maxD = 0, maxTones = 0;
     const skies = [WS.at({ time: 5.9 }), WS.at({ time: 11.5 }), WS.at({ time: 19.2 }), WS.at({ time: 14, cloud: 1, rain: 0.8 }), WS.at({ time: 22.75 })];
     for (const k of KEYS) for (const sh of R.byKey[k].shapes) { const fr = R.frame(k, { stage: 'mature', shape: sh, variant: 0 });
-      const nrm = R.channel(fr, 'normal'), per = new Map();
-      for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; const s = per.get(fr.part[i]) || new Set(); s.add(nrm[i * 4] << 16 | nrm[i * 4 + 1] << 8 | nrm[i * 4 + 2]); per.set(fr.part[i], s); }
-      for (const s of per.values()) maxN = Math.max(maxN, s.size);
+      const nrm = R.channel(fr, 'normal'), per = new Map(), dark = new Map();
+      for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; const n = nrm[i * 4] << 16 | nrm[i * 4 + 1] << 8 | nrm[i * 4 + 2];
+        const M = fr.leaf[i] >= 0 ? per : dark, id = fr.leaf[i] >= 0 ? fr.leaf[i] : fr.parts[fr.part[i]].m, s = M.get(id) || new Set(); s.add(n); M.set(id, s); }
+      for (const s of per.values()) maxN = Math.max(maxN, s.size); for (const s of dark.values()) maxD = Math.max(maxD, s.size);
       for (const sky of skies) { const lit = R.light(fr, sky, { state: DEF[sh] }), byMat = new Map(); for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; const s = byMat.get(fr.mat[i]) || new Set(); s.add(lit[i * 4] << 16 | lit[i * 4 + 1] << 8 | lit[i * 4 + 2]); byMat.set(fr.mat[i], s); } for (const s of byMat.values()) maxTones = Math.max(maxTones, s.size); } }
-    o.push([maxN <= 5, 'most distinct normals on one clump: ' + maxN + ' (5 faces)']);
+    o.push([maxN === 1, 'most distinct normals on one leaf: ' + maxN + ' (one)']);
+    o.push([maxD === 1, 'most distinct normals on one mass\'s dark between the leaves: ' + maxD + ' (one)']);
     o.push([maxTones <= R.BANDS, 'most distinct lit tones of one material on one tree, over five skies: ' + maxTones + ' (bands: ' + R.BANDS + ')']);
     return o;
   },
