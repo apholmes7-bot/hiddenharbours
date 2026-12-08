@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
+  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
   "species": "TremblingAspen",
   "frame": {
     "units": "metres (scene)",
@@ -515,7 +515,7 @@
           "base_m": 1.139,
           "top_m": 2.042,
           "walk_under": false,
-          "parts": 2735
+          "parts": 2742
         }
       },
       "LIGHT": {
@@ -611,7 +611,7 @@
           "base_m": 2.484,
           "top_m": 4.354,
           "walk_under": true,
-          "parts": 1779
+          "parts": 1797
         }
       },
       "LIGHT": {
@@ -707,7 +707,7 @@
           "base_m": 3.811,
           "top_m": 6.478,
           "walk_under": true,
-          "parts": 2507
+          "parts": 2531
         }
       },
       "LIGHT": {
@@ -803,7 +803,7 @@
           "base_m": 5.467,
           "top_m": 11.042,
           "walk_under": true,
-          "parts": 2918
+          "parts": 2968
         }
       },
       "LIGHT": {

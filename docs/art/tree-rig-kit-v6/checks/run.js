@@ -121,6 +121,26 @@ const CHECKS = {
     o.push([true, 'share of the bark the grain darkens (one step, never up): ' + (100 * gpx / bpx).toFixed(1) + '% overall; ' + per.join(', ')]);
     return o;
   },
+  joined() {     // nothing floats: every tree pixel, wood or leaf, is one piece with the trunk's foot, in every shape and sway pose
+    const o = []; let frames = 0, loose = 0, px = 0, wpx = 0, hung = 0, cut = 0; const where = new Map();
+    eachFrame((fr, k, st, sh, v, f) => { frames++; hung += fr.hung; cut += fr.cutWood; const W = fr.w, H = fr.h, N = W * H, isT = (i) => fr.part[i] >= 0, isW = (i) => isT(i) && fr.parts[fr.part[i]].kind !== 'clump';
+      let foot = -1, bd = 1e9; for (let i = 0; i < N; i++) if (isT(i)) { const d = Math.hypot(i % W - fr.pivot[0], (i / W | 0) - fr.pivot[1]); if (d < bd) { bd = d; foot = i; } }
+      const lab = new Int32Array(N).fill(-1), size = [], wood = []; let n = 0;
+      for (let i0 = 0; i0 < N; i0++) { if (!isT(i0) || lab[i0] >= 0) continue; lab[i0] = n; size.push(0); wood.push(0); const q = [i0];
+        while (q.length) { const i = q.pop(), x = i % W, y = i / W | 0; size[n]++; if (isW(i)) wood[n]++;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X; if (isT(j) && lab[j] < 0) { lab[j] = n; q.push(j); } } }
+        n++; }
+      for (let c = 0; c < n; c++) if (c !== lab[foot]) { loose++; px += size[c]; wpx += wood[c]; const w = k + ' ' + st + ' ' + sh; where.set(w, (where.get(w) || 0) + 1); } }, true);
+    let gaps = 0, worst = 0;
+    for (const k of KEYS) for (const st of R.STAGE_KEYS) for (let v = 0; v < R.VARIANTS; v++) { const T = R.frame(k, { stage: st, variant: v, shape: R.byKey[k].shapes[R.byKey[k].shapes.length - 1] }).T, Ls = T.limbs.filter(L => !L.spray);
+      for (const L of Ls) { if (L.level === 0 && L.a[2] <= 0.5) continue; let best = 1e9;
+        for (const M of Ls) { if (M === L) continue; for (let s = 0; s <= 24; s++) { const t = s / 24, u = 1 - t, P = [0, 1, 2].map(j => u * u * M.a[j] + 2 * u * t * M.c[j] + t * t * M.b[j]); best = Math.min(best, Math.hypot(P[0] - L.a[0], P[1] - L.a[1], P[2] - L.a[2]) - (M.r0 + (M.r1 - M.r0) * t)); } }
+        if (best > 1.5) gaps++; worst = Math.max(worst, best); } }
+    o.push([loose === 0, frames + ' frames, every shape, four sway poses: ' + loose + ' pieces (' + px + ' px, ' + wpx + ' of them wood) apart from the trunk\'s piece (must be 0)' + (loose ? ': ' + [...where].map(([w, c]) => w + ' ' + c).join(', ') : '')]);
+    o.push([true, hung + ' px of leaves fell (thin, fall and winter-leaf shapes, and stray bits of full crowns) and ' + cut + ' px of wood specks went, for touching nothing joined to the trunk (measured)']);
+    o.push([gaps === 0, 'limbs (twigs aside) that start more than 1.5 px off the wood before them, every species, stage and variant: ' + gaps + ' (must be 0); the widest start ' + Math.max(0, worst).toFixed(1) + ' px off its parent\'s surface']);
+    return o;
+  },
   pivot() {      // one cell and one pivot per species and stage; the foot is wood and does not move with the sway
     const o = []; let frames = 0, noFoot = 0, moved = 0, sizes = 0, lowBough = 0; const rest = new Map();
     eachFrame((fr, k, st, sh, v, f) => { frames++; const c = R.cellOf(k, st); if (fr.w !== c.w || fr.h !== c.h || fr.pivot[0] !== c.pivot[0] || fr.pivot[1] !== c.pivot[1]) sizes++;

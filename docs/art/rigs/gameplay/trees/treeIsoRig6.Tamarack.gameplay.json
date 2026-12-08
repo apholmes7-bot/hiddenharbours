@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
+  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
   "species": "Tamarack",
   "frame": {
     "units": "metres (scene)",
@@ -387,7 +387,7 @@
           "base_m": 0.097,
           "top_m": 2.168,
           "walk_under": false,
-          "parts": 681
+          "parts": 685
         }
       },
       "LIGHT": {
@@ -483,7 +483,7 @@
           "base_m": 0.452,
           "top_m": 4.524,
           "walk_under": false,
-          "parts": 3286
+          "parts": 3327
         }
       },
       "LIGHT": {
@@ -579,7 +579,7 @@
           "base_m": 1.23,
           "top_m": 7.073,
           "walk_under": false,
-          "parts": 4259
+          "parts": 4308
         }
       },
       "LIGHT": {
@@ -675,7 +675,7 @@
           "base_m": 2.27,
           "top_m": 10.133,
           "walk_under": true,
-          "parts": 4540
+          "parts": 4583
         }
       },
       "LIGHT": {

@@ -308,6 +308,28 @@
     }
     for (const A of att) A.o.a = add(A.sg.a, mul(sub(A.sg.b, A.sg.a), A.t));
   }
+  // JOINED: every limb starts on wood that leads back to the stem's foot, so no branch floats when the tree is bare or
+  // sways. Pass 4 hangs a few limbs a little off their parent (the oak's upper scaffolds, a leader stub at a conifer's
+  // top), and the oak's rising limbs can carry a parent away from a branch on it. Nearest first, each limb that starts
+  // more than JOIN_GAP px from the joined wood moves its start onto that wood's axis (its control point half as far),
+  // its end staying put; a chain's next segment starts where the last ended, so it follows.
+  const JOIN_GAP = 1.5, JOIN_SAMPLES = 24;
+  function nearestOn(p, Ls) {   // the nearest axis point of any of Ls to p, measured to the limb's surface
+    let best = { d: 1e9, P: null, r: 0 };
+    for (const M of Ls) for (let s = 0; s <= JOIN_SAMPLES; s++) { const t = s / JOIN_SAMPLES, P = bez(M.a, M.c, M.b, t), r = lerp(M.r0, M.r1, t), d = Math.hypot(P[0] - p[0], P[1] - p[1], P[2] - p[2]) - r;
+      if (d < best.d) best = { d, P, r, M }; }
+    return best;
+  }
+  function joinLimbs(T) {
+    const Ls = T.limbs, done = Ls.filter(L => L.level === 0 && L.a[2] <= 0.5), left = Ls.filter(L => done.indexOf(L) < 0);
+    while (left.length) {
+      let bi = -1, bn = null;
+      for (let i = 0; i < left.length; i++) { const n = nearestOn(left[i].a, done); if (!bn || n.d < bn.d) { bn = n; bi = i; } if (n.d <= JOIN_GAP) break; }
+      const L = left.splice(bi, 1)[0];
+      if (bn.d > JOIN_GAP) { const dv = sub(bn.P, L.a); L.a = bn.P; L.c = add(L.c, mul(dv, 0.5)); if (L.r0 > bn.r) L.r0 = Math.max(L.r1, bn.r); }
+      done.push(L);
+    }
+  }
   function buildFrom4(sp, size, variant) {
     const P4 = globalThis.TreeRig4; if (!P4 || !P4.model) throw new Error('TreeRig6: load treeIsoRig4.js first; pass 6 takes its tree forms from it');
     const g = P4.model(sp.key, { size, season: 'summer', variant }).g, T = newTree(sp, size, variant);
@@ -332,6 +354,7 @@
     for (const o of LS) { const L = o.L;
       limb(T, o.a, bowOf(sp, o.a, o.b, o.stem, T.limbs.length), o.b, o.r0, o.r0 === L[6] ? L[7] : Math.min(L[7], o.r0), L[8] === 2 ? MAT.BARK : MAT.TWIG, o.stem ? 0 : 1 + L[9], o.stem ? 0 : 1);
     }
+    joinLimbs(T);
     const by = new Map(); for (const c of g.clumps) { if (!by.has(c.m)) by.set(c.m, []); by.get(c.m).push(c); }
     for (const [m, list] of by) {
       const main = list.reduce((A, B) => A.rx * A.ry * A.rz >= B.rx * B.ry * B.rz ? A : B), c = W3(main.x, main.y, main.z);
@@ -370,6 +393,7 @@
     return add(mid, add([0, 0, f.bow * len], mul(side, f.lcrook * len * u * 2)));
   }
   const CROWN_REACH = 1.2, SHOOT_EVERY = 9;   // twigs reach this far past the leaf masses; a side shoot every this many px of limb
+  const FEED_UP = 0.5, FEED_R = [0.9, 0.02], FEED_ARC = 0.08;   // a feeder: px of score per px its start sits above the centre; radius 0.9 + 0.02 a px of length (under 0.8 of its parent's); its rise mid-way, a share of its length
   function bareCrown(T, sp) {
     const f = TWIG_FORM[sp.key]; if (!f) return;
     const RE = f.reach || CROWN_REACH, ell = (q, r) => (q[0] / (r[0] * RE)) ** 2 + (q[1] / (r[1] * RE)) ** 2 + (q[2] / (r[2] * RE)) ** 2 <= 1;
@@ -395,9 +419,16 @@
       const n = f.forks + (rnd(k, 2) > 0.3 ? 1 : 0), roll = rnd(k, 3) * Math.PI * 2, sp2 = f.spread == null ? 0.5 : f.spread;
       for (let j = 0; j < n; j++) { const ax = rot(perp(d), d, roll + j * Math.PI * 2 / n), an = f.ang * D2R * (f.lead && j === 0 ? 0.25 : 1 - sp2 / 2 + sp2 * (rnd(k, 4 + j) + 0.5)); grow(b, rot(d, ax, an), len * f.ratio, Math.max(0.5, r * 0.75), depth + 1, g); }
     };
-    // from each leaf mass's centre, where pass 4's limb ends
+    // from each leaf mass's centre, where pass 4's limb ends. Where no limb reaches the centre (pass 4 hangs many masses
+    // a little off their limb, the leaves hiding the gap), a FEEDER twig runs to it from the nearest wood, wood below
+    // the centre preferred, so the crown is joined to the tree when the leaves are gone.
+    const wood = T.limbs.filter(L => !L.spray);
     for (const M of T.masses) {
       const size = Math.cbrt(M.R0[0] * M.R0[1] * M.R0[2]) * (1 + 0.15 * Math.min(4, M.lobes.length)), c = M.c;
+      { let fb = null;
+        for (const L of wood) { const n = nearestOn(c, [L]), sc = n.d + Math.max(0, n.P[2] - c[2]) * FEED_UP; if (!fb || sc < fb.sc) fb = Object.assign(n, { sc }); }
+        if (fb && fb.d > JOIN_GAP) { const P = fb.P, len = Math.hypot(c[0] - P[0], c[1] - P[1], c[2] - P[2]), r0 = Math.max(0.9, Math.min(fb.r * 0.8, FEED_R[0] + len * FEED_R[1]));
+          limb(T, P, add(mul(add(P, c), 0.5), [0, 0, (f.arc + FEED_ARC) * len]), c, r0, 0.9, MAT.TWIG, 1 + M.m, 2).spray = true; } }
       const out = norm3([c[0], c[1], Math.max(0.2, 0.6 + f.up * 0.3) * Math.hypot(c[0], c[1]) + 1]);
       for (let j = 0; j < f.n; j++) { const ax = rot(perp(out), out, j * Math.PI * 2 / f.n + rnd(M.m * 3 + j, 9)), dir = rot(out, ax, (0.5 + 0.3 * (rnd(M.m * 3 + j, 8) + 0.5)) * f.ang * 1.6 * D2R); grow(c, dir, size * f.len, 0.9, 0, 1 + M.m); }
     }
@@ -718,7 +749,7 @@
       const sh = t ? n / t : 0; occ[i] = sh >= WOOD_OCC[1] ? 2 : sh >= WOOD_OCC[0] ? 1 : 0;
     }
     const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell,
-      depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0 };
+      depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0, hung: 0, cutWood: 0 };
     tidy(fr);
     finish(fr);
     return fr;
@@ -793,6 +824,20 @@
     const take = (i, j) => { asLeaf(i, j); fr.face[i] = fr.face[j]; fr.brk[i] = fr.brk[j]; };
     const drop = (i) => { const w = fr.wood; part[i] = w.part[i]; fr.face[i] = w.face[i]; fr.mat[i] = w.mat[i]; fr.hz[i] = w.hz[i]; fr.brk[i] = w.brk[i]; fr.depth[i] = w.depth[i]; fr.leaf[i] = -1; fr.order[i] = 0;
       fr.nv[i * 3] = w.nv[i * 3]; fr.nv[i * 3 + 1] = w.nv[i * 3 + 1]; fr.nv[i * 3 + 2] = w.nv[i * 3 + 2]; fr.removed++; };
+    // HANG: nothing floats. A patch of leaves that touches nothing joined to the trunk (thin and falling crowns, a young
+    // oak's winter leaves, now and then a stray bit of a full crown) falls, the wood behind it coming back; a speck of
+    // wood cut off from the tree is gone. Pieces are 8-connected over every tree pixel, from the one nearest the pivot.
+    // Once before the clean-up below and once after it, since its merges can cut a patch loose.
+    const hang = () => { for (let round = 0; round < 4; round++) {
+      const lab = new Uint8Array(N), q = []; let foot = -1, bd = 1e9, cut = 0;
+      for (let i = 0; i < N; i++) if (part[i] >= 0) { const d = Math.hypot(i % W - fr.pivot[0], (i / W | 0) - fr.pivot[1]); if (d < bd) { bd = d; foot = i; } }
+      if (foot < 0) return; lab[foot] = 1; q.push(foot);
+      while (q.length) { const i = q.pop(), x = i % W, y = i / W | 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (part[j] >= 0 && !lab[j]) { lab[j] = 1; q.push(j); } } }
+      for (let i = 0; i < N; i++) { if (lab[i] || part[i] < 0) continue; cut++;
+        if (isClump(i)) { drop(i); fr.hung++; K[i] = keyOf(fr, i); } else { part[i] = -1; fr.mat[i] = MAT.NONE; fr.leaf[i] = -1; fr.depth[i] = -1e9; K[i] = -1; fr.cutWood++; } }
+      if (!cut) return; } };
+    hang();
     let left = 0;
     for (let pass = 0; pass < 16; pass++) {
       let bad = 0;
@@ -845,6 +890,7 @@
       left = bad;
       if (!bad) break;
     }
+    hang();
     fr.loose = left;
     const seen = new Set(); for (let i = 0; i < N; i++) if (fr.leaf[i] >= 0) seen.add(fr.leaf[i]); fr.leaves = seen.size;
   }

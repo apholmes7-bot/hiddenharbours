@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
+  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
   "species": "WhiteBirch",
   "frame": {
     "units": "metres (scene)",
@@ -515,7 +515,7 @@
           "base_m": 0.682,
           "top_m": 1.962,
           "walk_under": false,
-          "parts": 1425
+          "parts": 1444
         }
       },
       "LIGHT": {
@@ -611,7 +611,7 @@
           "base_m": 1.738,
           "top_m": 3.968,
           "walk_under": false,
-          "parts": 1514
+          "parts": 1538
         }
       },
       "LIGHT": {
@@ -707,7 +707,7 @@
           "base_m": 1.356,
           "top_m": 6.108,
           "walk_under": false,
-          "parts": 2207
+          "parts": 2240
         }
       },
       "LIGHT": {
@@ -803,7 +803,7 @@
           "base_m": 1.972,
           "top_m": 9.718,
           "walk_under": true,
-          "parts": 3396
+          "parts": 3479
         }
       },
       "LIGHT": {

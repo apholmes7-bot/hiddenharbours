@@ -1,4 +1,4 @@
 ok    most distinct normals on one leaf: 1 (one)
 ok    most distinct normals on one mass's dark between the leaves: 1 (one)
 ok    most distinct lit tones of one material on one tree, over five skies: wood 4 (bands: 4), foliage 5 (bands + the tip: 5)
-ok    lit foliage, every shape, five skies: 0 of 949530 px are a single pixel of their own tone (leaf edges and tips are lines, never dots)
+ok    lit foliage, every shape, five skies: 0 of 943680 px are a single pixel of their own tone (leaf edges and tips are lines, never dots)

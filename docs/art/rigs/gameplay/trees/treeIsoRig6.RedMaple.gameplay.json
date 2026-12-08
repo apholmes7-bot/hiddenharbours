@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
+  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
   "species": "RedMaple",
   "frame": {
     "units": "metres (scene)",
@@ -555,7 +555,7 @@
           "base_m": 0.769,
           "top_m": 2.251,
           "walk_under": false,
-          "parts": 1586
+          "parts": 1609
         }
       },
       "LIGHT": {
@@ -651,7 +651,7 @@
           "base_m": 1.573,
           "top_m": 4.53,
           "walk_under": false,
-          "parts": 1234
+          "parts": 1257
         }
       },
       "LIGHT": {
@@ -747,7 +747,7 @@
           "base_m": 2.453,
           "top_m": 6.929,
           "walk_under": true,
-          "parts": 2053
+          "parts": 2097
         }
       },
       "LIGHT": {
@@ -843,7 +843,7 @@
           "base_m": 3.516,
           "top_m": 11.318,
           "walk_under": true,
-          "parts": 3461
+          "parts": 3511
         }
       },
       "LIGHT": {

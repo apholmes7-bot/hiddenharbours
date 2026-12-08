@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
+  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
   "species": "RedSpruce",
   "frame": {
     "units": "metres (scene)",

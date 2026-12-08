@@ -1,0 +1,3 @@
+ok    1600 frames, every shape, four sway poses: 0 pieces (0 px, 0 of them wood) apart from the trunk's piece (must be 0)
+ok    26724 px of leaves fell (thin, fall and winter-leaf shapes, and stray bits of full crowns) and 423 px of wood specks went, for touching nothing joined to the trunk (measured)
+ok    limbs (twigs aside) that start more than 1.5 px off the wood before them, every species, stage and variant: 0 (must be 0); the widest start 1.5 px off its parent's surface

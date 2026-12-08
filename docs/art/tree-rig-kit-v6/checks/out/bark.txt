@@ -1,3 +1,3 @@
-ok    bark beside grain, ten species, mature, four variants, noon, afternoon, sunset and overcast: 0 of 74388 neighbouring pairs two or more bark tones apart (must be 0)
-ok    bark anywhere along one limb, its segment joins included (light strips and self-shadow edges too): 0 of 511344 neighbouring pairs two or more tones apart; 0 the lightest beside the darkest
-ok    share of the bark the grain darkens (one step, never up): 11.3% overall; RedSpruce 6.0%, RedMaple 7.7%, Tamarack 12.4%, BlackSpruce 6.0%, BalsamFir 0.0%, WhitePine 12.7%, WhiteCedar 9.8%, WhiteBirch 4.4%, RedOak 16.6%, TremblingAspen 0.8%
+ok    bark beside grain, ten species, mature, four variants, noon, afternoon, sunset and overcast: 0 of 73952 neighbouring pairs two or more bark tones apart (must be 0)
+ok    bark anywhere along one limb, its segment joins included (light strips and self-shadow edges too): 0 of 507228 neighbouring pairs two or more tones apart; 0 the lightest beside the darkest
+ok    share of the bark the grain darkens (one step, never up): 11.3% overall; RedSpruce 6.0%, RedMaple 7.8%, Tamarack 12.3%, BlackSpruce 6.0%, BalsamFir 0.0%, WhitePine 12.7%, WhiteCedar 9.8%, WhiteBirch 4.4%, RedOak 16.6%, TremblingAspen 0.8%

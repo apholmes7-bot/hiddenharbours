@@ -58,7 +58,7 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 | states, year table, turn and stagger days | sidecar `STATES`, `YEAR`; `Trees6.json` | see The year below |
 | wind share per state, and under snow | sidecar `WIND`, `STATES.*.wind_share` | bare 0.45, leaf-out 0.8, fall 0.75, full 1; a fully laden tree keeps half of that |
 | `CANOPY` keyed by shape | sidecar | pass 4 keyed it by season group |
-| `frame.chain`, `light().band`, `light().base`, `light().lamp` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); each pixel's final light band, its band before the tone step (-1 off the tree), and the lamp steps it took (0, 1, 2), for the checks |
+| `frame.chain`, `frame.hung`, `frame.cutWood`, `light().band`, `light().base`, `light().lamp` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); the leaf and wood pixels the hang step took off (nothing floats, below); each pixel's final light band, its band before the tone step (-1 off the tree), and the lamp steps it took (0, 1, 2), for the checks |
 
 Changed meaning, same channel, same reader: mask R is the light BAND under the afternoon key (0, 85, 170, 255), not a
 ramp; mask B is flat per leaf mass; the normal has one value per leaf (and one per mass for the dark between its
@@ -92,6 +92,24 @@ mass is too far out for that (not below 18 % of the height); a branch off it kee
 also has two to four side limbs per tree that run back in across the crown to a mass by the stem; each rises from the
 nearest wood below its mass, at 45 degrees or steeper. No other species is changed by either rule.
 Twig crowns show in the thin, fall and bare shapes (under full leaf they are inside the masses).
+
+**Nothing floats.** A tree is one piece from its foot, in every shape and sway pose. Three rules keep it so:
+- **Joined limbs** (`joinLimbs`). Every limb starts on wood that leads back to the stem. Pass 4 hangs a few limbs a
+  little off their parent (the oak's upper scaffolds, a leader stub at a conifer's top), and the oak's rising limbs
+  carried one parent up to 17 px away from a branch on it. Nearest first, a limb starting more than 1.5 px off the
+  joined wood moves its start onto that wood (its control point half as far; its end stays).
+- **Feeder twigs.** A twig crown grows from its leaf mass's centre, and pass 4 hangs most masses 2 to 40 px off the end
+  of their limb, the leaves hiding the gap. Bare, those crowns were tufts in the air (124 pieces, 13,484 px, over the
+  400 rest frames before this fix). Where no limb reaches the centre, a feeder twig runs to it from the nearest wood,
+  wood below the centre preferred; it is a twig like the rest (shown in the thin, fall and bare shapes), 0.9 px thick
+  at the crown and up to 0.8 of its parent's thickness at the start.
+- **Hang** (in the clean-up, before it and again after it). A patch of leaves that touches nothing joined to the
+  trunk falls, the wood behind it coming back, and a speck of wood cut off from the tree goes. Leaves lost against
+  the last round: leaf-out maple 3.1 %, oak 3.6 %, aspen 2.9 %, birch 1.7 %, tamarack under 0.1 %; fall at most 0.5 %;
+  the young oak's winter leaves 7.7 %; full crowns under 0.1 %.
+
+The `joined` check: 1,600 frames (every species, stage, variant and shape, four sway poses), 0 pieces of the tree
+apart from the piece at its foot; 0 limbs starting more than 1.5 px off the wood before them.
 
 **Conifer silhouettes.** Pass 4's three spruce-like trees are pushed apart, each the way pass 4 already leans: the
 balsam fir is a smooth, dense cone (the notches between tiers and the holes in the crown filled with the dark between
@@ -237,7 +255,7 @@ round's first try, the night alone gave 151,666 of 494,051: the deep tone went t
 **Single pixels on the lit result.** The `lit` check lights every state of every species (mature, variant 0), each
 extra peak colour, three snow covers and the young oak's winter leaves under the afternoon sky, and counts pixels
 that are a single pixel of their own final colour: foliage and snow must be 0 and are; wood is counted, not gated (a
-twig's diagonal stroke is allowed): 30 of 864,991 tree px, most on bare limbs under snow, the rest a single
+twig's diagonal stroke is allowed): 35 of 866,606 tree px, most on bare limbs under snow, the rest a single
 in-between tone where a hard light edge meets a limb's corner. Per species and state:
 `checks/out/lit.txt`.
 
