@@ -2,9 +2,9 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig12.js",
  "exportSymbol": "CharacterIso12",
- "derivedFromRigSha256": "9c0cb099efd6f5f16ff52115e168aa591db31ef23c12d8bec010ee98749cccc5",
- "posesDerivedFromRigSha256": "c97c118cc11eca70894302c52cdd0394708f8b0965fefff54e96dbbe86e47148",
- "revision": "12.1",
+ "derivedFromRigSha256": "30f871e551a40f20a4695054949f8800f50d32193d4c13cd8d582f0dc436c99d",
+ "posesDerivedFromRigSha256": "60f431a945065669f3c4fa576e92046337e7ee93e5ee3733a9e62ddf956ef848",
+ "revision": "12.2",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
  "options": {
   "shape": [
@@ -224,7 +224,8 @@
   "headSize": [
    "regular",
    "large",
-   "big"
+   "big",
+   "huge"
   ],
   "stance": [
    "plain",
@@ -1356,7 +1357,8 @@
  "headSizes": {
   "regular": 1,
   "large": 1.14,
-  "big": 1.28
+  "big": 1.28,
+  "huge": 1.42
  },
  "stances": {
   "plain": {
@@ -1384,7 +1386,7 @@
   "stooped": {
    "label": "Stooped",
    "stoop": 10,
-   "drop": 0.028,
+   "drop": 0.008,
    "feet": {
     "w": 1.1,
     "yaw": 4
@@ -1395,7 +1397,7 @@
     "roll": 0
    },
    "arms": "hang",
-   "fwd": 0.04,
+   "fwd": 0.028,
    "walk": true
   },
   "folded": {
@@ -1415,10 +1417,10 @@
   "hips": {
    "label": "Hands on hips",
    "stoop": 0,
-   "pitch": -4,
+   "pitch": 0,
    "feet": {
-    "w": 1.3,
-    "yaw": 6
+    "w": 1.15,
+    "yaw": 5
    },
    "head": {
     "pitch": -1,
@@ -1442,7 +1444,16 @@
   "stanceOut"
  ],
  "stanceWalk": {
-  "stoop": 0.75
+  "stoop": 1,
+  "drop": 0,
+  "sink": 0.35,
+  "stride": 0.58,
+  "lift": 0.4,
+  "foot": 0.45,
+  "arm": 0.4,
+  "hip": 0.5,
+  "bob": 0.6,
+  "lean": 0.3
  },
  "proportions": {
   "scaled": null,
@@ -1549,12 +1560,12 @@
     "#b08055"
    ],
    "ebony": [
-    "#221a1a",
-    "#332727",
-    "#473838",
-    "#5d4b48",
-    "#75625c",
-    "#8e7a70"
+    "#291811",
+    "#3d251a",
+    "#573424",
+    "#724530",
+    "#93583e",
+    "#b66d4c"
    ]
   },
   "HAIRS": {

@@ -2,9 +2,9 @@
  "schema": "hidden-harbours/character-builds@2",
  "rig": "characterIsoRig12.js",
  "exportSymbol": "CharacterIso12",
- "derivedFromRigSha256": "9c0cb099efd6f5f16ff52115e168aa591db31ef23c12d8bec010ee98749cccc5",
- "posesDerivedFromRigSha256": "c97c118cc11eca70894302c52cdd0394708f8b0965fefff54e96dbbe86e47148",
- "revision": "12.1",
+ "derivedFromRigSha256": "30f871e551a40f20a4695054949f8800f50d32193d4c13cd8d582f0dc436c99d",
+ "posesDerivedFromRigSha256": "60f431a945065669f3c4fa576e92046337e7ee93e5ee3733a9e62ddf956ef848",
+ "revision": "12.2",
  "authoring": "Generated from CharacterIso12.normBuild() for every CAST key. Do not hand-edit.",
  "storage": "a player build: localStorage['hh.player.build.v12'] = normBuild() + name; store buildKey(build)",
  "fields": [

@@ -1,4 +1,4 @@
-# Character rig 12 (revision 12.1, a proposal beside rig 10.3)
+# Character rig 12 (revision 12.2, a proposal beside rig 10.3)
 
 Rig 10.3 is what the game bakes and it is untouched. Rig 11.0 (a look proposal) is untouched. Nothing reads this
 kit yet: no catalog entry, no baker, no Def, no scene.
@@ -11,21 +11,29 @@ the speck rule (7) flattens a few pixels on everyone.
 
 ## What is new
 
-1. **`headSize`, a build field**: `regular` (10.3's head, the default), `large` (x1.14), `big` (x1.28). Decided
-   12-08: adults large, children big. The head is scaled about the head bone; the face marks stay one pixel each.
+1. **`headSize`, a build field**: `regular` (10.3's head, the default), `large` (x1.14), `big` (x1.28), `huge` (x1.42).
+   Decided on the second-pass review: **everyone `big`, adults as well as children**, in place of `large`. `huge` is a test
+   size for children only (`renders/proof/headSize.children-test`); no preset or villager uses it. The head is scaled
+   about the head bone; the face marks stay one pixel each.
 2. **`stance`, a build field**: `plain` (10.3's idle, the default), `easy` (weight on one leg), `stooped`,
    `folded` (arms folded), `hips` (hands on hips). The table is `STANCES`. A stance is read by the idle pose, so
    `idle` and every idle fidget carry it (`STANCE_CLIPS`). Second pass: `upright` and `pockets` were dropped (at 1x
-   `upright` was the plain stance and `pockets` read as bent arms); `hips` was added; `stooped` is deeper (10 deg,
-   knees bent, hips forward) so it reads on a skirted elder; `easy` no longer spreads the legs at E and W.
+   `upright` was the plain stance and `pockets` read as bent arms); `hips` was added. Third pass: `stooped` keeps its 10 deg but stands on nearly straight
+   knees (pelvis drop 0.008 m; bent knees were what read as creeping); the `hips` elbows point back and down, not straight
+   out, and the stance no longer leans back (the lean opened a pixel at the neck under the big head); `folded` sits lower and flatter with the elbows wider, and the Breton's forearm stripes are laid flat while the arms
+   are folded (`FOLD_FLAT`), so they do not fight the chest's; `easy` no longer spreads the legs at E and W.
 3. **`proportions`, a build field**: `scaled` (10.3's child, an adult scaled down, the default) and `child`
    (`PROPORTIONS.child`). `child` acts only on a build whose age is child: legs x0.82 under a body x1.15, shoulders
    x0.86, thinner limbs, arms x1.06 so the hands still reach the ground work, and the head shape taken 0.6 of the
    way to the round head with fuller cheeks.
 4. **`stanceOut`, `stanceIn`**: two one-shots, 7 frames x 110 ms. `stanceOut` goes from the stance to the plain
    idle; `stanceIn` is the same frames backwards. A foot that has to move is lifted and stepped. On a `plain`
-   build both hold idle frame 0. **`walkStooped`** (8 x 110 ms, the walk's speed): the walk of a build whose
-   stance carries into it (`STANCES.<stance>.walk`, only `stooped`; `STANCE_WALK`). On any other build it is `walk`.
+   build both hold idle frame 0. **`walkStooped`** (8 x 110 ms): on a build whose stance carries into the walk
+   (`STANCES.<stance>.walk`, only `stooped`) it is an elder's walk, `STANCE_WALK`: the stoop held whole on straight knees,
+   stride x0.58, knee lift x0.40, heel strike and toe-off x0.45, arm swing x0.40, hip turn x0.50. The period is the walk's,
+   so the feet stay planted at **ground speed = the walk's x0.58** (nan 0.591 m/s against her walk's 1.019; old salt
+   0.656 against 1.132; `speed_mps` in the sidecar). The game has to move an elder at that speed while this clip
+   plays, or play `walk`; nothing here changes gameplay speed. On any other build it is `walk`.
    `walk` itself is 10.3's on every build.
 5. **Three idle fidgets**: `idleStretch` (18 x 200 ms), `idleCap` (16 x 170 ms), `idleBounce` (12 x 130 ms, a
    child up on the toes twice; second pass: heels 44 deg, arms swinging up). The six fidgets 10.3 has are kept under
@@ -34,10 +42,24 @@ the speck rule (7) flattens a few pixels on everyone.
 6. **The face on the two darkest skins, by value** (`FACE_VALUE`). On `deep` and `ebony` every skin material is
    one tone up its ramp. Hair whose lightest drawn tone is not at least 26 luma below the face's darkest drawn tone
    is one tone down its ramp; hair lighter than the face is left alone. A rule on the ramps, no build hand-tuned.
+   Third pass: `ebony` is a warm ramp at the same darkness (`#291811` to `#b66d4c`, each step within a point of luma of
+   10.3's grey-brown `#221a1a` to `#8e7a70`; in `data/options.v12.json`), so the face parts from grey hair and black
+   cloth by colour, not by being lighter.
    The eye is 10.3's ink eye on every skin (`EYE_ON_DARK` has no skin listed: the white eye was rejected).
 7. **The speck rule** (`SPECKS`, in the painter). A pixel of a ramp material lighter than every same-ramp pixel
    touching it takes the lightest tone among them; up to three touching hair pixels lighter than everything round
    them take their lightest neighbour. `render({ specks:false })` turns it off; the result's `specks` is the count.
+
+8. **The brim and the beard** (`BRIM_BEARD`). On a build with a `full` or `long` beard and a brimmed hat or cap, the
+   hat's front edge is one row higher, the beard puts nothing on the eye row, and the row under the eyes is skin with only
+   the moustache and the edge by the ear; the beard is solid from the mouth row down. So the eye row has a clear skin
+   row above and below it. Presets it acts on: skipper, monger, oldsalt; villagers: anyone on those bodies who keeps
+   the beard and wears a brim (Orrin Vale).
+9. **Hair under a kerchief** (`HAIR_UNDER`). The hair bands on the back of the head are not drawn under a kerchief:
+   at the larger head they showed as two light dots on the back of the head at N, NE and NW. The fringe and the hair
+   at the temples stay.
+10. **A ponytail on a larger head** (`TAIL_IN`). The tail's front hangs closer to the neck as the head size goes up: at
+   `big` the scaled tail stood a pixel off the turned head and the ground showed through.
 
 Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `lookAt()` (`LOOK`), seven head shapes
 (`HEADS`), and the fidgets shift, scratch, hands on hips, look around, hands in pockets and shade the eyes.
@@ -49,9 +71,20 @@ Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `loo
 | `FIELDS` | 20 | 23 (`headSize`, `stance`, `proportions` appended) |
 | Clips in `ANIMS` | 54 | 60 |
 | Bones and sockets | 28 | 28, the same ids and rest |
-| `AIM.bar_deg` | 4.0 | 9.0. A stance tilts the chest that `lookAt()` works in; worst measured 8.7 deg (an elder, stooped). `lookAt()` itself is unchanged. |
+| `AIM.bar_deg` | 4.0 | 9.0; worst measured 7.9 deg, on a stooped elder. See "Why the aim bar is wide" below. |
 | `heights` check | the crown in idle | the crown in the plain idle (`stanceOut`'s last frame); the stance's own crown is reported |
 | `handoffs` check | against idle f0 | action clips against the plain idle; fidgets against idle f0; three rows for the transitions |
+
+## Why the aim bar is wide
+
+`lookAt()` returns neck and head turns in the chest's frame and assumes the chest is level, as it is in 10.3's idle.
+A stance pitches the chest (10 deg on `stooped`), so the same turns point the head a few degrees off the target: 7.9
+deg worst, at a target far to one side. Measuring from the stance-neutral chest instead would bring the number back
+under 10.3's 4 deg, but it would measure a pose a stooped elder never looks from: in game the head rides on the
+stooped chest, and the error would still be on screen, unmeasured. So the check measures the pose as played and the
+bar says what it found. The real fix is for `lookAt()` to take the chest's pitch out before it solves. That changes
+the numbers `lookAt()` hands the game for every build with a stance, so it is left for the local team to agree to;
+at 32 px/m, 8 deg is under one pixel of head turn.
 
 ## Files
 
@@ -100,20 +133,21 @@ None of this ran in Unity. No bake, no import, no C# test was run.
 ## Using it
 
 ```
-const C = CharacterIso12;                                       // C.revision === '12.1'
-const b = Object.assign({}, C.normBuild('nan'), { preset:null, headSize:'large', stance:'stooped' });
+const C = CharacterIso12;                                       // C.revision === '12.2'
+const b = Object.assign({}, C.normBuild('nan'), { preset:null, headSize:'big', stance:'stooped' });
 C.render({ build:b, clip:'idleStretch', frame:8, dir:4 });
 C.STANCES; C.STANCE_CLIPS; C.STANCE_WALK; C.HEAD_SIZES; C.PROPORTIONS; C.FACE_VALUE; C.SPECKS;
 ```
 
 ## Open
 
-* `folded` from due east or west shows a forearm and a hand in front of the chest. It reads as folded arms from the
-  front, the back and the diagonals.
-* `ebony` is a grey-brown ramp: with the face a tone up it is clearer than before and still the weakest face.
-* The nan's kerchief: the loose white pixels at its back are gone at N. At NE and NW a band of five or more white
-  hair pixels shows under the knot. That is her hair, larger than a speck, and it is kept.
+* `folded` from due east or west: the forearm now lies low across the body and stands out past the chest line; it is
+  still the weakest heading for this stance.
+* The eye is one ink pixel on every face. On the darkest skin it now has a warm face round it and is still small.
+* The game's skin ramps come from `docs/art/rigs/character/options.json` (the rig 6 file), untouched here. Adopting
+  rig 12 means taking the new `ebony` ramp there too (`data/options.v12.json`).
 * `idleCap` on a build with no cap reads as a hand to the brow. The proposal gives it only to cap wearers.
-* Four presets use more than 16 ramp materials (`renders/proof/report.json`, `materials`): packer 17, cutter 17,
-  baker 18, monger 19. Nothing was changed for that here.
+* Tone slots: rig 12 skins bake under the 32-slot tone rule that rig 9, 10 and 11 use (`CharacterSkinDef.V9RampSlots`,
+  ADR 0044 section 9), not rig 7's 16. The counts are in `renders/proof/report.json` and `renders/villagers/report.json`
+  under `materials`. Rig 12 adds no material name. The local team registers rig 12 under the same rule as rig 10.
 * More hair, beards and greying for the creator: the next pass, not started.

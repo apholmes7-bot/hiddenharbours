@@ -44,7 +44,7 @@ function gif(frames, delaysCs, file) { const W = frames[0].W, H = frames[0].H; l
     for (let i = 0; i < data.length; i += 255) { const n = Math.min(255, data.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(data[i + j]); } out.push(0); });
   out.push(0x3B); fs.mkdirSync(path.dirname(abs(file)), { recursive: true }); fs.writeFileSync(abs(file), Buffer.from(out)); written.push(file); }
 const frames = (R, clip) => R.ANIMS[R.clipDef(clip).anim].frames, eight = (R, b, clip, f) => [0, 1, 2, 3, 4, 5, 6, 7].map((d) => [R, { build: b, clip, frame: f, dir: d }]);
-const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.1 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
+const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.2 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
 
 /* ================= the audit: rig 10.3 as it ships ================= */
 if (want === 'all' || want === 'audit') {
@@ -58,7 +58,7 @@ if (want === 'all' || want === 'audit') {
 if (want === 'all' || want === 'proof') {
   /* 1. the three figures, idle at 8 headings: before over after */
   const THREE = ['fisher', 'boy', 'nan']; both(grid(THREE.flatMap((k) => [eight(A, k, 'idle', 0), eight(C, proposed(k), 'idle', 0)]), TIGHT), 'renders/proof/three.idle8.before-after');
-  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.1 as proposed, boy 10.3, boy 12.1, nan 10.3, nan 12.1; columns N NE E SE S SW W NW';
+  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.2 as proposed, boy 10.3, boy 12.2, nan 10.3, nan 12.2; columns N NE E SE S SW W NW';
   /* 2. the options on the three: head sizes, stances */
   for (const k of THREE) { both(grid(C.OPTIONS.headSize.map((h) => eight(C, Object.assign({}, C.normBuild(k), { preset: null, headSize: h }), 'idle', 0)), TIGHT), 'renders/proof/options.headSize.' + k);
     both(grid(C.OPTIONS.stance.map((s) => eight(C, Object.assign({}, proposed(k), { stance: s }), 'idle', 0)), TIGHT), 'renders/proof/options.stance.' + k); }
@@ -94,11 +94,22 @@ if (want === 'all' || want === 'proof') {
   report.sheets['proof/children.before-after'] = 'rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)';
   both(grid(['oldsalt', 'deckboss', 'girl', 'ferry', 'diver', 'swimmer'].map((k) => [2, 3, 4, 5, 6].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/faces.dark-skin.before-after');
   report.sheets['proof/faces.dark-skin.before-after'] = 'rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (FACE_VALUE: skin a tone up, near-black hair a tone down)';
+  /* 12.2: the brim and the beard (BRIM_BEARD), and the cap-and-beard faces: Orrin Vale is the skipper's body in the outfit pull request 1685 gives him */
+  { const ORRIN = Object.assign({}, C.BUILDS.skipper, { garment: 'sweater', bottom: 'trousers', hat: 'ballcap', outfit: 'navy', shirt: 'navy', hatCol: 'oat', hair: 'grey', preset: null });
+    const rowsCB = [['oldsalt', 'oldsalt'], ['diver', 'diver'], ['skipper', ORRIN], ['monger', 'monger'], ['skipper', 'skipper']].map(([k, b]) => [2, 3, 4, 5, 6].map((d) => [A, { build: typeof b === 'string' ? b : Object.assign({}, A.BUILDS.skipper, { garment: 'sweater', bottom: 'trousers', hat: 'ballcap', hair: 'grey' }), clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: typeof b === 'string' ? proposed(b) : Object.assign({}, proposed(k), b), clip: 'idle', frame: 0, dir: d }])));
+    both(grid(rowsCB, TIGHT), 'renders/proof/faces.cap-beard.before-after');
+    report.sheets['proof/faces.cap-beard.before-after'] = 'rows oldsalt, diver, Orrin Vale (the skipper body in his 1685 outfit; the 10.3 side is the skipper in a ballcap and sweater), monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.2 as proposed (BRIM_BEARD: brim a row up, no beard on the eye row, the row under the eyes skin; the warm ebony ramp)';
+    const HK = C.CAST10.concat(Object.keys(C.BUILDS)).filter((k, i, a) => a.indexOf(k) === i && C.BUILDS[k] && ['hood', 'kerchief'].indexOf(C.normBuild(C.BUILDS[k]).hat) >= 0);
+    both(grid(HK.map((k) => [7, 0, 1].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([7, 0, 1].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/hoods.back.before-after');
+    report.sheets['proof/hoods.back.before-after'] = 'rows ' + HK.join(', ') + ' (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.2 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)'; }
+  { const KIDS = ['boy', 'girl', 'paperboy'], up = (k) => Object.assign({}, proposed(k), { headSize: 'huge' });
+    both(grid(KIDS.map((k) => eight(C, proposed(k), 'idle', 0).concat(eight(C, up(k), 'idle', 0))), TIGHT), 'renders/proof/headSize.children-test');
+    report.sheets['proof/headSize.children-test'] = 'rows ' + KIDS.join(', ') + '; left 8 headings as proposed (big, x1.28), right 8 one step beyond (huge, x1.42). A test only: no preset or villager uses huge'; }
   report.materials = require('./kit.js').materialsReport(C, C.CAST.map((k) => [k, proposed(k)]));
   { const K2 = require('./kit.js'), per = {}; let total = 0; for (const k of C.CAST) { per[k] = K2.specksOf(C, proposed(k)); total += per[k]; }
     report.specks = { counted: 'pixels the speck rule (SPECKS in the rig) flattened into the next tone, the thirty as proposed, idle frame 0 at 8 headings (240 renders)', total, perBuild: per }; }
   for (let p = 0; p < 3; p++) both(grid(C.CAST.slice(p * 10, p * 10 + 10).map((k) => eight(C, proposed(k), 'idle', 0)), TIGHT), 'renders/proof/proposed.idle8.' + (p + 1));
-  report.sheets['proof/proposed.idle8.N'] = 'rig 12.1 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
+  report.sheets['proof/proposed.idle8.N'] = 'rig 12.2 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
   fs.writeFileSync(abs('renders/proof/report.json'), JSON.stringify(report, null, 1)); written.push('renders/proof/report.json');
   console.log('silhouettes: before ' + report.silhouettes.before.standAlone + ' / 30 stand alone (' + report.silhouettes.before.alikePairs + ' alike pairs); after ' + report.silhouettes.after.standAlone + ' / 30 (' + report.silhouettes.after.alikePairs + ' alike pairs)'); }
 console.log(written.length + ' files written under renders/');

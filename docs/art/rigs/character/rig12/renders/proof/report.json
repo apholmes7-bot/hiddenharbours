@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-proof@1",
  "rig": "characterIsoRig12.js",
  "before": "rig 10.3 (../rig10)",
- "after": "rig 12.1 with data/people.proposal.json",
+ "after": "rig 12.2 with data/people.proposal.json",
  "ground": [
   128,
   128,
@@ -212,13 +212,13 @@
    "dir": "SE",
    "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
   },
-  "proof/three.idle8.before-after": "rows: fisher 10.3, fisher 12.1 as proposed, boy 10.3, boy 12.1, nan 10.3, nan 12.1; columns N NE E SE S SW W NW",
-  "proof/options.headSize.<key>": "rows regular, large, big; 8 headings",
+  "proof/three.idle8.before-after": "rows: fisher 10.3, fisher 12.2 as proposed, boy 10.3, boy 12.2, nan 10.3, nan 12.2; columns N NE E SE S SW W NW",
+  "proof/options.headSize.<key>": "rows regular, large, big, huge; 8 headings",
   "proof/options.stance.<key>": "rows plain, easy, stooped, folded, hips (at the proposed head size); 8 headings",
   "proof/clip.idleStretch.nan": {
    "build": "nan",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 18,
    "ms": 200,
    "rows": [
@@ -236,7 +236,7 @@
   "proof/clip.idleStretch.fisher": {
    "build": "fisher",
    "stance": "plain",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 18,
    "ms": 200,
    "rows": [
@@ -272,7 +272,7 @@
   "proof/clip.idleCap.oldsalt": {
    "build": "oldsalt",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 16,
    "ms": 170,
    "rows": [
@@ -326,7 +326,7 @@
   "proof/clip.stanceOut.nan": {
    "build": "nan",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 7,
    "ms": 110,
    "rows": [
@@ -344,7 +344,7 @@
   "proof/clip.stanceIn.nan": {
    "build": "nan",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 7,
    "ms": 110,
    "rows": [
@@ -362,7 +362,7 @@
   "proof/clip.stanceOut.skipper": {
    "build": "skipper",
    "stance": "folded",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 7,
    "ms": 110,
    "rows": [
@@ -380,7 +380,7 @@
   "proof/clip.stanceIn.cutter": {
    "build": "cutter",
    "stance": "hips",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 7,
    "ms": 110,
    "rows": [
@@ -398,7 +398,7 @@
   "proof/clip.walkStooped.nan": {
    "build": "nan",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 8,
    "ms": 110,
    "rows": [
@@ -416,7 +416,7 @@
   "proof/clip.walkStooped.oldsalt": {
    "build": "oldsalt",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 8,
    "ms": 110,
    "rows": [
@@ -434,7 +434,7 @@
   "proof/clip.idleShift.fisher": {
    "build": "fisher",
    "stance": "plain",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 12,
    "ms": 200,
    "rows": [
@@ -452,7 +452,7 @@
   "proof/clip.idleScratch.boatwright": {
    "build": "boatwright",
    "stance": "folded",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 13,
    "ms": 200,
    "rows": [
@@ -470,7 +470,7 @@
   "proof/clip.idleLook.nan": {
    "build": "nan",
    "stance": "stooped",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 22,
    "ms": 200,
    "rows": [
@@ -488,7 +488,7 @@
   "proof/clip.idleSky.harbourmaster": {
    "build": "harbourmaster",
    "stance": "hips",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 20,
    "ms": 200,
    "rows": [
@@ -524,7 +524,7 @@
   "proof/clip.idleHips.ginny": {
    "build": "ginny",
    "stance": "easy",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 16,
    "ms": 250,
    "rows": [
@@ -542,7 +542,7 @@
   "proof/clip.idlePockets.fisher": {
    "build": "fisher",
    "stance": "plain",
-   "headSize": "large",
+   "headSize": "big",
    "frames": 20,
    "ms": 200,
    "rows": [
@@ -606,7 +606,10 @@
   },
   "proof/children.before-after": "rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)",
   "proof/faces.dark-skin.before-after": "rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (FACE_VALUE: skin a tone up, near-black hair a tone down)",
-  "proof/proposed.idle8.N": "rig 12.1 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
+  "proof/faces.cap-beard.before-after": "rows oldsalt, diver, Orrin Vale (the skipper body in his 1685 outfit; the 10.3 side is the skipper in a ballcap and sweater), monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.2 as proposed (BRIM_BEARD: brim a row up, no beard on the eye row, the row under the eyes skin; the warm ebony ramp)",
+  "proof/hoods.back.before-after": "rows ginny, nan, packer, mender, baker (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.2 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)",
+  "proof/headSize.children-test": "rows boy, girl, paperboy; left 8 headings as proposed (big, x1.28), right 8 one step beyond (huge, x1.42). A test only: no preset or villager uses huge",
+  "proof/proposed.idle8.N": "rig 12.2 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
  },
  "silhouettes": {
   "measure": "idle f0 at SE, pivot on pivot; shared = pixels in both / pixels in either; alike when shared > 0.8; standAlone = builds alike to no other",
@@ -738,29 +741,29 @@
    }
   },
   "after": {
-   "alikePairs": 30,
-   "standAlone": 5,
+   "alikePairs": 24,
+   "standAlone": 10,
    "of": 30,
    "nearest": {
     "fisher": {
      "to": "painter",
-     "shared": 0.816
+     "shared": 0.818
     },
     "ginny": {
      "to": "swimmer",
-     "shared": 0.898
+     "shared": 0.901
     },
     "skipper": {
      "to": "boatwright",
-     "shared": 0.893
+     "shared": 0.898
     },
     "nan": {
      "to": "mender",
-     "shared": 0.806
+     "shared": 0.789
     },
     "deckboss": {
      "to": "boatwright",
-     "shared": 0.801
+     "shared": 0.783
     },
     "packer": {
      "to": "postie",
@@ -768,11 +771,11 @@
     },
     "cutter": {
      "to": "diver",
-     "shared": 0.724
+     "shared": 0.72
     },
     "hand": {
      "to": "swimmer",
-     "shared": 0.926
+     "shared": 0.936
     },
     "boy": {
      "to": "paperboy",
@@ -784,79 +787,79 @@
     },
     "harbourmaster": {
      "to": "mechanic",
-     "shared": 0.809
+     "shared": 0.822
     },
     "lightkeeper": {
-     "to": "coastguard",
-     "shared": 0.781
+     "to": "diver",
+     "shared": 0.779
     },
     "ferry": {
-     "to": "boatwright",
-     "shared": 0.801
+     "to": "lifeguard",
+     "shared": 0.787
     },
     "monger": {
      "to": "baker",
-     "shared": 0.79
+     "shared": 0.785
     },
     "mender": {
      "to": "cafe",
-     "shared": 0.821
+     "shared": 0.812
     },
     "boatwright": {
      "to": "skipper",
-     "shared": 0.893
+     "shared": 0.898
     },
     "postie": {
      "to": "tourist",
-     "shared": 0.837
+     "shared": 0.835
     },
     "grocer": {
      "to": "oldsalt",
-     "shared": 0.802
+     "shared": 0.797
     },
     "diver": {
      "to": "ginny",
-     "shared": 0.869
+     "shared": 0.862
     },
     "lobsterman": {
      "to": "ferry",
-     "shared": 0.776
+     "shared": 0.77
     },
     "cafe": {
      "to": "baker",
-     "shared": 0.848
+     "shared": 0.877
     },
     "swimmer": {
      "to": "hand",
-     "shared": 0.926
+     "shared": 0.936
     },
     "oldsalt": {
      "to": "grocer",
-     "shared": 0.802
+     "shared": 0.797
     },
     "lifeguard": {
      "to": "ferry",
-     "shared": 0.783
+     "shared": 0.787
     },
     "painter": {
      "to": "fisher",
-     "shared": 0.816
+     "shared": 0.818
     },
     "coastguard": {
-     "to": "boatwright",
+     "to": "fisher",
      "shared": 0.812
     },
     "mechanic": {
-     "to": "boatwright",
-     "shared": 0.85
+     "to": "skipper",
+     "shared": 0.851
     },
     "baker": {
      "to": "cafe",
-     "shared": 0.848
+     "shared": 0.877
     },
     "tourist": {
      "to": "postie",
-     "shared": 0.837
+     "shared": 0.835
     },
     "paperboy": {
      "to": "boy",
@@ -1662,37 +1665,37 @@
  },
  "specks": {
   "counted": "pixels the speck rule (SPECKS in the rig) flattened into the next tone, the thirty as proposed, idle frame 0 at 8 headings (240 renders)",
-  "total": 1063,
+  "total": 1019,
   "perBuild": {
-   "fisher": 39,
-   "ginny": 44,
+   "fisher": 40,
+   "ginny": 42,
    "skipper": 50,
-   "nan": 49,
-   "deckboss": 39,
-   "packer": 39,
-   "cutter": 41,
-   "hand": 37,
+   "nan": 35,
+   "deckboss": 44,
+   "packer": 43,
+   "cutter": 34,
+   "hand": 36,
    "boy": 33,
    "girl": 31,
-   "harbourmaster": 38,
-   "lightkeeper": 32,
-   "ferry": 39,
-   "monger": 27,
-   "mender": 44,
-   "boatwright": 35,
-   "postie": 31,
+   "harbourmaster": 34,
+   "lightkeeper": 35,
+   "ferry": 34,
+   "monger": 36,
+   "mender": 33,
+   "boatwright": 39,
+   "postie": 29,
    "grocer": 19,
-   "diver": 35,
+   "diver": 33,
    "lobsterman": 46,
-   "cafe": 56,
+   "cafe": 43,
    "swimmer": 25,
-   "oldsalt": 26,
-   "lifeguard": 31,
-   "painter": 49,
-   "coastguard": 37,
-   "mechanic": 23,
-   "baker": 24,
-   "tourist": 19,
+   "oldsalt": 30,
+   "lifeguard": 29,
+   "painter": 45,
+   "coastguard": 31,
+   "mechanic": 29,
+   "baker": 20,
+   "tourist": 16,
    "paperboy": 25
   }
  }

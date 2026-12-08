@@ -72,7 +72,7 @@
     }
     /* 12.0: the build's stance, laid over the idle pose (STANCES in the rig). The hands of pockets and folded are found in the world and
        handed on as chest-frame points with a pole, so a fidget's arm path starts from them as it starts from a hanging hand. */
-    const STANCE_FX={ neck:0.60, head:0.25, hips:[0.060,-0.020,0.060], hipsEl:[1,-0.5,0.1], pocket:[0.050,0.030,-0.075], pocketEl:[0.35,-1,-0.1], foldR:[-0.090,0.118,0.075], foldL:[0.105,0.134,0.040], foldEl:[0.75,-0.25,-0.85] };
+    const STANCE_FX={ neck:0.60, head:0.25, hips:[0.040,-0.005,0.045], hipsEl:[0.75,-0.85,-0.45], pocket:[0.050,0.030,-0.075], pocketEl:[0.35,-1,-0.1], foldR:[-0.085,0.100,0.030], foldL:[0.100,0.116,0.005], foldEl:[0.95,-0.10,-0.55] };
     function stanceOn(I,K,X){ const D=K.D, k=K.k, sk=K.B.sk, ix=sk.ix;
       if(X.roll0){ I.pelvis.roll=0; I.spine.roll=0; I.chest.roll=0; I.pelvis.yaw=0; I.spine.yaw=0; }
       if(X.shift){ I.pelvis.p[0]+=X.shift*k.x; I.pelvis.roll-=X.hipRoll; I.spine.roll+=X.hipRoll*0.75; I.chest.roll+=X.hipRoll*0.15; }
@@ -90,7 +90,7 @@
             I.arms[s]={ c:toC(w), el:[g*F.hipsEl[0],F.hipsEl[1],F.hipsEl[2]] }; }
           else if(X.arms==='pockets'){ const hip=fkp(Bf.Wp, sk.rest[ix['hip_'+s]]), w=inReach(I,K,s,vadd(hip, [g*F.pocket[0]*k.x, F.pocket[1]*k.l, F.pocket[2]*k.l]));
             I.arms[s]={ c:toC(w), el:[g*F.pocketEl[0],F.pocketEl[1],F.pocketEl[2]] }; }
-          else { const f=s==='R' ? F.foldR : F.foldL, out=(D.td/1.08-1)*0.11+D.belly*0.5+D.bust*0.8;
+          else { I.meta.folded=true; const f=s==='R' ? F.foldR : F.foldL, out=(D.td/1.08-1)*0.11+D.belly*0.5+D.bust*0.8;
             I.arms[s]={ c:[f[0]*k.x, f[1]*k.a+out, f[2]*k.a], el:[g*F.foldEl[0],F.foldEl[1],F.foldEl[2]] }; } } }
     }
     const idleAt=(K,dz,dx)=>{ const J=baseIntent(K.D); idle(0,J,K); const d=[dx||0,0,dz||0];
@@ -132,7 +132,7 @@
     /* 12.0: idleStretch: hand, the palm's place from the hip joint (m: out, back, up); idleCap: peak, the palm's place from the head centre on a
        regular head (m: the figure's right, forward, up); idleBounce: rock +1 = the heels up by toe deg */
     const IDLE_STRETCH={ up:[0.04,0.30], down:[0.74,0.97], lean:11, chin:9, fwd:0.030, roll:5, side:[[0,0],[0.38,0],[0.48,-1],[0.60,1],[0.70,0],[1,0]],
-      hand:[0.030,-0.110,0.080], el:[1,-0.30,-0.65] };
+      hand:[0.030,-0.110,0.080], el:[0.8,-0.65,-0.65] };
     const IDLE_CAP={ up:[0.03,0.42], down:[0.58,0.98], dip:9, tilt:-3, tug:[[0,0],[0.40,0],[0.48,1],[0.54,0.25],[0.58,0],[1,0]],
       peak:[0.060,0.070,0.110], chest:[-0.04,0.14,0.26], chin:[0.02,0.06,-0.20], elHang:[0.12,-1,-0.1], elChest:[0.35,-0.6,-0.7], elChin:[0.6,0.1,-0.8], elPeak:[0.55,0.45,-0.7] };
     const IDLE_BOUNCE={ toe:44, fwd:0.020, chin:8, chest:3, armOut:0.060, armBack:-0.050, armUp:0.110, dip:0.040, rock:[[0,0],[0.12,0],[0.28,1],[0.44,0],[0.60,1],[0.78,0],[1,0]], dips:[[0,0],[0.12,1],[0.24,0],[0.44,1],[0.56,0],[0.78,0.6],[1,0]] };
@@ -372,7 +372,9 @@
       idle,
       walk(u,I,K){ gait(u,I,K,WALK); },
       /* 12.1: the walk of a build whose stance carries into it (STANCES.<stance>.walk: only stooped). The rig adds the stoop; here the hips ride lower. On any other build it is the walk. */
-      walkStooped(u,I,K){ gait(u,I,K,WALK); const X=C8.STANCES[K.B.b.stance]; if(X && X.walk) I.pelvis.p=[I.pelvis.p[0], I.pelvis.p[1], I.pelvis.p[2]-X.drop*0.6*K.k.l]; },
+      walkStooped(u,I,K){ const X=C8.STANCES[K.B.b.stance], S=C8.STANCE_WALK; if(!(X && X.walk)){ gait(u,I,K,WALK); return; }
+        gait(u,I,K,Object.assign({}, WALK, { v:WALK.v*S.stride, lift:WALK.lift*S.lift, strike:WALK.strike*S.foot, toeOff:WALK.toeOff*S.foot, arm:WALK.arm*S.arm, hipYaw:WALK.hipYaw*S.hip, bob:WALK.bob*S.bob, drop:WALK.drop*S.sink, lean:WALK.lean*S.lean }));
+        if(S.drop) I.pelvis.p=[I.pelvis.p[0], I.pelvis.p[1], I.pelvis.p[2]-X.drop*S.drop*K.k.l]; },
       /* stepping round with the catch (the show-catch beat's turn): the walk's legs, the rod kept up as the show starts it, and the fish carried at his hip in a bent left arm */
       walkCarry(u,I,K){ gait(u,I,K,WALK); const dz=[0,0,I.pelvis.p[2]-K.D.pelvisZ];
         rodGrip(I,K,vadd(K.bp(SHOW_FX.grip0),dz),SHOW_FX.pitch0,SHOW_FX.rodYaw,0,null);

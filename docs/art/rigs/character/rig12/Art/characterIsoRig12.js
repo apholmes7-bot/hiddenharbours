@@ -285,7 +285,7 @@
     rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#4d3c22','#68522f','#85703f','#a28c55','#bda872','#d6c497'],
     tan:['#59331f','#754628','#936036','#b07d4a','#cc9a63','#e2b57e'], bronze:['#4a2a17','#63391f','#80502c','#9d6a3d','#b98653','#d1a271'],
     umber:['#3a2116','#4f2f1e','#68422a','#835838','#9e7049','#b98c60'], deep:['#301c12','#45291a','#5e3a24','#7a4f31','#966843','#b08055'],
-    ebony:['#221a1a','#332727','#473838','#5d4b48','#75625c','#8e7a70'] };
+    ebony:['#291811','#3d251a','#573424','#724530','#93583e','#b66d4c'] };   /* 12.3: a warm ramp at 10.3's darkness, tone for tone (10.3: a grey-brown, '#221a1a' to '#8e7a70'; the same luma at each step within 1), so the face parts from grey hair and black cloth by colour, not by being lighter */
   const HAIRS = { blond:['#7a5a1c','#946218','#b07d1f','#e0b13a','#f2cf6a'], sand:['#6b5636','#877049','#a68d60','#c4ab7c','#ddc79c'],
     black:['#0e1114','#171b21','#232a32','#333c46','#4a545f'], brown:['#33271b','#473627','#5e4630','#6b4f35','#8a6a48'],
     auburn:['#3d1a14','#57271c','#732f21','#8f4029','#ab5738'], ginger:['#5e2013','#7d301c','#9c4327','#b85835','#d07048'],
@@ -456,6 +456,12 @@
   const HAIRLINES = { crop:{ F:1.452, C:1.39, N:1.245 }, mop:{ C:1.39, N:1.225 }, bob:{ C:1.39, N:1.20 }, long:{ C:1.39, N:1.20 }, bun:{ C:1.39, N:1.26 }, ponytail:{ C:1.39, N:1.26 },
     buzz:{ F:1.425, C:1.425, N:1.30, mat:'buzz' }, bald:{ horseshoe:[1.30,1.425], mat:'buzz' } };
   const HAIR_T = 1.425;
+  /* 12.3 HAIR UNDER A KERCHIEF. The kerchief's back corners end at (S+B)/2 = 1.325 and the bun's hair ran down to 1.26, so a patch of hair
+     showed on each side of the knot: on a white-haired elder with a large head, two white dots on the back of the head. Under a hat listed
+     here the hair region's nape line is raised to `nape` (above the hat's back corners) and the two low back bands are not drawn: the nape
+     below the kerchief is skin. */
+  const HAIR_UNDER = { kerchief:{ nape:1.335 } };
+  function underHat(HL, hat){ const U=HAIR_UNDER[hat]; if(HL && U && HL.N!=null) HL.N=Math.max(HL.N, U.nape); return HL; }
   function hairlineOf(style, fringeZ, earTop){ const h=HAIRLINES[style]; if(!h) return null;
     if(h.horseshoe) return { style, horseshoe:h.horseshoe.slice(), mat:h.mat, E:earTop, earFront:EAR.front, earBack:EAR.back };
     return { style, F:h.F!=null?h.F:fringeZ, C:h.C, T:HAIR_T, E:earTop, N:h.N, mat:h.mat||'hair', earFront:EAR.front, earBack:EAR.back }; }
@@ -482,6 +488,12 @@
     mutton:{ label:'Mutton chops', r0:[3,7], r1:[0,2,3,7], marks:{ '-1':'E', 0:'E', 1:'ET' } },
     full:{ label:'Full', r0:[0,1,2,3,7], r1:[0,1,2,3,7], bot:'beard', marks:{ 0:'E', 1:'A', 2:'A' }, tache:'hairD', mass:{ w:0.94, wMid:1.8, wEnd:1.3, drop:1.4, fwd:0.012 } },
     long:{ label:'Long', r0:[0,1,2,3,7], r1:[0,1,2,3,7], bot:'beard', marks:{ 0:'E', 1:'A', 2:'A' }, tache:'hairD', mass:{ w:0.94, wMid:1.8, wEnd:0.6, drop:3.6, fwd:0.020 } } };
+  /* 12.2 THE BRIM AND THE BEARD. A full beard under a brimmed hat left the face one skin row with the eyes in it: at 1x the eyes sat in a
+     dark band of brim above and beard below and the face was lost. On a build with one of BRIM_BEARD.beards and one of BRIM_BEARD.hats the
+     hat's front edge is lifted brimUp rows (a clear skin row between brim and eyes) and the beard's marks are BRIM_BEARD.marks: nothing on the
+     eye row, the row under the eyes skin with only the moustache and the edge on the ear's side, the beard solid from the mouth row down. */
+  const BRIM_BEARD = { beards:['full','long'], hats:['flatcap','ballcap','souwester','captain','sunhat','bowler','tophat','watchcap'], brimUp:1, marks:{ 1:'ET', 2:'A' } };
+  function brimBeard(b){ return BRIM_BEARD.beards.indexOf(b.beard)>=0 && BRIM_BEARD.hats.indexOf(b.hat)>=0; }
   /* 12.0: how a person stands (the build field stance). It is read by the idle pose, so idle and every idle fidget built on idle frame 0
      carry it; no other clip does. stoop: deg, added to the age's in those clips. plain is 10.3's idle exactly.
      shift: the hips' sideways move onto the right foot (m), drop: the hips' fall (m), hipRoll: deg; free: the left foot's move (m: out, forward)
@@ -489,12 +501,23 @@
      head: deg; arms: hang, pockets or folded; back: the hanging hands' move back (m). */
   /* 12.0: the clips that stand in the build's stance: idle and the idle fidgets (each starts and ends on idle f0), and the two transitions.
      Every other clip is built on the plain idle, as in 10.3; stanceOut and stanceIn join the two. */
-  /* 12.1: the share of a walking stance's stoop that walkStooped carries */
-  const STANCE_WALK = { stoop:0.75 };
+  /* 12.2: AN ELDER'S WALK (walkStooped on a stance with walk:true). The stoop is held whole (stoop: its share), on straight knees (drop: the
+     share of the stance's pelvis drop; 12.1's bent knees under a walk's knee lift read as sneaking); the stride, the knee lift, the heel
+     strike and toe-off, the arm swing and the hip turn are the walk's times these. The clip's period is the walk's, so the feet stay planted
+     at ground speed = the walk's speed x stride (meta.speed, and speed_mps in the gameplay sidecar's clip row). */
+  /* 12.2: a ponytail's front hangs closer to the neck on a larger head (m per unit of head size past 1): the scaled tail stood a pixel
+     off the turned head and the ground showed through the gap */
+  const TAIL_IN = 0.16;
+  /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
+  /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
+  /* 12.2: the neck's top goes up into a larger skull (m per unit of head scale past 1), so a turned big head opens no gap behind the jaw */
+  const NECK_UP = 0.10;
+  const FOLD_FLAT = { mat:'apron', part:'fore_', to:'shirt' };
+  const STANCE_WALK = { stoop:1, drop:0, sink:0.35, stride:0.58, lift:0.40, foot:0.45, arm:0.40, hip:0.50, bob:0.60, lean:0.3 };
   /* 12.1: the speck rule's sizes (paint): min, the fewest same-ramp neighbours a pixel needs before it is judged; passes */
   const SPECKS = { min:2, passes:2, island:3, islandGap:24, islandOf:['hair','hairD','hairL'] };
   const STANCE_CLIPS = ['idle','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'];
-  const HEAD_SIZES = { regular:1, large:1.14, big:1.28 };
+  const HEAD_SIZES = { regular:1, large:1.14, big:1.28, huge:1.42 };   /* 12.2: huge, one step past big, for the side-by-side the owner asked for */
   /* 12.1 A CHILD'S OWN PROPORTIONS, a build field. 'scaled' is 10.3's child (an adult scaled down, the default). 'child' applies CHILD to a
      build whose age is child and to no other: shorter legs under a longer body, narrower shoulders, thinner limbs, arms a little longer for the body (arm: so the hands still reach the ground work the clips were made for), and the head shape
      taken `round` of the way to the round head with fuller cheeks. Lengths stay constant in every clip. */
@@ -502,9 +525,9 @@
   const STANCES = {
     plain:{ label:'Plain', stoop:0 },
     easy:{ label:'Easy slouch', stoop:1, shift:0.050, drop:0.014, hipRoll:5.5, free:{ out:0.034, fwd:0.010, yaw:-10 }, pitch:1.5, head:{ pitch:1, roll:-3.5 }, arms:'hang' },
-    stooped:{ label:'Stooped', stoop:10, drop:0.028, feet:{ w:1.10, yaw:4 }, pitch:3, head:{ pitch:0, roll:0 }, arms:'hang', fwd:0.040, walk:true },
+    stooped:{ label:'Stooped', stoop:10, drop:0.008, feet:{ w:1.10, yaw:4 }, pitch:3, head:{ pitch:0, roll:0 }, arms:'hang', fwd:0.028, walk:true },
     folded:{ label:'Arms folded', stoop:0, pitch:-3, feet:{ w:1.22, yaw:5 }, head:{ pitch:-1, roll:1.5 }, arms:'folded' },
-    hips:{ label:'Hands on hips', stoop:0, pitch:-4, feet:{ w:1.30, yaw:6 }, head:{ pitch:-1, roll:0 }, arms:'hips' } };
+    hips:{ label:'Hands on hips', stoop:0, pitch:0, feet:{ w:1.15, yaw:5 }, head:{ pitch:-1, roll:0 }, arms:'hips' } };
   const OPTIONS = { shape:[0,0.25,0.5,0.75,1], height:[-2,-1,0,1,2], weight:[-2,-1,0,1,2], age:['child','youth','adult','elder'],
     head:Object.keys(HEADS), skin:Object.keys(SKINS), hair:Object.keys(HAIRS), hairStyle:['crop','mop','bob','long','bun','ponytail','buzz','bald'],
     beard:Object.keys(BEARDS), eyes:Object.keys(EYES), eyeShape:Object.keys(EYE_SHAPES),
@@ -697,7 +720,7 @@
     far:{ az:21, yaw:(g)=>180+45*g, dx:(g,c,s)=>-g*c+g*(s||0) }, side:{ az:24, yaw:(g)=>180-90*g, dx:(g,c,s)=>-g*(c+1-(s||0)) } };
   const PT_UNDER = { head:1, nose:1, beard:1, face:1 }, FACE_EMPTY = { 'brows.flat':'the fringe\'s edge is the flat brow' };
   function meshOf(b, D, SK){
-    const ix=SK.ix, F=[], FG=[], GM=garmentOf(b), HAT=HATS[b.hat]||null;
+    const ix=SK.ix, F=[], FG=[], GM=garmentOf(b), BB=brimBeard(b), HAT0=HATS[b.hat]||null, HAT=(HAT0 && BB) ? Object.assign({}, HAT0, { F:HAT0.F+BRIM_BEARD.brimUp*RS }) : HAT0;
     const R1=(id)=>[[ix[id],1]];
     const newell=(v)=>{ let x=0,y=0,z=0; for(let i=0;i<v.length;i++){ const a=v[i], c=v[(i+1)%v.length]; x+=(a[1]-c[1])*(a[2]+c[2]); y+=(a[2]-c[2])*(a[0]+c[0]); z+=(a[0]-c[0])*(a[1]+c[1]); } return [x,y,z]; };
     const cen=(v)=>{ const c=[0,0,0]; for(const p of v){ c[0]+=p[0]; c[1]+=p[1]; c[2]+=p[2]; } return vmul(c,1/v.length); };
@@ -879,8 +902,8 @@
     const hc=[0,0,hz(1.30)], HSt=b.hairStyle, BD=b.beard;
     const topF = HAT ? HAT.F : 9;
     const fringeZ = Math.max(1.425, zcOf(fz(1.427)));               // never below the raised-brow row
-    const EA = zcOf(fz(EAR.top)), HL = hairlineOf(HSt, fringeZ, EA);
-    const BS=BEARDS[BD]||BEARDS.none, bmat=BS.mat||'beard';
+    const EA = zcOf(fz(EAR.top)), HL = underHat(hairlineOf(HSt, fringeZ, EA), b.hat);
+    const BS0=BEARDS[BD]||BEARDS.none, BS=BB ? Object.assign({}, BS0, { marks:BRIM_BEARD.marks }) : BS0, bmat=BS.mat||'beard';
     const skullMat=(i,k)=>{
       if(i===0) return BS.r0 && BS.r0.indexOf(k)>=0 ? bmat : 'skin';
       if(i===1) return BS.r1 && BS.r1.indexOf(k)>=0 ? bmat : 'skin';
@@ -968,13 +991,13 @@
         sheen(e); }
       fringe(e,[[0,0.010,0.050]]); if(!hood) band(fringeZ,fringeZ+0.024,e+0.0015,[0,1,2],'hairD'); }   /* 10.2: the fringe cut straight, its edge a tone down */
     else if(HSt==='bun'||HSt==='ponytail'){ const e=0.011;
-      if(!hood){ fringe(e); band(1.425,1.50,e,[3,4,5,6,7]); band(1.36,1.425,e,[4,5,6]); band(1.39,chamfTop,e,[0,2]); sidePart(1.33,1.425,e,yEye(fz(1.38))-0.03); behindEar(1.26,1.33,e); band(1.26,1.36,e,[4,5,6]); hairCap(e); sheen(e);
+      if(!hood){ fringe(e); if(!HAIR_UNDER[b.hat]){ band(1.425,1.50,e,[3,4,5,6,7]); band(1.36,1.425,e,[4,5,6]); } band(1.39,chamfTop,e,[0,2]); sidePart(1.33,1.425,e,yEye(fz(1.38))-0.03); if(!HAIR_UNDER[b.hat]){ behindEar(1.26,1.33,e); band(1.26,1.36,e,[4,5,6]); } hairCap(e); sheen(e);
         if(HSt==='bun'){ if(HAT) octa('hat',[0,-(kAt(1.47)+0.035),hz(1.472)],[0.050*D.headK,0.040,0.046*D.headK],HD,'hat','hatD');   /* 10.0: under a hat the bun is the hat's bump (9.2's showed between the kerchief's edges and read as a face at N) */
           else octa('hair',[0,-kAt(1.50)*0.42,hz(1.522)+0.040],[0.058*D.headK,0.054,0.050*D.headK],HD,'hair','hairD'); }   /* 10.2: high on the crown, so it shows over the head from ahead */
         else { /* 10.2: the tail starts inside the shell under a tie and hangs to the shoulders, wide enough to keep a pixel at the head's 0.65 (10.1's dropped to one floating pixel in profile) */
           const y0=-(kAt(1.42)+e), z0=hz(1.43), R=(z,w,yf,yb)=>[[-w,yb,z],[w,yb,z],[w,yf,z],[-w,yf,z]];
           slab(R(z0+0.014,0.048,y0+0.012,y0-0.046), R(z0-0.030,0.048,y0+0.012,y0-0.046), 'hairD', true);
-          slab(R(z0-0.030,0.040,y0+0.004,y0-0.040), R(z0-0.250,0.026,y0-0.048,y0-0.086), 'hair', true);
+          slab(R(z0-0.030,0.040,y0+0.004+TAIL_IN*((HEAD_SIZES[b.headSize]||1)-1),y0-0.040), R(z0-0.250,0.026,y0-0.048+TAIL_IN*((HEAD_SIZES[b.headSize]||1)-1),y0-0.086), 'hair', true);
           tet([[-0.026,y0-0.048,z0-0.250],[0.026,y0-0.048,z0-0.250],[0,y0-0.086,z0-0.250]],[0,y0-0.074,z0-0.310],'hairD'); } }
       else fringe(e); }
     else if(HSt==='buzz'){ /* painted on the skull above: the hair region, over and behind the ears included (10.2: the buzz material is the hair let toward the skin) */ }
@@ -1374,6 +1397,9 @@
       zb[i]=dq; dep[i]=cd; mat[i]=mIx[f.mat]!=null ? mIx[f.mat] : mIx.skin; stp[i]=stepOf(M,nx,ny,nz,f.b); fid[i]=fi; lt[i]=0; }
     /* inner contour: across a depth break the far pixel drops one step */
     const lit=stp.slice();
+    if(o.flat && mIx[o.flat.mat]!=null && mIx[o.flat.to]!=null){ const from=mIx[o.flat.mat], to=mIx[o.flat.to], on=(i)=>fid[i]>=0 && String(faces[fid[i]].part).indexOf(o.flat.part)===0, hit=[];
+      for(let i=0;i<N;i++) if(mat[i]===from && on(i)) hit.push(i);
+      for(const i of hit){ let src=-1; for(const d of [-Wd,Wd,-1,1]){ const j=i+d; if(j>=0 && j<N && mat[j]===to && on(j)){ src=j; break; } } mat[i]=to; if(src>=0){ stp[i]=stp[src]; lit[i]=lit[src]; lt[i]=lt[src]; } } }
     if(o.edges!==false){ const drop=new Uint8Array(N);
       for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ const i=y*Wd+x; if(mat[i]<0) continue;
         for(const [dx,dy] of [[1,0],[0,1]]){ const X=x+dx, Y=y+dy; if(X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0) continue;
@@ -1383,6 +1409,7 @@
        them in its own tone, reads at 1x as a loose bright dot (a hair sheen, a kerchief fold, a boot's lit edge). It takes the lightest
        tone among those neighbours. Fixed colours (the face marks, brass on its own ramp with no neighbour) are never touched. Two passes;
        each reads the tones of the pass before, so the rule has no handedness. render({specks:false}) turns it off; specks counts them. */
+    /* 12.2: a material laid flat on some parts (FOLD_FLAT: the Breton's stripes on the forearms while the arms are folded across the chest) */
     let specks=0;
     if(o.specks!==false) for(let pass=0;pass<SPECKS.passes;pass++){ const src=stp.slice(), eff=(i)=>{ const M=MATS[keysM[mat[i]]]; return Math.min(M.ramp.length-1, src[i]); };
       for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ const i=y*Wd+x; if(mat[i]<0) continue; const M=MATS[keysM[mat[i]]]; if(M.fixed) continue; const e=eff(i); let best=-1, same=0, n=0;
@@ -1415,7 +1442,7 @@
     return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces, specks, islands }; }
   function paintSolved(S, B, o){ o=o||{}; const C=camOf(o), faces=posed(S,B,o.face); let snap=null;
     if(o.snapHead!==false){ const hq=proj(fkp(S.W[B.sk.ix.head], B.D.headMid), C); snap=[Math.round(hq.sx-0.5)+0.5-hq.sx, Math.round(hq.sy-0.5)+0.5-hq.sy]; }
-    const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, specks:o.specks, grade:GR }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
+    const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, specks:o.specks, grade:GR, flat:(S.I && S.I.meta && S.I.meta.folded) ? FOLD_FLAT : null }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
   function rockOf(o){ if(o.rock) return o.rock; if(!(o.roll||o.pitch)) return null; const c=o.counter==null?1:+o.counter; return c ? { roll:o.roll||0, pitch:o.pitch||0, counter:c } : null; }
   /* render({clip, frame | u, dir | yaw, build, opts, roll, pitch, counter, face, keyline, edges, px}) */
   function render(o){ o=o||{}; const B=buildOf(o.build), name=o.clip||'idle', cd=clipDef(name); if(!cd) throw new Error('characterIsoRig12: no clip "'+name+'"');
@@ -1462,15 +1489,15 @@
   const project=(p,o)=>{ const q=proj(p, camOf(o)); return { x:q.sx, y:q.sy, d:q.d }; };
   /* the build's hair region (THE HAIR REGION above), with its fringe and ear heights resolved */
   function hairline(build){ const B=buildOf(build), D=B.D, zcOf=(zb)=>1.31+(zb-D.eyeZ)/D.zs, fz=(zc)=>D.eyeZ-pOf(zc)*RS/D.kH;
-    const HL=hairlineOf(B.b.hairStyle, Math.max(1.425, zcOf(fz(1.427))), zcOf(fz(EAR.top))); return HL ? Object.assign(HL, { earBottom:zcOf(fz(EAR.bottom)) }) : null; }
+    const HL=underHat(hairlineOf(B.b.hairStyle, Math.max(1.425, zcOf(fz(1.427))), zcOf(fz(EAR.top))), B.b.hat); return HL ? Object.assign(HL, { earBottom:zcOf(fz(EAR.bottom)) }) : null; }
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
-    rig:'characterIsoRig12', pass:12, revision:'12.1', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
+    rig:'characterIsoRig12', pass:12, revision:'12.2', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
-    OPTIONS, FIELDS, STANCES, STANCE_CLIPS, STANCE_WALK, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
+    OPTIONS, FIELDS, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
-    GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
+    GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, HAIR_UNDER, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
     clipDef, clipNames, uOf, modeOf, buildOf, baseIntent, intentOf, solve, evalClip, rockDelta, counterLean, pinsOf, exportLocals,
     clip, clips, skeleton, bindMesh, gameplay, sockets, rockTable, shadingContract, sizes, exportBuild,
     camOf, proj, project, posed, paint, paintSolved, render, shadow, skyGrade, gradeHex, P10, RS, pOf, ROW9, ROWP, quatOf, matOf, qmul, eulerZYX, eul, fkAll,
