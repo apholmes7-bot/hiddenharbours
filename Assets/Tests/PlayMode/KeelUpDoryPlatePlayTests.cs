@@ -20,7 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <c>HH_KEEL_UP_DORY_PLATES</c> = an output folder; skipped otherwise): St Peters loads as it is on disk. If
     /// the scene already carries her (the step applied in a working tree) that instance is used; otherwise the
     /// prefab is stood in memory at the site (the scene file is never written). The player stands beside her, and
-    /// the game camera captures her at native size and at 3x, at noon and at dusk, and once wide with the cottage.
+    /// the game camera captures her at native size and at 3x, at noon, at dusk and at night, and once wide with the cottage.
     ///
     /// <para>Optional comparison (<c>HH_KEEL_UP_DORY_COMPARE</c> = a folder of <c>name.png</c> +
     /// <c>name.pivot.json</c>, e.g. the first drawing's sprite): at each hour her renderer is given each of those
@@ -45,7 +45,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const float GameLensSize = 7.03125f;
         const int WideReferenceHeight = 900;
         const int ZoomFactor = 3;
-        static readonly (string name, float hour)[] Hours = { ("noon", 12f), ("dusk", 19.5f) };
+        static readonly (string name, float hour)[] Hours = { ("noon", 12f), ("dusk", 19.5f), ("night", 23f) };
         /// <summary>Where the player stands, from her pivot: off her stern end and a little toward the camera.</summary>
         static readonly Vector2 PlayerFromDory = new Vector2(3.0f, -0.6f);
         /// <summary>The sorting pair, from her pivot: the player just in front of her near side (drawn over her) and

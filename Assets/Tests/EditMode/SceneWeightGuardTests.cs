@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_280_177;
+            const long MeasuredStPetersSceneBytes = 5_306_664;
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -201,6 +201,9 @@ namespace HiddenHarbours.Tests.EditMode
             // 5,279,716 after the pier named the underside its calm-water reflection shows (one 82-byte line).
             // 5,280,177 measured on the merged scene file with the pier lanterns' wharf record and the inner pair's
             // harbour-marker look on top of that (454 bytes over main's 5,279,723).
+            // 5,306,664 measured with the keel-up dory placed in the Whelps cottage yard by the KeelUpDory step (her
+            // prefab instance, its stripped transform, her root and its transform: 95 lines, 3,514 bytes over main's
+            // 5,303,150 with the light station rooms).
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove
             // retirement. It sits about 779 KB below the measured weight.

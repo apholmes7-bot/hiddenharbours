@@ -210,31 +210,28 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the step's dry run ------------------------------------------------------------------------
 
         [Test]
-        public void TheDryRun_IsStable_PlannedTwiceGivesTheSamePatch_AndTheSceneFileIsUntouched()
+        public void TheStep_IsApplied_TheCommittedSceneCarriesHerOnce_AndASecondRunPlansNothing()
         {
             string path = StPetersLayerRefresh.ScenePath;
             string hashBefore = Sha256(File.ReadAllBytes(path));
             System.DateTime writtenBefore = File.GetLastWriteTimeUtc(path);
-            string text = File.ReadAllText(path);
+            string text = File.ReadAllText(path).Replace("\r\n", "\n");
+
+            // Placed by the step (KeelUpDory, applied once): her root and her one prefab instance, named for her site.
+            Assert.AreEqual(1, Regex.Matches(text, "m_Name: " + Regex.Escape(StPetersLayerRefresh.KeelUpDoryRootName) + "\n").Count,
+                "one root for her");
+            Assert.AreEqual(1, Regex.Matches(text, "propertyPath: m_Name\n      value: " +
+                Regex.Escape(StPetersKeelUpDoryBuilder.SceneName) + "\n").Count, "one instance of her prefab");
 
             var first = StPetersLayerRefresh.PlanKeelUpDory(text);
             var second = StPetersLayerRefresh.PlanKeelUpDory(text);
             Assert.AreEqual(first.ToYaml(), second.ToYaml(), "planned twice, the same patch");
+            Assert.IsTrue(first.IsEmpty, "the step over the committed scene changes nothing: it is idempotent");
+            Assert.AreEqual(text, first.ApplyTo(text));
 
             Assert.AreEqual(hashBefore, Sha256(File.ReadAllBytes(path)), "planning wrote nothing to the scene");
             Assert.AreEqual(writtenBefore, File.GetLastWriteTimeUtc(path));
-            Assert.That(text, Does.Not.Contain("m_Name: " + StPetersLayerRefresh.KeelUpDoryRootName + "\n"),
-                "the committed scene does not carry her yet: placing her is a separate decision");
-
-            Assert.AreEqual(4, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Add),
-                "a root, its transform, the instance and its stripped transform");
-            Assert.AreEqual(1, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Edit), "only SceneRoots is edited");
-            Assert.AreEqual(0, first.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Delete));
-
-            string after = first.ApplyTo(text);
-            StringAssert.Contains("propertyPath: m_Name\n      value: " + StPetersKeelUpDoryBuilder.SceneName + "\n", after);
-            Assert.IsTrue(StPetersLayerRefresh.PlanKeelUpDory(after).IsEmpty, "a second run over the result changes nothing");
-            Assert.IsTrue(StPetersLayerRefresh.IslandYard(StPetersLayerRefresh.SceneYaml.Parse(after),
+            Assert.IsTrue(StPetersLayerRefresh.IslandYard(StPetersLayerRefresh.SceneYaml.Parse(text),
                 StPetersLayerRefresh.IslandYardPieces(StPetersLayerRefresh.PlacedIslandYardSites())).IsEmpty,
                 "standing her leaves the island yard's own step with nothing to do");
         }
