@@ -1,0 +1,88 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "lumberRack_408669",
+ "piece": "lumberRack",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_yard_rack_s",
+  "prop.nmc_yard_rack_n"
+ ],
+ "dir": 4,
+ "options": {
+  "len": 6
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "lumberRack_408669.png",
+  "w": 219,
+  "h": 112,
+  "pivotPx": [
+   109,
+   89
+  ],
+  "pivotUnity": [
+   0.498,
+   0.205
+  ],
+  "inkPx": [
+   6,
+   6,
+   211,
+   102
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 539,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 3,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.2,
+     -0.7
+    ],
+    [
+     3.2,
+     -0.7
+    ],
+    [
+     3.2,
+     0.7
+    ],
+    [
+     -3.2,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.7,
+  "pivotToSouthEdgePx": 14,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

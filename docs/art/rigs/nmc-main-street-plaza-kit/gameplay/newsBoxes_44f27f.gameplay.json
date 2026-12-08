@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "newsBoxes_44f27f",
+ "piece": "newsBoxes",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_grocery_news"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "newsBoxes_44f27f.png",
+  "w": 68,
+  "h": 48,
+  "pivotPx": [
+   33,
+   39
+  ],
+  "pivotUnity": [
+   0.485,
+   0.188
+  ],
+  "inkPx": [
+   6,
+   7,
+   59,
+   39
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 14,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.15,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.85,
+     -0.2
+    ],
+    [
+     0.85,
+     -0.2
+    ],
+    [
+     0.85,
+     0.2
+    ],
+    [
+     -0.85,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.2,
+  "pivotToSouthEdgePx": 4,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

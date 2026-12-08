@@ -1,0 +1,193 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_ede51f",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_flowers"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "flowers",
+  "w": 6,
+  "d": 10.5,
+  "fl": [
+   4.2,
+   2.9
+  ],
+  "clad": "clapB",
+  "top": {
+   "t": "gable",
+   "rise": 2.7,
+   "ov": 0.3,
+   "roof": "roofA"
+  },
+  "up": "cap",
+  "bays": [
+   {
+    "w": 6,
+    "n": 2,
+    "box": "trimW",
+    "s": {
+     "id": "flowers",
+     "word": "FLOWERS",
+     "sign": "trimW",
+     "ink": "rose",
+     "frame": "trimW",
+     "door": "L",
+     "disp": "flowers",
+     "aw": {
+      "t": "stripe",
+      "m": [
+       "pink",
+       "trimW"
+      ],
+      "pj": 1.1
+     },
+     "goose": true
+    }
+   }
+  ],
+  "walk": [
+   {
+    "k": "buckets",
+    "e": 1,
+    "n": -1.3
+   },
+   {
+    "k": "planter",
+    "e": -2.4,
+    "n": -0.5,
+    "bloom": "pink"
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_ede51f.png",
+  "w": 231,
+  "h": 512,
+  "pivotPx": [
+   115,
+   471
+  ],
+  "pivotUnity": [
+   0.498,
+   0.08
+  ],
+  "inkPx": [
+   7,
+   7,
+   222,
+   503
+  ],
+  "night": "msBlock_ede51f_night.png",
+  "nightPanes": 13
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 5555,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 9.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     10.5
+    ],
+    [
+     -3,
+     10.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.flowers",
+   "verb": "enter",
+   "at": [
+    -2.15,
+    0.3
+   ],
+   "stand": [
+    -2.15,
+    -0.9
+   ],
+   "atPx": [
+    46,
+    461
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -1.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    67,
+    377
+   ]
+  },
+  {
+   "at": [
+    1.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    163,
+    377
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 5,
+ "emitters": [
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

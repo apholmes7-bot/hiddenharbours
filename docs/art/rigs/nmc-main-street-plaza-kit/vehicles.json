@@ -1,0 +1,639 @@
+{
+ "schema": "hidden-harbours/nmc-town-vehicles@1",
+ "note": "Vehicles are built as driveable meshes, not sprites (ruled 12-05). The pictures this kit bakes of them are reference only. Length, width and height are the rig's own model sizes; wheelbase, wheel diameter and model era are not in the rig and are suggestions for the mesh builder. Read by bake.cjs, which writes vehicles.json. dir is the record’s facing (4 = the model’s own, nose south); facingDegrees is its turn from that. paint: the body colour first, then the trim.",
+ "vehicles": [
+  {
+   "id": "vehicle.nmc_water_street_car_a1",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carR",
+     "body": "#93242b",
+     "shade": "#55121a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -256.68,
+     234.86
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_3a337f.png"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a2",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carB",
+     "body": "#2a4a76",
+     "shade": "#162a47"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -253,
+     235
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_e2e5d1.png"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a4",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "four-door sedan",
+   "lengthM": 4.75,
+   "widthM": 1.78,
+   "heightM": 1.42,
+   "wheelbaseM": 2.8,
+   "wheelDiameterM": 0.65,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carS",
+     "body": "#7a8287",
+     "shade": "#50575c"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -245.64,
+     235.28
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_c6f63d.png"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a5",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carW",
+     "body": "#ccd0c9",
+     "shade": "#9aa09a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -241.96,
+     235.42
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_9dda3c.png"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_a6",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carG",
+     "body": "#416848",
+     "shade": "#29432f"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -238.28,
+     235.48
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_cec1a4.png"
+  },
+  {
+   "id": "vehicle.nmc_water_street_car_b1",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carW",
+     "body": "#ccd0c9",
+     "shade": "#9aa09a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -223.68,
+     235.27
+    ],
+    "z": 6,
+    "dir": 1,
+    "facingDegrees": -135,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_9dda3c.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s0",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "four-door sedan",
+   "lengthM": 4.75,
+   "widthM": 1.78,
+   "heightM": 1.42,
+   "wheelbaseM": 2.8,
+   "wheelDiameterM": 0.65,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carS",
+     "body": "#7a8287",
+     "shade": "#50575c"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -266.62,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_56e0b3.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s1",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carW",
+     "body": "#ccd0c9",
+     "shade": "#9aa09a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -263.87,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_6035e5.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s3",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carG",
+     "body": "#416848",
+     "shade": "#29432f"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -258.37,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_44930b.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s4",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "four-door sedan",
+   "lengthM": 4.75,
+   "widthM": 1.78,
+   "heightM": 1.42,
+   "wheelbaseM": 2.8,
+   "wheelDiameterM": 0.65,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -255.62,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_fc4079.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s6",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carR",
+     "body": "#93242b",
+     "shade": "#55121a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -250.12,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_8da84d.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s8",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carB",
+     "body": "#2a4a76",
+     "shade": "#162a47"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -244.62,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_f93505.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_s11",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "four-door sedan",
+   "lengthM": 4.75,
+   "widthM": 1.78,
+   "heightM": 1.42,
+   "wheelbaseM": 2.8,
+   "wheelDiameterM": 0.65,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carS",
+     "body": "#7a8287",
+     "shade": "#50575c"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -236.37,
+     259.25
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_56e0b3.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n0",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carG",
+     "body": "#416848",
+     "shade": "#29432f"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -266.5,
+     271.65
+    ],
+    "z": 6,
+    "dir": 0,
+    "facingDegrees": -180,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_e4dfbd.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n2",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "four-door sedan",
+   "lengthM": 4.75,
+   "widthM": 1.78,
+   "heightM": 1.42,
+   "wheelbaseM": 2.8,
+   "wheelDiameterM": 0.65,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -260.5,
+     271.65
+    ],
+    "z": 6,
+    "dir": 0,
+    "facingDegrees": -180,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_1316c8.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n3",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door hatchback",
+   "lengthM": 4.15,
+   "widthM": 1.78,
+   "heightM": 1.5,
+   "wheelbaseM": 2.55,
+   "wheelDiameterM": 0.62,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "carR",
+     "body": "#93242b",
+     "shade": "#55121a"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -257.5,
+     271.65
+    ],
+    "z": 6,
+    "dir": 0,
+    "facingDegrees": -180,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_9425c6.png"
+  },
+  {
+   "id": "vehicle.nmc_lot_car_n5",
+   "scene": "keyscene.nmc_main_street",
+   "kind": "car",
+   "bodyStyle": "five-door SUV",
+   "lengthM": 4.6,
+   "widthM": 1.86,
+   "heightM": 1.72,
+   "wheelbaseM": 2.7,
+   "wheelDiameterM": 0.72,
+   "modelEra": "2000s to 2010s",
+   "paint": [
+    {
+     "ramp": "carB",
+     "body": "#2a4a76",
+     "shade": "#162a47"
+    },
+    {
+     "ramp": "carK",
+     "body": "#2b3035",
+     "shade": "#181b1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -251.5,
+     271.65
+    ],
+    "z": 6,
+    "dir": 0,
+    "facingDegrees": -180,
+    "standsOn": "ground"
+   },
+   "referencePicture": "msCar_18ee94.png"
+  },
+  {
+   "id": "prop.nmc_yard_forklift",
+   "scene": "keyscene.nmc_plaza",
+   "kind": "forklift",
+   "bodyStyle": "counterbalance forklift, overhead guard, two forks",
+   "lengthM": 2.8,
+   "bodyLengthM": 1.65,
+   "forkLengthM": 1,
+   "widthM": 1.1,
+   "heightM": 2.16,
+   "mastHeightM": 2.5,
+   "wheelbaseM": 1.3,
+   "wheelDiameterM": 0.5,
+   "modelEra": "1990s to 2000s",
+   "paint": [
+    {
+     "ramp": "yel",
+     "body": "#c09a2c",
+     "shade": "#7a5f16"
+    },
+    {
+     "ramp": "dark",
+     "body": "#252d33",
+     "shade": "#151a1e"
+    }
+   ],
+   "parked": {
+    "at": [
+     -269.6,
+     106.5
+    ],
+    "z": 6,
+    "dir": 4,
+    "facingDegrees": 0,
+    "standsOn": "ground"
+   },
+   "referencePicture": "forklift_a498f4.png"
+  }
+ ]
+}

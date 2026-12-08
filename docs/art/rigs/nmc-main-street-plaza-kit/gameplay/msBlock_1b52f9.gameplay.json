@@ -1,0 +1,575 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_1b52f9",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_corner_block"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "corner_block",
+  "w": 11.4,
+  "d": 13.5,
+  "fl": [
+   4.3,
+   3.35,
+   3.5
+  ],
+  "clad": "brickO",
+  "cham": 2.4,
+  "top": {
+   "t": "flat",
+   "par": 1.2,
+   "cor": "corbel"
+  },
+  "up": "seg",
+  "bays": [
+   {
+    "w": 4.4,
+    "n": 2,
+    "upTop": "round",
+    "s": {
+     "id": "clothing",
+     "word": "CLOTHING",
+     "sign": "awnK",
+     "ink": "trimW",
+     "frame": "awnK",
+     "door": "L",
+     "disp": "clothes",
+     "aw": {
+      "t": "stripe",
+      "m": [
+       "awnK",
+       "cream"
+      ]
+     },
+     "goose": true
+    }
+   },
+   {
+    "w": 4.6,
+    "n": 2,
+    "upTop": "round",
+    "s": {
+     "id": "bakery",
+     "word": "BAKERY",
+     "sign": "cream",
+     "ink": "awnG",
+     "frame": "awnG",
+     "door": "L",
+     "disp": "cakes",
+     "aw": {
+      "t": "solid",
+      "m": [
+       "awnG"
+      ],
+      "val": "cream",
+      "word": "BREAD & CAKES",
+      "ink": "awnG"
+     },
+     "goose": true,
+     "open": 1
+    }
+   }
+  ],
+  "chamBays": [
+   {
+    "w": 3.39,
+    "n": 1,
+    "upTop": "round",
+    "s": {
+     "id": "cafe",
+     "word": "CAFE",
+     "sign": "cream",
+     "frame": "awnG",
+     "door": "C",
+     "dw": 1.3,
+     "disp": "cafe",
+     "goose": true
+    }
+   }
+  ],
+  "east": [
+   {
+    "w": 5.3,
+    "n": 2,
+    "upTop": "round",
+    "s": {
+     "id": "icecream",
+     "word": "ICE CREAM",
+     "blade": "FUDGE",
+     "sign": "pink",
+     "ink": "trimW",
+     "frame": "trimW",
+     "door": "L",
+     "aw": {
+      "t": "stripe",
+      "m": [
+       "pink",
+       "trimW"
+      ]
+     },
+     "goose": true
+    }
+   },
+   {
+    "w": 4.9,
+    "n": 2,
+    "upTop": "round",
+    "s": {
+     "id": "chocolates",
+     "word": "CHOCOLATES",
+     "blade": "CANDY",
+     "sign": "prodBr",
+     "ink": "gilt",
+     "frame": "prodBr",
+     "door": "R",
+     "aw": {
+      "t": "solid",
+      "m": [
+       "prodBr"
+      ]
+     },
+     "goose": true
+    }
+   },
+   {
+    "w": 0.9,
+    "n": 0
+   }
+  ],
+  "roof": {
+   "terrace": {
+    "e0": -5.2,
+    "e1": 2.6,
+    "n0": 4.2,
+    "n1": 12.6,
+    "um": [
+     [
+      -3.8,
+      6,
+      "red"
+     ],
+     [
+      -1.2,
+      6,
+      "red"
+     ],
+     [
+      1.3,
+      6,
+      "red"
+     ],
+     [
+      -2.5,
+      9.8,
+      "red"
+     ],
+     [
+      0.1,
+      9.8,
+      "red"
+     ]
+    ]
+   },
+   "hvac": [
+    [
+     4,
+     11.2,
+     1.3,
+     1.1,
+     0.9
+    ]
+   ],
+   "hatch": [
+    [
+     4,
+     6
+    ]
+   ],
+   "chim": [
+    [
+     -5.5,
+     13.1
+    ]
+   ]
+  },
+  "walk": [
+   {
+    "k": "cafe",
+    "e": 4.6,
+    "n": -1.6,
+    "um": "awnG",
+    "um2": "cream"
+   },
+   {
+    "k": "cafe",
+    "e": 6.6,
+    "n": 0.9,
+    "um": "awnG",
+    "um2": "cream"
+   },
+   {
+    "k": "cafe",
+    "e": 6.6,
+    "n": 3.4,
+    "two": false
+   },
+   {
+    "k": "sandwich",
+    "e": 1.2,
+    "n": -1.3
+   },
+   {
+    "k": "cone",
+    "e": 6.9,
+    "n": 7.8
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_1b52f9.png",
+  "w": 447,
+  "h": 668,
+  "pivotPx": [
+   197,
+   623
+  ],
+  "pivotUnity": [
+   0.441,
+   0.067
+  ],
+  "inkPx": [
+   7,
+   6,
+   438,
+   659
+  ],
+  "night": "msBlock_1b52f9_night.png",
+  "nightPanes": 40
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 14639,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 12.35,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -5.7,
+     0
+    ],
+    [
+     5.7,
+     0
+    ],
+    [
+     5.7,
+     13.5
+    ],
+    [
+     -5.7,
+     13.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.clothing",
+   "verb": "enter",
+   "at": [
+    -4.85,
+    0.3
+   ],
+   "stand": [
+    -4.85,
+    -0.9
+   ],
+   "atPx": [
+    42,
+    613
+   ]
+  },
+  {
+   "id": "door.bakery",
+   "verb": "enter",
+   "at": [
+    -0.45,
+    0.3
+   ],
+   "stand": [
+    -0.45,
+    -0.9
+   ],
+   "atPx": [
+    183,
+    613
+   ]
+  },
+  {
+   "id": "door.cafe",
+   "verb": "enter",
+   "at": [
+    4.29,
+    1.41
+   ],
+   "stand": [
+    5.13,
+    0.56
+   ],
+   "atPx": [
+    334,
+    590
+   ]
+  },
+  {
+   "id": "door.icecream",
+   "verb": "enter",
+   "at": [
+    5.4,
+    3.25
+   ],
+   "stand": [
+    6.6,
+    3.25
+   ],
+   "atPx": [
+    370,
+    552
+   ]
+  },
+  {
+   "id": "door.chocolates",
+   "verb": "enter",
+   "at": [
+    5.4,
+    11.75
+   ],
+   "stand": [
+    6.6,
+    11.75
+   ],
+   "atPx": [
+    370,
+    378
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -4.6,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    50,
+    529
+   ]
+  },
+  {
+   "at": [
+    -2.4,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    120,
+    529
+   ]
+  },
+  {
+   "at": [
+    -0.15,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    192,
+    529
+   ]
+  },
+  {
+   "at": [
+    2.15,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    266,
+    529
+   ]
+  },
+  {
+   "at": [
+    4.295,
+    0.203
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    334,
+    513
+   ]
+  },
+  {
+   "at": [
+    5.494,
+    1.402
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    373,
+    489
+   ]
+  },
+  {
+   "at": [
+    6.26,
+    3.725
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    397,
+    441
+   ]
+  },
+  {
+   "at": [
+    6.26,
+    6.375
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    397,
+    386
+   ]
+  },
+  {
+   "at": [
+    6.26,
+    8.925
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    397,
+    334
+   ]
+  },
+  {
+   "at": [
+    6.26,
+    11.375
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    397,
+    283
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [
+  {
+   "id": "string.1",
+   "part": "terrace.bulb",
+   "from": [
+    -5,
+    12.55
+   ],
+   "fromZ": 13.735,
+   "to": [
+    2.2,
+    12.55
+   ],
+   "toZ": 13.735,
+   "bulbs": 7,
+   "colours": [
+    "#ffcf8a"
+   ],
+   "sagMetres": 0,
+   "kind": "incandescent",
+   "on": "night"
+  }
+ ],
+ "windows": 29,
+ "emitters": [
+  "dim",
+  "neon",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

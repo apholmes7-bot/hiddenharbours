@@ -1,0 +1,126 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBandstand_54dfcb",
+ "piece": "msBandstand",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_bandstand"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBandstand_54dfcb.png",
+  "w": 211,
+  "h": 242,
+  "pivotPx": [
+   105,
+   152
+  ],
+  "pivotUnity": [
+   0.498,
+   0.372
+  ],
+  "inkPx": [
+   7,
+   6,
+   202,
+   233
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 2947,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 5.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.9,
+     -2.9
+    ],
+    [
+     2.9,
+     -2.9
+    ],
+    [
+     2.9,
+     2.9
+    ],
+    [
+     -2.9,
+     2.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2.9,
+  "pivotToSouthEdgePx": 60,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "bandstand",
+   "verb": "climb",
+   "at": [
+    0,
+    -3.7
+   ],
+   "stand": [
+    0,
+    -4
+   ],
+   "atPx": [
+    105,
+    228
+   ]
+  }
+ ],
+ "lights": [],
+ "era": "rustic",
+ "strings": [
+  {
+   "id": "string.1",
+   "part": "band.bulb",
+   "from": [
+    -0.995,
+    -2.402
+   ],
+   "fromZ": 2.95,
+   "to": [
+    0.995,
+    2.402
+   ],
+   "toZ": 2.95,
+   "bulbs": 8,
+   "colours": [
+    "#ffcf8a"
+   ],
+   "sagMetres": 0,
+   "kind": "incandescent",
+   "on": "night",
+   "ring": true,
+   "note": "the bulbs go round the eave: from and to are two opposite bulbs"
+  }
+ ],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}
