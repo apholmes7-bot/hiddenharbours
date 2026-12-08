@@ -6,9 +6,9 @@
      1-10   the vehicles (pickup crew red, silver; pickup work white, green; van white, blue; sedan tan, teal; crossover copper, silver),
             each facing N, E, S, W left to right: reference pictures (reference/vehicles/ and vehicles.data.json), not game sprites
             a label: BOATS AND BLUFF - GAME SPRITES
-     11-18  the boats (buff dory moored, hauled; plank skiff moored, hauled; aluminium skiff moored, hauled; work skiff moored, hauled),
-            each facing N, E, S, W
-     19     the bluff: rocks A B C D E and the stair face
+     11-14  the boats (aluminium skiff moored, hauled; work skiff moored, hauled), each facing N, E, S, W (the buff dory and the
+            plank skiff are held out of the game, bake.cjs HELD, so they are not shown)
+     15     the bluff: rocks A B C D E and the stair face
    Day is the bake's sky (14:00); night is 22:30, cloud 0.05, need 1 (the pieces' own night render: nothing is lit). The sheets are
    previews: the sprites and the vehicle pictures are the bake's. The labels are a 3 x 5 review font, not game lettering. */
 const fs = require('fs'), path = require('path');

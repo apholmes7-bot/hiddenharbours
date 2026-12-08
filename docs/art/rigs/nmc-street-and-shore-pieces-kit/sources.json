@@ -19,7 +19,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs",
-   "sha256Lf": "fdcc0c68c601cf6e828fbd8b22f131eec1be0f4ee47c562980c7e30708a70d23"
+   "sha256Lf": "f43238f7457eca676a858339ca8cdb6f7e1a1a574114760d92e3db780fe60b27"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/host.cjs",
@@ -292,110 +292,6 @@
    "rgbaSha256": "2713af5ecebacbfcc28170bfd77b7ddfc23cf47d40ec5bec21ad6f3b918a08c3",
    "fileSha256": "7e625a597fe956f451987732aa5f7f4843dcef926284b9fbd1a7c847232ea3fa",
    "lookPixels": 1477
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_n.png",
-   "rgbaSha256": "3b365fb579dfb6aaf2849c118e5531f00329a9342af710cb02a5e39e8f285305",
-   "fileSha256": "b92c4c6df953eb661e90f8068cf4eb4bf22451a90bd3af844436752d8b773953",
-   "lookPixels": 1203,
-   "maskedUnderWater": 8
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_e.png",
-   "rgbaSha256": "d8fdd355e2632270d13fef444cc0bc9875c027773ea10eef94859df3d3d79669",
-   "fileSha256": "69e67ef6bce24c96af82ad3a192fff2cb8c20e0d7ef55f5fcc07f549d0eddc7a",
-   "lookPixels": 1085,
-   "maskedUnderWater": 135
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_s.png",
-   "rgbaSha256": "f63c0fcd1ad9398699eeb67c28d773f433e11edf154f7e342ea45dcd0948440b",
-   "fileSha256": "6f9ab726b3b3a86dce7c6be8e9697613d63d0312663911e36cadb3b1c371f9d3",
-   "lookPixels": 870,
-   "maskedUnderWater": 4
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_w.png",
-   "rgbaSha256": "b093ef0c9708a52f905cb56fb946556c4fd512b11dc25d7270c2a77b782e6503",
-   "fileSha256": "bfd8f908c8e64d0eceac6578137fc7f08621ccd1c09e07df62a7cd65e1fdebd9",
-   "lookPixels": 909,
-   "maskedUnderWater": 134
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_n.png",
-   "rgbaSha256": "92bc849627308a7cb22570594dffc106211626a2d5e7ef5eb9f07bbb1feeda4b",
-   "fileSha256": "24835676fcb46d683b4d83b4e85c3b4ded67634b26d3cc46841b6a9424edce55",
-   "lookPixels": 1226
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_e.png",
-   "rgbaSha256": "01c71ae886cec336aba8699c9863fa266010e9622d824da60ee6379fc1ff30aa",
-   "fileSha256": "db0acdbf7fbc64070db6297eebd6bb18fce5485c9d1dd641b3a0dadbc49024b5",
-   "lookPixels": 1149
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_s.png",
-   "rgbaSha256": "f371aa06b1440d4e2598260fcd3f6a1cea10e5c982276315ecb471c7dffed551",
-   "fileSha256": "6826eca6a8af3b63f73a26cf36293607fadb782f869384283748dd400de2b615",
-   "lookPixels": 952
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_w.png",
-   "rgbaSha256": "3b4564bbe4d5263c5149c0e3bf5bd73b56d7153564e8a0e3213bad610dd6bed9",
-   "fileSha256": "7031b391cc082d4f030ade9aead57de76990c593348280a8bb099329c05d4abc",
-   "lookPixels": 969
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_n.png",
-   "rgbaSha256": "e7d7d399c85ac962479901bf566ced9f95bd21c7ad5d304be998a07b1663592d",
-   "fileSha256": "563dfe61c37c8762b1ea9b2b791fb35409483f7671d6880311d7ec3659608925",
-   "lookPixels": 1359,
-   "maskedUnderWater": 71
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_e.png",
-   "rgbaSha256": "c80e0ec8e538652052182ac62fef7e918023f24f1d337210a4062f43651a3592",
-   "fileSha256": "156b0246b0aeb4b64a167d8459a21f1e8e3037f0bbca8d5e328a18f9e3ecbe61",
-   "lookPixels": 1078,
-   "maskedUnderWater": 176
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_s.png",
-   "rgbaSha256": "5a87ed20cb9e177d2766a50d6ea03b30564ac63043bcb98be42e115512c76ae4",
-   "fileSha256": "256fc9783f0cf8c67bd4e794431eaa4b347bc267e6307329bae8290180bebf50",
-   "lookPixels": 1037,
-   "maskedUnderWater": 8
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_w.png",
-   "rgbaSha256": "fbf4594135edabba4dd068d04aeb75eb855c80adac92a89bf4ebe8a2f240612e",
-   "fileSha256": "abfaf0b2e93f8ba8ab75a57651ddb8f7df7ab23a130d02f330e64478af563b8b",
-   "lookPixels": 1030,
-   "maskedUnderWater": 176
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_n.png",
-   "rgbaSha256": "e0e3b46084577eeb2fbed047ed4b64b0cd40706b654c0e84199dc8c515a23241",
-   "fileSha256": "b71db3f6471c4f6e490eaea44f16334c403669c70fb649b9454020353e651473",
-   "lookPixels": 392
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_e.png",
-   "rgbaSha256": "46c8850f476ed976cdc615eae54fb1ad5181fda3bfd09c947b9222617afefe4d",
-   "fileSha256": "3973b34bf5aa5262311a8408a7f740b01bd5032ceec57a53f84b193823831278",
-   "lookPixels": 327
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_s.png",
-   "rgbaSha256": "c92d51b925ed78c88ee24eb7eb35a2882fada9078a47fca4d5ac4e9b3729eecd",
-   "fileSha256": "95f2579575647640a88cf4dc8140c0a018e8bd6d02384759bd19f88163d729bf",
-   "lookPixels": 404
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_w.png",
-   "rgbaSha256": "01b655ec31ffed8f6b709a0c4093769e5673413108bdd08c58ffd204f680ce8f",
-   "fileSha256": "6a5fcc609eed1fbfbdc668783fbe95b81fadd317d3080ebbeab953621c701152",
-   "lookPixels": 350
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_n.png",

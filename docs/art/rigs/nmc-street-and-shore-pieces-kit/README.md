@@ -107,18 +107,18 @@ point is the ground under the middle of the hull (z 0). Folder `.../StreetAndSho
 
 | Id | Size (m) | How it lies | Sprites (facing w x h @ pivot) |
 |----|----------|-------------|--------------------------------|
-| `prop.nmc_buff_dory_moored` | w 1.54, l 4.5, h 0.73 over the water | a Banks dory, buff with a green bottom and an oak rail, oars aboard | N 50x111 @25,65; E 146x34 @73,24; S 50x105 @25,61; W 146x34 @73,24 |
-| `prop.nmc_buff_dory_hauled` | w 1.54, l 4.5, h 0.99 | upright on two skids | N 50x113 @25,72; E 146x43 @73,30; S 50x105 @25,67; W 146x43 @73,30 |
-| `prop.nmc_plank_skiff_moored` | w 1.5, l 4.2, h 0.85 over the water | a flat-bottomed plank skiff, grey, oars aboard | N 48x108 @24,65; E 136x37 @68,24; S 48x92 @24,54; W 136x37 @68,24 |
-| `prop.nmc_plank_skiff_hauled` | w 1.5, l 4.2, h 1.27 | upside down on two trestles (red bottom up) | N 64x92 @32,66; E 136x65 @68,44; S 64x111 @32,74; W 136x65 @68,44 |
 | `prop.nmc_alu_skiff_moored` | w 1.68, l 4.3, h 1.32 over the water | an aluminium skiff, small outboard | N 54x116 @27,67; E 149x41 @80,28; S 54x110 @27,70; W 149x41 @69,28 |
 | `prop.nmc_alu_skiff_hauled` | w 1.84, l 5.35 with the tongue, h 2.06 | on its trailer, motor tilted up | N 62x114 @31,85; E 181x65 @80,46; S 62x143 @31,88; W 181x65 @101,46 |
 | `prop.nmc_work_skiff_moored` | w 1.88, l 4.8, h 1.38 over the water | a fibreglass work skiff, tiller outboard | N 60x127 @30,73; E 169x46 @92,31; S 60x127 @30,81; W 169x46 @77,31 |
 | `prop.nmc_work_skiff_hauled` | w 1.88, l 4.8, h 1.90 | on keel blocks and four jack stands | N 74x127 @37,86; E 169x68 @92,44; S 74x127 @37,94; W 169x68 @77,44 |
 
-Dories are 4.5 m (boats-and-navigation §1.1); the skiffs 4.2 to 4.8 m. The dory uses the dory rig's own offsets table
-(`doryIsoRig.js`). Every facing shows the inside of the boat (the deck) and the near side or end; the keel-up plank skiff shows
-its bottom and near side. Parts that would come out one pixel wide are drawn wide enough to stay two pixels or more from the
+**Held out of the game: the buff dory and the plank skiff.** The game already has both boats as full models (the dory,
+`DoryIso`, and the punt, `PuntIso`, with their hull meshes and paint schemes), so this kit writes no sprite, meta, row or
+fixture for them: `HELD` in `bake.cjs`. They stay drawable here (`ssBuffDory`, `ssPunt` in `boats.js`), moored or hauled, for
+reference: the dory 4.5 m (boats-and-navigation §1.1) on the dory rig's own offsets table (`doryIsoRig.js`), upright on two
+skids when hauled; the plank skiff 4.2 m, grey, upside down on two trestles when hauled.
+
+The skiffs are 4.3 and 4.8 m. Every facing shows the inside of the boat (the deck) and the near side or end. Parts that would come out one pixel wide are drawn wide enough to stay two pixels or more from the
 camera (`W2` in `boats.js`): the rail cap 11 cm, the keel shoe 14 cm, the stem 10 cm, oars and legs 7 cm. No foam is drawn round
 a moored hull: the scene's own water meets it.
 
@@ -157,7 +157,7 @@ the deck's south edge (n -1), and the foot is 3.75 m down and 5.88 m south of th
 
 ## Data rows
 
-One `SetPieceDef` per boat and bluff piece (14 rows) in `Assets/_Project/Data/SetPieces/SetPiece_<name>.asset`, each with its
+One `SetPieceDef` per boat and bluff piece (10 rows) in `Assets/_Project/Data/SetPieces/SetPiece_<name>.asset`, each with its
 identity fixture in `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`. The vehicles have none (reference only).
 The rows are metadata only (the Phase A pattern of the H7 rows): `Frames: []` and `CellSize {0, 0}`, because a SetPieceDef's
 frames are its eight clockwise facings from the set piece builder, and these pieces have four facings (boats) or one (the

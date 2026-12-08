@@ -51,12 +51,15 @@ const PARKED = {
 const COMPASS = ['N', 'NW', 'W', 'SW', 'S', 'SE', 'E', 'NE'], FACING = { 0: 'n', 2: 'w', 4: 's', 6: 'e' };
 const KEY = 3;   // the hex given for a ramp: its fourth step of six (dark to light), the colour the model is painted before the light pass
 const BOATS = [['ssBuffDory', 'buff_dory'], ['ssPunt', 'plank_skiff'], ['ssAluSkiff', 'alu_skiff'], ['ssWorkSkiff', 'work_skiff']];
+// held out of the game: the game already has the dory and the punt as full boat models (DoryIso, PuntIso), so these two stay
+// drawable here (BOATS, boats.js) but the bake writes no sprite, meta, row or fixture for them
+const HELD = new Set(['buff_dory', 'plank_skiff']);
 const HAUL = { keelUp: 'upside down on two trestles', skids: 'upright on two skids', trailer: 'on its trailer', blocks: 'on keel blocks and jack stands' };
 function plan(ctx) { const NS = ctx.NmcStores, SS = ctx.NmcStreetShore, P = [];
   for (const [kind, base, paints] of VEH) for (const paint of paints) { const name = 'nmc_parked_' + base + '_' + PAINT[paint];
     P.push({ group: 'Vehicles', name, id: 'prop.' + name, kind, o: { paint }, facings: ALL4, label: SS.VEHICLES[kind].label + ' (' + PAINT[paint] + ')',
       foot: 'the ground under the middle of the body (the plan centre of the four tyres, z 0)', layer: 'raised', walk: 'behind', state: '' }); }
-  for (const [kind, base] of BOATS) { const Hh = SS.BOATS[kind];
+  for (const [kind, base] of BOATS) { if (HELD.has(base)) continue; const Hh = SS.BOATS[kind];
     for (const state of Hh.states) { const name = 'nmc_' + base + '_' + state;
       P.push({ group: 'Boats', name, id: 'prop.' + name, kind, o: { state }, facings: ALL4, state,
         label: Hh.label + (state === 'moored' ? ', moored' : ', hauled out ' + HAUL[Hh.haul]),
@@ -177,4 +180,4 @@ function bake(outRoot, log) {
 function write(outRoot, files) { for (const [rel, buf] of files) { const f = path.join(outRoot, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf); } }
 if (require.main === module) { const outRoot = path.resolve(process.argv[2] || H.ROOT), t0 = Date.now(), B = bake(outRoot, console.log); write(outRoot, B.files);
   console.log('WROTE ' + B.files.size + ' files (' + B.manifest.pieces.length + ' game pieces, ' + B.plan.filter(p => p.group === 'Vehicles').length + ' reference vehicles) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); }
-module.exports = { KITREL, ART, DATA, FIX, REF, VDATA, DAY, NIGHT, PPU, ELEV, FACE, SCRIPTS, PARKED, VEH, plan, shot, geometry, vehicleData, bake, write, spriteName };
+module.exports = { KITREL, ART, DATA, FIX, REF, VDATA, DAY, NIGHT, PPU, ELEV, FACE, SCRIPTS, PARKED, VEH, BOATS, HELD, plan, shot, geometry, vehicleData, bake, write, spriteName };
