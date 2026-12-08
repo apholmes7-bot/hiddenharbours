@@ -1,0 +1,465 @@
+{
+  "schema": "hidden-harbours/deck-catch-kit-contract@1",
+  "generatedBy": "docs/art/rigs/deck-catch-kit/bake.cjs",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "alpha": "binary",
+  "keyline": false,
+  "pivot": "each picture’s pivot is its ground point (deck catch: the middle of its footprint; held: the grip; crate and pot: the ground under the middle; buoy: under the keel)",
+  "files": "relative to Assets/_Project/Art/Sprites/",
+  "pieces": [
+    {
+      "schema": "hidden-harbours/deck-catch-piece@1",
+      "generatedBy": "deck-catch-kit bake.cjs",
+      "key": "buoy_marks",
+      "name": "Pot buoy marks",
+      "what": "one pot-buoy paint scheme per fisher, at the deck-loop buoy’s size",
+      "kind": "buoy",
+      "ppu": 32,
+      "scale": 1,
+      "elevationDeg": 40,
+      "anchor": "the ground under the keel toggle (the deck-loop buoy’s own pivot, 5,30)",
+      "lights": null,
+      "night": "none: nothing on it carries a light",
+      "sortLine": "y-sort at the pivot (its ground point)",
+      "pictures": [
+        {
+          "name": "BuoyMark_Dory",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_Dory.png",
+          "heading": "-",
+          "scheme": "Dory",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "d5f1db8a58800fded26f25534efde5a0",
+          "fileID": "7761793092083917960"
+        },
+        {
+          "name": "BuoyMark_Punt",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_Punt.png",
+          "heading": "-",
+          "scheme": "Punt",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "89f5d5b3752703fc28e077e2619e0d28",
+          "fileID": "-4882181761106675957"
+        },
+        {
+          "name": "BuoyMark_CapeIslander",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_CapeIslander.png",
+          "heading": "-",
+          "scheme": "CapeIslander",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "8cfabfd6eba4aad0d31732e5e098c72c",
+          "fileID": "-1609215831323481280"
+        },
+        {
+          "name": "BuoyMark_LobsterBoat",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_LobsterBoat.png",
+          "heading": "-",
+          "scheme": "LobsterBoat",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "3182598aad25b63476d8411845729998",
+          "fileID": "-8937026236352950358"
+        },
+        {
+          "name": "BuoyMark_SideDragger",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_SideDragger.png",
+          "heading": "-",
+          "scheme": "SideDragger",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "ea1aeec4ee02d65f7200207cea5f9cc4",
+          "fileID": "7587625336582623337"
+        },
+        {
+          "name": "BuoyMark_SternTrawler",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_SternTrawler.png",
+          "heading": "-",
+          "scheme": "SternTrawler",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "58c87159ead7773daff84edb8e6b71c7",
+          "fileID": "8382150550269784853"
+        },
+        {
+          "name": "BuoyMark_CoastalPacket",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_CoastalPacket.png",
+          "heading": "-",
+          "scheme": "CoastalPacket",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "a7bd8965205a1c490c396c606fdf329e",
+          "fileID": "-2570404271826176610"
+        },
+        {
+          "name": "BuoyMark_Tanker",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_Tanker.png",
+          "heading": "-",
+          "scheme": "Tanker",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "ae74fec5ee6e2ddd6dda186eca6dd7ea",
+          "fileID": "-3078042341297507639"
+        },
+        {
+          "name": "BuoyMark_StPetersRose",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_StPetersRose.png",
+          "heading": "-",
+          "scheme": "StPetersRose",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "a086fa07bf9229897fa07ddf85ee6a79",
+          "fileID": "-7935624025409432354"
+        },
+        {
+          "name": "BuoyMark_SamsonLime",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_SamsonLime.png",
+          "heading": "-",
+          "scheme": "SamsonLime",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "9c72364cec56a8abc2d13c521e613d86",
+          "fileID": "-3024369857940263892"
+        },
+        {
+          "name": "BuoyMark_ChiassonPurple",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_ChiassonPurple.png",
+          "heading": "-",
+          "scheme": "ChiassonPurple",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "9757856177babb814e9b630930cb612a",
+          "fileID": "348769849513527489"
+        },
+        {
+          "name": "BuoyMark_Player",
+          "file": "DeckGear/Buoys/Marks/BuoyMark_Player.png",
+          "heading": "-",
+          "scheme": "Player",
+          "w": 10,
+          "h": 32,
+          "pivotPx": [
+            5,
+            30
+          ],
+          "pivotUnity": [
+            0.5,
+            0.0625
+          ],
+          "metres": [
+            0.3125,
+            1
+          ],
+          "guid": "4630bac6eadf0b966c81b993cfd8ac76",
+          "fileID": "7857415366262825413"
+        }
+      ],
+      "schemes": {
+        "Dory": {
+          "pri": "#74543a",
+          "sec": "#d8c8a0",
+          "top": "#b5403a",
+          "source": "deck-loop kit"
+        },
+        "Punt": {
+          "pri": "#2ba39a",
+          "sec": "#eef0ea",
+          "top": "#e0b13a",
+          "source": "deck-loop kit"
+        },
+        "CapeIslander": {
+          "pri": "#7fa08c",
+          "sec": "#2a3b52",
+          "top": "#eef0ea",
+          "source": "deck-loop kit"
+        },
+        "LobsterBoat": {
+          "pri": "#b5403a",
+          "sec": "#eef0ea",
+          "top": "#1d2226",
+          "source": "deck-loop kit"
+        },
+        "SideDragger": {
+          "pri": "#3a6ea5",
+          "sec": "#d8c8a0",
+          "top": "#1d2226",
+          "source": "deck-loop kit, recoloured (owner ruling 12-05)",
+          "was": {
+            "pri": "#9c4a3c",
+            "sec": "#e0b13a",
+            "top": "#2a3b52"
+          }
+        },
+        "SternTrawler": {
+          "pri": "#4a5a66",
+          "sec": "#e0862e",
+          "top": "#eef0ea",
+          "source": "deck-loop kit"
+        },
+        "CoastalPacket": {
+          "pri": "#9c2f24",
+          "sec": "#4e7d52",
+          "top": "#e0d8c4",
+          "source": "deck-loop kit"
+        },
+        "Tanker": {
+          "pri": "#8a8f94",
+          "sec": "#9c2f24",
+          "top": "#1d2226",
+          "source": "deck-loop kit"
+        },
+        "StPetersRose": {
+          "pri": "#cf4f7c",
+          "sec": "#eef0ea",
+          "top": "#5a3d78",
+          "source": "new (this kit)"
+        },
+        "SamsonLime": {
+          "pri": "#8cbf3f",
+          "sec": "#1d2226",
+          "top": "#e0862e",
+          "source": "new (this kit)"
+        },
+        "ChiassonPurple": {
+          "pri": "#6a4c93",
+          "sec": "#eef0ea",
+          "top": "#b5403a",
+          "source": "new (this kit)"
+        },
+        "Player": {
+          "pri": "#e0b13a",
+          "sec": "#9c4a3c",
+          "top": "#9c4a3c",
+          "source": "GameConfig (the player)"
+        }
+      },
+      "fishers": [
+        {
+          "id": "owner.arsenault_leo",
+          "name": "Leo Arsenault",
+          "harbour": "Nine Mile Creek",
+          "lobster": true,
+          "scheme": "LobsterBoat",
+          "old": "BuoyScheme LobsterBoat; pot-day float body green (0.2, 0.6, 0.35) with the shared navy band"
+        },
+        {
+          "id": "owner.doiron_yvette",
+          "name": "Yvette Doiron",
+          "harbour": "Nine Mile Creek",
+          "lobster": true,
+          "scheme": "CoastalPacket",
+          "old": "BuoyScheme CoastalPacket; pot-day float body red (0.86, 0.2, 0.16) with the shared navy band"
+        },
+        {
+          "id": "owner.gallant_marie",
+          "name": "Marie Gallant",
+          "harbour": "Nine Mile Creek",
+          "lobster": true,
+          "scheme": "CapeIslander",
+          "old": "BuoyScheme CapeIslander; pot-day float body blue (0.2, 0.45, 0.85) with the shared navy band"
+        },
+        {
+          "id": "owner.macdonald_ross",
+          "name": "Ross MacDonald",
+          "harbour": "Nine Mile Creek",
+          "lobster": true,
+          "scheme": "SternTrawler",
+          "old": "BuoyScheme SternTrawler; no pot day yet"
+        },
+        {
+          "id": "owner.campbell_hughie",
+          "name": "Hughie Campbell",
+          "harbour": "Nine Mile Creek",
+          "lobster": true,
+          "scheme": "SideDragger",
+          "old": "BuoyScheme SideDragger (rust / yellow / navy: the player’s colours swapped); no pot day yet"
+        },
+        {
+          "id": "owner.landry_monique",
+          "name": "Monique Landry",
+          "harbour": "St Peters",
+          "lobster": true,
+          "scheme": "StPetersRose",
+          "old": "none on main; the open St Peters pot-boat work gives her BuoyScheme LobsterBoat (Leo Arsenault’s) and a float body (0.95, 0.72, 0.12), the player’s yellow"
+        },
+        {
+          "id": "npc.basil_samson",
+          "name": "Basil Samson",
+          "harbour": "St Peters",
+          "lobster": true,
+          "scheme": "SamsonLime",
+          "old": "none (licence #2 in the licence design; no boat, no gear, no owner row)"
+        },
+        {
+          "id": "owner.bernard_celeste",
+          "name": "Celeste Bernard",
+          "harbour": "Nine Mile Creek",
+          "lobster": false,
+          "scheme": "Tanker",
+          "old": "BuoyScheme Tanker (rock crab, her skiff)"
+        },
+        {
+          "id": "owner.boudreau_alma",
+          "name": "Alma Boudreau",
+          "harbour": "Nine Mile Creek",
+          "lobster": false,
+          "scheme": "Dory",
+          "old": "BuoyScheme Dory"
+        },
+        {
+          "id": "owner.peters_dan",
+          "name": "Dan Peters",
+          "harbour": "Nine Mile Creek",
+          "lobster": false,
+          "scheme": "Punt",
+          "old": "BuoyScheme Punt"
+        },
+        {
+          "id": "owner.chiasson_armand",
+          "name": "Armand Chiasson",
+          "harbour": "St Peters (the arrival skipper)",
+          "lobster": false,
+          "scheme": "ChiassonPurple",
+          "old": "BuoyScheme CapeIslander (Marie Gallant’s), on Data/Boats/Skippers/StPetersArrivalSkipper.asset"
+        }
+      ],
+      "player": "Player",
+      "coats": "deck-loop buoy: top = spindle and ball, sec = upper float, pri = lower float; pot float on the water: body = pri, band = sec"
+    }
+  ]
+}
