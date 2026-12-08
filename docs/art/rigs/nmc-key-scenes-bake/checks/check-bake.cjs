@@ -24,6 +24,7 @@ for (const scene of B.SCENES) {
   const ids = P.mine.map(p => p.id);
   row(JSON.stringify(M.placements.map(p => p.id)) === JSON.stringify(ids) && new Set(ids).size === ids.length, tag + '.ids', ids.length + ' kit pieces of the record, each placed once, in the record’s order');
   row(M.placements.every((q, i) => q.atX === P.mine[i].At[0] && q.atY === P.mine[i].At[1] && q.z === P.mine[i].Z && q.dir === P.mine[i].Dir && q.sortY === P.mine[i].SortY), tag + '.where', 'every placement stands where the record stands it');
+  row(JSON.stringify(M.held || []) === JSON.stringify(P.held) && P.held.every(h => !fs.existsSync(path.join(dir, h.sprite + '.png')) && h.ids.every(id => !M.placements.some(q => q.id === id))), tag + '.held', P.held.length + ' picture(s) held back by name, with their reason; no file and no placement for them');
   row(JSON.stringify(M.otherKits.map(o => o.id)) === JSON.stringify(P.others.map(o => o.id)), tag + '.others', P.others.length + ' piece(s) of other kits listed, not baked here');
   row(JSON.stringify(M.sprites.map(s => s.sprite)) === JSON.stringify(P.sprites.map(s => s.sprite)) && new Set(M.sprites.map(s => s.guid)).size === M.sprites.length, tag + '.sprites', M.sprites.length + ' sprites, unique names and guids');
   row(M.placements.every(q => M.sprites.some(s => s.sprite === q.sprite && s.usedBy.includes(q.id))), tag + '.used', 'every placement names a sprite that names it back');
@@ -65,6 +66,6 @@ for (const scene of B.SCENES) {
   const waterFaces = built.b.faces.filter(f => B.WATER_MATERIALS.includes(f.mat)).length, painter = typeof SP.PIECES.cascade.paint === 'function';
   row(waterFaces === 0 && painter, 'falls.rock_only', 'the baked model has no water face; the kit’s water painter (paint) is not called by the bake');
   row(/NmcSetPieces\.paint|\.paint\(/.test(fs.readFileSync(path.join(__dirname, '../bake.cjs'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')) === false, 'falls.no_painter', 'bake.cjs has no call to a painter'); }
-row(typeof SP.flat === 'function' && Object.keys(SP.FLAT.listed).every(k => SP.PIECES[k]) && SP.FLAT.aoRes >= SP.PPU && SP.FLAT.sunRes >= SP.PPU, 'flat.kit', 'the flat-tone pass is the kit’s own; its light maps are as fine as the art grid (' + SP.FLAT.aoRes + ' and ' + SP.FLAT.sunRes + ' a metre)');
+row(typeof SP.flat === 'function' && Object.keys(SP.FLAT.listed).every(k => SP.PIECES[k]) && SP.FLAT.aoRes >= SP.PPU && SP.FLAT.sunRes >= SP.PPU && /flatPass: true/.test(fs.readFileSync(path.join(__dirname, '../bake.cjs'), 'utf8')), 'flat.kit', 'the flat-tone pass is the kit’s own and the bake opts into it; its light maps are as fine as the art grid (' + SP.FLAT.aoRes + ' and ' + SP.FLAT.sunRes + ' a metre)');
 console.log(bad ? 'RESULT: FAIL - ' + bad + ' of ' + n + ' checks failed' : 'RESULT: PASS - all ' + n + ' checks pass');
 process.exitCode = bad ? 1 : 0;

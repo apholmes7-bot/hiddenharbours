@@ -48,7 +48,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment
+                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem,
+                                        ILaidFlatItem, ISavedCarriable
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -99,6 +100,10 @@ namespace HiddenHarbours.Player
         /// fixture. A missing Def is NOT carriable: an unbuilt object should be inert.</summary>
         public bool IsCarriable => _tool != null;
 
+        /// <summary>How many hands it takes — the Def's <see cref="ToolDef.HandsNeeded"/>, one when there
+        /// is no Def.</summary>
+        public int HandsNeeded => _tool != null ? _tool.HandsNeeded : 1;
+
         // ---- ICarryAnchored -------------------------------------------------------------------------
 
         /// <summary>
@@ -141,6 +146,8 @@ namespace HiddenHarbours.Player
             // Narrowed for the press path's TryPickUp/TryPlace, which are the carrier's own verbs and not
             // on the read-only Core contract — the same arrangement, for the same reason, as the fuel can.
             _hands = carrier as CarryHands;
+            _deck = null;
+            StandUp();
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
             // In his hands = in no container: the save row goes on ANY lift, not only a rack's TryTake.
@@ -151,6 +158,8 @@ namespace HiddenHarbours.Player
         /// it for where it now stands.</summary>
         public void OnPlaced()
         {
+            _deck = null;
+            StandUp();   // a rack or a holder shows the held look; a ground set-down lies flat after this
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a tool on the ground is drawn: nothing else is drawing it
@@ -178,13 +187,73 @@ namespace HiddenHarbours.Player
 
         private SpriteShadow _shadow;   // the hidden sprite's sun caster, if the installer gave it one
 
+        // ---- set down on a boat's deck (IDeckSetDownItem) -------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this tool stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer { get { ResolveRenderer(); return _renderer; } }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            ResolveYSort();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>The tool lies flat on the deck at the cell nearest the heading the deck states (the hull's
+        /// plus the bearing it was set down at), so it turns with her one step at a time; the renderer is
+        /// written only when the cell changes. With no laid picture it keeps today's look.</summary>
+        public void ShowDeckHeading(float compassDegrees)
+        {
+            ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+            LayFlat(compassDegrees);
+        }
+
+        // ---- lying flat when set down (ILaidFlatItem) -------------------------------------------------
+
+        private readonly LaidFlatSprite _laid = new LaidFlatSprite();
+
+        /// <summary>True while the tool is drawn lying flat (set down on the ground or a deck).</summary>
+        public bool IsLaidFlat => _laid.IsLaid;
+
+        /// <summary>The laid cell drawn (0..7, clockwise from north), or -1 while not lying flat.</summary>
+        public int LaidCell => _laid.Cell;
+
+        /// <summary>Lie flat toward <paramref name="compassDegrees"/>: the tool's laid picture
+        /// (<see cref="LaidToolDef"/>, found by <see cref="DefId"/>) at the nearest of its eight bearings. A tool
+        /// lies at ground height, so its upright sun shadow goes quiet while it lies there.</summary>
+        public void LayFlat(float compassDegrees)
+        {
+            ResolveRenderer();
+            if (!_laid.Show(_renderer, LaidToolDef.Find(DefId, LaidToolContents.Any), compassDegrees)) return;
+            if (_shadow == null && _renderer != null) _shadow = _renderer.GetComponent<SpriteShadow>();
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>Back to the held look (lifted, or put in a rack).</summary>
+        private void StandUp()
+        {
+            if (!_laid.IsLaid) return;
+            ResolveRenderer();
+            _laid.Restore(_renderer);
+            if (_shadow != null && _renderer != null && !_renderer.forceRenderingOff) _shadow.Quiet = false;
+        }
+
         // ---- IInteractable --------------------------------------------------------------------------
 
         /// <inheritdoc/>
         public string Id => _resolvedId ??= ResolveId();
 
         /// <inheritdoc/>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
@@ -192,12 +261,11 @@ namespace HiddenHarbours.Player
         /// <summary>Held outranks loose — the two rungs that close the pick-up/put-down loop with no mode
         /// flag. ⚠️ It does NOT outrank a work-site the held tool operates; see the class remarks on the
         /// inversion and <see cref="InteractPriority.ToolTarget"/>.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : InteractPriority.Portable;
+        public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
-        /// <summary>On your own two feet. A tool set down on a deck would have to RIDE that hull (the
-        /// deck-occupant seam's twelve measured slots, not a re-parent), so the deck is not offered:
-        /// board while carrying and you keep hold of it, which is what a person does.</summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the tool rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => false;
@@ -257,7 +325,10 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            // Asked BEFORE the set-down empties a hand: a full pair beside something loose is the case the
+            // line has to explain.
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
             {
@@ -266,14 +337,63 @@ namespace HiddenHarbours.Player
             }
 
             string what = _tool != null && !string.IsNullOrEmpty(_tool.DisplayName) ? _tool.DisplayName : "it";
-            EventBus.Publish(new DevNotice(wasCarried ? $"You set the {what} down." : $"You pick up the {what}."));
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
+                                                      : $"You pick up the {what}."));
         }
 
+        // ---- which of two held things to set down (the choice list) -------------------------------
+
+        /// <summary>Two rows with both hands full (this one's set-down, then the other held thing's), else
+        /// one. Read on the per-frame list build: allocation-free.</summary>
+        public int ActionCount
+        {
+            get { ResolveHands(); return HeldPair.ActionCount(_hands, this, Priority); }
+        }
+
+        /// <inheritdoc/>
+        public string ActionLabel(int index)
+        {
+            ResolveHands();
+            return index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other ? other.VerbLabel : VerbLabel;
+        }
+
+        /// <inheritdoc/>
+        public bool ActionAvailable(int index) => true;
+
+        /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        public void Interact(in InteractActor actor, int index)
+        {
+            ResolveHands();
+            if (index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other) other.Interact(actor);
+            else Interact(actor);
+        }
         // ---- registration ---------------------------------------------------------------------------
 
         private void OnEnable() => RefreshRegistration();
 
         private void OnDisable() => Interactables.Unregister(this);
+
+        // ---- the save (v30): found again by its authored id -----------------------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>A tool holds nothing.</summary>
+        public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)
+        {
+            catchRows?.Clear();
+            litres = 0f;
+        }
+
+        /// <summary>A tool holds nothing.</summary>
+        public void LoadContents(System.Collections.Generic.IReadOnlyList<HeldCatchDto> catchRows, float litres) { }
 
         // A remembered tool whose scene loads after its rack bound walks back into that rack (save v25):
         // on Start, not OnEnable, so it is never switched off in the middle of its own activation.
@@ -304,9 +424,19 @@ namespace HiddenHarbours.Player
         {
             _tool = tool;
             if (renderer != null) _renderer = renderer;
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
             if (reachMeters >= 0f) _reachMeters = reachMeters;
+        }
+
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
         }
 
         private void ResolveHands()

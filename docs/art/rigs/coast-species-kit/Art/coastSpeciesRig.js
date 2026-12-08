@@ -288,9 +288,18 @@
     return rgba;
   }
   // yellow mottling on the shell: 2x2 blotches (1 px under 60 shell pixels), hashed in cell space
+  // (flat, the crab rig's own FLAT_TONES: a blotch is a whole 2x2 block of shell, never one pixel or a crumb of a block)
+  const crabFlat=()=>!!(root.Crustacean2 && root.Crustacean2.FLAT_TONES && root.Crustacean2.FLAT_TONES.on);
   function crabMottle(rgba, W, H){
     let n=0; for (let i=0;i<W*H;i++) if (rgba[i*4+3] && CARA_G.has(rgb2hex(rgba[i*4],rgba[i*4+1],rgba[i*4+2]))) n++;
     const blob=n>=60?2:1, c=hex2rgb(MOTTLE), dk=ramp5(GREEN.CARA)[0];
+    if (crabFlat()){
+      const ok=(x,y)=>{ if (x>=W||y>=H) return false; const i=y*W+x; if (!rgba[i*4+3]) return false; const h=rgb2hex(rgba[i*4],rgba[i*4+1],rgba[i*4+2]); return CARA_G.has(h) && h!==dk; };
+      for (let by=0;by*2<H;by++) for (let bx=0;bx*2<W;bx++){ if (hsh(bx,by,23)>=0.12) continue;
+        if (!(ok(bx*2,by*2)&&ok(bx*2+1,by*2)&&ok(bx*2,by*2+1)&&ok(bx*2+1,by*2+1))) continue;
+        for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++){ const i=(by*2+dy)*W+bx*2+dx; rgba[i*4]=c[0]; rgba[i*4+1]=c[1]; rgba[i*4+2]=c[2]; } }
+      return rgba;
+    }
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x; if (!rgba[i*4+3]) continue;
       const h=rgb2hex(rgba[i*4],rgba[i*4+1],rgba[i*4+2]); if (!CARA_G.has(h) || h===dk) continue;
       if (hsh(Math.floor(x/blob),Math.floor(y/blob),23)<0.12){ rgba[i*4]=c[0]; rgba[i*4+1]=c[1]; rgba[i*4+2]=c[2]; } }
@@ -305,6 +314,7 @@
     let best=0, cy=0, cx=0;
     for (let y=0;y<H;y++){ let run=0, x0=0; for (let x=0;x<=W;x++){ if (x<W && isC(x,y)){ if (!run) x0=x; run++; } else { if (run>best){ best=run; cy=y+0.5; cx=x0+run/2; } run=0; } } }
     const put=(x,y,hex)=>{ if (x<0||y<0||x>=W||y>=H) return; const i=(y*W+x)*4, c=hex2rgb(hex); rgba[i]=c[0]; rgba[i+1]=c[1]; rgba[i+2]=c[2]; rgba[i+3]=255; };
+    const putIn=(x,y,hex)=>{ if (x>=0&&y>=0&&x<W&&y<H&&rgba[(y*W+x)*4+3]) put(x,y,hex); };
     const R=(x,y)=>Math.hypot((x+0.5-cx)/rx,(y+0.5-cy)/ry), A=(x,y)=>Math.atan2(cy-(y+0.5), Math.abs(x+0.5-cx))/DEG2;
     for (let y=0;y<H;y++) for (let x=0;x<W;x++) if (isC(x,y) && R(x,y)>1.0 && R(x,y)<1.14 && A(x,y)>2 && A(x,y)<50) rgba[(y*W+x)*4+3]=0;
     const G=ramp5(GREEN.CARA), tri=(p,fn)=>{ let x0=W,x1=0,y0=H,y1=0; for (const q of p){ x0=Math.min(x0,Math.floor(q[0])); x1=Math.max(x1,Math.ceil(q[0])); y0=Math.min(y0,Math.floor(q[1])); y1=Math.max(y1,Math.ceil(q[1])); }
@@ -315,8 +325,8 @@
     for (const sd of [-1,1]) for (let k=0;k<5;k++){                          // five a side, behind the eye (52 deg) to the widest (6 deg)
       const f0=52-46*k/5, f1=52-46*(k+1)/5, tip=f1+(f0-f1)*0.25;
       tri([at(f0,0.94,sd), at(tip,1.20,sd), at(f1,0.94,sd)], (x,y)=>{ if (!rgba[(y*W+x)*4+3] || R(x,y)<1.0) put(x,y, sd<0 ? G[3] : G[2]); });
-      const n=at(f1,0.97,sd); put(Math.floor(n[0]),Math.floor(n[1]),G[0]); }
-    for (const d of [-8,0,8]){ const p=at(90+d,1.04,1); put(Math.floor(p[0]),Math.floor(p[1]),G[2]); }   // the three lobes between the eyes
+      const n=at(f1,0.97,sd); put(Math.floor(n[0]),Math.floor(n[1]),G[0]); if (crabFlat()) putIn(Math.floor(n[0]),Math.floor(n[1])+1,G[0]); }   // flat: the notch two pixels (where there is shell)
+    for (const d of [-8,0,8]){ const p=at(90+d,1.04,1); put(Math.floor(p[0]),Math.floor(p[1]),G[2]); if (crabFlat()) putIn(Math.floor(p[0]),Math.floor(p[1])+1,G[2]); }   // the three lobes between the eyes
     return rgba;
   }
   function needCrab(){ if (!root.Crustacean2) throw new Error('coastSpeciesRig: Crustacean2 must load first'); return root.Crustacean2; }
@@ -392,7 +402,8 @@
     if (sp.rim){
       const c=hex2rgb(sp.rim), cy=(y0+y1)/2;
       for (let y=Math.ceil(cy);y<=y1;y++) for (let x=x0;x<=x1;x++){ const i=(y*W+x)*4; if (!a[i+3]) continue;
-        if (y+1>=H || !a[((y+1)*W+x)*4+3]){ if ((x+y)%3!==0){ a[i]=c[0]; a[i+1]=c[1]; a[i+2]=c[2]; } } }
+        // the lip: in the shellfish rig's flat tones one unbroken purple step, before it a dotted run (two on, one off)
+        if (y+1>=H || !a[((y+1)*W+x)*4+3]){ if ((S.FLAT_TONES && S.FLAT_TONES.on) || (x+y)%3!==0){ a[i]=c[0]; a[i+1]=c[1]; a[i+2]=c[2]; } } }
     }
     return { W, H, rgba:a };
   }

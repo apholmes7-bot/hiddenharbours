@@ -1,0 +1,116 @@
+{
+  "rig": "familyVanIsoRig.js",
+  "exportSymbol": "FamilyVanIso",
+  "variant": "familyVan",
+  "schema": "hidden-harbours-gameplay/familyVan/v1",
+  "derivedFromRigSha256": "1e0627e628158b9bb527dd774cd11b712ff8952a3fae6a9696265ad8c17d2ce2",
+  "kind": "road_vehicle",
+  "label": "Family Van",
+  "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
+  "status": "Integration candidate: baked, driveable, not placed in any region.",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "origin": "ground beneath the body centre (z=0 is the road)",
+    "axes": "+x curb/passenger side, +y nose, +z up",
+    "at_rest": "susF=susR=0, both front doors, the slider, the liftgate and the hood shut",
+    "pivot_px": { "x": 160, "y": 168, "cell": [320, 256] }
+  },
+  "BODY": {
+    "key": "familyVan",
+    "label": "Family Van",
+    "kind": "one-box minivan, front-engined, 1990s; curb-side sliding door, top-hinged liftgate, three rows of windows",
+    "loa_m": 4.8,
+    "body_length_m": 4.6,
+    "body_width_m": 1.8,
+    "width_over_mirrors_m": 2.06,
+    "height_m": 1.7,
+    "roof_z": 1.7,
+    "belt_z": 1.0,
+    "wheelbase_m": 2.9,
+    "wheels": 4,
+    "collider_bbox": {
+      "x": [-0.918, 0.918],
+      "y": [-2.406, 2.406],
+      "z": [0, 1.7],
+      "_note": "Node bounds at rest with the mirrors off: x over the door pulls, y over the bumper rub strips (the exhaust tip is left out), z road to roof. Rounded to millimetres."
+    },
+    "ground_clearance_m": { "floor_pan": 0.22, "exhaust_tip": 0.17 },
+    "travelF": 0.08,
+    "travelR": 0.09,
+    "provenance": "BODIES.familyVan + G; widths from buildDoors() pulls and mirrors"
+  },
+  "CAB": {
+    "_what": "a seated interior, not a walkable room",
+    "seated": true,
+    "floor": { "z": 0.36, "polygon": [[-0.82, -2.0], [0.82, -2.0], [0.82, 0.96], [-0.82, 0.96]] },
+    "steering_wheel": { "centre": [-0.38, 0.95, 1.01], "radius": 0.17, "hand": "left-hand drive" },
+    "seats": [
+      { "id": "front_street", "kind": "bucket", "role": "driver", "seat_ref": [-0.41, 0.4, 0.58] },
+      { "id": "front_curb", "kind": "bucket", "role": "passenger", "seat_ref": [0.41, 0.4, 0.58] },
+      { "id": "middle_bench", "kind": "bench", "role": "rear", "seat_ref": [0, -0.6, 0.58],
+        "positions": [[-0.46, -0.6, 0.58], [0, -0.6, 0.58], [0.46, -0.6, 0.58]] },
+      { "id": "rear_bench", "kind": "bench", "role": "rear", "seat_ref": [0, -1.66, 0.58],
+        "positions": [[-0.48, -1.66, 0.58], [0, -1.66, 0.58], [0.48, -1.66, 0.58]] }
+    ]
+  },
+  "THRESHOLD": [
+    { "id": "door_fl", "pose": "dFL", "side": "street (-x, driver)", "span_y": [0.1, 1.05], "sill_z": 0.28, "head_z": 1.62,
+      "hinge_axis": { "kind": "vertical", "point": [-0.9, 1.05, 0.28], "max_degrees": -64 } },
+    { "id": "door_fr", "pose": "dFR", "side": "curb (+x)", "span_y": [0.1, 1.05], "sill_z": 0.28, "head_z": 1.62,
+      "hinge_axis": { "kind": "vertical", "point": [0.9, 1.05, 0.28], "max_degrees": 64 } },
+    { "id": "slide_r", "pose": "slide", "side": "curb (+x)", "span_y": [-1.05, 0.0], "sill_z": 0.28, "head_z": 1.62,
+      "slide": { "pop_out_m": 0.085, "pop_over": [0, 0.1667], "run_aft_m": 1.16, "run_over": [0.1, 1] } },
+    { "id": "liftgate", "pose": "gate", "side": "tail (-y)", "span_x": [-0.76, 0.76], "sill_z": 0.5, "head_z": 1.62,
+      "hinge_axis": { "kind": "lateral", "point": [0, -2.16, 1.66], "max_degrees": -80 } }
+  ],
+  "SUSPENSION": {
+    "travel_m": { "front": 0.08, "rear": 0.09 },
+    "formula": "dz(y) = -susF*0.08*t - susR*0.09*(1-t); t=(y+1.45)/2.9",
+    "applies_to": "body, hood, doors, slider, liftgate and anchors; never the wheel centres"
+  },
+  "WHEELS": {
+    "radius_m": 0.31,
+    "tire_width_m": 0.2,
+    "steer_max_degrees": 32.8,
+    "list": [
+      { "id": "FL", "centre": [-0.76, 1.45, 0.31], "role": "steer" },
+      { "id": "FR", "centre": [0.76, 1.45, 0.31], "role": "steer" },
+      { "id": "RL", "centre": [-0.76, -1.45, 0.31], "role": "roll" },
+      { "id": "RR", "centre": [0.76, -1.45, 0.31], "role": "roll" }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [-1, 1],
+    "max_inner_degrees": 32.8,
+    "max_outer_degrees": 25.72,
+    "sign": "+1 is full left lock",
+    "ackermann": true
+  },
+  "LIGHTS": {
+    "headlights": [[-0.59, 2.304, 0.7], [0.59, 2.304, 0.7]],
+    "taillights": [[-0.83, -2.304, 0.78], [0.83, -2.304, 0.78]],
+    "night_swap": "headlamp lenses paint head by day and glow at night; the mesh carries the day pass"
+  },
+  "INTERACT": [
+    { "id": "drive", "action": "enter_drive", "at": "door_fl", "anchor": "doorFL", "reach_point": [-1.428, 0.1, 0], "visible_facings": ["NE", "E", "SE"] },
+    { "id": "ride", "action": "enter_ride", "at": "door_fr", "anchor": "doorFR", "reach_point": [1.428, 0.1, 0], "visible_facings": ["SW", "W", "NW"] },
+    { "id": "ride_slide", "action": "enter_ride", "at": "slide_r", "anchor": "slide", "reach_point": [1.428, -0.52, 0], "visible_facings": ["SW", "W", "NW"] }
+  ],
+  "_interact_notes": {
+    "reach_point": "a ground-level standing spot: x is the measured body half-width (0.918) plus 0.51 m, the fleet's door offset; y is each front door's latch (rear) edge, and the middle of the slider's opening. Not validated against terrain or a kerb."
+  },
+  "_excluded": {
+    "liftgate_interact": "the liftgate opens as a pose and bakes as a fitting; nothing loads through it yet.",
+    "street_slider": "the street side has no sliding door, as most vans of the period had one only on the curb side.",
+    "towing": "no hitch, no fifth wheel, no kingpin.",
+    "FLOAT": "a road car does not float.",
+    "badges": "no badges, lettering or plate text anywhere; the plate is a blank panel.",
+    "interior_INTERACT": "nothing inside the van is an interactable."
+  },
+  "_integration": {
+    "cab": "Seats live in CAB.seats, so the driver stays hidden like every hard-cab machine in the fleet.",
+    "doors": "Two hinged doors, the slider and the liftgate bake as fittings; none is a worked door group yet (the sedan's precedent)."
+  }
+}

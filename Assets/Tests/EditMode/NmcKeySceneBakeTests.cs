@@ -33,8 +33,11 @@ namespace HiddenHarbours.Tests.EditMode
             "structure.nmc_the_falls_water", "structure.nmc_falls_deck", "structure.nmc_falls_deck_landing",
             "prop.nmc_lookout_rail", "prop.nmc_lookout_bench", "prop.nmc_falls_sign",
         };
-        const int TownBridgePlacements = 52;
-        const int TownBridgeSprites = 34;
+        // Re-counted from the manifest: the record has 52 kit pieces on 34 sprites; 12 sprites (12 pieces) are held back
+        // until the kit draws them to the look rules (the eleven boardwalk runs, the river deck), so 40 pieces on 22 sprites.
+        const int TownBridgePlacements = 40;
+        const int TownBridgeSprites = 22;
+        const int TownBridgeHeld = 12;
         const string BridgeId = "structure.nmc_route91_bridge";
 
         [Serializable]
@@ -48,6 +51,16 @@ namespace HiddenHarbours.Tests.EditMode
             public SpriteRow[] sprites = Array.Empty<SpriteRow>();
             public PlacementRow[] placements = Array.Empty<PlacementRow>();
             public GameplayRow[] gameplay = Array.Empty<GameplayRow>();
+            public HeldRow[] held = Array.Empty<HeldRow>();
+        }
+
+        [Serializable]
+        sealed class HeldRow
+        {
+            public string sprite = "";
+            public string piece = "";
+            public string reason = "";
+            public string[] ids = Array.Empty<string>();
         }
 
         [Serializable]
@@ -136,7 +149,8 @@ namespace HiddenHarbours.Tests.EditMode
                 KeySceneDef def = AssetDatabase.LoadAssetAtPath<KeySceneDef>(m.record);
                 Assert.IsNotNull(def, m.record);
                 Assert.AreEqual(def.Id, m.scene, folder + ": the manifest's scene is the record's id");
-                KeyScenePiece[] mine = def.Pieces.Where(p => p.Kit.StartsWith(KitFamily, StringComparison.Ordinal)).ToArray();
+                var held = new HashSet<string>(m.held.SelectMany(h => h.ids), StringComparer.Ordinal);
+                KeyScenePiece[] mine = def.Pieces.Where(p => p.Kit.StartsWith(KitFamily, StringComparison.Ordinal) && !held.Contains(p.Id)).ToArray();
                 CollectionAssert.AreEqual(mine.Select(p => p.Id).ToArray(), m.placements.Select(p => p.id).ToArray(),
                     folder + ": one placement per kit piece, in the record's order");
                 for (int i = 0; i < mine.Length; i++)
@@ -165,6 +179,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(FallsIds.Length, falls.sprites.Length);
             Assert.AreEqual(TownBridgePlacements, bridge.placements.Length);
             Assert.AreEqual(TownBridgeSprites, bridge.sprites.Length);
+            Assert.AreEqual(TownBridgeHeld, bridge.held.Length);
+            Assert.AreEqual(0, falls.held.Length);
+            foreach (HeldRow h in bridge.held)
+            {
+                Assert.IsNotEmpty(h.reason, h.sprite + ": a held picture says why");
+                Assert.IsFalse(File.Exists(Abs(Art + "TownBridge/" + h.sprite + ".png")), h.sprite + ": a held picture is not in the game");
+                foreach (string id in h.ids) Assert.IsFalse(bridge.placements.Any(p => p.id == id), id + ": a held row has no placement");
+            }
             Assert.AreEqual(BridgeId, bridge.placements[0].id);
             foreach (Manifest m in new[] { falls, bridge })
             {
@@ -200,6 +222,30 @@ namespace HiddenHarbours.Tests.EditMode
                 // The manifest counts the pivot from the top-left; Unity counts it from the bottom-left.
                 Assert.AreEqual(row.pivotX, sprite.pivot.x, 0.01f, path + ": pivot x");
                 Assert.AreEqual(row.h - row.pivotY, sprite.pivot.y, 0.01f, path + ": pivot y");
+            }
+        }
+
+        [Test]
+        public void EverySpriteImportsAtThirtyTwoPixelsAMetrePointFilteredUncompressedWithoutMips()
+        {
+            foreach ((Manifest m, SpriteRow row) in AllSprites())
+            {
+                string path = m.folder + "/" + row.file;
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                Assert.IsNotNull(importer, path + ": a texture importer");
+                Assert.AreEqual(TextureImporterType.Sprite, importer.textureType, path + ": sprite");
+                Assert.AreEqual((float)PixelsPerMetre, importer.spritePixelsPerUnit, 1e-4f, path + ": pixels per unit");
+                Assert.AreEqual(FilterMode.Point, importer.filterMode, path + ": point filter");
+                Assert.AreEqual(TextureImporterCompression.Uncompressed, importer.textureCompression, path + ": no compression");
+                Assert.IsFalse(importer.mipmapEnabled, path + ": no mipmaps");
+                Assert.IsTrue(importer.alphaIsTransparency, path + ": alpha is transparency");
+                Assert.AreEqual(TextureImporterNPOTScale.None, importer.npotScale, path + ": no power-of-two rescale");
+                foreach (string target in new[] { "Standalone", "iOS" })
+                {
+                    TextureImporterPlatformSettings platform = importer.GetPlatformTextureSettings(target);
+                    Assert.IsFalse(platform.overridden && platform.textureCompression != TextureImporterCompression.Uncompressed,
+                        path + ": " + target + " keeps it uncompressed");
+                }
             }
         }
 
@@ -272,15 +318,18 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheKitsLightEndsWithItsFlatTonePassOnMapsAsFineAsTheArtGrid()
+        public void TheBakeOptsIntoTheKitsFlatTonePassOnMapsAsFineAsTheArtGrid()
         {
-            // Flat stepped tones: the stray-pixel fix lives in the kit's own light, not in a step after the bake.
+            // Flat stepped tones: the stray-pixel fix lives in the kit's own light, not in a step after the bake. The pass is
+            // opt-in, so the wharf's and the landing's sheets (lit in the light pass's own flat mode) do not move.
             string kit = File.ReadAllText(Abs("docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js"));
             var maps = System.Text.RegularExpressions.Regex.Match(kit, @"FLAT = \{ aoRes: (\d+), sunRes: (\d+),");
             Assert.IsTrue(maps.Success, "the kit names its light map sizes in FLAT");
             Assert.GreaterOrEqual(int.Parse(maps.Groups[1].Value), PixelsPerMetre, "sky map texels a metre");
             Assert.GreaterOrEqual(int.Parse(maps.Groups[2].Value), PixelsPerMetre, "sun map texels a metre");
-            StringAssert.Contains("if (!o.outline && o.flat !== false) flat(fr, px);", kit, "the light ends with the flat pass");
+            StringAssert.Contains("if (!o.outline && o.flatPass) flat(fr, px);", kit, "the light ends with the flat pass when asked");
+            StringAssert.Contains("fr.flatLight = !(o && (o.flat === false || o.flatPass));", kit, "every other frame keeps the light's flat mode");
+            StringAssert.Contains("flatPass: true", File.ReadAllText(Abs("docs/art/rigs/nmc-key-scenes-bake/bake.cjs")), "the bake asks for the pass");
             Assert.IsFalse(File.Exists(Abs("docs/art/rigs/nmc-key-scenes-bake/look.cjs")), "no second look pass after the bake");
         }
 

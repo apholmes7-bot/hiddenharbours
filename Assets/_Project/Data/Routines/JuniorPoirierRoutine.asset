@@ -37,7 +37,11 @@ MonoBehaviour:
     StationId: station.st_peters.green_d
     Activity: 3
     Why: in off the flats to the green
-  - StartHour: 21
+  - StartHour: 20.25
+    StationId: station.st_peters.tavern_bar_b
+    Activity: 3
+    Why: off the green and into the tavern, the middle stool
+  - StartHour: 23.25
     StationId: station.st_peters.home_sage_a
     Activity: 0
     Why: in, one side of the doorway lane
@@ -124,7 +128,15 @@ MonoBehaviour:
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
-    - StartHour: 21
+    - StartHour: 20.25
+      StationId: station.st_peters.tavern_bar_b
+      Activity: 3
+      Why: off the green and into the tavern, the middle stool
+      Uninterruptible: 0
+      RegionId:
+      CrossingCarrierId:
+      CrossingSpeedMetresPerSecond: 0
+    - StartHour: 23.25
       StationId: station.st_peters.home_sage_a
       Activity: 0
       Why: in, one side of the doorway lane

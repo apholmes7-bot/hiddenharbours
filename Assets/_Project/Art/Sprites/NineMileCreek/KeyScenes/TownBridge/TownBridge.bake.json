@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "c98140b1c08a49e8d706cdd91a8111d653bc3f01a02da63b053fa932599b8db1"
+    "sha256Lf": "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"
    }
   ]
  },
@@ -35,6 +35,104 @@
   "elevationDeg": 40
  },
  "folder": "Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TownBridge",
+ "held": [
+  {
+   "sprite": "nmc_town_north_00",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_00"
+   ]
+  },
+  {
+   "sprite": "nmc_town_north_01",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_01"
+   ]
+  },
+  {
+   "sprite": "nmc_town_north_02",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_02"
+   ]
+  },
+  {
+   "sprite": "nmc_town_north_03",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_03"
+   ]
+  },
+  {
+   "sprite": "nmc_town_north_04",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_04"
+   ]
+  },
+  {
+   "sprite": "nmc_town_north_05",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_north_05"
+   ]
+  },
+  {
+   "sprite": "nmc_town_south_00",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_south_00"
+   ]
+  },
+  {
+   "sprite": "nmc_town_south_01",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_south_01"
+   ]
+  },
+  {
+   "sprite": "nmc_town_south_02",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_south_02"
+   ]
+  },
+  {
+   "sprite": "nmc_town_south_03",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_south_03"
+   ]
+  },
+  {
+   "sprite": "nmc_town_south_04",
+   "piece": "boardwalk",
+   "reason": "the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)",
+   "ids": [
+    "structure.nmc_town_south_04"
+   ]
+  },
+  {
+   "sprite": "nmc_river_deck",
+   "piece": "riverDeck",
+   "reason": "the amber bulbs on the patio strings read lit by day (painted light); the strings belong to the game, as the restaurant’s do",
+   "ids": [
+    "structure.nmc_river_deck"
+   ]
+  }
+ ],
  "sprites": [
   {
    "sprite": "nmc_route91_bridge",
@@ -275,193 +373,6 @@
    ]
   },
   {
-   "sprite": "nmc_town_north_00",
-   "file": "nmc_town_north_00.png",
-   "guid": "e69e86a977483d7527145565425c7fc4",
-   "spriteFileId": "7832526007279459703",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":22.051,\"width\":2.4,\"deck\":3,\"ground\":[2.7,2.7,2.53,2.28,1.98],\"rail\":-1,\"yaw\":3.9}",
-   "w": 719,
-   "h": 100,
-   "pivotX": 359,
-   "pivotY": 117,
-   "rgbaSha256": "38e0ab2de4b5287837f2e9d17d364d8ac425c6b161eacab7c9f29ceb0fe6ca7c",
-   "usedBy": [
-    "structure.nmc_town_north_00"
-   ]
-  },
-  {
-   "sprite": "nmc_town_north_01",
-   "file": "nmc_town_north_01.png",
-   "guid": "54f56bee53ff38743a4d2676267d0228",
-   "spriteFileId": "5902261508635242753",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":28.002,\"width\":2.4,\"deck\":3,\"ground\":[1.98,1.52,1.21,0.99,0.82],\"rail\":-1,\"yaw\":0.61}",
-   "w": 907,
-   "h": 115,
-   "pivotX": 453,
-   "pivotY": 104,
-   "rgbaSha256": "3ce5035ded758e40c0e217103312596c7a5c1926662d04f9feb12bf6acf9145d",
-   "usedBy": [
-    "structure.nmc_town_north_01"
-   ]
-  },
-  {
-   "sprite": "nmc_town_north_02",
-   "file": "nmc_town_north_02.png",
-   "guid": "ecc567cd7a35ba42f476cf0178e49854",
-   "spriteFileId": "6979206750851058205",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":22.006,\"width\":2.4,\"deck\":3,\"ground\":[0.82,0.68,0.61,0.63,0.69],\"rail\":-1,\"yaw\":-1.3}",
-   "w": 715,
-   "h": 128,
-   "pivotX": 358,
-   "pivotY": 106,
-   "rgbaSha256": "dc74d7c527b429c7bc11c943e386a799b4b9fc32e0f8f11ac399ca61c40930b4",
-   "usedBy": [
-    "structure.nmc_town_north_02"
-   ]
-  },
-  {
-   "sprite": "nmc_town_north_03",
-   "file": "nmc_town_north_03.png",
-   "guid": "3631567a8b74b24b4c084511bd78b91b",
-   "spriteFileId": "979269870511033265",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":13.214,\"width\":2.4,\"deck\":3,\"ground\":[0.69,0.72,0.77,0.83,0.9],\"rail\":-1,\"yaw\":-2.6}",
-   "w": 435,
-   "h": 125,
-   "pivotX": 218,
-   "pivotY": 107,
-   "rgbaSha256": "d91bd0e59a6666068de481f333d0edb9f9d3f07c1cb2cf75aa0a2391d9500ca6",
-   "usedBy": [
-    "structure.nmc_town_north_03"
-   ]
-  },
-  {
-   "sprite": "nmc_town_north_04",
-   "file": "nmc_town_north_04.png",
-   "guid": "40a54014d3ee90f532b7e11d5f0d347c",
-   "spriteFileId": "7223520518166042204",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":16.896,\"width\":2.4,\"deck\":3,\"ground\":[0.9,0.9,0.91,0.92,0.95],\"rail\":-1,\"yaw\":-6.12}",
-   "w": 555,
-   "h": 149,
-   "pivotX": 278,
-   "pivotY": 120,
-   "rgbaSha256": "cece7814d49f037ed5db1ed88ec7054d85670c526c7ee4244c8e034a96758704",
-   "usedBy": [
-    "structure.nmc_town_north_04"
-   ]
-  },
-  {
-   "sprite": "nmc_town_north_05",
-   "file": "nmc_town_north_05.png",
-   "guid": "f28d5a2706c7b1363c35748e7159c681",
-   "spriteFileId": "1398962966183870161",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":14.204,\"width\":2.4,\"deck\":3,\"ground\":[0.95,0.93,0.96,1.05,1.07],\"rail\":-1,\"yaw\":-9.73}",
-   "w": 471,
-   "h": 158,
-   "pivotX": 236,
-   "pivotY": 126,
-   "rgbaSha256": "66b27ef49e83e44cf0d273cf3fe9069b1df2eda121fce7a450c2bb8ba310be82",
-   "usedBy": [
-    "structure.nmc_town_north_05"
-   ]
-  },
-  {
-   "sprite": "nmc_town_south_00",
-   "file": "nmc_town_south_00.png",
-   "guid": "0f734dbae0d0513c1ee3a69d0b0eaf41",
-   "spriteFileId": "5148356886527516308",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":24.163,\"width\":2.4,\"deck\":3,\"ground\":[2.43,2.52,2.62,2.69,2.7],\"rail\":1,\"yaw\":6.65}",
-   "w": 787,
-   "h": 156,
-   "pivotX": 394,
-   "pivotY": 153,
-   "rgbaSha256": "7f66101d7a78e1c78cf6820b125a15a1882c5a7a937ab493ebcf6d30563cf318",
-   "usedBy": [
-    "structure.nmc_town_south_00"
-   ]
-  },
-  {
-   "sprite": "nmc_town_south_01",
-   "file": "nmc_town_south_01.png",
-   "guid": "8376bb8a3d81fea3a37c185d5c51716c",
-   "spriteFileId": "5946591046370141752",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":27.098,\"width\":2.4,\"deck\":3,\"ground\":[2.7,2.7,2.7,2.7,2.55],\"rail\":1,\"yaw\":4.87}",
-   "w": 881,
-   "h": 139,
-   "pivotX": 441,
-   "pivotY": 147,
-   "rgbaSha256": "238cc776c906073438ac2480d180c61f41e8870cfba67d84732d4a2b0d44f65c",
-   "usedBy": [
-    "structure.nmc_town_south_01"
-   ]
-  },
-  {
-   "sprite": "nmc_town_south_02",
-   "file": "nmc_town_south_02.png",
-   "guid": "79aeeb620bbfcfc1094b11272ccd0b69",
-   "spriteFileId": "8126058083000448858",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":17.001,\"width\":2.4,\"deck\":3,\"ground\":[2.55,2.49,2.41,2.27,2.1],\"rail\":1,\"yaw\":0.67}",
-   "w": 555,
-   "h": 107,
-   "pivotX": 278,
-   "pivotY": 126,
-   "rgbaSha256": "38c69fe24451e47af160cc0b2be441ecc581c565a970a984fbb502b611a0634f",
-   "usedBy": [
-    "structure.nmc_town_south_02"
-   ]
-  },
-  {
-   "sprite": "nmc_town_south_03",
-   "file": "nmc_town_south_03.png",
-   "guid": "9a6f74e4b80bd34ca5f4c303e2b6d50f",
-   "spriteFileId": "9093761839476223092",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":11.204,\"width\":2.4,\"deck\":3,\"ground\":[2.1,2.01,1.91,1.82,1.74],\"rail\":1,\"yaw\":-1.53}",
-   "w": 370,
-   "h": 122,
-   "pivotX": 184,
-   "pivotY": 127,
-   "rgbaSha256": "7a61360e54c737412786a65c67f80498994aac45bbbc319174ab5fd2dc39cd1c",
-   "usedBy": [
-    "structure.nmc_town_south_03"
-   ]
-  },
-  {
-   "sprite": "nmc_town_south_04",
-   "file": "nmc_town_south_04.png",
-   "guid": "5648c5b3565213a2135ea85aa7f9c9ba",
-   "spriteFileId": "3534807549785224065",
-   "piece": "boardwalk",
-   "dir": 0,
-   "optionsJson": "{\"len\":12.876,\"width\":2.4,\"deck\":3,\"ground\":[1.74,1.72,1.68,1.63,1.57],\"rail\":1,\"yaw\":-6.24}",
-   "w": 427,
-   "h": 148,
-   "pivotX": 213,
-   "pivotY": 138,
-   "rgbaSha256": "253979d80d8b1a12b91340013bfe907ffc3932ee7e34cbbde708c1d70f08e6f6",
-   "usedBy": [
-    "structure.nmc_town_south_04"
-   ]
-  },
-  {
    "sprite": "nmc_town_north_spur_01",
    "file": "nmc_town_north_spur_01.png",
    "guid": "2fa40c8caf397e632908c317e6c145cd",
@@ -562,23 +473,6 @@
    "rgbaSha256": "3c619254c423f7aa7f9acd9086b9788d80ee8cebe8595ed1957dc1b6f5ab4669",
    "usedBy": [
     "structure.nmc_bank_stairs_02"
-   ]
-  },
-  {
-   "sprite": "nmc_river_deck",
-   "file": "nmc_river_deck.png",
-   "guid": "04a023ccaff4df3570164a8ccfc04484",
-   "spriteFileId": "5766298985205620671",
-   "piece": "riverDeck",
-   "dir": 0,
-   "optionsJson": "{\"len\":16,\"depth\":5,\"deck\":6,\"bench\":2.7,\"yaw\":0.8}",
-   "w": 672,
-   "h": 218,
-   "pivotX": 412,
-   "pivotY": 174,
-   "rgbaSha256": "7153ee68e333e67ede3ee94562991f273eb746ef5adfa118d4bdf98a796a9e39",
-   "usedBy": [
-    "structure.nmc_river_deck"
    ]
   },
   {
@@ -901,215 +795,6 @@
    "era": ""
   },
   {
-   "id": "structure.nmc_town_north_00",
-   "sprite": "nmc_town_north_00",
-   "piece": "boardwalk",
-   "atX": -251,
-   "atY": 212.25,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 210.95,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_north_01",
-   "sprite": "nmc_town_north_01",
-   "piece": "boardwalk",
-   "atX": -226,
-   "atY": 213.15,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 211.85,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_north_02",
-   "sprite": "nmc_town_north_02",
-   "piece": "boardwalk",
-   "atX": -201,
-   "atY": 213.05,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 211.75,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_north_03",
-   "sprite": "nmc_town_north_03",
-   "piece": "boardwalk",
-   "atX": -183.4,
-   "atY": 212.5,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 211.2,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_north_04",
-   "sprite": "nmc_town_north_04",
-   "piece": "boardwalk",
-   "atX": -168.4,
-   "atY": 211.3,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 210,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_north_05",
-   "sprite": "nmc_town_north_05",
-   "piece": "boardwalk",
-   "atX": -153,
-   "atY": 209.2,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 207.9,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_south_00",
-   "sprite": "nmc_town_south_00",
-   "piece": "boardwalk",
-   "atX": -244,
-   "atY": 191.6,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 192.8,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_south_01",
-   "sprite": "nmc_town_south_01",
-   "piece": "boardwalk",
-   "atX": -218.5,
-   "atY": 194.15,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 195.35,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_south_02",
-   "sprite": "nmc_town_south_02",
-   "piece": "boardwalk",
-   "atX": -196.5,
-   "atY": 195.4,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 196.6,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_south_03",
-   "sprite": "nmc_town_south_03",
-   "piece": "boardwalk",
-   "atX": -182.4,
-   "atY": 195.35,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 196.55,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
-   "id": "structure.nmc_town_south_04",
-   "sprite": "nmc_town_south_04",
-   "piece": "boardwalk",
-   "atX": -170.4,
-   "atY": 194.5,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 195.7,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the rail blocks",
-   "lightsJson": "",
-   "emits": "",
-   "lampKind": "",
-   "lampColour": "",
-   "era": ""
-  },
-  {
    "id": "structure.nmc_town_north_spur_01",
    "sprite": "nmc_town_north_spur_01",
    "piece": "boardwalk",
@@ -1241,25 +926,6 @@
    "lampKind": "",
    "lampColour": "",
    "era": ""
-  },
-  {
-   "id": "structure.nmc_river_deck",
-   "sprite": "nmc_river_deck",
-   "piece": "riverDeck",
-   "atX": -204,
-   "atY": 224.23,
-   "z": 0,
-   "dir": 0,
-   "hasSortY": 1,
-   "sortY": 219.03,
-   "layer": "raised",
-   "standsOn": "ground",
-   "walk": "deck; the railing blocks; stairs at its west end",
-   "lightsJson": "[{\"at\":[-6,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[-2,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[2,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[6,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)",
-   "lampKind": "incandescent",
-   "lampColour": "#ffbe6a",
-   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_01",
@@ -2485,380 +2151,6 @@
    "surfaces": []
   },
   {
-   "sprite": "nmc_town_north_00",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -11.205,
-     11.25
-    ],
-    "y": [
-     -2.015,
-     2.015
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 22.051,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_north_01",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -14.159,
-     14.183
-    ],
-    "y": [
-     -1.41,
-     1.41
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 28.002,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_north_02",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -11.197,
-     11.149
-    ],
-    "y": [
-     -1.512,
-     1.512
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 22.006,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_north_03",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -6.824,
-     6.777
-    ],
-    "y": [
-     -1.564,
-     1.564
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 13.214,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_north_04",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -8.695,
-     8.653
-    ],
-    "y": [
-     -2.166,
-     2.166
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 16.896,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_north_05",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -7.367,
-     7.331
-    ],
-    "y": [
-     -2.462,
-     2.462
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 14.204,
-    "rail": -1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_south_00",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -12.306,
-     12.265
-    ],
-    "y": [
-     -2.665,
-     2.665
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 24.163,
-    "rail": 1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_south_01",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -13.77,
-     13.727
-    ],
-    "y": [
-     -2.416,
-     2.416
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 27.098,
-    "rail": 1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_south_02",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -8.684,
-     8.657
-    ],
-    "y": [
-     -1.361,
-     1.361
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 17.001,
-    "rail": 1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_south_03",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -5.754,
-     5.801
-    ],
-    "y": [
-     -1.412,
-     1.412
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 11.204,
-    "rail": 1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_town_south_04",
-   "piece": "boardwalk",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
-   "id": "structure.nmc_town_boardwalk",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "piles",
-   "bounds": {
-    "x": [
-     -6.656,
-     6.697
-    ],
-    "y": [
-     -1.965,
-     1.965
-    ],
-    "z": [
-     0,
-     4.05
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 3,
-    "width": 2.4,
-    "len": 12.876,
-    "rail": 1
-   },
-   "light": null,
-   "notes": "Heights above mean sea level: stand it at z 0. One segment per straight run of the plan’s boardwalk line; the deck is walkable, the rail blocks.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
    "sprite": "nmc_town_north_spur_01",
    "piece": "boardwalk",
    "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/boardwalk.gameplay.json",
@@ -3086,57 +2378,6 @@
    },
    "light": null,
    "notes": "Stand it on the bench at the wall’s face (z = the bench). Walkable as stairs from foot to head.",
-   "extra": {},
-   "surfaces": []
-  },
-  {
-   "sprite": "nmc_river_deck",
-   "piece": "riverDeck",
-   "sidecar": "docs/art/rigs/nmc-set-pieces-kit/gameplay/riverDeck.gameplay.json",
-   "id": "structure.nmc_river_deck",
-   "layer": "raised",
-   "walk": "deck",
-   "mount": "wall",
-   "bounds": {
-    "x": [
-     -12.858,
-     8.119
-    ],
-    "y": [
-     -5.112,
-     0.112
-    ],
-    "z": [
-     0,
-     9
-    ]
-   },
-   "colliders": [],
-   "anchors": {
-    "deck": 6,
-    "box": [
-     -8,
-     8,
-     -5,
-     0
-    ],
-    "tables": 5,
-    "seats": 20,
-    "stairsFoot": [
-     -12.86,
-     -0.6,
-     2.7
-    ],
-    "note": "walkable deck; the railing blocks; the stairs reach the bench, the boardwalk’s landing beside them"
-   },
-   "light": {
-    "emitters": [
-     "lamp",
-     "win"
-    ],
-    "when": "o.lit, from the game’s lamp rule (dusk to dawn; the office while open)"
-   },
-   "notes": "Heights above mean sea level: stand it at z 0 with its back (y = 0) on the wall’s face. The bulbs glow with o.lit.",
    "extra": {},
    "surfaces": []
   },

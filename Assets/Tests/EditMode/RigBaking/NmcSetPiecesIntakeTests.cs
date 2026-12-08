@@ -37,12 +37,12 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/chandlery.gameplay.json", "aecfa25158130f3c76113a9ead83a5d842d2e388cf3816bfa7a18dd613457889"),
             ("gameplay/comfortStation.gameplay.json", "c05353807647d93d1877ee0fa5c0a9e2e9b970a785ca33666c4cc1b1bded197b"),
             ("gameplay/creekDock.gameplay.json", "f215a81646c56cb3306ecf775dceb31bb7e0f371858f16b447ace6a139eb8cef"),
-            ("gameplay/crossingBoard.gameplay.json", "e8cd568bdd8ea1e489e769cf9bf15a2a835c3f3cbcac6d720a1ec1de9dec0505"),
+            ("gameplay/crossingBoard.gameplay.json", "12bcf82755e9c78ae2c21237ae4f98c5e3dfe1fec5e6ff3f2227dfdae3f5705c"),
             ("gameplay/fallsDeck.gameplay.json", "917b8446261495db5397aeebf584a94d0b969df746b1a79a5efb1e89ad60f747"),
             ("gameplay/fireRing.gameplay.json", "996c245da3188989fbb0dd278dbc4bedf7fdeb9f9e865c7dc70855318cdf095b"),
             ("gameplay/guardRail.gameplay.json", "735ed09e5662e4c2c3db2c1271852bc4f12a49c7b5ccd013057bc640b9f7efa6"),
             ("gameplay/gullySteps.gameplay.json", "18e88d96a4d2f81788db58131637c2d5018e4fcb6659464ab2e08345cbb65856"),
-            ("gameplay/lifeRingPost.gameplay.json", "761f0d72f9ab64a63bbd00aed7b359a45e3b4655fe716ac40ca89b49a76db562"),
+            ("gameplay/lifeRingPost.gameplay.json", "602cd4ffa9e584204a7cf8b5e74e0d8f04d5cc27f53157bb2cba60f02e44893d"),
             ("gameplay/picnicTable.gameplay.json", "4931956b2c988e78856ca721d8b0708cbacc3881c6ca8e650b50409e94e8fbac"),
             ("gameplay/riverDeck.gameplay.json", "c2bffba15e1bdedc72aadf02cbbf1b686bb11aeed1f21b3bd3d8a85bc0c76ae9"),
             ("gameplay/riverWall.gameplay.json", "dbd3a1e0842dde7516865ae40204807439129854b5db719337e3adf04507e3ac"),
@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "c98140b1c08a49e8d706cdd91a8111d653bc3f01a02da63b053fa932599b8db1"),
+            ("nmcSetPieces.js", "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>

@@ -82,6 +82,7 @@ namespace HiddenHarbours.Tests.EditMode
                     var unmarked = new RoutinePlan(plan.DepartureHours, plan.Waypoints, plan.RouteStart, plan.RouteCount,
                         plan.RouteLengthMetres, plan.Activities, plan.StandHeadingDegrees, plan.ExitAtMetres,
                         plan.EnterAtMetres, plan.WalkSpeedMetresPerSecond, plan.Interruptible, plan.CatchUpSpeedMetresPerSecond);
+                    plan.CopyStoreysTo(unmarked);   // the keeper's flat is upstairs; storeys are not out-of-sight marks
                     for (int minute = 0; minute < 1440; minute++)
                         Assert.That(plan.SampleAt(minute / 60f, 75f), Is.EqualTo(unmarked.SampleAt(minute / 60f, 75f)), routine.Id);
                 }

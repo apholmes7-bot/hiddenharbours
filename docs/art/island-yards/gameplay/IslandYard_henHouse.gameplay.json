@@ -1,0 +1,132 @@
+{
+ "schema": "hidden-harbours/island-yard-piece@1",
+ "generatedBy": "island-yard-kit/bake.cjs, IslandYardPieces 0.1 (the island yards, 12-06)",
+ "key": "IslandYard_henHouse",
+ "piece": "henHouse",
+ "kit": "IslandYard",
+ "name": "A henhouse on legs",
+ "defType": "SetPieceDef",
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "IslandYard_henHouse.png",
+  "w": 59,
+  "h": 74,
+  "pivotPx": [
+   34,
+   48
+  ],
+  "pivotUnity": [
+   0.576271,
+   0.351351
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -1.03,
+   0.75
+  ],
+  "n": [
+   -1.25,
+   0.55
+  ],
+  "z": [
+   0,
+   1.462
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.98,
+     -0.45
+    ],
+    [
+     0.65,
+     -0.45
+    ],
+    [
+     0.65,
+     0.45
+    ],
+    [
+     -0.98,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.45,
+  "pivotYOffsetUnits": -0.289,
+  "note": "YSortSprite.SortPivotYOffset: the line this sprite sorts on, in units up from the pivot."
+ },
+ "stations": [
+  {
+   "id": "eggs",
+   "verb": "collect",
+   "at": [
+    -0.98,
+    0,
+    0.87
+   ],
+   "stand": [
+    -1.58,
+    0
+   ],
+   "px": [
+    2.64,
+    26.673
+   ]
+  },
+  {
+   "id": "popHole",
+   "verb": "roost",
+   "at": [
+    0.31,
+    -0.45,
+    0.49
+   ],
+   "stand": [
+    0.31,
+    -1.45
+   ],
+   "px": [
+    43.92,
+    45.245
+   ]
+  },
+  {
+   "id": "cleanOut",
+   "verb": "clean",
+   "at": [
+    -0.23,
+    -0.45,
+    0.85
+   ],
+   "stand": [
+    -0.23,
+    -1.15
+   ],
+   "px": [
+    26.64,
+    36.42
+   ]
+  }
+ ],
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "note": "Stands in the run’s north-west corner: its origin at (-0.95, 0.75) in the run’s frame. The ramp is walked on (hens only); the nest box lid opens from outside the run, to the west."
+}

@@ -315,6 +315,7 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: few
   BucketCatch: fish
+  FlatTones: 1
 --- !u!43 &3520452075592517367
 Mesh:
   m_ObjectHideFlags: 0

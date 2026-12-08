@@ -14,6 +14,4 @@ What changed between before and after:
 - **Harbour office.** Two gooseneck lamps over its sign.
 - **Life ring post.** The ring was a solid orange disc. It is now a ring with a hole and four white bands.
 
-- **Flat tones, every piece.** The light's maps are now as fine as the art grid and the light ends with a flat-tone pass, so the stray pixels inside roofs, walls, decks and shadow edges are gone. The sheets here were last drawn with "before" as the kit just ahead of that change, so the two changes above show in both halves.
-
 Re-draw with `node docs/art/rigs/nmc-set-pieces-kit/checks/contact-sheet.cjs [git ref for "before"]`.

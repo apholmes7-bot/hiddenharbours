@@ -24,7 +24,7 @@ node docs/art/rigs/nmc-key-scenes-bake/contact-sheet.cjs
 
 ## Output
 
-`Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TownBridge/` (34 sprites for 52 placements) and
+`Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TownBridge/` (22 sprites for 40 placements) and
 `.../KeyScenes/TheFalls/` (6 sprites for 6 placements). Import settings: PPU 32, point filter, no compression, no
 mipmaps. Each sprite's pivot is the piece's ground point, which is the record's `At`; for a wall or a lamp that stands
 on a bench or a deck the pivot lies below the pixels. Pieces that share a kit piece, a facing and options share one
@@ -32,10 +32,10 @@ sprite (the fourteen boardwalk lamps, the five street lamps, two of the wall sta
 
 Each folder's `<Folder>.bake.json` lists:
 
-- `sprites`: file, guid, size, pivot (pixels from the top-left), pixel hash, the hash of the kit's render under it,
-  and the ids that use it.
+- `sprites`: file, guid, size, pivot (pixels from the top-left), pixel hash and the ids that use it.
 - `placements`: one row per record piece, in the record's order: id, sprite, `At`, height, facing, sort line, layer,
   the record's walk note and its lights.
+- `held`: the pictures held back (below), each with its reason and the ids that wait for it.
 - `gameplay`: per sprite, the kit's own layer, walk, mount, bounds, colliders and anchors at the record's options,
   and the path of the kit's sidecar. For the bridge, `surfaces` gives the deck in map coordinates: one strip to drive
   (the 6.6 m roadway), two to walk (the sidewalks) and two that block (the parapets), all at +6 m. The bridge has no
@@ -43,13 +43,26 @@ Each folder's `<Folder>.bake.json` lists:
 - `otherKits`: the record's pieces that other kits draw (the town dory; the Falls' five rock blocks). Not baked here.
 - `kit` and `bake`: the hashes of the three kit scripts and the sky.
 
+## Held back
+
+Twelve of the town bridge's 34 pictures are not baked into the game until the kit draws them to the look rules
+(`HELD` in `bake.cjs`). Their rows stay in the record and wait; the placement step reports them as waiting.
+
+- The eleven boardwalk runs (`nmc_town_north_00`..`05`, `nmc_town_south_00`..`04`): the deck's board joints break
+  into a grid of short ticks, with lone dark pixels along the fascia and the rail shadow. That reads as dots.
+- The river deck (`nmc_river_deck`): the amber bulbs on its patio strings read lit by day, which is painted light.
+  The strings belong to the game, as the restaurant's do.
+
+Taking a picture off the list is a kit change plus one re-bake; nothing else moves.
+
 ## Flat tones
 
-The flat-tone pass is the kit's own (`nmcSetPieces.js`, `flat`, settings in `FLAT`); this bake adds nothing after the
-kit's render. The kit's light maps are as fine as the art grid (32 and 64 a metre), the bridge's brick walks and
-granite parapets carry courses that land on whole pixels, and the light ends by clearing stray pixels inside a face.
-Because the kit changed, the wharf's six sheets and the landing's four were re-baked with
-`nmc-set-pieces-kit/checks/bake-sheets.cjs`. `review/*_detail.png` shows the kit before and after.
+The flat-tone pass is the kit's own (`nmcSetPieces.js`, `flat`, settings in `FLAT`), and it is opt-in: this bake asks
+for it with `{ flatPass: true }`. An opted-in frame is lit on light maps as fine as the art grid (32 and 64 a metre)
+and ends with the pass, which clears stray pixels inside a face; the bridge's brick walks and granite parapets carry
+courses that land on whole pixels. Every other caller of the kit keeps the light's own flat mode (`fr.flatLight`) and
+the coarse maps, so the wharf's and the landing's sheets do not move. `review/*_detail.png` shows the kit before and
+after.
 
 ## The Falls' water
 
@@ -60,20 +73,21 @@ the bake never calls it and refuses a sprite that carries a water material. The 
 
 Both records still say `Placed: 0`, and this folder does not change that. Per
 `docs/design/nine-mile-creek-scene-updater.md`, a scene change goes through a named patch of the layer refresh, never
-a hand edit of `NineMileCreek.unity`. What that patch needs is in the two manifests: for each placement, the sprite's
-guid and file id, the position (`atX`, `atY`, plus `z` times the height scale), the sort line, and for the bridge the
-drive, walk and block strips. The steps still owed:
+a hand edit of `NineMileCreek.unity`. The step that places them already exists: `21-key-scene-pieces`
+(`NineMileCreekKeyScenePieces`), which reads these manifests (schema `nmc-key-scene-bake@1`) for every record that
+says `Placed`. `NineMileCreekKeyScenePieces.PreviewCli` plans the two scenes as if placed and writes the patch and a
+site report, without touching the scene or the records. Applying is a separate decision:
 
-1. Add a named patch for these two scenes' roots to the Nine Mile Creek layer refresh, reading the two manifests
-   (the wharf's `NineMileCreekWharfLandSide.Placement` is the model: one object per row, a SpriteRenderer, a
-   `YSortSprite`, colliders from the kit's polygons).
-2. Close the Nine Mile Creek scene, then run **Hidden Harbours → Nine Mile Creek Layers → Write patches (dry run)**,
-   read the patch, and **Apply named patches**. Run it twice; the second run must change nothing.
-3. Set `Placed: 1` on both records in the same change.
+1. Set `Placed: 1` on both records.
+2. Close the Nine Mile Creek scene, run **Nine Mile Creek Layers → Key scene pieces (dry run)**, read the patch, then
+   **Apply key scene pieces**. Run it twice; the second run must change nothing.
 
 ## Known limits
 
-- One sprite per run of wall or boardwalk means 40 textures. Pack them in a SpriteAtlas when they are placed.
+- One sprite per run of wall or stairs: 22 textures for the town bridge and 6 for the Falls. There is no sprite
+  atlas for Nine Mile Creek set pieces yet.
 - The sprites are the daytime, unlit bake. The lamps' glow and their light pools come from the record's `lights`
-  (carried in each placement's `lightsJson`, with `lampKind`, `lampColour` and `era` beside it), which the placement step has to turn into lights that cast shadows.
+  (carried in each placement's `lightsJson`, with `lampKind`, `lampColour` and `era` beside it), which the placement
+  step has to turn into lights that cast shadows.
 - The kit can also draw each piece's cast shadow on the ground (`NmcSetPieces.castShadow`); this bake does not write it.
+- The placement step does not turn the bridge's drive, walk and block strips into colliders or road surfaces.

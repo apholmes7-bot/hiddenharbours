@@ -226,6 +226,12 @@ namespace HiddenHarbours.Art
                  "searchlight sets it from its own throw.")]
         [Min(0f)] [SerializeField] private float _reachMetres;
 
+        [Tooltip("Is this lamp INSIDE a room (a barroom's wall lamp, a kitchen lantern)? ON: its pool adds " +
+                 "the room's own colours under the lamp's own colour, and only the unlit part of the room " +
+                 "keeps the evening tint (LightMath.IndoorPoolColor, dialled by the LampShadowProfile). OFF: " +
+                 "the pool scales the tinted frame as every outdoor lamp does.")]
+        [SerializeField] private bool _indoor;
+
         [Tooltip("This lamp's own ceiling on how far its pool may lift the ground (the multiply's gain). 0 = the " +
                  "profile's ceiling for every lamp, as before. A near-white floodlight over pale concrete reaches " +
                  "white at the shared ceiling; a lower one here keeps the concrete's colour and texture.")]
@@ -244,6 +250,7 @@ namespace HiddenHarbours.Art
 
         private Transform _quad;
         private MeshRenderer _quadRenderer;
+        [System.NonSerialized] private Color _drawnColor;
         private UnityEngine.Rendering.SortingGroup _sortingGroup;   // Sort-as-2D so the mesh beats sprites by order
         private MaterialPropertyBlock _mpb;
         private int _flickerSeed;
@@ -321,6 +328,13 @@ namespace HiddenHarbours.Art
         public float Range { get => _range; set => _range = Mathf.Max(0.01f, value); }
         /// <summary>Light colour.</summary>
         public Color Color { get => _color; set => _color = value; }
+        /// <summary>The colour the lamp's own glass and bloom were last drawn with (the last throttled push).
+        /// Follows <see cref="Color"/> at the next tick, or at once after <see cref="PushLookNow"/>.</summary>
+        public Color DrawnColour => _drawnColor;
+        /// <summary>Push colour, strength and look to the bloom and glass NOW instead of at the next throttled
+        /// tick: a recolour (the lamp palette) shows on the lamp's head the frame it lands, also while the game
+        /// clock or the engine is paused. No allocation.</summary>
+        public void PushLookNow() => Tick();
         /// <summary>Master intensity (pre-gate / pre-flicker).</summary>
         public float Intensity { get => _intensity; set => _intensity = Mathf.Max(0f, value); }
         /// <summary>Local origin offset from this transform (e.g. the bow).</summary>
@@ -639,6 +653,8 @@ namespace HiddenHarbours.Art
         /// this at zero by default, and only the searchlight, which is aimed at the world, sets it.</para>
         /// </summary>
         public float ReachMetres { get => _reachMetres; set => _reachMetres = Mathf.Max(0f, value); }
+        /// <summary>Is this lamp inside a room? Its pool then lights in the room's own colours, not the tint's.</summary>
+        public bool Indoor { get => _indoor; set => _indoor = value; }
         /// <summary>This lamp's own pool gain ceiling (0 = the profile's).</summary>
         public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(0f, value); }
 
@@ -670,6 +686,10 @@ namespace HiddenHarbours.Art
 
         private void OnEnable()
         {
+            // A lamp the palette's rules give a type takes that type's colour (LampPalette), so a scene's lamps
+            // change colour by data with no scene edit. Play only: an edit-mode recolour would be saved into the
+            // scene. A PreconfiguredLight on the same object re-stamps its preset after this and applies it again.
+            if (Application.isPlaying) LampPalette.Current.ApplyTo(this, LampType.Unset);
             ApplyQuadEnabled();
             _timer = 0f;
             Tick();   // correct on the first frame
@@ -792,6 +812,7 @@ namespace HiddenHarbours.Art
         /// <summary>Push the (throttled) shape/colour/intensity/gate/flicker tunables to the shared material via the MPB.</summary>
         private void Tick()
         {
+            _drawnColor = _color;
             if (_quadRenderer == null || _mpb == null) return;
 
             float halfAngle = _shape == LightShape.Radial ? 180f : _coneHalfAngle;

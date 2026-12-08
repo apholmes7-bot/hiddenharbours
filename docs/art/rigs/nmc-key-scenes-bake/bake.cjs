@@ -4,7 +4,7 @@
    Node 18+, built-ins only. No Unity, no browser. For each scene in SCENES it reads the game's own record
    (Assets/_Project/Data/KeyScenes/KeyScene_nmc_<suffix>.asset), takes every piece whose Kit is NmcSetPieces, and renders
    it through the kit's own rasteriser at the record's facing and options, under the sky every Nine Mile Creek sheet uses
-   (14:00, cloud 0.1, wind 0.3), unlit, ringless. The kit's light ends with its own flat-tone pass, so the render is the sprite, cropped to its
+   (14:00, cloud 0.1, wind 0.3), unlit, ringless. It asks the kit for its flat-tone pass ({ flatPass: true }), so the render is the sprite, cropped to its
    pixels. Pieces that share a kit piece, a facing and options share one sprite. It writes, per scene:
      <Folder>/<sprite>.png        one sprite, 32 px = 1 m; its pivot is the piece's ground point (the record's At)
      <Folder>/<sprite>.png.meta   written once, with ids derived from the path; a re-bake changes only rect and pivot
@@ -27,6 +27,22 @@ const LAMPS = [
   { match: /^prop\.nmc_street_lamp_/, kind: 'sodium', colour: '#ff9a3c', era: 'mid' },          // Water Street's pole lamps
   { match: /./, kind: 'incandescent', colour: null, era: 'rustic' },                             // cast lanterns on the granite bridge, the boardwalks and the river deck
 ];
+// Pictures held back until the kit draws them to the look rules. The bake writes no sprite and no placement for them; the
+// manifest lists them under `held` with the reason and the ids that wait, and the scene step leaves those rows waiting.
+const HELD = {
+  nmc_town_north_00: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_north_01: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_north_02: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_north_03: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_north_04: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_north_05: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_south_00: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_south_01: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_south_02: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_south_03: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_town_south_04: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
+  nmc_river_deck: 'the amber bulbs on the patio strings read lit by day (painted light); the strings belong to the game, as the restaurant’s do',
+};
 const KEYLINES = ['#1a1c22', '#101d21'];               // the retired outline colour and the kit's own keyline (ADR 0031)
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -82,7 +98,7 @@ function readRecord(file) {
 
 // ---- one sprite: the kit's render, cropped. specks counts the pixels left alone inside an untextured face (a check reads it)
 function bakeSprite(ctx, piece, dir, opts) {
-  const SP = ctx.NmcSetPieces, sky = ctx.WeatherSky.at(SKY), o = Object.assign({ sky, lit: 0, outline: false }, opts);
+  const SP = ctx.NmcSetPieces, sky = ctx.WeatherSky.at(SKY), o = Object.assign({ sky, lit: 0, outline: false, flatPass: true }, opts);
   const r = SP.render(piece, dir, o);
   const mdl = r.frame.mdl, gb = r.frame.gb, water = new Set(WATER_MATERIALS.map(k => mdl.MI[k]).filter(i => i != null));
   for (let i = 0; i < r.w * r.h; i++) if (gb.a[i] && water.has(gb.mi[i])) throw new Error(piece + ': the render carries a water material; the game draws the water');
@@ -137,7 +153,9 @@ function plan(scene) {
   for (const g of groups.values()) { let name = tail(g[0].id);
     if (g.length > 1) { const n = (shared.get(g[0].Piece) || 0); shared.set(g[0].Piece, n + 1); name = 'nmc_' + g[0].Piece + '_' + String.fromCharCode(97 + n); }
     sprites.push({ sprite: name, piece: g[0].Piece, dir: g[0].Dir, opts: g[0].opts, usedBy: g }); }
-  return { scene, recordPath, rec, mine, others: rec.pieces.filter(p => !mine.includes(p)), sprites };
+  const held = sprites.filter(s => HELD[s.sprite]), heldIds = new Set(held.flatMap(s => s.usedBy.map(p => p.id)));
+  return { scene, recordPath, rec, mine: mine.filter(p => !heldIds.has(p.id)), others: rec.pieces.filter(p => !mine.includes(p)), sprites: sprites.filter(s => !HELD[s.sprite]),
+    held: held.map(s => ({ sprite: s.sprite, piece: s.piece, reason: HELD[s.sprite], ids: s.usedBy.map(p => p.id) })) };
 }
 
 const lean = (g) => { const a = JSON.parse(JSON.stringify(g.anchors)); delete a.px; for (const w of a.words || []) delete w.cornersPx;
@@ -159,7 +177,7 @@ function bakeScene(ctx, scene, outRoot, log) {
   const manifest = { schema: SCHEMA, scene: P.rec.id, record: P.recordPath, recordSource: P.rec.source, recordPlaced: P.rec.placed,
     kit: { folder: 'docs/art/rigs/nmc-set-pieces-kit', global: 'NmcSetPieces', version: SP.VERSION, scripts: SCRIPTS.map(f => ({ path: f, sha256Lf: shaLf(path.join(KIT, f)) })) },
     bake: { sky: SKY, lit: 0, outline: false, ppu: PPU, elevationDeg: 40 },
-    folder, sprites: [], placements: [], gameplay: [], otherKits: P.others.map(p => ({ id: p.id, kit: p.Kit, piece: p.Piece })) };
+    folder, held: P.held, sprites: [], placements: [], gameplay: [], otherKits: P.others.map(p => ({ id: p.id, kit: p.Kit, piece: p.Piece })) };
   for (const s of P.sprites) {
     const b = bakeSprite(ctx, s.piece, s.dir, s.opts), file = s.sprite + '.png', asset = folder + '/' + file, g = SP.gameplay(s.piece, s.opts);
     fs.writeFileSync(path.join(dir, file), png(b.w, b.h, b.rgba));
@@ -185,4 +203,4 @@ if (require.main === module) {
   for (const scene of SCENES) { const m = bakeScene(ctx, scene, outRoot, console.log); console.log('WROTE ' + m.folder + ': ' + m.sprites.length + ' sprites for ' + m.placements.length + ' placements'); }
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 }
-module.exports = { LAMPS, ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };
+module.exports = { HELD, LAMPS, ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };

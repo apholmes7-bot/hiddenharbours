@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "c98140b1c08a49e8d706cdd91a8111d653bc3f01a02da63b053fa932599b8db1"
+    "sha256Lf": "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"
    }
   ]
  },
@@ -35,6 +35,7 @@
   "elevationDeg": 40
  },
  "folder": "Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TheFalls",
+ "held": [],
  "sprites": [
   {
    "sprite": "nmc_the_falls_water",

@@ -199,19 +199,24 @@
     mountDown:{frames:14,ms:85,oneShot:true,settle:true}, mountCab:{frames:18,ms:80,oneShot:true,settle:true},
     mountCabDown:{frames:16,ms:85,oneShot:true,settle:true},
     idleShift:{frames:12,ms:200,oneShot:true}, idleScratch:{frames:13,ms:200,oneShot:true}, idleHips:{frames:16,ms:250,oneShot:true},
-    showCatch:{frames:13,ms:100,oneShot:true}, stowCatch:{frames:5,ms:100,oneShot:true}, landBeside:{frames:24,ms:50,oneShot:true}, walkCarry:{frames:8,ms:110} };
+    idleLook:{frames:22,ms:200,oneShot:true}, idlePockets:{frames:20,ms:200,oneShot:true}, idleSky:{frames:20,ms:200,oneShot:true},
+    showCatch:{frames:13,ms:100,oneShot:true}, stowCatch:{frames:5,ms:100,oneShot:true}, landBeside:{frames:24,ms:50,oneShot:true}, walkCarry:{frames:8,ms:110},
+    twoHandIdle:{frames:6,ms:170}, twoHandStart:{frames:5,ms:90,oneShot:true}, twoHandWalk:{frames:8,ms:110}, twoHandLift:{frames:16,ms:80,oneShot:true},
+    twoHandSet:{frames:16,ms:80,oneShot:true}, pickShell:{frames:24,ms:90,oneShot:true}, sitDown:{frames:12,ms:100,oneShot:true}, sitIdle:{frames:6,ms:250},
+    standUp:{frames:12,ms:100,oneShot:true} };
   /* the shipped table as a string, so the timing gate compares against something that is not this object */
-  const ANIMS_SHIPPED = 'idle 6/170 walk 8/110 run 6/80 hold 6/170 cast 10/70 dig 10/90 balance 8/150 stagger 10/90 bite 6/150 strike 6/80 reel 12/90 land 12/100 castBack 6/90 castRelease 8/70 board 10/90! boardDown 6/95! haul 8/120 ladderDown 10/110 hauler 8/115 bench 10/130 chop 8/105 lift 8/105! place 8/110! toss 8/95! swim 8/130 tread 6/170 sleep 6/640 drive 6/170 reach 6/100!s astride 6/170 astrideStand 8/120 mountUp 16/80!s mountDown 14/85!s mountCab 18/80!s mountCabDown 16/85!s idleShift 12/200! idleScratch 13/200! idleHips 16/250! showCatch 13/100! stowCatch 5/100! landBeside 24/50! walkCarry 8/110';
-  const GROUPS = { base:['idle','walk','run','idleShift','idleScratch','idleHips'], balance:['balance','stagger'], fishing:['hold','cast','castBack','castRelease','bite','strike','reel','land','showCatch','stowCatch','landBeside','walkCarry'],
+  const ANIMS_SHIPPED = 'idle 6/170 walk 8/110 run 6/80 hold 6/170 cast 10/70 dig 10/90 balance 8/150 stagger 10/90 bite 6/150 strike 6/80 reel 12/90 land 12/100 castBack 6/90 castRelease 8/70 board 10/90! boardDown 6/95! haul 8/120 ladderDown 10/110 hauler 8/115 bench 10/130 chop 8/105 lift 8/105! place 8/110! toss 8/95! swim 8/130 tread 6/170 sleep 6/640 drive 6/170 reach 6/100!s astride 6/170 astrideStand 8/120 mountUp 16/80!s mountDown 14/85!s mountCab 18/80!s mountCabDown 16/85!s idleShift 12/200! idleScratch 13/200! idleHips 16/250! idleLook 22/200! idlePockets 20/200! idleSky 20/200! showCatch 13/100! stowCatch 5/100! landBeside 24/50! walkCarry 8/110 twoHandIdle 6/170 twoHandStart 5/90! twoHandWalk 8/110 twoHandLift 16/80! twoHandSet 16/80! pickShell 24/90! sitDown 12/100! sitIdle 6/250 standUp 12/100!';
+  const GROUPS = { base:['idle','walk','run','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky'], balance:['balance','stagger'], fishing:['hold','cast','castBack','castRelease','bite','strike','reel','land','showCatch','stowCatch','landBeside','walkCarry'],
     boarding:['board','boardDown','ladderDown'], work:['dig','haul'], deck:['hauler','lift','place','bench','chop','toss'], water:['swim','tread'],
-    rest:['sleep'], cab:['drive'], handover:['reach'], saddle:['astride','astrideStand','mountUp','mountDown','mountCab','mountCabDown'] };
+    rest:['sleep','sitDown','sitIdle','standUp'], cab:['drive'], carry:['twoHandIdle','twoHandStart','twoHandWalk','twoHandLift','twoHandSet'], shore:['pickShell'], handover:['reach'], saddle:['astride','astrideStand','mountUp','mountDown','mountCab','mountCabDown'] };
   const ANIM_MOUNT = { idle:'free', walk:'free', run:'free', balance:'free', stagger:'free', hold:'rod', cast:'rod', castBack:'rod', castRelease:'rod',
     bite:'rod', strike:'rod', reel:'rod', land:'rod', dig:'shovel', board:'free', boardDown:'free', haul:'free', ladderDown:'ladder',
     hauler:'warp', bench:'bench', chop:'knife', lift:'load', place:'load', toss:'load', swim:'water', tread:'water', sleep:'bed', drive:'wheel',
     reach:'rest', astride:'saddle', astrideStand:'saddle', mountUp:'saddle', mountDown:'saddle', mountCab:'saddle', mountCabDown:'saddle',
-    idleShift:'free', idleScratch:'free', idleHips:'free', showCatch:'rod', stowCatch:'rod', landBeside:'rod', walkCarry:'rod' };
+    idleShift:'free', idleScratch:'free', idleHips:'free', idleLook:'free', idlePockets:'free', idleSky:'free', showCatch:'rod', stowCatch:'rod', landBeside:'rod', walkCarry:'rod',
+    twoHandIdle:'load', twoHandStart:'load', twoHandWalk:'load', twoHandLift:'load', twoHandSet:'load', pickShell:'free', sitDown:'free', sitIdle:'free', standUp:'free' };
   const CARRIES = {
-    buckets:{ label:'PAILS', pin:'carry_L + carry_R', anims:['idle','walk','run','board','boardDown'] },
+    buckets:{ label:'BUCKETS', pin:'carry_L + carry_R', anims:['idle','walk','run','board','boardDown'] },
     tray:   { label:'TRAY',  pin:'carry_mid',         anims:['idle','walk','run','board','boardDown'] },
     helm:   { label:'HELM',  pin:'carry_mid + carry_L + carry_R', anims:['idle','walk'] },
     oars:   { label:'OARS',  pin:'carry_L + carry_R', anims:['idle','walk'] },

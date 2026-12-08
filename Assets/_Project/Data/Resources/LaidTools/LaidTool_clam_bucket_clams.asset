@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5e102a9fa614991b4c2946014a443d7, type: 3}
+  m_Name: LaidTool_clam_bucket_clams
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LaidToolDef
+  Id: laidtool.clam_bucket_clams
+  ForItem: container.bucket
+  Contents: 2
+  Facings:
+  - {fileID: 291855687, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: -793103920, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: -472596448, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: 271337269, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: 991343438, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: -102034930, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: 1135705865, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  - {fileID: 1938090117, guid: 5ff616080edf43a28dd6fc455c108ab2, type: 3}
+  Why: The bucket on its side with clams heaped in the mouth and spilled; cell d = the mouth at bearing 45 x d.

@@ -15,7 +15,7 @@ const S = B.PPU, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI /
 const GREY = [128, 128, 128], GROUND = [104, 122, 78];           // mid-grey; the grass tone the fish plant's review boards use
 const MARGIN_M = { west: 22, east: 22, south: 16, north: 26 }, ZOOM = 3, GAP = 12;
 // the detail crops: [sprite, x, y, w, h] in the kit render's own pixels
-const DETAILS = { town_bridge: [['nmc_route91_bridge', 0, 280, 230, 150], ['nmc_river_deck', 380, 0, 300, 150], ['nmc_town_north_02', 0, 0, 300, 150]],
+const DETAILS = { town_bridge: [['nmc_route91_bridge', 0, 280, 230, 150], ['nmc_river_wall_04', 0, 0, 265, 146], ['nmc_town_north_spur_02', 0, 0, 160, 150]],
   the_falls: [['nmc_the_falls_water', 0, 0, 227, 150], ['nmc_falls_deck', 0, 30, 253, 150]] };
 
 function canvas(w, h, rgb) { const c = { w, h, d: new Uint8Array(w * h * 4) }; for (let i = 0; i < w * h; i++) { c.d[i * 4] = rgb[0]; c.d[i * 4 + 1] = rgb[1]; c.d[i * 4 + 2] = rgb[2]; c.d[i * 4 + 3] = 255; } return c; }

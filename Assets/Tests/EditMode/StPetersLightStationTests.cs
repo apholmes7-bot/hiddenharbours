@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using HiddenHarbours.App.Editor;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.World;
@@ -124,8 +125,18 @@ namespace HiddenHarbours.Tests.EditMode
 
             var root = scene.RootNamed(LightStationRootName);
             var owned = scene.SubtreeOf(root.FileId);
-            Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.ClassId == 212), Is.EqualTo(3), "tower, house, shed");
-            Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.ClassId == 60), Is.EqualTo(3), "each stands on a footprint");
+            // The keepers' house and the tower stand as their walk-in prefabs (the Def's StandRoomsInScene is ticked):
+            // re-counted, the shed is the one solid part left, with its one sprite and its one footprint.
+            Assert.That(placements[0].Def.StandRoomsInScene, Is.True);
+            Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.ClassId == 212), Is.EqualTo(1), "the shed");
+            Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.ClassId == 60), Is.EqualTo(1), "the shed stands on its footprint");
+            var rooms = scene.Docs.Where(d => owned.Contains(d.FileId) && d.ClassId == 1001).ToList();
+            Assert.That(rooms.Count, Is.EqualTo(2), "the keepers' house and the tower, as prefab instances");
+            foreach (string prefabPath in new[] { LightStationInteriors.PrefabPath, LightStationInteriors.TowerPrefabPath })
+            {
+                string guid = AssetDatabase.AssetPathToGUID(prefabPath);
+                Assert.That(rooms.Count(d => d.Text.Contains("m_SourcePrefab: {fileID: 100100000, guid: " + guid)), Is.EqualTo(1), prefabPath);
+            }
             Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)),
                 Is.EqualTo(3 + placements[0].Def.Beams), "the lantern, the flash, the keeper's lamp and the beams");
             Assert.That(scene.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(PreconfiguredLight).FullName)), Is.EqualTo(1));

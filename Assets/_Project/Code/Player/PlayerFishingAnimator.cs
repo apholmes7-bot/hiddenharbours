@@ -14,6 +14,12 @@ namespace HiddenHarbours.Player
     {
         public const string DigStateKey = "dig";
 
+        /// <summary>The shellfish pick's baked clip, played on <see cref="JuiceMoment.ShellPick"/>.</summary>
+        public const string PickStateKey = "pickShell";
+
+        /// <summary>The pick's timing, under Resources (the dig's twin, <c>ActionTiming/DigTiming</c>).</summary>
+        public const string PickTimingResource = "ActionTiming/PickTiming";
+
         /// <summary>
         /// The dig's drawn heading (compass degrees, 0 = North = straight away from the camera, clockwise)
         /// with the away turn applied: a heading within <paramref name="turnDegrees"/> of North becomes
@@ -238,6 +244,7 @@ namespace HiddenHarbours.Player
             EventBus.Subscribe<FishingStateChanged>(OnFishingStateChanged);
             EventBus.Subscribe<InnerVoiceCue>(OnInnerVoiceCue);
             EventBus.Subscribe<JuiceMomentCue>(OnDigStrike);
+            EventBus.Subscribe<JuiceMomentCue>(OnShellPick);
         }
 
         private void OnDisable()
@@ -245,7 +252,9 @@ namespace HiddenHarbours.Player
             EventBus.Unsubscribe<FishingStateChanged>(OnFishingStateChanged);
             EventBus.Unsubscribe<InnerVoiceCue>(OnInnerVoiceCue);
             EventBus.Unsubscribe<JuiceMomentCue>(OnDigStrike);
+            EventBus.Unsubscribe<JuiceMomentCue>(OnShellPick);
             _digElapsed = -1f;
+            _pickElapsed = -1f;
             _bigOneHooked = false;
             EndPose();   // disabling mid-fight hands the renderer back (never a stuck frame)
         }
@@ -295,6 +304,7 @@ namespace HiddenHarbours.Player
         private void Update()
         {
             AdvanceDig(Time.unscaledDeltaTime);
+            AdvancePick(Time.unscaledDeltaTime, Time.deltaTime);
             // Measured in the PARENT's frame: aboard he is parented to the boat (ControlSwitcher), so a
             // drifting or rocking dory carries him without "moving" him, and he keeps the hold pose with
             // the line out. Only his own steps across the deck yield it. Ashore the parent is null and
