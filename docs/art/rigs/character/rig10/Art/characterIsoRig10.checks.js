@@ -29,7 +29,7 @@
   const TOOLS={ hold:1, cast:1, castBack:1, castRelease:1, bite:1, strike:1, reel:1, land:1 };
   const REPORT_ONLY={ astride:'pegs', astrideStand:'pegs', mountUp:'transition', mountDown:'transition', mountCab:'transition', mountCabDown:'transition' };
   /* world contracts sized for an adult (the rung, the default wheel and seat, the work bench) are reported, not gated, on a child or youth */
-  const WORLD={ ladderDown:'rung', drive:'wheel', hauler:'workZ', bench:'workZ', chop:'workZ', lift:'workZ', place:'workZ', toss:'workZ', board:'railZ', boardDown:'railZ', reach:'lift' };
+  const WORLD={ ladderDown:'rung', drive:'wheel', hauler:'workZ', bench:'workZ', chop:'workZ', lift:'workZ', place:'workZ', toss:'workZ', board:'railZ', boardDown:'railZ', reach:'lift', sitDown:'seatZ', sitIdle:'seatZ', standUp:'seatZ' };
   const small=(B)=>{ const k=C8.kOf(B.D); return Math.min(k.a,k.l)<0.97; };
   const reportOnly=(B,anim)=>REPORT_ONLY[anim] || (small(B) && WORLD[anim] ? WORLD[anim]+' sized for the Fisher' : null);
   const CLOTH={ skirt:1, apron:1 };
@@ -132,7 +132,9 @@
       t('mountDown f0 = astride f0', S('mountDown',0), astr); t('mountDown last = idle beside', S('mountDown',1), idle, [rx,0,0]);
       t('mountCab last = astride(bench) f0', S('mountCab',1), bench); t('mountCabDown f0 = astride(bench) f0', S('mountCabDown',0), bench);
       t('reach last = idle', S('reach',1), idle);
-      for(const n of ['idleShift','idleScratch','idleHips']){ t(n+' f0 = idle f0', S(n,0), idle); t(n+' last = idle f0', S(n,last(n)), idle); }
+      for(const n of ['idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky']){ t(n+' f0 = idle f0', S(n,0), idle); t(n+' last = idle f0', S(n,last(n)), idle); }
+      for(const [n,a,b] of [['twoHandStart','twoHandIdle','twoHandWalk'],['twoHandLift','idle','twoHandIdle'],['twoHandSet','twoHandIdle','idle'],['pickShell','idle','idle'],['sitDown','idle','sitIdle'],['standUp','sitIdle','idle']]){
+        t(n+' f0 = '+a+' f0', S(n,0), S(a,0)); t(n+' last = '+b+' f0', S(n,last(n)), S(b,0)); }
       yield 1;
       const worst=rows.reduce((m,r)=>Math.max(m,r.d),0);
       return { pass:worst<GATE, value:e(worst)+' m', detail:rows.map(r=>r.label+' '+e(r.d)).join(' · ') }; } },

@@ -31,9 +31,32 @@ Only outstanding removal timestamps need to remain in memory. Successful picks p
 
 The coordinates come from `StPetersBarHead` flat transects 1 and 3. The thresholds match the existing species and beach-activity data. Both use a 1.25 m reach and the existing `license.clam` coverage. Capacity and regrowth are initial balance values authored only on these new beds. No terrain height, art, existing configuration or species value changes. The content tests pin this provenance; they do not establish visual placement or walkability in the rendered scene.
 
-## Saving later
+## Host and placement
 
-The pinned main `f808af6ae5d5a0041f3d2147d74b1ddef7dce609` uses save version 26, unchanged by this slice. Its store-purchase, special-order and shopping-bag rows do not persist picking-bed depletion. Restarting or loading resets these sessions, even when already-kept catches have been saved by the existing hands or containers; reload persistence is deliberately absent from this slice. A future save step needs an approved schema migration for shared per-bed outstanding removal timestamps and the last accepted pick time, keyed by the stable bed id once per world, not per player. World seed and game time already belong to the world save. Restore must validate ids and finite ordered times against loaded game time, reject duplicate or over-capacity rows, and define how changed bed tuning affects old removals. It should recompute tide and remaining stock, rather than save a water level or redundant count.
+`PickingBedHost` (Fishing) is one scene object that lists bed Defs. On wake it stands one `PickingBedSite` per valid, distinct bed at the bed's `Position` in the host's local frame, with the bed's stand-in marker: an existing shore-plant wrack sprite named on the Def (`MarkerSprite`, `MarkerScale`, and a sorting order for covered and bare). No bed sprite exists yet; the shellfish are read as being under the weed.
+
+`PickingBedSite` is the interactable. It offers "Pick" on the one interact verb only while the bed is bare (Core `WaterLevelAt` below `UncoveredBelowMetres`), has stock, and he has a hand free for a catch; that gate is what lets it sit on the tool-target rung without hiding "put it down". A press runs `TryPick` with his `ICatchHands`, so the shellfish lands in his hand exactly like a dug clam and goes in the bucket with the carry verb. With no hands published it falls back to `GameServices.PlayerHold`, as the clam dig does. Refusals say the session's reason on the `DevNotice` channel.
+
+`PickingBedRegistry` keeps the one session per bed for the world session, so walking the bar and back finds the beds as he left them. It starts again (every bed full) on a new environment service, a different world seed or day length, a clock that went backwards, and on `GameLoaded` (the host calls it).
+
+The host reaches St Peters through the named layer-refresh step `PickingBeds` (`StPetersLayerRefresh.PickingBeds.cs`): one root `StPetersPickingBeds` with the host listing every St Peters bed Def that carries a marker, in id order. The first-slice bar-head beds carry no marker and stay unplaced. Dry run: `-executeMethod HiddenHarbours.App.Editor.StPetersLayerRefresh.DryRunPickingBedsBatch`; apply: `ApplyPickingBedsBatch`, or the two menu items.
+
+| Placed bed | Position | Capacity | Regrowth | Uncovered below | Marker |
+| --- | --- | ---: | ---: | ---: | --- |
+| `pickingbed.st_peters_west_trail_mussels` | (-12, -66) | 16 | 2 days | -0.65 m | knotted wrack |
+| `pickingbed.st_peters_west_ledge_mussels` | (-5.8, -74.6) | 16 | 2 days | -0.6 m | knotted wrack |
+| `pickingbed.st_peters_ledge_bench_mussels` | (-8, -65.5) | 16 | 2 days | -0.45 m | knotted wrack |
+| `pickingbed.st_peters_west_trail_oysters` | (-10.5, -70) | 8 | 4 days | -0.8 m | bladderwrack |
+
+The positions are on the south-west ledge run, reached by the west trail (its foot is near (25, -81)), read from the painted height map: each sits at or just below its uncovered height, so it bares on every low tide including neaps (neap low water is about -0.99 m). Each sits on weedy rock, not sand (checked in pictures of the scene at low and high water, midday and night); three first positions on bare sand were moved onto the nearest rock, and the ids were kept, so "west_trail" in an id names the route, not the spot. They are at least 55 m from the nearest clam hole. The straight walk from the trail foot to each bed crosses no solid collider and stays dry at a neap low water (`PickingBedPlatePlayTests` records it). The player was placed at each bed in the test, not walked there by hand.
+
+## Saving (save v30)
+
+Bed depletion is saved in save version 30 (`SaveData.PickingBeds`), in the same bump as the held and deck-set-down items. One `PickingBedRow` per bed with picks still regrowing, once per world and not per player: the stable bed id, the bed's region id, the outstanding removal times (`TakenAtSeconds`) and the last accepted pick time (`LastPickSeconds`). A bed with no row is full. World seed and game time already belong to the world save; the tide and the remaining stock are recomputed, never saved. The v29 to v30 step gives an empty list, so an older game loads with every bed full.
+
+`PickingBedRegistry` is the save link. A load (`LoadFrom`, from the host on `GameLoaded`, or on waking for a shore loaded later) forgets the live beds and holds the rows; each bed takes its row back on its first ask, so a bed on a shore that is not loaded yet keeps its row until it is. The rows are written on every kept pick and on the save's snapshot edge, in bed id order. The refill rules still win: a first ask under a different world seed drops every held row, and a row whose last pick is later than the game time of the first ask (a clock gone backwards) is dropped, so that bed is full; a changed day length mid-session still refills. A row for a bed id that no longer exists is dropped once a host has listed its shore's beds without it; the region id in the row is what tells such a row from one whose shore simply is not loaded yet.
+
+The load repair (`PickingBedRows.Heal`) drops null rows, rows with no bed id, repeated bed ids (the first wins) and non-finite last picks, drops pick times that are not finite, and drops a row left with no picks. `Restore` ignores a pick time later than the last pick. Changed bed tuning: `Restore` keeps only the latest picks up to the bed's current capacity, so stock never goes negative, and old removals regrow on the bed's current `RegrowDays`. After a restore `RemainingAt` and the next pick's weight roll are exactly what an unbroken session gives (`PickingBedSaveTests`).
 
 ## Verification
 

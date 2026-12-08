@@ -211,6 +211,16 @@ namespace HiddenHarbours.Core
                  "of it, because they telescope and were baked at each end rather than posed.")]
         [Min(0.05f)] public float VehicleGearCrankSeconds = DefaultVehicleGearCrankSeconds;
 
+        /// <summary>The default for <see cref="VehiclePaintNeighbourRadiusMeters"/>.</summary>
+        public const float DefaultVehiclePaintNeighbourRadiusMeters = 8f;
+
+        [Header("Parked vehicle paint")]
+        [Tooltip("How close two parked vehicles of the same model must stand, in metres, before the later one " +
+                 "(by placement key) refuses to wear its neighbour's colour and takes the next scheme in its " +
+                 "list. 8 m covers the next bay either side in a row; 0 turns the rule off. A scheme named on a " +
+                 "placement is never changed.")]
+        [Min(0f)] public float VehiclePaintNeighbourRadiusMeters = DefaultVehiclePaintNeighbourRadiusMeters;
+
         [Header("Clock")]
         [Tooltip("Real seconds per in-game day. 1800 = a 30-minute day (the owner's 2026-08-01 tide-pacing " +
                  "ruling; was 1200 = 20 min). Raising this slows EVERY real-time pace in the game — tide, " +
@@ -1763,11 +1773,54 @@ namespace HiddenHarbours.Core
                  "in for a place with no tide.")]
         [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
 
-        [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
-                 "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +
+        [Tooltip("ON: while the player swims or treads water everything he carries is stowed (the rod " +
+                 "rides his back, a bucket and a held catch are not drawn): " +
+                 "neither the mesh on the figure nor the carried sprite is drawn, and they are drawn " +
                  "again the moment he finds his footing. The rod mesh has no waterline cut, so held on the " +
                  "swim pose it stood out of the water at full strength. Wading keeps them in his hands.")]
         public bool SwimStowsCarriedTools = true;
+
+        [Tooltip("The modes in which everything the player carries is put out of the picture (a rod rides " +
+                 "his back when its Def slings it): at the helm, at the oars, on a ladder, seated on a " +
+                 "fixture, in a bunk, driving. His hands are somewhere else then, and a held thing hung from " +
+                 "where his wrist would be floats or cuts through him. Each thing comes back to the SAME hand " +
+                 "when the mode ends. Untick a mode to keep things drawn in it. Swim is governed by " +
+                 "SwimStowsCarriedTools.")]
+        public CarryStowModes CarriedStowModes = CarryStow.DefaultModes;
+
+        /// <summary>Code defaults for the deck set-down tunables below (read with no config wired).</summary>
+        public const float DefaultDeckSetDownMaxShiftMeters = 0.35f;
+        public const float DefaultDeckSetDownFloorToleranceMeters = 0.3f;
+        public const float DefaultDeckSetDownHelmClearanceMeters = 0.55f;
+        public const float DefaultDeckSetDownSpacingMeters = 0.3f;
+        public const int DefaultDeckSetDownKeepFreeOccupantPositions = 2;
+        public const int DefaultDeckSetDownMaxItemsWithoutOcclusion = 6;
+
+        [Header("Setting carried things down on a deck")]
+        [Tooltip("How far (m, in the hull's plan) the nearest walkable deck may be from the player's feet " +
+                 "for a carried thing to go down there. Further than this (on a washboard, half over a rail) " +
+                 "and the press says to find a clear bit of deck instead of dropping it somewhere he is not.")]
+        [Min(0f)] public float DeckSetDownMaxShiftMeters = DefaultDeckSetDownMaxShiftMeters;
+
+        [Tooltip("How far (m) above or below his feet that deck may stand and still be the floor he is on. " +
+                 "Keeps a thing from going down on the deck outside while he stands in a cabin.")]
+        [Min(0f)] public float DeckSetDownFloorToleranceMeters = DefaultDeckSetDownFloorToleranceMeters;
+
+        [Tooltip("Clear space (m) kept round the helm (the wheel or the tiller station): nothing is set " +
+                 "down closer than this.")]
+        [Min(0f)] public float DeckSetDownHelmClearanceMeters = DefaultDeckSetDownHelmClearanceMeters;
+
+        [Tooltip("How close (m) two things set down on a deck may stand. Closer is 'something's already there'.")]
+        [Min(0f)] public float DeckSetDownSpacingMeters = DefaultDeckSetDownSpacingMeters;
+
+        [Tooltip("Deck occupant positions kept free for people: a hull hides a fixed number of things behind " +
+                 "her wheelhouse, and a set-down is refused when fewer than this many would be left for a hand " +
+                 "or a passenger coming aboard later.")]
+        [Min(0)] public int DeckSetDownKeepFreeOccupantPositions = DefaultDeckSetDownKeepFreeOccupantPositions;
+
+        [Tooltip("How many things may stand on the deck of a hull that hides nothing (a sprite hull), where " +
+                 "there are no occupant positions to count.")]
+        [Min(0)] public int DeckSetDownMaxItemsWithoutOcclusion = DefaultDeckSetDownMaxItemsWithoutOcclusion;
 
         /// <summary>Code default for <see cref="HeldPropLineWidthPx"/>.</summary>
         public const float DefaultHeldPropLineWidthPx = 1.5f;

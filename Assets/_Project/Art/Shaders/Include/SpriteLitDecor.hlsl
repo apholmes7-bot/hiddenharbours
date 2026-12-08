@@ -269,7 +269,9 @@ float3 SpriteLitDecorResponse(float2 uv, float2 rootWS, SpriteLitDecorParams p)
     float  _EmitStrength; \
     float  _EmitGateThreshold; \
     float  _EmitGateSoftness; \
-    float  _EmitGateNoCycle;
+    float  _EmitGateNoCycle; \
+    float4 _EmitSourceGainLo; \
+    float4 _EmitSourceGainHi;
 
 struct SpriteLitDecorEmitParams
 {
@@ -278,6 +280,8 @@ struct SpriteLitDecorEmitParams
     float  gateThreshold;
     float  gateSoftness;
     float  gateNoCycle;
+    float4 sourceGainLo;   // the glow per light source, 0..3 (EmitterSourceGains)
+    float4 sourceGainHi;   // ... and 4..7
 };
 
 #define SPRITE_LIT_DECOR_EMIT_PARAMS(e) \
@@ -286,7 +290,9 @@ struct SpriteLitDecorEmitParams
     e.strength      = _EmitStrength; \
     e.gateThreshold = _EmitGateThreshold; \
     e.gateSoftness  = _EmitGateSoftness; \
-    e.gateNoCycle   = _EmitGateNoCycle;
+    e.gateNoCycle   = _EmitGateNoCycle; \
+    e.sourceGainLo  = _EmitSourceGainLo; \
+    e.sourceGainHi  = _EmitSourceGainHi;
 
 // GLOWING GLASS on a house window (GlassLook, published as globals so every house reads one look):
 // _HHWindowGlassA = (on, head level, sill level, centre lift), _HHWindowGlassB = (probe texels, bands),
@@ -363,6 +369,18 @@ float3 SpriteLitDecorEmit(float2 uv, SpriteLitDecorEmitParams e)
     return SpriteLightCompensateForDayNight(glow, _DayNightTint.rgb);
 }
 
+// THE GAIN OF A TEXEL'S SOURCE: how much of its glow this texel's room light shows, 0..1. The emitter
+// byte's high three bits name the source (SpriteLightEmitSource); a building that keeps hours of its own
+// writes one gain per source (Core's EmitterSourceGains, twinned there by GainOf). The caller multiplies the
+// glow by it, like WindowGlassShape, so the glow term itself stays the pinned law. Both vectors default to 1:
+// a house that never writes them glows exactly as before.
+float SpriteLitDecorEmitSourceGain(float2 uv, SpriteLitDecorEmitParams e)
+{
+    float source = SpriteLightEmitSource(SAMPLE_TEXTURE2D(_LightEmit, sampler_LightEmit, uv).r);
+    float4 pick = source < 3.5 ? e.sourceGainLo : e.sourceGainHi;
+    float lane = source < 3.5 ? source : source - 4.0;
+    return saturate(dot(pick, float4(lane < 0.5, abs(lane - 1.0) < 0.5, abs(lane - 2.0) < 0.5, lane > 2.5)));
+}
 // Glowing glass: the per-channel factor that shapes the flat bake into a lit pane, applied by the
 // caller to the glow above. A per-channel factor commutes with the day/night compensation (also a
 // per-channel divide), so the glow term itself stays exactly the pinned law. The colour part moves this

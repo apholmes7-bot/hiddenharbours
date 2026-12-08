@@ -15,8 +15,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Data/Characters/FisherIso.asset");
             Assert.IsNotNull(visual);
             string[] files = Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset");
-            // The ten rig presets plus one cast member's own outfit over a preset's body (charskin.basil).
-            Assert.AreEqual(11, files.Length);
+            // The ten rig presets plus two cast members' own outfits over a preset's body (charskin.basil, and
+            // charskin.hubert, the St Peters tavern keeper).
+            Assert.AreEqual(12, files.Length);
             foreach (string file in files)
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));
@@ -60,14 +61,14 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(skin.TryGetClip(fidget.ClipKey, out _), file + ": " + fidget.ClipKey);
                     Assert.IsTrue(skin.DrawsAsMesh(fidget.ClipKey), file + ": " + fidget.ClipKey + " switch");
                 }
-                Assert.AreEqual(3, fidgetClips, "the shipped library's clip fidgets: idleShift, idleScratch, idleHips");
+                Assert.AreEqual(6, fidgetClips, "the shipped library's clip fidgets: idleShift, idleScratch, idleHips, idleLook, idlePockets, idleSky");
                 Assert.IsTrue(skin.DrawsAsMesh("showCatch"), file + ": showCatch switch");
                 Assert.IsTrue(skin.DrawsAsMesh("stowCatch"), file + ": stowCatch switch");
                 Assert.IsTrue(skin.DrawsAsMesh("landBeside"), file + ": landBeside switch");
             Assert.IsTrue(skin.DrawsAsMesh("walkCarry"), file + ": walkCarry switch");
-                Assert.AreEqual(44, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
-                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips and the land-beside clip");
-                Assert.AreEqual(48, skin.MeshStates.Length, file);
+                Assert.AreEqual(60, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
+                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips, the land-beside clip, the carry walk, the three later idle fidgets, the shellfish pick, the four two-hand carry clips and the eight per-facing stows");
+                Assert.AreEqual(64, skin.MeshStates.Length, file);
             }
         }
     }

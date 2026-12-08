@@ -24,6 +24,32 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheBridgeAndFallsPreview_PlansEveryBakedRow_WritesNoScene_AndKeepsWallsOffTheBridgeDeck()
+        {
+            string before = Text;
+            string records = Records();
+            string folder = Path.Combine(Path.GetTempPath(), "nmc-preview-" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                List<LayerPatch> patches = Step.Preview(folder, Step.PreviewSceneIds);
+                Assert.That(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), Is.EqualTo(before), "a preview never writes the scene");
+                Assert.That(Records(), Is.EqualTo(records), "a preview never writes a record");
+                Assert.That(patches.Count, Is.EqualTo(2));
+                Assert.That(patches.All(p => !p.IsEmpty), Is.True, "both roots are new");
+                Dictionary<string, Step.ScenePlan> plans = Step.PlanScenes(Step.ScenesById(Step.PreviewSceneIds)).ToDictionary(p => p.Scene.Id);
+                // Counted from the two bake manifests: every baked row resolves to its sprite.
+                Assert.That(plans["keyscene.nmc_town_bridge"].Placed.Count(p => p.art.Route.EndsWith("TownBridge.bake.json")), Is.EqualTo(40));
+                Assert.That(plans["keyscene.nmc_the_falls"].Placed.Count(p => p.art.Route.EndsWith("TheFalls.bake.json")), Is.EqualTo(6));
+                string[] sites = File.ReadAllLines(Path.Combine(folder, Step.Step + ".preview.sites.tsv"));
+                Assert.That(sites.Skip(1).Where(l => l.Split('\t')[11] == "YES"), Is.Empty, "no wall stands on the Route 91 bridge deck");
+            }
+            finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+        }
+
+        static string Records() => string.Join("\n",
+            Step.ScenesById(Step.PreviewSceneIds).Select(s => File.ReadAllText(s.path)));
+
+        [Test]
         public void ThePlan_IsTheSameTwice()
         {
             string text = Text;

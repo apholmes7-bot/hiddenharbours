@@ -461,6 +461,7 @@ MonoBehaviour:
     StateProps: []
     StateNames: []
     ParentSlot: 
+  FlatTones: 1
 --- !u!43 &6460307386955979059
 Mesh:
   m_ObjectHideFlags: 0

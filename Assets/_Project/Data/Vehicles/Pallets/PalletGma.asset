@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00063d8f2d3f478084bf0b6816841039, type: 3}
+  m_Name: PalletGma
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PalletDef
+  Id: pallet.gma
+  DisplayName: Wooden pallet
+  Carrier: {fileID: 11400000, guid: 30ef830f5dd64b87ac227ddcfffebf26, type: 2}
+  DepthMeters: 1.219
+  WidthMeters: 1.016
+  PocketBottomMeters: 0.016
+  PocketTopMeters: 0.105
+  DeckHeightMeters: 0.14
+  FourWay: 0
+  BareFrames:
+  - {fileID: -613374480533730362, guid: b2b7272d5a06306608d0ef7e3ffa9b5e, type: 3}
+  - {fileID: -5110860009790608365, guid: 9be61952205c85a731a07b85469a6842, type: 3}
+  - {fileID: 1507295640814937937, guid: e57f2d5864af22bad569cca30dd460fd, type: 3}
+  - {fileID: -365448155469610700, guid: ececbce8c17d900e62d559a657158584, type: 3}
+  - {fileID: 6523783086063206181, guid: 0c70edb0059505abbf63ed6dfccef7b3, type: 3}
+  - {fileID: -7880513733857994405, guid: dc7299b17af751e1f62208f48be3ab80, type: 3}
+  - {fileID: 5741635797851109361, guid: f6715271560b6de7d5567dcb33fc2efa, type: 3}
+  - {fileID: 6360744283691807372, guid: ecbfa616dcd754151cdf240509e543a0, type: 3}
+  LoadLooks:
+  - {fileID: 11400000, guid: 41b13432a331469d8fc3fb4c47dc354c, type: 2}
+  - {fileID: 11400000, guid: 7024eaf68eac42878dbcb8535c6ff3ff, type: 2}
+  - {fileID: 11400000, guid: 5d991d71c83349d2904d2e8c38e27050, type: 2}
+  WrappedLoadLook: {fileID: 11400000, guid: f47d680066d6486aa85a77eaae71877f, type: 2}

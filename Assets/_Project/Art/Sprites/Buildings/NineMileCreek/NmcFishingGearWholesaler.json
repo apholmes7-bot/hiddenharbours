@@ -1,0 +1,220 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcFishingGearWholesaler",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "fishingGearWholesaler",
+ "id": "structure.nmc_fishing_gear_wholesaler",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 32,
+  "sunRes": 64
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": [
+  -301,
+  125
+ ],
+ "footprintMetres": {
+  "eastWest": 18,
+  "northSouth": 14
+ },
+ "seller": "seller.nmc_fishing_gear_wholesaler",
+ "home": null,
+ "structure": null,
+ "shell": "NmcBuildingShells.FishingGearWholesaler (step 23)",
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -4.5,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcFishingGearWholesaler_exterior.png",
+   "sprite": "NmcFishingGearWholesaler_exterior",
+   "w": 610,
+   "h": 556,
+   "pivotPx": [
+    305,
+    375
+   ],
+   "pivotUnity": [
+    0.5,
+    0.326
+   ],
+   "worldUnits": [
+    19.063,
+    17.375
+   ],
+   "doorPx": [
+    369,
+    543.7
+   ],
+   "words": [
+    {
+     "id": "words.nmc_fishing_gear_wholesaler",
+     "cornersPx": [
+      [
+       423.4,
+       390.4
+      ],
+      [
+       186.6,
+       390.4
+      ],
+      [
+       186.6,
+       407.6
+      ],
+      [
+       423.4,
+       407.6
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "lamp.sign0",
+     "atPx": [
+      389.8,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign1",
+     "atPx": [
+      305,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign2",
+     "atPx": [
+      220.2,
+      388.4
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcFishingGearWholesaler_night.png",
+   "sprite": "NmcFishingGearWholesaler_night",
+   "w": 610,
+   "h": 556,
+   "pivotPx": [
+    305,
+    375
+   ],
+   "pivotUnity": [
+    0.5,
+    0.326
+   ],
+   "worldUnits": [
+    19.063,
+    17.375
+   ],
+   "litPixels": 15475,
+   "note": "windows lit and lamps on: over the exterior from sunset to sunrise while the place is open or lived in"
+  },
+  "nightLamps": {
+   "file": "NmcFishingGearWholesaler_nightLamps.png",
+   "sprite": "NmcFishingGearWholesaler_nightLamps",
+   "w": 610,
+   "h": 556,
+   "pivotPx": [
+    305,
+    375
+   ],
+   "pivotUnity": [
+    0.5,
+    0.326
+   ],
+   "worldUnits": [
+    19.063,
+    17.375
+   ],
+   "litPixels": 12415,
+   "note": "the sign and its lamps only, windows dark: the shop shut for the night"
+  },
+  "cutaway": {
+   "file": "NmcFishingGearWholesaler_cutaway.png",
+   "sprite": "NmcFishingGearWholesaler_cutaway",
+   "w": 586,
+   "h": 377,
+   "pivotPx": [
+    293,
+    222
+   ],
+   "pivotUnity": [
+    0.5,
+    0.411
+   ],
+   "worldUnits": [
+    18.313,
+    11.781
+   ],
+   "doorPx": [
+    357,
+    390.7
+   ]
+  }
+ },
+ "lettering": [
+  {
+   "sprite": "exterior",
+   "id": "words.nmc_fishing_gear_wholesaler",
+   "text": "FISHING GEAR WHOLESALE",
+   "lines": [
+    "FISHING GEAR WHOLESALE"
+   ],
+   "boardPx": [
+    186,
+    390,
+    423,
+    407
+   ],
+   "painted": 316,
+   "ink": "#30373a"
+  }
+ ],
+ "specksCleaned": {
+  "exterior": 200,
+  "cutaway": 11
+ },
+ "door": {
+  "wall": "S",
+  "world": [
+   -299,
+   118
+  ],
+  "note": "the shell’s DoorWorld (NmcBuildingShells): the threshold; the art’s door lands on it"
+ },
+ "anchors": {
+  "door": [
+   -2,
+   8.2,
+   0
+  ],
+  "threshold": [
+   -2,
+   7,
+   0.2
+  ],
+  "laneDoor": null,
+  "backDoor": null,
+  "loading": [
+   4.2,
+   8.6,
+   0
+  ],
+  "note": "local X = -(shell x), local Y = -(shell y); the pivot is the shell centre, world (-301, 125)"
+ }
+}

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2794216af134af8a37690830c8d2064, type: 3}
+  m_Name: HubertGaudet
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcDef
+  Id: npc.hubert_gaudet
+  DisplayName: Hubert Gaudet
+  Kind: 0
+  Dialogue: {fileID: 11400000, guid: 9e9bb702a0dc4a9d88cf188fbf1fce4b, type: 2}
+  CompletionFlag: met_hubert
+  Voice: {fileID: 0}
+  Build: {fileID: 11400000, guid: 865c454ac83c5654a9b09f9d5af3c918, type: 2}
+  Gifts:
+    LovedItemIds:
+    - fish.atlantic_herring
+    LikedItemIds: []
+    DislikedItemIds:
+    - fish.cunner
+    LovedTags: []
+    LikedTags: []
+    DislikedTags: []
+    Lines:
+      Loved:
+      - Herring. My mother put them down in a crock every fall. Thank you, I mean
+        it.
+      Liked:
+      - Now that's kind. I'll not forget it.
+      Neutral:
+      - Thank you. Kind of you to think of me.
+      Disliked:
+      - Cunner. Well. The gulls out back will be glad of it. Thank you all the same.
+      NotGiftable: []
+      AlreadyGiftedToday: []

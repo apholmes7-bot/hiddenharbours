@@ -273,17 +273,49 @@ namespace HiddenHarbours.Art.Editor
         /// by <see cref="BuildingFacing.DoorWall"/>; where along that wall is the shell anchor's screen
         /// x a quarter-turn on (the houses bake counter-clockwise, cell i at rig dir n − i).</para>
         /// </summary>
+        /// <summary>The shell over a room that has its OWN drawn shell beside its sidecar rather than an entry
+        /// in the village kit's contract (<see cref="InteriorKit.OwnShellSidecarFor"/>): its baked anchors, read
+        /// from that sidecar. Null for every other room.</summary>
+        public static VillageBuildingKit.Entry OwnShellEntry(string roomKey)
+        {
+            string path = InteriorKit.OwnShellSidecarFor(roomKey);
+            if (path == null || !System.IO.File.Exists(path)) return null;
+            var s = JsonUtility.FromJson<OwnShellSidecar>(System.IO.File.ReadAllText(path));
+            if (s == null || s.facings < 4 || s.anchors == null || s.anchors.Length != s.facings) return null;
+            var e = new VillageBuildingKit.Entry
+            {
+                key = roomKey, facings = s.facings, pivotX = s.pivotX, pivotY = s.pivotY,
+                footprintWidthMetres = s.footprintWd, footprintLengthMetres = s.footprintLn,
+                doorX = new float[s.facings], doorY = new float[s.facings],
+            };
+            foreach (OwnShellAnchor a in s.anchors)
+            {
+                if (a == null || a.cell < 0 || a.cell >= s.facings) return null;
+                e.doorX[a.cell] = a.door.x;
+                e.doorY[a.cell] = a.door.y;
+            }
+            return e;
+        }
+
+        // The art drop's sidecar as written: per-cell anchors rather than the kit contract's parallel arrays.
+        [Serializable] class OwnShellSidecar { public int facings; public float pivotX, pivotY, footprintWd, footprintLn; public OwnShellAnchor[] anchors; }
+        [Serializable] class OwnShellAnchor { public int cell; public OwnShellPoint door; }
+        [Serializable] class OwnShellPoint { public float x, y; }
+
         public static Vector2 DoorwayModelMetres(Placement room)
         {
             Vector2 anchor = DoorModelMetres(room);
             if (!room.IsValid) return anchor;
 
-            string shellKey = InteriorKit.ExteriorKeyFor(room.Key);
-            if (shellKey == null) return anchor;
-            VillageBuildingCatalog.Placement shell = VillageBuildingCatalog.Find(shellKey);
-            if (!shell.IsValid) return anchor;
-
-            VillageBuildingKit.Entry e = shell.Entry;
+            VillageBuildingKit.Entry e = OwnShellEntry(room.Key);
+            if (e == null)
+            {
+                string shellKey = InteriorKit.ExteriorKeyFor(room.Key);
+                if (shellKey == null) return anchor;
+                VillageBuildingCatalog.Placement shell = VillageBuildingCatalog.Find(shellKey);
+                if (!shell.IsValid) return anchor;
+                e = shell.Entry;
+            }
             int wall = BuildingFacing.DoorWall(e.doorX, e.doorY, e.pivotX, e.pivotY, e.facings,
                                                e.footprintWidthMetres, e.footprintLengthMetres);
             if (wall != BuildingFacing.WallPlusX && wall != BuildingFacing.WallMinusX) return anchor;

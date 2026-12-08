@@ -131,8 +131,49 @@ namespace HiddenHarbours.Art
             if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
             if (_renderer == null || _container == null) return;
 
-            var sprite = _container.Frame(FillIndex, _facing);
+            Sprite laid = LaidSprite();
+            LaidShown = laid != null;
+            var sprite = laid != null ? laid : _container.Frame(FillIndex, _facing);
             if (sprite != null) _renderer.sprite = sprite;
+        }
+
+        // ---- lying flat when set down (the tools art draft) ---------------------------------------------
+
+        int _laidCell = -1;   // the laid cell while the can lies flat, -1 while it stands or is held
+
+        /// <summary>True while the can has been set down to lie flat (whether or not a picture was found).</summary>
+        public bool IsLaid => _laidCell >= 0;
+
+        /// <summary>True when the last draw used a laid picture; false when it fell back to the standing can.</summary>
+        public bool LaidShown { get; private set; }
+
+        /// <summary>
+        /// Lie flat toward <paramref name="compassDegrees"/>: the can on its broad face, handles at the nearest
+        /// of the eight bearings (<see cref="LaidToolDef"/>, found by this Def's id). The laid picture is drawn
+        /// full whatever the level: the draft draws one. Redraws only when the cell changes. With no picture the
+        /// can keeps its standing look.
+        /// </summary>
+        public void SetLaid(float compassDegrees)
+        {
+            int cell = LaidFlatMath.Cell(compassDegrees);
+            if (cell == _laidCell) return;
+            _laidCell = cell;
+            Apply();
+        }
+
+        /// <summary>Stand the can back up (lifted): the standing frame for its fill and facing.</summary>
+        public void ClearLaid()
+        {
+            if (_laidCell < 0) return;
+            _laidCell = -1;
+            Apply();
+        }
+
+        Sprite LaidSprite()
+        {
+            if (_laidCell < 0 || _container == null) return null;
+            LaidToolDef def = LaidToolDef.Find(_container.Id, LaidToolContents.Any);
+            return def != null ? def.SpriteAt(_laidCell) : null;
         }
 
         /// <summary>

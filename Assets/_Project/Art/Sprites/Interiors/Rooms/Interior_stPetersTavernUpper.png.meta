@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 227c8648e3141c84c9bf53f90e870674
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4723293217383238162
+    second: Interior_stPetersTavernUpper_0
+  - first:
+      213: 9158342928773565115
+    second: Interior_stPetersTavernUpper_1
+  - first:
+      213: -8144720192048276138
+    second: Interior_stPetersTavernUpper_2
+  - first:
+      213: -4655547846657097248
+    second: Interior_stPetersTavernUpper_3
+  - first:
+      213: 6287384706477507819
+    second: Interior_stPetersTavernUpper_4
+  - first:
+      213: 8216179401684857176
+    second: Interior_stPetersTavernUpper_5
+  - first:
+      213: 974476405621577147
+    second: Interior_stPetersTavernUpper_6
+  - first:
+      213: -7222467833520983230
+    second: Interior_stPetersTavernUpper_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 403
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0cca19eae2f944099e18bbb6b9cce0
+      internalID: 1931868192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d1
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 403
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fb765c501af93540aa91438336c7e6b
+      internalID: 2121304627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d2
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 403
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4843cb5e4552db344b9608b4abd41978
+      internalID: 1696334974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d3
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 403
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deaa43a856633434bbfed4fbba3b67ef
+      internalID: -353895760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34119a561acf0f4458814cd0038010a0
+      internalID: -408570561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d5
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 0
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8f003fb5cdff241898390ca710446c
+      internalID: 1660378173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d6
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 0
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a43f4191e40dd489cb401d3df799a2
+      internalID: 438326918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_stPetersTavernUpper_d7
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 0
+        width: 478
+        height: 403
+      alignment: 9
+      pivot: {x: 0.5, y: 0.382134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aaed9c3879735a4ea7f8ab2690a3fb8
+      internalID: 371540709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 42f7181b46bf8cd4eb152f5966ae1291
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Interior_stPetersTavernUpper_d0: 1931868192
+      Interior_stPetersTavernUpper_d1: 2121304627
+      Interior_stPetersTavernUpper_d2: 1696334974
+      Interior_stPetersTavernUpper_d3: -353895760
+      Interior_stPetersTavernUpper_d4: -408570561
+      Interior_stPetersTavernUpper_d5: 1660378173
+      Interior_stPetersTavernUpper_d6: 438326918
+      Interior_stPetersTavernUpper_d7: 371540709
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

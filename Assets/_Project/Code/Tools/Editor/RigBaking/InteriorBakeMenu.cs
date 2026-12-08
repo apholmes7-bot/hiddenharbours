@@ -263,12 +263,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// </summary>
         public static string ExteriorOptionsFor(string roomKey)
         {
-            // Ginny's room stands inside her own shell, which is baked outside the village kit.
-            if (roomKey == GinnyCottageShellBake.Key)
-            {
-                VillageBuildingKit.Build ginny = GinnyCottageShellBake.Build();
-                return VillageBuildingBakeMenu.BaseOptionsLiteralFor(ginny, RigCatalog.Get(ginny.RigKey).GlobalName);
-            }
+            // Ginny's room and the tavern's barroom stand inside shells baked outside the village kit.
+            VillageBuildingKit.Build? own = OwnShellFor(roomKey);
+            if (own != null)
+                return VillageBuildingBakeMenu.BaseOptionsLiteralFor(own.Value, RigCatalog.Get(own.Value.RigKey).GlobalName);
 
             string exteriorKey = InteriorKit.ExteriorKeyFor(roomKey);
             if (exteriorKey == null) return null;
@@ -278,6 +276,81 @@ namespace HiddenHarbours.Tools.RigBaking
 
             return VillageBuildingBakeMenu.BaseOptionsLiteralFor(
                 exterior.Value, RigCatalog.Get(exterior.Value.RigKey).GlobalName);
+        }
+
+        /// <summary>The shell a room stands inside when that shell is baked outside the village kit (Ginny's
+        /// cottage, the St Peters tavern), or null for a room whose shell is a village-kit build.</summary>
+        public static VillageBuildingKit.Build? OwnShellFor(string roomKey)
+        {
+            if (roomKey == GinnyCottageShellBake.Key) return GinnyCottageShellBake.Build();
+            if (roomKey == StPetersTavernShell.Key || roomKey == StPetersTavernShell.UpperKey) return StPetersTavernShell.Build();
+            return null;
+        }
+
+        /// <summary>
+        /// Bake ONE room and write it into the committed contract beside every other room and prop, carried
+        /// unchanged: for a room added to the kit, without re-baking the rest. The facing offset is measured
+        /// again over the merged rooms, as <see cref="BakeRooms"/> does, so a room whose shell turns
+        /// differently is refused rather than written.
+        /// </summary>
+        public static string BakeOneRoom(string key)
+        {
+            InteriorKit.Build build = InteriorKit.FindRoom(key)
+                                      ?? throw new ArgumentException($"[interiors] no room '{key}' in InteriorKit.RoomSet.");
+            InteriorKit.Contract existing = InteriorKit.Load();
+            if (existing?.rooms == null || existing.props == null || existing.props.Length == 0)
+                throw new InvalidOperationException($"[interiors] '{InteriorKit.ContractPath}' has nothing to carry; run the full bake.");
+
+            InteriorBakeResult r = InteriorRigBaker.Bake(RequestFor(build));
+            if (r.PixelsPerMetre != existing.ppu)
+                throw new InvalidOperationException(
+                    $"[interiors] '{key}' baked at {r.PixelsPerMetre} px/m but the contract is {existing.ppu}.");
+
+            var rooms = new List<InteriorKit.Entry>();
+            bool replaced = false;
+            foreach (InteriorKit.Entry e in existing.rooms)
+            {
+                if (e.key == key) { rooms.Add(ToEntry(build, r)); replaced = true; }
+                else rooms.Add(e);
+            }
+            if (!replaced) rooms.Add(ToEntry(build, r));
+
+            string path = WriteContract(rooms, new List<InteriorKit.Entry>(existing.props), existing.ppu,
+                                        r.Convention.ToString(), out int offset);
+
+            // Slice the new sheet against the entry just written, with the kit's own slicer and import lock.
+            AssetDatabase.Refresh();
+            InteriorKit.Contract written = InteriorKit.Load();
+            string stem = InteriorKit.RoomStemFor(key);
+            InteriorKit.Entry entry = InteriorKit.RoomForStem(written, stem);
+            if (entry == null || !InteriorSheetSlicer.SliceOne($"{InteriorKit.RoomsRoot}{stem}.png", stem, entry,
+                                                              InteriorKit.RoomSpriteNameFor))
+                throw new InvalidOperationException($"[interiors] slicing '{stem}' failed; see the errors above.");
+            AssetDatabase.SaveAssets();
+
+            return InteriorRigBaker.Describe(r) +
+                   $"\n  contract: {path}: '{key}' {(replaced ? "replaced" : "added")}, {rooms.Count - 1} room(s) and " +
+                   $"{existing.props.Length} prop(s) carried, interior facing = exterior facing + {offset} (MEASURED).";
+        }
+
+        /// <summary>Headless entry point for <see cref="BakeOneRoom"/>: <c>-interiorRoom &lt;key&gt;</c>.</summary>
+        public static void BakeOneRoomFromCommandLine()
+        {
+            try
+            {
+                string[] args = Environment.GetCommandLineArgs();
+                int i = Array.IndexOf(args, "-interiorRoom");
+                if (i < 0 || i + 1 >= args.Length) throw new ArgumentException("pass -interiorRoom <key>.");
+                string report = BakeOneRoom(args[i + 1]);
+                AssetDatabase.Refresh();
+                Debug.Log($"[interiors] (batch) one-room bake report:\n{report}");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[interiors] one-room batch bake threw: {e}");
+                EditorApplication.Exit(1);
+            }
         }
 
         /// <summary>The dialled options as the JS literal <c>render()</c> takes, through the same
@@ -376,6 +449,11 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             InteriorRigAzimuthProbe.Registration reg = MeasureRegistration(rooms);
             offset = reg.FacingOffset;
+
+            // Rooms and furniture drawn by a script of their own (the light station's) are carried AFTER the
+            // measurement, so a re-bake keeps them and they never vote on the kit's offset.
+            rooms = SourcedInteriorRooms.CarryInto(rooms, isProp: false);
+            props = SourcedInteriorRooms.CarryInto(props, isProp: true);
 
             var contract = new InteriorKit.Contract
             {

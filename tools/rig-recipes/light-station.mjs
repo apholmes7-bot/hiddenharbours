@@ -27,6 +27,10 @@ const META_TEMPLATE = 'Assets/_Project/Art/Sprites/Buildings/Shops/ShelfGoods/Sh
 const STATION = {
   family: 'pyramid', size: 1, clad: 'clapboard', body: 'white', mark: 'red', daymark: 'plain', gallery: 'picket', cap: 'cone',
   dwelling: true, oilHouse: true, shed: true, weather: 0.32, char: 'Fl W 6s', occupancy: 'keeper',
+  // The keepers' door is on the house's east side wall, facing the tower (owner ruling), where the walk-in room's
+  // doorway is drawn: docs/art/light-station-interiors/rooms.json keepersHouse door.acrossMetres 0.5, which the
+  // door-east facing puts 0.5 m toward the front (-y) of the wall's middle. LightStationInteriorsTests pins it.
+  dwellingDoorEast: -0.5,
 };
 const DIR = 0;
 const ELEV = 40 * Math.PI / 180;
@@ -50,7 +54,8 @@ const b = G.frame(DIR, STATION).b;
 const off = 6.94 - 1.5;   // read back below against the rig's own model
 const PARTS = [
   { name: 'tower', at: [0, 0], half: [r4(b.rB * 0.94), r4(b.rB * 0.94)] },
-  { name: 'keepersHouse', at: [-off - 1.5, 0.9], half: [3.2, 4.1], also: { name: 'oilHouse', at: [-off + 0.4, -4.6], half: [1.25, 1.45] } },
+  { name: 'keepersHouse', at: [-off - 1.5, 0.9], half: [3.2, 4.1], also: { name: 'oilHouse', at: [-off + 0.4, -4.6], half: [1.25, 1.45] },
+    door: [3.2, STATION.dwellingDoorEast] },   // the side door's threshold, on the east wall, from the house's middle
   { name: 'shed', at: [off + 1.1, -1.6], half: [1.95, 2.45] },
 ];
 
@@ -80,6 +85,7 @@ function build() {
       name: part.name, sprite: file, widthPx: w, heightPx: h, pivot: files[file].pivot,
       offsetMetres: { x: r4(part.at[0]), y: r4(part.at[1] * DEPTH) },
       footprints: [plan(part)].concat(part.also ? [plan(part.also)] : []),
+      ...(part.door ? { doorMetres: { x: r4(part.door[0]), y: r4(part.door[1] * DEPTH) } } : {}),
     });
   }
   const an = G.anchors(DIR, STATION), lamp = G.lamp(STATION, 0, DIR, L.REF_SKY);
