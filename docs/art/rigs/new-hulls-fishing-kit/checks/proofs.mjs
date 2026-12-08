@@ -24,8 +24,8 @@ export const HULLS = [
     gear: [['NET STACKED', { net: 0 }], ['NET PAID OUT', { net: 1 }], ['SKIFF ABOARD', { skiff: 0 }], ['SKIFF LAUNCHED', { skiff: 1 }],
       ['NET OUT, SKIFF GONE', { net: 1, skiff: 1 }], ['BOOM LOWERED', { boom: 0 }], ['BOOM TOPPED', { boom: 1 }],
       ['HATCHES SHUT', { hatch: 0 }], ['HATCHES OPEN', { hatch: 1 }], ['DOORS SHUT', { doorOpen: 0 }], ['DOORS OPEN', { doorOpen: 1 }]] },
-  { stem: 'scallopDraggerIsoRig', sym: 'ScallopDraggerIso', hull: 'scallop_dragger', label: 'SCALLOP DRAGGER 22 M', mainKey: 'house', tall: [{ dredges: 0 }, { dredges: 1 }],
-    gear: [['DREDGES STOWED', { dredges: 0 }], ['DREDGES DOWN', { dredges: 1 }], ['PORT DREDGE DOWN', { dredgePort: 1, dredgeStar: 0 }],
+  { stem: 'scallopDraggerIsoRig', sym: 'ScallopDraggerIso', hull: 'scallop_dragger', label: 'SCALLOP DRAGGER 22 M', mainKey: 'house', tall: [{ dredges: 0 }, { dredges: 0.5 }, { dredges: 0.75 }, { dredges: 0.9 }],
+    gear: [['DREDGES STOWED', { dredges: 0 }], ['DREDGES HOISTED', { dredges: 0.5 }], ['DREDGES OVER THE STERN', { dredges: 0.75 }], ['DREDGES DOWN', { dredges: 1 }], ['PORT DREDGE DOWN', { dredgePort: 1, dredgeStar: 0 }],
       ['BLOCKS IN', { blocks: 0 }], ['BLOCKS OUT', { blocks: 1 }],
       ['HATCH SHUT', { hatch: 0 }], ['HATCH OPEN', { hatch: 1 }], ['DOORS SHUT', { doorOpen: 0 }], ['DOORS OPEN', { doorOpen: 1 }]] },
 ];
@@ -159,7 +159,7 @@ function deckPlan(h, R) {
   let ya = Infinity, yb = -Infinity, xm = 0; for (const f of faces) if (f.lv === 0) for (const p of f.v) { ya = Math.min(ya, p[1]); yb = Math.max(yb, p[1]); xm = Math.max(xm, Math.abs(p[0])); }
   const PW = Math.ceil((yb - ya + 2) * S), PH = Math.ceil((2 * xm + 1.2) * S), LEG = 470, PAD = 10, legend = [];
   const out = img(PAD * 2 + PW + LEG, 30 + keys.length * (PH + 26) + 60, GROUND);
-  text(out, PAD, 8, h.label + ': DECK PLAN FROM THE WALK FILE, METRES, BOW TO THE RIGHT, PORT UP, 32 PX/M', INK, 2);
+  text(out, PAD, 8, h.label + ': DECK PLAN FROM THE WALK FILE, METRES, BOW TO THE RIGHT, STARBOARD UP, 32 PX/M', INK, 2);
   keys.forEach((key, ki) => { const oy = 30 + ki * (PH + 26), T = (p) => [PAD + (p[1] - ya + 1) * S, oy + 16 + PH / 2 - p[0] * S];   // +y (bow) right, +x (starboard) down
     text(out, PAD, oy, 'AREAS WHOSE CUT KEY IS ' + key, DIM, 2);
     for (const f of faces) if (f.lv === 0 || f.lv === 1 || f.lv === 6) fillPoly(out, f.v, null, f.lv === 0 ? COL.hull : COL.deck, T);
