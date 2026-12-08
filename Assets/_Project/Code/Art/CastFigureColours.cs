@@ -23,6 +23,12 @@ namespace HiddenHarbours.Art
         public CharacterBuildDef Build => _build;
         public string BasePreset => _basePreset;
 
+        /// <summary>True once the current ashore figure carries the build's person colours.</summary>
+        public bool Painted => _painted != null;
+
+        /// <summary>True when painting was refused (and logged once).</summary>
+        public bool Refused => _refused;
+
         public void Configure(CharacterBuildDef build, string basePreset)
         {
             _build = build;
@@ -37,7 +43,9 @@ namespace HiddenHarbours.Art
             var presenter = GetComponent<CharacterFigurePresenter>();
             var figure = presenter != null ? presenter.AshoreFigure : null;
             if (figure == null || !figure.IsConfigured || figure == _painted) return;
-            if (!CharacterBuilder.TryRepaint(CharacterBuilderDef.LoadShipped(), presenter.Skin, _basePreset, _build,
+            // The ashore figure's own def: the presenter's Skin names the ABOARD figure's def only, and is null for a
+            // villager who has only ever stood ashore.
+            if (!CharacterBuilder.TryRepaint(CharacterBuilderDef.LoadShipped(), figure.SkinDef, _basePreset, _build,
                     out Color32[][] colours, out string problem))
             {
                 _refused = true;
