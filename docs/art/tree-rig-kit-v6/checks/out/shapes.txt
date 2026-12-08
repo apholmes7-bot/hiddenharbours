@@ -1,0 +1,3 @@
+ok    144 frames: 0 foliage regions (one clump face at one self-shadow step) that cannot hold a 3 x 3 square
+ok    144 frames x 3 snow steps: 0 snow shapes on foliage that cannot hold a 3 x 3 square
+ok    3352 px of foliage dropped by the tidy for having no foliage neighbour to fold into

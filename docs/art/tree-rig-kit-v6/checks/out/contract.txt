@@ -1,0 +1,47 @@
+ok    PPU: 32
+ok    SCALE: 0.6
+ok    ELEV: 40
+ok    STAGES: {"sapling":0.22,"young":0.45,"pole":0.7,"mature":1}
+ok    VARIANTS: 4
+ok    KEYLINE_DEFAULT: false
+ok    RedSpruce is a pass 4 species key
+ok    RedSpruce true height m: 21
+ok    RedSpruce true crown m: 6
+ok    RedSpruce true dbh m: 0.55
+ok    RedSpruce latin: "Picea rubens"
+ok    RedMaple is a pass 4 species key
+ok    RedMaple true height m: 20
+ok    RedMaple true crown m: 9
+ok    RedMaple true dbh m: 0.6
+ok    RedMaple latin: "Acer rubrum"
+ok    Tamarack is a pass 4 species key
+ok    Tamarack true height m: 17
+ok    Tamarack true crown m: 5.2
+ok    Tamarack true dbh m: 0.4
+ok    Tamarack latin: "Larix laricina"
+ok    RedSpruce/sapling cell 52x79 pivot 27,74 sway sheet 208x316 fits 2048
+ok    RedSpruce/sapling metres: 2.77
+ok    RedSpruce/young cell 96x150 pivot 48,143 sway sheet 384x600 fits 2048
+ok    RedSpruce/young metres: 5.67
+ok    RedSpruce/pole cell 147x229 pivot 77,221 sway sheet 588x916 fits 2048
+ok    RedSpruce/pole metres: 8.82
+ok    RedSpruce/mature cell 205x324 pivot 107,314 sway sheet 820x1296 fits 2048
+ok    RedSpruce/mature metres: 12.6
+ok    RedMaple/sapling cell 76x81 pivot 37,76 sway sheet 304x324 fits 2048
+ok    RedMaple/sapling metres: 2.64
+ok    RedMaple/young cell 147x158 pivot 69,151 sway sheet 588x632 fits 2048
+ok    RedMaple/young metres: 5.4
+ok    RedMaple/pole cell 210x234 pivot 101,224 sway sheet 840x936 fits 2048
+ok    RedMaple/pole metres: 8.4
+ok    RedMaple/mature cell 295x330 pivot 142,318 sway sheet 1180x1320 fits 2048
+ok    RedMaple/mature metres: 12
+ok    Tamarack/sapling cell 48x65 pivot 23,60 sway sheet 192x260 fits 2048
+ok    Tamarack/sapling metres: 2.24
+ok    Tamarack/young cell 80x123 pivot 42,117 sway sheet 320x492 fits 2048
+ok    Tamarack/young metres: 4.59
+ok    Tamarack/pole cell 120x187 pivot 64,180 sway sheet 480x748 fits 2048
+ok    Tamarack/pole metres: 7.14
+ok    Tamarack/mature cell 167x264 pivot 89,255 sway sheet 668x1056 fits 2048
+ok    Tamarack/mature metres: 10.2
+ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
+ok    an unknown species key throws (pass 4 drew the default tree)

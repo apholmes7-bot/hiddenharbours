@@ -173,6 +173,11 @@ has no heading, so its sheet axes are **variant × sway frame**, not direction.
 > order does not change** (R key, G back rim, B depth, A coverage); new data goes in new sheets. Since the
 > pass-4 bake (#882, 2026-09-27) the game draws pass 4: `TreeKitCatalog.RigScriptPath` names
 > `treeIsoRig4.js`.
+>
+> **PASS 6 is a proposal, drawn by nothing.** `treeIsoRig6.js` (`TreeRig6`) with its harness `_treeBake6.js`
+> (`TREE_BAKE6`) builds RedSpruce, RedMaple and Tamarack from clumps with stepped normals, a `_form` sheet, a ramp
+> table per state and a season function. Kit, checks and proof sheets: [`../tree-rig-kit-v6/`](../tree-rig-kit-v6/).
+> Pass 4 stays the live rig and pass 5 stays as it was.
 
 **NOT A RIG AT ALL — the building lifecycle PASS (2026-08-19)** —
 `building-lifecycle-kit/buildingLifecycleRig.js` (`BuildingLifecycle`). The only entry in the catalog that

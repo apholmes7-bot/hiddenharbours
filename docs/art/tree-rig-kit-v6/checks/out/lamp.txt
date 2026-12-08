@@ -1,0 +1,3 @@
+ok    RedSpruce: 3439 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    RedMaple: 2897 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    Tamarack: 2102 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height

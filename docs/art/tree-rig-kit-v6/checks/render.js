@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+// Tree kit proof sheets, pass 6 — Node 18+, no packages. Run from anywhere:
+//   node checks/render.js              every proof sheet → proofs/<name>.png and proofs/<name>-4x.png
+//   node checks/render.js light        just those (light · seasons · shadow · hillside · channels · stages)
+//   node checks/render.js audit        the pass 4 audit sheets → audit/ (the live rig, drawn by its own code)
+// Every lit pixel is drawn by TreeRig6.light(), the reference lighter, from the baked channels' values.
+'use strict';
+const fs = require('fs'), path = require('path'), L = require('./lib.js');
+const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..', 'rigs');
+for (const f of ['weatherSky.js', 'treeIsoRig6.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+const R = globalThis.TreeRig6, WS = globalThis.WeatherSky;
+const GROUND = [86, 122, 72], SNOWG = [207, 221, 225], DARK = [40, 40, 48];
+const out = (name, im, big) => { L.save(path.join(KIT, name + '.png'), im); if (big !== false) L.save(path.join(KIT, name + '-4x.png'), L.up(im, 4)); console.log(name, im.w + 'x' + im.h); };
+const SKIES = {
+  dawn: WS.at({ time: 5.9 }), noon: WS.at({ time: 11.5 }), afternoon: WS.at({ time: 14 }), sunset: WS.at({ time: 19.2 }),
+  storm: WS.at({ time: 14, cloud: 1, rain: 0.8 }), overcast: WS.at({ time: 13, cloud: 1 }), night: WS.at({ time: 22.75 }),
+};
+const groundOf = (sky, base) => { const m = R.lightColours(sky)[2]; return (base || GROUND).map((c, i) => Math.min(255, Math.round(c * m[i]))); };
+const shadeOf = (g, sky) => g.map((c, i) => Math.round(c * [0.50, 0.56, 0.66][i]));
+// one tree on its own patch of ground, lit, with its shadow (the engine's way: the silhouette sheared from the foot)
+function plate(key, o, sky, lo) {
+  lo = lo || {}; const fr = R.frame(key, o), g = groundOf(sky, lo.ground), padX = lo.padX == null ? 30 : lo.padX, padB = lo.padB == null ? 26 : lo.padB;
+  const im = L.img(fr.w + 2 * padX, fr.h + padB, g), ox = padX, oy = 0;
+  if (lo.shadow !== false) drawShadow(im, fr, sky, ox + fr.pivot[0], oy + fr.pivot[1], shadeOf(g, sky));
+  if (lo.lamp) drawLamp(im, ox + fr.pivot[0] + lo.lamp.east * R.PPU, oy + fr.pivot[1] + lo.lamp.south * R.PPU * R.SE, g);
+  L.blit(im, { w: fr.w, h: fr.h, rgba: R.light(fr, sky, Object.assign({}, lo.light, lo.lamp ? { lamps: [lo.lamp] } : null)) }, ox, oy);
+  return im;
+}
+function drawShadow(im, fr, sky, fx, fy, tone) {
+  const dim = sky.sunI < 0.15, c = R.castShadow(fr, dim ? { sunW: [0, 0, -1] } : sky);
+  for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { if (!c.a[y * c.w + x]) continue; const X = fx + c.x0 + x, Y = fy + c.y0 + y; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = tone[0]; im.rgba[d + 1] = tone[1]; im.rgba[d + 2] = tone[2]; }
+}
+function drawLamp(im, x, y, g) {   // a post, a lit head, and a flat two-step pool on the ground
+  x = Math.round(x); y = Math.round(y);
+  for (const [rx, k] of [[70, 1.35], [38, 1.8]]) for (let dy = -Math.round(rx * R.SE); dy <= Math.round(rx * R.SE); dy++) for (let dx = -rx; dx <= rx; dx++) { if (dx * dx / (rx * rx) + dy * dy / (rx * rx * R.SE * R.SE) > 1) continue; const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = Math.min(255, g[0] * k * 1.25); im.rgba[d + 1] = Math.min(255, g[1] * k * 1.05); im.rgba[d + 2] = Math.min(255, g[2] * k * 0.8); }
+  for (let h = 0; h < 78; h++) for (let dx = -1; dx <= 0; dx++) { const X = x + dx, Y = y - h; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = 36; im.rgba[d + 1] = 30; im.rgba[d + 2] = 28; }
+  for (let dy = -84; dy <= -78; dy++) for (let dx = -3; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = 255; im.rgba[d + 1] = 214; im.rgba[d + 2] = 141; }
+}
+const LAMP = { east: 2, south: 0.4, up: 2.5, range: 7, colour: '#ffb964', intensity: 1.15 };
+const KEYS = ['RedSpruce', 'RedMaple', 'Tamarack'];
+
+const SHEETS = {
+  // each species under dawn, noon, sunset, overcast storm, moonlit night, and night with one warm lamp 2 m east
+  light() {
+    const rows = KEYS.map(k => { const o = { stage: 'mature', variant: 0, state: 'summer' };
+      const cells = ['dawn', 'noon', 'sunset', 'storm', 'night'].map(n => plate(k, o, SKIES[n], { padX: 44 }));
+      cells.push(plate(k, o, SKIES.night, { padX: 44, lamp: LAMP }));
+      return L.row(cells, DARK, 2); });
+    out('proofs/light', L.stack(rows, DARK));
+  },
+  // one tree living through a year: every state, the turn half way, and snow
+  seasons() {
+    const strip = (k, list) => L.row(list.map(([o, lo]) => plate(k, Object.assign({ stage: 'mature', variant: 0 }, o), SKIES.afternoon, Object.assign({ padX: 6, padB: 14 }, lo))), DARK, 2);
+    const T = (from, to, turn) => [{ state: from }, { light: { state: from, from, to, turn } }];
+    out('proofs/seasons', L.stack([
+      strip('RedMaple', [[{ state: 'bare' }], [{ state: 'bud' }], T('bud', 'leafout', 0.5), [{ state: 'leafout' }], [{ state: 'summer' }], T('summer', 'peak', 0.35), T('summer', 'peak', 0.7), [{ state: 'peak' }], [{ state: 'fall' }], [{ state: 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]]),
+      strip('Tamarack', [[{ state: 'bare' }], [{ state: 'leafout' }], [{ state: 'summer' }], T('summer', 'peak', 0.35), T('summer', 'peak', 0.7), [{ state: 'peak' }], [{ state: 'fall' }], [{ state: 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]]),
+      strip('RedSpruce', [[{ state: 'summer' }], T('summer', 'flush', 0.5), [{ state: 'flush' }], [{ state: 'summer' }, { light: { snow: 0.26 }, ground: SNOWG }], [{ state: 'summer' }, { light: { snow: 0.55 }, ground: SNOWG }], [{ state: 'summer' }, { light: { snow: 0.9 }, ground: SNOWG }]]),
+    ], DARK));
+  },
+  // the ground shadow at high, mid and low sun; full and bare
+  shadow() {
+    const suns = [WS.at({ time: 11.5 }), WS.at({ time: 16.5 }), WS.at({ time: 18.6 })];
+    const rows = [['RedSpruce', 'summer'], ['RedMaple', 'summer'], ['RedMaple', 'bare'], ['Tamarack', 'summer'], ['Tamarack', 'bare']].map(([k, st]) =>
+      L.row(suns.map(s => plate(k, { stage: 'mature', variant: 0, state: st }, s, { padX: 230, padB: 60 })), DARK, 2));
+    out('proofs/shadow', L.stack(rows, DARK));
+  },
+  // forty mixed trees on plain mid-green, four times
+  hillside() {
+    const rng = (() => { let a = 20261207; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+    const W = 1600, H = 900, trees = [];
+    for (let i = 0; i < 40; i++) { const gx = i % 8, gy = (i / 8) | 0, r = rng();
+      trees.push({ key: KEYS[(rng() * 3) | 0], stage: r < 0.55 ? 'mature' : r < 0.8 ? 'pole' : r < 0.93 ? 'young' : 'sapling', variant: (rng() * 4) | 0, u: rng(),
+        x: Math.round(100 + gx * 200 + (rng() - 0.5) * 130), y: Math.round(300 + gy * 140 + (rng() - 0.5) * 90) }); }
+    trees.sort((a, b) => a.y - b.y);
+    const near = trees.filter(t => t.stage === 'mature' && t.key === 'RedSpruce' && t.x > 300 && t.x < 1200 && t.y > 450)[0] || trees[20];
+    const lampAt = { x: near.x + 2 * R.PPU, y: near.y + 10 };
+    const scene = (name, sky, day, opt) => {
+      opt = opt || {}; const g = groundOf(sky, opt.ground), im = L.img(W, H, g), sh = shadeOf(g, sky), frames = [];
+      for (const t of trees) { const s = R.seasonAt(t.key, day, t.u); frames.push({ t, s, fr: R.frame(t.key, { stage: t.stage, variant: t.variant, shape: s.shape, snow: opt.snow }) }); }
+      for (const f of frames) drawShadow(im, f.fr, sky, f.t.x, f.t.y, sh);
+      if (opt.lamp) drawLamp(im, lampAt.x, lampAt.y, g);
+      for (const f of frames) {
+        const lamps = opt.lamp ? [Object.assign({}, LAMP, { east: (lampAt.x - f.t.x) / R.PPU, south: (lampAt.y - f.t.y) / R.SE / R.PPU })] : null;
+        L.blit(im, { w: f.fr.w, h: f.fr.h, rgba: R.light(f.fr, sky, { state: s_(f.s), from: f.s.from, to: f.s.to, turn: f.s.turn, snow: opt.snow, lamps }) }, f.t.x - f.fr.pivot[0], f.t.y - f.fr.pivot[1]);
+      }
+      out('proofs/hillside-' + name, im, false);
+    };
+    const s_ = (s) => s.state;
+    scene('1-midsummer-noon', SKIES.noon, 42);
+    scene('2-peak-colour-sunset', SKIES.sunset, 68);
+    scene('3-bare-overcast', SKIES.overcast, 92);
+    scene('4-snow-night-lamp', SKIES.night, 100, { snow: 0.8, lamp: true });
+    scene('5-snow-night-lamp-on-snow', SKIES.night, 100, { snow: 0.8, lamp: true, ground: SNOWG });
+    scene('6-the-turn-day-by-day-58', SKIES.afternoon, 58); scene('6-the-turn-day-by-day-62', SKIES.afternoon, 62); scene('6-the-turn-day-by-day-66', SKIES.afternoon, 66);
+  },
+  // the baked channels beside the lit result
+  channels() {
+    const rows = KEYS.map(k => { const fr = R.frame(k, { stage: 'mature', variant: 0, shape: 'full' });
+      const ims = ['albedo', 'mask', 'normal', 'form', 'snow'].map(c => { const b = R.channel(fr, c); if (c === 'form') for (let i = 0; i < b.length; i += 4) if (b[i + 3]) { b[i + 2] = b[i + 3]; b[i + 3] = 255; } else if (b[i + 2]) b[i + 3] = 255; return { w: fr.w, h: fr.h, rgba: b }; });
+      ims.push({ w: fr.w, h: fr.h, rgba: R.light(fr, R.REF_SKY) });
+      return L.row(ims, DARK, 4); });
+    out('proofs/channels', L.stack(rows, DARK));
+  },
+  // every stage, summer and bare, and the four variants
+  stages() {
+    const a = L.row(KEYS.flatMap(k => R.STAGE_KEYS.map(st => plate(k, { stage: st, variant: 1, state: 'summer' }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false }))), GROUND, 0);
+    const b = L.row(['RedMaple', 'Tamarack'].flatMap(k => R.STAGE_KEYS.map(st => plate(k, { stage: st, variant: 1, state: 'bare' }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false }))), GROUND, 0);
+    out('proofs/stages', L.stack([a, b], GROUND));
+    const v = KEYS.map(k => L.row([0, 1, 2, 3].flatMap(vv => (R.byKey[k].evergreen ? ['summer'] : ['summer', 'bare']).map(st => plate(k, { stage: 'mature', variant: vv, state: st }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false }))), GROUND, 0));
+    out('proofs/variants', L.stack(v, GROUND));
+    const sw = KEYS.map(k => L.row([0, 1, 2, 3].map(f => plate(k, { stage: 'mature', variant: 0, state: 'summer', sway: f, wind: 0.8 }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false })), GROUND, 0));
+    out('proofs/sway', L.stack(sw, GROUND));
+  },
+  // THE LIVE PASS (4), drawn by its own code, for the audit
+  audit() {
+    for (const f of ['treeIsoRig4.js', 'treeMaps4.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+    const R4 = globalThis.TreeRig4, M4 = globalThis.TreeMaps4, I = (fr, b) => ({ w: fr.v.w, h: fr.v.h, rgba: new Uint8ClampedArray(b) });
+    const rest = (k, stage, season, v) => M4.rest(k, { stage, season, variant: v || 0 });
+    out('audit/pass4-species-stages-summer', L.stack(R4.SPECIES.map(sp => L.row(R4.STAGE_KEYS.map(st => { const fr = rest(sp.key, st, 'summer'); return I(fr, R4.relight(fr, R4.REF_SKY)); }), GROUND, 6)), GROUND), false);
+    const seas = []; for (const k of KEYS) { for (const s of R4.SEASONS) { const fr = rest(k, 'mature', s); seas.push(I(fr, R4.relight(fr, R4.REF_SKY))); } const fr = rest(k, 'mature', 'winter'); seas.push(I(fr, R4.relight(fr, Object.assign({}, R4.REF_SKY, { snow: 0.8 })))); }
+    out('audit/pass4-seasons', L.row(seas, GROUND, 6), false);
+    const ch = []; for (const k of ['RedSpruce', 'RedMaple']) { const fr = rest(k, 'mature', 'summer'); for (const c of ['unlit', 'lit', 'normal', 'light', 'snow']) ch.push(I(fr, M4.view(fr, c, R4.REF_SKY))); }
+    out('audit/pass4-channels', L.row(ch, DARK, 6), false);
+    const fr = rest('RedMaple', 'mature', 'summer'), crop = L.img(120, 90, GROUND); L.blit(crop, I(fr, R4.relight(fr, R4.REF_SKY)), -70, -40);
+    out('audit/pass4-maple-crown', crop);
+    const crop2 = L.img(120, 90, DARK); L.blit(crop2, I(fr, M4.view(fr, 'normal', R4.REF_SKY)), -70, -40); out('audit/pass4-maple-crown-normal', crop2);
+  },
+};
+const args = process.argv.slice(2), names = args.length ? args : Object.keys(SHEETS).filter(n => n !== 'audit');
+for (const n of names) { if (!SHEETS[n]) { console.error('no sheet "' + n + '": ' + Object.keys(SHEETS).join(' ')); process.exitCode = 1; continue; } SHEETS[n](); }
