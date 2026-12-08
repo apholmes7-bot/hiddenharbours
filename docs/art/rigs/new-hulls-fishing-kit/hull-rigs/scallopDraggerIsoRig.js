@@ -358,24 +358,24 @@
   const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));
 
   // ---- the hull: a short, beamy steel dragger, a broad square stern for the gallows, a bluff bow -------------
-  const L = 22.0, TH = 0.08, DECK = 2.45, BEAM = 7.0;
+  const L = 22.0, TH = 0.08, DECK = 2.10, BEAM = 7.0;
   const NSEG = 24;
   const RAKE = 1.00;   // raked stem
   // the waterline: the fleet's draft / LOA band for the 12 to 38 m working hulls (0.041 to 0.044, docs/design/
   // fleet-flotation.md §2 and §6): 22 m x 0.0432. The side dragger floats at 1.10 on 25 m, the stern trawler at 1.60 on 38 m.
   const DWL = 0.95;
   // ---- offsets table: stern(0) -> bow(8). [sheerHalf, bottomHalf, depth, keelZ] (m) ----
-  // sheerZ = kz+depth: 3.65, 3.52, 3.40, 3.30, 3.30, 3.42, 3.57, 4.00, 4.85
+  // sheerZ = kz+depth: 3.15, 3.02, 2.90, 2.80, 2.80, 2.92, 3.07, 3.50, 4.35 (0.70 of bulwark amidships)
   const T = [
-    [2.95,2.25,3.25,0.40],   // 0 the broad stern
-    [3.28,2.68,3.40,0.12],   // 1
-    [3.45,2.90,3.38,0.02],   // 2
-    [3.50,3.00,3.30,0.00],   // 3
-    [3.50,3.00,3.30,0.00],   // 4 amidships (max beam 7 m)
-    [3.46,2.95,3.42,0.00],   // 5
-    [3.32,2.80,3.55,0.02],   // 6
-    [2.75,2.45,3.85,0.15],   // 7 the bluff bow's shoulder
-    [0.16,0.07,4.45,0.40],   // 8 stem
+    [2.95,2.25,2.75,0.40],   // 0 the broad stern
+    [3.28,2.68,2.90,0.12],   // 1
+    [3.45,2.90,2.88,0.02],   // 2
+    [3.50,3.00,2.80,0.00],   // 3
+    [3.50,3.00,2.80,0.00],   // 4 amidships (max beam 7 m)
+    [3.46,2.95,2.92,0.00],   // 5
+    [3.32,2.80,3.05,0.02],   // 6
+    [2.75,2.45,3.35,0.15],   // 7 the bluff bow's shoulder
+    [0.16,0.07,3.95,0.40],   // 8 stem
   ];
   const lerp = (a,b,t)=>a+(b-a)*t;
   function station(u){
@@ -397,7 +397,7 @@
   /* ---- WEAR MARKS: opt-in. render(dir,{wear}) draws them, wearFaces() hands them to a mesh bake. Each lies on one
      face of the topsides (the band from the boot top to the cove line), inside it, WEAR_LIFT proud on the outside,
      with that face's own b and db; at its track's clean step it copies the hull's ramp, so it is not there. No two
-     overlap: the scum keeps to the foot of the band (to 0.54 m over the boot top), the scuffs above it (from 0.62 m)
+     overlap: the scum keeps to the foot of the band (to 0.39 m over the boot top), the scuffs above it (from 0.45 m)
      and under the rubbing strake, so the strake never cuts one into slivers.
      Every piece is a flat four-sided patch a hull segment long, so none is under 3 x 3 px on a side that shows. */
   const WF=[];
@@ -414,12 +414,12 @@
       const f=wMark({ v, b:1.0, db:0 }, [q(s0,z0),q(s1,z0),q(s1,z1),q(s0,z1)], mat, [side,0,0]);
       f.lv='hull'; f.ro='shell'; WF.push(f);
     }
-    const FOOT=DWL+0.15, SCUM=[0.27,0.39,0.30,0.48,0.36,0.27,0.42,0.54,0.39,0.30,0.45,0.33];   // the scum's height on each segment (m), in turn
+    const FOOT=DWL+0.15, SCUM=[0.27,0.33,0.30,0.39,0.36,0.27,0.36,0.39,0.33,0.30,0.39,0.33];   // the scum's height on each segment (m), in turn
     for(const side of [-1,1]) for(let i=1;i<=17;i++){ if(i%7===3) continue;      // a clean gap now and then
-      patch(side, i, 0, 1, FOOT+0.03, FOOT+SCUM[(i+(side>0?5:0))%SCUM.length], 'grime'); }   // 0.03: a pixel clear of the boot top's edge
-    for(const [side,i,z0,z1] of [[1,2,1.84,2.30],[1,3,1.76,2.30],[-1,2,1.84,2.30],[-1,3,1.76,2.30],      // the quarters, where the dredges come aboard
-                                 [-1,8,1.84,2.30],[-1,9,1.76,2.30],                                         // the wharf side, between the tyres
-                                 [-1,16,1.80,2.30],[1,16,1.80,2.30]])                                        // the shoulders
+      patch(side, i, 0, 1, FOOT+0.06, FOOT+SCUM[(i+(side>0?5:0))%SCUM.length], 'grime'); }   // 0.03: a pixel clear of the boot top's edge
+    for(const [side,i,z0,z1] of [[1,4,1.63,1.92],[1,3,1.60,1.92],[-1,4,1.63,1.92],[-1,3,1.60,1.92],      // the quarters, where the dredges come aboard
+                                 [-1,8,1.63,1.92],[-1,9,1.60,1.92],                                         // the wharf side, between the tyres
+                                 [-1,16,1.62,1.92],[1,16,1.62,1.92]])                                        // the shoulders
       patch(side, i, 0.08, 0.92, z0, z1, 'scuff');
   })();
   // the station whose skin passes through world (y, z): forward of u 0.62 the stem's rake carries the skin forward
@@ -509,16 +509,16 @@
   // the deckhouse (level house) FORWARD, its front 1.5 m abaft the break, and the wheelhouse on its forward end
   // (level bridge). A side deck either side wide enough to walk; the boat deck abaft the wheelhouse is the house's top.
   // The wheelhouse's front rakes AFT as it rises, flush with the house's front at its foot.
-  const HXl = 1.90, HYa = 0.60, HYf = 6.60, HZ1l = 4.90;
+  const HXl = 1.90, HYa = 0.60, HYf = 6.60, HZ1l = 4.55;
   const HXw = 1.60, WYa = 3.00, FYb = 6.60, FYt = 6.25;
-  const WZ0 = 4.96, WZ1 = 7.00, ROOFZ = 7.06;
+  const WZ0 = 4.61, WZ1 = 6.65, ROOFZ = 6.71;
   const xwz=(z)=> HXw;                                    // the wheelhouse's half breadth at height z: its sides are plumb
   const yFront=(z)=> FYb + (FYt-FYb)*(z-WZ0)/(WZ1-WZ0);
   const BL = { sole:0.35, ceil:DECK-0.10, hx:2.60, y0:-0.50, y1:6.40 };   // the crew's deck under the house: six berths, the head, the dry stores
   // the doors: hinged weather-tight steel, both in aft walls, both swinging aft. The house door is to port of the mast.
-  const DOOR  = { id:'house_door', kind:'hinge', face:'aft', y:HYa, x0:-1.35, x1:-0.45, z0:DECK+0.05, z1:4.45,
+  const DOOR  = { id:'house_door', kind:'hinge', face:'aft', y:HYa, x0:-1.35, x1:-0.45, z0:DECK+0.05, z1:4.10,
                   hinge:'port', swingDeg:110, maxDeg:110, clearAt:0.60, sillZ:DECK, lv:'house' };
-  const WDOOR = { id:'wheelhouse_door', kind:'hinge', face:'aft', y:WYa, x0:0.55, x1:1.20, z0:WZ0+0.05, z1:6.85,
+  const WDOOR = { id:'wheelhouse_door', kind:'hinge', face:'aft', y:WYa, x0:0.55, x1:1.20, z0:WZ0+0.05, z1:6.50,
                   hinge:'starboard', swingDeg:105, maxDeg:105, clearAt:0.60, sillZ:WZ0, lv:'bridge' };
   const LEAVES = [DOOR, WDOOR];
   // the stairs inside, both climbing forward: house -> bridge to port; below -> house to starboard (its foot is aft)
@@ -527,16 +527,18 @@
   // the stair outside: from the port side of the deck up to the whaleback at the break
   const ST_FD = { xa:1.75, xb:2.35, y0:7.15, y1:BRK, n:6 };
   // ---- the scallop gear, bow to stern down the working deck ----
-  const MAST = { y:0.26, r:0.16, top:10.60, xtree:8.20 };                                // stepped on the deck against the house's aft wall
+  const MAST = { y:0.26, r:0.16, top:10.25, xtree:7.85 };                                // stepped on the deck against the house's aft wall
   const WINCH = { y:-0.85, hx:1.30, hy:0.50, drumX:0.62, drumHx:0.42, z:DECK+0.74 };     // the tow winch, athwartships abaft the mast: a drum for each dredge's wire
   const HATCHES = [ { id:'hold_hatch', x:0, y:-2.90 } ].map(h=>Object.assign(h, { hw:0.80, hl:0.70, h:0.30, maxDeg:95 }));   // the fish hold's hatch, hinged on its forward edge
   const TABLE = { x0:1.55, x1:2.75, y0:-4.45, y1:-2.35, z:DECK+0.86 };                   // the culling table, to starboard
   const SHUCK = { y0:-4.60, y1:-1.90, roofIn:0.95, zr:DECK+2.20, benchIn:0.72, benchZ:DECK+0.90, stations:[-4.10,-3.25,-2.40] };   // the shucking shelter at the port bulwark
   const BAGS  = [ { x:-1.55, y:-5.25, n:3 }, { x:-2.25, y:-5.25, n:2 } ];                // scallop bags, stacked abaft the shelter
-  // the gallows: a steel tower at each quarter, two legs on the deck at the bulwark, its head raked aft and inboard over the taffrail
-  const GAL = { yA:-9.75, yF:-6.90, in:0.20, apex:{ x:2.55, y:-9.00, z:DECK+4.40 }, headX:1.55, headY:-L/2-0.30, zh:DECK+4.15, pend:0.55, sway:35 };
-  // the dredges: a steel bail, a cutting bar on shoes, a chain-ring bag; stowed on the deck at the quarter, apex forward
-  const DRG = { x:1.55, hw:1.05, yApex:-5.90, bail:1.70, bag:1.90, hoistZ:6.30, hoistY:-9.60 };
+  // the gallows: a steel tower at each quarter, two legs stepped on the rail cap (so the deck inside the bulwark is
+  // clear for the dredge), its head raked aft and inboard over the taffrail
+  const GAL = { yA:-9.75, yF:-6.90, in:0.12, apex:{ x:2.95, y:-9.00, z:DECK+4.40 }, headX:1.65, headY:-L/2-0.30, zh:DECK+4.15, pend:0.55, sway:35 };
+  // the dredges: 2.5 m scallop drags: a steel bail to the tow eye, a cutting bar on shoes, a chain-ring bag; stowed
+  // on the deck at the quarter, the eye forward
+  const DRG = { x:1.65, hw:1.25, yApex:-5.90, bail:1.70, bag:1.90, hoistZ:6.30, hoistY:-9.60 };
   const QUARTER = { y:-10.30 };
   // the whaleback: its stations from the break to the stem, 0.10 under the sheer, inside the plating
   const FD=(function(){ const a=[], N=19;
@@ -559,28 +561,35 @@
   const CHART = { x0:1.02, y0:3.90, y1:4.44 };                           // the chart table, on the wheelhouse's starboard side
   const SAMSON = { x:0, y:11.15, z:fdAt(11.15).z+0.22 };  // the samson post on the stem head
   // glass and ports
-  const GZ0 = 5.95, GZ1 = 6.75;
+  const GZ0 = 5.60, GZ1 = 6.40;
   const W_FRONT = [[-1.46,-0.54],[-0.42,0.42],[0.54,1.46]];
   const W_SIDE  = [[3.30,4.10],[4.40,5.20],[5.45,6.05]];
   const W_AFT   = [[-1.46,-0.80],[-0.58,0.36]];
   const HPORT_Y = [1.40,2.60,3.80,5.00,5.95], HPORT_Z = DECK+1.55, HPORT_R = 0.22;
   // the lamps: sidelights on the wheelhouse sides, the stern light on the taffrail, the masthead light; two searchlights
   // (the wheelhouse top's and the lookout's) and two deck work lights on the mast's crosstree, turned aft over the deck
-  const NAV = { port:{ x:-(HXw+0.16), y:4.80, z:6.70 }, star:{ x:HXw+0.16, y:4.80, z:6.70 }, stern:{ x:0, y:-L/2+0.08, z:3.85 }, mast:{ x:0, y:MAST.y+0.20, z:MAST.top } };
+  const NAV = { port:{ x:-(HXw+0.16), y:4.80, z:6.35 }, star:{ x:HXw+0.16, y:4.80, z:6.35 }, stern:{ x:0, y:-L/2+0.08, z:3.35 }, mast:{ x:0, y:MAST.y+0.20, z:MAST.top } };
   const SEARCH = [ { id:'searchlight_wheelhouse', x:1.10, y:6.15, z:ROOFZ+0.42 }, { id:'searchlight_mast', x:0, y:MAST.y+0.34, z:MAST.xtree+0.42 } ];
   const WORKLIGHTS = [ { id:'worklight_port', x:-0.80, y:MAST.y-0.16, z:MAST.xtree-0.16 }, { id:'worklight_star', x:0.80, y:MAST.y-0.16, z:MAST.xtree-0.16 } ];
   const r3=(v)=>Math.round(v*1000)/1000;
   // a gallows' tow block at state blocks b: hung on a pendant from the head, plumb at 0, streamed aft at 1
   const blockPos=(s,b)=>{ const a=GAL.sway*DEG*b; return { x:s*GAL.headX, y:GAL.headY-GAL.pend*Math.sin(a), z:GAL.zh-GAL.pend*Math.cos(a) }; };
-  const galFoot=(s,y)=>[s*(dwY(y)-GAL.in), y, DECK];
-  // a dredge at state t: its apex (the tow eye) and its pitch. 0 stowed flat on the deck; to 0.5 hoisted by the eye to
-  // the gallows; to 0.75 swung aft over the taffrail till it hangs from the block; to 1 lowered; at 1 gone (on the bottom)
+  const galFoot=(s,y)=>{ const r=railAt(y); return [s*(r.x-GAL.in), y, r.z-0.02]; };
+  // a dredge at state t: its tow eye A and its pitch (0 flat, the bag aft; 90 hanging by the eye). She comes aboard
+  // and goes over the taffrail as a see-saw on the rail, never through it: her underside always passes through a
+  // pivot 0.14 over the rail cap, d along her from the eye.
+  //   0 .. 0.25  lifted off the deck by the gallows' wire and drawn aft, till her bag's end is over the rail
+  //   0.25 .. 0.5  slid aft over the rail, tipping as more of her overhangs
+  //   0.5 .. 0.75  tipped up on the rail till she hangs by the eye from the block, outside the transom
+  //   0.75 .. 1  lowered; at 1 gone (on the bottom), the wire leading down from the block
   const smooth=(k)=>k*k*(3-2*k);
+  const DRG_RAIL = { y:-L/2, z:sheerU(U0)+0.14, a1:10, d1:4.45, a2:35, d2:1.90 };
   function dredgePose(s, t, b){
-    const S0=[s*DRG.x,DRG.yApex,DECK+0.16], P1=[s*DRG.x,DRG.hoistY,DRG.hoistZ], Bk=blockPos(s,b), P2=[Bk.x,Bk.y,Bk.z-0.35];
-    const mix=(A,B,k)=>A.map((v,i)=>lerp(v,B[i],k));
-    if(t<=0.5){ const k=smooth(t/0.5); return { A:mix(S0,P1,k), pitch:75*k, gone:false }; }
-    if(t<=0.75){ const k=smooth((t-0.5)/0.25); return { A:mix(P1,P2,k), pitch:75+15*k, gone:false }; }
+    const S0=[s*DRG.x,DRG.yApex,DECK+0.16], Bk=blockPos(s,b), P2=[Bk.x,Bk.y,Bk.z-0.35], Q=DRG_RAIL;
+    const see=(a,d,py)=>[s*DRG.x, py+d*Math.cos(a*DEG), Q.z+d*Math.sin(a*DEG)];
+    if(t<=0.25){ const k=smooth(t/0.25), E=see(Q.a1,Q.d1,Q.y); return { A:S0.map((v,i)=>lerp(v,E[i],k)), pitch:Q.a1*k, gone:false }; }
+    if(t<=0.5){ const k=(t-0.25)/0.25, a=lerp(Q.a1,Q.a2,k); return { A:see(a,lerp(Q.d1,Q.d2,k),Q.y), pitch:a, gone:false }; }
+    if(t<=0.75){ const k=smooth((t-0.5)/0.25), a=lerp(Q.a2,90,k), A=see(a,lerp(Q.d2,P2[2]-Q.z,k),lerp(Q.y,P2[1],k)); A[0]=lerp(s*DRG.x,P2[0],k); return { A, pitch:a, gone:false }; }
     const k=(t-0.75)/0.25; return { A:[P2[0],P2[1],P2[2]-2.6*k], pitch:90, gone:t>=0.999 };
   }
 
@@ -789,7 +798,7 @@
     //      from the winch's drum to the sheave (the block and its pendant are a part: state blocks) ----
     for(const s of [-1,1]){ const G_=GAL, A0=galFoot(s,G_.yA), F0=galFoot(s,G_.yF), ap=[s*G_.apex.x,G_.apex.y,G_.apex.z], hd=[s*G_.headX,G_.headY,G_.zh];
       cylF(A0,ap,0.13,6,'buff',-0.1,0,0); cylF(F0,ap,0.13,6,'buff',0.2,0,0);
-      for(const P of [A0,F0]) boxF([P[0],P[1],DECK+0.05],[0.22,0.22,0.05],'iron',0.2,-0.02);
+      for(const P of [A0,F0]) boxF([P[0],P[1],P[2]+0.03],[0.16,0.20,0.04],'iron',0.2,-0.02);       // the shoes on the rail cap
       for(const k of [0.30,0.55,0.78]) cylF(A0.map((v,i)=>lerp(v,ap[i],k)), F0.map((v,i)=>lerp(v,ap[i],k)), 0.07,6,'buff',-0.3,0,0);
       cylF(ap,hd,0.12,6,'buff',0.3,0,1);
       boxF(ap,[0.20,0.24,0.20],'buff',0.5);                                                                    // the knee
@@ -867,10 +876,12 @@
     })();
     // ---- the wheelhouse top (level top): the roof and its brow, then what stands on it ---------------------
     TAG('top','roof');
-    { const x=HXw+0.14, ya=WYa-0.14, yf=FYb+0.02;
-      pZ(F,1,ROOFZ,-x,x,ya,yf,'cream',0.45);
-      pY(F,-1,ya,-x,x,WZ1,ROOFZ,'cream',0.3); pY(F,1,yf,-x,x,WZ1,ROOFZ,'cream',0.6);
-      pX(F,-1,-x,ya,yf,WZ1,ROOFZ,'cream',0.3); pX(F,1,x,ya,yf,WZ1,ROOFZ,'cream',0.3);
+    // hers is painted the hull's colour and carries a deep visor over the front glass (the seiner's is the house's
+    // cream with a narrow brow), so the two houses tell apart from any heading
+    { const x=HXw+0.14, ya=WYa-0.14, yf=FYb+0.34;
+      pZ(F,1,ROOFZ,-x,x,ya,yf,'hull',1.3);
+      pY(F,-1,ya,-x,x,WZ1,ROOFZ,'hull',0.3); pY(F,1,yf,-x,x,WZ1,ROOFZ,'hull',0.9);
+      pX(F,-1,-x,ya,yf,WZ1,ROOFZ,'hull',0.3); pX(F,1,x,ya,yf,WZ1,ROOFZ,'hull',0.3);
       pZ(F,-1,WZ1,-x,x,ya,yf,'cream',-1.8); }
     TAG('top','fit',{ buff:'rig' });
     (function(){ const z=ROOFZ, Sl=SEARCH[0];
@@ -924,18 +935,21 @@
     if(P.gone){ pushAll(out, tube([Bk.x,Bk.y,Bk.z-0.17],[Bk.x,Bk.y-1.10,DWL-0.40],0.04,'steel',-0.4)); }
     else {
       const D=DRG, hw=D.hw;
-      for(const sx of [-1,1]) pushAll(out, tube(xf([0,0.05,0.07]),xf([sx*(hw-0.06),D.bail,0.09]),0.06,'iron',0.4));     // the bail
-      pushAll(out, tube(xf([0,0.05,0.07]),xf([0,D.bail,0.09]),0.05,'iron',0.1));
-      pushAll(out, tube(xf([-0.56,0.92,0.08]),xf([0.56,0.92,0.08]),0.05,'iron',0.1));
-      pushAll(out, slab([0,0.06,0.08],[0.11,0.11,0.08],'steel',0.6,-0.2,xf));                                            // the tow eye
-      pushAll(out, slab([0,D.bail,0.09],[hw,0.08,0.09],'steel',0.5,-0.4,xf));                                            // the cutting bar
-      for(const sx of [-1,1]) pushAll(out, slab([sx*(hw-0.09),D.bail+0.06,0.05],[0.09,0.24,0.05],'iron',0.3,-0.3,xf));   // its shoes
-      pushAll(out, slab([0,D.bail-0.26,0.26],[hw-0.10,0.10,0.03],'steel',1.2,0.2,xf));                                   // the pressure plate
-      for(const sx of [-1,1]) pushAll(out, tube(xf([sx*(hw-0.30),D.bail-0.26,0.24]),xf([sx*(hw-0.30),D.bail,0.16]),0.04,'iron',0.2));
-      const n=5, bl=(D.bag-0.14)/n;
-      for(let k=0;k<n;k++){ const y=D.bail+0.10+(k+0.5)*bl, w=lerp(hw-0.04,hw-0.24,k/(n-1));
-        pushAll(out, slab([0,y,0.13],[w,bl/2,0.13],'iron',k%2?1.6:0.4,k%2?0.6:-0.4,xf)); }                 // the bag: rows of rings
-      pushAll(out, tube(xf([-(hw-0.20),D.bail+D.bag,0.14]),xf([hw-0.20,D.bail+D.bag,0.14]),0.06,'wood',0.3));            // the club stick
+      for(const sx of [-1,1]) pushAll(out, tube(xf([0,0.05,0.09]),xf([sx*(hw-0.07),D.bail,0.11]),0.07,'steel',1.0));    // the tow bail: a triangle from the eye to the bar's ends
+      pushAll(out, tube(xf([0,0.05,0.09]),xf([0,D.bail,0.11]),0.06,'steel',0.5));                                        // and its centre strut
+      pushAll(out, tube(xf([-0.66,0.92,0.10]),xf([0.66,0.92,0.10]),0.06,'steel',0.5));                                   // the bail's cross brace
+      pushAll(out, slab([0,0.06,0.09],[0.13,0.13,0.09],'steel',1.6,0.4,xf));                                             // the tow eye
+      pushAll(out, slab([0,D.bail,0.10],[hw,0.10,0.10],'steel',1.4,0.2,xf));                                             // the cutting bar
+      for(const sx of [-1,1]) pushAll(out, slab([sx*(hw-0.10),D.bail+0.08,0.06],[0.10,0.28,0.06],'steel',0.2,-0.6,xf));  // its shoes
+      pushAll(out, slab([0,D.bail-0.28,0.28],[hw-0.10,0.11,0.03],'steel',1.8,0.6,xf));                                   // the pressure plate
+      for(const sx of [-1,1]) pushAll(out, tube(xf([sx*(hw-0.32),D.bail-0.28,0.26]),xf([sx*(hw-0.32),D.bail,0.18]),0.04,'steel',0.2));
+      // the ring bag: steel rings linked in rows, drawn as a chequer of two near steel tones (a cell a ring's row
+      // wide), tapering to the club stick; its sides a darker step so the bag stands off the deck
+      { const n=6, m=8, bl=(D.bag-0.16)/n;
+        for(let k=0;k<n;k++){ const y=D.bail+0.12+(k+0.5)*bl, w=lerp(hw-0.05,hw-0.30,k/(n-1)), cw=w/m;
+          for(let c2=0;c2<2*m;c2++){ const lt=(k+c2)%2===0;
+            pushAll(out, slab([-w+(c2+0.5)*cw,y,0.12],[cw/2,bl/2,0.12],'steel',lt?2.6:1.6,lt?0.8:0.0,xf)); } } }
+      pushAll(out, tube(xf([-(hw-0.26),D.bail+D.bag,0.14]),xf([hw-0.26,D.bail+D.bag,0.14]),0.07,'wood',0.6));            // the club stick
       if(t>0.02) pushAll(out, tube([Bk.x,Bk.y,Bk.z-0.17],xf([0,0,0.12]),0.04,'steel',-0.4));                             // the wire from the block
     }
     stampTags(out, from, out.length, 'rigging', 'part');
@@ -1128,7 +1142,7 @@
         }
       }
     }
-    return _despeckle(out);
+    return opts.despeckle===false ? out : _despeckle(out);
   }
   // No single isolated pixels (the art rule): a pixel with no neighbour of its own tone among the eight round it
   // takes the tone most of its neighbours have (the first of them, on a tie), or goes clear if it stands alone; a
@@ -1425,7 +1439,7 @@
                  shower:{ x0:-BL.hx, x1:-1.85, y0:3.44, y1:4.19 }, toilet:{ x:-2.20, y:5.95 }, basin:{ x:-1.25, y:6.22 }, washer:{ x0:-BL.hx, x1:-2.00, y0:4.45, y1:5.05 } };
   const STORES = { x0:1.62, x1:BL.hx, y0:3.30, y1:BL.y1 };                // the dry stores locker, outboard of the stair
   // the mess: a table fore and aft on the starboard side, a settee outboard and across the aft wall, a bench inboard
-  const MESS = { table:{ x0:0.92, x1:1.38, y0:1.12, y1:2.60 }, bench:{ x0:0.42, x1:0.72, y0:1.12, y1:2.60 }, setteeX:1.45, aftY:0.98,
+  const MESS = { table:{ x0:0.84, x1:1.42, y0:1.12, y1:2.60 }, bench:{ x0:0.42, x1:0.72, y0:1.12, y1:2.60 }, setteeX:1.45, aftY:0.98,
     seats:[ [1.64,1.30],[1.64,1.86],[1.64,2.42],[1.20,0.83],[0.70,0.83],[0.57,1.50],[0.57,2.22] ] };
   const GALLEY = { y:5.92, range:[-0.45,0.40], fridge:{ x0:1.14, x1:1.82 }, pantry:{ x0:0.44, x1:1.10 } };
   function buildRooms(){
@@ -1584,14 +1598,14 @@
         rbox(tl,xa,xb,ya,yb,z0,zp,'cream',0.6,0.2);
       rbox(ft,Sh.x0,Sh.x1,Sh.y0,Sh.y1,z0,z0+0.10,'rm_stone',1.2,0.2); pZ(ft,1,z0+0.104,Sh.x0+0.07,Sh.x1-0.07,Sh.y0+0.07,Sh.y1-0.07,'rm_stone',-0.8);   // the shower tray
       pZ(ft,1,z0+0.108,(Sh.x0+Sh.x1)/2-0.06,(Sh.x0+Sh.x1)/2+0.06,(Sh.y0+Sh.y1)/2-0.06,(Sh.y0+Sh.y1)/2+0.06,'iron',0.2);
-      rtube(ft,[Sh.x0+0.06,Sh.y0+0.10,z0+0.10],[Sh.x0+0.06,Sh.y0+0.10,z0+1.80],0.03,'steel',0.3); rbox(ft,Sh.x0+0.03,Sh.x0+0.20,Sh.y0+0.04,Sh.y0+0.18,z0+1.76,z0+1.84,'steel',0.6,0.2);   // the riser and its rose
+      rtube(ft,[Sh.x0+0.06,Sh.y0+0.10,z0+0.10],[Sh.x0+0.06,Sh.y0+0.10,z0+1.56],0.03,'steel',0.3); rbox(ft,Sh.x0+0.03,Sh.x0+0.20,Sh.y0+0.04,Sh.y0+0.18,z0+1.52,z0+1.60,'steel',0.6,0.2);   // the riser and its rose
       rbox(ft,Wd.x0,Wd.x1,Wd.y0,Wd.y1,z0,z0+0.86,'cream',0.5,0.2); faceO(ft,ngon(8,0.19,(a,b)=>[Wd.x1+0.004,(Wd.y0+Wd.y1)/2+a,z0+0.44+b]),'glas',0.4,0.01,[1,0,0]);   // the washer-dryer
       rbox(ft,To.x-0.21,To.x+0.21,To.y-0.30,To.y+0.14,z0,z0+0.42,'rm_linen',0.8,0.2);                           // the toilet: the pan, the seat's ring, the cistern
       pZ(ft,1,z0+0.424,To.x-0.13,To.x+0.13,To.y-0.22,To.y+0.06,'rm_stone',-0.6,0.01);
       rbox(ft,To.x-0.24,To.x+0.24,To.y+0.14,R.y1,z0+0.30,z0+0.84,'rm_linen',0.6,0.1);
       rbox(ft,Ba.x-0.28,Ba.x+0.28,Ba.y-0.20,R.y1,z0+0.72,z0+0.86,'rm_linen',0.8,0.2); pZ(ft,1,z0+0.864,Ba.x-0.20,Ba.x+0.20,Ba.y-0.13,Ba.y+0.11,'rm_stone',-0.4,0.01);   // the basin
       rbox(ft,Ba.x-0.06,Ba.x+0.06,Ba.y-0.02,R.y1,z0,z0+0.72,'rm_linen',0.2,0);
-      pY(ft,-1,R.y1-0.006,Ba.x-0.24,Ba.x+0.24,z0+1.20,z0+1.74,'glas',1.6,0.01);                                // the mirror
+      pY(ft,-1,R.y1-0.006,Ba.x-0.24,Ba.x+0.24,z0+1.10,z0+1.58,'glas',1.6,0.01);                                // the mirror
       put(fl,'below','floor'); put(wl,'below','lining'); put(ft,'below','fit'); put(tl,'below','tall');
     })();
     return all;
@@ -1714,7 +1728,6 @@
     const yS=q3(yOf(U0)+0.30+R), yAd=q3(HYa-R-0.08);
     const Wn=WINCH, Hh0=HATCHES[0], shX=Math.min(dwY(SHUCK.y0),dwY(SHUCK.y1));
     const drgHole=(s)=>{ const a=s*(DRG.x-DRG.hw), b=s*(DRG.x+DRG.hw); return nlGrow(Math.min(a,b), DRG.yApex-DRG.bail-DRG.bag-0.06, Math.max(a,b), DRG.yApex+0.10, R); };
-    const galHole=(s,y)=>{ const p=galFoot(s,y); return nlGrow(p[0]-0.22,y-0.22,p[0]+0.22,y+0.22,R); };
     areas.push({ id:'work_deck', cut:'deck', z:DECK, poly:nlSimplify(nlSide(half, yS, yAd, 14)),
       holes:[ nlGrow(-(Wn.drumX+Wn.drumHx+0.42),Wn.y-Wn.hy,Wn.drumX+Wn.drumHx+0.42,Wn.y+Wn.hy,R),
               nlGrow(-0.26,MAST.y-0.26,0.26,MAST.y+0.26,R),
@@ -1722,7 +1735,7 @@
               nlGrow(TABLE.x0,TABLE.y0-0.70,TABLE.x1,TABLE.y1,R),
               nlGrow(-shX,SHUCK.y0-0.05,-shX+SHUCK.roofIn+0.05,SHUCK.y1+0.05,R),
               nlGrow(BAGS[1].x-0.36,BAGS[0].y-0.26,BAGS[0].x+0.36,BAGS[0].y+0.26,R),
-              drgHole(-1), drgHole(1), galHole(-1,GAL.yA), galHole(1,GAL.yA), galHole(-1,GAL.yF), galHole(1,GAL.yF) ],
+              drgHole(-1), drgHole(1) ],
       note:'the working deck from the taffrail to the house: the mast and the tow winch abaft the house, the fish hold’s hatch, the culling table and its basket to starboard, the shucking shelter at the port bulwark, '+
         'the bag stacks abaft it, the two dredges stowed at the quarters with an aisle between them, the gallows’ feet. The holes are those, grown by the walker’s radius; they do not change with the dredges’ states.' });
     // -- the side decks past the house: BOTH sides --
@@ -1803,9 +1816,9 @@
         reach:{ x:q3(B.side<0 ? B.x1+R+0.09 : B.x0-R-0.09), y:q3((B.y0+B.y1)/2), z:BW.z0 }, area:'below_sole' })), [
       { id:'tow_winch', action:'haul', label:'Tow winch', prompt:'Heave · slack the tow wires', state:'winch', at:nlPt({ x:0, y:WINCH.y, z:WINCH.z }), reach:{ x:0, y:q3(WINCH.y-WINCH.hy-R-0.12), z:DECK }, area:'work_deck',
         note:'the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, a wire leading aft to each gallows' },
-      { id:'dredge_port', action:'shoot_haul', label:'Port dredge', prompt:'Shoot · haul the dredge', state:'dredgePort', at:nlPt({ x:-DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:-0.14, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',
+      { id:'dredge_port', action:'shoot_haul', label:'Port dredge', prompt:'Shoot · haul the dredge', state:'dredgePort', at:nlPt({ x:-DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:-0.10, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',
         note:'from the aisle between the dredges, at the cutting bar' },
-      { id:'dredge_star', action:'shoot_haul', label:'Starboard dredge', prompt:'Shoot · haul the dredge', state:'dredgeStar', at:nlPt({ x:DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:0.14, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',
+      { id:'dredge_star', action:'shoot_haul', label:'Starboard dredge', prompt:'Shoot · haul the dredge', state:'dredgeStar', at:nlPt({ x:DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:0.10, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',
         note:'as the port dredge' },
       { id:'gallows_port', action:'use', label:'Port gallows block', prompt:'Swing the block', state:'blocks', at:nlPt(blockPos(-1,0)), reach:{ x:-1.00, y:q3(yS+0.12), z:DECK }, area:'work_deck',
         note:'from the deck at the taffrail, under the gallows’ head; one state swings both blocks' },

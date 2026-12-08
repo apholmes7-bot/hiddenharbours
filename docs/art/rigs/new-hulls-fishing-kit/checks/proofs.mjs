@@ -21,8 +21,8 @@ export const ROOT = path.resolve(KIT, '..', '..', '..', '..');
 export const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 export const HULLS = [
   { stem: 'purseSeinerIsoRig', sym: 'PurseSeinerIso', hull: 'purse_seiner', label: 'PURSE SEINER 27 M', mainKey: 'house', tall: [{ boom: 0 }, { boom: 1 }],
-    gear: [['NET STACKED', { net: 0 }], ['NET PAID OUT', { net: 1 }], ['SKIFF ABOARD', { skiff: 0 }], ['SKIFF LAUNCHED', { skiff: 1 }],
-      ['NET OUT, SKIFF GONE', { net: 1, skiff: 1 }], ['BOOM LOWERED', { boom: 0 }], ['BOOM TOPPED', { boom: 1 }],
+    gear: [['NET STACKED', { net: 0 }], ['SKIFF ABOARD', { skiff: 0 }], ['SKIFF LAUNCHED', { skiff: 1 }], ['NET HALF OUT, SKIFF AWAY', { net: 0.5, skiff: 1 }],
+      ['NET PAID OUT, SKIFF AWAY', { net: 1, skiff: 1 }], ['BOOM LOWERED', { boom: 0 }], ['BOOM TOPPED', { boom: 1 }],
       ['HATCHES SHUT', { hatch: 0 }], ['HATCHES OPEN', { hatch: 1 }], ['DOORS SHUT', { doorOpen: 0 }], ['DOORS OPEN', { doorOpen: 1 }]] },
   { stem: 'scallopDraggerIsoRig', sym: 'ScallopDraggerIso', hull: 'scallop_dragger', label: 'SCALLOP DRAGGER 22 M', mainKey: 'house', tall: [{ dredges: 0 }, { dredges: 0.5 }, { dredges: 0.75 }, { dredges: 0.9 }],
     gear: [['DREDGES STOWED', { dredges: 0 }], ['DREDGES HOISTED', { dredges: 0.5 }], ['DREDGES OVER THE STERN', { dredges: 0.75 }], ['DREDGES DOWN', { dredges: 1 }], ['PORT DREDGE DOWN', { dredgePort: 1, dredgeStar: 0 }],

@@ -44,12 +44,13 @@ The layout check takes about half a minute a hull, the wear check several minute
 | LOA x beam | 27.0 m x 8.0 m | 22.0 m x 7.0 m |
 | DWL (keel at 0) | 1.15 m | 0.95 m |
 | How the DWL was set | fleet draft / LOA band 0.041 to 0.044 (`docs/design/fleet-flotation.md`): 27 x 0.0426 | the same band: 22 x 0.0432 |
-| Deck (cockpitZ) | 2.45 m | 2.45 m |
+| Deck (cockpitZ) | 2.45 m | 2.10 m |
+| Sheer amidships / freeboard to the rail | 3.30 m / 2.15 m | 2.80 m / 1.85 m (the 25 m side dragger: 2.60 m / 1.50 m) |
 | Crew / berths | 7 / 7 berths, each with a sleep interact | 6 / 6 berths, each with a sleep interact |
 | Levels | main_deck, house, bridge, below, foredeck, top | the same |
 | Rooms (cut keys) | mess and galley (`house`), wheelhouse (`bridge`), crew's deck with berths, head and dry stores (`below`); `deck` lifts nothing | the same arrangement, six berths |
 | Doors | `house_door` (aft wall, hinged to port, 0.9 x 2 m clear, 110 deg), `wheelhouse_door` (aft wall, hinged to starboard, 0.65 x 1.89 m, 105 deg); both are `doorFaces(t)` | the same |
-| Faces | 2489 exterior (default state), 738 room | 2197 exterior, 716 room |
+| Faces | 2591 exterior (default state), 738 room | 3107 exterior, 716 room |
 | Ramps | hull 12 (limit 16), room 6 (limit 24) | hull 11, room 6 |
 | Cell | 1024 x 880, pivot (512, 546), 32 px/m | 864 x 768, pivot (432, 476), 32 px/m |
 | Schemes | `spruce-green` (default), `fundy-blue`, `tar-black`, `black-buff`, `oxide-red` | the same five, default `fundy-blue` |
@@ -75,14 +76,34 @@ Lamp positions are in each walk file under `anchors`: `nav` (port, star, stern, 
 - **The scallop dragger** is built from the seiner's file: same helpers, same accommodation with six berths; its
   lines, gear, moving parts and the deck's walk are its own.
 
-## One thing added to the painter: the despeckle pass
+## One thing added to the painter: the despeckle pass (the rig's own pictures only)
 
 The rule is "no single isolated pixels". The fleet painter darkens depth edges, and thin gear (rails, wires) leaves
-single pixels of a tone with no neighbour of the same tone: 143 to 591 a heading on the seiner before any fix. Both
-rigs therefore end `_paint` with `_despeckle`: one pass, in scan order, in place. A pixel with no neighbour of its
-own tone among the eight round it takes the tone most of its neighbours have, or goes clear if it stands alone; a
-one-pixel hole ringed by eight painted pixels is filled the same way. It writes only tones already beside the pixel,
-so it adds no colour. After it, check E4 counts 0 at every heading, every gear state and every cut key.
+single pixels of a tone with no neighbour of the same tone. Both rigs therefore end `_paint` with `_despeckle`: one
+pass, in scan order, in place. A pixel with no neighbour of its own tone among the eight round it takes the tone
+most of its neighbours have, or goes clear if it stands alone; a one-pixel hole ringed by eight painted pixels is
+filled the same way. It writes only tones already beside the pixel, so it adds no colour.
+
+**What "0 isolated pixels" does and does not mean.** Check E4 counts 0 at every heading, gear state and cut key,
+and that is true of the pictures the rig paints itself: the proof sheets here. It is **not** a claim about the
+game. The game draws the baked mesh, and the despeckle pass never reaches that: it is a step in the rig's own
+painter, not in the faces. What the bake gets is the raw face list.
+
+Raw counts, the same E4 measure with the pass switched off (`render(dir, { despeckle:false })`), default state,
+headings N to NW:
+
+| Hull | Per heading | Total |
+|---|---|---|
+| purse seiner | 172 607 147 505 268 454 170 537 | 2860 |
+| scallop dragger | 127 469 149 388 212 368 145 502 | 2360 |
+| side dragger (fleet, no pass) | 500 760 469 901 570 744 628 805 | 5377 |
+| stern trawler (fleet, no pass) | 725 1509 853 1316 728 1872 543 953 | 8499 |
+
+So the raw pictures are about half as speckled as the fleet's two nearest hulls, but they are not clean. Fixed in
+the shapes where it was cheap: wires are 0.04 m (were 0.025 m and broke into dots), the draft marks and the name's
+letters are gone, the dredge's bag is a chequer of 5 px cells rather than thin bands. Not fixed: the rails'
+stanchions and the depth-edge darkening on thin gear, which make most of what is left; that is the fleet painter's
+behaviour and the same on every hull.
 
 ## Checks: met / not met
 
@@ -96,8 +117,8 @@ so it adds no colour. After it, check E4 counts 0 at every heading, every gear s
 | E1 tones on the master palette or a fleet ramp | PASS, 0 additions | PASS, 0 additions |
 | E2 no `dith` > 0, `KEYLINE_DEFAULT` false, `BAYER` exported | PASS | PASS |
 | E3 every colour in every picture on the list | PASS | PASS |
-| E4 no isolated pixel, no one-pixel hole | PASS, 0 everywhere | PASS, 0 everywhere |
-| E5 fits the cell, 8 headings x 8 rock frames, no opaque border pixel | PASS, margins L 45 T 32 R 45 B 54 | PASS, margins L 45 T 70 R 45 B 61 |
+| E4 no isolated pixel, no one-pixel hole (the rig's own pictures, after the despeckle pass; raw counts above) | PASS, 0 | PASS, 0 |
+| E5 fits the cell, 8 headings x 8 rock frames, no opaque border pixel | PASS, margins L 45 T 32 R 45 B 54 | PASS, margins L 29 T 79 R 29 B 52 |
 | E6 ramps | hull 12, room 6 | hull 11, room 6 |
 | `boat-wear.mjs` block / clean / tables / shapes / outline / steps | all pass | all pass |
 | `boat-wear.mjs --base main` | cannot compare: the rig is not on `main` (see below) | the same |
@@ -110,10 +131,14 @@ so it adds no colour. After it, check E4 counts 0 at every heading, every gear s
   (wear at every clean step draws what no wear draws: 0 px move on both) is the part that applies.
 - **Night (proof 8)**: skipped. Neither rig renders a time of day (no night, dusk or time-of-day option in either
   file); lamps are positions only (`anchors.nav`, `searchlights`, `workLights`).
-- **Dredge in between**: the dredge is one rigid piece. Between `dredgePort` 0.5 and 0.75 its bag passes through the
-  taffrail for a few frames, and from 0.75 to 1 it hangs below the transom before it is gone at 1. The ends (0 and 1)
-  are clean; the in-between wants a real animation pass.
-- **The dragger's accommodation is the seiner's**, one berth fewer. It reads right, but it is not a second design.
+- **Dredge in between**: the dredge is one rigid piece. It now goes over the taffrail as a see-saw on the rail and
+  does not pass through it (looked at, at 0.25, 0.4, 0.5, 0.6, 0.62 and 0.75); from 0.75 to 1 it hangs outside the
+  transom and is lowered, gone at 1. The bag does not sag or swing: that still wants an animation pass.
+- **The seiner's walk does not change with the net**: the walk file is one fixed plan. The stern strip abaft the
+  pile is walkable in it at every `net` value, though the net's tail lies across it while the net is paid out.
+- **The dragger's accommodation is the seiner's**, one berth fewer, and her house is the seiner's design (accepted
+  in review). One visible thing differs: her wheelhouse roof is the hull's colour with a deep visor over the front
+  glass; the seiner's is cream with a narrow brow.
 - **Wear has two marks a hull**, not more: the paint table has 14 slots and the limit is 16.
 
 ## Palette additions
@@ -148,6 +173,27 @@ Looked at, at 1x, and fixed:
 - dragger: the bag's ring rows were black and white stripes: now two near tones of iron; the shelter's back was a
   blank box from the port side: a window over the rail
 - deck plan: the title said port up; starboard is up
+
+Fixed after the first review of the draft:
+
+- seiner, the stern could not be walked: the working deck now runs to the taffrail with the net pile as a hole in
+  it (pile narrowed from 4.9 m to 4.1 m and ended 1.6 m short of the taffrail, was 0.45 m), so there is a lane each side of the
+  pile and a strip across the stern; the `stern_quarters` exclusion is gone
+- seiner, the net read as a tarp-covered hatch: now an uneven slumped heap in net tones, flaked in rows, with the
+  cork line as a string of cream floats (every fourth orange) down the port shoulder and the purse rings on their
+  ring bar down the starboard one; with `net` >= 0.5 the skiff is away (not drawn), and the white stubs on the
+  transom are gone
+- dragger, the dredges were near black and read as hatch covers: still two, now 2.5 m wide (were 2.1 m), a light
+  steel bail in a triangle to the tow eye, a bright cutting bar and pressure plate, and the ring bag as a chequer of
+  two steel tones; the gallows' legs now stand on the rail cap so the wider dredges lie clear inside the bulwark
+- dragger, the dredge clipped the rail between 0.5 and 1: new path (see "Dredge in between")
+- dragger, she looked as big as the 25 m side dragger: deck lowered 0.35 m (2.45 to 2.10) and the sheer 0.50 m
+  (bulwark 0.70 m amidships, was 0.85 m), house, mast and lamps with them; headroom below is now 1.65 m, as on the
+  side dragger; the shower's riser and the mirror were lowered to fit; all 30 builds still fit
+- both, the mess table was 0.46 m wide: now 0.58 m x 1.48 m;
+  wider than that closes the gap to the inboard bench
+- wear on the dragger: the scuffs were re-set for the lower topsides (scum to 0.39 m over the boot top, scuffs from
+  0.45 m to just under the strake)
 
 ## Diffs of the copied tools
 
@@ -271,27 +317,25 @@ the wheel waits on `helm_idle.wheelOpts`, as on the fleet.
   only from the starboard headings.
 - Dragger: the tow wires from the winch to the gallows heads cross the whole working deck in the air. True to the
   boat, but they cross the hatch and the table in the picture.
-- Both: the wheelhouse and deckhouse are one family (same windows, same ports). The hulls differ by silhouette and
-  gear, not by house.
+- Both: the deckhouse is one design (accepted). The dragger's roof colour and visor are the only house difference.
+- Seiner: the lanes beside the net pile are 1.0 to 1.3 m of deck a side (0.5 to 0.8 m for the walker's centre) and
+  the strip across the stern is 1.0 m; enough to walk, tight for two to pass.
+- Dragger: the aisle between the two stowed dredges is 0.8 m of deck; the dredge reach points stand in it.
+- Dragger: she still carries 0.35 m more freeboard to the rail than the side dragger (1.85 m against 1.50 m).
 - Both: below the waterline is a plain boot; there is no propeller, rudder or keel detail.
 
-## Questions for the project lead
+## Settled in review (were questions)
 
-1. **Seiner size.** 27 m x 8 m, crew 7 (built), or 24 m (closer to the side dragger, less of a step up), or 30 m
-   (a clearer tier above). Recommended: keep 27 m; it sits between the 25 m side dragger and the 38 m stern trawler.
-2. **Scallop dragger size.** 22 m x 7 m, crew 6 (built), or 18 m inshore (one dredge a side is still right), or 27 m
-   offshore. Recommended: keep 22 m; it is the smallest of the big three and reads so in the line-up.
-3. **Crew and berths.** 7 and 6 with one berth each (built), or fewer berths with hot-bunking, or the same number on
-   both. Recommended: as built; berth count equals crew, as on the fleet's other ships.
-4. **Paint.** Seiner dark green over red oxide, dragger deep blue over a black boot (built; four more schemes each).
-   Recommended: as built; the two do not share a default with the rust-red side dragger or the grey stern trawler.
-5. **Is the seine skiff drivable later?** Today she is a part (`skiff` >= 0.5: her faces are gone) and
-   `anchors.skiff.launch` says where she takes the water. Choices: (a) stay a part; (b) become her own small hull rig
-   and Def, spawned at `launch`. Recommended: (b), later, as its own piece of work; the anchor is already there.
-6. **Which parts animate.** Built as states: seiner `net`, `boom`, `winch`, `hatch`, `skiff`, doors; dragger each
-   dredge, `blocks`, `winch`, `hatch`, doors. Choices: animate all; or only the signature ones first (seiner `net` and
-   `boom`; dragger the two dredges). Recommended: the signature ones first; the dredge's in-between frames need an
-   animation pass before they are shown close up.
+1. **Sizes stay**: seiner 27 m x 8 m, scallop dragger 22 m x 7 m.
+2. **Default paints stay**: seiner dark green, dragger deep blue.
+3. **Shared house design accepted**, with one visible difference on the dragger (her wheelhouse roof and visor).
+4. **The seine skiff becomes her own drivable hull later.** For now she stays a part; `anchors.skiff.launch` says
+   where she takes the water.
+5. **Animate the signature parts first**: skiff, net and boom on the seiner; dredges and gallows blocks on the
+   dragger.
+6. **Two dredges stay**, 2.5 m wide.
+
+Still open: crew and berths (7 and 6, one berth each, as built).
 
 ## What could not be verified here
 

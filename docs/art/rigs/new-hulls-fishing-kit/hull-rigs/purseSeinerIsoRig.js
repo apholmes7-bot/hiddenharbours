@@ -535,8 +535,8 @@
   const HATCHES = [ { id:'rsw_hatch_port_fwd', x:-0.95, y:-2.80 }, { id:'rsw_hatch_star_fwd', x:0.95, y:-2.80 },
                     { id:'rsw_hatch_port_aft', x:-0.95, y:-4.80 }, { id:'rsw_hatch_star_aft', x:0.95, y:-4.80 } ]
     .map(h=>Object.assign(h, { hw:0.70, hl:0.68, h:0.22, maxDeg:95 }));                 // the refrigerated seawater tanks' hatches, each hinged on its forward edge
-  const NETS  = { y0:-13.05, y1:-6.50, hx:2.45, h:2.05 };                               // the seine, stacked on the stern
-  const SKIFF = { len:6.00, hb:1.15, dep:0.95, y0:-13.15, pitch:5 };                    // the seine skiff, on the pile
+  const NETS  = { y0:-11.90, y1:-6.50, hx:2.05, h:2.05 };                               // the seine, stacked on the stern
+  const SKIFF = { len:6.00, hb:1.15, dep:0.95, y0:-12.00, pitch:5 };                    // the seine skiff, on the pile
   const QUARTER = { y:-12.90 };
   const TOTES = { x:-+(dwY(-3.2)-0.48).toFixed(2), y0:-3.65, y1:-2.75 };                          // fish totes stacked at the port bulwark
   const COIL  = { x:+(dwY(PUMP.y-1.40)-0.80).toFixed(2), y:PUMP.y-1.40, r:0.52 };                  // the suction hose, coiled on the deck abaft the pump
@@ -916,31 +916,36 @@
   //      shoulder and its purse rings down the starboard one; 1 paid out over the stern: a low remnant on the deck
   //      and the net's tail running over the taffrail to the water
   function netFaces(net, out){
-    const N=NETS, from=out.length, nT=NET_T.length, nS=NET_S.length;
-    const P=(i,j)=>{ const y=lerp(N.y0,N.y1,NET_T[i]), x=NET_S[j]*netHalf(y); return [x,y,DECK+N.h*netK(net)*NET_HY[i]*NET_HX[j]]; };
+    const N=NETS, from=out.length;
+    // a slumped heap, not a smooth mound: the same hump, cut finer, every point lifted or dropped by a fixed table so
+    // no two folds stand alike; the web lies flaked in athwartships folds, alternately lit and shaded
+    const TT=[0,0.05,0.16,0.27,0.38,0.49,0.60,0.71,0.82,0.92,1], SS=[-1,-0.80,-0.52,-0.22,0.10,0.42,0.72,0.90,1], nT=TT.length, nS=SS.length;
+    const hsh=(i,j)=>{ const v=Math.sin(i*12.9898+j*78.233)*43758.5453; return v-Math.floor(v); };
+    const P=(i,j)=>{ const y=lerp(N.y0,N.y1,TT[i]), x=SS[j]*netHalf(y), edge=(i===0||i===nT-1||j===0||j===nS-1);
+      const k=edge ? 0.80+0.30*hsh(i,j) : 0.78+0.34*hsh(i,j);
+      return [x+(edge?0:(hsh(j,i)-0.5)*0.16), y+(edge?0:(hsh(i+7,j)-0.5)*0.18), DECK+netH(x,y,net)*k]; };
     for(let i=0;i+1<nT;i++) for(let j=0;j+1<nS;j++){
       const a=P(i,j), b=P(i,j+1), c=P(i+1,j+1), d=P(i+1,j);
-      faceO(out,[a,b,c,d],'net',((i+j)%2?-0.9:-1.5)+(j===2?0.4:0),0,[0,0,1]); }
+      faceO(out,[a,b,c,d],'net',(i%2?-1.5:-0.5)+(hsh(i+3,j+5)<0.3?0.5:0),0,[0,0,1]); }
     for(let j=0;j+1<nS;j++){ const a=P(0,j), b=P(0,j+1);                                                       // the pile's after face
-      faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',-0.6,0,[0,-1,0]); }
+      faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',j%2?-0.9:-0.4,0,[0,-1,0]); }
     for(let j=0;j+1<nS;j++){ const a=P(nT-1,j), b=P(nT-1,j+1);                                                 // its forward face
       faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',j%2?-0.9:-0.4,0,[0,1,0]); }
     for(const j of [0,nS-1]) for(let i=0;i+1<nT;i++){ const a=P(i,j), b=P(i+1,j), s=j?1:-1;                    // its toes, port and starboard
       faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',(i%2?-0.3:-0.8),0,[s,0,0]); }
-    // the cork line: a row of floats bunched down the port shoulder
-    { const j=1, n=14;
-      for(let k=0;k<n;k++){ const t=lerp(0.06,0.90,(k+0.5)/n), y=lerp(N.y0,N.y1,t), x=NET_S[j]*netHalf(y), z=DECK+netH(x,y,net);
-        pushAll(out, box([x-0.04,y,z+0.07],[0.13,0.17,0.09],k%5===4?'safe':'cream',k%2?0.5:-0.2)); } }
-    // the purse rings: threaded on their ring bar down the starboard shoulder
-    { const j=4, ya=lerp(N.y0,N.y1,0.10), yb=lerp(N.y0,N.y1,0.86), at=(y)=>{ const x=NET_S[j]*netHalf(y); return [x+0.06,y,DECK+netH(x,y,net)+0.16]; };
-      pushAll(out, tube(at(ya),at((ya+yb)/2),0.04,'iron',0.4)); pushAll(out, tube(at((ya+yb)/2),at(yb),0.04,'iron',0.4));
-      for(let k=0;k<9;k++){ const p=at(lerp(ya,yb,(k+0.5)/9)); pushAll(out, box([p[0],p[1],p[2]-0.03],[0.14,0.05,0.14],'steel',k%2?0.6:0.1)); } }
+    // the cork line: a string of floats laid along the port shoulder, touching, every fourth one orange
+    { const n=17;
+      for(let k=0;k<n;k++){ const t=lerp(0.07,0.93,(k+0.5)/n), y=lerp(N.y0,N.y1,t), x=-0.80*netHalf(y), z=DECK+netH(x,y,net)*1.12;
+        pushAll(out, box([x-0.06,y,z+0.10],[0.17,0.145,0.12],k%4===3?'safe':'cream',k%2?0.7:0.1)); } }
+    // the purse rings: steel rings on their ring bar along the starboard shoulder
+    { const ya=lerp(N.y0,N.y1,0.08), yb=lerp(N.y0,N.y1,0.92), at=(y)=>{ const x=0.80*netHalf(y); return [x+0.06,y,DECK+netH(x,y,net)*1.12+0.20]; };
+      for(let k=0;k<4;k++) pushAll(out, tube(at(lerp(ya,yb,k/4)),at(lerp(ya,yb,(k+1)/4)),0.045,'iron',0.4));
+      for(let k=0;k<11;k++){ const p=at(lerp(ya,yb,(k+0.5)/11)); pushAll(out, box([p[0],p[1],p[2]-0.04],[0.17,0.06,0.17],'steel',k%2?0.9:0.3)); } }
     if(net>0.02){                                           // the tail: up the pile's after face, over the taffrail, down to the water
       const hw=1.30, zt=sheerU(0)+0.05, zEnd=lerp(zt-0.3, DWL-0.50, net), ya=N.y0+0.30, yr=-L/2+0.10;
       faceO(out,[[-hw,ya,DECK+0.10],[hw,ya,DECK+0.10],[hw,yr,zt],[-hw,yr,zt]],'net',0.2,0.02,[0,-0.5,1]);
       faceO(out,[[-hw,yr,zt],[hw,yr,zt],[hw,-L/2-0.12,zt],[-hw,-L/2-0.12,zt]],'net',0.6,0.02,[0,0,1]);
       faceO(out,[[-hw,-L/2-0.12,zt],[hw,-L/2-0.12,zt],[hw,-L/2-0.22,zEnd],[-hw,-L/2-0.22,zEnd]],'net',-0.4,0.02,[0,-1,0.1]);
-      for(let k=0;k<4;k++) pushAll(out, box([-hw+0.10,-L/2-0.26,lerp(zt-0.25,zEnd+0.15,k/3)],[0.13,0.09,0.15],'cream',k%2?0.5:-0.2));
     }
     stampTags(out, from, out.length, 'main_deck', 'fit');
     for(let i=from;i<out.length;i++) out[i].tag=4;
@@ -952,7 +957,7 @@
   const skiffSeat=(net)=>{ const Sk=SKIFF, a=Sk.pitch*DEG*netK(net), za=DECK+netH(0,Sk.y0+0.9,net), zb=DECK+netH(0,Sk.y0+Sk.len*0.78,net);
     return { a, z0:Math.max(za,zb-Sk.len*0.55*Math.sin(a))+0.02 }; };
   function skiffFaces(sk, net, out){
-    if(sk>=0.5) return;
+    if(sk>=0.5 || net>=0.5) return;                       // launched; and she takes the net's end with her, so a paid-out net means she is away
     const Sk=SKIFF, from=out.length, St=skiffSeat(net), c=Math.cos(St.a), sn=Math.sin(St.a);
     const xf=(p)=>[p[0], Sk.y0+p[1]*c-p[2]*sn, St.z0+p[1]*sn+p[2]*c];
     // stations: [y, sheer half, bottom half, keel rise]
@@ -1057,7 +1062,7 @@
   }
   const _asm=new Map();
   function assemble(s){
-    const key=[s.skiff>=0.5?1:0,r3(s.net),r3(s.boom),Math.round(((s.winch%360)+360)%360*10)/10,r3(s.hatch)].join('|');
+    const key=[(s.skiff>=0.5||s.net>=0.5)?1:0,r3(s.net),r3(s.boom),Math.round(((s.winch%360)+360)%360*10)/10,r3(s.hatch)].join('|');
     if(_asm.has(key)) return _asm.get(key);
     const dyn=[], SH=[];
     netFaces(s.net, dyn);
@@ -1175,7 +1180,7 @@
         }
       }
     }
-    return _despeckle(out);
+    return opts.despeckle===false ? out : _despeckle(out);   // despeckle:false is for counting what the pass removes
   }
   // No single isolated pixels (the art rule): a pixel with no neighbour of its own tone among the eight round it
   // takes the tone most of its neighbours have (the first of them, on a tie), or goes clear if it stands alone; a
@@ -1472,7 +1477,7 @@
                  shower:{ x0:-BL.hx, x1:-1.85, y0:3.44, y1:4.19 }, toilet:{ x:-2.20, y:5.95 }, basin:{ x:-1.25, y:6.22 }, washer:{ x0:-BL.hx, x1:-2.00, y0:4.45, y1:5.05 } };
   const STORES = { x0:1.62, x1:BL.hx, y0:3.30, y1:BL.y1 };                // the dry stores locker, outboard of the stair
   // the mess: a table fore and aft on the starboard side, a settee outboard and across the aft wall, a bench inboard
-  const MESS = { table:{ x0:0.92, x1:1.38, y0:1.12, y1:2.60 }, bench:{ x0:0.42, x1:0.72, y0:1.12, y1:2.60 }, setteeX:1.45, aftY:0.98,
+  const MESS = { table:{ x0:0.84, x1:1.42, y0:1.12, y1:2.60 }, bench:{ x0:0.42, x1:0.72, y0:1.12, y1:2.60 }, setteeX:1.45, aftY:0.98,
     seats:[ [1.64,1.30],[1.64,1.86],[1.64,2.42],[1.20,0.83],[0.70,0.83],[0.57,1.50],[0.57,2.22] ] };
   const GALLEY = { y:5.92, range:[-0.45,0.40], fridge:{ x0:1.14, x1:1.82 }, pantry:{ x0:0.44, x1:1.10 } };
   function buildRooms(){
@@ -1731,7 +1736,7 @@
           note:'the wheel stands in the wheelhouse, which is a room: partFaces(\'wheel\') returns its faces from interiorFaces(). It is drawn amidships; there is no steer state.' },
         { id:'skiff', group:'tag', tag:2, state:'skiff', lv:'rigging', ro:'part', length:SKIFF.len, beam:q3(2*SKIFF.hb), depth:SKIFF.dep,
           seat:nlV([0,SKIFF.y0,skiffSeat(0).z0]), pitch_deg:SKIFF.pitch,
-          note:'skiff 0..1: under 0.5 the seine skiff rides on the pile, her transom at seat, her bow forward and up by pitch_deg; from 0.5 she is launched and her faces are gone '+
+          note:'skiff 0..1: under 0.5 the seine skiff rides on the pile, her transom at seat, her bow forward and up by pitch_deg; from 0.5 she is launched and her faces are gone; she takes the net’s end with her, so she is also gone while state net is 0.5 or more '+
             '(the game puts her in the water as her own boat). She settles with the pile: as state net pays out she comes down to the deck.' },
         { id:'net', group:'tag', tag:4, state:'net', lv:'main_deck', ro:'fit', stack:{ y0:NETS.y0, y1:NETS.y1, halfW:NETS.hx, height:NETS.h },
           note:'net 0..1: 0 the seine is stacked on the stern, '+NETS.h+' m high, the cork line down its port shoulder and the purse rings down its starboard one; 1 the pile is down to a tenth and the net’s tail runs over the taffrail to the water' },
@@ -1759,19 +1764,20 @@
       P.push([q3(inner(y1)),q3(y1)]); return P; };
     const mirror=(poly)=>poly.map(p=>[-p[0],p[1]]).reverse();
     // -- the working deck: from the pile's forward face to the house's aft wall --
-    const yS=q3(NETS.y1+R+0.05), yAd=q3(HYa-R-0.08);
+    const yPf=q3(NETS.y1+R+0.05), yS=q3(yOf(U0)+0.30+R), yAd=q3(HYa-R-0.08);   // the pile's forward face; the taffrail; the house
     const Wn=WINCH, pumpXo=dwY(PUMP.y)-0.28, pumpXi=pumpXo-PUMP.in, davX=dwY(DAVIT.y)-DAVIT.in;
     const rowHole=(y)=>nlGrow(-(0.95+0.70+0.06), y-0.68-0.06, 0.95+0.70+0.06, y+0.68+0.06, R);
     const toteX=TOTES.x, coil=COIL;
     areas.push({ id:'work_deck', cut:'deck', z:DECK, poly:nlSimplify(nlSide(half, yS, yAd, 14)),
-      holes:[ nlGrow(-(Wn.drumX+Wn.drumHx+0.42),Wn.y-Wn.hy,Wn.drumX+Wn.drumHx+0.42,Wn.y+Wn.hy,R),
+      holes:[ nlGrow(-NETS.hx,NETS.y0,NETS.hx,NETS.y1,R),
+              nlGrow(-(Wn.drumX+Wn.drumHx+0.42),Wn.y-Wn.hy,Wn.drumX+Wn.drumHx+0.42,Wn.y+Wn.hy,R),
               nlGrow(-0.26,MAST.y-0.26,0.26,MAST.y+0.26,R),
               rowHole(HATCHES[0].y), rowHole(HATCHES[2].y),
               nlGrow(pumpXi-1.05,PUMP.y-PUMP.hy,pumpXo,PUMP.y+PUMP.hy,R),
               nlGrow(coil.x-coil.r,coil.y-coil.r,coil.x+coil.r,coil.y+coil.r,R),
               nlGrow(davX-0.75,DAVIT.y-DAVIT.hy-0.15,davX+0.15,DAVIT.y+DAVIT.hy+0.15,R),
               nlGrow(toteX-0.31,TOTES.y0-0.38,toteX+0.31,TOTES.y1+0.38,R) ],
-      note:'the working deck from the seine’s pile to the house: the mast and the purse winch abaft the house, the purse davit at the starboard rail, the four tank hatches (a hole for each pair), '+
+      note:'the working deck from the taffrail to the house: a walkway either side of the seine’s pile and a strip across the stern abaft it (the pile is a hole), then the mast and the purse winch abaft the house, the purse davit at the starboard rail, the four tank hatches (a hole for each pair), '+
         'the fish pump with its dewatering box and chute to starboard, the suction hose’s coil abaft it, the totes at the port bulwark. The holes are those, grown by the walker’s radius.' });
     // -- the side decks past the house: BOTH sides --
     { const inner=()=>HXl+0.08+R, yA=HYa-0.40, yB=HYf+0.60, P=nlSimplify(sidePoly(inner, yA, yB, 12, half));
@@ -1832,7 +1838,7 @@
         poly:[[x0,y0],[x1,y0],[x1,d0],[-0.15,d0],[-0.15,d1],[x1,d1],[x1,y1],[x0,y1]], holes:[],
         note:'the head, through its doorway in the inboard partition (no leaf: an open doorway, '+q3(Hd.doorY1-Hd.doorY0)+' m): the shower aft, the washer-dryer and the toilet on the ship’s side, the basin forward' }); }
     const aAt=(id)=>areas.find(a=>a.id===id);
-    const spawnAt=[-2.30, q3(yS+0.12)];
+    const spawnAt=[-2.30, q3(yPf+0.12)];
     const fdPiece=(x,y)=>fd.areas.find(a=>nlPip([x,y],a.poly) && !a.holes.some(h=>nlPip([x,y],h)));
     const wl=[0,q3(WINDLASS_Y-0.36-R-0.20)], wlA=fdPiece(wl[0],wl[1]);
     const hatchX=q3(0.95+0.70+0.06+R+0.14);
@@ -1853,11 +1859,11 @@
         note:'the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, the purse lines leading out to the davit on his right' },
       { id:'purse_davit', action:'haul', label:'Purse davit', prompt:'Take the rings aboard', state:'winch', at:nlPt({ x:railAt(DAVIT.y).x+DAVIT.out, y:DAVIT.y, z:DAVIT.zt-0.34 }), reach:{ x:q3(davX-0.75-R-0.12), y:DAVIT.y, z:DECK }, area:'work_deck',
         note:'the rings come up to the davit’s two blocks at the starboard rail; the ring hand stands inboard of its strut' },
-      { id:'seine', action:'shoot_haul', label:'Seine net', prompt:'Let go · dry up the net', state:'net', at:nlPt({ x:0, y:NETS.y1-0.6, z:DECK+NETS.h*0.8 }), reach:{ x:0, y:q3(yS+0.10), z:DECK }, area:'work_deck',
+      { id:'seine', action:'shoot_haul', label:'Seine net', prompt:'Let go · dry up the net', state:'net', at:nlPt({ x:0, y:NETS.y1-0.6, z:DECK+NETS.h*0.8 }), reach:{ x:0, y:q3(yPf+0.10), z:DECK }, area:'work_deck',
         note:'from the deck at the pile’s forward face, under the power block: the stackers’ place' },
-      { id:'power_block', action:'use', label:'Power block', prompt:'Top · lower the boom', state:'boom', at:nlPt(blk), reach:{ x:-1.20, y:q3(yS+0.10), z:DECK }, area:'work_deck',
+      { id:'power_block', action:'use', label:'Power block', prompt:'Top · lower the boom', state:'boom', at:nlPt(blk), reach:{ x:-1.20, y:q3(yPf+0.10), z:DECK }, area:'work_deck',
         note:'the boom’s and the block’s hydraulic controls: worked from the deck to port of the pile’s face' },
-      { id:'skiff', action:'use', label:'Seine skiff', prompt:'Let the skiff go · take her aboard', state:'skiff', at:nlPt({ x:0, y:SKIFF.y0+SKIFF.len*0.5, z:skiffSeat(0).z0+SKIFF.dep }), reach:{ x:1.20, y:q3(yS+0.10), z:DECK }, area:'work_deck',
+      { id:'skiff', action:'use', label:'Seine skiff', prompt:'Let the skiff go · take her aboard', state:'skiff', at:nlPt({ x:0, y:SKIFF.y0+SKIFF.len*0.5, z:skiffSeat(0).z0+SKIFF.dep }), reach:{ x:1.20, y:q3(yPf+0.10), z:DECK }, area:'work_deck',
         note:'the skiff’s pelican hook is let go from the deck at the pile’s face; she slides off the stern with the net’s end (anchors.skiff.launch is where she takes the water)' },
       { id:'fish_pump', action:'use', label:'Fish pump', prompt:'Pump the fish aboard', at:nlPt({ x:pumpXo-0.36, y:PUMP.y, z:DECK+0.72 }), reach:{ x:q3(pumpXo-0.55), y:q3(PUMP.y+PUMP.hy+R+0.10), z:DECK }, area:'work_deck',
         note:'the pump’s valve chest is on its forward side; the fish run from the dewatering box down the chute to the open tank hatches' },
@@ -1892,8 +1898,7 @@
     const dav=railAt(DAVIT.y);
     const _excluded=[
       { id:'wheelhouse_top', of:'area', z:ROOFZ, reason:'the wheelhouse top: the radar, the searchlight, the horn, the dome and the aerial; no way up, not a standing surface.' },
-      { id:'net_stow', of:'area', z:DECK, reason:'the stern under the seine’s pile, abaft y '+yS+': '+q3(NETS.y1-NETS.y0)+' m of net '+NETS.h+' m high, the skiff on it. Closed whether the net is aboard or paid out (the walk does not change with state net).' },
-      { id:'stern_quarters', of:'area', z:DECK, reason:'the deck beside the pile, either side: '+q3(dwY(-9)-NETS.hx)+' m between the net and the bulwark, the quarter bollards in it.' },
+      { id:'net_stow', of:'area', z:DECK, reason:'the deck under the seine’s pile, y '+NETS.y0+' .. '+NETS.y1+', '+NETS.hx+' m either side of the centreline: '+NETS.h+' m of net, the skiff on it. A hole in work_deck whether the net is aboard or paid out (the walk does not change with state net); the walkways beside it and the strip abaft it are walked.' },
       { id:'skiff_sole', of:'area', reason:'the seine skiff’s sole: she is a part of this hull while aboard (partFaces(\'skiff\')), not a deck; nobody stands in her on the pile.' },
       { id:'lookout', of:'area', reason:'the lookout platform on the mast at '+MAST.plat+' m: drawn with its rail and searchlight; no climb to it is walked (it waits on a ladder clip).', waitsOn:['ladderOn'] },
       { id:'house_ladder', of:'climb', kind:'ladder', reason:'the ladder up the house’s aft wall to the boat deck, to starboard of the mast (x 0.92 .. 1.36): drawn, not walked; the boat deck is reached through the wheelhouse.', waitsOn:['ladderOn'] },

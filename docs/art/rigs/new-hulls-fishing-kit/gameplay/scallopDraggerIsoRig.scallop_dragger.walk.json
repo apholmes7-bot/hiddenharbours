@@ -5,14 +5,14 @@
  "hull": "scallop_dragger",
  "label": "Scallop Dragger · 22 m",
  "kind": "ship",
- "derivedFromRigSha256": "36dc6e9db8917933ed72061bfbb44620d202d910ec02cbf17e3b6e0c2747110b",
+ "derivedFromRigSha256": "9f93dd59557dd0f9491811475b4a1faa66fd8290cb110ad2bf2e2a590dba2a17",
  "authoring": "Written by the rig: ScallopDraggerIso.byId('scallop_dragger').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 22,
  "beam_m": 7,
  "DWL": 0.95,
- "cockpitZ": 2.45,
+ "cockpitZ": 2.1,
  "cell": {
   "W": 864,
   "H": 768,
@@ -80,70 +80,70 @@
    {
     "id": "work_deck",
     "cut": "deck",
-    "z": 2.45,
+    "z": 2.1,
     "poly": [
      [
-      2.187,
+      2.18,
       -10.206
      ],
      [
-      2.397,
+      2.395,
       -8.707
      ],
      [
-      2.482,
+      2.481,
       -7.957
      ],
      [
-      2.644,
+      2.646,
       -5.708
      ],
      [
-      2.674,
+      2.676,
       -4.958
      ],
      [
-      2.732,
+      2.736,
       -2.709
      ],
      [
-      2.732,
+      2.736,
       -0.46
      ],
      [
-      2.727,
+      2.73,
       0.29
      ],
      [
-      -2.727,
+      -2.73,
       0.29
      ],
      [
-      -2.732,
+      -2.736,
       -0.46
      ],
      [
-      -2.732,
+      -2.736,
       -2.709
      ],
      [
-      -2.674,
+      -2.676,
       -4.958
      ],
      [
-      -2.644,
+      -2.646,
       -5.708
      ],
      [
-      -2.482,
+      -2.481,
       -7.957
      ],
      [
-      -2.397,
+      -2.395,
       -8.707
      ],
      [
-      -2.187,
+      -2.18,
       -10.206
      ]
     ],
@@ -222,19 +222,19 @@
      ],
      [
       [
-       -3.373,
+       -3.376,
        -4.88
       ],
       [
-       -1.913,
+       -1.916,
        -4.88
       ],
       [
-       -1.913,
+       -1.916,
        -1.62
       ],
       [
-       -3.373,
+       -3.376,
        -1.62
       ]
      ],
@@ -258,110 +258,38 @@
      ],
      [
       [
-       -2.83,
+       -3.13,
        -9.79
       ],
       [
-       -0.27,
+       -0.17,
        -9.79
       ],
       [
-       -0.27,
+       -0.17,
        -5.57
       ],
       [
-       -2.83,
-       -5.57
-      ]
-     ],
-     [
-      [
-       0.27,
-       -9.79
-      ],
-      [
-       2.83,
-       -9.79
-      ],
-      [
-       2.83,
-       -5.57
-      ],
-      [
-       0.27,
+       -3.13,
        -5.57
       ]
      ],
      [
       [
-       -2.961,
-       -10.2
+       0.17,
+       -9.79
       ],
       [
-       -2.061,
-       -10.2
+       3.13,
+       -9.79
       ],
       [
-       -2.061,
-       -9.3
+       3.13,
+       -5.57
       ],
       [
-       -2.961,
-       -9.3
-      ]
-     ],
-     [
-      [
-       2.061,
-       -10.2
-      ],
-      [
-       2.961,
-       -10.2
-      ],
-      [
-       2.961,
-       -9.3
-      ],
-      [
-       2.061,
-       -9.3
-      ]
-     ],
-     [
-      [
-       -3.268,
-       -7.35
-      ],
-      [
-       -2.368,
-       -7.35
-      ],
-      [
-       -2.368,
-       -6.45
-      ],
-      [
-       -3.268,
-       -6.45
-      ]
-     ],
-     [
-      [
-       2.368,
-       -7.35
-      ],
-      [
-       3.268,
-       -7.35
-      ],
-      [
-       3.268,
-       -6.45
-      ],
-      [
-       2.368,
-       -6.45
+       0.17,
+       -5.57
       ]
      ]
     ],
@@ -370,34 +298,34 @@
    {
     "id": "house_alley_star",
     "cut": "deck",
-    "z": 2.45,
+    "z": 2.1,
     "poly": [
      [
       2.21,
       0.2
      ],
      [
-      2.729,
+      2.732,
       0.2
      ],
      [
-      2.683,
+      2.684,
       2.533
      ],
      [
-      2.658,
+      2.659,
       3.117
      ],
      [
-      2.526,
+      2.525,
       5.45
      ],
      [
-      2.421,
+      2.419,
       6.033
      ],
      [
-      2.203,
+      2.199,
       7.2
      ],
      [
@@ -406,39 +334,39 @@
      ]
     ],
     "holes": [],
-    "note": "the starboard side deck, between the house and the bulwark: 1.281 m wide at the house’s aft wall, 0.874 m at its front"
+    "note": "the starboard side deck, between the house and the bulwark: 1.284 m wide at the house’s aft wall, 0.871 m at its front"
    },
    {
     "id": "house_alley_port",
     "cut": "deck",
-    "z": 2.45,
+    "z": 2.1,
     "poly": [
      [
       -2.21,
       7.2
      ],
      [
-      -2.203,
+      -2.199,
       7.2
      ],
      [
-      -2.421,
+      -2.419,
       6.033
      ],
      [
-      -2.526,
+      -2.525,
       5.45
      ],
      [
-      -2.658,
+      -2.659,
       3.117
      ],
      [
-      -2.683,
+      -2.684,
       2.533
      ],
      [
-      -2.729,
+      -2.732,
       0.2
      ],
      [
@@ -452,14 +380,14 @@
    {
     "id": "well_deck",
     "cut": "deck",
-    "z": 2.45,
+    "z": 2.1,
     "poly": [
      [
-      2.256,
+      2.253,
       6.91
      ],
      [
-      2.059,
+      2.055,
       7.99
      ],
      [
@@ -471,11 +399,11 @@
       7.171
      ],
      [
-      -2.209,
+      -2.204,
       7.169
      ],
      [
-      -2.256,
+      -2.253,
       6.91
      ]
     ],
@@ -490,10 +418,10 @@
      "axis": "y",
      "a0": 7.15,
      "a1": 8.25,
-     "z0": 2.45,
-     "z1": 3.881
+     "z0": 2.1,
+     "z1": 3.381
     },
-    "zMid": 3.165,
+    "zMid": 2.74,
     "cutHi": "deck",
     "cutLo": "deck",
     "poly": [
@@ -524,36 +452,40 @@
      "axis": "y",
      "a0": 8.48,
      "a1": 9.14,
-     "z0": 3.877,
-     "z1": 3.905
+     "z0": 3.377,
+     "z1": 3.406
     },
     "poly": [
      [
-      2.323,
+      2.322,
       8.48
      ],
      [
-      2.323,
+      2.322,
       8.937
      ],
      [
-      2.319,
+      2.317,
       8.988
      ],
      [
-      2.195,
+      2.193,
       9.14
      ],
      [
-      -2.195,
+      -2.193,
       9.14
      ],
      [
-      -2.319,
+      -2.317,
       8.988
      ],
      [
-      -2.323,
+      -2.322,
+      8.937
+     ],
+     [
+      -2.322,
       8.48
      ]
     ],
@@ -621,33 +553,33 @@
     "ramp": {
      "axis": "y",
      "a0": 9.14,
-     "a1": 11.37,
-     "z0": 3.92,
-     "z1": 4.541
+     "a1": 11.36,
+     "z0": 3.42,
+     "z1": 4.039
     },
     "poly": [
      [
-      2.195,
+      2.193,
       9.14
      ],
      [
-      0.566,
-      11.073
+      0.622,
+      11.007
      ],
      [
-      0.302,
-      11.37
+      0.309,
+      11.36
      ],
      [
-      -0.302,
-      11.37
+      -0.309,
+      11.36
      ],
      [
-      -1.789,
-      9.636
+      -1.779,
+      9.645
      ],
      [
-      -2.195,
+      -2.193,
       9.14
      ]
     ],
@@ -730,7 +662,7 @@
    {
     "id": "house_doorway",
     "cut": "deck",
-    "z": 2.45,
+    "z": 2.1,
     "poly": [
      [
       -1.12,
@@ -756,7 +688,7 @@
    {
     "id": "house_sole",
     "cut": "house",
-    "z": 2.47,
+    "z": 2.12,
     "headroom": 2.37,
     "poly": [
      [
@@ -811,10 +743,10 @@
      "axis": "y",
      "a0": 3.3,
      "a1": 5.3,
-     "z0": 2.47,
-     "z1": 4.98
+     "z0": 2.12,
+     "z1": 4.63
     },
-    "zMid": 3.725,
+    "zMid": 3.375,
     "cutHi": "bridge",
     "cutLo": "house",
     "poly": [
@@ -847,9 +779,9 @@
      "a0": 3.2,
      "a1": 5,
      "z0": 0.35,
-     "z1": 2.47
+     "z1": 2.12
     },
-    "zMid": 1.41,
+    "zMid": 1.235,
     "cutHi": "house",
     "cutLo": "below",
     "poly": [
@@ -876,7 +808,7 @@
    {
     "id": "wheelhouse",
     "cut": "bridge",
-    "z": 4.98,
+    "z": 4.63,
     "headroom": 1.96,
     "poly": [
      [
@@ -926,7 +858,7 @@
    {
     "id": "wheelhouse_doorway",
     "cut": "deck",
-    "z": 4.96,
+    "z": 4.61,
     "poly": [
      [
       0.78,
@@ -952,7 +884,7 @@
    {
     "id": "boat_deck",
     "cut": "deck",
-    "z": 4.96,
+    "z": 4.61,
     "poly": [
      [
       -0.44,
@@ -978,7 +910,7 @@
     "id": "below_sole",
     "cut": "below",
     "z": 0.35,
-    "headroom": 2,
+    "headroom": 1.65,
     "poly": [
      [
       -0.16,
@@ -1014,13 +946,13 @@
      ]
     ],
     "holes": [],
-    "note": "the crew’s deck: the aisle between the berths’ ends (three to port, three to starboard), the lobby at the stair’s foot with the dry stores’ doors, then forward past the head’s door to the bookshelf. 2 m under the deck plate."
+    "note": "the crew’s deck: the aisle between the berths’ ends (three to port, three to starboard), the lobby at the stair’s foot with the dry stores’ doors, then forward past the head’s door to the bookshelf. 1.65 m under the deck plate."
    },
    {
     "id": "head_sole",
     "cut": "below",
     "z": 0.35,
-    "headroom": 2,
+    "headroom": 1.65,
     "poly": [
      [
       -1.62,
@@ -1068,14 +1000,14 @@
    "y": 0.6,
    "x0": -1.35,
    "x1": -0.45,
-   "z0": 2.5,
-   "z1": 4.45,
-   "sillZ": 2.45,
+   "z0": 2.15,
+   "z1": 4.1,
+   "sillZ": 2.1,
    "hinge": {
     "x": -1.35,
     "y": 0.585,
-    "z0": 2.5,
-    "z1": 4.45,
+    "z0": 2.15,
+    "z1": 4.1,
     "side": "port"
    },
    "maxDeg": 110,
@@ -1141,14 +1073,14 @@
     "y": 0.6,
     "x0": -1.35,
     "x1": -0.45,
-    "z0": 2.5,
-    "z1": 4.45,
-    "sillZ": 2.45,
+    "z0": 2.15,
+    "z1": 4.1,
+    "sillZ": 2.1,
     "hinge": {
      "x": -1.35,
      "y": 0.585,
-     "z0": 2.5,
-     "z1": 4.45,
+     "z0": 2.15,
+     "z1": 4.1,
      "side": "port"
     },
     "maxDeg": 110,
@@ -1213,14 +1145,14 @@
     "y": 3,
     "x0": 0.55,
     "x1": 1.2,
-    "z0": 5.01,
-    "z1": 6.85,
-    "sillZ": 4.96,
+    "z0": 4.66,
+    "z1": 6.5,
+    "sillZ": 4.61,
     "hinge": {
      "x": 1.2,
      "y": 2.985,
-     "z0": 5.01,
-     "z1": 6.85,
+     "z0": 4.66,
+     "z1": 6.5,
      "side": "starboard"
     },
     "maxDeg": 105,
@@ -1283,20 +1215,20 @@
    {
     "level": "house",
     "name": "the mess and the galley",
-    "soleZ": 2.47,
-    "ceilingZ": 4.84
+    "soleZ": 2.12,
+    "ceilingZ": 4.49
    },
    {
     "level": "bridge",
     "name": "the wheelhouse",
-    "soleZ": 4.98,
-    "ceilingZ": 6.94
+    "soleZ": 4.63,
+    "ceilingZ": 6.59
    },
    {
     "level": "below",
     "name": "the crew’s deck: six berths, the head, the dry stores",
     "soleZ": 0.35,
-    "ceilingZ": 2.35
+    "ceilingZ": 2
    }
   ],
   "fitCheck": "qa.fitCheck",
@@ -1309,39 +1241,39 @@
    "main_deck": {
     "deck": "deck",
     "kind": "open",
-    "soleZ": 2.45,
+    "soleZ": 2.1,
     "ceilZ": null,
     "open": true
    },
    "house": {
     "deck": "house",
     "kind": "hard",
-    "soleZ": 2.47,
-    "ceilZ": 4.84
+    "soleZ": 2.12,
+    "ceilZ": 4.49
    },
    "bridge": {
     "deck": "bridge",
     "kind": "hard",
-    "soleZ": 4.98,
-    "ceilZ": 6.94
+    "soleZ": 4.63,
+    "ceilZ": 6.59
    },
    "below": {
     "deck": "below",
     "kind": "hard",
     "soleZ": 0.35,
-    "ceilZ": 2.35
+    "ceilZ": 2
    },
    "foredeck": {
     "deck": "focsle_head",
     "kind": "open",
-    "soleZ": 3.881,
+    "soleZ": 3.381,
     "ceilZ": null,
     "open": true
    },
    "top": {
     "deck": "wheelhouse_top",
     "kind": "open",
-    "soleZ": 7.06,
+    "soleZ": 6.71,
     "ceilZ": null,
     "open": true
    }
@@ -1351,17 +1283,17 @@
   "helm": {
    "x": 0.3,
    "y": 5.2,
-   "z": 5.49
+   "z": 5.14
   },
   "wheel": {
    "x": 0.3,
    "y": 5.62,
-   "z": 5.77
+   "z": 5.42
   },
   "pilot": {
    "x": 0.3,
    "y": 5.64,
-   "z": 4.98
+   "z": 4.63
   },
   "berths": [
    {
@@ -1370,7 +1302,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (outboard)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       -2.54,
@@ -1396,7 +1328,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (outboard)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       -2.54,
@@ -1422,7 +1354,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (outboard)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       -2.54,
@@ -1448,7 +1380,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (inboard, at the aisle)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       0.42,
@@ -1474,7 +1406,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (inboard, at the aisle)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       0.42,
@@ -1500,7 +1432,7 @@
     "kind": "midberth",
     "topZ": 0.9,
     "head": "port (inboard, at the aisle)",
-    "deckheadZ": 2.35,
+    "deckheadZ": 2,
     "poly": [
      [
       0.42,
@@ -1525,22 +1457,22 @@
    "port": {
     "x": -1.76,
     "y": 4.8,
-    "z": 6.7
+    "z": 6.35
    },
    "star": {
     "x": 1.76,
     "y": 4.8,
-    "z": 6.7
+    "z": 6.35
    },
    "stern": {
     "x": 0,
     "y": -10.92,
-    "z": 3.85
+    "z": 3.35
    },
    "mast": {
     "x": 0,
     "y": 0.46,
-    "z": 10.6
+    "z": 10.25
    }
   },
   "searchlights": [
@@ -1548,13 +1480,13 @@
     "id": "searchlight_wheelhouse",
     "x": 1.1,
     "y": 6.15,
-    "z": 7.48
+    "z": 7.13
    },
    {
     "id": "searchlight_mast",
     "x": 0,
     "y": 0.6,
-    "z": 8.62
+    "z": 8.27
    }
   ],
   "workLights": [
@@ -1563,35 +1495,35 @@
     "aims": "aft, down over the working deck",
     "x": -0.8,
     "y": 0.1,
-    "z": 8.04
+    "z": 7.69
    },
    {
     "id": "worklight_star",
     "aims": "aft, down over the working deck",
     "x": 0.8,
     "y": 0.1,
-    "z": 8.04
+    "z": 7.69
    }
   ],
   "mast": {
    "x": 0,
    "y": 0.26,
-   "z0": 2.45,
-   "z1": 10.6,
-   "crosstreeZ": 8.2
+   "z0": 2.1,
+   "z1": 10.25,
+   "crosstreeZ": 7.85
   },
   "towWinch": [
    {
     "side": "port",
     "x": -0.62,
     "y": -0.85,
-    "z": 3.19
+    "z": 2.84
    },
    {
     "side": "starboard",
     "x": 0.62,
     "y": -0.85,
-    "z": 3.19
+    "z": 2.84
    }
   ],
   "gallows": [
@@ -1599,36 +1531,36 @@
     "side": "port",
     "feet": [
      [
-      -2.511,
+      -2.98,
       -9.75,
-      2.45
+      3.071
      ],
      [
-      -2.818,
+      -3.243,
       -6.9,
-      2.45
+      2.941
      ]
     ],
     "apex": [
-     -2.55,
+     -2.95,
      -9,
-     6.85
+     6.5
     ],
     "head": [
-     -1.55,
+     -1.65,
      -11.3,
-     6.6
+     6.25
     ],
     "block": [
      {
-      "x": -1.55,
+      "x": -1.65,
       "y": -11.3,
-      "z": 6.05
+      "z": 5.7
      },
      {
-      "x": -1.55,
+      "x": -1.65,
       "y": -11.615,
-      "z": 6.149
+      "z": 5.799
      }
     ]
    },
@@ -1636,36 +1568,36 @@
     "side": "starboard",
     "feet": [
      [
-      2.511,
+      2.98,
       -9.75,
-      2.45
+      3.071
      ],
      [
-      2.818,
+      3.243,
       -6.9,
-      2.45
+      2.941
      ]
     ],
     "apex": [
-     2.55,
+     2.95,
      -9,
-     6.85
+     6.5
     ],
     "head": [
-     1.55,
+     1.65,
      -11.3,
-     6.6
+     6.25
     ],
     "block": [
      {
-      "x": 1.55,
+      "x": 1.65,
       "y": -11.3,
-      "z": 6.05
+      "z": 5.7
      },
      {
-      "x": 1.55,
+      "x": 1.65,
       "y": -11.615,
-      "z": 6.149
+      "z": 5.799
      }
     ]
    }
@@ -1674,32 +1606,32 @@
    {
     "side": "port",
     "state": "dredgePort",
-    "width": 2.1,
+    "width": 2.5,
     "length": 3.6,
     "stowed": {
      "eye": {
-      "x": -1.55,
+      "x": -1.65,
       "y": -5.9,
-      "z": 2.61
+      "z": 2.26
      },
      "bar": {
-      "x": -1.55,
+      "x": -1.65,
       "y": -7.6,
-      "z": 2.63
+      "z": 2.28
      },
      "end": {
-      "x": -1.55,
+      "x": -1.65,
       "y": -9.5,
-      "z": 2.58
+      "z": 2.23
      }
     },
     "hung": [
-     -1.55,
+     -1.65,
      -11.3,
-     5.7
+     5.35
     ],
     "over": {
-     "x": -1.55,
+     "x": -1.65,
      "y": -11.3,
      "z": 0.95
     },
@@ -1708,32 +1640,32 @@
    {
     "side": "starboard",
     "state": "dredgeStar",
-    "width": 2.1,
+    "width": 2.5,
     "length": 3.6,
     "stowed": {
      "eye": {
-      "x": 1.55,
+      "x": 1.65,
       "y": -5.9,
-      "z": 2.61
+      "z": 2.26
      },
      "bar": {
-      "x": 1.55,
+      "x": 1.65,
       "y": -7.6,
-      "z": 2.63
+      "z": 2.28
      },
      "end": {
-      "x": 1.55,
+      "x": 1.65,
       "y": -9.5,
-      "z": 2.58
+      "z": 2.23
      }
     },
     "hung": [
-     1.55,
+     1.65,
      -11.3,
-     5.7
+     5.35
     ],
     "over": {
-     "x": 1.55,
+     "x": 1.65,
      "y": -11.3,
      "z": 0.95
     },
@@ -1743,32 +1675,32 @@
   "cullingTable": {
    "x": 2.15,
    "y": -3.4,
-   "z": 3.31,
+   "z": 2.96,
    "halfW": 0.6,
    "halfL": 1.05
   },
   "shucking": {
    "side": "port",
-   "roofZ": 4.65,
-   "benchZ": 3.35,
+   "roofZ": 4.3,
+   "benchZ": 3,
    "stations": [
     {
      "id": "shucking_station_1",
-     "x": -2.723,
+     "x": -2.726,
      "y": -4.1,
-     "z": 3.35
+     "z": 3
     },
     {
      "id": "shucking_station_2",
-     "x": -2.723,
+     "x": -2.726,
      "y": -3.25,
-     "z": 3.35
+     "z": 3
     },
     {
      "id": "shucking_station_3",
-     "x": -2.723,
+     "x": -2.726,
      "y": -2.4,
-     "z": 3.35
+     "z": 3
     }
    ]
   },
@@ -1777,14 +1709,14 @@
     "id": "bag_stack_1",
     "x": -1.55,
     "y": -5.25,
-    "z": 2.45,
+    "z": 2.1,
     "bags": 3
    },
    {
     "id": "bag_stack_2",
     "x": -2.25,
     "y": -5.25,
-    "z": 2.45,
+    "z": 2.1,
     "bags": 2
    }
   ],
@@ -1792,13 +1724,13 @@
    "id": "hold_hatch",
    "x": 0,
    "y": -2.9,
-   "z": 2.75,
+   "z": 2.4,
    "halfW": 0.8,
    "halfL": 0.7,
    "hinge": [
     0,
     -2.16,
-    2.75
+    2.4
    ]
   },
   "seats": [
@@ -1806,67 +1738,67 @@
     "id": "mess_seat_1",
     "x": 1.64,
     "y": 1.3,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_2",
     "x": 1.64,
     "y": 1.86,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_3",
     "x": 1.64,
     "y": 2.42,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_4",
     "x": 1.2,
     "y": 0.83,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_5",
     "x": 0.7,
     "y": 0.83,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_6",
     "x": 0.57,
     "y": 1.5,
-    "z": 2.92
+    "z": 2.57
    },
    {
     "id": "mess_seat_7",
     "x": 0.57,
     "y": 2.22,
-    "z": 2.92
+    "z": 2.57
    }
   ],
   "table": {
-   "x": 1.15,
+   "x": 1.13,
    "y": 1.86,
-   "z": 3.23,
-   "halfW": 0.23,
+   "z": 2.88,
+   "halfW": 0.29,
    "halfL": 0.74
   },
   "microwave": {
    "x": -1.57,
    "y": 6.18,
-   "z": 3.83
+   "z": 3.48
   },
   "rodRack": {
    "x": 0,
    "y": 3.98,
-   "z": 6.84,
+   "z": 6.49,
    "note": "a place on the wheelhouse deckhead for a rod rack; not drawn (no consumer on main)"
   },
   "windlass": {
    "x": 0,
    "y": 9.55,
-   "z": 4.433
+   "z": 3.934
   },
   "crew": [
    {
@@ -1904,12 +1836,12 @@
    "at": {
     "x": 0.3,
     "y": 5.2,
-    "z": 5.49
+    "z": 5.14
    },
    "reach": {
     "x": -0.3,
     "y": 5.2,
-    "z": 4.98
+    "z": 4.63
    },
    "area": "wheelhouse",
    "note": "seated in the helm chair: anchors.helm is the seat, anchors.wheel the hub, anchors.pilot the feet"
@@ -1924,12 +1856,12 @@
    "at": {
     "x": -0.9,
     "y": 0.6,
-    "z": 3.475
+    "z": 3.125
    },
    "reach": {
     "x": -0.9,
     "y": 0.17,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck"
   },
@@ -1943,12 +1875,12 @@
    "at": {
     "x": 0.875,
     "y": 3,
-    "z": 5.93
+    "z": 5.58
    },
    "reach": {
     "x": 0.875,
     "y": 3.51,
-    "z": 4.98
+    "z": 4.63
    },
    "area": "wheelhouse"
   },
@@ -2063,12 +1995,12 @@
    "at": {
     "x": 0,
     "y": -0.85,
-    "z": 3.19
+    "z": 2.84
    },
    "reach": {
     "x": 0,
     "y": -1.7,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, a wire leading aft to each gallows"
@@ -2080,14 +2012,14 @@
    "prompt": "Shoot · haul the dredge",
    "state": "dredgePort",
    "at": {
-    "x": -1.55,
+    "x": -1.65,
     "y": -7.6,
-    "z": 2.65
+    "z": 2.3
    },
    "reach": {
-    "x": -0.14,
+    "x": -0.1,
     "y": -7.6,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "from the aisle between the dredges, at the cutting bar"
@@ -2099,14 +2031,14 @@
    "prompt": "Shoot · haul the dredge",
    "state": "dredgeStar",
    "at": {
-    "x": 1.55,
+    "x": 1.65,
     "y": -7.6,
-    "z": 2.65
+    "z": 2.3
    },
    "reach": {
-    "x": 0.14,
+    "x": 0.1,
     "y": -7.6,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "as the port dredge"
@@ -2118,14 +2050,14 @@
    "prompt": "Swing the block",
    "state": "blocks",
    "at": {
-    "x": -1.55,
+    "x": -1.65,
     "y": -11.3,
-    "z": 6.05
+    "z": 5.7
    },
    "reach": {
     "x": -1,
     "y": -10.086,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "from the deck at the taffrail, under the gallows’ head; one state swings both blocks"
@@ -2137,14 +2069,14 @@
    "prompt": "Swing the block",
    "state": "blocks",
    "at": {
-    "x": 1.55,
+    "x": 1.65,
     "y": -11.3,
-    "z": 6.05
+    "z": 5.7
    },
    "reach": {
     "x": 1,
     "y": -10.086,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "as the port block"
@@ -2157,12 +2089,12 @@
    "at": {
     "x": 2.15,
     "y": -3.4,
-    "z": 3.31
+    "z": 2.96
    },
    "reach": {
     "x": 1.24,
     "y": -3.9,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "the dredge is dumped on the deck and the catch picked onto the table; the culler stands inboard of it"
@@ -2173,14 +2105,14 @@
    "label": "Shucking station",
    "prompt": "Shuck",
    "at": {
-    "x": -2.723,
+    "x": -2.726,
     "y": -4.1,
-    "z": 3.35
+    "z": 3
    },
    "reach": {
-    "x": -1.883,
+    "x": -1.886,
     "y": -4.1,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "a board and a bucket on the bench under the shelter: the shucker stands at the roof’s edge, facing outboard"
@@ -2191,14 +2123,14 @@
    "label": "Shucking station",
    "prompt": "Shuck",
    "at": {
-    "x": -2.723,
+    "x": -2.726,
     "y": -3.25,
-    "z": 3.35
+    "z": 3
    },
    "reach": {
-    "x": -1.883,
+    "x": -1.886,
     "y": -3.25,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "a board and a bucket on the bench under the shelter: the shucker stands at the roof’s edge, facing outboard"
@@ -2209,14 +2141,14 @@
    "label": "Shucking station",
    "prompt": "Shuck",
    "at": {
-    "x": -2.723,
+    "x": -2.726,
     "y": -2.4,
-    "z": 3.35
+    "z": 3
    },
    "reach": {
-    "x": -1.883,
+    "x": -1.886,
     "y": -2.4,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "a board and a bucket on the bench under the shelter: the shucker stands at the roof’s edge, facing outboard"
@@ -2230,12 +2162,12 @@
    "at": {
     "x": -1.55,
     "y": -5.25,
-    "z": 3.05
+    "z": 2.7
    },
    "reach": {
     "x": -0.91,
     "y": -5.25,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck"
   },
@@ -2248,12 +2180,12 @@
    "at": {
     "x": 0,
     "y": -2.9,
-    "z": 2.75
+    "z": 2.4
    },
    "reach": {
     "x": -1.23,
     "y": -2.9,
-    "z": 2.45
+    "z": 2.1
    },
    "area": "work_deck",
    "note": "the hold is not walked (see _excluded fish_hold)"
@@ -2266,12 +2198,12 @@
    "at": {
     "x": -0.03,
     "y": 6.18,
-    "z": 3.37
+    "z": 3.02
    },
    "reach": {
     "x": -0.03,
     "y": 5.61,
-    "z": 2.47
+    "z": 2.12
    },
    "area": "house_sole"
   },
@@ -2283,12 +2215,12 @@
    "at": {
     "x": -1.07,
     "y": 6.2,
-    "z": 3.4
+    "z": 3.05
    },
    "reach": {
     "x": -0.45,
     "y": 5.61,
-    "z": 2.47
+    "z": 2.12
    },
    "area": "house_sole",
    "note": "the sink is in the counter to port of the range, over the head of the wheelhouse stair’s flight: it is reached across the counter’s end"
@@ -2302,12 +2234,12 @@
    "at": {
     "x": 1.48,
     "y": 5.86,
-    "z": 3.47
+    "z": 3.12
    },
    "reach": {
     "x": 1.38,
     "y": 5.61,
-    "z": 2.47
+    "z": 2.12
    },
    "area": "house_sole"
   },
@@ -2320,12 +2252,12 @@
    "at": {
     "x": 0.77,
     "y": 5.92,
-    "z": 2.97
+    "z": 2.62
    },
    "reach": {
     "x": 0.77,
     "y": 5.61,
-    "z": 2.47
+    "z": 2.12
    },
    "area": "house_sole"
   },
@@ -2335,14 +2267,14 @@
    "label": "Mess table",
    "prompt": "Sit in",
    "at": {
-    "x": 1.15,
+    "x": 1.13,
     "y": 1.86,
-    "z": 3.23
+    "z": 2.88
    },
    "reach": {
     "x": 0.17,
     "y": 1.86,
-    "z": 2.47
+    "z": 2.12
    },
    "area": "house_sole",
    "waitsOn": [
@@ -2358,12 +2290,12 @@
    "at": {
     "x": 1.22,
     "y": 4.17,
-    "z": 5.93
+    "z": 5.58
    },
    "reach": {
     "x": 0.74,
     "y": 4.17,
-    "z": 4.98
+    "z": 4.63
    },
    "area": "wheelhouse"
   },
@@ -2375,12 +2307,12 @@
    "at": {
     "x": -0.35,
     "y": 6,
-    "z": 6.06
+    "z": 5.71
    },
    "reach": {
     "x": -0.35,
     "y": 5.54,
-    "z": 4.98
+    "z": 4.63
    },
    "area": "wheelhouse",
    "note": "the sounder and the sonar on the console: where the school is found"
@@ -2393,12 +2325,12 @@
    "at": {
     "x": 0,
     "y": 9.55,
-    "z": 4.433
+    "z": 3.934
    },
    "reach": {
     "x": 0,
     "y": 8.76,
-    "z": 3.889
+    "z": 3.389
    },
    "area": "focsle_deck_1c"
   },
@@ -2501,7 +2433,7 @@
    "pos": [
     0,
     11.15,
-    4.761
+    4.261
    ]
   },
   {
@@ -2510,7 +2442,7 @@
    "pos": [
     -0.95,
     8.8,
-    4.261
+    3.761
    ]
   },
   {
@@ -2519,25 +2451,25 @@
    "pos": [
     0.95,
     8.8,
-    4.261
+    3.761
    ]
   },
   {
    "id": "quarter_port",
    "type": "bollard",
    "pos": [
-    -2.363,
+    -2.357,
     -10.3,
-    2.85
+    2.5
    ]
   },
   {
    "id": "quarter_star",
    "type": "bollard",
    "pos": [
-    2.363,
+    2.357,
     -10.3,
-    2.85
+    2.5
    ]
   }
  ],
@@ -2546,19 +2478,19 @@
   {
    "id": "wheelhouse_top",
    "of": "area",
-   "z": 7.06,
+   "z": 6.71,
    "reason": "the wheelhouse top: the radar, the searchlight, the horn, the dome and the aerial; no way up, not a standing surface."
   },
   {
    "id": "stern_quarters",
    "of": "area",
-   "z": 2.45,
+   "z": 2.1,
    "reason": "the deck at each quarter: the stowed dredge and the gallows’ feet fill it, the quarter bollards abaft them. Closed whether the dredges are aboard or down (the walk does not change with their states)."
   },
   {
    "id": "shucking_shelter",
    "of": "area",
-   "z": 2.45,
+   "z": 2.1,
    "reason": "the deck under the shucking shelter’s roof: the bench fills it; the shuckers stand at its edge (interact shucking_station_1 .. 3)."
   },
   {
@@ -2573,19 +2505,19 @@
   {
    "id": "boat_deck_port",
    "of": "area",
-   "z": 4.96,
+   "z": 4.61,
    "reason": "the boat deck to port of the stack: the stack’s casing and the liferaft’s cradle fill it."
   },
   {
    "id": "boat_deck_wings",
    "of": "area",
-   "z": 4.96,
+   "z": 4.61,
    "reason": "the boat deck beside the wheelhouse: 0.4 m, under the sidelights’ screens."
   },
   {
    "id": "focsle_stair_pocket",
    "of": "area",
-   "z": 2.45,
+   "z": 2.1,
    "reason": "the deck outboard of the fo’c’sle stair, to port forward of y 7.15: under the stair’s treads and behind its stringer."
   },
   {
@@ -2609,7 +2541,7 @@
    "at": {
     "x": 0.3,
     "y": 5.2,
-    "z": 5.49
+    "z": 5.14
    },
    "reason": "the helm chair: taken by the helm interact (drive)."
   },
@@ -2619,7 +2551,7 @@
    "at": {
     "x": 1.64,
     "y": 1.86,
-    "z": 2.92
+    "z": 2.57
    },
    "waitsOn": [
     "sit"
@@ -2710,7 +2642,7 @@
       "hub": [
        0.3,
        5.62,
-       5.77
+       5.42
       ],
       "rim_m": 0.19,
       "rake_deg": -20,
@@ -2730,7 +2662,7 @@
      "pivot": [
       0.3,
       5.64,
-      4.98
+      4.63
      ],
      "worst_grip_miss_m": 0.632,
      "worst_hands_to_hub_m": 0.668,
@@ -2766,7 +2698,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2784,7 +2716,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2802,7 +2734,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2820,7 +2752,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2838,7 +2770,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2856,7 +2788,7 @@
       "bedZ": 0.55
      },
      "length_m": 2.12,
-     "deckhead_z": 2.35,
+     "deckhead_z": 2,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 30,
      "of": 30
@@ -2893,21 +2825,49 @@
      "id": "stand_below_sole",
      "what": "stand up on below_sole",
      "clip": "idle",
-     "headroom_m": 2,
-     "headroomMax_m": 2,
-     "stands_somewhere": 30,
-     "builds_ok": 30,
-     "of": 30
+     "headroom_m": 1.65,
+     "headroomMax_m": 1.65,
+     "stands_somewhere": 12,
+     "builds_ok": 12,
+     "of": 30,
+     "fit": [
+      "nan",
+      "packer",
+      "cutter",
+      "boy",
+      "girl",
+      "lightkeeper",
+      "mender",
+      "grocer",
+      "diver",
+      "cafe",
+      "mechanic",
+      "paperboy"
+     ]
     },
     {
      "id": "stand_head_sole",
      "what": "stand up on head_sole",
      "clip": "idle",
-     "headroom_m": 2,
-     "headroomMax_m": 2,
-     "stands_somewhere": 30,
-     "builds_ok": 30,
-     "of": 30
+     "headroom_m": 1.65,
+     "headroomMax_m": 1.65,
+     "stands_somewhere": 12,
+     "builds_ok": 12,
+     "of": 30,
+     "fit": [
+      "nan",
+      "packer",
+      "cutter",
+      "boy",
+      "girl",
+      "lightkeeper",
+      "mender",
+      "grocer",
+      "diver",
+      "cafe",
+      "mechanic",
+      "paperboy"
+     ]
     },
     {
      "id": "through_house_door",
@@ -2933,7 +2893,7 @@
     },
     {
      "id": "climb_fore_stair_port",
-     "what": "fore_stair_port (a stair), walked as its ramp 2.45 → 3.881 m, upright",
+     "what": "fore_stair_port (a stair), walked as its ramp 2.1 → 3.381 m, upright",
      "clip": "walk",
      "clear_width_m": 0.6,
      "headroom_m": null,
@@ -2941,8 +2901,8 @@
       "axis": "y",
       "a0": 7.15,
       "a1": 8.25,
-      "z0": 2.45,
-      "z1": 3.881
+      "z0": 2.1,
+      "z1": 3.381
      },
      "waitsOn": [
       "stairDown",
@@ -2954,7 +2914,7 @@
     },
     {
      "id": "climb_stair_bridge",
-     "what": "stair_bridge (a stair), walked as its ramp 2.47 → 4.98 m, upright",
+     "what": "stair_bridge (a stair), walked as its ramp 2.12 → 4.63 m, upright",
      "clip": "walk",
      "clear_width_m": 0.76,
      "headroom_m": null,
@@ -2962,8 +2922,8 @@
       "axis": "y",
       "a0": 3.3,
       "a1": 5.3,
-      "z0": 2.47,
-      "z1": 4.98
+      "z0": 2.12,
+      "z1": 4.63
      },
      "waitsOn": [
       "stairDown",
@@ -2975,7 +2935,7 @@
     },
     {
      "id": "climb_stair_below",
-     "what": "stair_below (a stair), walked as its ramp 0.35 → 2.47 m, upright",
+     "what": "stair_below (a stair), walked as its ramp 0.35 → 2.12 m, upright",
      "clip": "walk",
      "clear_width_m": 0.76,
      "headroom_m": null,
@@ -2984,7 +2944,7 @@
       "a0": 3.2,
       "a1": 5,
       "z0": 0.35,
-      "z1": 2.47
+      "z1": 2.12
      },
      "waitsOn": [
       "stairDown",

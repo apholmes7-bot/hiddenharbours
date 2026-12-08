@@ -5,7 +5,7 @@
  "hull": "purse_seiner",
  "label": "Purse Seiner · 27 m",
  "kind": "ship",
- "derivedFromRigSha256": "302f770e246fcde221e7b336f73193b8a6ce24dafc24089b66be019f81dcb500",
+ "derivedFromRigSha256": "efc2795490654c79c2a1f50d50e9fb0381a5137be3bc98ea0bdc52b0c50e6ccd",
  "authoring": "Written by the rig: PurseSeinerIso.byId('purse_seiner').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -83,16 +83,32 @@
     "z": 2.45,
     "poly": [
      [
-      3.131,
-      -6.22
+      2.526,
+      -12.646
+     ],
+     [
+      2.78,
+      -10.798
+     ],
+     [
+      2.889,
+      -9.874
+     ],
+     [
+      3.091,
+      -7.102
+     ],
+     [
+      3.132,
+      -6.178
      ],
      [
       3.204,
-      -3.43
+      -3.406
      ],
      [
       3.205,
-      -0.175
+      -0.634
      ],
      [
       3.195,
@@ -104,20 +120,54 @@
      ],
      [
       -3.205,
-      -0.175
+      -0.634
      ],
      [
       -3.204,
-      -3.43
+      -3.406
      ],
      [
-      -3.131,
-      -6.22
+      -3.132,
+      -6.178
+     ],
+     [
+      -3.091,
+      -7.102
+     ],
+     [
+      -2.889,
+      -9.874
+     ],
+     [
+      -2.78,
+      -10.798
+     ],
+     [
+      -2.526,
+      -12.646
      ]
     ],
     "holes": [
      [
       [
+       -2.28,
+       -12.13
+      ],
+      [
+       2.28,
+       -12.13
+      ],
+      [
+       2.28,
+       -6.27
+      ],
+      [
+       -2.28,
+       -6.27
+      ]
+     ],
+     [
+      [
        -1.69,
        -1.58
       ],
@@ -261,7 +311,7 @@
       ]
      ]
     ],
-    "note": "the working deck from the seine’s pile to the house: the mast and the purse winch abaft the house, the purse davit at the starboard rail, the four tank hatches (a hole for each pair), the fish pump with its dewatering box and chute to starboard, the suction hose’s coil abaft it, the totes at the port bulwark. The holes are those, grown by the walker’s radius."
+    "note": "the working deck from the taffrail to the house: a walkway either side of the seine’s pile and a strip across the stern abaft it (the pile is a hole), then the mast and the purse winch abaft the house, the purse davit at the starboard rail, the four tank hatches (a hole for each pair), the fish pump with its dewatering box and chute to starboard, the suction hose’s coil abaft it, the totes at the port bulwark. The holes are those, grown by the walker’s radius."
    },
    {
     "id": "house_alley_star",
@@ -1669,9 +1719,9 @@
    }
   ],
   "netStack": {
-   "y0": -13.05,
+   "y0": -11.9,
    "y1": -6.5,
-   "halfW": 2.45,
+   "halfW": 2.05,
    "z": 2.45,
    "height": 2.05,
    "corkLine": "port",
@@ -1685,8 +1735,8 @@
   "skiff": {
    "seat": {
     "x": 0,
-    "y": -13.15,
-    "z": 4.373
+    "y": -12,
+    "z": 4.384
    },
    "bow": "forward",
    "length": 6,
@@ -1743,10 +1793,10 @@
    }
   ],
   "table": {
-   "x": 1.15,
+   "x": 1.13,
    "y": 1.86,
    "z": 3.23,
-   "halfW": 0.23,
+   "halfW": 0.29,
    "halfL": 0.74
   },
   "microwave": {
@@ -2056,8 +2106,8 @@
    "state": "skiff",
    "at": {
     "x": 0,
-    "y": -10.15,
-    "z": 5.323
+    "y": -9,
+    "z": 5.334
    },
    "reach": {
     "x": 1.2,
@@ -2238,7 +2288,7 @@
    "label": "Mess table",
    "prompt": "Sit in",
    "at": {
-    "x": 1.15,
+    "x": 1.13,
     "y": 1.86,
     "z": 3.23
    },
@@ -2456,13 +2506,7 @@
    "id": "net_stow",
    "of": "area",
    "z": 2.45,
-   "reason": "the stern under the seine’s pile, abaft y -6.22: 6.55 m of net 2.05 m high, the skiff on it. Closed whether the net is aboard or paid out (the walk does not change with state net)."
-  },
-  {
-   "id": "stern_quarters",
-   "of": "area",
-   "z": 2.45,
-   "reason": "the deck beside the pile, either side: 0.964 m between the net and the bulwark, the quarter bollards in it."
+   "reason": "the deck under the seine’s pile, y -11.9 .. -6.5, 2.05 m either side of the centreline: 2.05 m of net, the skiff on it. A hole in work_deck whether the net is aboard or paid out (the walk does not change with state net); the walkways beside it and the strip abaft it are walked."
   },
   {
    "id": "skiff_sole",
