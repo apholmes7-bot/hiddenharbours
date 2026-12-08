@@ -184,6 +184,15 @@ namespace HiddenHarbours.Art
             {
                 var rule = _rules.ClassFor(renderer);
                 if (rule != null && rule.CastOnWalkingDeck) SpriteShadow.Attach(renderer, true);
+                // A caster baked into a scene before its class had a rule carries the component's own
+                // default ground-contact flag (on). A class that names it is data and wins: the trees'
+                // round pool at the trunk was exactly that default, never a rule. A caster no class
+                // names keeps whatever it was baked with.
+                if (rule != null)
+                {
+                    existing.CastsGroundContact = rule.CastsGroundContact;
+                    existing.CastsTrunkFoot = rule.CastsTrunkFoot;
+                }
                 if (IsSilhouetteMask(renderer))
                 {
                     existing.CastsLampShadow = false;
@@ -200,6 +209,7 @@ namespace HiddenHarbours.Art
             {
                 next.Shadow = SpriteShadow.Attach(renderer, settings != null && settings.CastOnWalkingDeck);
                 next.Shadow.CastsGroundContact = settings != null ? settings.CastsGroundContact : _rules.DefaultGroundContact;
+                next.Shadow.CastsTrunkFoot = settings != null && settings.CastsTrunkFoot;
                 next.Shadow.FootOffset = settings != null ? settings.FootOffset : _rules.DefaultFootOffset;
                 next.Shadow.CastsLampShadow = settings == null || !settings.Floats;
                 _installed.Add(next.Shadow);
