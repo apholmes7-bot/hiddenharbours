@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "5b9f03f877258bf85439d80189a35da4b31a4cd3584f22cc60ef0e2c4aa15b84"
+    "sha256Lf": "f46af2e212c17b51508825ddee4e7b3a4dcd86d073f2ec017d99880aa3fb274d"
    }
   ]
  },
@@ -49,7 +49,7 @@
    "h": 917,
    "pivotX": 223,
    "pivotY": 576,
-   "rgbaSha256": "4751868675759ff9aae127af2acfe40714053426aaf967c3af7dc9cb8000c76b",
+   "rgbaSha256": "a0caa11584c22b10fe53a9cf75ccc852cd71b04bd0921965980129c5cf226256",
    "usedBy": [
     "structure.nmc_route91_bridge"
    ]
@@ -648,7 +648,7 @@
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck: the roadway drivable, the sidewalks walkable; the parapets block",
-   "lightsJson": "[{\"at\":[-4.53,-0.03,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,-0.03,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.53,7.36,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,7.36,4.08],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"}]",
+   "lightsJson": "[{\"at\":[-4.53,-0.03,4.08],\"reachM\":7,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,-0.03,4.08],\"reachM\":7,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.53,7.36,4.08],\"reachM\":7,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[4.53,7.36,4.08],\"reachM\":7,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"},{\"at\":[-4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,-6.65,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,15.85,2.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"}]",
    "emits": "o.lit from the lamp rule (dusk to dawn)",
    "lampKind": "incandescent",
    "lampColour": "#ffcb7e",
@@ -3289,7 +3289,7 @@
    "h": 397,
    "pivotX": 156,
    "pivotY": 174,
-   "rgbaSha256": "756921f4f64d0b2d77bda1009558295c4a21e70d35edb79234b9ae86cf0bd9fb",
+   "rgbaSha256": "e1f3d33ec4931bb6dc10c737159eedf8c56dc7e758cc3bdcfc3de17f88e3d798",
    "atX": -176.8,
    "atY": 193.43,
    "seatX": -176.7,
@@ -3314,7 +3314,7 @@
    "h": 97,
    "pivotX": 156,
    "pivotY": 244,
-   "rgbaSha256": "746c1bb8cf0933adfbd6401d6119a246d9f9636e6a8571ec1890e101f11713a1",
+   "rgbaSha256": "b69ed0abc8ffc6a12cc4745d68b886fa82e1ff87a7dd0d2a6a98fcbe6980ad43",
    "atX": -176.8,
    "atY": 216.57,
    "seatX": -177.74,

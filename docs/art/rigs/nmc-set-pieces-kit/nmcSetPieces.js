@@ -592,7 +592,7 @@
       box(out, -hw, hw, -hL, hL, D - 0.27, D - 0.02, 'conc', 'deck.slab', { noTop: true });
       for (const x of [-hw + 0.25, -2.4, 0, 2.4, hw - 0.25]) box(out, x - 0.18, x + 0.18, -hL, hL, S, D - 0.27, 'railGreen', 'deck.girder', { noTop: true });
       // the roadway: asphalt, a double yellow centre line, white edge lines
-      F(out, [[-hr, -hL, D], [hr, -hL, D], [hr, hL, D], [-hr, hL, D]], 'asphalt', 0.1, 'deck.road');
+      F(out, [[-hr, -hL, D], [hr, -hL, D], [hr, hL, D], [-hr, hL, D]], 'asphalt', -1, 'deck.road');
       for (const x of [-0.17, 0.07]) F(out, [[x, -hL, D + 0.004], [x + 0.1, -hL, D + 0.004], [x + 0.1, hL, D + 0.004], [x, hL, D + 0.004]], 'lineY', 0.12, 'deck.centreLine');
       for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, -hL, D + 0.004], [a + 0.12, -hL, D + 0.004], [a + 0.12, hL, D + 0.004], [a, hL, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       for (const s of [-1, 1]) {
@@ -656,7 +656,7 @@
     footprints: [], defaults: { len: 6, toward: 1, width: 9.5, deck: 6.0, road: 6.6 },
     build(o) {
       const out = [], L = o.len, s = o.toward < 0 ? -1 : 1, y0 = s > 0 ? -L : 0, y1 = s > 0 ? 0 : L, hw = o.width / 2, D = o.deck, hr = o.road / 2, kb = hr + 0.15, pw = hw - 0.45;
-      F(out, [[-hr, y0, D], [hr, y0, D], [hr, y1, D], [-hr, y1, D]], 'asphalt', 0.1, 'deck.road');
+      F(out, [[-hr, y0, D], [hr, y0, D], [hr, y1, D], [-hr, y1, D]], 'asphalt', -1, 'deck.road');
       for (const x of [-0.17, 0.07]) F(out, [[x, y0, D + 0.004], [x + 0.1, y0, D + 0.004], [x + 0.1, y1, D + 0.004], [x, y1, D + 0.004]], 'lineY', 0.12, 'deck.centreLine');
       for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, y0, D + 0.004], [a + 0.12, y0, D + 0.004], [a + 0.12, y1, D + 0.004], [a, y1, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       const far = s > 0 ? y0 : y1, near = s > 0 ? y1 : y0;   // the end on the bank, the end at the deck
