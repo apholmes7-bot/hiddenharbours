@@ -105,7 +105,14 @@ Shader "HiddenHarbours/ContactShade"
                 float2 p = cellCentrePx - (round(centre * ppu) + offsetPx);
 
                 // Rounded rectangle, signed distance in pixels (ContactShadeMath.RoundedRectDistancePx).
-                float r = saturate(IN.color.r) * min(halfPx.x, halfPx.y);
+                // A SpriteRenderer's colour reaches the vertex stream converted to linear in a linear-space
+                // project; roundness is a NUMBER, so undo that to read back what ContactShade wrote. (Alpha,
+                // the weight, is never converted.)
+                float roundness = saturate(IN.color.r);
+                #if !defined(UNITY_COLORSPACE_GAMMA)
+                    roundness = saturate(LinearToSRGB(roundness));
+                #endif
+                float r = roundness * min(halfPx.x, halfPx.y);
                 float2 q = abs(p) - (halfPx - r);
                 float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 
