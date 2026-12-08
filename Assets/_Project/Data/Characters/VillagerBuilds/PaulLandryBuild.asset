@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.paul_landry
   PlayerDisplayName: 
-  Preset: skipper
-  Visual: {fileID: 11400000, guid: d9524c99b3334ef45b8fddc702972736, type: 2}
+  Preset: paul_landry
+  Visual: {fileID: 11400000, guid: 2edc58d8e720f3143a3b1fb0a056ef82, type: 2}
   Skin: 
   Hair: 
   Outfit: khaki

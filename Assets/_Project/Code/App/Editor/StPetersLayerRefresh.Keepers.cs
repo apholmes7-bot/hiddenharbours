@@ -187,6 +187,9 @@ namespace HiddenHarbours.App.Editor
             ObjRef CottageSheet(VillageBuildingKit.Channel channel);
             ObjRef Material { get; }
             ScriptRef ScriptFor(Type type);
+            /// <summary>When the keeper's build wears a villager outfit and names a person colour the outfit keeps from
+            /// its base, the build and that base (the keeper then carries a <see cref="CastFigureColours"/>); else false.</summary>
+            bool PaintsOverItsOutfit(string npcPath, out ObjRef build, out string basePreset);
         }
 
         public sealed class EditorKeeperAssets : IKeeperAssets
@@ -195,6 +198,18 @@ namespace HiddenHarbours.App.Editor
             readonly EditorVillageLightAssets _scripts = new EditorVillageLightAssets();
             public ObjRef Material => _shared.SpriteMaterial;
             public ScriptRef ScriptFor(Type type) => _scripts.ScriptFor(type);
+
+            public bool PaintsOverItsOutfit(string npcPath, out ObjRef build, out string basePreset)
+            {
+                build = default;
+                CharacterBuildDef def = AssetDatabase.LoadAssetAtPath<NpcDef>(npcPath)?.Build;
+                basePreset = EditorVillagerOutfitAssets.RepaintBaseFor(def);
+                if (basePreset == null) return false;
+                if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(def, out string guid, out long id))
+                    throw new Refusal($"{KeepersStep}: {npcPath}'s build is not an asset.");
+                build = new ObjRef(id, guid, 2);
+                return true;
+            }
 
             public ObjRef Asset(string path)
             {
@@ -352,9 +367,18 @@ namespace HiddenHarbours.App.Editor
                     long kg = Next(name, "GameObject"), kt = Next(name, "Transform"), sr = Next(name, "SpriteRenderer");
                     long iso = Next(name, "IsoCharacterSprite"), sort = Next(name, "YSortSprite");
                     long talk = Next(name, "Interactable");
+                    bool paints = assets.PaintsOverItsOutfit(npcPath, out ObjRef paintBuild, out string paintOver);
+                    long paint = paints ? Next(name, "CastFigureColours") : 0;
                     int order = YSortSprite.OrderFor(first.At.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre,
                         SortingBands.DecorFloor, SortingBands.DecorCeiling);
-                    wanted.Add(Want(GameObjectYaml(kg, name, new[] { kt, sr, iso, sort, talk, routine }), name, "GameObject"));
+                    wanted.Add(Want(GameObjectYaml(kg, name, paints ? new[] { kt, sr, iso, sort, talk, routine, paint }
+                                                                    : new[] { kt, sr, iso, sort, talk, routine }), name, "GameObject"));
+                    // A keeper whose build keeps a person colour its outfit does not (VillagerOutfits): painted over it.
+                    if (paints)
+                        wanted.Add(Want(MonoBehaviourYaml(paint, kg, assets.ScriptFor(typeof(CastFigureColours)), new[]
+                        {
+                            "  _build: " + paintBuild.Yaml, "  _basePreset: " + Plain(paintOver),
+                        }), name, "CastFigureColours"));
                     wanted.Add(Want(TransformYaml(kt, kg, first.At, none, rootTr), name, "Transform"));
                     wanted.Add(Want(SpriteRendererYaml(sr, kg, material, cell, order), name, "SpriteRenderer"));
                     wanted.Add(Want(MonoBehaviourYaml(iso, kg, assets.ScriptFor(typeof(IsoCharacterSprite)), new[]

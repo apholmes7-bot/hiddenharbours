@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.bernadette_pitre
   PlayerDisplayName: 
-  Preset: cutter
-  Visual: {fileID: 11400000, guid: 6613f1354213bb5488acab6f36b4fabd, type: 2}
+  Preset: bernadette_pitre
+  Visual: {fileID: 11400000, guid: 1270fa75680826944b46e4e9b2f5a2fe, type: 2}
   Skin: 
   Hair: 
   Outfit: denim

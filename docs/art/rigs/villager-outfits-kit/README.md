@@ -137,11 +137,11 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
   catalog (and `HeronViewCatalogTests` pins it at 19).
 - Each build names the character's **body** (`Preset` + `Visual`: a preset the editor already bakes, the same one the
   character stands on today) and the outfit's **colour keys**. The cut is baked art (ADR 0029), so the garment and hat
-  are owed to one editor bake (Owed 1); after it, `Preset` and `Visual` move on the same asset and the id never changes.
+  are baked art (Owed 1); a baked outfit's build names the outfit's own `Preset` and `Visual` on the same asset, so the id never changed.
   `HectorBernardBuild` leaves `Outfit` empty until the cast-only `drab` ramp ships (Owed 8); its other keys are set.
 - **10 `NpcDef.Build` rewires** (Monique Landry, Angus Gillis, Theresa Gillis, Dougie MacNeil, Rene Chiasson, Paul Landry,
-  Alban Doucet, Odile Marchand, Lionel Cormier, Bernadette Pitre). Each keeps its body and visual, so nothing on screen
-  changes until the bake.
+  Alban Doucet, Odile Marchand, Lionel Cormier, Bernadette Pitre). Each wears its own outfit once that outfit is
+  baked (Owed 1); Odile, held, keeps her body.
 - A new EditMode test, `Assets/Tests/EditMode/VillagerBuildContentTests.cs`: ids, bodies, ramps, the creator never offers
   a villager build, and every NPC wearing one wears its own.
 
@@ -159,34 +159,31 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 
 ## Owed
 
-1. **The cut (one editor bake).** Paste `owed/CharacterOutfits.entries.cs.txt` into `CharacterOutfits.All`, add each key to
-   `CharacterBuildsBuilder.Presets`, run the outfits bake, then move each villager build's `Preset` and `Visual` to its
-   outfit (same asset, same id).
-   **Not one bake yet, three things first** (found landing this kit on main):
-   - `CharacterOutfitsTests.EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody` holds every baked outfit to its base's
-     person, and `hair`, `apronCol` and `bottom` are on that list. Eleven outfits change one of them (the check prints
-     them under "not bakeable through CharacterOutfits today"): each needs either a different base preset that already
-     has that hair, trim or bottom, or the editor's outfit rule widened by its owner. Thirteen bake as they stand.
-   - A villager build's id is `char_build.<key>`, and `CharacterBuildsBuilder.BuildOne` writes `Builds/<Stem>Build.asset`
-     with the same id for every key in `Presets`: adding the keys as the paste says would make two assets per id. The
-     builder has to move the villager build in place instead (and `VillagerBuildContentTests`' "stands on its body"
-     rule, plus `data.cjs`, learn the outfit's own visual).
-   - The two region scenes hold each placed villager's visual themselves (`NpcBodyDresser` runs when the scene is
-     built), so a baked outfit reaches St Peters and Nine Mile Creek only through a named layer-refresh step per
-     villager, not through the build. The boat skippers (`BoatOwnerDef.Skipper`) are read at run time and change with
-     the data alone.
-2. **Tests that pin today's counts.** Adding outfit presets touches `HeronViewCatalogTests` (19 builds) and the core-preset
-   checks; their owners raise the counts.
+1. **The cut (baked).** `CharacterOutfits.All` carries the clothes half of the 18 outfits `lib/bakeplan.cjs` can bake
+   (garment, hat, outfit, shirt, hatCol); the person stays the base preset's, so `CharacterOutfitsTests` holds. The
+   outfits bake made each visual (`<Stem>Iso`) and skin (`charskin.<key>`); `CharacterBuildsBuilder.VillagerOutfitBuilds`
+   links the existing `VillagerBuilds/<Name>Build.asset` (same id, never a second asset), and `data.cjs` moved its `Preset`
+   and `Visual` to the outfit. Where a build keeps a person colour the base does not have (Angus Gillis' ginger hair and
+   yellow trim, Dougie MacNeil's orange trim, Rene Chiasson's and Alban Doucet's red trim, Alban's salt hair, Lionel
+   Cormier's brown hair), `CastFigureColours` paints it over the outfit at run time (`CharacterBuilder.TryRepaint`).
+   **Held, not baked (7):** Hector Bernard (the cast-only `drab` ramp, item 8) and six whose outfit changes `bottom`,
+   which `CharacterOutfitsTests` holds to the base: Marguerite LeBlanc, Odile Marchand, Claudette Boudreau, Celeste
+   Bernard, Alma Boudreau, Dan Peters. Each needs a base preset that already has that bottom, or the outfit rule
+   widened by its owner. Until then each wears its body.
+   **The scenes.** St Peters and Nine Mile Creek hold each placed villager's visual themselves, so the outfits reach them
+   through the named layer-refresh step `VillagerOutfits` (`VillagerOutfitsRefresh`, menu `Hidden Harbours > World >
+   Villager Outfits (dry run)`), which re-points `_visual` and the first cell and places `CastFigureColours` where needed.
+2. **Tests that pin today's counts.** The villager outfits stay out of `CharacterBuildsBuilder.Presets` and
+   `Data/Characters/Builds`, so `HeronViewCatalogTests` is untouched; the skin-count pins were re-counted from the data.
 3. **NPC rows.** Hubert Gaudet came to main with the tavern, his `NpcDef` and his own baked outfit (`char_build.hubert`,
    `charskin.hubert`); he keeps it. Its cut (apron over trousers, bare head) is also the creator's cutter body, one of
    the four women's bodies being removed, so the check lists him as an open decision, not a failure. The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05):
    outfit, build and `NpcDef` follow once he is named.
-4. **Builder-owned NPCs.** Aunt Ginny, Hector Bernard, Rose MacIsaac, Marguerite LeBlanc, Eileen Doiron, Junior Poirier,
-   Wendell Arsenault and Claudette Boudreau: `CharacterBuildsBuilder.CastMapping` owns their `Build`, so the mapping (code)
-   points them at their builds. For Hector, `BasilOutfitTests.HectorsFigure_KeepsTheSkippersOilskins` pins
-   `char_build.skipper` and its owner updates it at the same time (existing tests are not edited here).
-5. **Skippers on deck.** Leo Arsenault, Yvette Doiron, Marie Gallant, Celeste Bernard, Alma Boudreau, Ross MacDonald and
-   Dan Peters: `BoatOwnerDef.Skipper` takes a visual, so each is pointed at its outfit's visual after the bake.
+4. **Builder-owned NPCs.** `CharacterBuildsBuilder.CastMapping` now names the outfit key for Aunt Ginny, Rose MacIsaac,
+   Eileen Doiron, Junior Poirier and Wendell Arsenault. Hector Bernard, Marguerite LeBlanc and Claudette Boudreau keep
+   their mapping until their outfits bake (item 1).
+5. **Skippers on deck.** `data.cjs` points Leo Arsenault, Yvette Doiron, Marie Gallant and Ross MacDonald at their outfit
+   visuals; Celeste Bernard, Alma Boudreau and Dan Peters wait on item 1.
 6. **Golf visitors.** The eight proposals are a golf-lane change (`HeronViewGolferColours` needs a core preset).
 7. **The creator's women's bodies** are being removed locally by the owner; nothing here depends on it.
 8. **The cast-only ramp `drab`.** Add it to the rig's `OUTFITS` (art-director lane, then re-pin the rig sha), to

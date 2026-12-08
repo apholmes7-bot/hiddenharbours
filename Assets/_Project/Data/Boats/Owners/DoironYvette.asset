@@ -21,4 +21,4 @@ MonoBehaviour:
   ShedFootprintMetres: 8.0
   LotIndex: 3
   BerthIndex: 3
-  Skipper: {fileID: 11400000, guid: 6613f1354213bb5488acab6f36b4fabd, type: 2}
+  Skipper: {fileID: 11400000, guid: f0bdb9f906ba7ee4c81d6dfc11ab6f5c, type: 2}

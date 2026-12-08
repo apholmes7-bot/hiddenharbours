@@ -95,9 +95,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
                 skins++;
             }
-            // The ten rig presets plus charskin.basil and charskin.hubert (outfits over the skipper's body):
-            // 12 skins x 4 rows x 6 frames.
-            Assert.AreEqual(12, skins); Assert.AreEqual(288, frames);
+            // The ten rig presets plus charskin.basil, charskin.hubert and the eighteen villagers' outfits:
+            // 30 skins x 4 rows x 6 frames.
+            Assert.AreEqual(30, skins); Assert.AreEqual(720, frames);
         }
 
         [Test]

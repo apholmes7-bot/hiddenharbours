@@ -15,9 +15,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Data/Characters/FisherIso.asset");
             Assert.IsNotNull(visual);
             string[] files = Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset");
-            // The ten rig presets plus two cast members' own outfits over a preset's body (charskin.basil, and
-            // charskin.hubert, the St Peters tavern keeper).
-            Assert.AreEqual(12, files.Length);
+            // The ten rig presets plus twenty cast members' own outfits over a preset's body (charskin.basil,
+            // charskin.hubert the St Peters tavern keeper, and the eighteen villagers' outfits in CharacterOutfits).
+            Assert.AreEqual(30, files.Length);
             foreach (string file in files)
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));

@@ -119,6 +119,66 @@ namespace HiddenHarbours.Core
             return true;
         }
 
+        /// <summary>
+        /// <b>A cast member's person colours over a baked outfit.</b> An outfit's skin is baked with its base
+        /// preset's person (hair, skin, eyes, trim colour: <c>CharacterOutfits</c> may not change them), so a
+        /// villager whose build gives a different hair or trim colour is painted over at run time: every material
+        /// the contract paints from one of <paramref name="build"/>'s colour keys takes that key's ramp, a table
+        /// material keyed by one of them takes the row for the base's values with the build's keys applied, and every
+        /// other material keeps the colours the skin baked (the outfit's own clothes). False, naming the problem, for a
+        /// key the rig does not offer or a material the contract does not describe.
+        /// </summary>
+        public static bool TryRepaint(CharacterBuilderDef builder, CharacterSkinDef skin, string basePreset,
+            CharacterBuildDef build, out Color32[][] colours, out string refusal)
+        {
+            colours = null;
+            refusal = MissingTables(builder);
+            if (refusal != null) return false;
+            if (skin == null) { refusal = "No skin to paint."; return false; }
+            if (build == null) { refusal = "No build to paint from."; return false; }
+            CharacterRigContractDef contract = builder.Contract;
+            CharacterPresetValues own = contract.Preset(basePreset);
+            if (own?.Values == null || own.Values.Length != contract.Fields.Length)
+            {
+                refusal = $"'{basePreset}' is not one of {contract.Id}'s presets.";
+                return false;
+            }
+            string[] values = (string[])own.Values.Clone();
+            var set = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach ((string axis, string key) in build.ColourOverrides())
+            {
+                refusal = Take(contract, builder.Ramps, own, values, CharacterAudience.Cast, axis, key, $"Build '{build.Id}'");
+                if (refusal != null) return false;
+                set.Add(axis);
+            }
+
+            CharacterSkinDef.Material[] mats = skin.Materials ?? Array.Empty<CharacterSkinDef.Material>();
+            var result = new Color32[mats.Length][];
+            for (int m = 0; m < mats.Length; m++)
+            {
+                CharacterSkinDef.Material mat = mats[m];
+                CharacterPaintRule rule = contract.Rule(mat.Name);
+                if (rule == null)
+                {
+                    refusal = $"'{skin.Id}' paints '{mat.Name}', which {contract.Id} does not describe.";
+                    return false;
+                }
+                bool mine = rule.Source == CharacterPaintSource.Axis ? set.Contains(rule.Field)
+                          : rule.Source == CharacterPaintSource.Table && rule.TableFields != null &&
+                            Array.Exists(rule.TableFields, set.Contains);
+                Color32[] c = mine ? ColoursOf(contract, builder.Ramps, rule, values) : mat.Colors;
+                int baked = mat.Colors?.Length ?? 0;
+                if (c == null || c.Length != baked)
+                {
+                    refusal = $"'{mat.Name}' has no {baked}-colour ramp at {Describe(contract, rule, values)}.";
+                    return false;
+                }
+                result[m] = c;
+            }
+            colours = result;
+            return true;
+        }
+
         // ---------------------------------------------------------------- the values
 
         private static string Resolve(CharacterBuilderDef builder, CharacterRecipe recipe, CharacterAudience audience,

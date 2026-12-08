@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.ross_macdonald
   PlayerDisplayName: 
-  Preset: hand
-  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
+  Preset: ross_macdonald
+  Visual: {fileID: 11400000, guid: e6c06b760e9fb4644b6f437e70eb842c, type: 2}
   Skin: 
   Hair: 
   Outfit: black
