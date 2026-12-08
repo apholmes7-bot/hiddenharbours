@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-golden@4",
  "rig": "characterIsoRig12.js",
  "revision": "12.0",
- "derivedFromRigSha256": "359042b511888d91f52cc523bb404a56b56ebbac21f79453bf81dfc2a9ad1680",
+ "derivedFromRigSha256": "a8e447e5618d13dbf1d3450c04d854c5ef0f0064ed7ca1a1b2723d179e8e3a63",
  "posesDerivedFromRigSha256": "9a76af4f877a7d42f2ff0c6db52678b6e8a2f953f3d73bf2e427c57158c04a78",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
  "proposalSha256": "b1ea2379f92b03b19a0583ea4e75f07a87ee9c1fde3ea117eb1158ecf6fcb88e",
@@ -773,7 +773,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW, brows.up SE, brows.up SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -1598,7 +1598,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -2093,7 +2093,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 1 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW, brows.up SE, brows.up SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 1 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -3083,7 +3083,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -3578,7 +3578,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -3743,7 +3743,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -5745,7 +5745,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW, brows.up SE, brows.up SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -6590,7 +6590,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 3 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 3 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -7097,7 +7097,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW, brows.up SE, brows.up SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -8111,7 +8111,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 2 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 2 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -8618,7 +8618,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -8787,7 +8787,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: eyes.left SE, eyes.right SW."
+     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",

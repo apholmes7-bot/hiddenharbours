@@ -3,10 +3,10 @@
 Rig 10.3 is what the game bakes and it is untouched. Rig 11.0 (a look proposal) is untouched. Nothing reads this
 kit yet: no catalog entry, no baker, no Def, no scene.
 
-Rig 12.0 is rig 10.3 (as of the idle pass of 12-03 and the carry clips) with five additions. With the two new
+Rig 12.0 is rig 10.3 (as of the idle pass of 12-03 and the carry clips) with four additions. With the two new
 build fields left at their defaults a build is rig 10.3's: the same 28 bones and sockets, the same materials, and
-every 10.3 clip puts every bone in the same place on every frame (measured, worst difference 0 m). 24 of the 30
-presets render pixel for pixel as 10.3; the other six differ only in their eye pixels (item 5).
+every 10.3 clip puts every bone in the same place on every frame (measured, worst difference 0 m). All 30 presets
+render as 10.3 with the two fields at their defaults.
 
 ## What is new
 
@@ -25,9 +25,10 @@ presets render pixel for pixel as 10.3; the other six differ only in their eye p
    the head and does not move), `idleBounce` (12 x 130 ms, a child up on the toes twice; each foot turns about its
    toe, which stays put). The six fidgets 10.3 already has are kept under their names; their arm paths now start
    from the stance's hand, so a scratch from folded arms does not jump.
-5. **The eye on the two darkest skins** (`deep`, `ebony`: `EYE_ON_DARK`). The one-pixel ink eye was lost in those
-   faces. There the open eye is `EYE_WHITE` and the half-shut eye the skin ramp's lightest tone. Both colours were
-   already in the rig. The skin's lightest tone alone was tried for the open eye and did not read at 1x.
+**Tried and taken out: a light eye on the two darkest skins** (`deep`, `ebony`). The audit found the one-pixel
+ink eye weak in those faces, and a white eye was tried. At 1x it reads as glowing eyes; the owner rejected it. The
+table `EYE_ON_DARK` stays in the rig with an empty skin list, so every skin has 10.3's ink eye. Six other colours
+were compared; none beat the ink eye.
 
 Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `lookAt()` (`LOOK`), seven head shapes
 (`HEADS`), and the fidgets shift, scratch, hands on hips, look around, hands in pockets and shade the eyes

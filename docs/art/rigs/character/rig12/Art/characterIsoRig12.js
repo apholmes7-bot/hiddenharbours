@@ -316,7 +316,7 @@
     keyline:'SHADING.keyline #101a19 is the A/B keyline\'s tint (keylineDefault false), a colour of its own, not INK[0]', iris:'no rig 10 face is drawn in iris: since 10.0 the eye is one pixel of ink, so EYES only names the colour' };
   const INK=['#12181b','#243036'], EYES={ sea:'#2ba39a', sky:'#4166ac', bark:'#6b4f35', slate:'#8a969b', amber:'#e0b13a', moss:'#627457', umber:'#4f2f1e' };
   const EYE_WHITE='#e6e9e2';
-  const EYE_ON_DARK={ skins:['deep','ebony'], open:'EYE_WHITE', half:'the skin ramp\'s lightest tone (index 5)' };
+  const EYE_ON_DARK={ skins:[], open:'EYE_WHITE', half:'the skin ramp\'s lightest tone (index 5)', note:'off: no skin is listed. A light eye on the two darkest skins (deep, ebony) was tried and rejected by the owner: at 1x it reads as glowing eyes. Every skin has 10.3\'s ink eye.' };
   const hex2=(c)=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
   const mixHex=(a,b,t)=>{ const A=hex2(a), B2=hex2(b); return '#'+[0,1,2].map(i=>Math.round(A[i]+(B2[i]-A[i])*t).toString(16).padStart(2,'0')).join(''); };
   const T6={ gain:2.4, bias:2.7, lo:2, hi:5 }, T5={ gain:2.4, bias:1.8, lo:1, hi:4 };

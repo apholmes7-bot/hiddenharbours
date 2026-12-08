@@ -89,9 +89,7 @@ if (want === 'all' || want === 'proof') {
   { const T = 140, at = (k, clip, t, start) => { const idleF = Math.floor(t * 100 / C.ANIMS.idle.ms) % C.ANIMS.idle.frames; if (clip === 'idle') return ['idle', idleF]; const n = C.ANIMS[clip].frames, f = Math.floor((t - start) * 100 / C.ANIMS[clip].ms); return (f >= 0 && f < n) ? [clip, f] : ['idle', idleF]; };
     const fr = []; for (let t = 0; t < T; t++) fr.push(scale(lineup(LINE.map(([k, d, clip], i) => { const [c, f] = at(k, clip, t, 8 + ((i * 37) % 80)); return [C, { build: proposed(k), clip: c, frame: f, dir: d }]; })), 4)); gif(fr, [10], 'renders/proof/lineup.after.4x.gif');
     const fb = []; for (let t = 0; t < 6; t++) fb.push(scale(lineup(LINE.map(([k, d]) => [A, { build: k, clip: 'idle', frame: t, dir: d }])), 4)); gif(fb, [17], 'renders/proof/lineup.before.4x.gif'); }
-  /* 6. the eyes on the two darkest skins, and the thirty as proposed */
-  both(grid(['oldsalt', 'deckboss', 'girl', 'ferry', 'diver', 'swimmer'].flatMap((k) => [[2, 3, 4, 5, 6].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: k, clip: 'idle', frame: 0, dir: d }]))]), TIGHT), 'renders/proof/eyes.dark-skin.before-after');
-  report.sheets['proof/eyes.dark-skin.before-after'] = 'rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12.0 (head regular, stance plain)';
+  /* 6. the thirty as proposed */
   for (let p = 0; p < 3; p++) both(grid(C.CAST.slice(p * 10, p * 10 + 10).map((k) => eight(C, proposed(k), 'idle', 0)), TIGHT), 'renders/proof/proposed.idle8.' + (p + 1));
   report.sheets['proof/proposed.idle8.N'] = 'rig 12.0 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
   fs.writeFileSync(abs('renders/proof/report.json'), JSON.stringify(report, null, 1)); written.push('renders/proof/report.json');
