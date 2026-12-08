@@ -14,24 +14,23 @@ two pixels; heights are unchanged, so the diagonal pictures are about a fifth sh
 
 The choices between this kit and main's own pictures (see "Duplicates on main" below) are made, and the bake applies them:
 
-- **Taken:** the deck lobster and crabs, the held lobster, the pot and the buoy marks. Where main already draws the thing,
-  the bake writes this kit's pixels into **main's own file** (`REPLACE` in `lib/plan.cjs`). The sheet keeps its size and its
-  `.meta` (GUID, sprite ids, rects, pivots) is never written, so every reference to it stays put:
+- **Taken:** the held lobster, the pot and the buoy marks. Where main already draws the thing, the bake writes this kit's
+  pixels into **main's own file** (`REPLACE` in `lib/plan.cjs`). The sheet keeps its size and its `.meta` (GUID, sprite
+  ids, rects, pivots) is never written, so every reference to it stays put:
 
   | Main's file | Used by | Filled with |
   |---|---|---|
-  | `Fishing/LobsterDeck.png` (8 cells 48 x 48, pivot 24,24) | `PotDeckWork.asset` lobster rules: crawl 0-5, rear 6, defend 7 | `Lobster_W` in the six crawl cells, `Lobster_S` for rear and defend |
-  | `Fishing/RockCrabDeck.png`, `GreenCrabDeck.png` (same cells) | the crab rules | `RockCrab_S` / `GreenCrab_S` in every cell |
-  | `Fishing/Storage/CatchItem2_lobster.png` (4 cells 64 x 64, pivot 32,40) | `CatchItemLibrary` laid lobster, four lay variants | `Lobster_W`, `_SW`, `_E`, `_NW` |
-  | `Fishing/Storage/CatchItem2_crab.png` (same cells) | laid crab | `RockCrab_N`, `_E`, `_S`, `_W` |
   | `Fishing/Storage/Crust2Held_lobster.png` (8 facing rows x 2 frames, 64 x 64, grip 32,16) | the held lobster, player and fishers | `LobsterHeldBare_R` for facings N, NE, E, SE; `_L` for S, SW, W, NW (the carrier's own hand) |
   | `Fishing/PotWood.png`, `PotWoodWet.png` (44 x 36, pivot 22,32 = the front foot) | `LobsterTrap.asset` TrapSprite / TrapSpriteWet | `LobsterPot_Empty_SW` / `LobsterPot_Catch_SW`, bottom edge on the old foot line |
 
-  The pictures are true size, so the deck animals are far smaller than the 48 px drawings they replace. The crawl cells all
-  hold one still picture (this kit draws no crawl cycle), and rear and defend show the head-on view (no raised-claw pose).
   The buoy marks stay in their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by
   its recipes and contract and used by no data, so they are not written over here.
-- **Held back, main kept:** the lobster crate and its two-high stack (`HOLD` in `lib/plan.cjs`). The kit still draws them
+- **Held back, main kept: the deck lobster and crabs.** Main's 48 px `Fishing/LobsterDeck.png`, `RockCrabDeck.png`,
+  `GreenCrabDeck.png` and the laid `Fishing/Storage/CatchItem2_lobster.png` and `CatchItem2_crab.png` stay as they are.
+  The kit's true-size deck lobster, banded lobster, rock crab and green crab (`lobster`, `lobster_banded`, `rock_crab`,
+  `green_crab`) are in `HOLD`: still drawn on the review sheet, but no picture or sidecar of them is written. The held
+  lobster (bare and banded, with and without the hand) is taken.
+- **Held back, main kept: the lobster crate** and its two-high stack (`HOLD` in `lib/plan.cjs`). The kit still draws them
   (`plan(ctx, { withHeld: true })`, the review sheet) but writes no picture, set-piece row or fixture for them; main's
   `Fishing/DeckCrate.png` stays the crate.
   *For a later art pass:* to come back as the open, half, full and two-high states of main's crate, this crate has to be
@@ -72,12 +71,12 @@ the piece's ground point.
 
 | Piece | Pictures | Size | Pivot / anchor |
 |---|---|---|---|
-| Live lobster on the deck (`lobster`) | `DeckGear/DeckCatch/Lobster_<N NE E SE S SW W NW>` | body 0.32 m; 12 x 5 px side-on (0.38 x 0.16 m with the claws), 6 x 7 px end-on, 11 x 7 px diagonal | the middle of its footprint: (6,3) W and E, (3,4) N, (3,3) S, (6,3) NW and SW, (5,3) NE and SE |
-| Banded lobster (`lobster_banded`) | `LobsterBanded_<8 headings>` | as above; a one-pixel pale band on each claw | as above |
+| Live lobster on the deck (`lobster`), **held: drawn, not written** | `DeckGear/DeckCatch/Lobster_<N NE E SE S SW W NW>` | body 0.32 m; 12 x 5 px side-on (0.38 x 0.16 m with the claws), 6 x 7 px end-on, 11 x 7 px diagonal | the middle of its footprint: (6,3) W and E, (3,4) N, (3,3) S, (6,3) NW and SW, (5,3) NE and SE |
+| Banded lobster (`lobster_banded`), **held** | `LobsterBanded_<8 headings>` | as above; a one-pixel pale band on each claw | as above |
 | Lobster in the player's hand (`lobster_held`, `lobster_held_banded`) | `LobsterHeld_<L R>`, `LobsterHeldBanded_<L R>` | 10 x 8 px (0.31 x 0.25 m) | the grip (5,2): the middle of the hand across the back; pins to the character rig's hand anchor |
 | Held lobster, no hand (`lobster_held_bare`, `lobster_held_bare_banded`) | `LobsterHeldBare_<L R>`, `LobsterHeldBareBanded_<L R>` | 10 x 8 px | the grip (5,2), for any carrier's own hand |
-| Rock crab (`rock_crab`) | `RockCrab_<N E S W>` | carapace 0.13 m; 8 x 5 px (N/S, legs spread), 6 x 5 px (E/W) | the middle of its footprint: (4,3) N/S, (3,3) E/W |
-| Green crab (`green_crab`) | `GreenCrab_<N E S W>` | carapace 0.08 m; 5 x 4 px (N/S), 4 x 4 px (E/W) | (3,2) N/S, (2,2) E/W |
+| Rock crab (`rock_crab`), **held** | `RockCrab_<N E S W>` | carapace 0.13 m; 8 x 5 px (N/S, legs spread), 6 x 5 px (E/W) | the middle of its footprint: (4,3) N/S, (3,3) E/W |
+| Green crab (`green_crab`), **held** | `GreenCrab_<N E S W>` | carapace 0.08 m; 5 x 4 px (N/S), 4 x 4 px (E/W) | (3,2) N/S, (2,2) E/W |
 | Lobster crate (`prop.lobster_crate`), **held: drawn, not written** | `LobsterCrate_<Empty Half Full>_<face>`, eight faces each | 0.9 x 0.6 x 0.35 m; 28 x 21 px long side on (N, S), 20 x 27 px end on (W, E), 34 x 25 px diagonal | the ground under the middle: (14,15), (10,18), (17,17). Anchor `top` at z 0.35 m |
 | Lobster crates, two high (`prop.lobster_crate_stack`), **held** | `LobsterCrateStack_<face>` | 0.9 x 0.6 x 0.70 m; 28 x 29, 20 x 35, 34 x 34 px | the ground under the lower crate: (14,23), (10,26), (17,26). Anchor `top` at z 0.70 m |
 | Lobster pot (`prop.lobster_pot`) | `DeckGear/LobsterPot/LobsterPot_<Empty Catch>_<face>`, eight faces each | 0.9 x 0.55 x 0.40 m, half-round bow-top; 28 x 18 px long side on, 18 x 28 px end on, 32 x 23 px diagonal | the ground under the middle: (14,12), (9,19), (16,15). Anchor `top` at z 0.40 m |
@@ -144,7 +143,7 @@ the same way). On main today:
 - The player's own deck work still draws `LobsterDeck.png` (and the two crab frames) at its native 48 px (about 1.5 m on
   the deck): `PotDeckWork.asset` is unchanged.
 
-Applied by pixels (see "Decided" at the top): the three deck sheets now hold this kit's pictures, so no rule changes. The earlier wiring note read: point the `PotDeckWork.asset` lobster, rock crab and green crab rules at
+Decided (see the top): main keeps its three deck sheets and the laid sheets, so nothing here is applied. The earlier wiring note read: point the `PotDeckWork.asset` lobster, rock crab and green crab rules at
 `Lobster_*`, `RockCrab_*`, `GreenCrab_*` (or at main's laid catch, whichever the owner keeps; see "Duplicates on main").
 The NPC deck's crate and held lobster are wired to main's pictures already; nothing more is owed there.
 

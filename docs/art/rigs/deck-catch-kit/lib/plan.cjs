@@ -78,10 +78,15 @@ function plan(ctx, opts) {
 }
 
 /* HOLD: pieces the kit still draws (plan(ctx, { withHeld: true }), the review sheet) but does not write to Assets. Main keeps its
+   own deck lobster and crabs (the 48 px LobsterDeck, RockCrabDeck, GreenCrabDeck and the laid CatchItem2 sheets), and its
    own lobster crate, Assets/_Project/Art/Fishing/DeckCrate.png (deck-crate-kit/deckCrateRig.js), wired on every pot day. */
 const HOLD = {
   lobster_crate: 'main keeps Fishing/DeckCrate.png; this crate would first need resizing to it (0.72 x 0.56 x 0.40 m, lid on)',
   lobster_crate_stack: 'the two-high stack of the held crate',
+  lobster: 'main keeps its deck lobster, Fishing/LobsterDeck.png and the laid CatchItem2_lobster.png',
+  lobster_banded: 'the banded deck lobster, held with the bare one',
+  rock_crab: 'main keeps its deck rock crab, Fishing/RockCrabDeck.png and the laid CatchItem2_crab.png',
+  green_crab: 'main keeps its deck green crab, Fishing/GreenCrabDeck.png',
 };
 
 /* REPLACE: main's pictures this kit's art replaces, at main's own paths. Only the pixels are written: each sheet keeps its
@@ -92,16 +97,6 @@ const HOLD = {
 const row = (n, w, h, px, py, names, anchor) => names.slice(0, n).map((pic, i) => ({ x: i * w, y: 0, w, h, px, py, pic, anchor }));
 const HELD_BY_FACING = ['R', 'R', 'R', 'R', 'L', 'L', 'L', 'L'];   // facing index clockwise from north: east half head right, south and west half head left
 const REPLACE = [
-  { path: 'Assets/_Project/Art/Fishing/LobsterDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset lobster rules: crawl frames 0-5, rear 6, defend 7',
-    cells: row(8, 48, 48, 24, 24, ['Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_S', 'Lobster_S']) },
-  { path: 'Assets/_Project/Art/Fishing/RockCrabDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset rock crab rules: crawl 0-5, rear 6, defend 7',
-    cells: row(8, 48, 48, 24, 24, Array(8).fill('RockCrab_S')) },
-  { path: 'Assets/_Project/Art/Fishing/GreenCrabDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset green crab rules: crawl 0-5, rear 6, defend 7',
-    cells: row(8, 48, 48, 24, 24, Array(8).fill('GreenCrab_S')) },
-  { path: 'Assets/_Project/Art/Fishing/Storage/CatchItem2_lobster.png', w: 256, h: 64, use: 'CatchItemLibrary laid lobster, four lay variants',
-    cells: row(4, 64, 64, 32, 40, ['Lobster_W', 'Lobster_SW', 'Lobster_E', 'Lobster_NW']) },
-  { path: 'Assets/_Project/Art/Fishing/Storage/CatchItem2_crab.png', w: 256, h: 64, use: 'CatchItemLibrary laid crab, four lay variants',
-    cells: row(4, 64, 64, 32, 40, ['RockCrab_N', 'RockCrab_E', 'RockCrab_S', 'RockCrab_W']) },
   { path: 'Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png', w: 128, h: 512, use: 'CatchItemLibrary held lobster: eight facing rows x two frames, the carrier’s own hand',
     cells: [0, 1, 2, 3, 4, 5, 6, 7].flatMap((d) => [0, 1].map((f) => ({ x: f * 64, y: d * 64, w: 64, h: 64, px: 32, py: 16, pic: 'LobsterHeldBare_' + HELD_BY_FACING[d] }))) },
   { path: 'Assets/_Project/Art/Fishing/PotWood.png', w: 44, h: 36, use: 'LobsterTrap.asset TrapSprite (the pot on deck, dry)',
