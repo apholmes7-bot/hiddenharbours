@@ -67,6 +67,11 @@ MonoBehaviour:
     FittingWidthMetres: 0.3
     IntensityAtPreset: 0.55
     Note: the town bridge's boardwalk lamps and Water Street's pole lamps
+  - Colour: '#ffbe6a'
+    Preset: HungLantern
+    FittingWidthMetres: 0.15
+    IntensityAtPreset: 0.45
+    Note: the river deck's patio strings: small bulbs, drawn unlit in the picture, lit here at night
   RecordLightsCastShadows: 1
   PlaceWindowGlow: 1
   WindowGlowPreset: WindowGlow

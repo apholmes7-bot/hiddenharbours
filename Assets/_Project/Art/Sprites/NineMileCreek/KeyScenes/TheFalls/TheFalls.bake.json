@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"
+    "sha256Lf": "5b9f03f877258bf85439d80189a35da4b31a4cd3584f22cc60ef0e2c4aa15b84"
    }
   ]
  },
@@ -83,7 +83,7 @@
    "h": 164,
    "pivotX": 49,
    "pivotY": 154,
-   "rgbaSha256": "4ce444fc16c1e8f910fa76218918fec9cd93c9cbe91d812b5678a76404f608ed",
+   "rgbaSha256": "eef2ff0445521261a057b1faefe4f6aa0e6a98cae0bd16240cb02c56d5fc8474",
    "usedBy": [
     "structure.nmc_falls_deck_landing"
    ]
@@ -701,6 +701,7 @@
    "surfaces": []
   }
  ],
+ "approaches": [],
  "otherKits": [
   {
    "id": "rock.nmc_falls_block_0",

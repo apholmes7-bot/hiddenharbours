@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "870535cff009b14a8f01d85c8a4cce3d5491914a3419ec8ba9cca40d958cb43a"),
+            ("nmcSetPieces.js", "5b9f03f877258bf85439d80189a35da4b31a4cd3584f22cc60ef0e2c4aa15b84"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>
@@ -147,7 +147,7 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(NmcSetPieceKit.Scripts, Is.EqualTo(Scripts));
             Assert.That(File.ReadAllText(Abs(Kit + "checks/check-kit.cjs")), Does.Contain("['lib/weatherSky.js', 'lib/coastalPass.js', 'nmcSetPieces.js']"));
             using var host = Host();
-            Assert.That(host.EvaluateNumber("NmcSetPieces.KEYS.length"), Is.EqualTo(29));
+            Assert.That(host.EvaluateNumber("NmcSetPieces.KEYS.length"), Is.EqualTo(30));   // 1.4.0 adds routeApproach
             Assert.That(host.EvaluateString("NmcSetPieces.KEYS.filter(function(k){return __t.pieces.some(function(p){return p.key===k;});}).join(',')"), Is.EqualTo(string.Join(",", Pieces.Select(p => p.Key))));
             Assert.That(NmcSetPieceKit.Pieces.Select(p => p.Key).Intersect(StPetersSetPieceKit.Pieces.Select(p => p.Key)), Is.Empty);
         }

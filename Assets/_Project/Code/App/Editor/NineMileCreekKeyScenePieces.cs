@@ -90,6 +90,80 @@ namespace HiddenHarbours.App.Editor
             /// <summary>The bake's lit-window overlay, when it drew one.</summary>
             public string GlowPath;
             public DeckStrip Deck;
+            /// <summary>A raised deck the picture carries (the kit's <c>deck</c> anchor: box x0, x1, y0, y1 in the piece's
+            /// frame), or null. A row with one sorts from the deck's far edge, so whoever stands on it draws over it.</summary>
+            public Vector4? DeckBox;
+            /// <summary>The deck's parapet walls in the piece's frame, cut to the land when the row resolves.</summary>
+            public List<Vector2[]> Parapets;
+        }
+
+        /// <summary>The kit's raised-deck anchor: the walkable strips run inside the box, the parapets outside them block.
+        /// Returns the deck box (x0, x1, y0, y1, piece frame) and the two parapet walls, or null when the anchor is not
+        /// a whole deck (box, roadway and two sidewalks), as the bake's own surfaces read it.</summary>
+        public static (Vector4 box, List<Vector2[]> parapets)? DeckOf(Json anchors, string where)
+        {
+            Json d = anchors?.Get("deck");
+            if (d == null || d.Kind != Json.Of.Object) return null;
+            Json box = d.Get("box"), road = d.Get("roadway"), walks = d.Get("sidewalks");
+            if (box?.Kind != Json.Of.Array || road?.Kind != Json.Of.Array || walks?.Kind != Json.Of.Array
+                || box.Items.Count != 4 || walks.Items.Count != 2 || walks.Items.Any(w => w.Kind != Json.Of.Array || w.Items.Count != 2)) return null;
+            var b = new Vector4(box.Items[0].Float(where), box.Items[1].Float(where), box.Items[2].Float(where), box.Items[3].Float(where));
+            float innerWest = walks.Items[0].Items[0].Float(where), innerEast = walks.Items[1].Items[1].Float(where);
+            if (!(b.x < innerWest && innerWest < innerEast && innerEast < b.y && b.z < b.w))
+                throw new Refusal($"{Step}: {where}: the deck's sidewalks do not sit inside its box.");
+            Vector2[] Strip(float x0, float x1) => new[] { new Vector2(x0, b.z), new Vector2(x1, b.z), new Vector2(x1, b.w), new Vector2(x0, b.w) };
+            // Each wall is a parapet's thickness laid against the box's outside face, not over the parapet itself: the
+            // deck box is the road network's standable platform and the road the player and vehicles cross by, and no
+            // wall stands on it. A walker's feet stop at the box edge, on the parapet's inner half at most.
+            float g = ParapetWallGapMetres;
+            return (b, new List<Vector2[]> { Strip(b.x - g - (innerWest - b.x), b.x - g), Strip(b.y + g, b.y + g + (b.y - innerEast)) });
+        }
+
+        /// <summary>
+        /// The parapet walls of a raised deck, cut so they stand only over land: the walls are not height-aware (no
+        /// blocker in the game is; the footbridge rails are the same plain walls), so a wall over the creek would stop a
+        /// boat, and the water stays open. Where the creek runs is the road network's measure for the bridge under the
+        /// row (<c>measures.water</c>, at spring high water). Returns the walls in the piece's frame.
+        /// </summary>
+        static List<Vector2[]> ParapetsOverLand(KeyScenePiece row, List<Vector2[]> parapets)
+        {
+            if (row.Dir % 4 != 0) throw new Refusal($"{Step}: {row.Id}: a raised deck's walls are cut to the land only for a deck that runs north-south (rig dir 0 or 4).");
+            NineMileCreekRoadNetwork.Bridge bridge = NineMileCreekRoadNetwork.Load().Bridges.SingleOrDefault(b => b.Footprint.Contains(row.At))
+                ?? throw new Refusal($"{Step}: {row.Id} carries a raised deck, and no road network bridge stands under it.");
+            float sign = row.Dir % 8 == 0 ? 1f : -1f;
+            // the water as the piece's own y (dir 4 runs the other way)
+            var water = bridge.WaterY().Select(w => { float a = sign * (w.x - row.At.y), b = sign * (w.y - row.At.y); return new Vector2(Mathf.Min(a, b), Mathf.Max(a, b)); }).ToList();
+            return CutToLand(parapets, water);
+        }
+
+        /// <summary>Each strip (an upright rectangle, y along its length) less the y ranges given: pure, for tests.</summary>
+        public static List<Vector2[]> CutToLand(List<Vector2[]> strips, List<Vector2> water)
+        {
+            var land = new List<Vector2[]>();
+            foreach (Vector2[] s in strips)
+            {
+                float x0 = s.Min(p => p.x), x1 = s.Max(p => p.x), y0 = s.Min(p => p.y), y1 = s.Max(p => p.y);
+                var pieces = new List<Vector2> { new Vector2(y0, y1) };
+                foreach (Vector2 w in water)
+                    pieces = pieces.SelectMany(q => w.y <= q.x || w.x >= q.y ? new[] { q }
+                        : new[] { new Vector2(q.x, w.x), new Vector2(w.y, q.y) }.Where(r => r.y - r.x > 0.05f)).ToList();
+                foreach (Vector2 q in pieces)
+                    land.Add(new[] { new Vector2(x0, q.x), new Vector2(x1, q.x), new Vector2(x1, q.y), new Vector2(x0, q.y) });
+            }
+            return land;
+        }
+
+        /// <summary>How far outside the deck box a parapet wall starts, metres: off the box's edge, so no wall point lies on
+        /// the deck (a rectangle's edge counts as inside it).</summary>
+        public const float ParapetWallGapMetres = 0.01f;
+
+        /// <summary>The far (north) edge of a deck box turned to a facing, as a world offset from the ground point.</summary>
+        public static float DeckFarEdge(Vector4 box, int dir)
+        {
+            float far = float.MinValue;
+            foreach (Vector2 c in new[] { new Vector2(box.x, box.z), new Vector2(box.y, box.z), new Vector2(box.y, box.w), new Vector2(box.x, box.w) })
+                far = Mathf.Max(far, SetPieceDef.ToWorld(c, dir).y);
+            return far;
         }
 
         /// <summary>The town bake's blocks are turned to the row's facing by the bake (a north-south fence runs north-south
@@ -267,19 +341,36 @@ namespace HiddenHarbours.App.Editor
             foreach (Json s in json.Get("sprites").Items)
                 sprites[s.Get("sprite").Str(file + " sprite")] = (folder + "/" + s.Get("file").Str(file + " file"),
                     long.Parse(s.Get("spriteFileId").Str(file + " spriteFileId"), CultureInfo.InvariantCulture));
+            // a raised deck's box and parapets, by sprite, from the kit's gameplay the bake copies (piece frame)
+            var decks = new Dictionary<string, (Vector4 box, List<Vector2[]> parapets)>(StringComparer.Ordinal);
+            foreach (Json g in json.Get("gameplay")?.Items ?? new List<Json>())
+            {
+                string name = g.Get("sprite").Str(file + " gameplay sprite");
+                var deck = DeckOf(g.Get("anchors"), file + " " + name + " deck");
+                if (deck != null) decks[name] = deck.Value;
+            }
             var rows = SceneRows(all, scene);
             foreach (Json p in json.Get("placements").Items)
             {
                 string id = p.Get("id").Str(file + " id");
                 string name = p.Get("sprite").Str(file + " " + id + " sprite");
                 if (!sprites.TryGetValue(name, out var sprite)) throw new Refusal($"{Step}: {file}: {id} names no baked sprite '{name}'.");
-                Put(rows, id, new ManifestRow
+                var row = new ManifestRow
                 {
                     File = file, SpritePath = sprite.path, SpriteName = name, SpriteFileId = sprite.fileId,
                     HasSortY = p.Get("hasSortY") != null && (p.Get("hasSortY").IsTrue
                         || (p.Get("hasSortY").Kind == Json.Of.Number && p.Get("hasSortY").Int(file + " hasSortY") == 1)),
                     SortY = p.Get("sortY") != null && p.Get("sortY").Kind == Json.Of.Number ? p.Get("sortY").Float(file + " sortY") : 0f,
-                });
+                };
+                if (decks.TryGetValue(name, out var d))
+                {
+                    // the parapets block the walk off the deck's sides, as a footbridge's rails do; the deck itself is the
+                    // road network's (its standable platform), never written twice
+                    row.DeckBox = d.box;
+                    row.Parapets = d.parapets;
+                    row.WallsInPieceFrame = true;
+                }
+                Put(rows, id, row);
             }
         }
 
@@ -363,7 +454,7 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        static Sprite LoadSprite(string path, string name, long fileId)
+        internal static Sprite LoadSprite(string path, string name, long fileId)
         {
             Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
             if (fileId != 0)
@@ -400,11 +491,15 @@ namespace HiddenHarbours.App.Editor
                     Route = m.File,
                     Sprite = LoadSprite(m.SpritePath, m.SpriteName, m.SpriteFileId),
                     Night = m.NightPath == null ? null : LoadSprite(m.NightPath, Path.GetFileNameWithoutExtension(m.NightPath), 0),
-                    SortY = m.HasSortY ? m.SortY : row.HasSortY ? row.SortY : row.At.y,
+                    // a raised deck sorts from its far edge: a walker anywhere on it stands nearer than that edge, so he
+                    // draws over the deck (a sort line at the near end put everyone on the bridge behind it)
+                    SortY = m.DeckBox.HasValue ? row.At.y + DeckFarEdge(m.DeckBox.Value, row.Dir)
+                        : m.HasSortY ? m.SortY : row.HasSortY ? row.SortY : row.At.y,
                     GlowPath = m.GlowPath, Deck = m.Deck,
                 };
                 r.Lights.AddRange(m.Lights);
-                foreach (Vector2[] wall in m.Walls)
+                IEnumerable<Vector2[]> walls = m.Parapets == null ? m.Walls : m.Walls.Concat(ParapetsOverLand(row, m.Parapets));
+                foreach (Vector2[] wall in walls)
                 {
                     if (wall.Length < 3) throw new Refusal($"{Step}: {row.Id}: a block of {wall.Length} points in {m.File}.");
                     r.Walls.Add(m.WallsInPieceFrame ? wall.Select(p => SetPieceDef.ToWorld(p, row.Dir)).ToArray() : wall);

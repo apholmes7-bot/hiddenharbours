@@ -38,7 +38,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(patches.All(p => !p.IsEmpty), Is.True, "both roots are new");
                 Dictionary<string, Step.ScenePlan> plans = Step.PlanScenes(Step.ScenesById(Step.PreviewSceneIds)).ToDictionary(p => p.Scene.Id);
                 // Counted from the two bake manifests: every baked row resolves to its sprite.
-                Assert.That(plans["keyscene.nmc_town_bridge"].Placed.Count(p => p.art.Route.EndsWith("TownBridge.bake.json")), Is.EqualTo(40));
+                Assert.That(plans["keyscene.nmc_town_bridge"].Placed.Count(p => p.art.Route.EndsWith("TownBridge.bake.json")), Is.EqualTo(52));
                 Assert.That(plans["keyscene.nmc_the_falls"].Placed.Count(p => p.art.Route.EndsWith("TheFalls.bake.json")), Is.EqualTo(6));
                 string[] sites = File.ReadAllLines(Path.Combine(folder, Step.Step + ".preview.sites.tsv"));
                 Assert.That(sites.Skip(1).Where(l => l.Split('\t')[11] == "YES"), Is.Empty, "no wall stands on the Route 91 bridge deck");

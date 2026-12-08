@@ -521,7 +521,7 @@
         }
     ],
     "kitVersion": "1.4.0",
-    "todaySha256Lf": "c50cf70ae2dbad82733b3186f4d5f370e50541c7a47e6d6f38eb89e8b088e404",
+    "todaySha256Lf": "743592ee89cdd6fbd0e713be953ccd4656fe4f22679dbf0e51cadd23c38d05f4",
     "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
     "bakedLit": 0.0,
     "outline": false,
