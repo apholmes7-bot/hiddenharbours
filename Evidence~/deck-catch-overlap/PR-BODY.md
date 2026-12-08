@@ -28,7 +28,7 @@ All in flat stepped tones, no outline, no dots, day only.
 Every replaced sheet keeps main's size, cells and pivots exactly. What is drawn inside them differs:
 - **Deck animals:** now true size (the lobster about 0.38 m with claws), much smaller than the 48 px drawings they replace. Each picture's ground point sits on the cell pivot.
 - **Held lobster:** the grip sits on the old grip (32,16). Facings N, NE, E and SE hold the lobster head right; S, SW, W and NW hold it head left.
-- **Pot:** now the south-west view, 0.9 m long against the old 1.0 m front-on drawing. Its bottom edge sits on the old foot line (pivot 22,32), so it stands where the old pot stood. From the long side the half-round top read as a flat box, too close to a crate.
+- **Pot:** now the south-west view, 0.9 m long against the old 1.0 m front-on drawing. Its bottom edge sits on the old foot line (pivot 22,32), so it stands where the old pot stood. From the long side the arched top read as a flat box, too close to a crate.
 - **Buoy marks:** they stay in their own folder. Main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by its recipes and contract and used by no data, so they are not written over.
 
 ## For a later art pass: the crate
