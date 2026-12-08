@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7374273256772914117}
   - component: {fileID: 8696741721042630491}
   - component: {fileID: 5289072471878186857}
+  - component: {fileID: 7788111381521790587}
   m_Layer: 0
   m_Name: IslandYard_DoryKeelUp
   m_TagString: Untagged
@@ -174,3 +175,19 @@ PolygonCollider2D:
       - {x: -0.866, y: -0.528}
       - {x: -0.846, y: -0.529}
   m_UseDelaunayMesh: 1
+--- !u!114 &7788111381521790587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7023894837253499649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9ad1f0ef95d4e6f91df8b716e8f9b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.ContactShade
+  _footprintSize: {x: 0, y: 0}
+  _footprintCentre: {x: 0, y: 0}
+  _roundness: 1
+  _weight: 1
