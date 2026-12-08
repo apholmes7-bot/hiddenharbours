@@ -257,7 +257,9 @@ Smother (canon M4) is the slice that gives it a real source.
 On every helm with a wheel the console is no longer a card that focuses and a window that drags. It is
 **the band**: a full-width strip along the bottom edge of the screen, 144 native px tall at a whole scale
 k = max(1, ⌊H / 1080⌋), with one tinted panel and the pieces its rig carries (`HelmBandGeometry`: the
-skiffs' table and the pilothouses' table, picked by the helm Def's `Rig`, never by a hull). Option A
+skiffs' table and the pilothouses' table, picked by the helm Def's `Rig`, never by a hull; since
+2026-12-08 those tables are data, a `HelmBandLayoutDef` per band that the helm Def names, with the rig's
+shipped layout as the fallback, and only the chrome cuts and the wheel stay rig geometry). Option A
 stands as written: every piece is cut from the same live C# renders (the four dashes, `WheelRigRender`,
 `CompassRigRender` and the instruments' own glass), and each uploads only on its own change (rule 7).
 

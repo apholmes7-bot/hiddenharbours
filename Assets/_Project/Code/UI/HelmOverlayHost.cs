@@ -73,6 +73,7 @@ namespace HiddenHarbours.UI
         // What the band's images show (applied only when these move).
         private int _appliedW = -1, _appliedH = -1;
         private ConsoleRigKind _appliedRig = ConsoleRigKind.None;
+        private HelmBand _appliedBand;
         private int _appliedUploads = -1;
         private int _appliedNight = -1;
 
@@ -264,7 +265,8 @@ namespace HiddenHarbours.UI
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls
             // back to the lone lever card if it has no console at all.
             HelmFit fit = helm.Fit;
-            bool band = style == HelmControlStyle.Lever && HelmBandGeometry.HasBand(fit.Rig);
+            bool band = style == HelmControlStyle.Lever
+                        && (HelmBandGeometry.CanDraw(fit.Rig, fit.BandLayout) || HelmBandGeometry.HasBand(fit.Rig));
             if (band != _bandShown)
             {
                 // Crossing the band boundary invalidates the other path's change-detection keys.
@@ -275,6 +277,7 @@ namespace HiddenHarbours.UI
                 _shownLeverKey = int.MinValue;
                 _shownBandLit = -1;
                 _appliedRig = ConsoleRigKind.None;
+                _appliedBand = null;
                 _bandShown = band;
             }
 
@@ -285,7 +288,7 @@ namespace HiddenHarbours.UI
                 if (!_bandGo.activeSelf) _bandGo.SetActive(true);
 
                 int sw = HudScreen.Width, sh = HudScreen.Height;
-                _bandCtl.Layout(fit.Rig, sw, sh);
+                _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
                 glance = WithFuel(in glance, GameServices.HelmInstruments);
                 _bandCtl.UpdateAndPaint(helm, in fit, SampleHeadingDegrees(), Time.deltaTime, in glance);
@@ -357,7 +360,7 @@ namespace HiddenHarbours.UI
         private void ApplyBand(int sw, int sh)
         {
             int count = _bandCtl.PieceCount;
-            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig;
+            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand;
             if (moved)
             {
                 Place(_panelRect, HelmBandLayout.BandRect(sw, sh));
@@ -375,6 +378,7 @@ namespace HiddenHarbours.UI
                 _appliedW = sw;
                 _appliedH = sh;
                 _appliedRig = _bandCtl.Rig;
+                _appliedBand = _bandCtl.Band;
                 _appliedUploads = -1;
                 _appliedNight = -1;
             }

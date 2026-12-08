@@ -55,7 +55,7 @@ namespace HiddenHarbours.Core
     /// The EFFECTIVE equipment fit of a boat's helm right now — its console renderer plus which
     /// instruments are actually fitted (the hull's default fit with the player's owned upgrades layered
     /// on). Produced by <c>HiddenHarbours.Boats.BoatEquipment.EffectiveFit</c>; a pure value of Core enums
-    /// so any module (Boats to drive the sim, UI to draw the dash) can read it without a cross-module
+    /// (plus a reference to the helm's Core band layout Def) so any module (Boats to drive the sim, UI to draw the dash) can read it without a cross-module
     /// reference (rule 4). This is derived/recomputed data, not save state.
     /// </summary>
     public readonly struct HelmFit
@@ -87,9 +87,24 @@ namespace HiddenHarbours.Core
         /// caller written before it changes meaning.</summary>
         public HelmFit(ConsoleRigKind rig, SounderKind sounder, CompassMount compass, bool radar, bool gps,
                        WindInstrumentGrade wind, bool loran)
+            : this(rig, sounder, compass, radar, gps, wind, loran, null)
+        {
+        }
+
+        /// <summary>The full fit with the helm's band layout. The shorter shapes above name none, so the
+        /// band falls back to the shipped layout for the rig (<see cref="HelmBandLayoutDef.ShippedFor"/>)
+        /// and no caller written before the layout existed changes meaning.</summary>
+        public HelmFit(ConsoleRigKind rig, SounderKind sounder, CompassMount compass, bool radar, bool gps,
+                       WindInstrumentGrade wind, bool loran, HelmBandLayoutDef bandLayout)
         {
             Rig = rig; Sounder = sounder; Compass = compass; Radar = radar; Gps = gps; Wind = wind; Loran = loran;
+            BandLayout = bandLayout;
         }
+
+        /// <summary>The helm band's layout this console names (<c>HelmConsoleDef.BandLayout</c>), or null
+        /// for the rig's shipped layout. A reference to authored data, carried so the UI can draw the
+        /// band without reaching into the Boats module (rule 4); never saved.</summary>
+        public readonly HelmBandLayoutDef BandLayout;
 
         /// <summary>A Loran-C receiver is fitted (instrument.loran): two time differences and the
         /// numbers it remembers, read through <see cref="LoranReceiver"/>. False on every fit built

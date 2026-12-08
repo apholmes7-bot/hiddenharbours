@@ -69,6 +69,11 @@ namespace HiddenHarbours.Boats
                  "console earns it in data. Drawing it is owed rig art; the read model is LoranReceiver.")]
         public bool SupportsLoran = false;
 
+        [Header("Helm band")]
+        [Tooltip("The band layout this helm draws: which pieces sit left and right of the wheel, and how " +
+                 "wide. Empty = the shipped layout for this helm's rig (HelmBandLayoutDef.DefaultForRigs).")]
+        public HelmBandLayoutDef BandLayout;
+
         /// <summary>Can this helm mount the given compass form? (None is always allowed.)</summary>
         public bool SupportsCompassMount(CompassMount mount)
             => mount == CompassMount.None

@@ -424,9 +424,10 @@ namespace HiddenHarbours.Boats
             // A stated dev deck can show one station alone even when both were bought or authored.
             // Owned deliberately hands both stations back to the real fit, as it always has.
             if (allInstruments && pilotStep != DevPilotFit.Owned)
-                return new HelmFit(fit.Rig, brow, fit.Compass, HasRadar(deck), HasGps(deck), fit.Wind, fit.Loran);
+                return new HelmFit(fit.Rig, brow, fit.Compass, HasRadar(deck), HasGps(deck), fit.Wind, fit.Loran,
+                                   fit.BandLayout);
             if (fit.Sounder == brow) return fit;
-            return new HelmFit(fit.Rig, brow, fit.Compass, fit.Radar, fit.Gps, fit.Wind, fit.Loran);
+            return new HelmFit(fit.Rig, brow, fit.Compass, fit.Radar, fit.Gps, fit.Wind, fit.Loran, fit.BandLayout);
         }
 
         // ---- helpers ------------------------------------------------------------------------------------

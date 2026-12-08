@@ -93,6 +93,8 @@ namespace HiddenHarbours.UI
 
         // ---- layout --------------------------------------------------------------------------------
         private ConsoleRigKind _rig = ConsoleRigKind.None;
+        private HelmBandLayoutDef _layoutAsked;            // what the fit named (null = the rig's shipped)
+        private HelmBand _band = HelmBand.Empty;            // what that resolved to
         private int _count;
         private int _k = 1;
         private int _screenW = -1, _screenH = -1;
@@ -139,6 +141,10 @@ namespace HiddenHarbours.UI
         /// <summary>The rig this band is laid out for.</summary>
         public ConsoleRigKind Rig => _rig;
 
+        /// <summary>The resolved band this controller lays out and paints (<see cref="HelmBand.Empty"/>
+        /// with no rig). A new instance whenever the rig or the layout changes.</summary>
+        public HelmBand Band => _band;
+
         /// <summary>How many pieces the band has (0 with no rig).</summary>
         public int PieceCount => _count;
 
@@ -146,7 +152,7 @@ namespace HiddenHarbours.UI
         public int K => _k;
 
         /// <summary>The <paramref name="i"/>th piece.</summary>
-        public HelmBandPiece Piece(int i) => HelmBandGeometry.Piece(_rig, i);
+        public HelmBandPiece Piece(int i) => _band[i];
 
         /// <summary>The <paramref name="i"/>th piece's screen rect (after <see cref="Layout"/>).</summary>
         public Rect PieceRect(int i) => _rects[i];
@@ -195,14 +201,19 @@ namespace HiddenHarbours.UI
 
         /// <summary>Lay the band out for a rig on a screen. Cheap when nothing changed (two int
         /// compares); a rig change rebuilds the surfaces, the only allocation on the path.</summary>
-        public void Layout(ConsoleRigKind rig, int screenW, int screenH)
+        public void Layout(ConsoleRigKind rig, int screenW, int screenH) => Layout(rig, null, screenW, screenH);
+
+        /// <summary>Lay the band out for a rig and the layout its helm names (null = the rig's shipped
+        /// layout, <see cref="HelmBandGeometry.Build"/>). A rig or layout change rebuilds the band and
+        /// its surfaces, the only allocation on the path.</summary>
+        public void Layout(ConsoleRigKind rig, HelmBandLayoutDef layout, int screenW, int screenH)
         {
-            if (rig != _rig) SetRig(rig);
+            if (rig != _rig || !ReferenceEquals(layout, _layoutAsked)) SetRig(rig, layout);
             if (screenW == _screenW && screenH == _screenH) return;
             _screenW = screenW;
             _screenH = screenH;
             _k = HelmBandLayout.K(screenH);
-            for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_rig, i, screenW, screenH);
+            for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_band, i, screenW, screenH);
         }
 
         /// <summary>Is this screen point on the band (its full width, 144·k up from the bottom)?</summary>
@@ -210,16 +221,18 @@ namespace HiddenHarbours.UI
             => _count > 0 && _screenW > 0 && screen.x >= 0f && screen.x < _screenW
                && screen.y >= 0f && screen.y < HelmBandGeometry.H * _k;
 
-        private void SetRig(ConsoleRigKind rig)
+        private void SetRig(ConsoleRigKind rig, HelmBandLayoutDef layout)
         {
             _rig = rig;
-            _count = HelmBandGeometry.PieceCount(rig);
+            _layoutAsked = layout;
+            _band = HelmBandGeometry.Build(rig, layout);
+            _count = _band.Count;
             _screenW = _screenH = -1;      // the rects follow on the next Layout
             Invalidate();
             if (_count == 0) return;
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(rig, i);
+                HelmBandPiece p = _band[i];
                 if (p.Kind == HelmBandPieceKind.Cap) { _surfaces[i] = null; continue; }
                 DrawSurface s = _surfaces[i];
                 if (s == null || s.Width != p.W || s.Height != HelmBandGeometry.H)
@@ -283,7 +296,7 @@ namespace HiddenHarbours.UI
                                    in HelmBandGlance glance)
         {
             if (helm == null) return false;
-            if (fit.Rig != _rig) SetRig(fit.Rig);
+            if (fit.Rig != _rig || !ReferenceEquals(fit.BandLayout, _layoutAsked)) SetRig(fit.Rig, fit.BandLayout);
             if (_count == 0) return false;
             HelmWheelSettings wheelCfg = GameServices.HelmWheel;
 
@@ -340,7 +353,7 @@ namespace HiddenHarbours.UI
                 int toppad = HelmDashGeometry.Toppad(_rig);
                 for (int i = 0; i < _count; i++)
                 {
-                    HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                    HelmBandPiece p = _band[i];
                     bool dirty = (p.Kind == HelmBandPieceKind.Tach && tachDirty)
                                  || (p.Kind == HelmBandPieceKind.Switches && switchDirty)
                                  || (p.Kind == HelmBandPieceKind.Fuel && fuelDirty);
@@ -359,7 +372,7 @@ namespace HiddenHarbours.UI
 
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                HelmBandPiece p = _band[i];
                 switch (p.Kind)
                 {
                     case HelmBandPieceKind.Wheel:
@@ -566,7 +579,7 @@ namespace HiddenHarbours.UI
         {
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                HelmBandPiece p = _band[i];
                 if (!p.IsPlate || !_rects[i].Contains(screen)) continue;
                 return SlotOf(p.Kind, in fit);
             }
@@ -581,7 +594,7 @@ namespace HiddenHarbours.UI
         public bool PressControls(IHelmControl helm, Vector2 screen, in HelmOverlaySettings cfg)
         {
             if (helm == null || _count == 0) return false;
-            int si = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Switches);
+            int si = _band.IndexOf(HelmBandPieceKind.Switches);
             if (si >= 0 && helm.HasAnchor && HelmBandLayout.ToPieceLocal(screen, _rects[si], _k, out Vector2 sw)
                 && HelmBandGeometry.IsOnAnchorSwitch(_rig, sw))
             {
@@ -589,7 +602,7 @@ namespace HiddenHarbours.UI
                 return true;
             }
 
-            int wi = HelmBandGeometry.WheelIndex(_rig);
+            int wi = _band.WheelIndex;
             HelmWheelSettings wheelCfg = GameServices.HelmWheel;
             if (wi >= 0 && HelmBandLayout.ToPieceLocal(screen, _rects[wi], _k, out Vector2 wl)
                 && HelmBandGeometry.IsOnWheel(wl, wheelCfg.RimGrabPadPx))
@@ -601,7 +614,7 @@ namespace HiddenHarbours.UI
                 return true;
             }
 
-            int di = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Drive);
+            int di = _band.IndexOf(HelmBandPieceKind.Drive);
             if (di >= 0 && HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl)
                 && HelmBandGeometry.IsInDriveWindow(dl))
             {
@@ -629,7 +642,7 @@ namespace HiddenHarbours.UI
             if (helm == null) return;
             if (_wheelGrabbed)
             {
-                int wi = HelmBandGeometry.WheelIndex(_rig);
+                int wi = _band.WheelIndex;
                 if (held && _steerSession && wi >= 0)
                 {
                     HelmWheelSettings wheelCfg = GameServices.HelmWheel;
@@ -648,7 +661,7 @@ namespace HiddenHarbours.UI
             }
             if (_leverDragging)
             {
-                int di = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Drive);
+                int di = _band.IndexOf(HelmBandPieceKind.Drive);
                 if (held && di >= 0)
                 {
                     HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl);

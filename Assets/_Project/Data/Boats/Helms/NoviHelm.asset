@@ -25,3 +25,4 @@ MonoBehaviour:
   SupportsRadar: 1
   SupportsGps: 1
   MaxWind: 2
+  BandLayout: {fileID: 11400000, guid: 5bdbc9bc0fbc4c2195f7c26863cc3c26, type: 2}

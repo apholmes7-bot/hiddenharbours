@@ -3,20 +3,7 @@ using HiddenHarbours.Core;
 
 namespace HiddenHarbours.UI
 {
-    /// <summary>What one piece of a helm band is (H2's greybox band, the owner's 2026-09-24 ruling).</summary>
-    public enum HelmBandPieceKind
-    {
-        Cap = 0,            // an end cap, at the screen's edge
-        Switches = 1,       // the dash's switch panel, cut from the chrome (ANCH is live)
-        Tach = 2,           // the rpm gauge, cut from the chrome
-        SounderPlate = 3,   // the sounder's or the finder's housing (the pilot bands add the depth)
-        RadarPlate = 4,     // the radar's housing
-        Wheel = 5,          // the grabbable wheel, its top half, hub on the band's bottom edge
-        Compass = 6,        // the fitted compass, or a blank plate
-        GpsPlate = 7,       // the chartplotter's housing
-        Fuel = 8,           // the fuel gauge, cut from the chrome
-        Drive = 9,          // the lever through its window, and the gear letter
-    }
+    // HelmBandPieceKind lives in Core (HelmBandLayoutDef.cs): the layouts that list the pieces are data.
 
     /// <summary>Which side of the wheel a piece packs on.</summary>
     public enum HelmBandSide
@@ -53,15 +40,70 @@ namespace HiddenHarbours.UI
     }
 
     /// <summary>
+    /// One RESOLVED band: a <see cref="HelmBandLayoutDef"/> laid out for a rig, its pieces listed left to
+    /// right with their sides and chrome cuts (<see cref="HelmBandGeometry.Build"/>). Immutable, so the
+    /// shipped bands are shared; reads are plain array walks over at most
+    /// <see cref="HelmBandGeometry.MaxPieces"/> pieces, with no allocation.
+    /// </summary>
+    public sealed class HelmBand
+    {
+        /// <summary>No band (no console, or no layout that can be drawn).</summary>
+        public static readonly HelmBand Empty = new HelmBand(ConsoleRigKind.None, null, new HelmBandPiece[0]);
+
+        private readonly HelmBandPiece[] _pieces;
+
+        /// <summary>The rig the cuts were worked out for.</summary>
+        public readonly ConsoleRigKind Rig;
+
+        /// <summary>The layout this band was resolved from (null for <see cref="Empty"/>).</summary>
+        public readonly HelmBandLayoutDef Layout;
+
+        /// <summary>The wheel's index (−1 when the band has none).</summary>
+        public readonly int WheelIndex;
+
+        public HelmBand(ConsoleRigKind rig, HelmBandLayoutDef layout, HelmBandPiece[] pieces)
+        {
+            Rig = rig;
+            Layout = layout;
+            _pieces = pieces ?? new HelmBandPiece[0];
+            WheelIndex = IndexOf(HelmBandPieceKind.Wheel);
+        }
+
+        /// <summary>How many pieces, end caps and wheel included.</summary>
+        public int Count => _pieces.Length;
+
+        /// <summary>The <paramref name="index"/>th piece, left to right.</summary>
+        public HelmBandPiece this[int index] => _pieces[index];
+
+        /// <summary>The index of the first piece of this kind (−1 when the band has none).</summary>
+        public int IndexOf(HelmBandPieceKind kind)
+        {
+            for (int i = 0; i < _pieces.Length; i++)
+                if (_pieces[i].Kind == kind) return i;
+            return -1;
+        }
+
+        /// <summary>The width of one side of the wheel (or the wheel alone, for the centre), its end cap
+        /// included.</summary>
+        public int SideW(HelmBandSide side)
+        {
+            int w = 0;
+            for (int i = 0; i < _pieces.Length; i++)
+                if (_pieces[i].Side == side) w += _pieces[i].W;
+            return w;
+        }
+    }
+
+    /// <summary>
     /// The helm bands' PURE geometry (H2): which pieces each band is made of, how wide each is, where
     /// the chrome pieces are cut from the dash, and every piece's hit shape. This file is to the band
-    /// rigs what <see cref="HelmDashGeometry"/> is to the dash rigs: one table per
-    /// <see cref="ConsoleRigKind"/>, keyed on the rig the hull's helm asset names, so no hull is named
-    /// here (rule 2: which hull has which helm is already data).
+    /// rigs what <see cref="HelmDashGeometry"/> is to the dash rigs.
     ///
-    /// <para><b>Interim, by design.</b> The table mirrors the band brief's <c>PIECES {w, side}</c>
-    /// (helms-pass §2.1). H3 lifts the pieces and their hit keys out of the band rigs as ADR 0025
-    /// requires (hit geometry comes out of the rig as data), and this table goes with the greybox.</para>
+    /// <para><b>The pieces are data.</b> Which pieces a band has, in what order and how wide, is a
+    /// <see cref="HelmBandLayoutDef"/> the helm asset names (rule 2), resolved here into a
+    /// <see cref="HelmBand"/>. What stays code is the rig's own geometry: the wheel's width and hub,
+    /// the drive window, and where the three chrome pieces are cut from each dash (centred on the
+    /// authored gauge and switch-panel boxes, so a wider gauge slot stays centred on its gauge).</para>
     ///
     /// <para><b>Every housing is always drawn</b> (the brief: "draw each housing with its unfitted
     /// plate"), so a band's layout never changes with the fit; only what the plates say does.</para>
@@ -78,13 +120,20 @@ namespace HiddenHarbours.UI
         /// "every piece inside 1280 rig px"), so each side of the wheel has 512, its cap included.</summary>
         public const int SpanW = 1280;
 
+        /// <summary>The room each side of the wheel has, its end cap included ((1280 − 256) / 2): a
+        /// layout side wider than this is refused (<see cref="Build"/>).</summary>
+        public const int SideMaxW = (SpanW - WheelW) / 2;
+
+        // The stock slot widths the shipped layouts use. The layouts are the source of truth; these name
+        // the rig-bound ones the pieces' own geometry depends on (the drive window, the flush compass).
         public const int CapW = 16;
         public const int PlateW = 104;
         public const int WheelW = 256;
         public const int CompassW = 112;
         public const int DriveW = 120;
 
-        /// <summary>The most pieces any band has (the pilot bands' eleven).</summary>
+        /// <summary>The most pieces a band may have, wheel and caps included (the buffers the band's
+        /// painter and host size once). A layout with more is refused (<see cref="Build"/>).</summary>
         public const int MaxPieces = 11;
 
         /// <summary>The smallest hit a band control is given, each side (the brief's 24×24 floor).</summary>
@@ -111,93 +160,168 @@ namespace HiddenHarbours.UI
         /// <summary>The flush unit's box in the compass piece: its own 80×80, centred.</summary>
         public const int FlushX = 16, FlushY = 32, FlushW = 80, FlushH = 80;
 
-        // ---- the tables -------------------------------------------------------------------------------
-        // The skiffs (console and sport share their geometry by design): 382 left of the wheel and 376
-        // right, caps included. The cuts are centred on the authored gauge and switch-panel boxes and
-        // stop above and below the wheel's station (x 188-412) and the binnacle (from y 284).
-        private static readonly HelmBandPiece[] Skiff =
-        {
-            new HelmBandPiece(HelmBandPieceKind.Cap, HelmBandSide.Left, CapW),
-            new HelmBandPiece(HelmBandPieceKind.Switches, HelmBandSide.Left, HelmDashGeometry.SwW,
-                              HelmDashGeometry.SwX, HelmDashGeometry.SwY),
-            new HelmBandPiece(HelmBandPieceKind.Tach, HelmBandSide.Left, 128,
-                              HelmDashGeometry.RpmCx - 64, HelmDashGeometry.RpmCy - H / 2),
-            new HelmBandPiece(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, PlateW),
-            new HelmBandPiece(HelmBandPieceKind.Wheel, HelmBandSide.Centre, WheelW),
-            new HelmBandPiece(HelmBandPieceKind.Compass, HelmBandSide.Right, CompassW),
-            new HelmBandPiece(HelmBandPieceKind.Fuel, HelmBandSide.Right, 128,
-                              HelmDashGeometry.FuelCx - 64, HelmDashGeometry.FuelCy - H / 2),
-            new HelmBandPiece(HelmBandPieceKind.Drive, HelmBandSide.Right, DriveW),
-            new HelmBandPiece(HelmBandPieceKind.Cap, HelmBandSide.Right, CapW),
-        };
+        // ---- the chrome cuts (the dash rig's geometry, not the layout's) ------------------------------
+        // The skiffs (console and sport share their geometry by design) and the pilothouses (Novi and
+        // Cape share theirs). The gauge cuts are centred on the authored gauge, whatever the slot's width,
+        // and stop above and below the wheel's station (x 188-412) and the binnacle (from y 284). The
+        // pilot switch cut holds the bank's rows 0-3 whole (DECK, BILGE, NAV, ANCH; SPOT, WIPE, CABIN,
+        // INST) and stops at row 4's top.
 
-        // The pilothouse bands (Novi and Cape share theirs): 494 left and 468 right of 512. The radar's
-        // housing goes LEFT of the wheel: on the right, where the dash's brow order would put it, that
-        // side would need 572. The switch cut holds the bank's rows 0-3 whole (DECK, BILGE, NAV, ANCH;
-        // SPOT, WIPE, CABIN, INST) and stops at row 4's top.
-        private static readonly HelmBandPiece[] Pilot =
-        {
-            new HelmBandPiece(HelmBandPieceKind.Cap, HelmBandSide.Left, CapW),
-            new HelmBandPiece(HelmBandPieceKind.Switches, HelmBandSide.Left, HelmDashGeometry.PilotBankW,
-                              HelmDashGeometry.PilotBankX,
-                              HelmDashGeometry.PilotRockRow0 + 4 * HelmDashGeometry.PilotRockDy - H),
-            new HelmBandPiece(HelmBandPieceKind.Tach, HelmBandSide.Left, 116,
-                              HelmDashGeometry.PilotRpmCx - 58, HelmDashGeometry.PilotRpmCy - H / 2),
-            new HelmBandPiece(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, PlateW),
-            new HelmBandPiece(HelmBandPieceKind.RadarPlate, HelmBandSide.Left, PlateW),
-            new HelmBandPiece(HelmBandPieceKind.Wheel, HelmBandSide.Centre, WheelW),
-            new HelmBandPiece(HelmBandPieceKind.Compass, HelmBandSide.Right, CompassW),
-            new HelmBandPiece(HelmBandPieceKind.GpsPlate, HelmBandSide.Right, PlateW),
-            new HelmBandPiece(HelmBandPieceKind.Fuel, HelmBandSide.Right, 116,
-                              HelmDashGeometry.PilotFuelCx - 58, HelmDashGeometry.PilotFuelCy - H / 2),
-            new HelmBandPiece(HelmBandPieceKind.Drive, HelmBandSide.Right, DriveW),
-            new HelmBandPiece(HelmBandPieceKind.Cap, HelmBandSide.Right, CapW),
-        };
+        /// <summary>The rows of the pilot switch bank the switches cut holds whole.</summary>
+        public const int PilotSwitchRowsShown = 4;
 
-        private static readonly HelmBandPiece[] NoBand = new HelmBandPiece[0];
-
-        private static HelmBandPiece[] Table(ConsoleRigKind rig)
+        /// <summary>Where a piece of <paramref name="kind"/>, <paramref name="w"/> px wide, is cut from
+        /// <paramref name="rig"/>'s dash (dash-local: add the rig's TOPPAD for the chrome raster). Zero
+        /// for every piece not cut from the chrome.</summary>
+        public static void CropOf(ConsoleRigKind rig, HelmBandPieceKind kind, int w, out int cropX, out int cropY)
         {
-            if (rig == ConsoleRigKind.None) return NoBand;
-            return HelmDashGeometry.IsPilothouse(rig) ? Pilot : Skiff;
+            bool pilot = HelmDashGeometry.IsPilothouse(rig);
+            switch (kind)
+            {
+                case HelmBandPieceKind.Switches:
+                    cropX = pilot ? HelmDashGeometry.PilotBankX : HelmDashGeometry.SwX;
+                    cropY = pilot
+                        ? HelmDashGeometry.PilotRockRow0 + PilotSwitchRowsShown * HelmDashGeometry.PilotRockDy - H
+                        : HelmDashGeometry.SwY;
+                    return;
+                case HelmBandPieceKind.Tach:
+                    cropX = (pilot ? HelmDashGeometry.PilotRpmCx : HelmDashGeometry.RpmCx) - w / 2;
+                    cropY = (pilot ? HelmDashGeometry.PilotRpmCy : HelmDashGeometry.RpmCy) - H / 2;
+                    return;
+                case HelmBandPieceKind.Fuel:
+                    cropX = (pilot ? HelmDashGeometry.PilotFuelCx : HelmDashGeometry.FuelCx) - w / 2;
+                    cropY = (pilot ? HelmDashGeometry.PilotFuelCy : HelmDashGeometry.FuelCy) - H / 2;
+                    return;
+                default:
+                    cropX = 0;
+                    cropY = 0;
+                    return;
+            }
         }
 
-        /// <summary>True when this rig draws a band at all (every rig but none).</summary>
-        public static bool HasBand(ConsoleRigKind rig) => rig != ConsoleRigKind.None;
+        // ---- resolving a layout into a band -----------------------------------------------------------
+
+        // The shipped band per rig, resolved once (indexed by the rig's value; null = not yet resolved).
+        private static HelmBand[] s_byRig;
+
+        /// <summary>
+        /// The band <paramref name="rig"/> draws with <paramref name="layout"/>: the layout's left
+        /// slots, the wheel, then its right slots, each with its cut worked out from the rig. A null
+        /// layout, or one that cannot be drawn (a side over <see cref="SideMaxW"/>, more than
+        /// <see cref="MaxPieces"/> pieces, a slot narrower than 1 px or a second wheel), falls back to the
+        /// rig's shipped layout; <see cref="HelmBand.Empty"/> when there is none, or for no rig at all.
+        /// Allocates the band it returns: call it when the rig or the layout changes, never per frame.
+        /// </summary>
+        public static HelmBand Build(ConsoleRigKind rig, HelmBandLayoutDef layout)
+        {
+            if (rig == ConsoleRigKind.None) return HelmBand.Empty;
+            if (layout != null && TryBuild(rig, layout, out HelmBand band)) return band;
+            return For(rig);
+        }
+
+        /// <summary>The band <paramref name="rig"/> draws when its helm names no layout: the shipped
+        /// layout whose <see cref="HelmBandLayoutDef.DefaultForRigs"/> lists it, resolved once and
+        /// cached (<see cref="HelmBand.Empty"/> when none ships, or none can be drawn).</summary>
+        public static HelmBand For(ConsoleRigKind rig)
+        {
+            int r = (int)rig;
+            if (rig == ConsoleRigKind.None || r < 0) return HelmBand.Empty;
+            if (s_byRig == null || r >= s_byRig.Length) s_byRig = new HelmBand[System.Math.Max(r + 1, 8)];
+            HelmBand cached = s_byRig[r];
+            if (cached != null) return cached;
+            HelmBandLayoutDef shipped = HelmBandLayoutDef.ShippedFor(rig);
+            cached = shipped != null && TryBuild(rig, shipped, out HelmBand band) ? band : HelmBand.Empty;
+            s_byRig[r] = cached;
+            return cached;
+        }
+
+        /// <summary>Forget the cached shipped bands (domain reload off, or a test that changes them).</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        public static void ResetCache() => s_byRig = null;
+
+        /// <summary>
+        /// Can <paramref name="rig"/> draw <paramref name="layout"/> (see <see cref="Build"/>)? Each side
+        /// inside <see cref="SideMaxW"/>, at most <see cref="MaxPieces"/> pieces, no slot under 1 px, no
+        /// listed wheel (the wheel is always the centre), and every slot wide enough for what its piece
+        /// paints into it: the drive's window and gear letter, the flush compass's box, and a chrome cut
+        /// that stays on the rig's dash.
+        /// </summary>
+        public static bool CanDraw(ConsoleRigKind rig, HelmBandLayoutDef layout)
+        {
+            if (layout == null || rig == ConsoleRigKind.None) return false;
+            HelmBandSlot[] left = layout.LeftOfWheel, right = layout.RightOfWheel;
+            int nl = left != null ? left.Length : 0, nr = right != null ? right.Length : 0;
+            if (nl + 1 + nr > MaxPieces) return false;
+            if (HelmBandLayoutDef.SideWidth(left) > SideMaxW || HelmBandLayoutDef.SideWidth(right) > SideMaxW)
+                return false;
+            for (int i = 0; i < nl; i++)
+                if (!SlotFits(rig, in left[i])) return false;
+            for (int i = 0; i < nr; i++)
+                if (!SlotFits(rig, in right[i])) return false;
+            return true;
+        }
+
+        private static bool SlotFits(ConsoleRigKind rig, in HelmBandSlot slot)
+        {
+            if (slot.Width < 1 || slot.Kind == HelmBandPieceKind.Wheel) return false;
+            switch (slot.Kind)
+            {
+                case HelmBandPieceKind.Drive:
+                    return slot.Width >= DriveW;
+                case HelmBandPieceKind.Compass:
+                    return slot.Width >= FlushX + FlushW;
+                case HelmBandPieceKind.Switches:
+                case HelmBandPieceKind.Tach:
+                case HelmBandPieceKind.Fuel:
+                    CropOf(rig, slot.Kind, slot.Width, out int cx, out int cy);
+                    int top = cy + HelmDashGeometry.Toppad(rig);
+                    return cx >= 0 && top >= 0 && cx + slot.Width <= HelmDashGeometry.CanvasW(rig)
+                           && top + H <= HelmDashGeometry.CanvasH(rig);
+                default:
+                    return true;
+            }
+        }
+
+        private static bool TryBuild(ConsoleRigKind rig, HelmBandLayoutDef layout, out HelmBand band)
+        {
+            band = null;
+            if (!CanDraw(rig, layout)) return false;
+            HelmBandSlot[] left = layout.LeftOfWheel, right = layout.RightOfWheel;
+            int nl = left != null ? left.Length : 0, nr = right != null ? right.Length : 0;
+            var pieces = new HelmBandPiece[nl + 1 + nr];
+            int n = 0;
+            for (int i = 0; i < nl; i++) pieces[n++] = Make(rig, left[i], HelmBandSide.Left);
+            pieces[n++] = new HelmBandPiece(HelmBandPieceKind.Wheel, HelmBandSide.Centre, WheelW);
+            for (int i = 0; i < nr; i++) pieces[n++] = Make(rig, right[i], HelmBandSide.Right);
+            band = new HelmBand(rig, layout, pieces);
+            return true;
+        }
+
+        private static HelmBandPiece Make(ConsoleRigKind rig, in HelmBandSlot slot, HelmBandSide side)
+        {
+            CropOf(rig, slot.Kind, slot.Width, out int cx, out int cy);
+            return new HelmBandPiece(slot.Kind, side, slot.Width, cx, cy);
+        }
+
+        // ---- the rig-keyed reads (the band a helm with no layout of its own draws) --------------------
+
+        /// <summary>True when this rig draws a band at all (every console rig with a shipped layout).</summary>
+        public static bool HasBand(ConsoleRigKind rig) => For(rig).Count > 0;
 
         /// <summary>How many pieces this rig's band has, end caps included (0 for none).</summary>
-        public static int PieceCount(ConsoleRigKind rig) => Table(rig).Length;
+        public static int PieceCount(ConsoleRigKind rig) => For(rig).Count;
 
         /// <summary>The <paramref name="index"/>th piece of this rig's band, left to right.</summary>
-        public static HelmBandPiece Piece(ConsoleRigKind rig, int index) => Table(rig)[index];
+        public static HelmBandPiece Piece(ConsoleRigKind rig, int index) => For(rig)[index];
 
         /// <summary>The index of the wheel in this rig's band (−1 for none).</summary>
-        public static int WheelIndex(ConsoleRigKind rig)
-        {
-            HelmBandPiece[] t = Table(rig);
-            for (int i = 0; i < t.Length; i++)
-                if (t[i].Kind == HelmBandPieceKind.Wheel) return i;
-            return -1;
-        }
+        public static int WheelIndex(ConsoleRigKind rig) => For(rig).WheelIndex;
 
         /// <summary>The index of the first piece of this kind in this rig's band (−1 when it has none).</summary>
-        public static int IndexOf(ConsoleRigKind rig, HelmBandPieceKind kind)
-        {
-            HelmBandPiece[] t = Table(rig);
-            for (int i = 0; i < t.Length; i++)
-                if (t[i].Kind == kind) return i;
-            return -1;
-        }
+        public static int IndexOf(ConsoleRigKind rig, HelmBandPieceKind kind) => For(rig).IndexOf(kind);
 
         /// <summary>The width of one side of the wheel, its end cap included.</summary>
-        public static int SideW(ConsoleRigKind rig, HelmBandSide side)
-        {
-            HelmBandPiece[] t = Table(rig);
-            int w = 0;
-            for (int i = 0; i < t.Length; i++)
-                if (t[i].Side == side) w += t[i].W;
-            return w;
-        }
+        public static int SideW(ConsoleRigKind rig, HelmBandSide side) => For(rig).SideW(side);
 
         // ---- hit shapes, in piece px (y down) -------------------------------------------------------
 
@@ -205,17 +329,18 @@ namespace HiddenHarbours.UI
         /// The anchor switch's hit box in the SWITCHES piece: the dash's own box
         /// (<see cref="HelmDashGeometry.TryAnchorSwitchBox"/>) through the crop's offset, padded about
         /// its centre to the 24-px floor. The skiff bat (22×42) becomes 24×42; the pilot rocker
-        /// (56×18) becomes 56×24, inside its 27-px row pitch.
+        /// (56×18) becomes 56×24, inside its 27-px row pitch. The cut is the rig's
+        /// (<see cref="CropOf"/>), so the box holds for any layout that carries a switches piece.
         /// </summary>
         public static bool TryAnchorHitBox(ConsoleRigKind rig, out RectInt box)
         {
             box = default;
-            int si = IndexOf(rig, HelmBandPieceKind.Switches);
-            if (si < 0 || !HelmDashGeometry.TryAnchorSwitchBox(rig, out int x, out int y, out int w, out int h))
+            if (rig == ConsoleRigKind.None
+                || !HelmDashGeometry.TryAnchorSwitchBox(rig, out int x, out int y, out int w, out int h))
                 return false;
-            HelmBandPiece sw = Table(rig)[si];
-            int lx = x - sw.CropX;
-            int ly = y - HelmDashGeometry.Toppad(rig) - sw.CropY;
+            CropOf(rig, HelmBandPieceKind.Switches, 0, out int cropX, out int cropY);
+            int lx = x - cropX;
+            int ly = y - HelmDashGeometry.Toppad(rig) - cropY;
             if (w < HitFloorPx) { lx -= (HitFloorPx - w + 1) / 2; w = HitFloorPx; }
             if (h < HitFloorPx) { ly -= (HitFloorPx - h + 1) / 2; h = HitFloorPx; }
             box = new RectInt(lx, ly, w, h);
