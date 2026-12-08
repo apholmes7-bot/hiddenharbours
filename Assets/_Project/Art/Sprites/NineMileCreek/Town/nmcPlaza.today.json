@@ -1,0 +1,5300 @@
+{
+ "schema": "hidden-harbours/nmc-town-today@1",
+ "scene": "keyscene.nmc_plaza",
+ "record": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_plaza.asset",
+ "recordSha256Lf": "855b5ffbfcf4a9296d195f3f34c8ea613d6f4bf49b0c108f54dc7fb43b005478",
+ "placedInRecord": false,
+ "spriteFolder": "Assets/_Project/Art/Sprites/NineMileCreek/Town",
+ "ppu": 32,
+ "note": "One row per piece of the record, in its order. sprite is the picture under spriteFolder (pivot = the piece’s ground point, so the place is the position); null where another route draws the piece.",
+ "rows": [
+  {
+   "id": "structure.nmc_plaza_grocery",
+   "kind": "building",
+   "kit": "NmcStores.grocery, o.dock east",
+   "piece": "grocery",
+   "at": [
+    -213,
+    120.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 108.4,
+   "sprite": "grocery_8f3fde",
+   "night": "grocery_8f3fde_night",
+   "glow": "grocery_8f3fde_glow",
+   "sortY": 108.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -15,
+       -12
+      ],
+      [
+       15,
+       -12
+      ],
+      [
+       15,
+       12
+      ],
+      [
+       -15,
+       12
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       15,
+       -0.5
+      ],
+      [
+       26,
+       -0.5
+      ],
+      [
+       26,
+       12
+      ],
+      [
+       15,
+       12
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_plaza_lumber",
+   "kind": "building",
+   "kit": "NmcStores.lumber, o.dock west",
+   "piece": "lumber",
+   "at": [
+    -244,
+    121
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 109.9,
+   "sprite": "lumber_31621d",
+   "night": "lumber_31621d_night",
+   "glow": "lumber_31621d_glow",
+   "sortY": 110,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -12,
+       -11
+      ],
+      [
+       12,
+       -11
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       -12,
+       11
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -23,
+       -1
+      ],
+      [
+       -12,
+       -1
+      ],
+      [
+       -12,
+       11
+      ],
+      [
+       -23,
+       11
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "vehicle.nmc_plaza_reefer",
+   "kind": "vehicle",
+   "kit": "TrailerIso (Art/trailerIsoRig.js), reefer53",
+   "piece": "TrailerIso",
+   "at": [
+    -195,
+    111.475
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 103.375,
+   "sprite": null,
+   "drawnBy": "the road fleet (docs/art/rigs/road-fleet-kit/trailers)"
+  },
+  {
+   "id": "vehicle.nmc_plaza_tractor",
+   "kind": "vehicle",
+   "kit": "AeroSemiIso (Art/aeroSemiIsoRig.js)",
+   "piece": "AeroSemiIso",
+   "at": [
+    -195,
+    101.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 98.7,
+   "sprite": null,
+   "drawnBy": "the road fleet (docs/art/rigs/road-fleet-kit/semi-aero)"
+  },
+  {
+   "id": "prop.nmc_grocery_flowers_1",
+   "kind": "setPiece",
+   "kit": "NmcStores.flowerRack",
+   "piece": "flowerRack",
+   "at": [
+    -227,
+    107.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 107.3,
+   "sprite": "flowerRack_839b01",
+   "night": null,
+   "glow": null,
+   "sortY": 106.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.9,
+       -0.45
+      ],
+      [
+       0.9,
+       -0.45
+      ],
+      [
+       0.9,
+       0.45
+      ],
+      [
+       -0.9,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_flowers_2",
+   "kind": "setPiece",
+   "kit": "NmcStores.flowerRack",
+   "piece": "flowerRack",
+   "at": [
+    -224.6,
+    107.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 107.3,
+   "sprite": "flowerRack_f8c690",
+   "night": null,
+   "glow": null,
+   "sortY": 106.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.9,
+       -0.45
+      ],
+      [
+       0.9,
+       -0.45
+      ],
+      [
+       0.9,
+       0.45
+      ],
+      [
+       -0.9,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_produce_bins",
+   "kind": "setPiece",
+   "kit": "NmcStores.produceBins",
+   "piece": "produceBins",
+   "at": [
+    -221.6,
+    106.9
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 106.9,
+   "sprite": "produceBins_61fa6a",
+   "night": null,
+   "glow": null,
+   "sortY": 106.475,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -0.425
+      ],
+      [
+       0.95,
+       -0.425
+      ],
+      [
+       0.95,
+       0.425
+      ],
+      [
+       -0.95,
+       0.425
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_news",
+   "kind": "setPiece",
+   "kit": "NmcStores.newsBoxes",
+   "piece": "newsBoxes",
+   "at": [
+    -218.95,
+    107.7
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 107.7,
+   "sprite": "newsBoxes_44f27f",
+   "night": null,
+   "glow": null,
+   "sortY": 107.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.85,
+       -0.2
+      ],
+      [
+       0.85,
+       -0.2
+      ],
+      [
+       0.85,
+       0.2
+      ],
+      [
+       -0.85,
+       0.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_carts",
+   "kind": "setPiece",
+   "kit": "NmcStores.cartNest",
+   "piece": "cartNest",
+   "at": [
+    -205.9,
+    106.8
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 106.8,
+   "sprite": "cartNest_d950d4",
+   "night": null,
+   "glow": null,
+   "sortY": 105.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -1.4
+      ],
+      [
+       0.75,
+       -1.4
+      ],
+      [
+       0.75,
+       1.4
+      ],
+      [
+       -0.75,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_ice",
+   "kind": "setPiece",
+   "kit": "NmcStores.iceChest",
+   "piece": "iceChest",
+   "at": [
+    -202.3,
+    107.6
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 107.6,
+   "sprite": "iceChest_3e58c8",
+   "night": null,
+   "glow": null,
+   "sortY": 107.2,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.9,
+       -0.4
+      ],
+      [
+       0.9,
+       -0.4
+      ],
+      [
+       0.9,
+       0.4
+      ],
+      [
+       -0.9,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_grocery_bikes",
+   "kind": "setPiece",
+   "kit": "NmcStores.bikeRack",
+   "piece": "bikeRack",
+   "at": [
+    -199.6,
+    105.6
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 105.6,
+   "sprite": "bikeRack_ad6856",
+   "night": null,
+   "glow": null,
+   "sortY": 105.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       0.35
+      ],
+      [
+       -1.1,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lumber_mowers",
+   "kind": "setPiece",
+   "kit": "NmcStores.mowers",
+   "piece": "mowers",
+   "at": [
+    -251.5,
+    105.7
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 105.7,
+   "sprite": "mowers_a2cf9b",
+   "night": null,
+   "glow": null,
+   "sortY": 104.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.9
+      ],
+      [
+       1.5,
+       -0.9
+      ],
+      [
+       1.5,
+       0.9
+      ],
+      [
+       -1.5,
+       0.9
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lumber_soil",
+   "kind": "setPiece",
+   "kit": "NmcStores.soilPallets",
+   "piece": "soilPallets",
+   "at": [
+    -236,
+    105.5
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 105.5,
+   "sprite": "soilPallets_12d047",
+   "night": null,
+   "glow": null,
+   "sortY": 105,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.3,
+       -0.5
+      ],
+      [
+       1.3,
+       -0.5
+      ],
+      [
+       1.3,
+       0.5
+      ],
+      [
+       -1.3,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lumber_bbqs",
+   "kind": "setPiece",
+   "kit": "NmcStores.bbqs",
+   "piece": "bbqs",
+   "at": [
+    -253.4,
+    108.9
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 108.9,
+   "sprite": "bbqs_b1e43a",
+   "night": null,
+   "glow": null,
+   "sortY": 108.6,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.3
+      ],
+      [
+       1.5,
+       -0.3
+      ],
+      [
+       1.5,
+       0.3
+      ],
+      [
+       -1.5,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lumber_barrows",
+   "kind": "setPiece",
+   "kit": "NmcStores.wheelbarrows",
+   "piece": "wheelbarrows",
+   "at": [
+    -238.4,
+    108.9
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 108.9,
+   "sprite": "wheelbarrows_3dc22f",
+   "night": null,
+   "glow": null,
+   "sortY": 108.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.65
+      ],
+      [
+       1.15,
+       -0.65
+      ],
+      [
+       1.15,
+       0.65
+      ],
+      [
+       -1.15,
+       0.65
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lumber_propane",
+   "kind": "setPiece",
+   "kit": "NmcStores.propaneCage",
+   "piece": "propaneCage",
+   "at": [
+    -234.4,
+    109.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 109.3,
+   "sprite": "propaneCage_8dc5d2",
+   "night": null,
+   "glow": null,
+   "sortY": 108.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.95,
+       -0.35
+      ],
+      [
+       0.95,
+       -0.35
+      ],
+      [
+       0.95,
+       0.35
+      ],
+      [
+       -0.95,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_lumber_shed",
+   "kind": "building",
+   "kit": "NmcStores.lumberShed",
+   "piece": "lumberShed",
+   "at": [
+    -279,
+    111
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 101.3,
+   "sprite": "lumberShed_937213",
+   "night": null,
+   "glow": null,
+   "sortY": 102,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -8,
+       -9
+      ],
+      [
+       -3.5,
+       -9
+      ],
+      [
+       -3.5,
+       9
+      ],
+      [
+       -8,
+       9
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       3.5,
+       -9
+      ],
+      [
+       8,
+       -9
+      ],
+      [
+       8,
+       9
+      ],
+      [
+       3.5,
+       9
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_rack_s",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lumberRack",
+   "piece": "lumberRack",
+   "at": [
+    -272.6,
+    127.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 127.6,
+   "sprite": "lumberRack_408669",
+   "night": null,
+   "glow": null,
+   "sortY": 126.9,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.2,
+       -0.7
+      ],
+      [
+       3.2,
+       -0.7
+      ],
+      [
+       3.2,
+       0.7
+      ],
+      [
+       -3.2,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_rack_n",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lumberRack",
+   "piece": "lumberRack",
+   "at": [
+    -272.6,
+    134.8
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 134.8,
+   "sprite": "lumberRack_408669",
+   "night": null,
+   "glow": null,
+   "sortY": 134.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.2,
+       -0.7
+      ],
+      [
+       3.2,
+       -0.7
+      ],
+      [
+       3.2,
+       0.7
+      ],
+      [
+       -3.2,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_gatehouse",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), yardOffice",
+   "piece": "yardOffice",
+   "at": [
+    -273,
+    81.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 81.6,
+   "sprite": "yardOffice_f32635",
+   "night": "yardOffice_f32635_night",
+   "glow": null,
+   "sortY": 80.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -1.2
+      ],
+      [
+       1.5,
+       -1.2
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       -1.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_forklift",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), forklift",
+   "piece": "forklift",
+   "at": [
+    -269.6,
+    106.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 106.5,
+   "sprite": "forklift_a498f4",
+   "night": null,
+   "glow": null,
+   "referenceOnly": true,
+   "sortY": 105.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.625,
+       -1.4
+      ],
+      [
+       0.625,
+       -1.4
+      ],
+      [
+       0.625,
+       1.4
+      ],
+      [
+       -0.625,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_soil",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), soilPallets",
+   "piece": "soilPallets",
+   "at": [
+    -285.2,
+    83.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 83.2,
+   "sprite": "soilPallets_b27b05",
+   "night": null,
+   "glow": null,
+   "sortY": 82.7,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.95,
+       -0.5
+      ],
+      [
+       1.95,
+       -0.5
+      ],
+      [
+       1.95,
+       0.5
+      ],
+      [
+       -1.95,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_pavers",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), paverPallets",
+   "piece": "paverPallets",
+   "at": [
+    -285.2,
+    88.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 88.6,
+   "sprite": "paverPallets_487602",
+   "night": null,
+   "glow": null,
+   "sortY": 88.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.35,
+       -0.5
+      ],
+      [
+       1.35,
+       -0.5
+      ],
+      [
+       1.35,
+       0.5
+      ],
+      [
+       -1.35,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_shed",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), shedDisplay",
+   "piece": "shedDisplay",
+   "at": [
+    -285,
+    95
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 95,
+   "sprite": "shedDisplay_a59ca4",
+   "night": null,
+   "glow": null,
+   "sortY": 93.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.4,
+       -1.2
+      ],
+      [
+       1.4,
+       -1.2
+      ],
+      [
+       1.4,
+       1.2
+      ],
+      [
+       -1.4,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_s",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -273,
+    78
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "fence_189ebd",
+   "night": null,
+   "glow": null,
+   "sortY": 77.9,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -15,
+       -0.1
+      ],
+      [
+       -9,
+       -0.1
+      ],
+      [
+       -9,
+       0.1
+      ],
+      [
+       -15,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3,
+       -0.1
+      ],
+      [
+       15,
+       -0.1
+      ],
+      [
+       15,
+       0.1
+      ],
+      [
+       -3,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_n",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -273,
+    142
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 142,
+   "sprite": "fence_189ebd",
+   "night": null,
+   "glow": null,
+   "sortY": 141.9,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -15,
+       -0.1
+      ],
+      [
+       -9,
+       -0.1
+      ],
+      [
+       -9,
+       0.1
+      ],
+      [
+       -15,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3,
+       -0.1
+      ],
+      [
+       15,
+       -0.1
+      ],
+      [
+       15,
+       0.1
+      ],
+      [
+       -3,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_e78",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -258,
+    80.5
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "fence_8c25ef",
+   "night": null,
+   "glow": null,
+   "sortY": 78,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.1,
+       2.5
+      ],
+      [
+       -0.1,
+       -2.5
+      ],
+      [
+       0.1,
+       -2.5
+      ],
+      [
+       0.1,
+       2.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_e92",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -258,
+    100.75
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 91.5,
+   "sprite": "fence_36aa04",
+   "night": null,
+   "glow": null,
+   "sortY": 91.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.1,
+       9.25
+      ],
+      [
+       -0.1,
+       -9.25
+      ],
+      [
+       0.1,
+       -9.25
+      ],
+      [
+       0.1,
+       9.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_e_dock",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -258,
+    137
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 132,
+   "sprite": "fence_30f666",
+   "night": null,
+   "glow": null,
+   "sortY": 132,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.1,
+       5
+      ],
+      [
+       -0.1,
+       -5
+      ],
+      [
+       0.1,
+       -5
+      ],
+      [
+       0.1,
+       5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_yard_fence_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), fence",
+   "piece": "fence",
+   "at": [
+    -288,
+    110
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "fence_746cce",
+   "night": null,
+   "glow": null,
+   "sortY": 78,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.1,
+       32
+      ],
+      [
+       -0.1,
+       -32
+      ],
+      [
+       0.1,
+       -32
+      ],
+      [
+       0.1,
+       32
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip_01",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -251.5,
+    96.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 97.5,
+   "sprite": "island_7a1ea3",
+   "night": null,
+   "glow": null,
+   "sortY": 96,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4.5,
+       -0.75
+      ],
+      [
+       4.5,
+       -0.75
+      ],
+      [
+       4.5,
+       0.75
+      ],
+      [
+       -4.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip2_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -251.5,
+    77.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "island_7a1ea3",
+   "night": null,
+   "glow": null,
+   "sortY": 76.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -4.5,
+       -0.75
+      ],
+      [
+       4.5,
+       -0.75
+      ],
+      [
+       4.5,
+       0.75
+      ],
+      [
+       -4.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip_02",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -228.5,
+    96.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 97.5,
+   "sprite": "island_7fd7ae",
+   "night": null,
+   "glow": null,
+   "sortY": 96,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -12.5,
+       -0.75
+      ],
+      [
+       12.5,
+       -0.75
+      ],
+      [
+       12.5,
+       0.75
+      ],
+      [
+       -12.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip2_c",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -228.5,
+    77.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "island_7fd7ae",
+   "night": null,
+   "glow": null,
+   "sortY": 76.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -12.5,
+       -0.75
+      ],
+      [
+       12.5,
+       -0.75
+      ],
+      [
+       12.5,
+       0.75
+      ],
+      [
+       -12.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip_03",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -203.5,
+    96.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 97.5,
+   "sprite": "island_fa5938",
+   "night": null,
+   "glow": null,
+   "sortY": 96,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6.5,
+       -0.75
+      ],
+      [
+       6.5,
+       -0.75
+      ],
+      [
+       6.5,
+       0.75
+      ],
+      [
+       -6.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_strip2_e",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -203.5,
+    77.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 78,
+   "sprite": "island_fa5938",
+   "night": null,
+   "glow": null,
+   "sortY": 76.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -6.5,
+       -0.75
+      ],
+      [
+       6.5,
+       -0.75
+      ],
+      [
+       6.5,
+       0.75
+      ],
+      [
+       -6.5,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_01",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -255,
+    93.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 96,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 90.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_02",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -198,
+    93.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 96,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 90.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_03",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -255,
+    80.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 83.5,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 78,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_04",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -198,
+    80.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 83.5,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 78,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_n2_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -255,
+    73.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 76.5,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 71,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_n2_e",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -198,
+    73.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 76.5,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 71,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_s2_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -255,
+    61.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 64,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 58.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_island_s2_e",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -198,
+    61.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 64,
+   "sprite": "island_be7f92",
+   "night": null,
+   "glow": null,
+   "sortY": 58.5,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_01",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -251.5,
+    96.75
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 96.75,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 96.45,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_02",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -228.5,
+    96.75
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 96.75,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 96.45,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_03",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -205.5,
+    96.75
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 96.75,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 96.45,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_strip2_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -251.5,
+    77.25
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 77.25,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 76.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_strip2_c",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -228.5,
+    77.25
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 77.25,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 76.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_strip2_e",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -205.5,
+    77.25
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 77.25,
+   "sprite": "lotPole_a7f1e9",
+   "night": null,
+   "glow": null,
+   "sortY": 76.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       -0.3
+      ],
+      [
+       1.45,
+       0.3
+      ],
+      [
+       -1.45,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_s2_w",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -255,
+    61.25
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 61.25,
+   "sprite": "lotPole_a7ef72",
+   "night": null,
+   "glow": null,
+   "sortY": 60.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.3
+      ],
+      [
+       0.75,
+       -0.3
+      ],
+      [
+       0.75,
+       0.3
+      ],
+      [
+       -0.75,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_pole_s2_e",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), lotPole",
+   "piece": "lotPole",
+   "at": [
+    -198,
+    61.25
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 61.25,
+   "sprite": "lotPole_a7ef72",
+   "night": null,
+   "glow": null,
+   "sortY": 60.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.3
+      ],
+      [
+       0.75,
+       -0.3
+      ],
+      [
+       0.75,
+       0.3
+      ],
+      [
+       -0.75,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_corral_1",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), cartCorral",
+   "piece": "cartCorral",
+   "at": [
+    -227.875,
+    93.25
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 93.25,
+   "sprite": "cartCorral_14a29c",
+   "night": null,
+   "glow": null,
+   "sortY": 92.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.5,
+       1.2
+      ],
+      [
+       -2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_corral_2",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), cartCorral",
+   "piece": "cartCorral",
+   "at": [
+    -216.875,
+    80.75
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 80.75,
+   "sprite": "cartCorral_14a29c",
+   "night": null,
+   "glow": null,
+   "sortY": 79.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.5,
+       1.2
+      ],
+      [
+       -2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_corral_3",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), cartCorral",
+   "piece": "cartCorral",
+   "at": [
+    -236.125,
+    73.75
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 73.75,
+   "sprite": "cartCorral_14a29c",
+   "night": null,
+   "glow": null,
+   "sortY": 72.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.5,
+       1.2
+      ],
+      [
+       -2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_corral_4",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), cartCorral",
+   "piece": "cartCorral",
+   "at": [
+    -208.625,
+    61.25
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 61.25,
+   "sprite": "cartCorral_14a29c",
+   "night": null,
+   "glow": null,
+   "sortY": 60.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.5,
+       1.2
+      ],
+      [
+       -2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       -1.2
+      ],
+      [
+       2.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_14",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -214.125,
+    95.85
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 95.85,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 95.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_15",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -211.375,
+    95.85
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 95.85,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 95.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_3",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -244.375,
+    95.85
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 95.85,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 95.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_4",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -241.625,
+    95.85
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 95.85,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 95.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_s2_8",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -230.625,
+    58.65
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 58.65,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 58.6,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_lot_access_s2_9",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -227.875,
+    58.65
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 58.65,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 58.6,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_plaza_pylon",
+   "kind": "setPiece",
+   "kit": "NmcStores.pylon",
+   "piece": "pylon",
+   "at": [
+    -185.5,
+    101
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 101,
+   "sprite": "pylon_930735",
+   "night": null,
+   "glow": null,
+   "sortY": 100.8,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2,
+       -0.2
+      ],
+      [
+       2,
+       -0.2
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       -2,
+       0.2
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "structure.nmc_plaza_cannery",
+   "kind": "building",
+   "kit": "WalkupIso (Art/walkupIsoRig.js), its cannery8Loft preset’s fields, parking and kerb off",
+   "piece": "WalkupIso",
+   "at": [
+    -271.45,
+    25.25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 25.25,
+   "sprite": null,
+   "drawnBy": "the multi-unit house kit (docs/art/rigs/multiunit-kit/walkup)"
+  },
+  {
+   "id": "structure.nmc_plaza_walkup",
+   "kind": "building",
+   "kit": "WalkupIso (Art/walkupIsoRig.js), its walkup8 preset’s fields, parking and kerb off",
+   "piece": "WalkupIso",
+   "at": [
+    -240.9,
+    27.56
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 27.56,
+   "sprite": null,
+   "drawnBy": "the multi-unit house kit (docs/art/rigs/multiunit-kit/walkup)"
+  },
+  {
+   "id": "structure.nmc_plaza_terrace",
+   "kind": "building",
+   "kit": "RowhouseIso (Art/rowhouseIsoRig.js), its coastalRow4 preset’s fields",
+   "piece": "RowhouseIso",
+   "at": [
+    -201.6,
+    32.86
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 32.86,
+   "sprite": null,
+   "drawnBy": "the multi-unit house kit (docs/art/rigs/multiunit-kit/rowhouse)"
+  },
+  {
+   "id": "prop.nmc_flats_hedge_cannery",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -269.6,
+    55.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 55.5,
+   "sprite": "hedge_192e43",
+   "night": null,
+   "glow": null,
+   "sortY": 55.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -13.9,
+       -0.35
+      ],
+      [
+       13.9,
+       -0.35
+      ],
+      [
+       13.9,
+       0.35
+      ],
+      [
+       -13.9,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_hedge_walkup",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -239.65,
+    55.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 55.5,
+   "sprite": "hedge_557b5f",
+   "night": null,
+   "glow": null,
+   "sortY": 55.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -13.05,
+       -0.35
+      ],
+      [
+       13.05,
+       -0.35
+      ],
+      [
+       13.05,
+       0.35
+      ],
+      [
+       -13.05,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_hedge_terrace",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -201.2,
+    55.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 55.5,
+   "sprite": "hedge_425ade",
+   "night": null,
+   "glow": null,
+   "sortY": 55.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -14.2,
+       -0.35
+      ],
+      [
+       14.2,
+       -0.35
+      ],
+      [
+       14.2,
+       0.35
+      ],
+      [
+       -14.2,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bins_cannery_1",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter",
+   "piece": "binShelter",
+   "at": [
+    -274.6,
+    51.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.6,
+   "sprite": "binShelter_77c690",
+   "night": null,
+   "glow": null,
+   "sortY": 51.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       0.55
+      ],
+      [
+       -1.15,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bins_cannery_2",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter",
+   "piece": "binShelter",
+   "at": [
+    -262.6,
+    51.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.6,
+   "sprite": "binShelter_77c690",
+   "night": null,
+   "glow": null,
+   "sortY": 51.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       0.55
+      ],
+      [
+       -1.15,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bins_walkup",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter",
+   "piece": "binShelter",
+   "at": [
+    -246.5,
+    51.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.6,
+   "sprite": "binShelter_77c690",
+   "night": null,
+   "glow": null,
+   "sortY": 51.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       0.55
+      ],
+      [
+       -1.15,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bins_terrace_1",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter",
+   "piece": "binShelter",
+   "at": [
+    -210.5,
+    51.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.6,
+   "sprite": "binShelter_77c690",
+   "night": null,
+   "glow": null,
+   "sortY": 51.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       0.55
+      ],
+      [
+       -1.15,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bins_terrace_2",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter",
+   "piece": "binShelter",
+   "at": [
+    -193.5,
+    51.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.6,
+   "sprite": "binShelter_77c690",
+   "night": null,
+   "glow": null,
+   "sortY": 51.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       -0.55
+      ],
+      [
+       1.15,
+       0.55
+      ],
+      [
+       -1.15,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bikes_cannery",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), bikeRack",
+   "piece": "bikeRack",
+   "at": [
+    -267.6,
+    51.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.9,
+   "sprite": "bikeRack_ad6856",
+   "night": null,
+   "glow": null,
+   "sortY": 51.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       0.35
+      ],
+      [
+       -1.1,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_bikes_walkup",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), bikeRack",
+   "piece": "bikeRack",
+   "at": [
+    -235.5,
+    51.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 51.9,
+   "sprite": "bikeRack_ad6856",
+   "night": null,
+   "glow": null,
+   "sortY": 51.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       0.35
+      ],
+      [
+       -1.1,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_island_w1",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -284.75,
+    18.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 20.9,
+   "sprite": "island_49db18",
+   "night": null,
+   "glow": null,
+   "sortY": 15.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_lantern_w1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+   "piece": "lampPost",
+   "at": [
+    -284.75,
+    20.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 20.3,
+   "sprite": "lampPost_53645b",
+   "night": null,
+   "glow": null,
+   "sortY": 20.125,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       0.175
+      ],
+      [
+       -0.175,
+       0.175
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_island_w2",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -266.25,
+    18.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 20.9,
+   "sprite": "island_49db18",
+   "night": null,
+   "glow": null,
+   "sortY": 15.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_lantern_w2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+   "piece": "lampPost",
+   "at": [
+    -266.25,
+    20.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 20.3,
+   "sprite": "lampPost_53645b",
+   "night": null,
+   "glow": null,
+   "sortY": 20.125,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       0.175
+      ],
+      [
+       -0.175,
+       0.175
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_island_w3",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -247.75,
+    18.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 20.9,
+   "sprite": "island_49db18",
+   "night": null,
+   "glow": null,
+   "sortY": 15.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_lantern_w3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+   "piece": "lampPost",
+   "at": [
+    -247.75,
+    20.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 20.3,
+   "sprite": "lampPost_53645b",
+   "night": null,
+   "glow": null,
+   "sortY": 20.125,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       0.175
+      ],
+      [
+       -0.175,
+       0.175
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_access_cannery",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -258.37,
+    21.61
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 21.61,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 21.56,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_access_walkup",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -231.62,
+    21.61
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 21.61,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 21.56,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_island_e1",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -213.5,
+    18.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 20.9,
+   "sprite": "island_49db18",
+   "night": null,
+   "glow": null,
+   "sortY": 15.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_lantern_e1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+   "piece": "lampPost",
+   "at": [
+    -213.5,
+    20.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 20.3,
+   "sprite": "lampPost_53645b",
+   "night": null,
+   "glow": null,
+   "sortY": 20.125,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       0.175
+      ],
+      [
+       -0.175,
+       0.175
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_island_e2",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), island",
+   "piece": "island",
+   "at": [
+    -192.25,
+    18.15
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 20.9,
+   "sprite": "island_49db18",
+   "night": null,
+   "glow": null,
+   "sortY": 15.4,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1,
+       -2.75
+      ],
+      [
+       1,
+       -2.75
+      ],
+      [
+       1,
+       2.75
+      ],
+      [
+       -1,
+       2.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_lantern_e2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+   "piece": "lampPost",
+   "at": [
+    -192.25,
+    20.3
+   ],
+   "z": 6.15,
+   "dir": 4,
+   "standsOn": "mount",
+   "recordSortY": 20.3,
+   "sprite": "lampPost_53645b",
+   "night": null,
+   "glow": null,
+   "sortY": 20.125,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       -0.175
+      ],
+      [
+       0.175,
+       0.175
+      ],
+      [
+       -0.175,
+       0.175
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_access_terrace",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), stallSign",
+   "piece": "stallSign",
+   "at": [
+    -211.12,
+    21.61
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 21.61,
+   "sprite": "stallSign_fa9a05",
+   "night": null,
+   "glow": null,
+   "sortY": 21.56,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       -0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       -0.2,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_verge_bench_w",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), dockBench",
+   "piece": "dockBench",
+   "at": [
+    -247,
+    4.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 4.9,
+   "sprite": "dockBench_6bebed",
+   "night": null,
+   "glow": null,
+   "sortY": 4.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       0.25
+      ],
+      [
+       -0.75,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_verge_bench_e",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), dockBench",
+   "piece": "dockBench",
+   "at": [
+    -219,
+    4.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 4.9,
+   "sprite": "dockBench_6bebed",
+   "night": null,
+   "glow": null,
+   "sortY": 4.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       0.25
+      ],
+      [
+       -0.75,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_cannery_bed_1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -282.6,
+    26
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 25.2,
+   "sprite": "gardenBed_fb967c",
+   "night": null,
+   "glow": null,
+   "sortY": 25.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       0.65
+      ],
+      [
+       -2.8,
+       0.65
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_cannery_bed_2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -275.9,
+    26
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 25.2,
+   "sprite": "gardenBed_fb967c",
+   "night": null,
+   "glow": null,
+   "sortY": 25.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       0.65
+      ],
+      [
+       -2.8,
+       0.65
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_cannery_bed_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -269.2,
+    26
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 25.2,
+   "sprite": "gardenBed_fb967c",
+   "night": null,
+   "glow": null,
+   "sortY": 25.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       -0.65
+      ],
+      [
+       2.8,
+       0.65
+      ],
+      [
+       -2.8,
+       0.65
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_cannery_bench",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), planterBench",
+   "piece": "planterBench",
+   "at": [
+    -264,
+    25.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 25.2,
+   "sprite": "planterBench_0d9234",
+   "night": null,
+   "glow": null,
+   "sortY": 25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.45,
+       -0.4
+      ],
+      [
+       1.45,
+       -0.4
+      ],
+      [
+       1.45,
+       0.4
+      ],
+      [
+       -1.45,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_walkup_bed_w",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -248.3,
+    28
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 27.5,
+   "sprite": "gardenBed_00ce2e",
+   "night": null,
+   "glow": null,
+   "sortY": 27.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.3,
+       -0.75
+      ],
+      [
+       3.3,
+       -0.75
+      ],
+      [
+       3.3,
+       0.75
+      ],
+      [
+       -3.3,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_walkup_bed_e",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -240.9,
+    28
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 27.5,
+   "sprite": "gardenBed_00ce2e",
+   "night": null,
+   "glow": null,
+   "sortY": 27.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.3,
+       -0.75
+      ],
+      [
+       3.3,
+       -0.75
+      ],
+      [
+       3.3,
+       0.75
+      ],
+      [
+       -3.3,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_walkup_bench",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), dockBench",
+   "piece": "dockBench",
+   "at": [
+    -236.3,
+    26.2
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 26.2,
+   "sprite": "dockBench_814525",
+   "night": null,
+   "glow": null,
+   "sortY": 25.95,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       0.25
+      ],
+      [
+       -0.75,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_walkup_bikes_front",
+   "kind": "setPiece",
+   "kit": "NmcStores (plaza-stores/nmcStores.js 1.1), bikeRack",
+   "piece": "bikeRack",
+   "at": [
+    -228.4,
+    24.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 24.6,
+   "sprite": "bikeRack_ad6856",
+   "night": null,
+   "glow": null,
+   "sortY": 24.25,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       -0.35
+      ],
+      [
+       1.1,
+       0.35
+      ],
+      [
+       -1.1,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_fence_1",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence",
+   "piece": "picketFence",
+   "at": [
+    -212.1,
+    23.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 23.75,
+   "sprite": "picketFence_94af3b",
+   "night": null,
+   "glow": null,
+   "sortY": 23.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.5,
+       -0.1
+      ],
+      [
+       1.81,
+       -0.1
+      ],
+      [
+       1.81,
+       0.1
+      ],
+      [
+       -3.5,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       3.05,
+       -0.1
+      ],
+      [
+       3.5,
+       -0.1
+      ],
+      [
+       3.5,
+       0.1
+      ],
+      [
+       3.05,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_mailbox_1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "at": [
+    -210.67,
+    24.3
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 24.3,
+   "sprite": "mailbox_23254b",
+   "night": null,
+   "glow": null,
+   "sortY": 24.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       -0.25,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_bed_1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -213.9,
+    33.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 32.8,
+   "sprite": "gardenBed_b8e731",
+   "night": null,
+   "glow": null,
+   "sortY": 32.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       0.55
+      ],
+      [
+       -1.5,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_birdbath_1",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), birdbath",
+   "piece": "birdbath",
+   "at": [
+    -212.6,
+    28.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 28.4,
+   "sprite": "birdbath_383990",
+   "night": null,
+   "glow": null,
+   "sortY": 28.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.35,
+       -0.35
+      ],
+      [
+       0.35,
+       -0.35
+      ],
+      [
+       0.35,
+       0.35
+      ],
+      [
+       -0.35,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_fence_2",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence",
+   "piece": "picketFence",
+   "at": [
+    -205.1,
+    23.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 23.75,
+   "sprite": "picketFence_973f94",
+   "night": null,
+   "glow": null,
+   "sortY": 23.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.5,
+       -0.1
+      ],
+      [
+       1.81,
+       -0.1
+      ],
+      [
+       1.81,
+       0.1
+      ],
+      [
+       -3.5,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       3.05,
+       -0.1
+      ],
+      [
+       3.5,
+       -0.1
+      ],
+      [
+       3.5,
+       0.1
+      ],
+      [
+       3.05,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_mailbox_2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "at": [
+    -203.67,
+    24.3
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 24.3,
+   "sprite": "mailbox_f520c5",
+   "night": null,
+   "glow": null,
+   "sortY": 24.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       -0.25,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_bed_2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -206.9,
+    33.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 32.8,
+   "sprite": "gardenBed_03432d",
+   "night": null,
+   "glow": null,
+   "sortY": 32.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       0.55
+      ],
+      [
+       -1.5,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_party_1",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -208.6,
+    28.3
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 24,
+   "sprite": "hedge_fdea51",
+   "night": null,
+   "glow": null,
+   "sortY": 24,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       4.3
+      ],
+      [
+       -0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       4.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_fence_3",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence",
+   "piece": "picketFence",
+   "at": [
+    -198.1,
+    23.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 23.75,
+   "sprite": "picketFence_94af3b",
+   "night": null,
+   "glow": null,
+   "sortY": 23.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -3.5,
+       -0.1
+      ],
+      [
+       1.81,
+       -0.1
+      ],
+      [
+       1.81,
+       0.1
+      ],
+      [
+       -3.5,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       3.05,
+       -0.1
+      ],
+      [
+       3.5,
+       -0.1
+      ],
+      [
+       3.5,
+       0.1
+      ],
+      [
+       3.05,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_mailbox_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "at": [
+    -196.67,
+    24.3
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 24.3,
+   "sprite": "mailbox_01b9da",
+   "night": null,
+   "glow": null,
+   "sortY": 24.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       -0.25,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_bed_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -199.9,
+    33.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 32.8,
+   "sprite": "gardenBed_1da619",
+   "night": null,
+   "glow": null,
+   "sortY": 32.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       0.55
+      ],
+      [
+       -1.5,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_party_2",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -201.6,
+    28.3
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 24,
+   "sprite": "hedge_fdea51",
+   "night": null,
+   "glow": null,
+   "sortY": 24,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       4.3
+      ],
+      [
+       -0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       4.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_bench_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), dockBench",
+   "piece": "dockBench",
+   "at": [
+    -198.4,
+    28.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 28.9,
+   "sprite": "dockBench_814525",
+   "night": null,
+   "glow": null,
+   "sortY": 28.65,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       -0.25
+      ],
+      [
+       0.75,
+       0.25
+      ],
+      [
+       -0.75,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_hedge_4",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -191.96,
+    23.75
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 23.45,
+   "sprite": "hedge_c803d8",
+   "night": null,
+   "glow": null,
+   "sortY": 23.45,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -2.64,
+       -0.3
+      ],
+      [
+       2.64,
+       -0.3
+      ],
+      [
+       2.64,
+       0.3
+      ],
+      [
+       -2.64,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_mailbox_4",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "at": [
+    -187.87,
+    24.3
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 24.3,
+   "sprite": "mailbox_d1bfb2",
+   "night": null,
+   "glow": null,
+   "sortY": 24.05,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       -0.25
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       -0.25,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_bed_4",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed",
+   "piece": "gardenBed",
+   "at": [
+    -192.9,
+    33.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 32.8,
+   "sprite": "gardenBed_230ad7",
+   "night": null,
+   "glow": null,
+   "sortY": 32.85,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       -0.55
+      ],
+      [
+       1.5,
+       0.55
+      ],
+      [
+       -1.5,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_party_3",
+   "kind": "setPiece",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), hedge",
+   "piece": "hedge",
+   "at": [
+    -194.6,
+    28.3
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "recordSortY": 24,
+   "sprite": "hedge_fdea51",
+   "night": null,
+   "glow": null,
+   "sortY": 24,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.25,
+       4.3
+      ],
+      [
+       -0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       -4.3
+      ],
+      [
+       0.25,
+       4.3
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_terrace_raised_beds_4",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), raisedBeds",
+   "piece": "raisedBeds",
+   "at": [
+    -192,
+    28.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 28.6,
+   "sprite": "raisedBeds_5d45ff",
+   "night": null,
+   "glow": null,
+   "sortY": 28,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.75,
+       -0.6
+      ],
+      [
+       0.75,
+       -0.6
+      ],
+      [
+       0.75,
+       0.6
+      ],
+      [
+       -0.75,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_garden_beds_1",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), raisedBeds",
+   "piece": "raisedBeds",
+   "at": [
+    -283.6,
+    3.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 3.9,
+   "sprite": "raisedBeds_415102",
+   "night": null,
+   "glow": null,
+   "sortY": 3.3,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.6
+      ],
+      [
+       1.5,
+       -0.6
+      ],
+      [
+       1.5,
+       0.6
+      ],
+      [
+       -1.5,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_garden_beds_2",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), raisedBeds",
+   "piece": "raisedBeds",
+   "at": [
+    -277.4,
+    3.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 3.9,
+   "sprite": "raisedBeds_1d8d25",
+   "night": null,
+   "glow": null,
+   "sortY": 3.3,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -1.5,
+       -0.6
+      ],
+      [
+       1.5,
+       -0.6
+      ],
+      [
+       1.5,
+       0.6
+      ],
+      [
+       -1.5,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_garden_bench",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), pottingBench",
+   "piece": "pottingBench",
+   "at": [
+    -272.6,
+    4.9
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 4.9,
+   "sprite": "pottingBench_82a4ff",
+   "night": null,
+   "glow": null,
+   "sortY": 4.55,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.8,
+       -0.35
+      ],
+      [
+       0.8,
+       -0.35
+      ],
+      [
+       0.8,
+       0.35
+      ],
+      [
+       -0.8,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_garden_compost",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), compost",
+   "piece": "compost",
+   "at": [
+    -288.2,
+    4.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 4.6,
+   "sprite": "compost_12cce0",
+   "night": null,
+   "glow": null,
+   "sortY": 4.1,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.5,
+       -0.5
+      ],
+      [
+       0.5,
+       -0.5
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  },
+  {
+   "id": "prop.nmc_flats_garden_birdbath",
+   "kind": "setPiece",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), birdbath",
+   "piece": "birdbath",
+   "at": [
+    0,
+    0
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "recordSortY": 6.2,
+   "sprite": "birdbath_383990",
+   "night": null,
+   "glow": null,
+   "sortY": -0.35,
+   "colliders": [
+    {
+     "type": "polygon",
+     "blocks": "walk",
+     "pts": [
+      [
+       -0.35,
+       -0.35
+      ],
+      [
+       0.35,
+       -0.35
+      ],
+      [
+       0.35,
+       0.35
+      ],
+      [
+       -0.35,
+       0.35
+      ]
+     ]
+    }
+   ],
+   "walk": "solid"
+  }
+ ]
+}

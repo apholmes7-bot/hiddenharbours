@@ -1,0 +1,458 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "industrialShed",
+ "id": "structure.nmc_industrial_shed",
+ "name": "The industrial vehicle shop (steel shed)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -10.4,
+   10.4
+  ],
+  "y": [
+   -7.4,
+   10.2
+  ],
+  "z": [
+   0,
+   8.28
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -10,
+     -7
+    ],
+    [
+     10,
+     -7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     -10,
+     7
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 673,
+   "h": 455,
+   "pivot": [
+    336,
+    306
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 817,
+   "h": 662,
+   "pivot": [
+    410,
+    409
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 571,
+   "h": 610,
+   "pivot": [
+    330,
+    399
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 817,
+   "h": 660,
+   "pivot": [
+    410,
+    408
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 673,
+   "h": 515,
+   "pivot": [
+    336,
+    301
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 817,
+   "h": 660,
+   "pivot": [
+    406,
+    408
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 571,
+   "h": 610,
+   "pivot": [
+    240,
+    399
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 817,
+   "h": 662,
+   "pivot": [
+    406,
+    409
+   ]
+  }
+ ],
+ "anchors": {
+  "door": [
+   -6.15,
+   8.2,
+   0
+  ],
+  "threshold": [
+   -6.15,
+   7,
+   0.15
+  ],
+  "bayA": [
+   -2.5,
+   8.5,
+   0
+  ],
+  "bayB": [
+   2.9,
+   8.5,
+   0
+  ],
+  "pit": [
+   -2.5,
+   -0.8000000000000003,
+   -1.35
+  ],
+  "liftBay": [
+   2.9,
+   -0.6,
+   0.15
+  ],
+  "seller": [
+   -7.8,
+   3.2,
+   0.15
+  ],
+  "lights": [
+   {
+    "id": "light.industrial_office_door",
+    "at": [
+     -6.15,
+     7.13,
+     2.47
+    ],
+    "fitting": "wall pack over the office door",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
+    "castsShadows": true,
+    "atPx": [
+     532.8,
+     387.1
+    ]
+   },
+   {
+    "id": "light.industrial_sign_w",
+    "at": [
+     3.3,
+     7.72,
+     5.58
+    ],
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
+    "castsShadows": true,
+    "atPx": [
+     230.4,
+     323
+    ]
+   },
+   {
+    "id": "light.industrial_sign_c",
+    "at": [
+     0.19999999999999996,
+     7.72,
+     5.58
+    ],
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
+    "castsShadows": true,
+    "atPx": [
+     329.6,
+     323
+    ]
+   },
+   {
+    "id": "light.industrial_sign_e",
+    "at": [
+     -2.9,
+     7.72,
+     5.58
+    ],
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
+    "castsShadows": true,
+    "atPx": [
+     428.8,
+     323
+    ]
+   }
+  ],
+  "words": [
+   {
+    "id": "words.nmc_industrial_yard",
+    "text": "",
+    "corners": [
+     [
+      4.3,
+      7.096,
+      5.38
+     ],
+     [
+      -3.9,
+      7.096,
+      5.38
+     ],
+     [
+      -3.9,
+      7.096,
+      4.72
+     ],
+     [
+      4.3,
+      7.096,
+      4.72
+     ]
+    ],
+    "note": "the shop’s wall sign over the doors; blank in pictures",
+    "cornersPx": [
+     [
+      198.4,
+      315.1
+     ],
+     [
+      460.8,
+      315.1
+     ],
+     [
+      460.8,
+      331.3
+     ],
+     [
+      198.4,
+      331.3
+     ]
+    ]
+   }
+  ],
+  "note": "+x is the left of the picture at dir 4; +y the front; the pivot is the shed’s centre on the ground",
+  "px": {
+   "door": [
+    532.8,
+    469.7
+   ],
+   "threshold": [
+    532.8,
+    441.3
+   ],
+   "bayA": [
+    416,
+    475.8
+   ],
+   "bayB": [
+    243.2,
+    475.8
+   ],
+   "pit": [
+    416,
+    317.6
+   ],
+   "liftBay": [
+    243.2,
+    285
+   ],
+   "seller": [
+    585.6,
+    363.1
+   ]
+  }
+ },
+ "options": {
+  "cutaway": false,
+  "open": false
+ },
+ "light": {
+  "emitters": [
+   "lamp",
+   "win"
+  ],
+  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
+ },
+ "notes": "Stand it at dir 4 on its centre: the front shows the two roll-up doors (bay A over the pit, bay B with the lift), the office door and window at the right, and the wall sign with three goosenecks. o.open rolls bay B’s door up. o.cutaway is the floor plan: the pit with its steps and yellow edge, the lift’s painted box, the office and the parts room.",
+ "bake": {
+  "facings": [
+   4
+  ],
+  "note": "one facing: the shed never turns"
+ },
+ "programme": {
+  "source": "docs/world/nmc-dealer-lot.md (envelope 48 x 36 m for the yard)",
+  "floors": 1,
+  "grossM2": 280,
+  "zones": [
+   {
+    "key": "shop",
+    "local": {
+     "x": [
+      -5.5,
+      10
+     ],
+     "y": [
+      -7,
+      7
+     ]
+    },
+    "m2": 217
+   },
+   {
+    "key": "office",
+    "local": {
+     "x": [
+      -10,
+      -5.5
+     ],
+     "y": [
+      0,
+      7
+     ]
+    },
+    "m2": 31.5
+   },
+   {
+    "key": "partsRoom",
+    "local": {
+     "x": [
+      -10,
+      -5.5
+     ],
+     "y": [
+      -7,
+      0
+     ]
+    },
+    "m2": 31.5
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "office",
+   "wall": "front",
+   "local": [
+    -6.15,
+    7,
+    0
+   ],
+   "width": 0.9
+  },
+  {
+   "id": "bayA",
+   "wall": "front",
+   "local": [
+    -2.5,
+    7,
+    0
+   ],
+   "width": 4.4,
+   "kind": "roll-up door, 4.4 m clear"
+  },
+  {
+   "id": "bayB",
+   "wall": "front",
+   "local": [
+    2.9,
+    7,
+    0
+   ],
+   "width": 4.3999999999999995,
+   "kind": "roll-up door, 4.4 m clear"
+  }
+ ],
+ "era": "mid"
+}

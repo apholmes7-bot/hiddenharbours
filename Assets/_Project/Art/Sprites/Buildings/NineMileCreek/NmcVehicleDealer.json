@@ -1,0 +1,215 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcVehicleDealer",
+ "id": "structure.nmc_vehicle_dealer",
+ "era": "contemporary",
+ "kit": "nmc-trades-kit/nmcVehicleDealer.js 1.2.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.2.0",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "dir": 4,
+ "footprintMetres": {
+  "acrossScreen": 16,
+  "deep": 11
+ },
+ "frame": "local x = -(screen right), local y = toward the camera at dir 4; 1 m of local y draws sin 40 = 0.643 units down the screen",
+ "sortPivotYOffsetUnits": -3.535,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front wall’s foot, as the greybox shells sort",
+ "sprites": {
+  "exterior": {
+   "file": "NmcVehicleDealer_exterior.png",
+   "sprite": "NmcVehicleDealer_exterior",
+   "w": 559,
+   "h": 389,
+   "pivotPx": [
+    279,
+    237
+   ],
+   "pivotUnity": [
+    0.499,
+    0.391
+   ],
+   "worldUnits": [
+    17.469,
+    12.156
+   ],
+   "doorPx": [
+    199,
+    374.8
+   ],
+   "words": [
+    {
+     "id": "words.nmc_vehicle_dealer",
+     "cornersPx": [
+      [
+       64.6,
+       253
+      ],
+      [
+       333.4,
+       253
+      ],
+      [
+       333.4,
+       275.1
+      ],
+      [
+       64.6,
+       275.1
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "light.dealer_bay",
+     "atPx": [
+      455,
+      267.7
+     ],
+     "heightM": 3.47,
+     "castsShadows": true,
+     "fitting": "wall pack over the handover bay door",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_w",
+     "atPx": [
+      99.8,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_c",
+     "atPx": [
+      199,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_e",
+     "atPx": [
+      298.2,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    }
+   ]
+  },
+  "cutaway": {
+   "file": "NmcVehicleDealer_cutaway.png",
+   "sprite": "NmcVehicleDealer_cutaway",
+   "w": 534,
+   "h": 301,
+   "pivotPx": [
+    272,
+    149
+   ],
+   "pivotUnity": [
+    0.509,
+    0.505
+   ],
+   "worldUnits": [
+    16.688,
+    9.406
+   ],
+   "doorPx": [
+    192,
+    286.8
+   ],
+   "words": [],
+   "lightsPx": []
+  }
+ },
+ "doors": [
+  {
+   "id": "showroom",
+   "wall": "front",
+   "local": [
+    2.5,
+    5.5,
+    0
+   ],
+   "width": 1.9000000000000001
+  },
+  {
+   "id": "handoverBay",
+   "wall": "front",
+   "local": [
+    -5.5,
+    5.5,
+    0
+   ],
+   "width": 3.5999999999999996,
+   "kind": "overhead door, drive-through for a handover"
+  }
+ ],
+ "programme": {
+  "source": "docs/world/nmc-dealer-lot.md (envelope 36 x 28 m)",
+  "floors": 1,
+  "grossM2": 176,
+  "zones": [
+   {
+    "key": "showroom",
+    "local": {
+     "x": [
+      -3,
+      8
+     ],
+     "y": [
+      -5.5,
+      5.5
+     ]
+    },
+    "m2": 121
+   },
+   {
+    "key": "salesOffice",
+    "local": {
+     "x": [
+      4.6,
+      8
+     ],
+     "y": [
+      -5.5,
+      -1.6
+     ]
+    },
+    "m2": 13.3
+   },
+   {
+    "key": "handoverBay",
+    "local": {
+     "x": [
+      -8,
+      -3
+     ],
+     "y": [
+      -5.5,
+      5.5
+     ]
+    },
+    "m2": 55
+   }
+  ]
+ }
+}

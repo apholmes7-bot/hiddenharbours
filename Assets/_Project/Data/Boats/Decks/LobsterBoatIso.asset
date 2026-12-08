@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.lobster_boat_iso
   SourceSidecar: docs/art/rigs/gameplay/lobsterBoatIsoRig.gameplay.json
   SourceRig: docs/art/rigs/lobsterBoatIsoRig.js
-  DerivedFromRigSha256: 60d7ab29b333b9f66bd5ae8aa5cb5ab08feb17d5b236ffbeded1bd011e6f1cdd
+  DerivedFromRigSha256: 33f16ec4eb9a5525217ea381c19015ca560fe4e36f4b87cba29f0c5295224a45
   LoaMeters: 12
   Areas:
   - Id: cockpit_sole

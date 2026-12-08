@@ -1,0 +1,199 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msPatio_f3fd95",
+ "piece": "msPatio",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_restaurant_terrace"
+ ],
+ "dir": 4,
+ "options": {
+  "w": 3.4,
+  "d": 10,
+  "tables": [
+   [
+    0,
+    -3.2,
+    "red"
+   ],
+   [
+    0,
+    0,
+    "awnG"
+   ],
+   [
+    0,
+    3.2,
+    "red"
+   ]
+  ],
+  "lights": 1
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msPatio_f3fd95.png",
+  "w": 126,
+  "h": 299,
+  "pivotPx": [
+   62,
+   176
+  ],
+  "pivotUnity": [
+   0.492,
+   0.411
+  ],
+  "inkPx": [
+   6,
+   7,
+   117,
+   290
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 3025,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.7,
+     -5
+    ],
+    [
+     1.7,
+     -5
+    ],
+    [
+     1.7,
+     -4.9
+    ],
+    [
+     -1.7,
+     -4.9
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.7,
+     -5
+    ],
+    [
+     -1.6,
+     -5
+    ],
+    [
+     -1.6,
+     5
+    ],
+    [
+     -1.7,
+     5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.6,
+     -5
+    ],
+    [
+     1.7,
+     -5
+    ],
+    [
+     1.7,
+     5
+    ],
+    [
+     1.6,
+     5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -5,
+  "pivotToSouthEdgePx": 103,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "rustic",
+ "strings": [
+  {
+   "id": "string.1",
+   "part": "string.bulb",
+   "from": [
+    -1.7,
+    5
+   ],
+   "fromZ": 2.66,
+   "to": [
+    1.7,
+    5
+   ],
+   "toZ": 2.66,
+   "bulbs": 5,
+   "colours": [
+    "#ff5a4d",
+    "#ffd24a",
+    "#4fd17a",
+    "#5aa2ff"
+   ],
+   "sagMetres": 0.25,
+   "kind": "incandescent",
+   "on": "night"
+  },
+  {
+   "id": "string.2",
+   "part": "string.bulb",
+   "from": [
+    -1.7,
+    -5
+   ],
+   "fromZ": 2.46,
+   "to": [
+    -1.7,
+    5
+   ],
+   "toZ": 2.66,
+   "bulbs": 12,
+   "colours": [
+    "#ff5a4d",
+    "#ffd24a",
+    "#4fd17a",
+    "#5aa2ff"
+   ],
+   "sagMetres": 0.25,
+   "kind": "incandescent",
+   "on": "night"
+  }
+ ],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

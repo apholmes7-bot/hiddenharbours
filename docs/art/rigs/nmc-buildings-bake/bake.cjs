@@ -7,6 +7,10 @@
      <Name>_exterior.png   the whole building, roof on: the shell's sprite (BuildingInterior hides it while you are inside)
      <Name>_cutaway.png    roof lifted, walls cut at 1.1 m: the room's sprite (shown while you are inside)
      <Name>.json           the sidecar: each sprite's size and pivot, the footprint, the door, the sort offset, the boards
+     <Name>_exterior_signglow.png   only for a building with a lit sign (the fish plant's backlit box, round 10): the same
+                           size, rect and pivot as the exterior, transparent except the sign's face and letters in flat
+                           bright colour (no halo: the game adds the bloom and the cast light); its data is in the sidecar
+   The fish plant's sprites come out of the kit's render despeckled (1.1.0: the owner's no-dither law); the hall's do not.
    A sprite's pivot is the projection of the building's centre on the ground (the prefab root of PR 1276's shell), so
    both sprites sit at local (0, 0) under the root. The .meta beside each PNG is written once (fresh GUID and sprite ids)
    and on a re-bake only its rect and pivot change, so references survive. Default outDir: the art folder below. */
@@ -86,10 +90,18 @@ function bake(ctx, b, outDir, writeMetas) {
     fs.writeFileSync(file, png(r.w, r.h, r.rgba));
     const pvx = r.px / r.w, pvy = (r.h - r.py) / r.h, a = NF.anchors(b.key, 4, opts);
     side.sprites[kind] = { file: name + '.png', sprite: name, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)],
-      worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)], doorPx: a.px && a.px[b.door.localKey], words: (a.words || []).map(w => ({ id: w.id, cornersPx: w.cornersPx })),
-      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx })) };
+      worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)], doorPx: a.px && a.px[b.door.localKey], words: (a.words || []).map(w => ({ id: w.id, text: w.text, ...(w.lines && w.lines.length > 1 ? { lines: w.lines } : {}), ...(w.sign ? { sign: w.sign } : {}), cornersPx: w.cornersPx, ...(w.era ? { era: w.era } : {}) })), ...(r.lettered && r.lettered.length ? { lettered: r.lettered } : {}),
+      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx, ...(l.lamp ? { lamp: l.lamp, colour: l.colour, era: l.era } : {}) })), ...(r.despeckled ? { pixelPass: 'despeckle (the kit’s own render): ' + r.despeckled + ' px' } : {}) };
     if (writeMetas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, r.w, r.h, pvx, pvy));
     console.log('WROTE ' + name + '.png ' + r.w + 'x' + r.h + ' pivot ' + r.px + ',' + r.py);
+    if (r.glow && (a.signs || []).length) {   // the lit sign's glow sprite, beside the day sprite (round 10)
+      const gname = name + '_signglow', gfile = path.join(outDir, gname + '.png'); fs.writeFileSync(gfile, png(r.w, r.h, r.glow));
+      side.sprites[kind].signs = a.signs.map(g => { const L = (r.lettered || []).find(l => l.glow && l.glow.sign === g.id);
+        return { id: g.id, kind: g.kind, era: g.era, words: g.words, glowSprite: gname, glowFile: gname + '.png', colours: g.colours, cast: g.cast, when: g.when, tubes: g.tubes, atPx: g.atPx, glowPx: L ? L.glow.px : 0 }; });
+      side.sprites[kind].signGlow = { file: gname + '.png', sprite: gname, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)], note: 'lay it over the ' + name + ' sprite, same position; shown when the sign is lit' };
+      if (writeMetas) fs.writeFileSync(gfile + '.meta', spriteMeta(readOr(gfile + '.meta'), gname, r.w, r.h, pvx, pvy));
+      console.log('WROTE ' + gname + '.png ' + r.w + 'x' + r.h + ' (lit sign glow)');
+    }
   }
   side.door = { wall: b.door.wall, world: b.door.world.map(r3), note: 'the shell’s DoorWorld (NmcBuildingShells): the threshold; the art’s door lands on it' };
   const sf = path.join(outDir, b.name + '.json'); fs.writeFileSync(sf, JSON.stringify(side, null, 1) + '\n');

@@ -1,0 +1,89 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msCar_f93505",
+ "piece": "msCar",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "vehicle.nmc_lot_car_s8"
+ ],
+ "dir": 4,
+ "options": {
+  "body": "suv",
+  "paint": "carB"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msCar_f93505.png",
+  "w": 84,
+  "h": 137,
+  "pivotPx": [
+   41,
+   89
+  ],
+  "pivotUnity": [
+   0.488,
+   0.35
+  ],
+  "inkPx": [
+   6,
+   6,
+   75,
+   127
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 379,
+ "referenceOnly": "a vehicle: built as a driveable mesh, this picture does not ship (see vehicles.json)",
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.82,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.95,
+     -2.3
+    ],
+    [
+     0.95,
+     -2.3
+    ],
+    [
+     0.95,
+     2.3
+    ],
+    [
+     -0.95,
+     2.3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2.3,
+  "pivotToSouthEdgePx": 47,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "rustic",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

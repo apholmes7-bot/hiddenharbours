@@ -1,0 +1,53 @@
+{
+ "schema": "hidden-harbours/vehicle-reference@1",
+ "id": "vehicle.nmc_industrial_loader_tractor_bucket",
+ "kit": "nmc-trades-kit/nmcIndustrialYard.js",
+ "source": "industrialLoaderTractor",
+ "variant": "bucket",
+ "note": "reference only: the game’s vehicle is a mesh from the vehicle rigs (the 12-05 vehicle ruling); these are the sizes and looks to build it to",
+ "lengthM": 4.57,
+ "widthM": 1.76,
+ "heightM": 2.34,
+ "bodyStyle": "utility tractor with a front loader; tools: a 1.7 m bucket (carrier.tractor_bucket) or pallet forks (carrier.tractor_forks)",
+ "era": "mid (1980s)",
+ "wheelbaseM": 1.8,
+ "wheelDiameterM": {
+  "front": 0.76,
+  "rear": 1.28
+ },
+ "tools": {
+  "bucket": "length is with the bucket down",
+  "forks": "length is with the tines down"
+ },
+ "paints": [
+  {
+   "name": "orange",
+   "body": "#c16827",
+   "trim": "#31363a",
+   "rims": "#adb0a7"
+  }
+ ],
+ "parked": {
+  "at": [
+   6,
+   9
+  ],
+  "facing": "south (loader toward the road; rig dir 4)"
+ },
+ "picture": "docs/art/proofs/nmc-trades/vehicles/industrialLoaderTractor_bucket.png",
+ "views": [
+  {
+   "view": "side",
+   "rigDir": 2
+  },
+  {
+   "view": "front",
+   "rigDir": 4
+  },
+  {
+   "view": "three-quarter",
+   "rigDir": 3
+  }
+ ],
+ "parkedFrame": "metres from the 48 x 36 m yard envelope’s centre, +y toward the road (south)"
+}

@@ -77,6 +77,27 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheDoorLampHangsBesideTheSideDoor_WhereTheEaveCannotHideIt()
+        {
+            // The rig hangs the door lamp on a bracket arm just south of the porch hood (lighthouseRig2.js, dwellingDoorEast);
+            // the Def's KeepersLampAt (rig metres from the ground under the tower: x east, y north, z up) puts the night
+            // light there. Seen from the south the east wall is edge-on and the main roof's 0.3 m eave hides what hugs it,
+            // so the lamp stands out from the wall past the eave, short of the tower, on the near side of the door.
+            const float Eave = 0.3f;
+            StPetersLayerRefresh.LightStationContract contract = StPetersLayerRefresh.LoadLightStationContract();
+            StPetersLayerRefresh.LightStationContract.Part house = contract.parts.Single(p => p.name == LightStationInteriors.ResidencePartName);
+            float wallX = house.offsetMetres.x + house.doorMetres.x;
+            float doorY = (house.offsetMetres.y + house.doorMetres.y) / HiddenHarbours.Core.IsoGround.GroundDepthScale;
+            float towerWest = -contract.parts.Single(p => p.name == LightStationInteriors.TowerPartName).footprints[0].halfMetres.x;
+            Vector3 lamp = Def().KeepersLampAt;
+            Assert.Greater(lamp.x - wallX, Eave, "the lamp hugs the wall under the eave, where the roof hides it");
+            Assert.Less(lamp.x, towerWest, "the lamp is past the tower's wall");
+            Assert.Less(lamp.y, doorY, "the lamp is on the near (south) side of the door");
+            Assert.Less(doorY - lamp.y, 1.2f, "the lamp is beside the door, not down the wall");
+            Assert.That(lamp.z, Is.InRange(1.8f, 3.0f), "the lamp hangs at head height beside the door");
+        }
+
+        [Test]
         public void EverySheetInTheManifestIsImportedAtThePixelSettings()
         {
             Assert.AreEqual(InteriorKit.Load().ppu, SourcedInteriorRooms.ManifestPixelsPerMetre, "drawn at the kit's px/m");

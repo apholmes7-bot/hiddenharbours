@@ -16,10 +16,14 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: dory_keel_up
   Prefab: {fileID: 7023894837253499649, guid: 1e665fba3a72544489ec168be9e683c1, type: 3}
-  Position: {x: 162.8, y: -35.6}
+  Position: {x: 164.3, y: -35.35}
   Why: 'In the Whelps cottage''s yard, on the mown grass in front of the house, south
-    of its south-west wall and north of the path down to the footbridge, broadside
+    of its south-west wall and north of the path down to the footbridge, side-on
     to the camera with her bow to the west: the cottage''s dory turned over on two
-    cribs to dry and be mended, beside the house and out of the cliff walk. (The
+    cribs to dry and be mended, beside the house and out of the cliff walk. Moved
+    1.52 m east-north-east of (162.8, -35.6) so no fern or shrub draws over her hull
+    or either crib; her stern stays clear of the cliff walk and her drawn box clear
+    of the cottage. One black huckleberry, rooted at (162.7, -35.2), stands under
+    her hull just behind her sort line and is left as it is: the hull hides it. (The
     first site, off the west wall, stood her in the pond''s sedge at the water''s
     edge.)'
