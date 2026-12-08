@@ -1,0 +1,333 @@
+{
+ "schema": "hidden-harbours/nmc-street-and-shore@1/vehicles",
+ "kit": "docs/art/rigs/nmc-street-and-shore-pieces-kit",
+ "status": "reference only: these bodies are not game sprites (no sprite, SetPieceDef row or identity under Assets/); the pictures and these numbers are for whoever builds the game’s vehicles",
+ "units": "metres; colours sRGB hex",
+ "frame": "lengthM nose to tail bumper, widthM over the body (mirrors left out), heightM ground to the highest point (rack or rails included), roofM ground to the roof; axlesM from the body’s middle, + toward the tail; wheelDiameterM over the tyre",
+ "period": "not ruled: era says what each drawing reads as, so one set stays consistent; the game’s period is the owner’s call",
+ "paints": "body, trim and glass: the fourth of each ramp’s six steps (dark to light), the colour the model is painted; rampHex gives all six. trim is the bumpers (chrome on the pickups). The pictures carry the 14:00 light pass on top, so a sunlit roof reads about two steps lighter",
+ "pictures": "files in docs/art/rigs/nmc-street-and-shore-pieces-kit/reference/vehicles, named <name>_<facing>.png: 32 px to the metre, 40 degree camera, 14:00; facing n e s w is the compass point the nose points to; pivotPx is the ground centre",
+ "parked": "scene: the key scene id; row: its row id; atM: the row’s At (ground metres, x east, y north); zM: its Z (metres above datum); dir: its Dir (the kit’s, counterclockwise from N); proposed: false when the row is on main",
+ "vehicles": [
+  {
+   "kind": "ssPickupCrew",
+   "name": "pickup_crew",
+   "label": "A crew cab pickup, short box, parked",
+   "style": "full-size pickup, crew cab (four doors), short box",
+   "era": "reads as late 1990s to 2000s: square cab, flat hood, chrome bumpers",
+   "lengthM": 5.3,
+   "widthM": 2,
+   "heightM": 1.9,
+   "roofM": 1.9,
+   "wheelbaseM": 3.46,
+   "axlesM": { "front": -1.7, "rear": 1.76 },
+   "wheelDiameterM": 0.78,
+   "paints": [
+    {
+     "paint": "red",
+     "body": "#8b3230",
+     "trim": "#969b9e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssRed", "trim": "ssChrome", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#3c1013", "#561a1c", "#702526", "#8b3230", "#a3413b", "#b9554a"],
+      "trim": ["#53585c", "#686d71", "#7f8488", "#969b9e", "#adb1b3", "#c3c6c8"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_pickup_crew_red_n.png", "w": 70, "h": 122, "pivotPx": [35, 78] },
+      { "facing": "e", "file": "nmc_parked_pickup_crew_red_e.png", "w": 168, "h": 84, "pivotPx": [84, 64] },
+      { "facing": "s", "file": "nmc_parked_pickup_crew_red_s.png", "w": 70, "h": 125, "pivotPx": [35, 81] },
+      { "facing": "w", "file": "nmc_parked_pickup_crew_red_w.png", "w": 168, "h": 84, "pivotPx": [84, 64] }
+     ]
+    },
+    {
+     "paint": "silver",
+     "body": "#939a9e",
+     "trim": "#969b9e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssSilver", "trim": "ssChrome", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#4c5257", "#62696e", "#7a8186", "#939a9e", "#abb1b4", "#c3c8ca"],
+      "trim": ["#53585c", "#686d71", "#7f8488", "#969b9e", "#adb1b3", "#c3c6c8"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_pickup_crew_silver_n.png", "w": 70, "h": 122, "pivotPx": [35, 78] },
+      { "facing": "e", "file": "nmc_parked_pickup_crew_silver_e.png", "w": 168, "h": 84, "pivotPx": [84, 64] },
+      { "facing": "s", "file": "nmc_parked_pickup_crew_silver_s.png", "w": 70, "h": 125, "pivotPx": [35, 81] },
+      { "facing": "w", "file": "nmc_parked_pickup_crew_silver_w.png", "w": 168, "h": 84, "pivotPx": [84, 64] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_north_creek",
+    "row": "vehicle.nmc_waterfront_7_truck",
+    "atM": { "x": 2.8, "y": 207.1 },
+    "zM": 5.27,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "VehicleIso, preset crewCall: lot 7's pickup, backed into the drive"
+   }
+  },
+  {
+   "kind": "ssPickupWork",
+   "name": "pickup_work",
+   "label": "A regular cab pickup, long box, rack and toolbox, parked",
+   "style": "full-size pickup, regular cab (two doors), long box, headache rack, cross toolbox",
+   "era": "reads as late 1990s to 2000s: square cab, flat hood, chrome bumpers",
+   "lengthM": 5.3,
+   "widthM": 2,
+   "heightM": 1.94,
+   "roofM": 1.88,
+   "wheelbaseM": 3.4,
+   "axlesM": { "front": -1.7, "rear": 1.7 },
+   "wheelDiameterM": 0.78,
+   "paints": [
+    {
+     "paint": "white",
+     "body": "#c1c6c4",
+     "trim": "#969b9e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssWhite", "trim": "ssChrome", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#757b7c", "#8f9596", "#a9afae", "#c1c6c4", "#d6dad7", "#e7eae6"],
+      "trim": ["#53585c", "#686d71", "#7f8488", "#969b9e", "#adb1b3", "#c3c6c8"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_pickup_work_white_n.png", "w": 70, "h": 122, "pivotPx": [35, 78] },
+      { "facing": "e", "file": "nmc_parked_pickup_work_white_e.png", "w": 168, "h": 88, "pivotPx": [84, 68] },
+      { "facing": "s", "file": "nmc_parked_pickup_work_white_s.png", "w": 70, "h": 125, "pivotPx": [35, 81] },
+      { "facing": "w", "file": "nmc_parked_pickup_work_white_w.png", "w": 168, "h": 88, "pivotPx": [84, 68] }
+     ]
+    },
+    {
+     "paint": "green",
+     "body": "#33573f",
+     "trim": "#969b9e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssForest", "trim": "ssChrome", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#16281e", "#1e3628", "#284633", "#33573f", "#40694c", "#4f7c5b"],
+      "trim": ["#53585c", "#686d71", "#7f8488", "#969b9e", "#adb1b3", "#c3c6c8"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_pickup_work_green_n.png", "w": 70, "h": 122, "pivotPx": [35, 78] },
+      { "facing": "e", "file": "nmc_parked_pickup_work_green_e.png", "w": 168, "h": 88, "pivotPx": [84, 68] },
+      { "facing": "s", "file": "nmc_parked_pickup_work_green_s.png", "w": 70, "h": 125, "pivotPx": [35, 81] },
+      { "facing": "w", "file": "nmc_parked_pickup_work_green_w.png", "w": 168, "h": 88, "pivotPx": [84, 68] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_south_shore",
+    "row": "vehicle.nmc_south_shore_6_truck",
+    "atM": { "x": -289, "y": -100.3 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "VehicleIso, preset workhorse: the boatbuilder's pickup up the drive"
+   }
+  },
+  {
+   "kind": "ssVan",
+   "name": "van",
+   "label": "A cargo van, parked",
+   "style": "full-size cargo van, high roof, glass only in the front doors and the rear doors",
+   "era": "reads as 2010s: short sloped hood, tall square box",
+   "lengthM": 5.2,
+   "widthM": 2,
+   "heightM": 2.2,
+   "roofM": 2.2,
+   "wheelbaseM": 3.3,
+   "axlesM": { "front": -1.6, "rear": 1.7 },
+   "wheelDiameterM": 0.74,
+   "paints": [
+    {
+     "paint": "white",
+     "body": "#c1c6c4",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssWhite", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#757b7c", "#8f9596", "#a9afae", "#c1c6c4", "#d6dad7", "#e7eae6"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_van_white_n.png", "w": 70, "h": 121, "pivotPx": [35, 77] },
+      { "facing": "e", "file": "nmc_parked_van_white_e.png", "w": 166, "h": 94, "pivotPx": [83, 74] },
+      { "facing": "s", "file": "nmc_parked_van_white_s.png", "w": 70, "h": 151, "pivotPx": [35, 107] },
+      { "facing": "w", "file": "nmc_parked_van_white_w.png", "w": 166, "h": 94, "pivotPx": [83, 74] }
+     ]
+    },
+    {
+     "paint": "blue",
+     "body": "#38638b",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssBlue", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#1a3550", "#224262", "#2c5276", "#38638b", "#4675a0", "#5788b3"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_van_blue_n.png", "w": 70, "h": 121, "pivotPx": [35, 77] },
+      { "facing": "e", "file": "nmc_parked_van_blue_e.png", "w": 166, "h": 94, "pivotPx": [83, 74] },
+      { "facing": "s", "file": "nmc_parked_van_blue_s.png", "w": 70, "h": 151, "pivotPx": [35, 107] },
+      { "facing": "w", "file": "nmc_parked_van_blue_w.png", "w": 166, "h": 94, "pivotPx": [83, 74] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_main_street",
+    "row": "vehicle.nmc_bakery_van",
+    "atM": { "x": -195.6, "y": 256.95 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "VanIso, preset courier: the bakery's van behind the corner block"
+   }
+  },
+  {
+   "kind": "ssSedan",
+   "name": "sedan",
+   "label": "A four door sedan, parked",
+   "style": "mid-size four door sedan, three-box",
+   "era": "reads as 2000s: raked windscreen, short deck, body-colour roof",
+   "lengthM": 4.6,
+   "widthM": 1.8,
+   "heightM": 1.44,
+   "roofM": 1.44,
+   "wheelbaseM": 2.82,
+   "axlesM": { "front": -1.42, "rear": 1.4 },
+   "wheelDiameterM": 0.64,
+   "paints": [
+    {
+     "paint": "tan",
+     "body": "#9e8c6d",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssTan", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#5a4a35", "#706047", "#87765a", "#9e8c6d", "#b3a181", "#c6b595"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_sedan_tan_n.png", "w": 64, "h": 109, "pivotPx": [32, 67] },
+      { "facing": "e", "file": "nmc_parked_sedan_tan_e.png", "w": 148, "h": 68, "pivotPx": [74, 50] },
+      { "facing": "s", "file": "nmc_parked_sedan_tan_s.png", "w": 64, "h": 112, "pivotPx": [32, 70] },
+      { "facing": "w", "file": "nmc_parked_sedan_tan_w.png", "w": 148, "h": 68, "pivotPx": [74, 50] }
+     ]
+    },
+    {
+     "paint": "teal",
+     "body": "#3b6f70",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssTeal", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#1d3c3e", "#264c4e", "#305d5f", "#3b6f70", "#488282", "#579595"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_sedan_teal_n.png", "w": 64, "h": 109, "pivotPx": [32, 67] },
+      { "facing": "e", "file": "nmc_parked_sedan_teal_e.png", "w": 148, "h": 68, "pivotPx": [74, 50] },
+      { "facing": "s", "file": "nmc_parked_sedan_teal_s.png", "w": 64, "h": 112, "pivotPx": [32, 70] },
+      { "facing": "w", "file": "nmc_parked_sedan_teal_w.png", "w": 148, "h": 68, "pivotPx": [74, 50] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_main_street",
+    "row": "vehicle.nmc_lot_car_s0",
+    "atM": { "x": -266.62, "y": 259.25 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "NmcMainStreet msCar: a sedan, parked in the lot"
+   }
+  },
+  {
+   "kind": "ssCrossover",
+   "name": "crossover",
+   "label": "A five door crossover, parked",
+   "style": "compact five door crossover, roof rails",
+   "era": "reads as 2010s: short hood, tall glasshouse, roof rails",
+   "lengthM": 4.6,
+   "widthM": 1.84,
+   "heightM": 1.7,
+   "roofM": 1.64,
+   "wheelbaseM": 2.74,
+   "axlesM": { "front": -1.38, "rear": 1.36 },
+   "wheelDiameterM": 0.72,
+   "paints": [
+    {
+     "paint": "copper",
+     "body": "#8d4f2e",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssCopper", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#4a2614", "#5f321b", "#764024", "#8d4f2e", "#a3603a", "#b67349"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_crossover_copper_n.png", "w": 66, "h": 108, "pivotPx": [33, 69] },
+      { "facing": "e", "file": "nmc_parked_crossover_copper_e.png", "w": 148, "h": 74, "pivotPx": [74, 56] },
+      { "facing": "s", "file": "nmc_parked_crossover_copper_s.png", "w": 66, "h": 119, "pivotPx": [33, 80] },
+      { "facing": "w", "file": "nmc_parked_crossover_copper_w.png", "w": 148, "h": 74, "pivotPx": [74, 56] }
+     ]
+    },
+    {
+     "paint": "silver",
+     "body": "#939a9e",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssSilver", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#4c5257", "#62696e", "#7a8186", "#939a9e", "#abb1b4", "#c3c8ca"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_crossover_silver_n.png", "w": 66, "h": 108, "pivotPx": [33, 69] },
+      { "facing": "e", "file": "nmc_parked_crossover_silver_e.png", "w": 148, "h": 74, "pivotPx": [74, 56] },
+      { "facing": "s", "file": "nmc_parked_crossover_silver_s.png", "w": 66, "h": 119, "pivotPx": [33, 80] },
+      { "facing": "w", "file": "nmc_parked_crossover_silver_w.png", "w": 148, "h": 74, "pivotPx": [74, 56] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_main_street",
+    "row": "vehicle.nmc_lot_car_s3",
+    "atM": { "x": -258.37, "y": 259.25 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "NmcMainStreet msCar: a small SUV, parked in the lot"
+   }
+  }
+ ]
+}

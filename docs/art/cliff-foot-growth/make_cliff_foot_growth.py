@@ -50,9 +50,12 @@ MOSS = ["#243a2e", "#3f5e30", "#577a39", "#7fa87e"]
 # nacre where a shell is worn, two blues of the mussel find (Sprites/Shore/Finds/Mussel.png).
 MUSSEL = ["#1c2730", "#28303b", "#363b49", "#49536b", "#8b97ac"]
 MUSSEL_DEAD = "#a29686"        # a dead, bleached valve: the terrain tiles' own shell speckle colour
-# Barnacles: the terrain tiles' barnacle speckle (Ledge.png / Rockweed.png #a29686, #98928a), the tide-pool rock's two
-# pale greys for the lit plates (#d9d2c0, #b8b09c), and Ledge.png's neutral dark grey for the opening.
-BARNACLE = ["#6f6e6b", "#98928a", "#a29686", "#b8b09c", "#d9d2c0"]
+# Barnacles: a crust only a step paler than the rock it grows on, so it reads as part of the rock and not as a pale
+# blotch on it. The rock grounds under them (Talus, Ledge, Shelf) sit near luminance 85 to 100; the crust's body is the
+# Irish moss tile's pale stone grey (#8a837c, about 132), its shaded plates the Shingle tile's grey (#7d7b76), the lit
+# plates the terrain tiles' own barnacle speckle (#98928a), and the openings the Irish moss tile's dark grey (#61615e).
+# (The first cut used the tide-pool rock's near-white greys #d9d2c0 / #b8b09c: at 1x they read as clouds on the rock.)
+BARNACLE = ["#61615e", "#7d7b76", "#8a837c", "#98928a"]
 
 PALETTE = {
     "rockweed": ROCKWEED,
@@ -263,15 +266,15 @@ BARNACLE_FORMS = [
     [".LLL.", "LLMMS", "LMAAS", "LMMSS", ".SSS."],
     [".LLL..", "LLMMMS", "LMAAMS", "LMAAMS", "LMMMSS", ".SSSS."],
 ]
-BARNACLE_TONE = {"A": 0, "S": 1, "M": 3, "L": 4}
+BARNACLE_TONE = {"A": 0, "S": 1, "M": 2, "L": 3}
 
 
 def barnacle(rng):
     """An acorn barnacle, three to six texels across: lit plates up and left, shaded down and right, a dark opening on
-    the bigger ones. Or an old scar where one has gone, a flat pale disc."""
+    the bigger ones. Or an old scar where one has gone, a flat disc in the shaded plates' grey."""
     if rng.random() < 0.3:
         rx = rng.uniform(2.2, 4.6)
-        return clean({p: 2 for p in blob(rng, rx, rx * rng.uniform(0.6, 1.0), rng.uniform(0, math.pi), 0.14)})
+        return clean({p: 1 for p in blob(rng, rx, rx * rng.uniform(0.6, 1.0), rng.uniform(0, math.pi), 0.14)})
     form = BARNACLE_FORMS[rng.choices(range(4), weights=(3, 4, 3, 1))[0]]
     if rng.random() < 0.5:
         form = ["".join(r[i] for r in form) for i in range(len(form[0]))]   # transposed: still lit from the upper left
@@ -330,7 +333,7 @@ def torus_shapes(kind):
             pts.append((x, y))
     shapes = [Shape(MAKERS[kind](rng), int(x), int(y)) for (x, y) in pts]
     if kind == "barnacle":                      # the scars lie under the living barnacles
-        shapes.sort(key=lambda s: 0 if set(s.px.values()) == {2} else 1)
+        shapes.sort(key=lambda s: 0 if set(s.px.values()) == {1} else 1)
     elif kind == "rockweed":                    # fronds from lower holdfasts lie over the ones above them
         shapes.sort(key=lambda s: s.ay)
     return shapes
@@ -436,15 +439,80 @@ DECALS = [
     ("mussel",   "cluster", 24, 17, 0.75, "a cluster"),
     ("mussel",   "clump",   13, 10, 0.70, "a clump of a few"),
     ("mussel",   "few",      9,  8, 0.60, "two or three"),
-    ("barnacle", "crust",   40, 28, 0.80, "a crust"),
-    ("barnacle", "patch",   24, 18, 0.75, "a patch"),
-    ("barnacle", "spot",    14, 11, 0.70, "a spot"),
-    ("barnacle", "speck",    9,  8, 0.60, "a few"),
+    # Barnacle decals are low strips of crust along the rock, not ovals (see barnacle_band): wide and a few texels tall.
+    ("barnacle", "crust",   40, 14, 0.80, "a broken strip of crust along the rock"),
+    ("barnacle", "patch",   26, 12, 0.75, "a short strip of crust"),
+    ("barnacle", "spot",    14, 10, 0.70, "a few barnacles in a row"),
+    ("barnacle", "speck",    9,  8, 0.60, "two or three barnacles"),
 ]
+
+# The crust strip: barnacles packed along a wandering centre line on a body of the shaded plates' grey, so the strip is
+# one crust with a bumpy edge made of whole barnacles, broken by bare rock in the longer strips.
+BAND_FORMS = [
+    # the smaller barnacles of BARNACLE_FORMS: a crust is mostly young, crowded shells
+    ["LL.", "LSS", ".SS"],
+    [".LL.", "LLMS", "LMMS", ".SS."],
+    [".LLL.", "LLMMS", "LMAAS", "LMMSS", ".SSS."],
+]
+BAND_SPACING = 2.6          # texels between barnacle anchors in a strip: they touch and crowd
+BAND_GAPS = {"crust": 1, "patch": 0, "spot": 0, "speck": 0}   # breaks of bare rock along the strip
+
+
+def barnacle_band(piece, w, h, reach):
+    """A strip of barnacle crust across the canvas: its thickness swells and thins along it and tapers at the ends,
+    its centre line wanders a texel or two, and the longer strips are broken by bare rock. Inside, a body of the shaded
+    plates' grey; over it, crowded barnacles (lit plate up-left, shaded down-right, an opening on the bigger ones),
+    which also make the strip's edge, so it is never a smooth oval."""
+    rng = seeded(f"barnacle_{piece}_band")
+    p1, p2, p3 = (rng.uniform(0, 2 * math.pi) for _ in range(3))
+    half_max = h / 2 - 1.0
+    gaps = [rng.uniform(0.25, 0.75) * w for _ in range(BAND_GAPS[piece])]
+
+    def centre(x):
+        return h / 2 - 0.5 + 0.9 * math.sin(2 * math.pi * x / w * 1.3 + p1)
+
+    def half(x):
+        u = (x + 0.5) / w
+        taper = max(0.0, math.sin(math.pi * u)) ** 0.35
+        swell = 0.85 + 0.15 * math.sin(2 * math.pi * u * 2.2 + p2) * math.sin(2 * math.pi * u * 0.9 + p3)
+        t = half_max * taper * swell * (reach / 0.8)
+        for g in gaps:
+            if abs(x - g) < 2.0:
+                return 0.0
+        return t
+
+    def in_band(x, y):
+        return abs(y + 0.5 - centre(x)) <= half(x)
+
+    px = {}
+    for y in range(h):                                   # the body: the band drawn in by a texel all round
+        for x in range(w):
+            if all(in_band(x + dx, y + dy) for dx, dy in N4 + ((0, 0),)):
+                px[(x, y)] = BARNACLE_TONE["S"]
+    pts = []
+    for _ in range(3000):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        if not in_band(int(x), int(y)) or any((qx - x) ** 2 + (qy - y) ** 2 < BAND_SPACING ** 2 for qx, qy in pts):
+            continue
+        form = BAND_FORMS[rng.choices(range(len(BAND_FORMS)), weights=(5, 4, 1))[0]]
+        if rng.random() < 0.5:
+            form = ["".join(r[i] for r in form) for i in range(len(form[0]))]
+        cells = {}
+        for fy, row in enumerate(form):
+            for fx, c in enumerate(row):
+                if c != ".":
+                    cells[(int(x) + fx - len(row) // 2, int(y) + fy - len(form) // 2)] = BARNACLE_TONE[c]
+        if any(not (0 <= cx < w and 0 <= cy < h) for cx, cy in cells):
+            continue
+        pts.append((x, y))
+        px.update(cells)
+    return px
 
 
 def decal(kind, piece, w, h, reach):
-    """A loose patch of the kind's shapes inside a bitten oval that closes within the canvas."""
+    """A loose patch of the kind's shapes inside a bitten oval that closes within the canvas (barnacles: a strip)."""
+    if kind == "barnacle":
+        return barnacle_band(piece, w, h, reach)
     rng = seeded(f"{kind}_{piece}")
     k = [(rng.uniform(-0.18, 0.18), rng.uniform(0, 6.3), m) for m in (2, 3, 4)]
     cx, cy = w / 2, h / 2

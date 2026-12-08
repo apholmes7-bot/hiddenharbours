@@ -17,6 +17,6 @@ MonoBehaviour:
   Piece: patch
   Role: decal
   Sprite: {fileID: 21300000, guid: 9650ae1e21a3b8e4283dff9680ea5986, type: 3}
-  SizePx: {x: 24, y: 18}
+  SizePx: {x: 26, y: 12}
   Corners: 
-  Coverage: 0.586
+  Coverage: 0.599

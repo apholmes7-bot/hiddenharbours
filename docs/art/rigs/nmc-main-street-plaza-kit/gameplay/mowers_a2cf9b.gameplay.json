@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "mowers_a2cf9b",
+ "piece": "mowers",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_lumber_mowers"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "mowers_a2cf9b.png",
+  "w": 105,
+  "h": 69,
+  "pivotPx": [
+   52,
+   46
+  ],
+  "pivotUnity": [
+   0.495,
+   0.333
+  ],
+  "inkPx": [
+   7,
+   6,
+   96,
+   59
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 693,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.06,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.5,
+     -0.9
+    ],
+    [
+     1.5,
+     -0.9
+    ],
+    [
+     1.5,
+     0.9
+    ],
+    [
+     -1.5,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.9,
+  "pivotToSouthEdgePx": 19,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

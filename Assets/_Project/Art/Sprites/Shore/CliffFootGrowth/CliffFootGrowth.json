@@ -30,11 +30,10 @@
       "#a29686"
     ],
     "barnacle": [
-      "#6f6e6b",
-      "#98928a",
-      "#a29686",
-      "#b8b09c",
-      "#d9d2c0"
+      "#61615e",
+      "#7d7b76",
+      "#8a837c",
+      "#98928a"
     ]
   },
   "tiles": "marching squares: pick each tile by which of its corners [NW, NE, SE, SW] lie inside the patch (1 = inside); a tile with no corner inside is bare rock. Diagonal pairs (NW+SE or NE+SW only) have no piece: lay the patch so they do not occur.",
@@ -1228,11 +1227,10 @@
       ],
       "coverage": 0.542,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "seamless 2 m of cover; wraps on both axes"
     },
@@ -1258,11 +1256,10 @@
       ],
       "coverage": 0.296,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's edge n: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1288,11 +1285,10 @@
       ],
       "coverage": 0.23,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's edge e: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1318,11 +1314,10 @@
       ],
       "coverage": 0.27,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's edge s: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1348,11 +1343,10 @@
       ],
       "coverage": 0.326,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's edge w: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1378,11 +1372,10 @@
       ],
       "coverage": 0.142,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's outer ne: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1408,11 +1401,10 @@
       ],
       "coverage": 0.158,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's outer nw: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1438,11 +1430,10 @@
       ],
       "coverage": 0.128,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's outer se: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1468,11 +1459,10 @@
       ],
       "coverage": 0.158,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's outer sw: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1498,11 +1488,10 @@
       ],
       "coverage": 0.384,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's inner ne: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1528,11 +1517,10 @@
       ],
       "coverage": 0.458,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's inner nw: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1558,11 +1546,10 @@
       ],
       "coverage": 0.375,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's inner se: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1588,11 +1575,10 @@
       ],
       "coverage": 0.434,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
       "what": "the patch's inner sw: the fill with whole shapes taken away beyond a ragged boundary"
     },
@@ -1881,22 +1867,21 @@
       "piece": "crust",
       "size": [
         40,
-        28
+        14
       ],
       "metres": [
         1.25,
-        0.875
+        0.438
       ],
       "tile": false,
-      "coverage": 0.536,
+      "coverage": 0.575,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
-      "what": "a crust"
+      "what": "a broken strip of crust along the rock"
     },
     {
       "id": "decor.cliff_foot_barnacle_patch",
@@ -1904,23 +1889,22 @@
       "kind": "barnacle",
       "piece": "patch",
       "size": [
-        24,
-        18
+        26,
+        12
       ],
       "metres": [
-        0.75,
-        0.562
+        0.812,
+        0.375
       ],
       "tile": false,
-      "coverage": 0.586,
+      "coverage": 0.599,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
-      "what": "a patch"
+      "what": "a short strip of crust"
     },
     {
       "id": "decor.cliff_foot_barnacle_spot",
@@ -1929,22 +1913,21 @@
       "piece": "spot",
       "size": [
         14,
-        11
+        10
       ],
       "metres": [
         0.438,
-        0.344
+        0.312
       ],
       "tile": false,
-      "coverage": 0.721,
+      "coverage": 0.586,
       "colours": [
-        "#6f6e6b",
-        "#98928a",
-        "#a29686",
-        "#b8b09c",
-        "#d9d2c0"
+        "#61615e",
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
-      "what": "a spot"
+      "what": "a few barnacles in a row"
     },
     {
       "id": "decor.cliff_foot_barnacle_speck",
@@ -1960,13 +1943,13 @@
         0.25
       ],
       "tile": false,
-      "coverage": 0.472,
+      "coverage": 0.458,
       "colours": [
-        "#98928a",
-        "#b8b09c",
-        "#d9d2c0"
+        "#7d7b76",
+        "#8a837c",
+        "#98928a"
       ],
-      "what": "a few"
+      "what": "two or three barnacles"
     }
   ]
 }

@@ -1,0 +1,435 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "grocery_8f3fde",
+ "piece": "grocery",
+ "source": "plaza-stores/nmcStores.js 1.1 (10-06: the side docks), sign lamps by nmcTownProps.js",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "structure.nmc_plaza_grocery"
+ ],
+ "dir": 4,
+ "options": {
+  "walk": 4,
+  "dock": {
+   "side": "E",
+   "w": 11,
+   "n0": -0.5,
+   "doors": [
+    {
+     "e": 18,
+     "kind": "lift",
+     "taken": true
+    },
+    {
+     "e": 23,
+     "kind": "lift"
+    }
+   ],
+   "man": 25.45
+  }
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "grocery_8f3fde.png",
+  "w": 1346,
+  "h": 767,
+  "pivotPx": [
+   503,
+   429
+  ],
+  "pivotUnity": [
+   0.374,
+   0.441
+  ],
+  "inkPx": [
+   6,
+   6,
+   1338,
+   757
+  ],
+  "night": "grocery_8f3fde_night.png",
+  "nightPanes": 28,
+  "glow": "grocery_8f3fde_glow.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 14412,
+ "signs": [
+  {
+   "id": "sign.1.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    92,
+    555,
+    195,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 5.156,
+    "strength": 0.5
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.2.backlit_plastic_box_sign",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plastic box sign",
+   "part": "show.sign",
+   "emitter": "backlit",
+   "colours": [
+    "#fbefd2",
+    "#2ed36e"
+   ],
+   "rectPx": [
+    375,
+    538,
+    256,
+    57
+   ],
+   "castLight": {
+    "colour": "#fbefd2",
+    "radiusMetres": 6.3,
+    "strength": 0.35
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.3.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    710,
+    555,
+    105,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 3.469,
+    "strength": 0.5
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.4.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    854,
+    555,
+    66,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 2.738,
+    "strength": 0.5
+   },
+   "on": "night"
+  }
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 10.1,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -15,
+     -12
+    ],
+    [
+     15,
+     -12
+    ],
+    [
+     15,
+     12
+    ],
+    [
+     -15,
+     12
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     15,
+     -0.5
+    ],
+    [
+     26,
+     -0.5
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     15,
+     12
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -12,
+  "pivotToSouthEdgePx": 247,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "bay1",
+   "verb": "dock",
+   "at": [
+    18,
+    -0.5
+   ],
+   "stand": [
+    18,
+    -3.8
+   ],
+   "atPx": [
+    1079,
+    436
+   ]
+  },
+  {
+   "id": "bay2",
+   "verb": "dock",
+   "at": [
+    23,
+    -0.5
+   ],
+   "stand": [
+    23,
+    -3.8
+   ],
+   "atPx": [
+    1239,
+    436
+   ]
+  },
+  {
+   "id": "doorIn",
+   "verb": "enter",
+   "at": [
+    -1.55,
+    -13
+   ],
+   "stand": [
+    -1.55,
+    -14.6
+   ],
+   "atPx": [
+    453,
+    693
+   ]
+  },
+  {
+   "id": "doorOut",
+   "verb": "exit",
+   "at": [
+    1.55,
+    -13
+   ],
+   "stand": [
+    1.55,
+    -11.8
+   ],
+   "atPx": [
+    553,
+    693
+   ]
+  },
+  {
+   "id": "serviceDoor",
+   "verb": "enter",
+   "at": [
+    -2.5,
+    12
+   ],
+   "stand": [
+    -2.5,
+    13.2
+   ],
+   "atPx": [
+    423,
+    178
+   ]
+  },
+  {
+   "id": "service",
+   "verb": "ask",
+   "at": [
+    7.4,
+    -10.2
+   ],
+   "stand": [
+    7.4,
+    -9.4
+   ],
+   "atPx": [
+    740,
+    613
+   ]
+  },
+  {
+   "id": "staffRoom",
+   "verb": "rest",
+   "at": [
+    12.6,
+    10.4
+   ],
+   "stand": [
+    12.6,
+    9.2
+   ],
+   "atPx": [
+    906,
+    211
+   ]
+  },
+  {
+   "id": "deli",
+   "verb": "order",
+   "at": [
+    11.6,
+    1.6
+   ],
+   "stand": [
+    11.6,
+    0.8
+   ],
+   "atPx": [
+    874,
+    367
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    18,
+    -1.9
+   ],
+   "z": 4.4,
+   "type": "LED",
+   "colour": "#f2f6ff",
+   "rigColour": "#fff4e2",
+   "strength": 0.6,
+   "radiusMetres": 4.4,
+   "atPx": [
+    1079,
+    360
+   ]
+  },
+  {
+   "at": [
+    23,
+    -1.9
+   ],
+   "z": 4.4,
+   "type": "LED",
+   "colour": "#f2f6ff",
+   "rigColour": "#fff4e2",
+   "strength": 0.6,
+   "radiusMetres": 4.4,
+   "atPx": [
+    1239,
+    360
+   ]
+  },
+  {
+   "at": [
+    0,
+    -13.6
+   ],
+   "z": 3,
+   "type": "LED",
+   "colour": "#f2f6ff",
+   "rigColour": "#fff4e2",
+   "strength": 0.7,
+   "radiusMetres": 3.6,
+   "atPx": [
+    503,
+    635
+   ]
+  },
+  {
+   "at": [
+    -1.6,
+    -13.7
+   ],
+   "z": 6.15,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    452,
+    560
+   ]
+  },
+  {
+   "at": [
+    1.6,
+    -13.7
+   ],
+   "z": 6.15,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    554,
+    560
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 5,
+ "emitters": [
+  "glow",
+  "led",
+  "neon",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}
