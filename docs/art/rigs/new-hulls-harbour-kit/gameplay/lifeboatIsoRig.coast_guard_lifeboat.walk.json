@@ -5,7 +5,7 @@
  "hull": "coast_guard_lifeboat",
  "label": "Rescue Lifeboat · 14.6 m",
  "kind": "cabin",
- "derivedFromRigSha256": "961a7fe458677683d6f9affb1c823efbe63c51fbffa73be6b6d89f5654e3a3dc",
+ "derivedFromRigSha256": "af4503389daf129cc00a7781531f6c6c713918c0644893fdfd61bd5f6deda079",
  "authoring": "Written by the rig: LifeboatIso.byId('coast_guard_lifeboat').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

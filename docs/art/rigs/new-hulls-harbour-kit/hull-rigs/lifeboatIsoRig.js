@@ -4,7 +4,7 @@
    A 47-foot self-righting motor lifeboat of the kind North Atlantic coast guards run from small harbours:
    aluminium, compact and tall for her length. A short raised foredeck with a towing bitt and a stem fairlead;
    the ENCLOSED BRIDGE amidships, glazed on three sides, and the SURVIVORS' CABIN behind it under a lower roof;
-   an OPEN UPPER STEERING STATION on the bridge roof behind a dodger and a windscreen, a grab rail round it;
+   an OPEN UPPER STEERING STATION on the bridge roof behind a plain breast-high dodger, a low rail round it;
    the mast on the cabin roof with the radar, the lights and the aerials; a low RECOVERY WELL let into the
    starboard side of the after deck, open to the sea, so a person can be pulled from the water; the TOWING POST
    aft with the tow line on its reel; rails and grab handles everywhere; a liferaft canister on the cabin roof.
@@ -101,20 +101,20 @@
     return out;
   }
 
-  // ---- colourways. Slots: hull (topsides), house (the cabin, the bridge and the dodger), band (the raked bow
-  //      band and the rail cap), gear (the mast, the towing post and bitt), bottom ----
+  // ---- colourways. Slots: hull (topsides), house (the cabin, the bridge, the dodger, the rail cap and the band's
+  //      two edges), band (the raked bow band: the one marking), gear (the mast, the towing post and bitt), bottom ----
   const SCHEMES = {
-    'rescue-red':    { name:'Rescue Red',    hull:'#c0392b', house:'#e4e4dc', band:'#e4e4dc', gear:'#9fabb1', bottom:'#2b3338',
+    'rescue-red':    { name:'Rescue Red',    hull:'#8a3a2b', house:'#e4e4dc', band:'#c0392b', gear:'#9fabb1', bottom:'#2b3338',
                        ramps:{ gear:STEEL, bottom:BOOT },
-                       note:'red topsides (the master palette’s buoy red through the fleet’s mixer, its chroma capped), a white raked band, a white house, bare aluminium gear, a black boot' },
+                       note:'dull, deep red topsides (the fleet’s own hull red, the harbour tug’s), a white house and rail cap, bare aluminium gear, a black boot; the bright rescue red is the raked bow band alone, between two white edges' },
     'harbour-white': { name:'Harbour White', hull:'#e4e4dc', house:'#e4e4dc', band:'#c0392b', gear:'#9fabb1', bottom:'#6e2f25',
                        ramps:{ gear:STEEL },
-                       note:'white topsides and house, a red raked band and rail cap, bare aluminium gear, red oxide below' },
+                       note:'white topsides and house, a bright red raked band, bare aluminium gear, red oxide below' },
     'pilot-black':   { name:'Pilot Black',   hull:'#2a2e31', house:'#d6cfba', band:'#e8b23a', gear:'#e8b23a', bottom:'#6e2f25',
                        note:'black topsides, a yellow raked band, mast and posts, a cream house, red oxide below' },
     'gulf-blue':     { name:'Gulf Blue',     hull:'#23486b', house:'#e4e4dc', band:'#e4e4dc', gear:'#d8b548', bottom:'#2b3338',
                        ramps:{ bottom:BOOT },
-                       note:'deep blue topsides, a white raked band and house, yellow mast and posts, a black boot' },
+                       note:'deep blue topsides, a white raked band, house and rail cap, yellow mast and posts, a black boot' },
     'fog-grey':      { name:'Fog Grey',      hull:'#6e7a80', house:'#e4e4dc', band:'#e07b27', gear:'#9fabb1', bottom:'#2b3338',
                        ramps:{ gear:STEEL, bottom:BOOT },
                        note:'fog-grey topsides, an orange raked band, a white house, bare aluminium gear, a black boot' },
@@ -326,7 +326,7 @@
   // the upper station on the bridge roof: the same fit, in the open
   const UCON_Y = 1.02;
   const UP = { helm:{ x:0.30, y:UCON_Y-0.60, z:ROOFZ+0.51 }, wheel:{ x:0.30, y:UCON_Y-0.18, z:ROOFZ+0.79 }, pilot:{ x:0.30, y:UCON_Y-0.16, z:ROOFZ },
-               seat2:{ x:-0.50, y:UCON_Y-0.60, z:ROOFZ+0.51 }, dodgerY:1.55, dodgerZ:ROOFZ+0.80, glassZ:ROOFZ+1.22 };
+               seat2:{ x:-0.50, y:UCON_Y-0.60, z:ROOFZ+0.51 }, dodgerY:1.55, dodgerZ:ROOFZ+0.95 };
   const SLIGHT = { x:-0.78, y:1.28, z:ROOFZ+1.52 };                      // the searchlight, on its post at the station's port forward corner
   // glass and ports
   const GZ0 = BR_F+1.05, GZ1 = BR_F+1.75;
@@ -366,15 +366,15 @@
 
   (function build(){
     const glaze=(mk,want,ua,ub,va,vb,gb,cut)=>{ cut=cut||0.08;
-      fo(rrect(ua-0.06,ub+0.06,va-0.055,vb+0.055,cut+0.03).map(([u,v])=>mk(0.03)(u,v)),'iron',-0.15,0.05,want);
+      fo(rrect(ua-0.035,ub+0.035,va-0.09,vb+0.09,cut+0.03).map(([u,v])=>mk(0.03)(u,v)),'iron',-0.15,0.05,want);
       fo(rrect(ua,ub,va,vb,cut).map(([u,v])=>mk(0.065)(u,v)),'glas',gb,0.05,want); };
     const portX=(side,x,y,z,r)=>{ fo(ngon(8,r+0.07,(a,b)=>[x+side*0.03,y+a,z+b]),'steel',-0.2,0.05,[side,0,0]);
       fo(ngon(8,r,(a,b)=>[x+side*0.06,y+a,z+b]),'glas',-0.3,0.05,[side,0,0]); };
-    // a rail: stanchions at pts (their feet), a top rail h up and a mid rail half way (two pixels thick at 1x)
+    // a rail: stanchions at pts (their feet) and one top rail h up, both two pixels thick at 1x. No mid rail: at
+    // this scale it broke into single pixels and crowded the house.
     const rail=(pts,h,mat,skip)=>{
-      for(let i=0;i<pts.length;i++){ const p=pts[i]; tubeF(p,[p[0],p[1],p[2]+h],0.03,mat,-0.1);
-        if(i+1<pts.length && !(skip&&skip(i))){ const q=pts[i+1];
-          tubeF([p[0],p[1],p[2]+h],[q[0],q[1],q[2]+h],0.034,mat,0.15); tubeF([p[0],p[1],p[2]+h*0.5],[q[0],q[1],q[2]+h*0.5],0.028,mat,-0.1); } } };
+      for(let i=0;i<pts.length;i++){ const p=pts[i]; tubeF(p,[p[0],p[1],p[2]+h],0.035,mat,-0.1);
+        if(i+1<pts.length && !(skip&&skip(i))){ const q=pts[i+1]; tubeF([p[0],p[1],p[2]+h],[q[0],q[1],q[2]+h],0.04,mat,0.15); } } };
     // a mooring cleat: a foot, a post and two horns, fore and aft
     const cleat=(x,y,z)=>{ boxF([x,y,z+0.03],[0.07,0.14,0.03],'iron',0.1,-0.02); boxF([x,y,z+0.10],[0.045,0.06,0.05],'iron',0.3);
       boxF([x,y,z+0.16],[0.04,0.19,0.03],'iron',0.6); };
@@ -399,17 +399,16 @@
         if(wl) continue;
         // the rail cap along the sheer, in the band's paint
         const oa=skin(side,u0,1), ob=skin(side,u1,1), w=0.16;
-        fo([oa,ob,[ob[0]-side*Math.min(w,Math.abs(ob[0])),ob[1],ob[2]-0.004],[oa[0]-side*Math.min(w,Math.abs(oa[0])),oa[1],oa[2]-0.004]],'cove',-0.5,0.03,[0,0,1]);
+        fo([oa,ob,[ob[0]-side*Math.min(w,Math.abs(ob[0])),ob[1],ob[2]-0.004],[oa[0]-side*Math.min(w,Math.abs(oa[0])),oa[1],oa[2]-0.004]],'cream',0.6,0.03,[0,0,1]);
       }
     }
-    for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG;
-      fo([skin(-1,u0,0),skin(-1,u1,0),skin(1,u1,0),skin(1,u0,0)],'boot',-1.0,0,[0,0,-1]); }
+    // (no bottom plate: the view is from above, it is never seen, and its edge speckled the silhouette)
     for(const [u,dy,db] of [[1,1,0.25],[0,-1,-0.5]]){      // the stem bar, and the transom
       fo([skin(-1,u,0),skin(1,u,0),skin(1,u,fB(u)),skin(-1,u,fB(u))],'boot',0.3+db,0,[0,dy,0]);
       fo([skin(-1,u,fB(u)),skin(1,u,fB(u)),skin(1,u,1),skin(-1,u,1)],'hull',1.0+db,0,[0,dy,0]); }
     // ---- the taffrail: the covering board across the stern and its inner face -----------------------------
     { const st0=station(0), ya=-L/2, yb=yOf(U0), zt=st0.kz+st0.dep;
-      fo([[-(st0.ws-0.02),ya,zt],[st0.ws-0.02,ya,zt],[dw(U0),yb,zt-0.004],[-dw(U0),yb,zt-0.004]],'cove',-0.5,0.03,[0,0,1]);
+      fo([[-(st0.ws-0.02),ya,zt],[st0.ws-0.02,ya,zt],[dw(U0),yb,zt-0.004],[-dw(U0),yb,zt-0.004]],'cream',0.6,0.03,[0,0,1]);
       fo([[-dw(U0),yb,DECK],[dw(U0),yb,DECK],[dw(U0),yb,zt-0.004],[-dw(U0),yb,zt-0.004]],'deck',-0.9,0,[0,1,0]); }
     // ---- the break of the foredeck: the bulkhead across the deck, either side of the bridge's front ---------
     fo([[-dw(SOLE_U),BRK,DECK],[dw(SOLE_U),BRK,DECK],[FD[0].half,BRK,FD_Z0],[-FD[0].half,BRK,FD_Z0]],'cream',-0.5,0,[0,-1,0]);
@@ -417,23 +416,23 @@
     TAG('hull','trim');
     // ---- the fender: a black rubber belt under the sheer, right round her (not across the well) ------------
     for(const side of [-1,1]) for(let i=0;i<NSEG;i++){ if(inWell(side,i)) continue;
-      const u0=i/NSEG, u1=(i+1)/NSEG, o=0.08, a=(u)=>sheerU(u)-0.24, b=(u)=>sheerU(u)-0.04;
+      const u0=i/NSEG, u1=(i+1)/NSEG, o=0.12, a=(u)=>sheerU(u)-0.28, b=(u)=>sheerU(u)-0.004;
       const a0=onHull(side,u0,a(u0),o), a1=onHull(side,u1,a(u1),o), b0=onHull(side,u0,b(u0),o), b1=onHull(side,u1,b(u1),o);
       fo([a0,a1,b1,b0],'blk',1.6,0.02,[side,0,0]);
       fo([b0,b1,onHull(side,u1,b(u1),0),onHull(side,u0,b(u0),0)],'blk',2.4,0.02,[0,0,1]);
     }
     { const st0=station(0), zc=st0.kz+st0.dep-0.14; boxF([0,-L/2-0.04,zc],[st0.ws-0.02,0.04,0.10],'blk',1.6,0.02); }
     for(const side of [-1,1]){
-      // the raked band across the bow and the narrow signal stripe behind it: her only markings
+      // the raked band across the bow, between two white edges: her only marking
       const zz=(u,t)=>lerp(zBoot+0.03, sheerU(u)-0.27, t);
       const stripe=(uA,uB,mat,b)=>{ const n=4, lean=0.050; for(let k=0;k<n;k++){
         const P=(uu,t)=>{ const u=uu+lean*t; return onHull(side,u,zz(u,t),0.035); };
         fo([P(uA,k/n),P(uB,k/n),P(uB,(k+1)/n),P(uA,(k+1)/n)],mat,b,0.06,[side,0,0]); } };
-      stripe(0.705,0.752,'cove',0.9); stripe(0.676,0.692,'safe',0.6);
+      stripe(0.690,0.704,'cream',0.6); stripe(0.704,0.750,'cove',0.9); stripe(0.750,0.764,'cream',0.6);
       // the exhaust, in the quarter over the waterline
       fo(ngon(8,0.13,(a,b)=>onHull(side,0.10+a/L,DWL+0.42+b,0.014)),'blk',-0.4,0.03,[side,0,0]);
       // freeing ports through the low bulwark
-      for(const uc of [0.30,0.42,0.54]){ const du=0.26/L, z0=DECK+0.03, z1=DECK+0.15;
+      for(const uc of [0.30,0.42,0.54]){ const du=0.30/L, z0=DECK+0.03, z1=DECK+0.22;
         fo([onHull(side,uc-du,z0,0.014),onHull(side,uc+du,z0,0.014),onHull(side,uc+du,z1,0.014),onHull(side,uc-du,z1,0.014)],'blk',-0.4,0.03,[side,0,0]); }
     }
 
@@ -459,7 +458,7 @@
     pX(F,1,WELL.x0,WELL.y0,WELL.y1,WELL.z,DECK,'deck',-1.4);
     for(const [i,dir] of [[WELL.i0,1],[WELL.i1,-1]]){ const u=i/NSEG, y=yOf(u), lo=onHull(1,u,WELL.z,0)[0], dk=onHull(1,u,DECK,0)[0], top=sheerU(u), tp=onHull(1,u,top,0)[0];
       fo([[WELL.x0,y,WELL.z],[lo,y,WELL.z],[dk,y,DECK],[WELL.x0,y,DECK]],'deck',-1.2,0,[0,dir,0]);
-      fo([[dwY(y),y,DECK],[dk,y,DECK],[tp,y,top],[tp-0.16,y,top]],'cove',-0.2,0,[0,dir,0]); }
+      fo([[dwY(y),y,DECK],[dk,y,DECK],[tp,y,top],[tp-0.16,y,top]],'cream',-0.2,0,[0,dir,0]); }
 
     TAG('main_deck','fit');
     // ---- the deck rail on the bulwark's cap: round the stern and up both sides to the break; open at the well ----
@@ -537,8 +536,7 @@
     TAG('top','roof');
     { const x=HXl+0.06, ya=HYa-0.06, yf=HYm;
       pZ(F,1,HRZ,-x,x,ya,yf,'deck',0.6);
-      pY(F,-1,ya,-x,x,HZ1l,HRZ,'cream',0.3); pX(F,-1,-x,ya,yf,HZ1l,HRZ,'cream',0.3); pX(F,1,x,ya,yf,HZ1l,HRZ,'cream',0.3);
-      pZ(F,-1,HZ1l,-x,x,ya,yf,'cream',-1.8); }
+      pY(F,-1,ya,-x,x,HZ1l-0.10,HRZ,'cream',0.3); pX(F,-1,-x,ya,yf,HZ1l-0.10,HRZ,'cream',0.3); pX(F,1,x,ya,yf,HZ1l-0.10,HRZ,'cream',0.3); }   // its edge laps the wall's head; no underside
     TAG('top','fit');
     { const x=HXl, z=HRZ, ya=HYa-0.01;
       // rails round the cabin roof: down the port side, across the aft end to the ladder's head, down the starboard side
@@ -578,20 +576,15 @@
     TAG('top','roof');
     { const x=HXw+0.08, ya=HYm-0.08, yf=FYt+0.10;
       pZ(F,1,ROOFZ,-x,x,ya,yf,'deck',0.6);
-      pY(F,-1,ya,-x,x,WZ1,ROOFZ,'cream',0.3); pY(F,1,yf,-x,x,WZ1,ROOFZ,'cream',0.6);
-      pX(F,-1,-x,ya,yf,WZ1,ROOFZ,'cream',0.3); pX(F,1,x,ya,yf,WZ1,ROOFZ,'cream',0.3);
-      pZ(F,-1,WZ1,-x,x,ya,yf,'cream',-1.8); }
+      pY(F,-1,ya,-x,x,WZ1-0.10,ROOFZ,'cream',0.3); pY(F,1,yf,-x,x,WZ1-0.10,ROOFZ,'cream',0.6);
+      pX(F,-1,-x,ya,yf,WZ1-0.10,ROOFZ,'cream',0.3); pX(F,1,x,ya,yf,WZ1-0.10,ROOFZ,'cream',0.3); }
     TAG('top','fit');
     (function(){ const z=ROOFZ, x=HXw+0.04, U=UP, yd=U.dodgerY, zd=U.dodgerZ;
-      // the dodger: a breast-high screen across the front and a little way down each side, the windscreen on it
+      // the dodger: a plain breast-high screen across the front and a little way down each side
       for(const [f,b] of [[1,0.2],[-1,-0.6]]) pY(F,f,yd+(f>0?0.03:-0.03),-x,x,z,zd,'cream',b);
       pZ(F,1,zd,-x,x,yd-0.03,yd+0.03,'cream',0.6);
       for(const s of [-1,1]){ fo([[s*x,yd,z],[s*x,yd,zd],[s*x,0.95,zd-0.30],[s*x,0.95,z]],'cream',-0.1,0,[s,0,0]);
         fo([[s*(x-0.05),yd,z],[s*(x-0.05),yd,zd],[s*(x-0.05),0.95,zd-0.30],[s*(x-0.05),0.95,z]],'cream',-0.8,0,[-s,0,0]); }
-      for(const [xa,xb] of [[-1.02,-0.06],[0.06,1.02]]) for(const [f,b] of [[1,0.6],[-1,1.0]]){
-        pY(F,f,yd+(f>0?0.012:-0.012),xa,xb,zd,U.glassZ,'glas',b,0.01); }
-      for(const xx of [-1.06,0,1.06]) tubeF([xx,yd,zd],[xx,yd,U.glassZ+0.03],0.03,'steel',0.2);
-      tubeF([-1.06,yd,U.glassZ+0.03],[1.06,yd,U.glassZ+0.03],0.03,'steel',0.4);
       // the upper console: the wheel on its after face, the engine levers beside it, the compass on top
       boxF([0.30,UCON_Y+0.22,z+0.46],[0.50,0.22,0.46],'cream',0.3,0);
       pZ(F,1,z+0.925,-0.16,0.76,UCON_Y+0.04,UCON_Y+0.40,'iron',0.9,0.01);
@@ -603,11 +596,10 @@
         boxF([hs.x,hs.y,hs.z-0.04],[0.22,0.22,0.04],'dark',1.6); boxF([hs.x,hs.y-0.25,hs.z+0.22],[0.22,0.04,0.26],'dark',1.2); }
       // the grab rail round the station, from the dodger's ends aft and across; open to starboard aft, at the step from the cabin roof
       const ya=HYm-0.02;
-      rail([[-x,0.95,z],[-x,0.20,z],[-x,ya,z],[-0.25,ya,z],[0.30,ya,z]],1.00,'steel');
-      rail([[x,0.95,z],[x,0.20,z],[x,ya+0.50,z]],1.00,'steel');
-      // the searchlight's post (its head is a part: state searchlight), the horn
+      rail([[-x,0.95,z],[-x,ya,z],[0.30,ya,z]],0.90,'steel');
+      rail([[x,0.95,z],[x,ya+0.50,z]],0.90,'steel');
+      // the searchlight's post (its head is a part: state searchlight)
       cylF([SLIGHT.x,SLIGHT.y,z],[SLIGHT.x,SLIGHT.y,SLIGHT.z-0.20],0.045,6,'steel',0,0,0);
-      cylF([0.80,yd+0.05,zd+0.10],[0.80,yd+0.42,zd+0.10],0.06,6,'steel',0.1,0,1,0.12);
     })();
 
     // ================= THE FOREDECK (level foredeck) ========================================================

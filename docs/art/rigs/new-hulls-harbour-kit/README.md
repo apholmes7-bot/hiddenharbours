@@ -11,14 +11,40 @@ compiled, no asset was baked, no test ran in the engine.** Everything below was 
 | walk file | `gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json` | `gameplay/harbourTugIsoRig.harbour_tug.walk.json` |
 | kind | cabin | ship |
 | length over all · beam | 14.6 m · 4.3 m | 22.0 m · 8.0 m |
-| waterline (DWL) | 1.40 m over the keel | 3.00 m over the keel |
+| waterline (DWL) | 1.40 m over the keel | 1.60 m over the keel (drawn shallow, see below) |
 | crew · berths | 4 · none (seats for survivors) | 3 to 4 · 4 |
 | cell (W x H, pivot) | 592 x 496, (296, 290) | 864 x 720, (432, 440) |
-| faces: outside · rooms · leaves | 1719 · 257 · 11 | 1844 · 558 · 22 |
+| faces: outside · rooms · leaves | 1470 · 257 · 11 | 1671 · 597 · 22 |
 | schemes (default first) | rescue-red, harbour-white, pilot-black, gulf-blue, fog-grey | harbour-red, coal-black, moss-green, gulf-blue |
 
-**The third hull of the brief, the buoy tender, is not here.** It was not started: the first two were finished first,
-as the brief orders, and the tender was left out rather than handed over half made.
+**The third hull of the brief, the buoy tender, is not here**, and by the review's decision it is not to be started
+in this change.
+
+## Second pass: what the review asked for, and what was done
+
+1. **The tug has her own house.** A low deckhouse 4.6 m wide (of the 7.0 m between her bulwarks) from 1.6 m abaft
+   amidships to the break of the fo'c'sle, a high wheelhouse 3.7 m wide on its forward part glazed all round in tall
+   panes (five ahead, three a side, three aft), a boat deck abaft it with a funnel 1.7 m across and 4.7 m high.
+   The three rooms are laid out for this house; none of the side dragger's room values remain. In solid black
+   (`proofs/lineup.png`) the funnel and the wheelhouse stand over the hull.
+2. **Tug galley and head.** The `galley` interact (action `cook`) is back, at the range on the mess's forward wall.
+   The head is a room in the crew cabin's starboard after corner behind an open doorway: two walk areas
+   (`head_doorway`, `head`), 30 of 30 builds stand in both. Its partitions are drawn to 1.25 m so the room is seen
+   into under the cutaway.
+3. **Lone pixels, in the shapes.** Raw counts over the eight headings fell from 1627 to 1041 (lifeboat) and from
+   1962 to 1059 (tug). See "Single pixels" for what was changed, what `tidy()` reaches, and what is left.
+4. **Tug underwater form.** A round bilge, a forefoot cut away and rounding up into the stem, a run rising aft from
+   amidships to a counter that tucks to the waterline. 1.60 m of her is drawn under the waterline amidships (it was
+   3.00 m); the 25 m side dragger draws 1.10 m. She is not drawn to a tug's true draught: see "Not met".
+5. **Lifeboat colour.** The default hull is the fleet's own dull hull red (`#8a3a2b`, the tug's). The bright rescue
+   red is the raked bow band alone, between two white edges. The rail cap is white. One palette ramp fewer.
+6. **Small.** Tug hook: a 1.10 m arm, heavier, on a thicker post. Tyres: worn grey rubber in two tones, which show
+   on the black scheme. Pudding: three rope strands laid fore and aft, seized every third of its length, a fringe
+   of tails under it. Lifeboat: the upper station's windscreen, its frame and the horn are gone (a plain dodger);
+   every rail on both hulls is stanchions and one top rail, no mid rail.
+
+Settled by the review and followed: sizes stay (14.6 m and 22 m); the tug is a service boat, not player-owned; the
+first parts to animate are the doors and the tow line (its anchors are in each walk file under `anchors.tow`).
 
 ## What is here
 
@@ -59,7 +85,7 @@ Met, on Node:
   expected; the checker says so on line B5.
 - Both hulls: `extra-checks.mjs` all 7 lines PASS (14 of 14): every tone on a list, no dither, hull ramps 9 to 11
   of 16 and room ramps 11 to 12 of 24, no single isolated pixel in 144 pictures, nothing on the cell's border
-  (smallest margin 28 px lifeboat, 20 px tug, over every heading, rock frame, state end and scheme).
+  (smallest margin 28 px lifeboat, 21 px tug, over every heading, rock frame, state end and scheme).
 - The walk files are written by the rig and rewrite byte for byte.
 - Character fit (rig 10.3, 30 builds): every walk, stand, door, stair, ladder, washboard, berth and seated-helm line
   is 30 of 30 on both hulls. The lines at 0 of 30 are the ones every fleet hull waits on (standing helm, coming
@@ -71,23 +97,30 @@ Met, on Node:
 
 Not met, or met with a caveat:
 
-- **The buoy tender is not made.**
-- **Single pixels.** The rasterizer the fleet shares leaves lone pixels (1627 over the lifeboat's eight headings,
-  1962 over the tug's, before any cleaning; the fleet's own rigs are the same). These two rigs end their painter with
-  `tidy()`, which gives a lone pixel its neighbours' colour, so their pictures have none. That cleans `render()` and
-  `renderCut()` only. If the engine draws the mesh rather than these pictures, it will not get `tidy()`; whether
-  lone pixels appear there could not be seen without the editor.
+- **The buoy tender is not made** (settled: not in this change).
+- **Single pixels.** `tidy()` is the last step of this file's own painter: it reaches the pictures `render()` and
+  `renderCut()` return, which is every proof sheet, and nothing else. It does not touch `faceList()`,
+  `interiorFaces()` or `doorFaces()`, so a mesh baked from them, drawn by the engine, gets none of it. What was
+  done in the shapes instead, on both hulls: the bottom plate and the undersides of the roofs are gone (never seen
+  from above; their edges speckled every silhouette); roof and boat-deck edges are 0.16 m deep, not 0.06; the
+  rubbing strake runs up to the sheer and stands 0.12 to 0.16 m off (no hair of hull paint over it); window frames
+  are 0.09 m; rails have no mid rail and are two pixels thick; freeing ports are taller; the tyres are two tones,
+  not eight; the pudding's strands lie flush. Raw lone pixels, N NE E SE S SW W NW, before `tidy()`:
+  lifeboat 89 183 103 183 73 159 90 161 (1041; was 1627), tug 53 169 109 172 116 174 95 171 (1059; was 1962).
+  What is left is of two kinds. About a quarter comes from the fleet painter's edge pass (the far pixel at a depth
+  step is darkened two tones; along a stepped diagonal that leaves single pixels). The rest are where a face's
+  slanted edge crosses pixel rows on the four diagonal headings. Neither can be drawn out of the shapes; the
+  fleet's own rigs carry the same. Whether the engine's drawing of the mesh shows them could not be seen without
+  the editor.
+- **The tug's draught is drawn, not true.** 1.60 m under the waterline, against a real tug's 3 m or so, to sit with
+  a fleet whose 25 m dragger draws 1.10 m. `DWL` is 1.60; the flotation row should take that.
 - **Wear** is not added to either hull. No wear layer, no wear scheme.
 - **Night** sheets are skipped: the rigs paint no time of day (no option of `render` changes with the hour; the
   lamps are anchors for the engine's lights). Confirmed by reading the painter.
-- **The tug's rooms are the side dragger's**, value for value, moved 8.6 m forward and to the tug's deck height,
-  with the crew cabin's sole 0.30 m lower and a head added. They fit and read, but the mess, the wheelhouse and the
-  berths are not new drawing.
-- **The tug's head** is a closed cubicle with a door drawn on it. Nobody walks in; it is in `_excluded`.
 - **The tug's fire monitor** is fixed, trained ahead. It has no state and no interact.
 - **The tug's bow pudding and tyres** are drawn; "pushing" has no state. The tow points say where she lands.
 - **The lifeboat's searchlight** turns (state `searchlight`), but the head is some ten pixels across: its aim is
-  hard to read at 1x beside the dark seats of the upper station.
+  hard to read at 1x.
 - **The underwater hull** shows in every sheet, the tow pictures too: the rigs paint no water.
 
 ## Proof sheets
@@ -116,6 +149,8 @@ Each has a `-4x` twin. Fixed after looking at them at 1x:
 - tug: two of the first schemes mixed to tones the fleet does not carry; they were replaced by fleet colours;
 - sheets: the tow line and the hook are shown from NW and the searchlight from SW, where they can be seen.
 
+Fixed in the second pass: see the section at the top.
+
 In the line-up the boats stand on one baseline, the lowest painted row of each: the three small fleet rigs publish no
 waterline, so the keels are level, not the waterlines. In the tow picture the Cape Islander's height beside the
 lifeboat is set by eye for the same reason, and the line between the two boats is drawn by the sheet, not by a rig.
@@ -125,15 +160,14 @@ lifeboat is set by eye for the same reason, and the line between the two boats i
 Every tone either hull paints is on the master palette (`Assets/_Project/Art/Palette/HiddenHarbours-Master.gpl`), in
 a fleet ramp (every colour written in, or mixed by, `sideDraggerIsoRig.js`, `sternTrawlerIsoRig.js` and
 `cruiserIsoRig.js`), or on this list (`checks/palette-additions.json` is the same list for the check). The tug adds
-none. The lifeboat adds five ramps, 32 tones, all mixed by the fleet's own ramp mixer with its chroma cap:
+none. The lifeboat adds four ramps, 25 tones, all mixed by the fleet's own ramp mixer with its chroma cap:
 
 | ramp | tones | from | where | why |
 |---|---|---|---|---|
-| rescue red | `#640624 #761d2f #852d36 #933b3c #a04942 #b56053 #db8c7b` | master buoy red `#c0392b`, seven steps | the red topsides (scheme rescue-red) | the fleet has oxide reds and no topside red that reads as a service boat; the capped mix is duller than the buoy red, which stays for markings |
-| rescue red, short | `#640724 #7b2330 #8e3739 #a04a42 #b86658 #d98d7c` | `#c0392b`, six steps | the bow band and rail cap of scheme harbour-white | a marking, the same red at the band's length |
+| rescue red | `#640724 #7b2330 #8e3739 #a04a42 #b86658 #d98d7c` | master buoy red `#c0392b`, six steps | the raked bow band only (schemes rescue-red and harbour-white) | a marking: the fleet has oxide and hull reds but no bright red; kept to the band, as the review settled |
 | pilot yellow | `#636007 #8b7c01 #ae9331 #cfaa50 #e6be6e #f3d08a` | `#e8b23a`, six steps | band, mast and posts of scheme pilot-black | the fleet's buff is too pale to mark a black hull |
 | fog grey | `#2f3b41 #3f4a50 #4c585e #59656b #657177 #7a868b #9fabb0` | `#6e7a80`, seven steps | the topsides of scheme fog-grey | a cool mid grey between the fleet's steel and its near-black |
-| signal orange | `#802918 #9b472a #b26039 #c67948 #da9360 #efaf81` | `#e07b27`, six steps | the bow band and rail cap of scheme fog-grey | a marking only, on no surface |
+| signal orange | `#802918 #9b472a #b26039 #c67948 #da9360 #efaf81` | `#e07b27`, six steps | the bow band of scheme fog-grey | a marking only, on no surface |
 
 ## The copied tools, against their originals
 
@@ -181,7 +215,7 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
   keel is z 0, so the waterline is 1.40 m up). The boot top is painted to 0.14 m over it.
 - Levels: main deck 2.35 m (open); survivors' cabin, sole 2.37, ceiling 4.46 (level `house`); enclosed bridge, sole
   2.55, ceiling 4.76 (level `bridge`); raised foredeck, 2.757 at the break, on the sheer (level `foredeck`); the open
-  upper station on the bridge roof at 4.88 and the cabin roof at 4.58 (level `top`).
+  upper station (a plain dodger, a console, two seats, a low rail) on the bridge roof at 4.88 and the cabin roof at 4.58 (level `top`).
 - Rooms: the survivors' cabin (a bench down each side, blankets, a stretcher, the first-aid locker) and the bridge
   (console, wheel, helm chair, a settee for two). One step up between them through an open archway.
 - Doors: `cabin_door`, 0.80 x 1.87 m, in the cabin's aft wall, hinged to port, swinging aft.
@@ -192,27 +226,34 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
   side decks, three steps up each to the foredeck, the foredeck, the doorway, the cabin, the step to the bridge, the
   bridge, the ladder to the cabin roof, the roof, the upper station.
 - Interacts: helm, upper helm, cabin door, towing post, recovery well, searchlight, towing bitt. Seven cleats.
-- Markings: one raked band on each bow and a narrow stripe behind it. No name, crest, lettering or number.
-- Ramps: 9 to 11 on the hull by scheme, 11 in the rooms.
+- Markings: one raked band on each bow, bright red between two white edges on the default scheme. No name, crest,
+  lettering or number.
+- Ramps: 10 to 11 on the hull by scheme, 11 in the rooms.
 
 ### Harbour tug (`harbour_tug`)
 
-- 21.2 m on the hull, 22.0 m over all; beam 8.0 m; DWL 3.00 m, set to the brief's draught. Deck 3.90 m: 0.90 m of
-  freeboard aft behind a 0.95 m bulwark.
-- Levels: main deck 3.90 (open); the mess and galley, sole 3.92, ceiling 6.29 (`house`); the wheelhouse on the boat
-  deck, sole 6.43, ceiling 8.39 (`bridge`); the crew's cabin and the head under the house, sole 1.85, ceiling 3.80
-  (`below`); the fo'c'sle head, 5.034 at the break (`foredeck`); the wheelhouse top 8.51 (`top`, not walked).
-- Rooms: mess and galley, wheelhouse (glazed front, both sides and aft), crew's cabin with four berths, the head.
-- Doors: `house_door` 0.90 x 1.95 m in the house's aft wall; `wheelhouse_door` 0.65 x 1.84 m in the wheelhouse's
-  aft wall onto the boat deck. Both hinge and swing aft. Stairs inside: thirteen treads up, ten down.
+- 21.2 m on the hull, 22.0 m over all; beam 8.0 m; DWL 1.60 m. Deck 2.50 m: 0.90 m of freeboard aft behind a
+  0.85 m bulwark. Round bilge, cut-away forefoot, a run rising to a tucked counter.
+- Levels: main deck 2.50 (open); the mess and galley, sole 2.52, ceiling 4.64 (`house`); the wheelhouse on the boat
+  deck, sole 4.78, ceiling 7.10 (`bridge`); the crew's cabin and the head under the house, sole 0.45, ceiling 2.40
+  (`below`); the fo'c'sle head, 3.635 at the break (`foredeck`); the wheelhouse top 7.22 (`top`, not walked).
+- The house is hers: a deckhouse 4.6 m wide and 6.3 m long whose front stands on the break, a wheelhouse 3.7 m wide
+  and 2.4 m high on its forward part, the funnel on the boat deck abaft it.
+- Rooms, laid out for this house: the mess and galley (a lobby between two oilskin lockers, the stair up to port,
+  the stair down to starboard, the range and counters forward and to port, the table and settee to starboard);
+  the wheelhouse (console across the front, wheel and chair a little to starboard, chart table, the stair's well
+  to port); the crew's cabin (four berths athwartships to port, lockers, the stair's foot); the head.
+- Doors: `house_door` 0.90 x 1.93 m in the house's aft wall; `wheelhouse_door` 0.70 x 1.87 m in the wheelhouse's
+  aft wall onto the boat deck. Both hinge and swing aft. Stairs inside: twelve treads up, ten down.
 - Cutaway keys: `deck`, `house`, `bridge`, `below`.
 - Moving parts: `tow` 0..1 (the line on the winch, or over the towing bow, through the stern lead and astern),
   `hook` -1..1 (the towing hook swings 50 degrees either way on its post), `doorOpen` 0..1 (both leaves).
-- Fifteen walk areas: the towing deck, both side decks, the passage before the house, six steps up each side to the
-  fo'c'sle head, the fo'c'sle head, the house doorway, the mess, both stairs, the wheelhouse, its doorway, the boat
-  deck, the crew's cabin.
-- Interacts: helm, both doors, four berths, towing winch, towing hook, capstan, windlass. Six double bollards and
-  the capstan in `cleats`.
+- Sixteen walk areas: the towing deck, both side decks (each ends at its stair; the house's front is on the break,
+  so there is no way across before it), six steps up each side to the fo'c'sle head, the fo'c'sle head, the house
+  doorway, the mess, both stairs, the wheelhouse, its doorway, the boat deck, the crew's cabin, the head's doorway,
+  the head.
+- Interacts: helm, both doors, `galley` (cook), four berths, towing winch, towing hook, capstan, windlass. Six
+  double bollards and the capstan in `cleats`.
 - On deck: the rope pudding round the stem, six tyres a side, the towing winch, the hook on its post, the towing
   bow from rail to rail (2.05 m clear, walked under), the capstan, two cowl vents, the funnel on the boat deck, the
   fire monitor, the searchlight and the radar on the wheelhouse top, the windlass forward.
@@ -230,12 +271,12 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
    `docs/art/rigs/gameplay/`; they should come out byte for byte the ones in `gameplay/` here (the rig's sha is in
    them, and the rig does not change by moving). Then `node tools/rig-recipes/hull-layout-check.mjs`.
 3. Flotation table (`Assets/Tests/EditMode/RigBaking/FleetFlotationTableTests.cs`): one row each,
-   `coast_guard_lifeboat` at DWL 1.40 and `harbour_tug` at DWL 3.00. The checker's line B5 names this.
+   `coast_guard_lifeboat` at DWL 1.40 and `harbour_tug` at DWL 1.60. The checker's line B5 names this.
 4. Defs to make, one file each, ids not yet used anywhere in the repository:
    - `boat.coast_guard_lifeboat`: a BoatDef, with its hull mesh asset baked from `LifeboatIso`
      (`coast_guard_lifeboat`), resting draught 1.40 m, crew 4, no berths.
    - `boat.harbour_tug`: a BoatDef, with its hull mesh asset baked from `HarbourTugIso` (`harbour_tug`), resting
-     draught 3.00 m, crew 3 to 4, four berths.
+     draught 1.60 m, crew 3 to 4, four berths. A service boat: not for sale to the player.
    - `boat.buoy_tender` is not needed yet: there is no rig for it.
 5. Tow points, in each walk file under `anchors.tow`, with a note in the file saying how the line leads:
    - lifeboat: `post` (made fast), `reel`, `sternLead`, `streamEnd` (where the rig's own streamed line meets the
@@ -254,32 +295,23 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
 
 ## What still reads wrong
 
-- Lifeboat: the searchlight's aim (small, and dark against dark). The upper station is busy at 1x: two seats, a
-  console, a dodger and a rail in some forty pixels.
-- Lifeboat: the recovery well is a notch in the starboard side; from port headings nothing shows it.
-- Tug: the hook is a small dark shape between the winch and the towing bow; its swing reads at NW, less elsewhere.
-- Tug: the tyres are dark rings on a dark strake; on the coal-black scheme they nearly vanish.
-- Tug: the pudding reads as pale blocks, more a buff collar than laid rope.
-- Tug: her rooms are the dragger's, so her wheelhouse is the dragger's size on a beamier boat; the house looks
-  narrow on an 8 m deck from above.
-- Both: with the whole underwater hull drawn, the tug looks deeper than she is long. That is the draught the brief
-  asks for; afloat only 0.9 to 1.8 m of side shows.
+- Lifeboat: the searchlight's aim (small). The recovery well is a notch in the starboard side; from port headings
+  nothing shows it.
+- Lifeboat: red band on red hull is a quieter marking than the white band was; the two white edges carry it.
+- Tug: the side decks are 0.76 m wide beside the house and end at the fo'c'sle stairs; the walker's strip up each
+  stair is narrow (0.14 m of centre line travel across).
+- Tug: the wheelhouse is wider than it is long, so from dead ahead or astern its side windows do not show.
+- Tug: from SE and SW the low deckhouse hides behind the bulwark; the wheelhouse and funnel carry the read.
+- Both: the whole underwater hull is drawn; the rigs paint no water.
 
-## Questions for the project lead
+## Questions still open
 
-1. **Rescue colours and markings.** (a) red hull, white band, white house, as drawn (recommended: it reads as a
-   rescue boat at a glance and uses no real agency's livery); (b) white hull with a red band (scheme
-   harbour-white); (c) a house colour of the game's own. No name, crest or number is on her in any case.
-2. **The lifeboat's size.** (a) 14.6 m as drawn (recommended: a little longer than the Cape Islander, clearly
-   smaller than the dragger); (b) a 10 m inshore boat instead; (c) 17 m.
-3. **The tug's size.** (a) 22 m by 8 m as drawn (recommended); (b) a 16 m harbour launch-tug, which would sit
-   better beside the 12 m boats in a small harbour.
-4. **Is the tug ownable later?** (a) a service boat only, crewed by the harbour (recommended for now: she has no
-   hold and no fishing gear, so nothing to balance); (b) ownable late, for towing contracts.
-5. **Is the buoy tender wanted before late game?** (a) no: make her when buoy work is on the roadmap
-   (recommended; she is not started); (b) yes: she is the next hull to draw.
-6. **Which moving parts animate in the game?** (a) doors and the tow line only (recommended first step); (b) also
-   the tug's hook and the lifeboat's searchlight; (c) also a trainable fire monitor, which needs a new state.
+1. **Is the buoy tender wanted before late game?** (a) no: make her when buoy work is on the roadmap
+   (recommended); (b) yes: she is the next hull to draw, in a change of her own.
+2. **After doors and the tow line, which parts animate?** (a) the tug's hook and the lifeboat's searchlight
+   (recommended: both already have states); (b) also a trainable fire monitor, which needs a new state.
+3. **The tug's drawn draught.** (a) 1.60 m as drawn (recommended: it sits with the fleet); (b) deeper, if the game
+   masks the underbody at the waterline and a truer side is wanted in dry dock or aground.
 
 ## What could not be verified without the editor
 
@@ -287,5 +319,5 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
 - That the cutaway behaves in the engine as `renderCut` shows it (which levels lift, and when).
 - That the walk areas, doors, stairs and ladder walk in play as the checker's ramp model says.
 - Whether lone pixels show in the engine's own drawing of the mesh (see "Single pixels").
-- The flotation rows: the DWLs are the brief's draughts, not a measured float.
+- The flotation rows: the lifeboat's DWL is the brief's draught and the tug's is a drawn one; neither is a measured float.
 - Frame rate and draw calls with either hull in a scene.
