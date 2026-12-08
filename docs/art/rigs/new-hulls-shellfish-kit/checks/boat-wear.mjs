@@ -44,6 +44,8 @@ const BOATS = [
     gridSchemes: ['pine-tar', 'dory-buff'] },
   { key: 'mussel_boat', rig: 'new-hulls-shellfish-kit/hull-rigs/musselBoatIsoRig.js', global: 'MusselBoatIso', schemeKey: 'scheme', builds: [{}],
     gridSchemes: ['island-white', 'strait-blue'] },
+  { key: 'oyster_skiff', rig: 'new-hulls-shellfish-kit/hull-rigs/oysterSkiffIsoRig.js', global: 'OysterSkiffIso', schemeKey: 'scheme', builds: [{}],
+    gridSchemes: ['shore-white', 'bay-green'] },
 ];
 const BLOCK_START = '  // ==== BOAT WEAR — shared block', BLOCK_END = '  // ==== END BOAT WEAR';
 const SE = 3;                                   // order N NE E SE S SW W NW: SE is the three-quarter bow view
