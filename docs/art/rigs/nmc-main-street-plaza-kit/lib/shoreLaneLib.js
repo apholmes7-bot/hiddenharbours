@@ -91,7 +91,8 @@
 
   // ---- a roof plane a b c d (each [e, n, z]): a to b its eave, d to c its ridge; the texture runs up the slope ----------------------------
   function roofQ(C, a, b, c, d, mat, o) { o = o || {}; const run = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), up = Math.hypot(d[0] - a[0], d[1] - a[1], d[2] - a[2]);
-    return F(C, [a, b, c, d], mat, { tag: o.tag || 'roof.plane', tex: o.tex || null, uv: o.tex ? [[0, 0], [run, 0], [run, up], [0, up]] : null, b: o.b || 0 }); }
+    const tex = o.tex && o.tex === TEX.seam && TEX.seamRoof ? TEX.seamRoof : (o.tex || null); // a seam roof takes the roof's own seam (lib/lookRules.js)
+    return F(C, [a, b, c, d], mat, { tag: o.tag || 'roof.plane', tex, uv: tex ? [[0, 0], [run, 0], [run, up], [0, up]] : null, b: o.b || 0 }); }
 
   // ---- a railing from a to b (each [e, n]) on z: posts, a top and a foot rail, pickets; o.gaps [[u0, u1]] left open ---------------------
   function rail(C, a, b, z, o) { o = o || {}; const m = o.mat || 'trimW', h = o.h || 0.9, L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.05) return;

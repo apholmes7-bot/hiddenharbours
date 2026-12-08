@@ -249,6 +249,50 @@
       const w = o.w || 8, z = ((o.fl || [4.3])[0]) - 0.13, span = w - 0.8 - (o.cham || 0) - (o.chamW || 0), mid = ((o.chamW || 0) - (o.cham || 0)) / 2;
       for (const t of [-0.375, 0.375]) goose(C, mid + span * t, -0.12, z + 0.3); }; B.msBlock.signLamps = true; } }
 
+  /* goosenecks over a side or chamfer face's shop sign, where the delivered builder's own (at a quarter and three quarters of the bay,
+     0.56 m out) stood in front of the words at this view: over the C of CANDY and the F of FUDGE on a corner block's blade signs, and
+     over the first letter of a chamfer's fascia word (CAFE, DELI). The bay's own lamps are taken off before it is built and the same
+     lamp, by the same builder's numbers, is stood where the words read whole: on an east face, north of the blade (higher on the
+     picture than the board it lights); on a west face the mirror of that; on a chamfer, near each end of the board. A south front
+     keeps the delivered lamps (its words sit between them). */
+  const SIDE_GOOSE = { E: [0.62, 0.92], W: [0.08, 0.38], C: [0.08, 0.92], C2: [0.08, 0.92] }, SIDE_BAYS = { E: 'east', W: 'west', C: 'chamBays', C2: 'chamWBays' };
+  /* the delivered shopfront's gooseneck: arm out of the wall over the fascia, the shade, and its light (nmcMainStreet.js shopfront) */
+  const GOOSE_ARM = { foot: 1.02, knee: 1.1, kneeOut: 0.5, head: 0.98, headOut: 0.56, rod: 0.03, wall: 0.02, cupR: 0.1, cup0: 0.9, cup1: 1.0, lampZ: 0.86, lampI: 0.5, lampR: 3.0, shopTop: 3.3, base: 0.15 };
+  function shopGoose(C, M, u, hd) { const G = GOOSE_ARM, p0 = M(u, hd + G.foot, G.wall), p1 = M(u, hd + G.knee, G.kneeOut), q = M(u, hd + G.head, G.headOut);
+    stick(C, p0, p1, G.rod, 'iron', { tag: 'shop.goose' }); stick(C, p1, [q[0], q[1], hd + G.head + 0.06], G.rod, 'iron', { tag: 'shop.goose' });
+    cyl(C, q[0], q[1], G.cupR, hd + G.cup0, hd + G.cup1, 6, 'iron', { tag: 'shop.goose', top: 'iron' }); lamp(C, q[0], q[1], hd + G.lampZ, WARM, G.lampI, G.lampR); }
+  /* a blade sign on an east face, as the delivered shopfront draws it (arm, board, its word at size 1), lifted BLADE.lift so the whole
+     board stands over the bay's awning: at the delivered height the awning's cloth, high at the wall, hid the word's first letter. */
+  const BLADE = { lift: 0.55, drop: 0.6, arm: 0.75, armOut: 1.25, rod: 0.04, e0: 0.2, e1: 1.2, half: 0.04, high: 0.62, word: 0.7, foot: 0.18, letterD: 0.02 };
+  function bladeSign(C, eb, nb, hd, word, sign, ink) { const G = BLADE, zb = hd - G.drop + G.lift;
+    stick(C, [eb, nb, zb + G.arm], [eb + G.armOut, nb, zb + G.arm], G.rod, 'iron', { tag: 'shop.bladeArm' });
+    box(C, eb + G.e0, eb + G.e1, nb - G.half, nb + G.half, zb, zb + G.high, sign || 'navy', { tag: 'shop.blade' }); NS.lib.letters(C, word, eb + G.word, nb - G.half, zb + G.foot, 1, ink || 'gilt', { d: G.letterD }); }
+  /* a chamfer's shop word. On the slanted fascia the delivered builder's word is a texture squeezed to under four pixels a letter and
+     sheared, so CAFE and DELI did not read. The fascia is left plain and the word goes on a board facing the street, hung from the
+     chamfer's middle on two rods, at size 1: PLATE.out south of the middle, so its ends clear the slanted wall either side. */
+  const PLATE = { out: 0.55, pad: 0.12, half: 0.03, z0: 0.06, z1: 0.42, foot: 0.1, rodZ: 0.7, rodIn: 0.15, rod: 0.03, letterD: 0.02 };
+  function chamPlate(C, em, nm, hd, word, sign, ink) { const G = PLATE, hw = NS.lib.textW(word, 1) / 2 + G.pad, n0 = nm - G.out;
+    box(C, em - hw, em + hw, n0 - G.half, n0 + G.half, hd + G.z0, hd + G.z1, sign || 'cream', { tag: 'shop.plate' });
+    for (const e of [em - hw + G.rodIn, em + hw - G.rodIn]) stick(C, [e, nm, hd + G.rodZ], [e, n0, hd + G.z1], G.rod, 'iron', { tag: 'shop.plateRod' });
+    NS.lib.letters(C, word, em, n0 - G.half, hd + G.foot, 1, ink || 'navy', { d: G.letterD }); }
+  { const own = B.msBlock; if (own && !own.sideLamps) { B.msBlock = function (C) { const o = C.s.o, R2 = Math.SQRT1_2;
+      const hw = (o.w || 8) / 2, d = o.d || 10, ch = o.cham || 0, cw = o.chamW || 0, hd = (o.base != null ? o.base : GOOSE_ARM.base) + GOOSE_ARM.shopTop;
+      const faces = [];   // the delivered builder's own faces (nmcMainStreet.js msBlock): a, b, and the bays along them
+      if (cw > 0) faces.push({ k: 'C2', a: [-hw, cw], b: [-hw + cw, 0], out: [-R2, -R2] }); if (ch > 0) faces.push({ k: 'C', a: [hw - ch, 0], b: [hw, ch], out: [R2, -R2] });
+      faces.push({ k: 'E', a: [hw, ch], b: [hw, d], out: [1, 0] }, { k: 'W', a: [-hw, d], b: [-hw, cw], out: [-1, 0] });
+      const lit = [], blades = [], plates = []; const o2 = JSON.parse(JSON.stringify(o));
+      for (const f of faces) { const bays = o2[SIDE_BAYS[f.k]]; if (!Array.isArray(bays)) continue; const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]); let u = 0;
+        for (const by of bays) { const u0 = u, u1 = Math.min(L, u + (by.w || L)); u = u1; if (!by || !by.s) continue;
+          const blade = f.k === 'E' && by.s.blade ? by.s : null; if (blade) { blades.push([f, L, u0, u1, blade.blade, blade.sign, blade.ink]); delete by.s.blade; }
+          if ((f.k === 'C' || f.k === 'C2') && by.s.word) { plates.push([f, L, u0, u1, by.s.word, by.s.sign, by.s.ink || by.s.frame]); by.s.word = ''; }
+          if (by.s.goose) { by.s.goose = false; lit.push([f, L, u0, u1]); } } }
+      if (!lit.length && !blades.length && !plates.length) return own(C);
+      const s0 = C.s; C.s = Object.assign({}, s0, { o: o2 }); try { own(C); } finally { C.s = s0; }
+      for (const [f, L, u0, u1] of lit) { const dx = (f.b[0] - f.a[0]) / L, dy = (f.b[1] - f.a[1]) / L, M = (uu, z, off) => [f.a[0] + dx * uu + f.out[0] * (off || 0), f.a[1] + dy * uu + f.out[1] * (off || 0), z];
+        for (const t of SIDE_GOOSE[f.k]) shopGoose(C, M, u0 + (u1 - u0) * t, hd); }
+      for (const [f, L, u0, u1, word, sign, ink] of blades) bladeSign(C, f.a[0], f.a[1] + (u0 + u1) / 2, hd, word, sign, ink);
+      for (const [f, L, u0, u1, word, sign, ink] of plates) { const m = (u0 + u1) / 2 / L; chamPlate(C, f.a[0] + (f.b[0] - f.a[0]) * m, f.a[1] + (f.b[1] - f.a[1]) * m, hd, word, sign, ink); } };
+    B.msBlock.signLamps = own.signLamps; B.msBlock.sideLamps = true; } }
   /* String lights (ruled 12-05): the game draws the bulbs and their light, from two end points, a count and a colour list. So each
      delivered builder's bulbs and their little lamps come out of its model here, and what they were is kept on C.strings. A run of
      bulb boxes with nothing else between them is one string; its ends are its first and last bulbs. */
