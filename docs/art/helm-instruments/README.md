@@ -123,7 +123,7 @@ two marks on a dark dial or screen, which is not a keyline.
 | `helm_piece.plotter` | 120×144 | Early-1990s monochrome LCD plotter | symbol stamps; the host draws the chart |
 | `helm_piece.paper_chart` | 112×144 | A paper chart in a vinyl case, with a pencil and dividers on the course; at night a small red chart-lamp pool on them | static (the four states) |
 | `helm_piece.radar` | 112×144 | Round CRT under a rubber daylight hood, head-up PPI | sweep, 48 frames; echo stamps; range knob |
-| `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships). Minor marks every 10° are 2×2 blocks, so the ring keeps its shape as the card turns | card, 72 frames at 5° |
+| `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships). Minor marks every 10° are 2×2 blocks, so the ring keeps its shape as the card turns; the two beside each 45° tick are left out so it stands clear | card, 72 frames at 5° |
 | `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops). Minor marks as on the black card | card, 72 frames at 5° |
 | `helm_piece.autopilot` | 112×144 | Course knob, mode lamp, auto/standby lever, rudder-angle meter | knob 36, needle 15, lever 2, lamp 2 |
 | `helm_piece.vhf` | 112×144 | Twelve-channel crystal VHF: channel knob, transmit and receive lamps, mic on a hook | knob 12, mic 2, lamps |

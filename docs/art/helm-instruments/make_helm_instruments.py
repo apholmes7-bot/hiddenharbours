@@ -1383,7 +1383,10 @@ def compass_card(heading, night=False, dark=False, white=False):
             L, w = 6, 2
         elif k % 2 == 0:
             # every 10 degrees: a 2x2 block on the rim, the same shape at every heading, so the ring does
-            # not shimmer as the card turns (a one-pixel diagonal re-steps every frame)
+            # not shimmer as the card turns (a one-pixel diagonal re-steps every frame). The two either
+            # side of a 45 degree tick are left out: 5 degrees off it they touch it and make a cluster.
+            if k % 9 in (1, 8):
+                continue
             r = CP_R - 2.5
             c.rect(int(rsnap(cx - 0.5 + dx * r)), int(rsnap(cy - 0.5 + dy * r)), 2, 2, mnr)
             continue
