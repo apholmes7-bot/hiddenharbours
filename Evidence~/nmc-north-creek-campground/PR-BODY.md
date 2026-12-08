@@ -36,7 +36,7 @@ Kit checks (node, no Unity):
 
 EditMode, with the trial-applied scene:
 - key scene pieces and fittings, night colour, content validation, creek and camp sprites, set piece intake, Def identity: 910 passed, 0 failed
-- the full suite: see below
+- the full suite: 25,743 passed, 298 skipped, 1 failed. The failure was the main street and plaza kit's pin of the set pieces script, which this branch changes. It was re-pinned by that kit's own bake: pictures unchanged, its check 41/41.
 
 Review:
 - PNGs are LFS. Every kept sprite keeps its `.meta`.
