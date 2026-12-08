@@ -1,0 +1,254 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcHouse_CentreGable",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "saleHouseGable",
+ "id": "structure.nmc_sale_house_centre_gable",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 32,
+  "sunRes": 64
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": null,
+ "footprintMetres": {
+  "eastWest": 9,
+  "northSouth": 7
+ },
+ "seller": null,
+ "home": null,
+ "structure": "structure.nmc_sale_house_centre_gable",
+ "shell": null,
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -2.25,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcHouse_CentreGable_exterior.png",
+   "sprite": "NmcHouse_CentreGable_exterior",
+   "w": 427,
+   "h": 325,
+   "pivotPx": [
+    154,
+    230
+   ],
+   "pivotUnity": [
+    0.361,
+    0.292
+   ],
+   "worldUnits": [
+    13.344,
+    10.156
+   ],
+   "doorPx": [
+    154,
+    334.9
+   ],
+   "words": [],
+   "lightsPx": [
+    {
+     "id": "lamp.door",
+     "atPx": [
+      179.6,
+      248
+     ]
+    },
+    {
+     "id": "lamp.back",
+     "atPx": [
+      402,
+      187.5
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcHouse_CentreGable_night.png",
+   "sprite": "NmcHouse_CentreGable_night",
+   "w": 427,
+   "h": 325,
+   "pivotPx": [
+    154,
+    230
+   ],
+   "pivotUnity": [
+    0.361,
+    0.292
+   ],
+   "worldUnits": [
+    13.344,
+    10.156
+   ],
+   "litPixels": 10554,
+   "note": "windows lit and lamps on: over the exterior from sunset to sunrise while the place is open or lived in"
+  },
+  "cutawayBare": {
+   "file": "NmcHouse_CentreGable_cutawayBare.png",
+   "sprite": "NmcHouse_CentreGable_cutawayBare",
+   "w": 407,
+   "h": 193,
+   "pivotPx": [
+    147,
+    117
+   ],
+   "pivotUnity": [
+    0.361,
+    0.394
+   ],
+   "note": "floors and cut walls only: use it instead of the cutaway when the rooms are furnished with fixture sprites (RoomFixturePlan)"
+  },
+  "cutaway": {
+   "file": "NmcHouse_CentreGable_cutaway.png",
+   "sprite": "NmcHouse_CentreGable_cutaway",
+   "w": 407,
+   "h": 210,
+   "pivotPx": [
+    147,
+    134
+   ],
+   "pivotUnity": [
+    0.361,
+    0.362
+   ],
+   "worldUnits": [
+    12.719,
+    6.563
+   ],
+   "doorPx": [
+    147,
+    238.9
+   ]
+  }
+ },
+ "lettering": [],
+ "specksCleaned": {
+  "exterior": 97,
+  "cutaway": 5
+ },
+ "rooms": [
+  {
+   "id": "parlour",
+   "kind": "parlour",
+   "name": "Parlour",
+   "local": {
+    "x": [
+     1,
+     4.5
+    ],
+    "y": [
+     -0.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "hall",
+   "kind": "hall",
+   "name": "Front hall and stair",
+   "local": {
+    "x": [
+     -1,
+     1
+    ],
+    "y": [
+     -0.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "bedroom",
+   "kind": "bedroom",
+   "name": "Bedroom",
+   "local": {
+    "x": [
+     -4.5,
+     -1
+    ],
+    "y": [
+     -0.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "bath",
+   "kind": "bath",
+   "name": "Bathroom",
+   "local": {
+    "x": [
+     1.8,
+     4.5
+    ],
+    "y": [
+     -3.5,
+     -0.5
+    ]
+   }
+  },
+  {
+   "id": "dining",
+   "kind": "dining",
+   "name": "Dining room",
+   "local": {
+    "x": [
+     -4.5,
+     1.8
+    ],
+    "y": [
+     -3.5,
+     -0.5
+    ]
+   }
+  },
+  {
+   "id": "kitchen",
+   "kind": "kitchen",
+   "name": "Kitchen (the ell)",
+   "local": {
+    "x": [
+     -8,
+     -4.5
+    ],
+    "y": [
+     -3.5,
+     0.5
+    ]
+   }
+  }
+ ],
+ "door": {
+  "wall": "S",
+  "note": "placed by the key scene: the door anchor is local, see anchors"
+ },
+ "anchors": {
+  "door": [
+   0,
+   5.1,
+   0
+  ],
+  "threshold": [
+   0,
+   3.5,
+   0.6
+  ],
+  "laneDoor": null,
+  "backDoor": [
+   -7.15,
+   2.1,
+   0
+  ],
+  "loading": null,
+  "note": "plan e east, n north; local X = -e, Y = -n; the pivot is the main body's plan centre at ground level"
+ }
+}

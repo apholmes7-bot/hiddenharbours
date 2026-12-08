@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/island-yard-piece@1",
+ "generatedBy": "island-yard-kit/bake.cjs, IslandYardPieces 0.1 (the island yards, 12-06)",
+ "key": "IslandYard_fuelShed",
+ "piece": "fuelShed",
+ "kit": "IslandYard",
+ "name": "A fuel shed with a hand pump",
+ "defType": "SetPieceDef",
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "IslandYard_fuelShed.png",
+  "w": 78,
+  "h": 84,
+  "pivotPx": [
+   39,
+   66
+  ],
+  "pivotUnity": [
+   0.5,
+   0.214286
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -1.2,
+   1.2
+  ],
+  "n": [
+   -0.86,
+   0.78
+  ],
+  "z": [
+   0,
+   2.367
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.1,
+     -0.7
+    ],
+    [
+     1.1,
+     -0.7
+    ],
+    [
+     1.1,
+     0.7
+    ],
+    [
+     -1.1,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.7,
+  "pivotYOffsetUnits": -0.45,
+  "note": "YSortSprite.SortPivotYOffset: the line this sprite sorts on, in units up from the pivot."
+ },
+ "stations": [
+  {
+   "id": "pump",
+   "verb": "fill",
+   "at": [
+    -0.54,
+    -0.42,
+    1.12
+   ],
+   "stand": [
+    -0.54,
+    -1.45
+   ],
+   "px": [
+    21.72,
+    47.184
+   ]
+  },
+  {
+   "id": "cans",
+   "verb": "take",
+   "at": [
+    0.68,
+    -0.38,
+    0.59
+   ],
+   "stand": [
+    0.68,
+    -1.45
+   ],
+   "px": [
+    60.76,
+    59.353
+   ]
+  }
+ ],
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "note": "The pump and the cans are worked from the open south front."
+}

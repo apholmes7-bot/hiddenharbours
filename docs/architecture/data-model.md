@@ -18,7 +18,7 @@ time without merge conflicts. Every Def has a stable **string `id`** (e.g., `fis
 |------------------------|--------|------|-----------------|
 | `FishSpeciesDef` | `Data/Fish/` | id, category, rarity, regions, depth band, tide/time/season/weather windows, gear/bait, size range, base value, supply elasticity, art ref, flavor, behavior flags | `design/fish-and-content.md` |
 | `BoatHullDef` / `EngineDef` / `GearDef` / `InstrumentDef` | `Data/Boats/` | the composable parts of the 8-tier ladder: length, draught, hold (HU), crew slots, seaworthiness, handling, thrust, fuel (FU), cost, unlock | `design/boats-and-navigation.md` |
-| `RegionDef` | `Data/Regions/` | id, display name, unlock gate, scene ref, tide profile, depth/seabed map ref, spawn tables, hazards, NPCs present, mood/palette grade | `design/world-and-regions.md` |
+| `RegionDef` | `Data/Regions/` | id, display name, unlock gate, scene ref, tide profile, depth/seabed map ref, spawn tables, hazards, NPCs present, mood/palette grade, how many of its houses are for sale (`HousesForSale`, checked against the listed `HomeDef`s) | `design/world-and-regions.md` |
 | `NpcDef` | `Data/NPCs/` | id, name, role, personality, art/paperdoll, home region, relationship config, quest hooks | `design/npcs-and-routines.md` |
 | `ScheduleDef` | `Data/NPCs/Schedules/` | conditional 24h schedule blocks (time + tide/weather/season/weekday/story conditions) | `design/npcs-and-routines.md` |
 | `CommodityDef` | `Data/Commodities/` | id, category, base price, demand curve, elasticity, perishability/spoilage | `design/economy-and-business.md` |
@@ -453,6 +453,79 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   day's movement (the gift-day rows of v24 still remember who had a gift today).
 >
 > **Opening a v29 save in an older build loses the standing** (everyone back to seeded); everything else stays.
+
+> **Save schema v30 (what he carries, what he set down on a deck, and the picking beds; owner-approved save
+> changes)**: `SaveData` gained THREE append-only lists, `HeldItems` and `DeckItems` (rows in
+> Core/Save/SaveRowsV30.cs) and `PickingBeds` (Core/Save/SavePickingBedRows.cs). The `v29→v30` step gives each an
+> empty list; nothing else moves.
+>
+> - `HeldItems` (`HeldItemDto`: `PlayerKey`, `Hand` as `CarryHandSide`'s int: 1 right, 2 left, 3 both;
+>   `KindId` = `ICarriable.DefId`; `InstanceId` = the placed thing's authored id, empty for a landed catch;
+>   `Catch` = `HeldCatchDto` rows, a pail's catch or the one catch in the hand; `Litres` = a fuel can's): one
+>   row per occupied hand, a two-handed thing one row for both. **Per player**, keyed by `SavePlayerKeys`
+>   (the v27 rule); one player today, so every row is `player.local`, and co-op gives each player's hands
+>   their own key with no new version. Written by `CarryHands` on `SaveSnapshotting` (raised by the save
+>   service just before every write); put back on `GameLoaded` into the saved hand. The shopping bag keeps its
+>   own v26 rows and is not written here.
+> - `DeckItems` (`DeckItemDto`: `DeckKey`; `KindId`; `InstanceId`; `X`, `Y`, `Z` = the deck spot in the hull's
+>   rig metres; `Bearing` = degrees off the bow; `Catch`; `Litres`): one row per thing standing on a deck.
+>   Shared world state, not per player. `DeckKey` is the deck's own answer (`DeckSetDownHost.DeckKey`): the
+>   hull id for the player's own boat (the key her fuel uses), else the boat's scene and place in it. Written
+>   by the deck when something is set down or lifted and on `SaveSnapshotting`; put back at the saved spot,
+>   without the placement rule, on load.
+> - **Found again, never made twice.** A placed carriable (`ISavedCarriable`: tool, pail, fuel can) registers
+>   its authored id in `SavedCarriables` on `Awake`. A load lifts THAT object from its scene spot into the
+>   hand or onto the deck, so it is not also at its scene spot; a thing in neither list stays at its scene spot
+>   as before. If a region loads while its thing is already in a hand or on a deck, the region's copy removes
+>   itself. A thing whose region is not loaded yet waits and is put back when it loads; its row is written
+>   again on every save meanwhile (a waiting hand row is let go if he fills that hand). A thing with no
+>   authored id (spawned at runtime) cannot be found again and is not saved; a landed catch in the hand is
+>   rebuilt from its row with its freshness exact.
+> - Helper: `CarriedItemRows` (`Held`, `WriteHeld`, `OnDeck`, `WriteDeck`, `Heal`). Repair (asset-free,
+>   idempotent): null rows, rows with no kind, a hand row naming no hand, a deck row with no deck or no id, and
+>   non-finite numbers dropped; one player's hand held once (a both-hands row takes both); one placed thing in
+>   one place (a hand row beats a deck row; the first of any repeat wins); empty catch rows dropped.
+> - `PickingBeds` (`PickingBedRow`: `BedId`; `RegionId`; `TakenAtSeconds` = the pick times still regrowing,
+>   never more than the bed holds; `LastPickSeconds` = the latest pick ever): one row per bed with picks still
+>   regrowing, **once per world**, not per player. A bed with no row is full; the stock at any time is recomputed
+>   from these and the clock (no stock count, no water level). Written by `PickingBedRegistry.WriteTo` on each
+>   kept pick and on `SaveSnapshotting`; on load (`LoadFrom`) each bed takes its row back on its first ask, so a
+>   bed on a shore not loaded yet keeps its row. A different world seed or a row from later than the clock
+>   refills; a row for a bed its shore's host no longer lists is dropped. Repair (`PickingBedRows.Heal`): null,
+>   id-less, repeated or non-finite rows dropped; non-finite pick times dropped; a row
+>   left with no picks dropped. Trimming to capacity and ignoring a pick after the last pick are the bed's own
+>   (`PickingBedSession.Restore`).
+> - **Not saved:** things set down ashore away from their scene spot, a tool tucked under his arm while both
+>   hands are full (it is back at its scene spot), a fuel can's level while it stands on the ground, and the
+>   weight of a catch (every hold's existing rule: the species and freshness are kept).
+>
+> **Opening a v30 save in an older build loses what was in his hands and on deck, and refills every picking bed**
+> (the placed things are back at their scene spots, a held catch is gone); everything else stays.
+
+> **Save schema v31 (moved pallets; owner-approved 2026-12-06)**: `SaveData` gained ONE append-only list,
+> `Pallets` (rows in Core/Save/SaveRowsV31.cs). The `v30→v31` step gives it an empty list; nothing else moves.
+>
+> - `Pallets` (`PalletRowDto`: `PalletId` = the pallet's authored key in its scene, `ILiftable.LiftableId`;
+>   `KindId` = its `PalletDef.Id`; `X`, `Y` = where it stands, world metres; `Bearing` = its heading in degrees;
+>   `Goods` = `PalletGoodsDto` rows, `GoodId` = `IslandGoodDef.Id` and `Units`): one row per pallet the player has
+>   touched, **once per world**, not per player. A pallet is touched once forks lift it or goods are loaded onto
+>   it; an untouched pallet writes nothing and stands where its scene puts it, with its authored goods.
+> - **Always on the ground.** No lift and no support is saved. A pallet still on a machine's forks when the game
+>   is saved is written at the spot and bearing the forks held it, and reloads standing on the ground there (the
+>   machine's fork point; the machine comes back with empty forks).
+> - Written by the pallet on each lift, set-down and load of goods, and on `SaveSnapshotting`. Put back on
+>   `GameLoaded`, and on waking for a region loaded later, once per loaded save blob: the scene's own pallet
+>   (found by its key) is moved to the row's spot and bearing and carries exactly the row's goods, found again
+>   through `IslandGoodsCatalog` (the goods table by id, Resources/IslandSupply/Goods). A row of another kind is
+>   ignored; a pallet on forks at that moment stays with the machine; a good the table no longer has is left
+>   off and logged. A pallet with no key cannot be found again and is not saved.
+> - Helper: `PalletRows` (`Find`, `Write`, `Heal`). Repair (asset-free, idempotent): null rows, rows with no id
+>   or no kind, non-finite spots or bearings, and repeats (the first wins) dropped; goods lines with no good id or
+>   a count that is not a finite number above zero dropped.
+> - **Not saved:** a pallet's height on the forks, which machine held it, and anything a store takes off a
+>   delivered pallet (out of scope: nothing takes goods off a pallet yet).
+>
+> **Opening a v31 save in an older build puts every pallet back where its scene put it**; everything else stays.
 
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and

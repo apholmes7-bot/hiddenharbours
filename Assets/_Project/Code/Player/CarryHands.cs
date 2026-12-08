@@ -37,10 +37,10 @@ namespace HiddenHarbours.Player
     /// <para><b>What is NOT here.</b> No key is read: the press arrives through <see cref="InteractVerb"/>
     /// (M2-39), which is the entire point of that seam — the dev key ledger is spent A–Z and a new feature
     /// registers a candidate rather than binding a letter. No fuel is consumed, nothing is refuelled and
-    /// nothing is priced; that is phase-gated. No save is written: see the class remarks on persistence
-    /// below.</para>
+    /// nothing is priced; that is phase-gated.</para>
     ///
-    /// <para><b>Persistence is deliberately absent.</b> A set-down container is SESSION-LOCAL — it exists
+    /// <para><b>What is in the hands is saved</b> (save v30, <c>CarryHands.Saved.cs</c>): each hand's thing
+    /// and its contents are back in the same hand after a load. <b>A thing set down ashore is not:</b> a set-down container is SESSION-LOCAL — it exists
     /// until the scene does. The world-placed wiring (the <c>PlacedTrap</c> / ADR 0020 precedent) belongs
     /// to the PR that actually stands containers on a wharf. Parenting is restored on set-down so a
     /// container put back down lands in the region it came from rather than leaking into the persistent
@@ -196,16 +196,36 @@ namespace HiddenHarbours.Player
                && string.Equals(slung.DefId, _fightRodToolId, System.StringComparison.Ordinal) ? slung.Tool : null;
 
         /// <summary>
-        /// True while he has the fight's rod but his hands are busy with something else: the other hand
-        /// holds something too, or the rod is slung for a catch. Read from the hands every call, never
-        /// latched; the rod is then drawn on his back (<see cref="ToolDef.StowOnBack"/>). Allocation-free.
+        /// True while he has the fight's rod but it is not in a hand: it is slung for a catch. Read from
+        /// the hands every call, never latched; the rod is then drawn on his back
+        /// (<see cref="ToolDef.StowOnBack"/>). Allocation-free.
+        ///
+        /// <para>A rod sharing the pair with a bucket is NOT busy (owner playtest 2026-12-05: "player
+        /// animation should grab the correct item with the free hand, same goes for rods"). It used to
+        /// count as busy and ride his back while the bucket hung from the other hand; now it is drawn in
+        /// the hand it is actually in (<see cref="HeldFightRodSocket"/>).</para>
         /// </summary>
-        public bool FightRodHandsBusy
+        public bool FightRodHandsBusy => SlungFightRod != null;
+
+        /// <summary>
+        /// The tool socket of the hand the fight's rod is IN while the other hand holds something too, or
+        /// null: carried alone, the rod keeps the Def's own nearer-hand art rule
+        /// (<see cref="ToolDef.CarryInNearerHand"/>), since the other hand is free and nothing can meet it
+        /// there. Sharing the pair, the rod must stay in its own hand, or it would cross into the bucket's.
+        /// </summary>
+        public string HeldFightRodSocket
         {
             get
             {
-                if (SlungFightRod != null) return true;
-                return HeldFightRod != null && _slots.UsedHands >= 2;
+                if (_slots.UsedHands < 2 || _slots.SpansBoth) return null;
+                ICarriable rod = null;
+                if (_slots.Right is CarriableTool right && right != null
+                    && string.Equals(right.DefId, _fightRodToolId, System.StringComparison.Ordinal)) rod = right;
+                else if (_slots.Left is CarriableTool left && left != null
+                         && string.Equals(left.DefId, _fightRodToolId, System.StringComparison.Ordinal)) rod = left;
+                if (rod == null) return null;
+                return _slots.SideOf(rod) == CarryHandSide.Left ? HeldPropSockets.LeftHandTool
+                                                                : HeldPropSockets.RightHandTool;
             }
         }
 
@@ -222,8 +242,62 @@ namespace HiddenHarbours.Player
             get
             {
                 Resolve();
-                return _walk != null && StowsTools(GameServices.Config, _walk.WaterState);
+                return (_walk != null && StowsTools(GameServices.Config, _walk.WaterState)) || HeldItemsStowed;
             }
+        }
+
+        /// <summary>
+        /// True while EVERYTHING in his hands is put out of the picture because of what he is doing
+        /// (<see cref="GameConfig.CarriedStowModes"/>): at the helm or the oars, on a ladder, seated on a
+        /// fixture, in a bunk, driving. Tools follow <see cref="ToolsStowed"/> (the rod to his back when its
+        /// Def slings it), a pail and a held catch are not drawn at all. The hands are not touched, so each
+        /// thing is back in the same hand the frame the mode ends. Stated every read, never latched.
+        /// Allocation-free.
+        /// </summary>
+        public bool HeldItemsStowed
+        {
+            get
+            {
+                GameConfig config = GameServices.Config;
+                return config != null && CarryStow.Stows(config.CarriedStowModes, StowModesNow);
+            }
+        }
+
+        /// <summary>The modes he is in right now, read off the body and the presenters that put him in
+        /// them. For tests and the stow rule.</summary>
+        public CarryStowModes StowModesNow
+        {
+            get
+            {
+                Resolve();
+                return StowModesFrom(_character != null ? _character.Stance : CharacterStance.Free,
+                                     _clipPlayer != null ? _clipPlayer.Clip : CharacterClip.None,
+                                     _fixturePose != null && _fixturePose.IsPosed,
+                                     _sleep != null && _sleep.IsSleeping,
+                                     _drive != null && _drive.IsShowing,
+                                     _walk != null && _walk.WaterState == OnFootWaterState.Swim);
+            }
+        }
+
+        /// <summary>
+        /// The modes, as pure maths. The presenter flags and the clip both count, so a mode still reads
+        /// with no clip art (the sleep beat with no sleep sheet still stows), and a clip still reads when
+        /// something other than the usual presenter plays it.
+        /// </summary>
+        public static CarryStowModes StowModesFrom(CharacterStance stance, CharacterClip clip, bool seated,
+                                                   bool asleep, bool driving, bool swimming)
+        {
+            CarryStowModes m = CarryStowModes.None;
+            if (stance == CharacterStance.Helm) m |= CarryStowModes.Helm;
+            if (stance == CharacterStance.Oars) m |= CarryStowModes.Oars;
+            if (clip == CharacterClip.LadderDown) m |= CarryStowModes.Ladder;
+            if (seated) m |= CarryStowModes.Seated;
+            if (asleep || clip == CharacterClip.Sleep) m |= CarryStowModes.Bunk;
+            // The seated pose IS the drive clip held on its first frame, so the clip alone cannot tell a
+            // seat from a vehicle: it counts as driving only when no fixture has him seated.
+            if (driving || (clip == CharacterClip.Drive && !seated)) m |= CarryStowModes.Driving;
+            if (swimming) m |= CarryStowModes.Swim;
+            return m;
         }
 
         /// <summary>The stow rule on its own: only the swim band stows, and only with the switch on.
@@ -243,6 +317,7 @@ namespace HiddenHarbours.Player
             GameServices.CatchHands = this;
             GameServices.BagHands = this;
             SubscribeBagSignals();
+            SubscribeSaveSignals();
             RegisterFoodChoices();
         }
 
@@ -486,16 +561,25 @@ namespace HiddenHarbours.Player
             // kept: standing over a bulk tank with your hands full, "Your hands are full." is the useful
             // sentence — it names the thing you can do something about. Telling you the ten-thousand-litre
             // tank is too heavy is true, unhelpful, and you knew.
-            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), needsBothHands: false);
+            // How many hands it takes is the thing's own data (IHandsNeeded: a tote, a fish box), never
+            // assumed: a two-handed load takes the pair or nothing, and never moves what is held.
+            bool bothHands = HandSlots.NeedsBothHands(container);
+            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), bothHands);
             if (verdict != HandSlotRefusal.None) return CarryMath.From(verdict);
             if (!container.IsCarriable) return CarryRefusal.NotCarriable;
 
             HandSlotRefusal refusal =
-                _slots.TryTake(container, needsBothHands: false, PreferredHand(container),
+                _slots.TryTake(container, bothHands, PreferredHand(container),
                                out CarryHandSide side);
             if (refusal != HandSlotRefusal.None) return CarryMath.From(refusal);
 
-            RememberParent(side, container.Transform.parent);
+            // Lifted off a boat's deck: the deck gives it up (its occupant position, its sprite) and says
+            // where it came from before it went aboard, so setting it down ashore again lands it in that
+            // region and not under the boat.
+            Transform home = container.Transform.parent;
+            IDeckSetDown deck = home != null ? home.GetComponentInParent<IDeckSetDown>() : null;
+            if (deck != null && deck.TryTakeBack(container, out Transform deckHome)) home = deckHome;
+            RememberParent(side, home);
             _lastTaken = container;
             container.OnLifted(this);
 
@@ -510,6 +594,20 @@ namespace HiddenHarbours.Player
         public CarryRefusal TryPlace() => TryPlace(Carried);
 
         /// <summary>
+        /// The press path's form: <paramref name="aboard"/> is the actor's mode (OnDeck). Aboard, a thing
+        /// goes down on the deck being walked or stays in hand; it never falls through to the ashore
+        /// set-down (which would re-parent it to a region while the boat sails off), even when no deck
+        /// walk is live under him.
+        /// </summary>
+        public CarryRefusal TryPlace(ICarriable thing, bool aboard)
+        {
+            if (!aboard) return TryPlace(thing);
+            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
+            return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+        }
+
+        /// <summary>
         /// Set one carried thing down at the fisher's feet. Returns <see cref="CarryRefusal.None"/> on
         /// success; the other hand is untouched either way.
         ///
@@ -520,6 +618,10 @@ namespace HiddenHarbours.Player
         /// </summary>
         public CarryRefusal TryPlace(ICarriable thing)
         {
+            // Standing on a deck: the thing goes down on THAT deck, in the hull's frame, or stays in hand.
+            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
+
             Vector2 feet = transform.position;
             CarryHandSide side = _slots.SideOf(thing);
             CarryRefusal refusal = CarryMath.CanPlace(side != CarryHandSide.None,
@@ -527,6 +629,7 @@ namespace HiddenHarbours.Player
             if (refusal != CarryRefusal.None) return refusal;
 
             Transform remembered = ParentFor(side);
+            bool settles = side == CarryHandSide.Both && HandSlots.NeedsBothHands(thing);
             Forget(thing);
 
             // Back to the region it came from when that parent is still alive AND still on screen; the
@@ -547,9 +650,61 @@ namespace HiddenHarbours.Player
             thing.Transform.position = feet;
 
             thing.OnPlaced();
+            if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
+            TakeBackSlung();
+            // Where it lands is decided above; its picture follows his hands until the set-down lets go.
+            if (settles) BeginSettle(thing, feet);
+            return CarryRefusal.None;
+        }
+
+        /// <summary>
+        /// <b>Set one carried thing down on a boat's deck</b> (<see cref="IDeckSetDown"/>), at his feet in the
+        /// hull's frame. The deck decides whether that spot is clear walkable deck on his floor, away from the
+        /// helm and from other things, and whether the hull has an occupant position to hide it behind her
+        /// wheelhouse; any refusal leaves the thing in his hand. The other hand is untouched either way.
+        ///
+        /// <para>Public with the deck and his feet handed in, so a test can drive it without a boarded rig;
+        /// <see cref="TryPlace(ICarriable)"/> calls it with the deck he is standing on.</para>
+        /// </summary>
+        /// <param name="feetRigLocal">His feet in the hull's rig metres (deck point and deck height).</param>
+        /// <param name="bearingDegrees">Which way he faces off the bow: the thing keeps that bearing on deck.</param>
+        public CarryRefusal TryPlaceOnDeck(ICarriable thing, IDeckSetDown deck, Vector3 feetRigLocal,
+                                           float bearingDegrees)
+        {
+            CarryHandSide side = _slots.SideOf(thing);
+            if (side == CarryHandSide.None) return CarryRefusal.NothingCarried;
+            if (thing is not IDeckSetDownItem item) return CarryRefusal.StaysInHandAboard;
+            if (deck == null) return CarryRefusal.NoDeck;
+
+            DeckSetDownRefusal refusal = deck.TryPlace(item, feetRigLocal, bearingDegrees, ParentFor(side));
+            if (refusal != DeckSetDownRefusal.None) return CarryMath.From(refusal);
+
+            Forget(thing);
             TakeBackSlung();
             return CarryRefusal.None;
         }
+
+        /// <summary>The deck he is walking right now, his feet on it in rig metres, and which way he faces off
+        /// her bow — false ashore, at the helm or in transit (the deck walk runs only while he walks a deck).
+        /// The deck is null on a boat that publishes none, which refuses rather than dropping into the sea.</summary>
+        private bool TryDeckUnderfoot(out IDeckSetDown deck, out Vector3 feetRigLocal, out float bearingDegrees)
+        {
+            deck = null;
+            feetRigLocal = default;
+            bearingDegrees = 0f;
+            if (_deckWalk == null) _deckWalk = GetComponent<DeckWalkController>();
+            if (_deckWalk == null || !_deckWalk.isActiveAndEnabled) return false;
+            Transform boat = _deckWalk.BoatRoot;
+            if (boat == null) return false;
+
+            deck = boat.GetComponent<IDeckSetDown>();
+            Vector2 stand = _deckWalk.DeckLocalPosition;
+            feetRigLocal = new Vector3(stand.x, stand.y, _deckWalk.DeckHeightMeters);
+            bearingDegrees = Mathf.DeltaAngle(DeckWalkController.DrawnHeadingDegreesOf(boat), DrawnHeadingDegrees);
+            return true;
+        }
+
+        private DeckWalkController _deckWalk;
 
         /// <summary>
         /// Hand one carried thing to a fixture that keeps it (a rod rack's slot) instead of setting it on
@@ -576,7 +731,9 @@ namespace HiddenHarbours.Player
 
         private void LateUpdate()
         {
+            KeepWaitingHeld();
             KeepBag();
+            PoseSettling();
             if (IsCarrying) ApplyCarriedPose();
             else
             {
@@ -625,7 +782,9 @@ namespace HiddenHarbours.Player
             CarryHandSide side = MeshHand(CarryHandSide.None, hand, carried);
             string carriedSocket = side == CarryHandSide.Left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
-            HeldRodMesh.Use use = _slots.UsedHands >= 2 ? HeldRodMesh.Use.HandsBusy : HeldRodMesh.Use.Free;
+            // In a hand is in a hand: a tool sharing the pair with a bucket is drawn in ITS hand (the
+            // socket above), never slung on his back as though both hands were taken (owner 2026-12-05).
+            HeldRodMesh.Use use = HeldRodMesh.Use.Free;
             if (!_toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, use, Time.deltaTime, carriedSocket)) return;
             tool.SetDrawnElsewhere(true);
             _toolMeshPosed = true;
@@ -748,6 +907,7 @@ namespace HiddenHarbours.Player
         public void ApplyCarriedPose()
         {
             _catchMeshPosed = _toolMeshPosed = _pailMeshPosed = false;
+            _loadsStowed = LoadsStowed;
             PoseEveryCarried();
             if (!_catchMeshPosed && _catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
             if (!_toolMeshPosed && _toolMesh != null && _toolMesh.Drawing) _toolMesh.Hide();
@@ -755,9 +915,40 @@ namespace HiddenHarbours.Player
             {
                 // No pail mesh this frame (the sprite body, no socket, the switch off): the sprite draws.
                 if (_pailMesh != null && _pailMesh.Drawing) _pailMesh.Hide();
-                if (_slots.Right is CarriableBucket rightPail) rightPail.SetDrawnElsewhere(false);
-                if (_slots.Left is CarriableBucket leftPail) leftPail.SetDrawnElsewhere(false);
+                // Stowed, nothing draws it: the pose path already held the sprite out of the picture.
+                if (!_loadsStowed)
+                {
+                    if (_slots.Right is CarriableBucket rightPail) rightPail.SetDrawnElsewhere(false);
+                    if (_slots.Left is CarriableBucket leftPail) leftPail.SetDrawnElsewhere(false);
+                }
             }
+        }
+
+        private bool _loadsStowed;
+
+        /// <summary>
+        /// True while a pail and a held catch are out of the picture: whenever
+        /// <see cref="HeldItemsStowed"/> is, and while he swims under the same switch that stows his tools
+        /// (<see cref="GameConfig.SwimStowsCarriedTools"/>): neither mesh has a waterline cut, so a pail
+        /// hung from a swimming wrist stood out of the sea whole. Tools are governed by
+        /// <see cref="ToolsStowed"/>. The hands keep both, so each is back in its hand ashore.
+        /// </summary>
+        public bool LoadsStowed => StowsLoads(GameServices.Config, StowModesNow);
+
+        /// <summary>The pail-and-catch stow rule on its own: a mode the config stows in, or swimming with
+        /// the swim switch on.</summary>
+        public static bool StowsLoads(GameConfig config, CarryStowModes now)
+            => config != null
+               && (CarryStow.Stows(config.CarriedStowModes, now)
+                   || (config.SwimStowsCarriedTools && (now & CarryStowModes.Swim) != 0));
+
+        /// <summary>A pail or a catch put out of the picture while the hands are stowed. Its slot is untouched
+        /// and its own pose path draws it again the first frame the stow ends.</summary>
+        private static void HoldOutOfPicture(ICarriable carried)
+        {
+            if (carried is CarriableBucket bucket) bucket.SetDrawnElsewhere(true);
+            else if (carried is CarriableCatch fish) fish.SetSpriteVisible(false);
+            else if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(true);
         }
 
         private void PoseEveryCarried()
@@ -798,6 +989,15 @@ namespace HiddenHarbours.Player
             if (carried == null || carried.Transform == null) return;
             StateDrawnByTheFight(carried);
             StateToolMesh(carried, hand);
+            if (_loadsStowed && (carried is CarriableBucket || carried is CarriableCatch || carried is CarriableFuelContainer))
+            {
+                HoldOutOfPicture(carried);
+                return;
+            }
+            if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(false);
+
+            // One load in both hands: between his hands on the frame drawn (CarryHands.TwoHand.cs).
+            if (TryTwoHandFigurePose(carried)) return;
 
             // Both paths are posed off the BODY AS DRAWN: the pin (or the fallback) is measured from her
             // feet in the picture, and aboard the picture is not at this root (DrawnBodyOffsetLocal). The
@@ -983,6 +1183,7 @@ namespace HiddenHarbours.Player
         {
             UnregisterFoodChoices();
             UnsubscribeBagSignals();
+            UnsubscribeSaveSignals();
             _catchMesh?.Hide();
             _toolMesh?.Hide();
             _pailMesh?.Hide();
@@ -990,6 +1191,8 @@ namespace HiddenHarbours.Player
             if (_slots.Left is CarriableTool left) left.SetDrawnElsewhere(false);
             if (_slots.Right is CarriableBucket rightPail) rightPail.SetDrawnElsewhere(false);
             if (_slots.Left is CarriableBucket leftPail) leftPail.SetDrawnElsewhere(false);
+            if (_slots.Right is CarriableFuelContainer rightCan) rightCan.SetDrawnElsewhere(false);
+            if (_slots.Left is CarriableFuelContainer leftCan) leftCan.SetDrawnElsewhere(false);
         }
 
         /// <summary>How far out of the body's sorting band this hand's item draws. The left hand takes one
@@ -1165,6 +1368,15 @@ namespace HiddenHarbours.Player
             if (_rider == null) _rider = GetComponent<DeckRiderVisual>();
             if (_fight == null) _fight = GetComponent<RodFightPresenter>();
             if (_meshPresenter == null) _meshPresenter = GetComponent<DeckRiderMeshPresenter>();
+            if (_clipPlayer == null) _clipPlayer = GetComponent<CharacterClipPlayer>();
+            if (_fixturePose == null) _fixturePose = GetComponent<PlayerFixturePosePresenter>();
+            if (_sleep == null) _sleep = GetComponent<PlayerSleepPresenter>();
+            if (_drive == null) _drive = GetComponent<PlayerDrivePresenter>();
         }
+
+        private CharacterClipPlayer _clipPlayer;
+        private PlayerFixturePosePresenter _fixturePose;
+        private PlayerSleepPresenter _sleep;
+        private PlayerDrivePresenter _drive;
     }
 }

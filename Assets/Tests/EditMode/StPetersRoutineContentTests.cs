@@ -726,6 +726,9 @@ namespace HiddenHarbours.Tests.EditMode
                 stationId == StPetersRoutines.StationFlatsLookout) return StPetersRoutines.LaneFlatsHead;
             if (stationId == StPetersRoutines.StationSlipHead) return StPetersRoutines.LaneSlipHead;
             if (stationId == StPetersRoutines.StationWharfHead) return StPetersRoutines.LaneWharfHead;
+            // The tavern's seats are indoors but hang off its door-yard junction, so the walk TO the tavern is
+            // measured here (Basil's 200-odd metres from the wharf is the one that could fail to fit).
+            if (System.Array.IndexOf(StPetersRoutines.TavernStationIds, stationId) >= 0) return StPetersRoutines.LaneTavern;
             return string.Empty;
         }
     }

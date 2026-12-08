@@ -2,10 +2,162 @@
 
 This file records each intake of Claude Design's character rig 10 into this folder, newest first:
 
-- 10.3 dig blade (2026-11-20, next): a pose edit in this repo, not a kit drop;
+- 10.3 carry, pick and bench (2026-12-06, next): new clips added in this repo, not a kit drop;
+- 10.3 idle fidgets (2026-12-03): a rig and pose edit in this repo, not a kit drop;
+- 10.3 dig blade (2026-11-20): a pose edit in this repo, not a kit drop;
 - 10.3 arm clearance (2026-11-20): a pose edit in this repo, not a kit drop;
 - kit 10.3 (2026-10-05);
 - kit 10.2 (2026-10-02, further down, as #918 wrote it).
+
+## 10.3 carry, pick and bench (2026-12-06): nine new clips
+
+A source edit to `Art/characterIsoRig10.js`, `Art/characterIsoRig10.poses.js` and
+`Art/characterIsoRig10.checks.js`, made here. No existing clip, table or pin changed; the rig gains
+nine clips in three groups, for every build and all eight facings.
+
+| Clip | Frames x ms | Kind | Mount | Starts on | Ends on |
+|---|---|---|---|---|---|
+| `twoHandIdle` | 6 x 170 | loop | `load` | itself | itself |
+| `twoHandStart` | 5 x 90 | one-shot | `load` | `twoHandIdle` frame 0 | `twoHandWalk` frame 0 |
+| `twoHandWalk` | 8 x 110 | loop | `load` | itself | itself |
+| `twoHandLift` | 16 x 80 | one-shot | `load` | `idle` frame 0 | `twoHandIdle` frame 0 |
+| `twoHandSet` | 16 x 80 | one-shot | `load` | `twoHandIdle` frame 0 | `idle` frame 0 |
+| `pickShell` | 24 x 90 | one-shot | `free` | `idle` frame 0 | `idle` frame 0 |
+| `sitDown` | 12 x 100 | one-shot | `free` | `idle` frame 0 | `sitIdle` frame 0 |
+| `sitIdle` | 6 x 250 | loop | `free` | itself | itself |
+| `standUp` | 12 x 100 | one-shot | `free` | `sitIdle` frame 0 | `idle` frame 0 |
+
+`GROUPS` gains `carry` (the five two-hand clips) and `shore` (`pickShell`); `rest` gains the three
+bench clips. `ANIMS_SHIPPED` carries all nine timings.
+
+**Two-hand carry.** One load held in both hands in front of him, forearms forward at the belly
+(on the Fisher the grips sit 1.10 m up, 0.34 m ahead of him and 0.32 m apart). The lift and the set-down
+crouch to the ground, both hands grip the load's sides at 0.26 m, and he rises. The walk start
+plants the right foot, swings the left through and lands on the walk's first frame; it moves him
+forward, and its root motion is exported per frame as `work.travel_m` (with `work.walk_mps`).
+Every frame writes `pins.work` (`layer:'load'`, `grip:'sides'`, `holding`, `phase`, `progress`),
+and the gameplay sidecar names the anchor pair the load rides on: `work.gripL` and `work.gripR`
+(the two palms while he holds the load, the load's sides on the ground while he does not), `work.mid`, `work.span_m` and
+`work.up`. A tray, tote or crate is drawn between `gripL` and `gripR`.
+
+**Shellfish pick.** He holds the bucket in his left hand and picks with his right: he crouches,
+reaches to the low rock (0.24 m up and 0.40 m ahead on the Fisher), grips, pulls, carries the shell
+across and lets go over the bucket's mouth, then rises. His left hand brings the bucket in under
+the drop and back to his side. `pins.pick` gives the hand, the bucket hand, the rock point,
+`holding`, `dropped`, `phase` and `progress`; the sidecar adds `grab` (right palm) and `bucket`
+(left palm). The clip starts and ends on `idle` frame 0, so the bucket hangs from `carry_L` either
+side of it.
+
+**Bench.** The seat is 0.44 m high (a table value, not a contract option). He bends at the hips
+and knees, lowers onto the seat with his hands coming to his thighs, breathes while seated, and
+stands up the same way. `pins.seat` gives the seat height, the seat point under him (0.37 m behind his standing spot on the Fisher), `seated`,
+`phase` and `progress`.
+
+Body-scaled lengths in the three new tables (`HOLD2`, `PICK`, `SIT`) are in the rig's canonical
+units, so the rig's per-build scale (`kOf`) fits them to each build; world heights (the seat, the
+rock, the load on the ground) are metres. A new handoff row in `.checks.js` ties each one-shot's
+first and last frame to its neighbours, and the bench clips are reported, not gated, on the small
+builds through `WORLD` (`seatZ`).
+
+Measured on all 30 builds:
+
+- `timing`, `continuity`, `loops`, `handoffs`, `contacts`, `travel`, `cell`, `sidecar` and
+  `heights` pass on every build. `budget` is report-only and reads as it did before (1,081 to
+  1,426 tris against the 1,000 line; 69 clips, 634 frames);
+- every handoff is 0 m; no limb falls short of its target (IK short 0 mm on every frame);
+- worst per-frame move against the build's limit: `twoHandLift`, `twoHandSet` and `pickShell`
+  0.326 m of 0.525 (62%, the boatwright), `twoHandWalk` 42%, `standUp` 31%, `sitDown` 32%,
+  `twoHandStart` 29%, the loops under 3%;
+- cell spare at least 4 px (the deckboss's walk at S, the mender seated at NE);
+- planted feet do not slide (0 mm) in the lift, set, pick and bench clips; in the walk start the
+  planted right toe moves 9 mm as it turns out (about 0.3 px).
+
+Contact sheets for the player's clips on seven review builds (the Fisher, a woman, an older man in
+oilskins, an older woman, the broadest man, a youth and a child) are in
+`../../previews/player-clips/` (`1x/`, `4x/`, `measures.json`), written by
+`render-player-sheets.cjs` in that folder.
+
+The draft alone gave rig `eec553dbf9d547b3053b4c0f520426bfb63e99c0f367b9ea0df86eb8973b1e28` and pose
+library `7a37647addace936325ed547b5a412b01acf95eb49648cbc6c3d5e89457dfed0`. It was then merged on top of
+the idle fidgets below, keeping both sets of clips, so the LF sha256s are now: rig
+`b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447`, pose library
+`dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12`, checks
+`98abc9f17c5d228ba11e29cb6b94c9ae6f595f3d9f5558aaed72eff045c7e9b0`. `tools/check.cjs --write`
+regenerated the builds, sidecars, presets, options, shading, golden report, manifest and sums;
+`tools/rig-recipes/hull-walk.mjs --write` rewrote the nine walks it writes. In the four other walks and in
+the row-stroke and seated-helm contracts only the hash lines moved, and the seated-helm contract's four
+`walkSha256` values were recomputed from the walks. The eleven skins and the builder tables were re-baked
+in the editor from the merged rig (`CharacterSkinAssetBaker.BakeAndEnableIdleFidgetsBatchCli`), so
+every skin carries the nine clips. Five are now wired and switched on in every skin
+(`CharacterSkinAssetBaker.EnableCarryAndPickStatesBatchCli`, which appends; `MeshStates` 51 to 56):
+`pickShell` plays on Core's `JuiceMoment.ShellPick`, published by a kept pick at a picking bed, at
+`Resources/ActionTiming/PickTiming` (2.07 s strike + 0.09 s hold, the clip's own 24 frames at 90 ms);
+`twoHandLift`, `twoHandIdle`, `twoHandWalk` and `twoHandSet` play while one held thing takes both hands
+(names in `CharacterCarryPoses.asset`). `twoHandStart` and the bench clips (`sitDown`, `sitIdle`, `standUp`)
+stay baked but off until a bench seat exists.
+
+## 10.3 idle fidgets (2026-12-03): standing idles for the player and villagers
+
+A source edit to `Art/characterIsoRig10.js` (the `ANIMS` table, `ANIMS_SHIPPED`, `GROUPS.base`,
+`ANIM_MOUNT`), `Art/characterIsoRig10.poses.js` (the clips) and `Art/characterIsoRig10.checks.js`
+(the handoffs list), made here. The rig stays 10.3: same skeleton and joint names, same cell,
+32 px/m, 40 degrees, the eight facings N to NW. Three idles are new, two are re-authored in place
+(same ids, same frames and ms), and `idleHips` is unchanged:
+
+| Clip | Frames x ms | Length | What it is |
+|---|---|---|---|
+| `idleShift` | 12 x 200 | 2.4 s | Re-authored. The weight goes onto the left foot, across onto the right, back to centre; both feet stay planted. It used to step the feet and reset them (81 mm of foot travel). |
+| `idleScratch` | 13 x 200 | 2.6 s | Re-authored. The right hand comes up the chest to the jaw, elbow low and out, then over the temple to behind the crown, rubs, and goes back down. It used to flip the elbow from down to up in one frame (80 degrees at the shoulder) with the arm held out level, like pointing, the frame before. |
+| `idleHips` | 16 x 250 | 4.0 s | Unchanged. |
+| `idleLook` | 22 x 200 | 4.4 s | New. A look to the left, across to the right, on round over the right shoulder (the chest and hips come round with it), then back. The eyes lead. |
+| `idlePockets` | 20 x 200 | 4.0 s | New. Hands into the front pockets, one rock up onto the toes and back onto the heels, hands out. |
+| `idleSky` | 20 x 200 | 4.0 s | New. The right hand comes up to the brow as a visor while the head tips up, a look along the sky to the left and the right, then the hand comes down. |
+
+Every one is one-shot, in `GROUPS.base`, mount `free`, and starts and ends on idle frame 0. The
+`handoffs` check now holds `idleLook`, `idlePockets` and `idleSky` to idle frame 0 at both ends, as
+it already held the other three. The tunables are tables at the top of the pose library
+(`IDLE_FX`, `IDLE_LOOK`, `IDLE_POCKETS`, `IDLE_SKY`).
+
+Measured in Node on all thirty builds, with the rig's own solver and skin (no Unity):
+
+- both ends against idle frame 0: 0.0000000 m on every build (the `handoffs` gate);
+- the heel and toe ground points: 0.000 mm of drift on every frame of every idle. The rock in
+  `idlePockets` lifts a heel or a toe (up to 63 mm) about the other end of the sole, which holds;
+- no limb short of its target by more than 5 mm (`contacts`). On a child the pocket is out of
+  reach, so the hand stops at the pocket's mouth;
+- the largest single-frame vertex move in the idles is 0.45 m (`idleSky`, deckboss), inside every
+  build's `travel` gate;
+- the arms against the body, measured as `CharacterSkinArmClearanceTests` measures it but on the
+  rig's own skin: on the Fisher, `idleScratch` 1.33 rig px into the head capsule while the hand is
+  on the back of his head (contact on purpose) and 0.23 px into the torso; `idlePockets` 0.86 px;
+  `idleShift`, `idleLook` and `idleSky` 0. Across the thirty the deepest are `idlePockets` 2.43 px
+  (the mender's forearm into the long coat whose pockets the hands are in) and `idleScratch` 2.92 px
+  into the head (the boy, the hand passing his temple). For comparison, main's `idleScratch` went
+  3.58 px into the torso and `idleHips` goes 3.83. The editor test gates only dig, hauler and
+  strike on the Fisher, so none of this is gated there.
+
+Contact sheets of every idle, every facing and every frame for seven builds (the Fisher, Ginny, the
+skipper, Nan, the deckboss, the hand and the boy) are in `docs/art/rigs/previews/idle/`, at 1x and
+4x, with `measures.json`. `render-idle-sheets.cjs` there writes them.
+
+The idle edit alone gave rig `fb3698b34c32d380451b909078b9dfcc14a9077de9278c877a4b7da5ce38662f` and pose
+library `655c0c879be28fb26aa05d0f6f789564a23bab449f5af8cd6b50b4a53dfe74a2`, re-baked in the editor at
+`302feda`. Main's angler clips (#1649: `showCatch`, `stowCatch`, `landBeside`, `walkCarry`) were then merged in
+beside the idles, and the buckets carry's label now reads `BUCKETS` (a label, not an id: the carry's id is
+still `buckets`). The LF sha256s are now: rig `e23fd32c5af2568dc9b2c2e1b399df7487597098e2ba151b38d958779959b856`,
+pose library `2317bd0a653d8c0db9e48c87e32ea59ff3acb7530b9ce2994a244e754947eac5`, checks
+`1bd2d39e5e1ef324fe70d8a04dc54529570a97926c4c3880c66e29b0cbcb3e74`. `tools/check.cjs --write`
+regenerated the builds, sidecars, presets, options, shading, golden report, manifest and sums. The
+pins moved in the row-stroke and seated-helm contracts and in the nine hull walks `hull-walk.mjs`
+writes. The four other walks (the expedition yacht, the two sport fishers, the yacht tender) are
+not written by `hull-walk.mjs`: only their character rig pin moved, as the last rig edit moved it,
+and their pose pin is still the 10.3 drop's, as it was. Only hash lines changed in the walks.
+
+Not done here, because it needs the Unity editor: the committed skins, the builder contract, fit
+and ramps are main's, baked from main's rig and poses, so they name main's hashes until a person
+re-bakes them from the merged rig. The seated-helm contract's walk pins were moved with the walks.
+The three new clips are not yet baked into `MeshStates` (the baker's idle-fidget list names the
+first three) and have no `IdleFidgetDef`.
 
 ## 10.3 dig blade (2026-11-20): the shovel reaches the ground
 

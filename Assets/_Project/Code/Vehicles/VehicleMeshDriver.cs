@@ -28,9 +28,18 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-110)]   // the same slot MeshHullDriver takes, before the overlay readers
-    public class VehicleMeshDriver : MonoBehaviour
+    public class VehicleMeshDriver : MonoBehaviour, IVehicleBodyPose
     {
+        /// <summary>No travel set: the fitting follows its door path.</summary>
+        private const float NoTravel = -1f;
+
         private IHullMeshRenderer _renderer;
+
+        /// <summary>Per fitting, the pose fraction a working part set through
+        /// <see cref="SetFittingTravelMeters"/>, or <see cref="NoTravel"/>. Sized at Configure.</summary>
+        private float[] _travelFraction = System.Array.Empty<float>();
+
+        private int _poseVersion;
         private Transform _visual;
         private VehicleMeshDef _def;
         private VehicleController _controller;
@@ -80,6 +89,10 @@ namespace HiddenHarbours.Vehicles
             _wheels = wheels ?? System.Array.Empty<IHullPropRenderer>();
             _states = states ?? System.Array.Empty<IHullPropRenderer[]>();
             _doors = doors;
+            // Every working part's travel is forgotten with the old wiring; holders see the version move.
+            _travelFraction = new float[_fitments.Length];
+            for (int i = 0; i < _travelFraction.Length; i++) _travelFraction[i] = NoTravel;
+            _poseVersion++;
             // A freshly installed renderer carries the ashore clamp (0/0), so the dirty flag must
             // agree with it or the first afloat frame would decide there was nothing to raise.
             _waterlineClampRaised = false;
@@ -111,6 +124,57 @@ namespace HiddenHarbours.Vehicles
 
         /// <summary>The order this machine sorts at, read back for tests and probes.</summary>
         public int SortingOrder => _sortOrder;
+
+        // ---- IVehicleBodyPose: a working part poses its own fitting in metres --------------------------
+
+        public int PoseVersion => _poseVersion;
+
+        public IDeckOccupantSlots Occupants =>
+            _renderer != null ? _renderer.DeckOccupants ?? NoDeckOccupantSlots.Instance : NoDeckOccupantSlots.Instance;
+
+        public bool SetFittingTravelMeters(string slot, float metres)
+        {
+            int i = SlideIndex(slot);
+            if (i < 0) return false;
+            float length = SlideLength(_fitments[i]);
+            _travelFraction[i] = length > 0f ? Mathf.Clamp01(metres / length) : 0f;
+            return true;
+        }
+
+        public bool ClearFittingTravel(string slot)
+        {
+            int i = IndexOf(slot);
+            if (i < 0 || i >= _travelFraction.Length) return false;
+            _travelFraction[i] = NoTravel;
+            return true;
+        }
+
+        public float FittingTravelLengthMeters(string slot)
+        {
+            int i = SlideIndex(slot);
+            return i < 0 ? 0f : SlideLength(_fitments[i]);
+        }
+
+        private int IndexOf(string slot)
+        {
+            if (string.IsNullOrEmpty(slot)) return -1;
+            for (int i = 0; i < _fitments.Length; i++)
+                if (string.Equals(_fitments[i].Slot, slot, System.StringComparison.Ordinal)) return i;
+            return -1;
+        }
+
+        private int SlideIndex(string slot)
+        {
+            int i = IndexOf(slot);
+            return i >= 0 && i < _travelFraction.Length && _fitments[i].Motion == VehicleFitmentMotion.Slide ? i : -1;
+        }
+
+        /// <summary>End-to-end length of a sliding fitting's baked path: the offset at its last sample
+        /// (every slide path starts at zero offset, the pose it was baked at).</summary>
+        private static float SlideLength(in VehicleFitment f) =>
+            f.SlidePath == null || f.SlidePath.Length == 0
+                ? 0f
+                : f.SlidePath[f.SlidePath.Length - 1].OffsetMeters.magnitude;
 
         /// <summary>
         /// The order a machine standing at <paramref name="groundY"/> sorts at among the things people walk
@@ -303,9 +367,13 @@ namespace HiddenHarbours.Vehicles
 
             float steer = _controller != null ? _controller.EffectiveSteer : 0f;
 
-            VehicleSteeringMath.AckermannDegrees(
-                steer, _def.MaxInnerSteerDegrees, _def.WheelbaseMeters, _def.FrontTrackMeters,
-                out float leftDegrees, out float rightDegrees);
+            // ⭐ WHICH AXLE STEERS is the def's (SteeredAxle): a front pair takes the Ackermann solve as
+            // it always did; a forklift's rear pair takes it negated, so for a left turn her rear wheels
+            // swing their leading edges right. The fittings that read these are whichever the bake
+            // made SteerAndRoll / SteerOnly, so the rear wheels are the steered ones on her.
+            VehicleSteeringMath.SteeredPairDegrees(
+                _def.SteeredAxle, steer, _def.MaxInnerSteerDegrees, _def.WheelbaseMeters,
+                _def.FrontTrackMeters, out float leftDegrees, out float rightDegrees);
 
             // ⚠️ NEGATED, and this is measured rather than chosen. The rig's +roll rotates a hub
             // vertex from +y toward +z, which carries the TOP of the wheel toward the tail — a wheel
@@ -351,6 +419,14 @@ namespace HiddenHarbours.Vehicles
                 bool left = f.Side == VehicleFitmentSide.Left;
                 float steerDegrees = left ? leftDegrees : rightDegrees;
                 float rollDegrees = left ? rollLeftDegrees : rollRightDegrees;
+
+                // ⭐ PER-AXLE RADII. The odometer is solved on the chassis radius (the driven axle);
+                // a wheel that publishes its own radius turns by the ratio, so a tractor's small
+                // fronts keep pace with her big rears on the same ground. A fitting baked before the
+                // field existed carries 0 and takes this branch never, so its pose is untouched.
+                if (f.RollRadiusMeters > 0f)
+                    rollDegrees = VehicleSteeringMath.FittingRollDegrees(
+                        rollDegrees, _def.WheelRadiusMeters, f.RollRadiusMeters);
 
                 wheel.LocalRotation = f.Motion switch
                 {
@@ -422,7 +498,9 @@ namespace HiddenHarbours.Vehicles
         /// </summary>
         private void PoseOpening(int index, in VehicleFitment f, IHullPropRenderer part)
         {
-            float open = _doors != null ? _doors.Openness(index) : 0f;
+            float open = index < _travelFraction.Length && _travelFraction[index] >= 0f
+                ? _travelFraction[index]
+                : _doors != null ? _doors.Openness(index) : 0f;
 
             switch (f.Motion)
             {

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "seagullIsoRig.js",
   "exportSymbol": "SeagullIso",
-  "derivedFromRigSha256": "3cbfa37bf5424e144068cc1d841b562774f135dff81ffca289d20a29ee48da9e",
+  "derivedFromRigSha256": "b66f1b55e6695c384491323920e1fd5d11668529e9b754f47897e6d152ab7477",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (ground / water surface / perch top)",

@@ -112,7 +112,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     field.Rebuild();
                     watch.Stop();
                     field.RefreshAppearance(); Assert.AreEqual((int)Season.HighSummer, field.CurrentSeason);
-                    Assert.AreEqual(9020, field.AuthoredPlantCount, "the law never touches an authored plant"); // 9089 less the 45 that stood on the cottage above the Whelps and the 24 on the paths by it, plus 14 tufts at its yard's edge, less the 10 cleared from the trolley stage and the net shed's doorway, less the 4 the keeper's garden walk and beds took (plant.stp_ne_light_266, _287, _288, _295)
+                    Assert.AreEqual(8994, field.AuthoredPlantCount, "the law never touches an authored plant"); // 9089 less the 45 that stood on the cottage above the Whelps and the 24 on the paths by it, plus 14 tufts at its yard's edge, less the 10 cleared from the trolley stage and the net shed's doorway, less the 4 the keeper's garden walk and beds took (plant.stp_ne_light_266, _287, _288, _295), less the 26 that stood inside the light station keepers' house and tower clearance zones (removed with the owner's yes when the rooms were placed: plant.stp_ne_light_306 .. _400)
                     foreach (var window in windows)
                     {
                         _cam.targetTexture = null;

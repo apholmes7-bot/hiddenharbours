@@ -58,7 +58,16 @@ MonoBehaviour:
       LiftSeconds: 0.45
       StowClipKey: stowCatch
       StowSeconds: 1
-      StowScrub01: 0.99
+      StowScrub01: 1
+      StowClipKeysByFacing:
+      - carryStow_N
+      - carryStow_NE
+      - carryStow_E
+      - carryStow_SE
+      - carryStow_S
+      - carryStow_SW
+      - carryStow_W
+      - carryStow_NW
   Look:
     Line:
       MaxSagM: 0.55
