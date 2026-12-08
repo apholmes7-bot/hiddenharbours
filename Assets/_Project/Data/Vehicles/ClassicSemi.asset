@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Classic Long-Nose Semi
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: bfedcfc9c4a383045aec2528f6aa855e, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 86a1ac864f104cfeb04906e57b645a19, type: 2}
+  - {fileID: 11400000, guid: 34153cf50cd440928bfb693edda65e3f, type: 2}
+  - {fileID: 11400000, guid: cee37f4467e8407c929f03d710978c08, type: 2}
+  - {fileID: 11400000, guid: c3d5c43686c64041a810485c5978ebf7, type: 2}
   MassKg: 8600
   MaxSpeedMetersPerSecond: 12
   MaxReverseSpeedMetersPerSecond: 3.5

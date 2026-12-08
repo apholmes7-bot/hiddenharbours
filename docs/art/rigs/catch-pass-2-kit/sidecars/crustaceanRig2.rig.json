@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/rig-sidecar@1",
  "rig": "Art/crustaceanRig2.js",
  "exportSymbol": "Crustacean2",
- "derivedFromRigSha256": "e1eda988ec2cdc48cf716097a3abd9e612f91aab9761e2e5b794a5368c05c2de",
+ "derivedFromRigSha256": "3eb18a753b288e9d1e88217a0152b755b70e6f8257f656a7e27da85afd3de74e",
  "generated": {
   "date": "2026-10-28T00:00:00.000Z",
   "by": "Art/_catchSidecars.js",

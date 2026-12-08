@@ -43694,11 +43694,6 @@ MonoBehaviour:
     Species: 1
     Stage: 0
     Variant: 0
-  - Id: plant.stp_ne_light_306
-    At: {x: 195.48, y: 55.75}
-    Species: 42
-    Stage: 0
-    Variant: 1
   - Id: plant.stp_ne_light_307
     At: {x: 215.94, y: 55.67}
     Species: 45
@@ -43718,11 +43713,6 @@ MonoBehaviour:
     At: {x: 188.67, y: 56.22}
     Species: 15
     Stage: 0
-    Variant: 2
-  - Id: plant.stp_ne_light_311
-    At: {x: 195.39, y: 56.34}
-    Species: 2
-    Stage: 1
     Variant: 2
   - Id: plant.stp_ne_light_312
     At: {x: 216.58, y: 56.47}
@@ -43794,11 +43784,6 @@ MonoBehaviour:
     Species: 45
     Stage: 0
     Variant: 2
-  - Id: plant.stp_ne_light_326
-    At: {x: 195.73, y: 57.68}
-    Species: 45
-    Stage: 1
-    Variant: 3
   - Id: plant.stp_ne_light_327
     At: {x: 216.44, y: 57.61}
     Species: 45
@@ -43829,11 +43814,6 @@ MonoBehaviour:
     Species: 41
     Stage: 0
     Variant: 1
-  - Id: plant.stp_ne_light_333
-    At: {x: 195.79, y: 58.06}
-    Species: 41
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_ne_light_334
     At: {x: 215.32, y: 58.18}
     Species: 41
@@ -43869,11 +43849,6 @@ MonoBehaviour:
     Species: 45
     Stage: 1
     Variant: 2
-  - Id: plant.stp_ne_light_341
-    At: {x: 195.68, y: 59.03}
-    Species: 41
-    Stage: 0
-    Variant: 3
   - Id: plant.stp_ne_light_342
     At: {x: 217.8, y: 59.03}
     Species: 45
@@ -43933,11 +43908,6 @@ MonoBehaviour:
     At: {x: 194.64, y: 60.41}
     Species: 45
     Stage: 1
-    Variant: 2
-  - Id: plant.stp_ne_light_354
-    At: {x: 195.69, y: 60.92}
-    Species: 45
-    Stage: 0
     Variant: 2
   - Id: plant.stp_ne_light_355
     At: {x: 217.21, y: 60.51}
@@ -44019,16 +43989,6 @@ MonoBehaviour:
     Species: 5
     Stage: 1
     Variant: 2
-  - Id: plant.stp_ne_light_371
-    At: {x: 202.8, y: 64.41}
-    Species: 45
-    Stage: 1
-    Variant: 1
-  - Id: plant.stp_ne_light_372
-    At: {x: 205.22, y: 64.43}
-    Species: 5
-    Stage: 1
-    Variant: 1
   - Id: plant.stp_ne_light_373
     At: {x: 193.96, y: 64.75}
     Species: 42
@@ -44039,36 +43999,11 @@ MonoBehaviour:
     Species: 5
     Stage: 0
     Variant: 3
-  - Id: plant.stp_ne_light_375
-    At: {x: 197.1, y: 65.26}
-    Species: 45
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_ne_light_376
-    At: {x: 200.16, y: 64.91}
-    Species: 2
-    Stage: 0
-    Variant: 3
   - Id: plant.stp_ne_light_377
     At: {x: 203.15, y: 65.08}
     Species: 1
     Stage: 0
     Variant: 0
-  - Id: plant.stp_ne_light_378
-    At: {x: 205.65, y: 65.11}
-    Species: 45
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_ne_light_379
-    At: {x: 206.33, y: 64.9}
-    Species: 5
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_ne_light_380
-    At: {x: 206.82, y: 65.21}
-    Species: 45
-    Stage: 1
-    Variant: 2
   - Id: plant.stp_ne_light_381
     At: {x: 210.22, y: 64.95}
     Species: 45
@@ -44104,71 +44039,6 @@ MonoBehaviour:
     Species: 45
     Stage: 1
     Variant: 3
-  - Id: plant.stp_ne_light_388
-    At: {x: 204.34, y: 65.55}
-    Species: 41
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_ne_light_389
-    At: {x: 205.03, y: 65.68}
-    Species: 36
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_ne_light_390
-    At: {x: 205.6, y: 65.61}
-    Species: 45
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_ne_light_391
-    At: {x: 207.58, y: 65.37}
-    Species: 45
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_ne_light_392
-    At: {x: 197.36, y: 66.21}
-    Species: 15
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_ne_light_393
-    At: {x: 200.32, y: 66.41}
-    Species: 41
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_ne_light_394
-    At: {x: 201.47, y: 66.11}
-    Species: 15
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_ne_light_395
-    At: {x: 206.33, y: 66.09}
-    Species: 5
-    Stage: 1
-    Variant: 0
-  - Id: plant.stp_ne_light_396
-    At: {x: 208.26, y: 66.22}
-    Species: 1
-    Stage: 1
-    Variant: 3
-  - Id: plant.stp_ne_light_397
-    At: {x: 200.71, y: 66.71}
-    Species: 45
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_ne_light_398
-    At: {x: 201.43, y: 66.7}
-    Species: 45
-    Stage: 1
-    Variant: 1
-  - Id: plant.stp_ne_light_399
-    At: {x: 202.44, y: 66.75}
-    Species: 5
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_ne_light_400
-    At: {x: 205, y: 66.58}
-    Species: 42
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_ne_light_401
     At: {x: 222.04, y: 67.25}
     Species: 24

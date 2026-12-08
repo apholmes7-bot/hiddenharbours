@@ -418,3 +418,48 @@ docs/art/rigs/camper-iso-kit/camperInteriorRig.clipper.interior.json  text eol=l
 # compares the committed file byte for byte, so a CRLF checkout would drift both for line endings alone.
 docs/art/rigs/small-shed-kit/smallShedRig.js                        text eol=lf
 docs/art/rigs/small-shed-kit/smallShedRig.lot_shed.gameplay.json    text eol=lf linguist-language=json linguist-generated
+
+# Sedan kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/sedan-kit/**/*.js                        text eol=lf
+docs/art/rigs/sedan-kit/**/*.md                        text eol=lf
+docs/art/rigs/gameplay/vehicles/sedanIsoRig.sedan4door.gameplay.json text eol=lf
+
+# Family van kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/family-van-kit/**/*.js                   text eol=lf
+docs/art/rigs/family-van-kit/**/*.md                   text eol=lf
+docs/art/rigs/gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json text eol=lf
+
+# SUV kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/suv-kit/**/*.js                          text eol=lf
+docs/art/rigs/suv-kit/**/*.md                          text eol=lf
+docs/art/rigs/gameplay/vehicles/suvIsoRig.suv4door.gameplay.json text eol=lf
+
+# Tractor kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/tractor-kit/**/*.js                      text eol=lf
+docs/art/rigs/tractor-kit/**/*.md                      text eol=lf
+docs/art/rigs/gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json text eol=lf
+
+# Forklift kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/forklift-kit/**/*.js                     text eol=lf
+docs/art/rigs/forklift-kit/**/*.md                     text eol=lf
+docs/art/rigs/gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json text eol=lf
+
+# The keel-up dory prop (docs/art/rigs/dory-keel-up-kit/) ships SHA256SUMS.txt, and its sidecar stamps
+# derivedFromRigSha256 over the rig's bytes AS WRITTEN, which are LF. Named files, as the truck kit
+# above explains: a folder rule would also catch a binary dropped in later. The contact sheet in
+# docs/art/rigs/previews/ is png and stays on the *.png LFS rule.
+docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js                                    text eol=lf
+docs/art/rigs/dory-keel-up-kit/tools/check.cjs                                     text eol=lf
+docs/art/rigs/dory-keel-up-kit/README.md                                           text eol=lf
+docs/art/rigs/dory-keel-up-kit/SHA256SUMS.txt                                      text eol=lf
+docs/art/rigs/dory-keel-up-kit/gameplay/prop.stp_whelps_dory_keel_up.gameplay.json text eol=lf
+
+# The rig 10.3 stow add-on (docs/art/rigs/character/rig10-stow/) ships SHA256SUMS.txt, and its sidecar
+# stamps derivedFromRigSha256 over the add-on's bytes AS WRITTEN, which are LF. Named files, as the truck
+# kit above explains: a folder rule would also catch a binary dropped in later. Its contact sheets in
+# docs/art/rigs/previews/ are png and stay on the *.png LFS rule.
+docs/art/rigs/character/rig10-stow/Art/characterIsoRig10.stow.js                   text eol=lf
+docs/art/rigs/character/rig10-stow/tools/check.cjs                                 text eol=lf
+docs/art/rigs/character/rig10-stow/README.md                                       text eol=lf
+docs/art/rigs/character/rig10-stow/SHA256SUMS.txt                                  text eol=lf
+docs/art/rigs/character/rig10-stow/gameplay/characterIsoRig10.fisher.landStow.gameplay.json text eol=lf linguist-language=json linguist-generated

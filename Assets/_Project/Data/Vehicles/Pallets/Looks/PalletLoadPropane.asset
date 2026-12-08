@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c17610c095a44e3bb10d84ef62fd2b2b, type: 3}
+  m_Name: PalletLoadPropane
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PalletLoadLookDef
+  Id: palletload.propane
+  DisplayName: Cage of propane cylinders
+  Goods:
+  - {fileID: 11400000, guid: ab1fa09100614b0f971161eebad03e63, type: 2}
+  FullFromFill: 0.33
+  FullFrames:
+  - {fileID: -320273646664184153, guid: a27574904f911443d0270d2714d0cee5, type: 3}
+  - {fileID: 5097875942222785505, guid: 459d92082a34edde7d71181868305a31, type: 3}
+  - {fileID: 6698716390631419948, guid: 7c1cc7e51002fb339e9fd6263c28e80c, type: 3}
+  - {fileID: -7234899167950239895, guid: e461cb71d251bbe874d22c565c9e854c, type: 3}
+  - {fileID: -2443796189639291889, guid: 432633050a3af9f82da933f95dc0ffd9, type: 3}
+  - {fileID: 5548310607408144024, guid: a6b8ff6f4b1ab05633d922e3e2acf207, type: 3}
+  - {fileID: -3043506061305019677, guid: ceeaeda23730215c3b913a7f714d8c90, type: 3}
+  - {fileID: 1574959329305007965, guid: a4990391b4bb282242a6e3df725b3b47, type: 3}
+  HalfFrames:
+  - {fileID: -1743705962035737404, guid: 285997724a853f749a347cb36414885d, type: 3}
+  - {fileID: -1404068407607453820, guid: 1d1864c0f3bc79fa293139c32604adef, type: 3}
+  - {fileID: -6412311015506768429, guid: 3eb7d867dbf843377a27e723e3f93c53, type: 3}
+  - {fileID: 5493517158059628913, guid: 155f2d01d5aa2a78e3b19ef51925e1dc, type: 3}
+  - {fileID: -1667727158352563687, guid: 269f14f35f26ee224e89c84d9405749b, type: 3}
+  - {fileID: 8393464281241781565, guid: f207701b29046ea918d457c05b1d4242, type: 3}
+  - {fileID: -989938302136159572, guid: b49cc60ee6e1aa0dc29c8fa0d993daa1, type: 3}
+  - {fileID: 5289939937420157629, guid: 2768b3e432d714498f75ab76fb8039e0, type: 3}

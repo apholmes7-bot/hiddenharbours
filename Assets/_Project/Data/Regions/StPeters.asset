@@ -39,3 +39,4 @@ MonoBehaviour:
     Harbour: {x: 0, y: 0, z: 0, w: 0}
     Cove: {x: 0, y: 140, z: 35, w: 22}
     FeatherMeters: 8
+  HousesForSale: 1

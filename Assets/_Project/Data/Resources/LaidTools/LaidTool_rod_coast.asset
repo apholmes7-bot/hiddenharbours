@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5e102a9fa614991b4c2946014a443d7, type: 3}
+  m_Name: LaidTool_rod_coast
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LaidToolDef
+  Id: laidtool.rod_coast
+  ForItem: tool.rod_coast
+  Contents: 0
+  Facings:
+  - {fileID: 789962093, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: -717503336, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: -1546463804, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: -1855479734, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: 1141829437, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: -1323903183, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: -1841151037, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  - {fileID: 1162448699, guid: 37af892043234d9fb70f35bf8e2c472a, type: 3}
+  Why: The coast rod on its side, reel rolled flat; cell d = the tip at bearing 45 x d.

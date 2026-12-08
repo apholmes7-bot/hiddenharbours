@@ -62,6 +62,17 @@ namespace HiddenHarbours.World
                  "so going up lands you on the landing at its head and going down at its foot.")]
         [SerializeField] private Transform _landing;
 
+        [Tooltip("Optional. A component on this building that says whether the player may take this half " +
+                 "(an IStairGate, e.g. the tavern's flat gate). Empty: the stair is open, as every house's is.")]
+        [SerializeField] private MonoBehaviour _gate;
+
+        /// <summary>The gate this half asks, or null for an open stair.</summary>
+        public IStairGate Gate => _gate as IStairGate;
+
+        /// <summary>Set (or clear, with null) the gate. The component must implement
+        /// <see cref="IStairGate"/>; anything else is refused and the stair stays open.</summary>
+        public void SetGate(MonoBehaviour gate) => _gate = gate is IStairGate ? gate : null;
+
         /// <summary>Which storey this half works from — see <see cref="_fromLevel"/>.</summary>
         public int FromLevel => _fromLevel;
 
@@ -118,7 +129,7 @@ namespace HiddenHarbours.World
         /// <inheritdoc/>
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
 
-        public void Interact(in InteractActor actor) { if (CanReach(actor)) Climb(); }
+        public void Interact(in InteractActor actor) { if (CanReach(actor)) Climb(actor.PlayerKey); }
 
         private void OnEnable() => Interactables.Register(this);
         private void OnDisable() => Interactables.Unregister(this);
@@ -136,12 +147,24 @@ namespace HiddenHarbours.World
             _arrivalText = arrivalText ?? "";
         }
 
-        /// <summary>Take the stair. Returns whether the storey actually changed — which it does on the
-        /// frame of the press, before the walk between the two floors has played (see the class remarks).
-        /// Public so tests drive it without input.</summary>
-        public bool Climb()
+        /// <summary>Take the stair, for the player named by <paramref name="playerKey"/> (the presser's
+        /// <see cref="InteractActor.PlayerKey"/>: a gate answers for him, not for "the" player). Returns whether
+        /// the storey actually changed — which it does on the frame of the press, before the walk between the
+        /// two floors has played (see the class remarks). Public so tests drive it without input.</summary>
+        public bool Climb(string playerKey)
         {
             if (_interior == null) return false;
+
+            // A shut gate answers the press with its line and leaves him where he stands, the way a door
+            // that will not open says so (IStairGate).
+            IStairGate gate = Gate;
+            if (gate != null && !gate.LetsThrough(playerKey))
+            {
+                if (!string.IsNullOrEmpty(gate.ClosedLine))
+                    EventBus.Publish(new DevNotice(gate.ClosedLine));
+                return false;
+            }
+
             bool moved = _landing != null
                 ? _interior.TryGoToLevel(_toLevel, _landing.position)
                 : _interior.TryGoToLevel(_toLevel);

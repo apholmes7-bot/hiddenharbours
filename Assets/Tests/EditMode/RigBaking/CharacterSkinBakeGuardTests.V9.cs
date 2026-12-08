@@ -343,10 +343,21 @@ namespace HiddenHarbours.Tests.RigBaking
                     if (clip.Settle != (f[7] == "true")) problems.Add($"{at}: settle {clip.Settle}, export {f[7]}.");
                 }
 
-                if (rows.Length != def.Clips.Length)
-                    problems.Add($"{preset}: the export has {rows.Length} clips and the def {def.Clips.Length}.");
-                if (frames != bake.TotalFrames)
-                    problems.Add($"{preset}: the export has {frames} frames and the bake {bake.TotalFrames}.");
+                // The rig's export knows only the rig's own clips; a clip add-on's taken clips
+                // (CharacterRigKit.ClipAddOns) bake on top, so they are counted here off the host the bake read.
+                var exported = new HashSet<string>(StringComparer.Ordinal);
+                foreach (string row in rows) exported.Add(row.Split(':')[0]);
+                int addOnClips = 0, addOnFrames = 0;
+                foreach (string name in CharacterSkinExtractor.ClipNames9(guard.Host))
+                {
+                    if (exported.Contains(name)) continue;
+                    addOnClips++;
+                    addOnFrames += CharacterSkinExtractor.FrameCount9(guard.Host, name);
+                }
+                if (rows.Length + addOnClips != def.Clips.Length)
+                    problems.Add($"{preset}: the export has {rows.Length} clips (and the add-ons {addOnClips}) and the def {def.Clips.Length}.");
+                if (frames + addOnFrames != bake.TotalFrames)
+                    problems.Add($"{preset}: the export has {frames} frames (and the add-ons {addOnFrames}) and the bake {bake.TotalFrames}.");
                 rowsTotal += rows.Length;
             }
 

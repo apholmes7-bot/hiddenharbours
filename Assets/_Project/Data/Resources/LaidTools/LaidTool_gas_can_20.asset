@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5e102a9fa614991b4c2946014a443d7, type: 3}
+  m_Name: LaidTool_gas_can_20
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LaidToolDef
+  Id: laidtool.gas_can_20
+  ForItem: fuelstore.gas_jerry_s20
+  Contents: 0
+  Facings:
+  - {fileID: 443720668, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: 564216352, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: -407774219, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: 843733016, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: 391672698, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: -931177486, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: -173588229, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  - {fileID: 1008412074, guid: 782ebc2bd5df4bfeb7fcd6d15bd5b9b7, type: 3}
+  Why: The 20 L gas can on its broad face, drawn full; cell d = the handles at bearing 45 x d.

@@ -36,12 +36,13 @@ namespace HiddenHarbours.App.Editor
         public const string LightHouseStation = "station.st_peters.light_keepers_house";
         static readonly Vector2 LightTowerDoorFromTower = new Vector2(0.9f, -1.9f);
         static readonly Vector2 LightYardFromTower = new Vector2(-2.6f, -2.9f);
-        static readonly Vector2 LightHouseDoorFromTower = new Vector2(-5.7f, -2.5f);
-        /// <summary>The house's front wall, west of the oil house, where a knock is answered; and the step in front
-        /// of it where the keeper stands to answer (owner 2026-12-03: the keepers answer a knock at night).</summary>
+        /// <summary>The house's door is on its east side wall, facing the tower (owner ruling: the keepers' door is on
+        /// the side wall). The knock, the keeper's way indoors and the step where the keeper stands to answer (owner
+        /// 2026-12-03: the keepers answer a knock at night) are all worked out from where the station's contract
+        /// draws that door (<see cref="LightHouseDoorFromTower"/>), never typed.</summary>
         public const string LightHouseStepStation = "station.st_peters.light_keepers_house_step";
-        static readonly Vector2 LightHouseKnockFromTower = new Vector2(-7.0f, -2.1f);
-        static readonly Vector2 LightHouseStepFromTower = new Vector2(-7.0f, -2.75f);
+        /// <summary>The way the keepers' door faces, as a heading (0 north, 90 east): out of the east wall.</summary>
+        const float LightHouseDoorHeadingDegrees = 90f;
         public const string LightHouseDoorPath = KeepersFolder + "/KnockDoor_stp_ne_light_house.asset";
         public const string LightHouseDoorName = "LightKeepersHouseDoor";
 
@@ -60,7 +61,7 @@ namespace HiddenHarbours.App.Editor
         const float HouseFacingStepDegrees = 45f;
         /// <summary>The cottage's plan, metres: across and along (the baked sheet's contract).</summary>
         const float WhelpsCottageWidth = 6.6f, WhelpsCottageLength = 8.05f;
-        /// <summary>A step out from the door, where a caller stands.</summary>
+        /// <summary>A step out from a keeper's door, where a caller stands and the keeper answers.</summary>
         const float WhelpsDoorstepMetres = 0.9f;
         /// <summary>Where the watcher stands by the bench, from the bench.</summary>
         static readonly Vector2 WhelpsBenchStandFromBench = new Vector2(-1.1f, 0.1f);
@@ -128,8 +129,12 @@ namespace HiddenHarbours.App.Editor
         static Vector2 Drawn(Vector2 ground) => new Vector2(ground.x, ground.y * IsoGround.GroundDepthScale);
 
         /// <summary>The two posts, worked out from where the tower and the lookout bench stand.</summary>
-        public static KeeperPost[] KeeperPosts(Vector2 towerAt, Vector2 benchAt)
+        public static KeeperPost[] KeeperPosts(Vector2 towerAt, Vector2 benchAt, Vector2 houseDoorFromTower)
         {
+            // The keepers' side door, on the house's east wall: the knock is at the door, the keeper goes indoors
+            // through it, and answers on the ground a doorstep out from it.
+            Vector2 houseDoor = towerAt + houseDoorFromTower;
+            Vector2 houseStep = houseDoor + Drawn(Vector2.right * WhelpsDoorstepMetres);
             Vector2 cottage = benchAt + WhelpsCottageFromBench;
             Vector2 axis = WhelpsDoorAxis();
             Vector2 door = cottage + Drawn(axis * (WhelpsCottageLength * 0.5f));
@@ -147,12 +152,12 @@ namespace HiddenHarbours.App.Editor
                             HeadingDegrees = 180f, Why = "at the foot of the tower, where a caller finds the keeper" },
                         new KeeperStop { StationId = LightYardStation, At = towerAt + LightYardFromTower,
                             HeadingDegrees = 90f, Why = "the yard between the house and the tower, looking to seaward" },
-                        new KeeperStop { StationId = LightHouseStation, At = towerAt + LightHouseDoorFromTower,
-                            HeadingDegrees = 180f, OutOfSight = true, Why = "indoors in the keeper's house" },
-                        new KeeperStop { StationId = LightHouseStepStation, At = towerAt + LightHouseStepFromTower,
-                            HeadingDegrees = 180f, Why = "on the house step, answering a knock at night" },
+                        new KeeperStop { StationId = LightHouseStation, At = houseDoor,
+                            HeadingDegrees = LightHouseDoorHeadingDegrees + 180f, OutOfSight = true, Why = "indoors in the keeper's house" },
+                        new KeeperStop { StationId = LightHouseStepStation, At = houseStep,
+                            HeadingDegrees = LightHouseDoorHeadingDegrees, Why = "on the side door's step, answering a knock at night" },
                     },
-                    HouseDoorDefPath = LightHouseDoorPath, HouseDoorAt = towerAt + LightHouseKnockFromTower,
+                    HouseDoorDefPath = LightHouseDoorPath, HouseDoorAt = houseDoor,
                 },
                 new KeeperPost
                 {
@@ -456,7 +461,17 @@ namespace HiddenHarbours.App.Editor
             if (whelps == null) throw new Refusal($"{KeepersStep}: no key scene {WhelpsKeySceneId}.");
             KeyScenePiece bench = whelps.Pieces.SingleOrDefault(p => p.Id == WhelpsBenchPieceId)
                 ?? throw new Refusal($"{KeepersStep}: the lookout has no bench row ({WhelpsBenchPieceId}).");
-            return KeeperPosts(stations[0].TowerAt, bench.At);
+            return KeeperPosts(stations[0].TowerAt, bench.At, LightHouseDoorFromTower(LoadLightStationContract()));
+        }
+
+        /// <summary>The keepers' side door from the tower's ground, as drawn: the house part's place plus the door the
+        /// contract says the rig drew on its east wall.</summary>
+        public static Vector2 LightHouseDoorFromTower(LightStationContract contract)
+        {
+            LightStationContract.Part house = contract.parts.SingleOrDefault(p => p.name == LightStationInteriors.ResidencePartName)
+                ?? throw new Refusal($"{KeepersStep}: the light station contract has no {LightStationInteriors.ResidencePartName}.");
+            if (!house.HasDoor) throw new Refusal($"{KeepersStep}: the light station contract draws no door on the keepers' house.");
+            return house.offsetMetres.V + house.doorMetres.V;
         }
 
         [MenuItem("Hidden Harbours/World/St Peters Layer Refresh/Write the Keepers Patch (dry run)")]

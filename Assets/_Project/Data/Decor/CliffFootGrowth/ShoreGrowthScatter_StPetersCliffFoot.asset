@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22ff475380ca4407823bf291b04d7830, type: 3}
+  m_Name: ShoreGrowthScatter_StPetersCliffFoot
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ShoreGrowthScatterDef
+  Id: scatter.stp_cliff_foot_growth
+  RegionId: region.st_peters
+  Seed: 1663
+  CellMetres: 0.85
+  CellJitter: 0.45
+  ToeReach: 0.75
+  ToeSampleMetres: 0.25
+  MaxSeawardUpScreen: 0.35
+  SeawardMetres: {x: 0.05, y: 1.2}
+  AlongJitterMetres: 0.5
+  PatchMetres: 6
+  BareShare: 0.25
+  SatelliteChance: 0.6
+  SatelliteMetres: {x: 0.45, y: 0.95}
+  MinSpacingMetres: 0.5
+  Bands:
+  - Kind: mussel
+    MinElevation: -2.2
+    MaxElevation: -1.85
+    Weight: 3
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+    - Irishmoss
+  - Kind: rockweed
+    MinElevation: -1.85
+    MaxElevation: -0.9
+    Weight: 4
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+    - Irishmoss
+  - Kind: barnacle
+    MinElevation: -0.9
+    MaxElevation: 2
+    Weight: 0
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+  - Kind: moss
+    MinElevation: 2
+    MaxElevation: 3.4
+    Weight: 2
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+  GroundCheckInset: 0.25
+  ShorePlantClearanceMetres: 1.2
+  Weights:
+  - PieceId: decor.cliff_foot_barnacle_crust
+    Weight: 4
+  - PieceId: decor.cliff_foot_barnacle_patch
+    Weight: 2
+  - PieceId: decor.cliff_foot_barnacle_spot
+    Weight: 2
+  - PieceId: decor.cliff_foot_barnacle_speck
+    Weight: 1
+  - PieceId: decor.cliff_foot_moss_mat
+    Weight: 1
+  - PieceId: decor.cliff_foot_moss_cushion
+    Weight: 2
+  - PieceId: decor.cliff_foot_moss_tuft
+    Weight: 3
+  - PieceId: decor.cliff_foot_moss_fleck
+    Weight: 1
+  - PieceId: decor.cliff_foot_mussel_bed
+    Weight: 1
+  - PieceId: decor.cliff_foot_mussel_cluster
+    Weight: 2
+  - PieceId: decor.cliff_foot_mussel_clump
+    Weight: 3
+  - PieceId: decor.cliff_foot_mussel_few
+    Weight: 2
+  - PieceId: decor.cliff_foot_rockweed_drape
+    Weight: 4
+  - PieceId: decor.cliff_foot_rockweed_clump
+    Weight: 3
+  - PieceId: decor.cliff_foot_rockweed_tuft
+    Weight: 1
+  - PieceId: decor.cliff_foot_rockweed_sprig
+    Weight: 1
+  MirrorChance: 0.5
+  Why: 'St Peters'' cliff-foot growth (art draft 1663), zoned by the tide: mussels lowest (bared only near spring
+    low water), rockweed above them, moss above 2 m. The bands do not overlap, so a falling toe grows them in
+    order. Against this island''s own +-2.2 m tide (StPeters.asset): the flood covers mussels first, and the ebb
+    bares them first. Every kind lies on rock only, under its whole picture (painted Shelf, Shingle, Talus,
+    Ledge, Irish moss), never on sand, marram or the flats; rockweed and mussels are also kept off the painted
+    rockweed canopy, where an olive frond on olive weed does not read. Barnacles are NOT planted here (band
+    weight 0): at this island''s dressed toes the ground shows as weed in game at the barnacle band''s height
+    (-0.9 to 2 m), so even the low grey crust strips read as grey pieces lying on weed, not as a crust in the
+    rock. Their band keeps its height and its bare-rock grounds (Shelf, Shingle, Talus, Ledge, never a painted
+    weed) and their decals keep their weights, so a shore with rock to show can plant them by raising the band''s
+    weight. Rockweed favours the large drape and clump pictures, so the small pieces that read as dots at 1x are
+    rare. Moss grows from 2 m, which hardly a dressed toe reaches, so it plants little or none here. Only decals
+    scatter: the 2 m tiles repeat visibly over a run.'

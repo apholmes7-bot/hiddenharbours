@@ -83,6 +83,11 @@ namespace HiddenHarbours.World
                  "region, not a fishing ground, so this is usually empty/marginal.")]
         public string[] SpawnFishIds = new string[0];
 
+        [Header("Homes")]
+        [Tooltip("How many resident houses in this region are on the market (HomeDef.ListedForSale). The " +
+                 "owner's count, checked against the listed HomeDefs; the camper is not one of them.")]
+        [Min(0)] public int HousesForSale = 0;
+
         /// <summary>True if this region names a scene to load (a real, reachable region).</summary>
         public bool HasScene => !string.IsNullOrWhiteSpace(SceneName);
 

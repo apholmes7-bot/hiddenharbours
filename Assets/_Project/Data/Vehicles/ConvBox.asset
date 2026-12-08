@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Conventional Box Truck
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 3b36f0c5afa2a2d48bb3f5b4aed70471, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: f80a9d04251c4a3ba112b3e413d36bce, type: 2}
+  - {fileID: 11400000, guid: b1c6731d811e479ba85ae6be22209a22, type: 2}
+  - {fileID: 11400000, guid: 2a28902cf4764181bad7d39b279ed2ef, type: 2}
+  - {fileID: 11400000, guid: fe1fc4723f3a4513bdaa905927bd3be8, type: 2}
   MassKg: 7400
   MaxSpeedMetersPerSecond: 10.5
   MaxReverseSpeedMetersPerSecond: 3.2
