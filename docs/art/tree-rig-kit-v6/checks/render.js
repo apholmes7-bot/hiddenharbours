@@ -49,11 +49,13 @@ const LAMP = { east: 2, south: 0.4, up: 2.5, range: 7, colour: '#ffb964', intens
 const KEYS3 = ['RedSpruce', 'RedMaple', 'Tamarack'], KEYS = R.SPECIES.map(s => s.key);
 
 const SHEETS = {
-  // each species under dawn, noon, sunset, overcast storm, moonlit night, and night with one warm lamp 2 m east
+  // each species under dawn, noon, sunset, overcast storm, moonlit night, and night with one warm lamp 2 m east (head
+  // 2.5 m up); a tree that sheds its leaves also bare under that lamp, so its trunk and twigs in reach show lit
   light() {
     const rows = KEYS.map(k => { const o = { stage: 'mature', variant: 0, state: 'summer' };
       const cells = ['dawn', 'noon', 'sunset', 'storm', 'night'].map(n => plate(k, o, SKIES[n], { padX: 44 }));
       cells.push(plate(k, o, SKIES.night, { padX: 44, lamp: LAMP }));
+      if (!R.byKey[k].evergreen) cells.push(plate(k, Object.assign({}, o, { state: 'bare' }), SKIES.night, { padX: 44, lamp: LAMP, light: { state: 'bare' } }));
       return L.row(cells, DARK, 2); });
     out('proofs/light', L.stack(rows, DARK));
   },

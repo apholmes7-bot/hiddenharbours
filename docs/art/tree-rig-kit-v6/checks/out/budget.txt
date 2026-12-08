@@ -8,7 +8,7 @@ ok    BalsamFir: pass 4 cell 179x255, 12 sheets, 182580 px a sheet, 7.31 MB for 
 ok    WhitePine: pass 4 cell 379x441, 12 sheets, 668556 px a sheet, 26.78 MB for 3 seasons  ->  pass 6 cell 286x430, 5 sheets + a 24x2 ramp table, 491920 px a sheet, 7.98 MB (lean 6.10 MB) for 2 states
 ok    WhiteCedar: pass 4 cell 140x228, 12 sheets, 127680 px a sheet, 5.11 MB for 3 seasons  ->  pass 6 cell 132x220, 5 sheets + a 24x1 ramp table, 116160 px a sheet, 1.88 MB (lean 1.44 MB) for 1 states
 ok    WhiteBirch: pass 4 cell 283x277, 13 sheets, 313564 px a sheet, 13.76 MB for 3 seasons  ->  pass 6 cell 216x270, 20 sheets + a 24x5 ramp table, 233280 px a sheet, 15.13 MB (lean 11.57 MB) for 5 states
-ok    RedOak: pass 4 cell 407x347, 13 sheets, 564916 px a sheet, 24.78 MB for 3 seasons  ->  pass 6 cell 350x334, 20 sheets + a 24x5 ramp table, 467600 px a sheet, 30.32 MB (lean 23.19 MB) for 5 states
+ok    RedOak: pass 4 cell 407x347, 13 sheets, 564916 px a sheet, 24.78 MB for 3 seasons  ->  pass 6 cell 352x333, 20 sheets + a 24x5 ramp table, 468864 px a sheet, 30.41 MB (lean 23.25 MB) for 5 states
 ok    TremblingAspen: pass 4 cell 226x294, 13 sheets, 265776 px a sheet, 11.66 MB for 3 seasons  ->  pass 6 cell 166x288, 20 sheets + a 24x5 ramp table, 191232 px a sheet, 12.40 MB (lean 9.48 MB) for 5 states
-ok    10 species, mature: pass 4 132.87 MB  ->  pass 6 105.81 MB (lean 80.91 MB)
-ok    10 species, ALL FOUR STAGES (what the bake writes, 510 sheets with the ramp tables): pass 6 183.59 MB (lean 140.39 MB); pass 4 at the same four stages would be 236.87 MB (the game imports pass 4 mature only)
+ok    10 species, mature: pass 4 132.87 MB  ->  pass 6 105.89 MB (lean 80.98 MB)
+ok    10 species, ALL FOUR STAGES (what the bake writes, 510 sheets with the ramp tables): pass 6 183.52 MB (lean 140.34 MB); pass 4 at the same four stages would be 236.87 MB (the game imports pass 4 mature only)

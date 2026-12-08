@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "159b22e94f8a518a8b9213af26f3c4882d710a99651cc5804f553645fa3da9f6",
+  "derivedFromRigSha256": "2357696f084b851164f3e442ba445ee96b00ae51302e0ec917b14adfa379f5ba",
   "species": "RedMaple",
   "frame": {
     "units": "metres (scene)",

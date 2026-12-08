@@ -1,4 +1,4 @@
-ok    lit, mature variant 0, every state, peak colour and snow cover, afternoon sky: 0 foliage, 0 snow and 55 wood px of 896318 tree px are a single pixel of their own colour (foliage and snow must be 0)
+ok    lit, mature variant 0, every state, peak colour and snow cover, afternoon sky: 0 foliage, 0 snow and 30 wood px of 864991 tree px are a single pixel of their own colour (foliage and snow must be 0)
 ok    RedSpruce: summer 0/0/2 · flush 0/0/2 · summer+snow 0.26 0/0/2 · summer+snow 0.55 0/0/2 · summer+snow 0.9 0/0/2   (foliage/snow/wood single px)
 ok    RedMaple: bare 0/0/0 · bud 0/0/0 · leafout 0/0/0 · summer 0/0/0 · peak 0/0/0 · fall 0/0/0 · peak/2 0/0/0 · peak/3 0/0/0 · bare+snow 0.26 0/0/0 · bare+snow 0.55 0/0/3 · bare+snow 0.9 0/0/3   (foliage/snow/wood single px)
 ok    Tamarack: bare 0/0/0 · leafout 0/0/0 · summer 0/0/0 · peak 0/0/0 · fall 0/0/0 · bare+snow 0.26 0/0/0 · bare+snow 0.55 0/0/0 · bare+snow 0.9 0/0/0   (foliage/snow/wood single px)
@@ -7,5 +7,5 @@ ok    BalsamFir: summer 0/0/0 · flush 0/0/0 · summer+snow 0.26 0/0/0 · summer
 ok    WhitePine: summer 0/0/0 · flush 0/0/0 · summer+snow 0.26 0/0/0 · summer+snow 0.55 0/0/0 · summer+snow 0.9 0/0/0   (foliage/snow/wood single px)
 ok    WhiteCedar: summer 0/0/0 · summer+snow 0.26 0/0/0 · summer+snow 0.55 0/0/0 · summer+snow 0.9 0/0/1   (foliage/snow/wood single px)
 ok    WhiteBirch: bare 0/0/0 · leafout 0/0/0 · summer 0/0/0 · peak 0/0/0 · fall 0/0/0 · peak/2 0/0/0 · peak/3 0/0/0 · bare+snow 0.26 0/0/0 · bare+snow 0.55 0/0/0 · bare+snow 0.9 0/0/0   (foliage/snow/wood single px)
-ok    RedOak: bare 0/0/3 · leafout 0/0/2 · summer 0/0/1 · peak 0/0/1 · fall 0/0/0 · peak/2 0/0/1 · peak/3 0/0/1 · bare+snow 0.26 0/0/3 · bare+snow 0.55 0/0/10 · bare+snow 0.9 0/0/10 · pole bare+snow 0.6 0/0/4   (foliage/snow/wood single px)
+ok    RedOak: bare 0/0/0 · leafout 0/0/2 · summer 0/0/0 · peak 0/0/0 · fall 0/0/0 · peak/2 0/0/0 · peak/3 0/0/0 · bare+snow 0.26 0/0/0 · bare+snow 0.55 0/0/4 · bare+snow 0.9 0/0/4 · pole bare+snow 0.6 0/0/1   (foliage/snow/wood single px)
 ok    TremblingAspen: bare 0/0/0 · leafout 0/0/0 · summer 0/0/0 · peak 0/0/0 · fall 0/0/0 · peak/2 0/0/0 · peak/3 0/0/0 · bare+snow 0.26 0/0/0 · bare+snow 0.55 0/0/1 · bare+snow 0.9 0/0/1   (foliage/snow/wood single px)

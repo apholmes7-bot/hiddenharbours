@@ -143,11 +143,18 @@ const CHECKS = {
       if (!sp.evergreen) { const day = sp.year.find(y => y[0] === 'peak')[1] - sp.turnDays / 2, turns = []; for (let u = 0; u < 1; u += 0.1) turns.push(R.seasonAt(k, day, u).turn); o.push([Math.max(...turns) - Math.min(...turns) > 0.3, k + ' mid-turn, ten trees: turn runs ' + Math.min(...turns) + ' to ' + Math.max(...turns)]); } }
     return o;
   },
-  lamp() {       // a lamp 2 m east lights the near side only, and the lower boughs
-    const o = [], night = WS.at({ time: 22.75 }), M8 = R.M2PX * R.HEIGHT_STEP_M;
-    for (const k of KEYS) { const fr = R.frame(k, { stage: 'mature', variant: 0, state: 'summer' }), a = R.light(fr, night), b = R.light(fr, night, { lamps: [{ east: 2, south: 0.4, up: 2.5, range: 7, intensity: 1.15 }] }), form = R.channel(fr, 'form');
-      let lit = 0, west = 0, high = 0; for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; if (a[i * 4] === b[i * 4] && a[i * 4 + 1] === b[i * 4 + 1] && a[i * 4 + 2] === b[i * 4 + 2]) continue; lit++; if ((form[i * 4] - 128) * M8 / R.PPU < -0.75) west++; if (form[i * 4 + 1] * M8 / R.PPU > 2.5 + 7) high++; }
-      o.push([lit > 0 && west === 0 && high === 0, k + ': ' + lit + ' px lit by the lamp; ' + west + ' on clumps centred more than 0.75 m west of the trunk; ' + high + ' beyond its range in height']); }
+  lamp() {       // a lamp 2 m east, head 2.5 m up: mass by mass by distance, in the tree's own ramp, never above the head plus 1 m
+    const o = [], night = WS.at({ time: 22.75 }), LP = { east: 2, south: 0.4, up: 2.5, range: 7, intensity: 1.15 }, cap = (LP.up + 1) * R.PPU, mr = 1.0 * R.M2PX;
+    for (const k of KEYS) { const sp = R.byKey[k];
+      for (const st of sp.evergreen ? ['summer'] : ['summer', 'bare']) {
+        const fr = R.frame(k, { stage: 'mature', variant: 0, state: st }), l = R.light(fr, night, { state: st, lamps: [LP] }), N = fr.w * fr.h;
+        let f1 = 0, f2 = 0, w = 0, tan = 0, high = 0, wr = 0; const per = new Map();
+        for (let i = 0; i < N; i++) { const s = l.lamp[i]; if (fr.part[i] < 0) continue; const P = fr.parts[fr.part[i]], fol = P.kind === 'clump';
+          if (fol) { if (!per.has(fr.part[i])) per.set(fr.part[i], new Set()); per.get(fr.part[i]).add(s); } else if (fr.hz[i] <= cap && fr.hz[i] >= (LP.up - 1) * R.PPU) wr++;
+          if (!s) continue;
+          if (fol) { if (s === 2) f2++; else f1++; if (st === 'summer' && l[i * 4] > l[i * 4 + 1]) tan++; if (P.c[2] - mr > cap) high++; } else w++; }
+        const split = [...per.values()].filter(v => v.size > 1).length;
+        o.push([(w > 0 || wr < 50) && tan === 0 && high === 0 && split === 0, k + ' ' + st + ': foliage ' + f2 + ' px two steps, ' + f1 + ' one step; wood ' + w + ' px (trunk near side, twigs) of ' + wr + ' showing within 1 m of the head height (lit wherever 50 or more show); ' + tan + ' lit summer foliage px redder than green (must be 0: its own greens, not tan); ' + high + ' px on masses whose bottom is above the lamp head + 1 m; ' + split + ' masses split by the lit edge']); } }
     return o;
   },
   shadow() {     // the shadow is the silhouette sheared from the foot: it meets the trunk at every sun; no disc

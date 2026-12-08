@@ -58,7 +58,7 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 | states, year table, turn and stagger days | sidecar `STATES`, `YEAR`; `Trees6.json` | see The year below |
 | wind share per state, and under snow | sidecar `WIND`, `STATES.*.wind_share` | bare 0.45, leaf-out 0.8, fall 0.75, full 1; a fully laden tree keeps half of that |
 | `CANOPY` keyed by shape | sidecar | pass 4 keyed it by season group |
-| `frame.chain`, `light().band`, `light().base` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); each pixel's final light band and its band before the tone step, -1 off the tree, for the checks |
+| `frame.chain`, `light().band`, `light().base`, `light().lamp` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); each pixel's final light band, its band before the tone step (-1 off the tree), and the lamp steps it took (0, 1, 2), for the checks |
 
 Changed meaning, same channel, same reader: mask R is the light BAND under the afternoon key (0, 85, 170, 255), not a
 ramp; mask B is flat per leaf mass; the normal has one value per leaf (and one per mass for the dark between its
@@ -81,10 +81,16 @@ as sticks. So on a broadleaf each limb takes a gentle bow (its ends stay where p
 grows its own TWIG CROWN from where pass 4's limb ends: a few primaries outward, each forking again and again into
 shorter, curving twigs, clipped to the summer crown's volume (a little past it), with a short side shoot every 9 px of
 limb. The bare silhouette is the summer crown's, in fine wood. Each species forks its own way (`TWIG_FORM`): the oak
-wide and crooked, the maple curving up into a rounded vase, the birch thin and drooping, the aspen short and upright,
+wide, with fewer, longer, crooked twigs (each drawn as three pieces turned a little from each other, one fork running
+on and one branching off at mixed angles, a side shoot only every 20 px, and a twig that meets the crown's edge ends
+there instead of forking back in), the maple curving up into a rounded vase, the birch thin and drooping, the aspen short and upright,
 the tamarack drooping with upturned tips. Twigs are one step darker than the bark and never take its lit brown. Pass
-4's oak has two to four side limbs per tree that run back in across the crown to a mass by the stem; bare, they drew
-a loop. Each now rises from the nearest wood below its mass, at 45 degrees or steeper (no other species has one).
+4's oak side limbs leave the fork at 30 to 40 degrees and steepen toward their masses, so bare they swept out low and
+turned up, a U. Each chain of segments from the stem to its mass is now laid on one curve (`RISE`): it leaves the stem
+at 45 degrees or steeper (56 at the shallowest) and spreads toward the mass, its root moving down the trunk where the
+mass is too far out for that (not below 18 % of the height); a branch off it keeps its place along it. Pass 4's oak
+also has two to four side limbs per tree that run back in across the crown to a mass by the stem; each rises from the
+nearest wood below its mass, at 45 degrees or steeper. No other species is changed by either rule.
 Twig crowns show in the thin, fall and bare shapes (under full leaf they are inside the masses).
 
 **Conifer silhouettes.** Pass 4's three spruce-like trees are pushed apart, each the way pass 4 already leans: the
@@ -191,12 +197,32 @@ is only for leaves the sun itself reaches, so no pale leaf sits alone in the sha
 colour in the high ones: on foliage the top two bands take the sun's colour, as pass 4's sunlit leaves do; on wood
 the top one). Then the leaf edges and tips above. That is the only quantisation and there is no gradient anywhere.
 
-**A lamp** lights whole masses: the masses on its side of the tree in reach, so on a tree beside a lamp the lower
-boughs, each by the distance from the lamp to the near side of the mass (falling off with its square), one or two
-flat steps. Each step pulls the colour toward the lamp's own (0.28, then 0.42 of the way) and brightens it (x1.35,
-x1.8), never past 1.1 of the tone, so lamp-lit foliage reads warm, not green, and lamp-lit snow is warm cream, not
-glare. Wood in reach lifts at most one step; twigs keep their own. A mass more than 0.75 m beyond the trunk, seen from
-the lamp, takes none. Every species in reach lights whole masses (`lamp` check).
+**Dim skies: night, overcast, storm.** When the sun's direct light is under 0.25 (`DIM_SUN`; blending into the day
+rule up to 0.5), each face takes its band from what the sky itself gives it, so a tree keeps three steps: the moonlit
+or sky-lit tops of each mass are the species' own mid tone (`sp2`, `mp2`, `tm2`, `wp2`, `cb2`), the sides `kelp`
+and the undersides `t0`. The colour is the ramp tone itself, dimmed by 0.55 + 0.75 x the sky's brightness (night
+x0.81, overcast x0.90, storm x0.87), with no hue from the sky: no grey, no teal, no navy. At night a tree is three
+tones about a third each, brightness (largest channel) 29, 47 and 61 to 77, so 14 to 30 steps apart (it was two
+tones, `#13231E` and `#1B2B23`, 8 apart, on 75 to 90 % of a tree). Overcast is each species' own greens a step down
+from day (red spruce `#11201A` `#203429` `#244434`, where it was `#335142`, grey-teal). Snow keeps the sky's grade
+(grey under the moon, as before).
+
+**A lamp** lifts what it reaches one or two steps up the tree's own ramp and warms it a little (0.16, then 0.24 of
+the way toward the lamp's colour, at the tone's own brightness); it never replaces a colour with its own, so a lit
+spruce mass is the spruce's lit and key greens, not tan. Reach is by distance alone, mass by mass, from the lamp to
+the near side of each mass (its centre less 1 true m): two steps within 0.14 of the lamp's range, one within 0.30,
+none beyond, so the lit edge follows the masses, never a straight line, and there is no cut at the trunk. Nothing
+whose bottom is more than 1 m above the lamp head is lit, and above the head one step at most, so the light thins
+out upward. Wood is lit pixel by pixel on the face toward the lamp: two steps on a face turned to it, one on a face
+side-on; a twig from any side, up its tree's bark tones (the twig ramp stops at the dark mid brown, which a lamp would
+not show). Under a dim sky the lifted tone takes the same dimming as the rest of the tree, so a lit mass is its steps
+up, not a pale block. Lamp-lit snow is the snow tone at 0.72, warmed: cream, not glare. The trees whose lowest leaves
+hang above the reach (maple, birch, oak, aspen, pine: 4.0 to 6.1 m up against a cap of 3.5 m for a lamp head at
+2.5 m) light their trunk's near side only. `lamp` check: every species, summer and bare, 0 lit leaf pixels redder than
+green, 0 on masses above the cap, 0 masses split by the lit edge, and the trunk's near side lit wherever 50 px or more
+of it show within a metre of the head's height. The light sheet adds each deciduous tree bare under the lamp. On the
+snow-night hillside the bare tamarack drawn over the lamp's pool stands about 8 m in front of it, out of reach, so it
+stays dark there.
 
 **Sky colour.** A sky colour (the ambient, the wash, the sun's) pulls a tone to its own brightness and keeps the
 tone's hue. A warm or neutral sky colour brings its hue too; a blue one brings none (`SKY_TINT` 0), and the band
@@ -211,7 +237,7 @@ round's first try, the night alone gave 151,666 of 494,051: the deep tone went t
 **Single pixels on the lit result.** The `lit` check lights every state of every species (mature, variant 0), each
 extra peak colour, three snow covers and the young oak's winter leaves under the afternoon sky, and counts pixels
 that are a single pixel of their own final colour: foliage and snow must be 0 and are; wood is counted, not gated (a
-twig's diagonal stroke is allowed): 55 of 896,318 tree px, 42 on bare limbs under snow, the other 13 a single
+twig's diagonal stroke is allowed): 30 of 864,991 tree px, most on bare limbs under snow, the rest a single
 in-between tone where a hard light edge meets a limb's corner. Per species and state:
 `checks/out/lit.txt`.
 
@@ -243,8 +269,9 @@ the snow byte, on any shape.
 
 **Peak colour per tree.** Maple, birch, oak and aspen have three fixed peak ramps (and the matching fall ramps),
 picked by the tree's own number, `variant = floor(frac(u x 4.618) x 3)`, so a hillside is not one colour. Maple: red;
-orange-red; orange with yellow. Birch: yellow; deeper gold; a late one still half green. Oak: russet; red-brown; dull
-brown. Aspen: yellow; pale yellow; gold touched with orange. The ramp table holds them as extra rows after the states
+orange-red; orange with yellow. Birch: yellow; deeper gold; a late one still half green. Oak, browns only so it never
+reads as a maple: russet (`tar` `bk2` `or1` `or2`); red-brown, russet with no orange high (`tar` `bk2` `or1` `or1`);
+dull brown (`tar` `bk2` `wood` `drift`). No red (`e5`) on the oak. Aspen: yellow; pale yellow; gold touched with orange. The ramp table holds them as extra rows after the states
 (`peak/2`, `fall/2`, `peak/3`, `fall/3`; `TreeRig6.rampRows`), and the contract adds `rampRows`, `peakVariants` and
 `peakPick`.
 
@@ -267,6 +294,10 @@ shape.
   thick that leans well out of the upright, where its top faces up, broken by a noise into short caps; and as a small
   wedge in each fork (the wood where two limbs part, open above). Each column of a cap takes its top pixel's facing
   and shade, so a cap is one flat shape two or three rows deep; snow on wood is lit facing up and takes no tone step.
+  A cap's lower edge, where it sits on bare wood of its limb, is one snow tone darker (`haze` under `foam`, the snow's
+  own shade), so the cap reads on snow-covered ground too; only where that edge runs on along the limb (never a dot,
+  never a rim), and what it leaves of a cap is never a dot either. The engine finds it from the snow byte of the texel
+  below.
   Twigs never take snow: they stay bark (the `shapes` check counts 0 snowed twig px).
 - **Birch and aspen** bark and twigs go one band darker when snow lies (down to the warm dark brown, never the
   green-black deep), so they read against snow.
