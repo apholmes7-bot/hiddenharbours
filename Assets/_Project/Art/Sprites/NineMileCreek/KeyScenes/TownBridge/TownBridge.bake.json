@@ -333,12 +333,12 @@
    "spriteFileId": "979269870511033265",
    "piece": "boardwalk",
    "dir": 0,
-   "optionsJson": "{\"len\":6.837,\"width\":2.4,\"deck\":3,\"ground\":[0.69,0.71,0.72,0.75,0.77],\"rail\":-1,\"yaw\":-2.6}",
-   "w": 231,
-   "h": 122,
-   "pivotX": 116,
-   "pivotY": 104,
-   "rgbaSha256": "c59f2de7a16b0a46524d6061e970c2956078636fb350c6d11f237c5798374890",
+   "optionsJson": "{\"len\":8.339,\"width\":2.4,\"deck\":3,\"ground\":[0.69,0.71,0.73,0.76,0.8],\"rail\":-1,\"yaw\":-2.6}",
+   "w": 279,
+   "h": 123,
+   "pivotX": 140,
+   "pivotY": 105,
+   "rgbaSha256": "9d6f47e6217325e63ee8e8fe256919c2bec76dab82db39559ec4fc7074d54d28",
    "usedBy": [
     "structure.nmc_town_north_03"
    ]
@@ -350,12 +350,12 @@
    "spriteFileId": "7223520518166042204",
    "piece": "boardwalk",
    "dir": 0,
-   "optionsJson": "{\"len\":10.49,\"width\":2.4,\"deck\":3,\"ground\":[0.91,0.91,0.92,0.93,0.95],\"rail\":-1,\"yaw\":-6.12}",
-   "w": 351,
-   "h": 135,
-   "pivotX": 176,
-   "pivotY": 113,
-   "rgbaSha256": "e54f2aaced8aed6d03d5df90c3d07dbfe91fc6584458499b9e5a9e30269cb6d4",
+   "optionsJson": "{\"len\":11.998,\"width\":2.4,\"deck\":3,\"ground\":[0.9,0.91,0.92,0.93,0.95],\"rail\":-1,\"yaw\":-6.12}",
+   "w": 399,
+   "h": 138,
+   "pivotX": 200,
+   "pivotY": 114,
+   "rgbaSha256": "3e2637c9d4487d039e4cad608a4328c4bf54413f8a7992c6f3528a8b542ade5a",
    "usedBy": [
     "structure.nmc_town_north_04"
    ]
@@ -435,12 +435,12 @@
    "spriteFileId": "9093761839476223092",
    "piece": "boardwalk",
    "dir": 0,
-   "optionsJson": "{\"len\":4.832,\"width\":2.4,\"deck\":3,\"ground\":[2.1,2.06,2.02,1.98,1.94],\"rail\":1,\"yaw\":-1.53}",
-   "w": 166,
-   "h": 113,
-   "pivotX": 82,
+   "optionsJson": "{\"len\":6.332,\"width\":2.4,\"deck\":3,\"ground\":[2.1,2.05,2,1.94,1.89],\"rail\":1,\"yaw\":-1.53}",
+   "w": 214,
+   "h": 115,
+   "pivotX": 106,
    "pivotY": 125,
-   "rgbaSha256": "608a352cad52af287021113bef8da9f803a93d65af5152209ad129dd53e0b60d",
+   "rgbaSha256": "8104b48e58d4d07897c3f71a2be7f0a13a69992cbccb3846a3f7753222f360fd",
    "usedBy": [
     "structure.nmc_town_south_03"
    ]
@@ -452,12 +452,12 @@
    "spriteFileId": "3534807549785224065",
    "piece": "boardwalk",
    "dir": 0,
-   "optionsJson": "{\"len\":6.468,\"width\":2.4,\"deck\":3,\"ground\":[1.68,1.66,1.63,1.6,1.57],\"rail\":1,\"yaw\":-6.24}",
-   "w": 223,
-   "h": 134,
-   "pivotX": 111,
-   "pivotY": 131,
-   "rgbaSha256": "d5c7735983b85d3c24a145e6964adf6f021ca324a7f3f7cf8778cd4b4e404afe",
+   "optionsJson": "{\"len\":7.977,\"width\":2.4,\"deck\":3,\"ground\":[1.7,1.67,1.64,1.61,1.57],\"rail\":1,\"yaw\":-6.24}",
+   "w": 271,
+   "h": 137,
+   "pivotX": 135,
+   "pivotY": 133,
+   "rgbaSha256": "24e316c99b576c0edfa77e26fbc56ef2f6739e63d5f8242a7caa62c953ec3f18",
    "usedBy": [
     "structure.nmc_town_south_04"
    ]
@@ -962,12 +962,12 @@
    "id": "structure.nmc_town_north_03",
    "sprite": "nmc_town_north_03",
    "piece": "boardwalk",
-   "atX": -186.585,
-   "atY": 212.645,
+   "atX": -185.835,
+   "atY": 212.611,
    "z": 0,
    "dir": 0,
    "hasSortY": 1,
-   "sortY": 211.345,
+   "sortY": 211.311,
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
@@ -981,12 +981,12 @@
    "id": "structure.nmc_town_north_04",
    "sprite": "nmc_town_north_04",
    "piece": "boardwalk",
-   "atX": -165.215,
-   "atY": 210.959,
+   "atX": -165.965,
+   "atY": 211.039,
    "z": 0,
    "dir": 0,
    "hasSortY": 1,
-   "sortY": 209.659,
+   "sortY": 209.739,
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
@@ -1076,12 +1076,12 @@
    "id": "structure.nmc_town_south_03",
    "sprite": "nmc_town_south_03",
    "piece": "boardwalk",
-   "atX": -185.585,
-   "atY": 195.435,
+   "atX": -184.835,
+   "atY": 195.415,
    "z": 0,
    "dir": 0,
    "hasSortY": 1,
-   "sortY": 196.635,
+   "sortY": 196.615,
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
@@ -1095,12 +1095,12 @@
    "id": "structure.nmc_town_south_04",
    "sprite": "nmc_town_south_04",
    "piece": "boardwalk",
-   "atX": -167.215,
-   "atY": 194.152,
+   "atX": -167.965,
+   "atY": 194.234,
    "z": 0,
    "dir": 0,
    "hasSortY": 1,
-   "sortY": 195.352,
+   "sortY": 195.434,
    "layer": "raised",
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
@@ -2597,12 +2597,12 @@
    "mount": "piles",
    "bounds": {
     "x": [
-     -3.638,
-     3.592
+     -4.389,
+     4.342
     ],
     "y": [
-     -1.419,
-     1.419
+     -1.453,
+     1.453
     ],
     "z": [
      0,
@@ -2613,7 +2613,7 @@
    "anchors": {
     "deck": 3,
     "width": 2.4,
-    "len": 6.837,
+    "len": 8.339,
     "rail": -1
    },
    "light": null,
@@ -2631,12 +2631,12 @@
    "mount": "piles",
    "bounds": {
     "x": [
-     -5.51,
-     5.469
+     -6.26,
+     6.218
     ],
     "y": [
-     -1.825,
-     1.825
+     -1.905,
+     1.905
     ],
     "z": [
      0,
@@ -2647,7 +2647,7 @@
    "anchors": {
     "deck": 3,
     "width": 2.4,
-    "len": 10.49,
+    "len": 11.998,
     "rail": -1
    },
    "light": null,
@@ -2801,12 +2801,12 @@
    "mount": "piles",
    "bounds": {
     "x": [
-     -2.569,
-     2.617
+     -3.318,
+     3.366
     ],
     "y": [
-     -1.327,
-     1.327
+     -1.347,
+     1.347
     ],
     "z": [
      0,
@@ -2817,7 +2817,7 @@
    "anchors": {
     "deck": 3,
     "width": 2.4,
-    "len": 4.832,
+    "len": 6.332,
     "rail": 1
    },
    "light": null,
@@ -2835,12 +2835,12 @@
    "mount": "piles",
    "bounds": {
     "x": [
-     -3.471,
-     3.512
+     -4.221,
+     4.262
     ],
     "y": [
-     -1.617,
-     1.617
+     -1.699,
+     1.699
     ],
     "z": [
      0,
@@ -2851,7 +2851,7 @@
    "anchors": {
     "deck": 3,
     "width": 2.4,
-    "len": 6.468,
+    "len": 7.977,
     "rail": 1
    },
    "light": null,
