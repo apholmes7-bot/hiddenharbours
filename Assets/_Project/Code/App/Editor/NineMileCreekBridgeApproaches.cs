@@ -33,6 +33,11 @@ namespace HiddenHarbours.App.Editor
     /// front of the bridge and the north one behind it (the bridge sorts from its deck's far edge, step 21). It places nothing
     /// while the town bridge record is not placed, and refuses rather than leave approaches standing without their bridge.</para>
     ///
+    /// <para><b>What it clears.</b> The planting standing under the bridge and its approaches (the field planter's trees,
+    /// hedgerows, understorey and marsh, laid before the bridge was placed) is retired through the same patch machinery the
+    /// fuel stop and the building shells use (<see cref="NineMileCreekGroundSteps.PadPlanting(SceneYaml, string, Rect, string, string)"/>),
+    /// over the bridge's deck in plan metres and the approaches' drawn reach: a tree under a road deck is drawn through it.</para>
+    ///
     /// <para><b>What it does not do.</b> Walking is the network's: the bridge's standable deck already covers the plan span
     /// the approaches are drawn over, and its parapet walls are step 21's. An approach is a picture with a static y-sort.</para>
     /// </summary>
@@ -66,7 +71,12 @@ namespace HiddenHarbours.App.Editor
             public float BridgeSortY;
             public readonly List<Approach> Approaches = new List<Approach>();
             public readonly List<string> Meets = new List<string>();
+            /// <summary>The ground the bridge and its approaches take, plan metres: no planting stands on it.</summary>
+            public Rect Clearance;
         }
+
+        /// <summary>The planting roots the field planter writes, cleared under the bridge.</summary>
+        public static readonly string[] PlantingRoots = { "CreekHedgerows", "CreekTrees", "CreekUnderstorey", "CreekMarsh" };
 
         // =====================================================================================================
         //  Read and verify
@@ -116,6 +126,14 @@ namespace HiddenHarbours.App.Editor
                 int dir = placement.Get("dir").Int(ap.Of + " dir");
                 var bridgeAt = new Vector2(placement.Get("atX").Float(ap.Of + " atX"), placement.Get("atY").Float(ap.Of + " atY"));
                 plan.BridgeSortY = bridgeAt.y + NineMileCreekKeyScenePieces.DeckFarEdge(deck.box, dir);
+                if (dir % 4 != 0) throw new Refusal($"{Step}: {ap.Of} faces {dir}; the clearance is laid for a bridge along north-south.");
+                float yMin = Mathf.Min(bridgeAt.y + deck.box.z, ap.Side < 0 ? ap.FarEdgeY : float.MaxValue);
+                float yMax = Mathf.Max(bridgeAt.y + deck.box.w, ap.Side > 0 ? ap.FarEdgeY : float.MinValue);
+                Rect take = Rect.MinMaxRect(bridgeAt.x + deck.box.x, yMin, bridgeAt.x + deck.box.y, yMax);
+                plan.Clearance = plan.Clearance.width > 0f
+                    ? Rect.MinMaxRect(Mathf.Min(plan.Clearance.xMin, take.xMin), Mathf.Min(plan.Clearance.yMin, take.yMin),
+                                      Mathf.Max(plan.Clearance.xMax, take.xMax), Mathf.Max(plan.Clearance.yMax, take.yMax))
+                    : take;
                 if (Mathf.Abs(ap.At.x - bridgeAt.x) > 1e-3f) throw new Refusal($"{Step}: {id} does not stand on {ap.Of}'s axis.");
                 // the network's seat on this bank: the bake measured this one
                 NineMileCreekRoadNetwork.Bridge nb = net.Bridges.SingleOrDefault(b => b.Id == ap.BridgeId)
@@ -183,6 +201,22 @@ namespace HiddenHarbours.App.Editor
             return patch;
         }
 
+        /// <summary>The whole step on <paramref name="sceneText"/>: the approaches' root, then the planting cleared under the
+        /// bridge (nothing while the bridge is not placed). <paramref name="after"/> is the scene it writes.</summary>
+        public static List<LayerPatch> PlanAll(string sceneText, ApproachPlan plan, out string after)
+        {
+            var patches = new List<LayerPatch> { Plan(sceneText, plan, out after) };
+            if (!plan.BridgePlaced) return patches;
+            foreach (string root in PlantingRoots)
+            {
+                SceneYaml scene = SceneYaml.Parse(after);
+                LayerPatch clear = NineMileCreekGroundSteps.PadPlanting(scene, root, plan.Clearance, Step, "under the Route 91 river bridge");
+                patches.Add(clear);
+                if (!clear.IsEmpty) after = clear.Apply(scene).Render();
+            }
+            return patches;
+        }
+
         static string F(float value) => value == 0f ? "0" : value.ToString("G9", CultureInfo.InvariantCulture);
 
         public static string Report(ApproachPlan plan)
@@ -198,6 +232,11 @@ namespace HiddenHarbours.App.Editor
                   .Append(ap.SortY.ToString("0.###", CultureInfo.InvariantCulture)).Append(ap.Side < 0 ? " (in front of" : " (behind")
                   .Append(" the bridge's ").Append(plan.BridgeSortY.ToString("0.###", CultureInfo.InvariantCulture)).Append(")\n");
             foreach (string id in plan.Meets) sb.Append(id).Append(": the drawn deck already meets the road; nothing drawn.\n");
+            if (plan.BridgePlaced)
+                sb.Append("Planting cleared over x ").Append(plan.Clearance.xMin.ToString("0.###", CultureInfo.InvariantCulture)).Append("..")
+                  .Append(plan.Clearance.xMax.ToString("0.###", CultureInfo.InvariantCulture)).Append(", y ")
+                  .Append(plan.Clearance.yMin.ToString("0.###", CultureInfo.InvariantCulture)).Append("..")
+                  .Append(plan.Clearance.yMax.ToString("0.###", CultureInfo.InvariantCulture)).Append('\n');
             return sb.ToString();
         }
 
@@ -222,8 +261,8 @@ namespace HiddenHarbours.App.Editor
                 Run(apply);
                 if (apply)
                 {
-                    LayerPatch again = Plan(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), PlanApproaches(), out _);
-                    if (!again.IsEmpty) throw new Refusal(Step + ": a second plan is not empty.");
+                    List<LayerPatch> again = PlanAll(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), PlanApproaches(), out _);
+                    if (!again.All(p => p.IsEmpty)) throw new Refusal(Step + ": a second plan is not empty.");
                     Debug.Log("[" + Step + "] APPLIED; a second plan is empty.");
                 }
                 EditorApplication.Exit(0);
@@ -244,15 +283,19 @@ namespace HiddenHarbours.App.Editor
                         throw new Refusal("NineMileCreek is open. Close it before applying text patches.");
             string before = File.ReadAllText(path);
             ApproachPlan plan = PlanApproaches();
-            LayerPatch patch = Plan(before, plan, out string after);
+            List<LayerPatch> patches = PlanAll(before, plan, out string after);
+            LayerPatch patch = patches[0];
             // idempotent: the same plan twice, and nothing left to do on the scene it writes
-            LayerPatch twice = Plan(before, PlanApproaches(), out string after2);
-            if (twice.ToYaml() != patch.ToYaml() || after2 != after) throw new Refusal(Step + ": two plans differ.");
-            if (!Plan(after, PlanApproaches(), out _).IsEmpty) throw new Refusal(Step + ": a second plan on the planned scene is not empty.");
+            List<LayerPatch> twice = PlanAll(before, PlanApproaches(), out string after2);
+            if (twice.Count != patches.Count || twice.Select(p => p.ToYaml()).Where((y, i) => y != patches[i].ToYaml()).Any() || after2 != after)
+                throw new Refusal(Step + ": two plans differ.");
+            if (!PlanAll(after, PlanApproaches(), out _).All(p => p.IsEmpty)) throw new Refusal(Step + ": a second plan on the planned scene is not empty.");
             Directory.CreateDirectory(NineMileCreekKeyScenePieces.PatchFolder);
             var utf8 = new UTF8Encoding(false);
-            string summary = patch.Summary() + "\n\n" + Report(plan) + (apply ? "" : "DRY RUN: the scene was not written.\n");
-            File.WriteAllText(Path.Combine(NineMileCreekKeyScenePieces.PatchFolder, NineMileCreekGroundSteps.PatchFileName(patch)), patch.ToYaml(), utf8);
+            string summary = string.Join("\n", patches.Select(p => p.Summary())) + "\n\n" + Report(plan)
+                             + (apply ? "" : "DRY RUN: the scene was not written.\n");
+            foreach (LayerPatch p in patches)
+                File.WriteAllText(Path.Combine(NineMileCreekKeyScenePieces.PatchFolder, NineMileCreekGroundSteps.PatchFileName(p)), p.ToYaml(), utf8);
             File.WriteAllText(Path.Combine(NineMileCreekKeyScenePieces.PatchFolder, Step + ".summary.txt"), summary, utf8);
             if (apply && after != before) File.WriteAllText(path, after, utf8);
             Debug.Log("[" + Step + "] " + (apply ? "Applied" : "Dry run") + ":\n" + summary);

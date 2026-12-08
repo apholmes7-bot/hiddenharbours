@@ -123,8 +123,29 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheCommittedScene_IsWhatTheApproachStepAsks()
         {
-            LayerPatch p = Approaches.Plan(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), Approaches.PlanApproaches(), out _);
-            Assert.That(p.IsEmpty, Is.True, "apply the town bridge approaches step: " + p.Summary());
+            List<LayerPatch> all = Approaches.PlanAll(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), Approaches.PlanApproaches(), out _);
+            Assert.That(all.All(p => p.IsEmpty), Is.True, "apply the town bridge approaches step: " + string.Join(" | ", all.Select(p => p.Summary())));
+        }
+
+        [Test]
+        public void ThePlantingUnderTheBridge_IsCleared_OnceAndOnlyThere()
+        {
+            string text = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
+            Approaches.ApproachPlan plan = Approaches.PlanApproaches(bridgePlaced: true);
+            // the bridge's deck across, from the south approach's far end to the north one's
+            Assert.That(plan.Clearance.xMin, Is.EqualTo(-181.55f).Within(0.01f));
+            Assert.That(plan.Clearance.xMax, Is.EqualTo(-172.05f).Within(0.01f));
+            Assert.That(plan.Clearance.yMin, Is.LessThan(187f));
+            Assert.That(plan.Clearance.yMax, Is.GreaterThan(223f));
+            List<LayerPatch> all = Approaches.PlanAll(text, plan, out string after);
+            Assert.That(all.Count, Is.EqualTo(1 + Approaches.PlantingRoots.Length));
+            int Count(string s, string name) => s.Split('\n').Count(l => l.Trim() == "m_Name: " + name);
+            // the spruce and the sweet gale the field planter stood where the deck now runs
+            Assert.That(Count(text, "BlackSpruce_3") - Count(after, "BlackSpruce_3"), Is.EqualTo(1));
+            Assert.That(Count(text, "SweetGale_3") - Count(after, "SweetGale_3"), Is.EqualTo(1));
+            Assert.That(Approaches.PlanAll(after, Approaches.PlanApproaches(bridgePlaced: true), out _).All(p => p.IsEmpty), Is.True);
+            // and nothing while the bridge is not placed
+            Assert.That(Approaches.PlanAll(text, Approaches.PlanApproaches(bridgePlaced: false), out _).Count, Is.EqualTo(1));
         }
     }
 }
