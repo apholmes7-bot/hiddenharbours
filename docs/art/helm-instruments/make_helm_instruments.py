@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 
 from helmpx import (AMB, BRASS, CHR, ECHO, GRAPH, GREEN, LCD, LITEF, PAPER, PHO, PLATE, POP, RED,  # noqa: E402
                     GOLD, RUBBER, RUBBER_W, SEA, STEEL, TANK, WATER, WHT, Canvas, dirv, icon, lit, rsnap,
-                    snap_np, step)
+                    snap, snap_np, step)
 
 H = 144
 INSET_X, INSET_Y, RADIUS, RIM = 4, 8, 6, 2
@@ -1137,6 +1137,12 @@ def pencil(cv, a, b):
     cv.poly([at(0, -1.6), at(2, -1.6), at(2, 1.6), at(0, 1.6)], RED[3])   # eraser
 
 
+# the paper chart's dividers stand on the pencilled course (52,118)->(92,44) past the rose, legs on two points
+# of it; the night chart lamp's pool is centred on them, small, in two steps
+DIVIDERS = {'aft': (76, 74), 'fore': (82, 63), 'hinge': (90, 74), 'handle': (94, 76),
+            'pool': (82, 69), 'pool_inner': (10.0, 8.0), 'pool_outer': (14.0, 11.0)}
+
+
 def make_paper_chart():
     p = Piece('paper_chart', 'Paper chart in a vinyl case (the plotter\'s cheap, period alternative)', 112)
     for s in STATES:
@@ -1174,36 +1180,35 @@ def make_paper_chart():
         # the pencilled course and a fix
         cv.thick_line(52, 118, 92, 44, 1, GRAPH[3])
         cv.ring(66, 92, 3, 2, GRAPH[2])
-        # pencil and dividers lying on the case
+        # the pencil lying on the case; the dividers standing on the course past the rose, stepping off a run
         pencil(cv, (24, 126), (62, 105))
-        cv.thick_line(88, 120, 98, 100, 1, STEEL[4])
-        cv.thick_line(92, 122, 98, 100, 1, STEEL[3])
-        cv.circle(98, 100, 1, STEEL[2])
+        dh = DIVIDERS['hinge']
+        cv.thick_line(dh[0], dh[1], *DIVIDERS['aft'], 1, STEEL[4])
+        cv.thick_line(dh[0], dh[1], *DIVIDERS['fore'], 1, STEEL[3])
+        cv.thick_line(dh[0], dh[1], *DIVIDERS['handle'], 1, STEEL[2])     # the knurled head above the hinge
+        cv.circle(dh[0], dh[1], 1, STEEL[2])
         if night:
-            # the chart lamp: the paper keeps its own tones a step dimmer; only the lamp's pool, on the course
-            # line and the dividers, goes red (blue tints go dark under red light: they absorb it)
+            # the chart lamp: the paper keeps its own tones a step dimmer; only the lamp's small pool, on the
+            # dividers and the run of course they span, goes red (blue tints go dark under red light: they absorb
+            # it). Two flat steps of a deep red; the pencil, the dividers and the rose's ink stay dark inside it.
             dim = {PAPER[4]: PAPER[1], PAPER[3]: PAPER[1], PAPER[2]: PAPER[0], PAPER[1]: PAPER[0],
                    WATER[3]: WATER[1], WATER[2]: WATER[0], WATER[1]: WATER[0], POP['yellow']: BRASS[1],
                    STEEL[4]: STEEL[2], STEEL[3]: STEEL[1], STEEL[2]: STEEL[1], CHR[3]: CHR[2], RED[3]: RED[1],
                    RED[2]: RED[1]}
-            # the pool: the paper lit palest red at its centre, salmon at its rim (as light as the dim paper
-            # round it, so the light falls off in one flat step), the marks on it darker red
-            red = {PAPER[4]: RED[5], PAPER[3]: RED[5], PAPER[2]: TANK[5], PAPER[1]: TANK[4], PAPER[0]: TANK[3],
-                   WATER[3]: TANK[5], WATER[2]: RED[3], WATER[1]: RED[3], WATER[0]: RED[2], GRAPH[3]: RED[1],
-                   GRAPH[2]: RED[1], GRAPH[1]: RED[0], POP['yellow']: TANK[4], BRASS[1]: TANK[2],
-                   STEEL[4]: RED[3], STEEL[3]: RED[2], STEEL[2]: RED[2], RED[2]: RED[1], RED[3]: RED[2],
-                   CHR[3]: RED[3]}
-            rim = {PAPER[4]: TANK[5], PAPER[3]: TANK[5], PAPER[2]: TANK[4], PAPER[1]: TANK[3], PAPER[0]: TANK[2],
-                   WATER[3]: TANK[4], WATER[2]: TANK[3], WATER[1]: TANK[3], WATER[0]: TANK[2], GRAPH[3]: TANK[0],
-                   GRAPH[2]: TANK[0], GRAPH[1]: TANK[0], POP['yellow']: TANK[4], BRASS[1]: TANK[1],
-                   STEEL[4]: TANK[4], STEEL[3]: TANK[3], STEEL[2]: TANK[2], RED[2]: TANK[1], RED[3]: TANK[2],
-                   CHR[3]: TANK[4]}
+            ink = {GRAPH[3]: RED[0], GRAPH[2]: RED[0], GRAPH[1]: RED[0], STEEL[4]: RED[0], STEEL[3]: RED[0],
+                   STEEL[2]: RED[0], RED[2]: RED[0], RED[3]: RED[0], BRASS[1]: RED[0], CHR[3]: RED[0]}
+            red = {**ink, PAPER[4]: RED[3], PAPER[3]: RED[3], PAPER[2]: RED[2], PAPER[1]: RED[2],
+                   PAPER[0]: RED[1], WATER[3]: RED[2], WATER[2]: RED[1], WATER[1]: RED[1],
+                   WATER[0]: RED[1], POP['yellow']: RED[2]}
+            rim = {**ink, PAPER[4]: RED[2], PAPER[3]: RED[2], PAPER[2]: RED[1], PAPER[1]: RED[1],
+                   PAPER[0]: RED[1], WATER[3]: RED[1], WATER[2]: RED[1], WATER[1]: RED[0],
+                   WATER[0]: RED[0], POP['yellow']: RED[1]}
             dimmed, rimmed, reddened = cv.remap(dim), cv.remap(rim), cv.remap(red)
             ys, xs = np.mgrid[0:cv.h, 0:cv.w]
             inside = (xs >= x0 + 1) & (xs < x0 + w - 1) & (ys >= y0 + 1) & (ys < y0 + hh - 1)
-            pcx, pcy = 78, 106            # between the course line and the dividers
-            outer = inside & (((xs + 0.5 - pcx) / 23.0) ** 2 + ((ys + 0.5 - pcy) / 19.0) ** 2 <= 1.0)
-            inner = inside & (((xs + 0.5 - pcx) / 15.0) ** 2 + ((ys + 0.5 - pcy) / 12.0) ** 2 <= 1.0)
+            (pcx, pcy), (irx, iry), (orx, ory) = DIVIDERS['pool'], DIVIDERS['pool_inner'], DIVIDERS['pool_outer']
+            outer = inside & (((xs + 0.5 - pcx) / orx) ** 2 + ((ys + 0.5 - pcy) / ory) ** 2 <= 1.0)
+            inner = inside & (((xs + 0.5 - pcx) / irx) ** 2 + ((ys + 0.5 - pcy) / iry) ** 2 <= 1.0)
             dimmed.a[outer] = rimmed.a[outer]
             dimmed.a[inner] = reddened.a[inner]
             p.body[s] = dimmed
@@ -1999,10 +2004,10 @@ class _Upright:
         self.ca, self.sa = math.cos(a), math.sin(a)
 
     def _x(self, u):
-        return (u + _TLPX) * TSS
+        return snap((u + _TLPX) * TSS)
 
     def _y(self, y):
-        return (y - TPY0 + _TLPY) * TSS
+        return snap((y - TPY0 + _TLPY) * TSS)
 
     def rr(self, u, y, w, h, r, col):
         self.c.rrect(self._x(u), self._y(y), w * TSS, h * TSS, r * TSS, col)
@@ -2031,7 +2036,7 @@ class _Upright:
             nz = math.sqrt(max(0.0, 1 - s * s))
             b = s * self.ca * _LX + s * self.sa * _LY + nz * _LZ
             t = min(1.0, max(0.0, (b + 0.30) / 1.55))
-            k = max(lo, min(len(ramp) - 1, int(t * len(ramp))))
+            k = max(lo, min(len(ramp) - 1, int(snap(t * len(ramp)))))
             # the rounded ends: the inset of this column at radius r
             d = min(uu, w - uu)
             ins = r - math.sqrt(max(0.0, r * r - (r - d) ** 2)) if d < r else 0.0
@@ -2159,8 +2164,8 @@ def _tiller_sample(U):
     Y = ys + 0.5 - _TOPY
     u = X * U.ca + Y * U.sa
     v = -X * U.sa + Y * U.ca
-    lx = np.floor((u + _TLPX) * TSS).astype(int)
-    ly = np.floor((v + _TLPY) * TSS).astype(int)
+    lx = np.floor(snap_np((u + _TLPX) * TSS)).astype(int)
+    ly = np.floor(snap_np((v + _TLPY) * TSS)).astype(int)
     ok = (lx >= 0) & (lx < _TLW * TSS) & (ly >= 0) & (ly < _TLH * TSS)
     out = Canvas(_TOW, _TOH)
     out.a[ok] = U.c.a[ly[ok], lx[ok]]

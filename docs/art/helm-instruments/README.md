@@ -29,9 +29,10 @@ writes `contact/`. Both are byte-identical from run to run: nothing is random, a
 snapped to a 2^-20 pixel grid before it is rounded to a pixel (`helmpx.snap`, `rsnap`, `snap_np`), so a
 point that should land exactly on a half pixel rounds the same way when another Python, numpy or C library
 puts it an ulp either side. Before that snap, a run on Python 3.14 with Pillow 12.2 gave 7 of the 134 sheets
-2 to 24 pixels different (the compass cards, the autopilot knob and rudder needle, the radar body). The
-snap has not been tried on 3.14 here: no other version is installed in this environment. Pillow only writes
-the PNGs, so its version changes the file bytes at most, never a pixel.
+2 to 24 pixels different (the compass cards, the autopilot knob and rudder needle, the radar body), and
+the tillers' sampling left two more (the punt tiller's arm sheets). With the snap, a run on Python 3.14.6,
+numpy 2.5.5 and Pillow 12.2.0 gives all 134 sheets and every piece JSON byte for byte the same as the
+committed ones. Pillow only writes the PNGs, so its version changes the file bytes at most, never a pixel.
 
 `reference/` holds renders of the existing rigs (wheel, lever, flush compass, wind dial, tiller), made by
 `reference/render_reference.cjs` (Node + Playwright) from `docs/art/rigs/ui`. They are committed so
@@ -120,7 +121,7 @@ two marks on a dark dial or screen, which is not a keyline.
 | `helm_piece.sounder` | 112×144 | Colour video echo sounder, showing depth and bottom type | echo strips (mask) or 15 composed frames |
 | `helm_piece.loran` | 120×144 | Loran-C: steer bar, closing bar, memory pips, fix lamp, keypad | segment frames |
 | `helm_piece.plotter` | 120×144 | Early-1990s monochrome LCD plotter | symbol stamps; the host draws the chart |
-| `helm_piece.paper_chart` | 112×144 | A paper chart in a vinyl case, with pencil and dividers | static (the four states) |
+| `helm_piece.paper_chart` | 112×144 | A paper chart in a vinyl case, with a pencil and dividers on the course; at night a small red chart-lamp pool on them | static (the four states) |
 | `helm_piece.radar` | 112×144 | Round CRT under a rubber daylight hood, head-up PPI | sweep, 48 frames; echo stamps; range knob |
 | `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships) | card, 72 frames at 5° |
 | `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops) | card, 72 frames at 5° |
