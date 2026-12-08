@@ -1,0 +1,322 @@
+{
+ "schema": "hidden-harbours/nmc-missing-building@1",
+ "generatedBy": "NmcMissingBuildings 1.4 (12-05: the trailers as towable data)",
+ "key": "tennisCourt",
+ "id": "structure.nmc_camp_tennis",
+ "name": "The tennis court",
+ "defType": "SetPieceDef",
+ "scene": "keyscene.nmc_campground",
+ "record": {
+  "rowDir": 4,
+  "kit": "NmcCampKit tennisCourt",
+  "at": [
+   -38,
+   -45
+  ],
+  "footprintM": [
+   16.5,
+   32
+  ],
+  "defType": "SetPieceDef"
+ },
+ "replaces": {
+  "sameSize": true,
+  "samePivot": true,
+  "sameId": true,
+  "pr": 1673,
+  "file": "NmcCamp_tennisCourt_d4_4f53cda1.png",
+  "why": "its fence was drawn as dark rails and a dithered mesh"
+ },
+ "rendered": {
+  "kind": "mb_tennisCourt",
+  "renderDir": 4,
+  "options": {},
+  "ppu": 32,
+  "elevationDeg": 40,
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck, mesh tint"
+ },
+ "sprite": {
+  "file": "NmcMissing_tennisCourt.png",
+  "glow": null,
+  "w": 567,
+  "h": 737,
+  "sizeM": [
+   17.719,
+   23.031
+  ],
+  "pivotPx": [
+   265,
+   405
+  ],
+  "pivotUnity": [
+   0.467372,
+   0.450475
+  ]
+ },
+ "units": "metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "sizeM": {
+  "w": 16.5,
+  "d": 32,
+  "h": 6.9,
+  "floor": 0
+ },
+ "bounds": {
+  "x": [
+   -8.289,
+   9.439
+  ],
+  "y": [
+   -16.045,
+   16.045
+  ],
+  "z": [
+   -0.1,
+   6.9
+  ]
+ },
+ "blocks": [
+  [
+   [
+    -8.25,
+    -16.05
+   ],
+   [
+    8.25,
+    -16.05
+   ],
+   [
+    8.25,
+    -15.95
+   ],
+   [
+    -8.25,
+    -15.95
+   ]
+  ],
+  [
+   [
+    -8.25,
+    15.95
+   ],
+   [
+    8.25,
+    15.95
+   ],
+   [
+    8.25,
+    16.05
+   ],
+   [
+    -8.25,
+    16.05
+   ]
+  ],
+  [
+   [
+    -8.3,
+    -16
+   ],
+   [
+    -8.2,
+    -16
+   ],
+   [
+    -8.2,
+    16
+   ],
+   [
+    -8.3,
+    16
+   ]
+  ],
+  [
+   [
+    8.2,
+    -16
+   ],
+   [
+    8.3,
+    -16
+   ],
+   [
+    8.3,
+    -0.6
+   ],
+   [
+    8.2,
+    -0.6
+   ]
+  ],
+  [
+   [
+    8.2,
+    0.6
+   ],
+   [
+    8.3,
+    0.6
+   ],
+   [
+    8.3,
+    16
+   ],
+   [
+    8.2,
+    16
+   ]
+  ],
+  [
+   [
+    -6.399,
+    -0.05
+   ],
+   [
+    6.399,
+    -0.05
+   ],
+   [
+    6.399,
+    0.05
+   ],
+   [
+    -6.399,
+    0.05
+   ]
+  ]
+ ],
+ "sortLine": {
+  "y": -16,
+  "px": 734,
+  "note": "a figure north of this line (above it on screen) is drawn behind the piece"
+ },
+ "era": "contemporary",
+ "eraWhy": "a modern acrylic court with galvanised fencing and sports floodlights",
+ "lights": [
+  {
+   "id": "lamp_1",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
+   "at": [
+    -6.65,
+    -7.81
+   ],
+   "heightM": 6.74,
+   "px": [
+    52,
+    400
+   ],
+   "over": null,
+   "aim": [
+    -4.95,
+    -7.5,
+    0
+   ],
+   "light": {
+    "colour": "#e4edff",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_2",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
+   "at": [
+    6.65,
+    -7.81
+   ],
+   "heightM": 6.74,
+   "px": [
+    478,
+    400
+   ],
+   "over": null,
+   "aim": [
+    4.95,
+    -7.5,
+    0
+   ],
+   "light": {
+    "colour": "#e4edff",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_3",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
+   "at": [
+    -6.65,
+    7.19
+   ],
+   "heightM": 6.74,
+   "px": [
+    52,
+    92
+   ],
+   "over": null,
+   "aim": [
+    -4.95,
+    7.5,
+    0
+   ],
+   "light": {
+    "colour": "#e4edff",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_4",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
+   "at": [
+    6.65,
+    7.19
+   ],
+   "heightM": 6.74,
+   "px": [
+    478,
+    92
+   ],
+   "over": null,
+   "aim": [
+    4.95,
+    7.5,
+    0
+   ],
+   "light": {
+    "colour": "#e4edff",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  }
+ ],
+ "litSigns": [],
+ "doors": [],
+ "words": [],
+ "panes": {
+  "lit": 0,
+  "unlit": 0,
+  "curtained": 0,
+  "blinds": 0,
+  "cafeCurtains": 0
+ }
+}

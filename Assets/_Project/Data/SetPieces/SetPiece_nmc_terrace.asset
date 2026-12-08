@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_terrace
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: structure.nmc_plaza_terrace
+  DisplayName: 'The coastal terrace'
+  RigKey: terrace
+  SceneId: keyscene.nmc_plaza
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -14.16, y: -13.39, z: 0}
+  BoundsMax: {x: 14.16, y: -0.57, z: 11.92}
+  Frames:
+  - Sprite: {fileID: 2801860301874784048, guid: 494bcd964c90ff2088e074075f8520d0, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 910, y: 573}
+    NativePivot: {x: 455, y: 570}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 455, y: 570}
+  CellSize: {x: 910, y: 573}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 14, y: -1.54}
+    - {x: -14, y: -1.54}
+    - {x: -14, y: -13.14}
+    - {x: 14, y: -13.14}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 8.72, y: -1.24}
+    - {x: 7.42, y: -1.24}
+    - {x: 7.42, y: -1.54}
+    - {x: 8.72, y: -1.54}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 1.72, y: -1.24}
+    - {x: 0.42, y: -1.24}
+    - {x: 0.42, y: -1.54}
+    - {x: 1.72, y: -1.54}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -5.28, y: -1.24}
+    - {x: -6.58, y: -1.24}
+    - {x: -6.58, y: -1.54}
+    - {x: -5.28, y: -1.54}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -12.28, y: -1.24}
+    - {x: -13.58, y: -1.24}
+    - {x: -13.58, y: -1.54}
+    - {x: -12.28, y: -1.54}
+  Anchors:
+  - Name: door_house1
+    Position: {x: 8.07, y: -1.54, z: 0.3}
+  - Name: door_house2
+    Position: {x: 1.07, y: -1.54, z: 0.3}
+  - Name: door_house3
+    Position: {x: -5.93, y: -1.54, z: 0.3}
+  - Name: door_house4
+    Position: {x: -12.93, y: -1.54, z: 0.3}
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  - Name: lamp_1
+    Position: {x: 7.32, y: -1.24, z: 2.14}
+  - Name: lamp_2
+    Position: {x: 0.32, y: -1.24, z: 2.14}
+  - Name: lamp_3
+    Position: {x: -6.68, y: -1.24, z: 2.14}
+  - Name: lamp_4
+    Position: {x: -13.68, y: -1.24, z: 2.14}
+  - Name: top
+    Position: {x: 0, y: -6.98, z: 11.92}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 1
+  Light:
+    Emitters:
+    - lamp
+    - win
+    When: 'dusk to dawn: the _glow picture (window glass only) over the day picture; the game lights each lamp at its anchor (lamp_n) and sidecar entry'
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/nmc-missing-building@1","generatedBy":"NmcMissingBuildings 1.4 (12-05: the trailers as towable data)","key":"terrace","id":"structure.nmc_plaza_terrace","name":"The coastal terrace","defType":"SetPieceDef","scene":"keyscene.nmc_plaza","record":{"rowDir":4,"kit":"RowhouseIso, its coastalRow4 preset","at":[-201.6,32.86],"footprintM":[28,11.6],"defType":"BuildingDef"},"replaces":null,"rendered":{"kind":"mb_terrace","renderDir":4,"options":{},"ppu":32,"elevationDeg":40,"look":"lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"},"sprite":{"file":"NmcMissing_terrace.png","glow":"NmcMissing_terrace_glow.png","w":910,"h":573,"sizeM":[28.438,17.906],"pivotPx":[455,570],"pivotUnity":[0.5,0.005236]},"units":"metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 4)","foot":[0,0],"sizeM":{"w":28,"d":11.6,"h":11.92,"floor":0.3},"bounds":{"x":[-14.16,14.16],"y":[0.57,13.39],"z":[0,11.92]},"blocks":[[[-14,1.54],[14,1.54],[14,13.14],[-14,13.14]],[[-8.72,1.24],[-7.42,1.24],[-7.42,1.54],[-8.72,1.54]],[[-1.72,1.24],[-0.42,1.24],[-0.42,1.54],[-1.72,1.54]],[[5.28,1.24],[6.58,1.24],[6.58,1.54],[5.28,1.54]],[[12.28,1.24],[13.58,1.24],[13.58,1.54],[12.28,1.54]]],"sortLine":{"y":1.54,"px":538,"note":"a figure north of this line (above it on screen) is drawn behind the piece"},"era":"contemporary","eraWhy":"a new coastal block in standing seam, cedar and glass","lights":[{"id":"lamp_1","fixture":"wall lantern","kind":"LED","hex":"#f3f1ea","at":[-7.32,1.24],"heightM":2.14,"px":[221,492],"over":null,"aim":null,"light":{"colour":"#f3f1ea","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"},{"id":"lamp_2","fixture":"wall lantern","kind":"LED","hex":"#f3f1ea","at":[-0.32,1.24],"heightM":2.14,"px":[445,492],"over":null,"aim":null,"light":{"colour":"#f3f1ea","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"},{"id":"lamp_3","fixture":"wall lantern","kind":"LED","hex":"#f3f1ea","at":[6.68,1.24],"heightM":2.14,"px":[669,492],"over":null,"aim":null,"light":{"colour":"#f3f1ea","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"},{"id":"lamp_4","fixture":"wall lantern","kind":"LED","hex":"#f3f1ea","at":[13.68,1.24],"heightM":2.14,"px":[893,492],"over":null,"aim":null,"light":{"colour":"#f3f1ea","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"}],"litSigns":[],"doors":[{"id":"door.house1","verb":"enter","at":[-8.07,1.54,0.3],"stand":[-8.07,0.74]},{"id":"door.house2","verb":"enter","at":[-1.07,1.54,0.3],"stand":[-1.07,0.74]},{"id":"door.house3","verb":"enter","at":[5.93,1.54,0.3],"stand":[5.93,0.74]},{"id":"door.house4","verb":"enter","at":[12.93,1.54,0.3],"stand":[12.93,0.74]}],"words":[],"panes":{"lit":9,"unlit":7,"curtained":3,"blinds":4,"cafeCurtains":0}}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
