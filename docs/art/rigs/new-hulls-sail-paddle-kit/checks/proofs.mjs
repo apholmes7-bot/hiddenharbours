@@ -17,8 +17,8 @@
 //                side dragger, each from its own rig; a colour row and a solid black row. 1x only, as asked
 //   7 wear       the cleanest and the worst wear at the eight headings
 // The labels are drawn with the 3 x 5 letters below. Nothing here touches a rig's pixels: no scaling but the 4x
-// copy, no blending, no outline (the older rigs that draw a keyline by default are asked for outline: false where
-// they take it, and the sheet says where they do not).
+// copy, no blending, no outline (the older rigs are asked for outline: false; the punt and the 30 ft sloop draw
+// their edge line whatever is asked, and the line-up says so).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -203,7 +203,7 @@ function lineup() { const cells = [];
   const widths = cells.map((c) => Math.max(c.w, textW(c.label)) + GAP), total = widths.reduce((a, b) => a + b, GAP);
   const img = new Img(Math.max(total, 420), 18 + rowH * 2, GREY);
   img.text('6 LINE-UP AT SE, 1X, 32 PX = 1 M, ONE BASELINE (EACH RIG\'S PIVOT ROW: KEEL BOTTOM AMIDSHIPS). ROW 1 COLOUR, ROW 2 SOLID BLACK', 4, 3, INK);
-  img.text('EACH HULL FROM ITS OWN RIG. DORY, PUNT, SLOOP 30 AND SIDE DRAGGER ARE THE FLEET\'S, UNTOUCHED', 4, 10, INK);
+  img.text('EACH HULL FROM ITS OWN RIG. DORY, PUNT, SLOOP 30 AND SIDE DRAGGER ARE THE FLEET\'S, UNTOUCHED. THE PUNT AND THE SLOOP DRAW THEIR OWN EDGE LINE: NO OPTION DROPS IT', 4, 10, INK);
   for (let r = 0; r < 2; r++) { let x = GAP; const base = 18 + r * rowH + up + 2;
     img.line(4, base, img.w - 5, base, [112, 112, 112, 255]);
     cells.forEach((c, i) => { const ox = x + ((widths[i] - GAP - c.w) >> 1); img.blit(c.a, c.W, c.H, ox - c.x0, base - c.py, r ? BLACK : null); img.text(c.label, x, base + down + 4, INK); x += widths[i]; }); }
