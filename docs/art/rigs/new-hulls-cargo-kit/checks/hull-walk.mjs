@@ -31,6 +31,7 @@ export const SCHEMA = 'hidden-harbours/hull-walk@1';
 export const WRITER = 'tools/rig-recipes/hull-walk.mjs';
 export const BOATS = [
   { rig: 'landingCraftIsoRig.js', sym: 'LandingCraftIso', hull: 'island_landing_craft' },
+  { rig: 'lobsterCarrierIsoRig.js', sym: 'LobsterCarrierIso', hull: 'lobster_carrier' },
 ];
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',

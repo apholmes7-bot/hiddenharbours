@@ -114,7 +114,7 @@ function deckplan(boat, H) {
   let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity; const F = H.faceList({});
   for (const f of F) for (const p of f.v) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
   const zs = Array.from(new Set(w.walk.areas.filter((a) => a.z != null).map((a) => a.cut))), cuts = Object.keys(H.geometry().cutaway.gate);
-  const PW = Math.max(760, Math.ceil((y1 - y0) * K) + 2 * M), PH = Math.ceil((x1 - x0) * K) + 2 * M + 10;
+  const PW = Math.max(900, Math.ceil((y1 - y0) * K) + 2 * M), PH = Math.ceil((x1 - x0) * K) + 2 * M + 10;
   const sh = new Sheet(PW, TOP + cuts.length * PH + 70, '#a7b0b3');
   sh.text(boat.hull + ' - deck plan from the walk file - ' + K + ' px per m - bow to the right, starboard down', PAD, 5, DIM);
   const COL = { area: '#e8eef0', stair: '#e8b23a', ladder: '#e07b27', hole: '#a7b0b3', hull: '#6e7a80', edge: '#16242e', reach: '#c0392b', berth: '#4a8aa6', helm: '#2ba39a', cleat: '#241a14', wash: '#7fa87e', nav: '#f4d58d', cargo: '#8a6f4e', ex: '#b49a74' };
