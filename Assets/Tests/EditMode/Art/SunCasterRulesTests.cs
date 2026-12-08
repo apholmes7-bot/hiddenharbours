@@ -95,6 +95,35 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(_rules.Qualifies(Sprite("Sea", SortingBands.WharfDeckMin), out _), Is.False);
         }
 
+        /// <summary>
+        /// Every tree species the tree kit bakes (one sheet prefix per species under the kit's folder) is named
+        /// by a class that throws NO ground-contact pool, and so are the legacy Tree sprites: the tree's own cast
+        /// shadow meets its trunk, and a round pool under it read as a default. A new species with no rule
+        /// fails here instead of quietly getting the pool back. Shrubs keep theirs (they stay under the
+        /// profile's height gate, so it never draws).
+        /// </summary>
+        [Test] public void EveryTreeSpecies_AndLegacyTrees_ThrowNoGroundContactPool()
+        {
+            const string kit = "Assets/_Project/Art/Foliage/Trees";
+            var species = new SortedSet<string>();
+            foreach (string path in System.IO.Directory.GetFiles(kit, "*.png"))
+            {
+                string stem = System.IO.Path.GetFileNameWithoutExtension(path);
+                int cut = stem.IndexOf('_');
+                if (cut > 0) species.Add(stem.Substring(0, cut));   // TreePalette has no species stem
+            }
+            Assert.That(species, Is.Not.Empty, kit);
+            foreach (string name in species)
+            {
+                var rule = _rules.ClassFor(Sprite(name + "_3"));
+                Assert.That(rule, Is.Not.Null, $"{name}: no class names this tree species");
+                Assert.That(rule.CastsGroundContact, Is.False, $"{name}: class {rule.Id} throws a round pool at the trunk");
+                Assert.That(rule.CastsTrunkFoot, Is.True, $"{name}: class {rule.Id} draws no trunk-foot shade");
+            }
+            Assert.That(_rules.ClassFor(Sprite("Tree05")).CastsGroundContact, Is.False, "legacy Tree sprites");
+            Assert.That(_rules.ClassFor(Sprite("BeakedHazelnut_2")).CastsGroundContact, Is.True, "shrubs are unchanged");
+        }
+
         [Test] public void HiddenFigure_CastsWhileEnabled()
         {
             var renderer = Sprite("Villager");

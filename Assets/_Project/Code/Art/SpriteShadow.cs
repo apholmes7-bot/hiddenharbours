@@ -80,6 +80,11 @@ namespace HiddenHarbours.Art
         private static readonly int IdSunDir        = Shader.PropertyToID("_SunDir");
         private static readonly int IdSunElevation  = Shader.PropertyToID("_SunElevation");
         private static readonly int IdShadowStrength = Shader.PropertyToID("_ShadowStrength");
+        private static readonly int IdFootShade  = Shader.PropertyToID("_FootShade");
+        private static readonly int IdFootTex    = Shader.PropertyToID("_FootTex");
+        private static readonly int IdFootMap    = Shader.PropertyToID("_FootMap");
+        private static readonly int IdFootUV     = Shader.PropertyToID("_FootUV");
+        private static readonly int IdFootShape  = Shader.PropertyToID("_FootShape");
 
         // ONE shared fallback material for the missing-Resources path, minted at most once across ALL
         // casters (the normal path loads Resources/SpriteShadow.mat). A per-instance Material here would
@@ -236,6 +241,18 @@ namespace HiddenHarbours.Art
         {
             get => _castsGroundContact;
             set => _castsGroundContact = value;
+        }
+
+        [Tooltip("Does this caster draw the profile's narrow TRUNK-FOOT shade at its pivot instead of the round " +
+                 "pool? Set from the sun-caster rules (the tree classes). Off by default: nothing that is not " +
+                 "named a trunk draws one.")]
+        [SerializeField] private bool _castsTrunkFoot = false;
+
+        /// <summary>Whether this caster draws the trunk-foot shade (it then draws no round pool).</summary>
+        public bool CastsTrunkFoot
+        {
+            get => _castsTrunkFoot;
+            set => _castsTrunkFoot = value;
         }
 
         [Tooltip("Does this caster throw LAMP shadows (LampShadowSystem)? On for anything standing on ground or " +
@@ -1100,7 +1117,7 @@ namespace HiddenHarbours.Art
             }
             _shadow.enabled = CasterVisible && alpha > 0f && _shadow.sharedMaterial != null;
 
-            TickPool(look, color, alpha, waterBreak);
+            TickPool(look, color, alpha, waterBreak, shadowDir);
         }
 
         /// <summary>
@@ -1116,7 +1133,7 @@ namespace HiddenHarbours.Art
         /// the built-in default — the renderer is simply disabled, which is the pre-PR frame with no pool
         /// drawn and nothing else changed.</para>
         /// </summary>
-        private void TickPool(SpriteShadowProfile look, Color color, float castAlpha, float waterBreak)
+        private void TickPool(SpriteShadowProfile look, Color color, float castAlpha, float waterBreak, Vector2 shadowDir)
         {
             if (_pool == null) return;
 
@@ -1139,6 +1156,13 @@ namespace HiddenHarbours.Art
             // composite two different ways.
             Material arm = ArmMaterial(look.ScreenSpaceShade);
             if (arm != null && _pool.sharedMaterial != arm) _pool.sharedMaterial = arm;
+            // A TRUNK draws the narrow foot shade on this child instead of the round pool.
+            if (_castsTrunkFoot && look.TrunkFootAlpha > 0f && CasterVisible && CastSprite != null &&
+                CastSprite.texture != null && _pool.sharedMaterial != null)
+            {
+                TickTrunkFoot(look, color, castAlpha, waterBreak, shadowDir);
+                return;
+            }
             bool on = radius > 0f && poolAlpha > 0f && tallEnough && _castsGroundContact && CasterVisible
                    && CastSprite != null && _pool.sharedMaterial != null;
             _pool.enabled = on;
@@ -1157,6 +1181,7 @@ namespace HiddenHarbours.Art
             // test is `> 0`. So a hard-edged pool (softness 0) must still publish something positive or it
             // would fall back to silhouette mode and draw the caster's sprite flat on the ground.
             _mpb.SetFloat(IdGroundContact, Mathf.Max(look.GroundContactSoftness, 1e-3f));
+            _mpb.SetFloat(IdFootShade, 0f);   // a block is sticky: a caster that once drew a foot must not keep it
             _mpb.SetFloat(IdShadowLen, 0f);
             _mpb.SetFloat(ShadowOnWater.BreakId, waterBreak);
             _mpb.SetVector(ShadowOnWater.GridId, ShadowOnWater.Grid(look));
@@ -1176,6 +1201,60 @@ namespace HiddenHarbours.Art
                 _pool.sortingLayerID = _caster.sortingLayerID;
                 _pool.sortingOrder = _caster.sortingOrder + _sortingOffset - 1;
             }
+        }
+
+        /// <summary>
+        /// The TRUNK FOOT, on the pool child: the shade that meets a trunk to the ground. The round pool was a
+        /// disc the width of the crown, centred on the foot, and read as a default. This is the trunk's own
+        /// columns (read by the shader off the caster's sheet, a few pixels above the pivot), widened by the
+        /// profile's spread, in a short band at the foot and dragged toward the shadow side by its lean: narrow,
+        /// lopsided, never round. Every size is the profile's; the quad is whole art pixels on the foot, so the
+        /// shape lands on the art grid.
+        /// </summary>
+        private void TickTrunkFoot(SpriteShadowProfile look, Color color, float castAlpha, float waterBreak, Vector2 shadowDir)
+        {
+            Sprite cast = CastSprite;
+            Texture tex = cast.texture;
+            float sx = Mathf.Abs(transform.lossyScale.x); if (sx < 1e-5f) sx = 1f;
+            float sy = Mathf.Abs(transform.lossyScale.y); if (sy < 1e-5f) sy = 1f;
+            float grid = _pixelsPerUnit > 0f ? _pixelsPerUnit : cast.pixelsPerUnit;
+            float halfX = look.TrunkFootMaxHalfWidth + look.TrunkFootSpread + look.TrunkFootLean;
+            float halfY = Mathf.Max(look.TrunkFootFront, look.TrunkFootBack) + look.TrunkFootLean;
+            var size = new Vector2(2f * Mathf.Ceil(halfX * grid) / grid, 2f * Mathf.Ceil(halfY * grid) / grid);
+            _pool.transform.localScale = new Vector3(size.x / sx, size.y / sy, 1f);
+
+            float flip = _caster != null && _caster.flipX ? -1f : 1f;
+            var pivotUv = new Vector2((cast.rect.x + cast.pivot.x) / tex.width, (cast.rect.y + cast.pivot.y) / tex.height);
+            var uvPerMetre = new Vector2(flip * cast.pixelsPerUnit / (tex.width * sx), cast.pixelsPerUnit / (tex.height * sy));
+            float alpha = castAlpha * look.TrunkFootAlpha;
+
+            _pool.GetPropertyBlock(_mpb);
+            _mpb.SetTexture(IdFootTex, tex);
+            _mpb.SetFloat(IdFootShade, 1f);
+            // Ground mode in the shader (no shear, no cast-path self-exclusion); the foot flag picks its shape.
+            _mpb.SetFloat(IdGroundContact, 1f);
+            _mpb.SetFloat(IdShadowLen, 0f);
+            _mpb.SetVector(IdShadowDir, new Vector4(shadowDir.x, shadowDir.y, 0f, 0f));
+            _mpb.SetColor(IdShadowColor, new Color(color.r, color.g, color.b, alpha));
+            _mpb.SetVector(IdFootMap, new Vector4(size.x, size.y, pivotUv.x, pivotUv.y));
+            _mpb.SetVector(IdFootUV, new Vector4(uvPerMetre.x, uvPerMetre.y, look.TrunkFootSampleHeight, grid));
+            _mpb.SetVector(IdFootShape, new Vector4(look.TrunkFootFront, look.TrunkFootBack, look.TrunkFootSpread, look.TrunkFootLean));
+            _mpb.SetVector(IdShadowSelfRect, CellUvRect(cast));
+            _mpb.SetFloat(ShadowOnWater.BreakId, waterBreak);
+            _mpb.SetVector(ShadowOnWater.GridId, ShadowOnWater.Grid(look));
+            _pool.SetPropertyBlock(_mpb);
+
+            if (look.ScreenSpaceShade)
+            {
+                _pool.sortingLayerID = 0;
+                _pool.sortingOrder = SortingBands.SunShadePool;
+            }
+            else
+            {
+                _pool.sortingLayerID = _caster.sortingLayerID;
+                _pool.sortingOrder = _caster.sortingOrder + _sortingOffset - 1;
+            }
+            _pool.enabled = alpha > 0f;
         }
 
         /// <summary>Pose the pooled shadow child at the caster's feet (every frame; cheap, no alloc).</summary>

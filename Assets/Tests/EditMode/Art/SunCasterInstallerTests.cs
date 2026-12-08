@@ -88,6 +88,35 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(renderer.transform.parent, Is.SameAs(parent));
         }
 
+        /// <summary>
+        /// The round pool at every trunk was never a rule: the region scenes bake each tree's caster without
+        /// the ground-contact field, so it read the component's default (on), and the installer left every
+        /// baked caster alone. A class that names the caster now sets its flag. The trees lose the pool; a
+        /// shrub (plant class, on), a lamp post (thin_post, off) and a caster no class names keep theirs.
+        /// </summary>
+        [Test] public void BakedCaster_TakesItsClassGroundContact_TreesLoseThePool_OthersKeepTheirs()
+        {
+            SpriteShadow Baked(string name, bool contact)
+            {
+                var r = Sprite(name);
+                var s = r.gameObject.AddComponent<SpriteShadow>();
+                s.CastsGroundContact = contact;
+                Assert.That(_host.Consider(r), Is.SameAs(s), name);
+                return s;
+            }
+            Assert.That(Baked("RedMaple_3", true).CastsGroundContact, Is.False, "a baked tree");
+            Assert.That(Baked("Tree05", true).CastsGroundContact, Is.False, "a legacy tree");
+            Assert.That(Baked("BeakedHazelnut_2", true).CastsGroundContact, Is.True, "a shrub");
+            Assert.That(Baked("lanternPost", false).CastsGroundContact, Is.False, "a lamp post");
+            Assert.That(Baked("Crate", true).CastsGroundContact, Is.True, "a caster no class names");
+            // The trunk foot: on for the trees only.
+            Assert.That(Baked("RedSpruce_1", true).CastsTrunkFoot, Is.True, "a baked tree draws the trunk foot");
+            Assert.That(Baked("BeakedHazelnut_4", true).CastsTrunkFoot, Is.False, "a shrub does not");
+            Assert.That(Baked("Post", false).CastsTrunkFoot, Is.False, "a post does not");
+            Assert.That(_host.Consider(Sprite("RedOak_9")).CastsTrunkFoot, Is.True, "a newly installed tree caster");
+            Assert.That(_host.Consider(Sprite("Barrel")).CastsTrunkFoot, Is.False, "a newly installed caster no class names");
+        }
+
         [Test] public void PerClassContactAndFootOffset_AreApplied()
         {
             _rules.Classes[0].FootOffset = 0.25f;
