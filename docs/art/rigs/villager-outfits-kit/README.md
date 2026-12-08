@@ -53,8 +53,9 @@ and fail if its outputs are out of date. To change an outfit: edit `outfits.json
   same structure, whatever the colours: only a different cut takes a character out of reach.
 
 Result: **before**, 32 matching pairs (all exact) and 33 of the 36 drawn characters within the creator's reach.
-**After**, no matching pair, and no character within the creator's reach: Aunt Ginny and Hector Bernard included
-(owner, 2026-12-05). The count still takes all 8 bodies of the committed creator; the owner is removing the four women's
+**After**, no matching pair, and no character within the creator's reach but one: Aunt Ginny and Hector Bernard are
+out of it (owner, 2026-12-05); Hubert Gaudet keeps the outfit main baked for him, whose cut only the creator's cutter body
+shares (open for the owner; it clears when the women's bodies go). The count still takes all 8 bodies of the committed creator; the owner is removing the four women's
 bodies (`ginny`, `nan`, `packer`, `cutter`) locally, which only widens the margin.
 
 **The owner's colour rulings** (outfits.json `rulings`): Yvette Doiron's bibs, Ione Merrow's cardigan and Hector
@@ -96,7 +97,7 @@ five-step colour ramp.
 | 15 | Paul Landry | St Peters | changed | skipper | workshirt + trousers, flatcap | outfit khaki, shirt sky, hat oat | an oat flat cap | `char_build.paul_landry` |
 | 16 | Alban Doucet | St Peters | changed | fisher | greatcoat, watchcap | outfit navy, shirt white, hat black, trim red, hair salt | a red scarf on a navy greatcoat | `char_build.alban_doucet` |
 | 17 | Odile Marchand | St Peters (the Whelps cottage) | changed | packer | cardigan + longskirt, sunhat | outfit teal, shirt cream, hat straw | a straw sun hat | `char_build.odile_marchand` |
-| 18 | Hubert Gaudet | St Peters (The Dory & Lantern) | new | deckboss | apron + trousers, bowler | outfit khaki, shirt white, hat black, trim black | a black bowler and a long black bar apron | `char_build.hubert_gaudet` |
+| 18 | Hubert Gaudet | St Peters (The Dory & Lantern) | kept | hubert (skipper body) | apron + trousers, no hat | outfit char, shirt white, trim canvas | bareheaded, a canvas bar apron over a white shirt | kept (`char_build.hubert`, baked with the tavern) |
 | 19 | Wendell Arsenault | Nine Mile Creek | changed | deckboss | peacoat + trousers, flatcap | outfit char, shirt white, hat rust | a rust flat cap with a charcoal pea jacket | `char_build.wendell_arsenault` |
 | 20 | Claudette Boudreau | Nine Mile Creek | changed | packer | vest + skirt, no hat | outfit moss, shirt white | a moss-green quilted vest and skirt | `char_build.claudette_boudreau` |
 | 21 | Lionel Cormier | Nine Mile Creek | changed | fisher | coveralls, ballcap | outfit slate, hat rust, hair brown | a rust ball cap on slate coveralls | `char_build.lionel_cormier` |
@@ -130,7 +131,7 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 
 ## The data
 
-- **26 `CharacterBuildDef` assets** in `Assets/_Project/Data/Characters/VillagerBuilds/` (one per changed or new
+- **25 `CharacterBuildDef` assets** in `Assets/_Project/Data/Characters/VillagerBuilds/` (one per changed or new
   character, id `char_build.<key>`, a stable GUID), each with its identity fixture in
   `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/`. Not in `Data/Characters/Builds`: that folder is the creator's
   catalog (and `HeronViewCatalogTests` pins it at 19).
@@ -163,8 +164,9 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
    outfit (same asset, same id).
 2. **Tests that pin today's counts.** Adding outfit presets touches `HeronViewCatalogTests` (19 builds) and the core-preset
    checks; their owners raise the counts.
-3. **NPC rows.** Hubert Gaudet (`npc.hubert_gaudet`) has no `NpcDef`; his build is ready (`char_build.hubert_gaudet`).
-   The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05):
+3. **NPC rows.** Hubert Gaudet came to main with the tavern, his `NpcDef` and his own baked outfit (`char_build.hubert`,
+   `charskin.hubert`); he keeps it. Its cut (apron over trousers, bare head) is also the creator's cutter body, one of
+   the four women's bodies being removed, so the check lists him as an open decision, not a failure. The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05):
    outfit, build and `NpcDef` follow once he is named.
 4. **Builder-owned NPCs.** Aunt Ginny, Hector Bernard, Rose MacIsaac, Marguerite LeBlanc, Eileen Doiron, Junior Poirier,
    Wendell Arsenault and Claudette Boudreau: `CharacterBuildsBuilder.CastMapping` owns their `Build`, so the mapping (code)

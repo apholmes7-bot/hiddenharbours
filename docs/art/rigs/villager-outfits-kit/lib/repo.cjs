@@ -91,7 +91,8 @@ function creator(allBuilds) {
 
 /* The cast outfits the editor bakes (CharacterOutfits.All): key, base preset and changes, parsed from the C# table. */
 function castOutfits() {
-  const src = rd('Assets/_Project/Code/Tools/Editor/RigBaking/CharacterOutfits.cs'), out = {};
+  /* line comments are stripped first: a comment between two entries (Hubert's) would otherwise run one entry into the next */
+  const src = rd('Assets/_Project/Code/Tools/Editor/RigBaking/CharacterOutfits.cs').replace(/\/\/[^\n]*/g, ''), out = {};
   const re = /new Outfit\(CharacterRigKit\.Rig10,\s*"([a-z0-9_]+)",\s*"[^"]*",\s*"([a-z0-9_]+)",\s*"[^"]*",\s*"[^"]*",([\s\S]*?)\)\s*,?\s*(?=new Outfit\(|\};)/g;
   let m; while ((m = re.exec(src))) { const changes = {}; const pr = /\("([a-zA-Z]+)",\s*"([a-z0-9_]+)"\)/g; let p; while ((p = pr.exec(m[3]))) changes[p[1]] = p[2]; out[m[1]] = { base: m[2], changes }; }
   return out;

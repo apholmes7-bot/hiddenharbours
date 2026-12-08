@@ -44,9 +44,6 @@ new Outfit(CharacterRigKit.Rig10, "alban_doucet", "AlbanDoucet", "fisher", "Fish
 // #17 Odile Marchand (changed)
 new Outfit(CharacterRigKit.Rig10, "odile_marchand", "OdileMarchand", "packer", "Packer", "Odile Marchand",
            ("garment", "cardigan"), ("bottom", "longskirt"), ("hat", "sunhat"), ("outfit", "teal"), ("shirt", "cream"), ("hatCol", "straw")),
-// #18 Hubert Gaudet (new)
-new Outfit(CharacterRigKit.Rig10, "hubert_gaudet", "HubertGaudet", "deckboss", "DeckBoss", "Hubert Gaudet",
-           ("garment", "apron"), ("hat", "bowler"), ("outfit", "khaki"), ("shirt", "white"), ("apronCol", "black"), ("hatCol", "black")),
 // #19 Wendell Arsenault (changed)
 new Outfit(CharacterRigKit.Rig10, "wendell_arsenault", "WendellArsenault", "deckboss", "DeckBoss", "Wendell Arsenault",
            ("garment", "peacoat"), ("outfit", "char"), ("shirt", "white"), ("hatCol", "rust")),

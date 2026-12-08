@@ -7,8 +7,14 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const REPO = path.resolve(__dirname, '..', '..', '..', '..', '..');
 const RIG_DIR = 'docs/art/rigs/character/rig10/Art';
 const RIG_FILES = [RIG_DIR + '/characterIsoRig10.js', RIG_DIR + '/characterIsoRig10.poses.js'];
-/* the sha256 the shipped contract (CharacterContract10.asset, SourceRigSha256) and every committed cast skin record */
-const LIVE_RIG_SHA256 = 'd4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8';
+/* the sha256 the shipped contract (CharacterContract10.asset, SourceRigSha256) and every committed cast skin record.
+   Read from the contract itself, so a rig re-pin on main never strands the kit on an old hash. */
+const CONTRACT = 'Assets/_Project/Data/Characters/CharacterContract10.asset';
+const LIVE_RIG_SHA256 = (() => {
+  const m = /^\s*SourceRigSha256:\s*([0-9a-f]{64})\s*$/m.exec(fs.readFileSync(path.join(REPO, CONTRACT), 'utf8'));
+  if (!m) throw new Error('rig.cjs: no SourceRigSha256 in ' + CONTRACT);
+  return m[1];
+})();
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 let cached = null;

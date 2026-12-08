@@ -1,7 +1,7 @@
 {
  "schema": "villager-outfit-audit@1",
  "nearDeltaE": 15,
- "rigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
+ "rigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
  "creator": {
   "bodies": [
    {
@@ -1052,36 +1052,58 @@
   },
   {
    "n": 18,
-   "key": "hubert_gaudet",
+   "key": "hubert",
    "name": "Hubert Gaudet",
-   "status": "new",
-   "base": "deckboss",
-   "before": null,
+   "status": "kept",
+   "base": "hubert",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "white",
+     "apronCol": "canvas"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "char",
+       "shirt": "white",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
    "after": {
     "structure": {
      "garment": "apron",
      "bottom": "trousers",
-     "hat": "bowler"
+     "hat": "none"
     },
     "colours": {
-     "outfit": "khaki",
+     "outfit": "char",
      "shirt": "white",
-     "hatCol": "black",
-     "apronCol": "black"
+     "apronCol": "canvas"
     },
     "hair": null,
     "matches": [],
-    "creator": []
-   },
-   "build": {
-    "id": "char_build.hubert_gaudet",
-    "guid": "396d6b5266ba1e5180f88d4d5842f829",
-    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/HubertGaudetBuild.asset",
-    "wired": null,
-    "owed": [
-     "no NpcDef yet: add the NPC row with Build = char_build.hubert_gaudet"
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "char",
+       "shirt": "white",
+       "apronCol": "canvas"
+      }
+     }
     ]
-   }
+   },
+   "build": null
   },
   {
    "n": 19,
