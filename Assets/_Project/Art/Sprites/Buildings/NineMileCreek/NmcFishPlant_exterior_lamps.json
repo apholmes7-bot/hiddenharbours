@@ -12,6 +12,76 @@
   {
    "id": "lamp.0",
    "emitter": "lamp",
+   "fitting": "gable.sign.lamp1.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (gable.sign.lamp1.lamp)",
+   "metres": [
+    -24.41,
+    -5.1
+   ],
+   "height": 7.21,
+   "sizeMetres": [
+    0.17,
+    0.17,
+    0.09
+   ],
+   "kitLight": "light.gable_sign_1",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1566.1,
+      189.5
+     ],
+     "fromPivotPx": [
+      781.1,
+      -281.5
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "lamp",
+   "fitting": "gable.sign.lamp2.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (gable.sign.lamp2.lamp)",
+   "metres": [
+    -24.41,
+    -0.9
+   ],
+   "height": 7.21,
+   "sizeMetres": [
+    0.17,
+    0.17,
+    0.09
+   ],
+   "kitLight": "light.gable_sign_2",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1566.1,
+      275.9
+     ],
+     "fromPivotPx": [
+      781.1,
+      -195.1
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.2",
+   "emitter": "lamp",
    "fitting": "lamp.outbound.lens",
    "kind": "sodium",
    "colour": "#ff9a3c",
@@ -45,7 +115,7 @@
    ]
   },
   {
-   "id": "lamp.1",
+   "id": "lamp.3",
    "emitter": "lamp",
    "fitting": "lamp.intake2.lens",
    "kind": "sodium",
@@ -80,7 +150,7 @@
    ]
   },
   {
-   "id": "lamp.2",
+   "id": "lamp.4",
    "emitter": "lamp",
    "fitting": "lamp.gable.lens",
    "kind": "sodium",
@@ -115,7 +185,7 @@
    ]
   },
   {
-   "id": "lamp.3",
+   "id": "lamp.5",
    "emitter": "lamp",
    "fitting": "lamp.intake1.lens",
    "kind": "sodium",
@@ -150,7 +220,42 @@
    ]
   },
   {
-   "id": "lamp.4",
+   "id": "lamp.6",
+   "emitter": "lamp",
+   "fitting": "sign.lamp3.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign, mid (sign.lamp3.lamp)",
+   "metres": [
+    -22.7,
+    14.94
+   ],
+   "height": 4.43,
+   "sizeMetres": [
+    0.17,
+    0.17,
+    0.09
+   ],
+   "kitLight": "light.sign_3",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1511.4,
+      669.8
+     ],
+     "fromPivotPx": [
+      726.4,
+      198.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.7",
    "emitter": "lamp",
    "fitting": "lamp.public.lens",
    "kind": "fluorescent",
@@ -185,7 +290,77 @@
    ]
   },
   {
-   "id": "lamp.5",
+   "id": "lamp.8",
+   "emitter": "lamp",
+   "fitting": "sign.lamp2.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign, mid (sign.lamp2.lamp)",
+   "metres": [
+    -19.9,
+    14.94
+   ],
+   "height": 4.43,
+   "sizeMetres": [
+    0.17,
+    0.17,
+    0.09
+   ],
+   "kitLight": "light.sign_2",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1421.8,
+      669.8
+     ],
+     "fromPivotPx": [
+      636.8,
+      198.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.9",
+   "emitter": "lamp",
+   "fitting": "sign.lamp1.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign, mid (sign.lamp1.lamp)",
+   "metres": [
+    -17.1,
+    14.94
+   ],
+   "height": 4.43,
+   "sizeMetres": [
+    0.17,
+    0.17,
+    0.09
+   ],
+   "kitLight": "light.sign_1",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1332.2,
+      669.8
+     ],
+     "fromPivotPx": [
+      547.2,
+      198.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.10",
    "emitter": "lamp",
    "fitting": "lamp.staff.lens",
    "kind": "fluorescent",
@@ -220,7 +395,7 @@
    ]
   },
   {
-   "id": "lamp.6",
+   "id": "lamp.11",
    "emitter": "lamp",
    "fitting": "lamp.service.lens",
    "kind": "fluorescent",
