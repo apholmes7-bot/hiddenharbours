@@ -300,7 +300,9 @@
     B.bar = (p0, p1, r, mat, b, db, caps) => { const ra = Array.isArray(r) ? r[0] : r, rb = Array.isArray(r) ? r[1] : r;
       const a = v_norm(v_sub(p1, p0)), up = Math.abs(a[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1], e1 = v_norm(v_cross(a, up)), e2 = v_cross(e1, a);
       const ring = (P, rad) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => [P[0] + (e1[0] * s + e2[0] * t) * rad, P[1] + (e1[1] * s + e2[1] * t) * rad, P[2] + (e1[2] * s + e2[2] * t) * rad]);
-      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1], bs = [0.5, 0, -0.9, -0.3];
+      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1];
+      // a bar about a pixel thick has no room for a lit side and a dark one: its sides share one tone bias, so it does not break into odd pixels
+      const bs = Math.max(ra, rb) <= 0.036 ? [0, 0, 0, 0] : [0.5, 0, -0.9, -0.3];
       for (let k = 0; k < 4; k++) { const k2 = (k + 1) % 4; B.face([r0[k], r0[k2], r1[k2], r1[k]], mat, (b || 0) + bs[k], db, ns[k]); }
       if (caps !== false) { B.face(r0, mat, (b || 0) - 0.4, db, [-a[0], -a[1], -a[2]]); B.face(r1, mat, (b || 0) - 0.1, db, a); } };
     // an upright prism of n sides (a mast, a barrel, a hatch lid): radius r (or [r at the foot, r at the head])
@@ -452,6 +454,7 @@
   const DECKF = ['#6a7069','#848a82','#9ca29a','#b4bab0','#cad0c5'];                       // sloopIsoRig.js DECKF: the non-skid sole
   const CREAM = ['#868e93','#a2aaae','#bfc6c6','#d6dbd7','#e8ebe5','#f2f4ee','#fbfcf6'];   // sloopIsoRig.js CREAM: sailcloth
   const BLUE  = ['#16242e','#1e3a4c','#1e3a4c','#2f6079','#2f6079','#4a8aa6','#4a8aa6'];   // the master palette's sea ramp, its four darker tones in order
+  const SAILCLOTH = [CREAM[4], CREAM[4]];   // the sail is one flat tone at every heading: a bellied sail shaded face by face breaks into patches. Its seams, reef band and battens give it its shape
   const ALL_RAMPS = [IRON, OAK, ROPE, BUFF, GREEN, WHITE, RED, GREY, BLACK, OCHRE, MOTO, DECKF, CREAM, BLUE];
   let _pool = null; const pool = () => _pool || (_pool = wPool(ALL_RAMPS));
   const TAG_RUDDER = 7, TAG_BOARD = 8, TAG_SAIL = 9;
@@ -486,7 +489,7 @@
   const SHEET_BLOCK = [0, TRUNK.y0 + 0.06, TRUNK.top + 0.03];
   const RUD = { y: -L / 2 - 0.035, pivotZ: 0.22, headZ: X.sheerZ(0) + 0.14, blade: 0.72, chord: 0.24, maxDeg: 35, tiller: 1.10, ext: 0.75 };
   const EYES = { bow_1: [0, L / 2 - 0.16, X.sheerZ(X.uOf(L / 2 - 0.16)) + 0.02], stern_1: [0.36, -L / 2 + 0.10, X.sheerZ(0.02) + 0.02], stern_2: [-0.36, -L / 2 + 0.10, X.sheerZ(0.02) + 0.02] };
-  const HEEL_MAX = 20, HEEL_K = 0.08, HEEL_HOLD = 25;
+  const HEEL_MAX = 20, HEEL_K = 0.08, HEEL_HOLD = 25, HEEL_EMPTY = 6;   // HEEL_EMPTY: all she leans with nobody aboard (opts.crew 0, the default)
   const CO = []; for (let k = 0; k <= 9; k++) CO.push(q3(U_A + (U_F - U_A) * k / 9));    // the cockpit's stations
   const FO = [U_F, 0.83, 0.91, 1];                                                       // the foredeck's
 
@@ -500,9 +503,10 @@
     if (o.boom != null) { boom = Math.min(88, Math.abs(+o.boom)); side = +o.boom >= 0 ? 1 : -1; }
     const aoa = irons ? 0 : a - boom, fill = up && !irons ? clamp01((aoa - 5) / 13) * clamp01(aws / 6) : 0, luff = !up || calm ? 0 : irons ? 1 : clamp01((8 - aoa) / 8), stall = up && aoa > 40;
     const k = a <= 100 ? 1 : 1 - 0.65 * (a - 100) / 80, drive = hoist * (0.25 + 0.75 * fill);
-    const heelDeg = up ? Math.min(HEEL_MAX, HEEL_K * aws * aws * k * drive) * (irons ? 0.15 : 1) : 0;
+    const crew = Math.max(0, o.crew == null ? 0 : +o.crew || 0), heelCap = crew > 0 ? HEEL_MAX : HEEL_EMPTY;   // nobody sitting her out: she is not shown pressed
+    const heelDeg = up ? Math.min(heelCap, HEEL_K * aws * aws * k * drive) * (irons ? 0.15 : 1) : 0;
     const mode = !up ? 'stowed' : calm ? 'becalmed' : irons ? 'in irons' : luff > 0.5 ? 'luffing' : stall ? 'stalled' : 'drawing';
-    return { awa, aws, main, hoist, side, limit, boom, boomSigned: side * boom, aoa, aoaMain: aoa, fill, fillMain: fill, luff, luffMain: luff, stall, irons, heelDeg, heel: side * heelDeg, mode };
+    return { awa, aws, main, hoist, side, limit, boom, boomSigned: side * boom, aoa, aoaMain: aoa, fill, fillMain: fill, luff, luffMain: luff, stall, irons, crew, heelCap, heelDeg, heel: side * heelDeg, mode };
   }
   // the sail's surface: s up the luff (0 the tack, 1 the head), t along the chord (0 the luff, 1 the leech)
   function sailPoint(p, frame, s, t) { const hoist = p.hoist, luffLen = SAILP.P * hoist, z = GZ + 0.05 + s * luffLen;
@@ -514,6 +518,7 @@
     const c = chord * t, o = belly + flog, droop = -0.03 * t * (1 - s);
     return [d[0] * c + n[0] * o, MAST.y - 0.045 + d[1] * c + n[1] * o, z + droop]; }
   const NS = 8, NT = 4;
+  const SAIL_MAKE = { seams: [0.125, 0.375, 0.5, 0.625], reef: 0.24, battens: [0.33, 0.56, 0.72] };   // heights up the luff, 0 the tack, 1 the head
   function sailArea() { const p = { hoist: 1, boomSigned: 0, side: 1, fill: 0, luff: 0 }; let A = 0;
     for (let i = 0; i < NS; i++) for (let j = 0; j < NT; j++) A += polyArea3([sailPoint(p, 0, i / NS, j / NT), sailPoint(p, 0, i / NS, (j + 1) / NT), sailPoint(p, 0, (i + 1) / NS, (j + 1) / NT), sailPoint(p, 0, (i + 1) / NS, j / NT)]);
     return A; }
@@ -602,11 +607,17 @@
     B.sec = 'sail'; B.tag = TAG_SAIL;
     const e = boomEnd(p, 1), g = [0, MAST.y - 0.045, GZ];
     B.bar(g, e, [BOOM.r, BOOM.r * 0.85], 'spar', 0.1, 0.012);
+    const sn = [p.side * Math.cos(p.boomSigned * DEG), p.side * Math.sin(p.boomSigned * DEG), 0.05];
     if (p.hoist > 0.02) {
       for (let i = 0; i < NS; i++) for (let j = 0; j < NT; j++) { const s0 = i / NS, s1 = (i + 1) / NS, t0 = j / NT, t1 = (j + 1) / NT;
         const q = [sailPoint(p, frame, s0, t0), sailPoint(p, frame, s0, t1), sailPoint(p, frame, s1, t1), sailPoint(p, frame, s1, t0)];
-        const a = p.boomSigned * DEG, n = [p.side * Math.cos(a), p.side * Math.sin(a), 0.05];
-        B.plate(q, i >= NS - 2 ? 'sailtop' : 'sail', 0.5, 0.02, n, 0.1); } }
+        B.plate(q, i >= NS - 2 ? 'sailtop' : 'sail', 0.5, 0.02, sn, 0.1); }
+      // the cloth's make: panel seams across it, a reef band low down, three battens in from the leech. Each is one flat tone
+      const strip = (s0, s1, t0, t1, mat) => { const M = NT * 2; for (let j = 0; j < M; j++) { const ta = lerp(t0, t1, j / M), tb = lerp(t0, t1, (j + 1) / M);
+        B.plate([sailPoint(p, frame, s0, ta), sailPoint(p, frame, s0, tb), sailPoint(p, frame, s1, tb), sailPoint(p, frame, s1, ta)], mat, 0, 0.04, sn); } };
+      for (const sk of SAIL_MAKE.seams) strip(sk - 0.006, sk + 0.006, 0, 1, 'sailseam');
+      strip(SAIL_MAKE.reef - 0.012, SAIL_MAKE.reef + 0.012, 0, 1, 'sailseam');
+      for (const sk of SAIL_MAKE.battens) strip(sk - 0.008, sk + 0.008, 0.52, 1, 'batten'); }
     if (p.hoist < 0.98) {   // what is not up the mast lies rolled on the boom, tied
       const r = 0.035 + 0.05 * (1 - p.hoist), a0 = boomEnd(p, 0.06), a1 = boomEnd(p, 0.94); a0[2] += BOOM.r + r; a1[2] += BOOM.r + r * 0.8;
       B.bar(a0, a1, [r, r * 0.8], 'sail', 0.2, 0.018);
@@ -636,7 +647,7 @@
   ];
   const mats = (P) => ({ hull: { ramp: P.hull, off: 0, dith: 0 }, stripe: { ramp: P.trim, off: 0, dith: 0 }, deck: { ramp: P.deck, off: 0, dith: 0 }, tank: { ramp: P.deck, off: -1, dith: 0 },
     sole: { ramp: DECKF, off: 0, dith: 0 }, rub: { ramp: OAK, off: 0, dith: 0 }, wood: { ramp: OAK, off: 0, dith: 0 }, spar: { ramp: OAK, off: 1, dith: 0 }, blade: { ramp: OAK, off: -1, dith: 0 },
-    sail: { ramp: CREAM, off: 1, dith: 0 }, sailtop: { ramp: P.top || P.trim, off: 0, dith: 0 }, rope: { ramp: ROPE, off: -1, dith: 0 }, strap: { ramp: MOTO, off: 0, dith: 0 }, iron: { ramp: IRON, off: -2, dith: 0 } });
+    sail: { ramp: SAILCLOTH, off: 0, dith: 0 }, sailseam: { ramp: [CREAM[2], CREAM[2]], off: 0, dith: 0 }, batten: { ramp: [CREAM[1], CREAM[1]], off: 0, dith: 0 }, sailtop: { ramp: P.top || P.trim, off: 0, dith: 0 }, rope: { ramp: ROPE, off: -1, dith: 0 }, strap: { ramp: MOTO, off: 0, dith: 0 }, iron: { ramp: IRON, off: -2, dith: 0 } });
   const MARKS = [
     { mat: 'scuff', track: 'paint', from: 1, over: 'deck', note: 'scuffs on the side decks where the crew sit out, and on the foredeck beside the mast',
       stain: (s, O) => wScuff(O.deck.ramp, pool(), s, false) },
@@ -658,7 +669,8 @@
     board: '0..1: the centreboard, 0 up (its head stands 0.33 m out of the trunk), 1 down (flush; the board is under her, drawn with underbody)',
     rudder: '-1..1: the helm, ' + RUD.maxDeg + ' degrees a side; the tiller and its extension follow',
     rudderUp: '0..1: the blade kicked up astern',
-    heelDeg: 'degrees, signed (+ to starboard), held to ' + HEEL_HOLD + ' either way: the heel put there. Absent, the pose law’s heel; heel:false holds her upright',
+    crew: 'how many are aboard, 0 by default. With nobody aboard she never leans past ' + HEEL_EMPTY + ' degrees, by the pose law or by heelDeg: an empty dinghy is not shown pressed over',
+    heelDeg: 'degrees, signed (+ to starboard), held to ' + HEEL_HOLD + ' either way with crew aboard and to ' + HEEL_EMPTY + ' with none: the heel put there. Absent, the pose law’s heel; heel:false holds her upright',
     underbody: 'true|false: the rudder blade and the centreboard under the waterline are drawn (afloat the water hides them)',
   };
 
@@ -695,7 +707,7 @@
     jib: null, mast: { y: MAST.y, deck_z: q3(MAST.deck), head_z: MAST.head, unstayed: true },
     boom: { length_m: BOOM.len, gooseneck_z: GZ, clearance_over_cockpit_sole_m: q3(GZ - BOOM.r - SOLE), end_over: 'the cockpit, ' + q3(MAST.y - BOOM.len - Y_A) + ' m before the aft deck' },
     pose_law: { boom_deg: 'min(4 + 82*(1-main), |awa| - 6), to leeward', aoa_deg: '|awa| - boom', fill: 'clamp((aoa-5)/13) * clamp(aws/6)', luff: 'clamp((8-aoa)/8); in irons under |awa| 25',
-      heel_deg: 'min(' + HEEL_MAX + ', ' + HEEL_K + '*aws^2*k*drive) to leeward; k = 1 to 100 deg, 0.35 dead downwind; 15% in irons; drive = hoist*(0.25+0.75*fill)',
+      heel_deg: 'min(cap, ' + HEEL_K + '*aws^2*k*drive) to leeward; cap = ' + HEEL_MAX + ' with crew aboard (opts.crew > 0), ' + HEEL_EMPTY + ' with nobody aboard; k = 1 to 100 deg, 0.35 dead downwind; 15% in irons; drive = hoist*(0.25+0.75*fill)',
       note: 'the look only. The polar and the drive are the game’s.' } };
   function geometry() {
     const arc = [-1, 0, 1].map((r) => { const t = tillerOf({ rudder: r }, { hoist: 1, side: -1 }); return { rudder: r, tillerEnd: v3(t.b), extensionEnd: v3(t.e) }; });
@@ -712,7 +724,7 @@
           note: 'the boom, the sail (set, or rolled on the boom), the sheet and the kicker. The mast is not in the group: it never moves.' }],
       states: Object.assign({}, STATES), SAIL: JSON.parse(JSON.stringify(SAIL)) };
   }
-  const heelOf = (o) => o.heel === false ? 0 : (o.heelDeg != null ? Math.max(-HEEL_HOLD, Math.min(HEEL_HOLD, +o.heelDeg)) : sailPose(o).heel);
+  const heelOf = (o) => { if (o.heel === false) return 0; const hold = (+o.crew || 0) > 0 ? HEEL_HOLD : HEEL_EMPTY; return o.heelDeg != null ? Math.max(-hold, Math.min(hold, +o.heelDeg)) : sailPose(o).heel; };
   const poseOf = (opts) => { const rk = opts.rock ? rockMotion(opts.frame || 0) : { roll: 0, pitch: 0, heave: 0 };
     return Object.assign({}, opts, { roll: (opts.roll || 0) + rk.roll + heelOf(opts), pitch: (opts.pitch || 0) + rk.pitch, heave: (opts.heave || 0) + rk.heave }); };
   function render(dir, opts) { opts = (typeof opts === 'number') ? { elev: opts } : (opts || {});
@@ -729,7 +741,7 @@
     { id: 'close_hauled_port_tack', opts: { hoist: 1, awa: -38, aws: 16, main: 1 } },
     { id: 'run_boom_out', opts: { hoist: 1, awa: 172, aws: 14, main: 0 } },
     { id: 'in_irons', opts: { hoist: 1, awa: 4, aws: 12, main: 1, frame: 2 } },
-    { id: 'heel_held_25', opts: { hoist: 1, awa: -80, aws: 22, main: 0.3, heelDeg: 25 } },
+    { id: 'heel_held_25', opts: { hoist: 1, awa: -80, aws: 22, main: 0.3, heelDeg: 25, crew: 1 } },
     { id: 'half_hoist', opts: { hoist: 0.5, awa: 60, aws: 8 } },
   ];
 
@@ -793,7 +805,7 @@
     WEAR: wearModel(matsFor(DEFAULT_SCHEME).MATS, wearSpec(DEFAULT_SCHEME)), wearFaces: () => WF.map(tagged), wearMats: (id, wear) => matsFor({ scheme: id, wear: wear || {} }),
     faceList, partFaces, interiorFaces, doorFaces, geometry, walk: walkOf, fitCheck, render, renderCut,
     DWL, cockpitZ: COCKPIT_Z, loa: L, L, GAIN, BIAS, LN, BAYER, loft: X, hydro: X.hydro, sailPose, poseOf, sailStates, SAIL, RIG: { mast: { y: MAST.y, head: MAST.head, deck: MAST.deck }, boom: BOOM, gooseneck: GZ },
-    HEEL: { max: HEEL_MAX, k: HEEL_K, hold: HEEL_HOLD }, TAGS: PART_TAGS, RAMPS: ALL_RAMPS,
+    HEEL: { max: HEEL_MAX, k: HEEL_K, hold: HEEL_HOLD, empty: HEEL_EMPTY }, TAGS: PART_TAGS, RAMPS: ALL_RAMPS,
     cell: { W: CELL.W, H: CELL.H, pivot: { x: CELL.cx, y: CELL.cy }, PX, defaultElev: DEFAULT_ELEV } };
   const HULLS = { sailing_dinghy: H };
   root.DinghyIso = Object.assign({}, H, { hullIds: ['sailing_dinghy'], defaultHull: 'sailing_dinghy', HULLS, byId: (id) => HULLS[id] || null });

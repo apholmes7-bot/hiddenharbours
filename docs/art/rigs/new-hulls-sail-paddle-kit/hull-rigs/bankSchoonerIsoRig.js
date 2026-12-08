@@ -16,9 +16,10 @@
              cabin    the trunk's roof (house:roof) lifts; the after cabin is drawn
              focsle   the fo'c'sle head (top) lifts; the fo'c'sle is drawn
              hold     the hatch and the dories (main_deck:part) lift; the fish hold is drawn
-     doors   cabin_door      hinged, in the trunk's aft wall (the primary door)
-             focsle_scuttle  a slide over the fo'c'sle scuttle
-             doorFaces(t) moves both leaves; opts.doorOpen 0..1 draws them there
+     doors   cabin_companion an opening in the trunk's aft wall with no lintel, under a slide in the trunk's top
+             focsle_scuttle  a box on the fo'c'sle head, open aft with no lintel, its top a slide
+             doorFaces(t) runs both slides forward and takes the drop boards out; opts.doorOpen 0..1 draws them there.
+             With a slide open a figure walks in upright: nobody ducks. Each has a ladder under it.
      state   dory     0..1: the port nest's top dory, 0 nested, 1 swung out and hanging over the side on its
                       two falls, a little above the water (the group is tag 8; partFaces('dory'))
      THE SAILS ARE DRAWN FURLED ONLY: foresail and mainsail rolled on their booms under their gaffs, the jumbo on its
@@ -295,7 +296,9 @@
     B.bar = (p0, p1, r, mat, b, db, caps) => { const ra = Array.isArray(r) ? r[0] : r, rb = Array.isArray(r) ? r[1] : r;
       const a = v_norm(v_sub(p1, p0)), up = Math.abs(a[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1], e1 = v_norm(v_cross(a, up)), e2 = v_cross(e1, a);
       const ring = (P, rad) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => [P[0] + (e1[0] * s + e2[0] * t) * rad, P[1] + (e1[1] * s + e2[1] * t) * rad, P[2] + (e1[2] * s + e2[2] * t) * rad]);
-      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1], bs = [0.5, 0, -0.9, -0.3];
+      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1];
+      // a bar about a pixel thick has no room for a lit side and a dark one: its sides share one tone bias, so it does not break into odd pixels
+      const bs = Math.max(ra, rb) <= 0.036 ? [0, 0, 0, 0] : [0.5, 0, -0.9, -0.3];
       for (let k = 0; k < 4; k++) { const k2 = (k + 1) % 4; B.face([r0[k], r0[k2], r1[k2], r1[k]], mat, (b || 0) + bs[k], db, ns[k]); }
       if (caps !== false) { B.face(r0, mat, (b || 0) - 0.4, db, [-a[0], -a[1], -a[2]]); B.face(r1, mat, (b || 0) - 0.1, db, a); } };
     // an upright prism of n sides (a mast, a barrel, a hatch lid): radius r (or [r at the foot, r at the head])
@@ -452,61 +455,75 @@
   const TAG_DORY = 8;
 
   const L = 40, TH = 0.15;
-  // stern (0) -> bow (8), 5 m apart: [sheer half, chine half, depth, keel z, chine rise]. A counter stern clear of
-  // the water, the keel deepest abaft amidships (the drag of a banker's keel), a hollow run forward to a spoon bow
+  // stern (0) -> bow (16), 2.5 m apart: [sheer half, chine half, depth, keel z, chine rise]. A long counter clear of
+  // the water, the keel deepest abaft amidships (a banker's drag), a raked stem curving up out of a cutaway
+  // forefoot, and a sheer that is lowest abaft amidships and rises 1.9 m to the stem head. She floats on 32.4 m.
   const X = Loft([
-    [1.60, 0.90, 2.40, 4.60, 1.20],
-    [3.20, 2.20, 5.00, 1.90, 2.20],
-    [3.85, 2.90, 6.60, 0.20, 3.00],
-    [4.00, 3.00, 6.60, 0.10, 3.10],
-    [4.00, 2.90, 6.40, 0.30, 3.00],
-    [3.80, 2.60, 6.20, 0.70, 2.80],
-    [3.20, 1.90, 5.70, 1.50, 2.60],
-    [2.00, 0.90, 5.00, 2.60, 2.40],
-    [0.08, 0.04, 3.60, 4.50, 1.60]], L, TH, 0.5);
+    [1.50, 0.90, 1.00, 5.75, 0.50],
+    [2.45, 1.60, 1.33, 5.35, 0.60],
+    [3.10, 2.10, 1.88, 4.75, 0.80],
+    [3.55, 2.50, 5.00, 1.60, 2.60],
+    [3.85, 2.80, 6.13, 0.50, 3.00],
+    [4.00, 3.00, 6.50, 0.10, 3.10],
+    [4.00, 3.00, 6.60, 0.00, 3.15],
+    [4.00, 3.00, 6.52, 0.10, 3.10],
+    [4.00, 2.95, 6.41, 0.25, 3.00],
+    [3.95, 2.80, 6.29, 0.45, 2.90],
+    [3.80, 2.55, 6.16, 0.70, 2.80],
+    [3.55, 2.20, 6.05, 1.00, 2.70],
+    [3.15, 1.80, 5.90, 1.40, 2.60],
+    [2.60, 1.35, 5.63, 1.95, 2.30],
+    [1.90, 0.85, 5.08, 2.80, 1.50],
+    [1.05, 0.40, 3.80, 4.40, 0.60],
+    [0.10, 0.05, 0.60, 7.90, 0.30]], L, TH, 0.5);
   const DWL = 4.5; X.DWL = DWL;
-  const DECK = 5.95, FDECK = 6.75, BREAK_Y = 9.0, COCKPIT_Z = DECK;
-  const ROOM = { cabin: { y0: -12.3, y1: -6.3, sole: 4.6, ceil: 5.83, top: 6.85, cap: 2.4 }, focsle: { y0: 9.5, y1: 15.0, sole: 4.7, ceil: 6.63, cap: 2.6 }, hold: { y0: -3.5, y1: 8.6, sole: 3.9, ceil: 5.83, cap: 3.1 } };
+  const DECK = 5.95, FDECK = 7.0, BREAK_Y = 9.0, COCKPIT_Z = DECK;
+  const ROOM = { cabin: { y0: -12.3, y1: -6.3, sole: 4.6, ceil: 5.83, top: 6.85, cap: 2.4 }, focsle: { y0: 9.3, y1: 16.0, sole: 4.7, ceil: 6.88, cap: 2.6 }, hold: { y0: -3.5, y1: 8.6, sole: 3.9, ceil: 5.83, cap: 3.1 } };
   const TRUNK = { x: 1.75, y0: -12.4, y1: -6.2, top: DECK + 1.0 };
   const HATCH = { x: 0.9, y0: 4.2, y1: 6.2, h: 0.36 };
-  const SCUT = { x: 0.45, y0: 10.3, y1: 11.3, h: 0.75 };
+  const SCUT = { x: 0.45, y0: 10.0, y1: 11.0, h: 0.8, open: 0.35, sill: 0.1, travel: 0.9 };
+  const COMP = { x0: 0.45, x1: 1.15, sill: 0.1, slot: 0.85, travel: 0.8 };   // the cabin companion: an opening in the trunk's aft wall, a slot in its top over the ladder
+  const STAND = 2.0;   // the height a companion is published clear to: with its slide run forward there is nothing over the opening
+  const GALLEY = { x: 1.25, y: 9.72 };
+  const KIDS = { x: 0.7, y0: 3.0, y1: 3.95, h: 0.45 };
+  const FIFE = 0.6;
   const MASTS = { fore: { y: 7.8, head: 27.5, truck: 33.0, boom: 10.2, boomZ: DECK + 2.3 }, main: { y: -4.5, head: 29.5, truck: 36.5, boom: 16.6, boomZ: DECK + 2.4 } };
   const NEST = { x: 1.4, y: 0.15, z: DECK + 0.14, rise: 0.21, n: 4 };
   const WHEEL = { y: -15.35, z: DECK + 0.85, r: 0.5, box: { y0: -16.3, y1: -15.5, x: 0.5, h: 0.62 } };
   const BINN = { y: -13.3, r: 0.17, h: 1.05 };
-  const BSPRIT = { a: [0, 16.8, FDECK + 1.0], b: [0, 29.0, 9.75] };
+  const QBITT = { x: 1.45, y: -17.0 };
+  const BSPRIT = { a: [0, 16.8, FDECK + 1.2], b: [0, 29.0, 10.7] };
   const sheerAt = (y) => X.sheerZ(X.uOf(y)), wsAt = (y) => X.station(X.uOf(y)).ws;
   const deckHalf = (y, z) => Math.max(0.03, X.halfAtZ(X.uOf(y), z, 1) - 0.02);
-  const roomHalf = (R) => (y) => Math.max(0.2, Math.min(R.cap, X.halfAtZ(X.uOf(y), R.sole, 1) - 0.12));
+  const hullIn = (R, y, z) => Math.min(R.cap, X.halfAtZ(X.uOf(y), z, 1) - 0.12);
+  const roomHalf = (R) => (y) => Math.max(0.2, hullIn(R, y, R.sole));
   const HALF = { cabin: roomHalf(ROOM.cabin), focsle: roomHalf(ROOM.focsle), hold: roomHalf(ROOM.hold) };
   // doryIsoRig.js's offsets table, stern -> bow: [sheer half, bottom half, depth, keel z]; her length 4.5 m
   const DORY_T = [[0.34,0.10,0.56,0.14],[0.60,0.30,0.50,0.06],[0.70,0.37,0.47,0.02],[0.74,0.40,0.46,0.00],[0.75,0.39,0.46,0.00],[0.72,0.35,0.47,0.01],[0.63,0.27,0.49,0.05],[0.45,0.15,0.53,0.14],[0.05,0.025,0.60,0.26]], DORY_L = 4.5;
 
-  // ---- doors -----------------------------------------------------------------------------------------------------
-  const CABIN_DOOR = { x0: 0.45, x1: 1.15, z0: DECK + 0.12, z1: TRUNK.top - 0.10, y: TRUNK.y0, maxDeg: 100 };
-  const SCUT_DOOR = { x0: -0.35, x1: 0.35, z0: FDECK + 0.10, z1: FDECK + SCUT.h, y: SCUT.y0, travel: 0.6 };
-  function doorSpecs() {
-    const w = CABIN_DOOR.x1 - CABIN_DOOR.x0, hy = CABIN_DOOR.y - 0.015, arc = [[q3(CABIN_DOOR.x1), q3(hy)]];
-    for (let k = 0; k <= 8; k++) { const a = (k / 8) * CABIN_DOOR.maxDeg * DEG; arc.push([q3(CABIN_DOOR.x1 - (w + 0.04) * Math.cos(a)), q3(hy - (w + 0.04) * Math.sin(a))]); }
+  // ---- the entrances: two companions, each an opening with no lintel under a slide. Nobody ducks ----------------
+  function doorSpecs() { const cw = COMP.x1 - COMP.x0;
     return [
-      { id: 'cabin_door', kind: 'hinge', face: 'aft', y: CABIN_DOOR.y, x0: CABIN_DOOR.x0, x1: CABIN_DOOR.x1, z0: q3(CABIN_DOOR.z0), z1: q3(CABIN_DOOR.z1), sillZ: q3(CABIN_DOOR.z0),
-        hinge: { x: CABIN_DOOR.x1, y: q3(hy), z0: q3(CABIN_DOOR.z0), z1: q3(CABIN_DOOR.z1), side: 'starboard' }, maxDeg: CABIN_DOOR.maxDeg, swings: 'aft', opensTo: 'aft', clearAt: 0.6, keepClear: arc,
-        leaf: 'doorFaces(t)', lv: 'house', ro: 'wall', clear: { width: q3(w), height: q3(CABIN_DOOR.z1 - CABIN_DOOR.z0) },
-        note: 'the companionway door in the cabin trunk’s aft wall, to starboard of the binnacle: hinged on its outboard jamb, swinging aft. Shut until opened. It is ' + q3(CABIN_DOOR.z1 - CABIN_DOOR.z0) +
-          ' m high over a ' + q3(CABIN_DOOR.z0 - DECK) + ' m sill: a figure ducks through and goes down the ladder inside. keepClear is the swept arc: the leaf’s collider. doorFaces(t) moves both of the ship’s leaves.' },
-      { id: 'focsle_scuttle', kind: 'slide', face: 'aft', y: SCUT_DOOR.y, x0: SCUT_DOOR.x0, x1: SCUT_DOOR.x1, z0: q3(SCUT_DOOR.z0), z1: q3(SCUT_DOOR.z1), sillZ: q3(SCUT_DOOR.z0), travel: SCUT_DOOR.travel, slides: 'forward', clearAt: 0.7,
-        leaf: 'doorFaces(t)', lv: 'top', ro: 'wall', clear: { width: q3(SCUT_DOOR.x1 - SCUT_DOOR.x0), height: q3(SCUT_DOOR.z1 - SCUT_DOOR.z0) },
-        note: 'the fo’c’sle scuttle on the fo’c’sle head: a board in its aft face that lifts out as the slide over it runs forward. The ladder to the fo’c’sle is under it.' }];
+      { id: 'cabin_companion', kind: 'slide', face: 'aft', y: TRUNK.y0, x0: COMP.x0, x1: COMP.x1, z0: q3(DECK + COMP.sill), z1: q3(DECK + COMP.sill + STAND), sillZ: q3(DECK + COMP.sill), travel: COMP.travel, slides: 'forward', clearAt: 0.8,
+        openAbove: true, wallTopZ: q3(TRUNK.top), slot: { x0: COMP.x0, x1: COMP.x1, y0: TRUNK.y0, y1: q3(TRUNK.y0 + COMP.slot) },
+        leaf: 'doorFaces(t)', lv: 'house', ro: 'roof', clear: { width: q3(cw), height: STAND },
+        note: 'the cabin companion, to starboard of the binnacle: an opening in the trunk’s aft wall from a ' + COMP.sill + ' m sill to the trunk’s top, with NO lintel, and over it a slot ' + COMP.slot +
+          ' m long in the trunk’s top, shut by a slide. The slide runs forward and the drop boards come out: a figure then walks in upright, its head in the open slot, and goes down the ladder; it is under the trunk’s top only once the ladder has taken it ' +
+          'below it. z1 is not a lintel: it is the sill plus the ' + STAND + ' m published clear (wallTopZ is where the wall stops, ' + q3(TRUNK.top - DECK - COMP.sill) + ' m over the sill). doorFaces(t) moves both of the ship’s slides.' },
+      { id: 'focsle_scuttle', kind: 'slide', face: 'aft', y: SCUT.y0, x0: -SCUT.open, x1: SCUT.open, z0: q3(FDECK + SCUT.sill), z1: q3(FDECK + SCUT.sill + STAND), sillZ: q3(FDECK + SCUT.sill), travel: SCUT.travel, slides: 'forward', clearAt: 0.8,
+        openAbove: true, wallTopZ: q3(FDECK + SCUT.h), slot: { x0: -SCUT.x, x1: SCUT.x, y0: SCUT.y0, y1: SCUT.y1 },
+        leaf: 'doorFaces(t)', lv: 'top', ro: 'wall', clear: { width: q3(2 * SCUT.open), height: STAND },
+        note: 'the fo’c’sle scuttle on the fo’c’sle head: a box ' + SCUT.h + ' m high whose whole top is a slide and whose aft face is open from a ' + SCUT.sill + ' m sill to the top, with no lintel. Slide forward and boards out, a figure walks in upright and goes down the ladder. z1 as for the cabin companion.' }];
   }
   function leafFaces(B, t) { t = clamp01(t || 0);
     B.sec = 'cabin_leaf';
-    { const a = t * CABIN_DOOR.maxDeg * DEG, w = CABIN_DOOR.x1 - CABIN_DOOR.x0, hx = CABIN_DOOR.x1, hy = CABIN_DOOR.y - 0.04, ax = [-Math.cos(a), -Math.sin(a), 0], ay = [Math.sin(a), -Math.cos(a), 0];
-      const c = [hx + ax[0] * w / 2, hy + ax[1] * w / 2, (CABIN_DOOR.z0 + CABIN_DOOR.z1) / 2];
-      B.box(c, [w / 2, 0.025, (CABIN_DOOR.z1 - CABIN_DOOR.z0) / 2], 'door', 0, 0.03, ax, ay, [0, 0, 1]); }
+    { const s = t * COMP.travel, cx = (COMP.x0 + COMP.x1) / 2, hw = (COMP.x1 - COMP.x0) / 2, h = (TRUNK.top - DECK - COMP.sill) * (1 - t);
+      B.box([cx, TRUNK.y0 + COMP.slot / 2 + s, TRUNK.top + 0.04], [hw + 0.07, COMP.slot / 2 + 0.05, 0.04], 'door', 0.2, 0.03);
+      if (h > 0.03) B.box([cx, TRUNK.y0 - 0.02, DECK + COMP.sill + h / 2], [hw, 0.025, h / 2], 'door', -0.3, 0.03); }   // the drop boards, coming out from the top
     B.sec = 'scuttle_leaf';
-    { const s = t * SCUT_DOOR.travel;   // the slide runs forward; the board in the aft face lifts out with it
+    { const s = t * SCUT.travel, h = (SCUT.h - SCUT.sill) * (1 - t);
       B.box([0, (SCUT.y0 + SCUT.y1) / 2 + s, FDECK + SCUT.h + 0.03], [SCUT.x + 0.04, (SCUT.y1 - SCUT.y0) / 2 + 0.03, 0.03], 'door', 0.2, 0.03);
-      B.box([0, SCUT.y0 - 0.03 + s, (SCUT_DOOR.z0 + SCUT_DOOR.z1) / 2 + 0.25 * t], [(SCUT_DOOR.x1 - SCUT_DOOR.x0) / 2, 0.025, (SCUT_DOOR.z1 - SCUT_DOOR.z0) / 2], 'door', -0.3, 0.03); }
+      if (h > 0.03) B.box([0, SCUT.y0 - 0.02, FDECK + SCUT.sill + h / 2], [SCUT.open, 0.025, h / 2], 'door', -0.3, 0.03); }
   }
 
   // ---- a dory, by the dory rig's own lines: O its keel amidships. inner: the top of a nest, seen into ----
@@ -526,62 +543,87 @@
   function doryOut(t) { t = clamp01(t); const a = nestAt(-1, NEST.n - 1), up = [a[0], a[1], DECK + 2.3], out = [-(wsAt(NEST.y) + 1.25), a[1], DECK + 2.3], dn = [-(wsAt(NEST.y) + 1.25), a[1], DWL + 0.45];
     const seg = t < 0.25 ? [a, up, t / 0.25] : t < 0.6 ? [up, out, (t - 0.25) / 0.35] : [out, dn, (t - 0.6) / 0.4];
     return [0, 1, 2].map((i) => lerp(seg[0][i], seg[1][i], seg[2])); }
-  const FALLS = [[-1.0, MASTS.main.y + 0.3, DECK + 11.0], [-1.0, MASTS.fore.y - 0.3, DECK + 11.0]];   // the dory tackles, on the main and fore rigging
+  // the dory tackles: two blocks on pendants from the spring stay, on the centreline between the masts and clear of both sets of shrouds
+  const FALLS = [[0, -2.6, DECK + 12.0], [0, 5.9, DECK + 12.0]];
+  const springZ = (y) => lerp(MASTS.main.head - 0.5, MASTS.fore.head - 0.5, (y - MASTS.main.y) / (MASTS.fore.y - MASTS.main.y));
+
+  // =================================================================================================================
+  // THE EXTERIOR
+  // =================================================================================================================
+  // a round bar of n sides from p0 to p1 (radius r0 at p0, r1 at p1): each side takes its tone from its own normal
+  function tube(B, p0, p1, r0, r1, n, mat, b, db) { const a = v_norm(v_sub(p1, p0)), up = Math.abs(a[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1], e1 = v_norm(v_cross(a, up)), e2 = v_cross(e1, a);
+    const dir = (t) => [e1[0] * Math.cos(t) + e2[0] * Math.sin(t), e1[1] * Math.cos(t) + e2[1] * Math.sin(t), e1[2] * Math.cos(t) + e2[2] * Math.sin(t)];
+    const P = (c, r, k) => { const d = dir(2 * Math.PI * (k + 0.5) / n); return [c[0] + d[0] * r, c[1] + d[1] * r, c[2] + d[2] * r]; }, c0 = [], c1 = [];
+    for (let k = 0; k < n; k++) { B.face([P(p0, r0, k), P(p0, r0, k + 1), P(p1, r1, k + 1), P(p1, r1, k)], mat, b || 0, db, dir(2 * Math.PI * (k + 1) / n)); c0.push(P(p0, r0, k)); c1.push(P(p1, r1, k)); }
+    B.face(c0, mat, (b || 0) - 0.3, db, [-a[0], -a[1], -a[2]]); B.face(c1, mat, b || 0, db, a); }
+  const coil = (B, x, y, z, r) => { B.prism([x, y], r, z, z + 0.05, 8, 'rope', 0, 0.006); B.prism([x, y], r * 0.45, z + 0.05, z + 0.07, 6, 'deck', -0.6, 0.008); };
+  const barrel = (B, x, y, z) => { B.prism([x, y], [0.27, 0.3], z, z + 0.42, 8, 'wood', -0.2, 0.01, false); B.prism([x, y], [0.3, 0.26], z + 0.42, z + 0.86, 8, 'wood', -0.2, 0.01); B.prism([x, y], 0.31, z + 0.38, z + 0.46, 8, 'iron', 0.5, 0.012, false); };
+  const shroudFeet = (M, s) => [-1.5, -0.6, 0.3].map((dy) => { const yc = M.y + dy; return [s * (wsAt(yc) + 0.03), yc, sheerAt(yc) + 0.03]; });
+  const hounds = (M, s) => [s * 0.22, M.y, M.head - 2.3];
 
   // =================================================================================================================
   // THE EXTERIOR
   // =================================================================================================================
   function build(B) {
-    const NSEG = 40, Y = (u) => X.station(u).y;
+    const NSEG = 80, NPL = 8;
     for (const side of [-1, 1]) for (let i = 0; i < NSEG; i++) { const u0 = i / NSEG, u1 = (i + 1) / NSEG, s0 = X.station(u0), s1 = X.station(u1);
       const fz = (st, z) => Math.max(X.FC, X.fracAtZ(st, z, 0)), szA = s0.kz + s0.dep, szB = s1.kz + s1.dep;
       const band = (fa, fb, mat, b, db) => B.face([X.skin(side, u0, fa[0], 0), X.skin(side, u1, fa[1], 0), X.skin(side, u1, fb[1], 0), X.skin(side, u0, fb[0], 0)], mat, b, db, [side, 0, -0.15]);
       B.sec = 'shell';
       const low = (X.skin(side, u0, X.FC, 0)[2] + X.skin(side, u1, X.FC, 0)[2] + s0.kz + s1.kz) / 4 < DWL;
       B.face([X.skin(side, u0, 0, 0), X.skin(side, u1, 0, 0), X.skin(side, u1, X.FC, 0), X.skin(side, u0, X.FC, 0)], low ? 'bottom' : 'hull', -0.8, 0, [side * 0.4, 0, -1]);
-      const fw = [fz(s0, DWL), fz(s1, DWL)], f1 = [fz(s0, szA - 0.62), fz(s1, szB - 0.62)], f2 = [fz(s0, szA - 0.42), fz(s1, szB - 0.42)];
-      band([X.FC, X.FC], fw, 'bottom', -0.2, 0); band(fw, f1, 'hull', 0, 0); band(f1, f2, 'stripe', 0, 0.01); band(f2, [1, 1], 'hull', 0, 0);
-      // the bulwark's inside and the rail cap
-      const dz0 = s0.y < BREAK_Y - 1e-6 || (s0.y <= BREAK_Y + 1e-6 && s1.y <= BREAK_Y + 1e-6) ? DECK : FDECK, dz1 = s1.y <= BREAK_Y + 1e-6 ? DECK : FDECK, dz = Math.min(dz0, dz1) === DECK && s1.y <= BREAK_Y + 1e-6 ? DECK : (s0.y >= BREAK_Y - 1e-6 ? FDECK : DECK);
-      B.sec = 'bulwark';
-      B.face([[side * deckHalf(s0.y, dz), s0.y, dz], [side * deckHalf(s1.y, dz), s1.y, dz], X.skin(side, u1, 1, 1), X.skin(side, u0, 1, 1)], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]);
+      const fw = [fz(s0, DWL), fz(s1, DWL)], fa = [fz(s0, szA - 1.25), fz(s1, szB - 1.25)], f1 = [fz(s0, szA - 0.62), fz(s1, szB - 0.62)], f2 = [fz(s0, szA - 0.42), fz(s1, szB - 0.42)];
+      // bottom paint to the waterline, the topsides, the wale (a strake one tone up), the sheer stripe, the bulwark
+      band([X.FC, X.FC], fw, 'bottom', -0.2, 0); band(fw, [Math.max(fw[0], fa[0]), Math.max(fw[1], fa[1])], 'hull', 0, 0); band([Math.max(fw[0], fa[0]), Math.max(fw[1], fa[1])], f1, 'wale', 0, 0.004); band(f1, f2, 'stripe', 0, 0.01); band(f2, [1, 1], 'hull', 0, 0);
+      // the rail cap
       B.sec = 'rail';
       B.face([[side * (s0.ws + 0.05), s0.y, szA + 0.03], [side * (s1.ws + 0.05), s1.y, szB + 0.03], [side * Math.max(0, s1.ws - TH - 0.07), s1.y, szB + 0.03], [side * Math.max(0, s0.ws - TH - 0.07), s0.y, szA + 0.03]], 'rail', 0.3, 0.02, [0, 0, 1]);
       B.face([[side * (s0.ws + 0.05), s0.y, szA + 0.03], [side * (s1.ws + 0.05), s1.y, szB + 0.03], [side * (s1.ws + 0.05), s1.y, szB - 0.06], [side * (s0.ws + 0.05), s0.y, szA - 0.06]], 'rail', -0.6, 0.02, [side, 0, 0]);
-      // the deck under it: the main deck abaft the break, the fo'c'sle head before it
+      // the deck and the bulwark's inside: the main deck abaft the break, the fo'c'sle head before it. Where the
+      // stem has risen over the deck's height there is no deck
+      const dz = (s0.y + s1.y) / 2 < BREAK_Y ? DECK : FDECK; if (Math.max(s0.kz, s1.kz) > dz - 0.15) continue;
+      const h0 = deckHalf(s0.y, dz), h1 = deckHalf(s1.y, dz);
+      B.sec = 'bulwark';
+      B.face([[side * h0, s0.y, dz], [side * h1, s1.y, dz], X.skin(side, u1, 1, 1), X.skin(side, u0, 1, 1)], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]);
       B.sec = dz === DECK ? 'deck' : 'fdeck';
-      B.face([[0, s0.y, dz], [side * deckHalf(s0.y, dz), s0.y, dz], [side * deckHalf(s1.y, dz), s1.y, dz], [0, s1.y, dz]], 'deck', (i % 2) ? 0 : 0.12, 0, [0, 0, 1]); }
+      for (let k = 0; k < NPL; k++) { const a = k / NPL, b = (k + 1) / NPL;   // the planks run with her sides; every other strake a tone apart
+        B.face([[side * h0 * a, s0.y, dz], [side * h0 * b, s0.y, dz], [side * h1 * b, s1.y, dz], [side * h1 * a, s1.y, dz]], (k % 2) ? 'deck' : 'deck2', 0, 0, [0, 0, 1]); } }
     B.sec = 'shell';
     B.face([X.skin(-1, 0, 0, 0), X.skin(1, 0, X.FC, 0), X.skin(1, 0, 1, 0), X.skin(-1, 0, 1, 0), X.skin(-1, 0, X.FC, 0)], 'hull', -0.3, 0, [0, -1, 0]);
     B.face([X.skin(-1, 1, 0, 0), X.skin(1, 1, X.FC, 0), X.skin(1, 1, 1, 0), X.skin(-1, 1, 1, 0), X.skin(-1, 1, X.FC, 0)], 'hull', -0.2, 0, [0, 1, 0]);
+    { const st = X.station(0), w = deckHalf(st.y + 0.02, DECK); B.sec = 'bulwark';   // the taffrail's inside
+      B.face([[-w, st.y + TH, DECK], [w, st.y + TH, DECK], [st.ws - TH, st.y + TH, st.kz + st.dep], [-(st.ws - TH), st.y + TH, st.kz + st.dep]], 'bulwark', -0.2, 0.004, [0, 1, 0]); }
     // the break of the fo'c'sle: a bulkhead across the deck, and a flight of steps up it on each side
     B.sec = 'fbreak';
     { const w = deckHalf(BREAK_Y, FDECK); B.face([[-w, BREAK_Y, DECK], [w, BREAK_Y, DECK], [w, BREAK_Y, FDECK], [-w, BREAK_Y, FDECK]], 'bulwark', -0.5, 0.004, [0, -1, 0]); }
     B.sec = 'stairs';
-    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) B.box([s * 1.6, BREAK_Y - 0.14 - 0.24 * (2 - k), DECK + (k + 1) * 0.1], [0.36, 0.12, (k + 1) * 0.1], 'wood', 0.1, 0.01);
-    // the fish hatch: a coaming and a tarpaulined cover
+    { const rise = (FDECK - DECK) / 5; for (const s of [-1, 1]) for (let k = 0; k < 4; k++) B.box([s * 1.6, BREAK_Y - 0.12 - 0.24 * (3 - k), DECK + (k + 1) * rise / 2], [0.36, 0.12, (k + 1) * rise / 2], 'wood', 0.1, 0.01); }
+    // the fish hatch: a coaming and a tarpaulined cover; abaft it the gurry kids, two open pens for the dressing
     B.sec = 'hatch';
     B.box([0, (HATCH.y0 + HATCH.y1) / 2, DECK + HATCH.h / 2], [HATCH.x, (HATCH.y1 - HATCH.y0) / 2, HATCH.h / 2], 'wood', -0.2, 0.01);
     B.box([0, (HATCH.y0 + HATCH.y1) / 2, DECK + HATCH.h + 0.035], [HATCH.x + 0.05, (HATCH.y1 - HATCH.y0) / 2 + 0.05, 0.035], 'canvas', 0, 0.012);
+    B.sec = 'deckfit';
+    for (const s of [-1, 1]) { const cx = s * KIDS.x / 2, cy = (KIDS.y0 + KIDS.y1) / 2, hx = KIDS.x / 2 - 0.02, hy = (KIDS.y1 - KIDS.y0) / 2;
+      B.box([cx, cy, DECK + 0.03], [hx, hy, 0.03], 'iron', 0.8, 0.008);
+      for (const e of [-1, 1]) { B.box([cx + e * hx, cy, DECK + KIDS.h / 2], [0.03, hy, KIDS.h / 2], 'wood', -0.1, 0.01); B.box([cx, cy + e * hy, DECK + KIDS.h / 2], [hx, 0.03, KIDS.h / 2], 'wood', -0.1, 0.01); } }
     // the dories: two nests of four, bows forward, on chocks. The port nest's top dory is the part (dynamic)
     B.sec = 'dory';
     for (const side of [-1, 1]) { for (let k = 0; k < NEST.n; k++) if (!(side === -1 && k === NEST.n - 1)) doryFaces(B, nestAt(side, k), side === 1 && k === NEST.n - 1);
       for (const y of [-1.3, 1.6]) B.box([side * NEST.x, NEST.y + y, DECK + 0.07], [0.55, 0.08, 0.07], 'wood', -0.3, 0.01); }
-    // the cabin trunk: walls, then (role roof) its top, the skylight, the companion slide and the stove pipe
+    // the cabin trunk: walls, then (role roof) its top in three pieces round the companion's slot, the skylight, the stove pipe
     B.sec = 'trunk';
-    { const cx = 0, cy = (TRUNK.y0 + TRUNK.y1) / 2, hy = (TRUNK.y1 - TRUNK.y0) / 2, z0 = DECK, z1 = TRUNK.top - 0.06, x = TRUNK.x;
+    { const cy = (TRUNK.y0 + TRUNK.y1) / 2, z0 = DECK, z1 = TRUNK.top - 0.06, x = TRUNK.x;
       B.face([[-x, TRUNK.y1, z0], [x, TRUNK.y1, z0], [x, TRUNK.y1, z1], [-x, TRUNK.y1, z1]], 'house', -0.2, 0.004, [0, 1, 0]);
       for (const s of [-1, 1]) B.face([[s * x, TRUNK.y0, z0], [s * x, TRUNK.y1, z0], [s * x, TRUNK.y1, z1], [s * x, TRUNK.y0, z1]], 'house', s > 0 ? -0.3 : 0, 0.004, [s, 0, 0]);
-      // the aft wall, round the doorway
-      const D = CABIN_DOOR, yw = TRUNK.y0, wall = (xa, xb, za, zb) => B.face([[xa, yw, za], [xb, yw, za], [xb, yw, zb], [xa, yw, zb]], 'house', -0.5, 0.004, [0, -1, 0]);
-      wall(-x, D.x0, z0, z1); wall(D.x1, x, z0, z1); wall(D.x0, D.x1, z0, D.z0); wall(D.x0, D.x1, D.z1, z1);
+      const yw = TRUNK.y0, wall = (xa, xb, za, zb) => B.face([[xa, yw, za], [xb, yw, za], [xb, yw, zb], [xa, yw, zb]], 'house', -0.5, 0.004, [0, -1, 0]);
+      wall(-x, COMP.x0, z0, z1); wall(COMP.x1, x, z0, z1); wall(COMP.x0, COMP.x1, z0, DECK + COMP.sill);   // no lintel: the opening runs to the top
       for (const s of [-1, 1]) for (const py of [-10.9, -9.3, -7.7]) B.box([s * (x + 0.012), py, DECK + 0.58], [0.012, 0.19, 0.13], 'glass', 0, 0.03);   // the trunk's lights
       B.sec = 'trunk_roof';
-      B.box([cx, cy, TRUNK.top - 0.03], [x + 0.07, hy + 0.07, 0.03], 'canvas', 0, 0.006);
+      const top = (xa, xb, ya, yb) => B.box([(xa + xb) / 2, (ya + yb) / 2, TRUNK.top - 0.03], [(xb - xa) / 2, (yb - ya) / 2, 0.03], 'canvas', 0, 0.006);
+      top(-x - 0.07, COMP.x0 - 0.05, TRUNK.y0 - 0.07, TRUNK.y1 + 0.07); top(COMP.x1 + 0.05, x + 0.07, TRUNK.y0 - 0.07, TRUNK.y1 + 0.07); top(COMP.x0 - 0.05, COMP.x1 + 0.05, TRUNK.y0 + COMP.slot, TRUNK.y1 + 0.07);
       B.box([0, -8.4, TRUNK.top + 0.14], [0.62, 0.78, 0.14], 'wood', 0.1, 0.01); B.box([0, -8.4, TRUNK.top + 0.29], [0.52, 0.68, 0.012], 'glass', 0.4, 0.016);
-      B.box([(D.x0 + D.x1) / 2, TRUNK.y0 + 0.5, TRUNK.top + 0.05], [0.42, 0.55, 0.05], 'wood', 0.2, 0.012);
-      B.prism([-1.2, -11.85], 0.09, TRUNK.top, TRUNK.top + 0.9, 6, 'iron', 0.6, 0.012); }
-    // the wheel box, the wheel on its fore side, the binnacle, the bitts, the main sheet's horse
+      B.prism([-1.2, -11.85], 0.09, TRUNK.top, TRUNK.top + 0.9, 6, 'iron', 0.6, 0.012); void cy; }
+    // the wheel box, the wheel on its fore side, the binnacle, the bitts, the boom crutch, barrels, coils
     B.sec = 'deckfit';
     { const W = WHEEL.box; B.box([0, (W.y0 + W.y1) / 2, DECK + W.h / 2], [W.x, (W.y1 - W.y0) / 2, W.h / 2], 'wood', 0, 0.01);
       const N = 8, hub = [0, WHEEL.y, WHEEL.z]; let prev = null;
@@ -589,54 +631,74 @@
         if (prev) B.bar(prev, p, 0.03, 'wood', 0.3, 0.03, false); if (k < N && k % 2 === 0) B.bar(hub, [hub[0] + (WHEEL.r + 0.1) * Math.cos(a), hub[1], hub[2] + (WHEEL.r + 0.1) * Math.sin(a)], 0.025, 'wood', 0.3, 0.03, false); prev = p; }
       B.bar(hub, [0, W.y0, WHEEL.z], 0.05, 'iron', 0.5, 0.02);
       B.prism([0, BINN.y], [BINN.r, BINN.r * 0.8], DECK, DECK + BINN.h, 6, 'wood', 0.2, 0.012, 'brass');
-      for (const s of [-1, 1]) { B.box([s * 2.55, -17.4, DECK + 0.3], [0.09, 0.09, 0.3], 'wood', 0, 0.012); B.box([s * 3.1, 0.2, DECK + 0.25], [0.08, 0.08, 0.25], 'wood', 0, 0.012); }
-      B.box([0, -18.3, DECK + 0.55], [0.08, 0.08, 0.55], 'wood', 0, 0.012); B.box([0, -18.3, DECK + 1.2], [0.5, 0.09, 0.1], 'wood', 0.2, 0.012); }   // the boom crutch
-    // the fo'c'sle head: the scuttle (its slide and board are the leaf), the windlass, the pawl bitt
+      for (const s of [-1, 1]) { B.box([s * QBITT.x, QBITT.y, DECK + 0.3], [0.09, 0.09, 0.3], 'wood', 0, 0.012); B.box([s * 3.1, 0.2, DECK + 0.25], [0.08, 0.08, 0.25], 'wood', 0, 0.012); }
+      B.box([0, -18.0, DECK + 0.55], [0.08, 0.08, 0.55], 'wood', 0, 0.012); B.box([0, -18.0, DECK + 1.2], [0.5, 0.09, 0.1], 'wood', 0.2, 0.012);   // the boom crutch
+      for (const x of [-1.25, -0.6, 0.6, 1.25]) barrel(B, x, TRUNK.y1 + 0.36, DECK);                                                             // bait and water, lashed to the trunk's fore end
+      // a fife rail round each mast's foot: four posts and a rail, the halyards belayed and coiled down by it
+      for (const k of ['fore', 'main']) { const M = MASTS[k], r = FIFE - 0.08;
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) B.box([sx * r, M.y + sy * r, DECK + 0.4], [0.06, 0.06, 0.4], 'wood', 0, 0.012);
+        for (const sy of [-1, 1]) B.box([0, M.y + sy * r, DECK + 0.82], [r + 0.08, 0.07, 0.04], 'wood', 0.2, 0.014);
+        for (const sx of [-1, 1]) B.box([sx * r, M.y, DECK + 0.82], [0.07, r + 0.08, 0.04], 'wood', 0.2, 0.014); }
+      for (const [x, y] of [[2.6, -3.2], [-2.6, -3.2], [2.7, 6.9], [-2.7, 6.9], [1.5, -14.2], [-1.6, -16.6], [3.0, -8.6], [-3.0, -8.6]]) coil(B, x, y, DECK, 0.3); }
+    // the fo'c'sle head: the scuttle (its slide and boards are the leaf), the galley's stove pipe, the windlass, the pawl bitt
     B.sec = 'scuttle';
-    { const cy = (SCUT.y0 + SCUT.y1) / 2, hy = (SCUT.y1 - SCUT.y0) / 2, z0 = FDECK, z1 = FDECK + SCUT.h, x = SCUT.x, D = SCUT_DOOR;
+    { const z0 = FDECK, z1 = FDECK + SCUT.h, x = SCUT.x;
       B.face([[-x, SCUT.y1, z0], [x, SCUT.y1, z0], [x, SCUT.y1, z1], [-x, SCUT.y1, z1]], 'wood', -0.2, 0.01, [0, 1, 0]);
       for (const s of [-1, 1]) B.face([[s * x, SCUT.y0, z0], [s * x, SCUT.y1, z0], [s * x, SCUT.y1, z1], [s * x, SCUT.y0, z1]], 'wood', s > 0 ? -0.3 : 0, 0.01, [s, 0, 0]);
       const wall = (xa, xb, za, zb) => B.face([[xa, SCUT.y0, za], [xb, SCUT.y0, za], [xb, SCUT.y0, zb], [xa, SCUT.y0, zb]], 'wood', -0.5, 0.01, [0, -1, 0]);
-      wall(-x, D.x0, z0, z1); wall(D.x1, x, z0, z1); wall(D.x0, D.x1, z0, D.z0); }
+      wall(-x, -SCUT.open, z0, z1); wall(SCUT.open, x, z0, z1); wall(-SCUT.open, SCUT.open, z0, FDECK + SCUT.sill); }
     B.sec = 'ffit';
-    B.bar([-0.95, 14.9, FDECK + 0.5], [0.95, 14.9, FDECK + 0.5], 0.2, 'iron', 0.6, 0.012);
-    for (const s of [-1, 1]) B.box([s * 1.05, 14.9, FDECK + 0.4], [0.09, 0.14, 0.4], 'wood', 0, 0.012);
+    B.prism([GALLEY.x, GALLEY.y], 0.09, FDECK, FDECK + 1.0, 6, 'iron', 0.6, 0.012); B.prism([GALLEY.x, GALLEY.y], 0.15, FDECK + 1.0, FDECK + 1.12, 6, 'iron', 0.8, 0.014);
+    tube(B, [-0.95, 14.9, FDECK + 0.5], [0.95, 14.9, FDECK + 0.5], 0.2, 0.2, 8, 'iron', 0.4, 0.012);
+    for (const s of [-1, 1]) { B.box([s * 1.05, 14.9, FDECK + 0.4], [0.09, 0.14, 0.4], 'wood', 0, 0.012); B.box([s * 0.5, 14.9, FDECK + 0.5], [0.05, 0.26, 0.26], 'iron', 0.7, 0.014); }
     B.box([0, 16.4, FDECK + 0.55], [0.13, 0.13, 0.55], 'wood', 0, 0.012);
-    for (const s of [-1, 1]) B.box([s * 1.2, 16.9, sheerAt(16.9) - 0.1], [0.5, 0.1, 0.1], 'wood', 0, 0.012);   // the catheads
+    for (const s of [-1, 1]) B.box([s * (wsAt(16.9) - 0.2), 16.9, sheerAt(16.9) - 0.1], [0.5, 0.1, 0.1], 'wood', 0, 0.012);   // the catheads
+    for (const [x, y] of [[1.4, 13.2], [-1.4, 13.2], [-1.5, 11.6]]) coil(B, x, y, FDECK, 0.28);
     // ---- aloft: masts and topmasts, booms and gaffs with their sails furled, the bowsprit, the standing rigging ----
     for (const k of ['fore', 'main']) { const M = MASTS[k];
       B.sec = 'mast';
-      B.prism([0, M.y], [0.29, 0.2], k === 'fore' ? DECK : DECK, M.head, 8, 'spar', 0.2, 0.012);
+      B.prism([0, M.y], [0.29, 0.2], DECK, M.head, 8, 'spar', 0.2, 0.012);
       B.box([0, M.y + 0.1, M.head - 2.2], [0.45, 0.4, 0.05], 'spar', -0.3, 0.014);                               // the trestle trees
       B.prism([0, M.y + 0.34], [0.14, 0.08], M.head - 2.4, M.truck, 6, 'spar', 0.2, 0.016);
+      for (let j = 0; j < 7; j++) B.prism([0, M.y], 0.33, M.boomZ + 0.9 + j * 0.42, M.boomZ + 0.98 + j * 0.42, 8, 'wood', 0.2, 0.014, false);   // the mast hoops, bunched over the furled sail
+      // the boom, its jaws at the mast; the sail rolled along it; the gaff lowered on the roll, its jaws at the mast too
       B.sec = 'spar';
-      const g = [0, M.y - 0.35, M.boomZ], e = [0, M.y - 0.35 - M.boom, M.boomZ + (k === 'main' ? 0.0 : 0.1)], r = k === 'main' ? 0.17 : 0.14;
-      B.bar(g, e, [r, r * 0.8], 'spar', 0.1, 0.014);
+      const r = k === 'main' ? 0.17 : 0.14, g = [0, M.y - 0.35, M.boomZ], e = [0, M.y - 0.35 - M.boom, M.boomZ + 0.1];
+      tube(B, g, e, r, r * 0.8, 8, 'spar', 0.1, 0.014);
+      for (const s of [-1, 1]) B.box([s * 0.32, M.y - 0.2, M.boomZ], [0.05, 0.3, 0.09], 'spar', -0.2, 0.016);
+      const rr = k === 'main' ? 0.3 : 0.25, a0 = [0, g[1] - 0.5, g[2] + r + rr * 0.9], a1 = [0, e[1] + 1.6, e[2] + r * 0.8 + rr * 0.65], gl = M.boom * 0.62;
+      const g0 = [0, M.y - 0.4, a0[2] + rr + 0.16], g1 = [0, M.y - 0.4 - gl, lerp(a0[2], a1[2], gl / (a0[1] - a1[1])) + rr * 0.8 + 0.2];
+      tube(B, g0, [0, g1[1] - 0.9, g1[2] + 0.12], 0.12, 0.08, 8, 'spar', 0.3, 0.022);
+      for (const s of [-1, 1]) B.box([s * 0.32, M.y - 0.22, g0[2]], [0.05, 0.28, 0.08], 'spar', -0.2, 0.022);
       B.sec = 'sailroll';
-      const rr = k === 'main' ? 0.34 : 0.28, a0 = [0, g[1] - 0.5, g[2] + r + rr], a1 = [0, e[1] + 1.2, e[2] + r + rr * 0.8];
-      B.bar(a0, a1, [rr, rr * 0.75], 'sail', 0.2, 0.016);
-      B.bar([0, a0[1] + 0.3, a0[2] + rr + 0.09], [0, a1[1] + 2.0, a1[2] + rr * 0.8 + 0.09], [0.1, 0.07], 'spar', 0.3, 0.02);   // the gaff, lowered on the furled sail
-      const n = k === 'main' ? 9 : 6; for (let j = 0; j < n; j++) { const f = (j + 0.5) / n, c = [0, lerp(a0[1], a1[1], f), lerp(a0[2], a1[2], f)], q = lerp(rr, rr * 0.75, f);
-        B.box(c, [q + 0.02, 0.05, q + 0.02], 'rope', 0, 0.022); }   // the gaskets
-      // shrouds, three a side, hounds to chainplates at the rail
-      B.sec = 'wire';
-      for (const s of [-1, 1]) for (const dy of [-1.5, -0.6, 0.3]) { const yc = M.y + dy; B.bar([s * 0.22, M.y, M.head - 2.3], [s * (wsAt(yc) + 0.03), yc, sheerAt(yc) + 0.03], 0.03, 'wire', 0, 0.02, false); } }
+      tube(B, a0, a1, rr, rr * 0.7, 10, 'sail', 0, 0.016);
+      const n = k === 'main' ? 9 : 6; for (let j = 0; j < n; j++) { const f = (j + 0.5) / n, c = [0, lerp(a0[1], a1[1], f), lerp(a0[2], a1[2], f)], q = lerp(rr, rr * 0.7, f) + 0.015;
+        tube(B, [c[0], c[1] - 0.05, c[2]], [c[0], c[1] + 0.05, c[2]], q, q, 10, 'rope', 0, 0.022); }   // the gaskets
+      // the shrouds, three a side, hounds to deadeyes at the rail; ratlines across them; lanyards between the deadeyes
+      for (const s of [-1, 1]) { const top = hounds(M, s), feet = shroudFeet(M, s), at = (j, t) => [0, 1, 2].map((i) => lerp(feet[j][i], top[i], t));
+        B.sec = 'wire';
+        for (let j = 0; j < 3; j++) { B.bar(at(j, 0.06), top, 0.03, 'wire', 0, 0.02, false);
+          B.box(at(j, 0.012), [0.085, 0.085, 0.1], 'iron', 0.3, 0.024); B.box(at(j, 0.052), [0.085, 0.085, 0.1], 'iron', 0.3, 0.024); B.bar(at(j, 0.012), at(j, 0.052), 0.03, 'rope', -0.5, 0.022, false); }
+        B.box([s * (wsAt(M.y - 0.6) + 0.12), M.y - 0.6, sheerAt(M.y - 0.6) - 0.1], [0.14, 1.15, 0.04], 'wood', -0.2, 0.014);                     // the channel
+        B.sec = 'ratline';
+        const span = top[2] - feet[0][2]; for (let h = 1.7; h < span * 0.86; h += 0.42) { const t = h / span; B.bar(at(0, t), at(2, t), 0.018, 'ratline', 0, 0.018, false); } } }
     B.sec = 'spar';
-    B.bar(BSPRIT.a, BSPRIT.b, [0.24, 0.12], 'spar', 0.2, 0.014);
-    { const jb0 = [0, 17.3, FDECK + 1.15], jb1 = [0, 9.3, FDECK + 1.75]; B.bar(jb0, jb1, 0.1, 'spar', 0.1, 0.016);    // the jumbo's boom
+    tube(B, BSPRIT.a, BSPRIT.b, 0.24, 0.12, 8, 'spar', 0.2, 0.014);
+    { const jb0 = [0, 16.2, FDECK + 1.5], jb1 = [0, 9.3, FDECK + 1.95]; tube(B, jb0, jb1, 0.1, 0.09, 6, 'spar', 0.1, 0.016);    // the jumbo's boom
       B.sec = 'sailroll';
-      B.bar([0, 16.6, FDECK + 1.42], [0, 10.4, FDECK + 1.9], [0.2, 0.16], 'sail', 0.2, 0.018);
-      const p = (f) => [0, lerp(BSPRIT.a[1], BSPRIT.b[1], f), lerp(BSPRIT.a[2], BSPRIT.b[2], f)]; const j0 = p(0.36), j1 = p(0.9); j0[2] += 0.36; j1[2] += 0.26;
-      B.bar(j0, j1, [0.19, 0.13], 'sail', 0.2, 0.018); }
+      tube(B, [0, 15.8, FDECK + 1.76], [0, 10.4, FDECK + 2.12], 0.18, 0.14, 8, 'sail', 0, 0.018);
+      const p = (f) => [0, lerp(BSPRIT.a[1], BSPRIT.b[1], f), lerp(BSPRIT.a[2], BSPRIT.b[2], f)]; const j0 = p(0.36), j1 = p(0.9); j0[2] += 0.38; j1[2] += 0.26;
+      tube(B, j0, j1, 0.17, 0.12, 8, 'sail', 0, 0.018);
+      for (const f of [0.2, 0.5, 0.8]) { const c = [0, lerp(j0[1], j1[1], f), lerp(j0[2], j1[2], f)], q = lerp(0.17, 0.12, f) + 0.015; tube(B, [0, c[1] - 0.05, c[2] - 0.012], [0, c[1] + 0.05, c[2] + 0.012], q, q, 8, 'rope', 0, 0.022); } }
     B.sec = 'wire';
-    { const F = MASTS.fore, M = MASTS.main, end = BSPRIT.b, stemHead = [0, 19.9, sheerAt(19.9)];
+    { const F = MASTS.fore, M = MASTS.main, end = BSPRIT.b;
       B.bar([0, F.y + 0.3, F.head - 2.2], [0, lerp(BSPRIT.a[1], BSPRIT.b[1], 0.3), lerp(BSPRIT.a[2], BSPRIT.b[2], 0.3) + 0.2], 0.03, 'wire', 0, 0.02, false);   // the forestay (the jumbo's)
       B.bar([0, F.y + 0.3, F.head - 0.6], [0, end[1] - 0.4, end[2] + 0.1], 0.03, 'wire', 0, 0.02, false);                                                        // the jib stay
       B.bar([0, F.y + 0.34, F.truck - 0.3], [0, end[1] - 0.1, end[2] + 0.1], 0.03, 'wire', 0, 0.02, false);                                                      // the fore topmast stay
       B.bar([0, F.y, F.head - 0.5], [0, M.y, M.head - 0.5], 0.03, 'wire', 0, 0.02, false);                                                                       // the spring stay
       B.bar([0, M.y + 0.34, M.truck - 0.3], [0, F.y + 0.3, F.head - 0.3], 0.03, 'wire', 0, 0.02, false);                                                         // the main topmast stay
-      B.bar([0, end[1] - 0.3, end[2] - 0.12], [0, 19.6, DWL + 0.7], 0.035, 'iron', 0.5, 0.02, false);                                                            // the bobstay
-      void stemHead; }
+      B.bar([0, end[1] - 0.3, end[2] - 0.12], [0, 17.9, 5.05], 0.035, 'iron', 0.5, 0.02, false);                                                                 // the bobstay
+      for (const s of [-1, 1]) B.bar([0, end[1] - 0.5, end[2]], [s * (wsAt(16.9) + 0.25), 16.9, sheerAt(16.9) - 0.1], 0.03, 'wire', 0, 0.02, false); }           // the bowsprit shrouds, to the catheads
     // the lamps: the sidelights in the fore rigging, a stern lamp on the crutch
     B.sec = 'lamp';
     for (const s of [-1, 1]) B.box(LAMPS[s < 0 ? 'port' : 'starboard'], [0.1, 0.16, 0.14], s < 0 ? 'lamp_red' : 'lamp_green', 0.5, 0.03);
@@ -644,39 +706,51 @@
   }
   const LAMPS = (() => { const yc = MASTS.fore.y - 0.6, f = 0.18, top = [0.22, MASTS.fore.y, MASTS.fore.head - 2.3], foot = [wsAt(yc) + 0.03, yc, sheerAt(yc) + 0.03];
     const at = (s) => [s * (lerp(foot[0], top[0], f) + 0.08), lerp(foot[1], top[1], f), lerp(foot[2], top[2], f)];
-    return { port: at(-1), starboard: at(1), stern: [0, -18.3, DECK + 1.45] }; })();
+    return { port: at(-1), starboard: at(1), stern: [0, -18.0, DECK + 1.45] }; })();
   function dynamic(B, s) {
     B.sec = 'dory_out'; B.tag = TAG_DORY;
     const t = clamp01(s.dory == null ? 0 : +s.dory), O = t > 0 ? doryOut(t) : nestAt(-1, NEST.n - 1);
     doryFaces(B, O, true);
-    if (t > 0.02) for (const [k, f] of [[0, -1.7], [1, 1.7]]) B.bar(FALLS[k], [O[0], O[1] + f, O[2] + 0.5], 0.03, 'rope', 0, 0.02, false);
+    if (t > 0.02) for (const [k, f] of [[0, -1.7], [1, 1.7]]) { B.bar([0, FALLS[k][1], springZ(FALLS[k][1])], FALLS[k], 0.03, 'wire', 0, 0.02, false); B.box(FALLS[k], [0.07, 0.07, 0.1], 'wood', 0, 0.03); B.bar(FALLS[k], [O[0], O[1] + f, O[2] + 0.5], 0.03, 'rope', 0, 0.02, false); }
     B.tag = null;
   }
 
   // =================================================================================================================
   // THE ROOMS (interiorFaces): every face's normal points to where it is seen from
   // =================================================================================================================
-  function roomShell(B, pre, R, half, n) {
-    for (let i = 0; i < n; i++) { const ya = lerp(R.y0, R.y1, i / n), yb = lerp(R.y0, R.y1, (i + 1) / n), wa = half(ya), wb = half(yb);
-      B.sec = pre + '_floor'; B.face([[-wa, ya, R.sole], [wa, ya, R.sole], [wb, yb, R.sole], [-wb, yb, R.sole]], 'r_sole', (i % 2) ? 0 : 0.15, 0, [0, 0, 1]);
+  // a room's shell. zs are heights from its sole to its deckhead: between zs[k] and zs[k+1] the room is as wide as the
+  // planking's inside at zs[k], so it steps out as the ship flares and every ledge is a place for a bunk
+  const stepHalf = (R, zs, k) => (y) => { let w = 0.2; for (let j = 0; j <= k; j++) w = Math.max(w, hullIn(R, y, zs[j])); return w; };
+  function roomShell(B, pre, R, half, n, zs) { zs = zs || [R.sole, R.ceil];
+    for (let k = 0; k + 1 < zs.length; k++) { const hk = zs.length > 2 ? stepHalf(R, zs, k) : half, hn = k + 2 < zs.length ? stepHalf(R, zs, k + 1) : null;
+      for (let i = 0; i < n; i++) { const ya = lerp(R.y0, R.y1, i / n), yb = lerp(R.y0, R.y1, (i + 1) / n), wa = hk(ya), wb = hk(yb);
+        if (k === 0) { B.sec = pre + '_floor'; B.face([[-wa, ya, R.sole], [wa, ya, R.sole], [wb, yb, R.sole], [-wb, yb, R.sole]], 'r_sole', (i % 2) ? 0 : 0.15, 0, [0, 0, 1]); }
+        B.sec = pre + '_lining';
+        for (const s of [-1, 1]) { B.face([[s * wa, ya, zs[k]], [s * wb, yb, zs[k]], [s * wb, yb, zs[k + 1]], [s * wa, ya, zs[k + 1]]], 'r_wall', -0.3, 0, [-s, 0, 0]);
+          if (hn) B.face([[s * wa, ya, zs[k + 1]], [s * wb, yb, zs[k + 1]], [s * hn(yb), yb, zs[k + 1]], [s * hn(ya), ya, zs[k + 1]]], 'r_wall', 0.2, 0, [0, 0, 1]); } }
       B.sec = pre + '_lining';
-      for (const s of [-1, 1]) B.face([[s * wa, ya, R.sole], [s * wb, yb, R.sole], [s * wb, yb, R.ceil], [s * wa, ya, R.ceil]], 'r_wall', -0.3, 0, [-s, 0, 0]); }
-    B.sec = pre + '_lining';
-    const w0 = half(R.y0), w1 = half(R.y1);
-    B.face([[-w0, R.y0, R.sole], [w0, R.y0, R.sole], [w0, R.y0, R.ceil], [-w0, R.y0, R.ceil]], 'r_wall', 0, 0, [0, 1, 0]);
-    B.face([[-w1, R.y1, R.sole], [w1, R.y1, R.sole], [w1, R.y1, R.ceil], [-w1, R.y1, R.ceil]], 'r_wall', -0.6, 0, [0, -1, 0]);
+      const w0 = hk(R.y0), w1 = hk(R.y1);
+      B.face([[-w0, R.y0, zs[k]], [w0, R.y0, zs[k]], [w0, R.y0, zs[k + 1]], [-w0, R.y0, zs[k + 1]]], 'r_wall', 0, 0, [0, 1, 0]);
+      B.face([[-w1, R.y1, zs[k]], [w1, R.y1, zs[k]], [w1, R.y1, zs[k + 1]], [-w1, R.y1, zs[k + 1]]], 'r_wall', -0.6, 0, [0, -1, 0]); }
   }
   const BERTHS = [];   // { id, room, level, side, y0, y1, x0, x1, top, deckhead }
-  // a berth: a box, a mattress, a pillow at its head. along 'y' it lies fore and aft with its head forward; along
-  // 'x' it lies athwartships with its head to port (the walk writer's mid-berth)
-  function berth(B, pre, id, R, xa, xb, y0, y1, top, deckhead, along) {
+  // a berth: a box (or, in a tier, a board on the ship's side), a mattress, a pillow at its head. along 'y' it lies
+  // fore and aft with its head forward; along 'x' it lies athwartships with its head to port
+  function berth(B, pre, id, R, xa, xb, y0, y1, top, deckhead, along, slab) {
     B.sec = pre + '_fit';
-    B.box([(xa + xb) / 2, (y0 + y1) / 2, (R.sole + top - 0.1) / 2], [(xb - xa) / 2, (y1 - y0) / 2, (top - 0.1 - R.sole) / 2], 'r_wood', -0.2, 0.004);
+    if (slab) B.box([(xa + xb) / 2, (y0 + y1) / 2, top - 0.13], [(xb - xa) / 2, (y1 - y0) / 2, 0.03], 'r_wood', -0.2, 0.004);
+    else B.box([(xa + xb) / 2, (y0 + y1) / 2, (R.sole + top - 0.1) / 2], [(xb - xa) / 2, (y1 - y0) / 2, (top - 0.1 - R.sole) / 2], 'r_wood', -0.2, 0.004);
     B.box([(xa + xb) / 2, (y0 + y1) / 2, top - 0.05], [(xb - xa) / 2 - 0.03, (y1 - y0) / 2 - 0.03, 0.05], 'r_cloth', 0.2, 0.008);
     if (along === 'x') B.box([xa + 0.25, (y0 + y1) / 2, top + 0.04], [0.16, (y1 - y0) / 2 - 0.1, 0.04], 'r_pillow', 0.3, 0.012);
-    else B.box([(xa + xb) / 2, y1 - 0.25, top + 0.04], [(xb - xa) / 2 - 0.1, 0.16, 0.04], 'r_pillow', 0.3, 0.012);
-    if (!BERTHS.some((b) => b.id === id)) BERTHS.push({ id, pre, x0: q3(xa), x1: q3(xb), y0, y1, top, deckhead, along }); }
-  const sideBerth = (B, pre, id, R, half, side, y0, y1, top) => { const w = Math.min(half(y0), half(y1)) - 0.02; berth(B, pre, id, R, side > 0 ? w - 0.68 : -w, side > 0 ? w : -(w - 0.68), y0, y1, top, R.ceil, 'y'); };
+    else B.box([(xa + xb) / 2, y1 - 0.25, top + 0.04], [Math.max(0.08, (xb - xa) / 2 - 0.1), 0.16, 0.04], 'r_pillow', 0.3, 0.012);
+    if (!BERTHS.some((b) => b.id === id)) BERTHS.push({ id, pre, x0: q3(xa), x1: q3(xb), y0, y1, top, deckhead, along, tier: slab ? (top - R.sole > 1 ? 'upper' : 'lower') : null }); }
+  // the fo'c'sle's bunks: two tiers down each side, each against the planking at its own height
+  const FOC_Z = [ROOM.focsle.sole, ROOM.focsle.sole + 0.32, ROOM.focsle.sole + 1.12, ROOM.focsle.ceil], TIER = { lower: 0.5, upper: 1.3, width: 0.68, y0: 10.25, len: 1.85, gap: 0.05, n: 3 };
+  const bunkOut = (ya, yb, top) => Math.min(hullIn(ROOM.focsle, ya, top - 0.16), hullIn(ROOM.focsle, yb, top - 0.16)) - 0.02;
+  const bunkIn = (ya, yb, top) => Math.max(0.1, bunkOut(ya, yb, top) - TIER.width);
+  function tierBerth(B, id, side, ya, yb, top, deckhead, board) { const R = ROOM.focsle, xo = bunkOut(ya, yb, top), xi = bunkIn(ya, yb, top);
+    berth(B, 'focsle', id, R, side > 0 ? xi : -xo, side > 0 ? xo : -xi, ya, yb, top, deckhead, 'y', true);
+    if (board) B.box([side * (xi + 0.02), (ya + yb) / 2, top - 0.02], [0.02, (yb - ya) / 2, 0.14], 'r_wood', 0.1, 0.006); }   // the bunk board
   function ladder(B, pre, x, yTop, yFoot, zTop, zFoot) { B.sec = pre + '_fit';
     for (const s of [-1, 1]) B.bar([x + s * 0.22, yTop, zTop], [x + s * 0.22, yFoot, zFoot + 0.05], 0.03, 'r_wood', 0, 0.02);
     for (let k = 1; k <= 4; k++) { const f = k / 5; B.box([x, lerp(yTop, yFoot, f), lerp(zTop, zFoot, f)], [0.22, 0.07, 0.02], 'r_wood', 0.3, 0.02); } }
@@ -692,15 +766,17 @@
       B.box([0, -9.1, R.sole + 0.36], [0.05, 0.05, 0.36], 'r_wood', -0.3, 0.004); B.box([0, -9.1, R.sole + 0.74], [0.35, 0.7, 0.025], 'r_wood', 0.3, 0.008);   // the table
       B.box([-1.2, -11.85, R.sole + 0.35], [0.3, 0.26, 0.35], 'r_iron', 0.6, 0.006); B.prism([-1.2, -11.85], 0.07, R.sole + 0.7, R.top - 0.02, 6, 'r_iron', 0.6, 0.008, false);   // the stove and its pipe
       { const w = Math.min(h(-11.2), h(-7.6)) - 0.02; for (const s of [-1, 1]) B.box([s * (w - 0.3), -9.4, R.sole + 0.22], [0.3, 1.8, 0.22], 'r_wood', -0.1, 0.004); }   // the settee lockers down each side
-      ladder(B, 'cabin', 0.8, -12.15, -11.6, DECK - 0.15, R.sole); }
-    // ---- the fo'c'sle: berths down each side of the bows, the scuttle's ladder ----
-    { const R = ROOM.focsle, h = HALF.focsle; roomShell(B, 'focsle', R, h, 5);
-      sideBerth(B, 'focsle', 'berth_focsle_port_aft', R, h, -1, 9.8, 11.8, R.sole + 0.55); sideBerth(B, 'focsle', 'berth_focsle_star_aft', R, h, 1, 9.8, 11.8, R.sole + 0.55);
-      sideBerth(B, 'focsle', 'berth_focsle_port_fwd', R, h, -1, 12.0, 13.9, R.sole + 0.55); sideBerth(B, 'focsle', 'berth_focsle_star_fwd', R, h, 1, 12.0, 13.9, R.sole + 0.55);
+      ladder(B, 'cabin', (COMP.x0 + COMP.x1) / 2, -12.2, -11.6, DECK - 0.15, R.sole); }
+    // ---- the fo'c'sle: the galley at its after end, twelve bunks in two tiers down the sides, the scuttle's ladder ----
+    { const R = ROOM.focsle; roomShell(B, 'focsle', R, null, 12, FOC_Z);
+      for (const s of [-1, 1]) for (let j = 0; j < TIER.n; j++) { const ya = TIER.y0 + j * (TIER.len + TIER.gap), yb = ya + TIER.len, nm = 'berth_focsle_' + (s < 0 ? 'port' : 'star') + '_' + (j + 1);
+        tierBerth(B, nm + '_lower', s, ya, yb, R.sole + TIER.lower, R.sole + TIER.upper - 0.16, false); tierBerth(B, nm + '_upper', s, ya, yb, R.sole + TIER.upper, R.ceil, true); }
       B.sec = 'focsle_fit';
-      B.box([0, 14.45, R.sole + 0.36], [0.3, 0.3, 0.36], 'r_wood', 0.2, 0.006);                                                   // the triangle table in the eyes
-      B.prism([0, 14.45], 0.06, R.sole + 0.72, R.ceil - 0.02, 6, 'r_iron', 0.6, 0.008, false);                                    // the pawl bitt's foot through it
-      ladder(B, 'focsle', 0, 10.4, 11.0, FDECK - 0.15, R.sole); }
+      B.box([GALLEY.x, GALLEY.y, R.sole + 0.4], [0.3, 0.28, 0.4], 'r_iron', 0.6, 0.006); B.box([GALLEY.x, GALLEY.y, R.sole + 0.82], [0.33, 0.31, 0.02], 'r_iron', 1.2, 0.008);   // the galley stove
+      B.prism([GALLEY.x, GALLEY.y + 0.12], 0.07, R.sole + 0.84, R.ceil - 0.02, 6, 'r_iron', 0.6, 0.008, false);
+      B.box([GALLEY.x - 0.05, GALLEY.y - 0.1, R.sole + 0.93], [0.12, 0.12, 0.09], 'r_iron', 1.6, 0.01);                                                                          // the kettle
+      B.box([-GALLEY.x, GALLEY.y, R.sole + 0.45], [0.32, 0.28, 0.45], 'r_wood', -0.1, 0.006); B.box([-GALLEY.x, GALLEY.y, R.sole + 0.92], [0.34, 0.3, 0.02], 'r_pine', 0.3, 0.008); // the cook's dresser
+      ladder(B, 'focsle', 0, SCUT.y0 + 0.15, 11.05, FDECK - 0.15, R.sole); }
     // ---- the fish hold: pens of pound boards either side of a centre alley, salt and fish in them, the foremast ----
     { const R = ROOM.hold, h = HALF.hold; roomShell(B, 'hold', R, h, 8);
       B.sec = 'hold_fit';
@@ -721,14 +797,14 @@
     { id: 'spruce-green', label: 'SPRUCE GREEN', note: 'A dark green hull, a yellow stripe, a red bottom, white inside, white dories.', hull: GREEN, stripe: OCHRE, bottom: RED, inside: WHITE, dory: WHITE, dgun: GREEN },
   ];
   const mats = (P) => ({ hull: { ramp: P.hull, off: 0, dith: 0 }, stripe: { ramp: P.stripe, off: 1, dith: 0 }, bottom: { ramp: P.bottom, off: 0, dith: 0 }, bulwark: { ramp: P.inside, off: 0, dith: 0 }, house: { ramp: P.inside, off: 0, dith: 0 },
-    rail: { ramp: OAK, off: 0, dith: 0 }, deck: { ramp: PINE, off: 1, dith: 0 }, wood: { ramp: OAK, off: -1, dith: 0 }, door: { ramp: OAK, off: 0, dith: 0 }, canvas: { ramp: GREY, off: 1, dith: 0 }, glass: { ramp: GLAS, off: 0, dith: 0 },
-    spar: { ramp: OAK, off: 1, dith: 0 }, sail: { ramp: CREAM, off: 0, dith: 0 }, rope: { ramp: ROPE, off: -1, dith: 0 }, wire: { ramp: MOTO, off: -1, dith: 0 }, iron: { ramp: IRON, off: -2, dith: 0 }, brass: { ramp: OCHRE, off: 1, dith: 0 },
+    rail: { ramp: OAK, off: 0, dith: 0 }, deck: { ramp: PINE, off: 1, dith: 0 }, deck2: { ramp: PINE, off: 0, dith: 0 }, wale: { ramp: P.hull, off: 1, dith: 0 }, ratline: { ramp: MOTO, off: 0, dith: 0 }, wood: { ramp: OAK, off: -1, dith: 0 }, door: { ramp: OAK, off: 0, dith: 0 }, canvas: { ramp: GREY, off: 1, dith: 0 }, glass: { ramp: GLAS, off: 0, dith: 0 },
+    spar: { ramp: OAK, off: 1, dith: 0 }, sail: { ramp: CREAM, off: -2, dith: 0 }, rope: { ramp: ROPE, off: -1, dith: 0 }, wire: { ramp: MOTO, off: -1, dith: 0 }, iron: { ramp: IRON, off: -2, dith: 0 }, brass: { ramp: OCHRE, off: 1, dith: 0 },
     dory: { ramp: P.dory, off: 0, dith: 0 }, dory_in: { ramp: P.dory, off: -1, dith: 0 }, dory_gun: { ramp: P.dgun, off: 1, dith: 0 }, lamp_red: { ramp: RED, off: 2, dith: 0 }, lamp_green: { ramp: GREEN, off: 2, dith: 0 },
     r_sole: { ramp: WOOD, off: 0, dith: 0 }, r_wall: { ramp: WOOD, off: 1, dith: 0 }, r_white: { ramp: WHITE, off: 0, dith: 0 }, r_wood: { ramp: OAK, off: -1, dith: 0 }, r_pine: { ramp: PINE, off: 0, dith: 0 }, r_cloth: { ramp: GREY, off: 1, dith: 0 },
     r_pillow: { ramp: CREAM, off: 0, dith: 0 }, r_iron: { ramp: IRON, off: -2, dith: 0 }, r_salt: { ramp: WHITE, off: -1, dith: 0 }, r_fish: { ramp: GREY, off: 2, dith: 0 } });
   const SECTIONS = { shell: ['hull', 'shell'], bulwark: ['hull', 'lining'], rail: ['hull', 'trim'], deck: ['main_deck', 'floor'], stairs: ['main_deck', 'fit'], hatch: ['main_deck', 'part'], dory: ['main_deck', 'part'], dory_out: ['main_deck', 'part'],
-    trunk: ['house', 'wall'], trunk_roof: ['house', 'roof'], cabin_leaf: ['house', 'wall'], deckfit: ['main_deck', 'fit'], fdeck: ['top', 'floor'], fbreak: ['top', 'wall'], scuttle: ['top', 'wall'], scuttle_leaf: ['top', 'wall'], ffit: ['top', 'fit'],
-    mast: ['rigging', 'rig'], spar: ['rigging', 'rig'], sailroll: ['rigging', 'rig'], wire: ['rigging', 'rig'], lamp: ['rigging', 'fit'],
+    trunk: ['house', 'wall'], trunk_roof: ['house', 'roof'], cabin_leaf: ['house', 'roof'], deckfit: ['main_deck', 'fit'], fdeck: ['top', 'floor'], fbreak: ['top', 'wall'], scuttle: ['top', 'wall'], scuttle_leaf: ['top', 'wall'], ffit: ['top', 'fit'],
+    mast: ['rigging', 'rig'], spar: ['rigging', 'rig'], sailroll: ['rigging', 'rig'], wire: ['rigging', 'rig'], ratline: ['rigging', 'rig'], lamp: ['rigging', 'fit'],
     cabin_floor: ['house', 'floor'], cabin_lining: ['house', 'lining'], cabin_fit: ['house', 'fit'], focsle_floor: ['foredeck', 'floor'], focsle_lining: ['foredeck', 'lining'], focsle_fit: ['foredeck', 'fit'],
     hold_floor: ['below', 'floor'], hold_lining: ['below', 'lining'], hold_fit: ['below', 'fit'] };
   const STATES = { dory: '0..1: the port nest’s top dory: 0 nested, 0.25 lifted off the nest, 0.6 swung out over the rail, 1 hanging on its falls just over the water (tag ' + TAG_DORY + ')',
@@ -747,7 +823,8 @@
   function dyn(s) { const B = Builder(); dynamic(B, s); return B.out; }
   const _F = F.map((f) => tagged(f, false)), _R = RF.map((f) => tagged(f, true));
   function faceList(state, tower) { const out = _F.map((f) => Object.assign({}, f, { v: f.v.map((p) => p.slice()) })); for (const f of dyn(stateOf(state))) out.push(tagged(f, false)); return out; }
-  function partFaces(id, state) { return id === 'dory' ? dyn(stateOf(state)).filter((f) => f.tag === TAG_DORY).map((f) => tagged(f, false)) : []; }
+  function partFaces(id, state) { if (id === 'spars') return _F.filter((f) => f.lv === LV.rigging).map((f) => Object.assign({}, f, { v: f.v.map((p) => p.slice()) }));
+    return id === 'dory' ? dyn(stateOf(state)).filter((f) => f.tag === TAG_DORY).map((f) => tagged(f, false)) : []; }
   const interiorFaces = () => _R.map((f) => Object.assign({}, f, { v: f.v.map((p) => p.slice()) }));
   function doorFaces(t) { const B = Builder(); leafFaces(B, t); return B.out.map((f) => tagged(f, false)); }
   // every room vertex inside the shell: inside the planking at its height, over the keel, and under its own deckhead
@@ -780,14 +857,19 @@
       levels: JSON.parse(JSON.stringify(LEVELS)), cutaway: JSON.parse(JSON.stringify(CUTAWAY)), door: doors[0], doors,
       parts: [{ id: 'dory', group: 'tag', tag: TAG_DORY, state: 'dory', lv: 'main_deck', ro: 'part', nested: v3(nestAt(-1, NEST.n - 1)), over: v3(doryOut(1)), falls: FALLS.map(v3), length: DORY_L,
         note: 'the port nest’s top dory and, once it has left the nest, its two falls. Her lines are doryIsoRig.js’s. Seven more lie nested: three under her and four to starboard (fixed).' },
+        { id: 'spars', group: 'level', level: 'rigging', lv: 'rigging', ro: 'rig', note: 'everything aloft: partFaces(\'spars\') is the rigging level whole, render(dir, { only: \'spars\' }) paints it alone and { only: \'hull\' } paints her without it. No face of it moves.' },
         { id: 'wheel', group: 'fixed', lv: 'main_deck', ro: 'fit', hub: v3([0, WHEEL.y, WHEEL.z]), axis: [0, 1, 0], radius: WHEEL.r, note: 'the wheel on the fore side of the wheel box. Fixed: there is no steer state.' }],
       states: Object.assign({}, STATES),
       spars: { masts: { fore: MASTS.fore, main: MASTS.main }, bowsprit: { heel: v3(BSPRIT.a), end: v3(BSPRIT.b) }, sails: 'furled only: foresail, mainsail, jumbo, jib', lamps: { port: v3(LAMPS.port), starboard: v3(LAMPS.starboard), stern: v3(LAMPS.stern) } } };
   }
   const poseOf = (opts) => { const rk = opts.rock ? rockMotion(opts.frame || 0) : { roll: 0, pitch: 0, heave: 0 };
     return Object.assign({}, opts, { roll: (opts.roll || 0) + rk.roll, pitch: (opts.pitch || 0) + rk.pitch, heave: (opts.heave || 0) + rk.heave }); };
+  // opts.only: 'hull' draws her without the rigging level, 'spars' the rigging level alone (masts, spars, furled
+  // sails, standing rigging, lamps): the two pictures a bake can take if it carries her spars as a part of their own
   function render(dir, opts) { opts = (typeof opts === 'number') ? { elev: opts } : (opts || {});
-    return _toRGBA(_paint(faceList(opts).concat(doorFaces(opts.doorOpen || 0)), Object.assign(poseOf(opts), { dir }), matsFor(opts), CELL), CELL); }
+    let faces = faceList(opts).concat(doorFaces(opts.doorOpen || 0));
+    if (opts.only === 'hull') faces = faces.filter((f) => f.lv !== LV.rigging); else if (opts.only === 'spars') faces = faces.filter((f) => f.lv === LV.rigging);
+    return _toRGBA(_paint(faces, Object.assign(poseOf(opts), { dir }), matsFor(opts), CELL), CELL); }
   // the cutaway: the exterior less what the key lifts, and the level it shows drawn over it. A room face is kept
   // when the camera is on the side its normal points to: the near walls drop out and the room is seen into
   function renderCut(dir, key, opts) { opts = (typeof opts === 'number') ? { elev: opts } : (opts || {});
@@ -806,38 +888,40 @@
     const outline = (ya, yb, n, half) => { const rows = []; for (let i = 0; i <= n; i++) { const y = q3(ya + (yb - ya) * i / n); rows.push([Math.max(0.05, mm(half(y))), y]); }
       return rows.map((r) => [r[0], r[1]]).concat(rows.slice().reverse().map((r) => [-r[0], r[1]])); };
     const inset = (z) => (y) => Math.min(deckHalf(y - R, z), deckHalf(y, z), deckHalf(y + R, z)) - R - 0.02;
-    const doors = doorSpecs(), CD = CABIN_DOOR, cdx = (CD.x0 + CD.x1) / 2;
-    const main = { id: 'main_deck', cut: 'deck', z: DECK, poly: outline(-18.9, BREAK_Y - R - 0.02, 28, inset(DECK)),
-      holes: [grow(-WHEEL.box.x, WHEEL.box.x, WHEEL.box.y0, WHEEL.y + 0.05), grow(-BINN.r, BINN.r, BINN.y - BINN.r, BINN.y + BINN.r), grow(-TRUNK.x, TRUNK.x, TRUNK.y0, TRUNK.y1), grow(-0.29, 0.29, MASTS.main.y - 0.29, MASTS.main.y + 0.29),
-        grow(NEST.x - 0.8, NEST.x + 0.8, NEST.y - DORY_L / 2, NEST.y + DORY_L / 2), grow(-NEST.x - 0.8, -NEST.x + 0.8, NEST.y - DORY_L / 2, NEST.y + DORY_L / 2), grow(-HATCH.x, HATCH.x, HATCH.y0, HATCH.y1),
-        grow(-0.29, 0.29, MASTS.fore.y - 0.29, MASTS.fore.y + 0.29)],
-      note: 'the working deck inside the bulwarks, from abaft the wheel to the break of the fo’c’sle. Holes, aft to forward: the wheel and its box, the binnacle, the cabin trunk, the mainmast, the two dory nests (a ' +
-        q3(2 * (NEST.x - 0.8 - R)) + ' m lane between them), the fish hatch, the foremast. The booms are ' + q3(MASTS.fore.boomZ - DECK) + ' m and more over it: clear of a standing figure.' };
-    const head = { id: 'focsle_head', cut: 'deck', z: FDECK, poly: outline(BREAK_Y + R + 0.02, 14.2, 8, inset(FDECK)), holes: [grow(-SCUT.x, SCUT.x, SCUT.y0, SCUT.y1)],
-      note: 'the fo’c’sle head from the break to the windlass. Hole: the scuttle.' };
-    const stair = (id, s) => ({ id, cut: 'deck', kind: 'stair', ramp: { axis: 'y', a0: q3(BREAK_Y - 0.72), a1: BREAK_Y, z0: DECK, z1: FDECK }, zMid: q3((DECK + FDECK) / 2), cutHi: 'deck', cutLo: 'deck',
-      poly: s > 0 ? rect(1.48, 1.72, BREAK_Y - 0.95, BREAK_Y + 0.4) : rect(-1.72, -1.48, BREAK_Y - 0.95, BREAK_Y + 0.4), holes: [],
-      note: 'three steps up the break to the fo’c’sle head, on the ' + (s > 0 ? 'starboard' : 'port') + ' side: the ramp carries the walker; the feet on the treads wait on the stair clips' });
-    const cabinDoorway = { id: 'cabin_door', cut: 'deck', z: DECK, poly: rect(cdx - 0.12, cdx + 0.12, TRUNK.y0 - R - 0.1, TRUNK.y0 + 0.2), holes: [], door: 'cabin_door', waitsOn: ['duck'],
-      note: 'through the companionway door: a wall while the leaf is shut, passable from doorOpen ' + doors[0].clearAt + ' (interact cabin_door). The opening is ' + doors[0].clear.height + ' m high over a ' + q3(CD.z0 - DECK) + ' m sill: every build waits on duck.' };
+    const doors = doorSpecs(), cdx = (COMP.x0 + COMP.x1) / 2, AFT = -18.2;
+    const main = { id: 'main_deck', cut: 'deck', z: DECK, poly: outline(AFT, BREAK_Y - R - 0.02, 28, inset(DECK)),
+      holes: [grow(-WHEEL.box.x, WHEEL.box.x, WHEEL.box.y0, WHEEL.y + 0.05), grow(-BINN.r, BINN.r, BINN.y - BINN.r, BINN.y + BINN.r), grow(-TRUNK.x, TRUNK.x, TRUNK.y0, MASTS.main.y + FIFE),
+        grow(NEST.x - 0.8, NEST.x + 0.8, NEST.y - DORY_L / 2, NEST.y + DORY_L / 2), grow(-NEST.x - 0.8, -NEST.x + 0.8, NEST.y - DORY_L / 2, NEST.y + DORY_L / 2), grow(-HATCH.x, HATCH.x, KIDS.y0, HATCH.y1),
+        grow(-FIFE, FIFE, MASTS.fore.y - FIFE, MASTS.fore.y + FIFE)],
+      note: 'the working deck inside the bulwarks, from abaft the wheel to the break of the fo’c’sle. Holes, aft to forward: the wheel and its box; the binnacle; the cabin trunk with the barrels at its fore end and the mainmast’s fife rail (one hole); ' +
+        'the two dory nests (a ' + q3(2 * (NEST.x - 0.8 - R)) + ' m lane between them); the gurry kids and the fish hatch (one hole); the foremast’s fife rail. The coils of line lie flat and are walked over. The booms are ' +
+        q3(MASTS.fore.boomZ - DECK) + ' m and more over the deck: clear of a standing figure.' };
+    const head = { id: 'focsle_head', cut: 'deck', z: FDECK, poly: outline(BREAK_Y + R + 0.02, 14.2, 8, inset(FDECK)), holes: [grow(-SCUT.x, SCUT.x, SCUT.y0, SCUT.y1), grow(GALLEY.x - 0.09, GALLEY.x + 0.09, GALLEY.y - 0.09, GALLEY.y + 0.09)],
+      note: 'the fo’c’sle head from the break to the windlass. Holes: the scuttle; the galley’s stove pipe.' };
+    const stair = (id, s) => ({ id, cut: 'deck', kind: 'stair', ramp: { axis: 'y', a0: q3(BREAK_Y - 0.96), a1: BREAK_Y, z0: DECK, z1: FDECK }, zMid: q3((DECK + FDECK) / 2), cutHi: 'deck', cutLo: 'deck',
+      poly: s > 0 ? rect(1.48, 1.72, BREAK_Y - 1.2, BREAK_Y + 0.4) : rect(-1.72, -1.48, BREAK_Y - 1.2, BREAK_Y + 0.4), holes: [],
+      note: 'four steps up the break to the fo’c’sle head, on the ' + (s > 0 ? 'starboard' : 'port') + ' side: the ramp carries the walker; the feet on the treads wait on the stair clips' });
+    const cabinDoorway = { id: 'cabin_companion', cut: 'deck', z: DECK, poly: rect(cdx - 0.12, cdx + 0.12, TRUNK.y0 - R - 0.1, TRUNK.y0 + 0.2), holes: [], door: 'cabin_companion',
+      note: 'into the cabin companion: a wall while the slide is shut, passable from doorOpen ' + doors[0].clearAt + ' (interact cabin_companion). There is no lintel and the slot is open overhead: the walker goes in upright over a ' + COMP.sill + ' m sill.' };
     const cabinLadder = { id: 'cabin_ladder', cut: 'cabin', kind: 'ladder', ramp: { axis: 'y', a0: q3(TRUNK.y0 + 0.2), a1: -11.6, z0: DECK, z1: ROOM.cabin.sole }, zMid: q3((DECK + ROOM.cabin.sole) / 2), cutHi: 'deck', cutLo: 'cabin',
-      poly: rect(cdx - 0.12, cdx + 0.12, TRUNK.y0 + 0.15, -11.45), holes: [], note: 'the companion ladder down into the after cabin, descending forward: the ramp carries the walker; the rungs wait on a ladder clip' };
+      poly: rect(cdx - 0.12, cdx + 0.12, TRUNK.y0 + 0.15, -11.45), holes: [], note: 'the companion ladder down into the after cabin, descending forward under the open slot: the walker’s head is below the trunk’s top before the slot ends. ' +
+        q3(ROOM.cabin.top - ROOM.cabin.sole) + ' m clear at its foot. The ramp carries the walker; the rungs wait on a ladder clip' };
     const cabinSole = { id: 'cabin_sole', cut: 'cabin', z: ROOM.cabin.sole, headroom: q3(ROOM.cabin.top - ROOM.cabin.sole), poly: rect(-1.35, 1.35, -11.45, -7.37), holes: [grow(-0.35, 0.35, -9.8, -8.4)],
       note: 'the after cabin’s sole between the berths and lockers, under the trunk: ' + q3(ROOM.cabin.top - ROOM.cabin.sole) + ' m clear. Hole: the table.' };
-    const scutDoorway = { id: 'focsle_scuttle', cut: 'deck', z: FDECK, poly: rect(-0.12, 0.12, SCUT.y0 - R - 0.1, SCUT.y0 + 0.15), holes: [], door: 'focsle_scuttle', waitsOn: ['duck'],
-      note: 'into the scuttle: a wall while the slide is shut, passable from doorOpen ' + doors[1].clearAt + ' (interact focsle_scuttle). ' + doors[1].clear.height + ' m high: every build waits on duck.' };
-    const focLadder = { id: 'focsle_ladder', cut: 'focsle', kind: 'ladder', ramp: { axis: 'y', a0: q3(SCUT.y0 + 0.15), a1: 11.0, z0: FDECK, z1: ROOM.focsle.sole }, zMid: q3((FDECK + ROOM.focsle.sole) / 2), cutHi: 'deck', cutLo: 'focsle',
-      poly: rect(-0.12, 0.12, SCUT.y0 + 0.1, 11.15), holes: [], note: 'the scuttle’s ladder down into the fo’c’sle, descending forward' };
-    const fh = HALF.focsle, focHalf = (y) => Math.min(fh(y - R), fh(y), fh(y + R)) - 0.70 - R;
-    const focSole = { id: 'focsle_sole', cut: 'focsle', z: ROOM.focsle.sole, headroom: q3(ROOM.focsle.ceil - ROOM.focsle.sole), poly: outline(10.0, 13.7, 5, (y) => Math.max(0.06, focHalf(y))), holes: [],
-      note: 'the fo’c’sle’s sole between the berths, narrowing into the bows: ' + q3(ROOM.focsle.ceil - ROOM.focsle.sole) + ' m clear under the beams' };
+    const scutDoorway = { id: 'focsle_scuttle', cut: 'deck', z: FDECK, poly: rect(-0.12, 0.12, SCUT.y0 - R - 0.1, SCUT.y0 + 0.15), holes: [], door: 'focsle_scuttle',
+      note: 'into the scuttle: a wall while the slide is shut, passable from doorOpen ' + doors[1].clearAt + ' (interact focsle_scuttle). No lintel, the top open: the walker goes in upright over a ' + SCUT.sill + ' m sill.' };
+    const focLadder = { id: 'focsle_ladder', cut: 'focsle', kind: 'ladder', ramp: { axis: 'y', a0: q3(SCUT.y0 + 0.15), a1: 11.05, z0: FDECK, z1: ROOM.focsle.sole }, zMid: q3((FDECK + ROOM.focsle.sole) / 2), cutHi: 'deck', cutLo: 'focsle',
+      poly: rect(-0.12, 0.12, SCUT.y0 + 0.1, 11.2), holes: [], note: 'the scuttle’s ladder down into the fo’c’sle, descending forward under the open scuttle. ' + q3(ROOM.focsle.ceil - ROOM.focsle.sole) + ' m clear at its foot' };
+    const FOC_FWD = 13.9, lowIn = (y) => bunkIn(y, y, ROOM.focsle.sole + TIER.lower), focHalf = (y) => (y < TIER.y0 - R ? GALLEY.x - 0.33 : Math.min(lowIn(y - R), lowIn(y), lowIn(y + R))) - R;
+    const focSole = { id: 'focsle_sole', cut: 'focsle', z: ROOM.focsle.sole, headroom: q3(ROOM.focsle.ceil - ROOM.focsle.sole), poly: outline(ROOM.focsle.y0 + R + 0.05, FOC_FWD, 9, (y) => Math.max(0.06, focHalf(y))), holes: [],
+      note: 'the fo’c’sle’s sole: between the stove and the dresser at its after end, then the lane between the bunk boards, narrowing into the bows. ' + q3(ROOM.focsle.ceil - ROOM.focsle.sole) + ' m clear under the beams' };
     const areas = [main, stair('break_steps_star', 1), stair('break_steps_port', -1), head, cabinDoorway, cabinLadder, cabinSole, scutDoorway, focLadder, focSole];
-    const helm = [0.8, WHEEL.y + 0.05, DECK];
+    const helm = [0.85, WHEEL.y + 0.05, DECK];
     const berths = BERTHS.map((b) => Object.assign({ id: b.id, interact: b.id, room: b.pre, topZ: q3(b.top), deckheadZ: q3(b.deckhead), poly: rect(b.x0, b.x1, b.y0, b.y1) },
-      b.along === 'x' ? { kind: 'midberth', head: 'port', lies: 'athwartships' } : { kind: 'side', head: 'fwd', lies: 'fore and aft' }));
+      b.along === 'x' ? { kind: 'midberth', head: 'port', lies: 'athwartships' } : { kind: 'side', head: 'fwd', lies: 'fore and aft', tier: b.tier }));
     const reachOf = (b) => { const side = (b.x0 + b.x1) / 2 > 0 ? 1 : -1, ym = (b.y0 + b.y1) / 2;
       if (b.pre === 'cabin') return { area: 'cabin_sole', p: { x: q3(side * 0.9), y: -7.37, z: ROOM.cabin.sole } };
-      const y = Math.min(13.6, ym); return { area: 'focsle_sole', p: { x: q3(side * Math.max(0, focHalf(y) - 0.02)), y: q3(y), z: ROOM.focsle.sole } }; };
+      const y = Math.min(FOC_FWD - 0.1, ym); return { area: 'focsle_sole', p: { x: q3(side * Math.max(0, focHalf(y) - 0.02)), y: q3(y), z: ROOM.focsle.sole } }; };
     const decks = {}; for (const l of LEVELS) decks[l.id] = Object.assign({ deck: l.deck, kind: l.kind, soleZ: l.sole, ceilZ: l.ceil }, l.kind === 'open' ? { open: true } : {});
     const fc = fitCheck();
     return { schema: 'hidden-harbours/hull-walk@1', rig: RIG_FILE, exportSymbol: EXPORT_SYMBOL, hull: HULL_ID, label: LABEL, kind: 'ship',
@@ -850,25 +934,26 @@
       anchors: { helm: xyz(helm), pilot: xyz(helm), wheelHub: xyz([0, WHEEL.y, WHEEL.z]), binnacle: xyz([0, BINN.y, DECK + BINN.h]), berths,
         navLamps: [Object.assign({ id: 'port', colour: 'red' }, xyz(LAMPS.port)), Object.assign({ id: 'starboard', colour: 'green' }, xyz(LAMPS.starboard)), Object.assign({ id: 'stern', colour: 'white' }, xyz(LAMPS.stern))],
         doryNests: [xyz(nestAt(-1, 0)), xyz(nestAt(1, 0))], doryOver: xyz(doryOut(1)), masts: { fore: xyz([0, MASTS.fore.y, DECK]), main: xyz([0, MASTS.main.y, DECK]) }, bowspritEnd: xyz(BSPRIT.b),
-        painter: xyz([0, 16.4, FDECK + 1.1]), sternEye: xyz([2.55, -17.4, DECK + 0.6]) },
+        painter: xyz([0, 16.4, FDECK + 1.1]), sternEye: xyz([QBITT.x, QBITT.y, DECK + 0.6]), galleyStove: xyz([GALLEY.x, GALLEY.y, ROOM.focsle.sole + 0.84]) },
       interact: [
         { id: 'helm', action: 'enter_helm', label: 'Helm', prompt: 'Take the wheel', at: xyz([0, WHEEL.y, WHEEL.z]), reach: xyz(helm), area: 'main_deck', stand: xyz(helm),
           note: 'she is steered standing beside the wheel, on its starboard side, facing forward. The wheel is drawn fixed.' },
-        { id: 'cabin_door', action: 'open_close', label: 'Cabin door', prompt: 'Open · shut', state: 'doorOpen', clearAt: doors[0].clearAt, at: xyz([cdx, CD.y, (CD.z0 + CD.z1) / 2]), reach: { x: q3(cdx), y: q3(TRUNK.y0 - R - 0.06), z: DECK }, area: 'cabin_door' },
+        { id: 'cabin_companion', action: 'open_close', label: 'Cabin companion', prompt: 'Open · shut', state: 'doorOpen', clearAt: doors[0].clearAt, at: xyz([cdx, TRUNK.y0, DECK + 0.6]), reach: { x: q3(cdx), y: q3(TRUNK.y0 - R - 0.06), z: DECK }, area: 'cabin_companion' },
         { id: 'focsle_scuttle', action: 'open_close', label: 'Fo’c’sle scuttle', prompt: 'Open · shut', state: 'doorOpen', clearAt: doors[1].clearAt, at: xyz([0, SCUT.y0, FDECK + 0.45]), reach: { x: 0, y: q3(SCUT.y0 - R - 0.06), z: FDECK }, area: 'focsle_scuttle' },
+        { id: 'galley_stove', action: 'cook', label: 'Galley stove', prompt: 'Cook', at: xyz([GALLEY.x, GALLEY.y, ROOM.focsle.sole + 0.84]), reach: { x: q3(GALLEY.x - 0.33 - R - 0.03), y: q3(GALLEY.y), z: ROOM.focsle.sole }, area: 'focsle_sole' },
         { id: 'dory_falls', action: 'launch_dory', label: 'Dory tackles', prompt: 'Swing a dory out', state: 'dory', drives: 'dory', at: xyz(nestAt(-1, NEST.n - 1)), reach: { x: q3(-(NEST.x + 0.8 + R + 0.05)), y: q3(NEST.y), z: DECK }, area: 'main_deck' },
-        { id: 'fish_hatch', action: 'stow_catch', label: 'Fish hatch', prompt: 'Strike the catch below', at: xyz([0, HATCH.y0, DECK + HATCH.h]), reach: { x: 0, y: q3(HATCH.y0 - R - 0.05), z: DECK }, area: 'main_deck' },
+        { id: 'fish_hatch', action: 'stow_catch', label: 'Fish hatch', prompt: 'Strike the catch below', at: xyz([0, HATCH.y0, DECK + HATCH.h]), reach: { x: q3(HATCH.x + R + 0.06), y: q3((HATCH.y0 + HATCH.y1) / 2), z: DECK }, area: 'main_deck' },
       ].concat(BERTHS.map((b) => { const r = reachOf(b); return { id: b.id, action: 'sleep', label: 'Berth', prompt: 'Turn in', at: xyz([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, b.top]), reach: r.p, area: r.area }; })),
       cleats: [
         { id: 'bow_1', type: 'samson_post', pos: [0, 16.4, q4(FDECK + 1.1)], note: 'the pawl bitt on the fo’c’sle head' },
         { id: 'mid_port', type: 'bitt', pos: [-3.1, 0.2, q4(DECK + 0.5)] }, { id: 'mid_star', type: 'bitt', pos: [3.1, 0.2, q4(DECK + 0.5)] },
-        { id: 'quarter_port', type: 'bitt', pos: [-2.55, -17.4, q4(DECK + 0.6)] }, { id: 'quarter_star', type: 'bitt', pos: [2.55, -17.4, q4(DECK + 0.6)] }],
+        { id: 'quarter_port', type: 'bitt', pos: [-QBITT.x, QBITT.y, q4(DECK + 0.6)] }, { id: 'quarter_star', type: 'bitt', pos: [QBITT.x, QBITT.y, q4(DECK + 0.6)] }],
       washboards: [],
       _excluded: [
         { id: 'fish_hold', of: 'area', z: ROOM.hold.sole, headroom: q3(ROOM.hold.ceil - ROOM.hold.sole), reason: 'the fish hold: pens of salt and fish either side of a ' + q3(2 * 0.55) + ' m alley, reached by a ladder under the hatch when the cover is off. Drawn (cut key hold), not walked: the hatch is drawn battened down.' },
         { id: 'trunk_top', of: 'area', z: TRUNK.top, reason: 'the cabin trunk’s top: the skylight, the slide and the stove pipe, under the main boom. Not a standing surface.' },
         { id: 'bows', of: 'area', z: FDECK, reason: 'the fo’c’sle head before y 14.2: the windlass, the pawl bitt, the catheads and the bowsprit’s heel fill it.' },
-        { id: 'stern', of: 'area', z: DECK, reason: 'the deck abaft y -18.9, round the boom crutch: it draws in to the counter.' },
+        { id: 'stern', of: 'area', z: DECK, reason: 'the deck abaft y -18.2, round the boom crutch: it draws in over the counter.' },
         { id: 'bowsprit', of: 'area', reason: 'the bowsprit, ' + q3(BSPRIT.b[1] - L / 2) + ' m beyond the stem: worked from footropes the rig does not draw. Not walked.' },
         { id: 'aloft', of: 'climb', kind: 'ladder', reason: 'the shrouds carry no ratlines in this rig: nobody goes aloft.' },
         { id: 'dory_over_the_side', of: 'note', reason: 'state dory swings one dory out and lowers it to just over the water. Boarding it, and the dory leaving the ship as its own boat, are the game’s.' },
@@ -877,7 +962,7 @@
         { id: 'boarding', of: 'note', reason: 'she has no ladder over the side. Her rail is ' + q3(sheerAt(0) - DWL) + ' m over the water amidships: boarding is from a wharf or from a dory alongside.' },
       ],
       rock: Object.assign({}, ROCK),
-      qa: { fitCheck: fc, flotation: Object.assign({ designKg: 385000, note: 'the loft under DWL, sea water: a deep, heavy-displacement banker, loaded' }, X.hydro(DWL)) } };
+      qa: { fitCheck: fc, flotation: Object.assign({ designKg: 358000, note: 'the loft under DWL, sea water: a deep, heavy-displacement banker, loaded' }, X.hydro(DWL)) } };
   };
 
   const H = { W: CELL.W, H: CELL.H, PX, DIRS: 8, pivot: { x: CELL.cx, y: CELL.cy }, defaultElev: DEFAULT_ELEV, KEYLINE_DEFAULT, order: ORDER.slice(),

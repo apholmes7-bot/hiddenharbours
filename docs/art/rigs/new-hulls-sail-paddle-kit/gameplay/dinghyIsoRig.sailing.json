@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-sailing@1",
   "rig": "dinghyIsoRig.js",
   "exportSymbol": "DinghyIso",
-  "derivedFromRigSha256": "b1c33cb955faf0764af252341d0dc75741af01c5aefba9ecc6edc33ee991b279",
+  "derivedFromRigSha256": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
   "hull": "sailing_dinghy",
   "pairs_with": {
     "walk": "dinghyIsoRig.sailing_dinghy.walk.json",
@@ -793,14 +793,15 @@
     ]
   },
   "HEEL": {
-    "law": "min(20, 0.08*aws^2*k*drive) to leeward; k = 1 to 100 deg, 0.35 dead downwind; 15% in irons; drive = hoist*(0.25+0.75*fill)",
+    "law": "min(cap, 0.08*aws^2*k*drive) to leeward; cap = 20 with crew aboard (opts.crew > 0), 6 with nobody aboard; k = 1 to 100 deg, 0.35 dead downwind; 15% in irons; drive = hoist*(0.25+0.75*fill)",
     "max_deg": 20,
+    "empty_max_deg": 6,
     "k": 0.08,
     "saturates_at_aws_kn": 15.8,
     "side": "to leeward: the sail’s side (sailPose().side: -1 = port)",
     "axis": "roll about the boat origin (keel bottom amidships); the waterline on the sprite tilts, the shader’s cut stays level",
     "override": "opts.heelDeg (signed, + to starboard, held to 25) puts a heel on her whatever the wind; opts.heel:false holds her upright",
-    "crew": "a dinghy is held up by her crew’s weight on the windward side deck, which the rig does not draw: the law is what she shows with the crew sitting out. A capsize is the game’s to rule and is not a pose here.",
+    "crew": "a dinghy is held up by her crew’s weight on the windward side deck, which the rig does not draw: the law is what she shows with the crew sitting out (opts.crew > 0; every number in this file is with crew aboard). With nobody aboard (opts.crew 0, the rig’s default) she never leans past empty_max_deg, by the law or by heelDeg. A capsize is the game’s to rule and is not a pose here.",
     "samples": [
       {
         "aws": 4,
@@ -2813,73 +2814,73 @@
         },
         "by_facing": {
           "N": [
-            60,
-            45,
-            143,
+            93,
+            37,
+            148,
             258
           ],
           "NE": [
-            50,
-            83,
-            183,
-            251
+            78,
+            54,
+            186,
+            248
           ],
           "E": [
             61,
-            115,
+            76,
             203,
-            227
+            224
           ],
           "SE": [
-            82,
-            121,
-            190,
+            81,
+            92,
+            189,
             240
           ],
           "S": [
-            112,
-            98,
-            195,
+            107,
+            90,
+            163,
             253
           ],
           "SW": [
-            72,
-            60,
-            205,
+            69,
+            73,
+            177,
             240
           ],
           "W": [
             52,
-            29,
+            50,
             194,
-            216
+            220
           ],
           "NW": [
-            64,
-            22,
-            173,
-            243
+            66,
+            35,
+            174,
+            246
           ]
         },
         "union": [
-          50,
-          22,
-          205,
+          52,
+          35,
+          203,
           258
         ],
         "union_size": [
-          156,
-          237
+          152,
+          224
         ],
         "painted_px": [
-          7575,
-          4704,
-          6970,
-          5553,
-          3800,
-          7355,
-          10649,
-          10594
+          6421,
+          5562,
+          8746,
+          7505,
+          4317,
+          6828,
+          10428,
+          10114
         ]
       },
       "beam_reach": {
@@ -2892,73 +2893,73 @@
         },
         "by_facing": {
           "N": [
-            39,
+            40,
             37,
             148,
             258
           ],
           "NE": [
+            55,
             54,
-            57,
             186,
-            249
+            248
           ],
           "E": [
             61,
-            81,
+            76,
             203,
-            250
+            247
           ],
           "SE": [
             81,
-            95,
+            92,
             189,
-            241
+            240
           ],
           "S": [
-            108,
-            91,
-            216,
-            250
+            107,
+            90,
+            215,
+            253
           ],
           "SW": [
             69,
-            71,
+            73,
             200,
             240
           ],
           "W": [
             52,
-            47,
+            50,
             194,
             220
           ],
           "NW": [
             66,
-            33,
+            35,
             174,
-            245
+            246
           ]
         },
         "union": [
-          39,
-          33,
-          216,
+          40,
+          35,
+          215,
           258
         ],
         "union_size": [
-          178,
-          226
+          176,
+          224
         ],
         "painted_px": [
-          9985,
-          7569,
-          5298,
-          6745,
-          7859,
-          6543,
-          5986,
-          9452
+          9939,
+          7485,
+          5322,
+          6840,
+          7811,
+          6636,
+          6020,
+          9468
         ]
       },
       "run_boom_out": {
@@ -3030,13 +3031,13 @@
           223
         ],
         "painted_px": [
-          10009,
-          8571,
-          4985,
+          10010,
+          8574,
+          4988,
           6367,
           7834,
-          7916,
-          5006,
+          7917,
+          5009,
           8454
         ]
       },
@@ -3127,85 +3128,85 @@
         },
         "by_facing": {
           "N": [
-            113,
-            50,
-            220,
-            259
+            107,
+            37,
+            208,
+            258
           ],
           "NE": [
-            82,
-            20,
-            191,
-            243
+            81,
+            35,
+            189,
+            246
           ],
           "E": [
             61,
-            23,
+            50,
             203,
-            215
+            220
           ],
           "SE": [
-            39,
-            58,
-            183,
-            239
+            70,
+            73,
+            186,
+            240
           ],
           "S": [
-            35,
-            103,
-            142,
-            252
+            47,
+            90,
+            148,
+            253
           ],
           "SW": [
-            64,
-            133,
-            173,
-            251
+            66,
+            92,
+            174,
+            240
           ],
           "W": [
             52,
-            130,
+            76,
             194,
-            267
+            243
           ],
           "NW": [
-            72,
-            95,
-            216,
-            252
+            69,
+            54,
+            185,
+            248
           ]
         },
         "union": [
+          47,
           35,
-          20,
-          220,
-          267
+          208,
+          258
         ],
         "union_size": [
-          186,
-          248
+          162,
+          224
         ],
         "painted_px": [
-          10187,
-          9887,
-          6719,
-          4529,
-          7412,
-          5804,
-          5447,
-          7633
+          9623,
+          10072,
+          7209,
+          5522,
+          7402,
+          7109,
+          6077,
+          6445
         ]
       }
     },
     "union": [
+      38,
       35,
-      20,
-      220,
-      267
+      217,
+      258
     ],
     "union_size": [
-      186,
-      248
+      180,
+      224
     ],
     "inside_cell": true
   },

@@ -43,13 +43,13 @@ const SHOW = {
       points: [['IN IRONS AWA 4', { hoist: 1, awa: 4, aws: 10, main: 1, frame: 2, board: 1 }], ['CLOSE HAULED AWA 38', { hoist: 1, awa: 38, aws: 12, main: 0.76, board: 1 }], ['CLOSE REACH AWA 60', { hoist: 1, awa: 60, aws: 12, main: 0.54, board: 1 }],
         ['BEAM REACH AWA 90', { hoist: 1, awa: 90, aws: 10, main: 0.17, board: 0.5 }], ['BROAD REACH AWA 130', { hoist: 1, awa: 130, aws: 10, main: 0 }], ['RUN AWA 172', { hoist: 1, awa: 172, aws: 8, main: 0 }],
         ['PORT TACK AWA -38', { hoist: 1, awa: -38, aws: 12, main: 0.76, board: 1 }], ['PORT TACK AWA -90', { hoist: 1, awa: -90, aws: 10, main: 0.17, board: 0.5 }], ['PORT TACK AWA -172', { hoist: 1, awa: -172, aws: 8, main: 0 }],
-        ['BECALMED', { hoist: 1, awa: 60, aws: 0 }], ['SHEET HARD AWS 20', { hoist: 1, awa: 38, aws: 20, main: 1, board: 1 }], ['HEEL HELD 25', { hoist: 1, awa: -80, aws: 22, main: 0.3, heelDeg: 25 }]] },
+        ['BECALMED', { hoist: 1, awa: 60, aws: 0 }], ['SHEET HARD AWS 20', { hoist: 1, awa: 38, aws: 20, main: 1, board: 1 }], ['HEEL HELD 25, CREW ABOARD', { hoist: 1, awa: -80, aws: 22, main: 0.3, heelDeg: 25, crew: 1 }], ['AWS 16, NOBODY ABOARD: 6 DEG', { hoist: 1, awa: 60, aws: 16, main: 0.54, board: 1 }], ['AWS 16, CREW ABOARD: 20 DEG', { hoist: 1, awa: 60, aws: 16, main: 0.54, board: 1, crew: 1 }]] },
     schemeOpts: { hoist: 1, awa: -90, aws: 10, main: 0.17 },
     states: [['LOWERED (DEFAULT)', {}], ['HALF HOIST', { hoist: 0.5, awa: 60, aws: 8 }], ['HOISTED', { hoist: 1, awa: 60, aws: 8 }], ['BOARD UP (DEFAULT)', { board: 0 }], ['BOARD DOWN', { board: 1 }], ['UNDERBODY, BOARD DOWN', { board: 1, underbody: true }],
       ['RUDDER PORT', { rudder: -1 }], ['RUDDER STBD', { rudder: 1 }], ['RUDDER UP', { rudderUp: 1 }], ['BOOM PUT AT +45', { hoist: 1, boom: 45, aws: 0 }], ['HEEL PUT AT -15', { heelDeg: -15 }], ['ROCK FRAME 2', { rock: true, frame: 2 }]] },
   banks_schooner: {
     stateNotes: ['SAILS ARE FURLED IN EVERY STATE: THIS RIG HAS NO SET-SAIL STATE'],
-    states: [['DORIES NESTED (DEFAULT)', {}], ['DORY .25 LIFTED', { dory: 0.25 }], ['DORY .6 SWUNG OUT', { dory: 0.6 }], ['DORY 1 OVER THE SIDE', { dory: 1 }], ['DOORS OPEN', { doorOpen: 1 }], ['ROCK FRAME 2', { rock: true, frame: 2 }]] },
+    states: [['DORIES NESTED (DEFAULT)', {}], ['DORY .25 LIFTED', { dory: 0.25 }], ['DORY .6 SWUNG OUT', { dory: 0.6 }], ['DORY 1 OVER THE SIDE', { dory: 1 }], ['SLIDES OPEN', { doorOpen: 1 }], ['ROCK FRAME 2', { rock: true, frame: 2 }], ['ONLY HULL (NO RIGGING LEVEL)', { only: 'hull' }], ['ONLY SPARS (THE RIGGING LEVEL)', { only: 'spars' }]] },
 };
 // the hulls the line-up stands ours beside, each painted by its own rig
 const NEIGHBOURS = [

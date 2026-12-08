@@ -296,7 +296,9 @@
     B.bar = (p0, p1, r, mat, b, db, caps) => { const ra = Array.isArray(r) ? r[0] : r, rb = Array.isArray(r) ? r[1] : r;
       const a = v_norm(v_sub(p1, p0)), up = Math.abs(a[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1], e1 = v_norm(v_cross(a, up)), e2 = v_cross(e1, a);
       const ring = (P, rad) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => [P[0] + (e1[0] * s + e2[0] * t) * rad, P[1] + (e1[1] * s + e2[1] * t) * rad, P[2] + (e1[2] * s + e2[2] * t) * rad]);
-      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1], bs = [0.5, 0, -0.9, -0.3];
+      const r0 = ring(p0, ra), r1 = ring(p1, rb), ns = [e2, [-e1[0], -e1[1], -e1[2]], [-e2[0], -e2[1], -e2[2]], e1];
+      // a bar about a pixel thick has no room for a lit side and a dark one: its sides share one tone bias, so it does not break into odd pixels
+      const bs = Math.max(ra, rb) <= 0.036 ? [0, 0, 0, 0] : [0.5, 0, -0.9, -0.3];
       for (let k = 0; k < 4; k++) { const k2 = (k + 1) % 4; B.face([r0[k], r0[k2], r1[k2], r1[k]], mat, (b || 0) + bs[k], db, ns[k]); }
       if (caps !== false) { B.face(r0, mat, (b || 0) - 0.4, db, [-a[0], -a[1], -a[2]]); B.face(r1, mat, (b || 0) - 0.1, db, a); } };
     // an upright prism of n sides (a mast, a barrel, a hatch lid): radius r (or [r at the foot, r at the head])
@@ -763,11 +765,16 @@
   // ==================================================================================================
   const CANOE = (function () {
     const L = 4.9, TH = 0.02;
-    // stern (0) -> bow (8), the same both ends: [sheer half, chine half, depth, keel z, chine rise]
-    const HALF = [[0.012, 0.008, 0.50, 0.03, 0.25], [0.200, 0.120, 0.40, 0.01, 0.12], [0.340, 0.250, 0.355, 0.00, 0.09], [0.420, 0.330, 0.34, 0.00, 0.08], [0.450, 0.360, 0.34, 0.00, 0.08]];
-    const X = Loft(HALF.concat(HALF.slice(0, 4).reverse()), L, TH, 0.40);
-    // she floats 0.14 m deep with 212 kg aboard (the boat 32, two paddlers 160, gear 20): hydro(DWL) gives that weight
-    const DWL = 0.14, FLOOR = 0.03, COCKPIT_Z = FLOOR;
+    // stern (0) -> bow (24), the same both ends, 0.204 m apart: [sheer half, chine half, depth, keel z, chine rise].
+    // Her ends: the sheer sweeps up 0.26 m to the stem heads, and each stem is recurved: its head stands 0.2 m
+    // inboard of her extreme end, which is half way down, and the forefoot rounds back under to the keel.
+    // Her sides stand near plumb over a firm bilge, so her canvas shows from above.
+    const HALF = [[0.012, 0.008, 0.24, 0.20, 0.10], [0.050, 0.030, 0.55, 0.05, 0.22], [0.130, 0.095, 0.485, 0.015, 0.17], [0.210, 0.170, 0.43, 0.00, 0.14], [0.280, 0.240, 0.39, 0.00, 0.12],
+      [0.335, 0.300, 0.365, 0.00, 0.11], [0.375, 0.342, 0.35, 0.00, 0.10], [0.405, 0.373, 0.343, 0.00, 0.10], [0.425, 0.393, 0.34, 0.00, 0.10], [0.440, 0.408, 0.34, 0.00, 0.10],
+      [0.447, 0.415, 0.34, 0.00, 0.10], [0.450, 0.418, 0.34, 0.00, 0.10], [0.450, 0.418, 0.34, 0.00, 0.10]];
+    const X = Loft(HALF.concat(HALF.slice(0, 12).reverse()), L, TH, 0.40);
+    // she floats 0.13 m deep with 212 kg aboard (the boat 32, two paddlers 160, gear 20): hydro(DWL) gives that weight
+    const DWL = 0.13, FLOOR = 0.03, COCKPIT_Z = FLOOR;
     X.DWL = DWL;
     const SEATS = { stern: { y: -1.50, z: 0.25, d: 0.28 }, bow: { y: 1.05, z: 0.25, d: 0.30 } };
     const YOKE = { y: 0, z: 0.325 }, THWART = { y: -0.80, z: 0.325 };

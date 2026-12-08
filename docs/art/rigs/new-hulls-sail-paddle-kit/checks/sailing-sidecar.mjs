@@ -38,7 +38,7 @@ function loadKit() { const ctx = { console, performance: { now: () => 0 } }; ctx
 
 function derive(S, boat, KITX) {
   const { G, H: R } = loadRig(boat), g = R.geometry(), SAIL = R.SAIL, walk = R.walk();
-  const sp = (o) => R.sailPose(Object.assign({ hoist: 1 }, o));
+  const sp = (o) => R.sailPose(Object.assign({ hoist: 1, crew: 1 }, o));   // the sidecar is her sailing: crew aboard
   const hf = KITX.hullForm(R);
   hf.provenance = 'SAIL_KIT.hullForm() (sail-rig-kit/_sailKit.js, loaded as it lies) on this rig’s loft: trapezoidal integration below z = DWL over 120 stations x 24 waterlines, sea water 1025 kg/m3. CANOE BODY ONLY: the centreboard and the rudder blade are not integrated. ' +
     'DWL is where the loft carries her design weight (the walk’s qa.flotation).';
@@ -55,10 +55,10 @@ function derive(S, boat, KITX) {
   const TRIM_TABLE = { aws_kn: S.awsRef, trim: 'AUTO_TRIM', frame: 0, rows: [] };
   for (let a = 0; a <= 180; a += 5) TRIM_TABLE.rows.push(Object.assign({ awa: a, main: autoTrim(a).main }, report(trimmed(a, S.awsRef))));
 
-  const HEEL = { law: SAIL.pose_law.heel_deg, max_deg: HEEL_MAX, k: HEEL_K, saturates_at_aws_kn: r1(Math.sqrt(HEEL_MAX / HEEL_K)), side: 'to leeward: the sail’s side (sailPose().side: -1 = port)',
+  const HEEL = { law: SAIL.pose_law.heel_deg, max_deg: HEEL_MAX, empty_max_deg: R.HEEL.empty, k: HEEL_K, saturates_at_aws_kn: r1(Math.sqrt(HEEL_MAX / HEEL_K)), side: 'to leeward: the sail’s side (sailPose().side: -1 = port)',
     axis: 'roll about the boat origin (keel bottom amidships); the waterline on the sprite tilts, the shader’s cut stays level',
     override: 'opts.heelDeg (signed, + to starboard, held to ' + R.HEEL.hold + ') puts a heel on her whatever the wind; opts.heel:false holds her upright',
-    crew: 'a dinghy is held up by her crew’s weight on the windward side deck, which the rig does not draw: the law is what she shows with the crew sitting out. A capsize is the game’s to rule and is not a pose here.',
+    crew: 'a dinghy is held up by her crew’s weight on the windward side deck, which the rig does not draw: the law is what she shows with the crew sitting out (opts.crew > 0; every number in this file is with crew aboard). With nobody aboard (opts.crew 0, the rig’s default) she never leans past empty_max_deg, by the law or by heelDeg. A capsize is the game’s to rule and is not a pose here.',
     samples: [4, 8, 12, 16, 20, 25].map((aws) => ({ aws, close_hauled: r1(trimmed(40, aws).heelDeg), beam_reach: r1(trimmed(90, aws).heelDeg), run: r1(trimmed(170, aws).heelDeg) })) };
 
   const STATES = [

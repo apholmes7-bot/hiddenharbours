@@ -11,7 +11,7 @@ baked, imported or tested in the engine. Every check named below ran on plain No
 | `sea_kayak` | `hull-rigs/paddleCraftIsoRig.js` | `PaddleCraftIso.byId('sea_kayak')` | 5.2 m touring sea kayak, crew 1 | finished |
 | `canoe` | `hull-rigs/paddleCraftIsoRig.js` | `PaddleCraftIso.byId('canoe')` | 4.9 m open canoe, canvas over cedar, crew 2 | finished |
 | `sailing_dinghy` | `hull-rigs/dinghyIsoRig.js` | `DinghyIso.byId('sailing_dinghy')` | 4.2 m una-rig sailing dinghy, crew 1 or 2 | finished |
-| `banks_schooner` | `hull-rigs/bankSchoonerIsoRig.js` | `BankSchoonerIso.byId('banks_schooner')` | 40 m two-masted gaff fishing schooner, a ship with three rooms | built, **sails furled only**: see "Hull 3" |
+| `banks_schooner` | `hull-rigs/bankSchoonerIsoRig.js` | `BankSchoonerIso.byId('banks_schooner')` | 40 m two-masted gaff fishing schooner, a ship with three rooms | built, **sails furled only**, scenery first: see "Hull 3" |
 
 ## Contents
 
@@ -73,12 +73,11 @@ The character fit (rig 10.3, 30 builds), from each walk's `qa.character`:
   (every seat; rig 10.3 has no sit clip).
 - the kayak and the canoe also wait on `paddle`: there is no paddle clip and no paddle propulsion.
 - the schooner: standing in the after cabin, the fo'c'sle and the hold 30/30; both flights of steps and both
-  ladders 30/30 as ramps (they wait on `stairUp`, `stairDown`, `ladderOn`); both doorways wait on `duck`
-  (0.78 m and 0.65 m openings); the two cabin berths 30/30.
-- **the schooner's four fo'c'sle berths score 0/30.** They lie fore and aft along the ship's side, as a banker's
-  do. The writer's berth fit knows two kinds only: a berth lying athwartships and a V-berth on the centreline.
-  It tries these as centreline V-berths and the sleeper lands off them. The berths are not wrong; the writer
-  cannot seat them. See the import list.
+  ladders 30/30 as ramps (they wait on `stairUp`, `stairDown`, `ladderOn`); **both entrances 30/30 upright,
+  nobody ducks** (see "Hull 3"); the two cabin berths 30/30.
+- **the schooner's twelve fo'c'sle bunks score 0/30.** They lie fore and aft along the ship's side in two tiers,
+  as a banker's do. The writer's berth fit knows an athwartships berth and a centreline V-berth only. The
+  berth type for these is to be added to the walk writer by the local team; they are kept as drawn.
 
 ### Not met, or met only in part
 
@@ -89,13 +88,15 @@ The character fit (rig 10.3, 30 builds), from each walk's `qa.character`:
   as `anchors.navLamps`; they do not light.
 - **Cutaway proof: the schooner only** (`banks_schooner-5-cutaway`). The other three are open boats: one cut
   key, `deck`, which lifts nothing.
-- **Isolated pixels.** The published pictures have none (E3: 0 over every heading, scheme and state). That is
-  after the painter's tidy pass, which gives a lone pixel its neighbours' majority tone and never changes the
-  silhouette. With the tidy off, the faces alone leave about 3 500 lone pixels over the kayak's 128 test
-  renders, 3 500 over the canoe's 112 and 12 700 over the dinghy's 288: thin parts (straps, ribs, sheets) crossing
-  tone steps. If the bake paints from `faceList()` with its own painter rather than calling `render()`, it will
-  see those and should run the same pass (`despeckle` in the shared block). The schooner: about 3 100 over 28
-  renders (the check runs fewer renders on her 1920 x 1376 cell).
+- **Isolated pixels: the "0" is true of these pictures only.** E3 reads the pictures `render()` makes, after the
+  painter's tidy pass (a lone pixel takes its neighbours' majority tone; the silhouette never changes). The game
+  does not draw those pictures: it draws the baked mesh, so the tidy pass is not in the game, and a result of 0
+  here says nothing about the bake. What the bake will meet is the count with the tidy off, the faces alone:
+  kayak 3 515 over 128 test renders, canoe 3 201 over 112, dinghy 13 039 over 304, schooner 4 485 over
+  28 (fewer renders on her big cell). They come from thin parts crossing tone steps. Two cheap cuts were made
+  in the shapes: a bar about a pixel thick now carries one tone on all four sides (wires, ratlines, sheets,
+  straps), and the dinghy's sail is one flat tone. What is left is mostly pixel-wide parts lying across deck
+  planks and ribs.
 - **Wear** follows `docs/art/boat-wear-and-upkeep.md` with the shared block copied verbatim from `doryIsoRig.js`
   (E6 compares the bytes). The schooner has no wear model. Each of the other hulls has three marks; none is smaller than 3 x 3 px where it shows largest (E8).
   The marks are whole faces of deck, sole or planking: they are flat patches, not shaped stains.
@@ -107,12 +108,12 @@ Numbers are the rigs' own. "Ramps" counts distinct ramps in the default scheme's
 | | sea_kayak | canoe | sailing_dinghy |
 |---|---|---|---|
 | LOA / beam | 5.2 m / 0.55 m | 4.9 m / 0.90 m | 4.2 m / 1.40 m |
-| DWL (above keel bottom) | 0.125 m | 0.14 m | 0.14 m |
-| how DWL was set | loft under DWL carries 117 kg; design 115 (boat 25, paddler 80, gear 10) | 208 kg; design 212 (boat 32, two paddlers 160, gear 20) | 248 kg; design 250 (boat 85, two aboard 150, gear 15) |
+| DWL (above keel bottom) | 0.125 m | 0.13 m | 0.14 m |
+| how DWL was set | loft under DWL carries 117 kg; design 115 (boat 25, paddler 80, gear 10) | 216 kg; design 212 (boat 32, two paddlers 160, gear 20) | 248 kg; design 250 (boat 85, two aboard 150, gear 15) |
 | crew | 1 | 2 | 1 or 2 |
 | levels, rooms, doors | open boat: `main_deck` sole, no room, no door | same | same |
 | walk area | `cockpit` (the paddler's feet) | `bottom`, a centre strip 2.67 m long | `cockpit`, between the tanks |
-| faces (clean / worst wear) | 473 / 483 | 471 / 481 | 403 (sail lowered), 443 (set) / +13 |
+| faces (clean / worst wear) | 473 / 483 | 471 / 481 | 403 (sail lowered), 571 (set, with its seams and battens) / +13 |
 | hull ramps (limit 16) | 5 to 6 by scheme | 5 to 6 | 8 to 9 |
 | room ramps (limit 24) | no room | no room | no room |
 | cell | 192 x 164, pivot (96, 94) | same cell | 256 x 288, pivot (128, 214) |
@@ -132,7 +133,7 @@ paddle (tag 6: stowed, or in hand at `stroke` 0..1 on `paddleSide`).
 cockpit with a false floor, a centreboard trunk under a thwart, a transom-hung rudder with a kick-up blade, tiller
 and extension, toe straps, an unstayed tapered mast through the foredeck, one sail. States: `hoist` 0..1 (0, the
 default, is lowered and rolled on the boom), `main` (sheet), `awa` / `aws` (apparent wind), `boom` (an explicit
-angle), `board` 0..1, `rudder` -1..1, `rudderUp` 0..1, `heelDeg` (held to 25), `underbody`, `frame`. The sail is
+angle), `board` 0..1, `rudder` -1..1, `rudderUp` 0..1, `crew` (how many aboard, 0 by default), `heelDeg` (held to 25 with crew aboard, to 6 with none), `underbody`, `frame`. The sail is
 pose by the law the sloops use, cut to one sail. No class, no insignia, no sail number: the scheme colours the
 sail's head panel and nothing else.
 
@@ -204,55 +205,99 @@ Faults found on the sheets and fixed:
   the salt in the hold pens was the brightest thing on the sheet (one tone down); the dory that swings out did so
   on the side away from the SE camera (now the port nest's top dory).
 
+Changed after review (same order as the review):
+
+1. schooner hull: new lines. Raked curved stem, long counter, 32.0 m on the waterline, a sheer rising 1.9 m to
+   the bow (was a plumb stem, a near-straight sheer and 39.3 m on the waterline).
+2. schooner dress: deadeyes, lanyards, channels and ratlines; mast hoops; booms with jaws and gaffs lowered on
+   the rolls; fife rails, gurry kids, barrels, coils, a planked deck, a wale. Furled sails round and two tones
+   down. The dory's falls now hang from the spring stay, clear of both sets of shrouds.
+3. schooner fo'c'sle: the galley stove and twelve bunks in two tiers (was four berths and no stove).
+4. schooner entrances: two companions with no lintel under slides, each with a ladder; nobody ducks.
+5. dinghy: with nobody aboard she leans 6 degrees at most (`crew`, `HEEL.empty`); the sail has seams, a reef band
+   and battens and is one flat tone, so it no longer patches on a close reach. The sidecar is written with crew
+   aboard and carries `empty_max_deg`.
+6. canoe: the sheer sweeps up 0.26 m to recurved stems and her sides stand near plumb, so her canvas shows from
+   SE and NW. Fuller in the bilge, she floats at 0.13 m (was 0.14) with the same 212 kg.
+7. schooner sprite cost and her spars as a part: under "Hull 3".
+8. lone pixels: said plainly above; thin bars carry one tone. The counts with the tidy off hardly moved
+   (kayak 3 500 to 3 515, canoe 3 500 to 3 201, dinghy 12 700 to 13 039 with the new seams, schooner 3 100 to
+   4 485 with the new rigging): the cheap cut was not enough to matter, and the rest is pixel-wide parts over
+   stepped tones.
+
 What still reads wrong:
 
 - **At 1x the kayak is a sliver**: 0.55 m of beam is 17 px, and at N and S she is a few pixels wide. She is
   right to scale beside the dory, but her deck detail (straps, hatches) is at the limit of what reads.
-- **The dinghy's sail is plain.** Flat cloth with a coloured head: no battens, no seams, no window. It reads as
-  a sail at every heading but is the least worked surface here.
-- **The dinghy heels with nobody aboard.** The pose law leans her to leeward as the sloops lean; a real dinghy is
-  held up by her crew sitting out, which a rig does not draw. Empty and heeled she looks close to going over.
+- **The dinghy's sail is one flat tone** with panel seams, a reef band and three battens. It no longer breaks
+  into patches, but it also no longer answers the light: both sides and every heading are the same cloth tone.
 - **Edge-on sails.** With the wind abeam and the boat heading E or W the sail is nearly edge-on to the camera
   and reads as a line. That is the camera, not a fault, but a player will see it.
 - **Wear marks are rectangles** of deck or sole, as said above.
-- **The schooner's deck is bare.** Beside the side dragger she is under-dressed: no plank seams, no rope coils,
-  no dory gear, no trawl tubs, no pumps, no ratlines on the shrouds, no hoops or blocks on the masts. Her hull
-  side is three flat bands (bottom, black, stripe) with no planking or scuppers. She reads as a schooner by
-  her outline and her spars, not by her detail.
-- **Her furled sails are square-edged rolls**, brighter than anything else aboard, with gaskets drawn as bands.
-- **Her standing rigging is one pixel wide** and long: a few stays run off towards the bowsprit end as hairlines.
-  They pass the lone-pixel check but are the thinnest things in the kit.
-- **Her cutaway draws a room over the ship**, not inside a cut hull: under `hold` and `focsle` the room's near
-  side stands open against the black planking and, under `focsle`, the space left by the lifted deck is the
-  hull's dark inside. The rooms are plain boxes with vertical sides, narrower than the hull at deck level.
-- **The dory over the side hangs on two straight lines** from the rigging: no davits or tackles are drawn, and
-  between 0.25 and 0.6 it passes through the shrouds.
+- **The schooner's hull is hard-chined.** The loft has one chine a side, so her bilge is a knuckle, not a round;
+  her counter ends in a small flat transom, not an ellipse; her sternpost is a slope between two stations.
+- **Her deck planks are wide**: eight strakes a side, every other one a tone apart, where a real deck has thirty.
+- **Her decks are flat** (the walk wants one height an area) while her rail sweeps up 1.9 m: the bulwark is
+  0.65 m high amidships and 1.3 m at the break of the fo'c'sle.
+- **Her standing rigging is one pixel wide** and long. The ratlines are one pixel too, 0.42 m apart.
+- **Her cutaway draws a room over the ship**, not inside a cut hull, and under `focsle` the space left by the
+  lifted deck is the hull's dark inside.
+- **The dory over the side hangs on two straight falls** from blocks on pendants under the spring stay: clear of
+  both sets of shrouds, but no davit or tackle detail. From some headings it still crosses the shrouds on screen.
 - **Her wheel does not turn** and her rudder is not drawn (it is under the counter, below the waterline).
+- **The canoe's recurved stems are three facets** at 0.2 m stations: they read as upswept ends, less as a curve.
 - On the line-up the punt and the sloop 30 keep the dark edge line their own painters always draw (they take no
   option to drop it); the dory, the side dragger and this kit's hulls are drawn without one. The sheet says so.
 
 ## Hull 3: the Banks schooner
 
-Built after hulls 1 and 2 were finished, to the brief's required state only.
+Scenery first, rooms second (settled). Built to the brief's required state: sails furled.
 
-- **What she is.** 40 m on deck, 8 m of beam, 4.5 m of draught, 386 t under her waterline. Two masts with
-  topmasts, a bowsprit 9 m beyond the stem, a black hull with a sheer stripe, a fo'c'sle head 0.8 m above the main
-  deck, one fish hatch, eight dories in two nests of four between the masts (the dory rig's own lines, copied
-  value for value), a wheel and a binnacle abaft a cabin trunk with a skylight. No name.
+- **What she is.** 40 m on deck, 8 m of beam, 4.5 m of draught, 359 t under her waterline, **32.0 m on the
+  waterline**: a raked stem curving up out of a cut-away forefoot, 2.4 m of overhang forward, a counter 5.2 m
+  long aft, a sheer lowest abaft amidships that rises 1.9 m to the stem head. Two masts with topmasts and hoops,
+  a bowsprit 9 m beyond the stem, a black hull with a wale and a sheer stripe, a fo'c'sle head 1.05 m above the
+  main deck, a fish hatch with two gurry kids abaft it, eight dories in two nests of four (the dory rig's own
+  lines), fife rails, barrels, coils of line, a windlass, bitts, catheads, a wheel and a binnacle abaft a cabin
+  trunk with a skylight. Shrouds with deadeyes, lanyards, channels and ratlines. No name.
+- **Furled sails.** Fore and main rolled on their booms, round in section, two tones below white, gasketed, each
+  with its gaff lowered on the roll and its jaws at the mast; the jumbo on its boom; the jib on the bowsprit.
 - **Levels and cut keys.** `deck` lifts nothing. `cabin` lifts the trunk's top and shows the after cabin (two
   berths, settee lockers, a table, a stove, the companion ladder). `focsle` lifts the fo'c'sle head and shows the
-  fo'c'sle (four berths, a table, the scuttle ladder). `hold` lifts the hatch and the dories and shows the fish
-  hold (ten pens of salt and fish either side of an alley, the foremast, a ladder).
-- **Doors.** `cabin_door`, hinged, in the trunk's aft wall (the primary `door`); `focsle_scuttle`, a slide.
-  `doorFaces(t)` moves both; `doorOpen` draws them.
+  fo'c'sle: **the galley stove and the cook's dresser at its after end, twelve bunks in two tiers** down the
+  sides, the scuttle ladder. `hold` lifts the hatch and the dories and shows the fish hold.
+- **Entrances: nobody ducks.** `cabin_companion` is an opening in the trunk's aft wall with no lintel, under a
+  slot in the trunk's top shut by a slide. `focsle_scuttle` is a box on the fo'c'sle head, open aft with no
+  lintel, whose whole top is a slide. Slide forward and drop boards out, a figure walks in upright with its
+  head in the open slot and goes down a ladder; the head is below the deckhead before the slot ends, and there
+  is 2.25 m clear at the cabin ladder's foot and 2.18 m at the fo'c'sle's. Each door's `z1` is not a lintel:
+  it is the sill plus the 2.0 m published clear, and `wallTopZ` says where the wall really stops. The fit
+  reports both 30/30 upright.
 - **States.** `dory` 0..1: the port nest's top dory lifts, swings out and lowers to just over the water.
-- **Schemes.** `banker-black` (default), `white-stripe`, `squall-grey`, `spruce-green`. No new tone: every ramp
-  is the dory's or the sloop's.
-- **Walked:** the main deck, the fo'c'sle head, the two flights of steps, both doorways, both ladders, the cabin
+  `doorOpen` 0..1 runs both slides.
+- **Schemes.** `banker-black` (default), `white-stripe`, `squall-grey`, `spruce-green`. No new tone.
+- **Walked:** the main deck, the fo'c'sle head, the two flights of steps, both entrances, both ladders, the cabin
   sole, the fo'c'sle sole. **Not walked** (`_excluded`): the fish hold (drawn only), the trunk top, the bows
   forward of the windlass, the counter, the bowsprit, aloft.
-- **Not done.** Sails set, any sail pose, a sailing sidecar, wear, a turning wheel, a drawn rudder, ratlines.
-  The rig's header says "furled only" and the walk says so in `_excluded`.
+- **Not done.** Sails set, any sail pose, a sailing sidecar, wear, a turning wheel, a drawn rudder.
+
+### What her sprite costs, and her spars as a part
+
+Her cell is 1920 x 1376. Uncompressed RGBA that is 10.1 MiB a heading and **80.6 MiB for eight headings**; each
+cut key or state baked as its own set costs the same again. Most of the cell is empty air round the rigging.
+Trimmed to the painted box of each heading:
+
+| eight headings, RGBA, trimmed | MiB | largest box |
+|---|---|---|
+| whole ship | 33.0 | 1616 x 896 (E, W) |
+| hull and deck only (`render(dir, { only: 'hull' })`) | 13.4 | 1280 x 248 (E, W) |
+| spars only (`render(dir, { only: 'spars' })`) | 31.7 | 1616 x 825 (E, W) |
+
+**Yes, her masts can be a separate part.** Everything aloft is one level (`rigging`): masts, topmasts, booms,
+gaffs, furled sails, bowsprit, standing rigging, lamps. `partFaces('spars')` returns it (1 414 of her 5 164
+faces) and none of it moves, so the hull can be baked without it at 13.4 MiB. The spars as a second sprite save
+nothing (31.7 MiB: a tall thin box of mostly air); as mesh they cost only their faces. *Recommend:* hull and deck
+as the sprite, spars as mesh or as a strip atlas of the two masts and the bowsprit. Sheet 3 shows both halves.
 
 ## Import list
 
@@ -273,7 +318,7 @@ Plain words, for whoever lands this. Nothing below was done.
    its writer: either `checks/sailing-sidecar.mjs` moves to `tools/rig-recipes/`, or `_sailKit.js` learns a una
    rig (a `headsail: false` flag on a `HULLS` row, guarding the jib, forestay, wheel, winch and door lines).
 5. **Flotation table** (`FleetFlotationTableTests.cs`): four new rows, from each walk's `DWL` and
-   `qa.flotation`: `sea_kayak` 0.125 m, `canoe` 0.14 m, `sailing_dinghy` 0.14 m, `banks_schooner` 4.5 m.
+   `qa.flotation`: `sea_kayak` 0.125 m, `canoe` 0.13 m, `sailing_dinghy` 0.14 m, `banks_schooner` 4.5 m.
 6. **Defs to make** (ids are append-only; none exists yet, searched): `boat.sea_kayak`, `boat.canoe`,
    `boat.sailing_dinghy`, `boat.banks_schooner`. Each needs its hull mesh and visual from the bake, its deck from the walk, no interior (the schooner: three rooms, two doors, four cut keys),
    a fuel/speed block (no engine: zero fuel), a voyage block, and paint entries for the schemes listed above.
@@ -283,29 +328,28 @@ Plain words, for whoever lands this. Nothing below was done.
      (kayak) and single (canoe, either side). Grips and arcs are published.
    - **the sit clip**: every seat on the three small hulls; without it the helm stands (`stand` in each `helm` interact).
    - **`ladderOn`** or its like for coming aboard from the water over a gunwale or side deck.
-   - **the schooner**: a berth kind for fore-and-aft side berths in the walk writer; `duck` for both her
-     doorways; the dory leaving the ship as its own boat once it is over the side; her sails, if she is to sail.
+   - **the schooner**: the fore-and-aft berth type in the walk writer (the local team's); the dory leaving the ship as its own boat once it is over the side; her sails, if she is to sail.
    - **the dinghy's crew**: changing sides on a tack, ducking the boom (1.06 m over the sole), hiking.
 8. **`docs/art/rigs/README.md` and `RIG-EDIT-LISTS.md`**: add the three rigs to their lists (not touched here).
 9. Nothing under `Assets/` and no `.gitattributes` change is needed for these files: `*.png` is already LFS.
 
+## Settled by review
+
+- Paddling rides on the game's rowing system first; the published grips and stroke arc stay.
+- The dinghy is a player boat and uses the sloops' sidecar form for now; the local team gives the sail kit a
+  one-sail option.
+- Fore-and-aft berths: the local team adds that berth type to the walk writer; the schooner's are kept as drawn.
+- The schooner is scenery first, rooms second.
+- Sizes and default colours stay.
+
 ## Questions for the project lead
 
-1. **Paddling: its own propulsion, or on rowing?** (a) a new Paddle mode with its own speed and feel; (b) reuse
-   Oars with paddle clips. *Recommend (b) first*: it puts both hulls on the water with only clips to make, and
-   (a) can follow if they need to feel different.
-2. **Who sails the dinghy?** (a) the player; (b) club racers and scenery only. *Recommend (a)*: she is the
-   cheapest way to teach the sail controls before a sloop, and the walk and sidecar are already player-grade.
-3. **The schooner: scenery or sailable?** She is built furled only. *Recommend scenery first* (at anchor or
-   alongside, boardable), sailable later: a gaff schooner's four sails are a system of their own, and her
-   1920 x 1376 cell times eight headings is the largest sprite in the fleet by a wide margin.
-3a. **Fore-and-aft side berths.** The walk writer cannot seat a sleeper in one (see the character fit above).
-   *Recommend* a third berth kind in `tools/rig-recipes/hull-walk.mjs`; until then her fo'c'sle berths report 0/30.
-4. **Sail sidecar form: use the sloops' current form now, or wait?** The dinghy's is in that form today.
-   *Recommend use it*, and fold a una rig into `_sailKit.js` at intake (import list 4).
-5. **Colours.** The schemes reuse fleet ramps only. Is the dinghy's default (white hull, red stripe, buff
-   decks) right, and should the kayak's blue stay on the master sea tones or get a ramp of its own?
-6. **The dinghy's heel with nobody aboard** (above): keep the sloops' law, cap it lower, or tie it to crew?
+1. **The schooner's spars**: mesh, or a strip atlas of the two masts and the bowsprit? (Costs above.)
+   *Recommend mesh.*
+2. **The dinghy's empty heel cap is 6 degrees** (`HEEL.empty`). Is that the right look, and should the game
+   pass `crew` or its own `heelDeg`?
+3. **The schooner's flat decks under a rising rail** (above): accept, or should the walk carry a deck that
+   follows the sheer? That is a change to the layout, not to this rig.
 
 ## Could not be verified without the editor
 

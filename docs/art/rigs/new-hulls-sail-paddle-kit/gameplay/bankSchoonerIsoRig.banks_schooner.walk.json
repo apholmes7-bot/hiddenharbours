@@ -5,7 +5,7 @@
  "hull": "banks_schooner",
  "label": "BANKS SCHOONER",
  "kind": "ship",
- "derivedFromRigSha256": "8828048f4cf90ee48d4277231d9f04f9be09856538a4efd06e4c7a86bdf5bf6e",
+ "derivedFromRigSha256": "53a58af4cb956a8ee6b40703c65a3ae5afc5a4a1679499009ed81701f97f94bf",
  "authoring": "Written by the rig: BankSchoonerIso.byId('banks_schooner').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -82,236 +82,236 @@
     "z": 5.95,
     "poly": [
      [
-      0.911,
-      -18.9
+      0.513,
+      -18.2
      ],
      [
-      1.301,
-      -17.912
+      1.039,
+      -17.237
      ],
      [
-      1.669,
-      -16.925
+      1.491,
+      -16.275
      ],
      [
-      2.024,
-      -15.937
+      1.832,
+      -15.312
      ],
      [
-      2.371,
-      -14.95
+      2.208,
+      -14.35
      ],
      [
-      2.563,
-      -13.962
+      2.54,
+      -13.387
      ],
      [
-      2.717,
-      -12.975
+      2.801,
+      -12.425
      ],
      [
-      2.869,
-      -11.987
-     ],
-     [
-      3.019,
-      -11
-     ],
-     [
-      3.166,
-      -10.012
-     ],
-     [
-      3.226,
-      -9.025
-     ],
-     [
-      3.257,
-      -8.037
-     ],
-     [
-      3.289,
-      -7.05
-     ],
-     [
-      3.321,
-      -6.062
-     ],
-     [
-      3.353,
-      -5.075
-     ],
-     [
-      3.356,
-      -4.087
-     ],
-     [
-      3.35,
-      -3.1
-     ],
-     [
-      3.345,
-      -2.113
-     ],
-     [
-      3.339,
-      -1.125
-     ],
-     [
-      3.328,
-      -0.137
-     ],
-     [
-      3.271,
-      0.85
-     ],
-     [
-      3.213,
-      1.838
-     ],
-     [
-      3.155,
-      2.825
+      2.959,
+      -11.462
      ],
      [
       3.096,
-      3.813
+      -10.5
      ],
      [
-      3.035,
-      4.8
+      3.216,
+      -9.537
      ],
      [
-      2.882,
-      5.788
+      3.289,
+      -8.575
      ],
      [
-      2.728,
-      6.775
+      3.361,
+      -7.612
      ],
      [
-      2.571,
-      7.762
+      3.387,
+      -6.65
      ],
      [
-      2.412,
+      3.388,
+      -5.687
+     ],
+     [
+      3.387,
+      -4.725
+     ],
+     [
+      3.384,
+      -3.762
+     ],
+     [
+      3.381,
+      -2.8
+     ],
+     [
+      3.373,
+      -1.837
+     ],
+     [
+      3.364,
+      -0.875
+     ],
+     [
+      3.346,
+      0.087
+     ],
+     [
+      3.307,
+      1.05
+     ],
+     [
+      3.268,
+      2.012
+     ],
+     [
+      3.196,
+      2.975
+     ],
+     [
+      3.111,
+      3.938
+     ],
+     [
+      3.018,
+      4.9
+     ],
+     [
+      2.881,
+      5.863
+     ],
+     [
+      2.744,
+      6.825
+     ],
+     [
+      2.574,
+      7.788
+     ],
+     [
+      2.377,
       8.75
      ],
      [
-      -2.412,
+      -2.377,
       8.75
      ],
      [
-      -2.571,
-      7.762
+      -2.574,
+      7.788
      ],
      [
-      -2.728,
-      6.775
+      -2.744,
+      6.825
      ],
      [
-      -2.882,
-      5.788
+      -2.881,
+      5.863
      ],
      [
-      -3.035,
-      4.8
+      -3.018,
+      4.9
      ],
      [
-      -3.096,
-      3.813
+      -3.111,
+      3.938
      ],
      [
-      -3.155,
-      2.825
+      -3.196,
+      2.975
      ],
      [
-      -3.213,
-      1.838
+      -3.268,
+      2.012
      ],
      [
-      -3.271,
-      0.85
+      -3.307,
+      1.05
      ],
      [
-      -3.328,
-      -0.137
+      -3.346,
+      0.087
      ],
      [
-      -3.339,
-      -1.125
+      -3.364,
+      -0.875
      ],
      [
-      -3.345,
-      -2.113
+      -3.373,
+      -1.837
      ],
      [
-      -3.35,
-      -3.1
+      -3.381,
+      -2.8
      ],
      [
-      -3.356,
-      -4.087
+      -3.384,
+      -3.762
      ],
      [
-      -3.353,
-      -5.075
+      -3.387,
+      -4.725
      ],
      [
-      -3.321,
-      -6.062
+      -3.388,
+      -5.687
+     ],
+     [
+      -3.387,
+      -6.65
+     ],
+     [
+      -3.361,
+      -7.612
      ],
      [
       -3.289,
-      -7.05
+      -8.575
      ],
      [
-      -3.257,
-      -8.037
+      -3.216,
+      -9.537
      ],
      [
-      -3.226,
-      -9.025
+      -3.096,
+      -10.5
      ],
      [
-      -3.166,
-      -10.012
+      -2.959,
+      -11.462
      ],
      [
-      -3.019,
-      -11
+      -2.801,
+      -12.425
      ],
      [
-      -2.869,
-      -11.987
+      -2.54,
+      -13.387
      ],
      [
-      -2.717,
-      -12.975
+      -2.208,
+      -14.35
      ],
      [
-      -2.563,
-      -13.962
+      -1.832,
+      -15.312
      ],
      [
-      -2.371,
-      -14.95
+      -1.491,
+      -16.275
      ],
      [
-      -2.024,
-      -15.937
+      -1.039,
+      -17.237
      ],
      [
-      -1.669,
-      -16.925
-     ],
-     [
-      -1.301,
-      -17.912
-     ],
-     [
-      -0.911,
-      -18.9
+      -0.513,
+      -18.2
      ]
     ],
     "holes": [
@@ -362,29 +362,11 @@
       ],
       [
        1.98,
-       -5.97
+       -3.67
       ],
       [
        -1.98,
-       -5.97
-      ]
-     ],
-     [
-      [
-       -0.52,
-       -5.02
-      ],
-      [
-       0.52,
-       -5.02
-      ],
-      [
-       0.52,
-       -3.98
-      ],
-      [
-       -0.52,
-       -3.98
+       -3.67
       ]
      ],
      [
@@ -426,11 +408,11 @@
      [
       [
        -1.13,
-       3.97
+       2.77
       ],
       [
        1.13,
-       3.97
+       2.77
       ],
       [
        1.13,
@@ -443,24 +425,24 @@
      ],
      [
       [
-       -0.52,
-       7.28
+       -0.83,
+       6.97
       ],
       [
-       0.52,
-       7.28
+       0.83,
+       6.97
       ],
       [
-       0.52,
-       8.32
+       0.83,
+       8.63
       ],
       [
-       -0.52,
-       8.32
+       -0.83,
+       8.63
       ]
      ]
     ],
-    "note": "the working deck inside the bulwarks, from abaft the wheel to the break of the fo’c’sle. Holes, aft to forward: the wheel and its box, the binnacle, the cabin trunk, the mainmast, the two dory nests (a 0.74 m lane between them), the fish hatch, the foremast. The booms are 2.3 m and more over it: clear of a standing figure."
+    "note": "the working deck inside the bulwarks, from abaft the wheel to the break of the fo’c’sle. Holes, aft to forward: the wheel and its box; the binnacle; the cabin trunk with the barrels at its fore end and the mainmast’s fife rail (one hole); the two dory nests (a 0.74 m lane between them); the gurry kids and the fish hatch (one hole); the foremast’s fife rail. The coils of line lie flat and are walked over. The booms are 2.3 m and more over the deck: clear of a standing figure."
    },
    {
     "id": "break_steps_star",
@@ -468,22 +450,22 @@
     "kind": "stair",
     "ramp": {
      "axis": "y",
-     "a0": 8.28,
+     "a0": 8.04,
      "a1": 9,
      "z0": 5.95,
-     "z1": 6.75
+     "z1": 7
     },
-    "zMid": 6.35,
+    "zMid": 6.475,
     "cutHi": "deck",
     "cutLo": "deck",
     "poly": [
      [
       1.48,
-      8.05
+      7.8
      ],
      [
       1.72,
-      8.05
+      7.8
      ],
      [
       1.72,
@@ -495,7 +477,7 @@
      ]
     ],
     "holes": [],
-    "note": "three steps up the break to the fo’c’sle head, on the starboard side: the ramp carries the walker; the feet on the treads wait on the stair clips"
+    "note": "four steps up the break to the fo’c’sle head, on the starboard side: the ramp carries the walker; the feet on the treads wait on the stair clips"
    },
    {
     "id": "break_steps_port",
@@ -503,22 +485,22 @@
     "kind": "stair",
     "ramp": {
      "axis": "y",
-     "a0": 8.28,
+     "a0": 8.04,
      "a1": 9,
      "z0": 5.95,
-     "z1": 6.75
+     "z1": 7
     },
-    "zMid": 6.35,
+    "zMid": 6.475,
     "cutHi": "deck",
     "cutLo": "deck",
     "poly": [
      [
       -1.72,
-      8.05
+      7.8
      ],
      [
       -1.48,
-      8.05
+      7.8
      ],
      [
       -1.48,
@@ -530,83 +512,83 @@
      ]
     ],
     "holes": [],
-    "note": "three steps up the break to the fo’c’sle head, on the port side: the ramp carries the walker; the feet on the treads wait on the stair clips"
+    "note": "four steps up the break to the fo’c’sle head, on the port side: the ramp carries the walker; the feet on the treads wait on the stair clips"
    },
    {
     "id": "focsle_head",
     "cut": "deck",
-    "z": 6.75,
+    "z": 7,
     "poly": [
      [
-      2.667,
+      2.711,
       9.25
      ],
      [
-      2.561,
+      2.58,
       9.869
      ],
      [
-      2.391,
+      2.418,
       10.488
      ],
      [
-      2.221,
+      2.258,
       11.106
      ],
      [
-      2.051,
+      2.098,
       11.725
      ],
      [
-      1.881,
+      1.936,
       12.344
      ],
      [
-      1.711,
+      1.75,
       12.962
      ],
      [
-      1.54,
+      1.565,
       13.581
      ],
      [
-      1.37,
+      1.383,
       14.2
      ],
      [
-      -1.37,
+      -1.383,
       14.2
      ],
      [
-      -1.54,
+      -1.565,
       13.581
      ],
      [
-      -1.711,
+      -1.75,
       12.962
      ],
      [
-      -1.881,
+      -1.936,
       12.344
      ],
      [
-      -2.051,
+      -2.098,
       11.725
      ],
      [
-      -2.221,
+      -2.258,
       11.106
      ],
      [
-      -2.391,
+      -2.418,
       10.488
      ],
      [
-      -2.561,
+      -2.58,
       9.869
      ],
      [
-      -2.667,
+      -2.711,
       9.25
      ]
     ],
@@ -614,26 +596,44 @@
      [
       [
        -0.68,
-       10.07
+       9.77
       ],
       [
        0.68,
-       10.07
+       9.77
       ],
       [
        0.68,
-       11.53
+       11.23
       ],
       [
        -0.68,
-       11.53
+       11.23
+      ]
+     ],
+     [
+      [
+       0.93,
+       9.4
+      ],
+      [
+       1.57,
+       9.4
+      ],
+      [
+       1.57,
+       10.04
+      ],
+      [
+       0.93,
+       10.04
       ]
      ]
     ],
-    "note": "the fo’c’sle head from the break to the windlass. Hole: the scuttle."
+    "note": "the fo’c’sle head from the break to the windlass. Holes: the scuttle; the galley’s stove pipe."
    },
    {
-    "id": "cabin_door",
+    "id": "cabin_companion",
     "cut": "deck",
     "z": 5.95,
     "poly": [
@@ -655,11 +655,8 @@
      ]
     ],
     "holes": [],
-    "door": "cabin_door",
-    "waitsOn": [
-     "duck"
-    ],
-    "note": "through the companionway door: a wall while the leaf is shut, passable from doorOpen 0.6 (interact cabin_door). The opening is 0.78 m high over a 0.12 m sill: every build waits on duck."
+    "door": "cabin_companion",
+    "note": "into the cabin companion: a wall while the slide is shut, passable from doorOpen 0.8 (interact cabin_companion). There is no lintel and the slot is open overhead: the walker goes in upright over a 0.1 m sill."
    },
    {
     "id": "cabin_ladder",
@@ -694,7 +691,7 @@
      ]
     ],
     "holes": [],
-    "note": "the companion ladder down into the after cabin, descending forward: the ramp carries the walker; the rungs wait on a ladder clip"
+    "note": "the companion ladder down into the after cabin, descending forward under the open slot: the walker’s head is below the trunk’s top before the slot ends. 2.25 m clear at its foot. The ramp carries the walker; the rungs wait on a ladder clip"
    },
    {
     "id": "cabin_sole",
@@ -744,31 +741,28 @@
    {
     "id": "focsle_scuttle",
     "cut": "deck",
-    "z": 6.75,
+    "z": 7,
     "poly": [
      [
       -0.12,
-      9.97
+      9.67
      ],
      [
       0.12,
-      9.97
+      9.67
      ],
      [
       0.12,
-      10.45
+      10.15
      ],
      [
       -0.12,
-      10.45
+      10.15
      ]
     ],
     "holes": [],
     "door": "focsle_scuttle",
-    "waitsOn": [
-     "duck"
-    ],
-    "note": "into the scuttle: a wall while the slide is shut, passable from doorOpen 0.7 (interact focsle_scuttle). 0.65 m high: every build waits on duck."
+    "note": "into the scuttle: a wall while the slide is shut, passable from doorOpen 0.8 (interact focsle_scuttle). No lintel, the top open: the walker goes in upright over a 0.1 m sill."
    },
    {
     "id": "focsle_ladder",
@@ -776,262 +770,218 @@
     "kind": "ladder",
     "ramp": {
      "axis": "y",
-     "a0": 10.45,
-     "a1": 11,
-     "z0": 6.75,
+     "a0": 10.15,
+     "a1": 11.05,
+     "z0": 7,
      "z1": 4.7
     },
-    "zMid": 5.725,
+    "zMid": 5.85,
     "cutHi": "deck",
     "cutLo": "focsle",
     "poly": [
      [
       -0.12,
-      10.4
+      10.1
      ],
      [
       0.12,
-      10.4
+      10.1
      ],
      [
       0.12,
-      11.15
+      11.2
      ],
      [
       -0.12,
-      11.15
+      11.2
      ]
     ],
     "holes": [],
-    "note": "the scuttle’s ladder down into the fo’c’sle, descending forward"
+    "note": "the scuttle’s ladder down into the fo’c’sle, descending forward under the open scuttle. 2.18 m clear at its foot"
    },
    {
     "id": "focsle_sole",
     "cut": "focsle",
     "z": 4.7,
-    "headroom": 1.93,
+    "headroom": 2.18,
     "poly": [
      [
-      0.867,
-      10
+      0.69,
+      9.58
      ],
      [
-      0.662,
-      10.74
+      0.94,
+      10.06
      ],
      [
-      0.457,
-      11.48
+      0.828,
+      10.54
      ],
      [
-      0.252,
-      12.22
+      0.716,
+      11.02
+     ],
+     [
+      0.605,
+      11.5
+     ],
+     [
+      0.495,
+      11.98
+     ],
+     [
+      0.384,
+      12.46
+     ],
+     [
+      0.273,
+      12.94
+     ],
+     [
+      0.162,
+      13.42
      ],
      [
       0.06,
-      12.96
-     ],
-     [
-      0.06,
-      13.7
+      13.9
      ],
      [
       -0.06,
-      13.7
+      13.9
      ],
      [
-      -0.06,
-      12.96
+      -0.162,
+      13.42
      ],
      [
-      -0.252,
-      12.22
+      -0.273,
+      12.94
      ],
      [
-      -0.457,
-      11.48
+      -0.384,
+      12.46
      ],
      [
-      -0.662,
-      10.74
+      -0.495,
+      11.98
      ],
      [
-      -0.867,
-      10
+      -0.605,
+      11.5
+     ],
+     [
+      -0.716,
+      11.02
+     ],
+     [
+      -0.828,
+      10.54
+     ],
+     [
+      -0.94,
+      10.06
+     ],
+     [
+      -0.69,
+      9.58
      ]
     ],
     "holes": [],
-    "note": "the fo’c’sle’s sole between the berths, narrowing into the bows: 1.93 m clear under the beams"
+    "note": "the fo’c’sle’s sole: between the stove and the dresser at its after end, then the lane between the bunk boards, narrowing into the bows. 2.18 m clear under the beams"
    }
   ]
  },
  "house": {
   "door": {
-   "id": "cabin_door",
-   "kind": "hinge",
+   "id": "cabin_companion",
+   "kind": "slide",
    "face": "aft",
    "y": -12.4,
    "x0": 0.45,
    "x1": 1.15,
-   "z0": 6.07,
-   "z1": 6.85,
-   "sillZ": 6.07,
-   "hinge": {
-    "x": 1.15,
-    "y": -12.415,
-    "z0": 6.07,
-    "z1": 6.85,
-    "side": "starboard"
+   "z0": 6.05,
+   "z1": 8.05,
+   "sillZ": 6.05,
+   "travel": 0.8,
+   "slides": "forward",
+   "clearAt": 0.8,
+   "openAbove": true,
+   "wallTopZ": 6.95,
+   "slot": {
+    "x0": 0.45,
+    "x1": 1.15,
+    "y0": -12.4,
+    "y1": -11.55
    },
-   "maxDeg": 100,
-   "swings": "aft",
-   "opensTo": "aft",
-   "clearAt": 0.6,
-   "keepClear": [
-    [
-     1.15,
-     -12.415
-    ],
-    [
-     0.41,
-     -12.415
-    ],
-    [
-     0.428,
-     -12.575
-    ],
-    [
-     0.479,
-     -12.728
-    ],
-    [
-     0.563,
-     -12.865
-    ],
-    [
-     0.674,
-     -12.982
-    ],
-    [
-     0.808,
-     -13.071
-    ],
-    [
-     0.958,
-     -13.13
-    ],
-    [
-     1.118,
-     -13.154
-    ],
-    [
-     1.278,
-     -13.144
-    ]
-   ],
    "leaf": "doorFaces(t)",
    "lv": "house",
-   "ro": "wall",
+   "ro": "roof",
    "clear": {
     "width": 0.7,
-    "height": 0.78
+    "height": 2
    },
-   "note": "the companionway door in the cabin trunk’s aft wall, to starboard of the binnacle: hinged on its outboard jamb, swinging aft. Shut until opened. It is 0.78 m high over a 0.12 m sill: a figure ducks through and goes down the ladder inside. keepClear is the swept arc: the leaf’s collider. doorFaces(t) moves both of the ship’s leaves."
+   "note": "the cabin companion, to starboard of the binnacle: an opening in the trunk’s aft wall from a 0.1 m sill to the trunk’s top, with NO lintel, and over it a slot 0.85 m long in the trunk’s top, shut by a slide. The slide runs forward and the drop boards come out: a figure then walks in upright, its head in the open slot, and goes down the ladder; it is under the trunk’s top only once the ladder has taken it below it. z1 is not a lintel: it is the sill plus the 2 m published clear (wallTopZ is where the wall stops, 0.9 m over the sill). doorFaces(t) moves both of the ship’s slides."
   },
   "doors": [
    {
-    "id": "cabin_door",
-    "kind": "hinge",
+    "id": "cabin_companion",
+    "kind": "slide",
     "face": "aft",
     "y": -12.4,
     "x0": 0.45,
     "x1": 1.15,
-    "z0": 6.07,
-    "z1": 6.85,
-    "sillZ": 6.07,
-    "hinge": {
-     "x": 1.15,
-     "y": -12.415,
-     "z0": 6.07,
-     "z1": 6.85,
-     "side": "starboard"
+    "z0": 6.05,
+    "z1": 8.05,
+    "sillZ": 6.05,
+    "travel": 0.8,
+    "slides": "forward",
+    "clearAt": 0.8,
+    "openAbove": true,
+    "wallTopZ": 6.95,
+    "slot": {
+     "x0": 0.45,
+     "x1": 1.15,
+     "y0": -12.4,
+     "y1": -11.55
     },
-    "maxDeg": 100,
-    "swings": "aft",
-    "opensTo": "aft",
-    "clearAt": 0.6,
-    "keepClear": [
-     [
-      1.15,
-      -12.415
-     ],
-     [
-      0.41,
-      -12.415
-     ],
-     [
-      0.428,
-      -12.575
-     ],
-     [
-      0.479,
-      -12.728
-     ],
-     [
-      0.563,
-      -12.865
-     ],
-     [
-      0.674,
-      -12.982
-     ],
-     [
-      0.808,
-      -13.071
-     ],
-     [
-      0.958,
-      -13.13
-     ],
-     [
-      1.118,
-      -13.154
-     ],
-     [
-      1.278,
-      -13.144
-     ]
-    ],
     "leaf": "doorFaces(t)",
     "lv": "house",
-    "ro": "wall",
+    "ro": "roof",
     "clear": {
      "width": 0.7,
-     "height": 0.78
+     "height": 2
     },
-    "note": "the companionway door in the cabin trunk’s aft wall, to starboard of the binnacle: hinged on its outboard jamb, swinging aft. Shut until opened. It is 0.78 m high over a 0.12 m sill: a figure ducks through and goes down the ladder inside. keepClear is the swept arc: the leaf’s collider. doorFaces(t) moves both of the ship’s leaves."
+    "note": "the cabin companion, to starboard of the binnacle: an opening in the trunk’s aft wall from a 0.1 m sill to the trunk’s top, with NO lintel, and over it a slot 0.85 m long in the trunk’s top, shut by a slide. The slide runs forward and the drop boards come out: a figure then walks in upright, its head in the open slot, and goes down the ladder; it is under the trunk’s top only once the ladder has taken it below it. z1 is not a lintel: it is the sill plus the 2 m published clear (wallTopZ is where the wall stops, 0.9 m over the sill). doorFaces(t) moves both of the ship’s slides."
    },
    {
     "id": "focsle_scuttle",
     "kind": "slide",
     "face": "aft",
-    "y": 10.3,
+    "y": 10,
     "x0": -0.35,
     "x1": 0.35,
-    "z0": 6.85,
-    "z1": 7.5,
-    "sillZ": 6.85,
-    "travel": 0.6,
+    "z0": 7.1,
+    "z1": 9.1,
+    "sillZ": 7.1,
+    "travel": 0.9,
     "slides": "forward",
-    "clearAt": 0.7,
+    "clearAt": 0.8,
+    "openAbove": true,
+    "wallTopZ": 7.8,
+    "slot": {
+     "x0": -0.45,
+     "x1": 0.45,
+     "y0": 10,
+     "y1": 11
+    },
     "leaf": "doorFaces(t)",
     "lv": "top",
     "ro": "wall",
     "clear": {
      "width": 0.7,
-     "height": 0.65
+     "height": 2
     },
-    "note": "the fo’c’sle scuttle on the fo’c’sle head: a board in its aft face that lifts out as the slide over it runs forward. The ladder to the fo’c’sle is under it."
+    "note": "the fo’c’sle scuttle on the fo’c’sle head: a box 0.8 m high whose whole top is a slide and whose aft face is open from a 0.1 m sill to the top, with no lintel. Slide forward and boards out, a figure walks in upright and goes down the ladder. z1 as for the cabin companion."
    }
   ],
   "rooms": [
@@ -1045,7 +995,7 @@
     "level": "foredeck",
     "name": "the fo’c’sle",
     "soleZ": 4.7,
-    "ceilingZ": 6.63
+    "ceilingZ": 6.88
    },
    {
     "level": "below",
@@ -1071,7 +1021,7 @@
    "top": {
     "deck": "focsle_head",
     "kind": "open",
-    "soleZ": 6.75,
+    "soleZ": 7,
     "ceilZ": null,
     "open": true
    },
@@ -1085,7 +1035,7 @@
     "deck": "focsle",
     "kind": "hard",
     "soleZ": 4.7,
-    "ceilZ": 6.63
+    "ceilZ": 6.88
    },
    "below": {
     "deck": "hold",
@@ -1097,12 +1047,12 @@
  },
  "anchors": {
   "helm": {
-   "x": 0.8,
+   "x": 0.85,
    "y": -15.3,
    "z": 5.95
   },
   "pilot": {
-   "x": 0.8,
+   "x": 0.85,
    "y": -15.3,
    "z": 5.95
   },
@@ -1174,138 +1124,374 @@
     "lies": "athwartships"
    },
    {
-    "id": "berth_focsle_port_aft",
-    "interact": "berth_focsle_port_aft",
+    "id": "berth_focsle_port_1_lower",
+    "interact": "berth_focsle_port_1_lower",
     "room": "focsle",
-    "topZ": 5.25,
-    "deckheadZ": 6.63,
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
     "poly": [
      [
-      -1.343,
-      9.8
+      -1.431,
+      10.25
      ],
      [
-      -0.663,
-      9.8
+      -0.751,
+      10.25
      ],
      [
-      -0.663,
-      11.8
+      -0.751,
+      12.1
      ],
      [
-      -1.343,
-      11.8
+      -1.431,
+      12.1
      ]
     ],
     "kind": "side",
     "head": "fwd",
-    "lies": "fore and aft"
+    "lies": "fore and aft",
+    "tier": "lower"
    },
    {
-    "id": "berth_focsle_star_aft",
-    "interact": "berth_focsle_star_aft",
+    "id": "berth_focsle_port_1_upper",
+    "interact": "berth_focsle_port_1_upper",
     "room": "focsle",
-    "topZ": 5.25,
-    "deckheadZ": 6.63,
+    "topZ": 6,
+    "deckheadZ": 6.88,
     "poly": [
      [
-      0.663,
-      9.8
+      -1.741,
+      10.25
      ],
      [
-      1.343,
-      9.8
+      -1.061,
+      10.25
      ],
      [
-      1.343,
-      11.8
+      -1.061,
+      12.1
      ],
      [
-      0.663,
-      11.8
+      -1.741,
+      12.1
      ]
     ],
     "kind": "side",
     "head": "fwd",
-    "lies": "fore and aft"
+    "lies": "fore and aft",
+    "tier": "upper"
    },
    {
-    "id": "berth_focsle_port_fwd",
-    "interact": "berth_focsle_port_fwd",
+    "id": "berth_focsle_port_2_lower",
+    "interact": "berth_focsle_port_2_lower",
     "room": "focsle",
-    "topZ": 5.25,
-    "deckheadZ": 6.63,
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
     "poly": [
      [
-      -0.764,
-      12
+      -0.992,
+      12.15
      ],
      [
-      -0.084,
-      12
+      -0.312,
+      12.15
      ],
      [
-      -0.084,
-      13.9
+      -0.312,
+      14
      ],
      [
-      -0.764,
-      13.9
+      -0.992,
+      14
      ]
     ],
     "kind": "side",
     "head": "fwd",
-    "lies": "fore and aft"
+    "lies": "fore and aft",
+    "tier": "lower"
    },
    {
-    "id": "berth_focsle_star_fwd",
-    "interact": "berth_focsle_star_fwd",
+    "id": "berth_focsle_port_2_upper",
+    "interact": "berth_focsle_port_2_upper",
     "room": "focsle",
-    "topZ": 5.25,
-    "deckheadZ": 6.63,
+    "topZ": 6,
+    "deckheadZ": 6.88,
     "poly": [
      [
-      0.084,
-      12
+      -1.256,
+      12.15
      ],
      [
-      0.764,
-      12
+      -0.576,
+      12.15
      ],
      [
-      0.764,
-      13.9
+      -0.576,
+      14
      ],
      [
-      0.084,
-      13.9
+      -1.256,
+      14
      ]
     ],
     "kind": "side",
     "head": "fwd",
-    "lies": "fore and aft"
+    "lies": "fore and aft",
+    "tier": "upper"
+   },
+   {
+    "id": "berth_focsle_port_3_lower",
+    "interact": "berth_focsle_port_3_lower",
+    "room": "focsle",
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
+    "poly": [
+     [
+      -0.513,
+      14.05
+     ],
+     [
+      -0.1,
+      14.05
+     ],
+     [
+      -0.1,
+      15.9
+     ],
+     [
+      -0.513,
+      15.9
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "lower"
+   },
+   {
+    "id": "berth_focsle_port_3_upper",
+    "interact": "berth_focsle_port_3_upper",
+    "room": "focsle",
+    "topZ": 6,
+    "deckheadZ": 6.88,
+    "poly": [
+     [
+      -0.727,
+      14.05
+     ],
+     [
+      -0.1,
+      14.05
+     ],
+     [
+      -0.1,
+      15.9
+     ],
+     [
+      -0.727,
+      15.9
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "upper"
+   },
+   {
+    "id": "berth_focsle_star_1_lower",
+    "interact": "berth_focsle_star_1_lower",
+    "room": "focsle",
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
+    "poly": [
+     [
+      0.751,
+      10.25
+     ],
+     [
+      1.431,
+      10.25
+     ],
+     [
+      1.431,
+      12.1
+     ],
+     [
+      0.751,
+      12.1
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "lower"
+   },
+   {
+    "id": "berth_focsle_star_1_upper",
+    "interact": "berth_focsle_star_1_upper",
+    "room": "focsle",
+    "topZ": 6,
+    "deckheadZ": 6.88,
+    "poly": [
+     [
+      1.061,
+      10.25
+     ],
+     [
+      1.741,
+      10.25
+     ],
+     [
+      1.741,
+      12.1
+     ],
+     [
+      1.061,
+      12.1
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "upper"
+   },
+   {
+    "id": "berth_focsle_star_2_lower",
+    "interact": "berth_focsle_star_2_lower",
+    "room": "focsle",
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
+    "poly": [
+     [
+      0.312,
+      12.15
+     ],
+     [
+      0.992,
+      12.15
+     ],
+     [
+      0.992,
+      14
+     ],
+     [
+      0.312,
+      14
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "lower"
+   },
+   {
+    "id": "berth_focsle_star_2_upper",
+    "interact": "berth_focsle_star_2_upper",
+    "room": "focsle",
+    "topZ": 6,
+    "deckheadZ": 6.88,
+    "poly": [
+     [
+      0.576,
+      12.15
+     ],
+     [
+      1.256,
+      12.15
+     ],
+     [
+      1.256,
+      14
+     ],
+     [
+      0.576,
+      14
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "upper"
+   },
+   {
+    "id": "berth_focsle_star_3_lower",
+    "interact": "berth_focsle_star_3_lower",
+    "room": "focsle",
+    "topZ": 5.2,
+    "deckheadZ": 5.84,
+    "poly": [
+     [
+      0.1,
+      14.05
+     ],
+     [
+      0.513,
+      14.05
+     ],
+     [
+      0.513,
+      15.9
+     ],
+     [
+      0.1,
+      15.9
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "lower"
+   },
+   {
+    "id": "berth_focsle_star_3_upper",
+    "interact": "berth_focsle_star_3_upper",
+    "room": "focsle",
+    "topZ": 6,
+    "deckheadZ": 6.88,
+    "poly": [
+     [
+      0.1,
+      14.05
+     ],
+     [
+      0.727,
+      14.05
+     ],
+     [
+      0.727,
+      15.9
+     ],
+     [
+      0.1,
+      15.9
+     ]
+    ],
+    "kind": "side",
+    "head": "fwd",
+    "lies": "fore and aft",
+    "tier": "upper"
    }
   ],
   "navLamps": [
    {
     "id": "port",
     "colour": "red",
-    "x": -3.0437,
+    "x": -3.0798,
     "y": 7.308,
-    "z": 10.3268
+    "z": 10.3229
    },
    {
     "id": "starboard",
     "colour": "green",
-    "x": 3.0437,
+    "x": 3.0798,
     "y": 7.308,
-    "z": 10.3268
+    "z": 10.3229
    },
    {
     "id": "stern",
     "colour": "white",
     "x": 0,
-    "y": -18.3,
+    "y": -18,
     "z": 7.4
    }
   ],
@@ -1322,7 +1508,7 @@
    }
   ],
   "doryOver": {
-   "x": -5.244,
+   "x": -5.247,
    "y": 0.15,
    "z": 4.95
   },
@@ -1341,17 +1527,22 @@
   "bowspritEnd": {
    "x": 0,
    "y": 29,
-   "z": 9.75
+   "z": 10.7
   },
   "painter": {
    "x": 0,
    "y": 16.4,
-   "z": 7.85
+   "z": 8.1
   },
   "sternEye": {
-   "x": 2.55,
-   "y": -17.4,
+   "x": 1.45,
+   "y": -17,
    "z": 6.55
+  },
+  "galleyStove": {
+   "x": 1.25,
+   "y": 9.72,
+   "z": 5.54
   }
  },
  "interact": [
@@ -1366,36 +1557,36 @@
     "z": 6.8
    },
    "reach": {
-    "x": 0.8,
+    "x": 0.85,
     "y": -15.3,
     "z": 5.95
    },
    "area": "main_deck",
    "stand": {
-    "x": 0.8,
+    "x": 0.85,
     "y": -15.3,
     "z": 5.95
    },
    "note": "she is steered standing beside the wheel, on its starboard side, facing forward. The wheel is drawn fixed."
   },
   {
-   "id": "cabin_door",
+   "id": "cabin_companion",
    "action": "open_close",
-   "label": "Cabin door",
+   "label": "Cabin companion",
    "prompt": "Open · shut",
    "state": "doorOpen",
-   "clearAt": 0.6,
+   "clearAt": 0.8,
    "at": {
     "x": 0.8,
     "y": -12.4,
-    "z": 6.46
+    "z": 6.55
    },
    "reach": {
     "x": 0.8,
     "y": -12.69,
     "z": 5.95
    },
-   "area": "cabin_door"
+   "area": "cabin_companion"
   },
   {
    "id": "focsle_scuttle",
@@ -1403,18 +1594,35 @@
    "label": "Fo’c’sle scuttle",
    "prompt": "Open · shut",
    "state": "doorOpen",
-   "clearAt": 0.7,
+   "clearAt": 0.8,
    "at": {
     "x": 0,
-    "y": 10.3,
-    "z": 7.2
+    "y": 10,
+    "z": 7.45
    },
    "reach": {
     "x": 0,
-    "y": 10.01,
-    "z": 6.75
+    "y": 9.71,
+    "z": 7
    },
    "area": "focsle_scuttle"
+  },
+  {
+   "id": "galley_stove",
+   "action": "cook",
+   "label": "Galley stove",
+   "prompt": "Cook",
+   "at": {
+    "x": 1.25,
+    "y": 9.72,
+    "z": 5.54
+   },
+   "reach": {
+    "x": 0.66,
+    "y": 9.72,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
   },
   {
    "id": "dory_falls",
@@ -1446,8 +1654,8 @@
     "z": 6.31
    },
    "reach": {
-    "x": 0,
-    "y": 3.92,
+    "x": 1.19,
+    "y": 5.2,
     "z": 5.95
    },
    "area": "main_deck"
@@ -1487,69 +1695,205 @@
    "area": "cabin_sole"
   },
   {
-   "id": "berth_focsle_port_aft",
+   "id": "berth_focsle_port_1_lower",
    "action": "sleep",
    "label": "Berth",
    "prompt": "Turn in",
    "at": {
-    "x": -1.003,
-    "y": 10.8,
-    "z": 5.25
+    "x": -1.091,
+    "y": 11.175,
+    "z": 5.2
    },
    "reach": {
-    "x": -0.626,
-    "y": 10.8,
+    "x": -0.661,
+    "y": 11.175,
     "z": 4.7
    },
    "area": "focsle_sole"
   },
   {
-   "id": "berth_focsle_star_aft",
+   "id": "berth_focsle_port_1_upper",
    "action": "sleep",
    "label": "Berth",
    "prompt": "Turn in",
    "at": {
-    "x": 1.003,
-    "y": 10.8,
-    "z": 5.25
+    "x": -1.401,
+    "y": 11.175,
+    "z": 6
    },
    "reach": {
-    "x": 0.626,
-    "y": 10.8,
+    "x": -0.661,
+    "y": 11.175,
     "z": 4.7
    },
    "area": "focsle_sole"
   },
   {
-   "id": "berth_focsle_port_fwd",
+   "id": "berth_focsle_port_2_lower",
    "action": "sleep",
    "label": "Berth",
    "prompt": "Turn in",
    "at": {
-    "x": -0.424,
-    "y": 12.95,
-    "z": 5.25
+    "x": -0.652,
+    "y": 13.075,
+    "z": 5.2
    },
    "reach": {
-    "x": -0.029,
-    "y": 12.95,
+    "x": -0.222,
+    "y": 13.075,
     "z": 4.7
    },
    "area": "focsle_sole"
   },
   {
-   "id": "berth_focsle_star_fwd",
+   "id": "berth_focsle_port_2_upper",
    "action": "sleep",
    "label": "Berth",
    "prompt": "Turn in",
    "at": {
-    "x": 0.424,
-    "y": 12.95,
-    "z": 5.25
+    "x": -0.916,
+    "y": 13.075,
+    "z": 6
    },
    "reach": {
-    "x": 0.029,
-    "y": 12.95,
+    "x": -0.222,
+    "y": 13.075,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_port_3_lower",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": -0.3065,
+    "y": 14.975,
+    "z": 5.2
+   },
+   "reach": {
+    "x": -0.055,
+    "y": 13.8,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_port_3_upper",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": -0.4135,
+    "y": 14.975,
+    "z": 6
+   },
+   "reach": {
+    "x": -0.055,
+    "y": 13.8,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_1_lower",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 1.091,
+    "y": 11.175,
+    "z": 5.2
+   },
+   "reach": {
+    "x": 0.661,
+    "y": 11.175,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_1_upper",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 1.401,
+    "y": 11.175,
+    "z": 6
+   },
+   "reach": {
+    "x": 0.661,
+    "y": 11.175,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_2_lower",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 0.652,
+    "y": 13.075,
+    "z": 5.2
+   },
+   "reach": {
+    "x": 0.222,
+    "y": 13.075,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_2_upper",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 0.916,
+    "y": 13.075,
+    "z": 6
+   },
+   "reach": {
+    "x": 0.222,
+    "y": 13.075,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_3_lower",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 0.3065,
+    "y": 14.975,
+    "z": 5.2
+   },
+   "reach": {
+    "x": 0.055,
+    "y": 13.8,
+    "z": 4.7
+   },
+   "area": "focsle_sole"
+  },
+  {
+   "id": "berth_focsle_star_3_upper",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Turn in",
+   "at": {
+    "x": 0.4135,
+    "y": 14.975,
+    "z": 6
+   },
+   "reach": {
+    "x": 0.055,
+    "y": 13.8,
     "z": 4.7
    },
    "area": "focsle_sole"
@@ -1562,7 +1906,7 @@
    "pos": [
     0,
     16.4,
-    7.85
+    8.1
    ],
    "note": "the pawl bitt on the fo’c’sle head"
   },
@@ -1588,8 +1932,8 @@
    "id": "quarter_port",
    "type": "bitt",
    "pos": [
-    -2.55,
-    -17.4,
+    -1.45,
+    -17,
     6.55
    ]
   },
@@ -1597,8 +1941,8 @@
    "id": "quarter_star",
    "type": "bitt",
    "pos": [
-    2.55,
-    -17.4,
+    1.45,
+    -17,
     6.55
    ]
   }
@@ -1621,14 +1965,14 @@
   {
    "id": "bows",
    "of": "area",
-   "z": 6.75,
+   "z": 7,
    "reason": "the fo’c’sle head before y 14.2: the windlass, the pawl bitt, the catheads and the bowsprit’s heel fill it."
   },
   {
    "id": "stern",
    "of": "area",
    "z": 5.95,
-   "reason": "the deck abaft y -18.9, round the boom crutch: it draws in to the counter."
+   "reason": "the deck abaft y -18.2, round the boom crutch: it draws in over the counter."
   },
   {
    "id": "bowsprit",
@@ -1659,7 +2003,7 @@
   {
    "id": "boarding",
    "of": "note",
-   "reason": "she has no ladder over the side. Her rail is 2.2 m over the water amidships: boarding is from a wharf or from a dory alongside."
+   "reason": "she has no ladder over the side. Her rail is 2.16 m over the water amidships: boarding is from a wharf or from a dory alongside."
   }
  ],
  "rock": {
@@ -1672,20 +2016,20 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 501,
-   "vertices": 2004,
+   "faces": 826,
+   "vertices": 3304,
    "outside": 0,
    "worst": 0,
    "worstAt": null
   },
   "flotation": {
-   "designKg": 385000,
+   "designKg": 358000,
    "note": "the loft under DWL, sea water: a deep, heavy-displacement banker, loaded",
    "draft_m": 4.5,
-   "volume_m3": 376.4038,
-   "displacement_kg": 385814,
-   "lwl_m": 39.333,
-   "bwl_m": 6.743
+   "volume_m3": 349.9092,
+   "displacement_kg": 358657,
+   "lwl_m": 32,
+   "bwl_m": 6.783
   },
   "character": {
    "rig": "characterIsoRig10.js",
@@ -1749,73 +2093,217 @@
      "of": 30
     },
     {
-     "id": "berth_focsle_port_aft",
+     "id": "berth_focsle_port_1_lower",
      "what": "the V-berth, asleep",
      "clip": "sleep",
      "pivot": [
       0,
-      10.827,
+      11.277,
       3.9
      ],
      "world_opts": {
-      "bedZ": 1.35
+      "bedZ": 1.3
      },
-     "length_m": 2,
-     "deckhead_z": 6.63,
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 0,
      "of": 30
     },
     {
-     "id": "berth_focsle_star_aft",
+     "id": "berth_focsle_port_1_upper",
      "what": "the V-berth, asleep",
      "clip": "sleep",
      "pivot": [
       0,
-      10.827,
+      11.277,
       3.9
      ],
      "world_opts": {
-      "bedZ": 1.35
+      "bedZ": 2.1
      },
-     "length_m": 2,
-     "deckhead_z": 6.63,
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 0,
      "of": 30
     },
     {
-     "id": "berth_focsle_port_fwd",
+     "id": "berth_focsle_port_2_lower",
      "what": "the V-berth, asleep",
      "clip": "sleep",
      "pivot": [
       0,
-      13.027,
+      13.177,
       3.9
      ],
      "world_opts": {
-      "bedZ": 1.35
+      "bedZ": 1.3
      },
-     "length_m": 1.9,
-     "deckhead_z": 6.63,
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 0,
      "of": 30
     },
     {
-     "id": "berth_focsle_star_fwd",
+     "id": "berth_focsle_port_2_upper",
      "what": "the V-berth, asleep",
      "clip": "sleep",
      "pivot": [
       0,
-      13.027,
+      13.177,
       3.9
      ],
      "world_opts": {
-      "bedZ": 1.35
+      "bedZ": 2.1
      },
-     "length_m": 1.9,
-     "deckhead_z": 6.63,
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_port_3_lower",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      15.077,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 1.3
+     },
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_port_3_upper",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      15.077,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 2.1
+     },
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_1_lower",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      11.277,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 1.3
+     },
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_1_upper",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      11.277,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 2.1
+     },
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_2_lower",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      13.177,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 1.3
+     },
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_2_upper",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      13.177,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 2.1
+     },
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_3_lower",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      15.077,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 1.3
+     },
+     "length_m": 1.85,
+     "deckhead_z": 5.84,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "berth_focsle_star_3_upper",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0,
+      15.077,
+      3.9
+     ],
+     "world_opts": {
+      "bedZ": 2.1
+     },
+     "length_m": 1.85,
+     "deckhead_z": 6.88,
      "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
      "builds_ok": 0,
      "of": 30
@@ -1842,8 +2330,8 @@
      "id": "stand_focsle_sole",
      "what": "stand up on focsle_sole",
      "clip": "idle",
-     "headroom_m": 1.93,
-     "headroomMax_m": 1.93,
+     "headroom_m": 2.18,
+     "headroomMax_m": 2.18,
      "stands_somewhere": 30,
      "builds_ok": 30,
      "of": 30
@@ -1859,45 +2347,39 @@
      "of": 30
     },
     {
-     "id": "through_cabin_door",
-     "what": "through the cabin_door doorway upright (hinge door, 0.7 x 0.78 m)",
+     "id": "through_cabin_companion",
+     "what": "through the cabin_companion doorway upright (slide door, 0.7 x 2 m)",
      "clip": "walk",
      "clear_width_m": 0.7,
-     "clear_height_m": 0.78,
+     "clear_height_m": 2,
      "too_wide": 0,
-     "must_duck": 30,
-     "waitsOn": [
-      "duck"
-     ],
-     "builds_ok": 0,
+     "must_duck": 0,
+     "builds_ok": 30,
      "of": 30
     },
     {
      "id": "through_focsle_scuttle",
-     "what": "through the focsle_scuttle doorway upright (slide door, 0.7 x 0.65 m)",
+     "what": "through the focsle_scuttle doorway upright (slide door, 0.7 x 2 m)",
      "clip": "walk",
      "clear_width_m": 0.7,
-     "clear_height_m": 0.65,
+     "clear_height_m": 2,
      "too_wide": 0,
-     "must_duck": 30,
-     "waitsOn": [
-      "duck"
-     ],
-     "builds_ok": 0,
+     "must_duck": 0,
+     "builds_ok": 30,
      "of": 30
     },
     {
      "id": "climb_break_steps_star",
-     "what": "break_steps_star (a stair), walked as its ramp 5.95 → 6.75 m, upright",
+     "what": "break_steps_star (a stair), walked as its ramp 5.95 → 7 m, upright",
      "clip": "walk",
      "clear_width_m": 0.7,
      "headroom_m": null,
      "ramp": {
       "axis": "y",
-      "a0": 8.28,
+      "a0": 8.04,
       "a1": 9,
       "z0": 5.95,
-      "z1": 6.75
+      "z1": 7
      },
      "waitsOn": [
       "stairDown",
@@ -1909,16 +2391,16 @@
     },
     {
      "id": "climb_break_steps_port",
-     "what": "break_steps_port (a stair), walked as its ramp 5.95 → 6.75 m, upright",
+     "what": "break_steps_port (a stair), walked as its ramp 5.95 → 7 m, upright",
      "clip": "walk",
      "clear_width_m": 0.7,
      "headroom_m": null,
      "ramp": {
       "axis": "y",
-      "a0": 8.28,
+      "a0": 8.04,
       "a1": 9,
       "z0": 5.95,
-      "z1": 6.75
+      "z1": 7
      },
      "waitsOn": [
       "stairDown",
@@ -1950,15 +2432,15 @@
     },
     {
      "id": "climb_focsle_ladder",
-     "what": "focsle_ladder (a ladder), walked as its ramp 6.75 → 4.7 m, upright",
+     "what": "focsle_ladder (a ladder), walked as its ramp 7 → 4.7 m, upright",
      "clip": "walk",
      "clear_width_m": 0.7,
      "headroom_m": null,
      "ramp": {
       "axis": "y",
-      "a0": 10.45,
-      "a1": 11,
-      "z0": 6.75,
+      "a0": 10.15,
+      "a1": 11.05,
+      "z0": 7,
       "z1": 4.7
      },
      "waitsOn": [
@@ -1970,7 +2452,6 @@
     }
    ],
    "waitsOn": [
-    "duck",
     "ladderOn",
     "stairDown",
     "stairUp"

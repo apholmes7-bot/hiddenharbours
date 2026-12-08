@@ -5,7 +5,7 @@
  "hull": "sailing_dinghy",
  "label": "SAILING DINGHY",
  "kind": "open",
- "derivedFromRigSha256": "b1c33cb955faf0764af252341d0dc75741af01c5aefba9ecc6edc33ee991b279",
+ "derivedFromRigSha256": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
  "authoring": "Written by the rig: DinghyIso.byId('sailing_dinghy').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
