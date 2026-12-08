@@ -112,19 +112,19 @@ two marks on a dark dial or screen, which is not a keyline.
 | `helm_piece.tach_twin` | 88×144 | Two tachometers, port above (red dot), starboard below (green dot) | two needles, 33 frames each |
 | `helm_piece.fuel` | 88×144 | Fuel gauge: red band and heavy tick at empty, low-fuel amber lamp | needle, 25 frames + lamp |
 | `helm_piece.temp_oil` | 64×144 | Water temperature (hot = red on the right) over oil pressure (low = red on the left) | two needles, 17 frames each |
-| `helm_piece.speed` | 88×144 | Speed log | needle, 41 frames |
-| `helm_piece.wind_speed` | 88×144 | Anemometer dial, red from gale | needle, 41 frames |
+| `helm_piece.speed` | 88×144 | Speed log: boat-and-wake symbol, plain chrome bezel | needle, 41 frames |
+| `helm_piece.wind_speed` | 88×144 | Anemometer dial with its own face: the cup rotor on the face and a painted bezel arc, green, then yellow, then red from gale | needle, 41 frames |
 | `helm_piece.warn_lamps` | 64×144 | Six lamps: oil, temperature, charge, glow plugs, bilge, low fuel | one lit overlay per lamp |
 | `helm_piece.gear` | 24×144 | Gear lamps (ahead, neutral, astern) for the drive piece's 24 px column | one lit overlay of three |
 | `helm_piece.tanks` | 64×144 | Three segmented bars: fuel port, fuel starboard, fresh water | three bars, 17 frames each |
-| `helm_piece.switches` | 112×144 | Eight lit rockers with pictogram lenses, plus a blank cap | rocker frames per symbol, on/off |
+| `helm_piece.switches` | 112×144 | Eight lit rockers with pictogram lenses, plus a blank cap. A lit lens is a dim neutral tone by day and amber at night; red is left to the warning lamps | rocker frames per symbol, on/off |
 | `helm_piece.sounder` | 112×144 | Colour video echo sounder, showing depth and bottom type | echo strips (mask) or 15 composed frames |
 | `helm_piece.loran` | 120×144 | Loran-C: steer bar, closing bar, memory pips, fix lamp, keypad | segment frames |
 | `helm_piece.plotter` | 120×144 | Early-1990s monochrome LCD plotter | symbol stamps; the host draws the chart |
 | `helm_piece.paper_chart` | 112×144 | A paper chart in a vinyl case, with a pencil and dividers on the course; at night a small red chart-lamp pool on them | static (the four states) |
 | `helm_piece.radar` | 112×144 | Round CRT under a rubber daylight hood, head-up PPI | sweep, 48 frames; echo stamps; range knob |
-| `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships) | card, 72 frames at 5° |
-| `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops) | card, 72 frames at 5° |
+| `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships). Minor marks every 10° are 2×2 blocks, so the ring keeps its shape as the card turns | card, 72 frames at 5° |
+| `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops). Minor marks as on the black card | card, 72 frames at 5° |
 | `helm_piece.autopilot` | 112×144 | Course knob, mode lamp, auto/standby lever, rudder-angle meter | knob 36, needle 15, lever 2, lamp 2 |
 | `helm_piece.vhf` | 112×144 | Twelve-channel crystal VHF: channel knob, transmit and receive lamps, mic on a hook | knob 12, mic 2, lamps |
 | `helm_piece.hauler` | 88×144 | Pot hauler valve: a red-ball handle out of a cast block, swinging up (pay out) or down (haul) about its boss; pressure gauge, pump lamp | handle 9 frames (detents 0, 4, 8), needle 21 |

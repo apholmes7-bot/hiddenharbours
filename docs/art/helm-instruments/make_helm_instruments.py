@@ -194,8 +194,9 @@ def knob(cv, cx, cy, r, ang, night, pointer=True, ramp=RUBBER, knurl=True, ptr_c
 # =============================================================================================
 class Gauge:
     def __init__(self, cx, cy, R, a0, a1, majors, minors, zones=(), sym=None, sym_dy=None,
-                 thick_ends=(), frames=33, needle_len=None, tail=5, needle_w=2):
+                 thick_ends=(), frames=33, needle_len=None, tail=5, needle_w=2, bezel_zones=()):
         self.cx, self.cy, self.R = cx, cy, R
+        self.bezel_zones = bezel_zones   # (t0, t1, 'green'|'amber'|'red'): paint on the bezel over the scale
         self.a0, self.a1 = a0, a1
         self.majors, self.minors = majors, minors
         self.zones = zones           # (t0, t1, 'red'|'green'|'amber')
@@ -214,6 +215,11 @@ class Gauge:
     def face(self, cv, night, dead=False):
         cx, cy, R = self.cx, self.cy, self.R
         bezel(cv, cx, cy, R, R - 3, night)
+        # paint, not light: the same in the off and broken states, a step darker at night like the chrome
+        paint = {'green': GREEN[1] if night else GREEN[2], 'amber': AMB[4] if night else POP['yellow'],
+                 'red': RED[2] if night else RED[3]}
+        for t0, t1, z in self.bezel_zones:
+            cv.annulus_arc(cx, cy, R - 1, R - 2, self.angle(t0), self.angle(t1), paint[z])
         face = AMB[0] if night else RUBBER[1]
         if dead:
             face = RUBBER[1]
@@ -501,12 +507,14 @@ def make_speed():
 
 
 def make_wind_speed():
-    g = Gauge(44, 70, 34, -120, 120, majors=6, minors=2, zones=((0.75, 1.0, 'red'),), sym='wind', sym_dy=13,
-              thick_ends=(0.0,), frames=41)
+    g = Gauge(44, 70, 34, -120, 120, majors=6, minors=2, sym='cups', sym_dy=13, thick_ends=(0.0,), frames=41,
+              bezel_zones=((0.0, 0.45, 'green'), (0.45, 0.75, 'amber'), (0.75, 1.0, 'red')))
     return gauge_piece('wind_speed', 'Wind speed (anemometer dial)', 88, g, 'apparent wind speed 0..1 of the face '
                        '(0..60 kn suggested; HelmWindReading.ApparentKn)', {
-                           'reads': 'needle; the red band is gale and up. A wordless partner for the wind dial piece, '
-                                    'whose two-drum window prints knots'})
+                           'reads': 'needle; the anemometer\'s cup rotor on the face and a painted arc on the bezel, '
+                                    'green, then yellow, then red from gale, tell it from the speed log (plain chrome '
+                                    'bezel, boat-and-wake symbol) at a glance. A wordless partner for the wind dial '
+                                    'piece, whose two-drum window prints knots'})
 
 
 # =============================================================================================
@@ -634,9 +642,9 @@ def rocker(sym, on, night, capped=False):
         c.rrect(lx, ly, ls, ls, 2, RUBBER[2])
     else:
         if on:
-            # by day a lit lens is washed out by the sun: one step under the bright red the warning lamps
-            # keep for alarms; at night the fleet's amber backlight
-            lens_c, sym_c = (AMB[6], AMB[1]) if night else (RED[2], RED[0])
+            # by day a lit lens is a dim neutral tone (washed out by the sun, a step under the white lamp);
+            # at night the fleet's amber backlight; red is kept for the warning lamps' alarms
+            lens_c, sym_c = (AMB[6], AMB[1]) if night else (WHT[1], GRAPH[1])
         else:
             lens_c, sym_c = (AMB[2], AMB[5]) if night else (RUBBER[2], CHR[2])
         c.rrect(lx, ly, ls, ls, 2, lens_c)
@@ -1372,12 +1380,16 @@ def compass_card(heading, night=False, dark=False, white=False):
         if k % 18 == 0:
             L, w = 9, 2
         elif k % 9 == 0:
-            L, w = 6, 1
+            L, w = 6, 2
         elif k % 2 == 0:
-            L, w = 3, 1
+            # every 10 degrees: a 2x2 block on the rim, the same shape at every heading, so the ring does
+            # not shimmer as the card turns (a one-pixel diagonal re-steps every frame)
+            r = CP_R - 2.5
+            c.rect(int(rsnap(cx - 0.5 + dx * r)), int(rsnap(cy - 0.5 + dy * r)), 2, 2, mnr)
+            continue
         else:
             continue          # no 5 degree marks: at 32 px they would be single dots round the rim
-        col = maj if k % 9 == 0 else mnr
+        col = maj
         c.stroke(cx + dx * (CP_R - 1 - L), cy + dy * (CP_R - 1 - L), cx + dx * (CP_R - 1), cy + dy * (CP_R - 1), w, col)
     # the rose: a thin four-point star
     for q in range(4):
