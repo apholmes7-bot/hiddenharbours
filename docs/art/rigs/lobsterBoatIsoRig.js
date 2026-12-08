@@ -44,7 +44,23 @@
    Exposes globalThis.LobsterBoatIso = { W,H,PX,DIRS,pivot,order,ROCK,rock(i),render(dir,opts),
    PAINTS,paintRamps(id),defaultPaint,
    helmSeat,HELM, haulerMount,HAULER, tubMounts,TUBS, navMounts, doorMount,DOOR,HOUSE,loft,
-   HULL,BOOT,CREAM,DECKF,GRIP,GLAS,BLUE,STEEL,IRON,KEY } — pass 3 adds geometry,faces,doorFaces,LEVEL_IDS.
+   HULL,BOOT,CREAM,DECKF,GRIP,GLAS,BLUE,STEEL,IRON,KEY } — pass 3 adds geometry,faces,doorFaces,LEVEL_IDS;
+   pass 4 adds WEAR, wearFaces, wearMats.
+
+   PASS 4 — WEAR (docs/art/boat-wear-and-upkeep.md). Three upkeep tracks — grime (clean), finish (buff),
+   paint (repaint) — over the same face list. OPT-IN and additive: without opts.wear, render(), faces(),
+   matsFor(id) and every anchor are byte-identical to pass 3. render(dir,{paint,wear:{grime,finish,paint}})
+   draws the boat in that condition: the slots a track owns take a ramp DERIVED BY RULE from the scheme's own
+   (snapped to the rig's palette pool — no tone invented), and five MARK materials (scuff, grime, crust, weed,
+   weedx) are appended after `dark`, so the eleven existing slots keep their order and the table holds all 16
+   of the facet shader's 16. The grime films (scum, dry salt, weed) are tinted from the ramp of the surface
+   they lie on (hull or stripe), never one fixed colour. wearFaces() are the marks' faces, each lifted
+   WEAR_LIFT off its parent face along the parent's normal (a twisted parent's far triangle takes a hinged fan
+   so the mark still shades as its parent): at a clean step a mark copies its parent's ramp and is not there
+   (measured: render with wear:{} equals render without it, byte for byte, every scheme and heading, apart
+   from exact depth ties within WEAR_LIFT). opts.flat draws flat tones (the game's FlatTones),
+   opts.outline:false drops the keyline, opts.zbuf (a Float32Array W*H) receives each pixel's effective depth
+   — all three for tools/rig-recipes/boat-wear.mjs; absent, nothing moves.
 
    THIS FILE IS A THREE-WAY MERGE (2026-08-26 cutaway import). Base = the intake ledger's axis-B
    baseline d8bb0caa (docs/art/rigs/boat-interiors-intake/s0-verdicts.json); OURS = root canon
@@ -149,7 +165,8 @@
   // material table + reverse ramp index, per paint. The face list is paint-independent: mats are named,
   // so one bake of F serves every scheme and only the lookup tables change.
   const _matCache = {};
-  function matsFor(id){
+  function matsFor(id, wear){
+    if(wear!=null && wear!==false) return wearMatsFor(id, wear===true ? {} : wear);   // PASS 4: the wear axis (absent -> the table it always was)
     const key = PAINT_BY[id] ? id : 'gelcoat';
     if(_matCache[key]) return _matCache[key];
     const R = paintRamps(key);
@@ -160,6 +177,224 @@
     const RINDEX = {};
     [R.top,R.boot,R.house,DECKF,GRIP,GLAS,R.stripe,STEEL,IRON].forEach(r=>r.forEach((c,i)=>{ RINDEX[c]={r,i}; }));
     return (_matCache[key] = { MATS, RINDEX });
+  }
+
+  // ==== BOAT WEAR — shared block, v2. The same text sits in doryIsoRig.js and lobsterBoatIsoRig.js between this line
+  // ==== and its END line; tools/rig-recipes/boat-wear.mjs fails if the copies part. Design: docs/art/boat-wear-and-upkeep.md
+  /* Three independent tracks, each put right by one upkeep action. A WEAR TABLE is the rig's own paint table with
+     (1) every slot a track OWNS swapped for a ramp derived BY RULE from that slot's own ramp, and (2) the MARK
+     materials appended after every existing slot, in a fixed order. A mark below its first step is a COPY of the slot
+     it lies over (ramp, offset and dither), so its faces vanish into that surface; from its first step it takes its
+     stain ramp. A mark lies WEAR_LIFT proud of its parent face, inside its outline, on the side it is seen from, so
+     the silhouette cannot change and the face behind a mark hides it from the inside of the hull.
+     Every derived tone is SNAPPED to the rig's palette pool (every tone the rig already paints with, plus the master
+     palette), so no tone is invented; every ramp keeps its length and stays dark->light flat steps. */
+  const WEAR_TRACKS = {
+    grime:  { steps:['clean','used','dirty','filthy'], resetBy:'clean',    note:'scum, dry salt and weed at the waterline, runs down the topsides, deck dirt: builds with days afloat and catch handled' },
+    finish: { steps:['polished','dull','chalked'],     resetBy:'buff',     note:'the shine of paint, gelcoat, oil and brightwork: fades with days at sea and sun' },
+    paint:  { steps:['fresh','worn','peeling'],        resetBy:'repaint',  note:'scuffs and bare patches: wears with seasons, groundings and hard landings' },
+  };
+  const WEAR_ORDER = ['grime','finish','paint'];
+  const WEAR_CLEAN = { grime:'clean', finish:'polished', paint:'fresh' };
+  const WEAR_WORST = { grime:'filthy', finish:'chalked', paint:'peeling' };
+  const WEAR_MASTER = ['#16242e','#1e3a4c','#2f6079','#4a8aa6','#a9c7d4','#3a4248','#6e7a80','#a7b0b3','#e8eef0',
+                       '#241a14','#5a4632','#8a6f4e','#b49a74','#d8c39a','#243a2e','#4f8a6b','#7fa87e',
+                       '#c0392b','#e07b27','#e8b23a','#2ba39a','#f4d58d'];   // docs/design/art-and-audio-bible.md §4.1
+  // a track's step from a condition: a step name or index; anything else is the track's clean step
+  function wearStep(cond, track){ const v = cond && cond[track], S = WEAR_TRACKS[track].steps;
+    if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.min(S.length-1, Math.floor(v)));
+    const i = S.indexOf(v); return i < 0 ? 0 : i; }
+  function wearKey(cond){ return WEAR_ORDER.map((t)=>wearStep(cond,t)).join(''); }
+  function wLab(h){ const c=[1,3,5].map((i)=>{ const u=parseInt(h.slice(i,i+2),16)/255; return u<=0.04045?u/12.92:Math.pow((u+0.055)/1.055,2.4); });
+    const l=Math.cbrt(0.4122214708*c[0]+0.5363325363*c[1]+0.0514459929*c[2]), m=Math.cbrt(0.2119034982*c[0]+0.6806995451*c[1]+0.1073969566*c[2]),
+          s=Math.cbrt(0.0883024619*c[0]+0.2817188376*c[1]+0.6299787005*c[2]);
+    return [0.2104542553*l+0.7936177850*m-0.0040720468*s, 1.9779984951*l-2.4285922050*m+0.4505937099*s, 0.0259040371*l+0.7827717662*m-0.8086757660*s]; }
+  // the palette pool: every tone of the given ramps, then the master palette; lower-case hex, first seen first
+  function wPool(ramps){ const seen={}, out=[]; for(const r of ramps.concat([WEAR_MASTER])) for(const c of r){ const k=c.toLowerCase();
+      if(!seen[k]){ seen[k]=1; out.push({ hex:k, lab:wLab(k) }); } } return out; }
+  /* snap a whole ramp: each target to its nearest pool tone (OKLab distance). A ramp with a hue (the mean of its targets
+     has at least WEAR_RULE.snap[0] chroma) takes only tones within snap[1] degrees of that hue, or tones greyer than
+     snap[2]: a warm stain must not zigzag through the palette's blue- and green-greys */
+  function wSnapRamp(labs, pool){ const S=WEAR_RULE.snap; let ma=0, mb=0; for(const q of labs){ ma+=q[1]/labs.length; mb+=q[2]/labs.length; }
+    const hued=Math.hypot(ma,mb)>=S[0], h=Math.atan2(mb,ma), win=S[1]*Math.PI/180;
+    const near=(p)=>{ if(!hued || Math.hypot(p.lab[1],p.lab[2])<S[2]) return true; let dh=Math.abs(Math.atan2(p.lab[2],p.lab[1])-h); if(dh>Math.PI) dh=2*Math.PI-dh; return dh<=win; };
+    const cand=pool.filter(near), use=cand.length ? cand : pool;
+    return labs.map((q)=>{ let best=null, bd=Infinity; for(const p of use){ const d=(p.lab[0]-q[0])*(p.lab[0]-q[0])+(p.lab[1]-q[1])*(p.lab[1]-q[1])+(p.lab[2]-q[2])*(p.lab[2]-q[2]);
+      if(d<bd){ bd=d; best=p.hex; } } return best; }); }
+  // dark->light: a step that would land darker than the one below it repeats that one
+  function wMono(r){ const o=r.slice(); for(let i=1;i<o.length;i++) if(wLab(o[i])[0] < wLab(o[i-1])[0]) o[i]=o[i-1]; return o; }
+  function wShift(r, pool, f){ return wMono(wSnapRamp(r.map((c,i)=>f(wLab(c), i, r.length)), pool)); }
+  /* THE RULES — every number the derivation uses, in one place.
+     dull   [toward L, by, keep chroma], then the top highlight step goes (it repeats the step below): the gloss off
+     chalk  per surface kind [toward L, by, keep chroma], then dull: paint and gelcoat go pale and flat, tar goes a dull
+            dark grey-brown, oiled wood
+            goes toward silver-grey, metal goes toward a dull grey
+     dirt   per grime step [L down, mix toward the DIRT hue]
+     salt   per grime step [toward L, by, chroma lost] — a salt film on glass
+     snap   [a ramp is hued from this mean chroma, keeps within this many degrees of its hue, greyer than this is neutral]
+     tone   the grime colours a film steps TOWARD, [L, chroma, hue] (OKLCH): dry salt, green-brown scum, dark weed,
+            and the muck of a working floor. A film is never one of these: it is the surface it lies on, moved toward one.
+            On a surface darker than `dark` (its middle step's L) a film with a <name>Dark tone steps toward that one
+            instead: scum and weed show on a black or navy hull as a lighter film, not a darker one
+     film   how far a film moves its surface toward its tone, per grime step [used, dirty, filthy] */
+  const WEAR_RULE = {
+    dull:  [0.62, 0.12, 0.80],
+    chalk: { paint:[0.80,0.30,0.65], wood:[0.62,0.42,0.40], tar:[0.40,0.30,0.60], metal:[0.56,0.32,0.45] },
+    dirt:  [0.035, 0.10],
+    salt:  [0.74, 0.16, 0.24],
+    snap:  [0.008, 35, 0.006],
+    tone:  { salt:[0.74,0.030,85], scum:[0.42,0.050,105], scumDark:[0.56,0.045,100], weed:[0.32,0.050,125], weedDark:[0.46,0.060,130],
+             muck:[0.36,0.040,70], deep:[0.24,0.030,65] },
+    dark:  0.45,
+    film:  { scum:[0.40,0.54,0.68], salt:[0.60,0.60,0.60], weed:[0.75,0.75,0.75], muck:[0.36,0.50,0.64], deep:[0.70,0.70,0.70] },
+  };
+  const WEAR_DIRT = '#5a4632';   // weathered wood, master palette: the hue dirt pulls toward
+  function wDull(r){ const o=r.slice(), n=o.length; if(n>1) o[n-1]=o[n-2]; return o; }
+  function wChalk(r, pool, kind){ const k3=WEAR_RULE.chalk[kind]||WEAR_RULE.chalk.paint, Lt=k3[0], k=k3[1], c=k3[2];
+    return wDull(wShift(r, pool, (q)=>[q[0]+(Lt-q[0])*k, q[1]*c, q[2]*c])); }
+  // finish kinds: 'paint' (paint and gelcoat), 'wood' (oiled or bare), 'tar', 'metal'
+  function wFinish(r, pool, kind, step){ const d=WEAR_RULE.dull;
+    return step<=0 ? r : step===1 ? wDull(wShift(r, pool, (q)=>[q[0]+(d[0]-q[0])*d[1], q[1]*d[2], q[2]*d[2]])) : wChalk(r, pool, kind); }
+  function wDirt(r, pool, step){ if(step<=0) return r; const D=wLab(WEAR_DIRT), dl=WEAR_RULE.dirt[0]*step, t=Math.min(1,WEAR_RULE.dirt[1]*step);
+    return wShift(r, pool, (q)=>[q[0]-dl, q[1]+(D[1]-q[1])*t, q[2]+(D[2]-q[2])*t]); }
+  function wSalt(r, pool, step){ if(step<=0) return r; const Lt=WEAR_RULE.salt[0], k=Math.min(1,WEAR_RULE.salt[1]*step), c=Math.max(0,1-WEAR_RULE.salt[2]*step);
+    return wShift(r, pool, (q)=>[q[0]+(Lt-q[0])*k, q[1]*c, q[2]*c]); }
+  /* FILMS — grime that lies on a surface as patches and runs takes that surface's OWN ramp moved toward a grime tone,
+     so scum on white gelcoat, on a red bottom and on bare wood are three colours. wTint keeps the ramp's steps (the
+     film shades with the face under it); wTone is one flat tone from the middle of the ramp, for a film that must
+     cross from one slot to another without a seam (the boot-top stripe and the hull share no shading) */
+  function wToward(q, tone, f){ const T=WEAR_RULE.tone[tone], hr=T[2]*Math.PI/180, t=[T[0], T[1]*Math.cos(hr), T[1]*Math.sin(hr)];
+    return [q[0]+(t[0]-q[0])*f, q[1]+(t[1]-q[1])*f, q[2]+(t[2]-q[2])*f]; }
+  function wToneFor(r, tone){ return wLab(r[r.length>>1])[0] < WEAR_RULE.dark && WEAR_RULE.tone[tone+'Dark'] ? tone+'Dark' : tone; }
+  function wTint(r, pool, tone, f){ const k=wToneFor(r, tone); return wShift(r, pool, (q)=>wToward(q, k, f)); }
+  function wTone(r, pool, tone, f){ return wSnapRamp([wToward(wLab(r[r.length>>1]), wToneFor(r, tone), f)], pool)[0]; }
+  function wFlat(hex, n){ const o=[]; for(let i=0;i<n;i++) o.push(hex); return o; }
+  /* THE STAINS — a stain is n steps at a fixed hue [L dark, L light, chroma, hue] (OKLCH), each snapped to the pool */
+  const WEAR_STAINS = {
+    bareDark:[0.46,0.66,0.020,95], barePale:[0.64,0.86,0.016,80], bareWood:[0.50,0.74,0.024,72],
+  };
+  function wStain(name, n, pool){ const sp=WEAR_STAINS[name], out=[];
+    for(let i=0;i<n;i++){ const t=n===1?0:i/(n-1), L=sp[0]+(sp[1]-sp[0])*t, hr=sp[3]*Math.PI/180; out.push([L, sp[2]*Math.cos(hr), sp[2]*Math.sin(hr)]); }
+    return wMono(wSnapRamp(out, pool)); }
+  /* what a scuff shows. worn: the paint scuffed — a step off its own value (darker on a light paint, lighter on a dark
+     one) and greyed. peeling: the substrate — pale primer under a dark paint, the grey-green laminate under a light
+     gelcoat, grey weathered wood under a wooden boat's paint */
+  function wScuff(top, pool, step, wood){ const L=wLab(top[Math.min(top.length-1,4)])[0];
+    if(step<=1) return wShift(top, pool, (q)=>[q[0]+(L>0.62?-0.10:0.10), q[1]*0.4, q[2]*0.4]);
+    return wStain(wood ? 'bareWood' : L>0.62 ? 'bareDark' : 'barePale', top.length, pool); }
+  /* wearTable(MATS, cond, spec, pool) -> MATS in its own key order with owned slots derived, then spec.marks appended.
+     spec.own   { mat: [track, kind] }   finish kinds 'paint' | 'wood' | 'tar' | 'metal'; grime kinds 'dirt' | 'salt'
+     spec.marks [{ mat, track, from, over, stain(step, MATS) -> ramp, group }]  stain reads the scheme's OWN table, never the
+                derived one, so a mark's colour belongs to its own track alone; marks of one group are one film laid
+                over two slots, and carry one identical flat tone */
+  function wearTable(MATS, cond, spec, pool){
+    const M = {};
+    for (const k in MATS){ const m=MATS[k], o=spec.own[k]; let ramp=m.ramp;
+      if (o){ const s=wearStep(cond,o[0]);
+        ramp = o[0]==='finish' ? wFinish(m.ramp,pool,o[1],s) : o[1]==='salt' ? wSalt(m.ramp,pool,s) : wDirt(m.ramp,pool,s); }
+      M[k] = Object.assign({}, m, { ramp }); }
+    for (const mk of spec.marks){ const s=wearStep(cond, mk.track), base=M[mk.over];
+      M[mk.mat] = s < mk.from ? Object.assign({}, base) : { ramp: mk.stain(s, MATS), off: base.off||0, dith: 0 }; }
+    return M;
+  }
+  // the published model: what the game needs to assemble a table slot by slot (docs/art/boat-wear-and-upkeep.md §5)
+  function wearModel(MATS, spec){ const keys=Object.keys(MATS), own={};
+    for (const k of keys) own[k] = spec.own[k] ? spec.own[k][0] : null;
+    return { schema:'hidden-harbours/boat-wear@1', tracks:JSON.parse(JSON.stringify(WEAR_TRACKS)), order:WEAR_ORDER.slice(),
+      clean:Object.assign({},WEAR_CLEAN), worst:Object.assign({},WEAR_WORST), slotsBefore:keys.length, slotsAfter:keys.length+spec.marks.length,
+      slots:keys.concat(spec.marks.map((m)=>m.mat)), own,
+      marks:spec.marks.map((m)=>({ mat:m.mat, track:m.track, from:WEAR_TRACKS[m.track].steps[m.from], over:m.over, group:m.group||null, note:m.note||'' })),
+      palette:WEAR_MASTER.slice(), lift:WEAR_LIFT,
+      rule:'slot n of a wear table: a base slot takes the ramp its owning track derives at that track’s step (unowned slots never change); a mark slot below its first step copies the slot it lies over, from its first step it takes its stain for that step' }; }
+  /* geometry: a mark lies ON its parent face, exactly. The painter (and the mesh builder, which copies it) draws a face
+     as a fan from its first corner, shaded by ONE normal, that of its first three corners — and a hull quad is TWISTED
+     (its second triangle leaves the plane of its first by up to 12 cm at the lobster's bow). So a mark is written in
+     the parent's own (s,t) square — s along corner 0->1, t along corner 0->3, the diagonal 0->2 at s=t — and mapped
+     piecewise: the part with t<=s onto the parent's first triangle, the rest onto its second, and its corner list
+     STARTS at the point where its outline crosses that diagonal into the first triangle. Every fan triangle then lies
+     on the parent triangle under it, and the first three corners give the parent's own normal: same shade.
+     A piece wholly inside a twisted parent's second triangle has no corner on the first. It is written as a fan from a
+     HINGE: a corner a hair (WEAR_HINGE of the face) inside its outline, then the outline itself, closed. The hinge and
+     the next-but-one corner are stepped off the first corner along the first triangle's own plane, so the first three
+     corners are a tiny triangle parallel to the parent's first triangle (the parent's normal, so the parent's shade),
+     while every other corner lies on the second triangle where it really is (same depth). The step is too small to move
+     a pixel.
+     Then it stands WEAR_LIFT off the parent along that normal, toward `toward` (a direction on the side it is seen
+     from). A view-space depth bias would let a mark win through any gap in the faces between: the far side's topsides
+     show through the gap between the cockpit sole and the liner at the far headings. Lifted, it is a real surface
+     0.3 mm proud of its parent, so from the inside the hull the parent hides it.
+     A lift also moves the mark's outline on screen by up to 0.3 mm, which tips a pixel centre that lies that close to
+     the parent's edge into the mark: where the parent holds a db over its neighbour (a lap shadow, a bottom board), the
+     mark then wins that pixel from the neighbour by the parent's db. So a mark whose parent is never seen from behind
+     (a face-up board, the inner skin of a two-skinned hull) may take mode 'bias' instead: no lift, its outline the
+     parent's own to the pixel, and the standoff as depth bias (db + WEAR_LIFT). */
+  const WEAR_LIFT = 0.0003;   // m a mark stands off its parent: ~50 steps of a 32-bit depth buffer over 100 m, and short of
+                              // every face the rigs hold apart on purpose (their own db steps are 5 mm and up)
+  const WEAR_HINGE = 0.002;   // of the face (~1 mm on a hull segment): how far a hinge corner steps off the first corner
+  function wMark(par, st, mat, toward, mode){ const v=par.v;
+    if(!toward) throw new Error('wear mark '+mat+': no visible side given');
+    let ar=0; for(let i=0;i<st.length;i++){ const a=st[i], b=st[(i+1)%st.length]; ar+=a[0]*b[1]-b[0]*a[1]; }
+    if(ar<0) st=st.slice().reverse();   // the outline turns the parent's way (s->t counter-clockwise), so its normal is the parent's
+    const T1=(p)=>[0,1,2].map((j)=>v[0][j]+p[0]*(v[1][j]-v[0][j])+p[1]*(v[2][j]-v[1][j]));
+    const T2=(p)=>[0,1,2].map((j)=>v[0][j]+p[0]*(v[2][j]-v[3][j])+p[1]*(v[3][j]-v[0][j]));
+    const E=1e-12, side=(p)=>{ const d=p[0]-p[1]; return d>E?1:d<-E?-1:0; }, seq=[];
+    for(let i=0;i<st.length;i++){ const a=st[i], b=st[(i+1)%st.length], sa=side(a), sb=side(b); seq.push([a,sa]);
+      if(sa*sb<0){ const da=a[0]-a[1], db=b[0]-b[1], k=da/(da-db); seq.push([[a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k],0]); } }
+    const in1=seq.some((q)=>q[1]>0), in2=seq.some((q)=>q[1]<0);
+    const a=v[0], u=[v[1][0]-a[0],v[1][1]-a[1],v[1][2]-a[2]], w=[v[2][0]-a[0],v[2][1]-a[1],v[2][2]-a[2]];
+    const n=[u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]], nm=Math.hypot(n[0],n[1],n[2])||1;
+    const twist=Math.abs((v[3][0]-a[0])*n[0]+(v[3][1]-a[1])*n[1]+(v[3][2]-a[2])*n[2])/nm;
+    let out;
+    if(!in2) out=seq.map((q)=>T1(q[0]));
+    else if(!in1){ const P=seq.map((q)=>q[0]); out=P.map(T2);
+      if(twist>1e-9){ const L1=(d)=>[0,1,2].map((j)=>d[0]*(v[1][j]-v[0][j])+d[1]*(v[2][j]-v[1][j]));   // a step along the first triangle's plane
+        let cs=0, ct=0; for(const q of P){ cs+=q[0]/P.length; ct+=q[1]/P.length; }
+        const at=(d)=>{ const e=L1(d); return [out[0][0]+e[0], out[0][1]+e[1], out[0][2]+e[2]]; };
+        const hinge=at([(cs-P[0][0])*WEAR_HINGE, (ct-P[0][1])*WEAR_HINGE]), step=at([(P[1][0]-P[0][0])*WEAR_HINGE, (P[1][1]-P[0][1])*WEAR_HINGE]);
+        out=[hinge, out[0], step].concat(out.slice(1), [out[0]]); } }
+    else { let k0=-1; for(let i=0;i<seq.length;i++) if(seq[i][1]===0 && seq[(i+1)%seq.length][1]>0){ k0=i; break; }
+      if(k0<0) throw new Error('wear mark '+mat+': no diagonal crossing into the first triangle');
+      out=seq.slice(k0).concat(seq.slice(0,k0)).map((q)=>q[1]>=0 ? T1(q[0]) : T2(q[0])); }
+    if(mode==='bias') return { v:out, mat, b:par.b||0, db:(par.db||0)+WEAR_LIFT };
+    const sg=(n[0]*toward[0]+n[1]*toward[1]+n[2]*toward[2])<0 ? -WEAR_LIFT/nm : WEAR_LIFT/nm;
+    out=out.map((p)=>[p[0]+n[0]*sg, p[1]+n[1]*sg, p[2]+n[2]*sg]);
+    return { v:out, mat, b:par.b||0, db:par.db||0 }; }
+  // ==== END BOAT WEAR
+  // ---- PASS 4: WEAR. Which slots each track owns, and the five marks, appended after `dark` in this order ----
+  const LOBSTER_WEAR = {
+    own: { hull:['finish','paint'], cream:['finish','paint'], blue:['finish','paint'], steel:['finish','metal'],
+           deck:['grime','dirt'], grip:['grime','dirt'], glas:['grime','salt'] },   // the boot, iron and the blk/dark aliases never change
+    // waterline grime is not a slot swapped (a boot swap reads as a painted boot-top): it is three films laid as ragged
+    // pieces up the topsides, each the colour of the surface it lies on moved toward its grime tone, and the weed laid
+    // twice, once over the white and once over the stripes, in one flat tone, so a weed run crosses a stripe unbroken
+    marks: [
+      { mat:'scuff', track:'paint', from:1, over:'hull',  note:'scuffs and bare patches high on the topsides: where the pots come over the rail, where she lies to the wharf, the transom quarter',
+        stain:(s,O)=>wScuff(O.hull.ramp, lobsterPool(), s, false) },
+      { mat:'grime', track:'grime', from:1, over:'hull',  note:'green-brown scum from the waterline up: ragged patches, higher at the quarters and amidships, drips from the hauler and the stern cleat',
+        stain:(s,O)=>wTint(O.hull.ramp, lobsterPool(), 'scum', WEAR_RULE.film.scum[s-1]) },
+      { mat:'crust', track:'grime', from:2, over:'hull',  note:'the dry salt: tongues over the scum climbing to the rail, and dry patches between',
+        stain:(s,O)=>wTint(O.hull.ramp, lobsterPool(), 'salt', WEAR_RULE.film.salt[s-1]) },
+      { mat:'weed',  track:'grime', from:3, over:'hull',  group:'weed', note:'weed at the wet edge in the gaps the scum left, and dark runs from the rail to the water',
+        stain:(s,O)=>wFlat(wTone(O.hull.ramp, lobsterPool(), 'weed', WEAR_RULE.film.weed[s-1]), O.hull.ramp.length) },
+      { mat:'weedx', track:'grime', from:3, over:'blue',  group:'weed', note:'the same weed where it crosses the boot-top and cove stripes',
+        stain:(s,O)=>wFlat(wTone(O.hull.ramp, lobsterPool(), 'weed', WEAR_RULE.film.weed[s-1]), O.blue.ramp.length) },
+    ],
+  };
+  let _lPool = null;
+  function lobsterPool(){ if(_lPool) return _lPool;
+    const rs=[HULL,BOOT,CREAM,DECKF,GRIP,GLAS,BLUE,STEEL,IRON];
+    for(const p of PAINTS){ const r=paintRamps(p.id); rs.push(r.top, r.boot, r.stripe, r.house); }
+    return (_lPool = wPool(rs)); }
+  const _wearCache = {};
+  function wearMatsFor(id, wear){
+    const key = PAINT_BY[id] ? id : 'gelcoat', ck = key+'|'+wearKey(wear);
+    if(_wearCache[ck]) return _wearCache[ck];
+    const MATS = wearTable(matsFor(key).MATS, wear, LOBSTER_WEAR, lobsterPool());
+    const RINDEX = {};   // the depth-edge lookup, built in matsFor's own order, then any tone only a mark carries
+    [MATS.hull.ramp,MATS.boot.ramp,MATS.cream.ramp,MATS.deck.ramp,MATS.grip.ramp,MATS.glas.ramp,MATS.blue.ramp,MATS.steel.ramp,MATS.iron.ramp]
+      .forEach(r=>r.forEach((c,i)=>{ RINDEX[c]={r,i}; }));
+    for(const mk of LOBSTER_WEAR.marks){ const r=MATS[mk.mat].ramp; r.forEach((c,i)=>{ if(!RINDEX[c]) RINDEX[c]={r,i}; }); }
+    return (_wearCache[ck] = { MATS, RINDEX });
   }
   const GAIN = 3.0, BIAS = 2.7;
   const LN = (() => { const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();
@@ -463,6 +698,123 @@
       tubeF([1.22,st.y,z+0.14],[1.46,st.y,z+0.14],0.05,'steel',0.3); })();  // roller
   })();
 
+  /* ---- PASS 4: WEAR MARKS — opt-in: render(dir,{wear}) draws them, wearFaces() hands them to a mesh bake. ----
+     Each mark lies on its parent face, inside it, WEAR_LIFT proud on the outside, with the parent's own b and db; at
+     its track's clean step it copies the parent's ramp, so it is not there. Marks never overlap one another (two
+     coplanar marks would z-fight, and the rig and the GPU break that tie opposite ways); neighbouring films share an
+     edge. Placed where the wear happens on this boat: the hauling side to starboard, the wharf side to port, the
+     quarters where she squats and slops, the transom. */
+  const WF = [];
+  (function buildWear(){
+    const uY=(y)=>(y+L/2)/L, lin=(uA,uB,v0,v1)=>(u)=>v0+(v1-v0)*((u-uA)/((uB-uA)||1));
+    const put=(f,lvId)=>{ f.lv=lvId; WF.push(f); };
+    const hullPar=(side,i,k)=>({ v:[skin(side,i/NSEG,OB[k][0]),skin(side,(i+1)/NSEG,OB[k][0]),skin(side,(i+1)/NSEG,OB[k][1]),skin(side,i/NSEG,OB[k][1])], b:OB[k][3], db:OB[k][4] });
+    // a mark on hull band k between uA and uB, height fraction gA(u)..gB(u): one face per hull segment it crosses
+    function hullMark(side, k, uA, uB, gA, gB, mat){
+      const f0=OB[k][0], f1=OB[k][1], tt=(g)=>(g-f0)/(f1-f0);
+      for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG; if(u1<=uA||u0>=uB) continue;
+        const a=Math.max(uA,u0), c=Math.min(uB,u1), s0=(a-u0)/(u1-u0), s1=(c-u0)/(u1-u0);
+        put(wMark(hullPar(side,i,k), [[s0,tt(gA(a))],[s1,tt(gA(c))],[s1,tt(gB(c))],[s0,tt(gB(a))]], mat, [side,0,0]), 'hull'); } }
+    // FILMS. One convex piece on hull band k from yA to yB, its foot g bA->bB and its top g tA->tB, cut at every hull
+    // segment it crosses; a zero-height end makes it a wedge
+    function piece(side, k, yA, yB, bA, bB, tA, tB, mat){
+      const f0=OB[k][0], f1=OB[k][1], tt=(g)=>(g-f0)/(f1-f0), at=(y,p,q)=>p+(q-p)*((y-yA)/(yB-yA)), SL=L/NSEG;
+      for(let i=0;i<NSEG;i++){ const y0=-L/2+i*SL, y1=y0+SL; if(y1<=yA+1e-9||y0>=yB-1e-9) continue;
+        const a=Math.max(yA,y0), c=Math.min(yB,y1), sa=(a-y0)/SL, sc=(c-y0)/SL;
+        let st=[[sa,tt(at(a,bA,bB))],[sc,tt(at(c,bA,bB))],[sc,tt(at(c,tA,tB))],[sa,tt(at(a,tA,tB))]];
+        st=st.filter((p,j)=>{ const q=st[(j+1)%st.length]; return Math.hypot(p[0]-q[0],p[1]-q[1])>1e-9; });
+        if(st.length<3) continue;
+        try { put(wMark(hullPar(side,i,k), st, mat, [side,0,0]), 'hull'); }
+        catch(e){ throw new Error(e.message+' (side '+side+', band '+k+', y '+a.toFixed(2)+'..'+c.toFixed(2)+')'); } } }
+    // a stack of films up one side: pts [[y, g1, g2, ...]], film j from g(j) (g0 = the topsides' foot, the top edge of
+    // the boot-top stripe) to g(j+1); 'clean' lays nothing. Neighbouring points make one column; a point repeated at
+    // one y is a step
+    const GF=OB[2][0];
+    function stack(side, mats, pts){
+      for(let c=0;c+1<pts.length;c++){ const A=pts[c], B=pts[c+1]; if(B[0]-A[0]<1e-6) continue;
+        for(let j=0;j<mats.length;j++){ if(mats[j]==='clean') continue;
+          const bA=j?A[j]:GF, bB=j?B[j]:GF, tA=A[j+1], tB=B[j+1];
+          if(tA-bA<1e-6 && tB-bB<1e-6) continue;
+          piece(side, 2, A[0], B[0], bA, bB, Math.max(bA,tA), Math.max(bB,tB), mats[j]); } } }
+    // weed across a stripe: the boot-top (band 1) from its foot to its top edge, or the cove (band 3)
+    const EIN=0.0006;   // a stripe crossing stops this far (of the hull's depth, ~1 mm) short of the stripe's edges, so the lift
+                        // cannot carry it over an edge pixel its stripe does not cover
+    const across=(side, k, yA, yB)=>piece(side, k, yA, yB, OB[k][0]+EIN, OB[k][0]+EIN, OB[k][1]-EIN, OB[k][1]-EIN, 'weedx');
+    // the transom: band k, s port->starboard, the same films (a flat face: no diagonal to mind)
+    const tp=(s,f)=>skin(s,0,f), tpar=(k)=>({ v:[tp(-1,OB[k][1]),tp(1,OB[k][1]),tp(1,OB[k][0]),tp(-1,OB[k][0])], b:(OB[k][3]||0)-0.8, db:0.005 });
+    function tpiece(k, sA, sB, bA, bB, tA, tB, mat){ const f0=OB[k][0], f1=OB[k][1], tq=(g)=>(f1-g)/(f1-f0);
+      put(wMark(tpar(k), [[sA,tq(bA)],[sB,tq(bB)],[sB,tq(tB)],[sA,tq(tA)]], mat, [0,-1,0]), 'hull'); }
+    function tstack(mats, pts){
+      for(let c=0;c+1<pts.length;c++){ const A=pts[c], B=pts[c+1]; if(B[0]-A[0]<1e-6) continue;
+        for(let j=0;j<mats.length;j++){ if(mats[j]==='clean') continue;
+          const bA=j?A[j]:GF, bB=j?B[j]:GF, tA=A[j+1], tB=B[j+1];
+          if(tA-bA<1e-6 && tB-bB<1e-6) continue;
+          tpiece(2, A[0], B[0], bA, bB, Math.max(bA,tA), Math.max(bB,tB), mats[j]); } } }
+
+    // PAINT — chafe and bare patches, high on the topsides over a gap the grime leaves clean (marks never overlap): each a
+    // wedge, not a box (a run of boxes at even spacing reads as a row of ports), its thin end still 3 px tall at the
+    // stern-quarter headings, where a side is 8 px tall aft and 6 px abreast the house
+    const GR=0.885;
+    const S=(side,yA,yB,gA0,gB0,gA1,gB1)=>{ const a=uY(yA), b=uY(yB);
+      hullMark(side, 2, a, b, lin(a,b,gA0,gA1==null?gA0:gA1), lin(a,b,gB0,gB1==null?gB0:gB1), 'scuff'); };
+    S( 1,-2.36,-1.90, 0.60,GR, 0.64,0.87);         // the hauling side: where the pots come over the rail
+    S( 1,-4.40,-3.90, 0.63,0.87, 0.59,GR);
+    S( 1, 0.66, 1.24, 0.50,0.87, 0.54,GR);         // the fender on the wharf, starboard
+    S(-1, 0.66, 1.24, 0.52,GR, 0.50,0.87);         // the fender on the wharf, port
+    S(-1,-2.40,-1.92, 0.62,GR, 0.59,0.87);
+    S(-1,-4.36,-4.02, 0.59,0.87, 0.62,GR);
+    tpiece(2, 0.74, 0.94, 0.70, 0.72, 0.88, 0.86, 'scuff');   // the starboard quarter of the transom: backing onto the wharf
+
+    // GRIME — the waterline. Never a band: patches with ragged tops (a kink every 0.2 m or less, ~6 px at game scale),
+    // gaps of clean paint down to the water, higher at the quarters where she squats and slops and amidships where the
+    // catch comes aboard, heavier aft, not the same on the two sides, nothing forward of the house's front third (the
+    // bow wave keeps it clean, and from astern the bow is a 3-5 px sliver). used: scum patches and a drip or two.
+    // dirty: the dry salt caps them and climbs in tongues, dry patches join some of them, pale runs hang from the rail.
+    // filthy: weed fills gaps at the wet edge and crosses the boot-top stripe, dark runs come down across the cove
+    // stripe. Every piece is 3 px tall at the stern-quarter heading: a side is 8 px tall there aft of amidships
+    // (0.073 of the band a pixel), 6 px abreast the house
+    // STARBOARD — the hauling side: heaviest amidships, where the pots come aboard
+    stack( 1, ['grime','crust'], [                  // the starboard quarter, aft of the stern cleat; the salt climbs in a tongue
+      [-5.96,0.60,0.60],[-5.84,0.66,0.66],[-5.80,0.62,0.62],[-5.80,0.62,0.90],[-5.68,0.61,0.90],[-5.58,0.62,0.90],[-5.50,0.60,0.90],[-5.50,0.60,0.60],
+      [-5.42,0.63,0.63] ]);
+    stack( 1, ['weed'], [[-5.42,0.56],[-5.34,0.60],[-5.34,0.90],[-5.14,0.90],[-5.14,0.59],[-5.06,0.55]]);   // the stern cleat's run, rail to water
+    across(1, 3, -5.34, -5.14); across(1, 1, -5.40, -5.08);
+    stack( 1, ['grime','crust'], [                  // forward of the cleat
+      [-5.06,0.58,0.58],[-5.00,0.61,0.61],[-5.00,0.61,0.90],[-4.88,0.60,0.90],[-4.78,0.62,0.90],[-4.70,0.60,0.90],[-4.70,0.60,0.60],
+      [-4.58,0.61,0.61] ]);
+    stack( 1, ['crust'], [[-3.82,0.57],[-3.70,0.62],[-3.58,0.58],[-3.46,0.63],[-3.30,0.58]]);   // a dry patch
+    stack( 1, ['weed'], [[-3.26,0.55],[-3.18,0.59],[-3.18,0.80],[-2.98,0.80],[-2.98,0.58],[-2.90,0.55]]);   // a run, two thirds up
+    across(1, 1, -3.24, -2.92);
+    stack( 1, ['grime','crust'], [                  // abaft the hauler; the salt climbs to the rail
+      [-2.86,0.58,0.58],[-2.74,0.63,0.63],[-2.70,0.61,0.61],[-2.70,0.61,0.90],[-2.58,0.60,0.90],[-2.46,0.62,0.90] ]);
+    stack( 1, ['grime','crust'], [                  // under the hauler and its drip
+      [-1.86,0.60,0.60],[-1.72,0.64,0.64],[-1.72,0.90,0.90],[-1.54,0.90,0.90],[-1.54,0.65,0.65],[-1.42,0.60,0.60],[-1.30,0.64,0.64],
+      [-1.24,0.61,0.61],[-1.24,0.61,0.90],[-1.12,0.60,0.90],[-1.00,0.61,0.90],[-0.94,0.58,0.90],[-0.94,0.58,0.58],[-0.82,0.62,0.62],[-0.70,0.58,0.58],
+      [-0.66,0.59,0.59] ]);
+    stack( 1, ['weed'], [[-0.62,0.56],[-0.54,0.60],[-0.54,0.90],[-0.36,0.90],[-0.36,0.59],[-0.24,0.55]]);   // a run, rail to water
+    across(1, 3, -0.54, -0.36); across(1, 1, -0.60, -0.26);
+    stack( 1, ['grime'], [[-0.20,0.60],[-0.08,0.64],[0.04,0.66],[0.16,0.70],[0.28,0.66],[0.40,0.69],[0.50,0.66]]);
+    // PORT — the wharf side: heaviest at the quarter, light amidships, gaps that stay clean
+    stack(-1, ['grime','crust'], [                  // the port quarter, the stern cleat's drip, two salt tongues
+      [-5.96,0.62,0.62],[-5.84,0.68,0.68],[-5.76,0.64,0.64],[-5.76,0.90,0.90],[-5.58,0.90,0.90],[-5.58,0.66,0.66],[-5.46,0.70,0.70],
+      [-5.34,0.62,0.62],[-5.34,0.62,0.90],[-5.22,0.61,0.90],[-5.10,0.62,0.90],[-5.02,0.60,0.90],[-5.02,0.60,0.60],[-4.92,0.66,0.66],
+      [-4.82,0.61,0.61],[-4.62,0.62,0.62],[-4.48,0.63,0.63] ]);
+    stack(-1, ['weed'], [[-3.98,0.56],[-3.90,0.60],[-3.90,0.90],[-3.70,0.90],[-3.70,0.59],[-3.60,0.55]]);   // a run, rail to water
+    across(-1, 3, -3.90, -3.70); across(-1, 1, -3.96, -3.62);
+    stack(-1, ['crust'], [                          // dry along the waist
+      [-3.60,0.57],[-3.46,0.62],[-3.34,0.58],[-3.20,0.64],[-3.08,0.59],[-2.96,0.63],[-2.84,0.58],[-2.72,0.61],[-2.60,0.57],[-2.52,0.57] ]);
+    stack(-1, ['grime','crust'], [                  // the salt climbs to the rail
+      [-1.80,0.58,0.58],[-1.68,0.63,0.63],[-1.56,0.59,0.59],[-1.44,0.64,0.64],[-1.32,0.60,0.60],[-1.26,0.61,0.61],[-1.26,0.61,0.90],
+      [-1.12,0.60,0.90],[-0.98,0.59,0.90],[-0.98,0.59,0.59],[-0.94,0.58,0.58] ]);
+    stack(-1, ['crust'], [[-0.94,0.58],[-0.84,0.62],[-0.74,0.59],[-0.66,0.58]]);   // a dry patch joins it to the next
+    stack(-1, ['grime'], [[-0.66,0.58],[-0.54,0.62],[-0.42,0.58],[-0.30,0.63],[-0.18,0.59],[-0.06,0.63],[0.06,0.66],[0.18,0.70],[0.30,0.67]]);
+    stack(-1, ['weed'], [[0.30,0.64],[0.36,0.68],[0.36,0.82],[0.56,0.82],[0.56,0.66],[0.62,0.64]]); across(-1, 1, 0.32, 0.60);   // a run
+    // the transom: scum along its foot, high at the quarters, a dry cap, weed between
+    tstack(['grime','crust'], [[0.03,0.58,0.74],[0.11,0.64,0.80],[0.19,0.60,0.80],[0.27,0.66,0.82],[0.35,0.60,0.76],[0.42,0.58,0.74]]);
+    tstack(['weed'], [[0.42,0.56],[0.50,0.60],[0.58,0.57],[0.64,0.55]]); tpiece(1, 0.43, 0.63, 0.2706, 0.2706, 0.3144, 0.3144, 'weedx');
+    tstack(['grime'], [[0.66,0.60],[0.74,0.64],[0.82,0.60],[0.90,0.66],[0.97,0.62]]);
+  })();
+
   // ---- rasterizer (shared recipe) ----
   function normal(a,b,c){
     const ux=b.xr-a.xr,uy=b.yr-a.yr,uz=b.zr-a.zr, vx=c.xr-a.xr,vy=c.yr-a.yr,vz=c.zr-a.zr;
@@ -519,13 +871,15 @@
           if(deff<zbuf[i]){
             zbuf[i]=deff; dep[i]=d;
             let base=Math.floor(fidx);
-            let idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            const thr=(opts.flat || (M.dith!=null && M.dith<=0)) ? 0.5 : (M.dith==null || M.dith===1) ? BAYER[x&3][y&3] : 0.5+(BAYER[x&3][y&3]-0.5)*M.dith;
+            let idx=base+((fidx-base)>thr?1:0)+M.off;
             col[i]=M.ramp[Math.max(0,Math.min(M.ramp.length-1,idx))];
           }
         }
       }
     }
     const out=new Array(PW*PH).fill(null); out.dep=dep;   // depth rides along for the cutaway composite (boatCutawayRig.js)
+    if(opts.zbuf) opts.zbuf.set(zbuf);   // PASS 4: opt-in, for tools/rig-recipes/boat-wear.mjs (each pixel's effective depth)
     for(let i=0;i<PW*PH;i++) out[i]=col[i];
     if(doEdge){
       for(let y=0;y<PH;y++) for(let x=0;x<PW;x++){
@@ -540,7 +894,7 @@
         }
       }
     }
-    for(let y=0;y<PH;y++) for(let x=0;x<PW;x++){
+    if(opts.outline!==false) for(let y=0;y<PH;y++) for(let x=0;x<PW;x++){   // the keyline; opts.outline:false = ringless (PASS 4 proofs)
       const i=y*PW+x; if(out[i]) continue;
       let touch=false;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
@@ -578,10 +932,11 @@
   }
   function render(dir, opts){
     opts = (typeof opts==='number') ? {elev:opts} : (opts||{});
-    let fl = F.concat(doorFaces(opts));
+    const wear = (opts.wear!=null && opts.wear!==false) ? (opts.wear===true ? {} : opts.wear) : null;   // PASS 4: absent -> byte-identical
+    let fl = F.concat(doorFaces(opts)); if(wear) fl = fl.concat(WF);
     if(opts.cullLevels && opts.cullLevels.length){ const cut=new Set(opts.cullLevels); fl=fl.filter(f=>!cut.has(f.lv)); }   // pass-3 reference cut; absent → byte-identical
     if(opts.cutaway && root.BoatCutaway) fl=root.BoatCutaway.filter(fl, root.LobsterBoatIso, Object.assign({}, opts, {dir}));   // the depth-correct section — boatCutawayRig.js owns the rule set; absent → byte-identical
-    return _toRGBA(_paint(fl, Object.assign({}, opts, {dir}), true, null, matsFor(opts.paint)));
+    return _toRGBA(_paint(fl, Object.assign({}, opts, {dir}), true, null, matsFor(opts.paint, wear)));
   }
 
   // ---- deck anchors (cell coords; pass rock(i) so they ride the wave) ----
@@ -678,6 +1033,7 @@
     PAINTS, paintRamps, defaultPaint:'gelcoat',
     render, ROCK, rock:rockMotion, helmSeat, HELM, haulerMount, HAULER, tubMounts, TUBS, navMounts,
     doorMount, DOOR, HOUSE, geometry, faces, doorFaces, LEVEL_IDS,
+    WEAR: wearModel(matsFor('gelcoat').MATS, LOBSTER_WEAR), wearFaces: ()=>WF, wearMats: (id, wear)=>matsFor(id, wear||{}),
     loft:{ station, skin, dfrac, bowRake, halfAtZ, sheerZ, L, TH, DECK, SOLE_U:0.80, NSEG,
            house:HOUSE, shade:{ GAIN, BIAS, LN, BAYER, KEY, EDGE:0.30 }, cell:{ W, H, cx, cy, S } } };
 })(typeof globalThis!=='undefined'?globalThis:window);
