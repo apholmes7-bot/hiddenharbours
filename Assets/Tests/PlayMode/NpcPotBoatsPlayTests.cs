@@ -235,9 +235,19 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(_today.PoseAt(aboard).Stage, Is.EqualTo(NpcPotBoatStage.DeckWork));
             Assert.IsFalse(BuoyShown(pot));
             Assert.IsFalse(rope.enabled);
-            Assert.IsTrue(potSprite.enabled, "the pot sits at the rail while it is worked");
-            Assert.That(potSprite.sprite, Is.EqualTo(_def.Trap.TrapSprite));
-            Assert.That(potSprite.color.a, Is.EqualTo(1f).Within(0.01f));
+            NpcPotDeck deck = _boats.DeckOf(_def.Id);
+            if (deck != null && deck.DrawsPotAsMesh)
+            {
+                // A mesh hull draws the pot at her hauler as her own fitting; the picture stands down.
+                Assert.IsFalse(potSprite.enabled, "on a mesh hull the pot picture gives way to the pot mesh");
+                Assert.IsTrue(deck.PotMeshShown, "the pot mesh sits at her hauler while it is worked");
+            }
+            else
+            {
+                Assert.IsTrue(potSprite.enabled, "the pot sits at the rail while it is worked");
+                Assert.That(potSprite.sprite, Is.EqualTo(_def.Trap.TrapSprite));
+                Assert.That(potSprite.color.a, Is.EqualTo(1f).Within(0.01f));
+            }
 
             for (int i = 0; i < _def.PotCount; i++)
             {

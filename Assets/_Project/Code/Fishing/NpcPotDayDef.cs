@@ -257,6 +257,11 @@ namespace HiddenHarbours.Fishing
                  "pot is drawn as a mesh (TrapDef.PotMesh).")]
         public float PotAboardYawDegrees = 90f;
 
+        [Tooltip("How high above her sole the pot stands while it is worked, metres: a hauled pot is landed on her rail " +
+                 "at the hauler, not on the floor behind it, so her near side does not hide it. Read only when the pot is " +
+                 "drawn as a mesh (TrapDef.PotMesh). 0 = on the sole.")]
+        [Min(0f)] public float PotAboardLiftMeters = 0.7f;
+
         [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 

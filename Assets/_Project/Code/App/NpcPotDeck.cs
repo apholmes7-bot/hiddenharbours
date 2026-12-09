@@ -427,6 +427,9 @@ namespace HiddenHarbours.App
         /// pot picture there.</summary>
         public bool DrawsPotAsMesh => Live(_potMesh);
 
+        /// <summary>True while the mesh pot is drawn at her hauler this frame.</summary>
+        public bool PotMeshShown => Live(_potMesh) && _potMesh.Visible;
+
         /// <summary>True while grade <paramref name="grade"/>'s crate is drawn by her hull as a mesh.</summary>
         public bool DrawsCrateAsMesh(int grade) =>
             grade >= 0 && grade < _crateMeshes.Length && Live(_crateMeshes[grade]);
@@ -517,7 +520,7 @@ namespace HiddenHarbours.App
         private void PlacePotMesh()
         {
             if (!Live(_potMesh)) return;
-            _potMesh.FitmentOffsetMeters = OnTheSole(_rail);
+            _potMesh.FitmentOffsetMeters = OnTheSole(_rail) + Vector3.forward * _def.PotAboardLiftMeters;
             if (_potMesh.Visible != _potAboard) _potMesh.Visible = _potAboard;
         }
 
