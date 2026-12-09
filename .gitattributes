@@ -401,6 +401,13 @@ docs/art/rigs/leaseScowIsoRig.js text eol=lf
 docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json text eol=lf
 docs/art/rigs/gameplay/oysterSkiffIsoRig.oyster_skiff.walk.json text eol=lf
 docs/art/rigs/gameplay/leaseScowIsoRig.lease_scow.walk.json text eol=lf
+docs/art/rigs/paddleCraftIsoRig.js text eol=lf
+docs/art/rigs/dinghyIsoRig.js text eol=lf
+docs/art/rigs/bankSchoonerIsoRig.js text eol=lf
+docs/art/rigs/gameplay/paddleCraftIsoRig.sea_kayak.walk.json text eol=lf
+docs/art/rigs/gameplay/paddleCraftIsoRig.canoe.walk.json text eol=lf
+docs/art/rigs/gameplay/dinghyIsoRig.sailing_dinghy.walk.json text eol=lf
+docs/art/rigs/gameplay/bankSchoonerIsoRig.banks_schooner.walk.json text eol=lf
 
 # Next-iteration rig sources (proposals beside the shipped rigs; hashed as written, LF)
 docs/art/rigs/treeIsoRig5.js                          text eol=lf

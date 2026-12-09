@@ -372,9 +372,20 @@ and the bowrider (1.145 -> 1.29) exactly.
 | --- | --- | --: | --: | --: | --: | --: |
 | mussel boat | `hullmesh.mussel_boat_iso` | 10.5 | 0.45 | 0.80 | 2.54 | 2.25 |
 | lease scow | `hullmesh.lease_scow_iso` | 8.0 | 0.30 | 0.55 | 1.69 | 1.50 |
+| banks schooner | `hullmesh.banks_schooner_iso` | 40.0 | 4.50 | 5.95 | 4.51 | 4.00 |
 
-**Held back, and why.** The oyster skiff (DWL 0.15, boards 0.05) floats above her own floor: the open-boat
-exception §2 names for the dory and punt, which carry it on their assets. The table refuses a row that breaks
-§2 (`EveryAuthoredHull_FloatsAtOrBelowHerOwnDeck`), so her numbers wait for the project lead: either they go
-on her `HullMeshDef` at the bake as the dory's did (draft 0.15, deck 0.05, half-beam 1.13 over a true 1.00),
-or her deck is ruled to be her waterline.
+The schooner's draft/LOA is 0.1125, far off §1's 0.041–0.044 band. She is past its 12–38 m span (40 m) and a
+deep, heavy-displacement banker loaded (her walk's `qa.flotation`: 358 t over a 32 m waterline), so the rig's
+own loft is kept rather than the band; if she sits too deep by eye, this is the number to move.
+
+**Held back, and why.** These open boats float above their own floor: the open-boat exception §2 names for
+the dory and punt, which carry it on their assets. The table refuses a row that breaks §2
+(`EveryAuthoredHull_FloatsAtOrBelowHerOwnDeck`), so their numbers wait for the project lead: either they go on
+each `HullMeshDef` at the bake as the dory's did, or the deck is ruled to be the waterline.
+
+| hull | mesh id (proposed) | LOA | draft (DWL) | floor (cockpitZ) | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| oyster skiff | `hullmesh.oyster_skiff_iso` | 5.5 | 0.15 | 0.05 | 1.13 | 1.00 |
+| sea kayak | `hullmesh.sea_kayak_iso` | 5.2 | 0.125 | 0.04 | 0.31 | 0.275 |
+| canoe | `hullmesh.canoe_iso` | 4.9 | 0.13 | 0.03 | 0.51 | 0.45 |
+| sailing dinghy | `hullmesh.sailing_dinghy_iso` | 4.2 | 0.14 | 0.11 | 0.79 | 0.70 |

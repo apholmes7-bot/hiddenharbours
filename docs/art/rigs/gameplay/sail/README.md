@@ -27,3 +27,10 @@ byte-identical to the kit's, the LF pin in `.gitattributes` follows the folder, 
 ⚠️ All four are **generated, never typed**, and stamped with `derivedFromRigSha256` from the rig bytes read
 in the same run. If a rig is reshaped, regenerate the whole kit with `SAIL_KIT.write()` — never patch a
 number. `SailRigKitTests` compares the full 64-character digest; a prefix check is not a hash check.
+
+**The sailing dinghy (new hulls intake, batch 1).** `dinghyIsoRig.sailing.json` (`boat-sailing@1`, one sail,
+`SAIL_PLAN.headsail: "none"`) sits here too, byte-identical to its kit. It was NOT written by `SAIL_KIT.write()`:
+the sail kit's writer reads a headsail on every line, so the kit's own `checks/sailing-sidecar.mjs` wrote it
+(see PR #1775). Who owns its writer from now on is open: that script moves to `tools/rig-recipes/`, or
+`_sailKit.js` learns a one-sail rig. Her walk is the hull-layout walk in the parent folder
+(`dinghyIsoRig.sailing_dinghy.walk.json`); she has no `*.gameplay.json`.

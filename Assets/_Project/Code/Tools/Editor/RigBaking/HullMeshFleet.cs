@@ -509,6 +509,9 @@ namespace HiddenHarbours.Tools.RigBaking
                 ["docs/art/rigs/musselBoatIsoRig.js"] = NotBakedYet,
                 ["docs/art/rigs/oysterSkiffIsoRig.js"] = NotBakedYet,
                 ["docs/art/rigs/leaseScowIsoRig.js"] = NotBakedYet,
+                ["docs/art/rigs/paddleCraftIsoRig.js"] = NotBakedYet,   // two hulls: sea_kayak, canoe
+                ["docs/art/rigs/dinghyIsoRig.js"] = NotBakedYet,
+                ["docs/art/rigs/bankSchoonerIsoRig.js"] = NotBakedYet,  // scenery first; spars undecided
             };
 
         /// <summary>The reason every rig landed ahead of her first bake carries on
