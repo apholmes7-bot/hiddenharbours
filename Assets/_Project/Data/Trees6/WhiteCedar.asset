@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: WhiteCedar
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.white_cedar
+  SpeciesKey: WhiteCedar
+  DisplayName: E. White Cedar
+  Latin: Thuja occidentalis
+  Form: cedar
+  Evergreen: 1
+  TrueHeightM: 13
+  TrueCrownM: 4.2
+  TrueDbhM: 0.45
+  Variants: 4
+  Shapes:
+  - full
+  RampRows:
+  - summer
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 1.72
+    TrueHeightM: 2.86
+    CellW: 48
+    CellH: 66
+    PivotX: 25
+    PivotY: 54
+    PadBelowPx: 11
+    WindPadPx: 4
+    TrunkAnchor: 0.1818
+    RestSheetW: 192
+    RestSheetH: 66
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.359
+      PlanEastM: 0.265
+      PlanNorthM: -0.357
+      PlanSouthM: 0.286
+      BaseM: 0
+      TopM: 1.804
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 3.51
+    TrueHeightM: 5.85
+    CellW: 63
+    CellH: 108
+    PivotX: 31
+    PivotY: 97
+    PadBelowPx: 10
+    WindPadPx: 6
+    TrunkAnchor: 0.1019
+    RestSheetW: 252
+    RestSheetH: 108
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.498
+      PlanEastM: 0.466
+      PlanNorthM: -0.532
+      PlanSouthM: 0.371
+      BaseM: 0
+      TopM: 3.567
+      WalkUnder: 0
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 5.46
+    TrueHeightM: 9.1
+    CellW: 94
+    CellH: 156
+    PivotX: 45
+    PivotY: 144
+    PadBelowPx: 11
+    WindPadPx: 8
+    TrunkAnchor: 0.0769
+    RestSheetW: 376
+    RestSheetH: 156
+    TrunkRadiusM: 0.078
+    TrunkFootRadiusM: 0.035
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.732
+      PlanEastM: 0.822
+      PlanNorthM: -0.769
+      PlanSouthM: 0.621
+      BaseM: 0
+      TopM: 5.494
+      WalkUnder: 0
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 7.8
+    TrueHeightM: 13
+    CellW: 132
+    CellH: 220
+    PivotX: 67
+    PivotY: 202
+    PadBelowPx: 17
+    WindPadPx: 10
+    TrunkAnchor: 0.0818
+    RestSheetW: 528
+    RestSheetH: 220
+    TrunkRadiusM: 0.138
+    TrunkFootRadiusM: 0.062
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.214
+      PlanEastM: 1.151
+      PlanNorthM: -1.067
+      PlanSouthM: 0.9
+      BaseM: 0
+      TopM: 7.856
+      WalkUnder: 0
+  States:
+  - State: summer
+    Shape: full
+    WindShare: 1
+  Year:
+  - State: summer
+    FirstDay: 0
+  YearDays: 112
+  TurnDays: 4
+  StaggerDays: 3
+  PeakVariants: 1
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd

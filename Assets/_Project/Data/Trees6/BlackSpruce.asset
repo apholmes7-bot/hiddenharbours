@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: BlackSpruce
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.black_spruce
+  SpeciesKey: BlackSpruce
+  DisplayName: Black Spruce
+  Latin: Picea mariana
+  Form: spire
+  Evergreen: 1
+  TrueHeightM: 11
+  TrueCrownM: 2.8
+  TrueDbhM: 0.28
+  Variants: 4
+  Shapes:
+  - full
+  RampRows:
+  - summer
+  - flush
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 1.45
+    TrueHeightM: 2.42
+    CellW: 47
+    CellH: 55
+    PivotX: 24
+    PivotY: 45
+    PadBelowPx: 9
+    WindPadPx: 5
+    TrunkAnchor: 0.1818
+    RestSheetW: 188
+    RestSheetH: 55
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.386
+      PlanEastM: 0.332
+      PlanNorthM: -0.422
+      PlanSouthM: 0.282
+      BaseM: 0
+      TopM: 1.382
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 2.97
+    TrueHeightM: 4.95
+    CellW: 55
+    CellH: 87
+    PivotX: 28
+    PivotY: 82
+    PadBelowPx: 4
+    WindPadPx: 7
+    TrunkAnchor: 0.0575
+    RestSheetW: 220
+    RestSheetH: 87
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.459
+      PlanEastM: 0.401
+      PlanNorthM: -0.444
+      PlanSouthM: 0.246
+      BaseM: 0.059
+      TopM: 2.918
+      WalkUnder: 0
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 4.62
+    TrueHeightM: 7.7
+    CellW: 71
+    CellH: 127
+    PivotX: 36
+    PivotY: 122
+    PadBelowPx: 4
+    WindPadPx: 10
+    TrunkAnchor: 0.0394
+    RestSheetW: 284
+    RestSheetH: 127
+    TrunkRadiusM: 0.048
+    TrunkFootRadiusM: 0.022
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.619
+      PlanEastM: 0.56
+      PlanNorthM: -0.599
+      PlanSouthM: 0.367
+      BaseM: 0.712
+      TopM: 4.515
+      WalkUnder: 0
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 6.6
+    TrueHeightM: 11
+    CellW: 90
+    CellH: 175
+    PivotX: 46
+    PivotY: 170
+    PadBelowPx: 4
+    WindPadPx: 13
+    TrunkAnchor: 0.0286
+    RestSheetW: 360
+    RestSheetH: 175
+    TrunkRadiusM: 0.086
+    TrunkFootRadiusM: 0.039
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.826
+      PlanEastM: 0.743
+      PlanNorthM: -0.79
+      PlanSouthM: 0.461
+      BaseM: 1.57
+      TopM: 6.474
+      WalkUnder: 0
+  States:
+  - State: summer
+    Shape: full
+    WindShare: 1
+  - State: flush
+    Shape: full
+    WindShare: 1
+  Year:
+  - State: summer
+    FirstDay: 0
+  - State: flush
+    FirstDay: 26
+  - State: summer
+    FirstDay: 42
+  YearDays: 112
+  TurnDays: 4
+  StaggerDays: 3
+  PeakVariants: 1
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd

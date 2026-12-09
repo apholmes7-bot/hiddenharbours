@@ -1,0 +1,284 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: TremblingAspen
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.trembling_aspen
+  SpeciesKey: TremblingAspen
+  DisplayName: Trembling Aspen
+  Latin: Populus tremuloides
+  Form: oval
+  Evergreen: 0
+  TrueHeightM: 18
+  TrueCrownM: 5
+  TrueDbhM: 0.35
+  Variants: 4
+  Shapes:
+  - full
+  - thin
+  - fall
+  - bare
+  RampRows:
+  - bare
+  - leafout
+  - summer
+  - peak
+  - fall
+  - peak/2
+  - fall/2
+  - peak/3
+  - fall/3
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 2.38
+    TrueHeightM: 3.96
+    CellW: 56
+    CellH: 69
+    PivotX: 27
+    PivotY: 64
+    PadBelowPx: 4
+    WindPadPx: 7
+    TrunkAnchor: 0.0725
+    RestSheetW: 224
+    RestSheetH: 69
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.372
+      PlanEastM: 0.367
+      PlanNorthM: -0.379
+      PlanSouthM: 0.269
+      BaseM: 0.899
+      TopM: 2.037
+      WalkUnder: 0
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -0.372
+      PlanEastM: 0.367
+      PlanNorthM: -0.379
+      PlanSouthM: 0.269
+      BaseM: 0.899
+      TopM: 2.037
+      WalkUnder: 0
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -0.293
+      PlanEastM: 0.367
+      PlanNorthM: -0.346
+      PlanSouthM: 0.258
+      BaseM: 0.899
+      TopM: 1.78
+      WalkUnder: 0
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -0.334
+      PlanEastM: 0.348
+      PlanNorthM: -0.39
+      PlanSouthM: 0.284
+      BaseM: 1.139
+      TopM: 2.042
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 4.86
+    TrueHeightM: 8.1
+    CellW: 83
+    CellH: 124
+    PivotX: 41
+    PivotY: 119
+    PadBelowPx: 4
+    WindPadPx: 12
+    TrunkAnchor: 0.0403
+    RestSheetW: 332
+    RestSheetH: 124
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.633
+      PlanEastM: 0.629
+      PlanNorthM: -0.458
+      PlanSouthM: 0.313
+      BaseM: 2.287
+      TopM: 4.236
+      WalkUnder: 1
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -0.633
+      PlanEastM: 0.629
+      PlanNorthM: -0.458
+      PlanSouthM: 0.313
+      BaseM: 2.287
+      TopM: 4.236
+      WalkUnder: 1
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -0.324
+      PlanEastM: 0.629
+      PlanNorthM: -0.371
+      PlanSouthM: 0.29
+      BaseM: 2.287
+      TopM: 3.637
+      WalkUnder: 1
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -0.546
+      PlanEastM: 0.544
+      PlanNorthM: -0.41
+      PlanSouthM: 0.42
+      BaseM: 2.484
+      TopM: 4.354
+      WalkUnder: 1
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 7.56
+    TrueHeightM: 12.6
+    CellW: 119
+    CellH: 176
+    PivotX: 58
+    PivotY: 171
+    PadBelowPx: 4
+    WindPadPx: 18
+    TrunkAnchor: 0.0284
+    RestSheetW: 476
+    RestSheetH: 176
+    TrunkRadiusM: 0.061
+    TrunkFootRadiusM: 0.027
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.953
+      PlanEastM: 1.005
+      PlanNorthM: -0.593
+      PlanSouthM: 0.468
+      BaseM: 3.789
+      TopM: 6.426
+      WalkUnder: 1
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -0.953
+      PlanEastM: 1.005
+      PlanNorthM: -0.593
+      PlanSouthM: 0.468
+      BaseM: 3.789
+      TopM: 6.426
+      WalkUnder: 1
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -0.953
+      PlanEastM: 1.005
+      PlanNorthM: -0.593
+      PlanSouthM: 0.468
+      BaseM: 3.799
+      TopM: 6.093
+      WalkUnder: 1
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -0.938
+      PlanEastM: 1.056
+      PlanNorthM: -0.5
+      PlanSouthM: 0.466
+      BaseM: 3.811
+      TopM: 6.478
+      WalkUnder: 1
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 10.8
+    TrueHeightM: 18
+    CellW: 166
+    CellH: 288
+    PivotX: 83
+    PivotY: 283
+    PadBelowPx: 4
+    WindPadPx: 24
+    TrunkAnchor: 0.0174
+    RestSheetW: 664
+    RestSheetH: 288
+    TrunkRadiusM: 0.107
+    TrunkFootRadiusM: 0.048
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.494
+      PlanEastM: 1.469
+      PlanNorthM: -0.985
+      PlanSouthM: 0.861
+      BaseM: 5.522
+      TopM: 10.757
+      WalkUnder: 1
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -1.494
+      PlanEastM: 1.469
+      PlanNorthM: -0.985
+      PlanSouthM: 0.861
+      BaseM: 5.522
+      TopM: 10.757
+      WalkUnder: 1
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -1.345
+      PlanEastM: 1.385
+      PlanNorthM: -0.712
+      PlanSouthM: 0.861
+      BaseM: 5.58
+      TopM: 9.234
+      WalkUnder: 1
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -1.562
+      PlanEastM: 1.455
+      PlanNorthM: -0.818
+      PlanSouthM: 0.843
+      BaseM: 5.467
+      TopM: 11.042
+      WalkUnder: 1
+  States:
+  - State: bare
+    Shape: bare
+    WindShare: 0.45
+  - State: leafout
+    Shape: thin
+    WindShare: 0.8
+  - State: summer
+    Shape: full
+    WindShare: 1
+  - State: peak
+    Shape: full
+    WindShare: 1
+  - State: fall
+    Shape: fall
+    WindShare: 0.75
+  Year:
+  - State: bare
+    FirstDay: 0
+  - State: leafout
+    FirstDay: 13
+  - State: summer
+    FirstDay: 21
+  - State: peak
+    FirstDay: 66
+  - State: fall
+    FirstDay: 74
+  - State: bare
+    FirstDay: 80
+  YearDays: 112
+  TurnDays: 5
+  StaggerDays: 4
+  PeakVariants: 3
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd
