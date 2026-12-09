@@ -774,8 +774,20 @@
       [0.447, 0.415, 0.34, 0.00, 0.10], [0.450, 0.418, 0.34, 0.00, 0.10], [0.450, 0.418, 0.34, 0.00, 0.10]];
     const X = Loft(HALF.concat(HALF.slice(0, 12).reverse()), L, TH, 0.40);
     // she floats 0.13 m deep with 212 kg aboard (the boat 32, two paddlers 160, gear 20): hydro(DWL) gives that weight
-    const DWL = 0.13, FLOOR = 0.03, COCKPIT_Z = FLOOR;
+    const DWL = 0.13, FLOOR = 0.05, COCKPIT_Z = FLOOR;
     X.DWL = DWL;
+    // Her inside planking stands clear of the canvas everywhere: its foot is LINING_FOOT over the keel bottom (the
+    // loft's own inner skin sits 0.016 m over it), it keeps TH inboard up the sides, and it stops two segments short
+    // of each stem, where a face closes it under the end deck. So no lining face lies against the outer skin, and
+    // none can be seen from under her.
+    const LINING_FOOT = 0.048, LIN_U0 = 2 / 24, LIN_U1 = 22 / 24;
+    function linSect(u) { const st = X.station(u), kz = st.kz + LINING_FOOT; return { ws: Math.max(0.002, st.ws - TH), ch: Math.max(0.001, st.ch - TH), kz, cz: Math.max(kz + 0.01, st.kz + st.cd + TH * 0.4), sz: st.kz + st.dep - 0.004, y: st.y }; }
+    function lin(side, u, frac) { const s = linSect(u);
+      if (frac <= X.FC) { const q = frac / X.FC; return [side * lerp(0, s.ch, q), s.y, lerp(s.kz, s.cz, q)]; }
+      const q = (frac - X.FC) / (1 - X.FC); return [side * lerp(s.ch, s.ws, q), s.y, lerp(s.cz, s.sz, q)]; }
+    function linHalfAtZ(u, z) { const s = linSect(u); if (z <= s.kz) return 0;
+      if (z <= s.cz) return s.ch * (z - s.kz) / (s.cz - s.kz);
+      return lerp(s.ch, s.ws, Math.max(0, Math.min(1, (z - s.cz) / Math.max(1e-6, s.sz - s.cz)))); }
     const SEATS = { stern: { y: -1.50, z: 0.25, d: 0.28 }, bow: { y: 1.05, z: 0.25, d: 0.30 } };
     const YOKE = { y: 0, z: 0.325 }, THWART = { y: -0.80, z: 0.325 };
     const RIBS = []; for (let y = -1.95; y <= 1.951; y += 0.30) RIBS.push(q3(y));
@@ -799,9 +811,9 @@
         B.sec = 'shell';
         B.face([X.skin(side, u0, 0), X.skin(side, u1, 0), X.skin(side, u1, X.FC), X.skin(side, u0, X.FC)], 'hull', -0.9, 0, [side * 0.3, 0, -1]);
         B.face([X.skin(side, u0, X.FC), X.skin(side, u1, X.FC), X.skin(side, u1, 1), X.skin(side, u0, 1)], 'hull', 0, 0, [side, 0, -0.2]);
-        B.sec = 'lining';
-        BOTTOM[side + ':' + i] = B.face([X.skin(side, u0, 0, 1), X.skin(side, u1, 0, 1), X.skin(side, u1, X.FC, 1), X.skin(side, u0, X.FC, 1)], 'inner', -0.3, 0, [-side * 0.3, 0, 1]);
-        INNER[side + ':' + i] = B.face([X.skin(side, u0, X.FC, 1), X.skin(side, u1, X.FC, 1), X.skin(side, u1, 1, 1), X.skin(side, u0, 1, 1)], 'inner', -0.8, 0, [-side, 0, 0.2]);
+        if (u0 >= LIN_U0 - 1e-9 && u1 <= LIN_U1 + 1e-9) { B.sec = 'lining';
+          BOTTOM[side + ':' + i] = B.face([lin(side, u0, 0), lin(side, u1, 0), lin(side, u1, X.FC), lin(side, u0, X.FC)], 'inner', -0.3, 0, [-side * 0.3, 0, 1]);
+          INNER[side + ':' + i] = B.face([lin(side, u0, X.FC), lin(side, u1, X.FC), lin(side, u1, 1), lin(side, u0, 1)], 'inner', -0.8, 0, [-side, 0, 0.2]); }
         // the gunwale: a cap over the sheer, the outwale's face outboard, the inwale's inboard
         B.sec = 'gunwale';
         const s0 = X.station(u0), s1 = X.station(u1), z0 = X.sheerZ(u0) + 0.012, z1 = X.sheerZ(u1) + 0.012;
@@ -809,6 +821,10 @@
         B.face([[o0, s0.y, z0], [o1, s1.y, z1], [n1, s1.y, z1], [n0, s0.y, z0]], 'gunwale', 0.5, 0.02, [0, 0, 1]);
         B.face([[o0, s0.y, z0], [o1, s1.y, z1], [o1, s1.y, z1 - 0.05], [o0, s0.y, z0 - 0.05]], 'gunwale', -0.9, 0.015, [side, 0, 0]);
         B.face([[n0, s0.y, z0], [n1, s1.y, z1], [n1, s1.y, z1 - 0.04], [n0, s0.y, z0 - 0.04]], 'gunwale', -0.7, 0.015, [-side, 0, 0]); }
+      // the lining's ends, closed under the end decks
+      B.sec = 'lining';
+      for (const [u, ny] of [[LIN_U0, 1], [LIN_U1, -1]]) { B.face([lin(-1, u, X.FC), lin(1, u, X.FC), lin(1, u, 1), lin(-1, u, 1)], 'inner', -0.9, 0, [0, ny, 0]);
+        B.face([lin(1, u, 0), lin(1, u, X.FC), lin(-1, u, X.FC)], 'inner', -0.9, 0, [0, ny, 0]); }
       B.sec = 'shell';
       for (const [u, ny] of [[0, -1], [1, 1]]) { B.face([X.skin(-1, u, X.FC), X.skin(1, u, X.FC), X.skin(1, u, 1), X.skin(-1, u, 1)], 'hull', -0.2, 0, [0, ny, 0]);
         B.face([X.skin(-1, u, 0), X.skin(1, u, X.FC), X.skin(-1, u, X.FC)], 'hull', -0.6, 0, [0, ny, -0.5]); }
@@ -819,7 +835,7 @@
           B.face([[-w0, y0, X.sheerZ(u0) + 0.006], [w0, y0, X.sheerZ(u0) + 0.006], [w1, y1, X.sheerZ(u1) + 0.006], [-w1, y1, X.sheerZ(u1) + 0.006]], 'gunwale', 0.1, 0.012, [0, 0, 1]); } }
       // ribs: a band across the inside every 0.30 m, proud of the planking
       B.sec = 'ribs';
-      for (const y of RIBS) for (const side of [-1, 1]) { const u = X.uOf(y), w = 0.028 / L, P = (uu, f) => { const p = X.skin(side, uu, f, 1); return [p[0] - side * 0.008, p[1], p[2] + 0.004]; };
+      for (const y of RIBS) for (const side of [-1, 1]) { const u = X.uOf(y), w = 0.028 / L, P = (uu, f) => { const p = lin(side, uu, f); return [p[0] - side * 0.008, p[1], p[2] + 0.004]; };
         B.face([P(u - w, 0.02), P(u + w, 0.02), P(u + w, X.FC), P(u - w, X.FC)], 'rib', -0.1, 0.012, [-side * 0.3, 0, 1]);
         B.face([P(u - w, X.FC), P(u + w, X.FC), P(u + w, 0.97), P(u - w, 0.97)], 'rib', -0.5, 0.012, [-side, 0, 0.2]); }
       // the seats: a caned panel in an ash frame, hung under the gunwales
@@ -902,7 +918,7 @@
     // the walk, as the dory's: a centre point fits where it is over the bottom and the walker's disc is inside the
     // planking at seat height; the seats, the thwart and the yoke are stepped over
     const outline = (half) => { const rt = [], lt = []; for (let i = 0; i <= 48; i++) { const u = 0.01 + 0.98 * i / 48, y = X.station(u).y, w = half(u); rt.push([w, y]); lt.unshift([-w, y]); } return rt.concat(lt); };
-    const FLOOR_POLY = outline((u) => Math.max(0, X.halfAtZ(u, X.station(u).kz + FLOOR + TH * 0.8, 1) + 0.06));
+    const FLOOR_POLY = outline((u) => Math.max(0, linHalfAtZ(u, X.station(u).kz + LINING_FOOT + 0.03) + 0.06));
     const HIP_POLY = outline((u) => X.halfAtZ(u, X.station(u).kz + SEATS.stern.z, 1));
     const fits = (x, y) => { const p = [x, y]; return wPip(p, FLOOR_POLY) && wPip(p, HIP_POLY) && wEdgeD(p, HIP_POLY) >= WALK.radius - 1e-9; };
     D.walkFits = fits;

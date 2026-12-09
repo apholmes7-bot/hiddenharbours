@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.sea_kayak_iso
   SourceSidecar: docs/art/rigs/gameplay/paddleCraftIsoRig.sea_kayak.walk.json
   SourceRig: docs/art/rigs/paddleCraftIsoRig.js
-  DerivedFromRigSha256: 730d3b1d98be8c2f464e2bdbafc97c03b2a9bebf351b344d3b0cd17105cb7503
+  DerivedFromRigSha256: 6629d3385a0324549e0b2b9050ed29224d50072ac651c6b499b849bfb32771a5
   LoaMeters: 5.2
   Areas:
   - Id: cockpit

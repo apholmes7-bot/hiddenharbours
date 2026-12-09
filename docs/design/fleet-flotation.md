@@ -429,3 +429,8 @@ planking at the bow deck's bulkhead and stands its after edge 6 mm off the trans
 no inside-lining vertex under her waterline with side code 0. She carries the numbers above on her
 `HullMeshDef`, as the kayak does, with `WakeSternOffsetMeters` 2.75 (half her 5.5 m loft) and gameplay
 `DraughtMeters` 0.40.
+
+The canoe was re-baked on her rig's lining fix too and is still held back: 3 inside-lining vertices under
+the waterline carry side code 0, all on the forward-most bottom face of the lining on the starboard side, where
+it pinches to the centreline at the bow closure. Her numbers above stand. The kayak, re-baked from the same rig,
+came out with the same vertices and indices; only her deck's rig stamp moved.

@@ -479,8 +479,11 @@ namespace HiddenHarbours.Tools.RigBaking
             // rig is baked through the kayak). Her measured block, 2026-12-09: baked from this rig, 13
             // inside-lining vertices under the waterline carried side code 0 and the lining reached
             // 0.016 m over the keel, inside the classifier's 4 mm band (HullLiningSeaGuardTests), so the
-            // sea would draw inside her. An art ask (the dory's LINING_FOOT fix); add her row here,
-            // scoped byId('canoe'), with her def when the rig is fixed.
+            // sea would draw inside her. Re-baked 2026-12-09 on the rig's lining fix (0.048 m foot, 0.02 m
+            // inboard, closed two segments short of each stem): 3 vertices still carry side code 0, all on
+            // the forward-most bottom face of the lining on the starboard side (y 1.84 to 2.04 m, z 0.048
+            // to 0.148 m), where the lining pinches to the centreline at the bow closure. An art ask again;
+            // add her row here, scoped byId('canoe'), with her def when the guard reads zero.
             new FleetHull("leaseScow", "docs/art/rigs/leaseScowIsoRig.js", "LeaseScowIso",
                 "Assets/_Project/Data/Boats/HullMeshes/LeaseScowIsoHullMesh.asset", "hullmesh.lease_scow_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/LeaseScowIso.asset" }, new[] { "visual.lease_scow_iso" },
