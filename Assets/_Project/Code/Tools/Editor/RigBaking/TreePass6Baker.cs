@@ -60,6 +60,27 @@ namespace HiddenHarbours.Tools.RigBaking
             }
         }
 
+        /// <summary>The command-line bake: <c>-batchmode -executeMethod
+        /// HiddenHarbours.Tools.RigBaking.TreePass6Baker.BakeFromCommandLine</c>. Exits 0 on a full bake, 1 on any
+        /// refusal or error, so a script can tell the two apart.</summary>
+        public static void BakeFromCommandLine()
+        {
+            int code = 1;
+            try
+            {
+                TreePass6BakeResult r = Bake(progress: (what, f) => Debug.Log($"[TreePass6Baker] {f:P0} {what}"));
+                Debug.Log($"[TreePass6Baker] {r.Sheets.Count} sheets + {TreeKit6Catalog.ContractFileName}, " +
+                          $"{r.PngBytes / 1048576.0:F1} MB of PNG, {r.RawBytes / 1048576.0:F1} MB raw, " +
+                          $"{r.TotalMilliseconds / 1000.0:F1} s on {r.EngineName}.");
+                code = 0;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[TreePass6Baker] bake refused: {e}");
+            }
+            EditorApplication.Exit(code);
+        }
+
         [MenuItem(MenuRoot + "Dry run (list what the bake writes)")]
         private static void DryRunMenu()
         {

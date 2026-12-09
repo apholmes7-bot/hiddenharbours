@@ -1,0 +1,1508 @@
+fileFormatVersion: 2
+guid: 80cc727209f32b34e801e97d6b9ddcf5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7512655815015951584
+    second: TremblingAspen_mature_thin_form_0
+  - first:
+      213: -117852943507123182
+    second: TremblingAspen_mature_thin_form_1
+  - first:
+      213: -1675575898387068011
+    second: TremblingAspen_mature_thin_form_2
+  - first:
+      213: -34395687169088526
+    second: TremblingAspen_mature_thin_form_3
+  - first:
+      213: -5934556799063352742
+    second: TremblingAspen_mature_thin_form_4
+  - first:
+      213: -8001914180380381758
+    second: TremblingAspen_mature_thin_form_5
+  - first:
+      213: 4147172230459183204
+    second: TremblingAspen_mature_thin_form_6
+  - first:
+      213: -5830591652097590158
+    second: TremblingAspen_mature_thin_form_7
+  - first:
+      213: -7161481711021846106
+    second: TremblingAspen_mature_thin_form_8
+  - first:
+      213: 2865519911228606312
+    second: TremblingAspen_mature_thin_form_9
+  - first:
+      213: -6535957935528264563
+    second: TremblingAspen_mature_thin_form_10
+  - first:
+      213: 7672993819735429083
+    second: TremblingAspen_mature_thin_form_11
+  - first:
+      213: 1702486394357045074
+    second: TremblingAspen_mature_thin_form_12
+  - first:
+      213: 4327990919737420214
+    second: TremblingAspen_mature_thin_form_13
+  - first:
+      213: 3705766111489075904
+    second: TremblingAspen_mature_thin_form_14
+  - first:
+      213: -8899479331613458917
+    second: TremblingAspen_mature_thin_form_15
+  - first:
+      213: -2437159154032334190
+    second: TremblingAspen_mature_thin_form_16
+  - first:
+      213: -6364047019557188837
+    second: TremblingAspen_mature_thin_form_17
+  - first:
+      213: -8232811863249298493
+    second: TremblingAspen_mature_thin_form_18
+  - first:
+      213: 3115397966638461402
+    second: TremblingAspen_mature_thin_form_19
+  - first:
+      213: 805519136111683892
+    second: TremblingAspen_mature_thin_form_20
+  - first:
+      213: -1037933890802963849
+    second: TremblingAspen_mature_thin_form_21
+  - first:
+      213: -6903175803504955040
+    second: TremblingAspen_mature_thin_form_22
+  - first:
+      213: -6543036227648794804
+    second: TremblingAspen_mature_thin_form_23
+  - first:
+      213: -9084368978821102586
+    second: TremblingAspen_mature_thin_form_24
+  - first:
+      213: -8266244834706784615
+    second: TremblingAspen_mature_thin_form_25
+  - first:
+      213: 5136762773578144224
+    second: TremblingAspen_mature_thin_form_26
+  - first:
+      213: -3463927222182199458
+    second: TremblingAspen_mature_thin_form_27
+  - first:
+      213: -2054756858467185549
+    second: TremblingAspen_mature_thin_form_28
+  - first:
+      213: 1299683988298249071
+    second: TremblingAspen_mature_thin_form_29
+  - first:
+      213: 2819381702369306913
+    second: TremblingAspen_mature_thin_form_30
+  - first:
+      213: -1510925155156348105
+    second: TremblingAspen_mature_thin_form_31
+  - first:
+      213: -1471251659476299008
+    second: TremblingAspen_mature_thin_form_32
+  - first:
+      213: 6733809594993856098
+    second: TremblingAspen_mature_thin_form_33
+  - first:
+      213: 1661878102822965502
+    second: TremblingAspen_mature_thin_form_34
+  - first:
+      213: 541892712218586923
+    second: TremblingAspen_mature_thin_form_35
+  - first:
+      213: 294252124791568163
+    second: TremblingAspen_mature_thin_form_36
+  - first:
+      213: -1844971580561412155
+    second: TremblingAspen_mature_thin_form_37
+  - first:
+      213: 6572956373742487763
+    second: TremblingAspen_mature_thin_form_38
+  - first:
+      213: -7888693066412581298
+    second: TremblingAspen_mature_thin_form_39
+  - first:
+      213: -5097842895244491967
+    second: TremblingAspen_mature_thin_form_40
+  - first:
+      213: 2712738788101656163
+    second: TremblingAspen_mature_thin_form_41
+  - first:
+      213: 5736169627076865104
+    second: TremblingAspen_mature_thin_form_42
+  - first:
+      213: 4988447878333610258
+    second: TremblingAspen_mature_thin_form_43
+  - first:
+      213: -8997315429190723570
+    second: TremblingAspen_mature_thin_form_44
+  - first:
+      213: -3009753036852339631
+    second: TremblingAspen_mature_thin_form_45
+  - first:
+      213: 5476545845038725156
+    second: TremblingAspen_mature_thin_form_46
+  - first:
+      213: 4845314754935186072
+    second: TremblingAspen_mature_thin_form_47
+  - first:
+      213: -5008403485989642527
+    second: TremblingAspen_mature_thin_form_48
+  - first:
+      213: 3711209051531612964
+    second: TremblingAspen_mature_thin_form_49
+  - first:
+      213: 8780444654897835662
+    second: TremblingAspen_mature_thin_form_50
+  - first:
+      213: 5162553139473576859
+    second: TremblingAspen_mature_thin_form_51
+  - first:
+      213: -2988422473452917573
+    second: TremblingAspen_mature_thin_form_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 245
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023933a075fadb790800000000000000
+      internalID: -7512655815015951584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_1
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 252
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214168e4f5d4d5ef0800000000000000
+      internalID: -117852943507123182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 244
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bce6619982fb8e0800000000000000
+      internalID: -1675575898387068011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_3
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 252
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f32b740e4dc58ff0800000000000000
+      internalID: -34395687169088526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_4
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 248
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a137ca80834ada0800000000000000
+      internalID: -5934556799063352742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_5
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 247
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd244be27d73f090800000000000000
+      internalID: -8001914180380381758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_6
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 203
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46052e2cb27bd8930800000000000000
+      internalID: 4147172230459183204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_7
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 226
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c7d52c8c3951fa0800000000000000
+      internalID: -5830591652097590158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_8
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 206
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a11615b35e4d9c90800000000000000
+      internalID: -7161481711021846106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_9
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 226
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86707955d2f54c720800000000000000
+      internalID: 2865519911228606312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_10
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 225
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c31f9f2ec9b45a0800000000000000
+      internalID: -6535957935528264563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 232
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf091dc933fb7a60800000000000000
+      internalID: 7672993819735429083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_12
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 224
+        width: 29
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25756920b5270a710800000000000000
+      internalID: 1702486394357045074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_13
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 226
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9a0129fcc101c30800000000000000
+      internalID: 4327990919737420214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_14
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 232
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0caacf7f4a68d6330800000000000000
+      internalID: 3705766111489075904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_15
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 225
+        width: 49
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ebf3903b2be7480800000000000000
+      internalID: -8899479331613458917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_16
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 225
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29aafca79a87d2ed0800000000000000
+      internalID: -2437159154032334190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_17
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 207
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b096134fc5ea7a0800000000000000
+      internalID: -6364047019557188837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_18
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 206
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb576cca3d2fbd80800000000000000
+      internalID: -8232811863249298493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_19
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 182
+        width: 36
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1b57fc1fd1c3b20800000000000000
+      internalID: 3115397966638461402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 201
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43967bfe267cd2b00800000000000000
+      internalID: 805519136111683892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_21
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 182
+        width: 56
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77aa95220a48891f0800000000000000
+      internalID: -1037933890802963849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_22
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 212
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061f30a6e2ef230a0800000000000000
+      internalID: -6903175803504955040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_23
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 182
+        width: 78
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f4b7aa7377235a0800000000000000
+      internalID: -6543036227648794804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_24
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 203
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6044ac87b86dde180800000000000000
+      internalID: -9084368978821102586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_25
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 183
+        width: 61
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ef4e88e16684d80800000000000000
+      internalID: -8266244834706784615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_26
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 170
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9539ed682794740800000000000000
+      internalID: 5136762773578144224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_27
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 151
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f360a4b88adefc0800000000000000
+      internalID: -3463927222182199458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_28
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 182
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c044716890c73e0800000000000000
+      internalID: -2054756858467185549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_29
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 177
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63b7ca83b7690210800000000000000
+      internalID: 1299683988298249071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_30
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 177
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12965f778b4702720800000000000000
+      internalID: 2819381702369306913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_31
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 175
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73334bc939d180be0800000000000000
+      internalID: -1510925155156348105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_32
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 187
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00316b52960159be0800000000000000
+      internalID: -1471251659476299008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_33
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 175
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ec9be362c437d50800000000000000
+      internalID: 6733809594993856098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_34
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 169
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef053ca545d201710800000000000000
+      internalID: 1661878102822965502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_35
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 153
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f692afc80358700800000000000000
+      internalID: 541892712218586923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_36
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 180
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327fa9c9fb4651400800000000000000
+      internalID: 294252124791568163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_37
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 169
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf22ff5f185566e0800000000000000
+      internalID: -1844971580561412155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_38
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 169
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d88f053ff4d73b50800000000000000
+      internalID: 6572956373742487763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_39
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 150
+        width: 38
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e1462c37bb58290800000000000000
+      internalID: -7888693066412581298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_40
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 169
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143043475e2d049b0800000000000000
+      internalID: -5097842895244491967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_41
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 159
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e09391e8595a520800000000000000
+      internalID: 2712738788101656163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_42
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 153
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c2d4162e7fa9f40800000000000000
+      internalID: 5736169627076865104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_43
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 155
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21930a85ae68a3540800000000000000
+      internalID: 4988447878333610258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_44
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 147
+        width: 35
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0812f6794d132380800000000000000
+      internalID: -8997315429190723570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_45
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 141
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c53c03f853b36d0800000000000000
+      internalID: -3009753036852339631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_46
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 148
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428bca91e69900c40800000000000000
+      internalID: 5476545845038725156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_47
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 150
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892eed819140e3340800000000000000
+      internalID: 4845314754935186072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_48
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 155
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee52cda0939e7ab0800000000000000
+      internalID: -5008403485989642527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_49
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 147
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42391c338fcd08330800000000000000
+      internalID: 3711209051531612964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_50
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 155
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ea92194e76ad970800000000000000
+      internalID: 8780444654897835662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_51
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 145
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93766c5ab215a740800000000000000
+      internalID: 5162553139473576859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TremblingAspen_mature_thin_form_52
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 138
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc6b0ff79df686d0800000000000000
+      internalID: -2988422473452917573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TremblingAspen_mature_thin_form_0: -7512655815015951584
+      TremblingAspen_mature_thin_form_1: -117852943507123182
+      TremblingAspen_mature_thin_form_10: -6535957935528264563
+      TremblingAspen_mature_thin_form_11: 7672993819735429083
+      TremblingAspen_mature_thin_form_12: 1702486394357045074
+      TremblingAspen_mature_thin_form_13: 4327990919737420214
+      TremblingAspen_mature_thin_form_14: 3705766111489075904
+      TremblingAspen_mature_thin_form_15: -8899479331613458917
+      TremblingAspen_mature_thin_form_16: -2437159154032334190
+      TremblingAspen_mature_thin_form_17: -6364047019557188837
+      TremblingAspen_mature_thin_form_18: -8232811863249298493
+      TremblingAspen_mature_thin_form_19: 3115397966638461402
+      TremblingAspen_mature_thin_form_2: -1675575898387068011
+      TremblingAspen_mature_thin_form_20: 805519136111683892
+      TremblingAspen_mature_thin_form_21: -1037933890802963849
+      TremblingAspen_mature_thin_form_22: -6903175803504955040
+      TremblingAspen_mature_thin_form_23: -6543036227648794804
+      TremblingAspen_mature_thin_form_24: -9084368978821102586
+      TremblingAspen_mature_thin_form_25: -8266244834706784615
+      TremblingAspen_mature_thin_form_26: 5136762773578144224
+      TremblingAspen_mature_thin_form_27: -3463927222182199458
+      TremblingAspen_mature_thin_form_28: -2054756858467185549
+      TremblingAspen_mature_thin_form_29: 1299683988298249071
+      TremblingAspen_mature_thin_form_3: -34395687169088526
+      TremblingAspen_mature_thin_form_30: 2819381702369306913
+      TremblingAspen_mature_thin_form_31: -1510925155156348105
+      TremblingAspen_mature_thin_form_32: -1471251659476299008
+      TremblingAspen_mature_thin_form_33: 6733809594993856098
+      TremblingAspen_mature_thin_form_34: 1661878102822965502
+      TremblingAspen_mature_thin_form_35: 541892712218586923
+      TremblingAspen_mature_thin_form_36: 294252124791568163
+      TremblingAspen_mature_thin_form_37: -1844971580561412155
+      TremblingAspen_mature_thin_form_38: 6572956373742487763
+      TremblingAspen_mature_thin_form_39: -7888693066412581298
+      TremblingAspen_mature_thin_form_4: -5934556799063352742
+      TremblingAspen_mature_thin_form_40: -5097842895244491967
+      TremblingAspen_mature_thin_form_41: 2712738788101656163
+      TremblingAspen_mature_thin_form_42: 5736169627076865104
+      TremblingAspen_mature_thin_form_43: 4988447878333610258
+      TremblingAspen_mature_thin_form_44: -8997315429190723570
+      TremblingAspen_mature_thin_form_45: -3009753036852339631
+      TremblingAspen_mature_thin_form_46: 5476545845038725156
+      TremblingAspen_mature_thin_form_47: 4845314754935186072
+      TremblingAspen_mature_thin_form_48: -5008403485989642527
+      TremblingAspen_mature_thin_form_49: 3711209051531612964
+      TremblingAspen_mature_thin_form_5: -8001914180380381758
+      TremblingAspen_mature_thin_form_50: 8780444654897835662
+      TremblingAspen_mature_thin_form_51: 5162553139473576859
+      TremblingAspen_mature_thin_form_52: -2988422473452917573
+      TremblingAspen_mature_thin_form_6: 4147172230459183204
+      TremblingAspen_mature_thin_form_7: -5830591652097590158
+      TremblingAspen_mature_thin_form_8: -7161481711021846106
+      TremblingAspen_mature_thin_form_9: 2865519911228606312
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
