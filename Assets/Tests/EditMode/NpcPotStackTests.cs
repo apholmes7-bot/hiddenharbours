@@ -185,6 +185,42 @@ namespace HiddenHarbours.Tests.EditMode
                       $"{24.0 * (setting.ActiveUntilSeconds - setting.DayStartSeconds) / SecondsPerDay:0.00} h");
         }
 
+        [TestCaseSource(nameof(Boats))]
+        public void BetweenSettingTrips_SheLiesFastAtHerBerth_WhereAHandMayStepAboardOrAshore(string dayName, string deckName)
+        {
+            NpcPotDayDef def = Day(dayName);
+            Assert.IsNotNull(def.Season, $"{def.Id}: a lobster season, so a setting day");
+            NpcPotDay day = SettingDay(def, out _);
+            Assert.Greater(day.TripDepartSeconds.Length, 1, $"{def.Id}: her string goes out in trips");
+            int first = 0;
+            for (int k = 0; k + 1 < day.TripDepartSeconds.Length; k++)
+            {
+                first += day.TripLoad[k];
+                double lastSet = Enumerable.Range(first - day.TripLoad[k], day.TripLoad[k]).Max(j => day.StringSetStart[j]);
+                double reload = day.TripLoad[k + 1] * def.ReloadSecondsPerPot;
+                double stopFrom = day.TripDepartSeconds[k + 1] - reload, stopTo = day.TripDepartSeconds[k + 1];
+                Assert.Greater(stopFrom, lastSet, "home before she reloads");
+                for (double t = stopFrom + 0.5; t < stopTo; t += Mathf.Max(0.5f, (float)(reload / 6.0)))
+                {
+                    NpcPotBoatPose pose = day.PoseAt(t);
+                    Assert.AreEqual(NpcPotBoatStage.AtBerth, pose.Stage, $"{def.Id} trip {k} reload at {t}");
+                    Assert.Less((pose.Position - def.BerthPosition).magnitude, 0.01f, "fast at her berth, not her mooring");
+                    Assert.IsTrue(NpcPotCrewRules.MayBoard(pose.Stage) && NpcPotCrewRules.MayStepAshore(pose.Stage),
+                                  "alongside: a hand may come and go");
+                    Assert.IsFalse(pose.UnderWay);
+                    Assert.AreEqual(0, NpcPotStackCounts.Aboard(day, t), "loading: the next trip goes aboard as she casts off");
+                }
+                NpcPotBoatPose leaving = day.PoseAt(stopTo + 1.0);
+                Assert.IsTrue(leaving.UnderWay, $"{def.Id}: away again after the reload");
+                Assert.IsFalse(NpcPotCrewRules.MayStepAshore(leaving.Stage), "no stepping ashore once she is under way");
+            }
+            Assert.IsTrue(day.FitsTheDay(SecondsPerDay), $"{def.Id}: fast again before midnight; the next morning starts at her berth");
+            NpcPotDay next = NpcPotDay.Build(def, Seed, day.DayIndex + 1, SecondsPerDay, GameConfig.DefaultDaysPerSeason, GameConfig.DefaultDaysPerSeason);
+            Assert.AreEqual(NpcPotDay.RestPosition(def), next.PoseAt(next.DayStartSeconds).Position, "the next morning starts where she rests");
+            Assert.AreEqual(NpcPotDay.RestPosition(def), day.PoseAt(day.DayStartSeconds + SecondsPerDay - 1.0).Position, "at rest before midnight");
+            Debug.Log($"[pot-stacks] {def.Id}: setting day {day.DayIndex}, trips {string.Join("/", day.TripLoad)}, home " +
+                      $"{24.0 * (day.ActiveUntilSeconds - day.DayStartSeconds) / SecondsPerDay:0.00} h");
+        }
         // ---- the wharf stack ------------------------------------------------------------------------------
 
         // Where the player stands when St Peters loads (PlayerWalkController's position in the scene).
@@ -196,6 +232,11 @@ namespace HiddenHarbours.Tests.EditMode
             NpcPotDayDef def = Day(dayName);
             PotStackDef pot = Stack();
             int all = NpcPotDay.StringPotsOf(def);
+            if (def.ShoreStack.NoStack)
+            {
+                Assert.IsFalse(NpcPotStacks.TryShorePlan(def, pot, all, out _, out _, out _), $"{def.Id}: no wharf stack until a place is chosen");
+                return;
+            }
             Assert.IsTrue(NpcPotStacks.TryShorePlan(def, pot, all, out List<PotColumn> cols, out int[] tiers, out Vector2 at),
                           $"{def.Id}: her berth gives no place for a wharf stack");
             Assert.AreEqual(all, tiers.Sum(), "every pot is in the stack");
@@ -204,7 +245,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(cols.All(c => c.AlongHull), "round ends to the camera");
             Vector2 ladder = def.LandingRoute[0];
             Assert.Greater(Vector2.Dot(at - ladder, def.LandingRoute[1] - ladder), 0f, "on the side her first step goes, onto the wharf");
-            Assert.Less((at - ladder).magnitude, 3f, "beside it");
+            Assert.Less((at - ladder).magnitude, 5f, "near it");
             for (int i = 0; i < cols.Count; i++)
                 for (int j = i + 1; j < cols.Count; j++)
                     Assert.IsFalse(cols[i].PlanRect.Overlaps(cols[j].PlanRect), $"{def.Id}: stacks {i} and {j} overlap");

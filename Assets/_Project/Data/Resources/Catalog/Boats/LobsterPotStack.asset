@@ -50,6 +50,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8384b440342d44d9bd5d620f6d7e049e, type: 2}
   - {fileID: 11400000, guid: 2cb8045df3d641f2a52f855dce4537f8, type: 2}
   ShoreTiers: 5
-  ShoreStacksPerRow: 4
+  ShoreStacksPerRow: 8
   ShoreInlandMeters: 0.9
   ShoreAlongMeters: 1.2

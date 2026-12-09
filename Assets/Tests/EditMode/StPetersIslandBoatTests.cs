@@ -255,15 +255,19 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheCreekBoats_CarryNoSeason_AndKeepTheDayTheyHad()
+        public void TheCreekBoats_CarryHerSeason_AndEveryOrdinaryDayKeepsTheDayItHad()
         {
-            int creek = 0;
+            // Re-pinned 2026-12-09: the creek's three pot boats were given the St Peters lobster season (Monique's), so
+            // they have closed days and setting days now. Every ordinary day (open, and open the day before) is
+            // still exactly the day it was.
+            int creek = 0, ordinary = 0, closedOrSetting = 0;
             foreach (string guid in AssetDatabase.FindAssets($"t:{nameof(NpcPotDayDef)}", new[] { DataRoot }))
             {
                 var def = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
                 if (def == null || def.RegionSceneName != "NineMileCreek") continue;
                 creek++;
-                Assert.IsNull(def.Season, $"{def.Id}: the creek's boats were never season-gated; this change leaves them be");
+                Assert.IsNotNull(def.Season, $"{def.Id}: the creek's boats keep a lobster season");
+                Assert.That(def.Season, Is.SameAs(_def.Season), $"{def.Id}: the same season as Monique's");
                 foreach (int seed in Seeds)
                 {
                     foreach (int day in new[] { -1, 0, 3, 20, 21, 27, 40, 70, 100 })
@@ -271,8 +275,9 @@ namespace HiddenHarbours.Tests.EditMode
                         NpcPotDay plain = NpcPotDay.Build(def, seed, day, _day);
                         NpcPotDay dated = NpcPotDay.Build(def, seed, day, _day, _daysPerSeason, _startDayOfYear);
                         string where = $"{def.Id} seed {seed} day {day}";
-                        Assert.That(dated.Fishing, Is.True, where);
-                        Assert.That(dated.SettingDay, Is.False, where);
+                        NpcPotDay datedYesterday = NpcPotDay.Build(def, seed, day - 1, _day, _daysPerSeason, _startDayOfYear);
+                        if (!dated.Fishing || dated.SettingDay || !datedYesterday.Fishing) { closedOrSetting++; continue; }
+                        ordinary++;
                         Assert.That(dated.DepartSeconds, Is.EqualTo(plain.DepartSeconds), where);
                         Assert.That(dated.ReturnSeconds, Is.EqualTo(plain.ReturnSeconds), where);
                         NpcPotDay plainY = NpcPotDay.Build(def, seed, day - 1, _day);
@@ -291,6 +296,8 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.That(creek, Is.EqualTo(3), "the creek works three pot boats");
+            Assert.That(ordinary, Is.GreaterThan(0), "some of the pinned days are ordinary working days");
+            Assert.That(closedOrSetting, Is.GreaterThan(0), "and some are closed or setting days");
         }
 
         [Test]

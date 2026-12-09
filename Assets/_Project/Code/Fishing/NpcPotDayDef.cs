@@ -350,6 +350,10 @@ namespace HiddenHarbours.Fishing
     [Serializable]
     public struct ShoreStackPlacement
     {
+        [Tooltip("Draw no wharf stack at her berth: the berth rule would crowd something there and no place has "
+                 + "been chosen by hand yet. Her deck stack is drawn all the same.")]
+        public bool NoStack;
+
         [Tooltip("Use these numbers instead of the berth rule.")]
         public bool Override;
 
@@ -364,5 +368,8 @@ namespace HiddenHarbours.Fishing
 
         [Tooltip("Stacks in a row. 0 = the pot stack def's number.")]
         [Min(0)] public int StacksPerRow;
+
+        [Tooltip("Extra metres between one row and the next: an aisle she can walk down.")]
+        [Min(0f)] public float RowGapMeters;
     }
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: potday.nmc_gallant_marie
   OwnerId: owner.gallant_marie
   RegionSceneName: NineMileCreek
-  Season: {fileID: 0}
+  Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
   BerthPosition: {x: 118.8, y: 83.1}
   BerthHeadingDegrees: 90
@@ -56,11 +56,13 @@ MonoBehaviour:
   PotsPerTrip: 64
   ReloadSecondsPerPot: 4
   ShoreStack:
+    NoStack: 1
     Override: 0
     OffsetFromLadder: {x: 0, y: 0}
     RowRunsToward: {x: 0, y: 0}
     RowsStepToward: {x: 0, y: 0}
     StacksPerRow: 0
+    RowGapMeters: 0
   PotSpacingMeters: 14
   DailyShiftMeters: 3
   LayAlongsideMeters: 3.2

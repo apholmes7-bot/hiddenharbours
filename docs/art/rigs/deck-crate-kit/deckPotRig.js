@@ -217,8 +217,8 @@
   }
 
   // THE FAR STACK. One tier of a stack as a low pot: the same half-round, from the runners to the crown at h,
-  // in six facets around the arc. Every facet is a lath of the one mid oak (the key light alone shades crown from
-  // flank, so a far stack never splits into a pale top tier over dark ones) with a dark gap at every joint; each
+  // in six facets around the arc. The flanks are mid oak and the crown the darker oak the key light lifts to the
+  // same tone, so a far stack never splits into a pale top tier over dark ones; a dark gap at every joint; each
   // end is the D, a dark netted head inside a broad oak bow, so a stack seen round-ends-out reads
   // as traps. The mesh bake repeats it one step apart (the tier above stands on this crown, as the near pot
   // does) and drops what a neighbour or the tier above hides. About a twentieth of a pot's faces.
@@ -241,11 +241,13 @@
     const da = Math.PI / N, g = 0.5 * gap * da;
     for (let i = 0; i < N; i++) {
       const a0 = i * da, a1 = (i + 1) * da;
-      strip(i === 0 ? a0 : a0 + g, i === N - 1 ? a1 : a1 - g, 'MID');
+      // The crown facets face the sky and the key light lifts them a long way: they take the darker oak so the
+      // top tier lands on the flanks' tone instead of standing out pale over the tiers below.
+      strip(i === 0 ? a0 : a0 + g, i === N - 1 ? a1 : a1 - g, i === 2 || i === 3 ? 'SIDE' : 'MID');
       if (i < N - 1) strip(a1 - g, a1 + g, 'VOID');
     }
     // The ends: the D. A dark netted head, and over it the end bow as a lit arch two pixels deep.
-    const bow = 0.1;
+    const bow = 0.16;
     for (const sx of [-1, 1]) {
       const x = sx * hx;
       for (let i = 0; i < N; i++) {

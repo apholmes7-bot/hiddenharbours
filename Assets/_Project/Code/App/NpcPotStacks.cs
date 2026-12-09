@@ -204,7 +204,8 @@ namespace HiddenHarbours.App
             columns = new List<PotColumn>();
             tiers = System.Array.Empty<int>();
             origin = Vector2.zero;
-            if (def == null || pot == null || count <= 0 || def.LandingRoute == null || def.LandingRoute.Length == 0) return false;
+            if (def == null || pot == null || count <= 0 || def.LandingRoute == null || def.LandingRoute.Length == 0
+                || def.ShoreStack.NoStack) return false;
 
             // She lies alongside, so the wharf is on one beam: inland is the beam her first step off the ladder goes
             // toward. The stacks run fore and aft along the wharf the way she walks (her second leg when her first is
@@ -222,6 +223,7 @@ namespace HiddenHarbours.App
             Vector2 ax = Snap(Vector2.Dot(walk, bow) >= 0f ? bow : -bow);
             Vector2 start = ladder + ax * pot.ShoreAlongMeters + ay * pot.ShoreInlandMeters;
             int perRow = Mathf.Max(1, pot.ShoreStacksPerRow);
+            float rowGap = 0f;
             ShoreStackPlacement placed = def.ShoreStack;
             if (placed.Override && placed.RowRunsToward.sqrMagnitude > 0f && placed.RowsStepToward.sqrMagnitude > 0f)
             {
@@ -230,6 +232,7 @@ namespace HiddenHarbours.App
                 ay = Snap(placed.RowsStepToward);
                 start = ladder + placed.OffsetFromLadder;
                 if (placed.StacksPerRow > 0) perRow = placed.StacksPerRow;
+                rowGap = Mathf.Max(0f, placed.RowGapMeters);
             }
 
             const float gap = 0.04f;
@@ -243,7 +246,7 @@ namespace HiddenHarbours.App
             for (int s = 0; s < stacks; s++)
             {
                 int row = s / perRow, col = s % perRow;
-                Vector2 c = ax * ((col + 0.5f) * cellAlong) + ay * ((row + 0.5f) * cellInland);
+                Vector2 c = ax * ((col + 0.5f) * cellAlong) + ay * ((row + 0.5f) * cellInland + row * rowGap);
                 columns.Add(new PotColumn
                 {
                     BaseLocalMeters = new Vector3(c.x, c.y, 0f),

@@ -87,7 +87,7 @@ namespace HiddenHarbours.Boats
         [Min(1)] public int ShoreTiers = 5;
 
         [Tooltip("Stacks in a row along the wharf before the next row starts inland.")]
-        [Min(1)] public int ShoreStacksPerRow = 4;
+        [Min(1)] public int ShoreStacksPerRow = 8;
 
         [Tooltip("From the top of her berth's ladder, metres inland (away from the water) to the near edge of the stack.")]
         [Min(0f)] public float ShoreInlandMeters = 0.9f;
