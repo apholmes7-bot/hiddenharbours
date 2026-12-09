@@ -78,6 +78,10 @@ namespace HiddenHarbours.Boats
             Vector3 rest = TillerStationMath.Grip(config.TillerGripAtRestLocalMeters, enginePivot, Quaternion.identity, engineMount);
             bool onRight = Vector3.Dot(rest - config.SeatLocalMeters, right) >= 0f;
             Vector3 free = config.SeatLocalMeters + (onRight ? -right : right) * FreeHandSideMeters;
+            // The girth slide runs along the bench (athwartships), away from where the tiller lies at rest:
+            // fixed for the whole sweep, so he never slides toward the tiller as it swings.
+            float side = config.SeatLocalMeters.x - rest.x;
+            var away = new Vector3(side != 0f ? Mathf.Sign(side) : (onRight ? -1f : 1f), 0f, 0f);
 
             return new RowingTargets
             {
@@ -103,6 +107,10 @@ namespace HiddenHarbours.Boats
                 RestHandAboveThighMeters = config.RestHandAboveThighMeters,
                 TurnStarboardDegrees = TillerStationMath.Look(config.LookIntoTurnDegrees, steerDegrees, maxSteerDegrees),
                 HeadTurnStarboardDegrees = TillerStationMath.Look(config.HeadLookIntoTurnDegrees, steerDegrees, maxSteerDegrees),
+                TillerBarValid = true,
+                TillerBarEnd = enginePivot + engineMount,
+                GirthSlideMaxMeters = Mathf.Max(0f, config.GirthSlideMaxMeters),
+                GirthSlideDirection = config.GirthSlideMaxMeters > 0f ? away : Vector3.zero,
             };
         }
 

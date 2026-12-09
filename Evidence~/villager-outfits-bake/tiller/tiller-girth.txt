@@ -1,0 +1,25 @@
+tag girth, hull boat.dory_outboard, seated state idle_oars, steer 0 (amidships)
+fisher: drawn as idle_oars
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-fisher.png boat at screen (533,162) crop (463,92) 140px x4
+angus_gillis: drawn as idle_helm (kept off the tiller)
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-angus_gillis.png boat at screen (591,190) crop (521,120) 140px x4
+rene_chiasson: drawn as idle_helm (kept off the tiller)
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-rene_chiasson.png boat at screen (592,192) crop (522,122) 140px x4
+wendell_arsenault: drawn as idle_helm (kept off the tiller)
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-wendell_arsenault.png boat at screen (592,192) crop (522,122) 140px x4
+alban_doucet: drawn as idle_oars
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-alban_doucet.png boat at screen (532,161) crop (462,91) 140px x4
+marguerite_leblanc: drawn as idle_oars
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-marguerite_leblanc.png boat at screen (532,153) crop (462,83) 140px x4
+odile_marchand: drawn as idle_oars
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-odile_marchand.png boat at screen (532,153) crop (462,83) 140px x4
+alma_boudreau: drawn as idle_oars
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.02, 7.47, -10.00) size 7.03125
+tiller-girth-alma_boudreau.png boat at screen (534,152) crop (464,82) 140px x4

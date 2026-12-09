@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.wendell_arsenault
   PlayerDisplayName: 
-  Preset: deckboss
-  Visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
+  Preset: wendell_arsenault
+  Visual: {fileID: 11400000, guid: 7f581c5a73e1b7e439855c8c6a5998c5, type: 2}
   Skin: 
   Hair: 
   Outfit: char

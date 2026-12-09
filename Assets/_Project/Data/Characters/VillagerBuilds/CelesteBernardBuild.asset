@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.celeste_bernard
   PlayerDisplayName: 
-  Preset: packer
-  Visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  Preset: celeste_bernard
+  Visual: {fileID: 11400000, guid: 9925205a8ad83b344a6647d5274d4166, type: 2}
   Skin: 
   Hair: 
   Outfit: khaki

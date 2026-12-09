@@ -653,13 +653,13 @@
   PIECES.routeApproach = {
     id: 'structure.nmc_route91_approach', name: 'The Route 91 bridge’s approach', defType: 'SetPieceDef', scene: 'keyscene.nmc_town_bridge',
     layer: 'raised', walk: 'deck', mount: 'bank',
-    footprints: [], defaults: { len: 6, toward: 1, width: 9.5, deck: 6.0, road: 6.6 },
+    footprints: [], defaults: { len: 6, toward: 1, width: 9.5, deck: 6.0, road: 6.6, farShift: 0, farRoad: 0 },
     build(o) {
       const out = [], L = o.len, s = o.toward < 0 ? -1 : 1, y0 = s > 0 ? -L : 0, y1 = s > 0 ? 0 : L, hw = o.width / 2, D = o.deck, hr = o.road / 2, kb = hr + 0.15, pw = hw - 0.45;
       F(out, [[-hr, y0, D], [hr, y0, D], [hr, y1, D], [-hr, y1, D]], 'asphalt', -1, 'deck.road');
-      for (const x of [-0.17, 0.07]) F(out, [[x, y0, D + 0.004], [x + 0.1, y0, D + 0.004], [x + 0.1, y1, D + 0.004], [x, y1, D + 0.004]], 'lineY', 0.12, 'deck.centreLine');
-      for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, y0, D + 0.004], [a + 0.12, y0, D + 0.004], [a + 0.12, y1, D + 0.004], [a, y1, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       const far = s > 0 ? y0 : y1, near = s > 0 ? y1 : y0;   // the end on the bank, the end at the deck
+      const fr = (o.farRoad || o.road) / 2, sh = o.farShift || 0, strip = (xn, xf, w, mat, tag) => { const X = (y) => y === far ? xf : xn; F(out, [[X(y0), y0, D + 0.004], [X(y0) + w, y0, D + 0.004], [X(y1) + w, y1, D + 0.004], [X(y1), y1, D + 0.004]], mat, 0.12, tag); };   // the painted lines: the bridge's at the deck; at the bank they run on into the road floor's, o.farShift m across (its centre against the bridge's axis) and o.farRoad wide (0: the bridge's roadway); the asphalt stays kerb to kerb
+      for (const x of [-0.17, 0.07]) strip(x, x + sh, 0.1, 'lineY', 'deck.centreLine'); const se = o.farRoad ? sh : 0; strip(-hr + 0.15, se - fr + 0.15, 0.12, 'lineW', 'deck.edgeLine'); strip(hr - 0.27, se + fr - 0.27, 0.12, 'lineW', 'deck.edgeLine');   // the edge lines move only when a width is given: a long taper stair-steps
       for (const sx of [-1, 1]) {
         box(out, sx < 0 ? -kb : hr, sx < 0 ? -hr : kb, y0, y1, D - 0.02, D + 0.15, 'granite', 'deck.kerb', { noFront: s < 0, noBack: s > 0 });
         boxT(out, sx < 0 ? -pw : kb, sx < 0 ? -kb : pw, y0, y1, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'paverCourses');

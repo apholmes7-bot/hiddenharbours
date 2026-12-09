@@ -64,50 +64,52 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         public static readonly (string npcAsset, string preset, string why)[] CastMapping =
         {
-            ("AuntGinny", "ginny",
-             "the rig's own preset is named for her — she is why the cast has a face at all"),
+            ("AuntGinny", "aunt_ginny",
+             "the rig's own preset is named for her — she is why the cast has a face at all. Her own outfit " +
+             "(aunt_ginny): the same rust, moss and navy hood, the bib overalls cut as a pinafore"),
 
-            ("RoseMacIsaac", "cutter",
-             "the young neighbour on the green, in a plant apron — the first face you meet, and " +
-             "someone who plainly works for a living"),
+            ("RoseMacIsaac", "rose_macisaac",
+             "the young neighbour on the green — the first face you meet, and someone who plainly works " +
+             "for a living. Her own outfit (rose_macisaac): a wine pinafore over a cream blouse"),
 
-            ("MargueriteLeBlanc", "packer",
+            ("MargueriteLeBlanc", "marguerite_leblanc",
              "the storekeeper: a grown woman in an apron and a kerchief, dressed to stand behind a " +
-             "counter all day"),
+             "counter all day. Her own outfit (marguerite_leblanc): a white apron over a plum long " +
+             "skirt and a cream blouse, an oat kerchief"),
 
-            ("EileenDoiron", "nan",
+            ("EileenDoiron", "eileen_doiron",
              "the schoolteacher — the one woman in the cast NOT dressed for the wet, in a skirt and " +
-             "shawl. A one-room school reads as a school the moment she is at its door"),
+             "shawl. A one-room school reads as a school the moment she is at its door. Her own outfit " +
+             "(eileen_doiron): a moss skirt, a white blouse and a navy beret"),
 
-            ("JuniorPoirier", "hand",
-             "Junior digs clams: a young man in a work shirt and a ball cap, which is what a clam " +
-             "digger coming up off the flats looks like"),
+            ("JuniorPoirier", "junior_poirier",
+             "Junior digs clams, so he wears what a clam digger coming up off the flats wears. His own " +
+             "outfit (junior_poirier): khaki chest waders, a red shirt and a charcoal toque"),
 
             ("BasilSamson", "basil",
              "up the wharf with a rod, in a cream knit jumper, charcoal trousers and a navy peaked " +
              "cap over the skipper's body (owner, 2026-11-25: outfit A). Ashore by choice, so dressed " +
              "for the wharf, not the wet"),
 
-            ("WendellArsenault", "deckboss",
-             "the fish buyer at his truck: a grown man in a quilted vest and a flat cap, the one " +
-             "person on the wharf not dressed to get wet because he never leaves it"),
+            ("WendellArsenault", "wendell_arsenault",
+             "the fish buyer at his truck, the one person on the wharf not dressed to get wet because he " +
+             "never leaves it. His own outfit (wendell_arsenault): a charcoal pea jacket and a rust flat cap"),
 
-            ("HectorBernard", "skipper",
-             "the old boat-yard man among his tired outboards, in the skipper's oilskins. Basil wears " +
+            ("HectorBernard", "hector_bernard",
+             "the old boat-yard man among his tired outboards. His own outfit (hector_bernard): olive " +
+             "drab oilskins (a cast-only ramp), a cream collar and a charcoal flat cap. Basil wears " +
              "the same body in his own clothes (the basil outfit), so the two no longer read as one man"),
 
             ("HubertGaudet", "hubert",
              "the tavern keeper: the skipper's elder body, salt-grey crop and full beard, in a white " +
              "shirt and a canvas bar apron, bareheaded (the hubert outfit), dressed to stand behind a " +
-             "counter until midnight. The third man on the skipper's body: Hector wears the sou'wester " +
-             "and oilskins, Basil the navy cap and cream jumper, Hubert no hat at all"),
+             "counter until midnight. The third man on the skipper's body: Hector wears the flat cap " +
+             "and drab oilskins, Basil the navy cap and cream jumper, Hubert no hat at all"),
 
-            ("ClaudetteBoudreau", "packer",
-             "the mainland storekeeper, in the same apron and kerchief as the island's. SHARES the " +
-             "packer body with Marguerite on Hector's rule — different region, never on screen " +
-             "together — and for the same reason: a second counter body is art nobody has cut yet. " +
-             "⚠ THE TWO STOREKEEPERS ARE THE ONLY SHARE WHERE BOTH FIGURES ARE FOREGROUND, talked to " +
-             "and bought from. Their voices carry the difference until a body can"),
+            ("ClaudetteBoudreau", "claudette_boudreau",
+             "the mainland storekeeper. She shares the packer body with Marguerite, and her own outfit " +
+             "(claudette_boudreau) tells them apart: a moss vest over a skirt and a white blouse, " +
+             "bareheaded, where Marguerite wears her apron, long skirt and kerchief"),
         };
 
         [MenuItem(MenuPath, priority = 233)]
@@ -124,6 +126,13 @@ namespace HiddenHarbours.App.Editor
                 builds[preset] = def;
                 if (def.HasBakedBody) bodied++;
             }
+
+            // ---- 1b. a villager's own outfit wears the villager's own build ----------------------
+            // An outfit that is not in Presets is a villager's (CharacterOutfits, the villager-outfits kit). Its
+            // build already exists under its own id in VillagerBuilds, written by the kit; it is found here, never
+            // created, so no id is made twice and none is reused.
+            foreach (var (preset, build) in VillagerOutfitBuilds())
+                builds[preset] = build;
 
             // ---- 2. the cast mapping -------------------------------------------------------------
             var wore = new List<string>();
@@ -164,6 +173,31 @@ namespace HiddenHarbours.App.Editor
                     $"[CharacterBuildsBuilder] {Presets.Length - bodied} build(s) have no sheets yet. " +
                     "Run Hidden Harbours ▸ Art ▸ Bake Character Sheets — the cast, then ▸ Import " +
                     "(after a new drop) ▸ Build Character Visual Defs, then re-run this.");
+        }
+
+        /// <summary>The villagers' builds folder: one build per villager, written by the villager-outfits kit.</summary>
+        public const string VillagerBuildsFolder = "Assets/_Project/Data/Characters/VillagerBuilds";
+
+        /// <summary>Every outfit of <see cref="Tools.RigBaking.CharacterOutfits"/> that is not one of
+        /// <see cref="Presets"/>, paired with the villager build that wears it
+        /// (<c>VillagerBuilds/&lt;Stem&gt;Build.asset</c>, id <c>char_build.&lt;key&gt;</c>, Preset the outfit key).
+        /// Throws on a missing or mismatched build rather than making one.</summary>
+        public static IEnumerable<(string preset, CharacterBuildDef build)> VillagerOutfitBuilds()
+        {
+            var core = new HashSet<string>(Presets.Select(p => p.preset), StringComparer.Ordinal);
+            foreach (var outfit in Tools.RigBaking.CharacterOutfits.All)
+            {
+                if (core.Contains(outfit.Key)) continue;
+                string path = $"{VillagerBuildsFolder}/{outfit.Stem}Build.asset";
+                var build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>(path);
+                if (build == null)
+                    throw new InvalidOperationException(
+                        $"Outfit '{outfit.Key}' is a villager's, and there is no build at {path}. The villager-outfits " +
+                        "kit writes it (docs/art/rigs/villager-outfits-kit/data.cjs); this builder never makes one.");
+                if (build.Id != $"char_build.{outfit.Key}")
+                    throw new InvalidOperationException($"{path} has id '{build.Id}', not 'char_build.{outfit.Key}'.");
+                yield return (outfit.Key, build);
+            }
         }
 
         static CharacterBuildDef BuildOne(string preset, string stem)

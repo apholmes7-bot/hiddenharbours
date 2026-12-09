@@ -129,6 +129,15 @@ namespace HiddenHarbours.Core
             /// <summary>The head's own turn about the vertical on top of the shoulders', degrees, same
             /// sign. Needs the skin's <see cref="NeckId"/> bone; ignored without it.</summary>
             public float HeadTurnDegrees;
+            /// <summary>True when the held grip is on a tiller arm that runs from it to
+            /// <see cref="TillerBarEnd"/> and must stay out of his body too.</summary>
+            public bool HasTillerBar;
+            /// <summary>The tiller arm's inner end.</summary>
+            public Vector3 TillerBarEnd;
+            /// <summary>The most the girth rule may slide his hips along the seat, metres (0 = never).</summary>
+            public float GirthSlideMaxMeters;
+            /// <summary>The direction it slides them: along the seat, away from the tiller (unit, horizontal).</summary>
+            public Vector3 GirthSlideDirection;
         }
 
         /// <summary>What one solve did, for tests and the inspector.</summary>
@@ -150,10 +159,13 @@ namespace HiddenHarbours.Core
             /// <summary>The arm's least clearance from the torso after the solve, metres (+inf when the
             /// arm was not solved or there is no body volume).</summary>
             public float ClearanceLeft, ClearanceRight;
+            /// <summary>How far the girth rule slid his hips along the seat, metres (0 = on the point).</summary>
+            public float GirthSlideMeters;
         }
 
         private readonly RowingBodyVolume _body;
         private readonly Matrix4x4[] _scratch;
+        private readonly Matrix4x4[] _input;
         private readonly int[] _parent;
         private readonly bool[] _subtree;
         private readonly int _pelvis, _spine, _neck;
@@ -202,6 +214,7 @@ namespace HiddenHarbours.Core
             _parent = new int[n];
             _subtree = new bool[n];
             _scratch = new Matrix4x4[n];
+            _input = new Matrix4x4[n];
             for (int b = 0; b < n; b++) _parent[b] = bones[b].Parent;
 
             _pelvis = Find(bones, PelvisId); _spine = Find(bones, SpineId); _neck = Find(bones, NeckId);
@@ -258,6 +271,13 @@ namespace HiddenHarbours.Core
             // alike (the two differ only by a turn about the same vertical), so it maps by sign alone.
             t.TurnDegrees = -onHull.TurnStarboardDegrees;
             t.HeadTurnDegrees = -onHull.HeadTurnStarboardDegrees;
+            t.HasTillerBar = onHull.TillerBarValid;
+            t.TillerBarEnd = inv * (onHull.TillerBarEnd - figureLocal);
+            Vector3 slide = inv * onHull.GirthSlideDirection;
+            slide.z = 0f;
+            bool slides = onHull.GirthSlideMaxMeters > 0f && slide.sqrMagnitude > Tiny;
+            t.GirthSlideMaxMeters = slides ? onHull.GirthSlideMaxMeters : 0f;
+            t.GirthSlideDirection = slides ? slide.normalized : Vector3.zero;
 
             bool starOnRight = star.x >= port.x;
             Vector3 portEnd = inv * (onHull.PortHandleEnd - figureLocal);
@@ -281,15 +301,89 @@ namespace HiddenHarbours.Core
         /// </summary>
         public Result Solve(Matrix4x4[] world, in Targets t)
         {
+            if (!IsUsable || world == null || world.Length < _parent.Length) return default;
+            if (_body == null || !t.HasTillerBar || t.GirthSlideMaxMeters <= 0f)
+                return SolveAt(world, in t, 0f);
+
+            // 7. Girth: a figure broader than the body the station was set for (a coat, a life vest)
+            // slides along the seat, away from the tiller, by the least that takes his arms and the
+            // tiller out of him, never further than the station's cap. A body they already clear sits
+            // exactly on the point: the slide is only looked for when the solve on the point clips.
+            System.Array.Copy(world, _input, _parent.Length);
+            Result r = SolveAt(world, in t, 0f);
+            float slack = TillerSlack(world, in t);
+            if (slack >= 0f) return r;
+
+            float cap = t.GirthSlideMaxMeters, best = 0f, bestSlack = slack, lo = 0f, hi = -1f;
+            for (int k = 1; k <= GirthSlideSteps; k++)
+            {
+                float s = cap * k / GirthSlideSteps;
+                System.Array.Copy(_input, world, _parent.Length);
+                SolveAt(world, in t, s);
+                float c = TillerSlack(world, in t);
+                if (c > bestSlack) { bestSlack = c; best = s; }
+                if (c >= GirthSlackMeters) { hi = s; break; }
+                lo = s;
+            }
+            if (hi > 0f)
+            {
+                for (int i = 0; i < GirthSlideIterations; i++)
+                {
+                    float mid = 0.5f * (lo + hi);
+                    System.Array.Copy(_input, world, _parent.Length);
+                    SolveAt(world, in t, mid);
+                    if (TillerSlack(world, in t) >= GirthSlackMeters) hi = mid;
+                    else lo = mid;
+                }
+                best = hi;
+            }
+            System.Array.Copy(_input, world, _parent.Length);
+            r = SolveAt(world, in t, best);
+            return r;
+        }
+
+        /// <summary>Steps of the girth slide searched up to its cap, then bisected inside the first step
+        /// that clears: 6 steps of a 6 cm cap, halved 5 times, find the slide to 0.3 mm.</summary>
+        public const int GirthSlideSteps = 6;
+
+        /// <summary>The clearance a slid pose must keep, metres: far below a pixel, only so a re-measure in
+        /// another frame (the hull's) cannot round it back inside.</summary>
+        public const float GirthSlackMeters = 1e-5f;
+
+        /// <summary>Bisection steps of the girth slide inside the first clearing step.</summary>
+        public const int GirthSlideIterations = 5;
+
+        /// <summary>Points sampled along the tiller arm, grip to its inner end, by the girth rule.</summary>
+        public const int TillerBarSamples = 20;
+
+        /// <summary>How far the tiller-holding pose is from clipping, metres: the least clearance from his
+        /// torso of either arm and of the tiller arm, grip to inner end. Non-negative is clear; +inf with
+        /// no body volume.</summary>
+        public float TillerSlack(Matrix4x4[] world, in Targets t)
+        {
+            if (_body == null) return float.PositiveInfinity;
+            float s = Mathf.Min(ArmClearance(world, true), ArmClearance(world, false));
+            if (t.HasTillerBar && (t.HasGripLeft || t.HasGripRight))
+            {
+                Vector3 grip = t.HasGripRight ? t.GripRight : t.GripLeft;
+                for (int k = 0; k <= TillerBarSamples; k++)
+                    s = Mathf.Min(s, _body.Outside(world, Vector3.Lerp(grip, t.TillerBarEnd, (float)k / TillerBarSamples)));
+            }
+            return s;
+        }
+
+        private Result SolveAt(Matrix4x4[] world, in Targets t, float girthSlide)
+        {
             var r = default(Result);
-            if (!IsUsable || world == null || world.Length < _parent.Length) return r;
 
             // The clip's own feet: their height above the sole and their orientation, kept on the brace.
             float ankleL = world[_footL].m23, ankleR = world[_footR].m23;
             Quaternion footRotL = world[_footL].rotation, footRotR = world[_footR].rotation;
 
-            // 1. Sit.
-            Translate(world, _pelvis, t.Pelvis - Pos(world, _pelvis));
+            // 1. Sit (slid along the seat by the girth rule, step 7, when it must be).
+            Vector3 seat = girthSlide > 0f ? t.Pelvis + girthSlide * t.GirthSlideDirection : t.Pelvis;
+            Translate(world, _pelvis, seat - Pos(world, _pelvis));
+            r.GirthSlideMeters = girthSlide;
 
             // 2. Lie back (or, resting, slump and breathe).
             float back = t.LaybackDegrees + t.RestLeanDegrees;
@@ -324,6 +418,11 @@ namespace HiddenHarbours.Core
             r.ClearanceLeft = r.ClearanceRight = float.PositiveInfinity;
             if (_body != null && t.BodyClearanceMeters > 0f && (armL || armR))
                 Clear(world, in t, armL, handL, restL, armR, handR, restR, ref r);
+
+            // 6b. The head keeps its look: a clearing turn of the shoulders is the body making room for
+            // the arm, not where he is looking, so the head turns back by it about the vertical.
+            if (_neck >= 0 && r.ClearTwistDegrees != 0f)
+                Rotate(world, _neck, Pos(world, _neck), Quaternion.AngleAxis(-r.ClearTwistDegrees, Vector3.forward));
 
             r.Solved = true;
             return r;

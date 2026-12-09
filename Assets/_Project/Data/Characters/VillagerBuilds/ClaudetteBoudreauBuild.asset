@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.claudette_boudreau
   PlayerDisplayName: 
-  Preset: packer
-  Visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  Preset: claudette_boudreau
+  Visual: {fileID: 11400000, guid: c58f4db0a85152b4797c176fa5584847, type: 2}
   Skin: 
   Hair: 
   Outfit: moss

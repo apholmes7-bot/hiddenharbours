@@ -1,0 +1,11 @@
+tag before, hull boat.dory_outboard, seated state idle_oars, steer 0 (amidships)
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.00, 7.45, -10.00) size 7.03125
+tiller-before-fisher.png boat at screen (533,164) crop (463,94) 140px x4
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.00, 7.45, -10.00) size 7.03125
+tiller-before-angus_gillis.png boat at screen (532,164) crop (462,94) 140px x4
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.00, 7.45, -10.00) size 7.03125
+tiller-before-rene_chiasson.png boat at screen (530,165) crop (460,95) 140px x4
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.00, 7.45, -10.00) size 7.03125
+tiller-before-wendell_arsenault.png boat at screen (530,165) crop (460,95) 140px x4
+boat (218.00, 7.50, 0.00) player (217.64, 6.84, 0.00) presenter (217.64, 6.84, 0.00) cam (218.00, 7.45, -10.00) size 7.03125
+tiller-before-alban_doucet.png boat at screen (532,163) crop (462,93) 140px x4

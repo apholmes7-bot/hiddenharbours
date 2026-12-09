@@ -56422,7 +56422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
+  _visual: {fileID: 11400000, guid: 7f581c5a73e1b7e439855c8c6a5998c5, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -317886,7 +317886,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: d9524c99b3334ef45b8fddc702972736, type: 2}
+  _visual: {fileID: 11400000, guid: 7857c3a93a5c33b4f81d27ee686913da, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -435879,6 +435879,7 @@ GameObject:
   - component: {fileID: 514122859}
   - component: {fileID: 514122858}
   - component: {fileID: 514122857}
+  - component: {fileID: 1222572546}
   m_Layer: 0
   m_Name: LionelCormier
   m_TagString: Untagged
@@ -435965,7 +435966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: d18a2f3452843654099637d9cf859b95, type: 2}
+  _visual: {fileID: 11400000, guid: 610f4d2cec8171844be96e1d1b66b745, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -436380,7 +436381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 6613f1354213bb5488acab6f36b4fabd, type: 2}
+  _visual: {fileID: 11400000, guid: 1270fa75680826944b46e4e9b2f5a2fe, type: 2}
   _initialHeadingDegrees: 180
   _speedSmoothingSeconds: 0.08
   _headingMinSpeed: 0.05
@@ -505163,6 +505164,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
   _glass: {fileID: 634832421}
+--- !u!114 &1222572546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514122855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4e97e3df2c08044a4ce32187dd348a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.CastFigureColours
+  _build: {fileID: 11400000, guid: 903bef5b6f7a55c39ff112b938fff2fd, type: 2}
+  _basePreset: fisher
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

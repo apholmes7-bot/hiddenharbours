@@ -151,6 +151,10 @@ namespace HiddenHarbours.Tools.RigBaking
             CharacterSkinDef def = target != null ? target : ScriptableObject.CreateInstance<CharacterSkinDef>();
             def.Id = IdFor(preset);
             def.Preset = preset;
+            // A dressed figure some small-boat seat cannot clear is kept off that seat (CharacterOutfits).
+            CharacterOutfits.Outfit outfit = CharacterOutfits.Find(kit, preset);
+            def.KeptOffTheTiller = outfit != null && outfit.KeptOffTheTiller;
+            def.KeptOffTheOars = outfit != null && outfit.KeptOffTheOars;
             def.SourceRigPath = kit.ScriptPath;
             def.SourceRigRevision = host.EvaluateString($"String({g}.revision)");
             def.SourceRigSha256 = CharacterSkinExtractor.SourceSha256V9(kit);

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.dougie_macneil
   PlayerDisplayName: 
-  Preset: hand
-  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
+  Preset: dougie_macneil
+  Visual: {fileID: 11400000, guid: f7b7c22db896b294089f5c0422aa28ab, type: 2}
   Skin: 
   Hair: 
   Outfit: char

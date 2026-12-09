@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.monique_landry
   PlayerDisplayName: 
-  Preset: cutter
-  Visual: {fileID: 11400000, guid: 6613f1354213bb5488acab6f36b4fabd, type: 2}
+  Preset: monique_landry
+  Visual: {fileID: 11400000, guid: e9b27541f4f118d4c93e182086d60537, type: 2}
   Skin: 
   Hair: 
   Outfit: orange

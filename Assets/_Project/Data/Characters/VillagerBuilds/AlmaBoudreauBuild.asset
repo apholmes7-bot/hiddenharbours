@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.alma_boudreau
   PlayerDisplayName: 
-  Preset: nan
-  Visual: {fileID: 11400000, guid: cc7e4619e6983df4c8922f506e46b7ae, type: 2}
+  Preset: alma_boudreau
+  Visual: {fileID: 11400000, guid: 7e31f165aaf68ce4cb5cb402b3741ae7, type: 2}
   Skin: 
   Hair: 
   Outfit: char

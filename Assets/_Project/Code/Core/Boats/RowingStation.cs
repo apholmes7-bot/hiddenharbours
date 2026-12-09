@@ -90,6 +90,22 @@ namespace HiddenHarbours.Core
         /// <summary>How far his head turns toward starboard on top of his shoulders, degrees (negative
         /// = toward port). 0 for a rower.</summary>
         public float HeadTurnStarboardDegrees;
+
+        /// <summary>True when the held grip is on a tiller arm whose length, from the grip to
+        /// <see cref="TillerBarEnd"/>, must stay out of his body too. False for a rower.</summary>
+        public bool TillerBarValid;
+
+        /// <summary>The inner end of the tiller arm (where it meets the engine's head), this frame.</summary>
+        public Vector3 TillerBarEnd;
+
+        /// <summary>The most he may slide along his seat, away from the tiller, when his own girth (a
+        /// dressed figure's coat over the body) would otherwise take the arm or the tiller inside him,
+        /// metres. 0 = he sits exactly on <see cref="Seat"/> (a rower; every body the arm clears).</summary>
+        public float GirthSlideMaxMeters;
+
+        /// <summary>The direction of that slide: along the seat, away from the tiller (a unit vector, or
+        /// zero with no slide).</summary>
+        public Vector3 GirthSlideDirection;
     }
 
     /// <summary>

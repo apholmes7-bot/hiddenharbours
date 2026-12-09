@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: bf730254deee4f6b95980b24ef67026e, type: 2}
   CompletionFlag: met_ginny
-  Build: {fileID: 11400000, guid: bb7996803a56b874e8b86df42d1e17b7, type: 2}
+  Build: {fileID: 11400000, guid: a4731ae8db9dd728453a8ad8b78deb31, type: 2}
   Gifts:
     LovedItemIds:
     - fish.atlantic_cod

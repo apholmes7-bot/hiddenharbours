@@ -53,33 +53,33 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 |---|---|---|---|---|---|---|---|---|
 | 1 | Aunt Ginny | St Peters | `AuntGinny` -> `char_build.ginny` | ginny | overalls / hood | outfit rust, shirt moss, hat navy | - | `char_build.ginny` + outfit rust, shirt moss, hatCol navy |
 | 2 | Basil Samson | St Peters | `BasilSamson` -> `char_build.basil` | basil (skipper body) | sweater + trousers / captain | outfit char, shirt cream, hat navy | - | no |
-| 3 | Hector Bernard | Nine Mile Creek | `HectorBernard` -> `char_build.skipper` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 15, 23 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
+| 3 | Hector Bernard | Nine Mile Creek | `HectorBernard` -> `char_build.skipper` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 15 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
 | 4 | Sam Landry | St Peters | `SamLandry` -> `char_build.boy` | boy | sweater + trousers / watchcap | outfit navy, shirt red, hat navy | - | no |
 | 5 | Lucie Landry | St Peters | `LucieLandry` -> `char_build.girl` | girl | workshirt + trousers / no hat | outfit moss, shirt cream | - | no |
-| 6 | Rose MacIsaac | St Peters | `RoseMacIsaac` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 10, 22, 24 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 7 | Marguerite LeBlanc | St Peters | `MargueriteLeBlanc` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 12, 17, 20, 26 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
-| 8 | Eileen Doiron | St Peters | `EileenDoiron` -> `char_build.nan` | nan | skirt / kerchief | outfit slate, shirt cream, hat rust | 27 | `char_build.nan` + outfit slate, shirt cream, hatCol rust |
-| 9 | Junior Poirier | St Peters | `JuniorPoirier` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 13, 28 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
-| 10 | Monique Landry | St Peters | `MoniqueLandry` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 22, 24 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 11 | Angus Gillis | St Peters | `AngusGillis` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 16, 21, 29 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
-| 12 | Theresa Gillis | St Peters | `TheresaGillis` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 17, 20, 26 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
-| 13 | Dougie MacNeil | St Peters | `DougieMacNeil` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 9, 28 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
-| 14 | Rene Chiasson | St Peters | `ReneChiasson` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 19, 25 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
-| 15 | Paul Landry | St Peters | `PaulLandry` -> `char_build.skipper` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 3, 23 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
-| 16 | Alban Doucet | St Peters | `AlbanDoucet` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 21, 29 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
-| 17 | Odile Marchand | St Peters (the Whelps cottage) | `OdileMarchand` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 20, 26 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 6 | Rose MacIsaac | St Peters | `RoseMacIsaac` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 10, 22 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
+| 7 | Marguerite LeBlanc | St Peters | `MargueriteLeBlanc` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 12, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 8 | Eileen Doiron | St Peters | `EileenDoiron` -> `char_build.nan` | nan | skirt / kerchief | outfit slate, shirt cream, hat rust | - | `char_build.nan` + outfit slate, shirt cream, hatCol rust |
+| 9 | Junior Poirier | St Peters | `JuniorPoirier` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 13 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
+| 10 | Monique Landry | St Peters | `MoniqueLandry` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 22 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
+| 11 | Angus Gillis | St Peters | `AngusGillis` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 16, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 12 | Theresa Gillis | St Peters | `TheresaGillis` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 13 | Dougie MacNeil | St Peters | `DougieMacNeil` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 9 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
+| 14 | Rene Chiasson | St Peters | `ReneChiasson` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 19 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
+| 15 | Paul Landry | St Peters | `PaulLandry` -> `char_build.skipper` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 3 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
+| 16 | Alban Doucet | St Peters | `AlbanDoucet` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 17 | Odile Marchand | St Peters (the Whelps cottage) | `OdileMarchand` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
 | 18 | Hubert Gaudet | St Peters (The Dory & Lantern) | `HubertGaudet` -> `char_build.hubert` | hubert (skipper body) | apron + trousers / no hat | outfit char, shirt white, trim canvas | - | `char_build.cutter` + outfit char, shirt white, apronCol canvas |
-| 19 | Wendell Arsenault | Nine Mile Creek | `WendellArsenault` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14, 25 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
-| 20 | Claudette Boudreau | Nine Mile Creek | `ClaudetteBoudreau` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17, 26 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
-| 21 | Lionel Cormier | Nine Mile Creek | `LionelCormier` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16, 29 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
-| 22 | Bernadette Pitre | Nine Mile Creek | `BernadettePitre` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 10, 24 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 23 | Leo Arsenault | Nine Mile Creek | `ArsenaultLeo`.Skipper -> `visual.skipper_iso` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 3, 15 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
-| 24 | Yvette Doiron | Nine Mile Creek | `DoironYvette`.Skipper -> `visual.cutter_iso` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 10, 22 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 25 | Marie Gallant | Nine Mile Creek | `GallantMarie`.Skipper -> `visual.deckboss_iso` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14, 19 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
-| 26 | Celeste Bernard | Nine Mile Creek | `BernardCeleste`.Skipper -> `visual.packer_iso` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
-| 27 | Alma Boudreau | Nine Mile Creek | `BoudreauAlma`.Skipper -> `visual.nan_iso` | nan | skirt / kerchief | outfit slate, shirt cream, hat rust | 8 | `char_build.nan` + outfit slate, shirt cream, hatCol rust |
-| 28 | Ross MacDonald | Nine Mile Creek | `MacdonaldRoss`.Skipper -> `visual.hand_iso` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 9, 13 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
-| 29 | Dan Peters | Nine Mile Creek | `PetersDan`.Skipper -> `visual.fisher_iso` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 19 | Wendell Arsenault | Nine Mile Creek | `WendellArsenault` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
+| 20 | Claudette Boudreau | Nine Mile Creek | `ClaudetteBoudreau` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 21 | Lionel Cormier | Nine Mile Creek | `LionelCormier` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 22 | Bernadette Pitre | Nine Mile Creek | `BernadettePitre` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 10 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
+| 23 | Leo Arsenault | Nine Mile Creek | `ArsenaultLeo`.Skipper -> `visual.leo_arsenault_iso` | leo_arsenault | oilskins / ballcap | outfit navy, shirt red, hat rust | - | no |
+| 24 | Yvette Doiron | Nine Mile Creek | `DoironYvette`.Skipper -> `visual.yvette_doiron_iso` | yvette_doiron | overalls / watchcap | outfit wine, shirt red, hat navy | - | no |
+| 25 | Marie Gallant | Nine Mile Creek | `GallantMarie`.Skipper -> `visual.marie_gallant_iso` | marie_gallant | oilskins / bucket | outfit teal, shirt white, hat char | - | no |
+| 26 | Celeste Bernard | Nine Mile Creek | `BernardCeleste`.Skipper -> `visual.celeste_bernard_iso` | celeste_bernard | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim canvas | - | no |
+| 27 | Alma Boudreau | Nine Mile Creek | `BoudreauAlma`.Skipper -> `visual.alma_boudreau_iso` | alma_boudreau | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | - | no |
+| 28 | Ross MacDonald | Nine Mile Creek | `MacdonaldRoss`.Skipper -> `visual.ross_macdonald_iso` | ross_macdonald | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | - | no |
+| 29 | Dan Peters | Nine Mile Creek | `PetersDan`.Skipper -> `visual.dan_peters_iso` | dan_peters | tee + cropped / bucket | outfit slate, shirt ochre, hat oat | - | no |
 | 30 | Mara Fenwick | Heron View golf | `MaraFenwick` -> `char_build.mara_fenwick` | hand | workshirt + trousers / ballcap | outfit cream, shirt moss, hat oat | - | `char_build.hand` + outfit cream, shirt moss, hatCol oat |
 | 31 | Tobin Rell | Heron View golf | `TobinRell` -> `char_build.tobin_rell` | hand | workshirt + trousers / ballcap | outfit slate, shirt red, hat char | - | `char_build.hand` + outfit slate, shirt red, hatCol char |
 | 32 | Elsi Brindle | Heron View golf | `ElsiBrindle` -> `char_build.elsi_brindle` | cutter | apron + trousers / no hat | outfit char, shirt sky, trim rubber | - | `char_build.cutter` + outfit char, shirt sky, apronCol rubber |
@@ -89,42 +89,25 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 36 | Ione Merrow | Heron View golf | `IoneMerrow` -> `char_build.ione_merrow` | nan | skirt / kerchief | outfit khaki, shirt ochre, hat oat | - | `char_build.nan` + outfit khaki, shirt ochre, hatCol oat |
 | 37 | Pell Wickett | Heron View golf | `PellWickett` -> `char_build.pell_wickett` | hand | workshirt + trousers / ballcap | outfit cream, shirt cream, hat navy | - | `char_build.hand` + outfit cream, shirt cream, hatCol navy |
 
-**32 pairs match or nearly match today (32 exact, 0 near), and 34 of 37 drawn characters are within the creator's reach.**
+**15 pairs match or nearly match today (15 exact, 0 near), and 27 of 37 drawn characters are within the creator's reach.**
 
 <details><summary>Every matching pair today</summary>
 
 - #3 Hector Bernard ~ #15 Paul Landry: exact
-- #3 Hector Bernard ~ #23 Leo Arsenault: exact
 - #6 Rose MacIsaac ~ #10 Monique Landry: exact
 - #6 Rose MacIsaac ~ #22 Bernadette Pitre: exact
-- #6 Rose MacIsaac ~ #24 Yvette Doiron: exact
 - #7 Marguerite LeBlanc ~ #12 Theresa Gillis: exact
 - #7 Marguerite LeBlanc ~ #17 Odile Marchand: exact
 - #7 Marguerite LeBlanc ~ #20 Claudette Boudreau: exact
-- #7 Marguerite LeBlanc ~ #26 Celeste Bernard: exact
-- #8 Eileen Doiron ~ #27 Alma Boudreau: exact
 - #9 Junior Poirier ~ #13 Dougie MacNeil: exact
-- #9 Junior Poirier ~ #28 Ross MacDonald: exact
 - #10 Monique Landry ~ #22 Bernadette Pitre: exact
-- #10 Monique Landry ~ #24 Yvette Doiron: exact
 - #11 Angus Gillis ~ #16 Alban Doucet: exact
 - #11 Angus Gillis ~ #21 Lionel Cormier: exact
-- #11 Angus Gillis ~ #29 Dan Peters: exact
 - #12 Theresa Gillis ~ #17 Odile Marchand: exact
 - #12 Theresa Gillis ~ #20 Claudette Boudreau: exact
-- #12 Theresa Gillis ~ #26 Celeste Bernard: exact
-- #13 Dougie MacNeil ~ #28 Ross MacDonald: exact
 - #14 Rene Chiasson ~ #19 Wendell Arsenault: exact
-- #14 Rene Chiasson ~ #25 Marie Gallant: exact
-- #15 Paul Landry ~ #23 Leo Arsenault: exact
 - #16 Alban Doucet ~ #21 Lionel Cormier: exact
-- #16 Alban Doucet ~ #29 Dan Peters: exact
 - #17 Odile Marchand ~ #20 Claudette Boudreau: exact
-- #17 Odile Marchand ~ #26 Celeste Bernard: exact
-- #19 Wendell Arsenault ~ #25 Marie Gallant: exact
-- #20 Claudette Boudreau ~ #26 Celeste Bernard: exact
-- #21 Lionel Cormier ~ #29 Dan Peters: exact
-- #22 Bernadette Pitre ~ #24 Yvette Doiron: exact
 
 </details>
 
@@ -132,15 +115,15 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 
 | # | Character | Status | Body | Structure | Colours | Signature item | Data |
 |---|---|---|---|---|---|---|---|
-| 1 | Aunt Ginny | changed | ginny | pinafore / hood | outfit rust, shirt moss, hat navy | the navy hood, over a rust pinafore | `char_build.aunt_ginny` new |
+| 1 | Aunt Ginny | changed | ginny | pinafore / hood | outfit rust, shirt moss, hat navy | the navy hood, over a rust pinafore | `char_build.aunt_ginny` new, NpcDef.Build points at it |
 | 2 | Basil Samson | kept | basil | sweater + trousers / captain | outfit char, shirt cream, hat navy | the navy captain's cap | `char_build.basil` unchanged |
-| 3 | Hector Bernard | changed | skipper | oilskins / flatcap | outfit drab, shirt cream, hat char | olive drab oilskins with a cream collar and a charcoal flat cap | `char_build.hector_bernard` new |
+| 3 | Hector Bernard | changed | skipper | oilskins / flatcap | outfit drab, shirt cream, hat char | olive drab oilskins with a cream collar and a charcoal flat cap | `char_build.hector_bernard` new, NpcDef.Build points at it |
 | 4 | Sam Landry | kept | boy | sweater + trousers / watchcap | outfit navy, shirt red, hat navy | the navy toque | `char_build.boy` unchanged |
 | 5 | Lucie Landry | kept | girl | workshirt + trousers / no hat | outfit moss, shirt cream | the bare head and the moss work shirt | `char_build.girl` unchanged |
-| 6 | Rose MacIsaac | changed | cutter | pinafore / no hat | outfit wine, shirt cream | a wine pinafore over a cream blouse | `char_build.rose_macisaac` new |
-| 7 | Marguerite LeBlanc | changed | packer | apron + longskirt / kerchief | outfit plum, shirt cream, hat oat, trim white | a white shop apron over a long plum skirt | `char_build.marguerite_leblanc` new |
-| 8 | Eileen Doiron | changed | nan | skirt / beret | outfit moss, shirt white, hat navy | a navy beret | `char_build.eileen_doiron` new |
-| 9 | Junior Poirier | changed | hand | waders / watchcap | outfit khaki, shirt red, hat char | chest waders for the flats | `char_build.junior_poirier` new |
+| 6 | Rose MacIsaac | changed | cutter | pinafore / no hat | outfit wine, shirt cream | a wine pinafore over a cream blouse | `char_build.rose_macisaac` new, NpcDef.Build points at it |
+| 7 | Marguerite LeBlanc | changed | packer | apron + longskirt / kerchief | outfit plum, shirt cream, hat oat, trim white | a white shop apron over a long plum skirt | `char_build.marguerite_leblanc` new, NpcDef.Build points at it |
+| 8 | Eileen Doiron | changed | nan | skirt / beret | outfit moss, shirt white, hat navy | a navy beret | `char_build.eileen_doiron` new, NpcDef.Build points at it |
+| 9 | Junior Poirier | changed | hand | waders / watchcap | outfit khaki, shirt red, hat char | chest waders for the flats | `char_build.junior_poirier` new, NpcDef.Build points at it |
 | 10 | Monique Landry | new | cutter | oilskins / watchcap | outfit orange, shirt navy, hat teal | orange oilskins and a teal toque | `char_build.monique_landry` new, NpcDef.Build points at it |
 | 11 | Angus Gillis | new | fisher | lifevest + trousers / watchcap | outfit denim, shirt slate, hat rust, trim yellow (hair ginger) | a yellow life vest | `char_build.angus_gillis` new, NpcDef.Build points at it |
 | 12 | Theresa Gillis | changed | packer | coveralls / kerchief | outfit sky, hat white | a white kerchief over pale blue coveralls | `char_build.theresa_gillis` new, NpcDef.Build points at it |
@@ -150,17 +133,17 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 16 | Alban Doucet | changed | fisher | greatcoat / watchcap | outfit navy, shirt white, hat black, trim red (hair salt) | a red scarf on a navy greatcoat | `char_build.alban_doucet` new, NpcDef.Build points at it |
 | 17 | Odile Marchand | changed | packer | cardigan + longskirt / sunhat | outfit teal, shirt cream, hat straw | a straw sun hat | `char_build.odile_marchand` new, NpcDef.Build points at it |
 | 18 | Hubert Gaudet | kept (owner decision) | hubert | apron + trousers / no hat | outfit char, shirt white, trim canvas | bareheaded, salt hair and full beard over a white shirt and a canvas bar apron | `char_build.hubert` unchanged |
-| 19 | Wendell Arsenault | changed | deckboss | peacoat + trousers / flatcap | outfit char, shirt white, hat rust | a rust flat cap with a charcoal pea jacket | `char_build.wendell_arsenault` new |
-| 20 | Claudette Boudreau | changed | packer | vest + skirt / no hat | outfit moss, shirt white | a moss-green quilted vest and skirt | `char_build.claudette_boudreau` new |
+| 19 | Wendell Arsenault | changed | deckboss | peacoat + trousers / flatcap | outfit char, shirt white, hat rust | a rust flat cap with a charcoal pea jacket | `char_build.wendell_arsenault` new, NpcDef.Build points at it |
+| 20 | Claudette Boudreau | changed | packer | vest + skirt / no hat | outfit moss, shirt white | a moss-green quilted vest and skirt | `char_build.claudette_boudreau` new, NpcDef.Build points at it |
 | 21 | Lionel Cormier | changed | fisher | coveralls / ballcap | outfit slate, hat rust (hair brown) | a rust ball cap on slate coveralls | `char_build.lionel_cormier` new, NpcDef.Build points at it |
 | 22 | Bernadette Pitre | changed | cutter | longsleeve + trousers / bucket | outfit denim, shirt ochre, hat navy | a navy bucket hat | `char_build.bernadette_pitre` new, NpcDef.Build points at it |
-| 23 | Leo Arsenault | new | skipper | oilskins / ballcap | outfit navy, shirt red, hat rust | navy oilskins and a rust ball cap | `char_build.leo_arsenault` new |
-| 24 | Yvette Doiron | new | cutter | overalls / watchcap | outfit wine, shirt red, hat navy | wine fishing bibs and a navy toque | `char_build.yvette_doiron` new |
-| 25 | Marie Gallant | new | packer | oilskins / bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` new |
-| 26 | Celeste Bernard | changed | packer | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` new |
-| 27 | Alma Boudreau | changed | nan | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` new |
-| 28 | Ross MacDonald | changed | hand | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` new |
-| 29 | Dan Peters | changed | fisher | tee + cropped / bucket | outfit slate, shirt ochre, hat oat (hair black) | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` new |
+| 23 | Leo Arsenault | new | skipper | oilskins / ballcap | outfit navy, shirt red, hat rust | navy oilskins and a rust ball cap | `char_build.leo_arsenault` new, NpcDef.Build points at it |
+| 24 | Yvette Doiron | new | cutter | overalls / watchcap | outfit wine, shirt red, hat navy | wine fishing bibs and a navy toque | `char_build.yvette_doiron` new, NpcDef.Build points at it |
+| 25 | Marie Gallant | new | packer | oilskins / bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` new, NpcDef.Build points at it |
+| 26 | Celeste Bernard | changed | packer | lifevest + shorts / sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` new, NpcDef.Build points at it |
+| 27 | Alma Boudreau | changed | nan | sweater + longskirt / kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` new, NpcDef.Build points at it |
+| 28 | Ross MacDonald | changed | hand | hoodie + trousers / ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` new, NpcDef.Build points at it |
+| 29 | Dan Peters | changed | fisher | tee + cropped / bucket | outfit slate, shirt ochre, hat oat (hair black) | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` new, NpcDef.Build points at it |
 | 30 | Mara Fenwick | proposal | hand | sweater + trousers / no hat | outfit cream, shirt moss (hair grey) | a moss pullover (approved: short silver hair, moss pullover, cream slacks) | proposal only; `char_build.mara_fenwick` unchanged (golf lane) |
 | 31 | Tobin Rell | proposal | hand | tee + trousers / no hat | outfit slate, shirt red (hair black) | a rust polo (approved: dark curls, rust polo, slate slacks) | proposal only; `char_build.tobin_rell` unchanged (golf lane) |
 | 32 | Elsi Brindle | proposal | cutter | cardigan + trousers / no hat | outfit denim, shirt cream (hair ginger) | a blue cardigan (approved: copper braid, blue cardigan, dark slacks) | proposal only; `char_build.elsi_brindle` unchanged (golf lane) |
@@ -240,13 +223,13 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 
 ## Owed (editor and other lanes)
 
-1. **The cut (one editor bake).** Paste `docs/art/rigs/villager-outfits-kit/owed/CharacterOutfits.entries.cs.txt` into `CharacterOutfits.All`, add each key to `CharacterBuildsBuilder.Presets`, run `Hidden Harbours > Art > Import (after a new drop) > Build Character Outfits (skin + build)`, then move each `VillagerBuilds/<Name>Build.asset`'s `Preset` and `Visual` to the outfit's own key and visual (same asset, same id). Until then each build wears its body as baked, which is exactly what that character wears today: nothing regresses.
+1. **The cut (one editor bake).** `CharacterOutfits.All` carries the clothes half of every outfit `lib/bakeplan.cjs` can bake (garment, hat, outfit, shirt, hatCol); the person (hair, beard, skin, head, trim, bottom) stays the base preset's, so `CharacterOutfitsTests` holds. `Build Character Outfits (skin + build)` bakes each visual and skin; `CharacterBuildsBuilder.VillagerOutfitBuilds` links the existing `VillagerBuilds/<Name>Build.asset` (same id, never a new one) and `data.cjs` moves its `Preset`/`Visual` to the outfit. Held, not baked:  (each wears its body until the held field is resolved; see owed/CharacterOutfits.entries.cs.txt).
 2. **The tests that pin today's counts.** `HeronViewCatalogTests` pins `Data/Characters/Builds` at 19 builds, which is why these builds live in `Data/Characters/VillagerBuilds`. Moving them in, or adding outfit presets, needs that test's owner to raise the count.
 3. **NPC rows.** Hubert Gaudet came to main with the tavern, NpcDef and his own baked outfit included (`char_build.hubert`, `charskin.hubert`); he keeps it. The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05); his outfit, build and NpcDef follow once he is named.
-4. **Builder-owned NPCs.** Aunt Ginny, Hector Bernard, Rose MacIsaac, Marguerite LeBlanc, Eileen Doiron, Junior Poirier, Wendell Arsenault, Claudette Boudreau: `CharacterBuildsBuilder.CastMapping` owns their `NpcDef.Build`, so the mapping (code) must point them at their own builds; a hand edit would be overwritten by the next run.
-5. **Skippers on deck.** Leo Arsenault, Yvette Doiron, Marie Gallant, Celeste Bernard, Alma Boudreau, Ross MacDonald, Dan Peters: `BoatOwnerDef.Skipper` takes a visual, not a build, so each owner is pointed at its outfit's visual after the bake (or the def grows a build field).
+4. **Builder-owned NPCs.** `CharacterBuildsBuilder.CastMapping` names the outfit key for every mapped NPC whose outfit is baked, so the next builder run keeps them in their own builds.
+5. **Skippers on deck.** `BoatOwnerDef.Skipper` takes a visual: `data.cjs` points each baked skipper at its outfit's visual.
 6. **Golf visitors.** The eight proposals follow the approved look sentences. Their builds feed `HeronViewGolferColours`, which needs a core preset (`TryLook`), so moving them to outfits is a golf-lane change.
-7. **Runtime colour.** Ordinary NPCs do not apply a build's colour keys at runtime (only golfers do); once the outfits are baked the colours are in the art and nothing more is needed.
+7. **Runtime colour.** A baked outfit keeps its base's hair and trim ramps; a villager whose build changes hair or trim gets `CastFigureColours`, which repaints those materials from the build (`CharacterBuilder.TryRepaint`). It is placed by the villager-outfits layer-refresh step.
 8. **A test that pins Hector's old build.** `BasilOutfitTests.HectorsFigure_KeepsTheSkippersOilskins` asserts `HectorBernard.Build` is `char_build.skipper` (skin `charskin.skipper`). When `CastMapping` moves him to `char_build.hector_bernard` and the bake gives him his own skin, that test's owner updates it; existing tests are not edited here.
 9. **The creator's women's bodies** are being removed locally by the owner (see the creator section); nothing here depends on it.
 10. **The cast-only outfit ramp `drab`** (olive drab, #2d3400 #3b450f #4b581c #5a6b2a #697f39). The kit draws it from `outfits.json` `castRamps`; the game does not carry it yet. Add it to the rig's `OUTFITS` (art-director lane, then re-pin the rig sha), to `CharacterRamps10`, and `("outfit", "drab")` to `CharacterBuilderContractBaker.CastOnly` so the creator refuses it. Then re-run `data.cjs`: it writes `Outfit: drab` on `HectorBernardBuild`. Until then it leaves the key off (a key with no ramp would fail content validation), so Hector Bernard wears the body's own outfit colour in the game until it ships.

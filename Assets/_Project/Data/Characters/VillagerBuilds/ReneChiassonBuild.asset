@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.rene_chiasson
   PlayerDisplayName: 
-  Preset: deckboss
-  Visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
+  Preset: rene_chiasson
+  Visual: {fileID: 11400000, guid: 00018d4d9a998904d83aac227013ef8e, type: 2}
   Skin: 
   Hair: 
   Outfit: navy
