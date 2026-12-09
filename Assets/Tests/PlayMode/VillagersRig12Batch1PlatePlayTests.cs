@@ -36,8 +36,9 @@ namespace HiddenHarbours.Tests.PlayMode
             var villagers = new[]
             {
                 new { Key = "eileen_doiron", Visual = "EileenDoironIso" },
+                new { Key = "junior_poirier", Visual = "JuniorPoirierIso" },
                 new { Key = "rose_macisaac", Visual = "RoseMacIsaacIso" },
-            };   // Junior Poirier was taken out of batch 1: rig 12's skin shading read as a darker person on him.
+            };
             var skins = new List<CharacterSkinDef>(); var order = new List<string>();
             foreach (var v in villagers)
             {

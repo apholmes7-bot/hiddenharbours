@@ -175,11 +175,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// ashore, wear no colour the run time paints over their outfit, and stand on a base whose rig 12 build is
         /// rig 10.3's). Each wears its rig 10 outfit unchanged on rig 12's body (<see cref="Rig12Villagers"/>
         /// copies the clothes, it never restates them), baked by <c>CharacterSkinAssetBaker.BakeRig12VillagersCli</c>
-        /// into its own skin beside the rig 10 one, which stays in place. Junior Poirier was taken out of batch 1:
-        /// rig 12 draws the hands, neck, nose and ears a tone down (its shading rules, for every figure), and on his
-        /// bronze skin that reads as a darker person.
+        /// into its own skin beside the rig 10 one, which stays in place. Since 12.4's skin fix (<c>LONE_SKIN</c>: no
+        /// rule changes a skin facet's tone) every skin face keeps rig 10's tone, which Junior Poirier's bronze needed.
         /// </summary>
-        public static readonly string[] Rig12VillagerKeys = { "eileen_doiron", "rose_macisaac" };
+        public static readonly string[] Rig12VillagerKeys = { "eileen_doiron", "junior_poirier", "rose_macisaac" };
 
         static Outfit[] _rig12Villagers;
 
