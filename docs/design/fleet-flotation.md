@@ -382,6 +382,13 @@ and the bowrider (1.145 -> 1.29) exactly.
 The purse seiner and the scallop dragger were set on §1's band by their kit (27 x 0.0426 = 1.15,
 22 x 0.0432 = 0.95); both land in it.
 
+| hull | mesh id | LOA | draft | deck | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| harbour tug | `hullmesh.harbour_tug_iso` | 22.0 | 1.60 | 2.50 | 4.51 | 4.00 |
+
+The harbour tug's 1.60 is a DRAWN draught (draft/LOA 0.073, a real tug draws nearer 3 m), kept shallow by
+review so she sits with a fleet whose 25 m dragger draws 1.10. A service boat, not for sale to the player.
+
 The schooner's draft/LOA is 0.1125, far off §1's 0.041–0.044 band. She is past its 12–38 m span (40 m) and a
 deep, heavy-displacement banker loaded (her walk's `qa.flotation`: 358 t over a 32 m waterline), so the rig's
 own loft is kept rather than the band; if she sits too deep by eye, this is the number to move.

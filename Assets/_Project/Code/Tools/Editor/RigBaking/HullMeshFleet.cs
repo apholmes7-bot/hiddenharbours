@@ -517,6 +517,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 ["docs/art/rigs/lobsterCarrierIsoRig.js"] = NotBakedYet,
                 ["docs/art/rigs/purseSeinerIsoRig.js"] = NotBakedYet,
                 ["docs/art/rigs/scallopDraggerIsoRig.js"] = NotBakedYet,
+                ["docs/art/rigs/harbourTugIsoRig.js"] = NotBakedYet,     // service boat, not for sale
             };
 
         /// <summary>The reason every rig landed ahead of her first bake carries on

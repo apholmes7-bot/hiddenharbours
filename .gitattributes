@@ -418,6 +418,8 @@ docs/art/rigs/purseSeinerIsoRig.js text eol=lf
 docs/art/rigs/gameplay/purseSeinerIsoRig.purse_seiner.walk.json text eol=lf
 docs/art/rigs/scallopDraggerIsoRig.js text eol=lf
 docs/art/rigs/gameplay/scallopDraggerIsoRig.scallop_dragger.walk.json text eol=lf
+docs/art/rigs/harbourTugIsoRig.js text eol=lf
+docs/art/rigs/gameplay/harbourTugIsoRig.harbour_tug.walk.json text eol=lf
 
 # Next-iteration rig sources (proposals beside the shipped rigs; hashed as written, LF)
 docs/art/rigs/treeIsoRig5.js                          text eol=lf
