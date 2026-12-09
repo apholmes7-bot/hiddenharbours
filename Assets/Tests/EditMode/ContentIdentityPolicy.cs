@@ -58,6 +58,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Boats.BoatVisualDef", new[] { "visual" } },
             { "HiddenHarbours.Boats.DeckContainerDef", new[] { "container" } },
             { "HiddenHarbours.Boats.DeckGearKitDef", new[] { "deckgearkit" } },
+            { "HiddenHarbours.Boats.DeckPotStowageDef", new[] { "potstowage" } },
+            { "HiddenHarbours.Boats.PotStackDef", new[] { "potstack" } },
             { "HiddenHarbours.Boats.FuelSpeedCurveDef", new[] { "fuelcurve" } },
             { "HiddenHarbours.Boats.FuelSpeedProfileDef", new[] { "fuelprofile" } },
             { "HiddenHarbours.Boats.HelmConsoleDef", new[] { "helm" } },

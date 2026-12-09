@@ -1,0 +1,240 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using HiddenHarbours.Core;
+
+namespace HiddenHarbours.Boats
+{
+    /// <summary>One stack's place on a deck: where its bottom pot stands and how it lies.</summary>
+    [Serializable]
+    public struct PotColumn
+    {
+        /// <summary>The bottom pot's origin (ground under its centre), hull-local metres, on the deck surface.</summary>
+        public Vector3 BaseLocalMeters;
+
+        /// <summary>True when the pot's length lies along the keel; false when it lies across the beam.</summary>
+        public bool AlongHull;
+
+        /// <summary>The most pots this stack may hold.</summary>
+        public int MaxTiers;
+
+        /// <summary>The surface it stands on.</summary>
+        public DeckStackSurface Surface;
+
+        /// <summary>The half extents of its plan in the hull frame (x abeam, y along).</summary>
+        public Vector2 HalfExtentsMeters;
+
+        public Rect PlanRect => new Rect(BaseLocalMeters.x - HalfExtentsMeters.x, BaseLocalMeters.y - HalfExtentsMeters.y,
+                                         2f * HalfExtentsMeters.x, 2f * HalfExtentsMeters.y);
+    }
+
+    /// <summary>
+    /// <b>Packs a hull's deck with pot stacks</b>: a regular grid of columns inside each stowage area's outline,
+    /// clear of every reserve, each column a pot's true plan plus the clearance. Pure and deterministic: the same
+    /// deck, stowage and pot give the same columns in the same order on every machine.
+    ///
+    /// <para>The grid is tried both ways round (unless the stowage names one) and from a few starting edges, and
+    /// the layout with the most columns wins; a tie keeps the earlier candidate, so the answer never depends on
+    /// floating-point luck. Columns come back ordered aft to fore, port to starboard.</para>
+    /// </summary>
+    public static class DeckPotPacker
+    {
+        /// <summary>Every column <paramref name="stowage"/> allows on <paramref name="deck"/>, for <paramref name="pot"/>.</summary>
+        public static List<PotColumn> Pack(BoatDeckDef deck, DeckPotStowageDef stowage, PotStackDef pot)
+        {
+            if (deck == null) throw new ArgumentNullException(nameof(deck));
+            if (stowage == null) throw new ArgumentNullException(nameof(stowage));
+            if (pot == null) throw new ArgumentNullException(nameof(pot));
+
+            var reserves = new List<Rect>();
+            if (stowage.Reserves != null)
+                foreach (PotStowageReserve r in stowage.Reserves)
+                    if (r != null) reserves.Add(Rect.MinMaxRect(r.Min.x, r.Min.y, r.Max.x, r.Max.y));
+
+            var all = new List<PotColumn>();
+            for (int a = 0; a < deck.Areas.Length; a++)
+            {
+                DeckArea area = deck.Areas[a];
+                if (area == null || area.Kind != DeckAreaKind.Deck || !area.IsUsable()) continue;
+                if (Array.IndexOf(stowage.AreaIds ?? Array.Empty<string>(), area.Id) < 0) continue;
+                var holes = new List<Vector2[]>();
+                if (area.Holes != null) foreach (DeckAreaHole h in area.Holes) if (h?.Outline != null && h.Outline.Length >= 3) holes.Add(h.Outline);
+                int index = a;
+                all.AddRange(PackArea(area.Outline, holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
+                                      stowage.ClearanceMeters, stowage.Orientation, pot.MaxTiersOn(DeckStackSurface.Deck)));
+            }
+            return all;
+        }
+
+        /// <summary>
+        /// The pure core: columns of a pot <paramref name="footprint"/> (x along the pot, y across it) packed into
+        /// one outline, outside its holes and every reserve.
+        /// </summary>
+        public static List<PotColumn> PackArea(Vector2[] outline, IReadOnlyList<Vector2[]> holes, Func<Vector2, float> height,
+                                               IReadOnlyList<Rect> reserves, Vector2 footprint, float clearance,
+                                               PotStowageOrientation orientation, int maxTiers)
+        {
+            if (outline == null || outline.Length < 3) return new List<PotColumn>();
+            Vector4 bounds = DeckAreaMath.BoundsOf(outline);
+            List<PotColumn> best = null;
+            foreach (bool along in new[] { true, false })
+            {
+                if (orientation == PotStowageOrientation.AlongHull && !along) continue;
+                if (orientation == PotStowageOrientation.Athwartships && along) continue;
+                // The cell a column takes in the hull frame: its plan plus the clearance on every side.
+                Vector2 plan = along ? new Vector2(footprint.y, footprint.x) : footprint;
+                Vector2 cell = plan + 2f * clearance * Vector2.one;
+                int nx = Mathf.FloorToInt((bounds.z - bounds.x) / cell.x + 1e-4f);
+                int ny = Mathf.FloorToInt((bounds.w - bounds.y) / cell.y + 1e-4f);
+                if (nx < 1 || ny < 1) continue;
+                float slackX = (bounds.z - bounds.x) - nx * cell.x, slackY = (bounds.w - bounds.y) - ny * cell.y;
+                foreach (float oy in RowOffsets(slackY))
+                {
+                    var cols = new List<PotColumn>();
+                    // Each row slides athwartships on its own (in eighths of the slack), so a row aft where the hull
+                    // narrows, or beside the hauler station, keeps as many stacks as it can hold.
+                    for (int j = 0; j < ny; j++)
+                    {
+                        List<PotColumn> rowBest = null;
+                        foreach (float ox in SlideOffsets(slackX))
+                        {
+                            var row = new List<PotColumn>();
+                            for (int i = 0; i < nx; i++)
+                            {
+                                var c = new Vector2(bounds.x + ox + (i + 0.5f) * cell.x, bounds.y + oy + (j + 0.5f) * cell.y);
+                                Rect r = new Rect(c - 0.5f * plan, plan);
+                                Rect withClearance = new Rect(c - 0.5f * cell, cell);
+                                if (!Fits(withClearance, outline, holes)) continue;
+                                if (HitsAny(r, reserves)) continue;
+                                row.Add(new PotColumn
+                                {
+                                    BaseLocalMeters = new Vector3(c.x, c.y, height != null ? height(c) : 0f),
+                                    AlongHull = along,
+                                    MaxTiers = maxTiers,
+                                    Surface = DeckStackSurface.Deck,
+                                    HalfExtentsMeters = 0.5f * plan,
+                                });
+                            }
+                            if (rowBest == null || row.Count > rowBest.Count) rowBest = row;
+                        }
+                        if (rowBest != null) cols.AddRange(rowBest);
+                    }
+                    if (best == null || cols.Count > best.Count) best = cols;
+                }
+            }
+            return best ?? new List<PotColumn>();
+        }
+
+        /// <summary>The grid's fore-and-aft starts inside its slack: flush aft, centred, flush forward.</summary>
+        private static IEnumerable<float> RowOffsets(float slack)
+        {
+            yield return 0f;
+            if (slack > 1e-4f) { yield return 0.5f * slack; yield return slack; }
+        }
+
+        /// <summary>A row's athwartships starts: the slack in eighths, port edge first.</summary>
+        private static IEnumerable<float> SlideOffsets(float slack)
+        {
+            if (slack <= 1e-4f) { yield return 0f; yield break; }
+            for (int k = 0; k <= 8; k++) yield return k * slack / 8f;
+        }
+
+        /// <summary>True when the whole rectangle lies inside the outline and outside every hole: its corners and edge
+        /// midpoints inside, and no outline edge crossing it.</summary>
+        public static bool Fits(Rect r, Vector2[] outline, IReadOnlyList<Vector2[]> holes)
+        {
+            Vector2[] probe =
+            {
+                new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMax), new Vector2(r.xMin, r.yMax),
+                new Vector2(r.center.x, r.yMin), new Vector2(r.xMax, r.center.y), new Vector2(r.center.x, r.yMax),
+                new Vector2(r.xMin, r.center.y), r.center,
+            };
+            foreach (Vector2 p in probe) if (!Inside(p, outline)) return false;
+            if (EdgeCrosses(r, outline)) return false;
+            if (holes != null)
+                foreach (Vector2[] h in holes)
+                {
+                    if (EdgeCrosses(r, h)) return false;
+                    foreach (Vector2 p in probe) if (Inside(p, h)) return false;
+                    if (h.Length > 0 && r.Contains(h[0])) return false;
+                }
+            return true;
+        }
+
+        private static bool HitsAny(Rect r, IReadOnlyList<Rect> reserves)
+        {
+            if (reserves == null) return false;
+            const float e = 1e-4f;
+            foreach (Rect q in reserves)
+                if (r.xMin < q.xMax - e && r.xMax > q.xMin + e && r.yMin < q.yMax - e && r.yMax > q.yMin + e) return true;
+            return false;
+        }
+
+        /// <summary>Even-odd point in polygon.</summary>
+        public static bool Inside(Vector2 p, Vector2[] poly)
+        {
+            bool c = false;
+            for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+            {
+                Vector2 a = poly[i], b = poly[j];
+                if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c;
+            }
+            return c;
+        }
+
+        private static bool EdgeCrosses(Rect r, Vector2[] poly)
+        {
+            Vector2[] q = { new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMax), new Vector2(r.xMin, r.yMax) };
+            for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+                for (int k = 0; k < 4; k++)
+                    if (SegmentsCross(poly[j], poly[i], q[k], q[(k + 1) % 4])) return true;
+            return false;
+        }
+
+        private static bool SegmentsCross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+        {
+            float d1 = Cross(d - c, a - c), d2 = Cross(d - c, b - c), d3 = Cross(b - a, c - a), d4 = Cross(b - a, d - a);
+            return ((d1 > 0f && d2 < 0f) || (d1 < 0f && d2 > 0f)) && ((d3 > 0f && d4 < 0f) || (d3 < 0f && d4 > 0f));
+        }
+
+        private static float Cross(Vector2 u, Vector2 v) => u.x * v.y - u.y * v.x;
+
+        /// <summary>Every pot the columns hold when full.</summary>
+        public static int Capacity(IReadOnlyList<PotColumn> columns)
+        {
+            int n = 0;
+            if (columns != null) foreach (PotColumn c in columns) n += Mathf.Max(0, c.MaxTiers);
+            return n;
+        }
+
+        /// <summary>
+        /// How many pots stand in each column when <paramref name="pots"/> are aboard: the deck is loaded from the
+        /// stack farthest from the hauler and set from the nearest, so a half-set deck has its near stacks gone and
+        /// its far ones still full. Each column fills to its cap before the next; ties go to the earlier column.
+        /// </summary>
+        public static int[] Fill(IReadOnlyList<PotColumn> columns, Vector2 haulerLocal, int pots)
+        {
+            int n = columns?.Count ?? 0;
+            var tiers = new int[n];
+            if (n == 0 || pots <= 0) return tiers;
+            var order = new int[n];
+            for (int i = 0; i < n; i++) order[i] = i;
+            Array.Sort(order, (a, b) =>
+            {
+                float da = ((Vector2)columns[a].BaseLocalMeters - haulerLocal).sqrMagnitude;
+                float db = ((Vector2)columns[b].BaseLocalMeters - haulerLocal).sqrMagnitude;
+                int c = db.CompareTo(da);
+                return c != 0 ? c : a.CompareTo(b);
+            });
+            int left = pots;
+            foreach (int i in order)
+            {
+                if (left <= 0) break;
+                int t = Mathf.Min(Mathf.Max(0, columns[i].MaxTiers), left);
+                tiers[i] = t;
+                left -= t;
+            }
+            return tiers;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ceede50f045496592fca0f1a946cb23, type: 3}
+  m_Name: LobsterPotStack
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.PotStackDef
+  Id: potstack.lobster_wood
+  TrapDefId: trap.lobster
+  SourceRigPath: docs/art/rigs/deck-crate-kit/deckPotRig.js
+  FootprintMeters: {x: 1.128, y: 0.689}
+  HeightMeters: 0.51
+  StepMeters: 0.44
+  MaxTiersDeck: 5
+  MaxTiersWashboard: 2
+  PotMassKg: 32
+  PotMassIsAssumption: 1
+  SlewPattern: 00000000ffffffff01000000ffffffff0000000001000000
+  SlewMeters: 0.02
+  FarBelowPixelsPerMetre: 16
+  PotMesh: {fileID: 11400000, guid: 8d9c526cae449c648b536ecf3a56f670, type: 2}
+  PotMeshWet: {fileID: 11400000, guid: e74b148f2a1519b48ae8bdab6a0d0d51, type: 2}
+  RiggingMesh: {fileID: 11400000, guid: 94f148f6ef8edf148aeba048ca9fec2d, type: 2}
+  FarTierMesh: {fileID: 11400000, guid: 5f208312394241a4c9ee5f2d9b6a52f7, type: 2}

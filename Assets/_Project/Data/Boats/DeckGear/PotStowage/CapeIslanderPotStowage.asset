@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 214823ef2afe437bb23e99c14422ad53, type: 3}
+  m_Name: CapeIslanderPotStowage
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.DeckPotStowageDef
+  Id: potstowage.cape_islander
+  Deck: {fileID: 11400000, guid: a74f7b0779036a473a3341ae3ce4951c, type: 2}
+  SourceSidecar: docs/art/rigs/capeIslanderIsoRig.js (HY0, HAULER)
+  ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds.'
+  AreaIds:
+  - cockpit_sole
+  Reserves:
+  - Kind: 0
+    Min: {x: -9, y: 0.5}
+    Max: {x: 9, y: 99}
+  - Kind: 1
+    Min: {x: -9, y: -0.1}
+    Max: {x: 9, y: 0.5}
+  - Kind: 1
+    Min: {x: 1.057, y: -99}
+    Max: {x: 9, y: 0.5}
+  - Kind: 2
+    Min: {x: 0.4, y: -3.46}
+    Max: {x: 9, y: -1.66}
+  - Kind: 3
+    Min: {x: 0.257, y: -99}
+    Max: {x: 9, y: -5.5}
+  HaulerLocalMeters: {x: 1.3, y: -2.56}
+  Orientation: 0
+  ClearanceMeters: 0.02

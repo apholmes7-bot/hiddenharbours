@@ -14,7 +14,7 @@
    member is at least two pixels across and the gaps are at least as wide, so the eye counts them.
 
    TRUE SIZE, NOT MADE BIG. A traditional wooden lobster pot is 0.9 to 1.2 m long. This one is 1.12 m by
-   0.60 m and 0.48 m to the crown of its bows, the long end of that range, so at 32 px/m it is about
+   0.60 m and 0.51 m to the top of its crown lath, the long end of that range, so at 32 px/m it is about
    36 x 19 px in plan and 36 x 27 px drawn at elevation 40. Drawing it larger than that would make it
    a different size from the man beside it.
 
@@ -32,16 +32,22 @@
    its centre, so the engine stands it on the deck, rail or wharf point it is placed at.
 
    Exposes globalThis.DeckPot = { W, H, cx, cy, FACINGS, DIMS, RAMPS, STACK, render(dir, opts), sheet(opts),
-   faces(wet), mats(wet), origin(), footprint() } plus the turntable's constants for the mesh bake. */
+   faces(wet), rigFaces(), lodFaces(), mats(wet), origin(), footprint() } plus the turntable's constants for
+   the mesh bake. rigFaces() is the rope coil and buoy a stack's top pot wears; lodFaces() one tier of the far
+   stack block. All three share mats(), so a stack merges them into one mesh. */
 (function (root) {
   const K = root.IsoSolid;
   const S = 32, FACINGS = 8;
   const W = 48, H = 44, cx = 24, cy = 32;
 
-  // Metres. l along x, w across y, h to the crown of the bows; base = the sill under the floor.
-  const DIMS = { l: 1.12, w: 0.60, h: 0.48, base: 0.07, bow: 0.032, lath: 0.046, lathThick: 0.014, inset: 0.035 };
-  // A stack: the next pot sits on the bows of the one below (the kit's wooden step, scaled to this pot).
-  const STACK = { step_m: 0.44 };
+  // Metres. l along x, w across y, h to the TOP of the crown lath (the pot's highest point and the face the
+  // pot above stands on); base = the sill under the floor.
+  const DIMS = { l: 1.12, w: 0.60, h: 0.51, base: 0.07, bow: 0.032, lath: 0.046, lathThick: 0.014, inset: 0.035 };
+  // A STACK, DEFINED BY ITS CONTACTS. The pot above stands with its floor (z = base) on the crown lath of the
+  // one below (z = h), its two runners straddling the arch; so the step is exactly h - base, and the arch is
+  // sized from h below (the crown lath's top lands on h to the millimetre). Nothing floats and nothing sinks
+  // into the pot underneath. contact: the plane each pot touches, in its own frame.
+  const STACK = { step_m: +(DIMS.h - DIMS.base).toFixed(3), contact: { bottom: 0, floor: DIMS.base, top: DIMS.h } };
 
   // Bleached oak in the sun, the same oak turned away from it, the tarred sill, the net and the dark inside.
   const RAMPS = {
@@ -53,9 +59,15 @@
     NET:  ['#0e0d0b', '#13110e', '#181611', '#1e1b15', '#24211a'],
     VOID: ['#06090a', '#080c0d', '#0a0f10', '#0c1213', '#0f1617'],
     WEED: ['#1a2311', '#26301a', '#39471d', '#5c6e2c', '#8a9a45'],
+    // The top pot of a rigged stack: its warp coiled on the crown and its buoy laid on the coil. Yellow
+    // polypropylene and a red-orange buoy, both lighter or more saturated than the oak, so the top of a
+    // stack reads as "ready to set" under any tint.
+    ROPE: ['#5e4f18', '#7d6a22', '#9c852c', '#b89f3a', '#d1b84f'],
+    BUOY: ['#5a160c', '#7a2010', '#9c2c16', '#bd3d1f', '#d9552c'],
   };
   // Where each kind of face lands on its ramp before the key light moves it (the ramp keeps it in value).
-  const TONE = { LIT: -1.6, MID: -1.6, HEAD: -1.4, SIDE: -1.4, SILL: -1.4, NET: -1.2, VOID: -1.2, WEED: -0.8 };
+  const TONE = { LIT: -1.6, MID: -1.6, HEAD: -1.4, SIDE: -1.4, SILL: -1.4, NET: -1.2, VOID: -1.2, WEED: -0.8,
+                 ROPE: -1.2, BUOY: -1.0 };
 
   const push = (F, a) => { for (const f of a) F.push(f); };
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -90,7 +102,9 @@
 
   function pot(wet) {
     const d = DIMS, F = [];
-    const hx = d.l / 2, hy = d.w / 2, base = d.base, ry = hy - d.bow, rz = d.h - base - d.bow;
+    // rz puts the crown lath's top exactly on h: bow centreline at rz + bow/2, its outer face at rz + 1.5 bow,
+    // the lath on it 2 x lathThick thick (see the laths below).
+    const hx = d.l / 2, hy = d.w / 2, base = d.base, ry = hy - d.bow, rz = d.h - base - 1.5 * d.bow - 2 * d.lathThick;
 
     // Sills: two tarred runners under the floor, what a stacked pot lands on.
     for (const sy of [-1, 1]) push(F, K.box([0, sy * (hy - 0.05), base / 2], [hx, 0.05, base / 2], 'SILL'));
@@ -172,6 +186,61 @@
     });
   }
 
+  // THE RIGGED TOP. The pot a stack is topped with carries its own warp coiled on the crown and its buoy laid
+  // on the coil, the way a stack stands on a setting day. In the pot's frame, resting on z = h, so the mesh
+  // bake can bolt it onto whichever pot ends up on top. Every member is at least two pixels across.
+  function rigging() {
+    const d = DIMS, F = [], top = d.h;
+    // The coil: two flat turns, a band of rope 2.5 px wide, on the crown aft of the middle.
+    const NC = 12;
+    for (const [r, z] of [[0.15, top + 0.025], [0.11, top + 0.06]]) {
+      for (let i = 0; i < NC; i++) {
+        const a0 = (i / NC) * 2 * Math.PI, a1 = ((i + 1) / NC) * 2 * Math.PI;
+        const p0 = [-0.22 + Math.cos(a0) * r, Math.sin(a0) * r, z], p1 = [-0.22 + Math.cos(a1) * r, Math.sin(a1) * r, z];
+        push(F, K.bar(p0, p1, [0.04, 0.025], 'ROPE', TONE.ROPE, 0));
+      }
+    }
+    // The buoy: a ten-sided foam body on its stick, laid along the pot beside the coil.
+    const NS = 10, bx0 = 0.16, bx1 = 0.46, br = 0.08, bz = top + br;
+    for (let i = 0; i < NS; i++) {
+      const a0 = (i / NS) * 2 * Math.PI, a1 = ((i + 1) / NS) * 2 * Math.PI;
+      const y0 = Math.cos(a0) * br, z0 = bz + Math.sin(a0) * br, y1 = Math.cos(a1) * br, z1 = bz + Math.sin(a1) * br;
+      const am = (a0 + a1) / 2;
+      F.push(face([[bx0, y0, z0], [bx1, y0, z0], [bx1, y1, z1], [bx0, y1, z1]], [0, Math.cos(am), Math.sin(am)], 'BUOY', TONE.BUOY));
+      F.push(face([[bx0, 0, bz], [bx0, y0, z0], [bx0, y1, z1]], [-1, 0, 0], 'BUOY', TONE.BUOY));
+      F.push(face([[bx1, 0, bz], [bx1, y0, z0], [bx1, y1, z1]], [1, 0, 0], 'BUOY', TONE.BUOY));
+    }
+    push(F, K.bar([0.0, 0, bz], [0.60, 0, bz], 0.022, 'SILL', TONE.SILL, 0));
+    return F;
+  }
+
+  // THE FAR STACK. One tier of a stack as a plain block: the pot's footprint from its runners to the next
+  // pot's floor (0..step), dark runners, dark lower flanks, mid shoulders, a dark netted end under a mid arch
+  // band, and a light top. The mesh bake repeats it per tier, drops every face a neighbour or the tier above
+  // hides, and lifts the top tier's top to h. About a twentieth of a pot's faces, for a boat seen from afar.
+  function lodTier() {
+    // The block is as wide as the pot really is: its lowest laths stand proud of the runners, so the plan is
+    // measured off the built pot rather than read off DIMS.
+    let hx = 0, hy = 0;
+    for (const f of built(false)) for (const v of f.v) { hx = Math.max(hx, Math.abs(v[0])); hy = Math.max(hy, Math.abs(v[1])); }
+    const d = DIMS, F = [], b = d.base, s = STACK.step_m, mid = b + 0.55 * (s - b);
+    const quad = (v, out, mat) => F.push(face(v, out, mat, TONE[mat]));
+    for (const sy of [-1, 1]) {
+      const y = sy * hy;
+      quad([[-hx, y, 0], [hx, y, 0], [hx, y, b], [-hx, y, b]], [0, sy, 0], 'SILL');
+      quad([[-hx, y, b], [hx, y, b], [hx, y, mid], [-hx, y, mid]], [0, sy, 0], 'SIDE');
+      quad([[-hx, y, mid], [hx, y, mid], [hx, y, s], [-hx, y, s]], [0, sy, 0], 'MID');
+    }
+    for (const sx of [-1, 1]) {
+      const x = sx * hx;
+      quad([[x, -hy, 0], [x, hy, 0], [x, hy, b], [x, -hy, b]], [sx, 0, 0], 'SILL');
+      quad([[x, -hy, b], [x, hy, b], [x, hy, mid], [x, -hy, mid]], [sx, 0, 0], 'NET');
+      quad([[x, -hy, mid], [x, hy, mid], [x, hy, s], [x, -hy, s]], [sx, 0, 0], 'MID');
+    }
+    quad([[-hx, -hy, s], [hx, -hy, s], [hx, hy, s], [-hx, hy, s]], [0, 0, 1], 'LIT');
+    return F;
+  }
+
   // The rotated normal and key-light tone of a face at a facing, exactly as the turntable's paint() computes
   // them, so a bias can land the face on a ramp step.
   function toneOf(f, B) {
@@ -195,6 +264,9 @@
     return {
       LIT: { ramp: RAMPS.LIT, off }, SIDE: { ramp: RAMPS.SIDE, off }, SILL: { ramp: RAMPS.SILL, off: 0 },
       MID: { ramp: RAMPS.MID, off }, HEAD: { ramp: RAMPS.HEAD, off: 0 }, NET: { ramp: RAMPS.NET, off: 0 }, VOID: { ramp: RAMPS.VOID, off: 0 }, WEED: { ramp: RAMPS.WEED, off: 0 },
+      // Appended, never inserted: a material's index is its place in this table, and every deck pot mesh (the
+      // pot, its rigging, the far block) is baked against the same order so a stack merges them into one mesh.
+      ROPE: { ramp: RAMPS.ROPE, off }, BUOY: { ramp: RAMPS.BUOY, off: 0 },
     };
   }
 
@@ -223,11 +295,13 @@
   // THE MESH CONTRACT (as deckCrateRig.js): faces in the model frame, this rig's material table, the
   // turntable's shading constants, read straight off this global by the mesh bake.
   const faces = (wet) => built(wet).map((f) => Object.assign({}, f));
+  const rigFaces = () => rigging().map((f) => Object.assign({}, f));
+  const lodFaces = () => lodTier().map((f) => Object.assign({}, f));
   const origin = () => [0, 0, 0];
   const footprint = () => [DIMS.l, DIMS.w];
   const MATS = mats(false);
 
   root.DeckPot = { W, H, cx, cy, PX_PER_M: S, FACINGS, DIMS, RAMPS, STACK, render, sheet,
-    MATS, mats, faces, origin, footprint, pivot: { x: cx, y: cy }, PX: S,
+    MATS, mats, faces, rigFaces, lodFaces, origin, footprint, pivot: { x: cx, y: cy }, PX: S,
     GAIN: K.GAIN, BIAS: K.BIAS, LN: K.LN, BAYER: K.BAYER, defaultElev: K.DEFAULT_ELEV, KEY: '#101a19' };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

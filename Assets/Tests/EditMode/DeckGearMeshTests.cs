@@ -83,7 +83,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheFleetRowsAreWellFormedAndApartFromTheBoatFittings()
         {
             var all = DeckGearMeshFleet.All;
-            Assert.AreEqual(3, all.Count);
+            Assert.AreEqual(5, all.Count, "the crate, the pot dry and wet, and the two stack pieces");
             Assert.AreEqual(all.Count, all.Select(p => p.Key).Distinct().Count(), "keys are unique");
             Assert.AreEqual(all.Count, all.Select(p => p.PropId).Distinct().Count(), "ids are unique");
             Assert.AreEqual(all.Count, all.Select(p => p.AssetPath).Distinct().Count(), "assets are unique");
@@ -101,6 +101,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("hullprop.deck_crate", DeckGearMeshFleet.Crate.PropId);
             Assert.AreEqual("hullprop.lobster_pot_wood", DeckGearMeshFleet.PotDry.PropId);
             Assert.AreEqual("hullprop.lobster_pot_wood_wet", DeckGearMeshFleet.PotWet.PropId);
+            Assert.AreEqual("hullprop.lobster_pot_rigging", DeckGearMeshFleet.PotRigging.PropId);
+            Assert.AreEqual("hullprop.lobster_pot_far_tier", DeckGearMeshFleet.PotFarTier.PropId);
         }
 
         // ---- the rigs ----------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using UnityEditor;
@@ -69,7 +70,52 @@ namespace HiddenHarbours.Tools.RigBaking
 
             AssignToPotDays(baked[DeckGearMeshFleet.CrateKey], ReadCrateFootprint());
             AssignToLobsterTrap(baked[DeckGearMeshFleet.PotDryKey], baked[DeckGearMeshFleet.PotWetKey]);
+            AssignToPotStack(baked[DeckGearMeshFleet.PotDryKey], baked[DeckGearMeshFleet.PotWetKey],
+                             baked[DeckGearMeshFleet.PotRiggingKey], baked[DeckGearMeshFleet.PotFarTierKey]);
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Where the lobster pot's stack def lives.</summary>
+        public const string PotStackPath = "Assets/_Project/Data/Boats/DeckGear/LobsterPotStack.asset";
+
+        /// <summary>
+        /// The stack def gets the four meshes and the rig's stacking facts: the step and the height (the rig's
+        /// <c>STACK</c> and <c>DIMS.h</c>) and the plan the pot really covers (its baked mesh's bounds; the lowest
+        /// laths stand proud of the runners). Tier caps and the pot's mass are the owner's to tune and are only
+        /// written when the asset is first made.
+        /// </summary>
+        public static PotStackDef AssignToPotStack(HullPropMeshDef dry, HullPropMeshDef wet, HullPropMeshDef rigging,
+                                                   HullPropMeshDef farTier)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<PotStackDef>(PotStackPath);
+            bool made = def == null;
+            if (made)
+            {
+                def = ScriptableObject.CreateInstance<PotStackDef>();
+                def.Id = "potstack.lobster_wood";
+                def.TrapDefId = LobsterTrapId;
+                AssetDatabase.CreateAsset(def, PotStackPath);
+            }
+            Undo.RecordObject(def, "Pot stack");
+            using (IRigScriptHost host = RigScriptHostFactory.Create())
+            {
+                RigCatalog.InstallModule(host, RigCatalog.Get(DeckGearMeshFleet.TurntableKey));
+                host.Execute(System.IO.File.ReadAllText(System.IO.Path.Combine(RigCatalog.RepoRoot, DeckGearMeshFleet.PotRigPath)));
+                string g = DeckGearMeshFleet.PotGlobalName;
+                def.StepMeters = (float)host.EvaluateNumber($"{g}.STACK.step_m");
+                def.HeightMeters = (float)host.EvaluateNumber($"{g}.DIMS.h");
+            }
+            Bounds b = dry.Mesh.bounds;
+            def.FootprintMeters = new Vector2(Mathf.Round(b.size.x * 1000f) / 1000f, Mathf.Round(b.size.y * 1000f) / 1000f);
+            def.SourceRigPath = DeckGearMeshFleet.PotRigPath;
+            def.PotMesh = dry;
+            def.PotMeshWet = wet;
+            def.RiggingMesh = rigging;
+            def.FarTierMesh = farTier;
+            EditorUtility.SetDirty(def);
+            Debug.Log($"[deck-gear] {PotStackPath}: step {def.StepMeters} m, height {def.HeightMeters} m, plan " +
+                      $"{def.FootprintMeters} m{(made ? " (made)" : "")}");
+            return def;
         }
 
         /// <summary>The two flags every deck fitting carries.</summary>

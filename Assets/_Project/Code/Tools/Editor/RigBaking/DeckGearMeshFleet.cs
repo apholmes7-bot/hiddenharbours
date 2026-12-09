@@ -77,7 +77,34 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly FleetProp PotDry = Pot(false);
         public static readonly FleetProp PotWet = Pot(true);
 
+        public const string PotRiggingKey = "deckLobsterPotRigging";
+        public const string PotFarTierKey = "deckLobsterPotFarTier";
+
+        /// <summary>The pieces a STACK is merged from beside the pot itself: the top pot's coiled warp and buoy, and
+        /// one tier of the far block. Both baked against the pot's own <c>mats(false)</c>, so their material ids are
+        /// the pot's and a stack merges all three into one mesh with one ramp table.</summary>
+        static FleetProp StackPiece(string key, string call, string asset, string id, string label) => new FleetProp(
+            key: key,
+            scriptPath: PotRigPath,
+            globalName: PotGlobalName,
+            assetPath: $"{PropFolder}/{asset}.asset",
+            propId: id,
+            extraction: new RigPropExtraction
+            {
+                FaceBuilderCall = call,
+                MaterialsCall = "mats(false)",
+                PivotCall = "origin()",
+                PrerequisiteRigKeys = new[] { TurntableKey },
+            },
+            wornBy: Array.Empty<(string, string)>(),
+            label: label);
+
+        public static readonly FleetProp PotRigging = StackPiece(PotRiggingKey, "rigFaces()", "LobsterPotRiggingPropMesh",
+            "hullprop.lobster_pot_rigging", "Lobster pot rigging (warp coil and buoy on a stack's top pot)");
+        public static readonly FleetProp PotFarTier = StackPiece(PotFarTierKey, "lodFaces()", "LobsterPotFarTierPropMesh",
+            "hullprop.lobster_pot_far_tier", "Lobster pot stack, far block (one tier)");
+
         /// <summary>Every row, in bake order.</summary>
-        public static readonly IReadOnlyList<FleetProp> All = new[] { Crate, PotDry, PotWet };
+        public static readonly IReadOnlyList<FleetProp> All = new[] { Crate, PotDry, PotWet, PotRigging, PotFarTier };
     }
 }

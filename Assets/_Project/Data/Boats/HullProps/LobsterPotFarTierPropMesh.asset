@@ -1,0 +1,373 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &-8931388133518844098
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: deckLobsterPotFarTierPropMesh
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 78
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 52
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0.22}
+      m_Extent: {x: 0.564, y: 0.3447289, z: 0.22}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200000002000300040005000600040006000700080009000a0008000a000b000c000d000e000c000e000f00100011001200100012001300140015001600140016001700180019001a0018001a001b001c001d001e001c001e001f00200021002200200022002300240025002600240026002700280029002a0028002a002b002c002d002e002c002e002f00300031003200300032003300
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 52
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 2080
+    _typelessdata: 4e6210bf4e80b0be0000000000000000000080bf00000000000000403333b3bf00000000000000004e62103f4e80b0be0000000000000000000080bf00000000000000403333b3bf00000000000000004e62103f4e80b0be295c8f3d00000000000080bf00000000000000403333b3bf00000000000000004e6210bf4e80b0be295c8f3d00000000000080bf00000000000000403333b3bf00000000000000004e6210bf4e80b0be295c8f3d00000000000080bf000000000000803f3333b3bf00000000000000004e62103f4e80b0be295c8f3d00000000000080bf000000000000803f3333b3bf00000000000000004e62103f4e80b0be31088c3e00000000000080bf000000000000803f3333b3bf00000000000000004e6210bf4e80b0be31088c3e00000000000080bf000000000000803f3333b3bf00000000000000004e6210bf4e80b0be31088c3e00000000000080bf0000000000004040cdccccbf00000000000000004e62103f4e80b0be31088c3e00000000000080bf0000000000004040cdccccbf00000000000000004e62103f4e80b0beae47e13e00000000000080bf0000000000004040cdccccbf00000000000000004e6210bf4e80b0beae47e13e00000000000080bf0000000000004040cdccccbf00000000000000004e6210bf4e80b03e295c8f3d000000800000803f00000000000000403333b3bf00000000000000004e62103f4e80b03e295c8f3d000000800000803f00000000000000403333b3bf00000000000000004e62103f4e80b03e00000000000000800000803f00000000000000403333b3bf00000000000000004e6210bf4e80b03e00000000000000800000803f00000000000000403333b3bf00000000000000004e6210bf4e80b03e31088c3e000000800000803f000000000000803f3333b3bf00000000000000004e62103f4e80b03e31088c3e000000800000803f000000000000803f3333b3bf00000000000000004e62103f4e80b03e295c8f3d000000800000803f000000000000803f3333b3bf00000000000000004e6210bf4e80b03e295c8f3d000000800000803f000000000000803f3333b3bf00000000000000004e6210bf4e80b03eae47e13e000000800000803f0000000000004040cdccccbf00000000000000004e62103f4e80b03eae47e13e000000800000803f0000000000004040cdccccbf00000000000000004e62103f4e80b03e31088c3e000000800000803f0000000000004040cdccccbf00000000000000004e6210bf4e80b03e31088c3e000000800000803f0000000000004040cdccccbf00000000000000004e6210bf4e80b0be295c8f3d000080bf0000000000000000000000403333b3bf00000000000000004e6210bf4e80b03e295c8f3d000080bf0000000000000000000000403333b3bf00000000000000004e6210bf4e80b03e00000000000080bf0000000000000000000000403333b3bf00000000000000004e6210bf4e80b0be00000000000080bf0000000000000000000000403333b3bf00000000000000004e6210bf4e80b0be31088c3e000080bf00000000000000000000a0409a9999bf00000000000000004e6210bf4e80b03e31088c3e000080bf00000000000000000000a0409a9999bf00000000000000004e6210bf4e80b03e295c8f3d000080bf00000000000000000000a0409a9999bf00000000000000004e6210bf4e80b0be295c8f3d000080bf00000000000000000000a0409a9999bf00000000000000004e6210bf4e80b0beae47e13e000080bf000000000000000000004040cdccccbf00000000000000004e6210bf4e80b03eae47e13e000080bf000000000000000000004040cdccccbf00000000000000004e6210bf4e80b03e31088c3e000080bf000000000000000000004040cdccccbf00000000000000004e6210bf4e80b0be31088c3e000080bf000000000000000000004040cdccccbf00000000000000004e62103f4e80b0be000000000000803f0000000000000000000000403333b3bf00000000000000004e62103f4e80b03e000000000000803f0000000000000000000000403333b3bf00000000000000004e62103f4e80b03e295c8f3d0000803f0000000000000000000000403333b3bf00000000000000004e62103f4e80b0be295c8f3d0000803f0000000000000000000000403333b3bf00000000000000004e62103f4e80b0be295c8f3d0000803f00000000000000000000a0409a9999bf00000000000000004e62103f4e80b03e295c8f3d0000803f00000000000000000000a0409a9999bf00000000000000004e62103f4e80b03e31088c3e0000803f00000000000000000000a0409a9999bf00000000000000004e62103f4e80b0be31088c3e0000803f00000000000000000000a0409a9999bf00000000000000004e62103f4e80b0be31088c3e0000803f000000000000000000004040cdccccbf00000000000000004e62103f4e80b03e31088c3e0000803f000000000000000000004040cdccccbf00000000000000004e62103f4e80b03eae47e13e0000803f000000000000000000004040cdccccbf00000000000000004e62103f4e80b0beae47e13e0000803f000000000000000000004040cdccccbf00000000000000004e6210bf4e80b0beae47e13e00000000000000000000803f00000000cdccccbf00000000000000004e62103f4e80b0beae47e13e00000000000000000000803f00000000cdccccbf00000000000000004e62103f4e80b03eae47e13e00000000000000000000803f00000000cdccccbf00000000000000004e6210bf4e80b03eae47e13e00000000000000000000803f00000000cdccccbf0000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0.22}
+    m_Extent: {x: 0.564, y: 0.3447289, z: 0.22}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: LobsterPotFarTierPropMesh
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: hullprop.lobster_pot_far_tier
+  SourceRigPath: docs/art/rigs/deck-crate-kit/deckPotRig.js
+  SourceFaceBuilder: lodFaces()
+  Mesh: {fileID: -8931388133518844098}
+  FixedMesh: {fileID: 0}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285239720
+    - serializedVersion: 2
+      rgba: 4286358715
+    - serializedVersion: 2
+      rgba: 4287477195
+    - serializedVersion: 2
+      rgba: 4288595417
+    - serializedVersion: 2
+      rgba: 4289910502
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279771436
+    - serializedVersion: 2
+      rgba: 4280101174
+    - serializedVersion: 2
+      rgba: 4280496449
+    - serializedVersion: 2
+      rgba: 4280891980
+    - serializedVersion: 2
+      rgba: 4281353047
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278717714
+    - serializedVersion: 2
+      rgba: 4278915352
+    - serializedVersion: 2
+      rgba: 4279113247
+    - serializedVersion: 2
+      rgba: 4279376935
+    - serializedVersion: 2
+      rgba: 4279706159
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282406507
+    - serializedVersion: 2
+      rgba: 4283131002
+    - serializedVersion: 2
+      rgba: 4283855498
+    - serializedVersion: 2
+      rgba: 4284579993
+    - serializedVersion: 2
+      rgba: 4285304488
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281551450
+    - serializedVersion: 2
+      rgba: 4282275946
+    - serializedVersion: 2
+      rgba: 4283000442
+    - serializedVersion: 2
+      rgba: 4283724938
+    - serializedVersion: 2
+      rgba: 4284449434
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278914318
+    - serializedVersion: 2
+      rgba: 4279111955
+    - serializedVersion: 2
+      rgba: 4279309848
+    - serializedVersion: 2
+      rgba: 4279573278
+    - serializedVersion: 2
+      rgba: 4279902500
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278847750
+    - serializedVersion: 2
+      rgba: 4279045128
+    - serializedVersion: 2
+      rgba: 4279242506
+    - serializedVersion: 2
+      rgba: 4279439884
+    - serializedVersion: 2
+      rgba: 4279703055
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279313178
+    - serializedVersion: 2
+      rgba: 4279906342
+    - serializedVersion: 2
+      rgba: 4280108857
+    - serializedVersion: 2
+      rgba: 4281101916
+    - serializedVersion: 2
+      rgba: 4282751626
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279783262
+    - serializedVersion: 2
+      rgba: 4280445565
+    - serializedVersion: 2
+      rgba: 4281107868
+    - serializedVersion: 2
+      rgba: 4282032056
+    - serializedVersion: 2
+      rgba: 4283414737
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278982234
+    - serializedVersion: 2
+      rgba: 4279246970
+    - serializedVersion: 2
+      rgba: 4279643292
+    - serializedVersion: 2
+      rgba: 4280237501
+    - serializedVersion: 2
+      rgba: 4281095641
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
+  Gain: 3
+  Bias: 2.7
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  FlatTones: 1
+  Keyline:
+    serializedVersion: 2
+    rgba: 4279835152
+  PivotPx: {x: 24, y: 32}
+  PxPerMetre: 32
+  CellW: 48
+  CellH: 44
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0, y: 0, z: 0}
+  MaxSteerDegrees: 0
+  SteerAxisLocal: {x: 0, y: 0, z: 0}
+  MaxTiltDegrees: 0
+  LateralMountsMeters: []
+  StandsOnDeck: 1
