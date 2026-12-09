@@ -368,7 +368,8 @@ New hulls intake, batch 1 (2026-12-08), rig and walk only, each on `HullMeshFlee
 first bake: `musselBoatIsoRig` (`mussel_boat`, 10.5 m) · `oysterSkiffIsoRig` (`oyster_skiff`, 5.5 m) ·
 `leaseScowIsoRig` (`lease_scow`, 8.0 m) · `paddleCraftIsoRig` (`sea_kayak` 5.2 m and `canoe` 4.9 m) ·
 `dinghyIsoRig` (`sailing_dinghy`, 4.2 m; its sailing sidecar is `gameplay/sail/dinghyIsoRig.sailing.json`) ·
-`bankSchoonerIsoRig` (`banks_schooner`, 40 m, scenery first, sails furled only)
+`bankSchoonerIsoRig` (`banks_schooner`, 40 m, scenery first, sails furled only) ·
+`lifeboatIsoRig` (`coast_guard_lifeboat`, 14.6 m)
 
 Most are M2/M3 fleet content — importing the source is **not** a licence to wire them (CLAUDE.md rule 8).
 

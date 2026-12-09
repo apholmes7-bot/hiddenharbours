@@ -373,10 +373,14 @@ and the bowrider (1.145 -> 1.29) exactly.
 | mussel boat | `hullmesh.mussel_boat_iso` | 10.5 | 0.45 | 0.80 | 2.54 | 2.25 |
 | lease scow | `hullmesh.lease_scow_iso` | 8.0 | 0.30 | 0.55 | 1.69 | 1.50 |
 | banks schooner | `hullmesh.banks_schooner_iso` | 40.0 | 4.50 | 5.95 | 4.51 | 4.00 |
+| rescue lifeboat | `hullmesh.coast_guard_lifeboat_iso` | 14.6 | 1.40 | 2.35 | 2.43 | 2.15 |
 
 The schooner's draft/LOA is 0.1125, far off §1's 0.041–0.044 band. She is past its 12–38 m span (40 m) and a
 deep, heavy-displacement banker loaded (her walk's `qa.flotation`: 358 t over a 32 m waterline), so the rig's
 own loft is kept rather than the band; if she sits too deep by eye, this is the number to move.
+
+The lifeboat's draft (1.40, draft/LOA 0.096) is also off the band although she is inside its span: it is the
+brief's draught for a self-righting all-weather lifeboat, drawn, not measured. Same remedy if it reads deep.
 
 **Held back, and why.** These open boats float above their own floor: the open-boat exception §2 names for
 the dory and punt, which carry it on their assets. The table refuses a row that breaks §2
