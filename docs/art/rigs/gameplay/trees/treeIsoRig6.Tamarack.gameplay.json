@@ -698,7 +698,7 @@
   },
   "SHADOW": {
     "method": "the game's SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked; the current shape's albedo alpha is the caster.",
-    "contact": "ellipse on the foot, any weather",
+    "contact": "none: no disc and no ground-contact pool. The only seat is the ROOT-FLARE SHADE, part of the cast shadow (TreeRig6.castShadow): the trunk's bottom 3 rows shifted one and two px toward the shadow side (straight down and a little east with no sun), clipped to 1.5 trunk widths, in the shadow's flat tone. The game's soft ground-contact pool is expected off for trees (SpriteShadow.CastsGroundContact false).",
     "reference": "TreeRig6.castShadow(frame, sky)"
   },
   "SORT": {
