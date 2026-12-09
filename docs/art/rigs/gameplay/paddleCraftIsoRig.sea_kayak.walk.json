@@ -1,0 +1,463 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "paddleCraftIsoRig.js",
+ "exportSymbol": "PaddleCraftIso",
+ "hull": "sea_kayak",
+ "label": "SEA KAYAK",
+ "kind": "open",
+ "derivedFromRigSha256": "730d3b1d98be8c2f464e2bdbafc97c03b2a9bebf351b344d3b0cd17105cb7503",
+ "authoring": "Written by the rig: PaddleCraftIso.byId('sea_kayak').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 5.2,
+ "beam_m": 0.55,
+ "DWL": 0.125,
+ "cockpitZ": 0.04,
+ "cell": {
+  "W": 192,
+  "H": 164,
+  "pivot": {
+   "x": 96,
+   "y": 94
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0,
+   "y": 0.12,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "id": "cockpit",
+    "cut": "deck",
+    "z": 0.04,
+    "poly": [
+     [
+      0.02,
+      0.041
+     ],
+     [
+      0.02,
+      0.091
+     ],
+     [
+      0.02,
+      0.141
+     ],
+     [
+      0.02,
+      0.19
+     ],
+     [
+      0.02,
+      0.24
+     ],
+     [
+      -0.02,
+      0.24
+     ],
+     [
+      -0.02,
+      0.19
+     ],
+     [
+      -0.02,
+      0.141
+     ],
+     [
+      -0.02,
+      0.091
+     ],
+     [
+      -0.02,
+      0.041
+     ]
+    ],
+    "holes": [],
+    "note": "the cockpit sole before the seat: where a figure’s feet stand as he steps in and sits. 0.199 m long, 0.04 m of centre room. Cut by his feet (a boot’s half width, 0.06 m, inside the opening and on the sole), not by the walker’s disc: his body is above the deck there."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0,
+   "y": -0.23,
+   "z": 0.1
+  },
+  "pilot": {
+   "x": 0,
+   "y": 0.12,
+   "z": 0.04
+  },
+  "seats": [
+   {
+    "id": "cockpit_seat",
+    "x": 0,
+    "y": -0.23,
+    "z": 0.1
+   }
+  ],
+  "paddle": {
+   "kind": "double-bladed",
+   "length": 2.2,
+   "stowed": {
+    "a": {
+     "x": 0,
+     "y": 0.4,
+     "z": 0.3686
+    },
+    "b": {
+     "x": 0,
+     "y": 2.6,
+     "z": 0.465
+    }
+   },
+   "centre": {
+    "x": 0,
+    "y": 0.22,
+    "z": 0.6
+   },
+   "grips": [
+    {
+     "x": -0.3383,
+     "y": 0.0969,
+     "z": 0.6
+    },
+    {
+     "x": 0.3383,
+     "y": 0.3431,
+     "z": 0.6
+    }
+   ],
+   "note": "the stroke arc, phase by phase, is geometry().parts[paddle].strokeArc"
+  },
+  "rudder": {
+   "x": 0,
+   "y": -2.55,
+   "z": 0.3647
+  },
+  "hatches": [
+   {
+    "id": "bow_hatch",
+    "x": 0,
+    "y": 1.55,
+    "z": 0.3806
+   },
+   {
+    "id": "day_hatch",
+    "x": 0.085,
+    "y": -0.92,
+    "z": 0.2712
+   },
+   {
+    "id": "stern_hatch",
+    "x": 0,
+    "y": -1.52,
+    "z": 0.2813
+   }
+  ],
+  "painter": {
+   "x": 0,
+   "y": 2.44,
+   "z": 0.4599
+  },
+  "sternEye": {
+   "x": 0,
+   "y": -2.3,
+   "z": 0.3443
+  },
+  "rodRest": {
+   "x": 0.2,
+   "y": 0.52,
+   "z": 0.29
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Paddle",
+   "prompt": "Take the paddle",
+   "at": {
+    "x": 0,
+    "y": -0.23,
+    "z": 0.1
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.12,
+    "z": 0.04
+   },
+   "area": "cockpit",
+   "seat": {
+    "x": 0,
+    "y": -0.23,
+    "z": 0.1
+   },
+   "stand": {
+    "x": 0,
+    "y": 0.12,
+    "z": 0.04
+   },
+   "waitsOn": [
+    "sit",
+    "paddle"
+   ],
+   "note": "she is steered and driven from her one seat. Sitting waits on sit; the paddle in hand waits on a paddle clip and on a paddling propulsion the game does not have."
+  },
+  {
+   "id": "rudder_lift",
+   "action": "toggle_part",
+   "label": "Rudder",
+   "prompt": "Lift the rudder",
+   "at": {
+    "x": 0,
+    "y": -2.55,
+    "z": 0.3647
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.12,
+    "z": 0.04
+   },
+   "area": "cockpit",
+   "state": "rudderUp",
+   "note": "the rudder is lifted and dropped by its haul line from the cockpit"
+  },
+  {
+   "id": "day_hatch",
+   "action": "open_locker",
+   "label": "Day hatch",
+   "prompt": "Open the day hatch",
+   "at": {
+    "x": 0.085,
+    "y": -0.92,
+    "z": 0.2492
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.12,
+    "z": 0.04
+   },
+   "area": "cockpit",
+   "waitsOn": [
+    "sit"
+   ],
+   "note": "the small hatch abaft the seat, reached from it: her lunch and her tackle"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "eye",
+   "pos": [
+    0,
+    2.44,
+    0.4599
+   ],
+   "note": "the bow carry toggle’s eye: her painter is made fast here"
+  },
+  {
+   "id": "stern_1",
+   "type": "eye",
+   "pos": [
+    0,
+    -2.3,
+    0.3443
+   ],
+   "note": "the stern carry toggle’s eye"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "deck",
+   "of": "area",
+   "z": 0.31,
+   "reason": "the closed deck, 0.55 m wide at its widest and peaked: nobody stands on it. She is boarded from a beach or a float, one foot into the cockpit."
+  },
+  {
+   "id": "cockpit_seat",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": -0.23,
+    "z": 0.1
+   },
+   "reason": "the one seat, 0.06 m over the sole, legs forward under the deck: the paddler’s place (anchors.helm). Sitting waits on sit, the stroke on paddle.",
+   "waitsOn": [
+    "sit",
+    "paddle"
+   ]
+  },
+  {
+   "id": "from_the_water",
+   "of": "area",
+   "z": 0.281,
+   "reason": "she has no ladder: a swimmer comes back aboard over the aft deck, 0.156 m above the water (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "a decked kayak: no side deck to work along."
+  },
+  {
+   "id": "deck_straps",
+   "of": "cleat",
+   "reason": "the deck straps hold a chart, a pump and the spare paddle, not a mooring line. She lies to her bow toggle (bow_1)."
+  },
+  {
+   "id": "nav_lamps",
+   "of": "note",
+   "reason": "she carries no fixed lamps: a hand torch after dark, which the game’s light draws, not this rig."
+  },
+  {
+   "id": "paddling",
+   "of": "note",
+   "reason": "the game has no paddle propulsion. The paddle is a part group (tag 6) with its grips and stroke arc published; moving the boat by it is new work.",
+   "waitsOn": [
+    "paddle"
+   ]
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 5,
+  "pitchA": 2,
+  "heaveA": 1.4,
+  "period": 2.2
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "flotation": {
+   "designKg": 115,
+   "note": "the boat 25 kg, a paddler 80, gear 10: the loft under DWL, sea water",
+   "draft_m": 0.125,
+   "volume_m3": 0.1142,
+   "displacement_kg": 117,
+   "lwl_m": 5.027,
+   "bwl_m": 0.467
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto from_the_water, 0.156 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded from_the_water)",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "seats",
+     "what": "sit as a passenger (cockpit_seat)",
+     "clip": null,
+     "waitsOn": [
+      "sit"
+     ],
+     "note": "10.3 has no sit clip: drive is its only seated clip, and its hands hold a wheel",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "ladderOn",
+    "paddle",
+    "sit"
+   ]
+  }
+ }
+}

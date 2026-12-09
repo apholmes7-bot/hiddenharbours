@@ -354,3 +354,60 @@ derived by it.
 a look, a gameplay draught is a grounding rule with a safety margin baked in, and 0.38 is the constant
 this project has consistently chosen between them. It is a *consistency* rule, and its value is that a
 hull re-lofted by art has one obvious right answer on the gameplay side.
+
+---
+
+## 10. New hulls intake, batch 1 (2026-12-08)
+
+Rows in `FleetFlotationTableTests.Authored` for the new hulls whose rigs are now in `docs/art/rigs/`.
+None is baked yet, so every row is inert until her `HullMeshDef` exists (the table's own handover).
+
+**Method, one rule for all.** Draft is the walk's `DWL` (the rig's own waterline; `hull-layout-check.mjs`
+B5 holds the row to it within 15 mm). Deck is the walk's `cockpitZ`. True half-beam is half the walk's
+`beam_m`. The clamp half-beam is that carried out by the lobster margin (2.50 / 2.220 = 1.126) and rounded
+**up** to the centimetre, which reproduces the express cruiser (1.525 -> 1.72), the go-fast (1.10 -> 1.24)
+and the bowrider (1.145 -> 1.29) exactly.
+
+| hull | mesh id | LOA | draft | deck | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| mussel boat | `hullmesh.mussel_boat_iso` | 10.5 | 0.45 | 0.80 | 2.54 | 2.25 |
+| lease scow | `hullmesh.lease_scow_iso` | 8.0 | 0.30 | 0.55 | 1.69 | 1.50 |
+| banks schooner | `hullmesh.banks_schooner_iso` | 40.0 | 4.50 | 5.95 | 4.51 | 4.00 |
+| rescue lifeboat | `hullmesh.coast_guard_lifeboat_iso` | 14.6 | 1.40 | 2.35 | 2.43 | 2.15 |
+| island landing craft | `hullmesh.island_landing_craft_iso` | 18.0 | 0.95 | 1.40 | 3.50 | 3.10 |
+| lobster collector | `hullmesh.lobster_carrier_iso` | 14.0 | 0.80 | 1.25 | 2.82 | 2.50 |
+| purse seiner | `hullmesh.purse_seiner_iso` | 27.0 | 1.15 | 2.45 | 4.51 | 4.00 |
+| scallop dragger | `hullmesh.scallop_dragger_iso` | 22.0 | 0.95 | 2.10 | 3.95 | 3.50 |
+
+The purse seiner and the scallop dragger were set on §1's band by their kit (27 x 0.0426 = 1.15,
+22 x 0.0432 = 0.95); both land in it.
+
+| hull | mesh id | LOA | draft | deck | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| harbour tug | `hullmesh.harbour_tug_iso` | 22.0 | 1.60 | 2.50 | 4.51 | 4.00 |
+
+The harbour tug's 1.60 is a DRAWN draught (draft/LOA 0.073, a real tug draws nearer 3 m), kept shallow by
+review so she sits with a fleet whose 25 m dragger draws 1.10. A service boat, not for sale to the player.
+
+The schooner's draft/LOA is 0.1125, far off §1's 0.041–0.044 band. She is past its 12–38 m span (40 m) and a
+deep, heavy-displacement banker loaded (her walk's `qa.flotation`: 358 t over a 32 m waterline), so the rig's
+own loft is kept rather than the band; if she sits too deep by eye, this is the number to move.
+
+The lifeboat's draft (1.40, draft/LOA 0.096) is also off the band although she is inside its span: it is the
+brief's draught for a self-righting all-weather lifeboat, drawn, not measured. Same remedy if it reads deep.
+
+The landing craft's 0.95 is her LOADED waterline (about 0.65 light, by her kit's estimate); there is one draft
+field, so the loaded one stands. Both cargo hulls' numbers are their kit's estimates. They are floated here,
+not sized or placed to today's wharves: cargo vessels are for the larger ports still to be built.
+
+**Held back, and why.** These open boats float above their own floor: the open-boat exception §2 names for
+the dory and punt, which carry it on their assets. The table refuses a row that breaks §2
+(`EveryAuthoredHull_FloatsAtOrBelowHerOwnDeck`), so their numbers wait for the project lead: either they go on
+each `HullMeshDef` at the bake as the dory's did, or the deck is ruled to be the waterline.
+
+| hull | mesh id (proposed) | LOA | draft (DWL) | floor (cockpitZ) | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| oyster skiff | `hullmesh.oyster_skiff_iso` | 5.5 | 0.15 | 0.05 | 1.13 | 1.00 |
+| sea kayak | `hullmesh.sea_kayak_iso` | 5.2 | 0.125 | 0.04 | 0.31 | 0.275 |
+| canoe | `hullmesh.canoe_iso` | 4.9 | 0.13 | 0.03 | 0.51 | 0.45 |
+| sailing dinghy | `hullmesh.sailing_dinghy_iso` | 4.2 | 0.14 | 0.11 | 0.79 | 0.70 |

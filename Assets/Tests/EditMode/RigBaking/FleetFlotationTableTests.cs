@@ -72,6 +72,15 @@ namespace HiddenHarbours.Tests.RigBaking
             meshId.StartsWith("hullmesh.zodiac_") ? "zodiacIsoRig.js" :
             meshId.StartsWith("hullmesh.sport_fisher_") ? "sportFisherIsoRig2.js" :
             meshId == "hullmesh.sport_skiff_mk2_iso" ? "sportSkiffMk2IsoRig.js" :
+            meshId == "hullmesh.mussel_boat_iso" ? "musselBoatIsoRig.js" :
+            meshId == "hullmesh.lease_scow_iso" ? "leaseScowIsoRig.js" :
+            meshId == "hullmesh.banks_schooner_iso" ? "bankSchoonerIsoRig.js" :
+            meshId == "hullmesh.coast_guard_lifeboat_iso" ? "lifeboatIsoRig.js" :
+            meshId == "hullmesh.island_landing_craft_iso" ? "landingCraftIsoRig.js" :
+            meshId == "hullmesh.lobster_carrier_iso" ? "lobsterCarrierIsoRig.js" :
+            meshId == "hullmesh.purse_seiner_iso" ? "purseSeinerIsoRig.js" :
+            meshId == "hullmesh.scallop_dragger_iso" ? "scallopDraggerIsoRig.js" :
+            meshId == "hullmesh.harbour_tug_iso" ? "harbourTugIsoRig.js" :
             null;
 
         static string RigFolder => Path.Combine(RigCatalog.RepoRoot, "docs", "art", "rigs");
@@ -147,6 +156,20 @@ namespace HiddenHarbours.Tests.RigBaking
                 // is her true max sheer half-width carried out by the lobster family's margin (1.126).
                 ["hullmesh.sport_fisher_convertible_iso"] = new Flotation("53' convertible", 0.67f, 1.30f, 2.937171f, 2.6085f),
                 ["hullmesh.sport_fisher_skybridge_iso"] = new Flotation("90' skybridge", 1.13f, 1.45f, 3.962957f, 3.5195f),
+
+                // ---- new hulls intake, batch 1 (2026-12-08). Doc §10. Draft is the walk's DWL, deck
+                // its cockpitZ, true half-beam half its beam_m, and the clamp half-beam that carried
+                // out by the lobster margin (2.50 / 2.220 = 1.126), rounded UP to the centimetre: the
+                // express cruiser's own method (1.525 -> 1.72).
+                ["hullmesh.mussel_boat_iso"] = new Flotation("mussel boat", 0.45f, 0.80f, 2.54f, 2.25f),
+                ["hullmesh.lease_scow_iso"] = new Flotation("lease scow", 0.30f, 0.55f, 1.69f, 1.50f),
+                ["hullmesh.banks_schooner_iso"] = new Flotation("banks schooner", 4.50f, 5.95f, 4.51f, 4.00f),
+                ["hullmesh.coast_guard_lifeboat_iso"] = new Flotation("rescue lifeboat", 1.40f, 2.35f, 2.43f, 2.15f),
+                ["hullmesh.island_landing_craft_iso"] = new Flotation("island landing craft", 0.95f, 1.40f, 3.50f, 3.10f),
+                ["hullmesh.lobster_carrier_iso"] = new Flotation("lobster collector", 0.80f, 1.25f, 2.82f, 2.50f),
+                ["hullmesh.purse_seiner_iso"] = new Flotation("purse seiner", 1.15f, 2.45f, 4.51f, 4.00f),
+                ["hullmesh.scallop_dragger_iso"] = new Flotation("scallop dragger", 0.95f, 2.10f, 3.95f, 3.50f),
+                ["hullmesh.harbour_tug_iso"] = new Flotation("harbour tug", 1.60f, 2.50f, 4.51f, 4.00f),
             };
 
         /// <summary>The variants rig's own depth scalars, for the size-ladder claim.</summary>

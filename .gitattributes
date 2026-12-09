@@ -394,6 +394,33 @@ docs/art/rigs/yachtTenderIsoRig.js text eol=lf
 docs/art/rigs/motorYacht84IsoRig.js text eol=lf
 docs/art/rigs/gameplay/motorYacht84IsoRig.motor_yacht_84.walk.json text eol=lf
 
+# New hulls intake, batch 1: each rig and walk stamps its exact LF bytes, as above.
+docs/art/rigs/musselBoatIsoRig.js text eol=lf
+docs/art/rigs/oysterSkiffIsoRig.js text eol=lf
+docs/art/rigs/leaseScowIsoRig.js text eol=lf
+docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json text eol=lf
+docs/art/rigs/gameplay/oysterSkiffIsoRig.oyster_skiff.walk.json text eol=lf
+docs/art/rigs/gameplay/leaseScowIsoRig.lease_scow.walk.json text eol=lf
+docs/art/rigs/paddleCraftIsoRig.js text eol=lf
+docs/art/rigs/dinghyIsoRig.js text eol=lf
+docs/art/rigs/bankSchoonerIsoRig.js text eol=lf
+docs/art/rigs/gameplay/paddleCraftIsoRig.sea_kayak.walk.json text eol=lf
+docs/art/rigs/gameplay/paddleCraftIsoRig.canoe.walk.json text eol=lf
+docs/art/rigs/gameplay/dinghyIsoRig.sailing_dinghy.walk.json text eol=lf
+docs/art/rigs/gameplay/bankSchoonerIsoRig.banks_schooner.walk.json text eol=lf
+docs/art/rigs/lifeboatIsoRig.js text eol=lf
+docs/art/rigs/gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json text eol=lf
+docs/art/rigs/landingCraftIsoRig.js text eol=lf
+docs/art/rigs/lobsterCarrierIsoRig.js text eol=lf
+docs/art/rigs/gameplay/landingCraftIsoRig.island_landing_craft.walk.json text eol=lf
+docs/art/rigs/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json text eol=lf
+docs/art/rigs/purseSeinerIsoRig.js text eol=lf
+docs/art/rigs/gameplay/purseSeinerIsoRig.purse_seiner.walk.json text eol=lf
+docs/art/rigs/scallopDraggerIsoRig.js text eol=lf
+docs/art/rigs/gameplay/scallopDraggerIsoRig.scallop_dragger.walk.json text eol=lf
+docs/art/rigs/harbourTugIsoRig.js text eol=lf
+docs/art/rigs/gameplay/harbourTugIsoRig.harbour_tug.walk.json text eol=lf
+
 # Next-iteration rig sources (proposals beside the shipped rigs; hashed as written, LF)
 docs/art/rigs/treeIsoRig5.js                          text eol=lf
 docs/art/rigs/character/rig11/**/*.js                 text eol=lf
