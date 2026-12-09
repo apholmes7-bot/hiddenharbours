@@ -5,7 +5,7 @@
  "hull": "oyster_skiff",
  "label": "Oyster skiff 18",
  "kind": "open",
- "derivedFromRigSha256": "649cc350459362d57adcb00028c66b79d3b7b0a9ff7bacb09cecca994196a19a",
+ "derivedFromRigSha256": "37f14babbe7232cfe51110edd841d37df67b6d9ea6ec005c61af4ad6295ced4a",
  "authoring": "Written by the rig: OysterSkiffIso.byId('oyster_skiff').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

@@ -87,6 +87,25 @@ node docs/art/rigs/new-hulls-shellfish-kit/checks/proofs.mjs                # re
    laid. 0 is the loaded deck (four anchors, two bundles, two full reels); 1 is none left, the reel drums
    bare. The skiff's cargo stays fixed.
 
+## What the first bake changed
+
+The first bake of the oyster skiff found 16 vertices of her inside planking under the waterline baked as
+outside surface, so the sea would draw inside her as she rocks. The cause was in the rig: her bottom was
+drawn in 3 cm under the chine (a lone-pixel fix from the review), which left a slot along each chine. Through
+it the inside planking could be seen from below, and under the bow deck, where there are no bottom boards,
+its inboard face too. Fixed in `oysterSkiffIsoRig.js`:
+
+- the bottom runs out to the chine again, with no slot (her lone-pixel count rose a little; the table below
+  has the new numbers);
+- the inside planking stops at the bow deck's bulkhead: nothing under that deck is ever seen;
+- its after edge stands 6 mm off the transom's plane, as the punt's does.
+
+Not verified in the bake: the bake was not run here. A ray test in plain Node, written for this fix, finds no
+inside-planking face on any of the three hulls that can be seen from below the horizon (before the fix it
+found 42 on the skiff). It is a stand-in, not the game's classifier; the skiff has to be baked again to
+confirm. The mussel boat and the scow keep their 3 cm bottom inset: they have a deck over the bilge, and the
+scow baked clean.
+
 ## The tidy pass: what it does and what it does not reach
 
 Each rig ends its own painter with a pass that gives a lone pixel (an opaque pixel no neighbour of which has
@@ -98,15 +117,16 @@ its tone) the tone most of its neighbours have. `render(dir, { tidy: false })` t
   That path never runs the rig's painter, so it never runs this pass. The proofs are cleaner than the baked
   hull will be.
 - **What was done at the source.** Thin tubes (half-width 3.6 cm or less) take one tone all round; totes and
-  crates are one plain block each, without a 2 cm rim; the bottom's faces are drawn in 3 cm under the chine
-  so they do not peep past the topsides; the scow's planks are gone.
+  crates are one plain block each, without a 2 cm rim; on the mussel boat and the scow the bottom's faces
+  are drawn in 3 cm under the chine so they do not peep past the topsides (not on the skiff: see "What the
+  first bake changed"); the scow's planks are gone.
 - **What is left, tidy off, default scheme, lone pixels per heading N..NW** (`extra-checks.mjs` prints this as
   the line `INFO X3b`; it is a count, not a pass):
 
   | Hull | Now | At review |
   |------|-----|-----------|
   | Mussel boat | 16 104 28 82 96 99 38 115 | 20 to 141 |
-  | Oyster skiff | 25 49 11 59 19 66 12 47 | 13 to 87 |
+  | Oyster skiff | 25 54 11 65 22 72 13 49 | 13 to 87 |
   | Lease scow | 13 33 23 53 23 52 40 49 | 19 to 101 |
 
   What is left is mostly the corner tips of boxes and the ends of thin parts, where a face covers one pixel
@@ -215,7 +235,7 @@ rows; the dory row is kept as the reference the shared block is compared with, t
 | Crew places | helm chair, bench (2) | stern thwart | helm box |
 | Levels | main_deck, house, foredeck, top | main_deck, foredeck | main_deck |
 | Rooms / doors | wheelhouse / 1 hinged | none | none |
-| Faces (hull + room + leaf) | 1696 + 72 + 6 | 610 | 1155 (deck loaded) |
+| Faces (hull + room + leaf) | 1696 + 72 + 6 | 602 | 1155 (deck loaded) |
 | Ramps (hull + room) | 12 + 9 | 10 to 12 | 8 to 10 |
 | Cell, pivot | 380 x 300, (190,180) | 250 x 176, (125,96) | 340 x 234, (170,132) |
 | Schemes (first is default) | island-white, strait-blue, island-red, spruce-green, squall-grey, buoy-teal | shore-white, oyster-grey, bay-green, river-blue, barn-red | lease-grey, bare-alloy, oxide-red, spruce-green, safety-yellow |
