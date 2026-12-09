@@ -370,7 +370,7 @@ first bake: `musselBoatIsoRig` (`mussel_boat`, 10.5 m) · `oysterSkiffIsoRig` (`
 `dinghyIsoRig` (`sailing_dinghy`, 4.2 m; its sailing sidecar is `gameplay/sail/dinghyIsoRig.sailing.json`) ·
 `bankSchoonerIsoRig` (`banks_schooner`, 40 m, scenery first, sails furled only) ·
 `lifeboatIsoRig` (`coast_guard_lifeboat`, 14.6 m) · `landingCraftIsoRig` (`island_landing_craft`, 18 m) ·
-`lobsterCarrierIsoRig` (`lobster_carrier`, 14 m)
+`lobsterCarrierIsoRig` (`lobster_carrier`, 14 m) · `purseSeinerIsoRig` (`purse_seiner`, 27 m)
 
 Most are M2/M3 fleet content — importing the source is **not** a licence to wire them (CLAUDE.md rule 8).
 
