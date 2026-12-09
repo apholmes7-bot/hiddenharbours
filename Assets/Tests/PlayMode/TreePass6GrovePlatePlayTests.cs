@@ -56,8 +56,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const int ArtPpu = 32;
         const int GamePxPerMetre = 64;      // zoom 2 at the 1080 px design screen
         const int ClosePxPerMetre = 96;     // 3 px an art pixel
-        const int MaxSheetHeightPx = 7990;  // the sheet must stay under 8000 px tall
-        const float FramePadM = 0.75f;
+        const int MaxSheetSidePx = 8000;    // either side of a sheet, so it can be sent
+        const float FramePadM = 0.25f;
 
         const float DayHours = 13f;         // the tree pass-4 plates' noon
         const float SunsetHours = 17.75f;   // the profile's orange sunset key (t 0.74)
@@ -66,6 +66,10 @@ namespace HiddenHarbours.Tests.PlayMode
         // kindest night the calendar gives, so the trees can be judged at all.
         const float MoonIllumination = 1f, MoonElevation = 0.7f;
         const float ShadowTickSeconds = 0.3f;   // the sun shadows re-cast at 10 Hz
+        const float WindApartSeconds = 0.5f;    // more than one wind tick (6 Hz)
+        // Mixel blocks a wind frame may have over the calm frame: a moved texel can only uncover or cover ground,
+        // and the ground's own blocks (grass texels that are not 2 x 2 aligned) shift with what covers them.
+        const int MixelSlack = 400;
 
         // Days of the table's year (0 = the first day of EarlySpring), read off the ten Defs' year tables: each
         // falls inside that state for the broadleaves (maple, oak, birch, aspen, tamarack).
@@ -85,7 +89,7 @@ namespace HiddenHarbours.Tests.PlayMode
         readonly List<Object> _made = new List<Object>();
         readonly List<GameObject> _quieted = new List<GameObject>();
         Scene _scene;
-        Vector4 _oldSun, _oldLampPos, _oldLampParams, _oldLampGate; float _oldElev, _oldStrength; Color _oldTint;
+        Vector4 _oldSun, _oldLampPos, _oldLampParams, _oldLampGate, _oldWind; float _oldElev, _oldStrength; Color _oldTint;
         DayNightProfile _profile;
         MaterialPropertyBlock _tintBlock;
         MeshRenderer _overlay;
@@ -114,6 +118,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _oldLampPos = Shader.GetGlobalVector("_BoatLightPos");
             _oldLampParams = Shader.GetGlobalVector("_BoatLightParams");
             _oldLampGate = Shader.GetGlobalVector("_HHLampGate");
+            _oldWind = Shader.GetGlobalVector("_WindWorld");
             foreach (var cycle in Object.FindObjectsByType<DayNightController>(FindObjectsSortMode.None))
                 if (cycle.gameObject.activeSelf) { cycle.gameObject.SetActive(false); _quieted.Add(cycle.gameObject); }
 
@@ -141,6 +146,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Shader.SetGlobalVector("_BoatLightPos", _oldLampPos);
             Shader.SetGlobalVector("_BoatLightParams", _oldLampParams);
             Shader.SetGlobalVector("_HHLampGate", _oldLampGate);
+            Shader.SetGlobalVector("_WindWorld", _oldWind);
             foreach (var go in _quieted) if (go != null) go.SetActive(true);
             _quieted.Clear();
             if (_scene.IsValid() && _scene.isLoaded && SceneManager.sceneCount > 1)
@@ -212,9 +218,37 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             string file = Path.Combine(_outDir, "trees-pass-6-grove.png");
-            int sheetH = WriteSheet(file, cells, columns: 2, w, h);
-            Note($"grove sheet {file}: {sheetH} px tall, frame {world.width} x {world.height} m at {GamePxPerMetre} px/m");
-            Assert.Less(sheetH, MaxSheetHeightPx + 10, "the grove sheet is over 8000 px tall");
+            int sheetH = WriteSheet(file, cells, columns: 2, w, h, out int sheetW);
+            Note($"grove sheet {file}: {sheetW} x {sheetH} px, frame {world.width} x {world.height} m at {GamePxPerMetre} px/m");
+
+            // The wind: the new grove in full summer leaf, calm and in a full wind, two ticks apart. Whole-texel
+            // motion adds no mixel block beyond the calm frame's (the grass baseline), whatever the frame.
+            newGrove.SetActive(true); todayGrove.SetActive(false);
+            TreeSeasonBridge.OverrideDay(SummerDay);
+            FoliageSnowBridge.OverrideCoverage(0f);
+            SetHour(DayHours); _lampOn = false; PublishLamp(false, Vector2.zero);
+            TreeSeasonBridge.ApplyAll();
+            var windCells = new List<(string label, Texture2D left, Texture2D right)>();
+            int scale = GamePxPerMetre / ArtPpu;
+            _wind = Vector4.zero;
+            yield return new WaitForSeconds(ShadowTickSeconds);
+            Texture2D calm = Render(cam, w, h);
+            _wind = new Vector4(1f, 0f, 0f, 0f);
+            Texture2D gustA = Render(cam, w, h);
+            yield return new WaitForSeconds(WindApartSeconds);
+            Texture2D gustB = Render(cam, w, h);
+            _wind = Vector4.zero;
+            int calmMix = MixelBlocks(calm, scale), aMix = MixelBlocks(gustA, scale), bMix = MixelBlocks(gustB, scale);
+            Note($"wind: mixel blocks calm {calmMix}, full wind {aMix} then {bMix}; pixels moved calm to wind {Changed(calm, gustA)}, " +
+                 $"wind tick to tick {Changed(gustA, gustB)}");
+            windCells.Add(("CALM AND FULL WIND", calm, gustA));
+            windCells.Add(("FULL WIND LATER", gustA, gustB));
+            string windFile = Path.Combine(_outDir, "trees-pass-6-wind.png");
+            WriteSheet(windFile, windCells, columns: 1, w, h, out _);
+            Object.Destroy(calm); Object.Destroy(gustA); Object.Destroy(gustB);
+
+            Assert.LessOrEqual(Mathf.Max(sheetW, sheetH), MaxSheetSidePx, "the grove sheet is over 8000 px on a side");
+            Assert.LessOrEqual(Mathf.Max(aMix, bMix), calmMix + MixelSlack, "the wind made mixels");
 
             MeasureMemory(newTrees, todayTrees);
             foreach (var c in cells) { Object.Destroy(c.left); Object.Destroy(c.right); }
@@ -260,10 +294,10 @@ namespace HiddenHarbours.Tests.PlayMode
             // Pad every shot to the largest so the grid lines up.
             foreach (var s in shots) rows.Add((s.label, PadTo(s.left, cellW, cellH), PadTo(s.right, cellW, cellH)));
             string file = Path.Combine(_outDir, "trees-pass-6-close.png");
-            int sheetH = WriteSheet(file, rows, columns: 3, cellW, cellH);
-            Note($"close sheet {file}: {sheetH} px tall at {ClosePxPerMetre} px/m");
+            int sheetH = WriteSheet(file, rows, columns: 3, cellW, cellH, out int sheetW);
+            Note($"close sheet {file}: {sheetW} x {sheetH} px at {ClosePxPerMetre} px/m");
+            Assert.LessOrEqual(Mathf.Max(sheetW, sheetH), MaxSheetSidePx, "the close sheet is over 8000 px on a side");
             foreach (var r in rows) { Object.Destroy(r.left); Object.Destroy(r.right); }
-            Assert.Less(sheetH, MaxSheetHeightPx + 10, "the close sheet is over 8000 px tall");
         }
 
         // =========================================================================================================
@@ -312,12 +346,19 @@ namespace HiddenHarbours.Tests.PlayMode
                         Form = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_form.png"),
                         Normal = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_normal.png"),
                         Snow = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_snow.png"),
+                        Shadow = AssetDatabase.LoadAllAssetsAtPath(stem + "_shadow.png").OfType<Sprite>()
+                            .FirstOrDefault(s => s.name.EndsWith("_v" + variant, StringComparison.Ordinal)),
                         LowestMassTrueM = LowestMass(stem + "_form.png"),
                     });
                 }
                 t.Shapes = shapes.ToArray();
-                go.SetActive(true);   // registers with the season bridge, which draws it for the pinned day
-                SpriteShadow.Attach(sr);   // the sun shadow a planted tree carries (the planters add it)
+                Assert.IsTrue(shapes.All(s => s.Shadow != null), $"{species} variant {variant} lacks a shadow caster sprite");
+                // the sun shadow a planted tree carries, set as the sun-caster rules' tree class sets it (no round
+                // pool, the trunk-foot shade), before the bridge draws it for the pinned day and binds the caster
+                SpriteShadow caster = SpriteShadow.Attach(sr);
+                caster.CastsGroundContact = false;
+                caster.CastsTrunkFoot = true;
+                go.SetActive(true);
                 list.Add(sr);
             }
             return (parent, list);
@@ -496,6 +537,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         bool _lampOn; Vector2 _lampAt;
+        Vector4 _wind;   // the shared wind each shot is drawn in (calm unless a case says)
 
         /// <summary>Shoot one frame. The lamp is re-published first: a self-installed light bridge rewrites the
         /// one decor lamp every frame, so a lamp published frames earlier is gone by the time the camera draws.</summary>
@@ -505,6 +547,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // with the lamp, so the shot is lit by exactly the hour it names.
             SetHour(_hour);
             PublishLamp(_lampOn, _lampAt, quiet: true);
+            Shader.SetGlobalVector("_WindWorld", _wind);
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { filterMode = FilterMode.Point };
             var prev = RenderTexture.active;
             cam.targetTexture = rt;
@@ -522,6 +565,16 @@ namespace HiddenHarbours.Tests.PlayMode
         // =========================================================================================================
         //  What a picture can say
         // =========================================================================================================
+
+        /// <summary>Pixels that differ between two shots of one frame.</summary>
+        static int Changed(Texture2D a, Texture2D b)
+        {
+            Color32[] pa = a.GetPixels32(), pb = b.GetPixels32();
+            int n = 0;
+            for (int i = 0; i < pa.Length; i++)
+                if (pa[i].r != pb[i].r || pa[i].g != pb[i].g || pa[i].b != pb[i].b) n++;
+            return n;
+        }
 
         static string Describe(Texture2D t)
         {
@@ -626,11 +679,13 @@ namespace HiddenHarbours.Tests.PlayMode
 
         const int Gap = 8, LabelScale = 4, LabelRows = 5 * LabelScale + 2 * Gap;
 
-        static int WriteSheet(string file, List<(string label, Texture2D left, Texture2D right)> cells, int columns, int w, int h)
+        static int WriteSheet(string file, List<(string label, Texture2D left, Texture2D right)> cells, int columns, int w, int h,
+                              out int sheetW)
         {
             int pairW = 2 * w + Gap, cellH = h + LabelRows;
             int rows = (cells.Count + columns - 1) / columns;
-            int sheetW = columns * pairW + (columns + 1) * Gap * 2, sheetH = rows * cellH + (rows + 1) * Gap;
+            sheetW = columns * pairW + (columns + 1) * Gap * 2;
+            int sheetH = rows * cellH + (rows + 1) * Gap;
             var sheet = new Texture2D(sheetW, sheetH, TextureFormat.RGBA32, false);
             var fill = new Color32[sheetW * sheetH];
             var bg = new Color32(24, 24, 28, 255);

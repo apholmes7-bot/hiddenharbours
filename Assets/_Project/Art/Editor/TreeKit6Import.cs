@@ -13,7 +13,8 @@ namespace HiddenHarbours.Art.Editor
     /// PPU 32, Point, no compression, no mips), then per sheet:
     /// <list type="bullet">
     /// <item>the colour sheet (<see cref="TreeKit6Catalog.SpriteChannel"/>): a Multiple sprite of the four variants,
-    /// each with the trunk-foot pivot (<see cref="NormalizedPivot"/>) and a Tight mesh, sRGB on;</item>
+    /// each with the trunk-foot pivot (<see cref="NormalizedPivot"/>) and a full-rect mesh, sRGB on;</item>
+    /// <item>the shadow caster: sliced the same, a Tight mesh, alpha only (Alpha8 on the Standalone override);</item>
     /// <item>every data sheet (mask, normal, form, snow): a plain texture, sRGB off and alpha left as baked, the snow
     /// sheet R8 on the Standalone override;</item>
     /// <item>the ramp table: a plain colour texture.</item>
@@ -31,7 +32,8 @@ namespace HiddenHarbours.Art.Editor
             string stem = Path.GetFileNameWithoutExtension(path);
             bool ramp = stem == TreeKit6Catalog.RampStem(def.SpeciesKey);
             TreeKit6Catalog.Channel channel = ramp ? TreeKit6Catalog.Channel.Albedo : ChannelOf(stem);
-            bool sprite = !ramp && channel == TreeKit6Catalog.SpriteChannel;
+            bool shadow = !ramp && channel == TreeKit6Catalog.Channel.Shadow;
+            bool sprite = !ramp && (channel == TreeKit6Catalog.SpriteChannel || shadow);
             bool colour = ramp || TreeKit6Catalog.RuleFor(channel).Colour;
 
             ArtImportPipeline.ApplyLockedSettings(imp, path);
@@ -52,7 +54,9 @@ namespace HiddenHarbours.Art.Editor
             if (sprite)
             {
                 s.spriteMode = (int)SpriteImportMode.Multiple;
-                s.spriteMeshType = SpriteMeshType.Tight;
+                // The colour sheet is a full rect: the wind moves whole texels inside the cell, out to its wind pad,
+                // which a tight mesh would cut off. The shadow caster never moves: tight.
+                s.spriteMeshType = shadow ? SpriteMeshType.Tight : SpriteMeshType.FullRect;
                 s.spriteAlignment = (int)SpriteAlignment.Custom;
             }
             imp.SetTextureSettings(s);
@@ -61,7 +65,7 @@ namespace HiddenHarbours.Art.Editor
             {
                 TextureImporterPlatformSettings p = imp.GetPlatformTextureSettings(TreeKitCatalog.SingleChannelPlatform);
                 p.overridden = true;
-                p.format = TextureImporterFormat.R8;
+                p.format = shadow ? TextureImporterFormat.Alpha8 : TextureImporterFormat.R8;
                 p.maxTextureSize = TreeKitCatalog.ImportSizeCap;
                 p.textureCompression = TextureImporterCompression.Uncompressed;
                 p.crunchedCompression = false;
@@ -113,7 +117,7 @@ namespace HiddenHarbours.Art.Editor
         /// <summary>A sheet's channel from its stem's suffix (the colour sheet has none).</summary>
         public static TreeKit6Catalog.Channel ChannelOf(string stem)
         {
-            foreach (TreeKit6Catalog.ChannelRule r in TreeKit6Catalog.Channels)
+            foreach (TreeKit6Catalog.ChannelRule r in TreeKit6Catalog.AllChannels)
                 if (r.Suffix.Length > 0 && stem.EndsWith(r.Suffix, StringComparison.Ordinal)) return r.Channel;
             return TreeKit6Catalog.Channel.Albedo;
         }

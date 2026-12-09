@@ -80,6 +80,10 @@ namespace HiddenHarbours.Art
         [Tooltip("Pale bark (birch, aspen): bark and twigs go one band darker while snow lies, so they read against it.")]
         public bool PaleBark;
 
+        [Tooltip("A broadleaf (maple, oak, birch, aspen): a night lamp may reach its mature crown one step (the owner's ruling " +
+                 "of 12-08 for the stepped light). Written from the rig by tools/tree-pass-6/defs.mjs.")]
+        public bool Broadleaf;
+
         [Header("Provenance")]
         [Tooltip("SHA-256 of the rig source (LF line endings) the sidecar was written from.")]
         public string RigSha256;

@@ -71,6 +71,9 @@
 #define TREE_STEP_LAMP_UNDER 0.2
 #define TREE_STEP_LAMP_FACE 0.45
 #define TREE_STEP_LAMP_WOOD_MIN 0.12
+// owner ruling 12-08: a broadleaf crown the rig leaves dark takes one step within this share of the range, along the ground
+#define TREE_STEP_LAMP_CROWN_REACH 0.45
+#define TREE_STEP_LAMP_CROWN_FACE 0.0
 #define TREE_STEP_LAMP_WARM1 0.16
 #define TREE_STEP_LAMP_WARM2 0.24
 // the rig's brightness weights (lumOf): a warmed tone keeps its own brightness
@@ -179,7 +182,7 @@ int TreeStepBaseBand(float3 n, uint selfShadow, bool foliage, bool wood, bool sn
 
 // The lamp's steps (0, 1, 2) for this pixel, in game metres from the tree's foot. lampSouthM is how far SOUTH
 // of the foot the lamp stands (world y is north, the rig's is south). See TreeSteppedLightMath.LampSteps.
-int TreeStepLampSteps(uint material, float eastTrueM, float heightTrueM, bool snowed, float3 n,
+int TreeStepRigLampSteps(uint material, float eastTrueM, float heightTrueM, bool snowed, float3 n,
                       float lampEastM, float lampSouthM, float lampUpM, float rangeM, float power,
                       float lowestMassTrueM)
 {
@@ -215,6 +218,29 @@ int TreeStepLampSteps(uint material, float eastTrueM, float heightTrueM, bool sn
         }
     }
     return s;
+}
+
+// The rig's rule, then owner ruling 12-08: the night lamp may reach a mature BROADLEAF crown one step, measured along
+// the ground to the mass's near side, on a mass that does not face away. See TreeSteppedLightMath.LampSteps.
+int TreeStepLampSteps(uint material, float eastTrueM, float heightTrueM, bool snowed, float3 n,
+                      float lampEastM, float lampSouthM, float lampUpM, float rangeM, float power,
+                      float lowestMassTrueM, bool broadleaf)
+{
+    int s = TreeStepRigLampSteps(material, eastTrueM, heightTrueM, snowed, n, lampEastM, lampSouthM, lampUpM,
+                                 rangeM, power, lowestMassTrueM);
+    bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+    if (s > 0 || !broadleaf || !foliage || power <= 0.0 || rangeM <= 0.0) return s;
+    float east = eastTrueM * TREE_STEP_BAKE_SCALE, up = heightTrueM * TREE_STEP_BAKE_SCALE;
+    float mr = TREE_STEP_LAMP_MASS_RADIUS_TRUE_M * TREE_STEP_BAKE_SCALE;
+    float3 v = float3(lampEastM - east, lampSouthM, lampUpM - up);
+    float ground = max(0.0, length(v.xy) - mr) / sqrt(power);
+    if (ground >= TREE_STEP_LAMP_CROWN_REACH * rangeM) return 0;
+    float len = length(v);
+    float inv = len > 1e-6 ? 1.0 / len : 0.0;
+    float wx = v.x * inv, wn = -v.y * inv, wu = v.z * inv;
+    float3 lv = float3(wx, wn * TREE_STEP_SIN_ELEV + wu * TREE_STEP_COS_ELEV, -wn * TREE_STEP_COS_ELEV + wu * TREE_STEP_SIN_ELEV);
+    float3 nn = snowed ? float3(0.0, TREE_STEP_COS_ELEV, TREE_STEP_SIN_ELEV) : n;
+    return dot(nn, lv) >= TREE_STEP_LAMP_CROWN_FACE ? 1 : 0;
 }
 
 // The lamp's warmth on a lifted tone: toward the lamp's colour, brought to the tone's own brightness.

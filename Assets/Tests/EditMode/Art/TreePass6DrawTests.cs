@@ -161,6 +161,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0, TreeSteppedLightMath.LampSteps(near, false, 0, 0, 1, 1, 0, 2.4, 7, 0, 3));
         }
 
+        [Test]
+        public void Lamp_ReachesABroadleafCrown_OneStep_ButNotAConifers()
+        {
+            // owner ruling 12-08. The same high mass the rig leaves dark (9 true m up, a lamp 1 m east at 2.4 m, range
+            // 7 m), its face turned to the lamp below it.
+            var high = new TreeSteppedLightMath.FormTexel(TreeSteppedLightMath.MatFolA, 0, 0, 10, 0, 9);
+            double ny = -TreeSteppedLightMath.SinElev, nz = TreeSteppedLightMath.CosElev;   // facing down and toward us
+            Assert.AreEqual(0, TreeSteppedLightMath.LampSteps(high, false, 0, ny, nz, 1, 1, 2.4, 7, 1, 3));
+            Assert.AreEqual(1, TreeSteppedLightMath.LampSteps(high, false, 0, ny, nz, 1, 1, 2.4, 7, 1, 3, broadleaf: true));
+            // never two steps, never beyond the ground reach, never on wood by this rule
+            Assert.AreEqual(0, TreeSteppedLightMath.LampSteps(high, false, 0, ny, nz, 6, 1, 2.4, 7, 1, 3, broadleaf: true));
+            var bark = new TreeSteppedLightMath.FormTexel(TreeSteppedLightMath.MatBark, 0, 0, 0, 0, 9);
+            Assert.AreEqual(TreeSteppedLightMath.LampSteps(bark, false, 0, ny, nz, 1, 1, 2.4, 7, 1, 3),
+                            TreeSteppedLightMath.LampSteps(bark, false, 0, ny, nz, 1, 1, 2.4, 7, 1, 3, broadleaf: true));
+            // a mass facing away (straight up, the lamp below it) stays dark
+            Assert.AreEqual(0, TreeSteppedLightMath.LampSteps(high, false, 0, 1, 0, 1, 1, 2.4, 7, 1, 3, broadleaf: true));
+            // the Defs say which species are broadleaves
+            var broad = TreeKit6Catalog.LoadDefs().Where(d => d.Broadleaf).Select(d => d.SpeciesKey).OrderBy(k => k).ToArray();
+            CollectionAssert.AreEqual(new[] { "RedMaple", "RedOak", "TremblingAspen", "WhiteBirch" }, broad);
+        }
+
         /// <summary>Every TREE_STEP_ define in the include is the twin's constant of the same name.</summary>
         [Test]
         public void ShaderInclude_Defines_EqualTheTwinsConstants()
@@ -310,20 +331,23 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // ---- the bake's plan and the import rules ---------------------------------------------------------------
 
         [Test]
-        public void Bake_WritesTheMatureSheetsOnly_125Sheets10Ramps_About111MB()
+        public void Bake_WritesTheMatureSheetsOnly_150Sheets10Ramps_About118MB()
         {
             Assert.That(TreeKit6Catalog.BakeStages, Is.EqualTo(new[] { "mature" }));
             TreeSpeciesDef[] defs = TreeKit6Catalog.LoadDefs();
             var stems = defs.SelectMany(TreeKit6Catalog.BakeSheetStems).ToList();
-            Assert.AreEqual(135, stems.Count);
+            Assert.AreEqual(160, stems.Count);   // 25 shapes x (five rig channels + the shadow caster), ten ramps
+            Assert.AreEqual(25, stems.Count(s => s.EndsWith(TreeKit6Catalog.ShadowRule.Suffix, StringComparison.Ordinal)));
             Assert.AreEqual(stems.Count, stems.Distinct().Count());
             Assert.AreEqual(10, stems.Count(s => s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal)));
             Assert.IsTrue(stems.Where(s => !s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal))
                                .All(s => s.Contains("_mature_")));
-            long bytes = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages));
-            long lean = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, lean: true));
-            Assert.AreEqual(111.04, bytes / 1e6, 0.01);   // measured off the baked sheets' own sizes
-            Assert.AreEqual(84.91, lean / 1e6, 0.01);
+            long rig = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages));
+            long bytes = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, withShadow: true));
+            long lean = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, lean: true, withShadow: true));
+            Assert.AreEqual(111.04, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
+            Assert.AreEqual(117.57, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
+            Assert.AreEqual(91.44, lean / 1e6, 0.02);
         }
 
         [Test]
@@ -347,6 +371,80 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.AreEqual(m.TrunkAnchor, pivot.y + 1f / m.CellH, 0.0011, def.Id);
                 Assert.That(pivot.x, Is.InRange(0f, 1f), def.Id);
             }
+        }
+
+        // ---- the bake's clean-up ----------------------------------------------------------------------------------
+
+        // A tiny sheet: rows top first, four bytes a texel, every texel of the given material (0 = empty).
+        static byte[] Sheet(int w, int h, Func<int, int, int> material, int step = 0)
+        {
+            var b = new byte[w * h * 4];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                int m = material(x, y), i = (y * w + x) * 4;
+                if (m == 0) continue;
+                b[i] = 128; b[i + 1] = 40; b[i + 2] = (byte)(m << 4 | step << 2); b[i + 3] = 10;
+            }
+            return b;
+        }
+
+        static byte[] Filled(int n, byte v) { var b = new byte[n]; for (int i = 0; i < n; i++) b[i] = v; return b; }
+
+        [Test]
+        public void CleanUp_ClearsALonePixel_InEverySheet()
+        {
+            const int w = 8, h = 8;
+            byte[] form = Sheet(w, h, (x, y) => (x == 5 && y == 5) || (x < 3 && y > 4) ? TreeSheetCleanup.MatFolA : 0);
+            byte[] colour = (byte[])form.Clone(), normal = (byte[])form.Clone(), mask = (byte[])form.Clone();
+            byte[] snow = Filled(w * h * 4, 255);
+            TreeSheetCleanup.Counts n = TreeSheetCleanup.Apply(colour, mask, normal, form, snow, w, h);
+            Assert.AreEqual(1, n.Lone);
+            int i = (5 * w + 5) * 4;
+            for (int k = 0; k < 4; k++)
+            {
+                Assert.AreEqual(0, form[i + k]); Assert.AreEqual(0, colour[i + k]); Assert.AreEqual(0, normal[i + k]);
+            }
+            Assert.AreNotEqual(0, form[(6 * w + 1) * 4 + 2], "the clump is kept");
+        }
+
+        [Test]
+        public void CleanUp_IsolatedStepTakesItsNeighbours_AndSnowCapsALimbsUpperEdge()
+        {
+            const int w = 7, h = 7;
+            // a bark block, one texel of another tone step in its middle
+            byte[] form = Sheet(w, h, (x, y) => x >= 1 && x <= 5 && y >= 2 && y <= 5 ? TreeSheetCleanup.MatBark : 0, step: 1);
+            int mid = (3 * w + 3) * 4;
+            form[mid + 2] = (byte)(TreeSheetCleanup.MatBark << 4 | 3 << 2);
+            byte[] normal = Filled(w * h * 4, 200), snow = Filled(w * h * 4, 255);
+            TreeSheetCleanup.Counts n = TreeSheetCleanup.Apply(null, null, normal, form, snow, w, h);
+            Assert.AreEqual(1, n.Steps);
+            Assert.AreEqual(1, (form[mid + 2] >> 2) & 3);
+            // the top row of the block caps, the rows under it do not
+            Assert.AreEqual(TreeSheetCleanup.BarkCapCover, snow[(2 * w + 3) * 4]);
+            Assert.AreEqual(255, snow[(3 * w + 3) * 4]);
+            Assert.AreEqual(5, n.Caps);
+            // so 100 % snow lies on every capped texel and 50 % on none of them
+            Assert.IsTrue(TreeSteppedLightMath.Snowed(TreeSheetCleanup.BarkCapCover, 1.0));
+            Assert.IsFalse(TreeSteppedLightMath.Snowed(TreeSheetCleanup.BarkCapCover, 0.5));
+            Assert.IsFalse(TreeSteppedLightMath.Snowed(TreeSheetCleanup.TwigCapCover, 0.5));
+        }
+
+        [Test]
+        public void ShadowCaster_IsTheCoverageInWholeBlocks_FromTheCellBottom()
+        {
+            const int w = 8, h = 6, cell = 4;
+            // one twig texel in each cell
+            byte[] form = Sheet(w, h, (x, y) => (x == 1 && y == 3) || (x == 6 && y == 0) ? TreeSheetCleanup.MatTwig : 0);
+            byte[] s = TreeSheetCleanup.ShadowCaster(form, w, h, cell);
+            int On(int x, int y) => s[(y * w + x) * 4 + 3] > 0 ? 1 : 0;
+            int b = TreeSheetCleanup.ShadowBlockPx;
+            int total = 0;
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) total += On(x, y);
+            Assert.AreEqual(2 * b * b, total, "two whole blocks");
+            // blocks are laid from the bottom row (h = 6: rows 4-5, 2-3, 0-1) and each cell's left edge
+            Assert.AreEqual(1, On(0, 2)); Assert.AreEqual(1, On(1, 3)); Assert.AreEqual(0, On(2, 3));
+            Assert.AreEqual(1, On(6, 1)); Assert.AreEqual(1, On(7, 0)); Assert.AreEqual(0, On(5, 0));
         }
 
         [Test]

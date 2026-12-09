@@ -97,9 +97,12 @@ function speciesYaml(scriptGuid, j) {
   L.push('  YearDays: ' + num(Y.year_days), '  TurnDays: ' + num(Y.turn_days), '  StaggerDays: ' + num(Y.stagger_days),
     '  PeakVariants: ' + num(j.RAMPS.peak_variants), '  PeakPickMultiplier: ' + num(peakMultiplier(j.RAMPS.peak_pick)),
     '  SnowWindShare: ' + num(j.WIND.snow_share),
-    '  PaleBark: ' + bool(!!R.byKey[key].paleBark), '  RigSha256: ' + j.derivedFromRigSha256);
+    '  PaleBark: ' + bool(!!R.byKey[key].paleBark), '  Broadleaf: ' + bool(broadleaf(R.byKey[key])), '  RigSha256: ' + j.derivedFromRigSha256);
   return L.join('\n') + '\n';
 }
+// A broadleaf (owner ruling 12-08: a night lamp may reach a mature broadleaf crown one step) is a species that drops
+// its leaves and is not a larch: the tamarack sheds needles from spur tufts, not a leaf crown.
+function broadleaf(sp) { return !sp.evergreen && sp.form !== 'larch'; }
 // The multiplier is stated in words in the sidecar ("variant = floor(frac(u · 4.618) · peak_variants)"): read it.
 function peakMultiplier(text) {
   const m = String(text).match(/frac\(u\s*[·*x]\s*([0-9.]+)\)/);

@@ -72,7 +72,7 @@ namespace HiddenHarbours.Art.Editor
         public const string ShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursTreeStepped.shader";
 
         /// <summary>The channel whose sheet a renderer draws (and sheds its shadow from): the colour sheet,
-        /// imported as four variant sprites with a Tight mesh (the interim vertex sway bends per vertex). Every
+        /// imported as four variant sprites with a full-rect mesh (the wind moves whole texels inside the cell). Every
         /// other channel imports as a plain data texture, read with Load at the colour sheet's texel.</summary>
         public const Channel SpriteChannel = Channel.Albedo;
         public static readonly string[] ShapeKeys = { "full", "thin", "fall", "bare" };
@@ -83,7 +83,7 @@ namespace HiddenHarbours.Art.Editor
         public static int RampTableWidth => RampMaterials.Length * RampBands.Length;
         public const string RampsSuffix = "_ramps";
 
-        public enum Channel { Albedo, Mask, Normal, Form, Snow }
+        public enum Channel { Albedo, Mask, Normal, Form, Snow, Shadow }
 
         /// <summary>How one channel's sheet imports and what it costs. Every sheet: PPU 32, Point, no
         /// compression, no mips, full rect, binary alpha.</summary>
@@ -117,10 +117,19 @@ namespace HiddenHarbours.Art.Editor
             new ChannelRule(Channel.Snow, "_snow", colour: false, singleChannel: true, bytesPerTexel: 1, droppedWhenLean: false),
         };
 
+        /// <summary>The one sheet the rig does not draw: the bake's clean-up (<see cref="TreeSheetCleanup.ShadowCaster"/>)
+        /// makes it from the form sheet, the coverage in blocks, so the sun shadow of a twig is not a one-pixel sliver.
+        /// It imports as four variant sprites like the colour sheet (the shadow traces it), alpha only.</summary>
+        public static readonly ChannelRule ShadowRule =
+            new ChannelRule(Channel.Shadow, "_shadow", colour: false, singleChannel: true, bytesPerTexel: 1, droppedWhenLean: false);
+
+        /// <summary>The rig's channels, then the bake's own.</summary>
+        public static IEnumerable<ChannelRule> AllChannels => Channels.Concat(new[] { ShadowRule });
+
         /// <summary>The ramp table imports as colour, like the pass-4 palette: sRGB on, Point, RGBA32.</summary>
         public const int RampBytesPerTexel = 4;
 
-        public static ChannelRule RuleFor(Channel c) => Channels.First(r => r.Channel == c);
+        public static ChannelRule RuleFor(Channel c) => AllChannels.First(r => r.Channel == c);
 
         public static string StemFor(string speciesKey, string stage, string shape, Channel c) =>
             speciesKey + "_" + stage + "_" + shape + RuleFor(c).Suffix;
@@ -141,21 +150,22 @@ namespace HiddenHarbours.Art.Editor
         }
 
         /// <summary>Every sheet stem the bake writes into Assets for one species: <see cref="BakeStages"/> only,
-        /// each shape it has, each channel, then its ramp table.</summary>
+        /// each shape it has, each channel (the rig's and the shadow caster), then its ramp table.</summary>
         public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def)
         {
             foreach (string stage in BakeStages)
                 foreach (string shape in def.Shapes)
-                    foreach (ChannelRule rule in Channels)
+                    foreach (ChannelRule rule in AllChannels)
                         yield return StemFor(def.SpeciesKey, stage, shape, rule.Channel);
             yield return RampStem(def.SpeciesKey);
         }
         /// <summary>Uncompressed runtime bytes of one species' sheets at the given stages (all four when null):
         /// rest sheets of every shape and channel, plus its ramp table. <paramref name="lean"/> leaves out the
-        /// albedo, as the kit's lean figure does.</summary>
-        public static long TextureBytes(TreeSpeciesDef def, IEnumerable<string> stages = null, bool lean = false)
+        /// albedo, as the kit's lean figure does; <paramref name="withShadow"/> adds the bake's shadow caster.</summary>
+        public static long TextureBytes(TreeSpeciesDef def, IEnumerable<string> stages = null, bool lean = false,
+                                        bool withShadow = false)
         {
-            int perTexel = Channels.Where(r => !(lean && r.DroppedWhenLean)).Sum(r => r.BytesPerTexel);
+            int perTexel = (withShadow ? AllChannels : Channels).Where(r => !(lean && r.DroppedWhenLean)).Sum(r => r.BytesPerTexel);
             var wanted = stages == null ? null : new HashSet<string>(stages, StringComparer.Ordinal);
             long bytes = 0;
             foreach (TreeStageRow stage in def.Stages)

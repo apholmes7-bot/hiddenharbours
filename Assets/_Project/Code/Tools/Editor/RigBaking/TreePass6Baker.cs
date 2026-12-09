@@ -22,6 +22,8 @@ namespace HiddenHarbours.Tools.RigBaking
         public long PngBytes;
         public long RawBytes;
         public double TotalMilliseconds;
+        /// <summary>What the clean-up changed, one line a shape.</summary>
+        public readonly List<string> CleanUp = new List<string>();
     }
 
     /// <summary>
@@ -71,7 +73,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 TreePass6BakeResult r = Bake(progress: (what, f) => Debug.Log($"[TreePass6Baker] {f:P0} {what}"));
                 Debug.Log($"[TreePass6Baker] {r.Sheets.Count} sheets + {TreeKit6Catalog.ContractFileName}, " +
                           $"{r.PngBytes / 1048576.0:F1} MB of PNG, {r.RawBytes / 1048576.0:F1} MB raw, " +
-                          $"{r.TotalMilliseconds / 1000.0:F1} s on {r.EngineName}.");
+                          $"{r.TotalMilliseconds / 1000.0:F1} s on {r.EngineName}. Clean-up v{TreeSheetCleanup.Version}:\n" +
+                          string.Join("\n", r.CleanUp));
                 code = 0;
             }
             catch (Exception e)
@@ -99,8 +102,8 @@ namespace HiddenHarbours.Tools.RigBaking
             foreach (TreeSpeciesDef def in defs)
             {
                 foreach (string stem in TreeKit6Catalog.BakeSheetStems(def)) paths.Add(TreeKit6Catalog.SheetPath(stem));
-                bytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages);
-                leanBytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, lean: true);
+                bytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, withShadow: true);
+                leanBytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, lean: true, withShadow: true);
             }
             paths.Add(TreeKit6Catalog.SheetsRoot + TreeKit6Catalog.ContractFileName);
             return paths;
@@ -155,7 +158,11 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 TreeSpeciesDef def = defs[i];
                 progress?.Invoke(def.SpeciesKey, (float)i / defs.Length);
-                var expected = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def).Select(TreeKit6Catalog.SheetPath),
+                // The glue makes every sheet but the shadow caster, which the clean-up below makes.
+                var expected = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def)
+                                                       .Where(s => TreeKit6Import.ChannelOf(s) != TreeKit6Catalog.Channel.Shadow
+                                                                   || s == TreeKit6Catalog.RampStem(def.SpeciesKey))
+                                                       .Select(TreeKit6Catalog.SheetPath),
                                                    StringComparer.Ordinal);
                 string listJson = host.EvaluateString(
                     $"{G}.species({Js(def.SpeciesKey)}, {JsArray(TreeKit6Catalog.BakeStages)})");
@@ -174,6 +181,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
                 if (expected.Count > 0)
                     throw new InvalidOperationException($"The glue did not make {string.Join(", ", expected)}; nothing of {def.Id} was written.");
+                CleanUp(def, pending, result);
                 foreach (var p in pending)
                 {
                     result.PngBytes += WritePng(p.path, p.w, p.h, p.rgba);
@@ -193,6 +201,30 @@ namespace HiddenHarbours.Tools.RigBaking
             total.Stop();
             result.TotalMilliseconds = total.Elapsed.TotalMilliseconds;
             return result;
+        }
+
+        /// <summary>The clean-up (<see cref="TreeSheetCleanup"/>) on each shape's five sheets, in place, then its shadow
+        /// caster added to what is written.</summary>
+        private static void CleanUp(TreeSpeciesDef def, List<(string path, int w, int h, byte[] rgba)> pending,
+                                    TreePass6BakeResult result)
+        {
+            var byPath = pending.ToDictionary(p => p.path, StringComparer.Ordinal);
+            foreach (string stage in TreeKit6Catalog.BakeStages)
+            {
+                TreeStageRow row = def.Stage(stage);
+                foreach (string shape in def.Shapes)
+                {
+                    string P(TreeKit6Catalog.Channel c) => TreeKit6Catalog.SheetPath(TreeKit6Catalog.StemFor(def.SpeciesKey, stage, shape, c));
+                    var form = byPath[P(TreeKit6Catalog.Channel.Form)];
+                    TreeSheetCleanup.Counts n = TreeSheetCleanup.Apply(
+                        byPath[P(TreeKit6Catalog.Channel.Albedo)].rgba, byPath[P(TreeKit6Catalog.Channel.Mask)].rgba,
+                        byPath[P(TreeKit6Catalog.Channel.Normal)].rgba, form.rgba, byPath[P(TreeKit6Catalog.Channel.Snow)].rgba,
+                        form.w, form.h);
+                    result.CleanUp.Add($"{def.SpeciesKey} {stage} {shape}: {n}");
+                    pending.Add((P(TreeKit6Catalog.Channel.Shadow), form.w, form.h,
+                                 TreeSheetCleanup.ShadowCaster(form.rgba, form.w, form.h, row.CellW)));
+                }
+            }
         }
 
         /// <summary>A sheet must be the rest-sheet size the Defs give for its stage; a ramp table 24 px by its rows.</summary>

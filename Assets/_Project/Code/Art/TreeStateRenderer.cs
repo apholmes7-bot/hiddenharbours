@@ -33,6 +33,8 @@ namespace HiddenHarbours.Art
             public Texture2D Form;
             public Texture2D Normal;
             public Texture2D Snow;
+            [Tooltip("This variant's cell of the shape's shadow caster (the coverage in blocks): the sun shadow traces it, not the colour sheet, so a twig casts no one-pixel sliver. Empty traces the colour sheet.")]
+            public Sprite Shadow;
             [Tooltip("The lowest leaf mass's centre height in true metres (form G / 8) in this variant: the lamp's high-crown test.")]
             [Min(0f)] public float LowestMassTrueM;
         }
@@ -47,8 +49,12 @@ namespace HiddenHarbours.Art
         public const string RampProperty = "_TreeRamp";
         /// <summary>x pale bark 0/1, y the state's wind share, z the share kept under full snow, w lowest mass (true m).</summary>
         public const string SheetProperty = "_TreeSheet";
-        /// <summary>The sheet's size in texels (xy): the sprite's uv times this is the texel every sheet is read at.</summary>
+        /// <summary>The sheet's size in texels (xy): the sprite's uv times this is the texel every sheet is read at. z is 1 for a
+        /// broadleaf species, whose crown a night lamp may reach one step (owner ruling 12-08); w the tree's number.</summary>
         public const string SizeProperty = "_TreeSize";
+        /// <summary>The drawn cell on its sheet in texels (x min, y min, x max, y max): the wind never reads past it
+        /// into a neighbouring variant.</summary>
+        public const string CellProperty = "_TreeCell";
         public const string AnchorProperty = "_TrunkAnchor";
         public const string RootProperty = "_SpriteRootWS";
 
@@ -60,6 +66,7 @@ namespace HiddenHarbours.Art
         private static readonly int RampId = Shader.PropertyToID(RampProperty);
         private static readonly int SheetId = Shader.PropertyToID(SheetProperty);
         private static readonly int SizeId = Shader.PropertyToID(SizeProperty);
+        private static readonly int CellId = Shader.PropertyToID(CellProperty);
         private static readonly int AnchorId = Shader.PropertyToID(AnchorProperty);
         private static readonly int RootId = Shader.PropertyToID(RootProperty);
 
@@ -78,6 +85,7 @@ namespace HiddenHarbours.Art
         public string PlacementId;
 
         private SpriteRenderer _renderer;
+        private SpriteShadow _shadow;
         private string _placementKey;
         private bool _hasLook;
         private TreeSeasonClock.TreeLook _look;
@@ -149,11 +157,17 @@ namespace HiddenHarbours.Art
             s_block.SetVector(SheetId, new Vector4(Species.PaleBark ? 1f : 0f, look.WindShare, Species.SnowWindShare,
                                                    sheets.LowestMassTrueM));
             Texture sheet = sheets.Sprite.texture;
-            if (sheet != null) s_block.SetVector(SizeId, new Vector4(sheet.width, sheet.height, 0f, 0f));
+            // w: the tree's own number, the wind's phase (deterministic from seed and placement)
+            if (sheet != null) s_block.SetVector(SizeId, new Vector4(sheet.width, sheet.height, Species.Broadleaf ? 1f : 0f, (float)u));
+            Rect cell = sheets.Sprite.rect;
+            s_block.SetVector(CellId, new Vector4(cell.xMin, cell.yMin, cell.xMax, cell.yMax));
             s_block.SetFloat(AnchorId, stage.TrunkAnchor);
             Vector3 p = transform.position;
             s_block.SetVector(RootId, new Vector4(p.x, p.y, 0f, 1f));
             _renderer.SetPropertyBlock(s_block);
+
+            if (_shadow == null) _shadow = GetComponent<SpriteShadow>();
+            if (_shadow != null && _shadow.SilhouetteOverride != sheets.Shadow) _shadow.SilhouetteOverride = sheets.Shadow;
 
             _look = look;
             _hasLook = true;

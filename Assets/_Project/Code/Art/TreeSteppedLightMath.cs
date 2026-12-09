@@ -63,6 +63,9 @@ namespace HiddenHarbours.Art
         public const double LampReachNear = 0.14, LampReachFar = 0.30;
         public const double LampMassRadiusTrueM = 1.0;
         public const double LampAboveM = 1.0, LampLowM = 2.0, LampUnder = 0.2, LampFace = 0.45, LampWoodMin = 0.12;
+        /// <summary>Owner ruling 12-08: a broadleaf crown the rig's height rules leave dark takes ONE step when the lamp
+        /// stands within this share of its range, measured along the ground, and the mass does not face away.</summary>
+        public const double LampCrownReach = 0.45, LampCrownFace = 0.0;
         /// <summary>LAMP_WARM: how far a lifted tone moves toward the lamp's colour, one step and two.</summary>
         public const double LampWarm1 = 0.16, LampWarm2 = 0.24;
         /// <summary>The rig's brightness weights (lumOf).</summary>
@@ -207,10 +210,31 @@ namespace HiddenHarbours.Art
         /// (<paramref name="lowestMassTrueM"/> more than that over the head) lights only the lower faces of masses
         /// within <see cref="LampLowM"/>. Wood is lit on the face toward the lamp. The mass is taken on the trunk's
         /// own plane (no sheet carries a mass's depth in metres); <paramref name="power"/> is the lamp's intensity.
+        /// A <paramref name="broadleaf"/> crown the rule leaves dark may still take one step (owner ruling 12-08).
         /// </summary>
         public static int LampSteps(in FormTexel f, bool snowed, double nx, double ny, double nz,
                                     double lampEastM, double lampSouthM, double lampUpM, double rangeM, double power,
-                                    double lowestMassTrueM)
+                                    double lowestMassTrueM, bool broadleaf = false)
+        {
+            int s = RigLampSteps(f, snowed, nx, ny, nz, lampEastM, lampSouthM, lampUpM, rangeM, power, lowestMassTrueM);
+            if (s > 0 || !broadleaf || !f.IsFoliage || power <= 0 || rangeM <= 0) return s;
+            // Owner ruling 12-08: the night lamp may reach a mature broadleaf crown one step. Along the ground from
+            // the lamp to the mass's near side, and only a mass that does not face away from it.
+            double east = f.EastTrueM * BakeScale, up = f.HeightTrueM * BakeScale, mr = LampMassRadiusTrueM * BakeScale;
+            double vx = lampEastM - east, vs = lampSouthM, vu = lampUpM - up;
+            double ground = Math.Max(0.0, Math.Sqrt(vx * vx + vs * vs) - mr) / Math.Sqrt(power);
+            if (ground >= LampCrownReach * rangeM) return 0;
+            double len = Math.Sqrt(vx * vx + vs * vs + vu * vu), inv = len > 1e-9 ? 1.0 / len : 0.0;
+            double wx = vx * inv, wn = -vs * inv, wu = vu * inv;
+            double lx = wx, ly = wn * SinElev + wu * CosElev, lz = -wn * CosElev + wu * SinElev;
+            double face = snowed ? UpX * lx + UpY * ly + UpZ * lz : nx * lx + ny * ly + nz * lz;
+            return face >= LampCrownFace ? 1 : 0;
+        }
+
+        /// <summary>TreeRig6's own LAMP rule, unchanged (see <see cref="LampSteps"/>).</summary>
+        private static int RigLampSteps(in FormTexel f, bool snowed, double nx, double ny, double nz,
+                                        double lampEastM, double lampSouthM, double lampUpM, double rangeM, double power,
+                                        double lowestMassTrueM)
         {
             if (power <= 0 || rangeM <= 0 || !(f.IsFoliage || f.IsWood)) return 0;
             bool fol = f.IsFoliage;

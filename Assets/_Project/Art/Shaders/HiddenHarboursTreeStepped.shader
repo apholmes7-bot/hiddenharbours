@@ -19,13 +19,15 @@
 // the sun-caster rules' tree class turns SpriteShadow's pool off and keeps the trunk-foot shade (README, The
 // shadow). A tree whose renderer has not bound the sheets (_TreeStepped 0) draws its sprite as it is.
 //
-// WIND, for now: pass 6 bakes no wind maps, and its own per-pixel wind (from form R, G, A and mask B) is a later
-// step. Until then the canopy takes the legacy vertex sway of HiddenHarboursTreeWind, scaled by the state's wind
-// share and by what snow leaves of it, which is why a pass-6 colour sheet imports with a TIGHT mesh.
+// WIND: in the fragment, in whole texels (the Wind header below): each row of the cell is read a whole number of
+// texels to the side, more toward the crown, and each leaf mass (its form R and G, the mass centre) flutters one
+// texel on its own phase, on a slow tick. A screen pixel always copies exactly one sheet texel, so the tree can
+// sway without a mixel. The colour sheet imports as a FULL RECT so a moved texel has room inside its cell, and
+// the reads never leave the cell (_TreeCell). The legacy vertex sway stays behind _TreeInterimSway, off.
 //
 // SHADER CAUTIONS honoured: NO operator characters in any [Header(...)] label or Property string; helpers declared
 // BEFORE use; globals OUTSIDE the per-material CBUFFER, tunables INSIDE it, one CBUFFER shared by both passes from
-// the HLSLINCLUDE block (the SRP Batcher needs one layout); pixel-snapped, point-sampled, PPU 32; no loops.
+// the HLSLINCLUDE block (the SRP Batcher needs one layout); pixel-snapped, point-sampled, PPU 32; no dynamic loops.
 // Visual only: drives no sim, saves nothing (rule 5). Compiled headless by TreeSteppedShaderCompileGuardTests.
 Shader "HiddenHarbours/TreeStepped"
 {
@@ -47,7 +49,8 @@ Shader "HiddenHarbours/TreeStepped"
         [HideInInspector] [NoScaleOffset] _TreeRampTex ("Ramp table", 2D) = "black" {}
         [HideInInspector] _TreeRamp ("From row, to row, turn, rows", Vector) = (0, 0, 1, 1)
         [HideInInspector] _TreeSheet ("Pale bark, wind share, snow wind share, lowest mass", Vector) = (0, 1, 0.5, 0)
-        [HideInInspector] _TreeSize ("Sheet size in texels", Vector) = (1, 1, 0, 0)
+        [HideInInspector] _TreeSize ("Sheet size in texels, broadleaf flag", Vector) = (1, 1, 0, 0)
+        [HideInInspector] _TreeCell ("Drawn cell in texels", Vector) = (0, 0, 1, 1)
         [HideInInspector] _SpriteRootWS ("Sprite root world xy (published per renderer)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _HHReflectOrigin ("Reflection mirror axis (published per renderer)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _HHReflectLit ("Reflection is night light content", Range(0, 1)) = 0
@@ -64,6 +67,18 @@ Shader "HiddenHarbours/TreeStepped"
         _TreeLampHeadM ("Lamp head height fallback (m)", Float) = 2.4
         // Share of the night grade a lamp lift is compensated for: 1 shows a lit mass at its own steps up.
         _TreeLampSurvive ("Lamp lift survives the night", Range(0, 1)) = 1
+
+        [Header(Wind in whole texels on a slow tick)]
+        // Pass 6's own wind, in the fragment: every texel of a row moves by the same WHOLE texel count (the lean
+        // grows from the trunk anchor to the crown top), then each leaf mass flutters by one whole texel on its own
+        // phase. A screen pixel always copies one sheet texel, so no motion can make a mixel. The beat is a slow
+        // tick, the phase the tree's own number (world seed and placement), so it is deterministic from seed and time.
+        _TreeWindTickHz ("Wind tick (per second)", Range(1, 30)) = 6
+        _TreeWindFreq ("Gust cycles per second", Range(0.01, 2)) = 0.3
+        _TreeWindLeanPx ("Crown top steady lean in full wind (px)", Range(0, 6)) = 2
+        _TreeWindIdlePx ("Crown top sway in calm air (px)", Range(0, 4)) = 0.6
+        _TreeWindGustPx ("Crown top sway in full wind (px)", Range(0, 8)) = 2
+        _TreeWindFlutterPx ("Leaf mass flutter (px)", Range(0, 1.5)) = 1
 
         [Header(Interim sway)]
         // The legacy per-vertex sway warps a TIGHT mesh by whole art pixels at some vertices and not others, so a
@@ -118,6 +133,7 @@ Shader "HiddenHarbours/TreeStepped"
             float4 _TreeRamp;
             float4 _TreeSheet;
             float4 _TreeSize;
+            float4 _TreeCell;
             float4 _SpriteRootWS;
             float4 _HHReflectOrigin;
             float  _HHReflectLit;
@@ -127,6 +143,12 @@ Shader "HiddenHarbours/TreeStepped"
             float  _TreeLampHeadM;
             float  _TreeLampSurvive;
             float  _TreeInterimSway;
+            float  _TreeWindTickHz;
+            float  _TreeWindFreq;
+            float  _TreeWindLeanPx;
+            float  _TreeWindIdlePx;
+            float  _TreeWindGustPx;
+            float  _TreeWindFlutterPx;
             float  _TrunkAnchor;
             float  _SwayAmount;
             float  _IdleSway;
@@ -225,10 +247,69 @@ Shader "HiddenHarbours/TreeStepped"
                 return OUT;
             }
 
+            float TreeWindHash(float2 p)
+            {
+                p = frac(p * float2(0.1031, 0.1030));
+                p += dot(p, p.yx + 33.33);
+                return frac((p.x + p.y) * p.x);
+            }
+
+            // Whether a texel is inside the drawn cell: a lean past the edge shows nothing, never the next variant
+            // and never the edge texel repeated.
+            bool TreeWindInCell(int2 t)
+            {
+                return all(t >= int2(_TreeCell.xy)) && all(t < int2(_TreeCell.zw));
+            }
+
+            // The sheet texel this screen texel shows under the wind (see the Wind header): a whole-texel row lean,
+            // then a whole-texel flutter per leaf mass, the texel taking the mass that lands on it.
+            int2 TreeWindTexel(int2 t, float uvY)
+            {
+                float hz = max(_TreeWindTickHz, 0.01);
+                float tq = floor(_Time.y * hz) / hz;
+                float u = _TreeSize.w;
+                // the shared wind (GrassWindBridge): direction times strength 0..1
+                float windX = _WindWorld.x;
+                float full = saturate(length(_WindWorld.xy));
+                float bend = smoothstep(_TrunkAnchor, 1.0, saturate(uvY));
+                bend *= bend;
+                float share = _TreeSheet.y * lerp(1.0, _TreeSheet.z, saturate(_FoliageSnow));
+                float w = 6.2831853 * (tq * _TreeWindFreq + u);
+                float gust = sin(w) * 0.65 + sin(w * 1.7 + u * 11.0) * 0.35;
+                float lean = windX * _TreeWindLeanPx + gust * lerp(_TreeWindIdlePx, _TreeWindGustPx, full);
+                int2 s = t - int2((int)round(lean * bend * share), 0);
+                float amp = _TreeWindFlutterPx * bend * share * lerp(0.5, 1.0, full);
+                if (amp < 0.5 || !TreeWindInCell(s)) return s;
+                [unroll] for (int i = 0; i < 2; i++)
+                {
+                    int k = i == 0 ? 1 : -1;
+                    int2 c = s - int2(k, 0);
+                    if (!TreeWindInCell(c)) continue;
+                    float4 f = LOAD_TEXTURE2D(_TreeFormTex, c);
+                    uint m = TreeStepByte(f.b) >> 4;
+                    if (m != TREE_STEP_MAT_FOL_A && m != TREE_STEP_MAT_FOL_B) continue;
+                    float ph = TreeWindHash(float2(TreeStepByte(f.r), TreeStepByte(f.g)) + u * 97.0);
+                    int fk = (int)clamp(round(amp * sin(6.2831853 * (tq * _TreeWindFreq * 2.3 + ph))), -1.0, 1.0);
+                    if (fk == k) return c;
+                }
+                return s;
+            }
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
-                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                int2 t = int2(0, 0);
+                half4 tex;
+                UNITY_BRANCH
+                if (_TreeStepped > 0.5)
+                {
+                    t = TreeWindTexel(int2(floor(IN.uv * _TreeSize.xy)), IN.uv.y);
+                    tex = TreeWindInCell(t) ? LOAD_TEXTURE2D(_MainTex, t) : half4(0, 0, 0, 0);
+                }
+                else
+                {
+                    tex = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, IN.uv, 0);
+                }
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);
 
@@ -237,7 +318,6 @@ Shader "HiddenHarbours/TreeStepped"
                 UNITY_BRANCH
                 if (_TreeStepped > 0.5)
                 {
-                    int2 t = int2(floor(IN.uv * _TreeSize.xy));
                     float4 form = LOAD_TEXTURE2D(_TreeFormTex, t);
                     uint fb = TreeStepByte(form.b);
                     uint material = fb >> 4;
@@ -274,7 +354,7 @@ Shader "HiddenHarbours/TreeStepped"
                         float lampUp = _BoatLightPos.z > 1e-3 ? _BoatLightPos.z : _TreeLampHeadM;
                         int lift = TreeStepLampSteps(material, eastTrueM, heightTrueM, snowed, n,
                             _BoatLightPos.x - IN.rootWS.x, IN.rootWS.y - _BoatLightPos.y, lampUp,
-                            _BoatLightParams.y, power, _TreeSheet.w);
+                            _BoatLightParams.y, power, _TreeSheet.w, _TreeSize.z > 0.5);
 
                         // the tone: the state's ramp row, or the row it is turning to, clump by clump
                         int row = TreeStepWearsTo(order, _TreeRamp.z) ? (int)_TreeRamp.y : (int)_TreeRamp.x;
