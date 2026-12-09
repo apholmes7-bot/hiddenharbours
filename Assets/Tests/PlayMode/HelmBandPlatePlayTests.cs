@@ -296,6 +296,72 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>
+        /// P7: the imported instrument art on the band, under way (drive 0.6, heading 40, so the tach,
+        /// the compass card and the gear lamps read something), by day and by night, on the skiff layout
+        /// and the pilothouse layout (the Novi and the Cape share it), at 1080p (k = 1) and 4K (k = 2).
+        /// Each "art" plate has a "rig" plate beside it: the same band with the layout's art taken away,
+        /// which is how the band drew before the import.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P7_TheImportedArt_UnderWay_ByDayAndByNight_BesideTheRigsLook()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            foreach ((string file, string tag) in new[]
+                     {
+                         ("ConsoleSkiff", "console"), ("LobsterBoat", "novi"), ("CapeIslander", "cape"),
+                     })
+            {
+                BoatHullDef hull = LoadHull(file);
+                yield return Board(hull, FullKit(hull));
+                HelmBandLayoutDef shipped = hull.Helm.BandLayout;
+                Assert.IsNotNull(shipped, tag + ": the helm names its band");
+                HelmBandLayoutDef bare = Object.Instantiate(shipped);
+                bare.WheelArt = null;
+                StripArt(bare.LeftOfWheel);
+                StripArt(bare.RightOfWheel);
+                try
+                {
+                    Steam(40f, 3f);
+                    _relay.DragDrive(0.6f);
+                    _relay.EndDrag();
+                    foreach (Vector2Int s in new[] { P1080, P4K })
+                    {
+                        foreach ((HelmBandLayoutDef layout, string look) in new[] { (shipped, "art"), (bare, "rig") })
+                        {
+                            hull.Helm.BandLayout = layout;
+                            yield return Settle(SettleSeconds);
+                            Assert.Greater(_relay.Drive, 0.1f, $"{tag}: under way, so the tach reads");
+                            yield return DayAndNight("P7", $"{tag}_{look}", s,
+                                look == "art" ? "the imported instrument art, under way at drive 0.6, heading 40"
+                                              : "the same band drawn by the rigs (the look before the import)");
+                            if (look == "art")
+                            {
+                                int shown = 0;
+                                for (int i = 0; i < _host.BandController.PieceCount; i++)
+                                    if (_host.BandController.ArtShown(i)) shown++;
+                                Assert.AreEqual(5, shown, $"{tag}: the tach, wheel, compass, fuel and gear lamps draw from the art");
+                            }
+                        }
+                    }
+                }
+                finally
+                {
+                    hull.Helm.BandLayout = shipped;
+                    _relay.DragDrive(0f);
+                    _relay.EndDrag();
+                    Object.Destroy(bare);
+                }
+            }
+        }
+
+        private static void StripArt(HelmBandSlot[] side)
+        {
+            if (side == null) return;
+            for (int i = 0; i < side.Length; i++) side[i].Art = null;
+        }
+
         [UnityTest]
         public IEnumerator P1b_TheCapesBand_At800p()
         {
