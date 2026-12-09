@@ -1,0 +1,39 @@
+GIMP Palette
+Name: Hidden Harbours Tree Set
+Columns: 5
+# The tree set: 25 tones for trees only, beside the master ramp (HiddenHarbours-Master.gpl), which is unchanged.
+# Source: tree rig pass 6, TreeRig6.PALETTE_EXTENSION in docs/art/rigs/treeIsoRig6.js (kit README, Palette).
+# Every tree ramp is drawn from these 25 and the master's kelp, tar, wood, drift, fogG, haze and foam.
+# Flat tones only: no dither, no gradient. Folding this set into the master is a later, separate decision.
+# Each line ends with the rig's own tone key, then its hex. TreePass6IntakeTests holds this file to the rig.
+#
+# --- The deep tone under all foliage, and the bark's deepest ---
+ 19  36  29	t0 13241D
+# --- Species greens (mid, high) ---
+ 40  76  58	sp2 284C3A
+ 80 110  79	sp3 506E4F
+ 75  99  76	bs3 4B634C
+ 48  87  37	mp2 305725
+ 88 121  57	mp3 587939
+ 67  96  42	tm2 43602A
+120 144  64	tm3 789040
+ 55  95  64	wp2 375F40
+ 96 131  86	wp3 608356
+ 58  90  41	cb2 3A5A29
+100 126  61	cb3 647E3D
+# --- Bark: brown mid and lit; pale bark shade, mid and lit (birch, aspen) ---
+ 56  45  36	bk2 382D24
+111  89  66	bk3 6F5942
+ 87  82  74	pg1 57524A
+108 113 104	pa2 6C7168
+192 188 174	pb3 C0BCAE
+169 171 153	pa3 A9AB99
+# --- Oak russet ---
+109  67  33	or1 6D4321
+155 100  52	or2 9B6434
+# --- Leaf dark red, red, orange, yellow, gold ---
+126  42  32	e5 7E2A20
+168  67  42	e6 A8432A
+200 117  46	e7 C8752E
+193 160  64	e8 C1A040
+145 122  44	e9 917A2C

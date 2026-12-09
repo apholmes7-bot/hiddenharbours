@@ -1,0 +1,144 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+
+namespace HiddenHarbours.Art.Editor
+{
+    /// <summary>
+    /// <b>Tree rig pass 6, as the editor will bake and import it.</b> Where the rig and its harness live, the
+    /// sheets the bake must write and how each imports, the species Defs and the tree set palette. Pass 4
+    /// (<see cref="TreeKitCatalog"/>) is still the kit the game draws; nothing here switches it.
+    ///
+    /// <para>The bake is the rig's own harness, <c>TREE_BAKE6</c> in <see cref="BakeHarnessPath"/>, run after the
+    /// three sources pass 6 reads (<see cref="Prerequisites"/>): pass 6 takes its tree forms and leaves from the
+    /// live pass-4 rig and maps and edits neither. Per species, stage and shape it writes one sheet per
+    /// <see cref="Channel"/>, a rest sheet of the four variants in one row, plus one ramp table per species and
+    /// <see cref="ContractFileName"/>. Cells and pivots are the rig's; the Defs carry them
+    /// (<see cref="TreeStageRow"/>) and <c>TreePass6IntakeTests</c> holds the Defs to the rig's sidecars.</para>
+    ///
+    /// <para>Ground contact: the sheets are named <c>&lt;Key&gt;_...</c>, so the sun-caster rules' <c>tree</c>
+    /// class (<see cref="SunCasterClassId"/>) reaches them: no ground pool, the trunk-foot shade on. Pass 6
+    /// bakes no shadow sheet; the current shape's alpha is the caster.</para>
+    /// </summary>
+    public static class TreeKit6Catalog
+    {
+        public const string RigScriptPath = "docs/art/rigs/treeIsoRig6.js";
+        public const string RigGlobalName = "TreeRig6";
+        public const string BakeHarnessPath = "docs/art/rigs/_treeBake6.js";
+        public const string BakeHarnessGlobal = "TREE_BAKE6";
+
+        /// <summary>Loaded, unmodified and in this order, before <see cref="RigScriptPath"/>.</summary>
+        public static readonly string[] Prerequisites =
+        {
+            "docs/art/rigs/weatherSky.js",
+            TreeKitCatalog.Pass4RigScriptPath,
+            TreeKitCatalog.Pass4MapsScriptPath,
+        };
+
+        public const string KitFolder = "docs/art/tree-rig-kit-v6/";
+        public const string SidecarFolder = "docs/art/rigs/gameplay/trees/";
+        public static string SidecarPath(string speciesKey) => SidecarFolder + "treeIsoRig6." + speciesKey + ".gameplay.json";
+
+        /// <summary>Where the bake writes. Never <see cref="TreeKitCatalog.TreesRoot"/>, the kit the game draws.</summary>
+        public const string SheetsRoot = "Assets/_Project/Art/Foliage/Trees6/";
+        public const string ContractFileName = "Trees6.json";
+
+        public const string DefsFolder = "Assets/_Project/Data/Trees6";
+        public const string TreeSetPalettePath = "Assets/_Project/Art/Palette/HiddenHarbours-TreeSet.gpl";
+        public const int TreeSetTones = 25;
+
+        /// <summary>The sun-caster class every pass-6 sheet must fall under (SunCasterRules.asset).</summary>
+        public const string SunCasterClassId = "tree";
+
+        public static readonly string[] StageKeys = { "sapling", "young", "pole", "mature" };
+        public static readonly string[] ShapeKeys = { "full", "thin", "fall", "bare" };
+
+        /// <summary>The ramp table's columns: four tones (<see cref="RampBands"/>) per material, in this order.</summary>
+        public static readonly string[] RampMaterials = { "none", "folA", "folB", "bark", "twig", "snow" };
+        public static readonly string[] RampBands = { "shade", "half", "lit", "key" };
+        public static int RampTableWidth => RampMaterials.Length * RampBands.Length;
+        public const string RampsSuffix = "_ramps";
+
+        public enum Channel { Albedo, Mask, Normal, Form, Snow }
+
+        /// <summary>How one channel's sheet imports and what it costs. Every sheet: PPU 32, Point, no
+        /// compression, no mips, full rect, binary alpha.</summary>
+        public readonly struct ChannelRule
+        {
+            public readonly Channel Channel;
+            public readonly string Suffix;
+            /// <summary>Colour (sRGB on) or data (sRGB off).</summary>
+            public readonly bool Colour;
+            /// <summary>One channel on the Standalone override (R8); RGBA32 everywhere else.</summary>
+            public readonly bool SingleChannel;
+            /// <summary>Bytes a texel at runtime, uncompressed, with the override.</summary>
+            public readonly int BytesPerTexel;
+            /// <summary>Not needed once the engine colours from the ramp table (the kit's lean figure).</summary>
+            public readonly bool DroppedWhenLean;
+
+            public ChannelRule(Channel channel, string suffix, bool colour, bool singleChannel, int bytesPerTexel,
+                               bool droppedWhenLean)
+            {
+                Channel = channel; Suffix = suffix; Colour = colour; SingleChannel = singleChannel;
+                BytesPerTexel = bytesPerTexel; DroppedWhenLean = droppedWhenLean;
+            }
+        }
+
+        public static readonly ChannelRule[] Channels =
+        {
+            new ChannelRule(Channel.Albedo, "", colour: true, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: true),
+            new ChannelRule(Channel.Mask, "_mask", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
+            new ChannelRule(Channel.Normal, "_normal", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
+            new ChannelRule(Channel.Form, "_form", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
+            new ChannelRule(Channel.Snow, "_snow", colour: false, singleChannel: true, bytesPerTexel: 1, droppedWhenLean: false),
+        };
+
+        /// <summary>The ramp table imports as colour, like the pass-4 palette: sRGB on, Point, RGBA32.</summary>
+        public const int RampBytesPerTexel = 4;
+
+        public static ChannelRule RuleFor(Channel c) => Channels.First(r => r.Channel == c);
+
+        public static string StemFor(string speciesKey, string stage, string shape, Channel c) =>
+            speciesKey + "_" + stage + "_" + shape + RuleFor(c).Suffix;
+
+        public static string RampStem(string speciesKey) => speciesKey + RampsSuffix;
+
+        public static string SheetPath(string stem) => SheetsRoot + stem + ".png";
+
+        /// <summary>Every sheet stem the bake writes for one species: each stage, each shape it has, each channel,
+        /// then its ramp table.</summary>
+        public static IEnumerable<string> SheetStems(TreeSpeciesDef def)
+        {
+            foreach (TreeStageRow stage in def.Stages)
+                foreach (string shape in def.Shapes)
+                    foreach (ChannelRule rule in Channels)
+                        yield return StemFor(def.SpeciesKey, stage.Stage, shape, rule.Channel);
+            yield return RampStem(def.SpeciesKey);
+        }
+
+        /// <summary>Uncompressed runtime bytes of one species' sheets at the given stages (all four when null):
+        /// rest sheets of every shape and channel, plus its ramp table. <paramref name="lean"/> leaves out the
+        /// albedo, as the kit's lean figure does.</summary>
+        public static long TextureBytes(TreeSpeciesDef def, IEnumerable<string> stages = null, bool lean = false)
+        {
+            int perTexel = Channels.Where(r => !(lean && r.DroppedWhenLean)).Sum(r => r.BytesPerTexel);
+            var wanted = stages == null ? null : new HashSet<string>(stages, StringComparer.Ordinal);
+            long bytes = 0;
+            foreach (TreeStageRow stage in def.Stages)
+            {
+                if (wanted != null && !wanted.Contains(stage.Stage)) continue;
+                bytes += (long)stage.RestSheetW * stage.RestSheetH * perTexel * def.Shapes.Length;
+            }
+            return bytes + (long)RampTableWidth * def.RampRows.Length * RampBytesPerTexel;
+        }
+
+        /// <summary>The ten species Defs, in id order.</summary>
+        public static TreeSpeciesDef[] LoadDefs() =>
+            AssetDatabase.FindAssets("t:" + nameof(TreeSpeciesDef), new[] { DefsFolder })
+                .Select(g => AssetDatabase.LoadAssetAtPath<TreeSpeciesDef>(AssetDatabase.GUIDToAssetPath(g)))
+                .Where(d => d != null)
+                .OrderBy(d => d.Id, StringComparer.Ordinal)
+                .ToArray();
+    }
+}

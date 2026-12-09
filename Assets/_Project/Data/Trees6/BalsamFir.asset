@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: BalsamFir
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.balsam_fir
+  SpeciesKey: BalsamFir
+  DisplayName: Balsam Fir
+  Latin: Abies balsamea
+  Form: spire
+  Evergreen: 1
+  TrueHeightM: 16
+  TrueCrownM: 4.6
+  TrueDbhM: 0.4
+  Variants: 4
+  Shapes:
+  - full
+  RampRows:
+  - summer
+  - flush
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 2.11
+    TrueHeightM: 3.52
+    CellW: 46
+    CellH: 70
+    PivotX: 23
+    PivotY: 60
+    PadBelowPx: 9
+    WindPadPx: 5
+    TrunkAnchor: 0.1429
+    RestSheetW: 184
+    RestSheetH: 70
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.373
+      PlanEastM: 0.336
+      PlanNorthM: -0.387
+      PlanSouthM: 0.252
+      BaseM: 0
+      TopM: 2.018
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 4.32
+    TrueHeightM: 7.2
+    CellW: 65
+    CellH: 120
+    PivotX: 32
+    PivotY: 113
+    PadBelowPx: 6
+    WindPadPx: 8
+    TrunkAnchor: 0.0583
+    RestSheetW: 260
+    RestSheetH: 120
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.555
+      PlanEastM: 0.56
+      PlanNorthM: -0.544
+      PlanSouthM: 0.337
+      BaseM: 0
+      TopM: 4.204
+      WalkUnder: 0
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 6.72
+    TrueHeightM: 11.2
+    CellW: 97
+    CellH: 175
+    PivotX: 48
+    PivotY: 170
+    PadBelowPx: 4
+    WindPadPx: 11
+    TrunkAnchor: 0.0286
+    RestSheetW: 388
+    RestSheetH: 175
+    TrunkRadiusM: 0.069
+    TrunkFootRadiusM: 0.031
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.939
+      PlanEastM: 0.943
+      PlanNorthM: -0.712
+      PlanSouthM: 0.531
+      BaseM: 0.407
+      TopM: 6.497
+      WalkUnder: 0
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 9.6
+    TrueHeightM: 16
+    CellW: 134
+    CellH: 248
+    PivotX: 66
+    PivotY: 243
+    PadBelowPx: 4
+    WindPadPx: 14
+    TrunkAnchor: 0.0202
+    RestSheetW: 536
+    RestSheetH: 248
+    TrunkRadiusM: 0.122
+    TrunkFootRadiusM: 0.055
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.409
+      PlanEastM: 1.427
+      PlanNorthM: -0.681
+      PlanSouthM: 0.8
+      BaseM: 0.842
+      TopM: 9.493
+      WalkUnder: 0
+  States:
+  - State: summer
+    Shape: full
+    WindShare: 1
+  - State: flush
+    Shape: full
+    WindShare: 1
+  Year:
+  - State: summer
+    FirstDay: 0
+  - State: flush
+    FirstDay: 22
+  - State: summer
+    FirstDay: 38
+  YearDays: 112
+  TurnDays: 4
+  StaggerDays: 3
+  PeakVariants: 1
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd

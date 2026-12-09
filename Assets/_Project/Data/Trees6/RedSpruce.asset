@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: RedSpruce
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.red_spruce
+  SpeciesKey: RedSpruce
+  DisplayName: Red Spruce
+  Latin: Picea rubens
+  Form: spire
+  Evergreen: 1
+  TrueHeightM: 21
+  TrueCrownM: 6
+  TrueDbhM: 0.55
+  Variants: 4
+  Shapes:
+  - full
+  RampRows:
+  - summer
+  - flush
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 2.77
+    TrueHeightM: 4.62
+    CellW: 51
+    CellH: 86
+    PivotX: 25
+    PivotY: 77
+    PadBelowPx: 8
+    WindPadPx: 6
+    TrunkAnchor: 0.1047
+    RestSheetW: 204
+    RestSheetH: 86
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.392
+      PlanEastM: 0.406
+      PlanNorthM: -0.448
+      PlanSouthM: 0.282
+      BaseM: 0
+      TopM: 2.716
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 5.67
+    TrueHeightM: 9.45
+    CellW: 81
+    CellH: 152
+    PivotX: 41
+    PivotY: 147
+    PadBelowPx: 4
+    WindPadPx: 11
+    TrunkAnchor: 0.0329
+    RestSheetW: 324
+    RestSheetH: 152
+    TrunkRadiusM: 0.047
+    TrunkFootRadiusM: 0.021
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.724
+      PlanEastM: 0.674
+      PlanNorthM: -0.699
+      PlanSouthM: 0.44
+      BaseM: 0.242
+      TopM: 5.558
+      WalkUnder: 0
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 8.82
+    TrueHeightM: 14.7
+    CellW: 123
+    CellH: 229
+    PivotX: 61
+    PivotY: 224
+    PadBelowPx: 4
+    WindPadPx: 15
+    TrunkAnchor: 0.0218
+    RestSheetW: 492
+    RestSheetH: 229
+    TrunkRadiusM: 0.095
+    TrunkFootRadiusM: 0.043
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.23
+      PlanEastM: 1.234
+      PlanNorthM: -0.819
+      PlanSouthM: 0.687
+      BaseM: 1.13
+      TopM: 8.684
+      WalkUnder: 0
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 12.6
+    TrueHeightM: 21
+    CellW: 176
+    CellH: 321
+    PivotX: 90
+    PivotY: 316
+    PadBelowPx: 4
+    WindPadPx: 20
+    TrunkAnchor: 0.0156
+    RestSheetW: 704
+    RestSheetH: 321
+    TrunkRadiusM: 0.168
+    TrunkFootRadiusM: 0.076
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.956
+      PlanEastM: 1.805
+      PlanNorthM: -0.905
+      PlanSouthM: 1.043
+      BaseM: 2.11
+      TopM: 12.455
+      WalkUnder: 1
+  States:
+  - State: summer
+    Shape: full
+    WindShare: 1
+  - State: flush
+    Shape: full
+    WindShare: 1
+  Year:
+  - State: summer
+    FirstDay: 0
+  - State: flush
+    FirstDay: 24
+  - State: summer
+    FirstDay: 40
+  YearDays: 112
+  TurnDays: 4
+  StaggerDays: 3
+  PeakVariants: 1
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd
