@@ -5,7 +5,7 @@
  "hull": "purse_seiner",
  "label": "Purse Seiner · 27 m",
  "kind": "ship",
- "derivedFromRigSha256": "efc2795490654c79c2a1f50d50e9fb0381a5137be3bc98ea0bdc52b0c50e6ccd",
+ "derivedFromRigSha256": "08586257014a61a3d1e0dde88791b70a0a2d409c6db826cd58da845e248d5feb",
  "authoring": "Written by the rig: PurseSeinerIso.byId('purse_seiner').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

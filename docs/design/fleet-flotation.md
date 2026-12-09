@@ -377,8 +377,10 @@ and the bowrider (1.145 -> 1.29) exactly.
 | island landing craft | `hullmesh.island_landing_craft_iso` | 18.0 | 0.95 | 1.40 | 3.50 | 3.10 |
 | lobster collector | `hullmesh.lobster_carrier_iso` | 14.0 | 0.80 | 1.25 | 2.82 | 2.50 |
 | purse seiner | `hullmesh.purse_seiner_iso` | 27.0 | 1.15 | 2.45 | 4.51 | 4.00 |
+| scallop dragger | `hullmesh.scallop_dragger_iso` | 22.0 | 0.95 | 2.10 | 3.95 | 3.50 |
 
-The purse seiner is the one new hull set on §1's band by her kit (27 x 0.0426 = 1.15); she lands in it.
+The purse seiner and the scallop dragger were set on §1's band by their kit (27 x 0.0426 = 1.15,
+22 x 0.0432 = 0.95); both land in it.
 
 The schooner's draft/LOA is 0.1125, far off §1's 0.041–0.044 band. She is past its 12–38 m span (40 m) and a
 deep, heavy-displacement banker loaded (her walk's `qa.flotation`: 358 t over a 32 m waterline), so the rig's

@@ -79,6 +79,7 @@ namespace HiddenHarbours.Tests.RigBaking
             meshId == "hullmesh.island_landing_craft_iso" ? "landingCraftIsoRig.js" :
             meshId == "hullmesh.lobster_carrier_iso" ? "lobsterCarrierIsoRig.js" :
             meshId == "hullmesh.purse_seiner_iso" ? "purseSeinerIsoRig.js" :
+            meshId == "hullmesh.scallop_dragger_iso" ? "scallopDraggerIsoRig.js" :
             null;
 
         static string RigFolder => Path.Combine(RigCatalog.RepoRoot, "docs", "art", "rigs");
@@ -166,6 +167,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 ["hullmesh.island_landing_craft_iso"] = new Flotation("island landing craft", 0.95f, 1.40f, 3.50f, 3.10f),
                 ["hullmesh.lobster_carrier_iso"] = new Flotation("lobster collector", 0.80f, 1.25f, 2.82f, 2.50f),
                 ["hullmesh.purse_seiner_iso"] = new Flotation("purse seiner", 1.15f, 2.45f, 4.51f, 4.00f),
+                ["hullmesh.scallop_dragger_iso"] = new Flotation("scallop dragger", 0.95f, 2.10f, 3.95f, 3.50f),
             };
 
         /// <summary>The variants rig's own depth scalars, for the size-ladder claim.</summary>
