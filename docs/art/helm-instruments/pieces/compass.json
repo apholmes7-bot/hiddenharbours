@@ -40,22 +40,22 @@
     {
       "name": "card",
       "at": [
-        24,
-        40
+        14,
+        30
       ],
       "cell": [
-        65,
-        65
+        85,
+        85
       ],
       "drive": "frame strip: frame = round(heading / 5) % 72. The card is drawn at each heading on the grid (not a rotated raster); the red lubber line is in every frame",
       "value": "heading 0..359 (IActiveBoatService)",
       "off_frames": "use the night row with the dark card: rows are day, night; the off (unlit at night) card is the third sheet",
       "procedural": {
-        "card_radius": 32
+        "card_radius": 42
       },
       "sheet": "sheets/compass_card.png",
       "frames": 72,
-      "columns": 31,
+      "columns": 24,
       "lines_per_state": 3,
       "rows": [
         "day",
@@ -65,18 +65,18 @@
     {
       "name": "card_unlit",
       "at": [
-        24,
-        40
+        14,
+        30
       ],
       "cell": [
-        65,
-        65
+        85,
+        85
       ],
       "drive": "as card, for the off state (no panel light at night)",
       "value": "heading",
       "sheet": "sheets/compass_card_unlit.png",
       "frames": 72,
-      "columns": 31,
+      "columns": 24,
       "lines_per_state": 3,
       "rows": [
         "day and night (an emissive picture: the same both ways)"

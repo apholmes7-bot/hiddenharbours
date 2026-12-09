@@ -40,18 +40,18 @@
     {
       "name": "needle",
       "at": [
-        17,
-        35
+        13,
+        29
       ],
       "cell": [
-        55,
-        55
+        63,
+        63
       ],
       "drive": "frame strip: frame = round(value01 * (frames - 1)); the needle is drawn at each angle on the grid (the rigs redraw it per repaint; this is that, pre-made)",
       "value": "fuel 0..1 from the real tank (TryReadFuel)",
       "pivot": [
-        27,
-        27
+        31,
+        31
       ],
       "sweep_deg": [
         -50,
@@ -60,14 +60,14 @@
       "procedural": {
         "pivot_in_piece": [
           44,
-          62
+          60
         ],
-        "length": 23,
+        "length": 27,
         "tail": 6,
-        "width": 2,
+        "width": 3,
         "colour_day": "#e07b27",
-        "colour_night": "#ffe0a0",
-        "line": "the rigs' thickLine"
+        "colour_night": "#ff6f5c",
+        "line": "the kit's stroke"
       },
       "off_frame": 0,
       "broken": "drawn into the broken overlay (bent, stuck); show no needle frame",
@@ -103,6 +103,6 @@
   ],
   "hits": {},
   "replaces": "the fuel crop of the dash chrome (letters E, F and FUEL)",
-  "reads": "needle over a 100 degree arc: red band and heavy tick at empty, heavy tick at full; the amber lamp below (pump symbol) lights below an eighth and blinks with the band's blink phase",
+  "reads": "needle over a 100 degree arc, E and F at its ends: red band and heavy tick at empty, heavy tick at full; the amber lamp below (pump symbol) lights below an eighth and blinks with the band's blink phase",
   "lamp_value": "low fuel (fuel < 0.13, the rigs' telltale), blink with the shared blink phase"
 }

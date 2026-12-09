@@ -764,6 +764,52 @@ ICONS = {
 }
 
 
+# Scale numerals for the gauges: square strokes only (no diagonal steps, so no checker cells), every
+# glyph one connected shape. Only what a gauge scale needs: the digits 0 to 6 (the tach's thousands) and
+# E and F (the fuel gauge's ends). 4x7 on the large faces, 3x5 on the small twin faces.
+SCALE_FONT = {
+    '4x7': {
+        '0': ['####', '#..#', '#..#', '#..#', '#..#', '#..#', '####'],
+        '1': ['.##.', '..#.', '..#.', '..#.', '..#.', '..#.', '.###'],
+        '2': ['####', '...#', '...#', '####', '#...', '#...', '####'],
+        '3': ['####', '...#', '...#', '.###', '...#', '...#', '####'],
+        '4': ['#..#', '#..#', '#..#', '####', '...#', '...#', '...#'],
+        '5': ['####', '#...', '#...', '####', '...#', '...#', '####'],
+        '6': ['####', '#...', '#...', '####', '#..#', '#..#', '####'],
+        'E': ['####', '#...', '#...', '###.', '#...', '#...', '####'],
+        'F': ['####', '#...', '#...', '###.', '#...', '#...', '#...'],
+    },
+    '3x5': {
+        '0': ['###', '#.#', '#.#', '#.#', '###'],
+        '1': ['##.', '.#.', '.#.', '.#.', '###'],
+        '2': ['###', '..#', '###', '#..', '###'],
+        '3': ['###', '..#', '###', '..#', '###'],
+        '4': ['#.#', '#.#', '###', '..#', '..#'],
+        '5': ['###', '#..', '###', '..#', '###'],
+        '6': ['###', '#..', '###', '#.#', '###'],
+        'E': ['###', '#..', '###', '#..', '###'],
+        'F': ['###', '#..', '###', '#..', '#..'],
+    },
+}
+
+
+def label_size(text, font):
+    g = SCALE_FONT[font]
+    w = sum(len(g[ch][0]) for ch in text) + (len(text) - 1)
+    return w, len(next(iter(g.values())))
+
+
+def label(cv, text, x, y, c, font):
+    """Draw text in a scale font with its top-left at (x, y), one pixel between glyphs."""
+    g = SCALE_FONT[font]
+    for ch in text:
+        for r, row in enumerate(g[ch]):
+            for k, b in enumerate(row):
+                if b == '#':
+                    cv.px(x + k, y + r, c)
+        x += len(g[ch][0]) + 1
+
+
 def icon(cv, name, x, y, c, centre=False):
     g = ICONS[name]
     if centre:

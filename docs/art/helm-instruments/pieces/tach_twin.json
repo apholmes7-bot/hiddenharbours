@@ -40,18 +40,18 @@
     {
       "name": "needle_port",
       "at": [
-        23,
-        21
+        20,
+        17
       ],
       "cell": [
-        43,
-        43
+        49,
+        49
       ],
       "drive": "frame strip: frame = round(value01 * (frames - 1))",
       "value": "rpm 0..1, port",
       "pivot": [
-        21,
-        21
+        24,
+        24
       ],
       "sweep_deg": [
         -120,
@@ -69,18 +69,18 @@
     {
       "name": "needle_stbd",
       "at": [
-        23,
-        81
+        20,
+        77
       ],
       "cell": [
-        43,
-        43
+        49,
+        49
       ],
       "drive": "frame strip: frame = round(value01 * (frames - 1))",
       "value": "rpm 0..1, starboard",
       "pivot": [
-        21,
-        21
+        24,
+        24
       ],
       "sweep_deg": [
         -120,
