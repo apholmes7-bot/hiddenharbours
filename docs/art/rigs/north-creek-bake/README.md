@@ -32,8 +32,12 @@ Into `Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/`:
 
 - `NmcCreek_<piece>_d<dir>_<options hash>.png`: the piece by day, lights off. 32 px a metre, point filter, no outline.
   The pivot is the piece's origin on its ground.
-- `..._glow.png`, only for a piece with lights: the pixels its lit windows and lanterns change at night, at the same
-  size and pivot. It is meant to be shown over the sprite from dusk. No runtime part shows it yet.
+- `..._glow.png`, only for a piece with window glass: that glass lit warm in three flat steps and nothing else, at the
+  same size and pivot. It is meant to be shown over the sprite from dusk. No runtime part shows it yet. Lamps, sign
+  light, fire and pools of light are not painted: each sprite's `lamps` in the manifest gives every lamp's place, in the
+  piece's metres and in pixels on the sprite, and the game hangs a light there.
+- Every picture is flattened after it is lit: a pixel with no neighbour of its own colour takes the commonest colour
+  round it, so there is no dither and no speckle. The check holds this (`look.flat_tones`).
 - `NmcNorthCreek.sprites.json`: the manifest. It pins the record and every rig file by sha256, lists each sprite's size,
   pivot and pixel hash, and maps every piece id to its sprite, ground point and sort line. Rows that come from kits
   baked elsewhere (the dory, the two trucks) are listed under `notBakedHere` with the reason.

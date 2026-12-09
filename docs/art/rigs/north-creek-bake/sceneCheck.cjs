@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const L = require('./bakeLib.cjs'), SB = require('./sceneBake.cjs');
 const OLD_OUTLINE = '#1a1c22';              // the retired keyline's colour (ADR 0031)
+const LONE_SHARE = 0.001;      // one pixel in a thousand may stand alone (a lone pixel on a one-pixel line end has no neighbour to join)
 const RING_SHARE = 0.5, RING_LUMA = 48;     // a ring: one colour this dark on more than half of a silhouette's edge
 const MAX_SIDE = 2048;                      // the sprite .meta's maxTextureSize: a larger picture would be scaled on import (a mixel)
 const luma = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -28,7 +29,7 @@ function check(cfg, o) { o = o || {}; let n = 0, bad = 0; const lines = [], row 
   row(committed.notBakedHere.every(q => q.why && q.why.length > 10), 'manifest.elsewhere_reasons', [...new Set(committed.notBakedHere.map(q => q.piece))].join(', ') || 'none');
   const names = new Set(committed.sprites.map(s => s.sprite));
   row(names.size === committed.sprites.length && committed.placements.every(p => names.has(p.sprite)), 'manifest.sprites_named', committed.sprites.length + ' sprites, each placement names one');
-  row(JSON.stringify(committed.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.ids])) === JSON.stringify(fresh.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.ids])),
+  row(JSON.stringify(committed.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.era, s.lamps, s.strings, s.ids])) === JSON.stringify(fresh.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.era, s.lamps, s.strings, s.ids])),
     'bake.consistent', 'a fresh render gives every committed sprite: name, size, pivot, pixels, glow, ids');
   const again = SB.bake(cfg, { write: false, quiet: true });
   row(JSON.stringify(again.sprites.map(s => s.rgbaSha256)) === JSON.stringify(R.sprites.map(s => s.rgbaSha256)), 'bake.repeats', 'two renders, the same pixels');
@@ -52,6 +53,23 @@ function check(cfg, o) { o = o || {}; let n = 0, bad = 0; const lines = [], row 
   row(sizeOk, 'look.one_texel_size', 'no picture over ' + MAX_SIDE + ' px a side, so none is scaled on import; all drawn at 32 px a metre');
   row(oldOk, 'look.no_old_outline', 'no silhouette edge pixel is ' + OLD_OUTLINE + ' or the light pass’s keyline ' + ctx.CoastalPass.light.KEYLINE);
   row(ringOk, 'look.no_ring', 'no dark colour rings a silhouette (the most: ' + (worst.share * 100).toFixed(0) + '% ' + worst.s + '; the limit ' + RING_SHARE * 100 + '%)');
+  /* flat tones: a pixel with no 4-neighbour of its own colour is a dot; the bake leaves none but a lone pixel no neighbour can absorb */
+  let lone = 0, opaque = 0, worstLone = { n: 0, s: '' }, glowOk = true; const STEPS = new Set(SB.GLOW_STEPS.map(c => c.join(',')));
+  for (const s of R.sprites) { const c = s.px.c, w = c.w, h = c.h, a = c.rgba; let n = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!a[i + 3]) continue; opaque++; let same = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = (Y * w + X) * 4; if (a[j + 3] && a[j] === a[i] && a[j + 1] === a[i + 1] && a[j + 2] === a[i + 2]) same++; }
+      if (!same) n++; }
+    lone += n; if (n / (w * h) > worstLone.n) worstLone = { n: n / (w * h), s: s.sprite };
+    // a picture another kit draws keeps that kit's warm-glass tones (cfg.drawnElsewhere[sprite].glowTones)
+    const tones = s.drawnBy ? new Set(cfg.drawnElsewhere[s.sprite].glowTones.map(h => L.hexRgb(h).join(','))) : STEPS;
+    if (s.px.glow) { const g = s.px.glow; for (let i = 0; i < g.length; i += 4) if (g[i + 3] && !tones.has(g[i] + ',' + g[i + 1] + ',' + g[i + 2])) { glowOk = false; why.push(s.sprite + ' glow ' + g[i] + ',' + g[i + 1] + ',' + g[i + 2]); break; } } }
+  row(lone / opaque <= LONE_SHARE, 'look.flat_tones', 'lone pixels: ' + lone + ' of ' + opaque + ' (' + (lone / opaque * 100).toFixed(3) + '%; the limit ' + LONE_SHARE * 100 + '%); no dither, no speckle');
+  row(glowOk, 'look.glow_glass_only', 'every glow pixel is window glass in one of ' + STEPS.size + ' warm flat steps; no lamp, sign light or pool of light is painted');
+  const HEX = /^#[0-9a-f]{6}$/i, lampOk = (l) => l.at.length === 3 && l.px.length === 2 && SB.LAMP_KINDS.includes(l.kind) && HEX.test(l.colour), strOk = (t) => t.from.length === 3 && t.to.length === 3 && t.fromPx.length === 2 && t.toPx.length === 2 && t.bulbs >= 2 && t.colours.length > 0 && t.colours.every(c => HEX.test(c)) && SB.LAMP_KINDS.includes(t.kind);
+  row(R.sprites.every(s => s.lamps.every(lampOk)), 'lights.lamps_recorded', R.sprites.reduce((n, s) => n + s.lamps.length, 0) + ' lamps, each a position on its sprite with a kind and a colour');
+  const withEra = R.sprites.filter(s => s.era);
+  row(withEra.length > 0 && withEra.every(s => SB.ERA_LIGHT[s.era] && s.lamps.every(l => SB.ERA_LIGHT[s.era].includes(l.kind))), 'lights.era', withEra.length + ' building and trailer pictures carry an era (' + [...new Set(withEra.map(s => s.era))].sort().join(', ') + '), and no lamp is newer than its building');
+  row(R.sprites.every(s => s.strings.every(strOk)), 'lights.strings_recorded', R.sprites.reduce((n, s) => n + s.strings.length, 0) + ' strings of bulbs, each two ends, a bulb count and a repeating colour list');
   const folder = fs.readdirSync(cfg.out).filter(f => !f.endsWith('.meta')), want = new Set(committed.sprites.flatMap(s => s.glow ? [s.file, s.glow] : [s.file]).concat([cfg.manifest]));
   row(folder.every(f => want.has(f)) && folder.length === want.size, 'files.no_strays', folder.length + ' files in the art folder, each one the manifest’s');
 

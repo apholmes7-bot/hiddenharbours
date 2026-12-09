@@ -69,6 +69,9 @@ namespace HiddenHarbours.App.Editor
             public string DefPath;
             public List<PieceLight> Lights = new List<PieceLight>();
             public string GlowPath;
+            /// <summary>The lit-window overlay as a sprite (same rect and pivot as <see cref="Sprite"/>), drawn over the
+            /// night's darkness when the fittings place lit glass; null when the row has no overlay.</summary>
+            public Sprite Glow;
             public DeckStrip Deck;
         }
 
@@ -496,7 +499,10 @@ namespace HiddenHarbours.App.Editor
                     SortY = m.DeckBox.HasValue ? row.At.y + DeckFarEdge(m.DeckBox.Value, row.Dir)
                         : m.HasSortY ? m.SortY : row.HasSortY ? row.SortY : row.At.y,
                     GlowPath = m.GlowPath, Deck = m.Deck,
+                    Glow = m.GlowPath == null ? null : LoadSprite(m.GlowPath, Path.GetFileNameWithoutExtension(m.GlowPath), 0),
                 };
+                if (r.Glow != null && (r.Glow.rect.size != r.Sprite.rect.size || r.Glow.pivot != r.Sprite.pivot))
+                    throw new Refusal($"{Step}: {row.Id}'s lit-window overlay is not its day picture's size and ground point.");
                 r.Lights.AddRange(m.Lights);
                 IEnumerable<Vector2[]> walls = m.Parapets == null ? m.Walls : m.Walls.Concat(ParapetsOverLand(row, m.Parapets));
                 foreach (Vector2[] wall in walls)
@@ -591,6 +597,18 @@ namespace HiddenHarbours.App.Editor
             return plans;
         }
 
+        /// <summary>The name of a placed row's lit-glass child (its lit-window overlay at night).</summary>
+        public const string LitGlassName = "litGlass";
+
+        /// <summary>A component's text with its <c>m_Enabled</c> off (the first one, the component's own).</summary>
+        static string Hidden(string componentYaml)
+        {
+            const string on = "\n  m_Enabled: 1\n";
+            int at = componentYaml.IndexOf(on, StringComparison.Ordinal);
+            if (at < 0) throw new Refusal($"{Step}: a component with no enabled flag to clear.");
+            return componentYaml.Substring(0, at) + "\n  m_Enabled: 0\n" + componentYaml.Substring(at + on.Length);
+        }
+
         /// <summary>One scene's root, whole: a re-plan on what it wrote is empty.</summary>
         public static LayerPatch PlaceScene(SceneYaml scene, ScenePlan plan)
         {
@@ -605,6 +623,7 @@ namespace HiddenHarbours.App.Editor
             ScriptRef sortScript = W.Script("Assets/_Project/Code/Art/YSortSprite.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.YSortSprite");
             ScriptRef dayNight = W.Script("Assets/_Project/Code/Art/CottageDayNight.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.CottageDayNight");
             ScriptRef source = W.Script("Assets/_Project/Code/Art/SetPiecePlacement.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.SetPiecePlacement");
+            ScriptRef nightGlass = W.Script("Assets/_Project/Code/Art/NightGlass.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.NightGlass");
             KeySceneFittingsDef fittings = Fittings();
             foreach (var (row, art) in plan.Placed)
             {
@@ -639,6 +658,19 @@ namespace HiddenHarbours.App.Editor
                         "  _placementId: " + row.Id, "  _rigDir: " + row.Dir.ToString(CultureInfo.InvariantCulture) })));
                 }
                 List<long> fitted = PlaceFittings(row, art, pt, Alloc, parts, fittings);
+                if (fittings.PlaceLitGlass && art.Glow != null)
+                {
+                    // The lit panes: the overlay over the night's darkness from dusk (NightGlass), hidden in the scene
+                    // file so the editor shows the day.
+                    string key = row.Id + "/glass";
+                    long gg = Alloc(key + "/go"), gt = Alloc(key + "/tr"), gr = Alloc(key + "/sprite"), gn = Alloc(key + "/night");
+                    fitted.Add(gt);
+                    parts.Add((key + "/go", W.GameObjectYaml(gg, LitGlassName, new[] { gt, gr, gn })));
+                    parts.Add((key + "/tr", W.TransformYaml(gt, gg, Vector2.zero, Array.Empty<long>(), pt)));
+                    parts.Add((key + "/sprite", Hidden(W.SpriteRendererYaml(gr, gg, material, W.SpriteAsset(art.Glow), SceneLight.MaxSortingOrder))));
+                    parts.Add((key + "/night", W.MonoBehaviourYaml(gn, gg, nightGlass, new[] {
+                        "  _glass: {fileID: " + gr.ToString(CultureInfo.InvariantCulture) + "}" })));
+                }
                 wanted.Add((row.Id + "/go", W.GameObjectYaml(pg, row.Id, comps)));
                 wanted.Add((row.Id + "/tr", W.TransformYaml(pt, pg, row.At, fitted, tr)));
                 wanted.AddRange(parts);

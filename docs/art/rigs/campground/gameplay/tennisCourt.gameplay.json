@@ -9,6 +9,7 @@
    "sprite": "NmcCamp_tennisCourt_d4_4f53cda1",
    "dir": 4,
    "options": {},
+   "era": "contemporary",
    "foot": [
     -8.25,
     9.45,
@@ -21,49 +22,53 @@
    "lights": [
     {
      "at": [
-      -4.95,
-      -7.5,
-      6.6
+      -6.65,
+      -7.81,
+      6.74
      ],
+     "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
     {
      "at": [
-      4.95,
-      -7.5,
-      6.6
+      6.65,
+      -7.81,
+      6.74
      ],
+     "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
     {
      "at": [
-      -4.95,
-      7.5,
-      6.6
+      -6.65,
+      7.19,
+      6.74
      ],
+     "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     },
     {
      "at": [
-      4.95,
-      7.5,
-      6.6
+      6.65,
+      7.19,
+      6.74
      ],
+     "kind": "metal halide",
      "colour": "#f6f0dc",
-     "reachM": 9,
-     "intensity": 0.7,
+     "reachM": 13.3,
+     "intensity": 0.321,
      "when": "dusk",
      "castsShadows": true
     }

@@ -56,6 +56,20 @@ namespace HiddenHarbours.World
         [Min(1)] public int MaxGlowsPerPiece = 3;
         [Tooltip("A cluster smaller than this many lit pixels is a glint, not a window, and lights nothing.")]
         [Min(1)] public int MinGlowPixels = 24;
+        [Tooltip("Stand a window glow at the foot of the wall below its window (the nearest front face of the piece's " +
+                 "own wall blocks under the lit cluster), not at the lowest drawn pixel below it. A house drawn with its " +
+                 "terrace, garden and shore would otherwise throw its window light onto the shore. A cluster with no " +
+                 "wall below it keeps the lowest drawn pixel.")]
+        public bool WindowGlowFootAtWalls = true;
+        [Tooltip("A window glow whose foot is nearer than this, metres, to one of the piece's own lamps is not placed: " +
+                 "that ground is already the lamp's, and a second pool on it is a hot spot. Zero places every glow.")]
+        [Min(0f)] public float WindowGlowLampClearanceMetres = 2.5f;
+
+        [Header("Lit glass at night (the bake's lit-window overlays)")]
+        [Tooltip("Draw each piece's lit-window overlay over the night's darkness from dusk to dawn (NightGlass), so its " +
+                 "panes glow. Off: the panes stay as dark as the wall under the night and only the spill on the ground " +
+                 "shows.")]
+        public bool PlaceLitGlass = true;
 
         [Header("Walk strips (decks over water and mud)")]
         [Tooltip("The kit sidecars' walk words that mean a standable deck. A deck whose anchors give its shore end, far " +

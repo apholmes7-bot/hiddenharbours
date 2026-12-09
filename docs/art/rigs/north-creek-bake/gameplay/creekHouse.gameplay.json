@@ -1677,6 +1677,7 @@
      ]
     }
    },
+   "era": "contemporary",
    "foot": [
     -7,
     13.5,
@@ -1709,6 +1710,21 @@
    },
    "sortN": -5.8,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      0.825,
+      -4.62,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -1719,8 +1735,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -2938,6 +2954,7 @@
      ]
     }
    },
+   "era": "rustic",
    "foot": [
     -6,
     10.2,
@@ -2964,6 +2981,21 @@
    },
    "sortN": -4.25,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      0.825,
+      -4.37,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -2974,8 +3006,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -4443,6 +4475,7 @@
      ]
     }
    },
+   "era": "contemporary",
    "foot": [
     -9.6,
     12.6,
@@ -4475,6 +4508,21 @@
    },
    "sortN": -6,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      0.825,
+      -4.87,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -4485,8 +4533,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -6133,6 +6181,7 @@
      ]
     }
    },
+   "era": "contemporary",
    "foot": [
     -13.6,
     7.5,
@@ -6165,6 +6214,21 @@
    },
    "sortN": -5.4,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      0.825,
+      -4.87,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -6175,8 +6239,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -7228,6 +7292,7 @@
      ]
     }
    },
+   "era": "rustic",
    "foot": [
     -13.8,
     6.5,
@@ -7254,6 +7319,34 @@
    },
    "sortN": -4.75,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      -0.825,
+      4.87,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    },
+    {
+     "at": [
+      12.525,
+      -4.37,
+      1.35
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -7264,8 +7357,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -8056,6 +8149,7 @@
      ]
     }
    },
+   "era": "rustic",
    "foot": [
     -5.5,
     5.5,
@@ -8076,6 +8170,21 @@
    },
    "sortN": -4.5,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      -0.825,
+      4.62,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -8086,8 +8195,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -9120,6 +9229,7 @@
      ]
     }
    },
+   "era": "rustic",
    "foot": [
     -6,
     11.6,
@@ -9146,6 +9256,34 @@
    },
    "sortN": -4.75,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      -0.825,
+      4.87,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    },
+    {
+     "at": [
+      -7.975,
+      -4.87,
+      1.4
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -9156,8 +9294,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   },
   {
@@ -9564,6 +9702,7 @@
      ]
     }
    },
+   "era": "rustic",
    "foot": [
     -3,
     3,
@@ -9584,6 +9723,21 @@
    },
    "sortN": -3.5,
    "lights": [],
+   "lanterns": [
+    {
+     "at": [
+      3.12,
+      2.525,
+      1.75
+     ],
+     "kind": "incandescent",
+     "colour": "#ffcf86",
+     "reachM": 3.4,
+     "intensity": 0.75,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
    "anchors": {
     "door": [
      0,
@@ -9594,8 +9748,8 @@
    },
    "residence": {
     "door": true,
-    "windows": "every sash and pane is glass with its own light (the _glow sprite)",
-    "interior": "none drawn: the kit has no section of these houses"
+    "windows": "every sash and pane is glass that lights warm after dark (the _glow sprite)",
+    "interior": "none for now"
    }
   }
  ]

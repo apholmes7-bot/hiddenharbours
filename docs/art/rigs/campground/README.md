@@ -24,10 +24,17 @@ node docs/art/rigs/campground/contact-sheet.cjs
 Output goes to `Assets/_Project/Art/Sprites/NineMileCreek/Campground/` with the manifest `NmcCampground.sprites.json`.
 The file layout, the glow sprites and the rules the check holds are those of `../north-creek-bake/README.md`.
 
+Five pictures are drawn by `../nmc-missing-buildings-kit/` and only read here (`drawnElsewhere` in `bake.cjs`; their manifest
+entries carry `drawnBy`): the comfort station, the tennis court and the trailers at a6, a10 and a24. That kit writes them into
+this folder under these sprites' names and keeps their metas; this bake writes neither picture nor meta for them, and the
+court's floodlights come from that kit's sidecar. Run `node docs/art/rigs/nmc-missing-buildings-kit/bake.cjs` first.
+
 ## Known limits
 
-- The three aluminium trailers come from `../camper-iso-kit/camperIsoRig.js` at the record's options. That rig shades
-  with an ordered dither, as the St Peters camper does. It is not changed here.
-- The comfort station's door signs and the lamp over each sit under its porch roof, so the fixed camera does not see
-  them. Its sprite has no glow.
+- The three aluminium trailers' pictures are the missing buildings kit's; `../camper-iso-kit/camperIsoRig.js` still renders
+  them at the record's options (its `flat` mode) for their frame, lamps and glass, so their recorded porch lamps are the
+  rig's, a few pixels from where the replacement draws them.
+- The comfort station's picture is the missing buildings kit's, with lit glass and a glow; its recorded lamps are still the
+  set pieces kit's porch-beam lamps.
+- A tent has no glow sprite: lit canvas is not window glass. The pop-up trailer's mesh panels are its windows.
 - Camp chairs are baked one sprite a ring (count, radius, first angle, fabrics), so 31 rings are 31 sprites.

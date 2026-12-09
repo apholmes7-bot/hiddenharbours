@@ -13,6 +13,7 @@
     "paint": "avocado",
     "mat": "canvasT"
    },
+   "era": "mid",
    "foot": [
     -4.22,
     5.49,
@@ -37,6 +38,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -65,6 +67,7 @@
     "paint": "teal",
     "mat": "flyR"
    },
+   "era": "mid",
    "foot": [
     -3.22,
     4.49,
@@ -89,6 +92,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -117,6 +121,7 @@
     "paint": "burgundy",
     "mat": "canvasT"
    },
+   "era": "mid",
    "foot": [
     -4.82,
     6.09,
@@ -141,6 +146,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -169,6 +175,7 @@
     "paint": "sky",
     "mat": "flyGr"
    },
+   "era": "mid",
    "foot": [
     -3.22,
     4.49,
@@ -193,6 +200,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -221,6 +229,7 @@
     "paint": "butter",
     "mat": "canvasB"
    },
+   "era": "mid",
    "foot": [
     -4.22,
     5.49,
@@ -245,6 +254,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -273,6 +283,7 @@
     "paint": "mint",
     "mat": "canvasG"
    },
+   "era": "mid",
    "foot": [
     -3.62,
     5.74,
@@ -297,6 +308,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,

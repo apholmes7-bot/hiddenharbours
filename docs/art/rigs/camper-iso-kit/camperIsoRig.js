@@ -576,7 +576,7 @@
           if(deff<zbuf[i]){ zbuf[i]=deff; dep[i]=d; nbuf[i]=f.mat;
             let fi = vfi ? (w0*vfi[ia]+w1*vfi[ib]+w2*vfi[ic]) : fidx;
             if(tex&&uv){ const uu=w0*ua[0]+w1*ub[0]+w2*uc[0], vv=w0*ua[1]+w1*ub[1]+w2*uc[1]; fi+=tex(uu,vv); }
-            let idx; if(flat){ idx=Math.round(fi); } else { const base=Math.floor(fi); idx=base+((fi-base)>BAYER[x&3][y&3]?1:0); }
+            let idx; if(flat||s.flat){ idx=Math.round(fi); } else { const base=Math.floor(fi); idx=base+((fi-base)>BAYER[x&3][y&3]?1:0); }
             idx=Math.max(0,Math.min(ramp.length-1,idx)); rbuf[i]=ramp; ibuf[i]=idx; } }
       }
     }
@@ -588,7 +588,7 @@
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!rbuf[i]) continue;
       for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx,ny=y+dy; if(nx>=W||ny>=H) continue; const j=ny*W+nx; if(!rbuf[j]) continue;
         if(Math.abs(dep[i]-dep[j])>EDGE){ const far=dep[i]>dep[j]?i:j; out[far]=rbuf[far][Math.max(0,ibuf[far]-2)]; } } }
-    if(s.weather>0.02){ const rnd=mulberry32(4471|((s.V.ft*97)|0));
+    if(s.weather>0.02 && !s.flat){ const rnd=mulberry32(4471|((s.V.ft*97)|0));
       for(let i=0;i<N;i++){ const m=nbuf[i]; if(!m||!rbuf[i]) continue;
         if((m==='skin'||m==='galv'||m==='iron'||m==='canvas') && rnd()<s.weather*0.05)
           out[i]=rbuf[i][Math.max(0,ibuf[i]-1)]; } }
@@ -611,9 +611,15 @@
   }
 
   function render(dir, opts){ opts=(typeof opts==='number')?{elev:opts}:(opts||{});
-    const s=resolve(opts), B=camBasis({dir,elev:opts.elev});
+    const s=resolve(opts), B=camBasis({dir,elev:opts.elev}); s.flat=!!opts.flat;   // flat: whole ramp steps, no ordered dither, no weather fleck
     return toRGBA(post(paint(build(s), B, makeMats(s), s), s));
   }
+  // the window glass of a facing, one byte a cell pixel (1 = glass on top), for a night picture that lights glass and nothing else
+  function glassMask(dir, opts){ opts=opts||{}; const s=resolve(opts), B=camBasis({dir,elev:opts.elev}); s.flat=true;
+    const nb=paint(build(s), B, makeMats(s), s).nbuf, m=new Uint8Array(W*H); for(let i=0;i<W*H;i++) if(nb[i]==='glass') m[i]=1; return m; }
+  // the porch lamp, in the rig's own metres and on the cell: the game hangs its light here, the pictures do not paint one
+  function lamps(dir, opts){ opts=opts||{}; const s=resolve(opts), V=s.V, D=V.door, p=[V.halfW*0.90+0.02, D.y1+0.16, D.z1-0.01], q=project(dir||0,p,opts.elev);
+    return [{ id:'porch', p, x:q.x, y:q.y }]; }
   // the enter cue, baked: n frames of the door + step, swing 0 -> 1
   function frames(dir, n, opts){ n=n||8; const out=[];
     for(let i=0;i<n;i++) out.push(render(dir, Object.assign({}, opts, { swing:i/(n-1) })));
@@ -705,7 +711,7 @@
   root.CamperIso = { W, H, PX, DIRS:8, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'],
     SKIN, BODY, TRIM, IRON, GALV, RUBBER, CHROME, CANVAS, WOOD, GLASSD, GLASSN, KEY,
-    VARIANTS, PRESETS, LAYOUT, list, dims, resolve, render, frames, anchors, project, gameplayGeometry,
+    VARIANTS, PRESETS, LAYOUT, list, dims, resolve, render, frames, anchors, project, gameplayGeometry, glassMask, lamps,
     /* THE LOFT, published. camperInteriorRig.js builds the room inside this shell and MUST measure
        against these exact functions — a re-derived profile is how an interior drifts off its body. */
     loft:{ NTOP, NBOT, ringPt, prof, profAtY, skinHW, interiorHW, stations, fitOut, NR,

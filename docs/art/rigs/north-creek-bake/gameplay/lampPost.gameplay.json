@@ -34,6 +34,7 @@
       0,
       2.3
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 5.5,
      "intensity": 0.85,

@@ -288,9 +288,37 @@ namespace HiddenHarbours.App.Editor
             finally { UnityEngine.Object.DestroyImmediate(t); }
         }
 
+        /// <summary>
+        /// The foot of the wall below a window, metres in the piece's shown frame from its ground point: of the wall blocks
+        /// whose span holds <paramref name="x"/>, each block's front face there (its lowest edge crossing), and of those at
+        /// or below <paramref name="below"/> the one nearest it. Null when no block stands under the window. Pure.
+        /// </summary>
+        public static float? WallFootMetres(IReadOnlyList<Vector2[]> walls, float x, float below)
+        {
+            float? best = null;
+            if (walls == null) return null;
+            foreach (Vector2[] wall in walls)
+            {
+                if (wall == null || wall.Length < 3) continue;
+                float? front = null;
+                for (int i = 0; i < wall.Length; i++)
+                {
+                    Vector2 a = wall[i], b = wall[(i + 1) % wall.Length];
+                    if (Mathf.Approximately(a.x, b.x) || x < Mathf.Min(a.x, b.x) || x > Mathf.Max(a.x, b.x)) continue;
+                    float y = Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
+                    if (front == null || y < front.Value) front = y;
+                }
+                if (front == null || front.Value > below) continue;
+                if (best == null || front.Value > best.Value) best = front;
+            }
+            return best;
+        }
+
         /// <summary>The window spills of one piece: each lit cluster of <paramref name="overlayPath"/>, standing at the foot
-        /// of the day picture's silhouette below it.</summary>
-        public static List<GlowSite> GlowSites(string overlayPath, Sprite day, KeySceneFittingsDef fittings, string rowId)
+        /// of the wall below it (<see cref="WallFootMetres"/>, when the fittings ask and <paramref name="walls"/> has one
+        /// there), else at the foot of the day picture's silhouette below it.</summary>
+        public static List<GlowSite> GlowSites(string overlayPath, Sprite day, KeySceneFittingsDef fittings, string rowId,
+            IReadOnlyList<Vector2[]> walls = null)
         {
             string dayPath = AssetDatabase.GetAssetPath(day);
             var glow = Picture(overlayPath);
@@ -312,6 +340,9 @@ namespace HiddenHarbours.App.Editor
                 int x = Mathf.Clamp(Mathf.RoundToInt(c.X), 0, pic.w - 1), top = Mathf.Clamp(Mathf.RoundToInt(c.Y), 0, pic.h - 1);
                 int foot = FootRow(drawn, pic.w, x, top);
                 float footY = foot < 0 ? pivot.y : foot;
+                float? wallFoot = fittings.WindowGlowFootAtWalls
+                    ? WallFootMetres(walls, (c.X - pivot.x) / ppu, (c.Y - pivot.y) / ppu) : null;
+                if (wallFoot.HasValue) footY = pivot.y + wallFoot.Value * ppu;
                 sites.Add(new GlowSite
                 {
                     Foot = new Vector2((c.X - pivot.x) / ppu, (footY - pivot.y) / ppu),
@@ -320,6 +351,14 @@ namespace HiddenHarbours.App.Editor
                 });
             }
             return sites;
+        }
+
+        /// <summary>The spills whose foot is at least <paramref name="clearance"/> metres from every one of the piece's own
+        /// lamps (zero keeps them all): a spill on a lamp's ground doubles its pool into a hot spot. Pure.</summary>
+        public static List<GlowSite> ClearOfLamps(List<GlowSite> sites, IReadOnlyList<Vector2> lampFeet, float clearance)
+        {
+            if (clearance <= 0f || lampFeet == null || lampFeet.Count == 0) return sites;
+            return sites.Where(s => lampFeet.All(f => (s.Foot - f).sqrMagnitude >= clearance * clearance)).ToList();
         }
 
         // ---- writing -------------------------------------------------------------------------------------------------------
@@ -349,9 +388,11 @@ namespace HiddenHarbours.App.Editor
             }
 
             int lamp = 0;
+            var lampFeet = new List<Vector2>();
             foreach (PieceLight pl in art.Lights)
             {
                 if (!Lit(pl, fittings, row.Id)) continue;
+                lampFeet.Add(pl.Offset);
                 KeySceneFittingsDef.LampLook look = fittings.LookFor(pl.Colour)
                     ?? throw new Refusal($"{Step}: {row.Id}: a light coloured '{pl.Colour}' ({pl.From}), which {FittingsPath} gives no look.");
                 LightPresets.Kind kind = PresetNamed(look.Preset, FittingsPath + " " + look.Colour);
@@ -366,7 +407,8 @@ namespace HiddenHarbours.App.Editor
             {
                 LightPresets.Kind kind = PresetNamed(fittings.WindowGlowPreset, FittingsPath + " window glow");
                 float reach = fittings.WindowGlowReachMetres > 0f ? fittings.WindowGlowReachMetres : LightPresets.ReachMetres(kind);
-                List<GlowSite> sites = GlowSites(art.GlowPath, art.Sprite, fittings, row.Id);
+                List<GlowSite> sites = ClearOfLamps(GlowSites(art.GlowPath, art.Sprite, fittings, row.Id, art.Walls), lampFeet,
+                    fittings.WindowGlowLampClearanceMetres);
                 for (int i = 0; i < sites.Count; i++)
                     Light(row.Id + "/glow" + i, "windowGlow_" + i, sites[i].Foot, kind, 0f, drawsBloom: false, fittings.WindowGlowCastsShadows,
                         sites[i].Rise / IsoGround.HeightScale, sites[i].Rise, reach, fittings.WindowGlowIntensityScale);

@@ -17,9 +17,11 @@
   'use strict';
   const NS = root.NmcStores; if (!NS) throw new Error('nmcCampKit.js: load nmcStores.js first');
   const { md, hsh, TEX, F, box, flat, stick, cyl, fbox, lamp } = NS.lib, B = NS.B, K = NS.KINDS, fl = Math.floor, PI = Math.PI;
-  const WARM = '#ffcf86', COURT = '#f6f0dc', POOLC = '#8fe0ff', DOORC = '#ffc774';
+  const WARM = '#ffcf86', COURT = '#f6f0dc', POOLC = '#8fe0ff', DOORC = '#ffc774';      // incandescent, the court's warm-white incandescent floods, the pool's old sealed lamp as it shows through the water, incandescent
+  const PATIO = { colours: ['#ff5a4d', '#ffd24a', '#59c96b', '#4d9bff'], spacing: 0.45, drop: 0.12 };      // the pool house's string of coloured bulbs: its repeating colours, metres a bulb, how far under the eave it hangs
 
   // ---- ramps, dark to light; a name already in the table is left as it is -------------------------------------------------------------------
+  const GRAVEL = { cell: 0.19, dark: 0.2 };      // a tent pad's gravel: patch size in metres, the share of darker patches
   const RAMPS = {
     canvasT: ['#6b5a3e', '#84704e', '#9d8760', '#b49e75', '#c8b48c', '#d9c8a4'], canvasB: ['#1f3550', '#294566', '#35577d', '#446a93', '#567ea8', '#6c93bb'],
     canvasG: ['#27402b', '#335237', '#406445', '#4f7754', '#608a65', '#749d78'], flyR: ['#5c1a17', '#78221d', '#942c25', '#ae3a30', '#c44d40', '#d66657'],
@@ -37,7 +39,7 @@
     poolW: ['#1b6f86', '#23869d', '#2e9db3', '#3db3c6', '#55c6d5', '#74d6e1'], poolDeep: ['#134f6d', '#196383', '#207898', '#2a8dab', '#37a1bc', '#4ab4ca'],
     poolTile: ['#3d6f86', '#4c849b', '#5d99af', '#71adc1', '#89c0d0', '#a4d1dd'], poolCope: ['#8b887c', '#a3a094', '#bab7ab', '#cfccc0', '#e0ddd2', '#eeebe2'],
     poolDeck: ['#77756c', '#8c8a80', '#a19f95', '#b5b3a9', '#c8c6bc', '#d9d7ce'], courtB: ['#234a70', '#2c5c88', '#376f9f', '#4582b4', '#5796c6', '#6daad5'],
-    courtG: ['#234f36', '#2c6143', '#377451', '#448760', '#539a71', '#66ad84'], courtBlack: ['#17191b', '#1e2123', '#26292c', '#2f3336', '#393d41', '#44494d'],
+    courtG: ['#234f36', '#2c6143', '#377451', '#448760', '#539a71', '#66ad84'], courtBlack: ['#17191b', '#1e2123', '#26292c', '#2f3336', '#393d41', '#44494d'], courtFence: ['#5d686b', '#6b7679', '#7a8588', '#8a9497', '#9aa3a6', '#aab2b5'],
     campRoofG: ['#22352e', '#2b443a', '#365347', '#426355', '#4f7464', '#5d8574'], campClap: ['#868a85', '#9fa39d', '#b8bcb5', '#ced1ca', '#dfe1da', '#edeee8'],
   };
   for (const k in RAMPS) if (!NS.RAMP[k]) NS.RAMP[k] = RAMPS[k];
@@ -47,7 +49,7 @@
     campSeam: (u, v) => md(u, 0.9) < 0.035 ? -1 : 0,                                              // a tent's sewn panels
     campClap: (u, v) => md(v, 0.15) < 0.03 ? -1 : 0,
     campShingle: (u, v) => { const r = fl(v / 0.2), uo = u + (r & 1) * 0.16; if (md(v, 0.2) < 0.035) return -1; const h = hsh(fl(uo / 0.32), r, 301); return h > 0.86 ? 1 : h < 0.2 ? -1 : 0; },
-    campGravel: (u, v) => { const h = hsh(fl(u / 0.09), fl(v / 0.09), 302); return h > 0.9 ? 1 : h < 0.14 ? -1 : 0; },
+    campGravel: (u, v) => hsh(fl(u / GRAVEL.cell), fl(v / GRAVEL.cell), 302) < GRAVEL.dark ? -1 : 0,      // two tones, in patches of a cell (6 x 4 px) or more
     campDeck: (u, v) => (md(u, 1.5) < 0.03 || md(v, 1.5) < 0.03) ? -1 : 0,                        // a broom-finished slab's joints
     campTile: (u, v) => (md(u, 0.3) < 0.035 || md(v, 0.3) < 0.035) ? 1 : 0,
     campPicket: (u, v) => md(u, 0.19) < 0.075 ? -2 : 0,                                           // pickets with the light between them
@@ -166,9 +168,9 @@
       const Sf = s > 0 ? P(-iw) : [[b, -iw, zb], [a, -iw, zb], [a, -iw, zr], [b, -iw, ze]], Nf = s > 0 ? [[b, iw, zb], [a, iw, zb], [a, iw, zr], [b, iw, ze]] : [[a, iw, zb], [b, iw, zb], [b, iw, ze], [a, iw, zr]];
       F(C, Sf, cm, { tag: 'tent.bunk' }); F(C, Nf, cm, { tag: 'tent.bunk' }); const top = [[a, -iw, zr], [b, -iw, ze], [b, iw, ze], [a, iw, zr]]; F(C, s > 0 ? top : top.slice().reverse(), cm, { tag: 'tent.bunk', b: 1 });
       const end = [[b, -iw, zb], [b, iw, zb], [b, iw, ze], [b, -iw, ze]]; F(C, s > 0 ? end : end.slice().reverse(), cm, { tag: 'tent.bunk', tex: TEX.campSeam, uv: [[-iw, zb], [iw, zb], [iw, ze], [-iw, ze]] });
-      const em = 'win:' + (C.win++), ms = [[lo + 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.5], [lo + 0.25, -iw - 0.012, zb + 0.5]]; F(C, ms, 'campMesh', { tag: 'tent.mesh', em }); F(C, ms.map(p => [p[0], -p[1], p[2]]).reverse(), 'campMesh', { tag: 'tent.mesh', em }); }
-    const S = face('S', QC), N = face('N', QC); for (const [a, b] of [[e0 + 0.3, D.eD - 0.6], [D.eD + 0.6, e1 - 0.3]]) { const em = 'win:' + (C.win++); F(C, [S(a, zBox + 0.22, 0.012), S(b, zBox + 0.22, 0.012), S(b, zt - 0.34, 0.012), S(a, zt - 0.34, 0.012)], 'campMesh', { tag: 'tent.mesh', em }); }
-    { const em = 'win:' + (C.win++); F(C, [N(e0 + 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zt - 0.34, 0.012), N(e0 + 0.4, zt - 0.34, 0.012)], 'campMesh', { tag: 'tent.mesh', em }); }
+      const em = 'win:' + (C.win++), ms = [[lo + 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.5], [lo + 0.25, -iw - 0.012, zb + 0.5]]; F(C, ms, 'campMesh', { tag: 'win.mesh', em }); F(C, ms.map(p => [p[0], -p[1], p[2]]).reverse(), 'campMesh', { tag: 'win.mesh', em }); }
+    const S = face('S', QC), N = face('N', QC); for (const [a, b] of [[e0 + 0.3, D.eD - 0.6], [D.eD + 0.6, e1 - 0.3]]) { const em = 'win:' + (C.win++); F(C, [S(a, zBox + 0.22, 0.012), S(b, zBox + 0.22, 0.012), S(b, zt - 0.34, 0.012), S(a, zt - 0.34, 0.012)], 'campMesh', { tag: 'win.mesh', em }); }
+    { const em = 'win:' + (C.win++); F(C, [N(e0 + 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zt - 0.34, 0.012), N(e0 + 0.4, zt - 0.34, 0.012)], 'campMesh', { tag: 'win.mesh', em }); }
     // the door: a low panel in the box and a canvas half over it; the lamp on the roof's edge
     const M = face('S', Q); fbox(C, M, D.eD - 0.3, D.eD + 0.3, zf, zBox, 0, 0.03, 'campWhite', { tag: 'door.leaf' }); fbox(C, (u, z, off) => S(u, z, off), D.eD - 0.3, D.eD + 0.3, zBox, zt - 0.2, 0, 0.02, cm, { tag: 'door.leaf', b: -1 });
     box(C, D.eD - 0.32, D.eD + 0.32, -hw - 0.28, -hw, zf - 0.24, zf - 0.2, 'campAlu', { tag: 'door.step', topB: 1 }); porchLamp(C, (u, z, off) => [u, -hw - 0.04 - off, z], D.eD, D.zLamp + 0.24, 0.43);
@@ -283,7 +285,7 @@
     const N = face('N', H); fbox(C, N, -0.48, 0.48, 0, 2.05, 0, 0.04, 'campTeal', { tag: 'door.leaf' }); for (const u of [-3.4, 3.4]) win(C, N, u - 0.45, u + 0.45, 1.75, 2.2, 'campWhite');
     stick(C, [H.e1 + 0.5, nH + 0.1, deck], [H.e1 + 0.5, nH + 0.1, deck + 2.1], 0.06, 'steel', { tag: 'pool.shower' }); stick(C, [H.e1 + 0.5, nH + 0.1, deck + 2.1], [H.e1 + 0.5, nH - 0.25, deck + 2.05], 0.05, 'steel', { tag: 'pool.shower' }); };
 
-  // ---- the tennis court: a blue court in a green surround, its lines, its net, a black chain-link fence on posts and four lights ---------------
+  // ---- the tennis court: a blue court in a green surround, its lines, its net, a mid-grey chain-link fence on posts and four lights ---------------
   B.tennisCourt = (C) => { const D = DIM.tennisCourt(C.s.o), { hw, hd, cw, cl, sw, sl, fence } = D, ln = 0.06, zl = 0.035;
     box(C, -hw, hw, -hd, hd, -0.1, 0, 'courtG', { tag: 'court.surround' }); flat(C, -cw, cw, -cl, cl, 0.018, 'courtB', { tag: 'court.court' });
     const line = (a, b, c, d) => flat(C, a, b, c, d, zl, 'white', { tag: 'court.line', b: 2 });
@@ -292,10 +294,10 @@
     const ne = cw + 0.914; for (const e of [-ne, ne]) cyl(C, e, 0, 0.05, 0, 1.1, 6, 'courtBlack', { tag: 'net.post' }); stick(C, [-ne, 0, 1.04], [ne, 0, 1.04], 0.07, 'white', { tag: 'net.band' });
     for (const z of [0.2, 0.42, 0.64, 0.86]) stick(C, [-ne, 0, z], [ne, 0, z], 0.03, 'courtBlack', { tag: 'net.mesh' }); for (let e = -ne + 0.9; e < ne - 0.3; e += 0.9) stick(C, [e, 0, 0.08], [e, 0, 1.0], 0.03, 'courtBlack', { tag: 'net.mesh' }); stick(C, [0, 0, 0.02], [0, 0, 0.98], 0.05, 'white', { tag: 'net.strap' });
     // the fence: posts every three metres, a top, a middle and a bottom rail; the gate stands open in the east side
-    const run = (a, b) => { const ew = Math.abs(a[1] - b[1]) < 1e-6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 3)); for (let k = 0; k <= n; k++) { const e = a[0] + (b[0] - a[0]) * k / n, nn = a[1] + (b[1] - a[1]) * k / n; cyl(C, e, nn, 0.04, 0, fence + 0.05, 6, 'courtBlack', { tag: 'fence.post' }); }
-      for (const z of [0.08, fence / 2, fence]) stick(C, [a[0], a[1], z], [b[0], b[1], z], 0.045, 'courtBlack', { tag: 'fence.rail' }); };
+    const run = (a, b) => { const ew = Math.abs(a[1] - b[1]) < 1e-6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 3)); for (let k = 0; k <= n; k++) { const e = a[0] + (b[0] - a[0]) * k / n, nn = a[1] + (b[1] - a[1]) * k / n; cyl(C, e, nn, 0.04, 0, fence + 0.05, 6, 'courtFence', { tag: 'fence.post' }); }
+      for (const z of [0.08, fence / 2, fence]) stick(C, [a[0], a[1], z], [b[0], b[1], z], 0.045, 'courtFence', { tag: 'fence.rail' }); };
     run([-hw, -hd], [hw, -hd]); run([hw, hd], [-hw, hd]); run([-hw, hd], [-hw, -hd]); run([hw, -hd], [hw, D.gate.n0]); run([hw, D.gate.n1], [hw, hd]);
-    for (const z of [0.08, 1.0, 2.0]) stick(C, [hw, D.gate.n1, z], [hw + 1.15, D.gate.n1 + 0.3, z], 0.045, 'courtBlack', { tag: 'fence.gate' }); cyl(C, hw + 1.15, D.gate.n1 + 0.3, 0.04, 0, 2.05, 6, 'courtBlack', { tag: 'fence.gate' }); stick(C, [hw, D.gate.n0, 2.0], [hw, D.gate.n1, 2.0], 0.045, 'courtBlack', { tag: 'fence.gate' });
+    for (const z of [0.08, 1.0, 2.0]) stick(C, [hw, D.gate.n1, z], [hw + 1.15, D.gate.n1 + 0.3, z], 0.045, 'courtFence', { tag: 'fence.gate' }); cyl(C, hw + 1.15, D.gate.n1 + 0.3, 0.04, 0, 2.05, 6, 'courtFence', { tag: 'fence.gate' }); stick(C, [hw, D.gate.n0, 2.0], [hw, D.gate.n1, 2.0], 0.045, 'courtFence', { tag: 'fence.gate' });
     // the lights: a pole inside the fence, an arm over the court, a head turned down
     for (const p of D.poles) { const s = Math.sign(p.e), z = D.zLight; cyl(C, p.e, p.n, 0.07, 0, z + 0.3, 8, 'campAlu', { tag: 'light.pole' }); stick(C, [p.e, p.n, z + 0.25], [p.head, p.n, z + 0.25], 0.06, 'campAlu', { tag: 'light.arm' });
       box(C, Math.min(p.head, p.head - s * 0.5), Math.max(p.head, p.head - s * 0.5), p.n - 0.3, p.n + 0.3, z + 0.06, z + 0.22, 'campChar', { tag: 'light.head', bot: true }); F(C, [[p.head - s * 0.25 - 0.2, p.n - 0.31, z + 0.07], [p.head - s * 0.25 + 0.2, p.n - 0.31, z + 0.07], [p.head - s * 0.25 + 0.2, p.n - 0.31, z + 0.19], [p.head - s * 0.25 - 0.2, p.n - 0.31, z + 0.19]], 'glassHi', { tag: 'light.lens', em: 'win:lamp' });
@@ -303,7 +305,7 @@
 
   // ---- the kinds' labels and feet ---------------------------------------------------------------------------------------------------------------
   const r2 = (v) => Math.round(v * 100) / 100, bx = (a) => a.map(r2);
-  function gameplay(kind, o) { o = o || {}; if (!DIM[kind]) return null; const D = DIM[kind](o), light = (at, colour, reachM, intensity) => ({ at: bx(at), colour, reachM, intensity, when: 'dusk', castsShadows: true }); let g;
+  function gameplay(kind, o) { o = o || {}; if (!DIM[kind]) return null; const D = DIM[kind](o), light = (at, colour, reachM, intensity, lampKind) => ({ at: bx(at), kind: lampKind || 'incandescent', colour, reachM, intensity, when: 'dusk', castsShadows: true }); let g;
     if (kind === 'boxCamper') { const body = [-D.L / 2, D.L / 2 + D.nose, -D.hw, D.hw]; g = { foot: [-D.L / 2 - 0.12, D.L / 2 + D.nose + D.tongue + 0.14, -D.hw - 2.3, D.hw], walk: 'solid', collider: { shape: 'box', box: bx(body) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [D.L / 2 + D.nose + D.tongue, 0, D.zf - 0.06] } }; }
     else if (kind === 'fifthWheel') g = { foot: [D.e0 - 0.12, D.e1, -D.hw - 2.5, D.hw + 0.55], walk: 'solid', collider: { shape: 'box', box: bx([D.e0, D.e1, -D.hw, D.hw + 0.55]) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [D.eNeck + 1.1, 0, D.zNeck - 0.35] } };
     else if (kind === 'popup') { const x = D.L / 2 + D.bunk; g = { foot: [-x, x + D.tongue + 0.14, -D.hw - 1.94, D.hw + 0.2], walk: 'solid', collider: { shape: 'box', box: bx([-x, x, -D.hw, D.hw]) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [x + D.tongue, 0, D.zf - 0.04] } }; }
@@ -315,11 +317,12 @@
     else if (kind === 'campChairs') { const es = D.seats.map(s => s.e), ns = D.seats.map(s => s.n), h = D.half + 0.1; g = { foot: [Math.min(...es) - h, Math.max(...es) + h, Math.min(...ns) - h, Math.max(...ns) + h], walk: 'none', collider: null, sortN: Math.min(...ns) - D.half, lights: [], anchors: { seats: D.seats.map(s => ({ at: bx([s.e, s.n, 0.45]), faces: r2(s.a + PI) })) }, solids: D.seats.map(s => bx([s.e - D.half, s.e + D.half, s.n - D.half, s.n + D.half])) }; }
     else if (kind === 'cooler') g = { foot: [-D.hw - 0.04, D.hw + 0.04, -D.hd, D.hd], walk: 'solid', collider: { shape: 'box', box: bx([-D.hw, D.hw, -D.hd, D.hd]) }, sortN: -D.hd, lights: [], anchors: { lid: [0, 0, D.h] } };
     else if (kind === 'poolArea') { const H = D.house, P = D.pool, f = 0.1; g = { foot: [D.e0, D.e1 + 0.9, D.n0, D.n1 + 0.35], walk: 'over', collider: { shape: 'box', box: bx([H.e0, H.e1, H.n0, H.n1]) }, sortN: H.n0,
-      lights: [light([0, -1.6, 0.3], POOLC, 6.5, 0.55), light([D.doors[0], 3.7, 2.5], DOORC, 3.5, 0.5), light([D.doors[1], 3.7, 2.5], DOORC, 3.5, 0.5), light([0, H.n0 - 0.36, D.deck + 1.6], WARM, 2.2, 0.6)],
+      lights: [light([0, -1.6, 0.3], POOLC, 6.5, 0.55, 'incandescent'), light([D.doors[0], 3.7, 2.5], DOORC, 3.5, 0.5), light([D.doors[1], 3.7, 2.5], DOORC, 3.5, 0.5), light([0, H.n0 - 0.36, D.deck + 1.6], WARM, 2.2, 0.6)],
+      strings: [{ id: 'patio', from: bx([H.e0, H.n0 - H.p, D.deck + H.H - PATIO.drop]), to: bx([H.e1, H.n0 - H.p, D.deck + H.H - PATIO.drop]), bulbs: Math.round((H.e1 - H.e0) / PATIO.spacing) + 1, colours: PATIO.colours, kind: 'incandescent', when: 'dusk', drawnBy: 'the game; no bulb or light is painted' }],
       anchors: { door: [D.doors[0], H.n0, D.deck], doors: D.doors.map((e, i) => ({ words: i ? 'words.nmc_pool_men' : 'words.nmc_pool_women', at: bx([e, H.n0, D.deck]), plate: bx([e, H.n0 - 0.055, D.deck + 1.64]) })), sign: { words: 'words.nmc_pool_sign', at: bx([0, H.n0 - 0.05, D.deck + 1.2]), sizeM: [2.6, 0.6], lamp: 'gooseneck' }, gate: bx([D.e1 - f, (D.gate.n0 + D.gate.n1) / 2, D.deck]), ladder: bx([P.e1, -1.6, D.deck]) },
       water: [{ shape: 'box', box: bx([P.e0, P.e1, P.n0, P.n1]), surface: r2(D.deck - 0.15) }, { shape: 'disc', at: [D.wade.e, D.wade.n], r: D.wade.r, surface: r2(D.deck + 0.06) }],
       solids: [[D.e0, D.e1, D.n0 + f - 0.05, D.n0 + f + 0.05], [D.e0 + f - 0.05, D.e0 + f + 0.05, D.n0, H.n0], [D.e1 - f - 0.05, D.e1 - f + 0.05, D.n0, D.gate.n0], [D.e1 - f - 0.05, D.e1 - f + 0.05, D.gate.n1, H.n0], [D.e0, H.e0, H.n0 - 0.05, H.n0 + 0.05], [H.e1, D.e1, H.n0 - 0.05, H.n0 + 0.05]].map(bx) }; }
-    else if (kind === 'tennisCourt') g = { foot: [-D.hw, D.hw + 1.2, -D.hd, D.hd], walk: 'over', collider: null, sortN: D.hd, lights: D.poles.map(p => light([p.pool, p.n, D.zLight], COURT, 9, 0.7)), anchors: { gate: bx([D.hw, 0, 0]), net: [0, 0, 1.04], poles: D.poles.map(p => bx([p.e, p.n, 0])) },
+    else if (kind === 'tennisCourt') g = { foot: [-D.hw, D.hw + 1.2, -D.hd, D.hd], walk: 'over', collider: null, sortN: D.hd, lights: D.poles.map(p => light([p.pool, p.n, D.zLight], COURT, 9, 0.7, 'incandescent')), anchors: { gate: bx([D.hw, 0, 0]), net: [0, 0, 1.04], poles: D.poles.map(p => bx([p.e, p.n, 0])) },
       solids: [[-D.hw, D.hw, -D.hd - 0.05, -D.hd + 0.05], [-D.hw, D.hw, D.hd - 0.05, D.hd + 0.05], [-D.hw - 0.05, -D.hw + 0.05, -D.hd, D.hd], [D.hw - 0.05, D.hw + 0.05, -D.hd, D.gate.n0], [D.hw - 0.05, D.hw + 0.05, D.gate.n1, D.hd], [-D.cw - 0.96, D.cw + 0.96, -0.05, 0.05]].concat(D.poles.map(p => [p.e - 0.07, p.e + 0.07, p.n - 0.07, p.n + 0.07])).map(bx) };
     g.foot = bx(g.foot); g.sortN = r2(g.sortN); for (const k in g.anchors) if (Array.isArray(g.anchors[k]) && typeof g.anchors[k][0] === 'number') g.anchors[k] = bx(g.anchors[k]); return g; }
   const LABEL = { boxCamper: 'A box camper', fifthWheel: 'A fifth-wheel', popup: 'A pop-up tent trailer', cabinTent: 'A family cabin tent', dome: 'A dome tent', ridgeTent: 'A canvas ridge tent', tarp: 'A dining fly', tentPad: 'A tent pad', campChairs: 'Camp chairs round the fire', cooler: 'A cooler', poolArea: 'The pool and its pool house', tennisCourt: 'The tennis court' };
