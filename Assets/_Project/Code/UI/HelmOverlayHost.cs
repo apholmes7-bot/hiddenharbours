@@ -290,11 +290,14 @@ namespace HiddenHarbours.UI
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
-                glance = WithFuel(in glance, GameServices.HelmInstruments);
+                IHelmInstruments instruments = GameServices.HelmInstruments;
+                glance = WithFuel(in glance, instruments);
+                // One kinematics sample feeds the compass and the speed log.
+                float heading = SampleHeadingDegrees(out BoatKinematics motion);
                 // The wind and the speed are read only for a band that carries a piece to show them.
-                if (_bandCtl.ReadsWind) glance = WithWind(in glance, GameServices.HelmInstruments);
-                if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, GameServices.ActiveBoat);
-                _bandCtl.UpdateAndPaint(helm, in fit, SampleHeadingDegrees(), Time.deltaTime, in glance);
+                if (_bandCtl.ReadsWind) glance = WithWind(in glance, instruments);
+                if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
+                _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
                 ApplyBand(sw, sh);
 
                 _bandUp = true;
@@ -320,12 +323,13 @@ namespace HiddenHarbours.UI
 
         /// <summary>The compass's heading source: the PHYSICS ROOT's bow through the Core kinematics
         /// seam (<see cref="GameServices.ActiveBoat"/> — 0 = N, clockwise; never the counter-rotating
-        /// visual child). 0 (North) when no probe is registered.</summary>
-        private static float SampleHeadingDegrees()
+        /// visual child). 0 (North) when no probe is registered. The sample is handed back for the band's
+        /// speed log (default, no boat, when there is no probe).</summary>
+        private static float SampleHeadingDegrees(out BoatKinematics k)
         {
             IActiveBoatService probe = GameServices.ActiveBoat;
-            if (probe == null) return 0f;
-            BoatKinematics k = probe.Sample();
+            if (probe == null) { k = default; return 0f; }
+            k = probe.Sample();
             return k.HasBoat ? k.HeadingDegrees : 0f;
         }
 
@@ -367,14 +371,9 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>Lay the hull's speed over the ground over the band's glance: the physics root's
-        /// velocity through the Core kinematics seam, the same probe the compass reads. No probe or no
-        /// boat leaves the speed unread.</summary>
-        public static HelmBandGlance WithSpeed(in HelmBandGlance glance, IActiveBoatService probe)
-        {
-            if (probe == null) return glance.WithSpeed(false, 0f);
-            BoatKinematics k = probe.Sample();
-            return glance.WithSpeed(k.HasBoat, k.SpeedOverGround);
-        }
+        /// velocity from the same kinematics sample the compass reads. No boat leaves the speed unread.</summary>
+        public static HelmBandGlance WithSpeed(in HelmBandGlance glance, in BoatKinematics k)
+            => glance.WithSpeed(k.HasBoat, k.SpeedOverGround);
 
         // ---- layout -------------------------------------------------------------------------------
 
