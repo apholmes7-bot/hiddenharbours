@@ -11,9 +11,11 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>The helm band's layout is data</b> (<see cref="HelmBandLayoutDef"/>). The band's pieces used to
     /// be two C# tables in <c>HelmBandGeometry</c>, one for the skiffs and one for the pilothouses; the
-    /// numbers below are those tables' output, captured before they were deleted, so the move is proven
-    /// to change nothing on screen. The cut offsets stay the dash rig's (<see cref="HelmBandGeometry.CropOf"/>)
-    /// and are pinned here too.
+    /// "old" numbers below are those tables' output, captured before they were deleted, and a layout
+    /// authored with the old widths still reproduces them exactly. The shipped layouts then took the
+    /// imported instrument art's widths (tach 112, fuel 88, the sounder, radar and plotter housings
+    /// 112/112/120), pinned below as the current tables. The cut offsets stay the dash rig's
+    /// (<see cref="HelmBandGeometry.CropOf"/>) and are pinned here too.
     /// </summary>
     public class HelmBandLayoutDefTests
     {
@@ -68,6 +70,52 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static Want[] OldTable(ConsoleRigKind rig) => HelmDashGeometry.IsPilothouse(rig) ? OldPilot : OldSkiff;
 
+        // The shipped skiff band at the art's widths: 374 left of the wheel, 336 right. The tach and fuel
+        // cuts (the fallback when their art cannot be read) stay centred on the dash's gauges.
+        private static readonly Want[] Skiff =
+        {
+            new Want(HelmBandPieceKind.Cap, HelmBandSide.Left, 16),
+            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 134, 30, 288),
+            new Want(HelmBandPieceKind.Tach, HelmBandSide.Left, 112, 48, 76),
+            new Want(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, 112),
+            new Want(HelmBandPieceKind.Wheel, HelmBandSide.Centre, 256),
+            new Want(HelmBandPieceKind.Compass, HelmBandSide.Right, 112),
+            new Want(HelmBandPieceKind.Fuel, HelmBandSide.Right, 88, 452, 76),
+            new Want(HelmBandPieceKind.Drive, HelmBandSide.Right, 120),
+            new Want(HelmBandPieceKind.Cap, HelmBandSide.Right, 16),
+        };
+
+        // The shipped pilothouse band at the art's widths: 506 left of the wheel, 456 right.
+        private static readonly Want[] Pilot =
+        {
+            new Want(HelmBandPieceKind.Cap, HelmBandSide.Left, 16),
+            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 154, 34, 286),
+            new Want(HelmBandPieceKind.Tach, HelmBandSide.Left, 112, 36, 142),
+            new Want(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, 112),
+            new Want(HelmBandPieceKind.RadarPlate, HelmBandSide.Left, 112),
+            new Want(HelmBandPieceKind.Wheel, HelmBandSide.Centre, 256),
+            new Want(HelmBandPieceKind.Compass, HelmBandSide.Right, 112),
+            new Want(HelmBandPieceKind.GpsPlate, HelmBandSide.Right, 120),
+            new Want(HelmBandPieceKind.Fuel, HelmBandSide.Right, 88, 464, 142),
+            new Want(HelmBandPieceKind.Drive, HelmBandSide.Right, 120),
+            new Want(HelmBandPieceKind.Cap, HelmBandSide.Right, 16),
+        };
+
+        private static Want[] Table(ConsoleRigKind rig) => HelmDashGeometry.IsPilothouse(rig) ? Pilot : Skiff;
+
+        // A layout authored with a table's own widths (no art), so the old tables can still be built.
+        private HelmBandLayoutDef LayoutOf(Want[] table)
+        {
+            var left = new List<HelmBandSlot>();
+            var right = new List<HelmBandSlot>();
+            foreach (Want w in table)
+            {
+                if (w.Kind == HelmBandPieceKind.Wheel) continue;
+                (w.Side == HelmBandSide.Left ? left : right).Add(new HelmBandSlot(w.Kind, w.W));
+            }
+            return Layout("helm_band.test_old", left.ToArray(), right.ToArray());
+        }
+
         private readonly List<Object> _made = new List<Object>();
 
         [TearDown]
@@ -110,21 +158,47 @@ namespace HiddenHarbours.Tests.EditMode
             return def;
         }
 
-        // ---- no visual change -------------------------------------------------------------------------
+        // ---- the tables -------------------------------------------------------------------------------
 
         [Test]
-        public void TheShippedLayouts_ReproduceTheOldTables_ForEveryRig()
+        public void ALayoutAtTheOldWidths_StillReproducesTheOldTables_ForEveryRig()
         {
             foreach (ConsoleRigKind rig in Rigs)
             {
-                AssertBandIs(OldTable(rig), HelmBandGeometry.For(rig), rig + " (rig fallback)");
-                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 494 : 382, HelmBandGeometry.SideW(rig, HelmBandSide.Left), rig + ": left");
-                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 468 : 376, HelmBandGeometry.SideW(rig, HelmBandSide.Right), rig + ": right");
+                HelmBand band = HelmBandGeometry.Build(rig, LayoutOf(OldTable(rig)));
+                AssertBandIs(OldTable(rig), band, rig + " (old widths)");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 494 : 382, band.SideW(HelmBandSide.Left), rig + ": left");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 468 : 376, band.SideW(HelmBandSide.Right), rig + ": right");
             }
         }
 
         [Test]
-        public void EveryHelmAsset_NamesItsLayout_AndTheBandItDrawsIsTheOldTable()
+        public void TheShippedLayouts_AreTheArtWidthTables_ForEveryRig()
+        {
+            foreach (ConsoleRigKind rig in Rigs)
+            {
+                AssertBandIs(Table(rig), HelmBandGeometry.For(rig), rig + " (rig fallback)");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 506 : 374, HelmBandGeometry.SideW(rig, HelmBandSide.Left), rig + ": left");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 456 : 336, HelmBandGeometry.SideW(rig, HelmBandSide.Right), rig + ": right");
+            }
+        }
+
+        [Test]
+        public void TheHousings_TakeTheirArtsWidths_112_112_120()
+        {
+            foreach (ConsoleRigKind rig in Rigs)
+            {
+                HelmBand band = HelmBandGeometry.For(rig);
+                Assert.AreEqual(112, band[band.IndexOf(HelmBandPieceKind.SounderPlate)].W, rig + ": the sounder");
+                int r = band.IndexOf(HelmBandPieceKind.RadarPlate), g = band.IndexOf(HelmBandPieceKind.GpsPlate);
+                if (r >= 0) Assert.AreEqual(112, band[r].W, rig + ": the radar");
+                if (g >= 0) Assert.AreEqual(120, band[g].W, rig + ": the plotter");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig), r >= 0 && g >= 0, rig + ": the pilothouses carry both");
+            }
+        }
+
+        [Test]
+        public void EveryHelmAsset_NamesItsLayout_AndTheBandItDrawsIsTheShippedTable()
         {
             List<HelmConsoleDef> helms = Helms();
             Assert.AreEqual(4, helms.Count, "the four console helms");
@@ -139,11 +213,11 @@ namespace HiddenHarbours.Tests.EditMode
                 // Through the real fit path: the console's layout rides the fit to the band.
                 HelmFit fit = BoatEquipment.EffectiveFit(helm, new List<string>());
                 Assert.AreSame(helm.BandLayout, fit.BandLayout, helm.Id + ": the fit carries the layout");
-                AssertBandIs(OldTable(helm.Rig), HelmBandGeometry.Build(fit.Rig, fit.BandLayout), helm.Id);
+                AssertBandIs(Table(helm.Rig), HelmBandGeometry.Build(fit.Rig, fit.BandLayout), helm.Id);
 
                 var ctl = new HelmBandController();
                 ctl.Layout(fit.Rig, fit.BandLayout, 1920, 1080);
-                AssertBandIs(OldTable(helm.Rig), ctl.Band, helm.Id + " (controller)");
+                AssertBandIs(Table(helm.Rig), ctl.Band, helm.Id + " (controller)");
             }
             CollectionAssert.AreEquivalent(Rigs, rigsSeen, "one helm per console rig");
         }
@@ -237,7 +311,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreSame(def, ctl.Band.Layout, "the controller lays out the helm's layout");
             Assert.AreEqual(9, ctl.PieceCount);
             ctl.Layout(ConsoleRigKind.Console, null, 1920, 1080);
-            AssertBandIs(OldSkiff, ctl.Band, "back to the rig's shipped layout");
+            AssertBandIs(Skiff, ctl.Band, "back to the rig's shipped layout");
         }
 
         [Test]
@@ -262,9 +336,9 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (HelmBandLayoutDef bad in new[] { tooWide, wheelListed, narrowDrive, offTheDash, tooMany })
             {
                 Assert.IsFalse(HelmBandGeometry.CanDraw(ConsoleRigKind.Console, bad), bad.Id + ": refused");
-                AssertBandIs(OldSkiff, HelmBandGeometry.Build(ConsoleRigKind.Console, bad), bad.Id + " falls back");
+                AssertBandIs(Skiff, HelmBandGeometry.Build(ConsoleRigKind.Console, bad), bad.Id + " falls back");
             }
-            AssertBandIs(OldPilot, HelmBandGeometry.Build(ConsoleRigKind.Cape, null), "no layout named: the rig's");
+            AssertBandIs(Pilot, HelmBandGeometry.Build(ConsoleRigKind.Cape, null), "no layout named: the rig's");
             Assert.AreEqual(0, HelmBandGeometry.Build(ConsoleRigKind.None, HelmBandLayoutDef.ShippedFor(ConsoleRigKind.Novi)).Count,
                 "no console, no band, whatever is named");
         }

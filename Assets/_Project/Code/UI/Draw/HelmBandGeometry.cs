@@ -25,9 +25,14 @@ namespace HiddenHarbours.UI
         public readonly int CropX;
         public readonly int CropY;
 
-        public HelmBandPiece(HelmBandPieceKind kind, HelmBandSide side, int w, int cropX = 0, int cropY = 0)
+        /// <summary>The imported art the layout names for this piece (null = the rig-drawn piece). The
+        /// painter still checks it can be read (<see cref="HelmPieceBlit.TryPrepare"/>).</summary>
+        public readonly HelmPieceDef Art;
+
+        public HelmBandPiece(HelmBandPieceKind kind, HelmBandSide side, int w, int cropX = 0, int cropY = 0,
+                             HelmPieceDef art = null)
         {
-            Kind = kind; Side = side; W = w; CropX = cropX; CropY = cropY;
+            Kind = kind; Side = side; W = w; CropX = cropX; CropY = cropY; Art = art;
         }
 
         /// <summary>True for the pieces cut out of the dash chrome raster.</summary>
@@ -126,8 +131,8 @@ namespace HiddenHarbours.UI
 
         // The stock slot widths the shipped layouts use. The layouts are the source of truth; these name
         // the rig-bound ones the pieces' own geometry depends on (the drive window, the flush compass).
+        // The housings' widths are the layouts' alone (the imported art's: 112, 112, 120).
         public const int CapW = 16;
-        public const int PlateW = 104;
         public const int WheelW = 256;
         public const int CompassW = 112;
         public const int DriveW = 120;
@@ -291,7 +296,7 @@ namespace HiddenHarbours.UI
             var pieces = new HelmBandPiece[nl + 1 + nr];
             int n = 0;
             for (int i = 0; i < nl; i++) pieces[n++] = Make(rig, left[i], HelmBandSide.Left);
-            pieces[n++] = new HelmBandPiece(HelmBandPieceKind.Wheel, HelmBandSide.Centre, WheelW);
+            pieces[n++] = new HelmBandPiece(HelmBandPieceKind.Wheel, HelmBandSide.Centre, WheelW, 0, 0, layout.WheelArt);
             for (int i = 0; i < nr; i++) pieces[n++] = Make(rig, right[i], HelmBandSide.Right);
             band = new HelmBand(rig, layout, pieces);
             return true;
@@ -300,7 +305,7 @@ namespace HiddenHarbours.UI
         private static HelmBandPiece Make(ConsoleRigKind rig, in HelmBandSlot slot, HelmBandSide side)
         {
             CropOf(rig, slot.Kind, slot.Width, out int cx, out int cy);
-            return new HelmBandPiece(slot.Kind, side, slot.Width, cx, cy);
+            return new HelmBandPiece(slot.Kind, side, slot.Width, cx, cy, slot.Art);
         }
 
         // ---- the rig-keyed reads (the band a helm with no layout of its own draws) --------------------

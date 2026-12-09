@@ -100,6 +100,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.GymEquipmentDef", new[] { "gym_equipment" } },
             { "HiddenHarbours.Core.HeldPropMeshDef", new[] { "heldprop" } },
             { "HiddenHarbours.Core.HelmBandLayoutDef", new[] { "helm_band" } },
+            { "HiddenHarbours.Core.HelmPieceDef", new[] { "helm_piece" } },
             { "HiddenHarbours.Core.HullMeshDef", new[] { "hullmesh" } },
             { "HiddenHarbours.Core.HullPaintSchemeDef", new[] { "paint" } },
             { "HiddenHarbours.Core.HullPropMeshDef", new[] { "hullprop", "vehicleprop" } },

@@ -53,6 +53,9 @@ namespace HiddenHarbours.Core
         [Tooltip("The speed over the ground, knots, the speed log's last frame shows (and anything above).")]
         [Min(0.1f)] public float SpeedLogFullScaleKn;
 
+        [Tooltip("The fuel gauge's low-fuel lamp lights below this tank fraction (the dash rigs' telltale).")]
+        [Range(0f, 1f)] public float LowFuel01;
+
         /// <summary>The stock dials: 72-frame wind and compass dials, 41-frame speed dials. The two full
         /// scales are placeholders until the instrument art is imported and are tuned in the layout.</summary>
         public static HelmBandDialSpec Default => new HelmBandDialSpec
@@ -63,11 +66,12 @@ namespace HiddenHarbours.Core
             WindSpeedFullScaleKn = 40f,
             SpeedLogFrames = 41,
             SpeedLogFullScaleKn = 20f,
+            LowFuel01 = 0.13f,
         };
     }
 
-    /// <summary>One slot of a band side: which piece, and how wide it is in rig px (every piece is the
-    /// band's full height).</summary>
+    /// <summary>One slot of a band side: which piece, how wide it is in rig px (every piece is the
+    /// band's full height), and, optionally, the imported art that draws it.</summary>
     [Serializable]
     public struct HelmBandSlot
     {
@@ -77,10 +81,22 @@ namespace HiddenHarbours.Core
         [Tooltip("The slot's width in rig px, unscaled. The band shows it at its whole-number scale.")]
         [Min(1)] public int Width;
 
+        [Tooltip("The imported piece art that draws this slot (empty = the rig-drawn piece). For the " +
+                 "drive slot this is the gear lamps' column, right of the lever window.")]
+        public HelmPieceDef Art;
+
         public HelmBandSlot(HelmBandPieceKind kind, int width)
         {
             Kind = kind;
             Width = width;
+            Art = null;
+        }
+
+        public HelmBandSlot(HelmBandPieceKind kind, int width, HelmPieceDef art)
+        {
+            Kind = kind;
+            Width = width;
+            Art = art;
         }
     }
 
@@ -127,6 +143,10 @@ namespace HiddenHarbours.Core
         [Tooltip("The pieces right of the wheel, listed LEFT TO RIGHT: the piece that touches the wheel " +
                  "first, the right end cap last.")]
         public HelmBandSlot[] RightOfWheel = Array.Empty<HelmBandSlot>();
+
+        [Tooltip("The imported art that draws the wheel (the centre piece, never listed); empty = the " +
+                 "rig-drawn wheel.")]
+        public HelmPieceDef WheelArt;
 
         [Header("Dials")]
         [Tooltip("How this band's dial pieces (wind dial, wind speed, speed log) map a reading to a frame. " +

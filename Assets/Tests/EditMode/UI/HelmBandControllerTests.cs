@@ -369,29 +369,34 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 Assert.IsFalse(Paint(ctl, helm, 0f, glance), "a steady band uploads nothing");
 
                 int before = ctl.UploadCount;
-                Assert.IsFalse(Paint(ctl, helm, 0.4f, glance), "the compass is keyed on the whole degree");
-                Assert.IsTrue(Paint(ctl, helm, 1f, glance));
-                Assert.AreEqual(1, ctl.UploadCount - before, "a degree of heading is the compass alone");
+                // The rig-drawn compass is keyed on the whole degree; the imported card on its own frame
+                // (5 degrees each), so a heading that stays on the frame costs nothing.
+                bool cardArt = ctl.ArtShown(ctl.Band.IndexOf(HelmBandPieceKind.Compass));
+                Assert.IsFalse(Paint(ctl, helm, 0.4f, glance), "the compass is keyed on what it draws");
+                if (cardArt) Assert.IsFalse(Paint(ctl, helm, 2f, glance), "inside the card's frame, nothing repaints");
+                Assert.IsTrue(Paint(ctl, helm, cardArt ? 5f : 1f, glance));
+                Assert.AreEqual(1, ctl.UploadCount - before, "a step of heading is the compass alone");
+                float h1 = cardArt ? 5f : 1f;
 
                 double turns = GameServices.HelmWheel.Turns;
                 before = ctl.UploadCount;
                 helm.Steer = (float)(0.2 / WheelRigGeometry.LockDeg(turns));
-                Assert.IsFalse(Paint(ctl, helm, 1f, glance), "the wheel is keyed on the half degree");
+                Assert.IsFalse(Paint(ctl, helm, h1, glance), "the wheel is keyed on the half degree");
                 helm.Steer = (float)(10.0 / WheelRigGeometry.LockDeg(turns));
-                Assert.IsTrue(Paint(ctl, helm, 1f, glance));
+                Assert.IsTrue(Paint(ctl, helm, h1, glance));
                 Assert.AreEqual(1, ctl.UploadCount - before, "ten degrees of wheel is the wheel alone");
 
                 before = ctl.UploadCount;
                 helm.Drive = 0.5f;
-                Assert.IsTrue(Paint(ctl, helm, 1f, glance));
+                Assert.IsTrue(Paint(ctl, helm, h1, glance));
                 Assert.AreEqual(2, ctl.UploadCount - before, "a lever step is the tach and the drive: one re-cut, one lever");
 
                 before = ctl.UploadCount;
                 glance = new HelmBandGlance(true, 20f, false, false);
-                Assert.IsTrue(Paint(ctl, helm, 1f, glance));
+                Assert.IsTrue(Paint(ctl, helm, h1, glance));
                 Assert.AreEqual(1, ctl.UploadCount - before, "a new depth is the sounder's housing alone");
                 glance = new HelmBandGlance(true, 20.01f, false, false);
-                Assert.IsFalse(Paint(ctl, helm, 1f, glance), "a reading that reads the same digits costs nothing");
+                Assert.IsFalse(Paint(ctl, helm, h1, glance), "a reading that reads the same digits costs nothing");
 
                 // The steady state, laid out every frame as the host does: no allocation.
                 Assert.That(() => { _sink = new object[64]; }, Is.AllocatingGCMemory(),
@@ -402,10 +407,10 @@ namespace HiddenHarbours.Tests.UI.EditMode
                     for (int f = 0; f < 120; f++)
                     {
                         ctl.Layout(ConsoleRigKind.Cape, 1920, 1080);
-                        ctl.UpdateAndPaint(helm, helm.Fit, 1f, 0.016f, in steady);
+                        ctl.UpdateAndPaint(helm, helm.Fit, h1, 0.016f, in steady);
                     }
                 }, Is.Not.AllocatingGCMemory(), "a steady band allocated (rule 7: nothing per frame)");
-                Assert.IsFalse(Paint(ctl, helm, 1f, steady), "the loop measured a band at rest, not one still drawing");
+                Assert.IsFalse(Paint(ctl, helm, h1, steady), "the loop measured a band at rest, not one still drawing");
             }
             finally
             {

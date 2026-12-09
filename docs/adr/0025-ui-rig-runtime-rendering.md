@@ -263,6 +263,16 @@ shipped layout as the fallback, and only the chrome cuts and the wheel stay rig 
 stands as written: every piece is cut from the same live C# renders (the four dashes, `WheelRigRender`,
 `CompassRigRender` and the instruments' own glass), and each uploads only on its own change (rule 7).
 
+**Amended 2026-12-08: imported instrument art.** A band slot (and the layout's wheel) may name a
+`HelmPieceDef`: the helm-instrument art set's sheets, each moving part pre-drawn at every value as
+frames. Where a slot names one the band copies its cells pixel for pixel into the piece's surface
+(`HelmPieceBlit`, the art import list's path b: still one texture per piece, nothing rotated or scaled
+at run time, an upload only when a frame or the panel lights change). The sheets import with Read/Write
+on for that copy. Art that cannot be read keeps the rig-drawn piece, so a checkout with only LFS pointers draws
+what it drew before. Shipped so far: the tach, the fuel gauge, the compass card (white on the open skiffs,
+black in the wheelhouses), the wheel and the gear lamps. The lever, the switches, the caps and the
+instrument screens stay rig-drawn until their own input geometry and hosts are done.
+
 - **The instruments' two states become a plate and a raised card.** The flush face is now the
   instrument's plate in its housing in the band. A click raises the instrument's own native surface,
   the card the standalone instrument always drew, one at a time (`HelmInstrumentExpansion`); Esc, a

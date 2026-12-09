@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceCompassWhite
+  m_EditorClassIdentifier:
+  Id: helm_piece.compass_white
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: 9527300c53444d559115e668a8eda8d1, type: 3}
+  Overlay: {fileID: 2800000, guid: 83da06eccd8a476f96a16c30a83bc62a, type: 3}
+  Parts:
+  - Name: card
+    Sheet: {fileID: 2800000, guid: 4e555fbe568948b0bf0563d19b7508fd, type: 3}
+    At: {x: 24, y: 40}
+    Cell: {x: 65, y: 65}
+    Frames: 72
+    Columns: 31
+    LinesPerState: 3
+    StateRows: 2
+    AtEach: []
+  - Name: card_unlit
+    Sheet: {fileID: 2800000, guid: 697dae3ed2b34b338d0175c3e08f8db3, type: 3}
+    At: {x: 24, y: 40}
+    Cell: {x: 65, y: 65}
+    Frames: 72
+    Columns: 31
+    LinesPerState: 3
+    StateRows: 1
+    AtEach: []
