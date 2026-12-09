@@ -7,7 +7,7 @@
  "version": "1.3.0",
  "derivedFromRigSha256": "b35b21f9e7e7aaad7325dcc364de3451d1a0fd94072a47f093e0a66e907e9a97",
  "baseRigSha256": {
-  "docs/art/rigs/character/rig12/Art/characterIsoRig12.js": "b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7",
+  "docs/art/rigs/character/rig12/Art/characterIsoRig12.js": "2a18b16b3c3931bc7abc1adcb3b0e3ae04645219c5a9ad9dac32640fd065d0ba",
   "docs/art/rigs/character/rig12/Art/characterIsoRig12.poses.js": "4ca8524b21b943cf4187eb14050f4cf24adb1b0e7d953dc3c3d860b061d44ff1"
  },
  "loadOrder": [

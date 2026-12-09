@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-shading@3",
  "rig": "characterIsoRig12.js",
  "revision": "12.4",
- "derivedFromRigSha256": "b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7",
+ "derivedFromRigSha256": "2a18b16b3c3931bc7abc1adcb3b0e3ae04645219c5a9ad9dac32640fd065d0ba",
  "build": "fisher",
  "key": [
   0,
@@ -521,6 +521,11 @@
   "px": 0,
   "passes": 2,
   "rule": "NOT FOR THE BAKE: the game does not take this rule. It is off in the rig (px 0) and in every proof sheet, and kept only as a measuring tool (set LONE_TONE.px to 3). What it does: after the contour pass, repeat `passes` times, each pass reading the tones of the pass before: for every face that is not a point mark and not a fixed colour, of which at most `px` pixels show, take mine = its lightest shown tone and top = the lightest tone among the pixels touching its pixels (8 neighbours) that belong to another face whose material has the same ramp; tones are step indices clamped to the ramp. If there is such a pixel and mine > top, every pixel of the face above top becomes top."
+ },
+ "loneSkin": {
+  "keepTone": true,
+  "keepLight": true,
+  "rule": "no loneFacets rule changes a face whose material is skin or stubble: its tone bias and its normal stay as built, so skin reads as on rig 10.3"
  },
  "loneFacets": {
   "note": "ALREADY IN THE MESH: nothing to copy if the bake takes faces from the rig. Per face, first matching rule: part and material by pattern, `up` = range of the rest normal z, `hat` = only on builds with that hat; then flat (lit on its normal laid level: sn), b (added to the tone bias), to (material).",
