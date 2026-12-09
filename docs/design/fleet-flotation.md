@@ -354,3 +354,27 @@ derived by it.
 a look, a gameplay draught is a grounding rule with a safety margin baked in, and 0.38 is the constant
 this project has consistently chosen between them. It is a *consistency* rule, and its value is that a
 hull re-lofted by art has one obvious right answer on the gameplay side.
+
+---
+
+## 10. New hulls intake, batch 1 (2026-12-08)
+
+Rows in `FleetFlotationTableTests.Authored` for the new hulls whose rigs are now in `docs/art/rigs/`.
+None is baked yet, so every row is inert until her `HullMeshDef` exists (the table's own handover).
+
+**Method, one rule for all.** Draft is the walk's `DWL` (the rig's own waterline; `hull-layout-check.mjs`
+B5 holds the row to it within 15 mm). Deck is the walk's `cockpitZ`. True half-beam is half the walk's
+`beam_m`. The clamp half-beam is that carried out by the lobster margin (2.50 / 2.220 = 1.126) and rounded
+**up** to the centimetre, which reproduces the express cruiser (1.525 -> 1.72), the go-fast (1.10 -> 1.24)
+and the bowrider (1.145 -> 1.29) exactly.
+
+| hull | mesh id | LOA | draft | deck | half-beam | true half-beam |
+| --- | --- | --: | --: | --: | --: | --: |
+| mussel boat | `hullmesh.mussel_boat_iso` | 10.5 | 0.45 | 0.80 | 2.54 | 2.25 |
+| lease scow | `hullmesh.lease_scow_iso` | 8.0 | 0.30 | 0.55 | 1.69 | 1.50 |
+
+**Held back, and why.** The oyster skiff (DWL 0.15, boards 0.05) floats above her own floor: the open-boat
+exception §2 names for the dory and punt, which carry it on their assets. The table refuses a row that breaks
+§2 (`EveryAuthoredHull_FloatsAtOrBelowHerOwnDeck`), so her numbers wait for the project lead: either they go
+on her `HullMeshDef` at the bake as the dory's did (draft 0.15, deck 0.05, half-beam 1.13 over a true 1.00),
+or her deck is ruled to be her waterline.

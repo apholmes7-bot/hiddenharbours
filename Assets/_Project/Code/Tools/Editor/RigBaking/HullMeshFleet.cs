@@ -501,7 +501,22 @@ namespace HiddenHarbours.Tools.RigBaking
         /// a def behind each row. Say in the reason which of the two it is.</para>
         /// </summary>
         public static readonly IReadOnlyDictionary<string, string> BakeBlocked =
-            new Dictionary<string, string>(StringComparer.Ordinal);
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                // ---- new hulls intake, batch 1 (2026-12-08). The rigs, walks and flotation rows
+                // landed without the editor; each waits here for her first bake, then moves to
+                // OneHullPerRig with her HullMeshDef, visual, deck and BoatHullDef in the same change.
+                ["docs/art/rigs/musselBoatIsoRig.js"] = NotBakedYet,
+                ["docs/art/rigs/oysterSkiffIsoRig.js"] = NotBakedYet,
+                ["docs/art/rigs/leaseScowIsoRig.js"] = NotBakedYet,
+            };
+
+        /// <summary>The reason every rig landed ahead of her first bake carries on
+        /// <see cref="BakeBlocked"/>: the art is accepted, the bake has simply not run.</summary>
+        const string NotBakedYet =
+            "Art accepted and fixed; her HullMeshDef is not yet committed because the bake needs the " +
+            "editor. Listing her in OneHullPerRig now would redden every fixture that expects a def " +
+            "behind each row.";
 
         /// <summary>
         /// <b>Every hull the baker knows how to bake</b> — the one-hull rigs above (fourteen since the

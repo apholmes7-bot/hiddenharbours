@@ -364,6 +364,10 @@ No baked sheets exist for these — they can only ship once the baker does:
 `lobsterBoatIsoRig` (Tier 3, ~12.0 m) · `coastalPacketIsoRig` · `sideDraggerIsoRig` ·
 `sternTrawlerIsoRig` · `sternTrawlerMk2IsoRig` · `tankerIsoRig`
 
+New hulls intake, batch 1 (2026-12-08), rig and walk only, each on `HullMeshFleet.BakeBlocked` until her
+first bake: `musselBoatIsoRig` (`mussel_boat`, 10.5 m) · `oysterSkiffIsoRig` (`oyster_skiff`, 5.5 m) ·
+`leaseScowIsoRig` (`lease_scow`, 8.0 m)
+
 Most are M2/M3 fleet content — importing the source is **not** a licence to wire them (CLAUDE.md rule 8).
 
 ---

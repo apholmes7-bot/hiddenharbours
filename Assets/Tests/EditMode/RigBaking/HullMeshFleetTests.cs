@@ -69,8 +69,14 @@ namespace HiddenHarbours.Tests.RigBaking
         public void EveryHullRigOnDisk_IsEitherBakedOrExplicitlyExcluded()
         {
             var baked = new HashSet<string>(HullMeshFleet.BakedRigFileNames, StringComparer.Ordinal);
+            // A hull whose art has landed ahead of her first bake is accounted for too: BakeBlocked
+            // names her and says why (keyed by repo-relative path, so compare by file name). She is
+            // still on exactly one list, never silently missed.
+            var waiting = new HashSet<string>(HullMeshFleet.BakeBlocked.Keys.Select(Path.GetFileName),
+                                              StringComparer.Ordinal);
             var missed = HullRigFilesOnDisk()
-                         .Where(f => !baked.Contains(f) && !HullMeshFleet.NotHulls.ContainsKey(f))
+                         .Where(f => !baked.Contains(f) && !waiting.Contains(f) &&
+                                     !HullMeshFleet.NotHulls.ContainsKey(f))
                          .ToList();
 
             CollectionAssert.IsEmpty(missed,
@@ -78,7 +84,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "says why not: " + string.Join(", ", missed) + ".\n" +
                 "Art arrives by PR from the art director, so this is the expected way a new hull " +
                 "shows up. Add it to HullMeshFleet.Hulls (and it gets a mesh), or to " +
-                "HullMeshFleet.NotHulls with the reason (and it does not). Do not silence this by " +
+                "HullMeshFleet.NotHulls with the reason (and it does not), or to " +
+                "HullMeshFleet.BakeBlocked while her first bake waits. Do not silence this by " +
                 "editing the rig — docs/art/rigs/** is read-only to us.");
         }
 

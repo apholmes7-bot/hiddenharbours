@@ -1,0 +1,613 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "oysterSkiffIsoRig.js",
+ "exportSymbol": "OysterSkiffIso",
+ "hull": "oyster_skiff",
+ "label": "Oyster skiff 18",
+ "kind": "open",
+ "derivedFromRigSha256": "649cc350459362d57adcb00028c66b79d3b7b0a9ff7bacb09cecca994196a19a",
+ "authoring": "Written by the rig: OysterSkiffIso.byId('oyster_skiff').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 5.5,
+ "beam_m": 2,
+ "bottom_m": 1.88,
+ "DWL": 0.15,
+ "cockpitZ": 0.05,
+ "cell": {
+  "W": 250,
+  "H": 176,
+  "pivot": {
+   "x": 125,
+   "y": 96
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0.1,
+   "y": -0.9,
+   "area": "floor"
+  },
+  "areas": [
+   {
+    "id": "floor",
+    "cut": "deck",
+    "z": 0.05,
+    "poly": [
+     [
+      0.666,
+      -1.54
+     ],
+     [
+      0.675,
+      -1.29
+     ],
+     [
+      0.676,
+      -1.04
+     ],
+     [
+      0.673,
+      -0.79
+     ],
+     [
+      0.673,
+      -0.54
+     ],
+     [
+      0.673,
+      -0.29
+     ],
+     [
+      0.673,
+      -0.04
+     ],
+     [
+      0.674,
+      0.21
+     ],
+     [
+      0.675,
+      0.46
+     ],
+     [
+      0.674,
+      0.59
+     ],
+     [
+      -0.674,
+      0.59
+     ],
+     [
+      -0.675,
+      0.46
+     ],
+     [
+      -0.674,
+      0.21
+     ],
+     [
+      -0.673,
+      -0.04
+     ],
+     [
+      -0.673,
+      -0.29
+     ],
+     [
+      -0.673,
+      -0.54
+     ],
+     [
+      -0.673,
+      -0.79
+     ],
+     [
+      -0.676,
+      -1.04
+     ],
+     [
+      -0.675,
+      -1.29
+     ],
+     [
+      -0.666,
+      -1.54
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -1.03,
+       -0.87
+      ],
+      [
+       -0.01,
+       -0.87
+      ],
+      [
+       -0.01,
+       0.4
+      ],
+      [
+       -1.03,
+       0.4
+      ]
+     ],
+     [
+      [
+       0.03,
+       0
+      ],
+      [
+       1.03,
+       0
+      ],
+      [
+       1.03,
+       0.84
+      ],
+      [
+       0.03,
+       0.84
+      ]
+     ],
+     [
+      [
+       -1.03,
+       -1.8
+      ],
+      [
+       -0.2,
+       -1.8
+      ],
+      [
+       -0.2,
+       -1.04
+      ],
+      [
+       -1.03,
+       -1.04
+      ]
+     ]
+    ],
+    "note": "the bottom boards, from the stern thwart to the culling board: 2.13 m long, flat. Holes: the crates stacked to port, the full crate to starboard, the bucket (each grown by the walker’s radius)."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0.3,
+   "y": -1.91,
+   "z": 0.38
+  },
+  "pilot": {
+   "x": 0.3,
+   "y": -1.51,
+   "z": 0.05
+  },
+  "seats": [
+   {
+    "id": "stern_thwart",
+    "x": 0.3,
+    "y": -1.91,
+    "z": 0.38
+   }
+  ],
+  "tiller": {
+   "x": 0.06,
+   "y": -2.1,
+   "z": 0.747
+  },
+  "driveMounts": [
+   {
+    "x": 0,
+    "y": -2.8,
+    "z": 0.572
+   }
+  ],
+  "tongs": {
+   "rail": {
+    "x": 0.935,
+    "y": -0.55,
+    "z": 0.552
+   },
+   "pinRacked": {
+    "x": -0.6618,
+    "y": 0.7913,
+    "z": 0.8011
+   },
+   "pinWorking": {
+    "x": 1.24,
+    "y": -0.55,
+    "z": 0.24
+   },
+   "handles": [
+    {
+     "x": 0.6,
+     "y": -0.89,
+     "z": 1.38
+    },
+    {
+     "x": 0.6,
+     "y": -0.21,
+     "z": 1.38
+    }
+   ]
+  },
+  "cullingBoard": {
+   "x": 0,
+   "y": 1.11,
+   "z": 0.6813
+  },
+  "crates": [
+   {
+    "id": "stack_1",
+    "count": 2,
+    "full": false,
+    "x": -0.5,
+    "y": -0.45,
+    "z": 0.05
+   },
+   {
+    "id": "stack_2",
+    "count": 1,
+    "full": false,
+    "x": -0.5,
+    "y": -0.02,
+    "z": 0.05
+   },
+   {
+    "id": "stack_3",
+    "count": 1,
+    "full": true,
+    "x": 0.52,
+    "y": 0.42,
+    "z": 0.05
+   }
+  ],
+  "bucket": {
+   "x": -0.58,
+   "y": -1.42,
+   "z": 0.05
+  },
+  "fuelTank": {
+   "x": -0.42,
+   "y": -2.38,
+   "z": 0.05
+  },
+  "painter": {
+   "x": 0,
+   "y": 2.42,
+   "z": 0.6861
+  },
+  "sternEyes": [
+   {
+    "x": -0.8681,
+    "y": -2.45,
+    "z": 0.612
+   },
+   {
+    "x": 0.8681,
+    "y": -2.45,
+    "z": 0.612
+   }
+  ]
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Tiller",
+   "prompt": "Take the tiller",
+   "at": {
+    "x": 0.06,
+    "y": -2.1,
+    "z": 0.747
+   },
+   "reach": {
+    "x": 0.3,
+    "y": -1.51,
+    "z": 0.05
+   },
+   "area": "floor",
+   "seat": {
+    "x": 0.3,
+    "y": -1.91,
+    "z": 0.38
+   },
+   "stand": {
+    "x": 0.3,
+    "y": -1.51,
+    "z": 0.05
+   },
+   "note": "she is steered from the stern thwart by the outboard’s tiller, the helmsman sitting to starboard of it. Taken from the boards forward of the thwart."
+  },
+  {
+   "id": "tongs",
+   "action": "tong",
+   "label": "Oyster tongs",
+   "prompt": "Tong the bed",
+   "state": "tongs",
+   "at": {
+    "x": 0.935,
+    "y": -0.55,
+    "z": 0.552
+   },
+   "reach": {
+    "x": 0.3,
+    "y": -0.55,
+    "z": 0.05
+   },
+   "area": "floor",
+   "note": "the starboard rail amidships: where the tongs are worked. The tonger stands on the boards and works them hand over hand over the rail"
+  },
+  {
+   "id": "culling_board",
+   "action": "cull",
+   "label": "Culling board",
+   "prompt": "Cull the catch",
+   "at": {
+    "x": 0.1,
+    "y": 0.82,
+    "z": 0.6813
+   },
+   "reach": {
+    "x": -0.12,
+    "y": 0.56,
+    "z": 0.05
+   },
+   "area": "floor",
+   "note": "the culling board across the gunwales: the lick is dumped on it, the oysters knocked apart and measured, the shell pushed back over the side"
+  },
+  {
+   "id": "crates",
+   "action": "stow",
+   "label": "Oyster crates",
+   "prompt": "Stow · take a crate",
+   "at": {
+    "x": -0.24,
+    "y": -0.45,
+    "z": 0.59
+   },
+   "reach": {
+    "x": 0.05,
+    "y": -0.45,
+    "z": 0.05
+   },
+   "area": "floor"
+  },
+  {
+   "id": "bucket",
+   "action": "bail",
+   "label": "Bucket",
+   "prompt": "Bail · wash down",
+   "at": {
+    "x": -0.58,
+    "y": -1.42,
+    "z": 0.32
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.42,
+    "z": 0.05
+   },
+   "area": "floor"
+  },
+  {
+   "id": "outboard",
+   "action": "tilt",
+   "label": "Outboard",
+   "prompt": "Tilt · lower",
+   "state": "tilt",
+   "at": {
+    "x": 0,
+    "y": -2.74,
+    "z": 0.692
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.51,
+    "z": 0.05
+   },
+   "area": "floor",
+   "note": "reached over the stern thwart: tilted clear before she takes the ground on the beds at low water"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "bitt",
+   "pos": [
+    0,
+    2.42,
+    0.6861
+   ],
+   "note": "the bitt on the bow deck: the painter and the anchor rode live on it"
+  },
+  {
+   "id": "stern_port",
+   "type": "cleat",
+   "pos": [
+    -0.8681,
+    -2.45,
+    0.612
+   ],
+   "note": "the port quarter’s cleat, on the rail cap"
+  },
+  {
+   "id": "stern_star",
+   "type": "cleat",
+   "pos": [
+    0.8681,
+    -2.45,
+    0.612
+   ],
+   "note": "the starboard quarter’s cleat, on the rail cap"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "gunwales",
+   "of": "area",
+   "z": 0.552,
+   "reason": "the rail cap: 0.13 m wide, 0.49 m over the boards and 0.39 m over the water. Stepped over to board and worked over, not walked. She has no ladder: a swimmer comes aboard over it (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "bow_deck",
+   "of": "area",
+   "z": 0.539,
+   "reason": "the bow deck forward of y 1.75: 1 m long, drawing in to the stem, the bitt and a coil of rope on it. Reached over, not stood on."
+  },
+  {
+   "id": "under_the_board",
+   "of": "area",
+   "z": 0.05,
+   "reason": "the boards from the culling board forward to the bow deck’s bulkhead (y 0.82 .. 1.75): the board crosses the gunwales 0.601 m over them. Stowage, not a floor."
+  },
+  {
+   "id": "stern",
+   "of": "area",
+   "z": 0.05,
+   "reason": "abaft the stern thwart (y -2.71 .. -2.05): the fuel tank and the tiller’s swing fill it."
+  },
+  {
+   "id": "stern_thwart",
+   "of": "seat",
+   "at": {
+    "x": 0.3,
+    "y": -1.91,
+    "z": 0.38
+   },
+   "reason": "the stern thwart (anchors.helm): the seat of whoever has the tiller, 0.33 m over the boards. A seat, not a standing surface."
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "an open skiff: no side deck. The rail cap is 0.13 m wide and is stepped over, not walked (gunwales)."
+  },
+  {
+   "id": "house",
+   "of": "room",
+   "reason": "an open boat: no house, no room, no door."
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 4,
+  "pitchA": 1.8,
+  "heaveA": 1.2,
+  "period": 2.2
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto gunwales, 0.402 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded gunwales)",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "ladderOn"
+   ]
+  }
+ }
+}

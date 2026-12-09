@@ -44,6 +44,12 @@ const BOATS = [
     gridSchemes: ['gelcoat', 'harbour'] },
   { key: 'dory', rig: 'doryIsoRig.js', global: 'DoryIso', schemeKey: 'scheme', builds: [{}, { build: 'motor' }],
     gridSchemes: ['pine-tar', 'dory-buff'] },
+  { key: 'mussel_boat', rig: 'musselBoatIsoRig.js', global: 'MusselBoatIso', schemeKey: 'scheme', builds: [{}],
+    gridSchemes: ['island-white', 'strait-blue'] },
+  { key: 'oyster_skiff', rig: 'oysterSkiffIsoRig.js', global: 'OysterSkiffIso', schemeKey: 'scheme', builds: [{}],
+    gridSchemes: ['shore-white', 'bay-green'] },
+  { key: 'lease_scow', rig: 'leaseScowIsoRig.js', global: 'LeaseScowIso', schemeKey: 'scheme', builds: [{}],
+    gridSchemes: ['lease-grey', 'oxide-red'] },
 ];
 const BLOCK_START = '  // ==== BOAT WEAR — shared block', BLOCK_END = '  // ==== END BOAT WEAR';
 const SE = 3;                                   // order N NE E SE S SW W NW: SE is the three-quarter bow view

@@ -72,6 +72,8 @@ namespace HiddenHarbours.Tests.RigBaking
             meshId.StartsWith("hullmesh.zodiac_") ? "zodiacIsoRig.js" :
             meshId.StartsWith("hullmesh.sport_fisher_") ? "sportFisherIsoRig2.js" :
             meshId == "hullmesh.sport_skiff_mk2_iso" ? "sportSkiffMk2IsoRig.js" :
+            meshId == "hullmesh.mussel_boat_iso" ? "musselBoatIsoRig.js" :
+            meshId == "hullmesh.lease_scow_iso" ? "leaseScowIsoRig.js" :
             null;
 
         static string RigFolder => Path.Combine(RigCatalog.RepoRoot, "docs", "art", "rigs");
@@ -147,6 +149,13 @@ namespace HiddenHarbours.Tests.RigBaking
                 // is her true max sheer half-width carried out by the lobster family's margin (1.126).
                 ["hullmesh.sport_fisher_convertible_iso"] = new Flotation("53' convertible", 0.67f, 1.30f, 2.937171f, 2.6085f),
                 ["hullmesh.sport_fisher_skybridge_iso"] = new Flotation("90' skybridge", 1.13f, 1.45f, 3.962957f, 3.5195f),
+
+                // ---- new hulls intake, batch 1 (2026-12-08). Doc §10. Draft is the walk's DWL, deck
+                // its cockpitZ, true half-beam half its beam_m, and the clamp half-beam that carried
+                // out by the lobster margin (2.50 / 2.220 = 1.126), rounded UP to the centimetre: the
+                // express cruiser's own method (1.525 -> 1.72).
+                ["hullmesh.mussel_boat_iso"] = new Flotation("mussel boat", 0.45f, 0.80f, 2.54f, 2.25f),
+                ["hullmesh.lease_scow_iso"] = new Flotation("lease scow", 0.30f, 0.55f, 1.69f, 1.50f),
             };
 
         /// <summary>The variants rig's own depth scalars, for the size-ladder claim.</summary>
