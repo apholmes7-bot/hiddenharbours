@@ -170,6 +170,11 @@ Shader "HiddenHarbours/IsoFacet"
             // Defaults to 0, so a material nobody wrote to — and every hull while no displaced sea
             // is live — is byte-identical to before ADR 0033 (the A/B contract).
             float4 _HullShear;
+            // THE FLAT SEA'S CUT (a laden hull). The flat face draws no water against a hull, so a load
+            // that sinks her is drawn by discarding her below y metres up from the keel (rig z, the
+            // frame positionOS speaks) while x = 1. x = 0 (unladen, the displaced sea, and any material
+            // nobody wrote to) leaves every pass byte-identical. Facet pass only.
+            float4 _HullFlatSeaCut;
 
 #ifndef HH_FIGURE
             #include "Include/HullCaustics.hlsl"
@@ -318,6 +323,7 @@ Shader "HiddenHarbours/IsoFacet"
 #ifndef HH_FIGURE
                 float3 causticPoint : TEXCOORD8; // plane-projected world XY and physical height
                 nointerpolation float4 causticFace : TEXCOORD9; // exterior, upward normal, ground-plane normal
+                float hullUp : TEXCOORD10;       // height above the keel, rig metres (see _HullFlatSeaCut)
 #else
                 float figureUp : TEXCOORD8;      // the posed vertex's height in the figure frame (m)
 #endif
@@ -373,6 +379,7 @@ Shader "HiddenHarbours/IsoFacet"
                 float planeLength2 = max(dot(_HHHullCausticPlane.xyz, _HHHullCausticPlane.xyz), 1e-6);
                 float height = dot(float4(wp, 1.0), _HHHullCausticPlane);
                 o.causticPoint = float3(wp.xy - _HHHullCausticPlane.xy * (height / planeLength2), height);
+                o.hullUp = v.positionOS.z;
                 bool causticFront = dot(wn, UNITY_MATRIX_V[2].xyz) >= 0.0;
                 int causticCode = (int)round(v.attrs.w);
                 bool causticInterior = causticCode == 1 || causticCode == (causticFront ? 2 : 3);
@@ -611,6 +618,7 @@ Shader "HiddenHarbours/IsoFacet"
                 if (hhUnder && (reflection || _HHFigureWaterLook.y < 0.5)) discard;
 #endif
 #ifndef HH_FIGURE
+                if (!reflection && _HullFlatSeaCut.x > 0.5 && i.hullUp < _HullFlatSeaCut.y) discard;
                 // The caustic veins' painted reads take the sea's explicit gradients (CausticPattern.hlsl),
                 // taken here, ahead of every branch, from the unsnapped caustic point.
                 hhWorldDx = ddx(i.causticPoint.xy);

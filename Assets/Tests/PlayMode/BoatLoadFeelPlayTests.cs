@@ -25,16 +25,24 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <summary>
     /// <b>A laden boat, measured and pictured.</b> A standard lobster boat at 0, 25 and 125 traps of
     /// <see cref="DeckLoadWeight"/> (32 kg each) and the rowed dory empty and with a full hold, each driven
-    /// through her real <see cref="BoatController"/> force pass on a glass sea with no wind and no tide:
-    /// the top speed she reaches, the seconds she takes to coast down to <see cref="StoppedMps"/>, and the
-    /// seconds a full helm takes to swing her 90 degrees from her top speed. Then each is skinned on the
-    /// committed South Water and shot beam-on, so the waterline she settles at can be compared across
-    /// loads (the tick marks at each tile's edges sit at the hull's origin, the same screen row in every
-    /// tile of a row).
+    /// through her real <see cref="BoatController"/> force pass on a glass sea with no wind and no tide,
+    /// on the hull collider the player's boat is built with (<c>PersistentCoreBuilder</c>: a vertical
+    /// capsule 1.7 x 4 m, which every hull the player owns shares): the top speed she reaches, the seconds
+    /// to 90 % of it, the seconds she takes to coast down to <see cref="StoppedMps"/>, and the seconds a
+    /// full helm takes to swing her 90 degrees from her top speed.
+    ///
+    /// <para>Then each is skinned on the committed South Water and shot beam-on, once on the flat face and
+    /// once on the displaced sea, at a whole multiple of the art's 32 px per metre so plate rows convert
+    /// to art pixels exactly. The waterline is read from the shot down one column through her cockpit
+    /// (amidships for the dory): from the first row under her deck paint (her near gunwale) to the first
+    /// row of open sea, so her freeboard is measured, not guessed. The flat row is shot in the South
+    /// Water, whose shipping water is the flat face; the displaced row in a region that ships the
+    /// displaced sea, at its most open water.</para>
     ///
     /// <para>Opt-in evidence, GPU only. The picture lands at <c>HH_BOAT_LOAD_FEEL_PNG</c> (else the temp
     /// cache), the numbers at <c>HH_BOAT_LOAD_FEEL_NUMBERS</c>. The assertions are the direction of each
-    /// effect: a heavier boat is never faster, never stops sooner and never turns quicker.</para>
+    /// effect: a heavier boat is never faster, never stops sooner, never turns quicker, and never shows
+    /// more hull above the water.</para>
     /// </summary>
     public class BoatLoadFeelPlayTests
     {
@@ -42,9 +50,17 @@ namespace HiddenHarbours.Tests.PlayMode
         const string DoryPath = "Assets/_Project/Data/Boats/Dory.asset";
         const float TrapKg = 32f, CatchUnitKg = 5f, StoppedMps = 0.1f;
         const float MaxDriveSeconds = 240f, MaxCoastSeconds = 400f, MaxTurnSeconds = 120f;
-        const int TileW = 960, TileH = 480, LabelH = 96, Glyph = 4;
+        // The player's hull collider, as PersistentCoreBuilder builds it (every owned hull shares it).
+        static readonly Vector2 PlayerHullCapsule = new Vector2(1.7f, 4.0f);
+        const int ArtPxPerMetre = 32;
+        const float ChangedThreshold = 0.07f;
+        const int SeaRunRows = 6;   // the sea starts where the boat changes nothing for this many rows
+        const int TileW = 1400, TileH = 640, LabelH = 120, Glyph = 4;
         const int Seed = 4242;
         static readonly Vector2 Station = new Vector2(500f, -300f);   // the South Water's deep mud
+        // Regions that ship the displaced sea, tried in turn for open water (the lightest scene first).
+        static readonly string[] DisplacedSceneNames = { "RicePoint", "Cumberland", "NineMileCreek" };
+        const float OpenWaterClearMetres = 1.5f, OpenWaterRadiusMetres = 12f, OpenWaterInsetMetres = 20f;
 
         static readonly MethodInfo PushUniforms = typeof(WaterSurface).GetMethod("PushUniforms",
             BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
@@ -56,9 +72,21 @@ namespace HiddenHarbours.Tests.PlayMode
             public string Label, Path;
             public int Traps;
             public bool FullHold;
-            public int Row, Column;
-            public float LoadKg, Top, SecondsTo90, Coast, Turn90, Sink, Trim;
+            public int Column, Zoom;          // Zoom: plate px per art px
+            public float ColumnMetres;        // the measured column, metres aft (-) of the hull origin
+            public float LoadKg, Top, SecondsTo90, Coast, Turn90;
             public float SpeedFactor, InertiaFactor, TurnFactor;
+            public readonly Shot[] Shots = { new Shot(), new Shot() };   // [0] flat, [1] displaced
+        }
+
+        sealed class Shot
+        {
+            public float Sink, Trim;
+            public int TopRow = -1, WaterRow = -1, GunwaleRow = -1;   // plate rows from the tile top
+            public int Zoom;
+            public float HullArt => TopRow < 0 ? -1f : (WaterRow - TopRow) / (float)Zoom;
+            public float TopsideArt => GunwaleRow < 0 || WaterRow < 0 ? -1f : (WaterRow - GunwaleRow) / (float)Zoom;
+            public float TopArt => TopRow / (float)Zoom;
         }
 
         sealed class PlateClock : IGameClock
@@ -92,6 +120,7 @@ namespace HiddenHarbours.Tests.PlayMode
         readonly List<Camera> _cameras = new List<Camera>();
         IHullMeshPresentationService _hulls;
         SimulationMode2D _simulationMode;
+        DisplacedWaterSurface _turnedOn;
         Scene _scene;
         bool _started, _asyncShaders;
 
@@ -117,6 +146,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (!_started) yield break;
             Physics2D.simulationMode = _simulationMode;
+            if (_turnedOn != null) _turnedOn.SetDisplaced(false);
+            _turnedOn = null;
             for (int i = _made.Count - 1; i >= 0; i--)
                 if (_made[i] != null) Object.DestroyImmediate(_made[i]);
             _made.Clear();
@@ -143,11 +174,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var cases = new List<Case>
             {
-                new Case { Label = "LOBSTER BOAT 0 TRAPS", Path = LobsterPath, Traps = 0, Row = 0, Column = 0 },
-                new Case { Label = "LOBSTER BOAT 25 TRAPS", Path = LobsterPath, Traps = 25, Row = 0, Column = 1 },
-                new Case { Label = "LOBSTER BOAT 125 TRAPS", Path = LobsterPath, Traps = 125, Row = 0, Column = 2 },
-                new Case { Label = "DORY EMPTY", Path = DoryPath, Row = 1, Column = 0 },
-                new Case { Label = "DORY FULL HOLD", Path = DoryPath, FullHold = true, Row = 1, Column = 1 },
+                new Case { Label = "LOBSTER BOAT 0 TRAPS", Path = LobsterPath, Traps = 0, Column = 0, Zoom = 3, ColumnMetres = -2.5f },
+                new Case { Label = "LOBSTER BOAT 25 TRAPS", Path = LobsterPath, Traps = 25, Column = 1, Zoom = 3, ColumnMetres = -2.5f },
+                new Case { Label = "LOBSTER BOAT 125 TRAPS", Path = LobsterPath, Traps = 125, Column = 2, Zoom = 3, ColumnMetres = -2.5f },
+                new Case { Label = "DORY EMPTY", Path = DoryPath, Column = 3, Zoom = 6, ColumnMetres = 0f },
+                new Case { Label = "DORY FULL HOLD", Path = DoryPath, FullHold = true, Column = 4, Zoom = 6, ColumnMetres = 0f },
             };
 
             // ---- the numbers: her real force pass, stepped by hand on a glass sea ----
@@ -155,27 +186,10 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Case c in cases) Measure(c);
             Physics2D.simulationMode = _simulationMode;
 
-            // ---- the picture: each hull skinned on the committed open water, beam-on ----
-            string path = WaterSceneTemplate.ScenePathFor(SouthWaterPlan.SceneName);
-            yield return HiddenHarbours.Tests.Support.SceneSettle.LoadInPlayMode(path,
-                new LoadSceneParameters(LoadSceneMode.Additive));
-            _scene = SceneManager.GetSceneByPath(path);
-            Assert.IsTrue(_scene.IsValid() && _scene.isLoaded, path);
-            yield return null;
-            GameServices.Config = config;
-            GameServices.Clock = clock;
-            GameServices.Environment = glass;
-
-            WaterSurface surface = null;
-            foreach (var root in _scene.GetRootGameObjects())
-            {
-                surface = surface != null ? surface : root.GetComponentInChildren<WaterSurface>();
-                foreach (var cam in root.GetComponentsInChildren<Camera>())
-                    if (cam.enabled) { _cameras.Add(cam); cam.enabled = false; }
-            }
-            Assert.IsNotNull(surface, "the scene has a sea");
+            // ---- the pictures: each hull skinned on committed open water, beam-on ----
+            // The flat row in the South Water, a passage whose shipping water IS the flat face (it carries
+            // no displaced surface); the displaced row in Rice Point, a region that ships the displaced sea.
             var bridge = Keep(new GameObject("PlateWaveBridge")).AddComponent<WaveFieldBridge>();
-
             var camGo = Keep(new GameObject("LoadPlateCamera"));
             var camera = camGo.AddComponent<Camera>();
             camera.enabled = false;
@@ -183,78 +197,128 @@ namespace HiddenHarbours.Tests.PlayMode
             camera.nearClipPlane = 1;
             camera.farClipPlane = 600;
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(.08f, .12f, .16f, 1);
             camera.allowHDR = false;
             camera.allowMSAA = false;
             var target = Keep(new RenderTexture(TileW, TileH, 24, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear));
             camera.targetTexture = target;
             var read = Keep(new Texture2D(TileW, TileH, TextureFormat.RGBAFloat, false, true));
 
-            int columns = 3, rows = 2;
+            int columns = cases.Count, rows = 2;
             int sheetW = columns * TileW, sheetH = rows * (TileH + LabelH);
             var sheet = new Color32[sheetW * sheetH];   // top-down rows
             for (int i = 0; i < sheet.Length; i++) sheet[i] = new Color32(24, 26, 30, 255);
+            var notes = new StringBuilder();
+            string[][] scenesFor = { new[] { SouthWaterPlan.SceneName }, DisplacedSceneNames };
 
-            foreach (Case c in cases)
+            for (int mode = 0; mode < 2; mode++)
             {
-                var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(c.Path);
-                Vector2 at = Station + new Vector2(c.Column * 60f, c.Row * 60f);
-                GameObject boatGo = Build(c, hull, at, out BoatController boat);
-                boat.TickUnmannedDrift();   // her ledger reads her hull and resolves the load
-                BoatHullSkinner.Apply(boatGo, hull.Visual, boat, new BoatHullSkinner.Options { SkipOars = true });
-                var ledger = boatGo.GetComponent<BoatLoadAboard>();
-                var driver = boatGo.GetComponent<MeshHullDriver>();
-
-                float halfHeight = hull.LengthMeters * 0.4f;
-                camera.orthographicSize = halfHeight;
-                camera.transform.position = new Vector3(at.x, at.y, -100);
-                for (int f = 0; f < 3; f++) yield return null;
-                clock.TotalSeconds += 60;   // the drawn sink eases on the game clock: let it arrive
-                for (int f = 0; f < 3; f++) yield return null;
-                bridge.SendMessage("Update");
-                PushUniforms.Invoke(surface, null);
-                var displaced = surface.GetComponent<DisplacedWaterSurface>();
-                if (displaced != null && displaced.Displaced) SyncDisplaced.Invoke(displaced, new object[] { false });
-                Shader.SetGlobalVector("_DayNightTint", Color.white);
-                Shader.SetGlobalFloat("_SunElevation", 1);
-                Shader.SetGlobalVector("_SunDir", new Vector4(.4f, .8f, 0, 0));
-                if (driver != null) driver.Drive();
-
-                c.Sink = driver != null ? driver.LoadSinkMeters : -1f;
-                c.Trim = driver != null ? driver.LoadTrimDegrees : -1f;
-                Debug.Log($"[boat-load-feel] {c.Label}: ledger {(ledger != null ? ledger.LoadKg : -1f):0.0} kg, " +
-                          $"drawn sink {c.Sink * 100f:0.0} cm, trim {c.Trim:0.00} deg, displaced sea " +
-                          $"{DisplacedSea.IsActive}, mesh driver {(driver != null)}");
-
-                camera.Render();
-                var prior = RenderTexture.active;
-                RenderTexture.active = target;
-                read.ReadPixels(new Rect(0, 0, TileW, TileH), 0, 0);
-                read.Apply();
-                RenderTexture.active = prior;
-                Color[] px = read.GetPixels();
-                bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
-                int ox = c.Column * TileW, oy = c.Row * (TileH + LabelH) + LabelH;
-                for (int y = 0; y < TileH; y++)
-                    for (int x = 0; x < TileW; x++)
-                    {
-                        Color p = px[(TileH - 1 - y) * TileW + x];
-                        if (linear) p = p.gamma;
-                        sheet[(oy + y) * sheetW + ox + x] = (Color32)new Color(Mathf.Clamp01(p.r), Mathf.Clamp01(p.g), Mathf.Clamp01(p.b), 1f);
-                    }
-                // Origin ticks: the hull's origin row, the same row in every tile.
-                for (int t = 0; t < 24; t++)
+                bool wantDisplaced = mode == 1;
+                string sceneName = null;
+                WaterSurface surface = null;
+                DisplacedWaterSurface displaced = null;
+                Vector2 station = Station;
+                for (int k = 0; k < scenesFor[mode].Length; k++)
                 {
-                    sheet[(oy + TileH / 2) * sheetW + ox + t] = new Color32(255, 80, 80, 255);
-                    sheet[(oy + TileH / 2) * sheetW + ox + TileW - 1 - t] = new Color32(255, 80, 80, 255);
+                    sceneName = scenesFor[mode][k];
+                    string path = WaterSceneTemplate.ScenePathFor(sceneName);
+                    yield return HiddenHarbours.Tests.Support.SceneSettle.LoadInPlayMode(path,
+                        new LoadSceneParameters(LoadSceneMode.Additive));
+                    _scene = SceneManager.GetSceneByPath(path);
+                    Assert.IsTrue(_scene.IsValid() && _scene.isLoaded, path);
+                    yield return null;
+                    GameServices.Config = config;
+                    GameServices.Clock = clock;
+                    GameServices.Environment = glass;
+
+                    surface = null;
+                    displaced = null;
+                    ITidalTerrain terrain = null;
+                    foreach (var root in _scene.GetRootGameObjects())
+                    {
+                        surface = surface != null ? surface : root.GetComponentInChildren<WaterSurface>(true);
+                        displaced = displaced != null ? displaced : root.GetComponentInChildren<DisplacedWaterSurface>(true);
+                        terrain ??= root.GetComponentInChildren<ITidalTerrain>(true);
+                        foreach (var cam in root.GetComponentsInChildren<Camera>())
+                            if (cam.enabled) { _cameras.Add(cam); cam.enabled = false; }
+                    }
+                    Assert.IsNotNull(surface, $"{sceneName} has a sea");
+                    if (wantDisplaced)
+                    {
+                        Assert.IsNotNull(displaced, $"{sceneName} carries a displaced sea");
+                        if (!displaced.Displaced) { displaced.SetDisplaced(true); _turnedOn = displaced; }
+                        for (int f = 0; f < 4; f++) yield return null;
+                        ITidalTerrain ground = terrain ?? GameServices.TidalTerrain;
+                        if (ground is Object deadGround && deadGround == null) ground = null;   // a region already unloaded
+                        bool open = OpenWater(ground, displaced, out station, out float depth);
+                        Debug.Log($"[boat-load-feel] {sceneName}: terrain {(ground != null ? ground.GetType().Name : "none")}, " +
+                                  $"sea rect {displaced.MeshWorldCenter} x {displaced.MeshWorldSize}, best {station} at {depth:0.0} m");
+                        if (!open && k < scenesFor[mode].Length - 1)
+                        {
+                            notes.AppendLine($"no open water in {sceneName} (best {depth:0.0} m): next region");
+                            if (_turnedOn != null) { _turnedOn.SetDisplaced(false); _turnedOn = null; }
+                            yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(_scene);
+                            _scene = default;
+                            continue;
+                        }
+                        Assert.IsTrue(open, $"no open water inside {sceneName}'s displaced sea");
+                        notes.AppendLine($"displaced station {station} in {sceneName}, {depth:0.0} m clear all round");
+                    }
+                    else if (displaced != null && displaced.Displaced)
+                    {
+                        displaced.SetDisplaced(false);   // the flat row is shot flat
+                        for (int f = 0; f < 4; f++) yield return null;
+                    }
+                    break;
                 }
-                int ly = c.Row * (TileH + LabelH) + 8;
-                DrawText(sheet, sheetW, ox + 10, ly, c.Label, new Color32(255, 255, 255, 255));
-                DrawText(sheet, sheetW, ox + 10, ly + 30, string.Format(CultureInfo.InvariantCulture,
-                    "LOAD {0:0} KG  SINK {1:0.0} CM  TRIM {2:0.0}", c.LoadKg, c.Sink * 100f, c.Trim), new Color32(220, 220, 160, 255));
-                DrawText(sheet, sheetW, ox + 10, ly + 60, string.Format(CultureInfo.InvariantCulture,
-                    "TOP {0:0.00} M/S  COAST {1:0.0} S  TURN 90 {2:0.0} S", c.Top, c.Coast, c.Turn90), new Color32(160, 220, 255, 255));
-                boatGo.SetActive(false);
+                notes.AppendLine($"sea {(wantDisplaced ? "displaced" : "flat")} in {sceneName}: " +
+                                 $"DisplacedSea.IsActive={DisplacedSea.IsActive} registry={DisplacedWaterRegistry.Count}");
+                if (wantDisplaced) Assert.IsTrue(DisplacedSea.IsActive, "the displaced sea did not come on for the plate");
+                else Assert.IsFalse(DisplacedSea.IsActive, "the flat row must be shot with the displaced sea off");
+                foreach (Case c in cases)
+                {
+                    Shot shot = c.Shots[mode];
+                    shot.Zoom = c.Zoom;
+                    var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(c.Path);
+                    GameObject boatGo = Build(c, hull, station, out BoatController boat);
+                    boat.TickUnmannedDrift();   // her ledger reads her hull and resolves the load
+                    BoatHullSkinner.Apply(boatGo, hull.Visual, boat, new BoatHullSkinner.Options { SkipOars = true });
+                    var driver = boatGo.GetComponent<MeshHullDriver>();
+                    Assert.IsNotNull(driver, $"{c.Label}: no mesh hull");
+
+                    float pxPerMetre = ArtPxPerMetre * c.Zoom;
+                    camera.orthographicSize = TileH / (2f * pxPerMetre);
+                    camera.transform.position = new Vector3(station.x, station.y, -100);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    clock.TotalSeconds += 60;   // the drawn sink eases on the game clock: let it arrive
+                    for (int f = 0; f < 3; f++) yield return null;
+                    bridge.SendMessage("Update");
+                    PushUniforms.Invoke(surface, null);
+                    if (displaced != null && displaced.Displaced) SyncDisplaced.Invoke(displaced, new object[] { false });
+                    Shader.SetGlobalVector("_DayNightTint", Color.white);
+                    Shader.SetGlobalFloat("_SunElevation", 1);
+                    Shader.SetGlobalVector("_SunDir", new Vector4(.4f, .8f, 0, 0));
+                    driver.Drive();
+                    shot.Sink = driver.LoadSinkMeters;
+                    shot.Trim = driver.LoadTrimDegrees;
+
+                    camera.backgroundColor = new Color(.08f, .12f, .16f, 1);
+                    Color[] withSea = Render(camera, target, read);
+                    var hers = boatGo.GetComponentsInChildren<Renderer>();
+                    var wasOn = new bool[hers.Length];
+                    for (int i = 0; i < hers.Length; i++) { wasOn[i] = hers[i].enabled; hers[i].enabled = false; }
+                    Color[] seaAlone = Render(camera, target, read);
+                    for (int i = 0; i < hers.Length; i++) hers[i].enabled = wasOn[i];
+                    MeasureColumn(c, shot, withSea, seaAlone, pxPerMetre, notes,
+                                  c.Path == LobsterPath && c.Traps != 25 ? $"{c.Label} {(wantDisplaced ? "displaced" : "flat")}" : null);
+                    Paint(sheet, sheetW, c, mode, withSea, shot);
+                    Debug.Log($"[boat-load-feel] {c.Label} {(wantDisplaced ? "displaced" : "flat")}: sink {shot.Sink * 100f:0.0} cm, " +
+                              $"trim {shot.Trim:0.00} deg, hull top {shot.TopRow} water {shot.WaterRow} gunwale {shot.GunwaleRow} " +
+                              $"(plate rows, zoom {c.Zoom})");
+                    boatGo.SetActive(false);
+                }
+                if (_turnedOn != null) { _turnedOn.SetDisplaced(false); _turnedOn = null; }
+                yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(_scene);
+                _scene = default;
             }
 
             var png = new Texture2D(sheetW, sheetH, TextureFormat.RGBA32, false);
@@ -269,13 +333,20 @@ namespace HiddenHarbours.Tests.PlayMode
             Object.DestroyImmediate(png);
 
             var numbers = new StringBuilder();
-            numbers.AppendLine("case\tload_kg\tspeed_f\tinertia_f\tturn_f\ttop_mps\tto90pct_s\tcoast_to_" +
-                               StoppedMps.ToString(CultureInfo.InvariantCulture) + "_s\tturn90_s\tsink_cm\ttrim_deg");
+            numbers.AppendLine("case\tload_kg\tspeed_f\tinertia_f\tturn_f\ttop_mps\tto90pct_s\tcoast_s\tturn90_s\t" +
+                               "flat_sink_cm\tflat_hull_top_art\tflat_hull_art\tflat_topside_art\t" +
+                               "disp_sink_cm\tdisp_trim_deg\tdisp_hull_top_art\tdisp_hull_art\tdisp_topside_art");
             foreach (Case c in cases)
+            {
+                Shot f = c.Shots[0], d = c.Shots[1];
                 numbers.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                    "{0}\t{1:0.0}\t{2:0.000}\t{3:0.000}\t{4:0.000}\t{5:0.000}\t{6:0.0}\t{7:0.0}\t{8:0.00}\t{9:0.00}\t{10:0.00}",
-                    c.Label, c.LoadKg, c.SpeedFactor, c.InertiaFactor, c.TurnFactor, c.Top, c.SecondsTo90, c.Coast,
-                    c.Turn90, c.Sink * 100f, c.Trim));
+                    "{0}\t{1:0.0}\t{2:0.000}\t{3:0.000}\t{4:0.000}\t{5:0.000}\t{6:0.0}\t{7:0.0}\t{8:0.00}\t" +
+                    "{9:0.0}\t{10:0.0}\t{11:0.0}\t{12:0.0}\t{13:0.0}\t{14:0.00}\t{15:0.0}\t{16:0.0}\t{17:0.0}",
+                    c.Label, c.LoadKg, c.SpeedFactor, c.InertiaFactor, c.TurnFactor, c.Top, c.SecondsTo90, c.Coast, c.Turn90,
+                    f.Sink * 100f, f.TopArt, f.HullArt, f.TopsideArt, d.Sink * 100f, d.Trim, d.TopArt, d.HullArt, d.TopsideArt));
+            }
+            numbers.AppendLine();
+            numbers.Append(notes);
             string numbersFile = System.Environment.GetEnvironmentVariable("HH_BOAT_LOAD_FEEL_NUMBERS");
             if (!string.IsNullOrEmpty(numbersFile))
             {
@@ -292,6 +363,175 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.LessOrEqual(b.Top, a.Top + 1e-3f, $"{b.Label} is no faster than {a.Label}");
                 Assert.GreaterOrEqual(b.Coast, a.Coast - 0.05f, $"{b.Label} coasts no shorter than {a.Label}");
                 Assert.GreaterOrEqual(b.Turn90, a.Turn90 - 0.05f, $"{b.Label} turns no quicker than {a.Label}");
+                for (int m = 0; m < 2; m++)
+                {
+                    Shot sa = a.Shots[m], sb = b.Shots[m];
+                    float fa = sa.TopsideArt > 0f ? sa.TopsideArt : sa.HullArt, fb = sb.TopsideArt > 0f ? sb.TopsideArt : sb.HullArt;
+                    if (fa > 0f && fb > 0f)
+                        Assert.LessOrEqual(fb, fa + 0.34f, $"{b.Label} shows no more hull above the {(m == 0 ? "flat" : "displaced")} sea than {a.Label}");
+                }
+            }
+        }
+
+        /// <summary>The point inside the displaced sea's own rect with the most water under it all the way
+        /// round a 30 m disc (the deepest of the shallowest), so no shore, pier or shoal is in the frame.</summary>
+        static bool OpenWater(ITidalTerrain terrain, DisplacedWaterSurface sea, out Vector2 best, out float clearance)
+        {
+            best = default; clearance = 0f;
+            if (terrain == null || sea == null) return false;
+            Vector2 c = sea.MeshWorldCenter, half = sea.MeshWorldSize * 0.5f;
+            float minX = c.x - half.x + OpenWaterInsetMetres, maxX = c.x + half.x - OpenWaterInsetMetres;
+            float minY = c.y - half.y + OpenWaterInsetMetres, maxY = c.y + half.y - OpenWaterInsetMetres;
+            for (float x = minX; x <= maxX; x += 10f)
+                for (float y = minY; y <= maxY; y += 10f)
+                {
+                    var p = new Vector2(x, y);
+                    float shallowest = float.MinValue;
+                    for (int a = 0; a < 8; a++)
+                    {
+                        float th = a * Mathf.PI * 0.25f;
+                        var dir = new Vector2(Mathf.Cos(th), Mathf.Sin(th));
+                        for (float d = 0f; d <= OpenWaterRadiusMetres; d += 5f)
+                            shallowest = Mathf.Max(shallowest, terrain.ElevationAt(p + dir * d));
+                    }
+                    if (-shallowest > clearance) { clearance = -shallowest; best = p; }
+                }
+            return clearance > OpenWaterClearMetres;
+        }
+
+        static Color[] Render(Camera camera, RenderTexture target, Texture2D read)
+        {
+            camera.Render();
+            var prior = RenderTexture.active;
+            RenderTexture.active = target;
+            read.ReadPixels(new Rect(0, 0, TileW, TileH), 0, 0);
+            read.Apply();
+            RenderTexture.active = prior;
+            return read.GetPixels();   // bottom-up rows
+        }
+
+        static Color At(Color[] px, int x, int rowFromTop) => px[(TileH - 1 - rowFromTop) * TileW + x];
+
+        // A working deck's paint (olive grey): green and red close, blue below both, mid luminance.
+        static bool IsDeck(Color c)
+        {
+            if (QualitySettings.activeColorSpace == ColorSpace.Linear) c = c.gamma;
+            float lum = 0.299f * c.r + 0.587f * c.g + 0.114f * c.b;
+            return Mathf.Abs(c.r - c.g) < 0.07f && c.b < c.g - 0.03f && lum > 0.3f && lum < 0.6f;
+        }
+
+        // A pixel the boat changed: the shot with her against the same frame with her renderers off. Her
+        // paint stands well clear of the sea; her reflection and shadow on the water fall under this threshold.
+        static bool Changed(Color a, Color b)
+        {
+            if (QualitySettings.activeColorSpace == ColorSpace.Linear) { a = a.gamma; b = b.gamma; }
+            return Mathf.Max(Mathf.Abs(a.r - b.r), Mathf.Max(Mathf.Abs(a.g - b.g), Mathf.Abs(a.b - b.b))) > ChangedThreshold;
+        }
+
+        /// <summary>The hull in one column. Her top: the first row from the tile top she changed. Her near
+        /// gunwale (a decked hull): the first row below her cockpit's deck paint. Her waterline: the first
+        /// row below that (below her top, for the dory) she no longer changes. Median of three columns.</summary>
+        static void MeasureColumn(Case c, Shot shot, Color[] with, Color[] without, float pxPerMetre,
+                                  StringBuilder notes, string dumpTag)
+        {
+            bool decked = c.Path == LobsterPath;
+            int cx = TileW / 2 + Mathf.RoundToInt(c.ColumnMetres * pxPerMetre);
+            var tops = new List<int>(); var waters = new List<int>(); var gunwales = new List<int>();
+            for (int dx = -2; dx <= 2; dx += 2)
+            {
+                int x = Mathf.Clamp(cx + dx, 0, TileW - 1);
+                int top = -1;
+                for (int y = 0; y < TileH; y++) if (Changed(At(with, x, y), At(without, x, y))) { top = y; break; }
+                if (top < 0) continue;
+                // A decked hull: down through her cockpit to the end of the deck paint; that is her near
+                // gunwale. The dory: from her top.
+                int from = top, gunwale = -1;
+                if (decked)
+                {
+                    // The LAST deck-paint row in the column is the cockpit sole's near edge (a far-side
+                    // deck strip above it is not).
+                    int lastDeck = -1;
+                    for (int y = TileH - 1; y >= top; y--) if (IsDeck(At(with, x, y))) { lastDeck = y; break; }
+                    if (lastDeck < 0 || lastDeck + 1 >= TileH) continue;
+                    gunwale = lastDeck + 1;
+                    from = gunwale;
+                }
+                // Then down her outside until the first row she no longer changes: the sea.
+                int water = -1;
+                for (int y = from; y + SeaRunRows < TileH && water < 0; y++)
+                {
+                    int run = 0;
+                    while (run < SeaRunRows && !Changed(At(with, x, y + run), At(without, x, y + run))) run++;
+                    if (run == SeaRunRows) water = y;
+                }
+                if (water < 0) continue;
+                tops.Add(top); waters.Add(water); if (gunwale >= 0) gunwales.Add(gunwale);
+            }
+            shot.TopRow = Median(tops);
+            shot.WaterRow = Median(waters);
+            shot.GunwaleRow = decked ? Median(gunwales) : -1;
+            if (dumpTag != null && shot.WaterRow > 0)
+            {
+                notes.Append($"column dump {dumpTag} x={cx} (row: with | without, gamma):");
+                int from = shot.GunwaleRow > 0 ? shot.GunwaleRow - 8 : shot.WaterRow - 30;
+                for (int y = Mathf.Max(0, from); y < Mathf.Min(TileH, shot.WaterRow + 16); y += 2)
+                {
+                    Color a = At(with, cx, y), b = At(without, cx, y);
+                    if (QualitySettings.activeColorSpace == ColorSpace.Linear) { a = a.gamma; b = b.gamma; }
+                    notes.Append(string.Format(CultureInfo.InvariantCulture, " {0}:{1:0.00},{2:0.00},{3:0.00}|{4:0.00},{5:0.00},{6:0.00}",
+                        y, a.r, a.g, a.b, b.r, b.g, b.b));
+                }
+                notes.AppendLine();
+            }
+        }
+        static int Median(List<int> v)
+        {
+            if (v.Count == 0) return -1;
+            v.Sort();
+            return v[v.Count / 2];
+        }
+
+        static void Paint(Color32[] sheet, int sheetW, Case c, int mode, Color[] px, Shot shot)
+        {
+            bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
+            int ox = c.Column * TileW, oy = mode * (TileH + LabelH) + LabelH;
+            for (int y = 0; y < TileH; y++)
+                for (int x = 0; x < TileW; x++)
+                {
+                    Color p = At(px, x, y);
+                    if (linear) p = p.gamma;
+                    sheet[(oy + y) * sheetW + ox + x] = (Color32)new Color(Mathf.Clamp01(p.r), Mathf.Clamp01(p.g), Mathf.Clamp01(p.b), 1f);
+                }
+            // Edge ticks: red at the hull origin's row, cyan at the measured waterline, yellow at the gunwale.
+            Tick(sheet, sheetW, ox, oy, TileH / 2, new Color32(255, 80, 80, 255));
+            if (shot.WaterRow >= 0) Tick(sheet, sheetW, ox, oy, shot.WaterRow, new Color32(80, 230, 255, 255));
+            if (shot.GunwaleRow >= 0) Tick(sheet, sheetW, ox, oy, shot.GunwaleRow, new Color32(255, 230, 80, 255));
+            // The measured column, a short white stub at the top and bottom edges.
+            int cx = ox + TileW / 2 + Mathf.RoundToInt(c.ColumnMetres * ArtPxPerMetre * c.Zoom);
+            for (int t = 0; t < 16; t++)
+            {
+                sheet[(oy + t) * sheetW + cx] = new Color32(255, 255, 255, 255);
+                sheet[(oy + TileH - 1 - t) * sheetW + cx] = new Color32(255, 255, 255, 255);
+            }
+            int ly = mode * (TileH + LabelH) + 8;
+            DrawText(sheet, sheetW, ox + 10, ly, (mode == 0 ? "FLAT SEA  " : "DISPLACED SEA  ") + c.Label, new Color32(255, 255, 255, 255));
+            DrawText(sheet, sheetW, ox + 10, ly + 28, string.Format(CultureInfo.InvariantCulture,
+                "LOAD {0:0} KG  SINK {1:0.0} CM  TRIM {2:0.0}  X{3} ZOOM", c.LoadKg, shot.Sink * 100f, shot.Trim, c.Zoom),
+                new Color32(220, 220, 160, 255));
+            DrawText(sheet, sheetW, ox + 10, ly + 56, string.Format(CultureInfo.InvariantCulture,
+                "ART PX: HULL ABOVE SEA {0:0.0}  TOPSIDE {1:0.0}  TOP ROW {2:0.0}", shot.HullArt, shot.TopsideArt, shot.TopArt),
+                new Color32(160, 255, 200, 255));
+            DrawText(sheet, sheetW, ox + 10, ly + 84, string.Format(CultureInfo.InvariantCulture,
+                "TOP {0:0.00} M/S  COAST {1:0.0} S  TURN 90 {2:0.0} S", c.Top, c.Coast, c.Turn90), new Color32(160, 220, 255, 255));
+        }
+
+        static void Tick(Color32[] sheet, int sheetW, int ox, int oy, int row, Color32 colour)
+        {
+            if (row < 0 || row >= TileH) return;
+            for (int t = 0; t < 36; t++)
+            {
+                sheet[(oy + row) * sheetW + ox + t] = colour;
+                sheet[(oy + row) * sheetW + ox + TileW - 1 - t] = colour;
             }
         }
 
@@ -301,6 +541,10 @@ namespace HiddenHarbours.Tests.PlayMode
             go.transform.position = new Vector3(at.x, at.y, 0f);
             boat = go.AddComponent<BoatController>();
             boat.enabled = false;                      // stepped by hand: TickUnmannedDrift + Simulate
+            var capsule = go.GetComponent<CapsuleCollider2D>();
+            capsule.direction = CapsuleDirection2D.Vertical;
+            capsule.size = PlayerHullCapsule;
+            capsule.offset = Vector2.zero;
             boat.SetLocalSeabedDepth(50f);
             boat.SetHull(hull);
             var rb = go.GetComponent<Rigidbody2D>();
@@ -379,12 +623,18 @@ namespace HiddenHarbours.Tests.PlayMode
             float start = rb.rotation;
             Drive(1f, 1f);
             t = 0f;
-            while (t < MaxTurnSeconds && Mathf.Abs(rb.rotation - start) < 90f) { Step(); t += dt; }
+            float peakRate = 0f;
+            while (t < MaxTurnSeconds && Mathf.Abs(rb.rotation - start) < 90f)
+            {
+                Step(); t += dt;
+                peakRate = Mathf.Max(peakRate, Mathf.Abs(rb.angularVelocity));
+            }
             c.Turn90 = t;
             Drive(0f, 0f);
             Debug.Log(string.Format(CultureInfo.InvariantCulture,
-                "[boat-load-feel] {0}: load {1:0.0} kg, top {2:0.000} m/s, 90% in {3:0.0} s, coast {4:0.0} s, turn 90 {5:0.00} s",
-                c.Label, c.LoadKg, c.Top, c.SecondsTo90, c.Coast, c.Turn90));
+                "[boat-load-feel] {0}: load {1:0.0} kg, body mass {2:0.00}, inertia {3:0.000}, top {4:0.000} m/s, 90% in {5:0.0} s, " +
+                "coast {6:0.0} s, turn 90 {7:0.00} s (peak {8:0.0} deg/s)",
+                c.Label, c.LoadKg, rb.mass, rb.inertia, c.Top, c.SecondsTo90, c.Coast, c.Turn90, peakRate));
             go.SetActive(false);
         }
 

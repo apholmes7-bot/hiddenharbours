@@ -475,6 +475,11 @@ namespace HiddenHarbours.Art
         /// displaced sea is live — leaves the depth byte-identical to before ADR 0033.</summary>
         public static readonly int HullShear = Shader.PropertyToID("_HullShear");
 
+        /// <summary>The flat sea's cut for a laden hull: x = 1 while live, y = metres up from the keel
+        /// below which the facet pass discards. All-zero is byte-identical (see
+        /// <c>IHullMeshRenderer.FlatSeaCutMeters</c>).</summary>
+        public static readonly int HullFlatSeaCut = Shader.PropertyToID("_HullFlatSeaCut");
+
         /// <summary>The BASE of a hull's contiguous FORE BLOCK (already /255) — the deck-occupant
         /// split. Geometry nearer the camera than the occupants standing on her deck is written with
         /// <c>base + band - 1</c> instead of <see cref="HullId"/>, the band being how many of them

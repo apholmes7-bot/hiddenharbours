@@ -400,6 +400,7 @@ namespace HiddenHarbours.Boats
 
             float ride = 0f;
             float rideMeters = 0f;
+            float flatCut = 0f;
             if (DisplacedSea.IsActive)
             {
                 float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters + _loadSinkMeters,
@@ -408,6 +409,21 @@ namespace HiddenHarbours.Boats
                 ride = rideMeters * _pxPerMetre;
                 heave += ride;
             }
+            else if (_loadSinkMeters > 0f)
+            {
+                // THE FLAT FACE. It draws no water against any hull: every hull is drawn whole, keel and
+                // all, so its waterline is in effect at the keel. A load sinks her into that: she is
+                // lowered by the sink as the camera sees a vertical metre (cos of the bake elevation),
+                // and the drawer hides her below the same height up from the keel, so the line where she
+                // meets the sea stays put on screen and her freeboard shrinks above it. Her passengers
+                // come down with her through DrawnRideMeters. Nothing aboard (0) skips this branch and
+                // the cut stays 0, so an unladen hull on the flat face draws exactly as before.
+                flatCut = _loadSinkMeters;
+                rideMeters = -_loadSinkMeters * Mathf.Cos(_elevationDegrees * Mathf.Deg2Rad);
+                ride = rideMeters * _pxPerMetre;
+                heave += ride;
+            }
+            _renderer.FlatSeaCutMeters = flatCut;
             // Published for her PASSENGERS, from the one place that knows it (see DrawnRideMeters).
             // Written unconditionally, so the sea going off puts a rider back down rather than
             // leaving them held at the last crest.

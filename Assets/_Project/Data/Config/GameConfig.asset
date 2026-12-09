@@ -361,7 +361,7 @@ MonoBehaviour:
     MaxInertiaFactor: 2
     TurnStrength: 0.3
     MinTurnFactor: 0.7
-    DraftStrength: 1.5
+    DraftStrength: 3
     MaxSinkFractionOfDraught: 0.35
     SternTrimDegreesPerMetreSink: 10
     MaxSternTrimDegrees: 2

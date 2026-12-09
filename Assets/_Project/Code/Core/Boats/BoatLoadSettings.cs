@@ -120,7 +120,7 @@ namespace HiddenHarbours.Core
             MaxInertiaFactor = 2f,
             TurnStrength = 0.3f,
             MinTurnFactor = 0.7f,
-            DraftStrength = 1.5f,
+            DraftStrength = 3f,
             MaxSinkFractionOfDraught = 0.35f,
             SternTrimDegreesPerMetreSink = 10f,
             MaxSternTrimDegrees = 2f,

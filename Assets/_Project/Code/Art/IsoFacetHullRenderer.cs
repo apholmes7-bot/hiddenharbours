@@ -394,6 +394,16 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_ridePixels, value)) _ridePixels = value; }
         }
 
+        /// <summary>The flat sea's cut, metres up from the keel (the Core seam's <c>FlatSeaCutMeters</c>):
+        /// the facet pass discards her below it. Pushed with the per-draw block every frame; 0 is
+        /// byte-identical.</summary>
+        public float FlatSeaCutMeters
+        {
+            get => _flatSeaCutMeters;
+            set => _flatSeaCutMeters = value > 0f ? value : 0f;
+        }
+        private float _flatSeaCutMeters;
+
         /// <summary>The id in [1,255] this hull writes into the facet buffer's alpha. 0 = not registered.</summary>
         public int HullId => _hullId;
 
@@ -1166,6 +1176,9 @@ namespace HiddenHarbours.Art
             // reproduces only when the origin excludes the heave offset.
             _props.SetVector(IsoFacetShaderIds.HullOrigin, origin);
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
+            // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
+            _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, _flatSeaCutMeters > 0f
+                ? new Vector4(1f, _flatSeaCutMeters, 0f, 0f) : Vector4.zero);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);
