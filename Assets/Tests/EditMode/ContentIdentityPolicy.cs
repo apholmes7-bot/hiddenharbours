@@ -47,6 +47,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.StationPieceDef", new[] { "station" } },
             { "HiddenHarbours.Art.StringLightsDef", new[] { "lights" } },
             { "HiddenHarbours.Art.TerrainShoreLinesDef", new[] { "terrain_shore_lines" } },
+            { "HiddenHarbours.Art.TreeSpeciesDef", new[] { "tree" } },
             { "HiddenHarbours.Art.WaterPlumeDef", new[] { "water_plume" } },
             { "HiddenHarbours.Art.WaterTypeDef", new[] { "water" } },
             { "HiddenHarbours.Audio.AudioClipSetDef", new[] { "audio" } },
