@@ -205,6 +205,17 @@ namespace HiddenHarbours.Tools.RigBaking
                     $"{RigFolder}/character/rig11/Art/characterIsoRig11.js",
                     "CharacterIso11",
                     AzimuthConvention.Clockwise),
+
+                // Added by the character rig 12 intake (2026-12-08): rig 12.4, rig 10.3 with head size and
+                // stance as person data beside the twenty build fields, child proportions by rule, six new
+                // clips and lifted dark-skin ramps, landed under character/rig12/ beside rig 10 (untouched).
+                // The same shape as rig 10's entry: no prerequisite; its poses, checks and stow copy patch
+                // CharacterIso12 and define nothing of their own (CharacterRigKit.Rig12). Nothing is live
+                // from it: BakeVariant bakes named presets from it to their own folder and ids.
+                ["characterRig12"] = new RigEntry(
+                    $"{RigFolder}/character/rig12/Art/characterIsoRig12.js",
+                    "CharacterIso12",
+                    AzimuthConvention.Clockwise),
             };
     }
 }

@@ -42,8 +42,20 @@ namespace HiddenHarbours.Tools.RigBaking
             "characterRig11", "characterIsoRig11", "11.0", 11, "v11", "CAST10", faceMarks: true,
             exportsNumbers: true);
 
+        /// <summary>Rig 12.4 (the character rig 12 intake, 2026-12-08): rig 10.3 with head size and stance as
+        /// person data beside the twenty build fields (<c>PERSON_FIELDS</c>; the saved character is still
+        /// the twenty), a child's proportions by rule, six new clips, and the two darkest skins lifted by ramp.
+        /// Same API and exports as rig 10, so the same reader reads it, with two additions: its copy of the
+        /// stow add-on, and the person row each preset bakes with (<see cref="PersonRowsFile"/>,
+        /// <see cref="CharacterPersonRows"/>). No one's live rig yet: <see cref="CharacterSkinAssetBaker.BakeVariant"/>
+        /// bakes named presets from it beside the shipped skins.</summary>
+        public static readonly CharacterRigKit Rig12 = new CharacterRigKit(
+            "characterRig12", "characterIsoRig12", "12.4", 12, "v12", "CAST10", faceMarks: true,
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12 },
+            personRowsFile: "builds/presets.json");
+
         /// <summary>Every kit the reader knows, oldest first.</summary>
-        public static readonly CharacterRigKit[] All = { Rig9, Rig10, Rig11 };
+        public static readonly CharacterRigKit[] All = { Rig9, Rig10, Rig11, Rig12 };
 
         /// <summary>The kit whose body script is <paramref name="scriptPath"/> (repo-relative, as a
         /// skin def records it), or null when no kit's is.</summary>
@@ -92,11 +104,21 @@ namespace HiddenHarbours.Tools.RigBaking
         /// the rig's own checks and exports are read on the rig alone.</summary>
         public readonly CharacterClipAddOn[] ClipAddOns;
 
+        /// <summary>The kit's table of the person row each preset bakes with (head size and stance: person
+        /// data, never build fields), kit-relative; null for a kit with no person data (rigs 9 to 11). Rig 12's
+        /// is <c>builds/presets.json</c>, whose <c>builds.&lt;preset&gt;.person</c> is the row its own sidecars
+        /// were written from. Installed into a host's copy of the rig by <see cref="CharacterPersonRows"/>.</summary>
+        public readonly string PersonRowsFile;
+
+        /// <summary>True when the kit carries person data beside its build (<see cref="PersonRowsFile"/>).</summary>
+        public bool HasPersonRows => PersonRowsFile != null;
+
         CharacterRigKit(string catalogKey, string rigName, string revision, int pass, string fileTag,
                         string presetTable, bool faceMarks, bool exportsNumbers,
-                        CharacterClipAddOn[] clipAddOns = null)
+                        CharacterClipAddOn[] clipAddOns = null, string personRowsFile = null)
         {
             ClipAddOns = clipAddOns ?? Array.Empty<CharacterClipAddOn>();
+            PersonRowsFile = personRowsFile;
             CatalogKey = catalogKey;
             RigName = rigName;
             Revision = revision;

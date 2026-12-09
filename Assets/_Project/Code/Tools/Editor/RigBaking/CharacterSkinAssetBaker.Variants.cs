@@ -18,12 +18,18 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Where proposal skins live: never <see cref="AssetFolder"/>, which holds the cast's.</summary>
         public const string VariantFolder = "Assets/_Project/Data/Characters/SkinNext";
 
-        /// <summary>The proposal skins the next-iteration pass bakes: the player and the elder woman
-        /// from rig 11.0.</summary>
+        /// <summary>The proposal skins the next-iteration passes bake: the player and the elder woman
+        /// from rig 11.0; and from rig 12.4 (the character rig 12 intake, 2026-12-08) the player, the
+        /// elder woman, whose person row is the stooped stance, and the boy, whose proportions are the
+        /// child's by rule. Rig 12's bake with the person row of <see cref="CharacterRigKit.PersonRowsFile"/>
+        /// (<see cref="CharacterPersonRows"/>), so every one of them has the big head.</summary>
         public static (CharacterRigKit kit, string preset)[] NextVariants() => new[]
         {
             (CharacterRigKit.Rig11, "fisher"),
             (CharacterRigKit.Rig11, "nan"),
+            (CharacterRigKit.Rig12, "fisher"),
+            (CharacterRigKit.Rig12, "nan"),
+            (CharacterRigKit.Rig12, "boy"),
         };
 
         /// <summary>The variant's file stem and id tail: <c>fisher_rig11</c>.</summary>
@@ -108,17 +114,28 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Headless entry (<c>-executeMethod</c>): every proposal skin of
         /// <see cref="NextVariants"/>. Fails loud on the first that fails and exits 1. Grep the log for
         /// the closing marker; a fresh worktree's first run skips <c>-executeMethod</c>.</summary>
-        public static void BakeNextVariantsCli()
+        public static void BakeNextVariantsCli() => BakeNextVariantsOf(null);
+
+        /// <summary>Headless entry (<c>-executeMethod</c>): only rig 12's proposal skins of
+        /// <see cref="NextVariants"/>, so the rig 11 assets are not rewritten by the same run.</summary>
+        public static void BakeRig12VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig12);
+
+        /// <summary>Every proposal skin of <see cref="NextVariants"/> from <paramref name="only"/> (null:
+        /// every kit). Fails loud on the first that fails and exits 1.</summary>
+        static void BakeNextVariantsOf(CharacterRigKit only)
         {
             string current = null;
             try
             {
+                int baked = 0;
                 foreach ((CharacterRigKit kit, string preset) in NextVariants())
                 {
+                    if (only != null && kit != only) continue;
                     current = VariantStem(kit, preset);
                     BakeVariant(kit, preset);
+                    baked++;
                 }
-                Debug.Log($"[char-skin] CLI variant bake OK — {NextVariants().Length} skins.");
+                Debug.Log($"[char-skin] CLI variant bake OK — {baked} skins.");
             }
             catch (Exception e)
             {

@@ -166,6 +166,10 @@ namespace HiddenHarbours.Tests.RigBaking
             // Its own body, so no prerequisite. Ordinal order puts it between rig 10 and rig 9.
             new Snapshot("characterRig11", "docs/art/rigs/character/rig11/Art/characterIsoRig11.js",
                          "CharacterIso11", AzimuthConvention.Clockwise),
+            // Added by the character rig 12 intake (2026-12-08): rig 12.4, a proposal beside rig 10.
+            // Its own body, so no prerequisite. Ordinal order puts it between rig 11 and rig 9.
+            new Snapshot("characterRig12", "docs/art/rigs/character/rig12/Art/characterIsoRig12.js",
+                         "CharacterIso12", AzimuthConvention.Clockwise),
             // Added by the character rig intake, PR 1 (2026-09-25): Claude Design's kit v9.2, landed
             // as delivered. Its own body, so no prerequisite; its poses and checks are sidecars that
             // CharacterSkinExtractor.Load9 runs, not entries.
