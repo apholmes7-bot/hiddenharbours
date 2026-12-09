@@ -1,0 +1,194 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.loran",
+  "name": "Loran-C receiver (wordless read: steer bar, closing bar, fix lamp, memory pips)",
+  "size": [
+    120,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/loran_body.png",
+    "cell": [
+      120,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/loran_overlay.png",
+    "cell": [
+      120,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "steer_bar",
+      "at": [
+        11,
+        18
+      ],
+      "cell": [
+        98,
+        14
+      ],
+      "drive": "frame 0 = no steer (no waypoint, no fix); frame 1 + k for k = 0..10, k = 5 + clamp(round(offtrack / step), -5, 5) \u2014 the lit segment is where the track is; steer toward it. The arrow at that end lights too",
+      "value": "LoranSteer bearing relative to heading, or the cross-track to the stored numbers",
+      "sheet": "sheets/loran_steer_bar.png",
+      "frames": 12,
+      "columns": 12,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "closing_bar",
+      "at": [
+        30,
+        36
+      ],
+      "cell": [
+        72,
+        7
+      ],
+      "drive": "frame = blocks lit 0..8; 8 = far, 1 = arriving, 0 = there (suggest blocks = clamp(ceil(log2(distance_m / 50)), 0, 8))",
+      "value": "LoranSteer distance",
+      "sheet": "sheets/loran_closing_bar.png",
+      "frames": 9,
+      "columns": 9,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "memory_pip",
+      "at": [
+        22,
+        52
+      ],
+      "cell": [
+        5,
+        7
+      ],
+      "drive": "overlay at x = 22 + 8 * slot: frame 0 = a stored set of numbers, frame 1 = the selected one (raised tick above); dark = empty",
+      "value": "LoranWaypointStore slots 1..10",
+      "slot_x": [
+        22,
+        30,
+        38,
+        46,
+        54,
+        62,
+        70,
+        78,
+        86,
+        94
+      ],
+      "sheet": "sheets/loran_memory_pip.png",
+      "frames": 2,
+      "columns": 2,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "fix_lamp",
+      "at": [
+        13,
+        78
+      ],
+      "cell": [
+        17,
+        17
+      ],
+      "drive": "frame 0 steady = good fix; frame 1 blinking (shared blink phase) = numbers not to be trusted; none = no chain heard",
+      "value": "LoranSignal Good / Blink / NoSignal",
+      "sheet": "sheets/loran_fix_lamp.png",
+      "frames": 2,
+      "columns": 2,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "power_lamp",
+      "at": [
+        17,
+        112
+      ],
+      "cell": [
+        9,
+        9
+      ],
+      "drive": "overlay while powered",
+      "value": "power",
+      "sheet": "sheets/loran_power_lamp.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {
+    "prev": {
+      "x": 36,
+      "y": 72,
+      "w": 24,
+      "h": 24
+    },
+    "next": {
+      "x": 62,
+      "y": 72,
+      "w": 24,
+      "h": 24
+    },
+    "save": {
+      "x": 88,
+      "y": 72,
+      "w": 24,
+      "h": 24
+    },
+    "less": {
+      "x": 36,
+      "y": 98,
+      "w": 24,
+      "h": 24
+    },
+    "more": {
+      "x": 62,
+      "y": 98,
+      "w": 24,
+      "h": 24
+    },
+    "clear": {
+      "x": 88,
+      "y": 98,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "reads": "Loran-C without numbers. The real set shows two time differences in digits; the skipper only ever uses them to get back to the same water. So this one shows the getting-back: a STEER BAR of eleven segments (the lit one is where the stored numbers lie, port or starboard of the bow; centre = on track), a CLOSING BAR of eight blocks that empties as you arrive, ten MEMORY PIPS (which stored set is selected, which hold numbers), and the FIX LAMP: steady green good, blinking amber doubtful, dark no chain. Keys: previous, next, save here (red flag), nudge less/more, clear \u2014 pictograms only",
+  "period": "a grey early-1980s Loran-C box with orange gas-discharge segments",
+  "fits": "helm.cape_islander only has the slot today (HelmConsoleDef.SupportsLoran); the piece fits any band"
+}
