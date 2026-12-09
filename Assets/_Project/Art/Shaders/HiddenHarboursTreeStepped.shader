@@ -1,0 +1,352 @@
+// HiddenHarboursTreeStepped.shader — the pass-6 trees: stepped light from the sheets, a year of states.
+//
+// A custom URP 2D sprite shader (text HLSL, builds headless), the sibling of HiddenHarboursTreeWind, which keeps
+// drawing pass 4 until the replant step moves the scenes over. A pass-6 tree (docs/art/tree-rig-kit-v6/README.md)
+// carries no lit colour: its sprite is the colour sheet (local colour, binary alpha, the shadow's caster) and the
+// light is worked out here, per pixel, from the NORMAL, FORM and SNOW sheets and the species' RAMP table, all bound
+// per renderer by TreeStateRenderer. Include/TreeSteppedLight.hlsl holds the rule; its C# twin is
+// HiddenHarbours.Art.TreeSteppedLightMath.
+//
+//   band   exposure from the sky and the sun (the live _SunDir / _SunElevation / _ShadowStrength the other lit
+//          sprites read), cut into four flat bands; the key band only where the sun itself reaches
+//   tone   ramp[row][material][band]: the row is the state the tree is in, or, clump by clump in the order the
+//          form sheet's alpha gives, the state it is turning to (_TreeRamp z is how far the turn has gone)
+//   snow   the global _FoliageSnow against the snow byte: a snowed pixel faces up and wears the snow ramp
+//   lamp   the boat lamp lifts a leaf MASS one or two steps up its own ramp by distance, never its own colour
+//
+// The colour is a palette tone and nothing else, so the whole-frame day and night grade (ADR 0013) does the
+// rest, as for every sprite; only the lamp's lift is compensated so it survives the night. No ground-contact pool:
+// the sun-caster rules' tree class turns SpriteShadow's pool off and keeps the trunk-foot shade (README, The
+// shadow). A tree whose renderer has not bound the sheets (_TreeStepped 0) draws its sprite as it is.
+//
+// WIND, for now: pass 6 bakes no wind maps, and its own per-pixel wind (from form R, G, A and mask B) is a later
+// step. Until then the canopy takes the legacy vertex sway of HiddenHarboursTreeWind, scaled by the state's wind
+// share and by what snow leaves of it, which is why a pass-6 colour sheet imports with a TIGHT mesh.
+//
+// SHADER CAUTIONS honoured: NO operator characters in any [Header(...)] label or Property string; helpers declared
+// BEFORE use; globals OUTSIDE the per-material CBUFFER, tunables INSIDE it, one CBUFFER shared by both passes from
+// the HLSLINCLUDE block (the SRP Batcher needs one layout); pixel-snapped, point-sampled, PPU 32; no loops.
+// Visual only: drives no sim, saves nothing (rule 5). Compiled headless by TreeSteppedShaderCompileGuardTests.
+Shader "HiddenHarbours/TreeStepped"
+{
+    Properties
+    {
+        [Header(Sprite)]
+        [NoScaleOffset] _MainTex ("Tree colour sheet", 2D) = "white" {}
+        _Color ("Tint", Color) = (1, 1, 1, 1)
+        _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
+
+        [Header(Pixelization)]
+        _PixelsPerUnit ("Pixels per unit", Float) = 32
+
+        [Header(Pass 6 sheets (published per renderer by TreeStateRenderer))]
+        [HideInInspector] _TreeStepped ("Pass 6 sheets bound", Range(0, 1)) = 0
+        [HideInInspector] [NoScaleOffset] _TreeFormTex ("Form sheet", 2D) = "black" {}
+        [HideInInspector] [NoScaleOffset] _TreeNormalTex ("Normal sheet", 2D) = "black" {}
+        [HideInInspector] [NoScaleOffset] _TreeSnowTex ("Snow sheet", 2D) = "white" {}
+        [HideInInspector] [NoScaleOffset] _TreeRampTex ("Ramp table", 2D) = "black" {}
+        [HideInInspector] _TreeRamp ("From row, to row, turn, rows", Vector) = (0, 0, 1, 1)
+        [HideInInspector] _TreeSheet ("Pale bark, wind share, snow wind share, lowest mass", Vector) = (0, 1, 0.5, 0)
+        [HideInInspector] _TreeSize ("Sheet size in texels", Vector) = (1, 1, 0, 0)
+        [HideInInspector] _SpriteRootWS ("Sprite root world xy (published per renderer)", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HHReflectOrigin ("Reflection mirror axis (published per renderer)", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HHReflectLit ("Reflection is night light content", Range(0, 1)) = 0
+
+        [Header(Sky light (the sun comes from the day and night cycle))]
+        // The sky's own light by day and by night (the rig's skyI: 0.6 is its reference afternoon), and how high
+        // the sun must stand (its sine) before the day value is reached.
+        _TreeSkyDay ("Sky light by day", Range(0, 1.5)) = 0.6
+        _TreeSkyNight ("Sky light by night", Range(0, 1.5)) = 0.2
+        _TreeSkyRise ("Sun height for full day sky", Range(0.01, 1)) = 0.3
+
+        [Header(Boat lamp)]
+        // Used when the lamp publishes no height of its own (the rig's proof lamp hangs its head 2.4 m up).
+        _TreeLampHeadM ("Lamp head height fallback (m)", Float) = 2.4
+        // Share of the night grade a lamp lift is compensated for: 1 shows a lit mass at its own steps up.
+        _TreeLampSurvive ("Lamp lift survives the night", Range(0, 1)) = 1
+
+        [Header(Trunk anchor (below this the tree stays planted))]
+        _TrunkAnchor ("Trunk anchor (uv.y, planted below)", Range(0, 0.8)) = 0.1
+
+        [Header(Canopy wind sway until pass 6 has its own wind)]
+        _SwayAmount ("Sway amount at full wind (m)", Float) = 0.12
+        _IdleSway ("Idle baseline sway (m)", Float) = 0.02
+        _WindLean ("Steady lean from wind (0..1)", Range(0, 1)) = 0.35
+        _SwaySpeed ("Gust temporal speed (slow for trees)", Float) = 1.1
+        _GustScale ("Gust travel scale (per m)", Float) = 0.2
+        _GustStrength ("Gust ripple strength (0..1)", Range(0, 1)) = 0.6
+        _PhaseScale ("Phase noise scale (per m)", Float) = 0.12
+        _BendY ("Bend foreshorten (0..1)", Range(0, 1)) = 0.2
+    }
+
+    SubShader
+    {
+        Tags { "RenderType"="Transparent" "Queue"="Transparent" "RenderPipeline"="UniversalPipeline" "IgnoreProjector"="True" }
+        Blend SrcAlpha OneMinusSrcAlpha
+        Cull Off
+        ZWrite Off
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        // The sun, the day and night tint, the boat lamp globals and the silhouette, as the other lit sprites read
+        // them (and SpriteLightViewDirection, which carries a light into the sheets' view space).
+        #include "Assets/_Project/Art/Shaders/Include/SpriteLitDecor.hlsl"
+        #include "Assets/_Project/Art/Shaders/Include/ReflectMirror.hlsl"
+        #include "Assets/_Project/Art/Shaders/Include/TreeSteppedLight.hlsl"
+
+        TEXTURE2D(_MainTex);
+        SAMPLER(sampler_MainTex);
+        TEXTURE2D(_TreeFormTex);
+        TEXTURE2D(_TreeNormalTex);
+        TEXTURE2D(_TreeSnowTex);
+        TEXTURE2D(_TreeRampTex);
+
+        // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
+        float4 _WindWorld;
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _Color;
+            float  _AlphaClip;
+            float  _PixelsPerUnit;
+            float  _TreeStepped;
+            float4 _TreeRamp;
+            float4 _TreeSheet;
+            float4 _TreeSize;
+            float4 _SpriteRootWS;
+            float4 _HHReflectOrigin;
+            float  _HHReflectLit;
+            float  _TreeSkyDay;
+            float  _TreeSkyNight;
+            float  _TreeSkyRise;
+            float  _TreeLampHeadM;
+            float  _TreeLampSurvive;
+            float  _TrunkAnchor;
+            float  _SwayAmount;
+            float  _IdleSway;
+            float  _WindLean;
+            float  _SwaySpeed;
+            float  _GustScale;
+            float  _GustStrength;
+            float  _PhaseScale;
+            float  _BendY;
+        CBUFFER_END
+        ENDHLSL
+
+        Pass
+        {
+            Tags { "LightMode" = "Universal2D" }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma multi_compile_instancing
+            // The sheets are records read with Load and unpacked with integer ops.
+            #pragma target 3.5
+
+            struct Attributes
+            {
+                float3 positionOS : POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                // Where the tree STANDS (a SpriteRenderer's unity_ObjectToWorld is identity, so it is published).
+                float2 rootWS     : TEXCOORD1;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            float2 PixelSnap(float2 p)
+            {
+                float ppu = max(_PixelsPerUnit, 1.0);
+                return floor(p * ppu) / ppu;
+            }
+
+            float Hash21(float2 p)
+            {
+                p = frac(p * float2(123.34, 345.45));
+                p += dot(p, p + 34.345);
+                return frac(p.x * p.y);
+            }
+
+            float ValueNoise(float2 p)
+            {
+                float2 i = floor(p);
+                float2 f = frac(p);
+                float2 u = f * f * (3.0 - 2.0 * f);
+                float a = Hash21(i + float2(0, 0));
+                float b = Hash21(i + float2(1, 0));
+                float c = Hash21(i + float2(0, 1));
+                float d = Hash21(i + float2(1, 1));
+                return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
+            }
+
+            Varyings vert(Attributes IN)
+            {
+                Varyings OUT;
+                UNITY_SETUP_INSTANCE_ID(IN);
+                UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
+
+                float3 wp = GetVertexPositionInputs(IN.positionOS).positionWS;
+                OUT.rootWS = _SpriteRootWS.w > 0.5 ? _SpriteRootWS.xy : wp.xy;
+
+                // ---- the interim canopy sway (HiddenHarboursTreeWind's legacy path), scaled by the state ----
+                float share = _TreeStepped > 0.5 ? _TreeSheet.y * lerp(1.0, _TreeSheet.z, saturate(_FoliageSnow)) : 1.0;
+                float bendW = smoothstep(_TrunkAnchor, 1.0, saturate(IN.uv.y));
+                bendW = bendW * bendW;
+                float2 windVec = _WindWorld.xy;
+                float  windStr = length(windVec);
+                float2 wdir = windStr > 1e-4 ? windVec / windStr : float2(1.0, 0.0);
+                float phase = ValueNoise(wp.xy * max(_PhaseScale, 1e-3)) * 6.2831853;
+                float travel = dot(wp.xy, wdir) * _GustScale;
+                float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
+                           + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                float  swayMag = (_IdleSway + windStr * _SwayAmount) * share;
+                float  lean    = windStr * _WindLean;
+                float2 offset = wdir * ((lean + gust * _GustStrength) * swayMag) * bendW;
+                float  yDip   = -length(offset) * _BendY;
+                wp.xy += PixelSnap(offset);
+                wp.y  += PixelSnap(float2(0.0, yDip)).y;
+
+                OUT.positionCS = TransformWorldToHClip(wp);
+                OUT.color = IN.color * _Color;
+                OUT.uv = IN.uv;
+                return OUT;
+            }
+
+            half4 frag(Varyings IN) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(IN);
+                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                half4 col = tex * IN.color;
+                clip(col.a - _AlphaClip);
+
+                // ---- pass 6: the stepped light (only where a renderer bound the sheets) -------------------
+                // Every read in here is a Load, so the dynamic branch is safe.
+                UNITY_BRANCH
+                if (_TreeStepped > 0.5)
+                {
+                    int2 t = int2(floor(IN.uv * _TreeSize.xy));
+                    float4 form = LOAD_TEXTURE2D(_TreeFormTex, t);
+                    uint fb = TreeStepByte(form.b);
+                    uint material = fb >> 4;
+                    uint toneStep = (fb >> 2) & 3u;
+                    uint selfShadow = fb & 3u;
+                    uint order = TreeStepByte(form.a);
+                    bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+                    bool wood = material == TREE_STEP_MAT_BARK || material == TREE_STEP_MAT_TWIG;
+                    if (foliage || wood)
+                    {
+                        float3 n = SpriteLightDecodeNormal(LOAD_TEXTURE2D(_TreeNormalTex, t));
+                        bool snowed = TreeStepSnowed(TreeStepByte(LOAD_TEXTURE2D(_TreeSnowTex, t).r), _FoliageSnow);
+
+                        // the sun and the sky, as the other lit sprites read them
+                        float sunUp;
+                        float3 l = SpriteLightSunDirection(_SunDir.xy, _SunElevation, sunUp);
+                        float sunI = SpriteLightSunAmount(_SunDir.xy, sunUp, _ShadowStrength);
+                        bool unset = dot(_SunDir.xy, _SunDir.xy) < 1e-6;
+                        float skyI = unset ? _TreeSkyDay
+                                           : lerp(_TreeSkyNight, _TreeSkyDay, saturate(_SunElevation / max(_TreeSkyRise, 1e-3)));
+
+                        bool paleOnSnow = _TreeSheet.x > 0.5 && TreeStepSnowLies(_FoliageSnow);
+                        int band = TreeStepBaseBand(n, selfShadow, foliage, wood, snowed, l, sunI, skyI, paleOnSnow);
+                        if (!snowed) band = TreeStepStepBand(band, toneStep, foliage, false);
+
+                        // the boat lamp: steps up the tree's own ramp, by distance from the mass
+                        float eastTrueM = ((float)TreeStepByte(form.r) - TREE_STEP_FORM_EAST_ZERO) * TREE_STEP_FORM_STEP_TRUE_M;
+                        float heightTrueM = (float)TreeStepByte(form.g) * TREE_STEP_FORM_STEP_TRUE_M;
+                        float lampShape = SpriteLightLampShape(_BoatLightPos.xy, _BoatLightDir.xy, IN.rootWS,
+                            _BoatLightParams.y, _BoatLightParams.z, _BoatLightParams.w, _BoatLightParams2.x);
+                        float lampGate = SpriteLightNightGate(_DayNightTint.rgb, _BoatLightParams2.y,
+                            _BoatLightParams2.z, _BoatLightParams2.w);
+                        float power = lampShape > 1e-3 ? max(0.0, _BoatLightParams.x) * lampGate : 0.0;
+                        float lampUp = _BoatLightPos.z > 1e-3 ? _BoatLightPos.z : _TreeLampHeadM;
+                        int lift = TreeStepLampSteps(material, eastTrueM, heightTrueM, snowed, n,
+                            _BoatLightPos.x - IN.rootWS.x, IN.rootWS.y - _BoatLightPos.y, lampUp,
+                            _BoatLightParams.y, power, _TreeSheet.w);
+
+                        // the tone: the state's ramp row, or the row it is turning to, clump by clump
+                        int row = TreeStepWearsTo(order, _TreeRamp.z) ? (int)_TreeRamp.y : (int)_TreeRamp.x;
+                        int rowTexel = max(0, (int)_TreeRamp.w - 1 - row);   // row 0 is the TOP of the table
+                        uint m = snowed ? (uint)TREE_STEP_MAT_SNOW
+                                        : ((lift > 0 && material == TREE_STEP_MAT_TWIG) ? (uint)TREE_STEP_MAT_BARK : material);
+                        int b = min(TREE_STEP_KEY_BAND, band + lift);
+                        half3 tone = LOAD_TEXTURE2D(_TreeRampTex, int2((int)m * TREE_STEP_BANDS + b, rowTexel)).rgb;
+                        if (lift > 0)
+                        {
+                            // warmed a little toward the lamp at the tone's own brightness, never its colour
+                            tone = (half3)TreeStepLampWarm(tone, _BoatLightColor.rgb, lift);
+                            tone = lerp(tone, (half3)SpriteLightCompensateForDayNight(tone, _DayNightTint.rgb), _TreeLampSurvive);
+                        }
+                        col.rgb = tone * IN.color.rgb;
+                    }
+                }
+
+                col.rgb = SilhouetteThrough(col.rgb, IN.positionCS.xy);
+                return col;
+            }
+            ENDHLSL
+        }
+
+        // HHReflect: the tree's reflection in the water (ADR 0027), its rest pose and its colour sheet, as the
+        // pass-4 tree draws its own. Membership is the rendering-layer bit, not this tag.
+        Pass
+        {
+            Name "HHTreeReflect"
+            Tags { "LightMode" = "HHReflect" }
+            Blend One OneMinusSrcAlpha
+            Cull Off
+            ZWrite Off
+            ZTest Always
+
+            HLSLPROGRAM
+            #pragma vertex reflectVert
+            #pragma fragment reflectFrag
+            #pragma multi_compile_instancing
+            #pragma target 3.5
+
+            struct ReflectAttributes
+            {
+                float3 positionOS : POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct ReflectVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            ReflectVaryings reflectVert(ReflectAttributes IN)
+            {
+                ReflectVaryings OUT;
+                UNITY_SETUP_INSTANCE_ID(IN);
+                UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
+                float3 wp = GetVertexPositionInputs(IN.positionOS).positionWS;
+                OUT.positionCS = HHReflectPositionCS(wp, _HHReflectOrigin);
+                OUT.color = IN.color * _Color;
+                OUT.uv = IN.uv;
+                return OUT;
+            }
+
+            half4 reflectFrag(ReflectVaryings IN) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(IN);
+                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                clip(col.a - _AlphaClip);
+                return HHReflectPremultiply(col.rgb, col.a, _HHReflectLit, _DayNightTint.rgb);
+            }
+            ENDHLSL
+        }
+    }
+
+    Fallback Off
+}

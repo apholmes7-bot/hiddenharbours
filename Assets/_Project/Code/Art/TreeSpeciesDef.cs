@@ -76,6 +76,10 @@ namespace HiddenHarbours.Art
         [Tooltip("The share of its state's sway a tree keeps at full snow cover.")]
         [Range(0f, 1f)] public float SnowWindShare = 0.5f;
 
+        [Header("Light")]
+        [Tooltip("Pale bark (birch, aspen): bark and twigs go one band darker while snow lies, so they read against it.")]
+        public bool PaleBark;
+
         [Header("Provenance")]
         [Tooltip("SHA-256 of the rig source (LF line endings) the sidecar was written from.")]
         public string RigSha256;

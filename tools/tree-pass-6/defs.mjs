@@ -96,7 +96,8 @@ function speciesYaml(scriptGuid, j) {
   for (const row of Y.table) L.push('  - State: ' + row.state, '    FirstDay: ' + num(row.first_day));
   L.push('  YearDays: ' + num(Y.year_days), '  TurnDays: ' + num(Y.turn_days), '  StaggerDays: ' + num(Y.stagger_days),
     '  PeakVariants: ' + num(j.RAMPS.peak_variants), '  PeakPickMultiplier: ' + num(peakMultiplier(j.RAMPS.peak_pick)),
-    '  SnowWindShare: ' + num(j.WIND.snow_share), '  RigSha256: ' + j.derivedFromRigSha256);
+    '  SnowWindShare: ' + num(j.WIND.snow_share),
+    '  PaleBark: ' + bool(!!R.byKey[key].paleBark), '  RigSha256: ' + j.derivedFromRigSha256);
   return L.join('\n') + '\n';
 }
 // The multiplier is stated in words in the sidecar ("variant = floor(frac(u · 4.618) · peak_variants)"): read it.
@@ -105,6 +106,11 @@ function peakMultiplier(text) {
   if (!m) throw new Error('peak_pick names no multiplier: ' + text);
   return +m[1];
 }
+
+// ---- the rig (the pale-bark flag of the Defs, the golden) ----
+for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js'])
+  (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+const R = globalThis.TreeRig6;
 
 // ---- the Defs ----
 const scriptGuid = guidOf(DEF_SCRIPT_META);
@@ -129,9 +135,6 @@ put(typeFile, JSON.stringify({ Type: DEF_TYPE }, null, 2) + '\n');
 meta(typeFile, TEXT_META);
 
 // ---- the golden: the rig's own season function ----
-for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js'])
-  (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
-const R = globalThis.TreeRig6;
 const G = ['# Tree rig pass 6: TreeRig6.seasonAt and TreeRig6.peakOf, as the rig answers them. Written by',
   '# tools/tree-pass-6/defs.mjs from docs/art/rigs/treeIsoRig6.js; regenerate, do not hand-edit.',
   '# season <Key> <day> <u> <state> <shape> <to> <turn> <wind>   (turn to 4 places, as the rig rounds it)',

@@ -54,36 +54,75 @@ largest sheet side is 1408 px, under the 2048 cap. A Node bake of all 510 sheets
 Under the bible's narrow-format rule the normal sheet could import as RGB24 on Standalone (3 B), as the snow sheet
 already does R8; that is 1 B less per texel of every shape, not counted above.
 
+## Drawing (written and checked without the editor)
+
+Mature only: the bake writes the full-grown stage (125 sheets and 10 ramp tables, 105.89 MB, 80.98 MB lean). The
+Defs keep every stage's rows, so adding a stage later is a bake, not a data change.
+
+- **Shader** `HiddenHarbours/TreeStepped` (`Art/Shaders/HiddenHarboursTreeStepped.shader`), the rule in
+  `Include/TreeSteppedLight.hlsl`, its C# twin `TreeSteppedLightMath`. Per pixel from the normal, form and snow
+  sheets: exposure from the sky and the live sun (`_SunDir`, `_SunElevation`, `_ShadowStrength`), four flat bands
+  cut at 0.28 / 0.64 / 0.80, the key only with 0.30 of direct sun, the dim-sky normaliser, the tone step (never
+  up into the key), pale bark a band darker while snow lies, snow from `_FoliageSnow` against the snow byte, the
+  turn clump by clump from form alpha, the colour read from the ramp table, the boat lamp lifting a mass one or two
+  steps by distance (high crowns on their lower faces only). The colour is a palette tone; the frame's day and night
+  grade does the rest, and only the lamp's lift is compensated for the night. No ground-contact pool (the `tree`
+  sun-caster class keeps it off). Held to the rig: `TreePass6LightGolden.txt` (4,800 sampled leaf and twig pixels,
+  ten species, every shape, six skies, two snow covers, written by `tools/tree-pass-6/light-golden.mjs` from
+  `TreeRig6.light()`): 0 differences from the rig's float normals, 4 pixels one band off from the 8-bit sheets.
+- **Not in the shader yet:** the rig's neighbourhood passes (leaf edge and tip lines, bark held one band at a time,
+  the bark's sun side, which needs the limb axis no sheet carries, a snow cap's lower edge, the no-dot clean-ups),
+  and pass 6's own wind. Until that wind lands the canopy takes pass 4's legacy vertex sway scaled by the state's
+  wind share and what snow leaves of it, so the colour sheet imports with a Tight mesh.
+- **Season driver** `TreeSeasonBridge` (self-installing, like the snow bridge) and `TreeStateRenderer` (one per
+  tree). Once a day (`DayStarted`, `SeasonChanged`, `GameLoaded`) and when a tree enables, each tree computes its
+  look from `(worldSeed, gameTime, placement)` through `GameServices`: the day of the year (`TreeSeasonClock`), its
+  number `u` (FNV-1a of the seed and its placement key, the foot in whole pixels or an id the replant writes), its
+  state, shape, ramp rows and turn (`TreeSpeciesDef.SeasonAt`), and swaps the sprite on a shape change. No Update,
+  nothing saved, no per-frame allocation (one shared property block). `OverrideDay` pins a day for plates.
+- **Bake** `Hidden Harbours/Art/Trees pass 6/Bake mature sheets` (`TreePass6Baker`), with a dry run beside it. The
+  editor's host runs `tools/tree-pass-6/glue6.js`, which does the async harness's work synchronously;
+  `tools/tree-pass-6/glue-check.mjs` holds the two equal (135 sheets, every byte, and `Trees6.json`). The bake
+  refuses when the rig is not the one the Defs were written from, then import-locks each sheet (`TreeKit6Import`):
+  the colour sheet four variant sprites, trunk-foot pivot, Tight; data sheets plain textures, sRGB off (`_form` is
+  now a data suffix in `ArtImportPipeline`), snow R8; ramps plain colour.
+
+## The replant step (to show before it runs)
+
+Today's trees are pass 4: `StPetersWoodsPlanter` and `NineMileCreekFieldPlanter` place them, every one through
+`AcadianTreeCatalog.Configure` (sprite `{species}_{stage}_{season}_v{n}`, `Tree.mat`, `TreeTrunkAnchor`,
+`YSortSprite`, `ReflectiveObject`, `SpriteShadow`), and `AcadianTreeRebind` re-binds them in place. The replant is
+the same shape of tool: **`Hidden Harbours/Art/Replant trees to pass 6`**, with **Dry run** beside it and a headless
+entry for the two region scenes.
+
+- For each tree under the planters' roots: read species and variant from its sprite name; the stage becomes mature
+  (the only one baked). Swap in a `TreeStateRenderer` (species Def, variant, ramp table, each shape's sprite and
+  sheets, the lowest mass height read from the form sheet, a placement id from the tree's current position) and
+  the `TreeStepped` material; remove `TreeTrunkAnchor` (the new component publishes the anchor and root, and two
+  writers on one property block would fight); keep position, parent, name, sorting, `YSortSprite`,
+  `ReflectiveObject` and `SpriteShadow`.
+- Idempotent: a tree that already carries a `TreeStateRenderer` with the same Def and variant is left alone, so a
+  second run changes nothing. It refuses, rather than guesses, a tree whose sprite names no species, a prefab
+  instance, or a scaled tree, and saves a scene only when every tree in it went over.
+- The dry run lists per scene how many trees, by species and variant, would change and which would be refused,
+  and writes nothing. That list goes in the PR before the step runs on St Peters or Nine Mile Creek.
+
 ## Needs the editor, in order
 
-1. **Bake** into `Art/Foliage/Trees6/` (in the editor through the V8 host, or `node checks/run.js bake <dir>` and
-   import). The harness once threw at its first sheet (its ramp rows shadowed the sheet's row count); that is
-   fixed, and the kit's `bakes` check now runs the whole bake in memory against the sidecars. The Node bake
-   writes 510 sheets and `Trees6.json`, and its cells, pivots, anchors, sheet sizes, shapes and ramp rows equal
-   the sidecars the Defs are written from (40 of 40 species and stages).
-2. **Import and slice.** Albedo and ramp tables sRGB on; mask, normal and form sRGB off (data, the form alpha is a
-   number); snow R8 on the Standalone override; all Point, no compression, no mips, full rect, PPU 32, pivot from
-   the Def's stage row. `TreeKit6Catalog.Channels` holds the rule per channel. Commit the `.meta` files.
-3. **Shader.** None exists. Pass 4's tree shader reads a packed wind word and a lit albedo; pass 6 needs the four
-   light bands from the ramp table, the leaf edges and tips, the dim-sky rule, the lamp by mass, the bark's sun
-   side, the snow cap's lower edge, the turn by mass order, and wind by whole mass from `_form`.
-   `TreeRig6.light()` is the reference.
-4. **Season driver.** Today nothing changes a tree's season at run time (scenes show summer). A tree reads
-   `TreeSpeciesDef.SeasonAt(day, u)` when the day changes and rebinds sheets on a shape swap.
-5. **Memory check** in the editor's profiler: what Unity counts against the figures above, mature only and all
-   stages.
-6. **Plates.** A grove at morning, noon, evening and night under a lamp, in summer, peak, bare and snow, 1x and
-   3x, beside pass 4. Check the trunk-foot shade with the pool off, flat tones (no dither dots), and the look
-   beside terrain and buildings under the real grade.
-7. **Replant.** A named, idempotent step with a dry run that swaps each placed pass-4 tree for its pass-6 Def,
-   stage and variant; run on St Peters and Nine Mile Creek only after the plates are accepted.
-
+1. **Bake** (the menu above), then commit the PNGs (LFS) and `.meta` files. Expect 135 sheets and `Trees6.json`.
+2. **Compile and tests.** `TreePass6DrawTests` (the shader compile guard is in it) and `TreePass6IntakeTests`.
+3. **Memory check** in the profiler against the figures above.
+4. **Grove plates**, beside pass 4, 1x and 3x: day, sunset and night (with and without the boat lamp), in each
+   season (`TreeSeasonBridge.OverrideDay`: leaf-out, summer, peak, fall, bare, and 0 / 50 / 100 % snow). Look for
+   single-pixel dots where the neighbourhood passes are missing, the night colour under the frame's grade, the
+   trunk-foot shade with the pool off, and the shadow following a shape swap.
+5. **Replant** dry run, shown, then the run.
 ## Still to decide
 
 - **A night lamp under full-grown broadleaf crowns.** The rule as written lights no leaves on a mature maple, oak,
   aspen or white pine (their lowest masses start 3.9 to 6.2 m up). Lean: yes, one step, reaching to about 4 m above
   the lamp head (the kit's `LAMP_LOW` 4 m; with a reach of 0.45 of the range a mature maple lights 612 px, birch
   335, aspen 220). Open. The rig's lamp only draws proof sheets; the game's own night lights light the trees.
-- **Which stages to import.** The game imports mature only today; all four stages cost 77.6 MB more (59.4 lean).
+- **Which stages to import.** Decided: mature only for now.
 - **Foot shade.** Main's trunk-foot shade or the rig's root-flare shade, not both.
 - **Folding the tree set into the master palette.** Kept separate, as decided, until after the night and snow fixes.

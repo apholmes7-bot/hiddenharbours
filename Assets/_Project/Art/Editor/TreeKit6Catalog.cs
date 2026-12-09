@@ -52,6 +52,29 @@ namespace HiddenHarbours.Art.Editor
         public const string SunCasterClassId = "tree";
 
         public static readonly string[] StageKeys = { "sapling", "young", "pole", "mature" };
+
+        /// <summary>The full-grown stage: the only one baked into Assets for now.</summary>
+        public const string MatureStage = "mature";
+
+        /// <summary>The stages the bake writes into <see cref="SheetsRoot"/>. Mature only (about 106 MB of sheets
+        /// instead of 184 for all four); the Defs keep every stage's rows, so adding one later is a bake, not a
+        /// data change.</summary>
+        public static readonly string[] BakeStages = { MatureStage };
+
+        /// <summary>The synchronous glue the editor's script host runs in place of the async harness (it does the
+        /// harness's work with no await; <c>tools/tree-pass-6/glue-check.mjs</c> holds the two byte-equal).</summary>
+        public const string GlueScriptPath = "tools/tree-pass-6/glue6.js";
+        public const string GlueGlobal = "TREE_GLUE6";
+        public const int GlueVersion = 1;
+
+        /// <summary>The shader that draws a pass-6 tree, and the component that binds its sheets.</summary>
+        public const string ShaderName = "HiddenHarbours/TreeStepped";
+        public const string ShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursTreeStepped.shader";
+
+        /// <summary>The channel whose sheet a renderer draws (and sheds its shadow from): the colour sheet,
+        /// imported as four variant sprites with a Tight mesh (the interim vertex sway bends per vertex). Every
+        /// other channel imports as a plain data texture, read with Load at the colour sheet's texel.</summary>
+        public const Channel SpriteChannel = Channel.Albedo;
         public static readonly string[] ShapeKeys = { "full", "thin", "fall", "bare" };
 
         /// <summary>The ramp table's columns: four tones (<see cref="RampBands"/>) per material, in this order.</summary>
@@ -117,6 +140,16 @@ namespace HiddenHarbours.Art.Editor
             yield return RampStem(def.SpeciesKey);
         }
 
+        /// <summary>Every sheet stem the bake writes into Assets for one species: <see cref="BakeStages"/> only,
+        /// each shape it has, each channel, then its ramp table.</summary>
+        public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def)
+        {
+            foreach (string stage in BakeStages)
+                foreach (string shape in def.Shapes)
+                    foreach (ChannelRule rule in Channels)
+                        yield return StemFor(def.SpeciesKey, stage, shape, rule.Channel);
+            yield return RampStem(def.SpeciesKey);
+        }
         /// <summary>Uncompressed runtime bytes of one species' sheets at the given stages (all four when null):
         /// rest sheets of every shape and channel, plus its ramp table. <paramref name="lean"/> leaves out the
         /// albedo, as the kit's lean figure does.</summary>
