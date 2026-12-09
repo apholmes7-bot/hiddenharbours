@@ -19,19 +19,19 @@ MonoBehaviour:
   Parts:
   - Name: card
     Sheet: {fileID: 2800000, guid: 4e555fbe568948b0bf0563d19b7508fd, type: 3}
-    At: {x: 24, y: 40}
-    Cell: {x: 65, y: 65}
+    At: {x: 14, y: 30}
+    Cell: {x: 85, y: 85}
     Frames: 72
-    Columns: 31
+    Columns: 24
     LinesPerState: 3
     StateRows: 2
     AtEach: []
   - Name: card_unlit
     Sheet: {fileID: 2800000, guid: 697dae3ed2b34b338d0175c3e08f8db3, type: 3}
-    At: {x: 24, y: 40}
-    Cell: {x: 65, y: 65}
+    At: {x: 14, y: 30}
+    Cell: {x: 85, y: 85}
     Frames: 72
-    Columns: 31
+    Columns: 24
     LinesPerState: 3
     StateRows: 1
     AtEach: []

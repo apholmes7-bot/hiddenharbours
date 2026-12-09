@@ -19,10 +19,10 @@ MonoBehaviour:
   Parts:
   - Name: needle
     Sheet: {fileID: 2800000, guid: 42ddae0ad64b4d278794e344da3450f8, type: 3}
-    At: {x: 21, y: 35}
-    Cell: {x: 71, y: 71}
+    At: {x: 13, y: 27}
+    Cell: {x: 87, y: 87}
     Frames: 49
-    Columns: 28
-    LinesPerState: 2
+    Columns: 23
+    LinesPerState: 3
     StateRows: 2
     AtEach: []

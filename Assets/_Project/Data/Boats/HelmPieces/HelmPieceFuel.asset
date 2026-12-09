@@ -19,8 +19,8 @@ MonoBehaviour:
   Parts:
   - Name: needle
     Sheet: {fileID: 2800000, guid: a72bff69280b475aae1b71ad5214a952, type: 3}
-    At: {x: 17, y: 35}
-    Cell: {x: 55, y: 55}
+    At: {x: 13, y: 29}
+    Cell: {x: 63, y: 63}
     Frames: 25
     Columns: 25
     LinesPerState: 1
