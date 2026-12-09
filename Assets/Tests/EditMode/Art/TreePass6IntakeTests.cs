@@ -266,7 +266,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             CollectionAssert.AllItemsAreUnique(stems);
 
             SunCasterClassRule tree = rules.Classes.Single(c => c.Id == TreeKit6Catalog.SunCasterClassId);
-            Assert.That(tree.CastsGroundContact, Is.False, "trees throw no round pool at the trunk");
+            Assert.That(tree.CastsGroundContact, Is.False, "trees throw no circular pool at the trunk");
             Assert.That(tree.CastsTrunkFoot, Is.True, "the narrow trunk-foot shade meets the ground");
             CollectionAssert.AreEquivalent(Defs.Select(d => d.SpeciesKey + "*"), tree.Names,
                 "the tree class names exactly the ten species");

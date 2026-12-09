@@ -1,7 +1,7 @@
 GIMP Palette
-Name: Hidden Harbours Tree Set
+Name: Tree Set
 Columns: 5
-# The tree set: 25 tones for trees only, beside the master ramp (HiddenHarbours-Master.gpl), which is unchanged.
+# The tree set: 25 tones for trees only, beside the master palette in this folder, which is unchanged.
 # Source: tree rig pass 6, TreeRig6.PALETTE_EXTENSION in docs/art/rigs/treeIsoRig6.js (kit README, Palette).
 # Every tree ramp is drawn from these 25 and the master's kelp, tar, wood, drift, fogG, haze and foam.
 # Flat tones only: no dither, no gradient. Folding this set into the master is a later, separate decision.

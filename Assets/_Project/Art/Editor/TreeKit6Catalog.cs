@@ -45,7 +45,7 @@ namespace HiddenHarbours.Art.Editor
         public const string ContractFileName = "Trees6.json";
 
         public const string DefsFolder = "Assets/_Project/Data/Trees6";
-        public const string TreeSetPalettePath = "Assets/_Project/Art/Palette/HiddenHarbours-TreeSet.gpl";
+        public const string TreeSetPalettePath = "Assets/_Project/Art/Palette/TreeSet.gpl";
         public const int TreeSetTones = 25;
 
         /// <summary>The sun-caster class every pass-6 sheet must fall under (SunCasterRules.asset).</summary>
