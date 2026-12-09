@@ -776,12 +776,13 @@
     // she floats 0.13 m deep with 212 kg aboard (the boat 32, two paddlers 160, gear 20): hydro(DWL) gives that weight
     const DWL = 0.13, FLOOR = 0.05, COCKPIT_Z = FLOOR;
     X.DWL = DWL;
-    // Her inside planking stands clear of the canvas everywhere: its foot is LINING_FOOT over the keel bottom (the
-    // loft's own inner skin sits 0.016 m over it), it keeps TH inboard up the sides, and it stops two segments short
-    // of each stem, where a face closes it under the end deck. So no lining face lies against the outer skin, and
-    // none can be seen from under her.
-    const LINING_FOOT = 0.048, LIN_U0 = 2 / 24, LIN_U1 = 22 / 24;
-    function linSect(u) { const st = X.station(u), kz = st.kz + LINING_FOOT; return { ws: Math.max(0.002, st.ws - TH), ch: Math.max(0.001, st.ch - TH), kz, cz: Math.max(kz + 0.01, st.kz + st.cd + TH * 0.4), sz: st.kz + st.dep - 0.004, y: st.y }; }
+    // Her inside planking stands clear of the canvas everywhere. Its bottom is the outer bottom itself, drawn in to
+    // LIN_Q of its breadth and lifted LINING_FOOT: corner for corner the same faces, so each lies over the outer
+    // triangle it covers however a segment twists, never less than LINING_FOOT above it. (The loft's own inner skin
+    // sat 0.016 m over the keel and crossed the canvas in the twisted segments by the stems.) Up the sides it runs
+    // to TH inside the sheer. It stops two segments short of each stem, where a face closes it under the end deck.
+    const LINING_FOOT = 0.048, LIN_Q = 0.88, LIN_U0 = 2 / 24, LIN_U1 = 22 / 24;
+    function linSect(u) { const st = X.station(u), kz = st.kz + LINING_FOOT; return { ws: Math.max(0.002, st.ws - TH), ch: st.ch * LIN_Q, kz, cz: st.kz + st.cd + LINING_FOOT, sz: st.kz + st.dep - 0.004, y: st.y }; }
     function lin(side, u, frac) { const s = linSect(u);
       if (frac <= X.FC) { const q = frac / X.FC; return [side * lerp(0, s.ch, q), s.y, lerp(s.kz, s.cz, q)]; }
       const q = (frac - X.FC) / (1 - X.FC); return [side * lerp(s.ch, s.ws, q), s.y, lerp(s.cz, s.sz, q)]; }
@@ -809,11 +810,17 @@
       const capIn = (u) => Math.max(0, X.station(u).ws - 0.05);
       for (const side of [-1, 1]) for (let i = 0; i < NSEG; i++) { const u0 = i / NSEG, u1 = (i + 1) / NSEG;
         B.sec = 'shell';
-        B.face([X.skin(side, u0, 0), X.skin(side, u1, 0), X.skin(side, u1, X.FC), X.skin(side, u0, X.FC)], 'hull', -0.9, 0, [side * 0.3, 0, -1]);
-        B.face([X.skin(side, u0, X.FC), X.skin(side, u1, X.FC), X.skin(side, u1, 1), X.skin(side, u0, 1)], 'hull', 0, 0, [side, 0, -0.2]);
+        const oB = [X.skin(side, u0, 0), X.skin(side, u1, 0), X.skin(side, u1, X.FC), X.skin(side, u0, X.FC)], oS = [X.skin(side, u0, X.FC), X.skin(side, u1, X.FC), X.skin(side, u1, 1), X.skin(side, u0, 1)];
+        const fB = B.face(oB, 'hull', -0.9, 0, [side * 0.3, 0, -1]), fS = B.face(oS, 'hull', 0, 0, [side, 0, -0.2]);
         if (u0 >= LIN_U0 - 1e-9 && u1 <= LIN_U1 + 1e-9) { B.sec = 'lining';
-          BOTTOM[side + ':' + i] = B.face([lin(side, u0, 0), lin(side, u1, 0), lin(side, u1, X.FC), lin(side, u0, X.FC)], 'inner', -0.3, 0, [-side * 0.3, 0, 1]);
-          INNER[side + ':' + i] = B.face([lin(side, u0, X.FC), lin(side, u1, X.FC), lin(side, u1, 1), lin(side, u0, 1)], 'inner', -0.8, 0, [-side, 0, 0.2]); }
+          // each piece of planking is cut on the same diagonal as the outer face it covers (a twisted quad is two
+          // triangles, and the other diagonal would cross the outer skin in the segments by the stems)
+          const over = (f, o, l, b, n) => { const v = f.v.map((p) => l[o.findIndex((q) => Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]) + Math.abs(q[2] - p[2]) < 1e-9)]);
+            const t = B.face([v[0], v[1], v[2]], 'inner', b, 0, n); B.face([v[0], v[2], v[3]], 'inner', b, 0, n);
+            // the wear marks' parent: the same two triangles as one quad, wound as the painter wound them
+            const k = t.v.indexOf(v[0]), kept = t.v[(k + 1) % 3] === v[1]; return { v: kept ? v : [v[0], v[3], v[2], v[1]], b, db: 0 }; };
+          BOTTOM[side + ':' + i] = over(fB, oB, [lin(side, u0, 0), lin(side, u1, 0), lin(side, u1, X.FC), lin(side, u0, X.FC)], -0.3, [-side * 0.3, 0, 1]);
+          INNER[side + ':' + i] = over(fS, oS, [lin(side, u0, X.FC), lin(side, u1, X.FC), lin(side, u1, 1), lin(side, u0, 1)], -0.8, [-side, 0, 0.2]); }
         // the gunwale: a cap over the sheer, the outwale's face outboard, the inwale's inboard
         B.sec = 'gunwale';
         const s0 = X.station(u0), s1 = X.station(u1), z0 = X.sheerZ(u0) + 0.012, z1 = X.sheerZ(u1) + 0.012;

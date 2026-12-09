@@ -29,6 +29,7 @@ checks/hull-walk.mjs                              copy of tools/rig-recipes/hull
 checks/hull-layout-check.mjs                      copy of tools/rig-recipes/hull-layout-check.mjs, byte for byte
 checks/extra-checks.mjs                           tones, dither, isolated pixels, cell border, ramps, shared blocks, flotation, wear
 checks/sailing-sidecar.mjs                        writes and re-derives the sailing sidecar
+checks/sea-guard.mjs                              can the sea see the inside planking: a port of the bake's sampling
 checks/proofs.mjs                                 renders every proof sheet
 proofs/*.png                                      the sheets, at 1x and scaled 4x by nearest neighbour (Git LFS)
 SHA256SUMS.txt                                    LF sha256 of every text file here
@@ -45,6 +46,7 @@ node docs/art/rigs/new-hulls-sail-paddle-kit/checks/hull-layout-check.mjs     # 
 node docs/art/rigs/new-hulls-sail-paddle-kit/checks/sailing-sidecar.mjs --write
 node docs/art/rigs/new-hulls-sail-paddle-kit/checks/sailing-sidecar.mjs       # must say "same"
 node docs/art/rigs/new-hulls-sail-paddle-kit/checks/extra-checks.mjs          # E1 to E8 a hull, every line PASS
+node docs/art/rigs/new-hulls-sail-paddle-kit/checks/sea-guard.mjs             # no lining face seen by the sea on both sides
 node docs/art/rigs/new-hulls-sail-paddle-kit/checks/proofs.mjs                # the sheets
 ```
 
@@ -59,6 +61,7 @@ node docs/art/rigs/new-hulls-sail-paddle-kit/checks/proofs.mjs                # 
 | flotation table row (B5) | no row, as expected | no row | no row | no row |
 | sailing sidecar derived again byte for byte | n/a | n/a | same | none written (furled only) |
 | `extra-checks.mjs` | all pass | all pass | all pass | all pass (E8 wear does not apply: no wear model) |
+| `sea-guard.mjs` (a port of the bake's sampling, not the bake) | pass | pass | pass | pass |
 
 130 layout checks in all, 0 failing.
 
@@ -92,7 +95,7 @@ The character fit (rig 10.3, 30 builds), from each walk's `qa.character`:
   painter's tidy pass (a lone pixel takes its neighbours' majority tone; the silhouette never changes). The game
   does not draw those pictures: it draws the baked mesh, so the tidy pass is not in the game, and a result of 0
   here says nothing about the bake. What the bake will meet is the count with the tidy off, the faces alone:
-  kayak 3 515 over 128 test renders, canoe 3 088 over 112, dinghy 13 039 over 304, schooner 4 485 over
+  kayak 3 515 over 128 test renders, canoe 3 558 over 112, dinghy 13 350 over 304, schooner 4 479 over
   28 (fewer renders on her big cell). They come from thin parts crossing tone steps. Two cheap cuts were made
   in the shapes: a bar about a pixel thick now carries one tone on all four sides (wires, ratlines, sheets,
   straps), and the dinghy's sail is one flat tone. What is left is mostly pixel-wide parts lying across deck
@@ -113,7 +116,7 @@ Numbers are the rigs' own. "Ramps" counts distinct ramps in the default scheme's
 | crew | 1 | 2 | 1 or 2 |
 | levels, rooms, doors | open boat: `main_deck` sole, no room, no door | same | same |
 | walk area | `cockpit` (the paddler's feet) | `bottom`, a centre strip 2.67 m long | `cockpit`, between the tanks |
-| faces (clean / worst wear) | 473 / 483 | 469 / 479 | 403 (sail lowered), 571 (set, with its seams and battens) / +13 |
+| faces (clean / worst wear) | 473 / 483 | 539 / 549 | 439 (sail lowered), 607 (set, with its seams and battens) / +13 |
 | hull ramps (limit 16) | 5 to 6 by scheme | 5 to 6 | 8 to 9 |
 | room ramps (limit 24) | no room | no room | no room |
 | cell | 192 x 164, pivot (96, 94) | same cell | 256 x 288, pivot (128, 214) |
@@ -227,14 +230,28 @@ Changed after review (same order as the review):
 
 Changed after the first bake:
 
-- canoe lining: her inside planking used the loft's own inner skin, whose keel line is 0.016 m over the keel
-  bottom and which ran into the stems, so 13 of its vertices under the waterline baked as outside surface. It now
-  stands on a foot 0.048 m over the keel bottom (`LINING_FOOT`, the dory's figure), keeps 0.02 m inboard up the
-  sides, and stops two segments short of each stem, where a face closes it under the end deck. Measured on the
-  face list: no lining vertex is lower than 0.048 m over the keel, and none is nearer than 12 mm to the outer
-  skin (was 0.016 m and touching). Her ribs follow the new planking and her sole is 0.05 m (was 0.03). Lines,
-  flotation, seats, paddles and schemes are unchanged. The sea kayak's faces are unchanged; her walk is restamped
-  only because the two hulls share a rig file. Her lone-pixel count with the tidy off went from 3 201 to 3 088. This is measured in Node on the rig's faces, not in a bake.
+- canoe lining. The bake found lining vertices under her waterline baked as outside surface: 13 at first, 3 after
+  a first correction that only lifted the lining's foot. The cause was in the segments by the stems, where the
+  bottom twists: the planking there was cut on the other diagonal from the outer face under it, so it dipped
+  through the canvas, and it also ran into the stems. Now her planking's bottom is the outer bottom itself, drawn
+  in to 0.88 of its breadth and lifted 0.048 m (`LINING_FOOT`, the dory's figure), cut corner for corner as the
+  outer faces are; up the sides it runs to 0.02 m inside the sheer; and it stops two segments short of each stem,
+  where a face closes it under the end deck. Her ribs follow it and her sole is 0.05 m (was 0.03). Lines,
+  flotation, seats, paddles and schemes are unchanged.
+- sailing dinghy sole (not yet baked; found by the new check below). Her flat sole ran out to the tanks
+  everywhere, and forward of amidships the bottom rises above it, so the sole's corners and the tanks' feet came
+  through the bottom. The sole now stops 0.03 m over the outer skin, a bilge panel climbs from its edge to the
+  tank's foot, and the bulkheads are cut to match. Her walk is unchanged: at the forward corners a figure's feet
+  are on the bilge panel, up to 0.08 m over the sole's height.
+- schooner taffrail. The inside of her bulwark met the transom's plane at the counter, 1.45 m over her
+  waterline. It now stops 0.03 m short of it.
+- `checks/sea-guard.mjs` is new: a Node port of the sampling in the bake's interior classifier (the C# is read,
+  not changed). Run on the rigs as first pushed it reports the fault the bake reported on the canoe, on the same
+  face; it now passes on all four hulls, every lining face unseen by the sea. It is the same arithmetic in
+  doubles, not the bake, so a pass here still has to be confirmed by a bake.
+- The sea kayak's faces are unchanged; her walk is restamped only because the two hulls share a rig file. The
+  lone-pixel counts with the tidy off moved with the new faces: canoe 3 201 to 3 558, dinghy 13 039 to 13 350,
+  schooner 4 485 to 4 479.
 
 What still reads wrong:
 
