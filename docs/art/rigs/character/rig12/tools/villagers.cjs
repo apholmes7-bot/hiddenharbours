@@ -85,7 +85,9 @@ report.materials = K.materialsReport(C, PEOPLE.map((p) => [p.key, after(p)]));
     for (const [k, d] of Object.entries(LIKE)) if (d.signature) { const row = OUT.characters.find((c) => c.key === k); list.push({ key: k, kind: 'signature', change: 'set signature to "' + d.signature + '" (the row says "' + (row && row.signature) + '")', why: 'likeness: ' + d.why }); }
     for (const [axis, ramps] of Object.entries(PROP.castRampsToAdd || {})) for (const [key, ramp] of Object.entries(ramps)) list.push({ key: 'castRamps', change: 'add ' + axis + ' "' + key + '"', ramp, why: 'the colour the decision above needs; cast only, not offered to the creator' });
     for (const c of OUT.characters) if (c.outfit && typeof c.outfit === 'object') for (const f of TRAITS) if (c.outfit[f] != null) list.push({ key: c.key, kind: 'person data', change: 'move ' + f + ' "' + c.outfit[f] + '" to the person row', why: 'a person trait on a clothes row' });
-    report.importList = list; }
+    report.importList = list;
+    /* 12.4: rig 12's deck boss, wharf girl, ferry captain, diver and swimmer presets wear the jet hair ramp where 10.3's wore black. The black ramp is unchanged: hair "black" gives 10.3's black exactly */
+    report.blackHair = { note: 'villagers whose rig 12 build has hair "jet" from their base preset. To keep rig 10.3\'s black exactly, set hair "black" on the person row: the black ramp is the same five colours as in rig 10.3.', jetFromBase: PEOPLE.filter((p) => after(p).hair === 'jet').map((p) => ({ key: p.key, base: p.base })) }; }
   report.specks = { cleanUp: 'DELETED in 12.4; these are the lone lit pixels still in the picture after the mesh fixes (LONE); the view rule LONE_TONE is off, as in the game', counted: 'idle frame 0 at 8 headings per villager as proposed, cell pixels [x, y] per heading', total, per }; }
 /* the cap-and-beard faces, like for like: the same outfit on rig 10.3 (left) and on rig 12.4 as proposed (right), E SE S SW W */
 { const CB = ['orrin_vale', 'basil', 'hector_bernard', 'paul_landry', 'leo_arsenault', 'hubert'].map((k) => PEOPLE.find((p) => p.key === k)).filter(Boolean);
