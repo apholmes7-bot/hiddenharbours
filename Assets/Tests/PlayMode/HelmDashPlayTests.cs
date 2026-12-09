@@ -25,6 +25,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private readonly List<Object> _spawned = new();
         private Keyboard _testKeyboard;
 
+        // A hang guard for settle waits, in unscaled seconds: frames are not a clock, and a fast
+        // headless runner turns far more of them in a second than a desktop does.
+        private const float SettleGuardSeconds = 10f;
+
         [SetUp]
         public void SetUp() => GameServices.Reset();
 
@@ -303,14 +307,20 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(boat.Steer, Is.GreaterThan(0f),
                         "…but did NOT slam it to centre in a single frame — that was the defect");
 
-            // Pump until it settles. The cap is absurdly generous (10 s at 60 fps against a 0.25 s
-            // wind): it is a hang guard, not a timing assertion.
-            const int Cap = 600;
+            // Pump until it settles. The guard is unscaled time, not a frame count: a fast headless
+            // runner can turn hundreds of frames inside the 0.25 s wind (CI once spent 600 frames on
+            // 0.2 s of it). It is a hang guard, not a timing assertion.
             int frames = 0;
-            while (boat.Steer != 0f && frames < Cap) { frames++; yield return null; }
+            float waited = 0f;
+            while (boat.Steer != 0f && waited < SettleGuardSeconds)
+            {
+                frames++;
+                yield return null;
+                waited += Time.unscaledDeltaTime;
+            }
             Assert.That(boat.Steer, Is.EqualTo(0f),
                         $"the ease must settle BIT-EXACTLY on centre (still {boat.Steer} after " +
-                        $"{frames} frames) — an asymptotic approach would leave a sliver of rudder " +
+                        $"{frames} frames, {waited:0.00} s) — an asymptotic approach would leave a sliver of rudder " +
                         "on forever and repaint the wheel every frame");
 
             // And it holds there: a settled helm is a still picture, not a jitter.
