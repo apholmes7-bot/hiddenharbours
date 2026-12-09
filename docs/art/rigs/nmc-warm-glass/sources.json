@@ -45,7 +45,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
-   "sha256Lf": "c31d32a9bde86bc28fc3073fb3d3dc0f3c2458f708a9183bb58eab2128af096c"
+   "sha256Lf": "bcec40568eb7a73bc12b23173f2503baa87c72c04e8a386a57d698da300ef617"
   },
   {
    "path": "docs/art/rigs/nmc-shipyard-kit/bowriderIsoRig.js",
@@ -127,11 +127,11 @@
  "records": [
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/nmcSetPieces.today.json",
-   "sha256Lf": "b13197560dea59c97a955a4c9a55ef1ade9220a061da1545ef1048b0dbfb732b"
+   "sha256Lf": "be8a087158e6099dd1fe404b5bf59a108724090e2cd1d87ff6df2cd94363f793"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/nmcSetPieces.contract.json",
-   "sha256Lf": "72ae41800960a4597d863e1eadcee3218ba563936f12370d6bb2b0d3338b03eb"
+   "sha256Lf": "15e4530495ac161a15cb9d31f6cd3b9f351a0b183f126b916e11399a5411fb30"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/nmcShipyard.today.json",
