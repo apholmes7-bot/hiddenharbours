@@ -35,15 +35,24 @@
   // Metres. x = across the boat (the crate's long side), y = along her, z = up from the sole.
   const DIMS = { length: 0.72, width: 0.56, height: 0.40, slat: 0.03, post: 0.05, gap: 0.052, seam: 0.034 };
 
-  // Weathered spruce, five steps dark to light; the slat gaps are the same wood in shadow.
+  // Weathered spruce. VALUE, NOT HUE, CARRIES THE BOX (2026-12-09 pass): the deck under a crate is a mid
+  // value at noon and the same mid value tinted orange at sunset (a multiply: it keeps value ratios and takes
+  // hue away), so one mid-brown ramp for every face melted into it. The lid is drawn from a LIGHT
+  // sun-bleached ramp and the sides from a DARK one, whatever step the key light picks inside each, so the
+  // crate is lighter than the deck on top and darker on its sides under any tint, and its sides read as
+  // the height of a solid box at a side-on heading. The slat gaps are darker again; the lid's seams are a
+  // mid tone between.
   const RAMPS = {
-    WOOD: ['#3a2a1e', '#5a4331', '#7b5d42', '#9c7d58', '#bba077'],
-    GAP:  ['#24190f', '#352619', '#4a3624', '#5f4630', '#73573c'],
-    POST: ['#33251a', '#4f3a2a', '#6c5139', '#8a6c4c', '#a88c66'],
+    LID:  ['#a39274', '#b6a585', '#c7b796', '#d6c7a6', '#e3d6b8'],
+    WOOD: ['#2e2319', '#382b1f', '#433325', '#4e3c2b', '#5a4632'],
+    GAP:  ['#140e09', '#1a130c', '#211810', '#291e14', '#312419'],
+    SEAM: ['#5f4c37', '#6f5a42', '#7f684d', '#8f7758', '#9f8663'],
+    POST: ['#1f1710', '#271d14', '#302418', '#392b1d', '#433222'],
   };
 
   // Where each kind of face lands on its ramp, before the key light moves it.
-  const TONE = { WOOD: -1.2, GAP: -1.2, POST: -1.6 };
+  const TONE = { LID: -1.6, WOOD: -1.4, GAP: -1.2, SEAM: -1.6, POST: -1.4 };
+  const lidOf = (faces, tone) => { faces[0] = Object.assign({}, faces[0], { mat: 'LID', b: tone }); return faces; };
 
   const push = (F, a) => { for (const f of a) F.push(f); };
 
@@ -51,11 +60,11 @@
     const F = [], d = DIMS;
     const hx = d.length / 2, hy = d.width / 2, h = d.height;
     // the body: a closed box (the lid is on)
-    push(F, K.box([0, 0, h / 2], [hx, hy, h / 2], 'WOOD', TONE.WOOD));
-    // the corner posts, a hair proud of the slats
+    push(F, lidOf(K.box([0, 0, h / 2], [hx, hy, h / 2], 'WOOD', TONE.WOOD), TONE.LID));
+    // the corner posts, a hair proud of the slats; their tops are lid-light so the lid keeps its corners
     for (const sx of [-1, 1]) for (const sy of [-1, 1])
-      push(F, K.box([sx * (hx - d.post / 2 + 0.006), sy * (hy - d.post / 2 + 0.006), h / 2],
-                    [d.post / 2, d.post / 2, h / 2 + 0.004], 'POST', TONE.POST, 0.01));
+      push(F, lidOf(K.box([sx * (hx - d.post / 2 + 0.006), sy * (hy - d.post / 2 + 0.006), h / 2],
+                          [d.post / 2, d.post / 2, h / 2 + 0.004], 'POST', TONE.POST, 0.01), TONE.LID));
     // the slat gaps: two courses on every side, a lid seam down the middle of the top
     for (const z of [h * 0.36, h * 0.68]) {
       push(F, K.box([0, -hy - 0.002, z], [hx - d.post, 0.002, d.gap / 2], 'GAP', TONE.GAP, 0.02));
@@ -64,7 +73,7 @@
       push(F, K.box([hx + 0.002, 0, z], [0.002, hy - d.post, d.gap / 2], 'GAP', TONE.GAP, 0.02));
     }
     for (const x of [-hx / 3, hx / 3])
-      push(F, K.box([x, 0, h + 0.002], [d.seam / 2, hy - d.post, 0.002], 'GAP', TONE.GAP, 0.02));
+      push(F, K.box([x, 0, h + 0.002], [d.seam / 2, hy - d.post, 0.002], 'SEAM', TONE.SEAM, 0.02));
     return F;
   }
 
@@ -90,13 +99,14 @@
     });
   }
 
+  const matsOf = () => { const M = {}; for (const k in RAMPS) M[k] = { ramp: RAMPS[k], off: 0 }; return M; };
   let _faces = null;
 
   function render(dir, opts) {
     opts = opts || {};
     const F = _faces || (_faces = crate());
     const d = ((dir || 0) % FACINGS + FACINGS) % FACINGS;
-    const MATS = { WOOD: { ramp: RAMPS.WOOD }, GAP: { ramp: RAMPS.GAP }, POST: { ramp: RAMPS.POST } };
+    const MATS = matsOf();
     const keyline = opts.keyline != null ? opts.keyline : (opts.outline != null ? opts.outline : undefined);
     return K.paint(snap(F, d, opts.elev), { W, H, cx, cy, dir: d, elev: opts.elev, keyline, MATS });
   }
@@ -121,7 +131,7 @@
   // them straight off this global with nothing shimmed. Faces are in the crate's model frame: x across the
   // boat, y along her, z up from the sole, origin on the sole under the crate's centre. Adding these
   // changes no pixel of the sheet.
-  const MATS = { WOOD: { ramp: RAMPS.WOOD, off: 0 }, GAP: { ramp: RAMPS.GAP, off: 0 }, POST: { ramp: RAMPS.POST, off: 0 } };
+  const MATS = matsOf();
   const faces = () => (_faces || (_faces = crate())).map((f) => Object.assign({}, f));
   const origin = () => [0, 0, 0];
   const footprint = () => [DIMS.length, DIMS.width];

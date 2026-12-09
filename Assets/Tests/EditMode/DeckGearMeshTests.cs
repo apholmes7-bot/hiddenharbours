@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.App;
 using HiddenHarbours.Art;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Tools.RigBaking;
@@ -136,11 +137,88 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheTrapRigFileIsNotWidenedOnDisk()
+        public void ThePotRigExportsTheWholeMeshContract()
         {
-            string src = File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, DeckGearMeshFleet.PotDry.ScriptPath));
-            StringAssert.DoesNotContain("deckPot", src, "the reconstruction lives in RigMeshSymbols, never in the rig");
-            Assert.IsTrue(RigMeshSymbols.Reconstructions.ContainsKey("trapIsoRig.js"));
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            InstallPotRig(host);
+            const string g = DeckGearMeshFleet.PotGlobalName;
+            foreach (string sym in new[] { "GAIN", "BIAS", "LN", "BAYER", "KEY", "PX", "defaultElev", "pivot" })
+                Assert.IsTrue(host.EvaluateBool($"typeof {g}.{sym} !== 'undefined'"), $"DeckPot.{sym} is exported");
+            foreach (string wet in new[] { "false", "true" })
+            {
+                Assert.Greater(host.EvaluateNumber($"{g}.faces({wet}).length"), 0);
+                Assert.AreEqual(0, host.EvaluateNumber(
+                    $"{g}.faces({wet}).filter(function(f){{return !{g}.mats({wet})[f.mat];}}).length"),
+                    "every face names a material in mats()");
+            }
+            Assert.AreEqual(host.EvaluateNumber($"{g}.DIMS.l"), host.EvaluateNumber($"{g}.footprint()[0]"));
+            Assert.AreEqual(host.EvaluateNumber($"{g}.DIMS.w"), host.EvaluateNumber($"{g}.footprint()[1]"));
+        }
+
+        [Test]
+        public void ThePotIsTrueSizeAndItsMembersAreAtLeastTwoPixels()
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            InstallPotRig(host);
+            const string g = DeckGearMeshFleet.PotGlobalName;
+            double length = host.EvaluateNumber($"{g}.DIMS.l"), px = host.EvaluateNumber($"{g}.PX");
+            Assert.That(length, Is.InRange(0.9, 1.2), "a traditional wooden pot is 0.9 to 1.2 m long");
+            // A member under two pixels across merges with its neighbour at game zoom (the 2026-12-08 plates).
+            Assert.GreaterOrEqual(2 * host.EvaluateNumber($"{g}.DIMS.lath") * px, 2.0, "a lath is at least two pixels wide");
+            Assert.GreaterOrEqual(2 * host.EvaluateNumber($"{g}.DIMS.bow") * px, 2.0, "a bow is at least two pixels wide");
+        }
+
+        private static void InstallPotRig(IRigScriptHost host)
+        {
+            RigCatalog.InstallModule(host, RigCatalog.Get(DeckGearMeshFleet.TurntableKey));
+            host.Execute(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, DeckGearMeshFleet.PotRigPath)));
+        }
+
+        // ---- where the pot is landed ------------------------------------------------------------------
+
+        [Test]
+        public void ThePotIsLandedInTheMiddleOfTheWashboardAtItsHeight()
+        {
+            var deck = ScriptableObject.CreateInstance<BoatDeckDef>();
+            try
+            {
+                deck.Areas = new[]
+                {
+                    DeckArea.From("sole", DeckAreaKind.Deck, new[]
+                        { new Vector3(-1f, -3f, 0.5f), new Vector3(1f, -3f, 0.5f), new Vector3(1f, 2f, 0.5f), new Vector3(-1f, 2f, 0.5f) }),
+                    DeckArea.From("washboard_starboard", DeckAreaKind.Washboard, new[]
+                        { new Vector3(1.2f, -3f, 1.2f), new Vector3(1.6f, -3f, 1.2f), new Vector3(1.6f, 2f, 1.2f), new Vector3(1.2f, 2f, 1.2f) }),
+                    DeckArea.From("washboard_port", DeckAreaKind.Washboard, new[]
+                        { new Vector3(-1.6f, -3f, 1.1f), new Vector3(-1.2f, -3f, 1.1f), new Vector3(-1.2f, 2f, 1.1f), new Vector3(-1.6f, 2f, 1.1f) }),
+                };
+                Vector3 star = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, -1.5f));
+                Assert.AreEqual(1.4f, star.x, 1e-4f, "the middle of the starboard strip");
+                Assert.AreEqual(-1.5f, star.y, 1e-4f, "at the station asked");
+                Assert.AreEqual(1.2f, star.z, 1e-4f, "at the washboard's own height");
+                Assert.AreEqual(1.1f, NpcPotDeck.PotRestPoint(deck, new Vector2(-0.9f, 0f)).z, 1e-4f, "port lands on port");
+                Vector3 offEnd = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, 5f));
+                Assert.AreEqual(0.5f, offEnd.z, 1e-4f, "no washboard there: on the sole");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(deck); }
+        }
+
+        [Test]
+        public void EveryLobsterDeckLandsThePotOnItsOwnRail()
+        {
+            int n = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatDeckDef", new[] { "Assets/_Project/Data/Boats/Decks" }))
+            {
+                var deck = AssetDatabase.LoadAssetAtPath<BoatDeckDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (deck == null || !deck.name.StartsWith("Lobster") || !deck.HasWashboards()) continue;
+                n++;
+                var station = new Vector2(1.3f, -1.55f);
+                Assert.IsTrue(NpcPotDeck.TryWashboardMiddle(deck, station, out Vector3 rail), $"{deck.name}: no starboard washboard at {station}");
+                int hint = 0;
+                deck.ClampToWalkable(station, ref hint, out float sole);
+                Assert.Greater(rail.z, sole + 0.2f, $"{deck.name}: the rail stands above the sole");
+                Assert.Greater(rail.x, 0.9f, $"{deck.name}: the rail is outboard");
+            }
+            Assert.Greater(n, 0, "no lobster deck with washboards");
         }
 
         // ---- the data ----------------------------------------------------------------------------------

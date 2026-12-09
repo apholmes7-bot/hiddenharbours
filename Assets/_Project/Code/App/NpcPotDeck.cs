@@ -50,6 +50,7 @@ namespace HiddenHarbours.App
         private readonly SpriteRenderer[][] _crates;
         private readonly int[] _shown;
         private readonly Vector2 _helm, _rail, _bench;
+        private readonly Vector3 _potRest;
         private readonly Vector2[] _crateStand;
         private readonly Vector2[][] _slotDeck;        // each stowed animal's deck point, per grade
         private readonly SpriteRenderer[] _crateBoxes; // the crate itself, when the Def stows as crates
@@ -96,6 +97,8 @@ namespace HiddenHarbours.App
         public int ShownInCrate(int grade) => grade >= 0 && grade < _shown.Length ? _shown[grade] : 0;
         public Vector2 HelmDeckMeters => _helm;
         public Vector2 RailDeckMeters => _rail;
+        /// <summary>Where the mesh pot is landed while it is worked: hull-local metres, z above the keel.</summary>
+        public Vector3 PotRestDeckMeters => _potRest;
         public Vector2 BenchDeckMeters => _bench;
         public Vector2 CrateDeckMeters(int grade) => _crateStand[Mathf.Clamp(grade, 0, _crateStand.Length - 1)];
 
@@ -115,6 +118,7 @@ namespace HiddenHarbours.App
             Vector3 helm = MooredBoat.StandPointOf(_deck);
             _helm = new Vector2(helm.x, helm.y);
             _rail = OnDeck(def.HaulerLocalMeters);
+            _potRest = PotRestPoint(_deck, def.HaulerLocalMeters + Vector2.down * def.PotRestAftOfHaulerMeters);
             _bench = OnDeck(def.BenchLocalMeters);
 
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
@@ -261,7 +265,9 @@ namespace HiddenHarbours.App
                             if (moment.Step01 >= WalkShare)
                             {
                                 held = animals[moment.Animal];
-                                carriedAt = Vector2.Lerp(_def.HaulerLocalMeters, stand,
+                                // Out of the pot: the mesh pot lies on her rail beside her, the picture at the hauler.
+                                Vector2 potAt = DrawsPotAsMesh ? new Vector2(_potRest.x, _potRest.y) : _def.HaulerLocalMeters;
+                                carriedAt = Vector2.Lerp(potAt, stand,
                                                          Mathf.InverseLerp(WalkShare, 1f, moment.Step01));
                             }
                             break;
@@ -516,12 +522,60 @@ namespace HiddenHarbours.App
             if (!box.forceRenderingOff) box.forceRenderingOff = true;
         }
 
-        /// <summary>The mesh pot lies at her hauler, on her sole, while a pot is aboard.</summary>
+        /// <summary>The mesh pot is landed on her rail beside the hauler while a pot is aboard.</summary>
         private void PlacePotMesh()
         {
             if (!Live(_potMesh)) return;
-            _potMesh.FitmentOffsetMeters = OnTheSole(_rail) + Vector3.forward * _def.PotAboardLiftMeters;
+            _potMesh.FitmentOffsetMeters = _potRest;
             if (_potMesh.Visible != _potAboard) _potMesh.Visible = _potAboard;
+        }
+
+        /// <summary>
+        /// Where a hauled pot is landed at <paramref name="station"/> (hull-local metres): on the WASHBOARD on that
+        /// side of her, in the middle of the strip across at that station, at the washboard's own height, all read
+        /// off her deck data (the sidecar's washboard polygons and their fitted height planes), so every hull lands
+        /// it on its own rail. A hull with no washboard there lands it on the sole under the station.
+        /// </summary>
+        public static Vector3 PotRestPoint(BoatDeckDef deck, Vector2 station)
+        {
+            if (deck != null && TryWashboardMiddle(deck, station, out Vector3 rail)) return rail;
+            float height = 0f;
+            if (deck != null && deck.HasWalkableDeck())
+            {
+                int hint = 0;
+                deck.ClampToWalkable(station, ref hint, out height);
+            }
+            return new Vector3(station.x, station.y, height);
+        }
+
+        /// <summary>The middle of the washboard strip on <paramref name="station"/>'s side, across at its station,
+        /// with the washboard's height there. False where no washboard on that side spans the station.</summary>
+        public static bool TryWashboardMiddle(BoatDeckDef deck, Vector2 station, out Vector3 point)
+        {
+            point = default;
+            if (deck == null || deck.Areas == null) return false;
+            for (int i = 0; i < deck.Areas.Length; i++)
+            {
+                DeckArea a = deck.Areas[i];
+                if (a == null || a.Kind != DeckAreaKind.Washboard || !a.IsUsable()) continue;
+                if (station.y < a.Bounds.y || station.y > a.Bounds.w) continue;
+                if (Mathf.Sign(a.Bounds.x + a.Bounds.z) != Mathf.Sign(station.x)) continue;   // the other side
+                float lo = float.PositiveInfinity, hi = float.NegativeInfinity;
+                Vector2[] o = a.Outline;
+                for (int k = 0; k < o.Length; k++)
+                {
+                    Vector2 p = o[k], q = o[(k + 1) % o.Length];
+                    if ((p.y <= station.y) == (q.y <= station.y)) continue;
+                    float x = p.x + (station.y - p.y) * (q.x - p.x) / (q.y - p.y);
+                    lo = Mathf.Min(lo, x);
+                    hi = Mathf.Max(hi, x);
+                }
+                if (hi < lo) continue;
+                var mid = new Vector2(0.5f * (lo + hi), station.y);
+                point = new Vector3(mid.x, mid.y, deck.HeightAt(i, mid));
+                return true;
+            }
+            return false;
         }
 
         /// <summary>The crate picture for a drawn hull heading: the deck sheet's facing nearest it, else the

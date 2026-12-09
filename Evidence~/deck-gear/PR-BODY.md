@@ -23,6 +23,12 @@ The crates and the pot on the NPC lobster boats' decks looked like flat 2D sprit
 
 No save-format change. No scene edits.
 
+## Second pot pass
+- The deck pot is drawn from its own rig, `docs/art/rigs/deck-crate-kit/deckPotRig.js`: a 1.12 m wooden bow-top (the long end of the real 0.9 to 1.2 m range, about 36 x 19 px in plan) with three bows and seven laths, each member at least two pixels across, a near-black inside, and dark netting ends. The kit's `trapIsoRig.js` keeps drawing the trap pictures and is untouched; the in-memory reconstruction of it is gone.
+- Value, not hue, carries the form. Sky-facing oak is drawn from a light bleached ramp and side-facing oak from a dark one, and the crate gets a light lid and dark sides the same way, so both stay lighter than the deck on top and darker on the sides under the sunset tint. Measured on the plates: crate lid luma about 148 by day and 165 at sunset against a deck of 80 to 83, sides 30 to 40. The crate picture sheet is re-baked from the same rig.
+- The pot is landed on the starboard washboard, about 0.75 m aft of where she stands at the hauler (`NpcPotDayDef.PotRestAftOfHaulerMeters`). The rail's line and height come from each hull's own deck data (washboard polygons and their height planes), so there is no fixed lift. Measured: 1.15 m on her lobster boat against a hull rail top of 1.11 m, and 1.55 m on a Nine Mile Creek boat against 1.50 m.
+- The plates add night and a Nine Mile Creek boat.
+
 ## Not yet verified
 
 Nothing here has been compiled or run in the editor. Steps left:

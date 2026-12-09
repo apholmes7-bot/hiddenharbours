@@ -1342,26 +1342,6 @@ namespace HiddenHarbours.Tools.RigBaking
                         "return {ramps:ramps,lines:[{name:'blank',bias:0.03,dots:false,pts:pts}]};}" +
                         "};})()",
                 },
-                // THE LOBSTER POT ON A DECK, as a hull fitting (DeckGearMeshFleet). The deck-loop kit's trap rig
-                // draws its four builds on the shared turntable (isoSolid.js) and exports none of the mesh
-                // contract: its shading constants are the TURNTABLE's (K.GAIN, K.BIAS, K.LN), its scale is its
-                // own S, and its faces come from the private facesOf(build, wet) with the private MATS_FOR
-                // table. `deckPot` hands the wooden bow-top over through exactly those, so no face, ramp or
-                // constant is retyped here. Measured 2026-12-08 in node: these faces rendered through the
-                // turntable equal TrapIso.render('wood', dir, {flat:false}) byte for byte, dry and wet.
-                ["trapIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
-                {
-                    ["GAIN"] = "K.GAIN",
-                    ["BIAS"] = "K.BIAS",
-                    ["LN"] = "K.LN",
-                    ["PX"] = "S",
-                    ["deckPot"] =
-                        "(function(){function copy(f){var c={};for(var k in f)c[k]=f[k];return c;}" +
-                        "return {faces:function(wet){return facesOf('wood',!!wet).map(copy);}," +
-                        "mats:function(wet){return MATS_FOR('wood','oak',!!wet);}," +
-                        "origin:function(){return [0,0,0];}," +
-                        "footprint:function(){return [DIMS.wood.l,DIMS.wood.w];}};})()",
-                },
                 ["shovelIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
                     ["PX"] = "S",

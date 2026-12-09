@@ -50,20 +50,25 @@ namespace HiddenHarbours.Tools.RigBaking
             wornBy: Array.Empty<(string, string)>(),
             label: "Deck crate (pot boats' stowed catch)");
 
-        /// <summary>The deck-loop kit's wooden bow-top pot, reached through the in-memory
-        /// <c>deckPot</c> reconstruction (<c>RigMeshSymbols.Reconstructions["trapIsoRig.js"]</c>).</summary>
+        /// <summary>The rig the deck pot is drawn from: the wooden bow-top made to read at game zoom (members at
+        /// least two pixels across, value-split lit and side oak, a dark inside). The deck-loop kit's
+        /// <c>trapIsoRig.js</c> keeps drawing the trap pictures; its true-timber laths are under a pixel and
+        /// merged on a mesh hull (the 2026-12-08 plates).</summary>
+        public const string PotRigPath = Rigs + "/deck-crate-kit/deckPotRig.js";
+        public const string PotGlobalName = "DeckPot";
+
+        /// <summary>The deck pot, dry or wet; <c>deckPotRig.js</c> exports the whole mesh contract itself.</summary>
         static FleetProp Pot(bool wet) => new FleetProp(
             key: wet ? PotWetKey : PotDryKey,
-            scriptPath: $"{Rigs}/deck-loop-kit/Art/trapIsoRig.js",
-            globalName: "TrapIso",
+            scriptPath: PotRigPath,
+            globalName: PotGlobalName,
             assetPath: $"{PropFolder}/LobsterPotWood{(wet ? "Wet" : "")}PropMesh.asset",
             propId: wet ? "hullprop.lobster_pot_wood_wet" : "hullprop.lobster_pot_wood",
             extraction: new RigPropExtraction
             {
-                FaceBuilderCall = $"deckPot.faces({(wet ? "true" : "false")})",
-                MaterialsCall = $"deckPot.mats({(wet ? "true" : "false")})",
-                PivotCall = "deckPot.origin()",
-                ExtraSymbols = new[] { "deckPot", "PX" },
+                FaceBuilderCall = $"faces({(wet ? "true" : "false")})",
+                MaterialsCall = $"mats({(wet ? "true" : "false")})",
+                PivotCall = "origin()",
                 PrerequisiteRigKeys = new[] { TurntableKey },
             },
             wornBy: Array.Empty<(string, string)>(),

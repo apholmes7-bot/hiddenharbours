@@ -21,11 +21,10 @@ namespace HiddenHarbours.Tests.PlayMode
     /// </summary>
     public sealed class DeckGearPlatePlayTests
     {
-        private const string SceneName = "StPeters";
         private const string PlateDir = "deck-gear";
-        private const string DefId = "potday.stp_landry_monique";
         private const float SettleRealSeconds = 0.5f;
         private const float SunsetHour = 19.25f;
+        private const float NightHour = 22.5f;
         private const string LobsterLicenceId = "license.lobster";
         private const float CropWidthMeters = 13f, CropHeightMeters = 9f;
 
@@ -58,23 +57,35 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_registryWasEmpty) FishSpeciesRegistry.Reset();
         }
 
+        private string _prefix = "";
+
         [UnityTest, Timeout(1800000)]
         public IEnumerator HerDeckGear_BeforeAndAfter_DayAndSunset()
+            => Run("StPeters", "potday.stp_landry_monique", "", new[] { ("day", 0f), ("sunset", SunsetHour), ("night", NightHour) });
+
+        /// <summary>A Nine Mile Creek pot boat, so the rail the pot is landed on is checked on a second hull.</summary>
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator ANineMileCreekDeck_BeforeAndAfter_Day()
+            => Run("NineMileCreek", "potday.nmc_gallant_marie", "nmc-", new[] { ("day", 0f) });
+
+        /// <summary>Lights are (name, the hour her middle moment is moved to; 0 = her own day).</summary>
+        private IEnumerator Run(string sceneName, string defId, string prefix, (string, float)[] lights)
         {
+            _prefix = prefix;
             WharfNightStage.RequireAGraphicsDevice();
             Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "a plate run never writes the player's save");
             Debug.Log($"[{PlateDir}] save in use: {SaveStore.ActivePath}");
             _autoBindWas = NpcPotBoats.AutoBind;
 
             NpcPotBoats.AutoBind = false;
-            _stage = new WharfNightStage(SceneName, PlateDir);
+            _stage = new WharfNightStage(sceneName, PlateDir);
             yield return _stage.Load();
             yield return _stage.SetNight(12f);
 
             NpcPotDayLibrary library = Resources.Load<NpcPotDayLibrary>(NpcPotDayLibrary.ResourcesPath);
             Assert.IsNotNull(library);
-            foreach (NpcPotDayDef d in library.Days) if (d != null && d.Id == DefId) _def = d;
-            Assert.IsNotNull(_def, DefId);
+            foreach (NpcPotDayDef d in library.Days) if (d != null && d.Id == defId) _def = d;
+            Assert.IsNotNull(_def, defId);
             Assert.IsNotNull(_def.Trap, "her pot day names no trap");
             _departWas = _def.DepartHour;
             _crateWas = _def.DeckCrateMesh;
@@ -90,7 +101,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             NpcPotBoats.AutoBind = true;
             float until = Time.realtimeSinceStartup + 3f;
-            while ((NpcPotBoats.Instance == null || !NpcPotBoats.Instance.IsBound(DefId)) && Time.realtimeSinceStartup < until)
+            while ((NpcPotBoats.Instance == null || !NpcPotBoats.Instance.IsBound(defId)) && Time.realtimeSinceStartup < until)
                 yield return null;
             NpcPotBoats.AutoBind = false;
             NpcPotBoats boats = NpcPotBoats.Instance;
@@ -148,27 +159,27 @@ namespace HiddenHarbours.Tests.PlayMode
             List<double> moments = PickMoments(plan, day);
             Assert.AreEqual(3, moments.Count, "her day has fewer than three moments to shoot");
 
-            // Sunset: move her whole day so the middle moment falls at the sunset hour.
+            // Sunset and night: move her whole day so the middle moment falls at that hour.
             double mid = plan.DepartSeconds + moments[1];
             float midHour = (float)((mid - plan.DayStartSeconds) / day * 24.0);
-            float sunsetDepart = Mathf.Clamp(_departWas + (SunsetHour - midHour), 0f, 23.5f);
 
-            foreach ((string light, float depart) in new[] { ("day", _departWas), ("sunset", sunsetDepart) })
+            foreach ((string light, float hour) in lights)
             {
+                float depart = hour <= 0f ? _departWas : Mathf.Clamp(_departWas + (hour - midHour), 0f, 23.5f);
                 foreach (bool after in new[] { false, true })
                 {
                     _def.DepartHour = depart;
                     _def.DeckCrateMesh = after ? _crateWas : null;
                     _def.Trap.PotMesh = after ? _potWas : null;
                     _def.DeckCrateFootprintMeters = after ? _footprintWas : Vector2.zero;
-                    boats.Unbind(DefId);
+                    boats.Unbind(defId);
                     yield return null;
                     Assert.IsTrue(boats.TryBind(_def, hull), "she would not bind again");
                     NpcPotDay today = NpcPotDay.Build(_def, seed, dayIndex, day, daysPerSeason, startDayOfYear);
                     for (int k = 0; k < moments.Count; k++)
                     {
                         double t = today.DepartSeconds + moments[k];
-                        string name = $"{(after ? "after" : "before")}-{light}-{k}.png";
+                        string name = $"{_prefix}{(after ? "after" : "before")}-{light}-{k}.png";
                         yield return Shoot(name, t, hull, today.PoseAt(t).HeadingDegrees, boats, after);
                     }
                 }
@@ -238,7 +249,7 @@ namespace HiddenHarbours.Tests.PlayMode
             else yield return _stage.ReFrameOn(at);
             byte[] frame = _stage.Capture();
 
-            NpcPotDeck deck = boats.DeckOf(DefId);
+            NpcPotDeck deck = boats.DeckOf(_def.Id);
             Debug.Log($"[{PlateDir}] {name}: clock {GameServices.Clock.HourOfDay:0.00} h, heading {heading:0.0}, " +
                       $"pot mesh {(deck != null && deck.DrawsPotAsMesh)}, crate mesh {(deck != null && deck.DrawsCrateAsMesh(0))}, " +
                       $"wanted meshes {after}");
@@ -305,16 +316,17 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Debug.Log(sb.ToString());
 
-            // Her rail at the hauler: the highest hull vertex within half a metre of it, on her starboard side.
+            // Where the pot is landed (off her deck data) against her hull mesh's own rail there: the highest hull
+            // vertex within 0.3 m of the rest station, outboard of it.
             if (deck != null)
                 foreach (MeshFilter f in hull.GetComponentsInChildren<MeshFilter>(true))
                 {
                     if (f.name != "FacetMesh" || f.sharedMesh == null || !f.sharedMesh.isReadable) continue;
-                    Vector2 h = deck.RailDeckMeters;
+                    Vector3 rest = deck.PotRestDeckMeters;
                     float top = float.NegativeInfinity, outboard = 0f;
                     foreach (Vector3 v in f.sharedMesh.vertices)
-                        if (v.x > 1.45f && Mathf.Abs(v.y - h.y) < 0.5f && v.z < 2.0f && v.z > top) { top = v.z; outboard = v.x; }
-                    Debug.Log($"[{PlateDir}] rail at the hauler {h}: top {top:0.000} m above the keel at x {outboard:0.00}");
+                        if (v.x > rest.x - 0.3f && Mathf.Abs(v.y - rest.y) < 0.3f && v.z < 2.5f && v.z > top) { top = v.z; outboard = v.x; }
+                    Debug.Log($"[{PlateDir}] pot rest {rest} (stand {deck.RailDeckMeters}); hull rail top there {top:0.000} m at x {outboard:0.00}");
                     break;
                 }
         }

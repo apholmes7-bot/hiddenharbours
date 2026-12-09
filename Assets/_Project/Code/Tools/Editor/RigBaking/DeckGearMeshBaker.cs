@@ -49,6 +49,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Bake every row, mark each as flat-toned deck gear, and assign them.</summary>
         public static void Bake()
         {
+            // The crate picture (sprite hulls, the landing) is drawn from the same rig as the crate mesh, so it is
+            // re-baked with it: the two never drift apart.
+            DeckCrateSheetBaker.Bake(assignToPotDays: false);
+
             var baked = new Dictionary<string, HullPropMeshDef>(StringComparer.Ordinal);
             try
             {
