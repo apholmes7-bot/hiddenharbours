@@ -135,7 +135,13 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
   - stand on a base whose rig 12 build matches rig 10.3 (not the deck boss or the girl, whose black hair is `jet`
     in rig 12);
   - are not painted over at run time (`CastFigureColours`; the builder contract is still rig 10's);
-  - do not wear a cast-only ramp (`drab`).
-- **Batch 1 (2026-12-09).** Eileen Doiron, Junior Poirier and Rose MacIsaac. Plate:
+  - do not wear a cast-only ramp (`drab`);
+  - have skin light enough that rig 12's shading does not darken it. Rig 12 draws the hands, neck, nose and ears
+    a tone down on every figure. The colour ramps are the same, but on a dark skin this reads as a darker person.
+- **Batch 1 (2026-12-09).** Eileen Doiron and Rose MacIsaac. Plate:
   `Tests/PlayMode/VillagersRig12Batch1PlatePlayTests.cs`. `CharacterOutfitsTests` pins the outfit copy, the
   visual's skin and the kept rig 10 skin.
+  - `EveryVillagerMovedToRig12_KeepsItsColours` compares each material's resolved colours old against new. It also
+    compares every skin face's tone by body part, and allows the hand, neck, nose and ear tone-down only for a
+    villager on its reviewed list.
+  - Junior Poirier was taken out of batch 1: on his bronze skin the tone-down read as a darker person.

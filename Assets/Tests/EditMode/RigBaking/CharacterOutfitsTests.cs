@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using HiddenHarbours.Tools.RigBaking;
 using NUnit.Framework;
 
@@ -59,6 +62,100 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
                     $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset"), key + "'s rig 10 skin is gone");
             }
+        }
+
+        /// <summary>
+        /// The villagers whose plates were looked at with rig 12's skin shading accepted: rig 12 draws the hands,
+        /// neck, nose and ears a tone down for every figure (its facet rules), which on a light skin keeps the
+        /// person and on a dark one can read as a darker person (Junior Poirier, taken out of batch 1). A villager
+        /// moved to rig 12 whose skin takes that tone-down must be on this list, after its plate is reviewed.
+        /// </summary>
+        static readonly string[] SkinToneDownReviewed = { "eileen_doiron", "rose_macisaac" };
+
+        /// <summary>
+        /// <b>Nobody's colours change when they move to rig 12.</b> For every villager moved: every material the
+        /// rig 10 and rig 12 skins share resolves to the same colours (skin, hair and clothes; a ramp id that means
+        /// another colour on rig 12, as black did to jet, fails here), every skin and hair material of the old skin
+        /// is in the new one, and every skin face keeps its tone offset, except rig 12's own one-tone-down on the
+        /// hands, neck, nose and ears, which only a villager on <see cref="SkinToneDownReviewed"/> may take.
+        /// </summary>
+        [Test]
+        public void EveryVillagerMovedToRig12_KeepsItsColours()
+        {
+            using var host10 = RigScriptHostFactory.Create();
+            using var host12 = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9(host10, CharacterRigKit.Rig10);
+            CharacterSkinExtractor.Load9(host12, CharacterRigKit.Rig12);
+            var problems = new List<string>();
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                var old = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset");
+                var now = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
+                Assert.IsNotNull(old, key + " rig 10 skin");
+                Assert.IsNotNull(now, key + " rig 12 skin");
+
+                // Resolved colours, material by material.
+                foreach (var m in old.Materials)
+                {
+                    int ni = Array.FindIndex(now.Materials, x => x.Name == m.Name);
+                    if (ni < 0)
+                    {
+                        if (m.Name.StartsWith("skin", StringComparison.Ordinal) || m.Name.StartsWith("hair", StringComparison.Ordinal) ||
+                            m.Name == "stub" || m.Name == "lip")
+                            problems.Add($"{key}: the rig 12 skin has no '{m.Name}'");
+                        continue;
+                    }
+                    var n = now.Materials[ni];
+                    bool same = m.Colors.Length == n.Colors.Length;
+                    for (int i = 0; same && i < m.Colors.Length; i++)
+                        same = m.Colors[i].r == n.Colors[i].r && m.Colors[i].g == n.Colors[i].g &&
+                               m.Colors[i].b == n.Colors[i].b && m.Colors[i].a == n.Colors[i].a;
+                    if (!same) problems.Add($"{key}: '{m.Name}' resolves to other colours on rig 12");
+                }
+
+                // Every skin face's tone offset by body part on each rig, as "part:material:offset" -> faces.
+                Dictionary<string, int> Tones(IRigScriptHost host, string g)
+                {
+                    string rows = host.EvaluateString(
+                        "(function(){var B=" + g + ".buildOf('" + key + "'),h={};" +
+                        "B.mesh.faces.forEach(function(f){if(!/^skin/.test(f.mat))return;var k=f.part+':'+f.mat+':'+(f.b||0);h[k]=(h[k]||0)+1;});" +
+                        "return Object.keys(h).map(function(k){return k+'='+h[k];}).join(' ');})()");
+                    var d = new Dictionary<string, int>(StringComparer.Ordinal);
+                    foreach (string row in rows.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                        d[row.Split('=')[0]] = int.Parse(row.Split('=')[1]);
+                    return d;
+                }
+                // Rig 12's own rule, folded back: on these parts a skin face one tone down counts as its old self.
+                Dictionary<string, int> Fold(Dictionary<string, int> tones)
+                {
+                    var d = new Dictionary<string, int>(StringComparer.Ordinal);
+                    foreach (var kv in tones)
+                    {
+                        string[] p = kv.Key.Split(':');
+                        bool rule = Regex.IsMatch(p[0], "^(hand_|neck|nose|ear)") && p[2] == "-1";
+                        string k = rule ? p[0] + ":" + p[1] + ":0" : kv.Key;
+                        d[k] = (d.TryGetValue(k, out int c) ? c : 0) + kv.Value;
+                    }
+                    return d;
+                }
+                string Show(Dictionary<string, int> d)
+                {
+                    var keys = new List<string>(d.Keys); keys.Sort(StringComparer.Ordinal);
+                    return string.Join(" ", keys.ConvertAll(k => k + "=" + d[k]));
+                }
+                var t10 = Tones(host10, CharacterRigKit.Rig10.GlobalName);
+                var t12 = Tones(host12, CharacterRigKit.Rig12.GlobalName);
+                if (Show(t10) == Show(t12)) continue;
+                if (Show(Fold(t10)) != Show(Fold(t12)))
+                    problems.Add($"{key}: its skin tones change beyond rig 12's hand, neck, nose and ear rule: " +
+                                 $"rig 10 [{Show(t10)}], rig 12 [{Show(t12)}]");
+                else if (Array.IndexOf(SkinToneDownReviewed, key) < 0)
+                    problems.Add($"{key}: rig 12 draws its hands, neck, nose and ears a tone down. Look at its plate (on a " +
+                                 "dark skin it reads as a darker person) and add it to SkinToneDownReviewed, or keep it on rig 10.");
+            }
+            Assert.IsEmpty(problems, string.Join("\n", problems));
         }
 
         [Test]

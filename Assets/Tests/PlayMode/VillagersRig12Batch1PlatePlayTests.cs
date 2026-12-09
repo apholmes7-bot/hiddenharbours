@@ -36,9 +36,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var villagers = new[]
             {
                 new { Key = "eileen_doiron", Visual = "EileenDoironIso" },
-                new { Key = "junior_poirier", Visual = "JuniorPoirierIso" },
                 new { Key = "rose_macisaac", Visual = "RoseMacIsaacIso" },
-            };
+            };   // Junior Poirier was taken out of batch 1: rig 12's skin shading read as a darker person on him.
             var skins = new List<CharacterSkinDef>(); var order = new List<string>();
             foreach (var v in villagers)
             {
@@ -100,7 +99,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     int pair = i / 2, side = i % 2;
                     var go = new GameObject("Rig12VillagerFigure_" + skins[i].Id); _spawned.Add(go);
-                    go.transform.position = new Vector3(mid.x + (pair - 1) * pairSpacing + (side - 0.5f) * withinPair,
+                    go.transform.position = new Vector3(mid.x + (pair - (villagers.Length - 1) / 2f) * pairSpacing + (side - 0.5f) * withinPair,
                                                         mid.y + inset, 0);
                     var renderer = go.AddComponent<SpriteRenderer>(); renderer.sortingOrder = tyres[0].sortingOrder + 1;
                     figures[i] = go.AddComponent<IsoCharacterFigureRenderer>(); figures[i].Configure(skins[i]);
