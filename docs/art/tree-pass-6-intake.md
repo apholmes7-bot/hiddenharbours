@@ -45,7 +45,7 @@ the albedo sheet is dropped.
 
 | Ten species | Pass 4 (shipped) | Pass 6 | Pass 6 lean |
 |---|---|---|---|
-| Mature only (what the game imports today) | 132.87 MB | 105.89 MB | 80.98 MB |
+| Mature only (what the game imports today) | 132.87 MB | 105.89 MB (111.04 MB as baked) | 80.98 MB (84.91 MB as baked) |
 | All four stages (510 sheets) | 236.87 MB | 183.52 MB | 140.34 MB |
 
 The biggest are the red oak (30.41 MB mature) and the red maple (20.82 MB); the black spruce is 1.02 MB. The
@@ -56,7 +56,7 @@ already does R8; that is 1 B less per texel of every shape, not counted above.
 
 ## Drawing (written and checked without the editor)
 
-Mature only: the bake writes the full-grown stage (125 sheets and 10 ramp tables, 105.89 MB, 80.98 MB lean). The
+Mature only: the bake writes the full-grown stage (125 sheets and 10 ramp tables). Measured off the baked sheets' own sizes they are 111.04 MB, 84.91 MB lean: the rig's budget line counts about 5 % less than the sheets it writes (the cause is not traced yet). The
 Defs keep every stage's rows, so adding a stage later is a bake, not a data change.
 
 - **Shader** `HiddenHarbours/TreeStepped` (`Art/Shaders/HiddenHarboursTreeStepped.shader`), the rule in
@@ -117,6 +117,32 @@ entry for the two region scenes.
    single-pixel dots where the neighbourhood passes are missing, the night colour under the frame's grade, the
    trunk-foot shade with the pool off, and the shadow following a shape swap.
 5. **Replant** dry run, shown, then the run.
+
+### What the editor turn found (steps 1 to 4 done; 5 not run)
+
+- The bake writes 135 sheets and `Trees6.json` in 32 s (6.3 MB of PNG). The import rules hold. The sheets take
+  111.04 MB from size and format: 26.13 MB each for colour, mask, normal and form, and 6.53 MB for snow. Today's ten
+  planted pass-4 trees bind 66.15 MB. The editor profiler counts about twice that for both sets, because it
+  includes the CPU copy.
+- `TreePass6GrovePlatePlayTests` builds the grove in a scene it creates and never saves, then writes
+  `trees-pass-6-grove.png` and `trees-pass-6-close.png`.
+- **The interim sway is off** (`_TreeInterimSway` 0). The legacy sway moves each vertex of a Tight mesh by whole
+  art pixels independently, so a swaying tree sheared into half-pixel mixels: the first plate counted 37,744
+  mixed 2x2 blocks against today's 5,335. With the sway off, a full-leaf grove counts 5,595, which is the grass's
+  own baseline. Pass-6 trees stand still until they have their own wind.
+- **Bare, leaf-out and late-fall trees still show mixels and dots.**
+  - The mixels are in the sun shadow. SpriteShadow projects one-pixel twigs into half-pixel slivers.
+  - The dots are lone twig-tip pixels: about 130 to 300 per grove frame, against 5 to 10 in full leaf. Today's
+    trees show about 870.
+  - Both are left for the neighbourhood passes and a coarser shadow caster.
+- **The boat lamp barely lifts a pass-6 tree.** A lamp 3 m in front, at 2.5 m height, lifts the lower trunk and
+  a few leaves. The crown sits above the "lamp below the mass" rule, so it stays dark. Today's trees wash
+  grey-white under the same lamp.
+- Plate traps:
+  - Self-installed bridges republish the day/night globals and the one decor lamp between frames, so the plate
+    sets them again right before each shot.
+  - The night tint needs the moon overload, or a linear-space multiply turns the frame black.
+
 ## Still to decide
 
 - **A night lamp under full-grown broadleaf crowns.** The rule as written lights no leaves on a mature maple, oak,

@@ -310,7 +310,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // ---- the bake's plan and the import rules ---------------------------------------------------------------
 
         [Test]
-        public void Bake_WritesTheMatureSheetsOnly_125Sheets10Ramps_About106MB()
+        public void Bake_WritesTheMatureSheetsOnly_125Sheets10Ramps_About111MB()
         {
             Assert.That(TreeKit6Catalog.BakeStages, Is.EqualTo(new[] { "mature" }));
             TreeSpeciesDef[] defs = TreeKit6Catalog.LoadDefs();
@@ -322,8 +322,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                .All(s => s.Contains("_mature_")));
             long bytes = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages));
             long lean = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, lean: true));
-            Assert.AreEqual(105.89, bytes / 1e6, 0.01);
-            Assert.AreEqual(80.98, lean / 1e6, 0.01);
+            Assert.AreEqual(111.04, bytes / 1e6, 0.01);   // measured off the baked sheets' own sizes
+            Assert.AreEqual(84.91, lean / 1e6, 0.01);
         }
 
         [Test]

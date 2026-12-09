@@ -65,6 +65,12 @@ Shader "HiddenHarbours/TreeStepped"
         // Share of the night grade a lamp lift is compensated for: 1 shows a lit mass at its own steps up.
         _TreeLampSurvive ("Lamp lift survives the night", Range(0, 1)) = 1
 
+        [Header(Interim sway)]
+        // The legacy per-vertex sway warps a TIGHT mesh by whole art pixels at some vertices and not others, so a
+        // swaying pass-6 tree shears into half-pixel mixels (the grove plate measured it). Off until pass 6 has its
+        // own wind; 1 brings the interim sway back.
+        _TreeInterimSway ("Interim legacy sway on pass-6 trees", Range(0, 1)) = 0
+
         [Header(Trunk anchor (below this the tree stays planted))]
         _TrunkAnchor ("Trunk anchor (uv.y, planted below)", Range(0, 0.8)) = 0.1
 
@@ -120,6 +126,7 @@ Shader "HiddenHarbours/TreeStepped"
             float  _TreeSkyRise;
             float  _TreeLampHeadM;
             float  _TreeLampSurvive;
+            float  _TreeInterimSway;
             float  _TrunkAnchor;
             float  _SwayAmount;
             float  _IdleSway;
@@ -195,7 +202,7 @@ Shader "HiddenHarbours/TreeStepped"
                 OUT.rootWS = _SpriteRootWS.w > 0.5 ? _SpriteRootWS.xy : wp.xy;
 
                 // ---- the interim canopy sway (HiddenHarboursTreeWind's legacy path), scaled by the state ----
-                float share = _TreeStepped > 0.5 ? _TreeSheet.y * lerp(1.0, _TreeSheet.z, saturate(_FoliageSnow)) : 1.0;
+                float share = _TreeStepped > 0.5 ? _TreeSheet.y * lerp(1.0, _TreeSheet.z, saturate(_FoliageSnow)) * _TreeInterimSway : 1.0;
                 float bendW = smoothstep(_TrunkAnchor, 1.0, saturate(IN.uv.y));
                 bendW = bendW * bendW;
                 float2 windVec = _WindWorld.xy;
