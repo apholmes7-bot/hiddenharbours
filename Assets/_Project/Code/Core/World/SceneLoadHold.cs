@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Debug = UnityEngine.Debug;
 
 namespace HiddenHarbours.Core
@@ -75,6 +76,7 @@ namespace HiddenHarbours.Core
         static void ResetSession()
         {
             s_inFlight = 0;
+            s_inFlightNames.Clear();
             HeldLoads = 0;
             Timeouts = 0;
         }
@@ -106,11 +108,58 @@ namespace HiddenHarbours.Core
         /// expressions are compiled out with it: issue the operation on its own line, never inside the call.
         /// </summary>
         [Conditional("UNITY_EDITOR")]
-        public static void Track(AsyncOperation op)
+        public static void Track(AsyncOperation op, string what = null)
         {
             if (op == null || op.isDone) return;
             s_inFlight++;
-            op.completed += _ => { if (s_inFlight > 0) s_inFlight--; };
+            // The name is kept only so a load left unheld can say what it was queued behind. The handler is one
+            // cached delegate and the map only grows past its capacity, so tracking adds no allocation per call.
+            s_inFlightNames[op] = what;
+            op.completed += s_onTrackedCompleted;
+        }
+
+        static readonly System.Collections.Generic.Dictionary<AsyncOperation, string> s_inFlightNames =
+            new System.Collections.Generic.Dictionary<AsyncOperation, string>(8);
+        static readonly Action<AsyncOperation> s_onTrackedCompleted = OnTrackedCompleted;
+
+        static void OnTrackedCompleted(AsyncOperation op)
+        {
+            if (s_inFlight > 0) s_inFlight--;
+            if (op != null) s_inFlightNames.Remove(op);
+        }
+
+        /// <summary>The names given to <see cref="Track"/> for the operations still in flight, joined for a log
+        /// line ("(unnamed)" for an operation tracked without one). Builds a string: for the warning only.</summary>
+        public static string InFlightNames()
+        {
+            if (s_inFlightNames.Count == 0) return "none known";
+            var sb = new System.Text.StringBuilder();
+            foreach (var kv in s_inFlightNames)
+            {
+                if (sb.Length > 0) sb.Append(", ");
+                sb.Append(string.IsNullOrEmpty(kv.Value) ? "(unnamed)" : kv.Value);
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Log one warning when a load that still has its threaded read ahead of it is NOT held: the load then
+        /// reads while frames turn, which is the window the deadlock needs, and nothing else would say so. Names
+        /// the scene, the load mode, the operations in flight and the timeouts spent. Says nothing when the load
+        /// would be held (<see cref="ShouldHold"/>). Editor and development builds only; the message is built only
+        /// on the warning path.
+        /// </summary>
+        [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+        public static void WarnIfNotHeld(string scene, string mode, int inFlight, int timeoutsSoFar, int maxTimeouts)
+        {
+            if (ShouldHold(inFlight, timeoutsSoFar, maxTimeouts)) return;
+            string why = inFlight > 0
+                ? inFlight + " scene operation(s) in flight (" + InFlightNames() + ")"
+                : "the session's " + maxTimeouts + " timed-out holds are spent";
+            Debug.LogWarning("[SceneLoadHold] scene load '" + (string.IsNullOrEmpty(scene) ? "(unnamed)" : scene) +
+                             "' (" + (string.IsNullOrEmpty(mode) ? "mode unknown" : mode) + ") was NOT held: " + why +
+                             ". Its threaded read overlaps normal frames, where a delayed destroy of a sprite can " +
+                             "deadlock the editor.");
         }
 
         /// <summary>
@@ -126,14 +175,25 @@ namespace HiddenHarbours.Core
             return op;
         }
 
+        /// <summary><see cref="HoldUntilRead(AsyncOperation)"/> for a named load, so a load left unheld (and any
+        /// load queued behind it) can be named in the log.</summary>
+        public static AsyncOperation HoldUntilRead(AsyncOperation op, string scene, LoadSceneMode mode)
+        {
+            HoldUntilRead(op, out _, scene, mode);
+            return op;
+        }
+
         /// <summary><see cref="HoldUntilRead(AsyncOperation)"/>, also saying how the hold ended.</summary>
-        public static AsyncOperation HoldUntilRead(AsyncOperation op, out Outcome outcome)
+        public static AsyncOperation HoldUntilRead(AsyncOperation op, out Outcome outcome, string scene = null,
+                                                   LoadSceneMode? mode = null)
         {
             outcome = Outcome.NotHeld;
             if (op == null) return null;
             if (op.isDone || !ShouldHold(s_inFlight, Timeouts, MaxTimeouts))
             {
-                Track(op);
+                if (!op.isDone)
+                    WarnIfNotHeld(scene, mode.HasValue ? mode.Value.ToString() : null, s_inFlight, Timeouts, MaxTimeouts);
+                Track(op, scene);
                 return op;
             }
 
@@ -155,7 +215,7 @@ namespace HiddenHarbours.Core
                                  "); after " + MaxTimeouts + " of these, later loads this session are not held");
             }
             op.allowSceneActivation = true;
-            Track(op);
+            Track(op, scene);
             return op;
         }
     }

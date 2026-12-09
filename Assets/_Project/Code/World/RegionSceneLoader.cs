@@ -147,7 +147,7 @@ namespace HiddenHarbours.World
         {
             AsyncOperation op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
 #if UNITY_EDITOR
-            op = SceneLoadHold.HoldUntilRead(op);
+            op = SceneLoadHold.HoldUntilRead(op, sceneName, LoadSceneMode.Additive);
 #endif
             return op;
         }
