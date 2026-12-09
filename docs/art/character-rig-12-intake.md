@@ -79,16 +79,23 @@ Run in order, on one checkout, with the editor closed at the end. Nothing here c
    the clips (they must include the six new ones, `idleStretch`, `idleCap`, `idleBounce`, `walkStooped`,
    `stanceIn`, `stanceOut`; the variant host does not load the stow copy, so no `carryStow_*`), and
    `usable = True`. Rig 11's two assets must not change.
+
+   **Known art defect, read with a stand-in.** 12.4's `idleCap` shows the eyes `down` while the hand tugs the
+   cap, and the face has no `eyes.down` group: the rig's own render draws no eyes on those frames, and the bake
+   refused the clip. `CharacterRigKit.Rig12.FaceStandIns` reads `eyes.down` as `eyes.half` (the nearest state the
+   face has); the guard reads the rig's rows the same way, and `CharacterRig12KitTests` fails once the art adds
+   the group or stops showing the state, so the entry is dropped then. Ask the rig's author for one or the other.
 4. **Ledger.** Append the three ids to the Def identity ledger in the form the ledger takes today (one
    `Fixtures/DefIdentityAdditions/<guid>.json` per new asset, `Type` `HiddenHarbours.Core.CharacterSkinDef`, the
    GUID from each new `.asset.meta`). Ids are append-only.
 5. **EditMode, after the bake.** `CharacterSkinBakeGuardTests.EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday`
    (it should report 5 proposal defs, each pinning the kit it names) and the Def identity tests.
-6. **Plate (needs a graphics device, local only).** Add the three rig 12 skins to the next-iteration figure plate
-   (`Assets/Tests/PlayMode/NextIterationFigurePlatePlayTests.cs`: today fisher and nan from rig 10.3 beside rig
-   11.0) or a sibling plate: shipped beside rig 12, at dawn, noon and dusk, standing and mid-stride, at 1x. Look
-   for the big head, the stooped stance on nan, the child proportions on boy, and the two dark skins on any cast
-   member who wears them. PNGs go under `Evidence~/`, never committed.
+6. **Plate (needs a graphics device, local only).** `Assets/Tests/PlayMode/Rig12TrialFigurePlatePlayTests.cs`
+   (`StPeters_Rig12TrialFigures_ShippedBesideTrial`): each of fisher, nan and boy as shipped (rig 10.3) beside
+   its rig 12 skin on the St Peters landing, at 12:30 and a quarter hour before sunset, standing and mid-stride,
+   at game zoom (32 px per metre) and a 3x close-up. The trial skins are spawned only in this test; no shipped
+   character changes. Look for the big head, the stooped stance on nan, the child proportions on boy, and the
+   two dark skins on any cast member who wears them. PNGs go under `Evidence~/`, never committed.
 
 There is no slice step: the cast are skinned meshes drawn live through the facet shader, not sprite sheets.
 

@@ -105,6 +105,33 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.AreSame(CharacterRigKit.Rig12, CharacterRigKit.ForScriptPath(CharacterRigKit.Rig12.ScriptPath));
         }
 
+        /// <summary>
+        /// A face stand-in covers a known art defect and nothing else: its source state is still shown by
+        /// some clip and still has no face group (else the entry is dead and goes), its target has one, and
+        /// no older kit carries any.
+        /// </summary>
+        [Test]
+        public void EveryFaceStandIn_CoversAStateAClipShowsAndTheFaceLacks()
+        {
+            foreach (CharacterRigKit kit in CharacterRigKit.All)
+                if (kit != CharacterRigKit.Rig12)
+                    Assert.AreEqual(0, kit.FaceStandIns.Count, $"{kit.Title} carries face stand-ins.");
+            string[] order = List(Host12, G12 + ".GROUP_ORDER");
+            var clips = new List<string>(CharacterSkinExtractor.ClipNames9(Host12));
+            foreach (KeyValuePair<string, string> kv in CharacterRigKit.Rig12.FaceStandIns)
+            {
+                Assert.AreEqual(-1, Array.IndexOf(order, kv.Key), $"{kv.Key} has a face group now: drop its stand-in.");
+                Assert.GreaterOrEqual(Array.IndexOf(order, kv.Value), 0, $"{kv.Key}'s stand-in {kv.Value} has no face group.");
+                int dot = kv.Key.IndexOf('.');
+                string slot = kv.Key.Substring(0, dot), state = kv.Key.Substring(dot + 1);
+                bool shown = false;
+                foreach (string clip in clips)
+                    shown |= Host12.EvaluateBool(
+                        $"{G12}.clip({Js(clip)},'fisher').tracks.some(function(t){{return t.face&&t.face[{Js(slot)}]==={Js(state)};}})");
+                Assert.IsTrue(shown, $"no clip shows {kv.Key} any more: drop its stand-in.");
+            }
+        }
+
         [Test]
         public void TheSavedCharacterIsRig10sTwentyFields_SameNamesSameOrder()
         {

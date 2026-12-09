@@ -1604,20 +1604,30 @@ namespace HiddenHarbours.Tools.RigBaking
         /// The loaded clip's FACE track, <c>tracks[k].face</c>, as group ids: frame-major, one per slot
         /// in <see cref="CharacterSkinDef.FaceSlotNames"/> order, each 1 + its index in GROUP_ORDER.
         /// Refuses a frame with no face, with a slot the def does not know, or with a state
-        /// GROUP_ORDER does not list: the track is kept verbatim or not at all.
+        /// GROUP_ORDER does not list: the track is kept verbatim or not at all, but for a state the kit
+        /// names in <see cref="CharacterRigKit.FaceStandIns"/> (a known art defect, one entry per state,
+        /// pinned by the kit's tests), which is read as its stand-in.
         /// </summary>
         static byte[] ReadFaceTrack9(IRigScriptHost host, string label, int frames)
         {
             FaceGroupOrder9(host);
             var slots = new StringBuilder();
             foreach (string s in CharacterSkinDef.FaceSlotNames) slots.Append(Js(s)).Append(',');
+            // A kit's named stand-ins for a face state its clips show and its mesh has no group for
+            // (CharacterRigKit.FaceStandIns); empty for every kit but one with a known art defect.
+            var standIns = new StringBuilder("{");
+            foreach (var kv in KitOf(host).FaceStandIns) standIns.Append(Js(kv.Key)).Append(':').Append(Js(kv.Value)).Append(',');
+            string standInsJs = standIns.ToString().TrimEnd(',') + "}";
             string ids = host.EvaluateString(
                 "(function(){var c=globalThis.__hhClip,GO=" + KitOf(host).GlobalName + ".GROUP_ORDER," +
+                "M=" + standInsJs + "," +
                 "S=[" + slots.ToString().TrimEnd(',') + "],o=[];" +
                 "for(var t=0;t<c.tracks.length;t++){var fc=c.tracks[t].face;" +
                 "if(!fc||typeof fc!=='object')return '!frame '+t+' carries no face';" +
                 "var ks=Object.keys(fc);if(ks.length!==S.length)return '!frame '+t+' names the slots '+ks.join('/');" +
-                "for(var s=0;s<S.length;s++){var gi=GO.indexOf(S[s]+'.'+fc[S[s]]);" +
+                "for(var s=0;s<S.length;s++){var st=S[s]+'.'+fc[S[s]];" +
+                "if(GO.indexOf(st)<0&&Object.prototype.hasOwnProperty.call(M,st))st=M[st];" +
+                "var gi=GO.indexOf(st);" +
                 "if(gi<0)return '!frame '+t+' shows '+S[s]+'.'+fc[S[s]]+', which GROUP_ORDER does not list';" +
                 "o.push(gi+1);}}return o.join(',');})()");
             if (ids.StartsWith("!", StringComparison.Ordinal))

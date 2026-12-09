@@ -944,7 +944,13 @@ namespace HiddenHarbours.Tests.RigBaking
                 string[] fs = p[4].Split(' ');
                 Assert.AreEqual(frames, fs.Length, $"{preset} '{p[0]}': {fs.Length} face rows for {frames} frames.");
                 var row = new RigClipRow9 { Name = p[0], Anim = p[1], Carry = p[2], Frames = frames, Face = new string[frames][] };
-                for (int k = 0; k < frames; k++) row.Face[k] = fs[k].Split('/');
+                for (int k = 0; k < frames; k++)
+                {
+                    row.Face[k] = fs[k].Split('/');
+                    // A state the kit names a stand-in for (its face has no group for it) is read as the bake reads it.
+                    for (int s = 0; s < row.Face[k].Length; s++)
+                        if (guard.Kit.FaceStandIns.TryGetValue(row.Face[k][s], out string standIn)) row.Face[k][s] = standIn;
+                }
                 if (p[5].Length > 0)
                 {
                     string[] ts = p[5].Split(' ');
