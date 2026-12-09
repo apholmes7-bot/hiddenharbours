@@ -401,6 +401,16 @@ docs/art/rigs/character/rig11/**/*.txt                text eol=lf
 docs/art/rigs/character/rig11/**/*.md                 text eol=lf
 docs/art/rigs/character/rig11/**/*.json               text eol=lf
 
+# The character rig 12 kit (revision 12.4, docs/art/rigs/character/rig12/, a proposal beside rig 10.3),
+# for rig 10's reasons: SHA256SUMS.txt (and stow/SHA256SUMS.txt) over the kit, all LF as served
+# (measured: 0 CR in its 47 text files), and the baker pins the rig and its poses by their LF sha256.
+# By extension, not `**`: the kit's 211 PNG and GIF renders keep [attr]lfs's -text.
+docs/art/rigs/character/rig12/**/*.js                 text eol=lf
+docs/art/rigs/character/rig12/**/*.cjs                text eol=lf
+docs/art/rigs/character/rig12/**/*.json               text eol=lf
+docs/art/rigs/character/rig12/**/*.txt                text eol=lf
+docs/art/rigs/character/rig12/**/*.md                 text eol=lf
+
 # The bird rig kit (docs/art/rigs/birds/): each sidecar and sheet contract stamps derivedFromRigSha256
 # over the WORKING-TREE bytes of its rig, and birds/tools/build.cjs refuses a rig with CR in it. Same
 # reasoning as the seagull kit above: pin the working-tree form.

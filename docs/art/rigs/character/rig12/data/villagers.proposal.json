@@ -1,0 +1,544 @@
+{
+ "schema": "hidden-harbours/character-villagers-proposal@2",
+ "rig": "characterIsoRig12.js",
+ "status": "PROPOSAL for the local team, applied to nothing. Person data: one row per villager, keyed by the row keys of docs/art/rigs/villager-outfits-kit/outfits.json on main, with the id the game stores. An outfit row holds clothes only; nothing here is a garment, a hat or a clothes colour.",
+ "howToRead": "per villager: id (as the game stores it); head (one of rig 10.3's seven head shapes; absent = the core body's own); headSize and stance (person data, not build fields); body, for six people: the core body they stand on and the six body numbers they take on it (shape, age, height, weight, sex, frame), a person's numbers and not an archetype; two favourite fidgets. Child proportions follow from age: child by rule. Skin, hair, eyes, beard stay the core body's unless the outfits table already changes them.",
+ "basilBody": {
+  "note": "outfits.json keeps Basil as 'current'; his build is read from CharacterOutfits.cs on main",
+  "base": "skipper",
+  "outfit": {
+   "garment": "sweater",
+   "shirt": "cream",
+   "outfit": "char",
+   "hat": "captain",
+   "hatCol": "navy"
+  }
+ },
+ "people": {
+  "aunt_ginny": {
+   "id": "npc.aunt_ginny",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  "basil": {
+   "id": "npc.basil_samson",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  "hector_bernard": {
+   "id": "npc.hector_bernard",
+   "head": "square",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleStretch"
+   ]
+  },
+  "sam_landry": {
+   "id": "npc.sam_landry",
+   "head": "round",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleBounce",
+    "idleLook"
+   ]
+  },
+  "lucie_landry": {
+   "id": "npc.lucie_landry",
+   "head": "oval",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleBounce",
+    "idleSky"
+   ]
+  },
+  "rose_macisaac": {
+   "id": "npc.rose_macisaac",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "marguerite_leblanc": {
+   "id": "npc.marguerite_leblanc",
+   "head": "pear",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "eileen_doiron": {
+   "id": "npc.eileen_doiron",
+   "head": "oval",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ]
+  },
+  "junior_poirier": {
+   "id": "npc.junior_poirier",
+   "head": "long",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "monique_landry": {
+   "id": "npc.monique_landry",
+   "head": "round",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  "angus_gillis": {
+   "id": "npc.angus_gillis",
+   "head": "square",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ]
+  },
+  "theresa_gillis": {
+   "id": "npc.theresa_gillis",
+   "head": "round",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ]
+  },
+  "dougie_macneil": {
+   "id": "npc.dougie_macneil",
+   "head": "long",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "rene_chiasson": {
+   "id": "npc.rene_chiasson",
+   "head": "wide",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleLook",
+    "idleCap"
+   ]
+  },
+  "paul_landry": {
+   "id": "npc.paul_landry",
+   "head": "long",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleStretch",
+    "idleCap"
+   ]
+  },
+  "alban_doucet": {
+   "id": "npc.alban_doucet",
+   "head": "long",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ]
+  },
+  "odile_marchand": {
+   "id": "npc.odile_marchand",
+   "head": "oval",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ],
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "elder",
+    "height": 1,
+    "weight": -1,
+    "sex": "f",
+    "frame": "slender",
+    "was": "the lightkeeper archetype's numbers"
+   }
+  },
+  "hubert": {
+   "id": "npc.hubert_gaudet",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  "wendell_arsenault": {
+   "id": "npc.wendell_arsenault",
+   "head": "square",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  },
+  "claudette_boudreau": {
+   "id": "npc.claudette_boudreau",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ],
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "sex": "f",
+    "frame": "hourglass",
+    "was": "the postie archetype's numbers"
+   }
+  },
+  "lionel_cormier": {
+   "id": "npc.lionel_cormier",
+   "head": "wide",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "bernadette_pitre": {
+   "id": "npc.bernadette_pitre",
+   "head": "wide",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleSky"
+   ]
+  },
+  "leo_arsenault": {
+   "id": "owner.arsenault_leo",
+   "head": "square",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  "yvette_doiron": {
+   "id": "owner.doiron_yvette",
+   "head": "long",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleShift",
+    "idleCap"
+   ]
+  },
+  "marie_gallant": {
+   "id": "owner.gallant_marie",
+   "head": "pear",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleSky",
+    "idleStretch"
+   ],
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 1,
+    "weight": 0,
+    "sex": "f",
+    "frame": "slender",
+    "was": "the lifeguard archetype's numbers"
+   }
+  },
+  "celeste_bernard": {
+   "id": "owner.bernard_celeste",
+   "head": "round",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleShift"
+   ]
+  },
+  "alma_boudreau": {
+   "id": "owner.boudreau_alma",
+   "head": "round",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ]
+  },
+  "ross_macdonald": {
+   "id": "owner.macdonald_ross",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  },
+  "dan_peters": {
+   "id": "owner.peters_dan",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ]
+  },
+  "mara_fenwick": {
+   "id": "npc.mara_fenwick",
+   "head": "oval",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ],
+   "body": {
+    "core": "hand",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "sex": "f",
+    "frame": "average",
+    "was": "the tourist archetype's numbers"
+   }
+  },
+  "tobin_rell": {
+   "id": "npc.tobin_rell",
+   "head": "long",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ],
+   "body": {
+    "core": "hand",
+    "shape": 0.25,
+    "age": "adult",
+    "height": -1,
+    "weight": 1,
+    "sex": "m",
+    "frame": "stocky",
+    "was": "the mechanic archetype's numbers"
+   }
+  },
+  "elsi_brindle": {
+   "id": "npc.elsi_brindle",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "hips",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "orrin_vale": {
+   "id": "npc.orrin_vale",
+   "head": "square",
+   "headSize": "big",
+   "stance": "stooped",
+   "fidgets": [
+    "idleCap",
+    "idleSky"
+   ]
+  },
+  "nella_tarn": {
+   "id": "npc.nella_tarn",
+   "head": "heart",
+   "headSize": "big",
+   "stance": "folded",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ]
+  },
+  "vey_corren": {
+   "id": "npc.vey_corren",
+   "head": "wide",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ]
+  },
+  "ione_merrow": {
+   "id": "npc.ione_merrow",
+   "head": "pear",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleLook",
+    "idleStretch"
+   ]
+  },
+  "pell_wickett": {
+   "id": "npc.pell_wickett",
+   "head": "round",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ],
+   "body": {
+    "core": "hand",
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": -1,
+    "sex": "m",
+    "frame": "lean",
+    "was": "the painter archetype's numbers"
+   }
+  }
+ },
+ "hubertBody": {
+  "note": "outfits.json keeps Hubert as 'current' (row key hubert, base hubert); his clothes are read from CharacterOutfits.cs on main: the skipper's elder body, bareheaded, a white shirt and a canvas apron",
+  "base": "skipper",
+  "outfit": {
+   "garment": "apron",
+   "shirt": "white",
+   "outfit": "char",
+   "hat": "none"
+  }
+ },
+ "notDrawn": [
+  "Armand Chiasson (owner.chiasson_armand): his outfit comes from the local team",
+  "Hughie Campbell (owner.campbell_hughie)",
+  "the retired fisher who sells the licence",
+  "the Nine Mile Creek harbourmaster and yard hand",
+  "any further school children",
+  "any unnamed worker or crew"
+ ],
+ "outfitDecisions": {
+  "orrin_vale": {
+   "hatCol": "teal"
+  }
+ },
+ "outfitDecisionsNote": "Clothes the owner decided that main's outfits row does not hold yet. The sheets draw them; the local team changes the row. Orrin Vale's cap is teal (an existing hat colour; no ramp is added).",
+ "armandBody": {
+  "name": "Armand Chiasson",
+  "where": "St Peters",
+  "base": "skipper",
+  "outfit": {
+   "garment": "sweater",
+   "shirt": "ochre",
+   "outfit": "char",
+   "hat": "souwester",
+   "hatCol": "char"
+  },
+  "person": {
+   "headSize": "big",
+   "stance": "plain"
+  },
+  "note": "Drawn for the likeness check only, from the description sent on the project lead's behalf: mustard jumper (shirt ochre) over charcoal trousers under a charcoal sou'wester, on the skipper body. His look is the local team's; he is not in the outfits table and not on the cast sheets."
+ },
+ "likeness": {
+  "note": "Changes proposed so that no two people of one place read as the same person at 1x (tools/likeness.cjs). clothes: fields of the outfits row; signature: the new signature line where a change alters it; person: fields of the person row (core = a different core body). Applied to the sheets; the outfits table is not edited.",
+  "changes": {
+   "lionel_cormier": {
+    "clothes": {
+     "hatCol": "white"
+    },
+    "why": "Wendell, Lionel and Leo were three dark blue-greys under a rust cap at Nine Mile Creek. Lionel is the one whose line is least tied to the cap: slate coveralls stay; a white ball cap sits far from his brown hair."
+   },
+   "dougie_macneil": {
+    "clothes": {
+     "apronCol": "rubber"
+    },
+    "why": "Monique and Dougie were both orange under teal at St Peters. Monique keeps the orange oilskins and teal toque of her line; Dougie's gutting apron goes to dark rubber, over the same red shirt and teal cap."
+   },
+   "alma_boudreau": {
+    "clothes": {
+     "hatCol": "teal"
+    },
+    "why": "Yvette and Alma were both red under navy at Nine Mile Creek. Alma keeps her red knit jumper; her kerchief goes to teal. Oat scored the same but on her white hair it read as a bald head."
+   },
+   "claudette_boudreau": {
+    "clothes": {
+     "outfit": "plum"
+    },
+    "why": "Hector and Claudette both read dark green at Nine Mile Creek, and Claudette also sat close to Marie. Hector's olive oilskins are his line; Claudette's quilted vest and skirt go to plum. Plum is accepted, so her signature line changes with it.",
+    "signature": "a plum quilted vest and skirt"
+   },
+   "vey_corren": {
+    "clothes": {
+     "shirt": "sky",
+     "hat": "flatcap",
+     "hatCol": "oat"
+    },
+    "why": "Mara and Vey both wore moss among the four golf visitors on the deckhand body. Vey's polo goes to sky, the shirt colour nearest the teal polo of the approved line; navy made Vey read as Nella. Vey also gets an oat flat cap, far from the black cropped hair, so Tobin is the one bare dark head of the four."
+   },
+   "odile_marchand": {
+    "clothes": {
+     "outfit": "rose"
+    },
+    "why": "Odile was a teal body under a yellowish head, like the default player. Her straw sun hat is her line; the cardigan and skirt go to rose. Plum was tried first, but Marguerite wears plum in St Peters; rose is worn by nobody there."
+   },
+   "armand_chiasson": {
+    "clothes": {
+     "outfit": "moss"
+    },
+    "why": "Basil and Armand share the skipper body, a jumper and charcoal trousers; only Armand may change. Denim, navy and slate trousers made him read as Angus or Rene; moss trousers do not."
+   },
+   "mara_fenwick": {
+    "clothes": {
+     "hat": "sunhat",
+     "hatCol": "straw"
+    },
+    "why": "The four golf visitors on the deckhand body were two bare heads of black hair and one of grey. Mara gets a straw sun hat over her moss pullover; her short silver hair still shows under the brim."
+   }
+  }
+ }
+}

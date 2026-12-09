@@ -1,0 +1,107 @@
+{
+ "schema": "hidden-harbours/character-people-proposal@1",
+ "rig": "characterIsoRig12.js",
+ "status": "PROPOSAL for the local team to review. Nothing here is applied to a build, a preset or a Def. tools/check.cjs gates every row and tools/sheets.cjs draws them.",
+ "howToRead": "people.<preset key>: person data beside the build, not build fields (headSize, stance), and the two fidget clips this person favours. A favourite plays at the fidget table's weight times favouriteWeight; every other fidget the person is allowed plays at its own weight.",
+ "favouriteWeight": 3,
+ "idleSeconds": {
+  "betweenFidgets": [
+   6,
+   14
+  ],
+  "note": "the gap between one fidget ending and the next starting, drawn per figure from its seed, id and the game clock as the fidget schedule already does"
+ },
+ "fidgets": {
+  "idleShift": {
+   "weight": 3,
+   "who": "everyone",
+   "note": "weight onto one foot, which steps out to take it, across to the other, and back (10.3; made larger in 12.1: the hips travel about 2 px each way)"
+  },
+  "idleLook": {
+   "weight": 2,
+   "who": "everyone",
+   "note": "look left, right, over the shoulder (10.3)"
+  },
+  "idleScratch": {
+   "weight": 1,
+   "who": "everyone but elders in a kerchief or hood",
+   "note": "scratch the back of the head (10.3)"
+  },
+  "idleHips": {
+   "weight": 1,
+   "who": "youth, adult, elder; not stance hips (already there) or folded (the hands are busy)",
+   "note": "hands on hips, lean back (10.3)"
+  },
+  "idlePockets": {
+   "weight": 2,
+   "who": "youth and adult in trousers, shorts, overalls, waders or coveralls; not stance folded or hips",
+   "note": "hands in pockets, rock on the toes (10.3)"
+  },
+  "idleSky": {
+   "weight": 1,
+   "who": "everyone outdoors",
+   "note": "hand shading the eyes, a look along the sky and sea (10.3); this is the look-out-to-sea fidget, no second clip was made"
+  },
+  "idleStretch": {
+   "weight": 1,
+   "who": "youth, adult and elder; never a child",
+   "note": "hands to the small of the back, lean back, chin up (12.0)"
+  },
+  "idleCap": {
+   "weight": 1,
+   "who": "only a build whose hat is watchcap, ballcap, flatcap, captain, souwester, bucket or beret",
+   "note": "hand to the peak, the head dips as the cap is pulled down (12.0)"
+  },
+  "idleBounce": {
+   "weight": 3,
+   "who": "child only",
+   "note": "up on the toes twice, the arms swinging up (12.0; made larger in 12.1)"
+  }
+ },
+ "transitions": {
+  "stanceOut": "play once before any clip outside the idle family (walk, cast, board...) when the build's stance is not plain",
+  "stanceIn": "play once when the figure has stood still for stanceInAfterSeconds (drawn per figure, as the fidget gap is), before looping the stance's idle, when the build's stance is not plain. Until then the figure loops the plain idle, so a short stop between two walks costs nothing.",
+  "stanceInAfterSeconds": [
+   1.5,
+   3.0
+  ],
+  "walkStooped": "a build whose stance is stooped walks with walkStooped in place of walk (same 8 frames x 110 ms, same speed). stanceOut still plays first; every other stance walks with walk."
+ },
+ "people": {
+  "fisher": { "headSize": "big", "stance": "plain", "fidgets": ["idleShift", "idleScratch"], "why": "the player: a neutral stand, so any outfit and any creator build suits it" },
+  "ginny": { "headSize": "big", "stance": "easy", "fidgets": ["idleHips", "idleLook"] },
+  "skipper": { "headSize": "big", "stance": "folded", "fidgets": ["idleSky", "idleCap"] },
+  "nan": { "headSize": "big", "stance": "stooped", "fidgets": ["idleStretch", "idleLook"] },
+  "deckboss": { "headSize": "big", "stance": "folded", "fidgets": ["idleLook", "idleCap"] },
+  "packer": { "headSize": "big", "stance": "easy", "fidgets": ["idleShift", "idleStretch"] },
+  "cutter": { "headSize": "big", "stance": "hips", "fidgets": ["idleShift", "idleLook"] },
+  "hand": { "headSize": "big", "stance": "easy", "fidgets": ["idleCap", "idleScratch"] },
+  "boy": { "headSize": "big", "stance": "plain", "fidgets": ["idleBounce", "idleLook"] },
+  "girl": { "headSize": "big", "stance": "easy", "fidgets": ["idleBounce", "idleSky"] },
+  "harbourmaster": { "headSize": "big", "stance": "hips", "fidgets": ["idleSky", "idleCap"] },
+  "lightkeeper": { "headSize": "big", "stance": "plain", "fidgets": ["idleSky", "idleLook"] },
+  "ferry": { "headSize": "big", "stance": "folded", "fidgets": ["idleCap", "idleLook"] },
+  "monger": { "headSize": "big", "stance": "easy", "fidgets": ["idleHips", "idleScratch"] },
+  "mender": { "headSize": "big", "stance": "folded", "fidgets": ["idleStretch", "idleShift"] },
+  "boatwright": { "headSize": "big", "stance": "folded", "fidgets": ["idleScratch", "idleStretch"] },
+  "postie": { "headSize": "big", "stance": "easy", "fidgets": ["idleLook", "idleShift"] },
+  "grocer": { "headSize": "big", "stance": "stooped", "fidgets": ["idleStretch", "idleLook"] },
+  "diver": { "headSize": "big", "stance": "easy", "fidgets": ["idleShift", "idleSky"] },
+  "lobsterman": { "headSize": "big", "stance": "folded", "fidgets": ["idleCap", "idleSky"] },
+  "cafe": { "headSize": "big", "stance": "folded", "fidgets": ["idleLook", "idleShift"] },
+  "swimmer": { "headSize": "big", "stance": "easy", "fidgets": ["idleScratch", "idleStretch"] },
+  "oldsalt": { "headSize": "big", "stance": "stooped", "fidgets": ["idleSky", "idleCap"] },
+  "lifeguard": { "headSize": "big", "stance": "hips", "fidgets": ["idleSky", "idleLook"] },
+  "painter": { "headSize": "big", "stance": "easy", "fidgets": ["idleScratch", "idleLook"] },
+  "coastguard": { "headSize": "big", "stance": "plain", "fidgets": ["idleCap", "idleSky"] },
+  "mechanic": { "headSize": "big", "stance": "hips", "fidgets": ["idleScratch", "idleStretch"] },
+  "baker": { "headSize": "big", "stance": "hips", "fidgets": ["idleLook", "idleShift"] },
+  "tourist": { "headSize": "big", "stance": "plain", "fidgets": ["idleLook", "idleSky"] },
+  "paperboy": { "headSize": "big", "stance": "plain", "fidgets": ["idleBounce", "idleCap"] }
+ },
+ "rules": {
+  "headSize": "everyone big (x1.28), adults as well as children (decided on the second-pass review); Basil keeps regular; huge (x1.42) is a test size for children only, see renders/proof/headSize.children-test",
+  "proportions": "by rule: a build whose age is child has a child's proportions; there is no field and no option",
+  "player": "the player is plain and has no stance choice in the creator (decided 12-08)"
+ }
+}

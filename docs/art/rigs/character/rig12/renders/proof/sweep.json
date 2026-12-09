@@ -1,0 +1,66 @@
+{
+ "schema": "hidden-harbours/character-head-sweep@1",
+ "rig": "characterIsoRig12.js",
+ "revision": "12.4",
+ "checks": [
+  "look",
+  "light"
+ ],
+ "heads": {
+  "runs": 560,
+  "fails": [
+   {
+    "body": "packer",
+    "head": "round",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "square",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "wide",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "pear",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   }
+  ]
+ },
+ "hats": {
+  "runs": 672,
+  "fails": []
+ },
+ "options": {
+  "runs": 912,
+  "fails": []
+ },
+ "optionsAllChecks": {
+  "runs": 114,
+  "fails": []
+ },
+ "stubble": {
+  "cells": 1440,
+  "moreThanOneColour": 0
+ },
+ "summary": {
+  "heads": "the ten core bodies x 7 head shapes x 4 head sizes x 2 checks",
+  "hats": "the fisher x every hat x every head shape x every head size x 2 checks",
+  "options": "each new hair style and beard on the fisher x (every head shape bareheaded + every hat) x every head size x 2 checks",
+  "optionsAllChecks": "every gated check of the rig on the fisher wearing each new option, big head",
+  "pass": 2254,
+  "of": 2258
+ }
+}
