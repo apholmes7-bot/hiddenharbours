@@ -508,7 +508,7 @@
         const off=vmul(X.peak, D.kH/0.65), peak=vadd(sk.rest[ix.neck], mV(eul(I.neck), vadd(sk.rest[ix.head], mV(eul(I.head), vadd(D.headMid, off)))));
         const chest=vadd(I0.arms.R.c, vmul(X.chest, K.k.a)), chin=vadd(peak, vmul(X.chin, K.k.a));
         I.arms.R=armPath(lift, [I0.arms.R.c, chest, chin, peak], [I0.arms.R.el||X.elHang, X.elChest, X.elChin, X.elPeak]);
-        if(tug>0.5) face(I,'down','flat','flat'); },
+        if(tug>0.5) face(I,'half','flat','flat'); },   /* 12.4: was 'down', a state the face has no shape for (no eyes were drawn on those frames) */
       /* 12.0: a child's bounce on the heels: up onto the toes twice, quick, the hands swinging back a little, the chin up. A foot turns
          about its toe, which stays where it was. */
       idleBounce(u,I,K){ const D=K.D, t=fidgetT(u,K), I0=idleAt(K,0,0), X=IDLE_BOUNCE; copyIntent(I,I0);

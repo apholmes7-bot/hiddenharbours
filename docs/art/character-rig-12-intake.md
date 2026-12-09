@@ -79,16 +79,22 @@ Run in order, on one checkout, with the editor closed at the end. Nothing here c
    the clips (they must include the six new ones, `idleStretch`, `idleCap`, `idleBounce`, `walkStooped`,
    `stanceIn`, `stanceOut`; the variant host does not load the stow copy, so no `carryStow_*`), and
    `usable = True`. Rig 11's two assets must not change.
+
+   **Face states need a face group.** 12.4's `idleCap` first showed the eyes `down`, a state the face has no
+   group for, so no eyes were drawn while the cap was tugged and the bake refused the clip. The rig now uses
+   `half` there, and `CharacterRig12KitTests.EveryFaceStateAClipShows_HasAFaceGroup` fails on any clip frame
+   that shows a state without a group.
 4. **Ledger.** Append the three ids to the Def identity ledger in the form the ledger takes today (one
    `Fixtures/DefIdentityAdditions/<guid>.json` per new asset, `Type` `HiddenHarbours.Core.CharacterSkinDef`, the
    GUID from each new `.asset.meta`). Ids are append-only.
 5. **EditMode, after the bake.** `CharacterSkinBakeGuardTests.EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday`
    (it should report 5 proposal defs, each pinning the kit it names) and the Def identity tests.
-6. **Plate (needs a graphics device, local only).** Add the three rig 12 skins to the next-iteration figure plate
-   (`Assets/Tests/PlayMode/NextIterationFigurePlatePlayTests.cs`: today fisher and nan from rig 10.3 beside rig
-   11.0) or a sibling plate: shipped beside rig 12, at dawn, noon and dusk, standing and mid-stride, at 1x. Look
-   for the big head, the stooped stance on nan, the child proportions on boy, and the two dark skins on any cast
-   member who wears them. PNGs go under `Evidence~/`, never committed.
+6. **Plate (needs a graphics device, local only).** `Assets/Tests/PlayMode/Rig12TrialFigurePlatePlayTests.cs`
+   (`StPeters_Rig12TrialFigures_ShippedBesideTrial`): each of fisher, nan and boy as shipped (rig 10.3) beside
+   its rig 12 skin on the St Peters landing, at 12:30 and a quarter hour before sunset, standing and mid-stride,
+   at game zoom (32 px per metre) and a 3x close-up. The trial skins are spawned only in this test; no shipped
+   character changes. Look for the big head, the stooped stance on nan, the child proportions on boy, and the
+   two dark skins on any cast member who wears them. PNGs go under `Evidence~/`, never committed.
 
 There is no slice step: the cast are skinned meshes drawn live through the facet shader, not sprite sheets.
 
@@ -113,3 +119,32 @@ Not part of this intake. Each item changes what ships and needs the editor and a
 5. **Cast outfit rows** from the likeness check, hair moved to person rows, and the creator options: see
    `Evidence~/character-rig-12-intake/IMPORT-LIST.md`, which also carries the open question on Armand Chiasson's
    trousers.
+
+## Villagers moved to rig 12, a few at a time
+
+Rig 10 stays the live kit; villagers move one batch at a time, each with a plate of old beside new.
+
+- **How one moves.** Add the villager's key to `CharacterOutfits.Rig12VillagerKeys`. The rig 12 outfit is a copy
+  of the rig 10 one (same base, same clothes, nothing restated), so the look does not change. Then run
+  `-executeMethod HiddenHarbours.Tools.RigBaking.CharacterSkinAssetBaker.BakeRig12VillagersCli`. It bakes
+  `SkinNext/<key>_rig12.asset` (id `charskin.<key>_rig12`) with rig 12's stow copy, so the stowed-carry clips stay.
+  Point the villager's visual def (`<Stem>Iso.asset`) `Skin` at it, and add the identity ledger entry. The rig 10
+  skin stays in place; deleting it is a separate decision.
+- **Who can move without new work.** Villagers who:
+  - stay ashore (the seated helm and oars states are not baked from rig 12);
+  - stand on a base whose rig 12 build matches rig 10.3 (not the deck boss or the girl, whose black hair is `jet`
+    in rig 12);
+  - are not painted over at run time (`CastFigureColours`; the builder contract is still rig 10's);
+  - do not wear a cast-only ramp (`drab`).
+- **Black hair.** Rig 12's deck boss and girl presets wear `jet` (Rene Chiasson, Wendell Arsenault and Lucie Landry
+  take it from their base). The `black` ramp is unchanged, so 10.3's black is reproduced only by setting
+  `hair: "black"` for that person. The outfit copy takes its base's hair, so these villagers wait until person
+  rows carry hair.
+- **Batch 1 (2026-12-09).** Eileen Doiron, Junior Poirier and Rose MacIsaac. Plate:
+  `Tests/PlayMode/VillagersRig12Batch1PlatePlayTests.cs`. `CharacterOutfitsTests` pins the outfit copy, the
+  visual's skin and the kept rig 10 skin.
+  - `EveryVillagerMovedToRig12_KeepsItsColours` compares each material's resolved colours old against new, and
+    requires every skin face to keep its rig 10 tone, part by part.
+  - Junior was taken out once, when 12.4 still drew the hands, neck, nose and ears a tone down; on his bronze skin
+    that read as a darker person. The rig's skin fix (`LONE_SKIN`) put skin facets back as rig 10 lights them,
+    and he is in again.

@@ -105,6 +105,30 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.AreSame(CharacterRigKit.Rig12, CharacterRigKit.ForScriptPath(CharacterRigKit.Rig12.ScriptPath));
         }
 
+        /// <summary>
+        /// Every face state any clip shows has a face group: a state without one draws nothing (12.4's idleCap
+        /// once showed eyes 'down', and no eyes were drawn while the cap was tugged), and the bake refuses it.
+        /// Read for the three presets the trial bakes, over every clip the skin host plays.
+        /// </summary>
+        [Test]
+        public void EveryFaceStateAClipShows_HasAFaceGroup()
+        {
+            var names = new StringBuilder();
+            foreach (string n in CharacterSkinExtractor.ClipNames9(Host12)) names.Append(names.Length == 0 ? "" : ",").Append(Js(n));
+            var problems = new List<string>();
+            foreach (string preset in new[] { "fisher", "nan", "boy" })
+            {
+                string bad = Host12.EvaluateString(
+                    "(function(){var G=" + G12 + ",GO=G.GROUP_ORDER,N=[" + names + "],o=[];" +
+                    "for(var i=0;i<N.length;i++){var c=G.clip(N[i]," + Js(preset) + ");" +
+                    "for(var t=0;t<c.tracks.length;t++){var f=c.tracks[t].face||{};" +
+                    "for(var s in f)if(GO.indexOf(s+'.'+f[s])<0&&o.indexOf(N[i]+' '+s+'.'+f[s])<0)o.push(N[i]+' '+s+'.'+f[s]);}}" +
+                    "return o.join(', ');})()");
+                if (bad.Length > 0) problems.Add(preset + ": " + bad);
+            }
+            Assert.IsEmpty(problems, "clips show face states with no face group: " + string.Join("; ", problems));
+        }
+
         [Test]
         public void TheSavedCharacterIsRig10sTwentyFields_SameNamesSameOrder()
         {
