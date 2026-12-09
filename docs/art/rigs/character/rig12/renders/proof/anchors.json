@@ -1,0 +1,708 @@
+{
+ "schema": "hidden-harbours/character-anchors@1",
+ "rig": "characterIsoRig12.js",
+ "revision": "12.4",
+ "marks": {
+  "head": "rgb(230,30,30)",
+  "crown": "rgb(255,255,255)",
+  "tool_R": "rgb(255,0,255)",
+  "tool_L": "rgb(0,255,255)",
+  "carry_L": "rgb(255,235,0)",
+  "carry_R": "rgb(255,235,0)",
+  "carry_mid": "rgb(255,140,0)",
+  "back": "rgb(40,90,255)",
+  "seat": "rgb(0,220,60)"
+ },
+ "note": "head and crown are measured on the head bone, the six sockets are the rig's own, seat is the pelvis bone. There is no separate hat socket: a hat is mesh on the head bone and is scaled with the head.",
+ "headSize": {
+  "fisher": {
+   "regular": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "ginny": {
+   "regular": {
+    "hat": "hood",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "hood",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "hood",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "hood",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "skipper": {
+   "regular": {
+    "hat": "souwester",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "souwester",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "souwester",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "souwester",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "nan": {
+   "regular": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "deckboss": {
+   "regular": {
+    "hat": "flatcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "flatcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "flatcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "flatcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "packer": {
+   "regular": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "kerchief",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "cutter": {
+   "regular": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "hand": {
+   "regular": {
+    "hat": "ballcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "ballcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "ballcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "ballcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "boy": {
+   "regular": {
+    "hat": "watchcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "watchcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "watchcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "watchcap",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  },
+  "girl": {
+   "regular": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "large": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "big": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   },
+   "huge": {
+    "hat": "none",
+    "headMarkOnTheHead": "8 / 8",
+    "crownMarkOnHeadHairOrHat": "8 / 8",
+    "socketsMovedFromRegular_m": 0
+   }
+  }
+ },
+ "stance": {
+  "fisher": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "ginny": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "skipper": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "nan": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "deckboss": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "packer": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "cutter": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "hand": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "boy": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  },
+  "girl": {
+   "plain": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "easy": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "stooped": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "folded": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   },
+   "hips": {
+    "idleFrames": 6,
+    "palmToHandBone_change_m": {
+     "right": 0,
+     "left": 0
+    },
+    "rightPalmMarkWithin2pxOfTheHand": "6 / 6"
+   }
+  }
+ },
+ "summary": {
+  "socketsMoveWithHeadSize_m": 0,
+  "headMarkOffTheHead_rows": 0,
+  "crownMarkOffTheHead_rows": 0,
+  "palmSlipsInAnyStance_m": 0,
+  "palmMarkAwayFromHand_rows": 0
+ }
+}
