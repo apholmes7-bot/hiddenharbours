@@ -92,7 +92,7 @@ The character fit (rig 10.3, 30 builds), from each walk's `qa.character`:
   painter's tidy pass (a lone pixel takes its neighbours' majority tone; the silhouette never changes). The game
   does not draw those pictures: it draws the baked mesh, so the tidy pass is not in the game, and a result of 0
   here says nothing about the bake. What the bake will meet is the count with the tidy off, the faces alone:
-  kayak 3 515 over 128 test renders, canoe 3 201 over 112, dinghy 13 039 over 304, schooner 4 485 over
+  kayak 3 515 over 128 test renders, canoe 3 088 over 112, dinghy 13 039 over 304, schooner 4 485 over
   28 (fewer renders on her big cell). They come from thin parts crossing tone steps. Two cheap cuts were made
   in the shapes: a bar about a pixel thick now carries one tone on all four sides (wires, ratlines, sheets,
   straps), and the dinghy's sail is one flat tone. What is left is mostly pixel-wide parts lying across deck
@@ -113,7 +113,7 @@ Numbers are the rigs' own. "Ramps" counts distinct ramps in the default scheme's
 | crew | 1 | 2 | 1 or 2 |
 | levels, rooms, doors | open boat: `main_deck` sole, no room, no door | same | same |
 | walk area | `cockpit` (the paddler's feet) | `bottom`, a centre strip 2.67 m long | `cockpit`, between the tanks |
-| faces (clean / worst wear) | 473 / 483 | 471 / 481 | 403 (sail lowered), 571 (set, with its seams and battens) / +13 |
+| faces (clean / worst wear) | 473 / 483 | 469 / 479 | 403 (sail lowered), 571 (set, with its seams and battens) / +13 |
 | hull ramps (limit 16) | 5 to 6 by scheme | 5 to 6 | 8 to 9 |
 | room ramps (limit 24) | no room | no room | no room |
 | cell | 192 x 164, pivot (96, 94) | same cell | 256 x 288, pivot (128, 214) |
@@ -224,6 +224,17 @@ Changed after review (same order as the review):
    (kayak 3 500 to 3 515, canoe 3 500 to 3 201, dinghy 12 700 to 13 039 with the new seams, schooner 3 100 to
    4 485 with the new rigging): the cheap cut was not enough to matter, and the rest is pixel-wide parts over
    stepped tones.
+
+Changed after the first bake:
+
+- canoe lining: her inside planking used the loft's own inner skin, whose keel line is 0.016 m over the keel
+  bottom and which ran into the stems, so 13 of its vertices under the waterline baked as outside surface. It now
+  stands on a foot 0.048 m over the keel bottom (`LINING_FOOT`, the dory's figure), keeps 0.02 m inboard up the
+  sides, and stops two segments short of each stem, where a face closes it under the end deck. Measured on the
+  face list: no lining vertex is lower than 0.048 m over the keel, and none is nearer than 12 mm to the outer
+  skin (was 0.016 m and touching). Her ribs follow the new planking and her sole is 0.05 m (was 0.03). Lines,
+  flotation, seats, paddles and schemes are unchanged. The sea kayak's faces are unchanged; her walk is restamped
+  only because the two hulls share a rig file. Her lone-pixel count with the tidy off went from 3 201 to 3 088. This is measured in Node on the rig's faces, not in a bake.
 
 What still reads wrong:
 
