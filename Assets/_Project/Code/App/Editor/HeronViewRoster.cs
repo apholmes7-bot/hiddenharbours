@@ -44,7 +44,7 @@ namespace HiddenHarbours.App.Editor
             Person("mara_fenwick", "Mara Fenwick", 0, 0, "Short silver hair, moss pullover, cream slacks.", "A quiet start leaves room for a better finish."),
             Person("tobin_rell", "Tobin Rell", 0, 1, "Dark curls, rust polo, slate slacks.", "That last putt will keep me thinking all day."),
             Person("elsi_brindle", "Elsi Brindle", 0, 2, "Copper braid, blue cardigan, dark slacks.", "There is always time to take the long view."),
-            Person("orrin_vale", "Orrin Vale", 0, 3, "Grey beard, ochre cap, navy pullover.", "The walk is half the reason I come."),
+            Person("orrin_vale", "Orrin Vale", 0, 3, "Grey beard, teal cap, navy pullover.", "The walk is half the reason I come."),
             Person("nella_tarn", "Nella Tarn", 1, 0, "Dark bob, plum windbreaker, pale slacks.", "One good shot can carry an afternoon."),
             Person("vey_corren", "Vey Corren", 1, 1, "Close cropped hair, teal polo, charcoal slacks.", "I count the pleasant stretches before the strokes."),
             Person("ione_merrow", "Ione Merrow", 2, 0, "White curls, amber cardigan, brown slacks.", "The last green still has a surprise in it."),

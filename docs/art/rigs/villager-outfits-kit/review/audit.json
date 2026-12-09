@@ -1348,6 +1348,49 @@
   },
   {
    "n": 24,
+   "key": "armand_chiasson",
+   "name": "Armand Chiasson",
+   "status": "new",
+   "base": "skipper",
+   "before": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "ochre",
+     "hatCol": "char"
+    },
+    "matches": [],
+    "creator": []
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "ochre",
+     "hatCol": "char"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.armand_chiasson",
+    "guid": "ef806111eab1d1984f5ec761cf59df81",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/ArmandChiassonBuild.asset",
+    "wired": "Assets/_Project/Data/Boats/Skippers/StPetersArrivalSkipper.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 25,
    "key": "yvette_doiron",
    "name": "Yvette Doiron",
    "status": "new",
@@ -1390,7 +1433,7 @@
    }
   },
   {
-   "n": 25,
+   "n": 26,
    "key": "marie_gallant",
    "name": "Marie Gallant",
    "status": "new",
@@ -1433,7 +1476,7 @@
    }
   },
   {
-   "n": 26,
+   "n": 27,
    "key": "celeste_bernard",
    "name": "Celeste Bernard",
    "status": "changed",
@@ -1478,7 +1521,7 @@
    }
   },
   {
-   "n": 27,
+   "n": 28,
    "key": "alma_boudreau",
    "name": "Alma Boudreau",
    "status": "changed",
@@ -1521,7 +1564,7 @@
    }
   },
   {
-   "n": 28,
+   "n": 29,
    "key": "ross_macdonald",
    "name": "Ross MacDonald",
    "status": "changed",
@@ -1564,7 +1607,7 @@
    }
   },
   {
-   "n": 29,
+   "n": 30,
    "key": "dan_peters",
    "name": "Dan Peters",
    "status": "changed",
@@ -1607,7 +1650,7 @@
    }
   },
   {
-   "n": 30,
+   "n": 31,
    "key": "mara_fenwick",
    "name": "Mara Fenwick",
    "status": "proposal",
@@ -1652,7 +1695,7 @@
    "build": null
   },
   {
-   "n": 31,
+   "n": 32,
    "key": "tobin_rell",
    "name": "Tobin Rell",
    "status": "proposal",
@@ -1697,7 +1740,7 @@
    "build": null
   },
   {
-   "n": 32,
+   "n": 33,
    "key": "elsi_brindle",
    "name": "Elsi Brindle",
    "status": "proposal",
@@ -1742,7 +1785,7 @@
    "build": null
   },
   {
-   "n": 33,
+   "n": 34,
    "key": "orrin_vale",
    "name": "Orrin Vale",
    "status": "proposal",
@@ -1756,7 +1799,7 @@
     "colours": {
      "outfit": "navy",
      "shirt": "navy",
-     "hatCol": "oat"
+     "hatCol": "teal"
     },
     "matches": [],
     "creator": [
@@ -1765,7 +1808,7 @@
       "recipe": {
        "outfit": "navy",
        "shirt": "navy",
-       "hatCol": "oat"
+       "hatCol": "teal"
       }
      }
     ]
@@ -1779,7 +1822,7 @@
     "colours": {
      "outfit": "navy",
      "shirt": "navy",
-     "hatCol": "oat"
+     "hatCol": "teal"
     },
     "hair": "grey",
     "matches": [],
@@ -1788,7 +1831,7 @@
    "build": null
   },
   {
-   "n": 34,
+   "n": 35,
    "key": "nella_tarn",
    "name": "Nella Tarn",
    "status": "proposal",
@@ -1833,7 +1876,7 @@
    "build": null
   },
   {
-   "n": 35,
+   "n": 36,
    "key": "vey_corren",
    "name": "Vey Corren",
    "status": "proposal",
@@ -1878,7 +1921,7 @@
    "build": null
   },
   {
-   "n": 36,
+   "n": 37,
    "key": "ione_merrow",
    "name": "Ione Merrow",
    "status": "proposal",
@@ -1923,7 +1966,7 @@
    "build": null
   },
   {
-   "n": 37,
+   "n": 38,
    "key": "pell_wickett",
    "name": "Pell Wickett",
    "status": "proposal",

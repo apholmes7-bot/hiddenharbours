@@ -70,6 +70,13 @@ function plan(S) {
       else row.owed.push(p.now.owner.asset + '.Skipper is a CharacterVisualDef: point it at this outfit\'s visual after the bake');
     }
     else row.owed.push('no NpcDef yet: add the NPC row with Build = ' + id);
+    /* an NPC who also skippers a boat (source.boat names its BoatOwnerDef): on deck she is drawn from that boat's Skipper,
+       a visual, so it is pointed at her outfit's visual too once it is baked */
+    if (p.source && p.source.boat) {
+      const o = REPO.owners().find((x) => x.asset === p.source.boat); if (!o) throw new Error('data.cjs: no boat owner asset ' + p.source.boat);
+      if (baked) { skippers.push({ owner: o, guid: vg }); row.boat = o.path; }
+      else row.owed.push(o.asset + '.Skipper is a CharacterVisualDef: point it at this outfit\'s visual after the bake');
+    }
     rows.push(row);
   }
   for (const r of rewires) {
