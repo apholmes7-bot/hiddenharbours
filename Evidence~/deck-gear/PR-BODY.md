@@ -29,6 +29,8 @@ No save-format change. No scene edits.
 - The pot is landed on the starboard washboard, about 0.75 m aft of where she stands at the hauler (`NpcPotDayDef.PotRestAftOfHaulerMeters`). The rail's line and height come from each hull's own deck data (washboard polygons and their height planes), so there is no fixed lift. Measured: 1.15 m on her lobster boat against a hull rail top of 1.11 m, and 1.55 m on a Nine Mile Creek boat against 1.50 m.
 - The plates add night and a Nine Mile Creek boat.
 
+- Third pot pass: the pot is laid across the rail (`PotAboardYawDegrees` 0) with its outer end flush with the rail's outer edge, so at the side-on headings a D-shaped end with a dark netted funnel faces the camera. It sits 1.0 m aft of her stand. The bows have 18 segments, and the laths and bows are stepped in tone around the arc (crown light, shoulders mid, lower sides dark), so the half-round reads from tone alone.
+
 ## Not yet verified
 
 Nothing here has been compiled or run in the editor. Steps left:

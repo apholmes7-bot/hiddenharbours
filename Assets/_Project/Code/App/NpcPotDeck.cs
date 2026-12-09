@@ -50,7 +50,8 @@ namespace HiddenHarbours.App
         private readonly SpriteRenderer[][] _crates;
         private readonly int[] _shown;
         private readonly Vector2 _helm, _rail, _bench;
-        private readonly Vector3 _potRest;
+        private readonly Vector2 _potStation;
+        private Vector3 _potRest;
         private readonly Vector2[] _crateStand;
         private readonly Vector2[][] _slotDeck;        // each stowed animal's deck point, per grade
         private readonly SpriteRenderer[] _crateBoxes; // the crate itself, when the Def stows as crates
@@ -118,7 +119,8 @@ namespace HiddenHarbours.App
             Vector3 helm = MooredBoat.StandPointOf(_deck);
             _helm = new Vector2(helm.x, helm.y);
             _rail = OnDeck(def.HaulerLocalMeters);
-            _potRest = PotRestPoint(_deck, def.HaulerLocalMeters + Vector2.down * def.PotRestAftOfHaulerMeters);
+            _potStation = def.HaulerLocalMeters + Vector2.down * def.PotRestAftOfHaulerMeters;
+            _potRest = PotRestPoint(_deck, _potStation, 0f);
             _bench = OnDeck(def.BenchLocalMeters);
 
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
@@ -475,6 +477,7 @@ namespace HiddenHarbours.App
                 {
                     _potMesh.Visible = false;
                     _potMesh.LocalRotation = Quaternion.AngleAxis(_def.PotAboardYawDegrees, Vector3.forward);
+                    _potRest = PotRestPoint(_deck, _potStation, HalfAcross(pot.Mesh, _def.PotAboardYawDegrees));
                 }
             }
         }
@@ -536,9 +539,17 @@ namespace HiddenHarbours.App
         /// off her deck data (the sidecar's washboard polygons and their fitted height planes), so every hull lands
         /// it on its own rail. A hull with no washboard there lands it on the sole under the station.
         /// </summary>
-        public static Vector3 PotRestPoint(BoatDeckDef deck, Vector2 station)
+        /// <para>A pot wider across her than the strip (laid across the rail, its D end outboard) stands with its
+        /// outer end flush with the rail's outer edge, so it never hangs over the water; its inner end reaches
+        /// in over the deck. <paramref name="halfAcrossMeters"/> is half its extent across her hull.</para>
+        public static Vector3 PotRestPoint(BoatDeckDef deck, Vector2 station, float halfAcrossMeters)
         {
-            if (deck != null && TryWashboardMiddle(deck, station, out Vector3 rail)) return rail;
+            if (deck != null && TryWashboardStrip(deck, station, out Vector3 rail, out float outerX))
+            {
+                float flush = outerX - Mathf.Sign(outerX) * halfAcrossMeters;
+                if (Mathf.Abs(flush) < Mathf.Abs(rail.x)) rail.x = flush;
+                return rail;
+            }
             float height = 0f;
             if (deck != null && deck.HasWalkableDeck())
             {
@@ -548,11 +559,27 @@ namespace HiddenHarbours.App
             return new Vector3(station.x, station.y, height);
         }
 
+        /// <summary>Half the extent across her hull (x) of <paramref name="mesh"/> turned by
+        /// <paramref name="yawDegrees"/> about the vertical; 0 with no mesh.</summary>
+        public static float HalfAcross(Mesh mesh, float yawDegrees)
+        {
+            if (mesh == null) return 0f;
+            Vector3 e = mesh.bounds.extents;
+            float r = yawDegrees * Mathf.Deg2Rad;
+            return Mathf.Abs(Mathf.Cos(r)) * e.x + Mathf.Abs(Mathf.Sin(r)) * e.y;
+        }
+
         /// <summary>The middle of the washboard strip on <paramref name="station"/>'s side, across at its station,
         /// with the washboard's height there. False where no washboard on that side spans the station.</summary>
         public static bool TryWashboardMiddle(BoatDeckDef deck, Vector2 station, out Vector3 point)
+            => TryWashboardStrip(deck, station, out point, out _);
+
+        /// <summary><see cref="TryWashboardMiddle"/>, with the strip's outer edge (its x farthest from her
+        /// centreline) at the station.</summary>
+        public static bool TryWashboardStrip(BoatDeckDef deck, Vector2 station, out Vector3 point, out float outerX)
         {
             point = default;
+            outerX = 0f;
             if (deck == null || deck.Areas == null) return false;
             for (int i = 0; i < deck.Areas.Length; i++)
             {
@@ -573,6 +600,7 @@ namespace HiddenHarbours.App
                 if (hi < lo) continue;
                 var mid = new Vector2(0.5f * (lo + hi), station.y);
                 point = new Vector3(mid.x, mid.y, deck.HeightAt(i, mid));
+                outerX = station.x >= 0f ? hi : lo;
                 return true;
             }
             return false;

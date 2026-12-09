@@ -103,7 +103,7 @@ MonoBehaviour:
   - {fileID: 3351591792137250174, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
   DeckCrateMesh: {fileID: 11400000, guid: a3309743ddf93b444b069a01b401eb4d, type: 2}
   DeckCrateFootprintMeters: {x: 0.72, y: 0.56}
-  PotAboardYawDegrees: 90
+  PotAboardYawDegrees: 0
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7

@@ -191,12 +191,15 @@ namespace HiddenHarbours.Tests.EditMode
                     DeckArea.From("washboard_port", DeckAreaKind.Washboard, new[]
                         { new Vector3(-1.6f, -3f, 1.1f), new Vector3(-1.2f, -3f, 1.1f), new Vector3(-1.2f, 2f, 1.1f), new Vector3(-1.6f, 2f, 1.1f) }),
                 };
-                Vector3 star = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, -1.5f));
+                Vector3 star = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, -1.5f), 0f);
                 Assert.AreEqual(1.4f, star.x, 1e-4f, "the middle of the starboard strip");
                 Assert.AreEqual(-1.5f, star.y, 1e-4f, "at the station asked");
                 Assert.AreEqual(1.2f, star.z, 1e-4f, "at the washboard's own height");
-                Assert.AreEqual(1.1f, NpcPotDeck.PotRestPoint(deck, new Vector2(-0.9f, 0f)).z, 1e-4f, "port lands on port");
-                Vector3 offEnd = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, 5f));
+                Assert.AreEqual(1.1f, NpcPotDeck.PotRestPoint(deck, new Vector2(-0.9f, 0f), 0f).z, 1e-4f, "port lands on port");
+                Vector3 offEnd = NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, 5f), 0f);
+                Assert.AreEqual(1.6f - 0.56f, NpcPotDeck.PotRestPoint(deck, new Vector2(0.9f, -1.5f), 0.56f).x, 1e-4f,
+                    "a pot laid across the rail stands with its outer end flush with the rail's outer edge");
+                Assert.AreEqual(-(1.6f - 0.56f), NpcPotDeck.PotRestPoint(deck, new Vector2(-0.9f, 0f), 0.56f).x, 1e-4f, "and to port");
                 Assert.AreEqual(0.5f, offEnd.z, 1e-4f, "no washboard there: on the sole");
             }
             finally { UnityEngine.Object.DestroyImmediate(deck); }

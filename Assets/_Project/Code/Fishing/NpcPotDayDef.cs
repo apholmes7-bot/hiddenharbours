@@ -253,15 +253,17 @@ namespace HiddenHarbours.Fishing
         public Vector2 DeckCrateFootprintMeters;
 
         [Tooltip("How the pot lies at her hauler while it is aboard, degrees turned from square across her hull " +
-                 "(the trap rig's long side runs across): 90 lays it fore and aft along her rail. Read only when the " +
+                 "(the pot's long side runs across): 0 lays it ACROSS her rail with a D-shaped end outboard, so at the " +
+                 "side-on headings the camera mostly sees her from, the arch of the bow-top faces the camera; 90 lays it " +
+                 "fore and aft, where only its slatted flank shows and it reads as a box. Read only when the " +
                  "pot is drawn as a mesh (TrapDef.PotMesh).")]
-        public float PotAboardYawDegrees = 90f;
+        public float PotAboardYawDegrees = 0f;
 
         [Tooltip("How far aft of the hauler the pot is landed while it is worked, metres along her hull. A hauled pot " +
                  "is landed on her starboard washboard (the rail's height and its line are read off her hull's own deck " +
                  "data, never typed here), BESIDE her where she stands at the hauler, so she does not cover it at any " +
                  "heading. Read only when the pot is drawn as a mesh (TrapDef.PotMesh). Negative lands it forward.")]
-        public float PotRestAftOfHaulerMeters = 0.75f;
+        public float PotRestAftOfHaulerMeters = 1.0f;
 
         [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);

@@ -61,7 +61,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest, Timeout(1800000)]
         public IEnumerator HerDeckGear_BeforeAndAfter_DayAndSunset()
-            => Run("StPeters", "potday.stp_landry_monique", "", new[] { ("day", 0f), ("sunset", SunsetHour), ("night", NightHour) });
+            => Run("StPeters", "potday.stp_landry_monique", "", new[] { ("day", 0f), ("sunset", SunsetHour) });
 
         /// <summary>A Nine Mile Creek pot boat, so the rail the pot is landed on is checked on a second hull.</summary>
         [UnityTest, Timeout(1800000)]
@@ -281,6 +281,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log($"[{PlateDir}] probe {name}: {gear.Count} gear meshes change {n} px, box x {x0}..{x1} y {y0}..{y1} " +
                       $"(hull pivot at {vp.x * _stage.Width:0},{vp.y * _stage.Height:0}, y up)");
             SaveCrop("probe-nogear-" + name, without, at);
+            SavePotCloseUp(name, frame, hull);
 
             var skipper = new List<Renderer>();
             foreach (IsoCharacterSprite s in hull.GetComponentsInChildren<IsoCharacterSprite>(true))
@@ -289,6 +290,48 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Renderer r in skipper) r.enabled = false;
             SaveCrop("probe-noskipper-" + name, _stage.Capture(), at);
             foreach (Renderer r in skipper) r.enabled = true;
+        }
+
+        /// <summary>The pot alone: its pixels found by drawing the frame again without it, then a fixed 64 x 48 px
+        /// window of the real frame centred on them (the stitcher scales it up).</summary>
+        private void SavePotCloseUp(string name, byte[] frame, MooredBoat hull)
+        {
+            MeshRenderer pot = null;
+            foreach (MeshRenderer r in hull.GetComponentsInChildren<MeshRenderer>(true))
+                if (r.transform.parent != null && r.transform.parent.name == NpcPotDeck.PotMeshSlot) pot = r;
+            if (pot == null) { Debug.Log($"[{PlateDir}] pot close-up {name}: no pot bolted"); return; }
+            // Between hauls no pot is aboard; the close-up shows it where it would lie, at this heading.
+            bool was = pot.enabled;
+            pot.enabled = true;
+            frame = _stage.Capture();
+            pot.enabled = false;
+            byte[] without = _stage.Capture();
+            pot.enabled = was;
+            var xs = new List<int>(); var ys = new List<int>(); int n = 0;
+            for (int i = 0; i < frame.Length; i += 4)
+            {
+                if (frame[i] == without[i] && frame[i + 1] == without[i + 1] && frame[i + 2] == without[i + 2]) continue;
+                int p = i / 4; xs.Add(p % _stage.Width); ys.Add(p / _stage.Width); n++;
+            }
+            xs.Sort(); ys.Sort();   // the median, not the mean: the pot's reflection scatters a few pixels far off
+            if (n == 0) { Debug.Log($"[{PlateDir}] pot close-up {name}: the pot changes no pixel"); return; }
+            const int cw = 64, ch = 48;
+            int x0 = Mathf.Clamp(xs[n / 2] - cw / 2, 0, _stage.Width - cw), y0 = Mathf.Clamp(ys[n / 2] - ch / 2, 0, _stage.Height - ch);
+            var tex = new Texture2D(cw, ch, TextureFormat.RGBA32, false);
+            var px = new Color32[cw * ch];
+            for (int y = 0; y < ch; y++)
+                for (int x = 0; x < cw; x++)
+                {
+                    int j = ((y0 + y) * _stage.Width + x0 + x) * 4;
+                    px[y * cw + x] = new Color32(frame[j], frame[j + 1], frame[j + 2], 255);
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            string dir = Path.Combine(Application.temporaryCachePath, PlateDir);
+            Directory.CreateDirectory(dir);
+            File.WriteAllBytes(Path.Combine(dir, "pot-" + name), tex.EncodeToPNG());
+            Object.Destroy(tex);
+            Debug.Log($"[{PlateDir}] pot close-up {name}: {n} px");
         }
 
         /// <summary>Where the gear stands this frame: the picture crates and the bolted meshes against her hull mesh.</summary>

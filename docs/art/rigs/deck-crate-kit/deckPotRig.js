@@ -46,14 +46,16 @@
   // Bleached oak in the sun, the same oak turned away from it, the tarred sill, the net and the dark inside.
   const RAMPS = {
     LIT:  ['#a8916b', '#bba47c', '#cbb58d', '#d9c59e', '#e6d6b2'],
+    MID:  ['#6b5640', '#7a644b', '#8a7256', '#998061', '#a88e6c'],
     SIDE: ['#2c2118', '#36291d', '#413123', '#4c3a29', '#574330'],
+    HEAD: ['#5a4a33', '#6a583e', '#7a6649', '#8a7454', '#9a825f'],
     SILL: ['#120d08', '#18110b', '#1f160e', '#271c12', '#2f2217'],
     NET:  ['#0e0d0b', '#13110e', '#181611', '#1e1b15', '#24211a'],
     VOID: ['#06090a', '#080c0d', '#0a0f10', '#0c1213', '#0f1617'],
     WEED: ['#1a2311', '#26301a', '#39471d', '#5c6e2c', '#8a9a45'],
   };
   // Where each kind of face lands on its ramp before the key light moves it (the ramp keeps it in value).
-  const TONE = { LIT: -1.6, SIDE: -1.4, SILL: -1.4, NET: -1.2, VOID: -1.2, WEED: -0.8 };
+  const TONE = { LIT: -1.6, MID: -1.6, HEAD: -1.4, SIDE: -1.4, SILL: -1.4, NET: -1.2, VOID: -1.2, WEED: -0.8 };
 
   const push = (F, a) => { for (const f of a) F.push(f); };
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -78,6 +80,13 @@
     return K.box([0, 0, 0], [hx, hu, hv], mat, 0, 0,
       (p) => [c[0] + p[0], c[1] + p[1] * t[1] + p[2] * m[1], c[2] + p[1] * t[2] + p[2] * m[2]]);
   }
+
+  // THE ARCH READS FROM TONE ALONE. A mesh's facet light barely separates a lath at the crown from one at
+  // the shoulder, so around the arc the oak is stepped by where it sits: the crown light, the shoulders mid,
+  // the lower sides dark. The end bows take the same steps, so the D of each end is drawn as a light arch
+  // over a dark netted head, the half-round's silhouette in a single glance.
+  function oakAt(a) { const up = Math.sin(a); return up > 0.86 ? 'LIT' : (up > 0.5 ? 'MID' : 'SIDE'); }
+  function oak(faces, a) { const m = oakAt(a); return faces.map((f) => Object.assign({}, f, { mat: m, b: TONE[m] })); }
 
   function pot(wet) {
     const d = DIMS, F = [];
@@ -106,8 +115,23 @@
       }
     }
 
+    // The netted head in each end: a dark round opening (the funnel's mouth) in a rope ring, low in the D
+    // where the lobster walks in.
+    for (const sx of [-1, 1]) {
+      const x = sx * (hx - 0.03 + 0.006), cz = base + 0.16, r = 0.10, NR = 14;
+      for (let i = 0; i < NR; i++) {
+        const a0 = (i / NR) * 2 * Math.PI, a1 = ((i + 1) / NR) * 2 * Math.PI;
+        const f = face([[x, 0, cz], [x, Math.cos(a0) * r, cz + Math.sin(a0) * r], [x, Math.cos(a1) * r, cz + Math.sin(a1) * r]],
+                       [sx, 0, 0], 'VOID', TONE.VOID);
+        f.db = 0.01; F.push(f);
+        const p0 = [x + sx * 0.008, Math.cos(a0) * (r + 0.02), cz + Math.sin(a0) * (r + 0.02)];
+        const p1 = [x + sx * 0.008, Math.cos(a1) * (r + 0.02), cz + Math.sin(a1) * (r + 0.02)];
+        push(F, K.bar(p0, p1, 0.02, 'HEAD', TONE.HEAD, 0.012));
+      }
+    }
+
     // Three oak bows: one at each end, one amidships. Two pixels square.
-    const NB = 10;
+    const NB = 18;   // enough segments that the top outline is visibly curved
     for (const x of [-hx + d.bow, 0, hx - d.bow]) {
       for (let i = 0; i < NB; i++) {
         const a0 = (i / NB) * Math.PI, a1 = ((i + 1) / NB) * Math.PI;
@@ -115,17 +139,18 @@
         const [y1, z1] = profile(ry + d.bow * 0.5, rz + d.bow * 0.5, base, a1);
         const t = unit([0, y1 - y0, z1 - z0]);
         const len = Math.hypot(y1 - y0, z1 - z0) / 2 + d.bow * 0.35;   // a hair long, so the joints close
-        push(F, boxOnProfile([x, (y0 + y1) / 2, (z0 + z1) / 2], t, d.bow, len, d.bow, 'OAK'));
+        push(F, oak(boxOnProfile([x, (y0 + y1) / 2, (z0 + z1) / 2], t, d.bow, len, d.bow, 'OAK'), (a0 + a1) / 2));
       }
     }
 
-    // Seven laths over the bows, end to end: each about three pixels wide with a two-pixel gap between, so\n    // the eye counts them (the kit's nine 26 mm laths are under a pixel and merge).
+    // Seven laths over the bows, end to end: each about three pixels wide with a two-pixel gap between, so
+    // the eye counts them (the kit's nine 26 mm laths are under a pixel and merge).
     for (const s of [0.06, 0.207, 0.353, 0.5, 0.647, 0.793, 0.94]) {
       const a = s * Math.PI;
       const ro = 1.5 * d.bow + d.lathThick;   // laid ON the bows, clear of them
       const [y, z] = profile(ry + ro, rz + ro, base, a);
       const t = unit([0, -Math.sin(a) * (ry + ro), Math.cos(a) * (rz + ro)]);
-      push(F, boxOnProfile([0, y, z], t, hx, d.lath, d.lathThick, 'OAK'));
+      push(F, oak(boxOnProfile([0, y, z], t, hx, d.lath, d.lathThick, 'OAK'), a));
     }
 
     // Wet off the sea floor: weed caught on the laths, two pixels a strand.
@@ -169,7 +194,7 @@
     const off = wet ? -1 : 0;
     return {
       LIT: { ramp: RAMPS.LIT, off }, SIDE: { ramp: RAMPS.SIDE, off }, SILL: { ramp: RAMPS.SILL, off: 0 },
-      NET: { ramp: RAMPS.NET, off: 0 }, VOID: { ramp: RAMPS.VOID, off: 0 }, WEED: { ramp: RAMPS.WEED, off: 0 },
+      MID: { ramp: RAMPS.MID, off }, HEAD: { ramp: RAMPS.HEAD, off: 0 }, NET: { ramp: RAMPS.NET, off: 0 }, VOID: { ramp: RAMPS.VOID, off: 0 }, WEED: { ramp: RAMPS.WEED, off: 0 },
     };
   }
 
