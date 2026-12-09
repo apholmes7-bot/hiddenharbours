@@ -23,10 +23,10 @@ Brings the accepted pass 6 tree rig into the tree and does every intake step tha
 Main already drops the circular pool for trees (#1774): the sun-caster `tree` class names the ten species, with the pool off and the trunk-foot shade on. Pass 6 sheets are named `<Key>_<stage>_<shape>[_channel]`, so the same class reaches all 500 of them. A test pins this and fails if another class would catch a sheet first. Pass 6 bakes no shadow sheet, so `SpriteShadow` must rebind when a tree's shape swaps.
 
 ## How I tested
-- **Kit checks** (`node docs/art/tree-rig-kit-v6/checks/run.js`): all 13 checks pass, and their outputs match the committed ones byte for byte apart from line endings. The kit's own `sums` check fails in a CRLF checkout. Against the committed blobs, with the LFS oid for each PNG, all 67 checksums match.
+- **Kit checks** (`node docs/art/tree-rig-kit-v6/checks/run.js`): all 14 checks pass, including the new `bakes` check (the whole bake in memory against the sidecars, 791 of 791 agree), and their outputs match the committed ones byte for byte apart from line endings. The kit's own `sums` check fails in a CRLF checkout. Against the committed blobs, with the LFS oid for each PNG, all 68 checksums match.
 - **Season function:** compiled outside the editor and run against the rig's own answers. 6,610 rows (ten species × 112 days × five tree numbers, plus the peak pick over 101 numbers): 0 differ.
 - **Compile:** the new runtime, editor and test code compiles against the editor's own 6000.5.0f1 assemblies, with two small stand-ins for project types it does not touch. The editor was not run.
-- **Scratch bake:** see the harness note below. With one variable renamed in a scratch copy, the Node bake writes 510 sheets and `Trees6.json` in 17 s. Its cells, pivots, anchors, sheet sizes, shapes and ramp rows equal the Defs' sources for all 40 trees. Nothing from that bake is committed.
+- **Scratch bake:** `node checks/run.js bake <dir>` into a folder outside the repository writes 510 sheets and `Trees6.json`. Its cells, pivots, anchors, sheet sizes, shapes and ramp rows equal the Defs' sources for all 40 species and stages. Nothing from that bake is committed.
 - `node tools/check-metas.mjs`: all four rules pass. `node tools/tree-pass-6/defs.mjs --check`: no drift.
 - **New EditMode tests, `TreePass6IntakeTests` (not yet run in the editor):**
   - one Def per species, and the ids;
@@ -51,7 +51,7 @@ Main already drops the circular pool for trees (#1774): the sun-caster `tree` cl
 - The docs set no numeric texture budget. At the stage the game imports, pass 6 costs 27 MB less than pass 4 (52 MB less lean).
 
 ## Needs the editor (in order)
-1. **Fix the bake harness (rig author), then bake.** `_treeBake6.js` throws on its first sheet. Inside the species loop, `const rows = R.rampRows(key)` shadows the sheet's row count, so `H = ch * rows` is NaN. `node checks/run.js bake <dir>` fails the same way. Renaming the inner variable fixes it (see the scratch bake above). Then bake into `Art/Foliage/Trees6/`.
+1. **Bake** into `Art/Foliage/Trees6/`. The bake script's fix (its ramp rows had shadowed the sheet's row count, so it threw at the first sheet) is in this branch, unchanged from the draft.
 2. **Import and slice.**
    - Albedo and ramp tables: sRGB on.
    - Mask, normal and form: sRGB off. The form alpha is a number.
@@ -69,7 +69,7 @@ Main already drops the circular pool for trees (#1774): the sun-caster `tree` cl
 ## Decisions for the project lead
 - **Night lamp under full-grown broadleaf crowns (open).** As written, the rule lights no leaves on a mature maple, oak, aspen or white pine. The lean is yes: one step, reaching to about 4 m above the lamp head. With a reach of 0.45 of the range, a mature maple then lights 612 px, a birch 335 and an aspen 220. The rig's lamp only draws proof sheets; the game's own night lights light trees.
 - **Stages to import:** mature only, as today, or all four. All four cost 77.6 MB more (59.4 MB lean).
-- **Foot shade:** use the game's trunk-foot shade or the rig's root-flare shade, not both. The sidecars' `SHADOW.contact` text says "ellipse on the foot". That text is stale (the README and the checks say no disc), and nothing reads it.
+- **Foot shade:** use the game's trunk-foot shade or the rig's root-flare shade, not both. The sidecars' `SHADOW.contact` now says no disc and the pool off for trees.
 - **Tree set:** stays a separate set of 25 tones. Folding it into the master comes later, as decided.
 
 ## Definition of Done
@@ -82,5 +82,5 @@ Main already drops the circular pool for trees (#1774): the sun-caster `tree` cl
 - [x] Working build: no scene, prefab or live-kit change (compile checked outside the editor)
 
 ## Notes for reviewers
-- The rig sources belong to the art director, and the harness fix is theirs to make.
+- The rig sources belong to the art director and come in unchanged from the draft, the bake fix included.
 - `TreeSpeciesDef` is a new Def type in the Art module. It touches nothing in Core.

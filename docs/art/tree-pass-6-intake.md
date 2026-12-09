@@ -35,8 +35,7 @@ shadow sheet; `SpriteShadow` shears the bound shape's alpha, so it must rebind w
 
 Pass 6's own foot shade is its root-flare shade (the trunk's bottom rows shifted toward the shadow). Main's is the
 trunk-foot shade, drawn by `SpriteShadow` from the trunk's own columns. They do the same job; one should draw, and
-the plate decides. The sidecars' `SHADOW.contact` text ("ellipse on the foot") is stale: the kit's README and the
-checks say there is no disc. Nothing reads that field.
+the plate decides. The sidecars' `SHADOW.contact` says the same: no disc, and the ground-contact pool off for trees.
 
 ## Texture memory
 
@@ -57,13 +56,11 @@ already does R8; that is 1 B less per texel of every shape, not counted above.
 
 ## Needs the editor, in order
 
-1. **Fix the harness, then bake.** `_treeBake6.js` cannot bake as committed: inside the species loop
-   `const rows = R.rampRows(key)` shadows the sheet's row count, so `H = ch * rows` is NaN and the first sheet
-   throws (Node: `ERR_OUT_OF_RANGE`; `node checks/run.js bake <dir>` fails the same way). Renaming the inner
-   `rows` fixes it: in a scratch copy, the Node bake then writes all 510 sheets and `Trees6.json` in 17 s, and
-   its cells, pivots, anchors, sheet sizes, shapes and ramp rows equal the sidecars (40 of 40 trees). The fix is
-   the rig author's to make (`docs/art/rigs/`). Then bake into `Art/Foliage/Trees6/` (in the editor through
-   the V8 host, or the Node bake and import).
+1. **Bake** into `Art/Foliage/Trees6/` (in the editor through the V8 host, or `node checks/run.js bake <dir>` and
+   import). The harness once threw at its first sheet (its ramp rows shadowed the sheet's row count); that is
+   fixed, and the kit's `bakes` check now runs the whole bake in memory against the sidecars. The Node bake
+   writes 510 sheets and `Trees6.json`, and its cells, pivots, anchors, sheet sizes, shapes and ramp rows equal
+   the sidecars the Defs are written from (40 of 40 species and stages).
 2. **Import and slice.** Albedo and ramp tables sRGB on; mask, normal and form sRGB off (data, the form alpha is a
    number); snow R8 on the Standalone override; all Point, no compression, no mips, full rect, PPU 32, pivot from
    the Def's stage row. `TreeKit6Catalog.Channels` holds the rule per channel. Commit the `.meta` files.
