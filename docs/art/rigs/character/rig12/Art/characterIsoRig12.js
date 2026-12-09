@@ -569,6 +569,10 @@
     { part:/^(fore_|upper_|strap|shin_|thigh_|torso|pelvis|neck|apron|shawl|ear|nose)/, area:[0,0.0035], flat:true, b:-1 },   /* any body sliver under 35 cm2 (never hair, hat or head: there it made dark dots) */
     { part:/^head$/, mat:/^hair/, hat:['hood'], to:'hat' }                /* the scalp under a hood is the hood's lining, not hair */
   ];
+  /* 12.4: no rule takes a skin facet a tone down. On the bronze ramp a step is large, and hands, neck, nose and ears a step down made the same
+     person read darker than on 10.3. keepTone: a rule's `b` is not applied to skin; keepLight: nor is its `flat`, so every skin facet is lit as on 10.3
+     (the lit tops of the hands come back as lone pixels, as 10.3 draws them). */
+  const LONE_SKIN = { keepTone:true, keepLight:true, mats:/^(skin|stub)/ };
   const LONE_TONE = { px:0, passes:2 };   /* 12.4: OFF (px 0). The game does not take this rule; it stays as a measuring tool only (set px to 3 to see what it would change) */
   const SPECKS = { min:2, passes:2, island:3, islandGap:24, islandOf:['hair','hairD','hairL'] };
   const STANCE_CLIPS = ['idle','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'];
@@ -1222,9 +1226,9 @@
         for(const r of LONE){ if(!r.part.test(f.part) || (r.mat && !r.mat.test(f.mat)) || (r.hat && r.hat.indexOf(b.hat)<0)) continue;
           if(!n){ const w=newell(f.v); A=Math.hypot(w[0],w[1],w[2])/2; n=vnorm(w); }
           if(r.up && (n[2]<r.up[0] || n[2]>r.up[1])) continue; if(r.dir && n[0]*r.dir[0]+n[1]*r.dir[1]<0.9) continue; if(r.area && (A<r.area[0] || A>r.area[1])) continue;
-          if(r.flat){ let hx=n[0], hy=n[1], hh=Math.hypot(hx,hy); if(hh<0.2){ const m=mid[f.part], c=cnt[f.part]; let cx=0, cy=0; for(const p of f.v){ cx+=p[0]; cy+=p[1]; } hx=cx/f.v.length-m[0]/c; hy=cy/f.v.length-m[1]/c; hh=Math.hypot(hx,hy); }
+          if(r.flat && !(LONE_SKIN.keepLight && LONE_SKIN.mats.test(f.mat))){ let hx=n[0], hy=n[1], hh=Math.hypot(hx,hy); if(hh<0.2){ const m=mid[f.part], c=cnt[f.part]; let cx=0, cy=0; for(const p of f.v){ cx+=p[0]; cy+=p[1]; } hx=cx/f.v.length-m[0]/c; hy=cy/f.v.length-m[1]/c; hh=Math.hypot(hx,hy); }
             if(hh>1e-6) f.sn=[hx/hh,hy/hh,0]; }
-          if(r.b) f.b=(f.b||0)+r.b; if(r.to) f.mat=r.to; break; } } }
+          if(r.b && !(LONE_SKIN.keepTone && LONE_SKIN.mats.test(f.mat))) f.b=(f.b||0)+r.b; if(r.to) f.mat=r.to; break; } } }
     const faces=F.slice(), groups={};
     for(const gname of GROUP_ORDER){ const list=FG.filter(f=>f.group===gname); groups[gname]=[faces.length, list.length]; faces.push(...list); }
     return { faces, groups, slots:FACE_SLOTS, hairline:HL };
@@ -1607,7 +1611,7 @@
   const API = {
     rig:'characterIsoRig12', pass:12, revision:'12.4', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
-    OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_TONE, STUBBLE, HAT_BAND, clearCache:()=>{ for(const k in _cache) delete _cache[k]; }, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
+    OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_SKIN, LONE_TONE, STUBBLE, HAT_BAND, clearCache:()=>{ for(const k in _cache) delete _cache[k]; }, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
     GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, HAIR_UNDER, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
     clipDef, clipNames, uOf, modeOf, buildOf, baseIntent, intentOf, solve, evalClip, rockDelta, counterLean, pinsOf, exportLocals,

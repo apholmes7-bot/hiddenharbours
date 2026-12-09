@@ -64,6 +64,10 @@ The bake has no shading rule to add.
      already reads per face, the smooth normal `sn`, the tone bias `b` and the material. The rules, with what each
      is for, are in the rig beside `LONE` and in `data/shading.v12.json` under `loneFacets`. Nothing to copy if the
      bake takes faces from the rig.
+   * **Skin is left alone** (`LONE_SKIN`): no rule changes a skin or stubble facet's tone or normal, so the same
+     person reads the same on rig 12 as on rig 10.3 on every skin ramp (`proof/skins.rig10-rig12`, and `skinTones`
+     in `renders/proof/report.json`). The rules had drawn hands, neck, nose and ears a tone down, which on the
+     bronze ramp made a villager read as a darker person.
    * **`LONE_TONE` is not for the game.** It is a view rule (a face of which at most `px` pixels show takes its
      neighbours' tone); the game does not take it. It is **off** (`px: 0`) in the rig and in every proof sheet, so
      the sheets show what the game will show, and it is kept only as a measuring tool.
@@ -114,6 +118,9 @@ The bake has no shading rule to add.
       `creator.hairVsHat`, with the sheet `proof/creator.hair-vs-hats`.
     * `tools/sweep.cjs` runs each new style and beard on every head shape and head size and under every hat, and
       every gated check on the fisher wearing each.
+    * `idleCap` set the eyes to `down`, a state the face has no shape for, so no eyes were drawn while the cap was
+      tugged. It now uses `half` (the half-shut eye, which exists); no eyes-down shape is added. `tools/check.cjs`
+      fails on any clip frame that sets a face state without a shape.
 15. **Anchors** (`tools/anchors.cjs`): the head, crown, palm, carry, back and seat marks on the ten core bodies at
     every head size (8 headings) and in every stance over the idle loop, with the measurements in
     `renders/proof/anchors.json`. Head size scales the mesh on the head bone, not a bone: no socket moves.
@@ -228,6 +235,9 @@ C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK
   larger facet of which one to three pixels show past another part at one heading; a per-face number cannot settle
   that for every heading at once.
 * The sun hat's and the bowler's brim hide most of the darker band; the hood has none.
+* Black hair: rig 12's deck boss, wharf girl, ferry captain, diver and swimmer presets wear `jet` where 10.3's wore
+  `black`. The `black` ramp is unchanged from 10.3, so `hair: "black"` on the person row reproduces 10.3's black
+  exactly; `renders/villagers/report.json` `blackHair` lists the villagers whose build takes `jet` from its base.
 * Orrin Vale is drawn with a teal cap (owner decision); main's outfits row still says `oat`.
   `renders/villagers/report.json` `importList` holds that and the rows whose hair colour should move to the person
   row. This kit does not edit the outfits table.

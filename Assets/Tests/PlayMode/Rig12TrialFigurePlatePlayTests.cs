@@ -1,0 +1,131 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    // The character rig 12 trial (2026-12-09): the shipped fisher, nan and boy (rig 10.3) each beside their
+    // trial skin from rig 12.4 (Data/Characters/SkinNext/*_rig12), in the game's own view on the St Peters
+    // landing, at noon and just before sunset, standing and mid-stride, at game zoom (32 px/m) and a 3x
+    // close-up. A plate, not a gate: it writes PNGs and one stacked sheet under Evidence~ (never committed)
+    // and asserts only that all six figures drew from the defs it names. Temporary figures only; no scene,
+    // placement, table or production consumer is changed, so who anyone is in the game stays as it is.
+    public partial class WharfBuildingPass2PlatePlayTests
+    {
+#if UNITY_EDITOR
+        const string Rig12TrialPlates = "Evidence~/character-rig-12-trial/plates";
+
+        [UnityTest] public IEnumerator StPeters_Rig12TrialFigures_ShippedBesideTrial()
+        {
+            RequireAGraphicsDevice(); yield return LoadRegion(StPeters); EnsureTheFollow(); HoldTheMood();
+            string folder = Path.GetFullPath(Rig12TrialPlates); Directory.CreateDirectory(folder);
+            string numbers = Path.Combine(folder, "figures-numbers.txt"); File.WriteAllText(numbers, "");
+            var held = GameServices.Environment;
+
+            // Pairs, shipped then trial, left to right.
+            string[] presets = { "fisher", "nan", "boy" };
+            var paths = new List<string>(); var revisions = new List<string>();
+            foreach (string p in presets)
+            {
+                paths.Add($"Assets/_Project/Data/Characters/Skin/{p}.asset"); revisions.Add("10.3");
+                paths.Add($"Assets/_Project/Data/Characters/SkinNext/{p}_rig12.asset"); revisions.Add("12.4");
+            }
+            var skins = paths.Select(p => AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(p)).ToArray();
+            for (int i = 0; i < skins.Length; i++)
+            {
+                Assert.IsNotNull(skins[i], paths[i]);
+                Assert.AreEqual(revisions[i], skins[i].SourceRigRevision, paths[i]);
+            }
+
+            var tyres = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                .Where(x => x.name == "Fitting_tyre" && x.gameObject.scene.name == StPeters)
+                .OrderBy(x => x.transform.position.x).ToArray();
+            Assert.GreaterOrEqual(tyres.Length, 2, "the pier carries fender strings at both ends of its face");
+            float inset = HiddenHarbours.App.Editor.StPetersLandingLayout.StandingInset;
+            Vector3 mid = (tyres[0].transform.position + tyres[tyres.Length - 1].transform.position) / 2;
+            const float pairSpacing = 2.2f, withinPair = 0.9f, figureHeight = 1.8f;
+            const float gameHeight = 14f, closeUp = 3f;   // 448 px over 14 m is the game's 32 px/m
+            var daylight = DaylightHours.Shared;
+            float sunset = (daylight != null ? daylight.SunsetHour : DaylightHours.DefaultSunsetHour) - 0.25f;
+
+            var figures = new IsoCharacterFigureRenderer[skins.Length];
+            var sheet = new List<Texture2D>();
+            void Save(string name)
+            {
+                var image = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+                image.LoadRawTextureData(Capture()); image.Apply();
+                File.WriteAllBytes(Path.Combine(folder, name + ".png"), image.EncodeToPNG());
+                sheet.Add(image);
+            }
+            try
+            {
+                for (int i = 0; i < skins.Length; i++)
+                {
+                    int pair = i / 2, side = i % 2;
+                    var go = new GameObject("Rig12TrialFigure_" + skins[i].Id); _spawned.Add(go);
+                    go.transform.position = new Vector3(mid.x + (pair - 1) * pairSpacing + (side - 0.5f) * withinPair,
+                                                        mid.y + inset, 0);
+                    var renderer = go.AddComponent<SpriteRenderer>(); renderer.sortingOrder = tyres[0].sortingOrder + 1;
+                    figures[i] = go.AddComponent<IsoCharacterFigureRenderer>(); figures[i].Configure(skins[i]);
+                    Assert.IsTrue(figures[i].EnterAshore(renderer), skins[i].Id + " enters ashore");
+                    File.AppendAllText(numbers, $"{skins[i].Id} rig={skins[i].SourceRigRevision} at={go.transform.position:R} key={skins[i].KeyScreen:R} reach={skins[i].ReachPx:R}\n");
+                }
+                Vector2 centre = new Vector2(mid.x, mid.y + inset + figureHeight / 2);
+                yield return LandingPropsTide(held, 1.0f);
+                foreach (var board in new[] { new { Name = "day-1230", Hour = 12.5f }, new { Name = "sunset", Hour = sunset } })
+                {
+                    yield return PinTheHour(board.Hour, ClearRunSeconds);
+                    foreach (var zoom in new[] { new { Name = "game", Height = gameHeight }, new { Name = "close3x", Height = gameHeight / closeUp } })
+                    foreach (var pose in new[] { new { Name = "standing", State = "idle", Frame = 0, Yaw = 180f }, new { Name = "walking", State = "walk", Frame = 2, Yaw = 135f } })
+                    {
+                        for (int i = 0; i < figures.Length; i++)
+                        {
+                            Assert.IsTrue(figures[i].SetPose(pose.State, pose.Frame), skins[i].Id + " " + pose.State);
+                            figures[i].SetAshoreYaw(pose.Yaw);
+                        }
+                        yield return ShadersReady(); LandingPropsCamera(centre, zoom.Height); yield return null; yield return null;
+                        Save($"{board.Name}-{zoom.Name}-{pose.Name}");
+                        File.AppendAllText(numbers, $"{board.Name}-{zoom.Name}-{pose.Name} hour={GameServices.Clock.HourOfDay:R} state={pose.State} frame={pose.Frame} yaw={pose.Yaw:R} size={_w}x{_h} height={zoom.Height:R}m order=fisher10.3,fisher12.4,nan10.3,nan12.4,boy10.3,boy12.4\n");
+                    }
+                }
+
+                // One sheet: the plates stacked top to bottom in the order taken (day then sunset; game zoom
+                // then 3x; standing then walking), with a 4 px dark rule between them.
+                const int rule = 4;
+                int w = sheet[0].width, h = sheet.Sum(t => t.height) + rule * (sheet.Count - 1);
+                var stacked = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                var dark = Enumerable.Repeat(new Color32(20, 20, 24, 255), w * h).ToArray();
+                stacked.SetPixels32(dark);
+                int y = h;
+                foreach (Texture2D t in sheet)
+                {
+                    y -= t.height;
+                    stacked.SetPixels32(0, y, t.width, t.height, t.GetPixels32());
+                    y -= rule;
+                }
+                stacked.Apply();
+                File.WriteAllBytes(Path.Combine(folder, "characters-rig12-trial.png"), stacked.EncodeToPNG());
+                File.AppendAllText(numbers, $"sheet {w}x{h} plates={sheet.Count}\n");
+                Object.DestroyImmediate(stacked);
+                Assert.IsTrue(HiddenHarbours.Core.ShellFlow.AtTitle);
+            }
+            finally
+            {
+                foreach (var t in sheet) Object.DestroyImmediate(t);
+                foreach (var figure in figures) if (figure != null) figure.LeaveAshore();
+                GameServices.Environment = held; LandingPropsReleaseCamera();
+            }
+        }
+#endif
+    }
+}
