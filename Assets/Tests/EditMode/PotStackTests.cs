@@ -41,7 +41,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
             Assert.AreEqual(h, Extent(host, $"{g}.rigFaces()", "Math.min", 2), 1e-6, "the warp and buoy lie on the crown");
             Assert.AreEqual(0.0, Extent(host, $"{g}.lodFaces()", "Math.min", 2), 1e-6);
-            Assert.AreEqual(step, Extent(host, $"{g}.lodFaces()", "Math.max", 2), 1e-6, "one far tier is one step tall");
+            Assert.AreEqual(h, Extent(host, $"{g}.lodFaces()", "Math.max", 2), 1e-6, "one far tier is a low pot, its crown at h");
         }
 
         [Test]
@@ -158,21 +158,28 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheFarBlockIsAFewTrianglesPerTier()
         {
             PotStackDef def = LoadStackDef();
-            int tier = def.FarTierMesh.Mesh.triangles.Length / 3;
-            Assert.AreEqual(26, tier, "13 quads: runners, flanks, shoulders, ends, top");
+            Mesh src = def.FarTierMesh.Mesh;
+            int tier = src.triangles.Length / 3;
+            Assert.AreEqual(66, tier, "runners, six laths and five gaps round the arc, and a D at each end");
+            // What a tier under another loses: the faces that look at the sky across its crown.
+            int[] t = src.triangles;
+            Vector3[] n = src.normals;
+            int up = 0;
+            for (int i = 0; i < t.Length; i += 3) if (n[t[i]].z > 0.7f) up++;
+            Assert.AreEqual(10, up, "two crown laths and three gaps");
             var cols = new List<PotColumn> { Column(Vector2.zero, false, def) };
             Mesh m = PotStackMeshBuilder.BuildFar(def, cols, new[] { 5 }, out PotStackMeshStats s);
             try
             {
-                Assert.AreEqual(4 * (tier - 2) + tier, s.Triangles, "every tier but the top loses its top face");
-                Assert.AreEqual(4 * def.StepMeters + def.HeightMeters, m.bounds.max.z, 1e-4f, "the top tier is lifted to the pot's height");
+                Assert.AreEqual(4 * (tier - up) + tier, s.Triangles, "every tier but the top loses its crown");
+                Assert.AreEqual(4 * def.StepMeters + def.HeightMeters, m.bounds.max.z, 1e-4f, "the far stack is as tall as the near one");
             }
             finally { Object.DestroyImmediate(m); }
-            var block = Block(3, 2, def, along: true);
+            var block = Block(3, 2, def, along: false);
             Mesh far = PotStackMeshBuilder.BuildFar(def, block, Enumerable.Repeat(5, block.Count).ToArray(), out PotStackMeshStats f);
             try
             {
-                Assert.Less(f.Triangles, 6 * (4 * (tier - 2) + tier), "flanks pressed against a neighbour are dropped");
+                Assert.Less(f.Triangles, 6 * (4 * (tier - up) + tier), "ends and flanks pressed against a neighbour are dropped");
                 Debug.Log($"[pot-stacks] 3x2x5 far: {f.Triangles} tris");
             }
             finally { Object.DestroyImmediate(far); }
@@ -216,28 +223,45 @@ namespace HiddenHarbours.Tests.EditMode
         public void EveryStackStandsInsideItsDeckAndClearOfTheReserves()
         {
             PotStackDef pot = LoadStackDef();
+            int railStacks = 0;
             foreach (DeckPotStowageDef s in LoadStowages())
             {
                 List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
-                Assert.Greater(cols.Count, 0, $"{s.Id}: no stack fits");
+                Assert.Greater(cols.Count(c => c.Surface == DeckStackSurface.Deck), 0, $"{s.Id}: no stack fits");
                 DeckArea area = s.Deck.Areas.First(a => a.Id == s.AreaIds[0]);
                 for (int i = 0; i < cols.Count; i++)
                 {
                     Rect r = cols[i].PlanRect;
-                    Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
-                    Assert.AreEqual(s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center), cols[i].BaseLocalMeters.z, 1e-4f,
-                                    $"{s.Id} column {i} stands on the sole");
+                    bool rail = cols[i].Surface == DeckStackSurface.Washboard;
+                    if (rail)
+                    {
+                        railStacks++;
+                        Assert.IsTrue(cols[i].AlongHull, $"{s.Id} column {i}: a rail stack lies along the rail");
+                        Assert.AreEqual(2, cols[i].MaxTiers, $"{s.Id} column {i}: two high on a washboard");
+                        DeckArea board = s.Deck.Areas.First(a => a.Kind == DeckAreaKind.Washboard && a.Id.Contains(r.center.x > 0f ? "starboard" : "port"));
+                        int bi = System.Array.IndexOf(s.Deck.Areas, board);
+                        Assert.GreaterOrEqual(cols[i].BaseLocalMeters.z, s.Deck.HeightAt(bi, r.center) - 1e-4f, $"{s.Id} column {i} sinks into the board");
+                    }
+                    else
+                    {
+                        Assert.IsFalse(cols[i].AlongHull, $"{s.Id} column {i}: round ends out to the rails");
+                        Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
+                        Assert.AreEqual(s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center), cols[i].BaseLocalMeters.z, 1e-4f,
+                                        $"{s.Id} column {i} stands on the sole");
+                        Assert.AreEqual(5, cols[i].MaxTiers);
+                    }
                     foreach (PotStowageReserve q in s.Reserves)
                     {
+                        if (rail && q.DeckOnly) continue;
                         Rect rq = Rect.MinMaxRect(q.Min.x, q.Min.y, q.Max.x, q.Max.y);
                         bool overlaps = r.xMin < rq.xMax - 1e-3f && r.xMax > rq.xMin + 1e-3f && r.yMin < rq.yMax - 1e-3f && r.yMax > rq.yMin + 1e-3f;
                         Assert.IsFalse(overlaps, $"{s.Id} column {i} stands in the {q.Kind} reserve");
                     }
                     for (int j = i + 1; j < cols.Count; j++)
                         Assert.IsFalse(r.Overlaps(cols[j].PlanRect), $"{s.Id} columns {i} and {j} overlap");
-                    Assert.AreEqual(5, cols[i].MaxTiers);
                 }
             }
+            Assert.Greater(railStacks, 0, "some washboard takes stacks");
         }
 
         [Test]
@@ -256,13 +280,13 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
-        /// <summary>The cockpit aft of the house after the reserves, five high. Smaller than the whole-deck estimate
+        /// <summary>The cockpit aft of the house after the reserves, five high, round ends out, plus two-high rail stacks. Smaller than the whole-deck estimate
         /// (which counted the house floor and the foredeck); the ranges are the class's, wide enough for its three
         /// regional builds.</summary>
         [TestCase("Inshore", 20, 35)]
-        [TestCase("Standard", 45, 75)]
-        [TestCase("Offshore", 90, 130)]
-        [TestCase("CapeIslander", 50, 70)]
+        [TestCase("Standard", 45, 80)]
+        [TestCase("Offshore", 85, 135)]
+        [TestCase("CapeIslander", 55, 70)]
         public void EachClassCarriesAPlausibleLoad(string cls, int min, int max)
         {
             PotStackDef pot = LoadStackDef();
@@ -270,8 +294,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(rows.Count, 0, cls);
             foreach (DeckPotStowageDef s in rows)
             {
-                int cap = DeckPotPacker.Capacity(DeckPotPacker.Pack(s.Deck, s, pot));
-                Debug.Log($"[pot-stacks] {s.Deck.name}: {cap} pots");
+                List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
+                int cap = DeckPotPacker.Capacity(cols);
+                int rail = cols.Count(c => c.Surface == DeckStackSurface.Washboard);
+                Debug.Log($"[pot-stacks] {s.Deck.name}: {cap} pots ({cols.Count - rail} deck stacks, {rail} washboard stacks)");
                 Assert.That(cap, Is.InRange(min, max), $"{s.Deck.name}");
             }
         }
@@ -290,7 +316,7 @@ namespace HiddenHarbours.Tests.EditMode
             int nearest = Enumerable.Range(0, cols.Count).OrderBy(i => ((Vector2)cols[i].BaseLocalMeters - s.HaulerLocalMeters).sqrMagnitude).First();
             int farthest = Enumerable.Range(0, cols.Count).OrderBy(i => -((Vector2)cols[i].BaseLocalMeters - s.HaulerLocalMeters).sqrMagnitude).First();
             Assert.AreEqual(0, half[nearest], "the stack at the hauler is set first");
-            Assert.AreEqual(5, half[farthest], "the far stack is still full");
+            Assert.AreEqual(cols[farthest].MaxTiers, half[farthest], "the far stack is still full");
             Assert.AreEqual(0, DeckPotPacker.Fill(cols, s.HaulerLocalMeters, 0).Sum());
         }
 

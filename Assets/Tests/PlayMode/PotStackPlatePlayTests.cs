@@ -156,7 +156,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private static PotStackDef LoadStackDef()
         {
 #if UNITY_EDITOR
-            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<PotStackDef>("Assets/_Project/Data/Boats/DeckGear/LobsterPotStack.asset");
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<PotStackDef>("Assets/_Project/Data/Resources/Catalog/Boats/LobsterPotStack.asset");
             Assert.IsNotNull(def, "bake the deck gear: no pot stack def");
             Assert.IsTrue(def.HasMeshes(), "bake the deck gear: the pot stack def is missing a mesh");
             return def;
@@ -239,45 +239,21 @@ namespace HiddenHarbours.Tests.PlayMode
         /// facet renderer the wharf's vehicles use and sorted by where it stands.</summary>
         private GameObject WharfBlock(PotStackDef pot, Vector2 at)
         {
-            Vector2 plan = pot.FootprintMeters;
+            // Round ends to the camera: each pot's length runs north-south.
+            Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);
             var cols = new List<PotColumn>();
             for (int j = 0; j < 2; j++)
                 for (int i = 0; i < 2; i++)
                     cols.Add(new PotColumn
                     {
                         BaseLocalMeters = new Vector3((i - 0.5f) * (plan.x + 0.04f), (j - 0.5f) * (plan.y + 0.04f), 0f),
-                        AlongHull = false,
+                        AlongHull = true,
                         MaxTiers = pot.MaxTiersDeck,
                         Surface = DeckStackSurface.Deck,
                         HalfExtentsMeters = 0.5f * plan,
                     });
-            Mesh mesh = PotStackMeshBuilder.BuildNear(pot, cols, new[] { 5, 5, 5, 5 }, wet: false, rigged: true, out PotStackMeshStats s);
-            HullPropMeshDef prop = PotStackMeshBuilder.CreateRuntimeDef(pot.PotMesh, mesh, "hullprop.pot_stack_wharf");
-            var def = ScriptableObject.CreateInstance<HullMeshDef>();
-            def.hideFlags = HideFlags.DontSave;
-            def.Id = "hullmesh.pot_stack_wharf";
-            def.Mesh = mesh;
-            def.Ramps = prop.Ramps;
-            def.LightN = prop.LightN;
-            def.Gain = prop.Gain;
-            def.Bias = prop.Bias;
-            def.Bayer16 = prop.Bayer16;
-            def.FlatTones = prop.FlatTones;
-            def.Keyline = prop.Keyline;
-            def.PxPerMetre = prop.PxPerMetre;
-            def.ElevationDeg = prop.ElevationDeg;
-            def.CellW = prop.CellW;
-            def.CellH = prop.CellH;
-            def.PivotPx = prop.PivotPx;
-            _made.Add(mesh);
-            _made.Add(prop);
-            _made.Add(def);
-            var go = new GameObject("PotStackWharfBlock");
-            go.transform.position = new Vector3(at.x, at.y, 0f);
-            _made.Add(go);
-            IHullMeshRenderer r = HullMeshPresentation.Service.Install(go, def);
-            Assert.IsNotNull(r, "the wharf block was refused");
-            r.SetSorting(SortingLayer.NameToID("Default"), VehicleMeshDriver.OrderAt(at.y));
+            GameObject go = NpcPotStacks.GroundBlock(pot, cols, new[] { 5, 5, 5, 5 }, at, "PotStackWharfBlock", _made, out PotStackMeshStats s);
+            Assert.IsNotNull(go, "the wharf block was refused");
             Debug.Log($"[{PlateDir}] wharf block: {s.Pots} pots, {s.Triangles} tris ({s.TrianglesUnculled} unculled), {s.Vertices} verts");
             return go;
         }

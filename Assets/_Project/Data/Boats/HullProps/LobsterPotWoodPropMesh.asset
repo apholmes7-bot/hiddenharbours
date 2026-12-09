@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-5225391878304488298
+--- !u!43 &-4845975991235548069
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: hullprop.lobster_pot_wood
   SourceRigPath: docs/art/rigs/deck-crate-kit/deckPotRig.js
   SourceFaceBuilder: faces(false)
-  Mesh: {fileID: -5225391878304488298}
+  Mesh: {fileID: -4845975991235548069}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -268,29 +268,29 @@ MonoBehaviour:
     _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4278914318
+      rgba: 4279506970
     - serializedVersion: 2
-      rgba: 4279111955
+      rgba: 4279836193
     - serializedVersion: 2
-      rgba: 4279309848
+      rgba: 4280165672
     - serializedVersion: 2
-      rgba: 4279573278
+      rgba: 4280560688
     - serializedVersion: 2
-      rgba: 4279902500
+      rgba: 4280955704
     Offset: 0
     _hasDitherWeight: 0
     _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4278847750
+      rgba: 4279571471
     - serializedVersion: 2
-      rgba: 4279045128
+      rgba: 4279966228
     - serializedVersion: 2
-      rgba: 4279242506
+      rgba: 4280426778
     - serializedVersion: 2
-      rgba: 4279439884
+      rgba: 4280952864
     - serializedVersion: 2
-      rgba: 4279703055
+      rgba: 4281479207
     Offset: 0
     _hasDitherWeight: 0
     _ditherWeight: 0

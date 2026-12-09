@@ -76,7 +76,10 @@ namespace HiddenHarbours.Tools.RigBaking
         }
 
         /// <summary>Where the lobster pot's stack def lives.</summary>
-        public const string PotStackPath = "Assets/_Project/Data/Boats/DeckGear/LobsterPotStack.asset";
+        public const string PotStackPath = "Assets/_Project/Data/Resources/Catalog/Boats/LobsterPotStack.asset";
+
+        /// <summary>Where every hull's pot stowage lives.</summary>
+        public const string PotStowageFolder = "Assets/_Project/Data/Boats/DeckGear/PotStowage";
 
         /// <summary>
         /// The stack def gets the four meshes and the rig's stacking facts: the step and the height (the rig's
@@ -112,9 +115,15 @@ namespace HiddenHarbours.Tools.RigBaking
             def.PotMeshWet = wet;
             def.RiggingMesh = rigging;
             def.FarTierMesh = farTier;
+            // Every hull's stowage, in a fixed order (by asset path), so the runtime finds a deck's without a scene reference.
+            var stowages = new System.Collections.Generic.List<string>();
+            foreach (string gd in AssetDatabase.FindAssets("t:DeckPotStowageDef", new[] { PotStowageFolder }))
+                stowages.Add(AssetDatabase.GUIDToAssetPath(gd));
+            stowages.Sort(System.StringComparer.Ordinal);
+            def.Stowages = stowages.ConvertAll(AssetDatabase.LoadAssetAtPath<DeckPotStowageDef>).ToArray();
             EditorUtility.SetDirty(def);
             Debug.Log($"[deck-gear] {PotStackPath}: step {def.StepMeters} m, height {def.HeightMeters} m, plan " +
-                      $"{def.FootprintMeters} m{(made ? " (made)" : "")}");
+                      $"{def.FootprintMeters} m, {def.Stowages.Length} stowages{(made ? " (made)" : "")}");
             return def;
         }
 

@@ -40,7 +40,7 @@ namespace HiddenHarbours.Boats
         // How far in from the plan's edge a face may sit and still be pressed against a neighbour, metres:
         // the pot's end bows, nets and funnels lie within 0.10 of its end; its lowest two laths and its runners'
         // outer sides within 0.12 of its flank.
-        private const float EndMargin = 0.10f, FlankMargin = 0.12f, FarMargin = 0.01f;
+        private const float EndMargin = 0.10f, FlankMargin = 0.12f;
         // Two stacks are neighbours when the gap between their plans is under this (clearance both sides + slack).
         private const float NeighbourGap = 0.14f;
 
@@ -55,7 +55,7 @@ namespace HiddenHarbours.Boats
                          far: false, out stats);
         }
 
-        /// <summary>The far block: one box per tier from the baked far tier, the top tier lifted to the pot's height.</summary>
+        /// <summary>The far block: one low pot per tier from the baked far tier, stacked one step apart like the near pots.</summary>
         public static Mesh BuildFar(PotStackDef def, IReadOnlyList<PotColumn> columns, int[] tiers, out PotStackMeshStats stats)
         {
             if (def == null) throw new ArgumentNullException(nameof(def));
@@ -120,8 +120,8 @@ namespace HiddenHarbours.Boats
                 }
                 Vector2 half = col.HalfExtentsMeters;
                 // Which hull axis is the pot's length: its ends lie along it.
-                float marginX = far ? FarMargin : (col.AlongHull ? FlankMargin : EndMargin);
-                float marginY = far ? FarMargin : (col.AlongHull ? EndMargin : FlankMargin);
+                float marginX = col.AlongHull ? FlankMargin : EndMargin;
+                float marginY = col.AlongHull ? EndMargin : FlankMargin;
                 Vector3 lengthAxis = col.AlongHull ? Vector3.up : Vector3.right;
 
                 for (int k = 0; k < t; k++)
@@ -138,7 +138,7 @@ namespace HiddenHarbours.Boats
                         Vector3 nrm = Rotate(src.N[i0], col.AlongHull);
                         Vector3 q0 = Rotate(src.V[i0], col.AlongHull), q1 = Rotate(src.V[i1], col.AlongHull), q2 = Rotate(src.V[i2], col.AlongHull);
                         if (Culled(nrm, q0, q1, q2, k, top, step, far, half, marginX, marginY, nb)) continue;
-                        Emit(src, i0, i1, i2, q0, q1, q2, nrm, at, top && far ? def.HeightMeters : -1f, step, verts, norms, tris, uvs);
+                        Emit(src, i0, i1, i2, q0, q1, q2, nrm, at, verts, norms, tris, uvs);
                     }
                     if (top && rig != null)
                         for (int i = 0; i < rig.T.Length; i += 3)
@@ -147,7 +147,7 @@ namespace HiddenHarbours.Boats
                             Vector3 nrm = Rotate(rig.N[i0], col.AlongHull);
                             if (nrm.z < -Facing) continue;
                             Emit(rig, i0, i1, i2, Rotate(rig.V[i0], col.AlongHull), Rotate(rig.V[i1], col.AlongHull),
-                                 Rotate(rig.V[i2], col.AlongHull), nrm, at, -1f, step, verts, norms, tris, uvs);
+                                 Rotate(rig.V[i2], col.AlongHull), nrm, at, verts, norms, tris, uvs);
                         }
                 }
             }
@@ -210,9 +210,8 @@ namespace HiddenHarbours.Boats
                 if (far ? n.z > Facing : Mathf.Min(q0.z, Mathf.Min(q1.z, q2.z)) >= step - 0.005f) return true;
             }
             // Pressed against a neighbour at least this tall here: anything in the band along that side that does
-            // not face the sky (the sky-facing tops still show down the gap between two stacks). On the far block
-            // only the side wall itself.
-            bool side = far ? false : n.z < SkyFacing;
+            // not face the sky (the sky-facing tops still show down the gap between two stacks).
+            bool side = n.z < SkyFacing;
             if (nb[0] > k && (n.x > Facing || side) && Mathf.Min(q0.x, Mathf.Min(q1.x, q2.x)) >= half.x - marginX) return true;
             if (nb[1] > k && (n.x < -Facing || side) && -Mathf.Max(q0.x, Mathf.Max(q1.x, q2.x)) >= half.x - marginX) return true;
             if (nb[2] > k && (n.y > Facing || side) && Mathf.Min(q0.y, Mathf.Min(q1.y, q2.y)) >= half.y - marginY) return true;
@@ -221,15 +220,13 @@ namespace HiddenHarbours.Boats
         }
 
         private static void Emit(Source s, int i0, int i1, int i2, Vector3 q0, Vector3 q1, Vector3 q2, Vector3 n, Vector3 at,
-                                 float liftTopTo, float step, List<Vector3> verts, List<Vector3> norms, List<int> tris,
+                                 List<Vector3> verts, List<Vector3> norms, List<int> tris,
                                  List<List<Vector4>> uvs)
         {
             int b = verts.Count;
             foreach (Vector3 q in new[] { q0, q1, q2 })
             {
-                Vector3 p = q;
-                if (liftTopTo > 0f && p.z >= step - 1e-4f) p.z = liftTopTo;
-                verts.Add(p + at);
+                verts.Add(q + at);
                 norms.Add(n);
             }
             for (int u = 0; u < uvs.Count; u++)

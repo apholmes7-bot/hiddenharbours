@@ -114,6 +114,9 @@ namespace HiddenHarbours.App
         /// <summary>The deck of <paramref name="defId"/>'s boat (her hand, what is in it, her crates), or null.</summary>
         public NpcPotDeck DeckOf(string defId) => Find(defId)?.Deck;
 
+        /// <summary>Her pot stacks (deck and wharf), or null when unbound.</summary>
+        public NpcPotStacks StacksOf(string defId) => Find(defId)?.Stacks;
+
         /// <summary>What <paramref name="defId"/>'s pots hold today, or null before her first frame.</summary>
         public NpcPotDayCatch CatchOf(string defId) => Find(defId)?.Catch;
 
@@ -189,6 +192,7 @@ namespace HiddenHarbours.App
             boat.HaulGradient = SolidRope(def.RopeColour);
             for (int i = 0; i < boat.Pots.Length; i++) boat.Pots[i] = BuildPot(boat, i);
             boat.Deck = new NpcPotDeck(def, hull, boat.Skipper);
+            boat.Stacks = new NpcPotStacks(def, hull);
             boat.Walk = new NpcPotLandingWalk(def, hull.Owner != null ? hull.Owner.Skipper : null,
                                               boat.Skipper != null ? boat.Skipper.GetComponent<SpriteRenderer>() : null,
                                               hull.transform, boat.GearRoot.transform, boat.Z);
@@ -309,6 +313,7 @@ namespace HiddenHarbours.App
                     DrawPot(boat, pot, i, state, pose, changed);
                 }
                 boat.Deck.SetPotAboard(boat.PotAboard);
+                boat.Stacks.Tick(boat.Today, now, boat.PotAboard);
             }
         }
 
@@ -645,6 +650,7 @@ namespace HiddenHarbours.App
         private static void Release(Boat boat)
         {
             boat.Walk?.Dispose();
+            boat.Stacks?.Dispose();
             if (boat.GearRoot != null) Destroy(boat.GearRoot);
             if (boat.Hull == null) return;   // her scene went with her
             boat.Deck?.Dispose();
@@ -679,6 +685,7 @@ namespace HiddenHarbours.App
             public Gradient SoakGradient, HaulGradient;
 
             public NpcPotDeck Deck;
+            public NpcPotStacks Stacks;   // her pots stacked on her deck and on the wharf at her berth
             public NpcPotDay Today, Yesterday;
             public NpcPotDayCatch Catch;
             public NpcPotLanding Landing;

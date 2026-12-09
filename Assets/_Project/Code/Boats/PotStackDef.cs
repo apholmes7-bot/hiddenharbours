@@ -47,7 +47,7 @@ namespace HiddenHarbours.Boats
         [Min(0)] public int MaxTiersWashboard = 2;
 
         [Tooltip("One pot, dry and ballasted, kilograms. ASSUMED (no source in the repo): a wooden bow-top is " +
-                 "about 30 kg dry and 35-40 kg wet. Used for loads only; nothing reads it yet.")]
+                 "about 30 kg dry and 35-40 kg wet. Read for the deck load a boat publishes (IDeckLoad), nothing else.")]
         [Min(0f)] public float PotMassKg = 32f;
 
         [Tooltip("True while PotMassKg is an assumption rather than a measured or ruled number.")]
@@ -60,8 +60,9 @@ namespace HiddenHarbours.Boats
         [Tooltip("One step of the hand-built lean, metres.")]
         [Min(0f)] public float SlewMeters = 0.02f;
 
-        [Tooltip("Below this many screen pixels per metre a stack is drawn as the far block instead of pots.")]
-        [Min(0f)] public float FarBelowPixelsPerMetre = 16f;
+        [Tooltip("Below this many screen pixels per metre a stack is drawn as the far block instead of pots. Raised " +
+                 "from 16 so a fully loaded deck (up to about 43k triangles near) trades down sooner.")]
+        [Min(0f)] public float FarBelowPixelsPerMetre = 24f;
 
         [Header("Meshes (written by the bake)")]
         [Tooltip("One pot, dry. Its ramp table is the stack's.")]
@@ -75,6 +76,35 @@ namespace HiddenHarbours.Boats
 
         [Tooltip("One tier of the far block, in the pot's frame.")]
         public HullPropMeshDef FarTierMesh;
+
+        [Header("Where it is stowed")]
+        [Tooltip("Every hull's stowage for this pot (one per potting deck). Found at runtime from here, so a boat's "+
+                 "load needs no scene reference. Written by the bake from the stowage folder.")]
+        public DeckPotStowageDef[] Stowages = Array.Empty<DeckPotStowageDef>();
+
+        [Header("The shore stack at a berth")]
+        [Tooltip("The most pots in one stack on a wharf.")]
+        [Min(1)] public int ShoreTiers = 5;
+
+        [Tooltip("Stacks in a row along the wharf before the next row starts inland.")]
+        [Min(1)] public int ShoreStacksPerRow = 4;
+
+        [Tooltip("From the top of her berth's ladder, metres inland (away from the water) to the near edge of the stack.")]
+        [Min(0f)] public float ShoreInlandMeters = 0.9f;
+
+        [Tooltip("From the top of her berth's ladder, metres along the wharf, away from the way she walks ashore, to the stack's near end.")]
+        [Min(0f)] public float ShoreAlongMeters = 1.2f;
+
+        /// <summary>Where the runtime finds the def: Resources.Load path.</summary>
+        public const string ResourcePath = "Catalog/Boats/LobsterPotStack";
+
+        /// <summary>The stowage for <paramref name="deck"/>, or null when this pot has none there.</summary>
+        public DeckPotStowageDef StowageFor(BoatDeckDef deck)
+        {
+            if (deck == null || Stowages == null) return null;
+            foreach (DeckPotStowageDef s in Stowages) if (s != null && s.Deck == deck) return s;
+            return null;
+        }
 
         /// <summary>The tier cap on <paramref name="surface"/>; 0 where a pot cannot stand.</summary>
         public int MaxTiersOn(DeckStackSurface surface) =>

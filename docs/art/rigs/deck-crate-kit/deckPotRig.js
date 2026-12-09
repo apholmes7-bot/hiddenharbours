@@ -56,8 +56,10 @@
     SIDE: ['#2c2118', '#36291d', '#413123', '#4c3a29', '#574330'],
     HEAD: ['#5a4a33', '#6a583e', '#7a6649', '#8a7454', '#9a825f'],
     SILL: ['#120d08', '#18110b', '#1f160e', '#271c12', '#2f2217'],
-    NET:  ['#0e0d0b', '#13110e', '#181611', '#1e1b15', '#24211a'],
-    VOID: ['#06090a', '#080c0d', '#0a0f10', '#0c1213', '#0f1617'],
+    // The net and the inside sit a step above black, so a stack's middle tiers keep their laths apart instead of
+    // merging into one dark band.
+    NET:  ['#1a1814', '#211e19', '#28251e', '#302c24', '#38332a'],
+    VOID: ['#0f1415', '#141a1b', '#1a2122', '#20282a', '#273032'],
     WEED: ['#1a2311', '#26301a', '#39471d', '#5c6e2c', '#8a9a45'],
     // The top pot of a rigged stack: its warp coiled on the crown and its buoy laid on the coil. Yellow
     // polypropylene and a red-orange buoy, both lighter or more saturated than the oak, so the top of a
@@ -214,30 +216,46 @@
     return F;
   }
 
-  // THE FAR STACK. One tier of a stack as a plain block: the pot's footprint from its runners to the next
-  // pot's floor (0..step), dark runners, dark lower flanks, mid shoulders, a dark netted end under a mid arch
-  // band, and a light top. The mesh bake repeats it per tier, drops every face a neighbour or the tier above
-  // hides, and lifts the top tier's top to h. About a twentieth of a pot's faces, for a boat seen from afar.
+  // THE FAR STACK. One tier of a stack as a low pot: the same half-round, from the runners to the crown at h,
+  // in six facets around the arc. Each facet is a lath in the pot's own steps (light crown, mid shoulders,
+  // dark lower sides) with a dark gap at every joint, so the top of a far stack still shows its laths and never
+  // a pale slab; each end is the D, a dark netted head under a lit arch, so a stack seen round-ends-out reads
+  // as traps. The mesh bake repeats it one step apart (the tier above stands on this crown, as the near pot
+  // does) and drops what a neighbour or the tier above hides. About a twentieth of a pot's faces.
   function lodTier() {
     // The block is as wide as the pot really is: its lowest laths stand proud of the runners, so the plan is
     // measured off the built pot rather than read off DIMS.
     let hx = 0, hy = 0;
     for (const f of built(false)) for (const v of f.v) { hx = Math.max(hx, Math.abs(v[0])); hy = Math.max(hy, Math.abs(v[1])); }
-    const d = DIMS, F = [], b = d.base, s = STACK.step_m, mid = b + 0.55 * (s - b);
+    const d = DIMS, F = [], b = d.base, rz = d.h - b, N = 6, gap = 0.16;   // gap: the share of a facet's arc
     const quad = (v, out, mat) => F.push(face(v, out, mat, TONE[mat]));
-    for (const sy of [-1, 1]) {
-      const y = sy * hy;
-      quad([[-hx, y, 0], [hx, y, 0], [hx, y, b], [-hx, y, b]], [0, sy, 0], 'SILL');
-      quad([[-hx, y, b], [hx, y, b], [hx, y, mid], [-hx, y, mid]], [0, sy, 0], 'SIDE');
-      quad([[-hx, y, mid], [hx, y, mid], [hx, y, s], [-hx, y, s]], [0, sy, 0], 'MID');
+    const at = (a) => profile(hy, rz, b, a);
+    // Runners: the dark sill under the whole plan, sides and ends.
+    for (const sy of [-1, 1]) quad([[-hx, sy * hy, 0], [hx, sy * hy, 0], [hx, sy * hy, b], [-hx, sy * hy, b]], [0, sy, 0], 'SILL');
+    for (const sx of [-1, 1]) quad([[sx * hx, -hy, 0], [sx * hx, hy, 0], [sx * hx, hy, b], [sx * hx, -hy, b]], [sx, 0, 0], 'SILL');
+    // The arc: a lath per facet, a dark gap over every joint.
+    const strip = (a0, a1, mat) => {
+      const [y0, z0] = at(a0), [y1, z1] = at(a1);
+      quad([[-hx, y0, z0], [hx, y0, z0], [hx, y1, z1], [-hx, y1, z1]], profileNormal(hy, rz, (a0 + a1) / 2), mat);
+    };
+    const da = Math.PI / N, g = 0.5 * gap * da;
+    for (let i = 0; i < N; i++) {
+      const a0 = i * da, a1 = (i + 1) * da;
+      strip(i === 0 ? a0 : a0 + g, i === N - 1 ? a1 : a1 - g, oakAt((a0 + a1) / 2));
+      if (i < N - 1) strip(a1 - g, a1 + g, 'VOID');
     }
+    // The ends: the D. A dark netted head, and over it the end bow as a lit arch two pixels deep.
+    const bow = 0.06;
     for (const sx of [-1, 1]) {
       const x = sx * hx;
-      quad([[x, -hy, 0], [x, hy, 0], [x, hy, b], [x, -hy, b]], [sx, 0, 0], 'SILL');
-      quad([[x, -hy, b], [x, hy, b], [x, hy, mid], [x, -hy, mid]], [sx, 0, 0], 'NET');
-      quad([[x, -hy, mid], [x, hy, mid], [x, hy, s], [x, -hy, s]], [sx, 0, 0], 'MID');
+      for (let i = 0; i < N; i++) {
+        const [y0, z0] = at(i * da), [y1, z1] = at((i + 1) * da);
+        F.push(face([[x, 0, b], [x, y0, z0], [x, y1, z1]], [sx, 0, 0], 'NET', TONE.NET));
+        const [u0, w0] = profile(hy - bow, rz - bow, b, i * da), [u1, w1] = profile(hy - bow, rz - bow, b, (i + 1) * da);
+        const xo = x + sx * 0.004, m = oakAt((i + 0.5) * da);
+        F.push(face([[xo, u0, w0], [xo, y0, z0], [xo, y1, z1], [xo, u1, w1]], [sx, 0, 0], m, TONE[m]));
+      }
     }
-    quad([[-hx, -hy, s], [hx, -hy, s], [hx, hy, s], [-hx, hy, s]], [0, 0, 1], 'LIT');
     return F;
   }
 

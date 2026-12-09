@@ -1,199 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
-  m_Name: LobsterPotRiggingPropMesh
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
-  Id: hullprop.lobster_pot_rigging
-  SourceRigPath: docs/art/rigs/deck-crate-kit/deckPotRig.js
-  SourceFaceBuilder: rigFaces()
-  Mesh: {fileID: 7401609208092300791}
-  FixedMesh: {fileID: 0}
-  Ramps:
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4285239720
-    - serializedVersion: 2
-      rgba: 4286358715
-    - serializedVersion: 2
-      rgba: 4287477195
-    - serializedVersion: 2
-      rgba: 4288595417
-    - serializedVersion: 2
-      rgba: 4289910502
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279771436
-    - serializedVersion: 2
-      rgba: 4280101174
-    - serializedVersion: 2
-      rgba: 4280496449
-    - serializedVersion: 2
-      rgba: 4280891980
-    - serializedVersion: 2
-      rgba: 4281353047
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4278717714
-    - serializedVersion: 2
-      rgba: 4278915352
-    - serializedVersion: 2
-      rgba: 4279113247
-    - serializedVersion: 2
-      rgba: 4279376935
-    - serializedVersion: 2
-      rgba: 4279706159
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4282406507
-    - serializedVersion: 2
-      rgba: 4283131002
-    - serializedVersion: 2
-      rgba: 4283855498
-    - serializedVersion: 2
-      rgba: 4284579993
-    - serializedVersion: 2
-      rgba: 4285304488
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4281551450
-    - serializedVersion: 2
-      rgba: 4282275946
-    - serializedVersion: 2
-      rgba: 4283000442
-    - serializedVersion: 2
-      rgba: 4283724938
-    - serializedVersion: 2
-      rgba: 4284449434
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4278914318
-    - serializedVersion: 2
-      rgba: 4279111955
-    - serializedVersion: 2
-      rgba: 4279309848
-    - serializedVersion: 2
-      rgba: 4279573278
-    - serializedVersion: 2
-      rgba: 4279902500
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4278847750
-    - serializedVersion: 2
-      rgba: 4279045128
-    - serializedVersion: 2
-      rgba: 4279242506
-    - serializedVersion: 2
-      rgba: 4279439884
-    - serializedVersion: 2
-      rgba: 4279703055
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279313178
-    - serializedVersion: 2
-      rgba: 4279906342
-    - serializedVersion: 2
-      rgba: 4280108857
-    - serializedVersion: 2
-      rgba: 4281101916
-    - serializedVersion: 2
-      rgba: 4282751626
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279783262
-    - serializedVersion: 2
-      rgba: 4280445565
-    - serializedVersion: 2
-      rgba: 4281107868
-    - serializedVersion: 2
-      rgba: 4282032056
-    - serializedVersion: 2
-      rgba: 4283414737
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4278982234
-    - serializedVersion: 2
-      rgba: 4279246970
-    - serializedVersion: 2
-      rgba: 4279643292
-    - serializedVersion: 2
-      rgba: 4280237501
-    - serializedVersion: 2
-      rgba: 4281095641
-    Offset: 0
-    _hasDitherWeight: 0
-    _ditherWeight: 0
-  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
-  Gain: 3
-  Bias: 2.7
-  Bayer16:
-  - 0.03125
-  - 0.53125
-  - 0.15625
-  - 0.65625
-  - 0.78125
-  - 0.28125
-  - 0.90625
-  - 0.40625
-  - 0.21875
-  - 0.71875
-  - 0.09375
-  - 0.59375
-  - 0.96875
-  - 0.46875
-  - 0.84375
-  - 0.34375
-  FlatTones: 1
-  Keyline:
-    serializedVersion: 2
-    rgba: 4279835152
-  PivotPx: {x: 24, y: 32}
-  PxPerMetre: 32
-  CellW: 48
-  CellH: 44
-  ElevationDeg: 40
-  PivotLocalMeters: {x: 0, y: 0, z: 0}
-  MaxSteerDegrees: 0
-  SteerAxisLocal: {x: 0, y: 0, z: 0}
-  MaxTiltDegrees: 0
-  LateralMountsMeters: []
-  StandsOnDeck: 1
---- !u!43 &7401609208092300791
+--- !u!43 &-3237775066288665584
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -371,3 +178,196 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: LobsterPotRiggingPropMesh
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: hullprop.lobster_pot_rigging
+  SourceRigPath: docs/art/rigs/deck-crate-kit/deckPotRig.js
+  SourceFaceBuilder: rigFaces()
+  Mesh: {fileID: -3237775066288665584}
+  FixedMesh: {fileID: 0}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285239720
+    - serializedVersion: 2
+      rgba: 4286358715
+    - serializedVersion: 2
+      rgba: 4287477195
+    - serializedVersion: 2
+      rgba: 4288595417
+    - serializedVersion: 2
+      rgba: 4289910502
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279771436
+    - serializedVersion: 2
+      rgba: 4280101174
+    - serializedVersion: 2
+      rgba: 4280496449
+    - serializedVersion: 2
+      rgba: 4280891980
+    - serializedVersion: 2
+      rgba: 4281353047
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278717714
+    - serializedVersion: 2
+      rgba: 4278915352
+    - serializedVersion: 2
+      rgba: 4279113247
+    - serializedVersion: 2
+      rgba: 4279376935
+    - serializedVersion: 2
+      rgba: 4279706159
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282406507
+    - serializedVersion: 2
+      rgba: 4283131002
+    - serializedVersion: 2
+      rgba: 4283855498
+    - serializedVersion: 2
+      rgba: 4284579993
+    - serializedVersion: 2
+      rgba: 4285304488
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281551450
+    - serializedVersion: 2
+      rgba: 4282275946
+    - serializedVersion: 2
+      rgba: 4283000442
+    - serializedVersion: 2
+      rgba: 4283724938
+    - serializedVersion: 2
+      rgba: 4284449434
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279506970
+    - serializedVersion: 2
+      rgba: 4279836193
+    - serializedVersion: 2
+      rgba: 4280165672
+    - serializedVersion: 2
+      rgba: 4280560688
+    - serializedVersion: 2
+      rgba: 4280955704
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279571471
+    - serializedVersion: 2
+      rgba: 4279966228
+    - serializedVersion: 2
+      rgba: 4280426778
+    - serializedVersion: 2
+      rgba: 4280952864
+    - serializedVersion: 2
+      rgba: 4281479207
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279313178
+    - serializedVersion: 2
+      rgba: 4279906342
+    - serializedVersion: 2
+      rgba: 4280108857
+    - serializedVersion: 2
+      rgba: 4281101916
+    - serializedVersion: 2
+      rgba: 4282751626
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279783262
+    - serializedVersion: 2
+      rgba: 4280445565
+    - serializedVersion: 2
+      rgba: 4281107868
+    - serializedVersion: 2
+      rgba: 4282032056
+    - serializedVersion: 2
+      rgba: 4283414737
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278982234
+    - serializedVersion: 2
+      rgba: 4279246970
+    - serializedVersion: 2
+      rgba: 4279643292
+    - serializedVersion: 2
+      rgba: 4280237501
+    - serializedVersion: 2
+      rgba: 4281095641
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
+  Gain: 3
+  Bias: 2.7
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  FlatTones: 1
+  Keyline:
+    serializedVersion: 2
+    rgba: 4279835152
+  PivotPx: {x: 24, y: 32}
+  PxPerMetre: 32
+  CellW: 48
+  CellH: 44
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0, y: 0, z: 0}
+  MaxSteerDegrees: 0
+  SteerAxisLocal: {x: 0, y: 0, z: 0}
+  MaxTiltDegrees: 0
+  LateralMountsMeters: []
+  StandsOnDeck: 1

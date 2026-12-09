@@ -15,25 +15,33 @@ MonoBehaviour:
   Id: potstowage.lobster_offshore_hardtop_newfoundland
   Deck: {fileID: 11400000, guid: 7f3865d14d4047c4fa00d69d5c940505, type: 2}
   SourceSidecar: docs/art/rigs/gameplay/lobsterOffshoreHardtopNewfoundlandIso.gameplay.json
-  ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds.'
+  ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. The lane is kept clear on the sole only; the washboard above it may take stacks. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds.'
   AreaIds:
   - cockpit
   Reserves:
   - Kind: 0
     Min: {x: -9, y: 0.95}
     Max: {x: 9, y: 99}
+    DeckOnly: 0
   - Kind: 1
     Min: {x: -9, y: 0.35}
     Max: {x: 9, y: 0.95}
+    DeckOnly: 0
   - Kind: 1
     Min: {x: 1.488, y: -99}
     Max: {x: 9, y: 0.95}
+    DeckOnly: 1
   - Kind: 2
     Min: {x: 0.644, y: -2.533}
     Max: {x: 9, y: -0.733}
+    DeckOnly: 0
   - Kind: 3
     Min: {x: 0.688, y: -99}
     Max: {x: 9, y: -6.4}
+    DeckOnly: 0
   HaulerLocalMeters: {x: 1.544, y: -1.633}
-  Orientation: 0
+  Orientation: 2
+  WashboardAreaIds:
+  - washboard_port
+  - washboard_starboard
   ClearanceMeters: 0.02

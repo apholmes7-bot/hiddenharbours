@@ -35,6 +35,9 @@ namespace HiddenHarbours.Boats
 
         [Tooltip("Hull-local metres: the rectangle's high corner.")]
         public Vector2 Max;
+
+        [Tooltip("Kept clear on the deck only (a lane on her sole): the washboard above it may still take stacks.")]
+        public bool DeckOnly;
     }
 
     /// <summary>
@@ -75,8 +78,14 @@ namespace HiddenHarbours.Boats
                  "loaded from the far end and emptied from the near one.")]
         public Vector2 HaulerLocalMeters;
 
-        [Tooltip("Which way the pots lie.")]
-        public PotStowageOrientation Orientation = PotStowageOrientation.Best;
+        [Tooltip("Which way the pots lie on her deck. Athwartships puts the round ends out to the rails, where the " +
+                 "camera sees them when she lies side-on.")]
+        public PotStowageOrientation Orientation = PotStowageOrientation.Athwartships;
+
+        [Tooltip("The washboards (DeckArea.Id, Kind Washboard) that take stacks, up to the pot's washboard tier cap. " +
+                 "A washboard is narrower than a pot is long, so these lie along the rail, their outer side flush " +
+                 "with the rail's outer edge; a stack the deck's own stacks would run into is left out.")]
+        public string[] WashboardAreaIds = { "washboard_port", "washboard_starboard" };
 
         [Tooltip("Clear space between neighbouring stacks and between a stack and the deck's edge, metres.")]
         [Min(0f)] public float ClearanceMeters = 0.04f;
