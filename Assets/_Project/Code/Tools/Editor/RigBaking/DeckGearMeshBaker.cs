@@ -1,0 +1,126 @@
+using System;
+using System.Collections.Generic;
+using HiddenHarbours.Core;
+using HiddenHarbours.Fishing;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.Tools.RigBaking
+{
+    /// <summary>
+    /// <b>Bakes the deck gear as hull fittings and hands them to the Defs that draw them</b>
+    /// (<see cref="DeckGearMeshFleet"/>): the catch crate to every pot day that stows as crates, the wooden
+    /// bow-top pot, dry and wet, to the lobster trap.
+    ///
+    /// <para>Extraction, mesh building and the refresh-in-place guard are <see cref="RigPropMeshBaker.Bake"/>'s,
+    /// unchanged. What this adds is three fields that fitting baker does not write and a deck fitting must
+    /// carry: <see cref="HullPropMeshDef.FlatTones"/> (the 2026-12-04 flat-tones ruling; the fitting tests
+    /// require it of every def under Data/Boats), <see cref="HullPropMeshDef.StandsOnDeck"/> (so the gear hides
+    /// a figure behind it the way her bulwark does), and the crate's footprint on each pot day, read off the
+    /// rig's own <c>DIMS</c> so no size is typed twice.</para>
+    ///
+    /// <para>Data only. A pot day that lays its catch loose, and every trap but the lobster pot, are left
+    /// alone.</para>
+    /// </summary>
+    public static class DeckGearMeshBaker
+    {
+        /// <summary>The trap whose build the pot meshes are: the wooden bow-top lobster pot.</summary>
+        public const string LobsterTrapId = "trap.lobster";
+
+        [MenuItem("Hidden Harbours/Art/Bake Deck Gear Meshes (crate, lobster pot)", priority = 70)]
+        public static void BakeMenu() => Bake();
+
+        /// <summary>Batch entry: <c>-executeMethod HiddenHarbours.Tools.RigBaking.DeckGearMeshBaker.BakeFromCommandLine</c>.</summary>
+        public static void BakeFromCommandLine()
+        {
+            try
+            {
+                Bake();
+                Debug.Log("[deck-gear] CLI bake OK.");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[deck-gear] CLI bake FAILED: {e}");
+                EditorApplication.Exit(1);
+            }
+        }
+
+        /// <summary>Bake every row, mark each as flat-toned deck gear, and assign them.</summary>
+        public static void Bake()
+        {
+            var baked = new Dictionary<string, HullPropMeshDef>(StringComparer.Ordinal);
+            try
+            {
+                for (int i = 0; i < DeckGearMeshFleet.All.Count; i++)
+                {
+                    FleetProp p = DeckGearMeshFleet.All[i];
+                    EditorUtility.DisplayProgressBar("Baking deck gear", p.Label, (i + 0.5f) / DeckGearMeshFleet.All.Count);
+                    HullPropMeshDef def = RigPropMeshBaker.Bake(p);
+                    MarkAsDeckGear(def);
+                    baked[p.Key] = def;
+                }
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+
+            AssignToPotDays(baked[DeckGearMeshFleet.CrateKey], ReadCrateFootprint());
+            AssignToLobsterTrap(baked[DeckGearMeshFleet.PotDryKey], baked[DeckGearMeshFleet.PotWetKey]);
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>The two flags every deck fitting carries.</summary>
+        public static void MarkAsDeckGear(HullPropMeshDef def)
+        {
+            if (def == null) throw new ArgumentNullException(nameof(def));
+            def.FlatTones = true;
+            def.StandsOnDeck = true;
+            EditorUtility.SetDirty(def);
+        }
+
+        /// <summary>The crate's footprint, metres across (x) and along (y) her hull, from the rig.</summary>
+        public static Vector2 ReadCrateFootprint()
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            DeckCrateSheetBaker.Install(host);
+            string g = DeckCrateSheetBaker.GlobalName;
+            return new Vector2((float)host.EvaluateNumber($"{g}.footprint()[0]"),
+                               (float)host.EvaluateNumber($"{g}.footprint()[1]"));
+        }
+
+        /// <summary>Every pot day that stows as crates gets the mesh crate and its footprint.</summary>
+        public static void AssignToPotDays(HullPropMeshDef crate, Vector2 footprint)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:NpcPotDayDef"))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var day = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(path);
+                if (day == null || !day.StowAsCrates) continue;
+                Undo.RecordObject(day, "Deck crate mesh");
+                day.DeckCrateMesh = crate;
+                day.DeckCrateFootprintMeters = footprint;
+                EditorUtility.SetDirty(day);
+                Debug.Log($"[deck-gear] {path}: deck crates now drawn as {crate.Id}, footprint {footprint} m");
+            }
+        }
+
+        /// <summary>The lobster trap gets the pot meshes, dry and wet.</summary>
+        public static void AssignToLobsterTrap(HullPropMeshDef dry, HullPropMeshDef wet)
+        {
+            int found = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:TrapDef"))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var trap = AssetDatabase.LoadAssetAtPath<TrapDef>(path);
+                if (trap == null || trap.Id != LobsterTrapId) continue;
+                Undo.RecordObject(trap, "Lobster pot mesh");
+                trap.PotMesh = dry;
+                trap.PotMeshWet = wet;
+                EditorUtility.SetDirty(trap);
+                found++;
+                Debug.Log($"[deck-gear] {path}: the pot on deck is now drawn as {dry.Id} / {wet.Id}");
+            }
+            if (found != 1)
+                throw new InvalidOperationException($"Expected exactly one TrapDef with id {LobsterTrapId}, found {found}.");
+        }
+    }
+}

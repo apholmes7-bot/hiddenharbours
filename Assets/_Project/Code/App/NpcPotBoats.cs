@@ -292,6 +292,7 @@ namespace HiddenHarbours.App
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
                 boat.Walk.Tick(boat.Landing, now);
 
+                boat.PotAboard = false;   // DrawPot raises it for a pot at her hauler this frame
                 for (int i = 0; i < boat.Pots.Length; i++)
                 {
                     Pot pot = boat.Pots[i];
@@ -307,6 +308,7 @@ namespace HiddenHarbours.App
                         continue;   // nothing moves it
                     DrawPot(boat, pot, i, state, pose, changed);
                 }
+                boat.Deck.SetPotAboard(boat.PotAboard);
             }
         }
 
@@ -434,6 +436,14 @@ namespace HiddenHarbours.App
                 case NpcPotPhase.Aboard:
                     HideBuoy(pot);
                     HideRope(pot);
+                    boat.PotAboard = true;
+                    // On a mesh hull the pot at her hauler is her own fitting (NpcPotDeck): it turns with her,
+                    // takes her light and stands behind her near side. The picture is the sprite hull's.
+                    if (boat.Deck != null && boat.Deck.DrawsPotAsMesh)
+                    {
+                        HidePot(pot);
+                        break;
+                    }
                     ShowPot(pot, def.Trap.TrapSprite, rail, 1f);
                     SetOrder(pot.PotRenderer, overHer);
                     break;
@@ -679,6 +689,7 @@ namespace HiddenHarbours.App
             public float WaterLevel, Stream;
             public float LastHeading;
             public bool UnderWay, Resting;
+            public bool PotAboard;        // a pot lies at her hauler this frame (read by her deck's mesh pot)
             public NpcPotBoatStage RestStage;
             public NpcPotBoatPose Pose;   // where PlaceHull last put her (read by a hand riding her)
             public bool Placed;

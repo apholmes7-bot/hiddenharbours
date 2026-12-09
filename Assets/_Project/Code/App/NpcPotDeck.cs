@@ -60,6 +60,12 @@ namespace HiddenHarbours.App
         private IDeckOccupantSlots _crateSlotHost;     // the slot table the crates hold their claims in
         private Material _crateMaterial;               // the occludable sprite material, owned here
         private MaterialPropertyBlock _block;
+        // The deck gear as MESHES on her mesh hull (the crates per grade and the pot at her hauler), bolted to
+        // the hull's own facet pass through the Core fitting seam. Null where a picture stands in instead.
+        private readonly IHullPropRenderer[] _crateMeshes;
+        private IHullPropRenderer _potMesh;
+        private GameObject _meshHost;                  // the hull visual the meshes are bolted to
+        private bool _potAboard;                       // a pot is at her hauler this frame (NpcPotBoats says)
         private readonly IBoatHullPresenter _resolvedHull;   // found once at binding; the host's live one wins
         private BoatHullPresenterHost _host;
         private Vector3 _inHandDeck;                         // hull-local metres, z above the keel
@@ -118,6 +124,7 @@ namespace HiddenHarbours.App
             _crateBoxes = new SpriteRenderer[grades];
             _crateSlots = new int[grades];
             _crateIdWritten = new float[grades];
+            _crateMeshes = new IHullPropRenderer[grades];
             _shown = new int[grades];
 
             _root = new GameObject("NpcPotDeck_" + def.Id);
@@ -171,6 +178,7 @@ namespace HiddenHarbours.App
 
         public void Dispose()
         {
+            DetachMeshes();
             ReleaseCrateSlots();
             if (_crateMaterial != null) Object.Destroy(_crateMaterial);
             _crateMaterial = null;
@@ -347,12 +355,17 @@ namespace HiddenHarbours.App
             float heading = hull != null ? hull.DrawnHeadingDegrees() : fallbackHeading;
             Vector2 feet = DrawnDeckPoint(boat, hull, OnTheSole(_stand), fallbackHeading);
             int herOrder = _worn != null ? _worn.sortingOrder : _restOrder;
+            EnsureMeshes(hull);
+            PlacePotMesh();
             for (int g = 0; g < _crates.Length; g++)
             {
                 // The crate boxes are stood even while empty: three transforms, and where a crate is drawn is
                 // then always readable (the proofs ask it at any heading).
                 if (_crateBoxes[g] != null)
+                {
                     PlaceCrate(g, boat, hull, fallbackHeading, heading, feet, herOrder);
+                    PlaceCrateMesh(g);
+                }
                 for (int j = 0; j < _crates[g].Length; j++)
                     if (_crates[g][j].enabled)
                         SetWorld(_crates[g][j], DrawnDeckPoint(boat, hull, OnTheSole(_slotDeck[g][j]), fallbackHeading));
@@ -380,7 +393,8 @@ namespace HiddenHarbours.App
             if (box.sprite != facing) box.sprite = facing;
 
             IDeckOccupantSlots slots = hull != null ? hull.DeckOccupants : null;
-            if (!box.enabled || slots == null)
+            // A mesh crate stands in for the picture: the hull draws it, so the picture holds no slot.
+            if (!box.enabled || slots == null || _crateMeshes[g] != null)
             {
                 ReleaseCrateSlot(g);
                 return;
@@ -389,8 +403,122 @@ namespace HiddenHarbours.App
             _crateSlotHost = slots;
             if (_crateSlots[g] < 0) _crateSlots[g] = slots.Claim(_crateBoxes[g]);
             if (_crateSlots[g] < 0) { WriteCrateOccluder(g, 0f, 0f); return; }   // refused: drawn uncut, never half-hidden
-            slots.Set(_crateSlots[g], _crateBoxes[g], sole, true);
+            // The crate's depth is the corner of its footprint nearest the camera, not its middle: the middle
+            // let the planking under its near half cut its near side away, leaving only the lid.
+            slots.Set(_crateSlots[g], _crateBoxes[g], CrateDepthPoint(sole, _def.DeckCrateFootprintMeters, heading), true);
             WriteCrateOccluder(g, slots.OccluderId(_crateSlots[g]), slots.OccluderIdTop);
+        }
+
+        /// <summary>The point a picture crate publishes as its depth on a mesh hull: the corner of its footprint
+        /// nearest the camera at her drawn heading (<see cref="DeckFootprintMath.NearestCorner"/>), or the
+        /// crate's middle when the Def gives it no footprint.</summary>
+        public static Vector3 CrateDepthPoint(Vector3 sole, Vector2 footprintMeters, float drawnHeadingDegrees)
+            => DeckFootprintMath.NearestCorner(sole, footprintMeters, drawnHeadingDegrees);
+
+        // ---- the deck gear as meshes ------------------------------------------------------------------
+
+        /// <summary>The fitting slot a grade's mesh crate hangs in on her hull.</summary>
+        public static string CrateMeshSlot(int grade) => "NpcDeckCrate" + grade;
+
+        /// <summary>The fitting slot the mesh pot at her hauler hangs in.</summary>
+        public const string PotMeshSlot = "NpcDeckPot";
+
+        /// <summary>True while the pot at her hauler is drawn by her hull as a mesh; the presenter then draws no
+        /// pot picture there.</summary>
+        public bool DrawsPotAsMesh => Live(_potMesh);
+
+        /// <summary>True while grade <paramref name="grade"/>'s crate is drawn by her hull as a mesh.</summary>
+        public bool DrawsCrateAsMesh(int grade) =>
+            grade >= 0 && grade < _crateMeshes.Length && Live(_crateMeshes[grade]);
+
+        /// <summary>Whether a pot is at her hauler this frame. Written by the presenter after it has drawn her
+        /// pots; read by <see cref="Place"/>.</summary>
+        public void SetPotAboard(bool aboard) => _potAboard = aboard;
+
+        /// <summary>
+        /// Bolt the crates and the pot to her hull as meshes, once per hull visual: only a MESH hull (one that
+        /// can hide what stands on her, <see cref="IDeckOccupantSlots.Capacity"/> above 0) takes them, and only
+        /// where the Def names a baked mesh. A re-skin that replaces her visual is met by bolting them again.
+        /// </summary>
+        private void EnsureMeshes(IBoatHullPresenter hull)
+        {
+            GameObject host = hull != null && hull.Visual != null ? hull.Visual.gameObject : null;
+            bool mesh = host != null && hull.DeckOccupants != null && hull.DeckOccupants.Capacity > 0;
+            if (!mesh) host = null;
+            if (host == _meshHost && !MeshLost()) return;
+
+            DetachMeshes();
+            _meshHost = host;
+            IHullMeshPresentationService service = HullMeshPresentation.Service;
+            if (host == null || service == null) return;
+
+            for (int g = 0; g < _crateMeshes.Length; g++)
+            {
+                if (_crateBoxes[g] == null || _def.DeckCrateMesh == null) continue;
+                _crateMeshes[g] = service.AttachProp(host, _def.DeckCrateMesh, CrateMeshSlot(g));
+                if (_crateMeshes[g] != null) _crateMeshes[g].Visible = false;
+            }
+            HullPropMeshDef pot = _def.Trap != null ? _def.Trap.PotMesh : null;
+            if (pot != null)
+            {
+                _potMesh = service.AttachProp(host, pot, PotMeshSlot);
+                if (_potMesh != null)
+                {
+                    _potMesh.Visible = false;
+                    _potMesh.LocalRotation = Quaternion.AngleAxis(_def.PotAboardYawDegrees, Vector3.forward);
+                }
+            }
+        }
+
+        /// <summary>A bolted mesh whose hull was rebuilt under it (its renderer destroyed with her old visual).</summary>
+        private bool MeshLost()
+        {
+            if (_potMesh != null && !Live(_potMesh)) return true;
+            for (int g = 0; g < _crateMeshes.Length; g++)
+                if (_crateMeshes[g] != null && !Live(_crateMeshes[g])) return true;
+            return false;
+        }
+
+        private static bool Live(IHullPropRenderer r) => r != null && !(r is Object o && o == null);
+
+        private void DetachMeshes()
+        {
+            IHullMeshPresentationService service = HullMeshPresentation.Service;
+            bool hostAlive = _meshHost != null;
+            for (int g = 0; g < _crateMeshes.Length; g++)
+            {
+                if (_crateMeshes[g] != null && hostAlive) service?.DetachProp(_meshHost, CrateMeshSlot(g));
+                _crateMeshes[g] = null;
+                if (_crateBoxes[g] != null) _crateBoxes[g].forceRenderingOff = false;
+            }
+            if (_potMesh != null && hostAlive) service?.DetachProp(_meshHost, PotMeshSlot);
+            _potMesh = null;
+            _meshHost = null;
+        }
+
+        /// <summary>A grade's mesh crate stands on her sole at its stowing point and is shown while the crate
+        /// holds a keeper; the picture crate keeps its place and its enabled state (what is aboard is still
+        /// readable) but draws nothing.</summary>
+        private void PlaceCrateMesh(int g)
+        {
+            SpriteRenderer box = _crateBoxes[g];
+            IHullPropRenderer mesh = _crateMeshes[g];
+            if (!Live(mesh))
+            {
+                if (box.forceRenderingOff) box.forceRenderingOff = false;
+                return;
+            }
+            mesh.FitmentOffsetMeters = OnTheSole(_crateStand[g]);
+            if (mesh.Visible != box.enabled) mesh.Visible = box.enabled;
+            if (!box.forceRenderingOff) box.forceRenderingOff = true;
+        }
+
+        /// <summary>The mesh pot lies at her hauler, on her sole, while a pot is aboard.</summary>
+        private void PlacePotMesh()
+        {
+            if (!Live(_potMesh)) return;
+            _potMesh.FitmentOffsetMeters = OnTheSole(_rail);
+            if (_potMesh.Visible != _potAboard) _potMesh.Visible = _potAboard;
         }
 
         /// <summary>The crate picture for a drawn hull heading: the deck sheet's facing nearest it, else the

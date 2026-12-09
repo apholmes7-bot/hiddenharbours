@@ -114,5 +114,19 @@
     return out;
   }
 
-  root.DeckCrate = { W, H, cx, cy, PX_PER_M: S, FACINGS, DIMS, RAMPS, render, sheet };
+  // THE MESH CONTRACT. On a mesh hull the crate is not a picture at all: the same faces become a hull
+  // fitting drawn in the hull's own facet pass (RigPropMeshBaker, via DeckGearMeshFleet), so it turns with
+  // her at every heading, takes her key light and is hidden by her bulwark pixel for pixel. These are the
+  // turntable's own shading constants and this rig's own material table, exported so the mesh bake reads
+  // them straight off this global with nothing shimmed. Faces are in the crate's model frame: x across the
+  // boat, y along her, z up from the sole, origin on the sole under the crate's centre. Adding these
+  // changes no pixel of the sheet.
+  const MATS = { WOOD: { ramp: RAMPS.WOOD, off: 0 }, GAP: { ramp: RAMPS.GAP, off: 0 }, POST: { ramp: RAMPS.POST, off: 0 } };
+  const faces = () => (_faces || (_faces = crate())).map((f) => Object.assign({}, f));
+  const origin = () => [0, 0, 0];
+  const footprint = () => [DIMS.length, DIMS.width];
+
+  root.DeckCrate = { W, H, cx, cy, PX_PER_M: S, FACINGS, DIMS, RAMPS, render, sheet,
+    MATS, faces, origin, footprint, pivot: { x: cx, y: cy }, PX: S,
+    GAIN: K.GAIN, BIAS: K.BIAS, LN: K.LN, BAYER: K.BAYER, defaultElev: K.DEFAULT_ELEV, KEY: '#101a19' };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -240,6 +240,23 @@ namespace HiddenHarbours.Fishing
                  "crates on deck use LandingCrateSprite at every heading.")]
         public Sprite[] DeckCrateFacings = Array.Empty<Sprite>();
 
+        [Tooltip("Her deck crates as a MESH on her mesh hull: the deck-crate rig baked as a hull fitting (Hidden " +
+                 "Harbours > Art > Bake Deck Gear Meshes). Drawn in her own facet pass, so a crate turns with her at " +
+                 "every heading, takes her key light and is hidden by her bulwark and wheelhouse pixel for pixel. " +
+                 "Empty, or on a sprite hull, = the DeckCrateFacings pictures above.")]
+        public HiddenHarbours.Core.HullPropMeshDef DeckCrateMesh;
+
+        [Tooltip("The crate's footprint, metres across her hull (x) and along it (y): the deck-crate rig's DIMS " +
+                 "(length x width). A picture crate publishes the corner of this footprint nearest the camera as its " +
+                 "depth on a mesh hull, so the planking under the crate does not cut its near side away. (0, 0) = the " +
+                 "middle of the crate, the rule a standing figure uses.")]
+        public Vector2 DeckCrateFootprintMeters;
+
+        [Tooltip("How the pot lies at her hauler while it is aboard, degrees turned from square across her hull " +
+                 "(the trap rig's long side runs across): 90 lays it fore and aft along her rail. Read only when the " +
+                 "pot is drawn as a mesh (TrapDef.PotMesh).")]
+        public float PotAboardYawDegrees = 90f;
+
         [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 
