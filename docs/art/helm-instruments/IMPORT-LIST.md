@@ -3,6 +3,19 @@
 For the local team with the editor. Nothing here has been imported, opened in Unity, or wired to code.
 These are source PNGs plus a JSON record per piece. Every step below is still to do.
 
+**Re-import after the in-game look (9 December).** These pieces changed after the first import, and their
+sheets and JSON must be brought in again:
+
+- `tach`, `tach_twin` and `fuel`: numerals on the scale (0 to 6; E and F).
+- `tach`, `tach_twin`, `fuel`, `speed`, `wind_speed`, `wind`, `compass` and `compass_white`: the dials now fill
+  their housings. The needle and card cells grow (see §1), so their `at`, `pivot` and cell sizes in the
+  JSON change. Re-slice from the JSON, not from the old grid.
+- Every needle is now three pixels wide. The gauges' needles are red-orange at night, so `temp_oil`,
+  `hauler` and `winch` change too, though their cells do not. The autopilot's rudder needle and the
+  portable tank's needle are three pixels wide as well and keep their colours; their cells do not change.
+
+Uncompressed, the kit goes from 69.5 MB to 77.6 MB.
+
 ## 1. Where the files go
 
 Copy each piece's sheets from `docs/art/helm-instruments/sheets/` into its own folder under
@@ -13,10 +26,10 @@ JSON beside the art, or turn it into a Def (see §4).
 |---|---|---|
 | `autopilot` | `Assets/_Project/Art/UI/Helm/Instruments/Autopilot/` | `autopilot_body.png`, `autopilot_overlay.png`: cell 112×144, 4 across<br>`autopilot_course_knob.png`: cell 47×47, 36 frames, day and night rows<br>`autopilot_rudder_needle.png`: cell 84×32, 15 frames, day and night rows<br>`autopilot_mode_lever.png`: cell 14×32, 2 frames<br>`autopilot_mode_lamp.png`: cell 17×17, 2 frames |
 | `cap` | `Assets/_Project/Art/UI/Helm/Instruments/Cap/` | `cap_body.png`, `cap_overlay.png`: cell 16×144, 4 across |
-| `compass` | `Assets/_Project/Art/UI/Helm/Instruments/Compass/` | `compass_body.png`, `compass_overlay.png`: cell 112×144, 4 across<br>`compass_card.png`: cell 65×65, 72 frames (31 across, 3 lines per state), day and night rows<br>`compass_card_unlit.png`: cell 65×65, 72 frames (31 across, 3 lines per state) |
-| `compass_white` | `Assets/_Project/Art/UI/Helm/Instruments/CompassWhite/` | `compass_white_body.png`, `compass_white_overlay.png`: cell 112×144, 4 across<br>`compass_white_card.png`: cell 65×65, 72 frames (31 across, 3 lines per state), day and night rows<br>`compass_white_card_unlit.png`: cell 65×65, 72 frames (31 across, 3 lines per state) |
+| `compass` | `Assets/_Project/Art/UI/Helm/Instruments/Compass/` | `compass_body.png`, `compass_overlay.png`: cell 112×144, 4 across<br>`compass_card.png`: cell 85×85, 72 frames (24 across, 3 lines per state), day and night rows<br>`compass_card_unlit.png`: cell 85×85, 72 frames (24 across, 3 lines per state) |
+| `compass_white` | `Assets/_Project/Art/UI/Helm/Instruments/CompassWhite/` | `compass_white_body.png`, `compass_white_overlay.png`: cell 112×144, 4 across<br>`compass_white_card.png`: cell 85×85, 72 frames (24 across, 3 lines per state), day and night rows<br>`compass_white_card_unlit.png`: cell 85×85, 72 frames (24 across, 3 lines per state) |
 | `dory_tiller` | `Assets/_Project/Art/UI/Helm/Instruments/DoryTiller/` | `dory_tiller_body.png`, `dory_tiller_overlay.png`: cell 179×216, 4 across (empty: everything leans)<br>`dory_tiller_arm.png`: cell 179×216, 9 frames (one per lean), day and night rows; each frame has its own pivot (`pivot_each`)<br>`dory_tiller_arm_broken.png`: cell 179×216, 9 frames, the same pivots<br>`dory_tiller_throttle_seg.png`: cell 13×13, 72 stamps (9 leans × 8 segments), placed by `at_each`<br>`dory_tiller_run_lamps.png`: cell 17×13, 9 stamps (one per lean), placed by `at_each` |
-| `fuel` | `Assets/_Project/Art/UI/Helm/Instruments/Fuel/` | `fuel_body.png`, `fuel_overlay.png`: cell 88×144, 4 across<br>`fuel_needle.png`: cell 55×55, 25 frames, day and night rows<br>`fuel_lamp.png`: cell 17×17, 1 frame |
+| `fuel` | `Assets/_Project/Art/UI/Helm/Instruments/Fuel/` | `fuel_body.png`, `fuel_overlay.png`: cell 88×144, 4 across<br>`fuel_needle.png`: cell 63×63, 25 frames, day and night rows<br>`fuel_lamp.png`: cell 17×17, 1 frame |
 | `gear` | `Assets/_Project/Art/UI/Helm/Instruments/Gear/` | `gear_body.png`, `gear_overlay.png`: cell 24×144, 4 across<br>`gear_lit.png`: cell 14×20, 3 frames |
 | `hauler` | `Assets/_Project/Art/UI/Helm/Instruments/Hauler/` | `hauler_body.png`, `hauler_overlay.png`: cell 88×144, 4 across<br>`hauler_lever.png`: cell 28×104, 9 frames, day and night rows<br>`hauler_needle.png`: cell 27×27, 21 frames, day and night rows<br>`hauler_pto_lamp.png`: cell 17×17, 1 frame |
 | `lever` | `Assets/_Project/Art/UI/Helm/Instruments/Lever/` | `lever_body.png`, `lever_overlay.png`: cell 96×144, 4 across<br>`lever_lever_chrome.png`: cell 96×144, 25 frames (21 across, 2 lines per state), day and night rows<br>`lever_lever_graphite.png`: cell 96×144, 25 frames (21 across, 2 lines per state), day and night rows |
@@ -27,10 +40,10 @@ JSON beside the art, or turn it into a Def (see §4).
 | `punt_tiller` | `Assets/_Project/Art/UI/Helm/Instruments/PuntTiller/` | `punt_tiller_body.png`, `punt_tiller_overlay.png`: cell 195×228, 4 across (empty: everything leans)<br>`punt_tiller_arm.png`: cell 195×228, 9 frames (one per lean), day and night rows; each frame has its own pivot (`pivot_each`)<br>`punt_tiller_arm_broken.png`: cell 195×228, 9 frames, the same pivots<br>`punt_tiller_throttle_seg.png`: cell 14×14, 72 stamps (9 leans × 8 segments), placed by `at_each`<br>`punt_tiller_run_lamps.png`: cell 28×21, 9 stamps (one per lean), placed by `at_each` |
 | `radar` | `Assets/_Project/Art/UI/Helm/Instruments/Radar/` | `radar_body.png`, `radar_overlay.png`: cell 112×144, 4 across<br>`radar_sweep.png`: cell 67×67, 48 frames (30 across, 2 lines per state), day and night rows<br>`radar_echo.png`: cell 5×5, 4 frames, day and night rows<br>`radar_range_knob.png`: cell 15×15, 6 frames, day and night rows<br>`radar_power_lamp.png`: cell 7×7, 1 frame |
 | `sounder` | `Assets/_Project/Art/UI/Helm/Instruments/Sounder/` | `sounder_body.png`, `sounder_overlay.png`: cell 112×144, 4 across<br>`sounder_range_knob.png`: cell 19×19, 3 frames, day and night rows<br>`sounder_range_lamp.png`: cell 11×11, 3 frames<br>`sounder_alarm_lamp.png`: cell 13×13, 1 frame<br>`sounder_echo_rock.png`: cell 148×40, 1 frame<br>`sounder_echo2_rock.png`: cell 148×40, 1 frame<br>`sounder_echo_sand.png`: cell 148×40, 1 frame<br>`sounder_echo2_sand.png`: cell 148×40, 1 frame<br>`sounder_echo_mud.png`: cell 148×40, 1 frame<br>`sounder_screen.png`: cell 74×84, 15 frames |
-| `speed` | `Assets/_Project/Art/UI/Helm/Instruments/Speed/` | `speed_body.png`, `speed_overlay.png`: cell 88×144, 4 across<br>`speed_needle.png`: cell 59×59, 41 frames (34 across, 2 lines per state), day and night rows |
+| `speed` | `Assets/_Project/Art/UI/Helm/Instruments/Speed/` | `speed_body.png`, `speed_overlay.png`: cell 88×144, 4 across<br>`speed_needle.png`: cell 63×63, 41 frames (32 across, 2 lines per state), day and night rows |
 | `switches` | `Assets/_Project/Art/UI/Helm/Instruments/Switches/` | `switches_body.png`, `switches_overlay.png`: cell 112×144, 4 across<br>`switches_rocker.png`: cell 42×22, 25 frames, day and night rows |
-| `tach` | `Assets/_Project/Art/UI/Helm/Instruments/Tach/` | `tach_body.png`, `tach_overlay.png`: cell 112×144, 4 across<br>`tach_needle.png`: cell 71×71, 49 frames (28 across, 2 lines per state), day and night rows |
-| `tach_twin` | `Assets/_Project/Art/UI/Helm/Instruments/TachTwin/` | `tach_twin_body.png`, `tach_twin_overlay.png`: cell 88×144, 4 across<br>`tach_twin_needle_port.png`: cell 43×43, 33 frames, day and night rows<br>`tach_twin_needle_stbd.png`: cell 43×43, 33 frames, day and night rows |
+| `tach` | `Assets/_Project/Art/UI/Helm/Instruments/Tach/` | `tach_body.png`, `tach_overlay.png`: cell 112×144, 4 across<br>`tach_needle.png`: cell 87×87, 49 frames (23 across, 3 lines per state), day and night rows |
+| `tach_twin` | `Assets/_Project/Art/UI/Helm/Instruments/TachTwin/` | `tach_twin_body.png`, `tach_twin_overlay.png`: cell 88×144, 4 across<br>`tach_twin_needle_port.png`: cell 49×49, 33 frames, day and night rows<br>`tach_twin_needle_stbd.png`: cell 49×49, 33 frames, day and night rows |
 | `tanks` | `Assets/_Project/Art/UI/Helm/Instruments/Tanks/` | `tanks_body.png`, `tanks_overlay.png`: cell 64×144, 4 across<br>`tanks_bar_0.png`: cell 8×80, 17 frames, day and night rows<br>`tanks_bar_1.png`: cell 8×80, 17 frames, day and night rows<br>`tanks_bar_2.png`: cell 8×80, 17 frames, day and night rows |
 | `telegraph` | `Assets/_Project/Art/UI/Helm/Instruments/Telegraph/` | `telegraph_body.png`, `telegraph_overlay.png`: cell 88×144, 4 across<br>`telegraph_handle.png`: cell 20×144, 7 frames, day and night rows<br>`telegraph_order_lamp.png`: cell 18×9, 7 frames |
 | `temp_oil` | `Assets/_Project/Art/UI/Helm/Instruments/TempOil/` | `temp_oil_body.png`, `temp_oil_overlay.png`: cell 64×144, 4 across<br>`temp_oil_needle_temp.png`: cell 41×41, 17 frames, day and night rows<br>`temp_oil_needle_oil.png`: cell 41×41, 17 frames, day and night rows |
@@ -39,8 +52,8 @@ JSON beside the art, or turn it into a Def (see §4).
 | `warn_lamps` | `Assets/_Project/Art/UI/Helm/Instruments/WarnLamps/` | `warn_lamps_body.png`, `warn_lamps_overlay.png`: cell 64×144, 4 across<br>`warn_lamps_lit.png`: cell 19×19, 6 frames |
 | `wheel` | `Assets/_Project/Art/UI/Helm/Instruments/Wheel/` | `wheel_body.png`, `wheel_overlay.png`: cell 256×144, 4 across<br>`wheel_spokes.png`: cell 256×144, 24 frames (8 across, 3 lines per state), day and night rows<br>`wheel_king.png`: cell 32×32, 192 frames (64 across, 3 lines per state), day and night rows |
 | `winch` | `Assets/_Project/Art/UI/Helm/Instruments/Winch/` | `winch_body.png`, `winch_overlay.png`: cell 112×144, 4 across<br>`winch_lever_port.png`: cell 28×104, 9 frames, day and night rows<br>`winch_lever_stbd.png`: cell 28×104, 9 frames, day and night rows<br>`winch_needle.png`: cell 27×27, 21 frames, day and night rows<br>`winch_pto_lamp.png`: cell 17×17, 1 frame |
-| `wind` | `Assets/_Project/Art/UI/Helm/Instruments/Wind/` | `wind_body.png`, `wind_overlay.png`: cell 112×144, 4 across<br>`wind_needle.png`: cell 67×67, 72 frames (30 across, 3 lines per state), day and night rows |
-| `wind_speed` | `Assets/_Project/Art/UI/Helm/Instruments/WindSpeed/` | `wind_speed_body.png`, `wind_speed_overlay.png`: cell 88×144, 4 across<br>`wind_speed_needle.png`: cell 59×59, 41 frames (34 across, 2 lines per state), day and night rows |
+| `wind` | `Assets/_Project/Art/UI/Helm/Instruments/Wind/` | `wind_body.png`, `wind_overlay.png`: cell 112×144, 4 across<br>`wind_needle.png`: cell 87×87, 72 frames (23 across, 4 lines per state), day and night rows |
+| `wind_speed` | `Assets/_Project/Art/UI/Helm/Instruments/WindSpeed/` | `wind_speed_body.png`, `wind_speed_overlay.png`: cell 88×144, 4 across<br>`wind_speed_needle.png`: cell 63×63, 41 frames (32 across, 2 lines per state), day and night rows |
 
 ## 2. Import settings
 

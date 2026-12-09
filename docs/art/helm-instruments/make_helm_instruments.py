@@ -35,8 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from helmpx import (AMB, BRASS, CHR, ECHO, GRAPH, GREEN, LCD, LITEF, PAPER, PHO, PLATE, POP, RED,  # noqa: E402
-                    GOLD, RUBBER, RUBBER_W, SEA, STEEL, TANK, WATER, WHT, Canvas, dirv, icon, lit, rsnap,
-                    snap, snap_np, step)
+                    GOLD, RUBBER, RUBBER_W, SEA, STEEL, TANK, WATER, WHT, Canvas, dirv, icon, label, label_size,
+                    lit, rsnap, snap, snap_np, step)
 
 H = 144
 INSET_X, INSET_Y, RADIUS, RIM = 4, 8, 6, 2
@@ -192,11 +192,18 @@ def knob(cv, cx, cy, r, ang, night, pointer=True, ramp=RUBBER, knurl=True, ptr_c
 # =============================================================================================
 # round gauges (tach, fuel, temp, oil, speed, wind speed, hydraulic, rudder)
 # =============================================================================================
+# the needle: three pixels wide (two or more across it at any angle, at the band's 1080p scale), orange by day;
+# at night a red-orange, so it stands apart from the amber ticks and numerals instead of matching them
+NEEDLE = {'day': POP['orange'], 'night': RED[4]}
+
+
 class Gauge:
     def __init__(self, cx, cy, R, a0, a1, majors, minors, zones=(), sym=None, sym_dy=None,
-                 thick_ends=(), frames=33, needle_len=None, tail=5, needle_w=2, bezel_zones=()):
+                 thick_ends=(), frames=33, needle_len=None, tail=5, needle_w=3, bezel_zones=(), labels=(),
+                 label_font='4x7'):
         self.cx, self.cy, self.R = cx, cy, R
         self.bezel_zones = bezel_zones   # (t0, t1, 'green'|'amber'|'red'): paint on the bezel over the scale
+        self.labels, self.label_font = labels, label_font   # (t, text): numerals inside the major ticks
         self.a0, self.a1 = a0, a1
         self.majors, self.minors = majors, minors
         self.zones = zones           # (t0, t1, 'red'|'green'|'amber')
@@ -245,6 +252,15 @@ class Gauge:
                 ri = ro - (4 if (heavy or major) else 2)
             cv.stroke(cx + dx * ri, cy + dy * ri, cx + dx * ro, cy + dy * ro, 2 if heavy else 1,
                       maj if (major or heavy) else mnr)
+        # numerals inside the major ticks, in the major ticks' colour, each set in from its tick by its own
+        # extent along the radius so a wide glyph at the side sits as far in as a tall one at the top
+        major_in = ro - (4 if self.R < 22 else 5)
+        for t, text in self.labels:
+            dx, dy = dirv(self.angle(t))
+            gw, gh = label_size(text, self.label_font)
+            r = major_in - 2 - (abs(dx) * gw + abs(dy) * gh) / 2.0
+            label(cv, text, int(rsnap(cx + 0.5 + dx * r - gw / 2.0)), int(rsnap(cy + 0.5 + dy * r - gh / 2.0)), maj,
+                  self.label_font)
         if self.sym:
             icon(cv, self.sym, cx, cy + self.sym_dy, AMB[6] if night and not dead else CHR[3], centre=True)
 
@@ -265,9 +281,9 @@ class Gauge:
             mid = (ox + dx * L * 0.6, oy + dy * L * 0.6)
             bx, by = dirv(a + bent)
             tip = (mid[0] + bx * L * 0.4, mid[1] + by * L * 0.4)
-            cv.stroke(mid[0], mid[1], tip[0], tip[1], self.needle_w, AMB[8] if night else POP['orange'])
+            cv.stroke(mid[0], mid[1], tip[0], tip[1], self.needle_w, NEEDLE['night' if night else 'day'])
             tip = mid
-        col = AMB[8] if night else POP['orange']
+        col = NEEDLE['night' if night else 'day']
         cv.stroke(ox - dx * self.tail, oy - dy * self.tail, tip[0], tip[1], self.needle_w, col)
         hub = max(2, self.R // 12)
         cv.circle(ox, oy, hub, CHR[3] if not night else CHR[2])
@@ -276,8 +292,9 @@ class Gauge:
         return cv
 
     def glint(self, cv, night):
-        """Glass glint, upper left on the glass, two short stepped strokes."""
-        if night:
+        """Glass glint, upper left on the glass, two short stepped strokes. Left off a face with numerals:
+        there it sits in the tick band and reads as a stray tick."""
+        if night or self.labels:
             return
         r = self.face_r - 3
         for a, L in ((-50, 5), (-38, 2)):
@@ -407,7 +424,8 @@ def gauge_piece(key, name, w, g, value, extra_meta, lamp=None):
            'the needle is drawn at each angle on the grid (the rigs redraw it per repaint; this is that, pre-made)',
            value, pivot=[g.face_r, g.face_r], sweep_deg=[g.a0, g.a1],
            procedural={'pivot_in_piece': [g.cx, g.cy], 'length': g.needle_len, 'tail': g.tail, 'width': g.needle_w,
-                       'colour_day': '#e07b27', 'colour_night': '#ffe0a0', 'line': 'the rigs\' thickLine'},
+                       'colour_day': '#%02x%02x%02x' % tuple(NEEDLE['day'][:3]),
+                       'colour_night': '#%02x%02x%02x' % tuple(NEEDLE['night'][:3]), 'line': 'the kit\'s stroke'},
            off_frame=0, broken='drawn into the broken overlay (bent, stuck); show no needle frame')
     if lamp:
         cxl, cyl, rl, fam, sym = lamp
@@ -418,29 +436,28 @@ def gauge_piece(key, name, w, g, value, extra_meta, lamp=None):
 
 
 def make_tach():
-    g = Gauge(56, 70, 40, -120, 120, majors=7, minors=2, zones=((0.82, 1.0, 'red'),), sym='engine',
-              thick_ends=(0.0,), frames=49)
+    g = Gauge(56, 70, 48, -120, 120, majors=6, minors=2, zones=((5 / 6.0, 1.0, 'red'),), sym='engine',
+              thick_ends=(0.0,), frames=49, labels=[(i / 6.0, str(i)) for i in range(7)])
     p = gauge_piece('tach', 'Tachometer (engine revs)', 112, g, 'rpm 0..1 (HelmBandController feeds it today)', {
         'replaces': 'the tach crop of the dash chrome (numerals and the word RPM; on the Cape X100)',
-        'reads': 'needle against seven major ticks, red zone at the top of the range, engine symbol on the face'})
+        'reads': 'needle against the numerals 0 to 6 (thousands of rpm) on seven major ticks, red zone from 5 to 6, '
+                 'engine symbol on the face'})
     return p
 
 
 def make_tach_twin():
     """Two engines on one face pair (twin outboards, twin diesels): port above, starboard below."""
     p = Piece('tach_twin', 'Twin tachometers (port and starboard engines)', 88)
-    gs = [Gauge(44, 42, 26, -120, 120, majors=7, minors=1, zones=((0.82, 1.0, 'red'),), thick_ends=(0.0,), frames=33,
-                tail=3),
-          Gauge(44, 102, 26, -120, 120, majors=7, minors=1, zones=((0.82, 1.0, 'red'),), thick_ends=(0.0,), frames=33,
-                tail=3)]
+    gs = [Gauge(44, cy, 29, -120, 120, majors=6, minors=1, zones=((5 / 6.0, 1.0, 'red'),), thick_ends=(0.0,), frames=33,
+                tail=3, labels=[(i / 6.0, str(i)) for i in range(7)], label_font='3x5') for cy in (41, 101)]
     for s in STATES:
         night = s == 'night'
         housing(p.body[s], night)
         for g in gs:
             g.face(p.body[s], night, dead=(s in ('off', 'broken')))
         # port and starboard: a red dot left, a green dot right of the two faces (position and colour)
-        p.body[s].circle(12, 42, 2, RED[3])
-        p.body[s].circle(76, 102, 2, GREEN[2])
+        p.body[s].circle(11, 41, 2, RED[3])
+        p.body[s].circle(77, 101, 2, GREEN[2])
     for g in gs:
         g.glint(p.overlay['day'], False)
         g.glint(p.overlay['off'], False)
@@ -458,11 +475,12 @@ def make_tach_twin():
 
 
 def make_fuel():
-    g = Gauge(44, 62, 32, -50, 50, majors=4, minors=2, zones=((0.0, 0.18, 'red'),), sym='fuel', sym_dy=14,
-              thick_ends=(0.0, 1.0), frames=25, tail=6)
+    g = Gauge(44, 60, 36, -50, 50, majors=4, minors=2, zones=((0.0, 0.18, 'red'),), sym='fuel', sym_dy=15,
+              thick_ends=(0.0, 1.0), frames=25, tail=6, labels=[(0.0, 'E'), (1.0, 'F')])
     p = gauge_piece('fuel', 'Fuel gauge with low-fuel lamp', 88, g, 'fuel 0..1 from the real tank (TryReadFuel)', {
         'replaces': 'the fuel crop of the dash chrome (letters E, F and FUEL)',
-        'reads': 'needle over a 100 degree arc: red band and heavy tick at empty, heavy tick at full; the amber '
+        'reads': 'needle over a 100 degree arc, E and F at its ends: red band and heavy tick at empty, heavy tick at '
+                 'full; the amber '
                  'lamp below (pump symbol) lights below an eighth and blinks with the band\'s blink phase',
         'lamp_value': 'low fuel (fuel < 0.13, the rigs\' telltale), blink with the shared blink phase'},
         lamp=(44, 114, 8, 'amber', 'fuel'))
@@ -500,14 +518,14 @@ def make_temp_oil():
 
 
 def make_speed():
-    g = Gauge(44, 70, 34, -120, 120, majors=4, minors=5, sym='speed', sym_dy=13, thick_ends=(0.0,), frames=41)
+    g = Gauge(44, 70, 36, -120, 120, majors=4, minors=5, sym='speed', sym_dy=15, thick_ends=(0.0,), frames=41)
     return gauge_piece('speed', 'Speed log (knotmeter)', 88, g, 'speed 0..1 of the face (0..20 kn suggested; '
                        'BoatKinematics.SpeedOverGround)', {
                            'reads': 'needle against four majors with minors between; boat-and-wake symbol on the face'})
 
 
 def make_wind_speed():
-    g = Gauge(44, 70, 34, -120, 120, majors=6, minors=2, sym='cups', sym_dy=13, thick_ends=(0.0,), frames=41,
+    g = Gauge(44, 70, 36, -120, 120, majors=6, minors=2, sym='cups', sym_dy=15, thick_ends=(0.0,), frames=41,
               bezel_zones=((0.0, 0.45, 'green'), (0.45, 0.75, 'amber'), (0.75, 1.0, 'red')))
     return gauge_piece('wind_speed', 'Wind speed (anemometer dial)', 88, g, 'apparent wind speed 0..1 of the face '
                        '(0..60 kn suggested; HelmWindReading.ApparentKn)', {
@@ -1354,7 +1372,7 @@ def make_radar():
 # 8. compass (wordless card)
 # =============================================================================================
 CP_C = (56, 72)
-CP_R = 32           # the band's flush box is 80 x 80 (HelmBandGeometry.FlushW): bezel 38, card 32
+CP_R = 42           # bezel 48, well 43, card 42: the bowl fills the 112 px housing's face, as the gauges do
 
 
 def compass_card(heading, night=False, dark=False, white=False):
@@ -1378,9 +1396,9 @@ def compass_card(heading, night=False, dark=False, white=False):
         b = k * 5 - heading
         dx, dy = dirv(b)
         if k % 18 == 0:
-            L, w = 9, 2
+            L, w = 11, 2
         elif k % 9 == 0:
-            L, w = 6, 2
+            L, w = 8, 2
         elif k % 2 == 0:
             # every 10 degrees: a 2x2 block on the rim, the same shape at every heading, so the ring does
             # not shimmer as the card turns (a one-pixel diagonal re-steps every frame). The two either
@@ -1399,18 +1417,18 @@ def compass_card(heading, night=False, dark=False, white=False):
         b = q * 90 - heading
         dx, dy = dirv(b)
         px_, py_ = dirv(b + 90)
-        tip = (cx + dx * 20, cy + dy * 20)
-        c.poly([tip, (cx + px_ * 3, cy + py_ * 3), (cx, cy), (cx - px_ * 3, cy - py_ * 3)], rose)
+        tip = (cx + dx * 26, cy + dy * 26)
+        c.poly([tip, (cx + px_ * 4, cy + py_ * 4), (cx, cy), (cx - px_ * 4, cy - py_ * 4)], rose)
     # north: a filled red arrowhead (shape, so it reads at night too)
     dx, dy = dirv(-heading)
     px_, py_ = dirv(-heading + 90)
     tip = (cx + dx * (CP_R - 2), cy + dy * (CP_R - 2))
-    base = (cx + dx * (CP_R - 15), cy + dy * (CP_R - 15))
-    c.poly([tip, (base[0] + px_ * 5, base[1] + py_ * 5), (cx + dx * (CP_R - 12), cy + dy * (CP_R - 12)),
-            (base[0] - px_ * 5, base[1] - py_ * 5)], north)
-    c.circle(cx, cy, 2, mnr if not white else maj)
+    base = (cx + dx * (CP_R - 19), cy + dy * (CP_R - 19))
+    c.poly([tip, (base[0] + px_ * 6, base[1] + py_ * 6), (cx + dx * (CP_R - 15), cy + dy * (CP_R - 15)),
+            (base[0] - px_ * 6, base[1] - py_ * 6)], north)
+    c.circle(cx, cy, 3, mnr if not white else maj)
     # fixed: the lubber line at the top, drawn into every frame so it is always over the card
-    c.rect(cx - 1, 0, 2, 9, RED[3] if not night else RED[5])
+    c.rect(cx - 1, 0, 2, 11, RED[3] if not night else RED[5])
     c.rect(cx - 2, 0, 4, 2, RED[3] if not night else RED[5])
     return c
 
@@ -1426,28 +1444,28 @@ def make_compass(white=False):
         cv = p.body[s]
         housing(cv, night)
         if white:   # gelcoat bezel, lit top half, as compassRig.js paintFlush
-            cv.shaded_disc(cx, cy, 38, WHT, convex=True, ri=33, lo=0.0, hi=0.45 if night else 1.0)
+            cv.shaded_disc(cx, cy, 48, WHT, convex=True, ri=43, lo=0.0, hi=0.45 if night else 1.0)
             well = RED[1] if night else WHT[0]
         else:
-            bezel(cv, cx, cy, 38, 33, night)
+            bezel(cv, cx, cy, 48, 43, night)
             well = RUBBER[1] if night else RUBBER[2]
         # the well the card floats in: one mid tone between bezel and card, never a near-black keyline
-        cv.circle(cx, cy, 33, well)
+        cv.circle(cx, cy, 43, well)
         for k in range(4):
             dx, dy = dirv(45 + k * 90)
-            screw(cv, int(rsnap(cx + dx * 35.5)), int(rsnap(cy + dy * 35.5)), 2)
+            screw(cv, int(rsnap(cx + dx * 45.5)), int(rsnap(cy + dy * 45.5)), 2)
     glint = WHT[5] if white else GRAPH[3]
     for s in ('day', 'off'):
         ov = p.overlay[s]
-        ov.thick_line(cx - 20, cy - 18, cx - 13, cy - 25, 1, glint)
-        ov.rect(cx - 23, cy - 14, 1, 2, glint)
+        ov.thick_line(cx - 25, cy - 23, cx - 16, cy - 32, 1, glint)
+        ov.rect(cx - 29, cy - 18, 1, 2, glint)
     ov = p.overlay['broken']
     # a bubble in the fluid, top right (a dark rim and a bright catch-light, so it reads on either card),
     # and a cracked dome
-    ov.ring(cx + 13, cy - 13, 6, 5, GRAPH[3])
-    ov.px(cx + 10, cy - 16, CHR[5])
-    ov.px(cx + 11, cy - 16, CHR[5])
-    crack(ov, cx - 28, cy + 6, cx + 24, cy + 18, seed=360, colour=POP['crack'] if not white else GRAPH[3],
+    ov.ring(cx + 16, cy - 16, 6, 5, GRAPH[3])
+    ov.px(cx + 13, cy - 19, CHR[5])
+    ov.px(cx + 14, cy - 19, CHR[5])
+    crack(ov, cx - 35, cy + 8, cx + 30, cy + 22, seed=360, colour=POP['crack'] if not white else GRAPH[3],
           shadow=RUBBER[0] if not white else WHT[1])
     n = 72
     p.part('card', [compass_card(k * 5, white=white) for k in range(n)],
@@ -1487,7 +1505,7 @@ def rudder_needle(t, night):
     ox, oy = 42, 34
     a = t * 60.0
     dx, dy = dirv(a)
-    c.thick_line(ox, oy, ox + dx * 30, oy + dy * 30, 1, AMB[8] if night else CHR[5])
+    c.stroke(ox, oy, ox + dx * 30, oy + dy * 30, 3, AMB[8] if night else CHR[5])   # 3 wide, as the gauges' needles
     return c
 
 
@@ -1908,7 +1926,7 @@ def tank_needle(t, night):
     c = Canvas(21, 21)
     a = -60 + 120 * t
     dx, dy = dirv(a)
-    c.thick_line(10, 13, 10 + dx * 9, 13 + dy * 9, 1, POP['lum'] if night else RUBBER[0])
+    c.stroke(10, 13, 10 + dx * 9, 13 + dy * 9, 3, POP['lum'] if night else RUBBER[0])   # 3 wide, as the gauges' needles
     c.circle(10, 13, 1, RUBBER[0])
     return c
 
@@ -2560,8 +2578,8 @@ def make_lever():
 def make_wind():
     """The wind dial's band piece without its drum digits: apparent wind angle only (the speed is the
     wind_speed piece's), red to port and green to starboard, brighter in the close-hauled sectors."""
-    g = Gauge(56, 72, 38, -180, 180, majors=12, minors=3, zones=((0.0, 0.5, 'red'), (0.5, 1.0, 'green')), frames=72,
-              tail=8)
+    g = Gauge(56, 72, 48, -180, 180, majors=12, minors=3, zones=((0.0, 0.5, 'red'), (0.5, 1.0, 'green')), frames=72,
+              tail=10)
     p = Piece('wind', 'Wind dial, redrawn without digits (apparent wind angle)', 112)
     for s in STATES:
         night = s == 'night'
@@ -2578,7 +2596,7 @@ def make_wind():
         if dead:
             hull = GRAPH[2]
         cx, cy = g.cx, g.cy
-        cv.poly([(cx, cy - 13), (cx + 5, cy - 5), (cx + 5, cy + 9), (cx - 5, cy + 9), (cx - 5, cy - 5)], hull)
+        cv.poly([(cx, cy - 16), (cx + 6, cy - 6), (cx + 6, cy + 11), (cx - 6, cy + 11), (cx - 6, cy - 6)], hull)
     g.glint(p.overlay['day'], False)
     g.glint(p.overlay['off'], False)
     crack(p.overlay['broken'], g.cx - g.face_r + 4, g.cy - 8, g.cx + g.face_r - 6, g.cy + g.face_r - 10, seed=4404)

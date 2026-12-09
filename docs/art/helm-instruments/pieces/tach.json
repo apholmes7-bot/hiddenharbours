@@ -40,18 +40,18 @@
     {
       "name": "needle",
       "at": [
-        21,
-        35
+        13,
+        27
       ],
       "cell": [
-        71,
-        71
+        87,
+        87
       ],
       "drive": "frame strip: frame = round(value01 * (frames - 1)); the needle is drawn at each angle on the grid (the rigs redraw it per repaint; this is that, pre-made)",
       "value": "rpm 0..1 (HelmBandController feeds it today)",
       "pivot": [
-        35,
-        35
+        43,
+        43
       ],
       "sweep_deg": [
         -120,
@@ -62,19 +62,19 @@
           56,
           70
         ],
-        "length": 31,
+        "length": 39,
         "tail": 5,
-        "width": 2,
+        "width": 3,
         "colour_day": "#e07b27",
-        "colour_night": "#ffe0a0",
-        "line": "the rigs' thickLine"
+        "colour_night": "#ff6f5c",
+        "line": "the kit's stroke"
       },
       "off_frame": 0,
       "broken": "drawn into the broken overlay (bent, stuck); show no needle frame",
       "sheet": "sheets/tach_needle.png",
       "frames": 49,
-      "columns": 28,
-      "lines_per_state": 2,
+      "columns": 23,
+      "lines_per_state": 3,
       "rows": [
         "day",
         "night"
@@ -83,5 +83,5 @@
   ],
   "hits": {},
   "replaces": "the tach crop of the dash chrome (numerals and the word RPM; on the Cape X100)",
-  "reads": "needle against seven major ticks, red zone at the top of the range, engine symbol on the face"
+  "reads": "needle against the numerals 0 to 6 (thousands of rpm) on seven major ticks, red zone from 5 to 6, engine symbol on the face"
 }

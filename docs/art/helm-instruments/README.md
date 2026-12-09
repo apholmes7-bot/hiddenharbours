@@ -5,8 +5,9 @@ word doing the job of a picture), drawn as pixel art at the band's own scale. Al
 pieces that were weak or dated beside the rest (the tach, fuel and switch crops with printed numerals and
 words, the gear letter, the flush compass card with 1 px numerals, the text-heavy radar and sounder
 faces, and the tillers that lean by rotating a raster). The wheel, the lever, the wind dial, the dory
-outboard tiller and the band's end caps are redrawn in the same hand: no keyline, a night form, no digits,
-and every moving part drawn at each angle as frames.
+outboard tiller and the band's end caps are redrawn in the same hand: no keyline, a night form, no words,
+and every moving part drawn at each angle as frames. The only characters anywhere are the numerals on two
+gauge scales (the tach's 0 to 6 and the fuel gauge's E and F), asked for after the import was seen in game.
 
 This is **source art plus data, not a Unity integration**. No scene, prefab or C# file was changed.
 The local team brings the sheets in by following [`IMPORT-LIST.md`](IMPORT-LIST.md).
@@ -70,8 +71,17 @@ two marks on a dark dial or screen, which is not a keyline.
   night backlight, the LCD greys, phosphor, and the flush compass's gelcoat. A few new period ramps sit
   inside it: the colour-sounder echo scale, chart paper, and tank red.
 - **No words and no written read-outs.** Every read is a needle, a card, a lamp, a bar, a position or a
-  picture. Pictograms are ISO-style panel symbols. No digit or letter appears anywhere: not on the
-  Loran, not as a depth, not on the wind dial.
+  picture. Pictograms are ISO-style panel symbols. No digit or letter appears anywhere else: not on the
+  Loran, not as a depth, not on the wind dial. The one exception, asked for after the import was seen in
+  game, is numerals on a gauge scale: the tach (and twin tach) reads 0 to 6, the fuel gauge E and F. They
+  are drawn in `helmpx.SCALE_FONT`, square strokes with no diagonal steps (4×7 on the large faces, 3×5 on
+  the twin tach's small ones), in the major ticks' colour.
+- **Needles three pixels wide.** Every needle is a stroke three pixels wide, so it is two or more pixels
+  across at any angle at the band's 1080p scale (k = 1). By day it is orange; at night a red-orange
+  (`#ff6f5c`), so it stands apart from the amber ticks and numerals.
+- **Dials fill their housings.** Each round dial's bezel comes to within a pixel or two of the housing's
+  face, which stays round it as the recess: 97 of 112 px across (87%) and 73 of 88 px (83%). That is the
+  most the housing's face allows; 90% would run the bezel onto the housing's rim.
 - **No dark outlines.** Shapes are told apart by tone, never by a near-black keyline around them. A
   bezel steps from its lit side to its shaded side; a needle is a light or coloured stroke; a housing's
   rim is the panel tone, one step darker than the face, not the plate's near-black rim.
@@ -108,9 +118,9 @@ two marks on a dark dial or screen, which is not a keyline.
 
 | Id | Size | What it is | Drive |
 |---|---|---|---|
-| `helm_piece.tach` | 112×144 | Tachometer: 240° sweep, red zone at the top, engine symbol | needle, 49 frames |
-| `helm_piece.tach_twin` | 88×144 | Two tachometers, port above (red dot), starboard below (green dot) | two needles, 33 frames each |
-| `helm_piece.fuel` | 88×144 | Fuel gauge: red band and heavy tick at empty, low-fuel amber lamp | needle, 25 frames + lamp |
+| `helm_piece.tach` | 112×144 | Tachometer: 240° sweep, numerals 0 to 6 (thousands of rpm), red zone from 5 to 6, engine symbol | needle, 49 frames |
+| `helm_piece.tach_twin` | 88×144 | Two tachometers, port above (red dot), starboard below (green dot), each with numerals 0 to 6 | two needles, 33 frames each |
+| `helm_piece.fuel` | 88×144 | Fuel gauge: E and F at the ends, red band and heavy tick at empty, low-fuel amber lamp | needle, 25 frames + lamp |
 | `helm_piece.temp_oil` | 64×144 | Water temperature (hot = red on the right) over oil pressure (low = red on the left) | two needles, 17 frames each |
 | `helm_piece.speed` | 88×144 | Speed log: boat-and-wake symbol, plain chrome bezel | needle, 41 frames |
 | `helm_piece.wind_speed` | 88×144 | Anemometer dial with its own face: the cup rotor on the face and a painted bezel arc, green, then yellow, then red from gale | needle, 41 frames |

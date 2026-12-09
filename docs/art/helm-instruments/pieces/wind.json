@@ -40,23 +40,23 @@
     {
       "name": "needle",
       "at": [
-        23,
-        39
+        13,
+        29
       ],
       "cell": [
-        67,
-        67
+        87,
+        87
       ],
       "drive": "frame = round((awa + 180) / 5) % 72; awa is the apparent wind angle off the bow, + to starboard. The needle is drawn at each angle",
       "value": "apparent wind angle (HelmWind.TryRead, SailDrive.ResolveWind)",
       "pivot": [
-        33,
-        33
+        43,
+        43
       ],
       "sheet": "sheets/wind_needle.png",
       "frames": 72,
-      "columns": 30,
-      "lines_per_state": 3,
+      "columns": 23,
+      "lines_per_state": 4,
       "rows": [
         "day",
         "night"
