@@ -37,6 +37,13 @@ Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4
 
 After a rig edit: `sidecars`, `render.js`, `run.js` (all checks), then `sums`. The sidecars carry the rig's hash.
 
+The `bakes` check runs the whole bake in memory (rest layout, every species, stage and shape; it writes nothing) and
+holds it against the sidecars: 510 PNGs, each buffer its sheet's size, none over 2048 px, `Trees6.json` parses, and
+cell, pivot, trunk anchor, rest sheet size, shapes, every sheet's size, ramp rows and tones, peak colours and ramp
+table size agree with the sidecar, species by species and stage by stage. It was added after the bake threw at its
+first sheet: the species loop's ramp rows had taken the name of the sheet's row count. On that version the check
+fails (500 of 510 sheets the wrong size).
+
 ## The sheets (final for hand-over)
 
     proofs/stages-<state>.png      every stage (sapling, young, pole, mature; variant 1), a row a species that has the
@@ -390,7 +397,8 @@ the trunk. Any seat is the ROOT-FLARE SHADE: the trunk's own bottom 3 rows shift
 side (straight down and a little east when there is no sun to shear), clipped to 1.5 trunk widths and lopsided toward
 that side, in the shadow's one flat tone. It follows the flare's own outline, so it is small, irregular and never an
 oval. The `shadow` check fails on a disc, on a shade wider than 1.5 trunk widths, and on a shadow that does not meet
-the trunk. `proofs/shadow.png`: all ten species (broadleaves full and bare) under noon, afternoon and a low sun.
+the trunk. The sidecars' `SHADOW.contact` says the same, and that the game's soft ground-contact pool
+(`SpriteShadow.CastsGroundContact`) is expected off for trees: left on, it would put the disc back. `proofs/shadow.png`: all ten species (broadleaves full and bare) under noon, afternoon and a low sun.
 
 ## Memory
 

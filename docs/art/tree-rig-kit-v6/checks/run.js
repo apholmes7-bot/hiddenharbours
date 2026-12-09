@@ -3,6 +3,7 @@
 //   node checks/run.js            every check → checks/out/<name>.txt, one line each; exit 1 on any failure
 //   node checks/run.js sidecars   (re)write docs/art/rigs/gameplay/trees/treeIsoRig6.<Species>.gameplay.json
 //   node checks/run.js sums       (re)write SHA256SUMS.txt        ·  node checks/run.js bake <dir>   a full bake
+//   (the `bakes` check runs the same full bake in memory, writes nothing, and holds it against the sidecars)
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), L = require('./lib.js');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..', 'rigs');
@@ -215,6 +216,33 @@ const CHECKS = {
     o.push([true, KEYS.length + ' species, ALL FOUR STAGES (what the bake writes, ' + sheets + ' sheets with the ramp tables): pass 6 ' + MB(a6) + ' MB (lean ' + MB(a6l) + ' MB); pass 4 at the same four stages would be ' + MB(a4) + ' MB (the game imports pass 4 mature only)']);
     return o;
   },
+  // THE BAKE: _treeBake6.js run whole, in memory (rest layout, every species, stage and shape), and what it writes
+  // against the sidecars. A bake that throws, or drifts from the sidecars the game reads, fails here.
+  async bakes() {
+    const o = [], got = {}; let text = null, bad = 0, r = null, err = null;
+    try { r = await globalThis.TREE_BAKE6({ dir: 'bake/', layout: 'rest', log: () => {}, writeText: async (p, t) => { text = t; },
+      writePng: async (p, w, h, b) => { got[p] = [w, h]; if (b.length !== w * h * 4) bad++; } }); } catch (e) { err = e; }
+    if (err) return [[false, 'the bake throws: ' + (err && err.message)]];
+    const want = KEYS.reduce((n, k) => n + 1 + R.STAGE_KEYS.length * 5 * R.byKey[k].shapes.length, 0);
+    o.push([r.files === want && Object.keys(got).length === want && bad === 0, 'the bake runs whole: ' + r.files + ' PNGs (want ' + want + ': five a shape for every species, stage and shape, and a ramp table a species); ' + bad + ' with a buffer that is not w x h x 4']);
+    o.push([r.over.length === 0, 'sheets over 2048 px: ' + (r.over.join(', ') || 'none')]);
+    let J = null; try { J = JSON.parse(text); } catch (e) { /* reported below */ }
+    o.push([!!J, 'Trees6.json written and parses']); if (!J) return o;
+    let n = 0; const miss = [];
+    for (const k of KEYS) {
+      const sc = JSON.parse(fs.readFileSync(path.join(RIGS, 'gameplay', 'trees', 'treeIsoRig6.' + k + '.gameplay.json'), 'utf8')), js = J.species[k];
+      const cmp = (what, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) miss.push(k + ' ' + what + ': bake ' + JSON.stringify(a) + ', sidecar ' + JSON.stringify(b)); };
+      cmp('shapes', js.shapes, sc.SHAPES); cmp('ramp rows', js.rampRows, Object.keys(sc.RAMPS.by_state)); cmp('peak colours', js.peakVariants, sc.RAMPS.peak_variants);
+      for (const row of js.rampRows) cmp('ramp ' + row, js.ramps[row], sc.RAMPS.by_state[row]);
+      cmp('ramp table size', got['bake/' + k + '_ramps.png'], [R.MAT_KEYS.length * 4, js.rampRows.length]);
+      for (const st of R.STAGE_KEYS) { const t = J.trees[k + '/' + st], S = sc.STAGES[st].SPRITE;
+        cmp(st + ' cell', t.cell, S.cell_px); cmp(st + ' pivot', t.pivot, S.pivot_px); cmp(st + ' trunk anchor', t.trunkAnchor, S.trunk_anchor);
+        cmp(st + ' rest sheet', t.sheet, S.rest_sheet_px); cmp(st + ' shapes', t.shapes, sc.SHAPES);
+        for (const sh of t.shapes) for (const c of ['', '_mask', '_normal', '_form', '_snow']) cmp(st + ' ' + sh + c + ' size', got['bake/' + k + '_' + st + '_' + sh + c + '.png'], t.sheet); }
+    }
+    o.push([miss.length === 0, 'bake against the sidecars, every species and stage (cell, pivot, trunk anchor, rest sheet size, shapes, every sheet\'s size, ramp rows and tones, peak colours, ramp table size): ' + (n - miss.length) + ' of ' + n + ' agree' + (miss.length ? '; ' + miss.slice(0, 6).join('; ') : '')]);
+    return o;
+  },
   sums() {
     const f = path.join(KIT, 'SHA256SUMS.txt'); if (!fs.existsSync(f)) return [[false, 'SHA256SUMS.txt is missing: node checks/run.js sums']];
     return fs.readFileSync(f, 'utf8').trim().split('\n').map(l => { const [h, rel] = l.split('  '); const p = path.resolve(KIT, rel); return [fs.existsSync(p) && sha(p) === h, rel]; });
@@ -251,7 +279,7 @@ function sidecars() {
       LIGHT: { baked: false, bands: R.BANDS, law: 'TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8 (+ sun · 0.4 · (−N·L)^0.7 · sunShade[s] on foliage turned away), cut at ' + R.BAND_CUT.join(' / ') + ' into four bands; the form tone step moves the band (a step up never into key, none under snow); leaf edges from the normal sheet: away from the sun one band down, toward it on a key leaf the tip; tone = ramp[state][material][band] × the sky colour for the band. The kit README has the exact rule.', band_cut: R.BAND_CUT, sky_shade: [1, 0.80, 0.60], sun_shade: [1, 0.70, 0.40] },
       STAGES,
       WIND: { sway_rows: R.SWAY, foot_fixed: true, species: { bend: sp.wind[0], limb_sway_px_per_300px: sp.wind[1] }, state_share: 'STATES.*.wind_share', snow_share: R.SNOW_WIND, law: 'trunk ∝ (height / H)^1.8, zero at the ground; each limb group sways on its own phase; clumps move whole.' },
-      SHADOW: { method: 'the game\'s SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked; the current shape\'s albedo alpha is the caster.', contact: 'ellipse on the foot, any weather', reference: 'TreeRig6.castShadow(frame, sky)' },
+      SHADOW: { method: 'the game\'s SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked; the current shape\'s albedo alpha is the caster.', contact: 'none: no disc and no ground-contact pool. The only seat is the ROOT-FLARE SHADE, part of the cast shadow (TreeRig6.castShadow): the trunk\'s bottom 3 rows shifted one and two px toward the shadow side (straight down and a little east with no sun), clipped to 1.5 trunk widths, in the shadow\'s flat tone. The game\'s soft ground-contact pool is expected off for trees (SpriteShadow.CastsGroundContact false).', reference: 'TreeRig6.castShadow(frame, sky)' },
       SORT: { key: 'the pivot row, i.e. the trunk foot' } };
     fs.writeFileSync(path.join(RIGS, 'gameplay', 'trees', 'treeIsoRig6.' + k + '.gameplay.json'), JSON.stringify(doc, null, 2) + '\n');
     console.log('sidecar', k);
@@ -265,7 +293,7 @@ function sidecars() {
       writePng: async (p, w, h, b) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, L.png(w, h, b)); }, writeText: async (p, t) => fs.writeFileSync(p, t), log: () => {} }); return console.log(r.files + ' PNGs + Trees6.json → ' + dir, r.over.length ? 'OVER 2048: ' + r.over : ''); }
   const names = args.length ? args : Object.keys(CHECKS); let failed = 0;
   fs.mkdirSync(path.join(KIT, 'checks', 'out'), { recursive: true });
-  for (const n of names) { const rows = CHECKS[n](), bad = rows.filter(r => !r[0]).length; failed += bad;
+  for (const n of names) { const rows = await CHECKS[n](), bad = rows.filter(r => !r[0]).length; failed += bad;
     if (n !== 'sums') fs.writeFileSync(path.join(KIT, 'checks', 'out', n + '.txt'), rows.map(r => (r[0] ? 'ok    ' : 'FAIL  ') + r[1]).join('\n') + '\n');
     console.log(n.padEnd(9), bad ? bad + ' FAILED of ' + rows.length : 'passed (' + rows.length + ')'); }
   process.exitCode = failed ? 1 : 0;

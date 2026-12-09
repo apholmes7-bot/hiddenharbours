@@ -1,0 +1,4 @@
+ok    the bake runs whole: 510 PNGs (want 510: five a shape for every species, stage and shape, and a ramp table a species); 0 with a buffer that is not w x h x 4
+ok    sheets over 2048 px: none
+ok    Trees6.json written and parses
+ok    bake against the sidecars, every species and stage (cell, pivot, trunk anchor, rest sheet size, shapes, every sheet's size, ramp rows and tones, peak colours, ramp table size): 791 of 791 agree
