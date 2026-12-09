@@ -191,7 +191,8 @@ namespace HiddenHarbours.Tests.EditMode
             NpcPotDayDef def = Day(dayName);
             Assert.IsNotNull(def.Season, $"{def.Id}: a lobster season, so a setting day");
             NpcPotDay day = SettingDay(def, out _);
-            Assert.Greater(day.TripDepartSeconds.Length, 1, $"{def.Id}: her string goes out in trips");
+            int trips = (day.StringPots + def.PotsPerTrip - 1) / Mathf.Max(1, def.PotsPerTrip);
+            Assert.AreEqual(trips, day.TripDepartSeconds.Length, $"{def.Id}: her string goes out in as many trips as her deck needs");
             int first = 0;
             for (int k = 0; k + 1 < day.TripDepartSeconds.Length; k++)
             {

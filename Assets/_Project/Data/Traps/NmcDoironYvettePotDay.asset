@@ -52,16 +52,16 @@ MonoBehaviour:
   StringStart: {x: 240, y: 16}
   StringBearingDegrees: 0
   PotCount: 6
-  StringPots: 80
+  StringPots: 76
   PotsPerTrip: 76
   ReloadSecondsPerPot: 4
   ShoreStack:
     NoStack: 0
-    Override: 0
-    OffsetFromLadder: {x: 0, y: 0}
-    RowRunsToward: {x: 0, y: 0}
-    RowsStepToward: {x: 0, y: 0}
-    StacksPerRow: 0
+    Override: 1
+    OffsetFromLadder: {x: -1, y: 0.9}
+    RowRunsToward: {x: -1, y: 0}
+    RowsStepToward: {x: 0, y: 1}
+    StacksPerRow: 8
     RowGapMeters: 0
   PotSpacingMeters: 14
   DailyShiftMeters: 3
