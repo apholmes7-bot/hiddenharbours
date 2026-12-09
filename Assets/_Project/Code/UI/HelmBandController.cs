@@ -32,16 +32,58 @@ namespace HiddenHarbours.UI
         public HelmBandGlance(bool hasDepth, float depthMetres, bool feet, bool alarmLit)
             : this(hasDepth, depthMetres, feet, alarmLit, false, 0f) { }
 
+        /// <summary>True when the fitted wind instrument has a reading (<see cref="IHelmInstruments.TryReadWind"/>).
+        /// Read only for a band that carries a wind piece.</summary>
+        public readonly bool HasWind;
+
+        /// <summary>The apparent wind, as the instrument reports it (angle signed ±180 off the bow,
+        /// positive = starboard; speed in knots). Zeroed unless <see cref="HasWind"/>.</summary>
+        public readonly float WindAngleDeg, WindKn;
+
+        /// <summary>True when the hull's speed over the ground has been read. Read only for a band that
+        /// carries a speed log.</summary>
+        public readonly bool HasSpeed;
+
+        /// <summary>Speed over the ground, m/s (<see cref="MotionInstrumentReading.SpeedOverGroundMps"/>).</summary>
+        public readonly float SpeedOverGroundMps;
+
         public HelmBandGlance(bool hasDepth, float depthMetres, bool feet, bool alarmLit,
                               bool hasFuel, float fuel01)
+            : this(hasDepth, depthMetres, feet, alarmLit, hasFuel, fuel01, false, 0f, 0f, false, 0f)
+        {
+        }
+
+        private HelmBandGlance(bool hasDepth, float depthMetres, bool feet, bool alarmLit,
+                               bool hasFuel, float fuel01, bool hasWind, float windAngleDeg, float windKn,
+                               bool hasSpeed, float speedOverGroundMps)
         {
             HasDepth = hasDepth; DepthMetres = depthMetres; Feet = feet; AlarmLit = alarmLit;
             HasFuel = hasFuel; Fuel01 = fuel01;
+            HasWind = hasWind; WindAngleDeg = windAngleDeg; WindKn = windKn;
+            HasSpeed = hasSpeed; SpeedOverGroundMps = speedOverGroundMps;
         }
 
         /// <summary>This glance with the tank read (or not) laid over it.</summary>
         public HelmBandGlance WithFuel(bool hasFuel, float fuel01)
-            => new HelmBandGlance(HasDepth, DepthMetres, Feet, AlarmLit, hasFuel, fuel01);
+            => new HelmBandGlance(HasDepth, DepthMetres, Feet, AlarmLit, hasFuel, fuel01,
+                                  HasWind, WindAngleDeg, WindKn, HasSpeed, SpeedOverGroundMps);
+
+        /// <summary>This glance with the wind instrument's reading (or none) laid over it: the apparent
+        /// wind, which every grade reports.</summary>
+        public HelmBandGlance WithWind(bool hasWind, in HelmWindReading reading)
+            => new HelmBandGlance(HasDepth, DepthMetres, Feet, AlarmLit, HasFuel, Fuel01,
+                                  hasWind, hasWind ? reading.ApparentAngleDeg : 0f, hasWind ? reading.ApparentKn : 0f,
+                                  HasSpeed, SpeedOverGroundMps);
+
+        /// <summary>This glance with the speed over the ground (or none) laid over it.</summary>
+        public HelmBandGlance WithSpeed(bool hasSpeed, float speedOverGroundMps)
+            => new HelmBandGlance(HasDepth, DepthMetres, Feet, AlarmLit, HasFuel, Fuel01,
+                                  HasWind, WindAngleDeg, WindKn, hasSpeed, hasSpeed ? speedOverGroundMps : 0f);
+
+        /// <summary>This glance with a motion instrument's reading laid over it: a speed only when the
+        /// instrument is <see cref="InstrumentStatus.Ready"/>.</summary>
+        public HelmBandGlance WithSpeed(in MotionInstrumentReading motion)
+            => WithSpeed(motion.Status == InstrumentStatus.Ready, motion.SpeedOverGroundMps);
 
         /// <summary>No reading: the plates carry their names only.</summary>
         public static HelmBandGlance None => default;
@@ -93,6 +135,10 @@ namespace HiddenHarbours.UI
 
         // ---- layout --------------------------------------------------------------------------------
         private ConsoleRigKind _rig = ConsoleRigKind.None;
+        private HelmBandLayoutDef _layoutAsked;            // what the fit named (null = the rig's shipped)
+        private HelmBand _band = HelmBand.Empty;            // what that resolved to
+        private HelmBandDialSpec _dials = HelmBandDialSpec.Default;   // the band's dial frames (data)
+        private bool _readsWind, _readsSpeed;               // does the band carry a wind / speed piece?
         private int _count;
         private int _k = 1;
         private int _screenW = -1, _screenH = -1;
@@ -116,6 +162,9 @@ namespace HiddenHarbours.UI
         private int _shownHeadingKey = int.MinValue;
         private CompassMount _shownCompass = (CompassMount)(-1);
         private bool _shownCompassNight;
+        private int _shownWindDialFrame = int.MinValue;    // the dial frames shown (HelmBandDials.Unread = none)
+        private int _shownWindSpeedFrame = int.MinValue;
+        private int _shownSpeedLogFrame = int.MinValue;
         private readonly string[] _shownLabel = new string[Max];
         private readonly string[] _shownDigits = new string[Max];
         private readonly bool[] _shownLit = new bool[Max];
@@ -139,6 +188,26 @@ namespace HiddenHarbours.UI
         /// <summary>The rig this band is laid out for.</summary>
         public ConsoleRigKind Rig => _rig;
 
+        /// <summary>The resolved band this controller lays out and paints (<see cref="HelmBand.Empty"/>
+        /// with no rig). A new instance whenever the rig or the layout changes.</summary>
+        public HelmBand Band => _band;
+
+        /// <summary>Does this band carry a wind piece (dial or speed)? The host reads the wind only then.</summary>
+        public bool ReadsWind => _readsWind;
+
+        /// <summary>Does this band carry a speed log? The host reads the speed only then.</summary>
+        public bool ReadsSpeed => _readsSpeed;
+
+        /// <summary>The wind dial's frame shown (<see cref="HelmBandDials.Unread"/> for no reading;
+        /// <c>int.MinValue</c> before the first paint or on a band without the piece).</summary>
+        public int WindDialFrameShown => _shownWindDialFrame;
+
+        /// <summary>The wind-speed dial's frame shown (as <see cref="WindDialFrameShown"/>).</summary>
+        public int WindSpeedFrameShown => _shownWindSpeedFrame;
+
+        /// <summary>The speed log's frame shown (as <see cref="WindDialFrameShown"/>).</summary>
+        public int SpeedLogFrameShown => _shownSpeedLogFrame;
+
         /// <summary>How many pieces the band has (0 with no rig).</summary>
         public int PieceCount => _count;
 
@@ -146,7 +215,7 @@ namespace HiddenHarbours.UI
         public int K => _k;
 
         /// <summary>The <paramref name="i"/>th piece.</summary>
-        public HelmBandPiece Piece(int i) => HelmBandGeometry.Piece(_rig, i);
+        public HelmBandPiece Piece(int i) => _band[i];
 
         /// <summary>The <paramref name="i"/>th piece's screen rect (after <see cref="Layout"/>).</summary>
         public Rect PieceRect(int i) => _rects[i];
@@ -195,14 +264,19 @@ namespace HiddenHarbours.UI
 
         /// <summary>Lay the band out for a rig on a screen. Cheap when nothing changed (two int
         /// compares); a rig change rebuilds the surfaces, the only allocation on the path.</summary>
-        public void Layout(ConsoleRigKind rig, int screenW, int screenH)
+        public void Layout(ConsoleRigKind rig, int screenW, int screenH) => Layout(rig, null, screenW, screenH);
+
+        /// <summary>Lay the band out for a rig and the layout its helm names (null = the rig's shipped
+        /// layout, <see cref="HelmBandGeometry.Build"/>). A rig or layout change rebuilds the band and
+        /// its surfaces, the only allocation on the path.</summary>
+        public void Layout(ConsoleRigKind rig, HelmBandLayoutDef layout, int screenW, int screenH)
         {
-            if (rig != _rig) SetRig(rig);
+            if (rig != _rig || !ReferenceEquals(layout, _layoutAsked)) SetRig(rig, layout);
             if (screenW == _screenW && screenH == _screenH) return;
             _screenW = screenW;
             _screenH = screenH;
             _k = HelmBandLayout.K(screenH);
-            for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_rig, i, screenW, screenH);
+            for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_band, i, screenW, screenH);
         }
 
         /// <summary>Is this screen point on the band (its full width, 144·k up from the bottom)?</summary>
@@ -210,16 +284,21 @@ namespace HiddenHarbours.UI
             => _count > 0 && _screenW > 0 && screen.x >= 0f && screen.x < _screenW
                && screen.y >= 0f && screen.y < HelmBandGeometry.H * _k;
 
-        private void SetRig(ConsoleRigKind rig)
+        private void SetRig(ConsoleRigKind rig, HelmBandLayoutDef layout)
         {
             _rig = rig;
-            _count = HelmBandGeometry.PieceCount(rig);
+            _layoutAsked = layout;
+            _band = HelmBandGeometry.Build(rig, layout);
+            _count = _band.Count;
+            _dials = _band.Layout != null ? _band.Layout.Dials : HelmBandDialSpec.Default;
+            _readsWind = _band.IndexOf(HelmBandPieceKind.WindDial) >= 0 || _band.IndexOf(HelmBandPieceKind.WindSpeed) >= 0;
+            _readsSpeed = _band.IndexOf(HelmBandPieceKind.SpeedLog) >= 0;
             _screenW = _screenH = -1;      // the rects follow on the next Layout
             Invalidate();
             if (_count == 0) return;
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(rig, i);
+                HelmBandPiece p = _band[i];
                 if (p.Kind == HelmBandPieceKind.Cap) { _surfaces[i] = null; continue; }
                 DrawSurface s = _surfaces[i];
                 if (s == null || s.Width != p.W || s.Height != HelmBandGeometry.H)
@@ -244,6 +323,9 @@ namespace HiddenHarbours.UI
             _shownGear = int.MinValue;
             _shownHeadingKey = int.MinValue;
             _shownCompass = (CompassMount)(-1);
+            _shownWindDialFrame = int.MinValue;
+            _shownWindSpeedFrame = int.MinValue;
+            _shownSpeedLogFrame = int.MinValue;
             for (int i = 0; i < Max; i++)
             {
                 _shownLabel[i] = null;
@@ -283,7 +365,7 @@ namespace HiddenHarbours.UI
                                    in HelmBandGlance glance)
         {
             if (helm == null) return false;
-            if (fit.Rig != _rig) SetRig(fit.Rig);
+            if (fit.Rig != _rig || !ReferenceEquals(fit.BandLayout, _layoutAsked)) SetRig(fit.Rig, fit.BandLayout);
             if (_count == 0) return false;
             HelmWheelSettings wheelCfg = GameServices.HelmWheel;
 
@@ -340,7 +422,7 @@ namespace HiddenHarbours.UI
                 int toppad = HelmDashGeometry.Toppad(_rig);
                 for (int i = 0; i < _count; i++)
                 {
-                    HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                    HelmBandPiece p = _band[i];
                     bool dirty = (p.Kind == HelmBandPieceKind.Tach && tachDirty)
                                  || (p.Kind == HelmBandPieceKind.Switches && switchDirty)
                                  || (p.Kind == HelmBandPieceKind.Fuel && fuelDirty);
@@ -359,7 +441,7 @@ namespace HiddenHarbours.UI
 
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                HelmBandPiece p = _band[i];
                 switch (p.Kind)
                 {
                     case HelmBandPieceKind.Wheel:
@@ -394,6 +476,21 @@ namespace HiddenHarbours.UI
                     case HelmBandPieceKind.RadarPlate:
                     case HelmBandPieceKind.GpsPlate:
                         PaintPlateIfChanged(i, p.Kind, in fit, in glance, night, all);
+                        break;
+                    case HelmBandPieceKind.WindDial:
+                        PaintDialIfChanged(i, glance.HasWind
+                            ? HelmBandDials.AngleFrame(glance.WindAngleDeg, _dials.WindDialFrames)
+                            : HelmBandDials.Unread, ref _shownWindDialFrame, night, all);
+                        break;
+                    case HelmBandPieceKind.WindSpeed:
+                        PaintDialIfChanged(i, glance.HasWind
+                            ? HelmBandDials.ScaleFrame(glance.WindKn, _dials.WindSpeedFullScaleKn, _dials.WindSpeedFrames)
+                            : HelmBandDials.Unread, ref _shownWindSpeedFrame, night, all);
+                        break;
+                    case HelmBandPieceKind.SpeedLog:
+                        PaintDialIfChanged(i, glance.HasSpeed
+                            ? HelmBandDials.SpeedLogFrame(glance.SpeedOverGroundMps, in _dials)
+                            : HelmBandDials.Unread, ref _shownSpeedLogFrame, night, all);
                         break;
                 }
             }
@@ -491,6 +588,17 @@ namespace HiddenHarbours.UI
             _shownPlateNight[i] = night;
         }
 
+        // A dial piece repaints only when its frame (or the panel lights) moves. Its face art is not
+        // imported yet, so the piece is the blank housing; the frame is what the art will index.
+        private void PaintDialIfChanged(int i, int frame, ref int shownFrame, bool night, bool all)
+        {
+            if (!all && frame == shownFrame && night == _shownPlateNight[i] && _textures[i] != null) return;
+            HelmBandPlateRender.Blank(_surfaces[i], night);
+            Upload(i);
+            shownFrame = frame;
+            _shownPlateNight[i] = night;
+        }
+
         // Formats only when the reading or the units moved, so a steady reading reuses one string.
         private string DepthDigits(float metres, bool feet)
         {
@@ -566,7 +674,7 @@ namespace HiddenHarbours.UI
         {
             for (int i = 0; i < _count; i++)
             {
-                HelmBandPiece p = HelmBandGeometry.Piece(_rig, i);
+                HelmBandPiece p = _band[i];
                 if (!p.IsPlate || !_rects[i].Contains(screen)) continue;
                 return SlotOf(p.Kind, in fit);
             }
@@ -581,7 +689,7 @@ namespace HiddenHarbours.UI
         public bool PressControls(IHelmControl helm, Vector2 screen, in HelmOverlaySettings cfg)
         {
             if (helm == null || _count == 0) return false;
-            int si = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Switches);
+            int si = _band.IndexOf(HelmBandPieceKind.Switches);
             if (si >= 0 && helm.HasAnchor && HelmBandLayout.ToPieceLocal(screen, _rects[si], _k, out Vector2 sw)
                 && HelmBandGeometry.IsOnAnchorSwitch(_rig, sw))
             {
@@ -589,7 +697,7 @@ namespace HiddenHarbours.UI
                 return true;
             }
 
-            int wi = HelmBandGeometry.WheelIndex(_rig);
+            int wi = _band.WheelIndex;
             HelmWheelSettings wheelCfg = GameServices.HelmWheel;
             if (wi >= 0 && HelmBandLayout.ToPieceLocal(screen, _rects[wi], _k, out Vector2 wl)
                 && HelmBandGeometry.IsOnWheel(wl, wheelCfg.RimGrabPadPx))
@@ -601,7 +709,7 @@ namespace HiddenHarbours.UI
                 return true;
             }
 
-            int di = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Drive);
+            int di = _band.IndexOf(HelmBandPieceKind.Drive);
             if (di >= 0 && HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl)
                 && HelmBandGeometry.IsInDriveWindow(dl))
             {
@@ -629,7 +737,7 @@ namespace HiddenHarbours.UI
             if (helm == null) return;
             if (_wheelGrabbed)
             {
-                int wi = HelmBandGeometry.WheelIndex(_rig);
+                int wi = _band.WheelIndex;
                 if (held && _steerSession && wi >= 0)
                 {
                     HelmWheelSettings wheelCfg = GameServices.HelmWheel;
@@ -648,7 +756,7 @@ namespace HiddenHarbours.UI
             }
             if (_leverDragging)
             {
-                int di = HelmBandGeometry.IndexOf(_rig, HelmBandPieceKind.Drive);
+                int di = _band.IndexOf(HelmBandPieceKind.Drive);
                 if (held && di >= 0)
                 {
                     HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl);

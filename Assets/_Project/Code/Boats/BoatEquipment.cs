@@ -100,7 +100,7 @@ namespace HiddenHarbours.Boats
                     wind = WindInstrumentGrade.Dial;
             }
 
-            return new HelmFit(console.Rig, sounder, compass, radar, gps, wind, loran);
+            return new HelmFit(console.Rig, sounder, compass, radar, gps, wind, loran, console.BandLayout);
         }
 
         /// <summary>Convenience for a hull that carries a console pointer.</summary>

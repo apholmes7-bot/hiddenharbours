@@ -41,32 +41,41 @@ namespace HiddenHarbours.UI
         /// rightward in listed order. Pure summation over at most eleven pieces, no allocation.
         /// </summary>
         public static int PieceX(ConsoleRigKind rig, int index, int screenW, int k)
+            => PieceX(HelmBandGeometry.For(rig), index, screenW, k);
+
+        /// <summary>The <paramref name="index"/>th piece's left edge on screen, for a resolved band
+        /// (any layout).</summary>
+        public static int PieceX(HelmBand band, int index, int screenW, int k)
         {
-            HelmBandPiece p = HelmBandGeometry.Piece(rig, index);
-            int n = HelmBandGeometry.PieceCount(rig);
+            HelmBandPiece p = band[index];
+            int n = band.Count;
             if (p.Kind == HelmBandPieceKind.Cap)
                 return p.Side == HelmBandSide.Left ? 0 : screenW - p.W * k;
-            int wheel = HelmBandGeometry.WheelIndex(rig);
+            int wheel = band.WheelIndex;
             int wheelX = WheelX(screenW, k);
             if (index == wheel) return wheelX;
             if (index < wheel)
             {
                 int x = wheelX;
-                for (int i = wheel - 1; i >= index; i--) x -= HelmBandGeometry.Piece(rig, i).W * k;
+                for (int i = wheel - 1; i >= index; i--) x -= band[i].W * k;
                 return x;
             }
             int right = wheelX + HelmBandGeometry.WheelW * k;
-            for (int i = wheel + 1; i < index && i < n; i++) right += HelmBandGeometry.Piece(rig, i).W * k;
+            for (int i = wheel + 1; i < index && i < n; i++) right += band[i].W * k;
             return right;
         }
 
         /// <summary>The <paramref name="index"/>th piece's rect on screen (its width ×k, the band's
         /// height).</summary>
         public static Rect PieceRect(ConsoleRigKind rig, int index, int screenW, int screenH)
+            => PieceRect(HelmBandGeometry.For(rig), index, screenW, screenH);
+
+        /// <summary>The <paramref name="index"/>th piece's rect on screen, for a resolved band.</summary>
+        public static Rect PieceRect(HelmBand band, int index, int screenW, int screenH)
         {
             int k = K(screenH);
-            HelmBandPiece p = HelmBandGeometry.Piece(rig, index);
-            return new Rect(PieceX(rig, index, screenW, k), 0f, p.W * k, HelmBandGeometry.H * k);
+            HelmBandPiece p = band[index];
+            return new Rect(PieceX(band, index, screenW, k), 0f, p.W * k, HelmBandGeometry.H * k);
         }
 
         /// <summary>A screen point in a piece's own px (origin top-left, y down, unscaled). The point
