@@ -84,6 +84,21 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public float TrimDegrees => _trimDegrees;
 
+        // Her LOAD (a laden boat sits lower): the ledger on this same root, found at Configure or bound
+        // by the ledger itself when it is mounted later. Null = no load seam (ambient fleet, moored
+        // skins) and the drive is exactly the unladen one.
+        private BoatLoadAboard _load;
+        private float _loadSinkMeters, _loadTrimDegrees;
+
+        /// <summary>The load sink (m) and stern-down trim (degrees, drawn as bow-up pitch) this driver
+        /// added on its last <see cref="Drive"/>. 0 with nothing aboard or no ledger.</summary>
+        public float LoadSinkMeters => _loadSinkMeters;
+        public float LoadTrimDegrees => _loadTrimDegrees;
+
+        /// <summary>Point this driver at the boat's load ledger (called by the ledger at Start; a
+        /// re-skin finds it again at <see cref="Configure"/>).</summary>
+        public void BindLoad(BoatLoadAboard load) => _load = load;
+
         /// <summary>The visual child the renderer draws under (kept screen-identity). Null = idle.</summary>
         public Transform Visual => _visual;
 
@@ -287,6 +302,10 @@ namespace HiddenHarbours.Boats
             _trimSource = GetComponent<IHullTrimSource>();
             _trimDegrees = 0f;
             _trimHasLastTime = false;
+            var load = GetComponent<BoatLoadAboard>();
+            if (load != null) _load = load;
+            _loadSinkMeters = 0f;
+            _loadTrimDegrees = 0f;
         }
 
         private void LateUpdate() => Drive();
@@ -372,11 +391,19 @@ namespace HiddenHarbours.Boats
             // ADR 0033 re-derived it out of the same z-test law; it was 1.1457 before.)
             // HullSettleMath inverts the projection off the def's own ElevationDeg, so the number an
             // owner types is the number the sea draws.
+            // Her LOAD deepens the waterline she settles at (the ledger's eased sink, metres) and trims
+            // her by the stern. Both exactly 0 with nothing aboard or no ledger, so the sum below is
+            // the def's waterline bit for bit and the pitch line is skipped.
+            _loadSinkMeters = 0f;
+            _loadTrimDegrees = 0f;
+            if (_load != null) _load.StepDrawn(out _loadSinkMeters, out _loadTrimDegrees);
+
             float ride = 0f;
             float rideMeters = 0f;
             if (DisplacedSea.IsActive)
             {
-                float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters, _elevationDegrees);
+                float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters + _loadSinkMeters,
+                                                              _elevationDegrees);
                 rideMeters = _displacedHeaveMeters - sink;
                 ride = rideMeters * _pxPerMetre;
                 heave += ride;
@@ -392,6 +419,7 @@ namespace HiddenHarbours.Boats
             // a boat that is not trimming draws the pre-trim float bit for bit.
             float trim = StepTrim();
             if (trim != 0f) _appliedPitchDegrees += trim;
+            if (_loadTrimDegrees != 0f) _appliedPitchDegrees += _loadTrimDegrees;
             _appliedHeaveMeters = heave / Mathf.Max(1e-4f, _pxPerMetre);
 
             _renderer.RollDegrees = _appliedRollDegrees;

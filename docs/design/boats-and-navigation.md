@@ -488,6 +488,17 @@ broachRisk = clamp(
 - Filling the **Hold** past comfortable lowers freeboard and stability (`loadFactor` in §3.2). **Overloading** (a tempting full hold of rare fish in worsening weather) is a *choice* with teeth: a heavy boat in a building sea is far likelier to swamp/broach. This makes the "one more haul vs run for home" decision (the worked example in [`time-tides-weather.md`](time-tides-weather.md) §7) mechanically real.
 - **Trim:** wildly uneven loading (all weight aft/forward/one side) adds a **list** and a stability penalty. A light **auto-trim assist** keeps it cozy by default; min-maxers can hand-trim for an edge. (Detail of hold value/sorting in `economy-and-business.md`.)
 
+#### 3.5.1 A laden boat is a heavier boat (first slice: handling and draft, no danger yet)
+
+The project lead asked for weight to slow a boat by her motor's power, sit her lower, and make her slower to turn and slower to lose way. He ruled that a deck heavy with traps sits lower in the water rather than hitting a hard cap. The first slice ships exactly that, with no save change and no stability or swamp term. Those stay in §3.2 and §3.3 for later.
+
+- **What counts.** The load is summed every physics tick from what is aboard, through the Core `ILoadAboard` / `ILoadAboardSource` seam. Today the sources are the catch in the hold (`CatchItem.WeightKg`) and a pot riding the deck (`TrapDef.MassKg`, else an assumed 32 kg). Any module can add its own source. Fuel counts only when `GameConfig.BoatLoad.FuelKgPerLitre` is above 0, and it ships at 0. The load is never saved: it is derived from state other systems already save.
+- **Speed: power to weight.** Top speed and push are scaled by `(P + h·m0) / (P + h·m1)`, then by a strength and a floor. `P` is the hull's `EnginePower` (an engine upgrade raises it), or both oars' pull for a rowed hull. `h` is a reference power-to-weight. A sail has no power figure, so it uses the plain ratio `m0/m1` at a gentler strength. A boat with power to spare barely notices a load; an underpowered one feels every kilo.
+- **Momentum.** The body's mass is multiplied by an inertia factor and its damping divided by the same factor. Her top speed is unchanged by this. She takes longer to gather way, coasts further, and swings into and out of a turn more slowly. A separate turn factor trims her helm authority.
+- **Draft.** She is drawn sitting lower by the Archimedes sink over her waterplane (scaled by a strength and capped at a share of her draught), with a little stern-down trim. The sink and trim are eased in over a second or so. This is drawn only: grounding still reads her unladen draught.
+- **Cozy floors.** No load ever takes her below `MinSpeedFactor` of her empty speed or `MinTurnFactor` of her helm, or above `MaxInertiaFactor` of her inertia. Zero load is the empty boat exactly, and `Enabled` off makes every load change nothing.
+- **NPC boats** move on kinematic paths, not this physics, and are unchanged in this slice. A drawn sink for them needs only a `BoatLoadAboard` (with its hull set) and a source on their root (for example from `NpcPotDayDef.PotCount`).
+
 ### 3.6 Engine failure / breakdown & running out of fuel
 
 - **Breakdown** triggers from: **low engine health** (wear from neglect/overrev/overheating — rising probability as `engineHealth` drops), a **collision** to the drive, or **debris fouling the prop** (occasional, region-flavored). **Out of fuel** is a guaranteed breakdown-class stop.

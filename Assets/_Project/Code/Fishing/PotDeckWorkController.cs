@@ -49,8 +49,17 @@ namespace HiddenHarbours.Fishing
     /// <see cref="Transform"/>s. Rule 7: the prop/animal renderers are a pooled, reused set built once
     /// per pot at event time; the per-frame path allocates nothing.</para>
     /// </summary>
-    public sealed class PotDeckWorkController : MonoBehaviour
+    public sealed class PotDeckWorkController : MonoBehaviour, ILoadAboardSource
     {
+        // The boat's load ledger (Core seam on the boat root), found at Configure: the pot riding the
+        // deck weighs, so it counts in her load while it is aboard.
+        private ILoadAboard _loadLedger;
+
+        /// <summary>What the pot on this deck weighs, kg (ILoadAboardSource): its TrapDef's mass, else
+        /// the shared trap assumption. 0 with no pot aboard. Derived from the deck state; never saved.</summary>
+        public float LoadAboardKg =>
+            _pot != null && _pot.Trap != null ? _pot.Trap.MassAboardKg(GameServices.BoatLoad) : 0f;
+
         /// <summary>The contextual deck verb the current hold is performing.</summary>
         public enum DeckVerb
         {
@@ -297,6 +306,18 @@ namespace HiddenHarbours.Fishing
             // this controller as the service's aboard source (same-module wiring; the method reference
             // allocates once here, never per query).
             if (_service != null) _service.SetAboardPotCounter(CountAboardOf);
+
+            // The pot aboard is part of the boat's load (Core ILoadAboard on the boat root; Boats owns it).
+            // A re-configure onto another boat moves the contribution with it.
+            if (_loadLedger != null) _loadLedger.RemoveSource(this);
+            _loadLedger = boatRoot != null ? boatRoot.GetComponent<ILoadAboard>() : null;
+            if (_loadLedger != null) _loadLedger.AddSource(this);
+        }
+
+        private void OnDestroy()
+        {
+            if (_loadLedger != null) _loadLedger.RemoveSource(this);
+            _loadLedger = null;
         }
 
         /// <summary>How many pots of <paramref name="trapDefId"/> are ABOARD this deck right now:

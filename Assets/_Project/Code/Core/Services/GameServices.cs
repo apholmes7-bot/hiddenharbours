@@ -1211,6 +1211,15 @@ namespace HiddenHarbours.Core
         public static HullTrimSettings HullTrim =>
             Config != null ? Config.HullTrim : HullTrimSettings.Default;
 
+        /// <summary>The BOAT-LOAD policy (how what is aboard slows, steadies and sinks a hull), same
+        /// contract as <see cref="HullTrim"/>: the <c>Config != null</c> discipline and resolved per
+        /// read, so the sliders move the next tick. Falls back to <see cref="BoatLoadSettings.Default"/>
+        /// with no config wired. Read by <c>BoatLoadAboard</c> and by load contributors that need a
+        /// shared mass assumption (a trap with no mass of its own).
+        /// FLAG lead-architect: new Core accessor (the HullTrim pattern).</summary>
+        public static BoatLoadSettings BoatLoad =>
+            Config != null ? Config.BoatLoad : BoatLoadSettings.Default;
+
         /// <summary>The SEA-YAW policy (the wind and the sea turn a hull's head), same contract as
         /// <see cref="HullTrim"/>: the <c>Config != null</c> discipline and resolved per read, so the
         /// sliders move the next tick. Falls back to <see cref="SeaYawSettings.Default"/> with no config
