@@ -119,3 +119,23 @@ Not part of this intake. Each item changes what ships and needs the editor and a
 5. **Cast outfit rows** from the likeness check, hair moved to person rows, and the creator options: see
    `Evidence~/character-rig-12-intake/IMPORT-LIST.md`, which also carries the open question on Armand Chiasson's
    trousers.
+
+## Villagers moved to rig 12, a few at a time
+
+Rig 10 stays the live kit; villagers move one batch at a time, each with a plate of old beside new.
+
+- **How one moves.** Add the villager's key to `CharacterOutfits.Rig12VillagerKeys`. The rig 12 outfit is a copy
+  of the rig 10 one (same base, same clothes, nothing restated), so the look does not change. Then run
+  `-executeMethod HiddenHarbours.Tools.RigBaking.CharacterSkinAssetBaker.BakeRig12VillagersCli`. It bakes
+  `SkinNext/<key>_rig12.asset` (id `charskin.<key>_rig12`) with rig 12's stow copy, so the stowed-carry clips stay.
+  Point the villager's visual def (`<Stem>Iso.asset`) `Skin` at it, and add the identity ledger entry. The rig 10
+  skin stays in place; deleting it is a separate decision.
+- **Who can move without new work.** Villagers who:
+  - stay ashore (the seated helm and oars states are not baked from rig 12);
+  - stand on a base whose rig 12 build matches rig 10.3 (not the deck boss or the girl, whose black hair is `jet`
+    in rig 12);
+  - are not painted over at run time (`CastFigureColours`; the builder contract is still rig 10's);
+  - do not wear a cast-only ramp (`drab`).
+- **Batch 1 (2026-12-09).** Eileen Doiron, Junior Poirier and Rose MacIsaac. Plate:
+  `Tests/PlayMode/VillagersRig12Batch1PlatePlayTests.cs`. `CharacterOutfitsTests` pins the outfit copy, the
+  visual's skin and the kept rig 10 skin.

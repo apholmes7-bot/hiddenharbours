@@ -21,6 +21,46 @@ namespace HiddenHarbours.Tests.RigBaking
             "eyeShape", "apronCol", "sex", "frame",
         };
 
+        /// <summary>
+        /// A villager moved to rig 12 wears exactly its rig 10 outfit (same base, same changes in the same order),
+        /// rig 12 answers every one of those fields as rig 10 does for the outfit, its visual names the rig 12
+        /// skin, and the rig 10 skin it replaced is still in place (deleting it is a later, separate decision).
+        /// </summary>
+        [Test]
+        public void EveryVillagerMovedToRig12_KeepsItsRig10Outfit_AndItsOldSkin()
+        {
+            using var host10 = RigScriptHostFactory.Create();
+            using var host12 = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9(host10, CharacterRigKit.Rig10);
+            CharacterSkinExtractor.Load9(host12, CharacterRigKit.Rig12);
+            string g10 = CharacterRigKit.Rig10.GlobalName, g12 = CharacterRigKit.Rig12.GlobalName;
+            Assert.IsNotEmpty(CharacterOutfits.Rig12VillagerKeys);
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                CharacterOutfits.Outfit o10 = CharacterOutfits.Find(CharacterRigKit.Rig10, key);
+                CharacterOutfits.Outfit o12 = CharacterOutfits.Find(CharacterRigKit.Rig12, key);
+                Assert.IsNotNull(o10, key + " has no rig 10 outfit");
+                Assert.IsNotNull(o12, key + " has no rig 12 outfit");
+                Assert.AreEqual(o10.BasePreset, o12.BasePreset, key);
+                Assert.AreEqual(o10.Changes, o12.Changes, key + ": the rig 12 outfit restates the clothes");
+                foreach (string field in new[] { "garment", "bottom", "outfit", "shirt", "hat", "hatCol", "apronCol",
+                                                 "skin", "hair", "hairStyle", "beard", "eyes", "sex", "frame" })
+                {
+                    string a = host10.EvaluateString($"String({g10}.normBuild('{key}')['{field}'])");
+                    string b = host12.EvaluateString($"String({g12}.normBuild('{key}')['{field}'])");
+                    Assert.AreEqual(a, b, $"{key}.{field} is '{a}' on rig 10 and '{b}' on rig 12");
+                }
+
+                var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterVisualDef>(
+                    $"Assets/_Project/Data/Characters/{o10.Stem}Iso.asset");
+                Assert.IsNotNull(visual, key + "'s visual def");
+                Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, key), visual.Skin != null ? visual.Skin.Id : null,
+                    key + "'s visual does not name its rig 12 skin");
+                Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset"), key + "'s rig 10 skin is gone");
+            }
+        }
+
         [Test]
         public void EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody()
         {

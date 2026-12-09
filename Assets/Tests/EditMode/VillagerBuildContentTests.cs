@@ -83,7 +83,13 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(b.HasBakedBody, $"'{b.Id}' wears outfit '{outfit.Key}' with no baked body behind it.");
                     Assert.AreEqual(CharacterVisualLibraryBuilder.CastVisualId(outfit.Key), b.Visual.Id,
                         $"'{b.Id}' wears outfit '{outfit.Key}' but wires visual '{b.Visual.Id}': Preset and Visual move together.");
-                    Assert.AreEqual("charskin." + outfit.Key, b.Visual.Skin != null ? b.Visual.Skin.Id : null,
+                    // A villager moved to rig 12 draws the same outfit's rig 12 skin; every other draws the rig 10 one.
+                    bool onRig12 = System.Array.IndexOf(HiddenHarbours.Tools.RigBaking.CharacterOutfits.Rig12VillagerKeys, outfit.Key) >= 0;
+                    string skinId = onRig12
+                        ? HiddenHarbours.Tools.RigBaking.CharacterSkinAssetBaker.VariantIdFor(
+                            HiddenHarbours.Tools.RigBaking.CharacterRigKit.Rig12, outfit.Key)
+                        : "charskin." + outfit.Key;
+                    Assert.AreEqual(skinId, b.Visual.Skin != null ? b.Visual.Skin.Id : null,
                         $"'{b.Id}': the outfit's visual does not draw the outfit's own skin.");
                     continue;
                 }
