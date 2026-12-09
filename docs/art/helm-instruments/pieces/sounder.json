@@ -1,0 +1,288 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.sounder",
+  "name": "Depth sounder: colour video echogram (depth AND bottom type)",
+  "size": [
+    112,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/sounder_body.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/sounder_overlay.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "range_knob",
+      "at": [
+        25,
+        108
+      ],
+      "cell": [
+        19,
+        19
+      ],
+      "drive": "frame = range index 0..2 (shallow, medium, deep)",
+      "value": "sounder range",
+      "sheet": "sheets/sounder_range_knob.png",
+      "frames": 3,
+      "columns": 3,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "range_lamp",
+      "at": [
+        91,
+        19
+      ],
+      "cell": [
+        11,
+        11
+      ],
+      "drive": "overlay: frame = range index, drawn at (91, 19 + 16 * range) over its unlit lamp",
+      "value": "sounder range",
+      "frame_y": [
+        19,
+        35,
+        51
+      ],
+      "sheet": "sheets/sounder_range_lamp.png",
+      "frames": 3,
+      "columns": 3,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "alarm_lamp",
+      "at": [
+        90,
+        74
+      ],
+      "cell": [
+        13,
+        13
+      ],
+      "drive": "overlay: lit while the shallow alarm is armed and tripped; blink with the shared blink phase",
+      "value": "DepthSounder shallow alarm",
+      "sheet": "sheets/sounder_alarm_lamp.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "echo_rock",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        148,
+        40
+      ],
+      "drive": "mask: draw this strip inside the screen rect, x = screen.x - (scroll % 148) (and again 148 to the right), y = screen.y + 3 + depth_px - 8; advance scroll one column per sounding",
+      "value": "bottom type = rock (IBottomMap.BottomAt / KeelDepthReading.Bottom); depth_px = depth / range * 78",
+      "screen": [
+        12,
+        16,
+        74,
+        84
+      ],
+      "strip_top": 8,
+      "sheet": "sheets/sounder_echo_rock.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "echo2_rock",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        148,
+        40
+      ],
+      "drive": "mask, as the first echo but at y = screen.y + 3 + 2 * depth_px - 8 (the second bounce: hard ground returns it strongly, sand faintly, mud not at all)",
+      "value": "bottom type = rock",
+      "sheet": "sheets/sounder_echo2_rock.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "echo_sand",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        148,
+        40
+      ],
+      "drive": "mask: draw this strip inside the screen rect, x = screen.x - (scroll % 148) (and again 148 to the right), y = screen.y + 3 + depth_px - 8; advance scroll one column per sounding",
+      "value": "bottom type = sand (IBottomMap.BottomAt / KeelDepthReading.Bottom); depth_px = depth / range * 78",
+      "screen": [
+        12,
+        16,
+        74,
+        84
+      ],
+      "strip_top": 8,
+      "sheet": "sheets/sounder_echo_sand.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "echo2_sand",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        148,
+        40
+      ],
+      "drive": "mask, as the first echo but at y = screen.y + 3 + 2 * depth_px - 8 (the second bounce: hard ground returns it strongly, sand faintly, mud not at all)",
+      "value": "bottom type = sand",
+      "sheet": "sheets/sounder_echo2_sand.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "echo_mud",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        148,
+        40
+      ],
+      "drive": "mask: draw this strip inside the screen rect, x = screen.x - (scroll % 148) (and again 148 to the right), y = screen.y + 3 + depth_px - 8; advance scroll one column per sounding",
+      "value": "bottom type = mud (IBottomMap.BottomAt / KeelDepthReading.Bottom); depth_px = depth / range * 78",
+      "screen": [
+        12,
+        16,
+        74,
+        84
+      ],
+      "strip_top": 8,
+      "sheet": "sheets/sounder_echo_mud.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "screen",
+      "at": [
+        12,
+        16
+      ],
+      "cell": [
+        74,
+        84
+      ],
+      "drive": "frame strip alternative to the mask: frame = index[type:depth_px] (five depth steps per type); no scroll",
+      "value": "bottom type and depth",
+      "index": {
+        "rock:12": 0,
+        "rock:24": 1,
+        "rock:36": 2,
+        "rock:48": 3,
+        "rock:60": 4,
+        "sand:12": 5,
+        "sand:24": 6,
+        "sand:36": 7,
+        "sand:48": 8,
+        "sand:60": 9,
+        "mud:12": 10,
+        "mud:24": 11,
+        "mud:36": 12,
+        "mud:48": 13,
+        "mud:60": 14
+      },
+      "sheet": "sheets/sounder_screen.png",
+      "frames": 15,
+      "columns": 15,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {
+    "range": {
+      "x": 22,
+      "y": 105,
+      "w": 24,
+      "h": 24
+    },
+    "gain": {
+      "x": 52,
+      "y": 105,
+      "w": 24,
+      "h": 24
+    },
+    "card": {
+      "x": 12,
+      "y": 16,
+      "w": 74,
+      "h": 84
+    }
+  },
+  "replaces": "the band's sounder housing (the word SOUNDER, digits and M/FT) and, as a period piece, the raised digital LCD card's job on the band",
+  "reads": "depth: how far down the screen the bottom echo sits, against the left-edge ticks, with the lit range lamp (1, 2 or 3 bars) and the range knob's pointer giving the scale. Bottom type, by shape first: ROCK is a ragged, stepped top with boulders, a thick red-brown echo and a strong second echo at twice the depth; SAND is a flat line with small even ripples, a thin orange and yellow echo with no red and a faint second echo; MUD is smooth, has no red at all, a long soft blue tail and two layer lines beneath it, and no second echo",
+  "period": "an eight-colour CRT video sounder of the mid 1980s"
+}

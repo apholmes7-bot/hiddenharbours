@@ -1,0 +1,70 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.gear",
+  "name": "Gear indicator (ahead, neutral, astern)",
+  "size": [
+    24,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/gear_body.png",
+    "cell": [
+      24,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/gear_overlay.png",
+    "cell": [
+      24,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "lit",
+      "at": [
+        5,
+        0
+      ],
+      "cell": [
+        14,
+        20
+      ],
+      "drive": "overlay: frame 0 at y 31 (ahead), 1 at y 62 (neutral), 2 at y 93 (astern); exactly one lit while the engine runs",
+      "value": "gear = sign of drive (as the letter plate today)",
+      "frame_y": [
+        31,
+        62,
+        93
+      ],
+      "sheet": "sheets/gear_lit.png",
+      "frames": 3,
+      "columns": 3,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {},
+  "replaces": "HelmBandPlateRender.GearLetter (the letters F, N, R at s3 in the drive piece's 24 px column)",
+  "fits": "the drive piece's gear column: x 96..120 of the 120 px drive piece (HelmBandGeometry.GearX/GearW)",
+  "reads": "the lit lamp's place (top, middle, bottom) and its symbol (up chevron, bar, down chevron); colour third"
+}

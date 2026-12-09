@@ -1,0 +1,221 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.switches",
+  "name": "Switch bank (eight lit rockers, pictogram lenses)",
+  "size": [
+    112,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/switches_body.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/switches_overlay.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "rocker",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        42,
+        22
+      ],
+      "drive": "compose: draw frame index[name:state] at sockets[i] + (1, 1); a fitted-but-unwired switch draws \"cap\" (the brief's blank cap)",
+      "value": "one boolean per switch",
+      "index": {
+        "anchor:off": 0,
+        "anchor:on": 1,
+        "spot:off": 2,
+        "spot:on": 3,
+        "nav:off": 4,
+        "nav:on": 5,
+        "inst:off": 6,
+        "inst:on": 7,
+        "deck:off": 8,
+        "deck:on": 9,
+        "cabin:off": 10,
+        "cabin:on": 11,
+        "bilge:off": 12,
+        "bilge:on": 13,
+        "horn:off": 14,
+        "horn:on": 15,
+        "wipe:off": 16,
+        "wipe:on": 17,
+        "vhf:off": 18,
+        "vhf:on": 19,
+        "hauler:off": 20,
+        "hauler:on": 21,
+        "glow:off": 22,
+        "glow:on": 23,
+        "cap": 24
+      },
+      "sockets": [
+        [
+          10,
+          16
+        ],
+        [
+          58,
+          16
+        ],
+        [
+          10,
+          45
+        ],
+        [
+          58,
+          45
+        ],
+        [
+          10,
+          74
+        ],
+        [
+          58,
+          74
+        ],
+        [
+          10,
+          103
+        ],
+        [
+          58,
+          103
+        ]
+      ],
+      "suggested": {
+        "pilot (Cape, Novi, wheelhouse)": [
+          "anchor",
+          "spot",
+          "nav",
+          "inst",
+          "deck",
+          "cabin",
+          "bilge",
+          "horn"
+        ],
+        "skiff (console, sport, RIB)": [
+          "anchor",
+          "spot",
+          "nav",
+          "horn",
+          "bilge",
+          "cap",
+          "cap",
+          "cap"
+        ],
+        "lobster (Novi)": [
+          "anchor",
+          "spot",
+          "nav",
+          "inst",
+          "deck",
+          "hauler",
+          "bilge",
+          "horn"
+        ]
+      },
+      "means": {
+        "anchor": "windlass / anchor (ANCH, live)",
+        "spot": "spotlight (SPOT)",
+        "nav": "navigation lights (NAV)",
+        "inst": "instrument panel light (INST)",
+        "deck": "deck floods (DECK)",
+        "cabin": "cabin lights (CABIN)",
+        "bilge": "bilge pump",
+        "horn": "horn",
+        "wipe": "wiper",
+        "vhf": "radio power",
+        "hauler": "hauler / PTO",
+        "glow": "glow plugs (diesel pre-heat)"
+      },
+      "sheet": "sheets/switches_rocker.png",
+      "frames": 25,
+      "columns": 25,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "hits": {
+    "sw0": {
+      "x": 10,
+      "y": 16,
+      "w": 44,
+      "h": 24
+    },
+    "sw1": {
+      "x": 58,
+      "y": 16,
+      "w": 44,
+      "h": 24
+    },
+    "sw2": {
+      "x": 10,
+      "y": 45,
+      "w": 44,
+      "h": 24
+    },
+    "sw3": {
+      "x": 58,
+      "y": 45,
+      "w": 44,
+      "h": 24
+    },
+    "sw4": {
+      "x": 10,
+      "y": 74,
+      "w": 44,
+      "h": 24
+    },
+    "sw5": {
+      "x": 58,
+      "y": 74,
+      "w": 44,
+      "h": 24
+    },
+    "sw6": {
+      "x": 10,
+      "y": 103,
+      "w": 44,
+      "h": 24
+    },
+    "sw7": {
+      "x": 58,
+      "y": 103,
+      "w": 44,
+      "h": 24
+    }
+  },
+  "replaces": "the switch crops of the dash chrome (DECK, SPOT, BILGE, WIPE, NAV, CABIN, ANCH, INST printed as s1 words)",
+  "reads": "the lens symbol says what it is; the paddle tilt and the lit lens say on or off"
+}

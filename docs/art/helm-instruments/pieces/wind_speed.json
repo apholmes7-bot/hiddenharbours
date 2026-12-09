@@ -1,0 +1,86 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.wind_speed",
+  "name": "Wind speed (anemometer dial)",
+  "size": [
+    88,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/wind_speed_body.png",
+    "cell": [
+      88,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/wind_speed_overlay.png",
+    "cell": [
+      88,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "needle",
+      "at": [
+        15,
+        41
+      ],
+      "cell": [
+        59,
+        59
+      ],
+      "drive": "frame strip: frame = round(value01 * (frames - 1)); the needle is drawn at each angle on the grid (the rigs redraw it per repaint; this is that, pre-made)",
+      "value": "apparent wind speed 0..1 of the face (0..60 kn suggested; HelmWindReading.ApparentKn)",
+      "pivot": [
+        29,
+        29
+      ],
+      "sweep_deg": [
+        -120,
+        120
+      ],
+      "procedural": {
+        "pivot_in_piece": [
+          44,
+          70
+        ],
+        "length": 25,
+        "tail": 5,
+        "width": 2,
+        "colour_day": "#e07b27",
+        "colour_night": "#ffe0a0",
+        "line": "the rigs' thickLine"
+      },
+      "off_frame": 0,
+      "broken": "drawn into the broken overlay (bent, stuck); show no needle frame",
+      "sheet": "sheets/wind_speed_needle.png",
+      "frames": 41,
+      "columns": 34,
+      "lines_per_state": 2,
+      "rows": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "hits": {},
+  "reads": "needle; the anemometer's cup rotor on the face and a painted arc on the bezel, green, then yellow, then red from gale, tell it from the speed log (plain chrome bezel, boat-and-wake symbol) at a glance. A wordless partner for the wind dial piece, whose two-drum window prints knots"
+}
