@@ -35,11 +35,13 @@ namespace HiddenHarbours.App
         private GameObject _host;
         private IHullPropRenderer _deckRenderer;
         private int _deckShown = -1;
+        private bool _deckFar;
         private Mesh _deckMesh;
         private HullPropMeshDef _deckDef;
 
         private GameObject _shore;
         private int _shoreShown = -1;
+        private bool _shoreFar;
         private readonly List<Object> _shoreMade = new List<Object>();
 
         /// <summary>The pot stack def the runtime reads (Resources), or null when it is not baked.</summary>
@@ -57,7 +59,12 @@ namespace HiddenHarbours.App
             }
         }
 
+        /// <summary>When above zero, the screen scale the far switch reads instead of the camera's (plates, tests).</summary>
+        public static float PixelsPerMetreOverride;
+
         public int AboardShown => Mathf.Max(0, _deckShown);
+        /// <summary>True while the stacks are drawn as the far block.</summary>
+        public bool ShowingFar => _deckFar;
         public int AshoreShown => Mathf.Max(0, _shoreShown);
         public int DeckCapacity => DeckPotPacker.Capacity(_columns);
         public GameObject ShoreStack => _shore;
@@ -86,8 +93,9 @@ namespace HiddenHarbours.App
             int ashore = NpcPotStackCounts.Ashore(today, now);
             if (_load != null) _load.PotsAboard = aboard + (potInHand ? 1 : 0);
             if (_stack == null) return;
-            ShowDeck(aboard);
-            ShowShore(ashore);
+            bool far = IsFar(_stack);
+            ShowDeck(aboard, far);
+            ShowShore(ashore, far);
         }
 
         public void Dispose()
@@ -99,11 +107,29 @@ namespace HiddenHarbours.App
 
         // ---- the deck stack -----------------------------------------------------------------------------
 
-        private void ShowDeck(int aboard)
+        /// <summary>
+        /// The far switch: true when the screen shows fewer pixels to the metre than
+        /// <see cref="PotStackDef.FarBelowPixelsPerMetre"/>, read off the game camera (or
+        /// <see cref="PixelsPerMetreOverride"/>). Far, a stack is the few-facet block; near, every lath.
+        /// </summary>
+        public static bool IsFar(PotStackDef pot)
+        {
+            if (pot == null || pot.FarTierMesh == null) return false;
+            float ppm = PixelsPerMetreOverride;
+            if (ppm <= 0f)
+            {
+                Camera cam = Camera.main;
+                if (cam == null || !cam.orthographic || cam.orthographicSize <= 0f) return false;
+                ppm = cam.pixelHeight / (2f * cam.orthographicSize);
+            }
+            return ppm < pot.FarBelowPixelsPerMetre;
+        }
+
+        private void ShowDeck(int aboard, bool far)
         {
             GameObject host = HostOf(_hull);
             bool lost = _deckRenderer != null && _deckRenderer is Object o && o == null;
-            if (host == _host && !lost && aboard == _deckShown) return;
+            if (host == _host && !lost && aboard == _deckShown && far == _deckFar) return;
             IHullMeshPresentationService service = HullMeshPresentation.Service;
             bool keep = host == _host && !lost && _deckRenderer != null && aboard > 0;
             // A re-attach to the same slot reconfigures the one fitting. A detach first would leave the slot
@@ -112,10 +138,12 @@ namespace HiddenHarbours.App
             HullPropMeshDef oldDef = keep ? _deckDef : null;
             if (!keep) DetachDeck();
             _deckShown = aboard;
+            _deckFar = far;
             _host = host;
             if (host == null || service == null || aboard <= 0 || _columns.Count == 0) return;
             int[] tiers = DeckPotPacker.Fill(_columns, _stowage.HaulerLocalMeters, aboard);
-            _deckMesh = PotStackMeshBuilder.BuildNear(_stack, _columns, tiers, wet: false, rigged: true, out _);
+            _deckMesh = far ? PotStackMeshBuilder.BuildFar(_stack, _columns, tiers, out _)
+                            : PotStackMeshBuilder.BuildNear(_stack, _columns, tiers, wet: false, rigged: true, out _);
             _deckDef = PotStackMeshBuilder.CreateRuntimeDef(_stack.PotMesh, _deckMesh, "hullprop.npc_pot_stack");
             _deckRenderer = service.AttachProp(host, _deckDef, DeckSlot);
             if (_deckRenderer != null) _deckRenderer.Visible = true;
@@ -145,13 +173,14 @@ namespace HiddenHarbours.App
 
         // ---- the wharf stack ----------------------------------------------------------------------------
 
-        private void ShowShore(int ashore)
+        private void ShowShore(int ashore, bool far)
         {
-            if (ashore == _shoreShown && (ashore <= 0 || _shore != null)) return;
+            if (ashore == _shoreShown && far == _shoreFar && (ashore <= 0 || _shore != null)) return;
             ClearShore();
             _shoreShown = ashore;
+            _shoreFar = far;
             if (ashore <= 0 || !TryShorePlan(_def, _stack, ashore, out List<PotColumn> cols, out int[] tiers, out Vector2 at)) return;
-            _shore = GroundBlock(_stack, cols, tiers, at, "NpcPotShoreStack_" + _def.Id, _shoreMade, out _);
+            _shore = GroundBlock(_stack, cols, tiers, at, "NpcPotShoreStack_" + _def.Id, _shoreMade, out _, far);
         }
 
         private void ClearShore()
@@ -191,14 +220,25 @@ namespace HiddenHarbours.App
             if (Mathf.Abs(Vector2.Dot(walk, bow)) < 0.1f && def.LandingRoute.Length > 2)
                 walk = def.LandingRoute[2] - def.LandingRoute[1];
             Vector2 ax = Snap(Vector2.Dot(walk, bow) >= 0f ? bow : -bow);
+            Vector2 start = ladder + ax * pot.ShoreAlongMeters + ay * pot.ShoreInlandMeters;
+            int perRow = Mathf.Max(1, pot.ShoreStacksPerRow);
+            ShoreStackPlacement placed = def.ShoreStack;
+            if (placed.Override && placed.RowRunsToward.sqrMagnitude > 0f && placed.RowsStepToward.sqrMagnitude > 0f)
+            {
+                // Placed by hand where the rule would stand them in the way (where the player comes ashore, say).
+                ax = Snap(placed.RowRunsToward);
+                ay = Snap(placed.RowsStepToward);
+                start = ladder + placed.OffsetFromLadder;
+                if (placed.StacksPerRow > 0) perRow = placed.StacksPerRow;
+            }
 
             const float gap = 0.04f;
             Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);   // length north-south: ends to camera
             float cellAlong = Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap;
             float cellInland = Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap;
-            int perStack = Mathf.Max(1, pot.ShoreTiers), perRow = Mathf.Max(1, pot.ShoreStacksPerRow);
+            int perStack = Mathf.Max(1, pot.ShoreTiers);
             int stacks = (count + perStack - 1) / perStack;
-            origin = ladder + ax * pot.ShoreAlongMeters + ay * pot.ShoreInlandMeters;
+            origin = start;
             tiers = new int[stacks];
             for (int s = 0; s < stacks; s++)
             {
@@ -225,12 +265,13 @@ namespace HiddenHarbours.App
         /// wharf's vehicles use and sorted by the front of the block. Everything made goes into <paramref name="made"/>.
         /// </summary>
         public static GameObject GroundBlock(PotStackDef pot, List<PotColumn> cols, int[] tiers, Vector2 at, string name,
-                                             List<Object> made, out PotStackMeshStats stats)
+                                             List<Object> made, out PotStackMeshStats stats, bool far = false)
         {
             stats = default;
             IHullMeshPresentationService service = HullMeshPresentation.Service;
             if (service == null || pot == null) return null;
-            Mesh mesh = PotStackMeshBuilder.BuildNear(pot, cols, tiers, wet: false, rigged: true, out stats);
+            Mesh mesh = far ? PotStackMeshBuilder.BuildFar(pot, cols, tiers, out stats)
+                            : PotStackMeshBuilder.BuildNear(pot, cols, tiers, wet: false, rigged: true, out stats);
             HullPropMeshDef prop = PotStackMeshBuilder.CreateRuntimeDef(pot.PotMesh, mesh, "hullprop.pot_stack_ground");
             var def = ScriptableObject.CreateInstance<HullMeshDef>();
             def.hideFlags = HideFlags.DontSave;

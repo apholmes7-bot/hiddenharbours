@@ -246,6 +246,9 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         Assert.IsFalse(cols[i].AlongHull, $"{s.Id} column {i}: round ends out to the rails");
                         Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
+                        float e = s.EdgeInsetMeters;
+                        Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), area.Outline, null),
+                                      $"{s.Id} column {i} stands on the line of the bulwarks or the transom");
                         Assert.AreEqual(s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center), cols[i].BaseLocalMeters.z, 1e-4f,
                                         $"{s.Id} column {i} stands on the sole");
                         Assert.AreEqual(5, cols[i].MaxTiers);
@@ -284,8 +287,8 @@ namespace HiddenHarbours.Tests.EditMode
         /// (which counted the house floor and the foredeck); the ranges are the class's, wide enough for its three
         /// regional builds.</summary>
         [TestCase("Inshore", 20, 35)]
-        [TestCase("Standard", 45, 80)]
-        [TestCase("Offshore", 85, 135)]
+        [TestCase("Standard", 40, 80)]
+        [TestCase("Offshore", 80, 130)]
         [TestCase("CapeIslander", 55, 70)]
         public void EachClassCarriesAPlausibleLoad(string cls, int min, int max)
         {
@@ -303,23 +306,36 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ADeckIsLoadedFarFirstAndSetNearFirst()
+        public void ADeckIsSetFromTheRailsIn_SoTheLastStacksStandInboard()
         {
             PotStackDef pot = LoadStackDef();
-            DeckPotStowageDef s = LoadStowages().First(x => x.Deck.name == "LobsterStandardHardtopNorthumberlandIso");
-            List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
-            int cap = DeckPotPacker.Capacity(cols);
-            int[] full = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, cap + 7);
-            Assert.AreEqual(cap, full.Sum(), "a deck holds no more than its stacks");
-            int[] half = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, cap / 2);
-            Assert.AreEqual(cap / 2, half.Sum());
-            int nearest = Enumerable.Range(0, cols.Count).OrderBy(i => ((Vector2)cols[i].BaseLocalMeters - s.HaulerLocalMeters).sqrMagnitude).First();
-            int farthest = Enumerable.Range(0, cols.Count).OrderBy(i => -((Vector2)cols[i].BaseLocalMeters - s.HaulerLocalMeters).sqrMagnitude).First();
-            Assert.AreEqual(0, half[nearest], "the stack at the hauler is set first");
-            Assert.AreEqual(cols[farthest].MaxTiers, half[farthest], "the far stack is still full");
-            Assert.AreEqual(0, DeckPotPacker.Fill(cols, s.HaulerLocalMeters, 0).Sum());
+            foreach (DeckPotStowageDef s in LoadStowages())
+            {
+                List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
+                int cap = DeckPotPacker.Capacity(cols);
+                int[] full = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, cap + 7);
+                Assert.AreEqual(cap, full.Sum(), $"{s.Id}: a deck holds no more than its stacks");
+                Assert.AreEqual(0, DeckPotPacker.Fill(cols, s.HaulerLocalMeters, 0).Sum());
+                List<int> deck = Enumerable.Range(0, cols.Count).Where(i => cols[i].Surface != DeckStackSurface.Washboard).ToList();
+                Vector2 middle = deck.Aggregate(Vector2.zero, (m, i) => m + (Vector2)cols[i].BaseLocalMeters) / deck.Count;
+                float From(int i) => ((Vector2)cols[i].BaseLocalMeters - middle).magnitude;
+                foreach (int left in new[] { cap / 2, 5, 2 })
+                {
+                    int[] some = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, left);
+                    Assert.AreEqual(left, some.Sum());
+                    for (int i = 0; i < cols.Count; i++)
+                    {
+                        if (some[i] == 0) continue;
+                        if (cols[i].Surface == DeckStackSurface.Washboard)
+                            Assert.IsTrue(deck.All(k => some[k] == cols[k].MaxTiers), $"{s.Id}: a rail stack outlasts a deck stack");
+                        else
+                            foreach (int k in deck)
+                                if (some[k] == 0)
+                                    Assert.LessOrEqual(From(i), From(k) + 1e-3f, $"{s.Id} with {left} aboard: column {i} outlasts the more inboard {k}");
+                    }
+                }
+            }
         }
-
         // ---- helpers --------------------------------------------------------------------------------------
 
         private static PotStackDef LoadStackDef()

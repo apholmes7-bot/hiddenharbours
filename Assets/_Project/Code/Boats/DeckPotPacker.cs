@@ -67,7 +67,8 @@ namespace HiddenHarbours.Boats
                 if (area.Holes != null) foreach (DeckAreaHole h in area.Holes) if (h?.Outline != null && h.Outline.Length >= 3) holes.Add(h.Outline);
                 int index = a;
                 all.AddRange(PackArea(area.Outline, holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
-                                      stowage.ClearanceMeters, stowage.Orientation, pot.MaxTiersOn(DeckStackSurface.Deck)));
+                                      stowage.ClearanceMeters, stowage.Orientation, pot.MaxTiersOn(DeckStackSurface.Deck),
+                                      stowage.EdgeInsetMeters));
             }
 
             // The washboards, after the deck: a rail stack never takes a deck stack's place.
@@ -175,7 +176,7 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public static List<PotColumn> PackArea(Vector2[] outline, IReadOnlyList<Vector2[]> holes, Func<Vector2, float> height,
                                                IReadOnlyList<Rect> reserves, Vector2 footprint, float clearance,
-                                               PotStowageOrientation orientation, int maxTiers)
+                                               PotStowageOrientation orientation, int maxTiers, float edgeInset = 0f)
         {
             if (outline == null || outline.Length < 3) return new List<PotColumn>();
             Vector4 bounds = DeckAreaMath.BoundsOf(outline);
@@ -206,7 +207,10 @@ namespace HiddenHarbours.Boats
                             {
                                 var c = new Vector2(bounds.x + ox + (i + 0.5f) * cell.x, bounds.y + oy + (j + 0.5f) * cell.y);
                                 Rect r = new Rect(c - 0.5f * plan, plan);
-                                Rect withClearance = new Rect(c - 0.5f * cell, cell);
+                                // Kept in from the area's edge by the inset as well: a tall stack stands inside the
+                                // bulwarks, never on the line of the transom or the coaming.
+                                Vector2 kept = cell + 2f * Mathf.Max(0f, edgeInset) * Vector2.one;
+                                Rect withClearance = new Rect(c - 0.5f * kept, kept);
                                 if (!Fits(withClearance, outline, holes)) continue;
                                 if (HitsAny(r, reserves)) continue;
                                 row.Add(new PotColumn
@@ -311,9 +315,11 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
-        /// How many pots stand in each column when <paramref name="pots"/> are aboard: the deck is loaded from the
-        /// stack farthest from the hauler and set from the nearest, so a half-set deck has its near stacks gone and
-        /// its far ones still full. Each column fills to its cap before the next; ties go to the earlier column.
+        /// How many pots stand in each column when <paramref name="pots"/> are aboard. The deck is loaded from its
+        /// middle out and set from the edges in: deck stacks nearest the middle of the deck's stacks fill first,
+        /// the rail (washboard) stacks last, so as she sets, the stacks at the rails and the transom go first and
+        /// the last ones aboard stand well inboard. Ties go to the stack farther from the hauler, then to the earlier
+        /// column. Each column fills to its cap before the next.
         /// </summary>
         public static int[] Fill(IReadOnlyList<PotColumn> columns, Vector2 haulerLocal, int pots)
         {
@@ -322,11 +328,22 @@ namespace HiddenHarbours.Boats
             if (n == 0 || pots <= 0) return tiers;
             var order = new int[n];
             for (int i = 0; i < n; i++) order[i] = i;
+            Vector2 middle = Vector2.zero;
+            int onDeck = 0;
+            for (int i = 0; i < n; i++)
+                if (columns[i].Surface != DeckStackSurface.Washboard) { middle += (Vector2)columns[i].BaseLocalMeters; onDeck++; }
+            if (onDeck > 0) middle /= onDeck;
             Array.Sort(order, (a, b) =>
             {
+                bool ra = columns[a].Surface == DeckStackSurface.Washboard, rb = columns[b].Surface == DeckStackSurface.Washboard;
+                if (ra != rb) return ra ? 1 : -1;
+                float ma = Mathf.Round(((Vector2)columns[a].BaseLocalMeters - middle).sqrMagnitude * 1000f);
+                float mb = Mathf.Round(((Vector2)columns[b].BaseLocalMeters - middle).sqrMagnitude * 1000f);
+                int c = ma.CompareTo(mb);
+                if (c != 0) return c;
                 float da = ((Vector2)columns[a].BaseLocalMeters - haulerLocal).sqrMagnitude;
                 float db = ((Vector2)columns[b].BaseLocalMeters - haulerLocal).sqrMagnitude;
-                int c = db.CompareTo(da);
+                c = db.CompareTo(da);
                 return c != 0 ? c : a.CompareTo(b);
             });
             int left = pots;

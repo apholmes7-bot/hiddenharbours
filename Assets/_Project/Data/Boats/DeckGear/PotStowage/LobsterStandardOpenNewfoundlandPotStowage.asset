@@ -45,3 +45,4 @@ MonoBehaviour:
   - washboard_port
   - washboard_starboard
   ClearanceMeters: 0.02
+  EdgeInsetMeters: 0.06

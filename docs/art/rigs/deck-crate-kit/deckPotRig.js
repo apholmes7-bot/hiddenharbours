@@ -217,9 +217,9 @@
   }
 
   // THE FAR STACK. One tier of a stack as a low pot: the same half-round, from the runners to the crown at h,
-  // in six facets around the arc. Each facet is a lath in the pot's own steps (light crown, mid shoulders,
-  // dark lower sides) with a dark gap at every joint, so the top of a far stack still shows its laths and never
-  // a pale slab; each end is the D, a dark netted head under a lit arch, so a stack seen round-ends-out reads
+  // in six facets around the arc. Every facet is a lath of the one mid oak (the key light alone shades crown from
+  // flank, so a far stack never splits into a pale top tier over dark ones) with a dark gap at every joint; each
+  // end is the D, a dark netted head inside a broad oak bow, so a stack seen round-ends-out reads
   // as traps. The mesh bake repeats it one step apart (the tier above stands on this crown, as the near pot
   // does) and drops what a neighbour or the tier above hides. About a twentieth of a pot's faces.
   function lodTier() {
@@ -241,18 +241,18 @@
     const da = Math.PI / N, g = 0.5 * gap * da;
     for (let i = 0; i < N; i++) {
       const a0 = i * da, a1 = (i + 1) * da;
-      strip(i === 0 ? a0 : a0 + g, i === N - 1 ? a1 : a1 - g, oakAt((a0 + a1) / 2));
+      strip(i === 0 ? a0 : a0 + g, i === N - 1 ? a1 : a1 - g, 'MID');
       if (i < N - 1) strip(a1 - g, a1 + g, 'VOID');
     }
     // The ends: the D. A dark netted head, and over it the end bow as a lit arch two pixels deep.
-    const bow = 0.06;
+    const bow = 0.1;
     for (const sx of [-1, 1]) {
       const x = sx * hx;
       for (let i = 0; i < N; i++) {
         const [y0, z0] = at(i * da), [y1, z1] = at((i + 1) * da);
         F.push(face([[x, 0, b], [x, y0, z0], [x, y1, z1]], [sx, 0, 0], 'NET', TONE.NET));
         const [u0, w0] = profile(hy - bow, rz - bow, b, i * da), [u1, w1] = profile(hy - bow, rz - bow, b, (i + 1) * da);
-        const xo = x + sx * 0.004, m = oakAt((i + 0.5) * da);
+        const xo = x + sx * 0.004, m = 'MID';
         F.push(face([[xo, u0, w0], [xo, y0, z0], [xo, y1, z1], [xo, u1, w1]], [sx, 0, 0], m, TONE[m]));
       }
     }

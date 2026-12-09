@@ -30,6 +30,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            NpcPotStacks.PixelsPerMetreOverride = 0f;
             _stacks?.Dispose();
             _stacks = null;
             if (_stage != null) yield return _stage.TearDown();
@@ -64,40 +65,41 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(hull, $"no moored boat for {def.OwnerId}");
 
             NpcPotDay day = SettingDay(def);
-            int n = day.PotCount;
+            int total = day.StringPots;
             _stacks = new NpcPotStacks(def, hull);
-            Debug.Log($"[{PlateDir}] {def.Id}: {n} pots, deck holds {_stacks.DeckCapacity}, setting day {day.DayIndex}");
-            Assert.IsTrue(NpcPotStacks.TryShorePlan(def, NpcPotStacks.Pot, n, out _, out _, out Vector2 shoreAt));
+            Debug.Log($"[{PlateDir}] {def.Id}: string {total} in {day.TripDepartSeconds.Length} trips of " +
+                      $"{string.Join("/", day.TripLoad)}, deck holds {_stacks.DeckCapacity}, setting day {day.DayIndex}");
+            Assert.Greater(day.TripDepartSeconds.Length, 1, "a string bigger than her deck: several trips");
+            Assert.IsTrue(NpcPotStacks.TryShorePlan(def, NpcPotStacks.Pot, total, out _, out _, out Vector2 shoreAt));
             Vector2 ladder = def.LandingRoute[0];
-            Vector2 wharfView = Vector2.Lerp(ladder, shoreAt, 0.5f) + new Vector2(0f, 0.8f);
+            Vector2 wharfView = Vector2.Lerp(ladder, shoreAt, 0.5f) + new Vector2(-1.5f, 0.6f);
 
-            // The wharf, before she casts off and after.
-            foreach ((string tag, double t) in new[] { ("before", day.DepartSeconds - 30.0), ("after", day.DepartSeconds + 1.0) })
+            // Three moments: the whole string on the wharf before she casts off; her first trip partway set (what is
+            // left of the wharf stack waiting for her second); her second trip loaded and the wharf bare.
+            int firstLoad = day.TripLoad[0];
+            double halfFirst = day.StringSetStart[firstLoad / 2] + 0.5;
+            double secondOut = day.TripDepartSeconds[1] + 1.0;
+            var moments = new[] { ("1-before", day.DepartSeconds - 30.0), ("2-first-trip-half-set", halfFirst), ("3-second-trip-loaded", secondOut) };
+            foreach ((string tag, double t) in moments)
             {
                 _stacks.Tick(day, t, false);
                 yield return Frame(wharfView);
-                Debug.Log($"[{PlateDir}] berth-{tag}: ashore {_stacks.AshoreShown}, aboard {_stacks.AboardShown}");
-                SaveCrop($"berth-{tag}.png", _stage.Capture(), wharfView, 10f, 7f);
-            }
-
-            // Her deck: loaded at cast-off, a third of the way down her string, two thirds.
-            int third = Mathf.Max(1, n / 3);
-            foreach ((string tag, double t) in new[]
-                     {
-                         ("1-castoff", day.DepartSeconds + 1.0),
-                         ("2-third", day.SetStart[third - 1] + 0.5),
-                         ("3-two-thirds", day.SetStart[2 * third - 1] + 0.5),
-                     })
-            {
-                _stacks.Tick(day, t, false);
+                Debug.Log($"[{PlateDir}] {tag}: ashore {_stacks.AshoreShown}, aboard {_stacks.AboardShown}, " +
+                          $"load {hull.GetComponent<IDeckLoad>()?.DeckLoadKg ?? -1f} kg");
+                SaveCrop($"trips-{tag}-wharf.png", _stage.Capture(), wharfView, 12f, 7f);
                 Vector2 at = hull.transform.position;
                 yield return Frame(at);
-                Debug.Log($"[{PlateDir}] setting-{tag}: aboard {_stacks.AboardShown}, ashore {_stacks.AshoreShown}, " +
-                          $"load {hull.GetComponent<IDeckLoad>()?.DeckLoadKg ?? -1f} kg");
-                SaveCrop($"setting-{tag}.png", _stage.Capture(), at, 13f, 9f);
+                SaveCrop($"trips-{tag}-deck.png", _stage.Capture(), at, 13f, 9f);
             }
-        }
 
+            // The far switch at run time: the same second at a far zoom draws the deck as the far block.
+            NpcPotStacks.PixelsPerMetreOverride = 12f;
+            _stacks.Tick(day, secondOut, false);
+            Assert.IsTrue(_stacks.ShowingFar, "below the far threshold the deck is the far block");
+            yield return Frame(hull.transform.position);
+            SaveCrop("trips-3-second-trip-loaded-deck-far.png", _stage.Capture(), hull.transform.position, 13f, 9f);
+            NpcPotStacks.PixelsPerMetreOverride = 0f;
+        }
         private static NpcPotDay SettingDay(NpcPotDayDef def)
         {
             double spd = GameConfig.DefaultSecondsPerDay;

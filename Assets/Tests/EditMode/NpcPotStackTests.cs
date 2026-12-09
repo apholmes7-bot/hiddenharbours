@@ -42,27 +42,53 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the counts -----------------------------------------------------------------------------------
 
         [Test]
-        public void OnSettingDayHerPotsGoAboardAtCastOff_AndTheDeckStackLosesOneAsEachGoesOver()
+        public void OnSettingDayHerStringGoesOutTripByTrip_AndEachStackLosesItsPotsAsTheyGo()
         {
             NpcPotDayDef def = Day("StpLandryMoniquePotDay");
             Assert.IsNotNull(def.Season, "her water has a season, so she has a setting day");
             NpcPotDay day = SettingDay(def, out int dayIndex);
-            int n = day.PotCount;
-            Assert.Greater(n, 0);
+            int total = day.StringPots;
+            Assert.AreEqual(NpcPotDay.StringPotsOf(def), total);
+            Assert.Greater(total, def.PotsPerTrip, "her string is bigger than her deck: more than one trip");
+            Assert.AreEqual((total + def.PotsPerTrip - 1) / def.PotsPerTrip, day.TripDepartSeconds.Length);
+            Assert.AreEqual(total, day.TripLoad.Sum(), "every pot of her string goes out");
+            Assert.IsTrue(day.TripLoad.All(l => l > 0 && l <= def.PotsPerTrip), "no trip carries more than her deck holds");
+            Assert.AreEqual(day.DepartSeconds, day.TripDepartSeconds[0]);
 
-            Assert.AreEqual(n, NpcPotStackCounts.Ashore(day, day.DepartSeconds - 1.0), "on the wharf until she casts off");
-            Assert.AreEqual(0, NpcPotStackCounts.Aboard(day, day.DepartSeconds - 1.0));
-            Assert.AreEqual(0, NpcPotStackCounts.Ashore(day, day.DepartSeconds), "all loaded as she casts off");
-            Assert.AreEqual(n, NpcPotStackCounts.Aboard(day, day.DepartSeconds));
-            for (int i = 0; i < n; i++)
+            double before = day.DepartSeconds - 1.0;
+            Assert.AreEqual(total, NpcPotStackCounts.Ashore(day, before), "the whole string on the wharf until she casts off");
+            Assert.AreEqual(0, NpcPotStackCounts.Aboard(day, before));
+            int left = total, first = 0;
+            for (int k = 0; k < day.TripDepartSeconds.Length; k++)
             {
-                Assert.AreEqual(n - i - 1, NpcPotStackCounts.Aboard(day, day.SetStart[i]), $"pot {i} goes over: the stack loses it");
-                Assert.AreEqual(0, NpcPotStackCounts.Ashore(day, day.SetStart[i]));
+                double go = day.TripDepartSeconds[k];
+                int load = day.TripLoad[k];
+                left -= load;
+                Assert.AreEqual(left, NpcPotStackCounts.Ashore(day, go), $"trip {k}: the wharf stack gives up her load");
+                Assert.AreEqual(load, NpcPotStackCounts.Aboard(day, go), $"trip {k}: loaded");
+                for (int j = first; j < first + load; j++)
+                {
+                    Assert.Greater(day.StringSetStart[j], go, $"pot {j} goes over after its trip leaves");
+                    int stillAboard = Enumerable.Range(first, load).Count(q => day.StringSetStart[q] > day.StringSetStart[j]);
+                    Assert.AreEqual(stillAboard, NpcPotStackCounts.Aboard(day, day.StringSetStart[j]), $"pot {j} goes over: the deck stack loses it");
+                    Assert.AreEqual(left, NpcPotStackCounts.Ashore(day, day.StringSetStart[j]));
+                }
+                double last = Enumerable.Range(first, load).Max(q => day.StringSetStart[q]) + def.SetSeconds;
+                if (k + 1 < day.TripDepartSeconds.Length)
+                {
+                    Assert.Greater(day.TripDepartSeconds[k + 1], last, "back for the next load after the last pot is over");
+                    Assert.AreEqual(0, NpcPotStackCounts.Aboard(day, 0.5 * (last + day.TripDepartSeconds[k + 1])), "an empty deck between trips");
+                }
+                first += load;
             }
+            Assert.AreEqual(0, NpcPotStackCounts.Ashore(day, day.ReturnSeconds));
             Assert.AreEqual(0, NpcPotStackCounts.Aboard(day, day.ReturnSeconds), "home with an empty deck");
+            for (int i = 0; i < day.PotCount; i++)
+                Assert.AreEqual(day.StringSetStart[i], day.SetStart[i], $"today's pot {i} is string pot {i}, set on the first trip");
+            Assert.IsTrue(day.FitsTheDay(SecondsPerDay), "all her trips end before midnight");
 
             NpcPotDay closed = ClosedDay(def, dayIndex);
-            Assert.AreEqual(n, NpcPotStackCounts.Ashore(closed, closed.DayStartSeconds + 0.5 * SecondsPerDay), "closed: all ashore");
+            Assert.AreEqual(total, NpcPotStackCounts.Ashore(closed, closed.DayStartSeconds + 0.5 * SecondsPerDay), "closed: the whole string ashore");
             Assert.AreEqual(0, NpcPotStackCounts.Aboard(closed, closed.DayStartSeconds + 0.5 * SecondsPerDay));
 
             NpcPotDay hauling = NpcPotDay.Build(def, Seed, dayIndex + 1, SecondsPerDay, GameConfig.DefaultDaysPerSeason,
@@ -78,7 +104,48 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- her string ---------------------------------------------------------------------------------
 
         [TestCaseSource(nameof(Boats))]
-        public void HerStringGoesOutInOneTrip_AndHerDayStillEndsBeforeMidnight(string dayName, string deckName)
+        public void HerStringIsWorkedASectionADay_OnTheTimingsHerDayAlwaysHad(string dayName, string deckName)
+        {
+            NpcPotDayDef def = Day(dayName);
+            NpcPotDayDef one = Object.Instantiate(def);
+            try
+            {
+                one.StringPots = 0;   // the string as one section: the day as it was
+                for (int d = -3; d <= 60; d++)
+                {
+                    NpcPotDay a = NpcPotDay.Build(def, Seed, d, SecondsPerDay), b = NpcPotDay.Build(one, Seed, d, SecondsPerDay);
+                    Assert.AreEqual(b.DepartSeconds, a.DepartSeconds, $"day {d}");
+                    Assert.AreEqual(b.ReturnSeconds, a.ReturnSeconds, $"day {d}");
+                    Assert.AreEqual(b.ActiveFromSeconds, a.ActiveFromSeconds, $"day {d}");
+                    Assert.AreEqual(b.ActiveUntilSeconds, a.ActiveUntilSeconds, $"day {d}");
+                    Assert.AreEqual(b.PotCount, a.PotCount, $"day {d}");
+                    for (int i = 0; i < a.PotCount; i++)
+                    {
+                        Assert.AreEqual(b.SetPositions[i], a.SetPositions[i], $"day {d} pot {i}");
+                        Assert.AreEqual(b.HaulStart[i], a.HaulStart[i], $"day {d} pot {i}");
+                        Assert.AreEqual(b.SetStart[i], a.SetStart[i], $"day {d} pot {i}");
+                    }
+                    for (double t = a.DayStartSeconds; t < a.DayStartSeconds + SecondsPerDay; t += 37.0)
+                        Assert.AreEqual(b.PoseAt(t).Position, a.PoseAt(t).Position, $"day {d} at {t}");
+                }
+            }
+            finally { Object.DestroyImmediate(one); }
+
+            int sections = (NpcPotDay.StringPotsOf(def) + def.PotCount - 1) / def.PotCount;
+            var visited = new HashSet<int>();
+            for (int d = 100; d < 100 + sections; d++)
+            {
+                NpcPotDay day = NpcPotDay.Build(def, Seed, d, SecondsPerDay);
+                Assert.AreEqual(sections, day.Sections);
+                Assert.AreEqual(NpcPotDay.SectionOn(def, d), day.Section);
+                for (int i = 0; i < day.PotCount; i++) visited.Add(day.StringIndexOf(i));
+            }
+            Assert.AreEqual(NpcPotDay.StringPotsOf(def), visited.Count, $"{def.Id}: her whole string is visited in {sections} days");
+            Debug.Log($"[pot-stacks] {def.Id}: string {NpcPotDay.StringPotsOf(def)}, section {def.PotCount}, every pot visited in {sections} days");
+        }
+
+        [TestCaseSource(nameof(Boats))]
+        public void EachTripFitsHerDeck_AndEveryDayEndsBeforeMidnight(string dayName, string deckName)
         {
             NpcPotDayDef def = Day(dayName);
             PotStackDef pot = Stack();
@@ -90,39 +157,49 @@ namespace HiddenHarbours.Tests.EditMode
             int capacity = DeckPotPacker.Capacity(DeckPotPacker.Pack(deck, stowage, pot));
 
             int fits = 0;
-            for (int n = 1; n <= 60; n++)
+            for (int n = 1; n <= 24; n++)
             {
                 NpcPotDayDef copy = Object.Instantiate(def);
                 copy.PotCount = n;
+                copy.StringPots = 0;
                 bool ok = NpcPotDay.Build(copy, Seed, 40, SecondsPerDay).FitsTheDay(SecondsPerDay);
                 Object.DestroyImmediate(copy);
                 if (!ok) break;
                 fits = n;
             }
-            Debug.Log($"[pot-stacks] {def.Id} on {deckName}: PotCount {def.PotCount}, deck holds {capacity}, " +
-                      $"a hauling day fits up to {fits}");
-            Assert.LessOrEqual(def.PotCount, capacity, "her whole string goes out in one trip");
+            int perTrip = def.PotsPerTrip > 0 ? def.PotsPerTrip : NpcPotDay.StringPotsOf(def);
+            Debug.Log($"[pot-stacks] {def.Id} on {deckName}: section {def.PotCount} (a hauling day fits up to {fits}), " +
+                      $"string {NpcPotDay.StringPotsOf(def)}, {perTrip} a trip, deck holds {capacity}");
+            Assert.LessOrEqual(perTrip, capacity, "a trip carries no more than her deck holds");
             Assert.LessOrEqual(def.PotCount, fits, "her hauling day ends before midnight");
-            // Every day of a year, hauling or setting, with each day's own cast-off jitter and pot shifts.
             int year = 4 * GameConfig.DefaultDaysPerSeason;
             for (int d = 1; d <= year; d++)
             {
                 NpcPotDay day = NpcPotDay.Build(def, Seed, d, SecondsPerDay, GameConfig.DefaultDaysPerSeason, GameConfig.DefaultDaysPerSeason);
                 Assert.IsTrue(day.FitsTheDay(SecondsPerDay), $"{def.Id}: day {d} ({(day.SettingDay ? "setting" : day.Fishing ? "hauling" : "closed")}) runs past midnight");
             }
+            // Her setting day for her whole string, season or not (the creek boats have no season yet).
+            NpcPotDay setting = SettingDayOf(def, 40);
+            Assert.IsTrue(setting.FitsTheDay(SecondsPerDay), $"{def.Id}: setting her whole string runs past midnight");
+            Debug.Log($"[pot-stacks] {def.Id}: setting day in {setting.TripDepartSeconds.Length} trips, home at " +
+                      $"{24.0 * (setting.ActiveUntilSeconds - setting.DayStartSeconds) / SecondsPerDay:0.00} h");
         }
 
         // ---- the wharf stack ------------------------------------------------------------------------------
+
+        // Where the player stands when St Peters loads (PlayerWalkController's position in the scene).
+        private static readonly Vector2 StPetersArrival = new Vector2(211.0f, 3.63f);
 
         [TestCaseSource(nameof(Boats))]
         public void HerWharfStackStandsBesideTheTopOfHerLadder(string dayName, string deckName)
         {
             NpcPotDayDef def = Day(dayName);
             PotStackDef pot = Stack();
-            Assert.IsTrue(NpcPotStacks.TryShorePlan(def, pot, def.PotCount, out List<PotColumn> cols, out int[] tiers, out Vector2 at),
+            int all = NpcPotDay.StringPotsOf(def);
+            Assert.IsTrue(NpcPotStacks.TryShorePlan(def, pot, all, out List<PotColumn> cols, out int[] tiers, out Vector2 at),
                           $"{def.Id}: her berth gives no place for a wharf stack");
-            Assert.AreEqual(def.PotCount, tiers.Sum(), "every pot is in the stack");
-            Assert.AreEqual((def.PotCount + pot.ShoreTiers - 1) / pot.ShoreTiers, cols.Count);
+            Assert.AreEqual(all, tiers.Sum(), "every pot is in the stack");
+            Assert.AreEqual((all + pot.ShoreTiers - 1) / pot.ShoreTiers, cols.Count);
             Assert.IsTrue(tiers.All(t => t >= 1 && t <= pot.ShoreTiers));
             Assert.IsTrue(cols.All(c => c.AlongHull), "round ends to the camera");
             Vector2 ladder = def.LandingRoute[0];
@@ -131,8 +208,16 @@ namespace HiddenHarbours.Tests.EditMode
             for (int i = 0; i < cols.Count; i++)
                 for (int j = i + 1; j < cols.Count; j++)
                     Assert.IsFalse(cols[i].PlanRect.Overlaps(cols[j].PlanRect), $"{def.Id}: stacks {i} and {j} overlap");
+            if (def.RegionSceneName == "StPeters")
+                foreach (PotColumn c in cols)
+                {
+                    Rect r = c.PlanRect;
+                    var world = new Rect(r.position + at, r.size);
+                    float dx = Mathf.Max(world.xMin - StPetersArrival.x, 0f, StPetersArrival.x - world.xMax);
+                    float dy = Mathf.Max(world.yMin - StPetersArrival.y, 0f, StPetersArrival.y - world.yMax);
+                    Assert.Greater(Mathf.Sqrt(dx * dx + dy * dy), 0.8f, $"{def.Id}: a stack stands where the player comes ashore");
+                }
         }
-
         // ---- the load she publishes -----------------------------------------------------------------------
 
         [Test]
@@ -197,6 +282,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Fail($"{def.Id}: no setting day in {span} days");
             return null;
         }
+
+        /// <summary>Her setting day for her whole string: her season's when she has one, else day <paramref name="d"/> built as one.</summary>
+        private static NpcPotDay SettingDayOf(NpcPotDayDef def, int d)
+            => def.Season != null ? SettingDay(def, out _) : NpcPotDay.BuildSettingDay(def, Seed, d, SecondsPerDay);
 
         private static NpcPotDay ClosedDay(NpcPotDayDef def, int from)
         {

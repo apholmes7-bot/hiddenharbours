@@ -89,5 +89,9 @@ namespace HiddenHarbours.Boats
 
         [Tooltip("Clear space between neighbouring stacks and between a stack and the deck's edge, metres.")]
         [Min(0f)] public float ClearanceMeters = 0.04f;
+
+        [Tooltip("Extra space a deck stack keeps from the edge of its area (the bulwarks, the transom, the house front), " +
+                 "metres, so a stack five high stands inside the rail rather than on its line.")]
+        [Min(0f)] public float EdgeInsetMeters = 0.06f;
     }
 }
