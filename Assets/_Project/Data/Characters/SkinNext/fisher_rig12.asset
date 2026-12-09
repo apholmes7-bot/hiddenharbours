@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-2262484186062297933
+--- !u!43 &-7277826953228222682
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -700,7 +700,7 @@ MonoBehaviour:
   SourceRigSha256: b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7
   BaseRigPath: docs/art/rigs/character/rig12/Art/characterIsoRig12.poses.js
   BaseRigRevision: 12.4
-  BaseRigSha256: 0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964
+  BaseRigSha256: 4ca8524b21b943cf4187eb14050f4cf24adb1b0e7d953dc3c3d860b061d44ff1
   Preset: fisher
   CellW: 80
   CellH: 104
@@ -1139,7 +1139,7 @@ MonoBehaviour:
   LookEyesBeyondDeg: 8
   LookEyes: {x: 1, y: 5, z: 6}
   AzimuthCounterClockwise: 1
-  BindMesh: {fileID: -2262484186062297933}
+  BindMesh: {fileID: -7277826953228222682}
   Bones:
   - Id: root
     Parent: -1

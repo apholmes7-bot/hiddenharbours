@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
@@ -53,12 +52,7 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly CharacterRigKit Rig12 = new CharacterRigKit(
             "characterRig12", "characterIsoRig12", "12.4", 12, "v12", "CAST10", faceMarks: true,
             exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12 },
-            personRowsFile: "builds/presets.json",
-            // 12.4's idleCap shows eyes 'down' while the hand tugs the cap (poses, idleCap) and the face has
-            // no eyes.down group, so the rig's own render draws no eyes on those frames and the bake would
-            // refuse the clip. Until the art adds the state or changes the clip, the bake reads it as
-            // half-lidded, the nearest state the face has. Pinned by CharacterRig12KitTests.
-            faceStandIns: new Dictionary<string, string> { { "eyes.down", "eyes.half" } });
+            personRowsFile: "builds/presets.json");
 
         /// <summary>Every kit the reader knows, oldest first.</summary>
         public static readonly CharacterRigKit[] All = { Rig9, Rig10, Rig11, Rig12 };
@@ -119,20 +113,12 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>True when the kit carries person data beside its build (<see cref="PersonRowsFile"/>).</summary>
         public bool HasPersonRows => PersonRowsFile != null;
 
-        /// <summary>Face states the kit's clips show that its face has no group for, each read as a named
-        /// state it does have (<c>"eyes.down"</c> to <c>"eyes.half"</c>). Empty for every kit without such an
-        /// art defect; an entry is a stand-in until the art fixes the clip or adds the state, never a design
-        /// choice, and the kit's tests pin that the source is still missing and the target present.</summary>
-        public readonly IReadOnlyDictionary<string, string> FaceStandIns;
-
         CharacterRigKit(string catalogKey, string rigName, string revision, int pass, string fileTag,
                         string presetTable, bool faceMarks, bool exportsNumbers,
-                        CharacterClipAddOn[] clipAddOns = null, string personRowsFile = null,
-                        IReadOnlyDictionary<string, string> faceStandIns = null)
+                        CharacterClipAddOn[] clipAddOns = null, string personRowsFile = null)
         {
             ClipAddOns = clipAddOns ?? Array.Empty<CharacterClipAddOn>();
             PersonRowsFile = personRowsFile;
-            FaceStandIns = faceStandIns ?? new Dictionary<string, string>();
             CatalogKey = catalogKey;
             RigName = rigName;
             Revision = revision;

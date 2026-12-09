@@ -114,6 +114,9 @@ The bake has no shading rule to add.
       `creator.hairVsHat`, with the sheet `proof/creator.hair-vs-hats`.
     * `tools/sweep.cjs` runs each new style and beard on every head shape and head size and under every hat, and
       every gated check on the fisher wearing each.
+    * `idleCap` set the eyes to `down`, a state the face has no shape for, so no eyes were drawn while the cap was
+      tugged. It now uses `half` (the half-shut eye, which exists); no eyes-down shape is added. `tools/check.cjs`
+      fails on any clip frame that sets a face state without a shape.
 15. **Anchors** (`tools/anchors.cjs`): the head, crown, palm, carry, back and seat marks on the ten core bodies at
     every head size (8 headings) and in every stance over the idle loop, with the measurements in
     `renders/proof/anchors.json`. Head size scales the mesh on the head bone, not a bone: no socket moves.

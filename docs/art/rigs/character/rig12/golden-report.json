@@ -3,7 +3,7 @@
  "rig": "characterIsoRig12.js",
  "revision": "12.4",
  "derivedFromRigSha256": "b10b48cc4fd691e4e5e33eac43b30363348435fe68b65c54f41188d47a7345a7",
- "posesDerivedFromRigSha256": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964",
+ "posesDerivedFromRigSha256": "4ca8524b21b943cf4187eb14050f4cf24adb1b0e7d953dc3c3d860b061d44ff1",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
  "proposalSha256": "39b67786b64e8d60a93ac28172a5b4b9411d1cf9ff967e17578de0bd945e86c7",
  "authoring": "CharacterIso12.CHECKS run to the end on every CAST build as it is (asShipped) and with data/people.proposal.json laid over it (asProposed). tools/check.cjs.",

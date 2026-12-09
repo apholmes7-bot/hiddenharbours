@@ -80,11 +80,10 @@ Run in order, on one checkout, with the editor closed at the end. Nothing here c
    `stanceIn`, `stanceOut`; the variant host does not load the stow copy, so no `carryStow_*`), and
    `usable = True`. Rig 11's two assets must not change.
 
-   **Known art defect, read with a stand-in.** 12.4's `idleCap` shows the eyes `down` while the hand tugs the
-   cap, and the face has no `eyes.down` group: the rig's own render draws no eyes on those frames, and the bake
-   refused the clip. `CharacterRigKit.Rig12.FaceStandIns` reads `eyes.down` as `eyes.half` (the nearest state the
-   face has); the guard reads the rig's rows the same way, and `CharacterRig12KitTests` fails once the art adds
-   the group or stops showing the state, so the entry is dropped then. Ask the rig's author for one or the other.
+   **Face states need a face group.** 12.4's `idleCap` first showed the eyes `down`, a state the face has no
+   group for, so no eyes were drawn while the cap was tugged and the bake refused the clip. The rig now uses
+   `half` there, and `CharacterRig12KitTests.EveryFaceStateAClipShows_HasAFaceGroup` fails on any clip frame
+   that shows a state without a group.
 4. **Ledger.** Append the three ids to the Def identity ledger in the form the ledger takes today (one
    `Fixtures/DefIdentityAdditions/<guid>.json` per new asset, `Type` `HiddenHarbours.Core.CharacterSkinDef`, the
    GUID from each new `.asset.meta`). Ids are append-only.

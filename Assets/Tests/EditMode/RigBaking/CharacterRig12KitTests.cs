@@ -106,30 +106,27 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         /// <summary>
-        /// A face stand-in covers a known art defect and nothing else: its source state is still shown by
-        /// some clip and still has no face group (else the entry is dead and goes), its target has one, and
-        /// no older kit carries any.
+        /// Every face state any clip shows has a face group: a state without one draws nothing (12.4's idleCap
+        /// once showed eyes 'down', and no eyes were drawn while the cap was tugged), and the bake refuses it.
+        /// Read for the three presets the trial bakes, over every clip the skin host plays.
         /// </summary>
         [Test]
-        public void EveryFaceStandIn_CoversAStateAClipShowsAndTheFaceLacks()
+        public void EveryFaceStateAClipShows_HasAFaceGroup()
         {
-            foreach (CharacterRigKit kit in CharacterRigKit.All)
-                if (kit != CharacterRigKit.Rig12)
-                    Assert.AreEqual(0, kit.FaceStandIns.Count, $"{kit.Title} carries face stand-ins.");
-            string[] order = List(Host12, G12 + ".GROUP_ORDER");
-            var clips = new List<string>(CharacterSkinExtractor.ClipNames9(Host12));
-            foreach (KeyValuePair<string, string> kv in CharacterRigKit.Rig12.FaceStandIns)
+            var names = new StringBuilder();
+            foreach (string n in CharacterSkinExtractor.ClipNames9(Host12)) names.Append(names.Length == 0 ? "" : ",").Append(Js(n));
+            var problems = new List<string>();
+            foreach (string preset in new[] { "fisher", "nan", "boy" })
             {
-                Assert.AreEqual(-1, Array.IndexOf(order, kv.Key), $"{kv.Key} has a face group now: drop its stand-in.");
-                Assert.GreaterOrEqual(Array.IndexOf(order, kv.Value), 0, $"{kv.Key}'s stand-in {kv.Value} has no face group.");
-                int dot = kv.Key.IndexOf('.');
-                string slot = kv.Key.Substring(0, dot), state = kv.Key.Substring(dot + 1);
-                bool shown = false;
-                foreach (string clip in clips)
-                    shown |= Host12.EvaluateBool(
-                        $"{G12}.clip({Js(clip)},'fisher').tracks.some(function(t){{return t.face&&t.face[{Js(slot)}]==={Js(state)};}})");
-                Assert.IsTrue(shown, $"no clip shows {kv.Key} any more: drop its stand-in.");
+                string bad = Host12.EvaluateString(
+                    "(function(){var G=" + G12 + ",GO=G.GROUP_ORDER,N=[" + names + "],o=[];" +
+                    "for(var i=0;i<N.length;i++){var c=G.clip(N[i]," + Js(preset) + ");" +
+                    "for(var t=0;t<c.tracks.length;t++){var f=c.tracks[t].face||{};" +
+                    "for(var s in f)if(GO.indexOf(s+'.'+f[s])<0&&o.indexOf(N[i]+' '+s+'.'+f[s])<0)o.push(N[i]+' '+s+'.'+f[s]);}}" +
+                    "return o.join(', ');})()");
+                if (bad.Length > 0) problems.Add(preset + ": " + bad);
             }
+            Assert.IsEmpty(problems, "clips show face states with no face group: " + string.Join("; ", problems));
         }
 
         [Test]
