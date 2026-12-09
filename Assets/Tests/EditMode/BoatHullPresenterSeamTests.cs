@@ -175,6 +175,7 @@ namespace HiddenHarbours.Tests.EditMode
             "visual.lease_scow_iso",
             "visual.sea_kayak_iso",
             "visual.oyster_skiff_iso",
+            "visual.canoe_iso",
 
             // ---- S1 — the sail rig kit's two sloops (feat/sloops-on-the-dev-key), mesh-only ------------
             // The first hulls on this list whose mesh is deliberately NOT the whole boat: her static body,

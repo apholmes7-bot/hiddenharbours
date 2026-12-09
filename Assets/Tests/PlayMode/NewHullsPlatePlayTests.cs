@@ -17,11 +17,11 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// New hulls: the lease scow, the sea kayak (bake 1) and the oyster skiff (bake 2), each afloat on
+    /// New hulls: the lease scow, the sea kayak (bake 1), the oyster skiff and the canoe (bake 2), each afloat on
     /// St Peters' sea beside the dory for scale, a skipper standing aboard each. Both boats are spawned by
     /// this test alone, as moored hulls from runtime owner records (no scene placement, no offer, no
     /// save). Three headings, noon and the half hour before sunset, at each hull's own game zoom, with a
-    /// 2x close-up cut from the same frame; then one row at noon in a moderate sea, two instants apart,
+    /// 2x close-up cut from the same frame; then one row at noon in a raised sea at her crest and her trough,
     /// so the waterline is seen while she rocks. HH_NEW_HULLS_BOATS (a comma list of boat asset names)
     /// narrows the sheet. A plate, not a gate: one review sheet, PNGs outside the repo.
     /// </summary>
@@ -29,12 +29,18 @@ namespace HiddenHarbours.Tests.PlayMode
     {
         const string SheetVariable = "HH_NEW_HULLS_SHEET";
         const string BoatsVariable = "HH_NEW_HULLS_BOATS";
-        static readonly string[] AllBoats = { "LeaseScow", "SeaKayak", "OysterSkiff" };
-        /// <summary>The rocking row's sea: state 3 of 7, the scale's moderate.</summary>
-        const float ModerateSea01 = 3f / 7f;
-        /// <summary>The rocking row's heading, the engine seconds the sea runs before the first instant,
-        /// and the seconds between its two instants.</summary>
-        const float SeaHeading = 30f, SeaSettleSeconds = 3f, SeaInstantSeconds = 1.3f;
+        static readonly string[] AllBoats = { "LeaseScow", "SeaKayak", "OysterSkiff", "Canoe" };
+        /// <summary>The rocking row's sea: state 4 of 7, the oyster skiff's own limit (a moderate sea at
+        /// 3 of 7 barely moved the hulls on the first plate).</summary>
+        const float RockingSea01 = 4f / 7f;
+        /// <summary>The rocking row's heading, the engine seconds the sea runs before sampling, and the
+        /// sampling: <see cref="SeaSamples"/> instants <see cref="SeaSampleSeconds"/> apart, of which the
+        /// two nearest the crest (90 degrees) and the trough (270 degrees) of the hull's own rock are kept.</summary>
+        const float SeaHeading = 30f, SeaSettleSeconds = 3f, SeaSampleSeconds = 0.35f;
+        const int SeaSamples = 16;                   // 16 x 0.35 s spans a whole rock cycle and more
+        /// <summary>The largest single seek while the sea is moved on, game seconds.</summary>
+        const float SeaSubStepSeconds = 0.05f;
+        const float CrestPhase = 90f, TroughPhase = 270f;
         const string SeaRow = "sea";
         static readonly float[] Headings = { 30f, 135f, 250f };
         const int TileW = 640, TileH = 400, Gap = 8;
@@ -88,7 +94,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator NewHulls_BesideTheDory_DayAndSunset_AndRockingInAModerateSea()
+        public IEnumerator NewHulls_BesideTheDory_DayAndSunset_AndRockingInARaisedSea()
         {
             WharfNightStage.RequireAGraphicsDevice();
 #if UNITY_EDITOR
@@ -153,11 +159,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
 
-            // The rocking row: noon, a moderate sea, the hull and the dory at one heading, two instants apart.
+            // The rocking row: noon, a raised sea, the hull and the dory at one heading, at her crest and trough.
             yield return _stage.SetNight(12f);
             _env = Object.FindFirstObjectByType<HiddenHarbours.Environment.EnvironmentService>();
             Assert.IsNotNull(_env, "the region's environment, to raise the sea");
-            _env.DevSeaState01 = ModerateSea01;
+            _env.DevSeaState01 = RockingSea01;
             _env.DevForceSeaState = true;
             foreach (BoatHullDef hull in hulls)
             {
@@ -169,20 +175,31 @@ namespace HiddenHarbours.Tests.PlayMode
                 var beside = Spawn(dory, skipperB, doryAt, SeaHeading);
                 yield return _stage.ReFrameOn((sea + doryAt) * .5f);
                 yield return RunTheSea(SeaSettleSeconds);
-                for (int k = 0; k < 2; k++)
+                var motion = boat.GetComponentInChildren<BoatWaveMotion>();
+                Assert.IsNotNull(motion, hull.Id + ": no wave motion, so she cannot rock");
+                Vector3 vpBoat = _stage.Camera.WorldToViewportPoint(sea);
+                Vector3 vpMid = _stage.Camera.WorldToViewportPoint((sea + doryAt) * .5f);
+                float bestCrest = float.MaxValue, bestTrough = float.MaxValue, crestPhase = 0f, troughPhase = 0f;
+                var phases = new StringBuilder();
+                for (int s = 0; s < SeaSamples; s++)
                 {
-                    if (k > 0) yield return RunTheSea(SeaInstantSeconds);
+                    if (s > 0) yield return RunTheSea(SeaSampleSeconds);
+                    float phase = motion.RockPhaseDegrees;
+                    phases.Append(phase.ToString("0", CultureInfo.InvariantCulture)).Append(' ');
+                    float toCrest = Mathf.Abs(Mathf.DeltaAngle(phase, CrestPhase));
+                    float toTrough = Mathf.Abs(Mathf.DeltaAngle(phase, TroughPhase));
+                    int k = toCrest <= toTrough ? 0 : 1;      // the nearer of the two targets
+                    if (k == 0 ? toCrest >= bestCrest : toTrough >= bestTrough) continue;
                     byte[] frame = _stage.Capture();
-                    Vector3 vpBoat = _stage.Camera.WorldToViewportPoint(sea);
-                    Vector3 vpMid = _stage.Camera.WorldToViewportPoint((sea + doryAt) * .5f);
+                    if (k == 0) { bestCrest = toCrest; crestPhase = phase; } else { bestTrough = toTrough; troughPhase = phase; }
                     string key = hull.Id + "|" + SeaRow + "|" + k;
                     tiles[key + "|1x"] = Crop(frame, _stage.Width, _stage.Height, vpMid, 1);
                     tiles[key + "|2x"] = Crop(frame, _stage.Width, _stage.Height, vpBoat, 2);
-                    caption.AppendLine($"{key}: sea state {GameServices.Environment.Sample().SeaState01:0.00} " +
-                                       $"(forced {ModerateSea01:0.00}); hour {GameServices.Clock.HourOfDay:0.00}; " +
-                                       $"boat viewport {vpBoat}");
                 }
-                Assert.IsTrue(boat.IsPresented, hull.Id + " drew in the moderate sea");
+                caption.AppendLine($"{hull.Id}|{SeaRow}: sea state {GameServices.Environment.Sample().SeaState01:0.00} " +
+                                   $"(forced {RockingSea01:0.00}); rocking {motion.IsRocking}; sampled phases {phases}; " +
+                                   $"kept crest {crestPhase:0} deg and trough {troughPhase:0} deg; hour {GameServices.Clock.HourOfDay:0.00}");
+                Assert.IsTrue(boat.IsPresented, hull.Id + " drew in the raised sea");
                 Object.DestroyImmediate(boat.gameObject); Object.DestroyImmediate(beside.gameObject);
             }
             _env.DevForceSeaState = false;
@@ -198,15 +215,19 @@ namespace HiddenHarbours.Tests.PlayMode
 #endif
         }
 
-        /// <summary>Let engine time and the game clock run for a while so the sea moves and the hulls rock,
-        /// then stop both again for the capture (the stage's laws 1 and 3).</summary>
+        /// <summary>Move the sea on by <paramref name="seconds"/> of game time, in small seeks with a
+        /// rendered frame after each, so the hulls' rock (which reads the clock's flow, moved by a seek
+        /// as by the hour) follows it through its smoothing. Letting the clock run on wall time left the
+        /// first plate's sea at one phase: this fixture holds the clock at scale 0 for the hour's sake.</summary>
         static IEnumerator RunTheSea(float seconds)
         {
             Time.timeScale = 1f;
-            GameServices.Clock.TimeScale = 1f;
-            float until = Time.realtimeSinceStartup + seconds;
-            while (Time.realtimeSinceStartup < until) yield return null;
-            GameServices.Clock.TimeScale = 0f;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(seconds / SeaSubStepSeconds));
+            for (int i = 0; i < steps; i++)
+            {
+                GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + seconds / steps);
+                yield return null;
+            }
             Time.timeScale = 0f;
             for (int i = 0; i < 2; i++) yield return null;
         }
@@ -253,8 +274,8 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>One block per hull (top to bottom in the order loaded); in each block one row per
-        /// heading, with the columns noon 1x, noon 2x, sunset 1x, sunset 2x, and last the moderate-sea row,
-        /// with the columns first instant 1x, 2x, second instant 1x, 2x.</summary>
+        /// heading, with the columns noon 1x, noon 2x, sunset 1x, sunset 2x, and last the raised-sea row,
+        /// with the columns crest 1x, 2x, trough 1x, 2x.</summary>
         static void WriteSheet(string path, List<BoatHullDef> hulls, (string, float)[] hours,
                                Dictionary<string, Color32[]> tiles)
         {

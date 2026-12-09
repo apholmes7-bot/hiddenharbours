@@ -93,7 +93,7 @@ namespace HiddenHarbours.Tests.EditMode
                 else profiles.Add(f);
             }
             Assert.AreEqual(2, curves.Count, "One Def for each candidate hydrodynamic class.");
-            Assert.AreEqual(49, hulls.Count, "Pinned-main fleet changed: deliberately review content coverage.");
+            Assert.AreEqual(50, hulls.Count, "Pinned-main fleet changed: deliberately review content coverage.");
             Assert.AreEqual(hulls.Count, profiles.Count, "Every hull needs exactly one separate binding.");
             CollectionAssert.AreEquivalent(new[] { "fuelcurve.displacement", "fuelcurve.planing" },
                 curves.Values.Select(c => c["Id"]));
@@ -122,7 +122,7 @@ namespace HiddenHarbours.Tests.EditMode
                         Number(c, "PlaningExponent"))
                 });
             }
-            Assert.AreEqual(35, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));   // +3: the lease scow and the sea kayak (bake 1), the oyster skiff (bake 2)
+            Assert.AreEqual(36, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));   // +4: the lease scow and the sea kayak (bake 1), the oyster skiff and the canoe (bake 2)
             Assert.AreEqual(14, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Planing));
             return result.OrderBy(h => h.Id, StringComparer.Ordinal).ToArray();
         }
@@ -171,7 +171,7 @@ namespace HiddenHarbours.Tests.EditMode
             float fullRate = model.LitresPerHour(fullSpeed, true);
             if (!hull.HasFuelEngine)
             {
-                Assert.That(hull.Id, Is.EqualTo("boat.dory").Or.EqualTo("boat.sea_kayak"),
+                Assert.That(hull.Id, Is.EqualTo("boat.dory").Or.EqualTo("boat.sea_kayak").Or.EqualTo("boat.canoe"),
                     "Only the rowed dory and the paddled sea kayak are fuel-free in the pinned fleet.");
                 Assert.AreEqual(0f, hull.Capacity);
                 Assert.AreEqual(0f, halfRate);
@@ -287,7 +287,7 @@ namespace HiddenHarbours.Tests.EditMode
             var profiles = UnityEditor.AssetDatabase.FindAssets("t:FuelSpeedProfileDef", new[] { "Assets/_Project/Data" })
                 .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<FuelSpeedProfileDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)))
                 .ToArray();
-            Assert.AreEqual(49, hulls.Count);
+            Assert.AreEqual(50, hulls.Count);
             Assert.AreEqual(hulls.Count, profiles.Length);
             var seen = new HashSet<string>();
             foreach (var p in profiles)

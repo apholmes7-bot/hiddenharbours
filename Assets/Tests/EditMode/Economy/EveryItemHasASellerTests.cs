@@ -104,6 +104,7 @@ namespace HiddenHarbours.Tests.Economy
             ["boat.oyster_skiff"] = "needs shop: a working boatyard (offer not placed yet)",
             ["boat.lease_scow"] = "needs shop: a working boatyard (offer not placed yet)",
             ["boat.sea_kayak"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
+            ["boat.canoe"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
 
             // ---- Pleasure craft: a working yard does not sell these ----------------------------------
             ["boat.bowrider"] = "needs shop: a pleasure-boat dealer",

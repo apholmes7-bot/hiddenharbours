@@ -121,7 +121,7 @@ namespace HiddenHarbours.Tests.RigBaking
                   ["sternTrawler"] = "stern_trawler", ["sternTrawlerMk2"] = "stern_trawler_mk2",
                   ["sideDragger"] = "side_dragger", ["sportSkiff"] = "sport_skiff_iso",
                   ["dory"] = "dory_iso", ["leaseScow"] = "lease_scow", ["seaKayak"] = "sea_kayak",
-                  ["oysterSkiff"] = "oyster_skiff" };
+                  ["oysterSkiff"] = "oyster_skiff", ["canoe"] = "canoe" };
             foreach (FleetHull hull in HullMeshFleet.OneHullPerRig)
             {
                 if (scopedSingles.TryGetValue(hull.Key, out string id))

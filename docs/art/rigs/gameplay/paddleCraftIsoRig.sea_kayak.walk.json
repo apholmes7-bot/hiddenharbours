@@ -5,7 +5,7 @@
  "hull": "sea_kayak",
  "label": "SEA KAYAK",
  "kind": "open",
- "derivedFromRigSha256": "6629d3385a0324549e0b2b9050ed29224d50072ac651c6b499b849bfb32771a5",
+ "derivedFromRigSha256": "617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608",
  "authoring": "Written by the rig: PaddleCraftIso.byId('sea_kayak').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

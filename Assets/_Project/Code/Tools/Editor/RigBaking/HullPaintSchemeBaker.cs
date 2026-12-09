@@ -336,6 +336,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "paint.lease_scow_", "lease_scow"),
             DefaultWalkPaint("oysterSkiff", "hullmesh.oyster_skiff_iso", "OysterSkiffIso",
                 "paint.oyster_skiff_", "oyster_skiff"),
+            DefaultWalkPaint("canoe", "hullmesh.canoe_iso", "CanoeIso",
+                "paint.canoe_", "canoe"),
             DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
                 "paint.sea_kayak_", "sea_kayak"),
 

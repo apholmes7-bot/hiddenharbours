@@ -474,16 +474,6 @@ namespace HiddenHarbours.Tools.RigBaking
             // ---- new hulls, bake 1: the lease scow and the sea kayak. The kayak is scoped to her own
             // id on the paddle craft rig. Her floor is under the waterline, so her flotation is on her
             // mesh def, as the dory's is (docs/design/fleet-flotation.md §10).
-            //
-            // ⚠️ THE CANOE, the rig's second hull, is NOT baked yet and cannot wait in BakeBlocked (her
-            // rig is baked through the kayak). Her measured block, 2026-12-09: baked from this rig, 13
-            // inside-lining vertices under the waterline carried side code 0 and the lining reached
-            // 0.016 m over the keel, inside the classifier's 4 mm band (HullLiningSeaGuardTests), so the
-            // sea would draw inside her. Re-baked 2026-12-09 on the rig's lining fix (0.048 m foot, 0.02 m
-            // inboard, closed two segments short of each stem): 3 vertices still carry side code 0, all on
-            // the forward-most bottom face of the lining on the starboard side (y 1.84 to 2.04 m, z 0.048
-            // to 0.148 m), where the lining pinches to the centreline at the bow closure. An art ask again;
-            // add her row here, scoped byId('canoe'), with her def when the guard reads zero.
             new FleetHull("leaseScow", "docs/art/rigs/leaseScowIsoRig.js", "LeaseScowIso",
                 "Assets/_Project/Data/Boats/HullMeshes/LeaseScowIsoHullMesh.asset", "hullmesh.lease_scow_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/LeaseScowIso.asset" }, new[] { "visual.lease_scow_iso" },
@@ -499,6 +489,14 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/OysterSkiffIsoHullMesh.asset", "hullmesh.oyster_skiff_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/OysterSkiffIso.asset" }, new[] { "visual.oyster_skiff_iso" },
                 false, "Oyster skiff", extraction: new RigHullExtraction { HullScope = "byId('oyster_skiff')" }),
+            // Bake 2: the canoe, the paddle craft rig's second hull, on its lining fixes (the inside
+            // planking is the outer bottom drawn in and lifted 0.048 m, cut on the outer faces' diagonals,
+            // and closed two segments short of each stem). Scoped to her own id; flotation on her mesh
+            // def, as the kayak's.
+            new FleetHull("canoe", "docs/art/rigs/paddleCraftIsoRig.js", "PaddleCraftIso",
+                "Assets/_Project/Data/Boats/HullMeshes/CanoeIsoHullMesh.asset", "hullmesh.canoe_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/CanoeIso.asset" }, new[] { "visual.canoe_iso" },
+                false, "Canoe", extraction: new RigHullExtraction { HullScope = "byId('canoe')" }),
 
         };
 
