@@ -162,7 +162,7 @@
   // the forefoot is cut away and rounds up into the stem. The bow stands high.
   // The fleet draws a shallow underbody (the 25 m side dragger: 1.10 m under her waterline); she is drawn to
   // 1.60 m, not to a tug's true 3 m, so she does not sit under the fleet like a box.
-  // sheerZ = kz+depth: 3.45, 3.40, 3.35, 3.35, 3.35, 3.45, 3.85, 4.40, 4.95
+  // sheerZ = kz+depth: 3.45, 3.40, 3.35, 3.35, 3.35, 3.45, 3.85, 4.65, 5.30
   const T = [
     [2.60,0.90,1.95,1.50],   // 0 the counter: its tuck is 0.10 m under the waterline
     [3.55,1.90,2.48,0.92],   // 1
@@ -171,8 +171,8 @@
     [4.00,3.00,3.35,0.00],   // 4 amidships (max beam 8.0 m)
     [3.95,2.90,3.45,0.00],   // 5
     [3.65,2.30,3.77,0.08],   // 6
-    [2.70,1.00,3.80,0.60],   // 7 bow shoulder: the forefoot rising
-    [0.20,0.08,3.60,1.35],   // 8 stem: it meets the water 0.25 m over its foot
+    [2.70,1.00,4.05,0.60],   // 7 bow shoulder: the forefoot rising
+    [0.20,0.08,3.95,1.35],   // 8 stem: it meets the water 0.25 m over its foot
   ];
   const lerp = (a,b,t)=>a+(b-a)*t;
   function station(u){
@@ -280,19 +280,21 @@
   // bridge) stands on its forward part, 3.7 m wide and glazed all round; the boat deck abaft it carries the funnel.
   // The crew's cabin (level below) is in the hull under the house.
   const HXl = 2.30, HYa = -1.60, HYf = +BRK.toFixed(3), HZ1l = +(DECK+2.20).toFixed(2);
-  const HXw = 1.85, WYa = 0.90, FYb = +(HYf-0.45).toFixed(3), FYt = +(FYb-0.22).toFixed(3);
-  const WZ0 = +(DECK+2.26).toFixed(2), WZ1 = +(WZ0+2.40).toFixed(2), ROOFZ = +(WZ1+0.06).toFixed(2);
+  const HXw = 1.85, WYa = 0.50, FYb = +(HYf-0.45).toFixed(3), FYt = +(FYb-0.22).toFixed(3);
+  const WRISE = 0.70;                                     // the wheelhouse is RAISED: its sole stands this far over the boat deck, four steps up outside its door
+  const WZ0 = +(DECK+2.26).toFixed(2), WZ1 = +(WZ0+WRISE+2.40).toFixed(2), ROOFZ = +(WZ1+0.06).toFixed(2);
   const xwz=(z)=> HXw;                                    // the wheelhouse's half breadth at height z: its sides are plumb
   const yFront=(z)=> FYb + (FYt-FYb)*(z-WZ0)/(WZ1-WZ0);
   const BL = { sole:+(DECK-2.05).toFixed(2), ceil:+(DECK-0.10).toFixed(2), hx:2.30, y0:-1.30, y1:3.60 };   // the crew's cabin under the house
   // the doors: hinged weather-tight steel, both in aft walls, both swinging aft
   const DOOR  = { id:'house_door', kind:'hinge', face:'aft', y:HYa, x0:-0.45, x1:0.45, z0:+(DECK+0.05).toFixed(2), z1:+(DECK+1.98).toFixed(2),
                   hinge:'port', swingDeg:110, maxDeg:110, clearAt:0.60, sillZ:DECK, lv:'house' };
-  const WDOOR = { id:'wheelhouse_door', kind:'hinge', face:'aft', y:WYa, x0:0.95, x1:1.65, z0:+(WZ0+0.05).toFixed(2), z1:+(WZ0+1.92).toFixed(2),
-                  hinge:'starboard', swingDeg:105, maxDeg:105, clearAt:0.60, sillZ:WZ0, lv:'bridge' };
+  const WDOOR = { id:'wheelhouse_door', kind:'hinge', face:'aft', y:WYa, x0:0.95, x1:1.65, z0:+(WZ0+WRISE+0.05).toFixed(2), z1:+(WZ0+WRISE+1.92).toFixed(2),
+                  hinge:'starboard', swingDeg:105, maxDeg:105, clearAt:0.60, sillZ:+(WZ0+WRISE).toFixed(2), lv:'bridge' };
+  const WSTEP = { y0:+(WYa-1.06).toFixed(2), y1:+(WYa-0.36).toFixed(2), n:4 };   // the steps from the boat deck up to the wheelhouse door's landing
   const LEAVES = [DOOR, WDOOR];
   // the stairs inside: mess -> wheelhouse to port, mess -> crew's cabin to starboard, both climbing or falling forward
-  const ST_UP = { x0:-1.72, x1:-0.96, y0:1.00, y1:2.90, z0:DECK, z1:WZ0, n:12 };
+  const ST_UP = { x0:-1.72, x1:-0.96, y0:0.60, y1:2.90, z0:DECK, z1:WZ0+WRISE, n:15 };
   const ST_DN = { x0:1.20, x1:1.96, y0:0.60, y1:2.40, z0:DECK, z1:BL.sole, n:10 };
   // the mess's fittings: the galley along the forward wall and round the port forward corner, the table to starboard
   const GALLEY = { y:3.98, r0:-1.15, r1:-0.30, x1:-0.20, sx:-1.62, sy:2.95 };   // the counters' fronts; r0..r1 is the range
@@ -312,7 +314,7 @@
   const QBOLL = { y:-9.45, in:0.62 }, MBOLL = { y:-2.90, in:0.50 };            // double bollards: on the quarters, and abreast the winch
   const VENTS = [ { x:-1.80, y:-2.15 }, { x:1.80, y:-2.15 } ];                 // the engine room's cowl vents, abaft the house
   const TYRE_U = [0.16,0.26,0.36,0.46,0.56,0.66];                              // the tyre fenders' stations along the sheer
-  const FUNNEL = { y:-0.25, r:0.86, zt:WZ0+4.70, rake:0.34 };                  // the funnel, on the boat deck abaft the wheelhouse
+  const FUNNEL = { y:-0.62, r:0.86, zt:WZ0+5.10, rake:0.36 };                  // the funnel, on the boat deck abaft the wheelhouse
   const MAST = { y:+(WYa+1.30).toFixed(3), zt:ROOFZ+3.10, tree:ROOFZ+2.00 };
   const MONITOR = { x:-1.00, y:+(FYt-0.60).toFixed(3), z:ROOFZ+0.95 };          // the fire monitor, on the wheelhouse top
   // the whaleback: its stations from the break to the stem, 0.10 under the sheer, inside the plating
@@ -328,7 +330,7 @@
   const WINDLASS_Y = 7.40, BOWBOLL = { x:1.20, y:6.10 };
   const BOW_LEAD = { x:0, y:FD[FD.length-1].y-0.20, z:FD[FD.length-1].z+0.10 };   // the stem fairlead
   // the helm, a hand's breadth to starboard of the centreline (the stair's well is to port): the cruiser's seated fit (30 of 30 on character rig 10.3), carried to the wheelhouse's sole
-  const HS_F = +(DECK+0.02).toFixed(2), BR_F = +(WZ0+0.02).toFixed(2);   // the rooms' soles: the mess's on the deck plate, the wheelhouse's on the boat deck
+  const HS_F = +(DECK+0.02).toFixed(2), BR_F = +(WZ0+WRISE+0.02).toFixed(2);   // the rooms' soles: the mess's on the deck plate, the wheelhouse's 0.70 m over the boat deck
   const CONSOLE_Y = 3.45;                                                // the console's after face
   const WHEEL_HUB = { x:0.20, y:+(CONSOLE_Y-0.18).toFixed(3), z:BR_F+0.79 };
   const WHEEL_GEO = { rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };
@@ -336,9 +338,9 @@
   const PILOT = { x:0.20, y:+(CONSOLE_Y-0.16).toFixed(3), z:BR_F };
   const CHART = { x0:1.15, y0:1.90, y1:2.70 };                           // the chart table, on the wheelhouse's starboard side
   // glass and ports: the wheelhouse is glazed all round in tall panes (five ahead, three a side, three aft beside the door)
-  const GZ0 = +(WZ0+0.95).toFixed(2), GZ1 = +(WZ0+1.97).toFixed(2);
+  const GZ0 = +(BR_F+0.93).toFixed(2), GZ1 = +(BR_F+1.95).toFixed(2);
   const W_FRONT = [[-1.69,-1.07],[-1.00,-0.38],[-0.31,0.31],[0.38,1.00],[1.07,1.69]];
-  const W_SIDE  = [[1.06,1.86],[1.96,2.76],[2.86,3.66]];
+  const W_SIDE  = [[0.70,1.70],[1.82,2.82],[2.94,3.84]];
   const W_AFT   = [[-1.70,-0.98],[-0.88,-0.16],[-0.06,0.66]];
   const HPORT_Y = [-0.90,0.40,1.70,2.90], HPORT_Z = DECK+1.45, HPORT_R = 0.22;
 
@@ -532,10 +534,16 @@
     TAG('bridge','fit');
     { const x=HXl, z=WZ0, ya=HYa-0.02;
       // rails round the boat deck: down both sides, across its after end
-      rail([[-x,HYf,z],[-x,WYa+1.5,z],[-x,WYa-0.4,z],[-x,ya,z],[0,ya,z],[x,ya,z],[x,WYa-0.4,z],[x,WYa+1.5,z],[x,HYf,z]],0.95,'steel'); }
+      rail([[-x,HYf,z],[-x,WYa+2.0,z],[-x,WYa,z],[-x,ya,z],[0,ya,z],[x,ya,z],[x,WYa,z],[x,WYa+2.0,z],[x,HYf,z]],0.95,'steel'); }
+    // ---- the landing at the raised wheelhouse's door and the four steps down to the boat deck, running aft
+    { const D=WDOOR, S=WSTEP, xa=D.x0-0.06, xb=D.x1+0.06, xm=(xa+xb)/2, hw=(xb-xa)/2, run=(S.y1-S.y0)/S.n, rise=WRISE/S.n;
+      F.push.apply(F, slab([xm,(S.y1+WYa)/2,WZ0+WRISE/2],[hw,(WYa-S.y1)/2,WRISE/2],'deck',0.5,-0.7));
+      for(let k=1;k<S.n;k++){ const ya=S.y0+k*run, zt=WZ0+k*rise;
+        F.push.apply(F, slab([xm,(ya+S.y1)/2,(WZ0+zt)/2],[hw,(S.y1-ya)/2,(zt-WZ0)/2],'deck',k%2?0.5:0.1,-0.7)); }
+      rail([[xa,S.y0+run,WZ0+rise],[xa,S.y1,D.sillZ],[xa,WYa-0.04,D.sillZ]],0.90,'steel'); }
     // ---- the funnel on the boat deck, behind the wheelhouse: buff, the band, a black top -----------------------------
     TAG('bridge','tall');
-    { const Fn=FUNNEL, z0=WZ0, at=(z)=>Fn.y-Fn.rake*(z-z0)/(Fn.zt-z0), zb0=z0+2.50, zb1=z0+3.30, zk=z0+3.85;
+    { const Fn=FUNNEL, z0=WZ0, at=(z)=>Fn.y-Fn.rake*(z-z0)/(Fn.zt-z0), zb0=z0+2.90, zb1=z0+3.70, zk=z0+4.25;
       cylF([0,Fn.y,z0],[0,at(zb0),zb0],Fn.r,10,'buff',0,0,0,Fn.r-0.02);
       cylF([0,at(zb0),zb0],[0,at(zb1),zb1],Fn.r-0.01,10,'cove',0.2,0,0,Fn.r-0.02);
       cylF([0,at(zb1),zb1],[0,at(zk),zk],Fn.r-0.02,10,'buff',0,0,0,Fn.r-0.03);
@@ -551,7 +559,8 @@
       fo([[HXw,WYa,WZ0],[HXw,FYb,WZ0],[HXw,FYt,WZ1],[HXw,WYa,WZ1]],'cream',-0.1,0,[1,0,0]);
       fo([[-HXw,FYt,WZ1],[HXw,FYt,WZ1],[HXw,FYb,WZ0],[-HXw,FYb,WZ0]],'cream',0.2,0,[0,1,0.17]);
       pY(F,-1,WYa,-HXw,D.x0,WZ0,WZ1,'cream',-0.3); pY(F,-1,WYa,D.x1,HXw,WZ0,WZ1,'cream',-0.3); pY(F,-1,WYa,D.x0,D.x1,D.z1,WZ1,'cream',-0.3);
-      for(const [xa,xb,za,zb] of [[D.x0-0.06,D.x0,WZ0,D.z1+0.06],[D.x1,D.x1+0.06,WZ0,D.z1+0.06],[D.x0,D.x1,D.z1,D.z1+0.06],[D.x0,D.x1,WZ0,D.z0]])
+      pY(F,-1,WYa,D.x0,D.x1,WZ0,D.sillZ,'cream',-0.3);
+      for(const [xa,xb,za,zb] of [[D.x0-0.06,D.x0,D.sillZ,D.z1+0.06],[D.x1,D.x1+0.06,D.sillZ,D.z1+0.06],[D.x0,D.x1,D.z1,D.z1+0.06],[D.x0,D.x1,D.sillZ,D.z0]])
         pY(F,-1,WYa-0.012,xa,xb,za,zb,'steel',-0.4,0.03);
       const ry=(WZ1-WZ0), rz=(FYb-FYt), rn=Math.hypot(ry,rz), nY=ry/rn, nZ=rz/rn;
       for(const [xa,xb] of W_FRONT)                                                                          // the three-pane windscreen
@@ -1090,7 +1099,7 @@
       rbox(ft,Dn.x1,R.x,Dn.y0,Dn.y1+0.30,z0,z0+0.95,'rm_join',0.5,0.1);                                        // the boot locker outboard of it
       pZ(ft,1,z0+0.956,Dn.x1+0.08,R.x-0.06,Dn.y0+0.20,Dn.y0+0.90,'rm_linen',0.3);
       // the stair up to the wheelhouse, to port; a locker between it and the side
-      rmStair(ft,U.x0,U.x1,U.y0,U.z0,U.y1,BR_F,U.n,U.z0,BR_F,U.x1-0.02);
+      rmStair(ft,U.x0,U.x1,U.y0,U.z0,U.y1,BR_F,U.n,U.z0,WZ0,U.x1-0.02);
       faceO(ft,[[U.x1,U.y0+0.16,z0],[U.x1,U.y1,z0],[U.x1,U.y1,BR_F-0.24]],'rm_join',-0.4,0,[1,0,0]);            // the stringer, panelled in under the flight
       pY(ft,1,U.y1,U.x0,U.x1,z0,zt,'rm_join',-0.2);
       rbox(ft,-R.x,U.x0,U.y0,U.y1,z0,z0+0.95,'rm_join',0.5,0.1);
@@ -1144,7 +1153,7 @@
         faceO(wl,[[xa,R.yF(GZ0)-0.012,GZ0],[xb,R.yF(GZ0)-0.012,GZ0],[xb,R.yF(GZ1)-0.012,GZ1],[xa,R.yF(GZ1)-0.012,GZ1]],'glas',1.6,0.02,[0,-1,-0.1]);
       for(const [xa,xb] of W_AFT) pY(wl,1,R.y0+0.012,xa,xb,GZ0,GZ1,'glas',1.0,0.02);
       // the stair well from the mess: its top treads, a rail along its inboard side and across its after end
-      const zw=z0-1.25;
+      const zw=z0-1.45;
       pZ(ft,1,zw,U.x0,U.x1,U.y0,U.y1,'rm_cavity',-0.5);
       pY(ft,1,U.y0,U.x0,U.x1,zw,z0,'rm_cavity',0.4); pX(ft,1,U.x0,U.y0,U.y1,zw,z0,'rm_cavity',0.6); pX(ft,-1,U.x1,U.y0,U.y1,zw,z0,'rm_cavity',0.1);
       rmStair(ft,U.x0+0.03,U.x1-0.03,U.y0,U.z0,U.y1,z0,U.n,zw+0.15,z0,null);
@@ -1269,8 +1278,8 @@
   const DOOR_SPECS = [
     doorSpec(DOOR, 'the deckhouse door, in its aft wall on the towing deck: weather-tight steel, hinged on its port jamb, swinging aft. '+
       'Shut until opened; E opens it. A '+q3(DOOR.z0-DOOR.sillZ)+' m coaming under it. keepClear is the swept arc: the leaf’s collider. doorFaces(t) swings both of the ship’s leaves.'),
-    doorSpec(WDOOR, 'the wheelhouse door, in its aft wall on the boat deck to starboard: hinged on its starboard jamb, swinging aft, clear of the funnel. '+
-      'The boat deck is reached from the wheelhouse by this door; there is no ladder up the house.'),
+    doorSpec(WDOOR, 'the wheelhouse door, in its aft wall on the boat deck to starboard: hinged on its starboard jamb, swinging aft over its landing. '+
+      'The wheelhouse is raised: four steps lead down from the landing to the boat deck, which is reached by this door only; there is no ladder up the house.'),
   ];
   DOOR.clearAt = DOOR_SPECS[0].clearAt;
 
@@ -1367,7 +1376,7 @@
         poly:[[-xl,hy0],[xl,hy0],[xl,yl],[hx,yl],[hx,yd],[xb,yd],[xb,yt],[xt,yt],[xt,yg],[xg,yg],[xg,ys],[xa,ys],[xa,yu],[-hx,yu],[-hx,yl],[-xl,yl]], holes:[],
         note:'the mess: in at the door between the two oilskin lockers, across the lobby to the feet of the two stairs (up to port, down to starboard), forward between them to the galley: the range and its counters on the forward wall and down the port side, the mess table and its settee to starboard.' }); }
     areas.push({ id:'stair_bridge', cut:'house', kind:'stair', ramp:{ axis:'y', a0:U.y0, a1:U.y1, z0:HS.z0, z1:BR.z0 }, zMid:q3((HS.z0+BR.z0)/2), cutHi:'bridge', cutLo:'house',
-      poly:nlRect(U.x0+R, U.y0-0.30, U.x1-R, U.y1+0.05), holes:[], note:'twelve treads up to the wheelhouse, to port, climbing forward: steep, a ship’s stair; the ramp carries the walker; the cut changes at zMid' });
+      poly:nlRect(U.x0+R, U.y0-0.30, U.x1-R, U.y1+0.05), holes:[], note:'fifteen treads up to the raised wheelhouse, to port, climbing forward: steep, a ship’s stair; the ramp carries the walker; the cut changes at zMid' });
     areas.push({ id:'stair_below', cut:'house', kind:'stair', ramp:{ axis:'y', a0:Dn.y0, a1:Dn.y1, z0:HS.z0, z1:BW.z0 }, zMid:q3((HS.z0+BW.z0)/2), cutHi:'house', cutLo:'below',
       poly:nlRect(Dn.x0+R, Dn.y0-0.30, Dn.x1-R, Dn.y1+0.30), holes:[], note:'ten treads down to the crew’s cabin, to starboard, descending forward: steep, a ship’s stair; the cut changes at zMid' });
     // -- the wheelhouse and the boat deck behind it --
@@ -1376,11 +1385,14 @@
       areas.push({ id:'wheelhouse', cut:'bridge', z:BR.z0, headroom:q3(BR.zt-BR.z0),
         poly:[[xw,by0],[xd,by0],[xd,yd],[bx,yd],[bx,q3(CHART.y0-R)],[xc,q3(CHART.y0-R)],[xc,ch[0][1]],[ch[0][0],ch[0][1]],[ch[0][0],yc],[-bx,yc],[-bx,q3(U.y1)],[xw,q3(U.y1)]], holes:[],
         note:'the wheelhouse: abaft the helm chair and the chart table, from the door past the flag locker, then forward between the chair and the stair well’s rail to the console; the stair’s head is at its port forward end' }); }
-    areas.push({ id:'wheelhouse_doorway', cut:'deck', z:WZ0, poly:nlRect(WDOOR.x0+R, WYa-R-0.12, WDOOR.x1-R, BR.y0+R+0.02), holes:[], door:'wheelhouse_door',
-      note:'through the wheelhouse door onto the boat deck: a wall while the leaf is shut, passable from doorOpen '+DOOR_SPECS[1].clearAt+' (interact wheelhouse_door)' });
-    { const x=q3(HXl-0.03-R), ya=q3(HYa+0.01+R), yb=q3(WYa-R-0.03), fx=q3(FUNNEL.r+0.12+R);
+    areas.push({ id:'wheelhouse_doorway', cut:'deck', z:BR.z0, poly:nlRect(WDOOR.x0+R, WYa-R-0.12, WDOOR.x1-R, BR.y0+R+0.02), holes:[], door:'wheelhouse_door',
+      note:'through the raised wheelhouse’s door onto the landing at the head of its steps: a wall while the leaf is shut, passable from doorOpen '+DOOR_SPECS[1].clearAt+' (interact wheelhouse_door)' });
+    { const S=WSTEP;
+      areas.push({ id:'wheelhouse_steps', cut:'deck', kind:'stair', ramp:{ axis:'y', a0:S.y0, a1:S.y1, z0:WZ0, z1:BR.z0 }, zMid:q3((WZ0+BR.z0)/2), cutHi:'deck', cutLo:'deck',
+        poly:nlRect(WDOOR.x0+R, S.y0-0.06, WDOOR.x1-R, S.y1+0.06), holes:[], note:'four steps from the boat deck up to the landing at the raised wheelhouse’s door, '+q3(BR.z0-WZ0)+' m: the ramp carries the walker' });
+      const x=q3(HXl-0.03-R), ya=q3(HYa+0.01+R), yb=q3(S.y0+0.02), fx=q3(Math.max(FUNNEL.r+0.12+R, WDOOR.x0+R-0.02));
       areas.push({ id:'boat_deck', cut:'deck', z:WZ0, poly:nlRect(fx, ya, x, yb), holes:[],
-        note:'the boat deck abaft the wheelhouse, to starboard of the funnel, inside its rails. Reached by the wheelhouse door only.' }); }
+        note:'the boat deck abaft the wheelhouse, to starboard of the funnel, inside its rails: the foot of the wheelhouse’s steps. Reached by the wheelhouse door only.' }); }
     // -- the crew's cabin: the aisle at the berths' feet, past the head's doorway and the stair; the head itself --
     { const xw=q3(BERTHS[0].x1+R), xe=q3(BW.x-R), ya=q3(BW.y0+R), yb=q3(BW.y1-R), xs=q3(HEAD.x0-R), Hd=HEAD;
       areas.push({ id:'below_sole', cut:'below', z:BW.z0, headroom:q3(BW.zt-BW.z0),
@@ -1471,7 +1483,7 @@
     kind:'ship', soleZ:DECK, door:DOOR,
     decks:{
       house:{ soleZ:DECK, ceilZ:HZ1l, hx:HXl, hxAt:()=>HXl, y0:HYa, y1:HYf, portholes:{ ys:HPORT_Y.slice(), z0:HPORT_Z-HPORT_R, z1:HPORT_Z+HPORT_R }, aftPorts:{ xs:[], z0:HPORT_Z-HPORT_R, z1:HPORT_Z+HPORT_R } },
-      bridge:{ soleZ:WZ0, ceilZ:WZ1, hx:HXw, hxAt:xwz, y0:WYa, front:{ yBot:FYb, yTop:FYt },
+      bridge:{ soleZ:+(WZ0+WRISE).toFixed(2), ceilZ:WZ1, hx:HXw, hxAt:xwz, y0:WYa, front:{ yBot:FYb, yTop:FYt },
                frontGlass:{ z0:GZ0, z1:GZ1, panes:W_FRONT.map(p=>p.slice()) },
                sideGlass:{ z0:GZ0, z1:GZ1, runs:W_SIDE.map(p=>p.slice()) },
                aftGlass:{ z0:GZ0, z1:GZ1, panes:W_AFT.map(p=>p.slice()) } },

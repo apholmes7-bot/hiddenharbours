@@ -5,7 +5,7 @@
  "hull": "harbour_tug",
  "label": "Harbour Tug · 22 m",
  "kind": "ship",
- "derivedFromRigSha256": "0b2067ab488204c81d0d15d0a3cefc7ed1cdf9771c02c39fbe8c106ee7977a18",
+ "derivedFromRigSha256": "fe28d09980520ee944a6d8978a8b79870ba0eb37f0e846d60da910067f69e89c",
  "authoring": "Written by the rig: HarbourTugIso.byId('harbour_tug').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -496,9 +496,9 @@
     "ramp": {
      "axis": "y",
      "a0": 4.954,
-     "a1": 10.784,
-     "z0": 3.641,
-     "z1": 4.706
+     "a1": 6.094,
+     "z0": 3.637,
+     "z1": 3.867
     },
     "poly": [
      [
@@ -507,47 +507,115 @@
      ],
      [
       3.176,
-      5.502
+      5.499
      ],
      [
-      2.278,
-      8.342
+      2.991,
+      6.094
      ],
      [
-      2.085,
-      8.691
-     ],
-     [
-      0.303,
-      10.784
-     ],
-     [
-      -0.303,
-      10.784
-     ],
-     [
-      -2.047,
-      8.741
-     ],
-     [
-      -2.085,
-      8.691
-     ],
-     [
-      -2.253,
-      8.392
-     ],
-     [
-      -2.278,
-      8.342
+      -2.991,
+      6.094
      ],
      [
       -3.176,
-      5.502
+      5.499
      ],
      [
       -3.232,
       4.954
+     ]
+    ],
+    "holes": [
+     [
+      [
+       0.77,
+       5.43
+      ],
+      [
+       1.63,
+       5.43
+      ],
+      [
+       1.63,
+       6.77
+      ],
+      [
+       0.77,
+       6.77
+      ]
+     ],
+     [
+      [
+       -0.77,
+       6.77
+      ],
+      [
+       -1.63,
+       6.77
+      ],
+      [
+       -1.63,
+       5.43
+      ],
+      [
+       -0.77,
+       5.43
+      ]
+     ]
+    ],
+    "note": "the fo’c’sle head inside its rails; holes: the windlass and its cable, the two bow bollards"
+   },
+   {
+    "id": "focsle_deck_2c",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 6.094,
+     "a1": 9.794,
+     "z0": 3.893,
+     "z1": 4.826
+    },
+    "poly": [
+     [
+      2.991,
+      6.094
+     ],
+     [
+      2.28,
+      8.344
+     ],
+     [
+      2.086,
+      8.694
+     ],
+     [
+      1.168,
+      9.794
+     ],
+     [
+      -1.168,
+      9.794
+     ],
+     [
+      -2.048,
+      8.744
+     ],
+     [
+      -2.086,
+      8.694
+     ],
+     [
+      -2.255,
+      8.394
+     ],
+     [
+      -2.28,
+      8.344
+     ],
+     [
+      -2.991,
+      6.094
      ]
     ],
     "holes": [
@@ -624,6 +692,37 @@
       ]
      ]
     ],
+    "note": "the fo’c’sle head inside its rails; holes: the windlass and its cable, the two bow bollards"
+   },
+   {
+    "id": "focsle_deck_3c",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 9.794,
+     "a1": 10.784,
+     "z0": 4.807,
+     "z1": 5.035
+    },
+    "poly": [
+     [
+      1.168,
+      9.794
+     ],
+     [
+      0.305,
+      10.784
+     ],
+     [
+      -0.305,
+      10.784
+     ],
+     [
+      -1.168,
+      9.794
+     ]
+    ],
+    "holes": [],
     "note": "the fo’c’sle head inside its rails; holes: the windlass and its cable, the two bow bollards"
    },
    {
@@ -708,11 +807,11 @@
      ],
      [
       -0.73,
-      0.77
+      0.37
      ],
      [
       -1.99,
-      0.77
+      0.37
      ],
      [
       -1.99,
@@ -732,22 +831,22 @@
     "kind": "stair",
     "ramp": {
      "axis": "y",
-     "a0": 1,
+     "a0": 0.6,
      "a1": 2.9,
      "z0": 2.52,
-     "z1": 4.78
+     "z1": 5.48
     },
-    "zMid": 3.65,
+    "zMid": 4,
     "cutHi": "bridge",
     "cutLo": "house",
     "poly": [
      [
       -1.49,
-      0.7
+      0.3
      ],
      [
       -1.19,
-      0.7
+      0.3
      ],
      [
       -1.19,
@@ -759,7 +858,7 @@
      ]
     ],
     "holes": [],
-    "note": "twelve treads up to the wheelhouse, to port, climbing forward: steep, a ship’s stair; the ramp carries the walker; the cut changes at zMid"
+    "note": "fifteen treads up to the raised wheelhouse, to port, climbing forward: steep, a ship’s stair; the ramp carries the walker; the cut changes at zMid"
    },
    {
     "id": "stair_below",
@@ -799,24 +898,24 @@
    {
     "id": "wheelhouse",
     "cut": "bridge",
-    "z": 4.78,
+    "z": 5.48,
     "headroom": 2.32,
     "poly": [
      [
       -0.73,
-      1.47
+      1.07
      ],
      [
       0.79,
-      1.47
+      1.07
      ],
      [
       0.79,
-      1.21
+      0.81
      ],
      [
       1.54,
-      1.21
+      0.81
      ],
      [
       1.54,
@@ -857,28 +956,63 @@
    {
     "id": "wheelhouse_doorway",
     "cut": "deck",
-    "z": 4.76,
+    "z": 5.48,
     "poly": [
      [
       1.18,
-      0.55
+      0.15
      ],
      [
       1.42,
-      0.55
+      0.15
      ],
      [
       1.42,
-      1.23
+      0.83
      ],
      [
       1.18,
-      1.23
+      0.83
      ]
     ],
     "holes": [],
     "door": "wheelhouse_door",
-    "note": "through the wheelhouse door onto the boat deck: a wall while the leaf is shut, passable from doorOpen 0.677 (interact wheelhouse_door)"
+    "note": "through the raised wheelhouse’s door onto the landing at the head of its steps: a wall while the leaf is shut, passable from doorOpen 0.677 (interact wheelhouse_door)"
+   },
+   {
+    "id": "wheelhouse_steps",
+    "cut": "deck",
+    "kind": "stair",
+    "ramp": {
+     "axis": "y",
+     "a0": -0.56,
+     "a1": 0.14,
+     "z0": 4.76,
+     "z1": 5.48
+    },
+    "zMid": 5.12,
+    "cutHi": "deck",
+    "cutLo": "deck",
+    "poly": [
+     [
+      1.18,
+      -0.62
+     ],
+     [
+      1.42,
+      -0.62
+     ],
+     [
+      1.42,
+      0.2
+     ],
+     [
+      1.18,
+      0.2
+     ]
+    ],
+    "holes": [],
+    "note": "four steps from the boat deck up to the landing at the raised wheelhouse’s door, 0.72 m: the ramp carries the walker"
    },
    {
     "id": "boat_deck",
@@ -895,15 +1029,15 @@
      ],
      [
       2.04,
-      0.64
+      -0.54
      ],
      [
       1.21,
-      0.64
+      -0.54
      ]
     ],
     "holes": [],
-    "note": "the boat deck abaft the wheelhouse, to starboard of the funnel, inside its rails. Reached by the wheelhouse door only."
+    "note": "the boat deck abaft the wheelhouse, to starboard of the funnel, inside its rails: the foot of the wheelhouse’s steps. Reached by the wheelhouse door only."
    },
    {
     "id": "below_sole",
@@ -1143,17 +1277,17 @@
     "id": "wheelhouse_door",
     "kind": "hinge",
     "face": "aft",
-    "y": 0.9,
+    "y": 0.5,
     "x0": 0.95,
     "x1": 1.65,
-    "z0": 4.81,
-    "z1": 6.68,
-    "sillZ": 4.76,
+    "z0": 5.51,
+    "z1": 7.38,
+    "sillZ": 5.46,
     "hinge": {
      "x": 1.65,
-     "y": 0.885,
-     "z0": 4.81,
-     "z1": 6.68,
+     "y": 0.485,
+     "z0": 5.51,
+     "z1": 7.38,
      "side": "starboard"
     },
     "maxDeg": 105,
@@ -1163,43 +1297,43 @@
     "keepClear": [
      [
       1.65,
-      0.885
+      0.485
      ],
      [
       0.91,
-      0.885
+      0.485
      ],
      [
       0.929,
-      0.717
+      0.317
      ],
      [
       0.986,
-      0.558
+      0.158
      ],
      [
       1.078,
-      0.416
+      0.016
      ],
      [
       1.2,
-      0.298
+      -0.102
      ],
      [
       1.345,
-      0.211
+      -0.189
      ],
      [
       1.506,
-      0.159
+      -0.241
      ],
      [
       1.674,
-      0.145
+      -0.255
      ],
      [
       1.842,
-      0.17
+      -0.23
      ]
     ],
     "leaf": "doorFaces(t)",
@@ -1209,7 +1343,7 @@
      "width": 0.7,
      "height": 1.92
     },
-    "note": "the wheelhouse door, in its aft wall on the boat deck to starboard: hinged on its starboard jamb, swinging aft, clear of the funnel. The boat deck is reached from the wheelhouse by this door; there is no ladder up the house."
+    "note": "the wheelhouse door, in its aft wall on the boat deck to starboard: hinged on its starboard jamb, swinging aft over its landing. The wheelhouse is raised: four steps lead down from the landing to the boat deck, which is reached by this door only; there is no ladder up the house."
    }
   ],
   "rooms": [
@@ -1222,8 +1356,8 @@
    {
     "level": "bridge",
     "name": "the wheelhouse",
-    "soleZ": 4.78,
-    "ceilingZ": 7.1
+    "soleZ": 5.48,
+    "ceilingZ": 7.8
    },
    {
     "level": "below",
@@ -1255,8 +1389,8 @@
    "bridge": {
     "deck": "bridge",
     "kind": "hard",
-    "soleZ": 4.78,
-    "ceilZ": 7.1
+    "soleZ": 5.48,
+    "ceilZ": 7.8
    },
    "below": {
     "deck": "below",
@@ -1274,7 +1408,7 @@
    "top": {
     "deck": "wheelhouse_top",
     "kind": "open",
-    "soleZ": 7.22,
+    "soleZ": 7.92,
     "ceilZ": null,
     "open": true
    }
@@ -1284,17 +1418,17 @@
   "helm": {
    "x": 0.2,
    "y": 2.85,
-   "z": 5.29
+   "z": 5.99
   },
   "wheel": {
    "x": 0.2,
    "y": 3.27,
-   "z": 5.57
+   "z": 6.27
   },
   "pilot": {
    "x": 0.2,
    "y": 3.29,
-   "z": 4.78
+   "z": 5.48
   },
   "berths": [
    {
@@ -1430,13 +1564,13 @@
    },
    "bowLead": {
     "x": 0,
-    "y": 11.184,
-    "z": 4.931
+    "y": 11.186,
+    "z": 5.281
    },
    "pudding": {
     "x": 0,
     "y": 11.4,
-    "z": 4.4
+    "z": 4.75
    },
    "note": "TOWING ASTERN: the line pays off winch (or a ship’s hawser is dropped on hook, which swings 50° either way), rides over bow (the towing bow’s crown) and leads aft through sternLead on the taffrail; streamEnd is where the rig’s streamed line meets the water. PUSHING or lying ALONGSIDE: she lands on pudding (the rope fender round the stem) or on the tyre fenders along either side (anchors.fenders), and makes fast to her bollards (cleats[]). BEING TOWED: a line leads forward through bowLead to the windlass."
   },
@@ -1504,8 +1638,8 @@
     ]
    ],
    "puddingFrom": 7.738,
-   "z0": 3.46,
-   "z1": 4.45
+   "z0": 3.73,
+   "z1": 4.72
   },
   "towingBow": {
    "y": -7.4,
@@ -1515,15 +1649,15 @@
   },
   "funnel": {
    "x": 0,
-   "y": -0.25,
+   "y": -0.62,
    "z0": 4.76,
-   "z1": 9.46,
+   "z1": 9.86,
    "r": 0.86
   },
   "fireMonitor": {
    "x": -1,
    "y": 3.394,
-   "z": 8.17
+   "z": 8.87
   },
   "capstan": {
    "x": 0,
@@ -1533,7 +1667,7 @@
   "windlass": {
    "x": 0,
    "y": 7.4,
-   "z": 4.493
+   "z": 4.649
   },
   "head": {
    "x0": 0.95,
@@ -1544,20 +1678,20 @@
   },
   "mast": {
    "x": 0,
-   "y": 2.2,
-   "z0": 7.22,
-   "z1": 10.32
+   "y": 1.8,
+   "z0": 7.92,
+   "z1": 11.02
   },
   "nav": {
    "port": {
     "x": -2.01,
-    "y": 2.36,
-    "z": 6.95
+    "y": 2.22,
+    "z": 7.65
    },
    "star": {
     "x": 2.01,
-    "y": 2.36,
-    "z": 6.95
+    "y": 2.22,
+    "z": 7.65
    },
    "stern": {
     "x": 0,
@@ -1566,13 +1700,13 @@
    },
    "mast": {
     "x": 0,
-    "y": 2.1,
-    "z": 10.4
+    "y": 1.7,
+    "z": 11.1
    },
    "towing": {
     "x": 0,
-    "y": 2.25,
-    "z": 10.07
+    "y": 1.85,
+    "z": 10.77
    }
   }
  },
@@ -1585,12 +1719,12 @@
    "at": {
     "x": 0.2,
     "y": 2.85,
-    "z": 5.29
+    "z": 5.99
    },
    "reach": {
     "x": -0.42,
     "y": 2.85,
-    "z": 4.78
+    "z": 5.48
    },
    "area": "wheelhouse",
    "note": "seated in the helm chair: anchors.helm is the seat, anchors.wheel the hub, anchors.pilot the feet"
@@ -1623,13 +1757,13 @@
    "clearAt": 0.677,
    "at": {
     "x": 1.3,
-    "y": 0.9,
-    "z": 5.745
+    "y": 0.5,
+    "z": 6.445
    },
    "reach": {
     "x": 1.3,
-    "y": 1.41,
-    "z": 4.78
+    "y": 1.01,
+    "z": 5.48
    },
    "area": "wheelhouse"
   },
@@ -1781,14 +1915,14 @@
    "at": {
     "x": 0,
     "y": 7.4,
-    "z": 4.493
+    "z": 4.649
    },
    "reach": {
     "x": 0,
     "y": 6.59,
-    "z": 3.94
+    "z": 4.018
    },
-   "area": "focsle_deck_1c"
+   "area": "focsle_deck_2c"
   }
  ],
  "cleats": [
@@ -1798,7 +1932,7 @@
    "pos": [
     -1.2,
     6.1,
-    4.338
+    4.386
    ]
   },
   {
@@ -1807,7 +1941,7 @@
    "pos": [
     1.2,
     6.1,
-    4.338
+    4.386
    ]
   },
   {
@@ -1949,7 +2083,7 @@
   {
    "id": "wheelhouse_top",
    "of": "area",
-   "z": 7.22,
+   "z": 7.92,
    "reason": "the wheelhouse top: the fire monitor, the searchlight, the radar and the mast’s foot fill it, and nothing climbs to it. The monitor is trained from the wheelhouse (no interact yet)."
   },
   {
@@ -1989,7 +2123,7 @@
    "at": {
     "x": 0.2,
     "y": 2.85,
-    "z": 5.29
+    "z": 5.99
    },
    "reason": "the helm chair: taken by the helm interact (drive)."
   },
@@ -2022,14 +2156,14 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 597,
-   "vertices": 2478,
+   "faces": 599,
+   "vertices": 2486,
    "outside": 0,
    "worst": 0,
    "worstAt": null
   },
   "surfaceFit": {
-   "foredeck": 0.015,
+   "foredeck": 0.019,
    "tol": 0.02
   },
   "character": {
@@ -2085,7 +2219,7 @@
       "hub": [
        0.2,
        3.27,
-       5.57
+       6.27
       ],
       "rim_m": 0.19,
       "rake_deg": -20,
@@ -2105,7 +2239,7 @@
      "pivot": [
       0.2,
       3.29,
-      4.78
+      5.48
      ],
      "worst_grip_miss_m": 0.632,
      "worst_hands_to_hub_m": 0.668,
@@ -2202,7 +2336,7 @@
     },
     {
      "id": "walk_areas",
-     "what": "walk every area (16 of them) at the walker’s radius 0.23 m",
+     "what": "walk every area (19 of them) at the walker’s radius 0.23 m",
      "clip": "walk",
      "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
      "builds_ok": 30,
@@ -2340,16 +2474,16 @@
     },
     {
      "id": "climb_stair_bridge",
-     "what": "stair_bridge (a stair), walked as its ramp 2.52 → 4.78 m, upright",
+     "what": "stair_bridge (a stair), walked as its ramp 2.52 → 5.48 m, upright",
      "clip": "walk",
      "clear_width_m": 0.76,
      "headroom_m": null,
      "ramp": {
       "axis": "y",
-      "a0": 1,
+      "a0": 0.6,
       "a1": 2.9,
       "z0": 2.52,
-      "z1": 4.78
+      "z1": 5.48
      },
      "waitsOn": [
       "stairDown",
@@ -2371,6 +2505,27 @@
       "a1": 2.4,
       "z0": 2.52,
       "z1": 0.45
+     },
+     "waitsOn": [
+      "stairDown",
+      "stairUp"
+     ],
+     "note": "the ramp carries the root; the feet on the treads wait on stairDown / stairUp",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "climb_wheelhouse_steps",
+     "what": "wheelhouse_steps (a stair), walked as its ramp 4.76 → 5.48 m, upright",
+     "clip": "walk",
+     "clear_width_m": 0.7,
+     "headroom_m": null,
+     "ramp": {
+      "axis": "y",
+      "a0": -0.56,
+      "a1": 0.14,
+      "z0": 4.76,
+      "z1": 5.48
      },
      "waitsOn": [
       "stairDown",

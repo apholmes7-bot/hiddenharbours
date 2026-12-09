@@ -14,7 +14,7 @@ compiled, no asset was baked, no test ran in the engine.** Everything below was 
 | waterline (DWL) | 1.40 m over the keel | 1.60 m over the keel (drawn shallow, see below) |
 | crew · berths | 4 · none (seats for survivors) | 3 to 4 · 4 |
 | cell (W x H, pivot) | 592 x 496, (296, 290) | 864 x 720, (432, 440) |
-| faces: outside · rooms · leaves | 1470 · 257 · 11 | 1671 · 597 · 22 |
+| faces: outside · rooms · leaves | 1470 · 257 · 11 | 1712 · 599 · 22 |
 | schemes (default first) | rescue-red, harbour-white, pilot-black, gulf-blue, fog-grey | harbour-red, coal-black, moss-green, gulf-blue |
 
 **The third hull of the brief, the buoy tender, is not here**, and by the review's decision it is not to be started
@@ -32,7 +32,7 @@ in this change.
    (`head_doorway`, `head`), 30 of 30 builds stand in both. Its partitions are drawn to 1.25 m so the room is seen
    into under the cutaway.
 3. **Lone pixels, in the shapes.** Raw counts over the eight headings fell from 1627 to 1041 (lifeboat) and from
-   1962 to 1059 (tug). See "Single pixels" for what was changed, what `tidy()` reaches, and what is left.
+   1962 to 1059 (tug; 1094 after the third pass). See "Single pixels" for what was changed, what `tidy()` reaches, and what is left.
 4. **Tug underwater form.** A round bilge, a forefoot cut away and rounding up into the stem, a run rising aft from
    amidships to a counter that tucks to the waterline. 1.60 m of her is drawn under the waterline amidships (it was
    3.00 m); the 25 m side dragger draws 1.10 m. She is not drawn to a tug's true draught: see "Not met".
@@ -43,7 +43,21 @@ in this change.
    of tails under it. Lifeboat: the upper station's windscreen, its frame and the horn are gone (a plain dodger);
    every rail on both hulls is stanchions and one top rail, no mid rail.
 
-Settled by the review and followed: sizes stay (14.6 m and 22 m); the tug is a service boat, not player-owned; the
+## Third pass: a raised wheelhouse
+
+- **The tug's wheelhouse is raised 0.70 m** over the boat deck, with its own steps: fifteen treads up from the mess
+  inside, and outside a landing at its door with four steps down to the boat deck (walk area `wheelhouse_steps`).
+  The glazing is still all round, in the same tall panes. It is also 0.40 m longer aft (3.7 m wide, 3.7 m long).
+  **Wheelhouse ceiling over the main deck: 4.49 m in the first pass, 4.60 m in the second, 5.30 m now; its sole
+  2.53 m, 2.28 m, 2.98 m.** The profile steps up hull, deckhouse (2.26 m), wheelhouse top (5.42 m), funnel (7.36 m).
+- A little more sheer forward: the stem head is 0.35 m higher, the bow shoulder 0.25 m.
+- The funnel moved 0.37 m aft to clear the longer wheelhouse and is 0.40 m taller.
+- Character fit, walk and checker re-run: 68 of 68, every stair and door 30 of 30. Raw lone pixels on the tug are
+  now 1094 over the eight headings (61 178 118 166 132 158 101 180): the steps and their rail added a few.
+- **Not done: a wash-station interact in the tug's head.** The head is a walk-in room with a basin drawn, but no
+  interact was added: the walk files here use only actions the fleet already has, and a wash action is not one.
+
+Settled by the review and followed: the drawn draught of 1.60 m stays; sizes stay (14.6 m and 22 m); the tug is a service boat, not player-owned; the
 first parts to animate are the doors and the tow line (its anchors are in each walk file under `anchors.tow`).
 
 ## What is here
@@ -106,7 +120,7 @@ Not met, or met with a caveat:
   rubbing strake runs up to the sheer and stands 0.12 to 0.16 m off (no hair of hull paint over it); window frames
   are 0.09 m; rails have no mid rail and are two pixels thick; freeing ports are taller; the tyres are two tones,
   not eight; the pudding's strands lie flush. Raw lone pixels, N NE E SE S SW W NW, before `tidy()`:
-  lifeboat 89 183 103 183 73 159 90 161 (1041; was 1627), tug 53 169 109 172 116 174 95 171 (1059; was 1962).
+  lifeboat 89 183 103 183 73 159 90 161 (1041; was 1627), tug 61 178 118 166 132 158 101 180 (1094; was 1962).
   What is left is of two kinds. About a quarter comes from the fleet painter's edge pass (the far pixel at a depth
   step is darkened two tones; along a stepped diagonal that leaves single pixels). The rest are where a face's
   slanted edge crosses pixel rows on the four diagonal headings. Neither can be drawn out of the shapes; the
@@ -234,23 +248,24 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
 
 - 21.2 m on the hull, 22.0 m over all; beam 8.0 m; DWL 1.60 m. Deck 2.50 m: 0.90 m of freeboard aft behind a
   0.85 m bulwark. Round bilge, cut-away forefoot, a run rising to a tucked counter.
-- Levels: main deck 2.50 (open); the mess and galley, sole 2.52, ceiling 4.64 (`house`); the wheelhouse on the boat
-  deck, sole 4.78, ceiling 7.10 (`bridge`); the crew's cabin and the head under the house, sole 0.45, ceiling 2.40
-  (`below`); the fo'c'sle head, 3.635 at the break (`foredeck`); the wheelhouse top 7.22 (`top`, not walked).
+- Levels: main deck 2.50 (open); the mess and galley, sole 2.52, ceiling 4.64 (`house`); the raised wheelhouse,
+  0.70 m over the boat deck (4.76), sole 5.48, ceiling 7.80 (`bridge`); the crew's cabin and the head under the house, sole 0.45, ceiling 2.40
+  (`below`); the fo'c'sle head, 3.635 at the break (`foredeck`); the wheelhouse top 7.92 (`top`, not walked).
 - The house is hers: a deckhouse 4.6 m wide and 6.3 m long whose front stands on the break, a wheelhouse 3.7 m wide
-  and 2.4 m high on its forward part, the funnel on the boat deck abaft it.
+  and 2.4 m high inside, raised 0.70 m, on its forward part, the funnel on the boat deck abaft it.
 - Rooms, laid out for this house: the mess and galley (a lobby between two oilskin lockers, the stair up to port,
   the stair down to starboard, the range and counters forward and to port, the table and settee to starboard);
   the wheelhouse (console across the front, wheel and chair a little to starboard, chart table, the stair's well
   to port); the crew's cabin (four berths athwartships to port, lockers, the stair's foot); the head.
 - Doors: `house_door` 0.90 x 1.93 m in the house's aft wall; `wheelhouse_door` 0.70 x 1.87 m in the wheelhouse's
-  aft wall onto the boat deck. Both hinge and swing aft. Stairs inside: twelve treads up, ten down.
+  aft wall onto its landing. Both hinge and swing aft. Stairs inside: fifteen treads up, ten down; four steps
+  outside from the landing to the boat deck.
 - Cutaway keys: `deck`, `house`, `bridge`, `below`.
 - Moving parts: `tow` 0..1 (the line on the winch, or over the towing bow, through the stern lead and astern),
   `hook` -1..1 (the towing hook swings 50 degrees either way on its post), `doorOpen` 0..1 (both leaves).
-- Sixteen walk areas: the towing deck, both side decks (each ends at its stair; the house's front is on the break,
+- Nineteen walk areas (the fo'c'sle head is three pieces on the sheer): the towing deck, both side decks (each ends at its stair; the house's front is on the break,
   so there is no way across before it), six steps up each side to the fo'c'sle head, the fo'c'sle head, the house
-  doorway, the mess, both stairs, the wheelhouse, its doorway, the boat deck, the crew's cabin, the head's doorway,
+  doorway, the mess, both stairs, the wheelhouse, its doorway, its steps, the boat deck, the crew's cabin, the head's doorway,
   the head.
 - Interacts: helm, both doors, `galley` (cook), four berths, towing winch, towing hook, capstan, windlass. Six
   double bollards and the capstan in `cleats`.
@@ -300,7 +315,6 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
 - Lifeboat: red band on red hull is a quieter marking than the white band was; the two white edges carry it.
 - Tug: the side decks are 0.76 m wide beside the house and end at the fo'c'sle stairs; the walker's strip up each
   stair is narrow (0.14 m of centre line travel across).
-- Tug: the wheelhouse is wider than it is long, so from dead ahead or astern its side windows do not show.
 - Tug: from SE and SW the low deckhouse hides behind the bulwark; the wheelhouse and funnel carry the read.
 - Both: the whole underwater hull is drawn; the rigs paint no water.
 
