@@ -410,6 +410,10 @@ docs/art/rigs/gameplay/dinghyIsoRig.sailing_dinghy.walk.json text eol=lf
 docs/art/rigs/gameplay/bankSchoonerIsoRig.banks_schooner.walk.json text eol=lf
 docs/art/rigs/lifeboatIsoRig.js text eol=lf
 docs/art/rigs/gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json text eol=lf
+docs/art/rigs/landingCraftIsoRig.js text eol=lf
+docs/art/rigs/lobsterCarrierIsoRig.js text eol=lf
+docs/art/rigs/gameplay/landingCraftIsoRig.island_landing_craft.walk.json text eol=lf
+docs/art/rigs/gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json text eol=lf
 
 # Next-iteration rig sources (proposals beside the shipped rigs; hashed as written, LF)
 docs/art/rigs/treeIsoRig5.js                          text eol=lf

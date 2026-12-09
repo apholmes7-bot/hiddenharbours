@@ -50,6 +50,8 @@ const BOATS = [
     gridSchemes: ['shore-white', 'bay-green'] },
   { key: 'lease_scow', rig: 'leaseScowIsoRig.js', global: 'LeaseScowIso', schemeKey: 'scheme', builds: [{}],
     gridSchemes: ['lease-grey', 'oxide-red'] },
+  { key: 'landing', rig: 'landingCraftIsoRig.js', global: 'LandingCraftIso', schemeKey: 'scheme', builds: [{}],
+    gridSchemes: ['gulf-blue', 'rust-red'] },
 ];
 const BLOCK_START = '  // ==== BOAT WEAR — shared block', BLOCK_END = '  // ==== END BOAT WEAR';
 const SE = 3;                                   // order N NE E SE S SW W NW: SE is the three-quarter bow view

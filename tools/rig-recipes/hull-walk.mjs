@@ -47,6 +47,8 @@ export const BOATS = [
   { rig: 'dinghyIsoRig.js', sym: 'DinghyIso', hull: 'sailing_dinghy' },
   { rig: 'bankSchoonerIsoRig.js', sym: 'BankSchoonerIso', hull: 'banks_schooner' },
   { rig: 'lifeboatIsoRig.js', sym: 'LifeboatIso', hull: 'coast_guard_lifeboat' },
+  { rig: 'landingCraftIsoRig.js', sym: 'LandingCraftIso', hull: 'island_landing_craft' },
+  { rig: 'lobsterCarrierIsoRig.js', sym: 'LobsterCarrierIso', hull: 'lobster_carrier' },
 ];
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',
