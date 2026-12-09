@@ -370,6 +370,11 @@ namespace HiddenHarbours.Tests.RigBaking
         /// schemes the kit actually yields. Asserted against the RIG so it cannot go stale, and
         /// logged so the number appears in the run rather than in a PR body someone typed.
         /// </summary>
+        /// <summary>New hulls, bake 1: baked with their rig's default scheme only, by instruction, until
+        /// each has an offer and the paint choice means something. Their rigs carry five or six schemes
+        /// each; take a hull off this list when her other schemes are baked.</summary>
+        static readonly HashSet<string> DefaultSchemeOnlyForNow = new HashSet<string> { "leaseScow", "seaKayak" };
+
         [Test]
         public void ReportSchemeCount()
         {
@@ -379,7 +384,7 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 using IRigScriptHost host = OpenRig(h.RigKey, out string g);
                 var listed = HullPaintSchemeBaker.ReadPaintList(host, g, h);
-                Assert.GreaterOrEqual(listed.Count, 2,
+                Assert.GreaterOrEqual(listed.Count, DefaultSchemeOnlyForNow.Contains(h.RigKey) ? 1 : 2,
                     $"'{h.RigKey}': a paint kit with one scheme is not a paint kit.");
                 total += listed.Count;
                 sb.Append($"\n  {h.RigKey,-14} {listed.Count,2} schemes: ")

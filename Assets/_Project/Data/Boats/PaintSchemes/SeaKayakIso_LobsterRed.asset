@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee76649f87a8cfd4890261ca9a64ffa3, type: 3}
+  m_Name: SeaKayakIso_LobsterRed
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPaintSchemeDef
+  Id: paint.sea_kayak_lobster_red
+  Label: LOBSTER RED
+  Note: A red deck over a white hull, white blades.
+  HullMeshId: hullmesh.sea_kayak_iso
+  SourceRigPath: docs/art/rigs/paddleCraftIsoRig.js
+  RigPaintId: lobster-red
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285426271
+    - serializedVersion: 2
+      rgba: 4287532160
+    - serializedVersion: 2
+      rgba: 4289638308
+    - serializedVersion: 2
+      rgba: 4291284163
+    - serializedVersion: 2
+      rgba: 4292666333
+    - serializedVersion: 2
+      rgba: 4293455854
+    - serializedVersion: 2
+      rgba: 4294047735
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279244350
+    - serializedVersion: 2
+      rgba: 4279771738
+    - serializedVersion: 2
+      rgba: 4280430714
+    - serializedVersion: 2
+      rgba: 4281090198
+    - serializedVersion: 2
+      rgba: 4281288104
+    - serializedVersion: 2
+      rgba: 4282736061
+    - serializedVersion: 2
+      rgba: 4284710096
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: -2
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285426271
+    - serializedVersion: 2
+      rgba: 4287532160
+    - serializedVersion: 2
+      rgba: 4289638308
+    - serializedVersion: 2
+      rgba: 4291284163
+    - serializedVersion: 2
+      rgba: 4292666333
+    - serializedVersion: 2
+      rgba: 4293455854
+    - serializedVersion: 2
+      rgba: 4294047735
+    Offset: -3
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: 2
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282409071
+    - serializedVersion: 2
+      rgba: 4283661197
+    - serializedVersion: 2
+      rgba: 4284978601
+    - serializedVersion: 2
+      rgba: 4286558147
+    - serializedVersion: 2
+      rgba: 4288267991
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282925370
+    - serializedVersion: 2
+      rgba: 4284899158
+    - serializedVersion: 2
+      rgba: 4287399290
+    - serializedVersion: 2
+      rgba: 4289833887
+    - serializedVersion: 2
+      rgba: 4292005571
+    - serializedVersion: 2
+      rgba: 4293848550
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285426271
+    - serializedVersion: 2
+      rgba: 4287532160
+    - serializedVersion: 2
+      rgba: 4289638308
+    - serializedVersion: 2
+      rgba: 4291284163
+    - serializedVersion: 2
+      rgba: 4292666333
+    - serializedVersion: 2
+      rgba: 4293455854
+    - serializedVersion: 2
+      rgba: 4294047735
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0

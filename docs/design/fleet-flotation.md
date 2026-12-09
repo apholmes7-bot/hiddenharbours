@@ -411,3 +411,15 @@ each `HullMeshDef` at the bake as the dory's did, or the deck is ruled to be the
 | sea kayak | `hullmesh.sea_kayak_iso` | 5.2 | 0.125 | 0.04 | 0.31 | 0.275 |
 | canoe | `hullmesh.canoe_iso` | 4.9 | 0.13 | 0.03 | 0.51 | 0.45 |
 | sailing dinghy | `hullmesh.sailing_dinghy_iso` | 4.2 | 0.14 | 0.11 | 0.79 | 0.70 |
+
+**Bake 1 (2026-12-09): ruled the dory's way.** The sea kayak carries the numbers above on her
+`HullMeshDef` (`RestingDraftMeters`, `WatertightDeckHeightMeters`, `WatertightHalfBeamMeters`), as the dory
+does, and stays out of `Authored`; `EveryFleetHull_HasFlotation_FromItsAssetOrFromThisTable` accepts the
+asset. The lease scow kept her table row and her def carries it exactly. Each def's
+`WakeSternOffsetMeters` is half her rig's loft length, the dory's rule. Their gameplay `DraughtMeters`
+(scow 0.80, kayak 0.33) sit on the fleet's 1/0.38 ratio to the drawn draft.
+
+The oyster skiff and the canoe were baked the same way and then held back: `HullLiningSeaGuardTests`
+found inside-lining faces under their waterline baked exterior (skiff 16 vertices, lowest 0.07 m; canoe 13,
+lining 0.016 m over the keel), the dory's old fault, so the sea would draw inside them. Their numbers above
+stand for when the rigs are fixed. The sailing dinghy waits for her own bake.
