@@ -75,7 +75,7 @@ Run in order, on one checkout, with the editor closed at the end. Nothing here c
    `[char-skin] CLI variant bake OK — 3 skins.` and three new assets with metas:
    `Assets/_Project/Data/Characters/SkinNext/fisher_rig12.asset`, `nan_rig12.asset`, `boy_rig12.asset`, ids
    `charskin.fisher_rig12`, `charskin.nan_rig12`, `charskin.boy_rig12`. Read from each log block: materials
-   (the kit reports 26 at most over its proof cast; the limit is the 32 slots of `CharacterSkinDef.V9RampSlots`),
+   (the kit reports 26 at most over its proof cast; the limit is the 32 tones of `CharacterSkinDef.V9RampSlots`),
    the clips (they must include the six new ones, `idleStretch`, `idleCap`, `idleBounce`, `walkStooped`,
    `stanceIn`, `stanceOut`; the variant host does not load the stow copy, so no `carryStow_*`), and
    `usable = True`. Rig 11's two assets must not change.
@@ -110,5 +110,6 @@ Not part of this intake. Each item changes what ships and needs the editor and a
    each sidecar's `walkStooped.speed_mps`). The game must move a stooped elder at that speed while it plays, or
    play `walk`. Set `RoutineDef.WalkSpeedMetresPerSecond` only when the clip ships, then run the routine content
    tests (slower walks can overrun their blocks).
-5. **Cast outfit rows** from the likeness check, and the creator options: see the import list beside this
-   intake's evidence.
+5. **Cast outfit rows** from the likeness check, hair moved to person rows, and the creator options: see
+   `Evidence~/character-rig-12-intake/IMPORT-LIST.md`, which also carries the open question on Armand Chiasson's
+   trousers.
