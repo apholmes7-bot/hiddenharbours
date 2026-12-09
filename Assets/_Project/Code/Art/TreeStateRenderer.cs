@@ -32,7 +32,6 @@ namespace HiddenHarbours.Art
             public Sprite Sprite;
             public Texture2D Form;
             public Texture2D Normal;
-            public Texture2D Snow;
             [Tooltip("This variant's cell of the shape's shadow caster (the coverage in blocks): the sun shadow traces it, not the colour sheet, so a twig casts no one-pixel sliver. Empty traces the colour sheet.")]
             public Sprite Shadow;
             [Tooltip("The lowest leaf mass's centre height in true metres (form G / 8) in this variant: the lamp's high-crown test.")]
@@ -43,7 +42,6 @@ namespace HiddenHarbours.Art
         public const string SteppedProperty = "_TreeStepped";
         public const string FormProperty = "_TreeFormTex";
         public const string NormalProperty = "_TreeNormalTex";
-        public const string SnowProperty = "_TreeSnowTex";
         public const string RampsProperty = "_TreeRampTex";
         /// <summary>x from row, y to row (counted from the ramp table's top), z turn 0..1, w the table's row count.</summary>
         public const string RampProperty = "_TreeRamp";
@@ -61,7 +59,6 @@ namespace HiddenHarbours.Art
         private static readonly int SteppedId = Shader.PropertyToID(SteppedProperty);
         private static readonly int FormId = Shader.PropertyToID(FormProperty);
         private static readonly int NormalId = Shader.PropertyToID(NormalProperty);
-        private static readonly int SnowId = Shader.PropertyToID(SnowProperty);
         private static readonly int RampsId = Shader.PropertyToID(RampsProperty);
         private static readonly int RampId = Shader.PropertyToID(RampProperty);
         private static readonly int SheetId = Shader.PropertyToID(SheetProperty);
@@ -150,7 +147,6 @@ namespace HiddenHarbours.Art
             s_block.SetFloat(SteppedId, 1f);
             if (sheets.Form != null) s_block.SetTexture(FormId, sheets.Form);
             if (sheets.Normal != null) s_block.SetTexture(NormalId, sheets.Normal);
-            if (sheets.Snow != null) s_block.SetTexture(SnowId, sheets.Snow);
             if (Ramps != null) s_block.SetTexture(RampsId, Ramps);
             int rows = Species.RampRows != null ? Species.RampRows.Length : 0;
             s_block.SetVector(RampId, new Vector4(look.FromRow, look.ToRow, look.Turn, rows));

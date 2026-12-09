@@ -54,21 +54,26 @@ largest sheet side is 1408 px, under the 2048 cap. A Node bake of all 510 sheets
 Under the bible's narrow-format rule the normal sheet could import as RGB24 on Standalone (3 B), as the snow sheet
 already does R8; that is 1 B less per texel of every shape, not counted above.
 
-**Getting under today's figure** (the ten planted pass-4 trees bind 66.15 MB; pass 6 as baked is 117.57 MB with the
-shadow casters). Proposed, not done, each step on its own:
+**Under today's figure, done.** Today's ten planted pass-4 trees bind 66.15 MB from size and format (140.41 MB by
+the editor profiler). The mature pass-6 set as the game holds it is **65.32 MB** (139.82 MB by the profiler), measured
+in the grove plate: 110 sheets, Alpha8 x50, RGBA32 x60. All four variants are kept.
 
-| Step | Saves | Leaves |
-|---|---|---|
-| Drop the mask sheet (the stepped shader never reads it) | 26.13 MB | 91.44 MB |
-| Colour sheet as an Alpha8 coverage sprite (the shader colours from the ramp table; the reflection pass would read the ramp too) | 19.60 MB | 71.84 MB |
-| Normal sheet as RG16, z rebuilt in the shader | 13.06 MB | 58.78 MB |
-| Two variants a species in place of four | half of what is left | about 29 MB |
+| Step | Saves | Leaves | On screen |
+|---|---|---|---|
+| As baked before (rig sheets RGBA32, snow R8, shadow casters Alpha8) | | 117.57 MB | |
+| Drop the mask sheet (the stepped shader never read it) | 26.13 MB | 91.44 MB | identical |
+| Colour sheet as an Alpha8 coverage sprite (every opaque texel is leaf or wood, which the shader colours from the ramp table) | 19.60 MB | 71.84 MB | identical |
+| Normal sheet as RG16, z rebuilt | 13.06 MB | (58.79 MB) | **dropped**: moved 4,200 screen pixels of the grove plate and 1,116 of the close plate a band (about 1,050 and 124 art pixels); 4 of the 4,800 golden samples |
+| Snow byte into the normal sheet's alpha, no snow sheet (the alpha was only a coverage gate; a covered texel's snow byte is never 0) | 6.53 MB | **65.32 MB** | identical |
 
-The first three together come under today's figure with all four variants kept.
+Pixel-identical means the new trees' halves of the grove and close plates, rendered before and after, differ in 0
+pixels (the trees are held still for the comparison; two renders of the old sheets also differ in 0). Today's
+trees sway on the clock, so their halves differ between any two renders and are not compared. The reflection pass
+colours from the ramp table too now that the colour sheet carries no colour (not in the plates: no water).
 
 ## Drawing (written and checked without the editor)
 
-Mature only: the bake writes the full-grown stage (125 rig sheets, 25 shadow casters and 10 ramp tables). Measured off the baked sheets' own sizes the rig's sheets are 111.04 MB, 84.91 MB lean, and the shadow casters add 6.53 MB (117.57 MB, 91.44 MB lean): the rig's budget line counts about 5 % less than the sheets it writes (the cause is not traced yet). The
+Mature only: the bake writes the full-grown stage (75 rig sheets, no mask or snow sheet, 25 shadow casters and 10 ramp tables). Measured off the baked sheets' own sizes the rig's sheets are 111.04 MB, 84.91 MB lean, and the shadow casters add 6.53 MB (117.57 MB, 91.44 MB lean): the rig's budget line counts about 5 % less than the sheets it writes (the cause is not traced yet). The
 Defs keep every stage's rows, so adding a stage later is a bake, not a data change.
 
 - **Shader** `HiddenHarbours/TreeStepped` (`Art/Shaders/HiddenHarboursTreeStepped.shader`), the rule in
@@ -105,9 +110,10 @@ Defs keep every stage's rows, so adding a stage later is a bake, not a data chan
   editor's host runs `tools/tree-pass-6/glue6.js`, which does the async harness's work synchronously;
   `tools/tree-pass-6/glue-check.mjs` holds the two equal (135 sheets, every byte, and `Trees6.json`). The bake
   refuses when the rig is not the one the Defs were written from, then import-locks each sheet (`TreeKit6Import`):
-  the colour sheet four variant sprites, trunk-foot pivot, full rect; data sheets plain textures, sRGB off (`_form`
-  is now a data suffix in `ArtImportPipeline`), snow R8; ramps plain colour; the shadow caster four variant sprites,
-  Tight, Alpha8.
+  the colour sheet four variant sprites, trunk-foot pivot, full rect, Alpha8 (coverage only); data sheets plain
+  textures, sRGB off (`_form` is now a data suffix in `ArtImportPipeline`); ramps plain colour; the shadow
+  caster four variant sprites, Tight, Alpha8. The mask and snow sheets are rendered (the clean-up reads them) but
+  not written; the snow byte rides in the normal sheet's alpha.
 - **Clean-up** (`TreeSheetCleanup`, version 1, after the glue and before the sheets are written, deterministic):
   a leaf or twig texel with no 4-neighbour is cleared in every sheet; a texel whose four neighbours agree on a
   normal or a tone step and it does not takes theirs; a bark texel with nothing above it turns to snow from 160 of
@@ -139,7 +145,7 @@ entry for the two region scenes.
 
 ## Needs the editor, in order
 
-1. **Bake** (the menu above), then commit the PNGs (LFS) and `.meta` files. Expect 160 sheets and `Trees6.json`.
+1. **Bake** (the menu above), then commit the PNGs (LFS) and `.meta` files. Expect 110 sheets and `Trees6.json`.
 2. **Compile and tests.** `TreePass6DrawTests` (the shader compile guard is in it) and `TreePass6IntakeTests`.
 3. **Memory check** in the profiler against the figures above.
 4. **Grove plates**, beside pass 4, 1x and 3x: day, sunset and night (with and without the boat lamp), in each
@@ -172,6 +178,24 @@ entry for the two region scenes.
   - Self-installed bridges republish the day/night globals and the one decor lamp between frames, so the plate
     sets them again right before each shot.
   - The night tint needs the moon overload, or a linear-space multiply turns the frame black.
+
+## For a separate change: snap the sun shadow to the art grid
+
+The bare, leaf-out and late-fall grove frames still count 7,000 to 12,000 mixed 2x2 blocks against the grass's
+5,582, and they are in the sun shadow, not the trees. `HiddenHarboursSpriteShadow.shader` shears the caster by
+its height and reads the caster's alpha at that continuous position, so a shadow edge falls on half and quarter
+art pixels however coarse the caster is (the 2x2 block caster cut the count from about 17,300 to 12,013, no
+further). The fix, in that shader's fragment and nowhere else:
+
+1. Snap the fragment's own position to the art grid first: `floor(positionWS.xy * ppu) + 0.5` over `ppu`, so
+   every screen pixel of one art pixel asks the same question.
+2. Work out the shear from that snapped height above the pivot, and round the sheared offset to whole art
+   pixels before turning it into uv (`round(shear * ppu) / ppu * _ShadowUVPerUnit.xy`).
+3. Read the caster with a Load at that texel, not a filtered sample.
+
+That moves every shadow in the game (boats, people, props, both tree sets) by up to half an art pixel, so it
+wants its own plates of a boat, a figure and a grove at noon and at sunset before and after, and the sun-shadow
+render tests run.
 
 ## Still to decide
 

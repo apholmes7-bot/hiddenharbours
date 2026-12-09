@@ -211,7 +211,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (string p in new[]
                      {
                          TreeStateRenderer.SteppedProperty, TreeStateRenderer.FormProperty, TreeStateRenderer.NormalProperty,
-                         TreeStateRenderer.SnowProperty, TreeStateRenderer.RampsProperty, TreeStateRenderer.RampProperty,
+                         TreeStateRenderer.RampsProperty, TreeStateRenderer.RampProperty,
                          TreeStateRenderer.SheetProperty, TreeStateRenderer.SizeProperty, TreeStateRenderer.AnchorProperty,
                          TreeStateRenderer.RootProperty,
                      })
@@ -331,13 +331,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // ---- the bake's plan and the import rules ---------------------------------------------------------------
 
         [Test]
-        public void Bake_WritesTheMatureSheetsOnly_150Sheets10Ramps_About118MB()
+        public void Bake_WritesTheMatureSheetsOnly_110Sheets10Ramps_About65MBAsImported()
         {
             Assert.That(TreeKit6Catalog.BakeStages, Is.EqualTo(new[] { "mature" }));
             TreeSpeciesDef[] defs = TreeKit6Catalog.LoadDefs();
             var stems = defs.SelectMany(TreeKit6Catalog.BakeSheetStems).ToList();
-            Assert.AreEqual(160, stems.Count);   // 25 shapes x (five rig channels + the shadow caster), ten ramps
+            Assert.AreEqual(110, stems.Count);   // 25 shapes x (colour, normal, form, shadow caster), ten ramps
             Assert.AreEqual(25, stems.Count(s => s.EndsWith(TreeKit6Catalog.ShadowRule.Suffix, StringComparison.Ordinal)));
+            Assert.AreEqual(0, stems.Count(s => s.EndsWith("_mask", StringComparison.Ordinal)), "the mask is not imported");
+            Assert.AreEqual(0, stems.Count(s => s.EndsWith("_snow", StringComparison.Ordinal)), "snow rides in the normal's alpha");
             Assert.AreEqual(stems.Count, stems.Distinct().Count());
             Assert.AreEqual(10, stems.Count(s => s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal)));
             Assert.IsTrue(stems.Where(s => !s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal))
@@ -348,6 +350,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(111.04, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
             Assert.AreEqual(117.57, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
             Assert.AreEqual(91.44, lean / 1e6, 0.02);
+            // as the game holds them: colour Alpha8, normal (snow in its alpha) and form RGBA32, shadow Alpha8 (10 B)
+            long imported = defs.Sum(d => TreeKit6Catalog.ImportedBytes(d, TreeKit6Catalog.BakeStages));
+            Assert.AreEqual(65.32, imported / 1e6, 0.02);
+            Assert.Less(imported / 1e6, TodayTreesMB, "the mature set is under what today's planted trees bind");
         }
 
         [Test]
@@ -372,6 +378,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.That(pivot.x, Is.InRange(0f, 1f), def.Id);
             }
         }
+
+        /// <summary>What the ten planted pass-4 trees bind, from size and format (the grove plate measures it).</summary>
+        private const double TodayTreesMB = 66.15;
 
         // ---- the bake's clean-up ----------------------------------------------------------------------------------
 
@@ -428,6 +437,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsTrue(TreeSteppedLightMath.Snowed(TreeSheetCleanup.BarkCapCover, 1.0));
             Assert.IsFalse(TreeSteppedLightMath.Snowed(TreeSheetCleanup.BarkCapCover, 0.5));
             Assert.IsFalse(TreeSteppedLightMath.Snowed(TreeSheetCleanup.TwigCapCover, 0.5));
+        }
+
+        [Test]
+        public void PackSnow_PutsTheSnowByteInTheNormalsAlpha_AndKeepsItACoverageGate()
+        {
+            const int w = 3, h = 1;
+            byte[] form = Sheet(w, h, (x, y) => x == 0 ? 0 : TreeSheetCleanup.MatBark);
+            byte[] normal = Filled(w * h * 4, 200), snow = new byte[w * h * 4];
+            snow[4] = 0; snow[8] = 160;
+            Assert.AreEqual(1, TreeSheetCleanup.PackSnowIntoNormal(form, normal, snow, w, h));
+            Assert.AreEqual(0, normal[3], "empty stays uncovered");
+            Assert.AreEqual(1, normal[7], "a snow byte of 0 is written 1");
+            Assert.AreEqual(160, normal[11]);
+            foreach (double cover in new[] { 0.0, 0.01, 0.5, 1.0 })
+                Assert.AreEqual(TreeSteppedLightMath.Snowed(0, cover), TreeSteppedLightMath.Snowed(1, cover), $"cover {cover}");
+            Assert.AreEqual(200, normal[4], "the normal itself is untouched");
         }
 
         [Test]

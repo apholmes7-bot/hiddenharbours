@@ -17,12 +17,14 @@ namespace HiddenHarbours.Art
     /// <see cref="BarkCapCover"/> / <see cref="TwigCapCover"/> of full cover (if the rig gave it no earlier cover).</item>
     /// <item><b>The shadow caster</b>: <see cref="ShadowCaster"/> is the coverage made coarser, in whole blocks of
     /// <see cref="ShadowBlockPx"/> laid from each cell's corner, so a twig's shadow is not a one-pixel sliver.</item>
+    /// <item><b>Snow in the normal's alpha</b>: <see cref="PackSnowIntoNormal"/> moves each texel's snow byte into the
+    /// normal sheet's alpha (which the shader only ever read as coverage), so the game imports no snow sheet.</item>
     /// </list>
     /// </summary>
     public static class TreeSheetCleanup
     {
         /// <summary>Bumped whenever the clean-up changes what it writes.</summary>
-        public const int Version = 1;
+        public const int Version = 2;
 
         /// <summary>Snow-sheet thresholds (cover x 254) for a limb's upper edge: bark caps from heavy snow, twigs only
         /// near full cover, so 50 % snow is still the rig's own and 100 % caps every limb.</summary>
@@ -106,6 +108,24 @@ namespace HiddenHarbours.Art
                 c.Caps++;
             }
             return c;
+        }
+
+        /// <summary>The snow byte of every leaf and wood texel into the normal sheet's alpha, 0 elsewhere. The
+        /// alpha stays a coverage gate (a covered texel is never 0: a snow byte of 0 is written 1, which
+        /// <see cref="TreeSteppedLightMath.Snowed"/> treats the same, snowed at any cover). Returns how many were
+        /// raised from 0.</summary>
+        public static int PackSnowIntoNormal(byte[] form, byte[] normal, byte[] snow, int w, int h)
+        {
+            int raised = 0;
+            for (int p = 0; p < w * h; p++)
+            {
+                int i = p * 4;
+                if (Mat(form, i) == MatNone) { normal[i + 3] = 0; continue; }
+                byte s = snow[i];
+                if (s == 0) { s = 1; raised++; }
+                normal[i + 3] = s;
+            }
+            return raised;
         }
 
         static bool Same3(byte[] a, int i, int j) => a[i] == a[j] && a[i + 1] == a[j + 1] && a[i + 2] == a[j + 2];

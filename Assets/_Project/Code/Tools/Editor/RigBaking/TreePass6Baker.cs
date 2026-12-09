@@ -87,23 +87,24 @@ namespace HiddenHarbours.Tools.RigBaking
         [MenuItem(MenuRoot + "Dry run (list what the bake writes)")]
         private static void DryRunMenu()
         {
-            var plan = Plan(TreeKit6Catalog.LoadDefs(), out long bytes, out long leanBytes);
+            var plan = Plan(TreeKit6Catalog.LoadDefs(), out long bytes, out long rawBytes);
             Debug.Log($"[TreePass6Baker] dry run: {plan.Count} files, runtime texture memory " +
-                      $"{bytes / 1e6:F2} MB ({leanBytes / 1e6:F2} MB once the colour sheet is dropped)\n" +
+                      $"{bytes / 1e6:F2} MB as imported ({rawBytes / 1e6:F2} MB at the rig's raw count)\n" +
                       string.Join("\n", plan));
         }
 
         /// <summary>Every asset path the bake writes for these Defs, in order, and the runtime texture memory of the
-        /// sheets (uncompressed, the snow sheet one byte a texel), full and lean.</summary>
-        public static List<string> Plan(IEnumerable<TreeSpeciesDef> defs, out long bytes, out long leanBytes)
+        /// sheets: as imported (each channel's Standalone format), and at the rig's raw count with the shadow
+        /// casters.</summary>
+        public static List<string> Plan(IEnumerable<TreeSpeciesDef> defs, out long bytes, out long rawBytes)
         {
             var paths = new List<string>();
-            bytes = 0; leanBytes = 0;
+            bytes = 0; rawBytes = 0;
             foreach (TreeSpeciesDef def in defs)
             {
                 foreach (string stem in TreeKit6Catalog.BakeSheetStems(def)) paths.Add(TreeKit6Catalog.SheetPath(stem));
-                bytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, withShadow: true);
-                leanBytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, lean: true, withShadow: true);
+                bytes += TreeKit6Catalog.ImportedBytes(def, TreeKit6Catalog.BakeStages);
+                rawBytes += TreeKit6Catalog.TextureBytes(def, TreeKit6Catalog.BakeStages, withShadow: true);
             }
             paths.Add(TreeKit6Catalog.SheetsRoot + TreeKit6Catalog.ContractFileName);
             return paths;
@@ -158,10 +159,12 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 TreeSpeciesDef def = defs[i];
                 progress?.Invoke(def.SpeciesKey, (float)i / defs.Length);
-                // The glue makes every sheet but the shadow caster, which the clean-up below makes.
-                var expected = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def)
-                                                       .Where(s => TreeKit6Import.ChannelOf(s) != TreeKit6Catalog.Channel.Shadow
-                                                                   || s == TreeKit6Catalog.RampStem(def.SpeciesKey))
+                // The glue makes every rig sheet (mask and snow too, which the clean-up reads and nothing imports) and
+                // the ramp table; the clean-up below makes the shadow caster.
+                var expected = new HashSet<string>(TreeKit6Catalog.BakeStages
+                                                       .SelectMany(st => def.Shapes.SelectMany(sh => TreeKit6Catalog.Channels
+                                                           .Select(r => TreeKit6Catalog.StemFor(def.SpeciesKey, st, sh, r.Channel))))
+                                                       .Append(TreeKit6Catalog.RampStem(def.SpeciesKey))
                                                        .Select(TreeKit6Catalog.SheetPath),
                                                    StringComparer.Ordinal);
                 string listJson = host.EvaluateString(
@@ -182,8 +185,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 if (expected.Count > 0)
                     throw new InvalidOperationException($"The glue did not make {string.Join(", ", expected)}; nothing of {def.Id} was written.");
                 CleanUp(def, pending, result);
+                var written = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def).Select(TreeKit6Catalog.SheetPath),
+                                                  StringComparer.Ordinal);
                 foreach (var p in pending)
                 {
+                    if (!written.Contains(p.path)) continue;   // mask and snow: read by the clean-up, never imported
                     result.PngBytes += WritePng(p.path, p.w, p.h, p.rgba);
                     result.RawBytes += p.rgba.Length;
                     result.Sheets.Add(p.path);
@@ -220,7 +226,9 @@ namespace HiddenHarbours.Tools.RigBaking
                         byPath[P(TreeKit6Catalog.Channel.Albedo)].rgba, byPath[P(TreeKit6Catalog.Channel.Mask)].rgba,
                         byPath[P(TreeKit6Catalog.Channel.Normal)].rgba, form.rgba, byPath[P(TreeKit6Catalog.Channel.Snow)].rgba,
                         form.w, form.h);
-                    result.CleanUp.Add($"{def.SpeciesKey} {stage} {shape}: {n}");
+                    int raised = TreeSheetCleanup.PackSnowIntoNormal(form.rgba, byPath[P(TreeKit6Catalog.Channel.Normal)].rgba,
+                                                                     byPath[P(TreeKit6Catalog.Channel.Snow)].rgba, form.w, form.h);
+                    result.CleanUp.Add($"{def.SpeciesKey} {stage} {shape}: {n}, snow packed ({raised} raised from 0)");
                     pending.Add((P(TreeKit6Catalog.Channel.Shadow), form.w, form.h,
                                  TreeSheetCleanup.ShadowCaster(form.rgba, form.w, form.h, row.CellW)));
                 }

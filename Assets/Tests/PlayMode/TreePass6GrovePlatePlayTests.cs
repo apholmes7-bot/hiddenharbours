@@ -139,6 +139,7 @@ namespace HiddenHarbours.Tests.PlayMode
             FoliageSnowBridge.ClearOverride();
             foreach (var o in _made) if (o != null) Object.Destroy(o);
             _made.Clear();
+            _newMats.Clear();
             Shader.SetGlobalVector("_SunDir", _oldSun);
             Shader.SetGlobalFloat("_SunElevation", _oldElev);
             Shader.SetGlobalFloat("_ShadowStrength", _oldStrength);
@@ -231,6 +232,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var windCells = new List<(string label, Texture2D left, Texture2D right)>();
             int scale = GamePxPerMetre / ArtPpu;
             _wind = Vector4.zero;
+            SetNewWind(true);
             yield return new WaitForSeconds(ShadowTickSeconds);
             Texture2D calm = Render(cam, w, h);
             _wind = new Vector4(1f, 0f, 0f, 0f);
@@ -238,6 +240,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return new WaitForSeconds(WindApartSeconds);
             Texture2D gustB = Render(cam, w, h);
             _wind = Vector4.zero;
+            SetNewWind(false);
             int calmMix = MixelBlocks(calm, scale), aMix = MixelBlocks(gustA, scale), bMix = MixelBlocks(gustB, scale);
             Note($"wind: mixel blocks calm {calmMix}, full wind {aMix} then {bMix}; pixels moved calm to wind {Changed(calm, gustA)}, " +
                  $"wind tick to tick {Changed(gustA, gustB)}");
@@ -310,6 +313,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(shader, $"no shader {ShaderName}");
             var mat = new Material(shader) { name = "TreeStepped (plate)" };
             _made.Add(mat);
+            _newMats.Add(mat);
+            SetNewWind(mat, false);
             var parent = new GameObject(name);
             _made.Add(parent);
             var list = new List<SpriteRenderer>();
@@ -345,7 +350,6 @@ namespace HiddenHarbours.Tests.PlayMode
                         Sprite = sprite,
                         Form = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_form.png"),
                         Normal = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_normal.png"),
-                        Snow = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_snow.png"),
                         Shadow = AssetDatabase.LoadAllAssetsAtPath(stem + "_shadow.png").OfType<Sprite>()
                             .FirstOrDefault(s => s.name.EndsWith("_v" + variant, StringComparison.Ordinal)),
                         LowestMassTrueM = LowestMass(stem + "_form.png"),
@@ -538,6 +542,23 @@ namespace HiddenHarbours.Tests.PlayMode
 
         bool _lampOn; Vector2 _lampAt;
         Vector4 _wind;   // the shared wind each shot is drawn in (calm unless a case says)
+        readonly List<Material> _newMats = new List<Material>();
+
+        // The new trees stand still for the season and light shots, so two runs give the same picture (the
+        // sway follows the clock); the wind check turns it on.
+        static readonly string[] WindAmplitudes = { "_TreeWindLeanPx", "_TreeWindIdlePx", "_TreeWindGustPx", "_TreeWindFlutterPx" };
+
+        static void SetNewWind(Material m, bool on)
+        {
+            foreach (string name in WindAmplitudes)
+            {
+                int i = m.shader.FindPropertyIndex(name);
+                Assert.GreaterOrEqual(i, 0, $"the shader has no {name}");
+                m.SetFloat(name, on ? m.shader.GetPropertyDefaultFloatValue(i) : 0f);
+            }
+        }
+
+        void SetNewWind(bool on) { foreach (var m in _newMats) if (m != null) SetNewWind(m, on); }
 
         /// <summary>Shoot one frame. The lamp is re-published first: a self-installed light bridge rewrites the
         /// one decor lamp every frame, so a lamp published frames earlier is gone by the time the camera draws.</summary>

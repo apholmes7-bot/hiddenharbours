@@ -44,8 +44,7 @@ Shader "HiddenHarbours/TreeStepped"
         [Header(Pass 6 sheets (published per renderer by TreeStateRenderer))]
         [HideInInspector] _TreeStepped ("Pass 6 sheets bound", Range(0, 1)) = 0
         [HideInInspector] [NoScaleOffset] _TreeFormTex ("Form sheet", 2D) = "black" {}
-        [HideInInspector] [NoScaleOffset] _TreeNormalTex ("Normal sheet", 2D) = "black" {}
-        [HideInInspector] [NoScaleOffset] _TreeSnowTex ("Snow sheet", 2D) = "white" {}
+        [HideInInspector] [NoScaleOffset] _TreeNormalTex ("Normal sheet, snow byte in alpha", 2D) = "black" {}
         [HideInInspector] [NoScaleOffset] _TreeRampTex ("Ramp table", 2D) = "black" {}
         [HideInInspector] _TreeRamp ("From row, to row, turn, rows", Vector) = (0, 0, 1, 1)
         [HideInInspector] _TreeSheet ("Pale bark, wind share, snow wind share, lowest mass", Vector) = (0, 1, 0.5, 0)
@@ -119,7 +118,6 @@ Shader "HiddenHarbours/TreeStepped"
         SAMPLER(sampler_MainTex);
         TEXTURE2D(_TreeFormTex);
         TEXTURE2D(_TreeNormalTex);
-        TEXTURE2D(_TreeSnowTex);
         TEXTURE2D(_TreeRampTex);
 
         // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
@@ -159,6 +157,70 @@ Shader "HiddenHarbours/TreeStepped"
             float  _PhaseScale;
             float  _BendY;
         CBUFFER_END
+
+        // The stepped tone of sheet texel t of a tree rooted at rootWS, for both passes: false where the texel is
+        // neither leaf nor wood (nothing else is opaque on a pass-6 sheet). Every read is a Load.
+        bool TreeSteppedTone(int2 t, float2 rootWS, out half3 tone)
+        {
+            tone = half3(0, 0, 0);
+            float4 form = LOAD_TEXTURE2D(_TreeFormTex, t);
+            uint fb = TreeStepByte(form.b);
+            uint material = fb >> 4;
+            uint toneStep = (fb >> 2) & 3u;
+            uint selfShadow = fb & 3u;
+            uint order = TreeStepByte(form.a);
+            bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+            bool wood = material == TREE_STEP_MAT_BARK || material == TREE_STEP_MAT_TWIG;
+            if (foliage || wood)
+            {
+                // the normal sheet's alpha is the snow byte (never 0 on a leaf or wood texel, so still the coverage
+                // gate the decode reads)
+                float4 normalTexel = LOAD_TEXTURE2D(_TreeNormalTex, t);
+                float3 n = SpriteLightDecodeNormal(normalTexel);
+                bool snowed = TreeStepSnowed(TreeStepByte(normalTexel.a), _FoliageSnow);
+
+                // the sun and the sky, as the other lit sprites read them
+                float sunUp;
+                float3 l = SpriteLightSunDirection(_SunDir.xy, _SunElevation, sunUp);
+                float sunI = SpriteLightSunAmount(_SunDir.xy, sunUp, _ShadowStrength);
+                bool unset = dot(_SunDir.xy, _SunDir.xy) < 1e-6;
+                float skyI = unset ? _TreeSkyDay
+                                   : lerp(_TreeSkyNight, _TreeSkyDay, saturate(_SunElevation / max(_TreeSkyRise, 1e-3)));
+
+                bool paleOnSnow = _TreeSheet.x > 0.5 && TreeStepSnowLies(_FoliageSnow);
+                int band = TreeStepBaseBand(n, selfShadow, foliage, wood, snowed, l, sunI, skyI, paleOnSnow);
+                if (!snowed) band = TreeStepStepBand(band, toneStep, foliage, false);
+
+                // the boat lamp: steps up the tree's own ramp, by distance from the mass
+                float eastTrueM = ((float)TreeStepByte(form.r) - TREE_STEP_FORM_EAST_ZERO) * TREE_STEP_FORM_STEP_TRUE_M;
+                float heightTrueM = (float)TreeStepByte(form.g) * TREE_STEP_FORM_STEP_TRUE_M;
+                float lampShape = SpriteLightLampShape(_BoatLightPos.xy, _BoatLightDir.xy, rootWS,
+                    _BoatLightParams.y, _BoatLightParams.z, _BoatLightParams.w, _BoatLightParams2.x);
+                float lampGate = SpriteLightNightGate(_DayNightTint.rgb, _BoatLightParams2.y,
+                    _BoatLightParams2.z, _BoatLightParams2.w);
+                float power = lampShape > 1e-3 ? max(0.0, _BoatLightParams.x) * lampGate : 0.0;
+                float lampUp = _BoatLightPos.z > 1e-3 ? _BoatLightPos.z : _TreeLampHeadM;
+                int lift = TreeStepLampSteps(material, eastTrueM, heightTrueM, snowed, n,
+                    _BoatLightPos.x - rootWS.x, rootWS.y - _BoatLightPos.y, lampUp,
+                    _BoatLightParams.y, power, _TreeSheet.w, _TreeSize.z > 0.5);
+
+                // the tone: the state's ramp row, or the row it is turning to, clump by clump
+                int row = TreeStepWearsTo(order, _TreeRamp.z) ? (int)_TreeRamp.y : (int)_TreeRamp.x;
+                int rowTexel = max(0, (int)_TreeRamp.w - 1 - row);   // row 0 is the TOP of the table
+                uint m = snowed ? (uint)TREE_STEP_MAT_SNOW
+                                : ((lift > 0 && material == TREE_STEP_MAT_TWIG) ? (uint)TREE_STEP_MAT_BARK : material);
+                int b = min(TREE_STEP_KEY_BAND, band + lift);
+                tone = LOAD_TEXTURE2D(_TreeRampTex, int2((int)m * TREE_STEP_BANDS + b, rowTexel)).rgb;
+                if (lift > 0)
+                {
+                    // warmed a little toward the lamp at the tone's own brightness, never its colour
+                    tone = (half3)TreeStepLampWarm(tone, _BoatLightColor.rgb, lift);
+                    tone = lerp(tone, (half3)SpriteLightCompensateForDayNight(tone, _DayNightTint.rgb), _TreeLampSurvive);
+                }
+                return true;
+            }
+            return false;
+        }
         ENDHLSL
 
         Pass
@@ -318,59 +380,8 @@ Shader "HiddenHarbours/TreeStepped"
                 UNITY_BRANCH
                 if (_TreeStepped > 0.5)
                 {
-                    float4 form = LOAD_TEXTURE2D(_TreeFormTex, t);
-                    uint fb = TreeStepByte(form.b);
-                    uint material = fb >> 4;
-                    uint toneStep = (fb >> 2) & 3u;
-                    uint selfShadow = fb & 3u;
-                    uint order = TreeStepByte(form.a);
-                    bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
-                    bool wood = material == TREE_STEP_MAT_BARK || material == TREE_STEP_MAT_TWIG;
-                    if (foliage || wood)
-                    {
-                        float3 n = SpriteLightDecodeNormal(LOAD_TEXTURE2D(_TreeNormalTex, t));
-                        bool snowed = TreeStepSnowed(TreeStepByte(LOAD_TEXTURE2D(_TreeSnowTex, t).r), _FoliageSnow);
-
-                        // the sun and the sky, as the other lit sprites read them
-                        float sunUp;
-                        float3 l = SpriteLightSunDirection(_SunDir.xy, _SunElevation, sunUp);
-                        float sunI = SpriteLightSunAmount(_SunDir.xy, sunUp, _ShadowStrength);
-                        bool unset = dot(_SunDir.xy, _SunDir.xy) < 1e-6;
-                        float skyI = unset ? _TreeSkyDay
-                                           : lerp(_TreeSkyNight, _TreeSkyDay, saturate(_SunElevation / max(_TreeSkyRise, 1e-3)));
-
-                        bool paleOnSnow = _TreeSheet.x > 0.5 && TreeStepSnowLies(_FoliageSnow);
-                        int band = TreeStepBaseBand(n, selfShadow, foliage, wood, snowed, l, sunI, skyI, paleOnSnow);
-                        if (!snowed) band = TreeStepStepBand(band, toneStep, foliage, false);
-
-                        // the boat lamp: steps up the tree's own ramp, by distance from the mass
-                        float eastTrueM = ((float)TreeStepByte(form.r) - TREE_STEP_FORM_EAST_ZERO) * TREE_STEP_FORM_STEP_TRUE_M;
-                        float heightTrueM = (float)TreeStepByte(form.g) * TREE_STEP_FORM_STEP_TRUE_M;
-                        float lampShape = SpriteLightLampShape(_BoatLightPos.xy, _BoatLightDir.xy, IN.rootWS,
-                            _BoatLightParams.y, _BoatLightParams.z, _BoatLightParams.w, _BoatLightParams2.x);
-                        float lampGate = SpriteLightNightGate(_DayNightTint.rgb, _BoatLightParams2.y,
-                            _BoatLightParams2.z, _BoatLightParams2.w);
-                        float power = lampShape > 1e-3 ? max(0.0, _BoatLightParams.x) * lampGate : 0.0;
-                        float lampUp = _BoatLightPos.z > 1e-3 ? _BoatLightPos.z : _TreeLampHeadM;
-                        int lift = TreeStepLampSteps(material, eastTrueM, heightTrueM, snowed, n,
-                            _BoatLightPos.x - IN.rootWS.x, IN.rootWS.y - _BoatLightPos.y, lampUp,
-                            _BoatLightParams.y, power, _TreeSheet.w, _TreeSize.z > 0.5);
-
-                        // the tone: the state's ramp row, or the row it is turning to, clump by clump
-                        int row = TreeStepWearsTo(order, _TreeRamp.z) ? (int)_TreeRamp.y : (int)_TreeRamp.x;
-                        int rowTexel = max(0, (int)_TreeRamp.w - 1 - row);   // row 0 is the TOP of the table
-                        uint m = snowed ? (uint)TREE_STEP_MAT_SNOW
-                                        : ((lift > 0 && material == TREE_STEP_MAT_TWIG) ? (uint)TREE_STEP_MAT_BARK : material);
-                        int b = min(TREE_STEP_KEY_BAND, band + lift);
-                        half3 tone = LOAD_TEXTURE2D(_TreeRampTex, int2((int)m * TREE_STEP_BANDS + b, rowTexel)).rgb;
-                        if (lift > 0)
-                        {
-                            // warmed a little toward the lamp at the tone's own brightness, never its colour
-                            tone = (half3)TreeStepLampWarm(tone, _BoatLightColor.rgb, lift);
-                            tone = lerp(tone, (half3)SpriteLightCompensateForDayNight(tone, _DayNightTint.rgb), _TreeLampSurvive);
-                        }
-                        col.rgb = tone * IN.color.rgb;
-                    }
+                    half3 tone;
+                    if (TreeSteppedTone(t, IN.rootWS, tone)) col.rgb = tone * IN.color.rgb;
                 }
 
                 col.rgb = SilhouetteThrough(col.rgb, IN.positionCS.xy);
@@ -427,7 +438,21 @@ Shader "HiddenHarbours/TreeStepped"
             half4 reflectFrag(ReflectVaryings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
-                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                half4 col;
+                UNITY_BRANCH
+                if (_TreeStepped > 0.5)
+                {
+                    // the colour sheet is coverage only: the tone comes from the ramp table, at rest (no wind)
+                    int2 t = int2(floor(IN.uv * _TreeSize.xy));
+                    col = LOAD_TEXTURE2D(_MainTex, t) * IN.color;
+                    half3 tone;
+                    if (TreeSteppedTone(t, _SpriteRootWS.w > 0.5 ? _SpriteRootWS.xy : float2(0, 0), tone))
+                        col.rgb = tone * IN.color.rgb;
+                }
+                else
+                {
+                    col = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, IN.uv, 0) * IN.color;
+                }
                 clip(col.a - _AlphaClip);
                 return HHReflectPremultiply(col.rgb, col.a, _HHReflectLit, _DayNightTint.rgb);
             }

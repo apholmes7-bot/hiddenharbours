@@ -13,10 +13,11 @@ namespace HiddenHarbours.Art.Editor
     /// PPU 32, Point, no compression, no mips), then per sheet:
     /// <list type="bullet">
     /// <item>the colour sheet (<see cref="TreeKit6Catalog.SpriteChannel"/>): a Multiple sprite of the four variants,
-    /// each with the trunk-foot pivot (<see cref="NormalizedPivot"/>) and a full-rect mesh, sRGB on;</item>
+    /// each with the trunk-foot pivot (<see cref="NormalizedPivot"/>) and a full-rect mesh, Alpha8 on the Standalone
+    /// override (coverage only: the shader colours it from the ramp table);</item>
     /// <item>the shadow caster: sliced the same, a Tight mesh, alpha only (Alpha8 on the Standalone override);</item>
-    /// <item>every data sheet (mask, normal, form, snow): a plain texture, sRGB off and alpha left as baked, the snow
-    /// sheet R8 on the Standalone override;</item>
+    /// <item>every data sheet (normal, form): a plain RGBA32 texture, sRGB off and alpha left as baked (the normal's
+    /// alpha holds the snow byte; the mask and snow sheets are not imported);</item>
     /// <item>the ramp table: a plain colour texture.</item>
     /// </list>
     /// Run by the bake (<c>TreePass6Baker</c>) after it writes; running it again changes nothing (sprite ids are
@@ -61,11 +62,13 @@ namespace HiddenHarbours.Art.Editor
             }
             imp.SetTextureSettings(s);
 
-            if (!ramp && TreeKit6Catalog.RuleFor(channel).SingleChannel)
+            // The Standalone override: set for a narrow format, CLEARED otherwise, so a sheet whose rule went back to
+            // RGBA32 does not keep the format an earlier import gave it.
             {
+                bool narrow = !ramp && TreeKit6Catalog.RuleFor(channel).Narrow;
                 TextureImporterPlatformSettings p = imp.GetPlatformTextureSettings(TreeKitCatalog.SingleChannelPlatform);
-                p.overridden = true;
-                p.format = shadow ? TextureImporterFormat.Alpha8 : TextureImporterFormat.R8;
+                p.overridden = narrow;
+                if (narrow) p.format = TreeKit6Catalog.RuleFor(channel).StandaloneFormat;
                 p.maxTextureSize = TreeKitCatalog.ImportSizeCap;
                 p.textureCompression = TextureImporterCompression.Uncompressed;
                 p.crunchedCompression = false;

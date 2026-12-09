@@ -86,42 +86,62 @@ namespace HiddenHarbours.Art.Editor
         public enum Channel { Albedo, Mask, Normal, Form, Snow, Shadow }
 
         /// <summary>How one channel's sheet imports and what it costs. Every sheet: PPU 32, Point, no
-        /// compression, no mips, full rect, binary alpha.</summary>
+        /// compression, no mips, binary alpha.</summary>
         public readonly struct ChannelRule
         {
             public readonly Channel Channel;
             public readonly string Suffix;
             /// <summary>Colour (sRGB on) or data (sRGB off).</summary>
             public readonly bool Colour;
-            /// <summary>One channel on the Standalone override (R8); RGBA32 everywhere else.</summary>
-            public readonly bool SingleChannel;
-            /// <summary>Bytes a texel at runtime, uncompressed, with the override.</summary>
+            /// <summary>The rig's raw count a texel (its budget line: RGBA32 4 B, snow 1 B).</summary>
             public readonly int BytesPerTexel;
             /// <summary>Not needed once the engine colours from the ramp table (the kit's lean figure).</summary>
             public readonly bool DroppedWhenLean;
+            /// <summary>Whether the bake writes this sheet into Assets. The mask sheet is not: the stepped shader
+            /// never reads it.</summary>
+            public readonly bool Imported;
+            /// <summary>The Standalone override's format; RGBA32 means no override.</summary>
+            public readonly TextureImporterFormat StandaloneFormat;
+            /// <summary>Bytes a texel as the game holds it (the override's format).</summary>
+            public readonly int ImportedBytesPerTexel;
 
-            public ChannelRule(Channel channel, string suffix, bool colour, bool singleChannel, int bytesPerTexel,
-                               bool droppedWhenLean)
+            public ChannelRule(Channel channel, string suffix, bool colour, int bytesPerTexel, bool droppedWhenLean,
+                               bool imported, TextureImporterFormat standaloneFormat, int importedBytesPerTexel)
             {
-                Channel = channel; Suffix = suffix; Colour = colour; SingleChannel = singleChannel;
-                BytesPerTexel = bytesPerTexel; DroppedWhenLean = droppedWhenLean;
+                Channel = channel; Suffix = suffix; Colour = colour; BytesPerTexel = bytesPerTexel;
+                DroppedWhenLean = droppedWhenLean; Imported = imported; StandaloneFormat = standaloneFormat;
+                ImportedBytesPerTexel = importedBytesPerTexel;
             }
+
+            /// <summary>Whether the sheet imports with a narrower Standalone format than RGBA32.</summary>
+            public bool Narrow => StandaloneFormat != TextureImporterFormat.RGBA32;
         }
 
+        /// <summary>The rig's five channels. As the game holds them: the colour sheet is coverage only (Alpha8; the
+        /// shader colours every texel from the ramp table, and every opaque texel is leaf or wood), the mask is not
+        /// imported, the normal and the form stay RGBA32, and the snow byte rides in the normal's alpha (the bake's
+        /// <see cref="TreeSheetCleanup.PackSnowIntoNormal"/>), so no snow sheet is imported. (The normal as RG16, z
+        /// rebuilt, would save more but moved about 1,000 art pixels a band in the grove plate, so it stays whole.)</summary>
         public static readonly ChannelRule[] Channels =
         {
-            new ChannelRule(Channel.Albedo, "", colour: true, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: true),
-            new ChannelRule(Channel.Mask, "_mask", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
-            new ChannelRule(Channel.Normal, "_normal", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
-            new ChannelRule(Channel.Form, "_form", colour: false, singleChannel: false, bytesPerTexel: 4, droppedWhenLean: false),
-            new ChannelRule(Channel.Snow, "_snow", colour: false, singleChannel: true, bytesPerTexel: 1, droppedWhenLean: false),
+            new ChannelRule(Channel.Albedo, "", colour: true, bytesPerTexel: 4, droppedWhenLean: true,
+                            imported: true, TextureImporterFormat.Alpha8, importedBytesPerTexel: 1),
+            new ChannelRule(Channel.Mask, "_mask", colour: false, bytesPerTexel: 4, droppedWhenLean: false,
+                            imported: false, TextureImporterFormat.RGBA32, importedBytesPerTexel: 0),
+            new ChannelRule(Channel.Normal, "_normal", colour: false, bytesPerTexel: 4, droppedWhenLean: false,
+                            imported: true, TextureImporterFormat.RGBA32, importedBytesPerTexel: 4),
+            new ChannelRule(Channel.Form, "_form", colour: false, bytesPerTexel: 4, droppedWhenLean: false,
+                            imported: true, TextureImporterFormat.RGBA32, importedBytesPerTexel: 4),
+            new ChannelRule(Channel.Snow, "_snow", colour: false, bytesPerTexel: 1, droppedWhenLean: false,
+                            imported: false, TextureImporterFormat.R8, importedBytesPerTexel: 0),
         };
 
         /// <summary>The one sheet the rig does not draw: the bake's clean-up (<see cref="TreeSheetCleanup.ShadowCaster"/>)
         /// makes it from the form sheet, the coverage in blocks, so the sun shadow of a twig is not a one-pixel sliver.
         /// It imports as four variant sprites like the colour sheet (the shadow traces it), alpha only.</summary>
         public static readonly ChannelRule ShadowRule =
-            new ChannelRule(Channel.Shadow, "_shadow", colour: false, singleChannel: true, bytesPerTexel: 1, droppedWhenLean: false);
+            new ChannelRule(Channel.Shadow, "_shadow", colour: false, bytesPerTexel: 1, droppedWhenLean: false,
+                            imported: true, TextureImporterFormat.Alpha8, importedBytesPerTexel: 1);
 
         /// <summary>The rig's channels, then the bake's own.</summary>
         public static IEnumerable<ChannelRule> AllChannels => Channels.Concat(new[] { ShadowRule });
@@ -150,12 +170,13 @@ namespace HiddenHarbours.Art.Editor
         }
 
         /// <summary>Every sheet stem the bake writes into Assets for one species: <see cref="BakeStages"/> only,
-        /// each shape it has, each channel (the rig's and the shadow caster), then its ramp table.</summary>
+        /// each shape it has, each channel it imports (the rig's but the mask, and the shadow caster), then its ramp
+        /// table.</summary>
         public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def)
         {
             foreach (string stage in BakeStages)
                 foreach (string shape in def.Shapes)
-                    foreach (ChannelRule rule in AllChannels)
+                    foreach (ChannelRule rule in AllChannels.Where(r => r.Imported))
                         yield return StemFor(def.SpeciesKey, stage, shape, rule.Channel);
             yield return RampStem(def.SpeciesKey);
         }
@@ -166,6 +187,21 @@ namespace HiddenHarbours.Art.Editor
                                         bool withShadow = false)
         {
             int perTexel = (withShadow ? AllChannels : Channels).Where(r => !(lean && r.DroppedWhenLean)).Sum(r => r.BytesPerTexel);
+            var wanted = stages == null ? null : new HashSet<string>(stages, StringComparer.Ordinal);
+            long bytes = 0;
+            foreach (TreeStageRow stage in def.Stages)
+            {
+                if (wanted != null && !wanted.Contains(stage.Stage)) continue;
+                bytes += (long)stage.RestSheetW * stage.RestSheetH * perTexel * def.Shapes.Length;
+            }
+            return bytes + (long)RampTableWidth * def.RampRows.Length * RampBytesPerTexel;
+        }
+
+        /// <summary>Runtime bytes of one species' sheets as the game holds them (<see cref="ChannelRule.ImportedBytesPerTexel"/>
+        /// of every channel the bake imports) at the given stages (all four when null), plus its ramp table.</summary>
+        public static long ImportedBytes(TreeSpeciesDef def, IEnumerable<string> stages = null)
+        {
+            int perTexel = AllChannels.Where(r => r.Imported).Sum(r => r.ImportedBytesPerTexel);
             var wanted = stages == null ? null : new HashSet<string>(stages, StringComparer.Ordinal);
             long bytes = 0;
             foreach (TreeStageRow stage in def.Stages)
