@@ -506,26 +506,38 @@ namespace HiddenHarbours.Tools.RigBaking
                 // ---- new hulls intake, batch 1 (2026-12-08). The rigs, walks and flotation rows
                 // landed without the editor; each waits here for her first bake, then moves to
                 // OneHullPerRig with her HullMeshDef, visual, deck and BoatHullDef in the same change.
-                ["docs/art/rigs/musselBoatIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/oysterSkiffIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/leaseScowIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/paddleCraftIsoRig.js"] = NotBakedYet,   // two hulls: sea_kayak, canoe
-                ["docs/art/rigs/dinghyIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/bankSchoonerIsoRig.js"] = NotBakedYet,  // scenery first; spars undecided
-                ["docs/art/rigs/lifeboatIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/landingCraftIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/lobsterCarrierIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/purseSeinerIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/scallopDraggerIsoRig.js"] = NotBakedYet,
-                ["docs/art/rigs/harbourTugIsoRig.js"] = NotBakedYet,     // service boat, not for sale
+                // Each reason names her hull ids and what her bake owes; HullMeshFleetTests pins this
+                // list to exactly these twelve rigs, so a new entry needs that test edited too.
+                ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
+                    "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
+                ["docs/art/rigs/oysterSkiffIsoRig.js"] = Waits +
+                    "oyster_skiff (#1776): mesh, visual, deck; flotation goes on her def (floor under DWL).",
+                ["docs/art/rigs/leaseScowIsoRig.js"] = Waits +
+                    "lease_scow (#1776): mesh, visual, deck.",
+                ["docs/art/rigs/paddleCraftIsoRig.js"] = Waits +
+                    "sea_kayak and canoe (#1775), two scoped rows from one rig; flotation on their defs.",
+                ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
+                    "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
+                ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +
+                    "banks_schooner (#1775), scenery: blocked also on the spars ruling (mesh or strip atlas).",
+                ["docs/art/rigs/lifeboatIsoRig.js"] = Waits +
+                    "coast_guard_lifeboat (#1777): mesh, visual, deck, bridge room.",
+                ["docs/art/rigs/harbourTugIsoRig.js"] = Waits +
+                    "harbour_tug (#1777), service boat not for sale: mesh, visual, deck, rooms.",
+                ["docs/art/rigs/landingCraftIsoRig.js"] = Waits +
+                    "island_landing_craft (#1778): mesh, visual, deck, rooms.",
+                ["docs/art/rigs/lobsterCarrierIsoRig.js"] = Waits +
+                    "lobster_carrier (#1778): mesh, visual, deck, rooms.",
+                ["docs/art/rigs/purseSeinerIsoRig.js"] = Waits +
+                    "purse_seiner (#1779): mesh, visual, deck, rooms.",
+                ["docs/art/rigs/scallopDraggerIsoRig.js"] = Waits +
+                    "scallop_dragger (#1779): mesh, visual, deck, rooms.",
             };
 
-        /// <summary>The reason every rig landed ahead of her first bake carries on
-        /// <see cref="BakeBlocked"/>: the art is accepted, the bake has simply not run.</summary>
-        const string NotBakedYet =
-            "Art accepted and fixed; her HullMeshDef is not yet committed because the bake needs the " +
-            "editor. Listing her in OneHullPerRig now would redden every fixture that expects a def " +
-            "behind each row.";
+        /// <summary>The shared opening of every batch-1 reason: the art is accepted, the bake has
+        /// not run, and listing her in OneHullPerRig first would redden every fixture that expects a
+        /// def behind each row. Each entry then names its own hulls and what its bake owes.</summary>
+        const string Waits = "Art accepted; first bake not run (needs the editor). Owes: ";
 
         /// <summary>
         /// <b>Every hull the baker knows how to bake</b> — the one-hull rigs above (fourteen since the

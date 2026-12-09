@@ -85,8 +85,50 @@ namespace HiddenHarbours.Tests.RigBaking
                 "Art arrives by PR from the art director, so this is the expected way a new hull " +
                 "shows up. Add it to HullMeshFleet.Hulls (and it gets a mesh), or to " +
                 "HullMeshFleet.NotHulls with the reason (and it does not), or to " +
-                "HullMeshFleet.BakeBlocked while her first bake waits. Do not silence this by " +
-                "editing the rig — docs/art/rigs/** is read-only to us.");
+                "HullMeshFleet.BakeBlocked while her first bake waits (and to AwaitingFirstBake " +
+                "below). Do not silence this by editing the rig — docs/art/rigs/** is read-only to us.");
+        }
+
+        /// <summary>
+        /// The rigs allowed to wait on <see cref="HullMeshFleet.BakeBlocked"/>, named one by one
+        /// (new hulls intake, batch 1: twelve rig files, thirteen hulls). This is what keeps the
+        /// coverage test above as strict as it was: BakeBlocked must equal this list exactly, so a
+        /// future rig cannot pass by being added to BakeBlocked alone. Somebody has to name her here
+        /// too, in a reviewed test change. When a rig is baked, delete her from both.
+        /// </summary>
+        static readonly string[] AwaitingFirstBake =
+        {
+            "docs/art/rigs/musselBoatIsoRig.js",
+            "docs/art/rigs/oysterSkiffIsoRig.js",
+            "docs/art/rigs/leaseScowIsoRig.js",
+            "docs/art/rigs/paddleCraftIsoRig.js",
+            "docs/art/rigs/dinghyIsoRig.js",
+            "docs/art/rigs/bankSchoonerIsoRig.js",
+            "docs/art/rigs/lifeboatIsoRig.js",
+            "docs/art/rigs/harbourTugIsoRig.js",
+            "docs/art/rigs/landingCraftIsoRig.js",
+            "docs/art/rigs/lobsterCarrierIsoRig.js",
+            "docs/art/rigs/purseSeinerIsoRig.js",
+            "docs/art/rigs/scallopDraggerIsoRig.js",
+        };
+
+        [Test]
+        public void TheBakeWaitList_IsExactlyTheNamedRigs_EachWithItsOwnReason()
+        {
+            CollectionAssert.AreEquivalent(AwaitingFirstBake, HullMeshFleet.BakeBlocked.Keys.ToArray(),
+                "HullMeshFleet.BakeBlocked must name exactly the rigs AwaitingFirstBake names. A rig " +
+                "added to one and not the other is either silently waived or silently forgotten.");
+
+            var baked = new HashSet<string>(HullMeshFleet.BakedRigFileNames, StringComparer.Ordinal);
+            var reasons = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var kv in HullMeshFleet.BakeBlocked)
+            {
+                string file = Path.GetFileName(kv.Key);
+                FileAssert.Exists(Path.Combine(RepoRoot, kv.Key), $"{kv.Key}: waits for a bake but is not on disk.");
+                Assert.IsFalse(baked.Contains(file), $"{file} is baked AND waiting; delete her BakeBlocked entry.");
+                Assert.IsFalse(HullMeshFleet.NotHulls.ContainsKey(file), $"{file} is both waiting and not-a-hull.");
+                Assert.IsTrue(reasons.Add(kv.Value), $"{kv.Key}: her reason is a copy of another rig's; name her own.");
+            }
         }
 
         [Test]
