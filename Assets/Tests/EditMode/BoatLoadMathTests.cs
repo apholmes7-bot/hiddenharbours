@@ -218,15 +218,34 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- draft -----------------------------------------------------------------------------
 
         [Test]
-        public void Sink_IsArchimedesOverTheWaterplane()
+        public void Sink_StartsAsArchimedesOverTheWaterplane()
         {
-            // 1025 kg over a 1 m² waterplane (L 1 × B 1 × C_wp 1) in 1025 kg/m³ water sinks 1 m.
-            float sink = BoatLoadMath.SinkMeters(1025f, 1f, 0.5f, 1f, 1025f, 1f, 10f, 1f);
-            Assert.That(sink, Is.EqualTo(1f).Within(1e-6f));
+            // 10.25 kg over a 1 m² waterplane (L 1 × B 1 × C_wp 1) in 1025 kg/m³ water sinks 1 cm; far
+            // below a 10 m ceiling the curve is still its own tangent, so the drawn figure is that 1 cm.
+            float sink = BoatLoadMath.SinkMeters(10.25f, 1f, 0.5f, 1f, 1025f, 1f, 10f, 1f);
+            Assert.That(sink, Is.EqualTo(0.01f).Within(1e-5f));
         }
 
         [Test]
-        public void Sink_IsCappedByTheHullsOwnDraught()
+        public void Sink_BendsIntoTheCeiling_SoAHeavyDeckNeverDrownsASmallHull()
+        {
+            // Raw sink equal to the ceiling lands at (1 − 1/e) of it, and each doubling adds less.
+            const float cap = 0.35f * 0.3f;   // the dory's ceiling at the shipped share
+            float area = 4.5f * 2f * 0.85f * 0.85f;
+            float kgForRawCap = cap * 1025f * area;
+            float one = BoatLoadMath.SinkMeters(kgForRawCap, 4.5f, 0.85f, 0.85f, 1025f, 1f, 0.3f, 0.35f);
+            Assert.That(one, Is.EqualTo(cap * (1f - Mathf.Exp(-1f))).Within(1e-5f));
+            float two = BoatLoadMath.SinkMeters(2f * kgForRawCap, 4.5f, 0.85f, 0.85f, 1025f, 1f, 0.3f, 0.35f);
+            float four = BoatLoadMath.SinkMeters(4f * kgForRawCap, 4.5f, 0.85f, 0.85f, 1025f, 1f, 0.3f, 0.35f);
+            Assert.That(two, Is.GreaterThan(one));
+            Assert.That(four, Is.GreaterThan(two));
+            Assert.That(two - one, Is.LessThan(one));
+            Assert.That(four - two, Is.LessThan(two - one));
+            Assert.That(four, Is.LessThan(cap));
+        }
+
+        [Test]
+        public void Sink_NeverPassesTheHullsOwnDraughtCeiling()
         {
             float sink = BoatLoadMath.SinkMeters(1e6f, 4.5f, 0.8f, 0.85f, 1025f, 1.5f, 0.3f, 0.35f);
             Assert.That(sink, Is.EqualTo(0.3f * 0.35f).Within(1e-6f));

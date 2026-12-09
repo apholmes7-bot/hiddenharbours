@@ -72,12 +72,21 @@ namespace HiddenHarbours.Core
         [Header("Draft: she sits lower in the water")]
         [Tooltip("Scale on the Archimedes sink (load ÷ (water density × waterplane area), the " +
                  "waterplane taken from GameConfig.HullWeight's coefficient). 1 = the physical figure; " +
-                 "above 1 exaggerates it so a few centimetres read on screen.")]
+                 "above 1 exaggerates it so a few centimetres read on screen. This is the slope for a " +
+                 "LIGHT load; a heavy one bends toward the ceiling below (sink = ceiling × (1 − e^(−raw ÷ " +
+                 "ceiling))). Raise to make the first pots show more; the ceiling still holds.")]
         [Min(0f)] public float DraftStrength;
 
-        [Tooltip("The deepest a load may ever sink her, as a share of her own BoatHullDef.DraughtMeters. " +
-                 "Keeps the drawn hull inside what her art can show above the water.")]
+        [Tooltip("The ceiling a load's sink bends toward and never reaches, as a share of her own " +
+                 "BoatHullDef.DraughtMeters. Keeps the drawn hull inside what her art can show above the " +
+                 "water: a small hull's ceiling is small, so no deck can put her under.")]
         [Range(0f, 1f)] public float MaxSinkFractionOfDraught;
+
+        [Tooltip("The flat sea (no displaced water) hides her outside below the drawn sink. This is how " +
+                 "far below her deck line (HullMeshDef.WatertightDeckHeightMeters, her cockpit sole) that " +
+                 "line always stays, in metres, so the sole is never opened to show the sea through it. " +
+                 "The displaced sea keeps her deck dry its own way and does not read this.")]
+        [Min(0f)] public float FlatSeaDeckClearanceMeters;
 
         [Tooltip("Stern-down trim per metre of load sink (degrees, drawn as bow-up pitch). A deck load " +
                  "rides aft on a working boat. 0 = she sinks level.")]
@@ -120,8 +129,9 @@ namespace HiddenHarbours.Core
             MaxInertiaFactor = 2f,
             TurnStrength = 0.3f,
             MinTurnFactor = 0.7f,
-            DraftStrength = 3f,
-            MaxSinkFractionOfDraught = 0.35f,
+            DraftStrength = 9f,
+            MaxSinkFractionOfDraught = 0.45f,
+            FlatSeaDeckClearanceMeters = 0.05f,
             SternTrimDegreesPerMetreSink = 10f,
             MaxSternTrimDegrees = 2f,
             DraftResponseSeconds = 1.5f,

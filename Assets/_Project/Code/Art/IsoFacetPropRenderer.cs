@@ -258,6 +258,12 @@ namespace HiddenHarbours.Art
             // to. Read FROM the hull rather than re-derived here, so one law serves both.
             _props.SetVector(IsoFacetShaderIds.HullShear, _hull.DepthShear);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hull.HullId / 255f);
+            // ⚠️ AND THE FLAT SEA'S CUT, at the hull's own line: a fitting below her laden waterline is
+            // under the same sea (an outboard leg, a dipped blade). The hull speaks the plane in her rig
+            // frame; each child draws in its own, so the plane is carried through that child's pose.
+            // Zero (unladen, the displaced sea) stays zero, so the part draws exactly as before.
+            Vector4 hullCut = _hull.FlatSeaCutPlane;
+            _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, CutInChildFrame(hullCut, _meshChild));
             _meshRenderer.SetPropertyBlock(_props);
             // ⚠️ AND THE BOLTED HALF (owner playtest 2026-07-25). Its renderer used to be discarded
             // at the MakeChild call, so it never received this block. `_HullId` is not in the
@@ -270,7 +276,30 @@ namespace HiddenHarbours.Art
             // which is why rowing her never showed it. The same omission left _HullOrigin at the
             // world origin, so its dither crawled too — the ADR 0022 defect, reintroduced.
             if (_fixedRenderer != null)
+            {
+                _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, CutInChildFrame(hullCut, _fixedChild));
                 _fixedRenderer.SetPropertyBlock(_props);
+            }
+        }
+
+        /// <summary>
+        /// The hull's level cut (<see cref="IsoFacetHullRenderer.FlatSeaCutPlane"/>, rig frame) restated
+        /// in <paramref name="child"/>'s object frame. A child point <c>v</c> sits at <c>A·v + t</c> in the
+        /// hull's posed mesh frame, so <c>dot(n, A·v + t) &lt; h</c> is <c>dot(Aᵀn, v) &lt; h − dot(n, t)</c>:
+        /// exact for any pose the fitting takes (swivel, tilt, clamp offset, a borrowed fit). Zero in,
+        /// zero out.
+        /// </summary>
+        internal Vector4 CutInChildFrame(Vector4 hullCut, Transform child)
+        {
+            if (!(hullCut.w > 0f) || child == null || _hull == null || _hull.PosedMesh == null)
+                return Vector4.zero;
+            Matrix4x4 m = _hull.PosedMesh.worldToLocalMatrix * child.localToWorldMatrix;
+            var n = new Vector3(hullCut.x, hullCut.y, hullCut.z);
+            Vector3 nc = m.transpose.MultiplyVector(n);
+            // w may come out at or below zero (the child's origin stands above the line); the shader
+            // gates on the normal, not on w, so that is still the same plane.
+            float h = hullCut.w - Vector3.Dot(n, m.GetColumn(3));
+            return new Vector4(nc.x, nc.y, nc.z, h);
         }
 
         /// <summary>

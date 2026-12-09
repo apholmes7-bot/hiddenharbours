@@ -105,9 +105,18 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
-        /// How much deeper the load sinks her (m): Archimedes over her waterplane,
-        /// <c>strength · load / (ρ · L · B · C_wp)</c>, capped at <paramref name="maxFractionOfDraught"/>
-        /// of her draught. Exactly 0 for no load or a hull with no waterplane.
+        /// How much deeper the load sinks her (m). The raw figure is Archimedes over her waterplane,
+        /// <c>raw = strength · load / (ρ · L · B · C_wp)</c>; the drawn figure eases it into a ceiling
+        /// of <paramref name="maxFractionOfDraught"/> of her draught, <c>cap · (1 − e^(−raw / cap))</c>.
+        ///
+        /// <para><b>Why a curve and not a clamp.</b> A light load reads at the full exaggeration (the
+        /// slope at zero is exactly <c>strength</c>), so a first few pots show; a heavy one bends toward
+        /// the ceiling, so a deck far past what a small hull should carry deepens her a little more
+        /// and never puts her under. A plain clamp either let the light loads vanish or let a small
+        /// hull hit her limit at a fraction of a deck and stop answering.</para>
+        ///
+        /// Exactly 0 for no load or a hull with no waterplane; never above the ceiling; rises with
+        /// every kilo.
         /// </summary>
         public static float SinkMeters(float loadKg, float lengthMeters, float halfBeamMeters,
                                        float waterplaneCoefficient, float waterDensity, float strength,
@@ -119,9 +128,10 @@ namespace HiddenHarbours.Boats
             float rho = Mathf.Max(0f, waterDensity);
             float s = Mathf.Max(0f, strength);
             if (!(area > 0f) || !(rho > 0f) || !(s > 0f)) return 0f;
-            float sink = s * loadKg / (rho * area);
+            float raw = s * loadKg / (rho * area);
             float cap = Mathf.Clamp01(maxFractionOfDraught) * Mathf.Max(0f, draughtMeters);
-            return Mathf.Min(sink, cap);
+            if (!(cap > 0f)) return 0f;
+            return cap * (1f - Mathf.Exp(-raw / cap));
         }
 
         /// <summary>Stern-down trim (degrees) for a load sink: <c>sink · degreesPerMetre</c>, capped.

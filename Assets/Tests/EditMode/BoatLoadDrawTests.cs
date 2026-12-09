@@ -76,7 +76,7 @@ namespace HiddenHarbours.Tests.EditMode
             _spawned.Clear();
         }
 
-        (MeshHullDriver driver, RecordingRenderer renderer, BoatLoadAboard ledger) Rig(float kg)
+        (MeshHullDriver driver, RecordingRenderer renderer, BoatLoadAboard ledger) Rig(float kg, float deckHeight = 0f)
         {
             var hull = ScriptableObject.CreateInstance<BoatHullDef>();
             _spawned.Add(hull);
@@ -90,6 +90,7 @@ namespace HiddenHarbours.Tests.EditMode
             def.ElevationDeg = Elevation;
             def.PxPerMetre = PxPerMetre;
             def.RestingDraftMeters = 0.5f;
+            def.WatertightDeckHeightMeters = deckHeight;
 
             var root = new GameObject("LadenHull");
             _spawned.Add(root);
@@ -143,6 +144,32 @@ namespace HiddenHarbours.Tests.EditMode
             driver.Drive();
             Assert.That(driver.LoadTrimDegrees, Is.GreaterThan(0f));
             Assert.That(renderer.PitchDegrees, Is.EqualTo(driver.LoadTrimDegrees).Within(1e-5f));
+        }
+
+        [Test]
+        public void LadenOnTheFlatFace_NeverCutsUpToHerDeck()
+        {
+            // A deck line under her sink: the cut (and the lowering with it) stops a clearance below it,
+            // so her cockpit sole is never opened to the sea.
+            const float deck = 0.2f;
+            var (driver, renderer, _) = Rig(4068f, deck);
+            driver.Drive();
+            float clearance = GameServices.BoatLoad.FlatSeaDeckClearanceMeters;
+            Assert.That(clearance, Is.GreaterThan(0f));
+            Assert.That(driver.LoadSinkMeters, Is.GreaterThan(deck), "the load would sink her past her deck");
+            Assert.That(renderer.FlatSeaCutMeters, Is.EqualTo(deck - clearance).Within(1e-6f));
+            Assert.That(driver.DrawnRideMeters,
+                        Is.EqualTo(-(deck - clearance) * Mathf.Cos(Elevation * Mathf.Deg2Rad)).Within(1e-6f));
+        }
+
+        [Test]
+        public void FlatSeaSink_IsTheLoadSink_BelowTheDeckClearance()
+        {
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0f, 0.5f, 0.05f), Is.EqualTo(0f));
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.3f, 0.5f, 0.05f), Is.EqualTo(0.3f));
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0.5f, 0.05f), Is.EqualTo(0.45f).Within(1e-6f));
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0f, 0.05f), Is.EqualTo(0.6f), "no deck line, no limit");
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0.03f, 0.05f), Is.EqualTo(0f));
         }
     }
 }

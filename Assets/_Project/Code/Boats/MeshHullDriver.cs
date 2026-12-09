@@ -288,6 +288,7 @@ namespace HiddenHarbours.Boats
                 _rockHeavePixels = def.RockHeavePixels;
                 _pxPerMetre = Mathf.Max(1, def.PxPerMetre);
                 _designWaterlineMeters = Mathf.Max(0f, def.RestingDraftMeters);
+                _deckHeightMeters = Mathf.Max(0f, def.WatertightDeckHeightMeters);
             }
             _rockLevel = true;
             _rockFrame = MountedRockPoseMath.LevelRockFrame;
@@ -337,6 +338,21 @@ namespace HiddenHarbours.Boats
             _trimDegrees = HullTrimMath.Step(_trimDegrees, _trimSource.TrimTargetDegrees, dt,
                                              _trimSource.TrimResponseSeconds);
             return _trimDegrees;
+        }
+
+        private float _deckHeightMeters;
+
+        /// <summary>
+        /// The sink the FLAT face draws: her load sink, but never closer to her deck line than
+        /// <paramref name="clearanceMeters"/> (the cut hides everything of her outside below it, and her
+        /// cockpit sole stands at the deck line). A hull with no deck line (0) is not limited. Exactly 0
+        /// for no sink.
+        /// </summary>
+        public static float FlatSeaSinkMeters(float loadSinkMeters, float deckHeightMeters, float clearanceMeters)
+        {
+            if (!(loadSinkMeters > 0f)) return 0f;
+            if (!(deckHeightMeters > 0f)) return loadSinkMeters;
+            return Mathf.Min(loadSinkMeters, Mathf.Max(0f, deckHeightMeters - Mathf.Max(0f, clearanceMeters)));
         }
 
         /// <summary>One pose push — the LateUpdate body, callable directly so EditMode tests (where
@@ -418,8 +434,12 @@ namespace HiddenHarbours.Boats
                 // meets the sea stays put on screen and her freeboard shrinks above it. Her passengers
                 // come down with her through DrawnRideMeters. Nothing aboard (0) skips this branch and
                 // the cut stays 0, so an unladen hull on the flat face draws exactly as before.
-                flatCut = _loadSinkMeters;
-                rideMeters = -_loadSinkMeters * Mathf.Cos(_elevationDegrees * Mathf.Deg2Rad);
+                // The cut never reaches her deck: her cockpit sole (the def's watertight deck line)
+                // stays a clearance above it, or the cut would open the sole and show the sea through it.
+                float flatSink = FlatSeaSinkMeters(_loadSinkMeters, _deckHeightMeters,
+                                                   GameServices.BoatLoad.FlatSeaDeckClearanceMeters);
+                flatCut = flatSink;
+                rideMeters = -flatSink * Mathf.Cos(_elevationDegrees * Mathf.Deg2Rad);
                 ride = rideMeters * _pxPerMetre;
                 heave += ride;
             }
