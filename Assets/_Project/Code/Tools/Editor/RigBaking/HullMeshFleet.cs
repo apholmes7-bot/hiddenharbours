@@ -489,6 +489,13 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/SeaKayakIsoHullMesh.asset", "hullmesh.sea_kayak_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/SeaKayakIso.asset" }, new[] { "visual.sea_kayak_iso" },
                 false, "Sea kayak", extraction: new RigHullExtraction { HullScope = "byId('sea_kayak')" }),
+            // Bake 2: the oyster skiff, on her rig's lining fix (the bottom runs to the chine again, the
+            // inside planking stops at the bow deck's bulkhead and stands 6 mm off the transom). Open
+            // boat: flotation on her mesh def.
+            new FleetHull("oysterSkiff", "docs/art/rigs/oysterSkiffIsoRig.js", "OysterSkiffIso",
+                "Assets/_Project/Data/Boats/HullMeshes/OysterSkiffIsoHullMesh.asset", "hullmesh.oyster_skiff_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/OysterSkiffIso.asset" }, new[] { "visual.oyster_skiff_iso" },
+                false, "Oyster skiff", extraction: new RigHullExtraction { HullScope = "byId('oyster_skiff')" }),
 
         };
 
@@ -527,13 +534,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 // OneHullPerRig with her HullMeshDef, visual, deck and BoatHullDef in the same change.
                 // Each reason names her hull ids and what her bake owes; HullMeshFleetTests pins this
                 // list to exactly the rigs still waiting, so a new entry needs that test edited too.
-                // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; the
-                // oyster skiff baked but went back, with her measured reason.
-                ["docs/art/rigs/oysterSkiffIsoRig.js"] =
-                    "Bake run 2026-12-09 and refused by HullLiningSeaGuardTests: 16 inside-lining vertices " +
-                    "under the waterline (lowest 0.07 m) carry side code 0, so the sea would draw inside her. " +
-                    "An art ask (lift the lining off the bottom, the dory's LINING_FOOT fix), then bake " +
-                    "oyster_skiff (#1776): mesh, visual, deck; flotation on her def.",
+                // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; bake 2
+                // moved the oyster skiff out after her rig's lining fix.
                 ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
                     "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
                 ["docs/art/rigs/dinghyIsoRig.js"] = Waits +

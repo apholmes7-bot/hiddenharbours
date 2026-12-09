@@ -421,5 +421,11 @@ asset. The lease scow kept her table row and her def carries it exactly. Each de
 
 The oyster skiff and the canoe were baked the same way and then held back: `HullLiningSeaGuardTests`
 found inside-lining faces under their waterline baked exterior (skiff 16 vertices, lowest 0.07 m; canoe 13,
-lining 0.016 m over the keel), the dory's old fault, so the sea would draw inside them. Their numbers above
-stand for when the rigs are fixed. The sailing dinghy waits for her own bake.
+lining 0.016 m over the keel), the dory's old fault, so the sea would draw inside them. The canoe's numbers
+above stand for when her rig is fixed. The sailing dinghy waits for her own bake.
+
+**Bake 2 (2026-12-09): the oyster skiff.** Her rig now runs the bottom out to the chine, stops the inside
+planking at the bow deck's bulkhead and stands its after edge 6 mm off the transom. Re-baked, the guard finds
+no inside-lining vertex under her waterline with side code 0. She carries the numbers above on her
+`HullMeshDef`, as the kayak does, with `WakeSternOffsetMeters` 2.75 (half her 5.5 m loft) and gameplay
+`DraughtMeters` 0.40.

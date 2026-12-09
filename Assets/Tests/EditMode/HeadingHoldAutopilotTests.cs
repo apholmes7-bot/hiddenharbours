@@ -308,7 +308,7 @@ namespace HiddenHarbours.Tests.EditMode
             "boat.dory_outboard", "boat.punt", "boat.punt_upgraded", "boat.console_skiff",
             "boat.sport_skiff", "boat.sport_skiff_mk2", "boat.sport_skiff_twin",
             "boat.zodiac_frc", "boat.zodiac_hurricane", "boat.yacht_tender",
-            "boat.lease_scow",
+            "boat.oyster_skiff", "boat.lease_scow",
         };
 
         [Test]

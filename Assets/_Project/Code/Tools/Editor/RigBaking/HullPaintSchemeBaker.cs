@@ -334,6 +334,8 @@ namespace HiddenHarbours.Tools.RigBaking
             // schemes come in with her offer, when the paint choice means something to the player.
             DefaultWalkPaint("leaseScow", "hullmesh.lease_scow_iso", "LeaseScowIso",
                 "paint.lease_scow_", "lease_scow"),
+            DefaultWalkPaint("oysterSkiff", "hullmesh.oyster_skiff_iso", "OysterSkiffIso",
+                "paint.oyster_skiff_", "oyster_skiff"),
             DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
                 "paint.sea_kayak_", "sea_kayak"),
 

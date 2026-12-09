@@ -60,6 +60,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("PuntIsoHullMesh",          "puntIsoRig.js",          @"\bconst L\s*=\s*([0-9.]+)"),
             // New hulls, bake 1. The paddle craft rig lofts the kayak first (its own L, TH 0.012).
             ("LeaseScowIsoHullMesh",     "leaseScowIsoRig.js",     @"\bconst L\s*=\s*([0-9.]+)"),
+            ("OysterSkiffIsoHullMesh",   "oysterSkiffIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("SeaKayakIsoHullMesh",      "paddleCraftIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+),\s*TH\s*=\s*0\.012"),
             ("SideDraggerIsoHullMesh",   "sideDraggerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("SportSkiffIsoHullMesh",    "sportSkiffIsoRig.js",    @"\bconst L\s*=\s*([0-9.]+)"),
@@ -191,7 +192,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(45, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow and the sea kayak; this table must cover every mesh.");
+            Assert.AreEqual(46, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak and the oyster skiff; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

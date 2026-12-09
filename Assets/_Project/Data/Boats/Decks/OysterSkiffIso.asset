@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.oyster_skiff_iso
+  SourceSidecar: docs/art/rigs/gameplay/oysterSkiffIsoRig.oyster_skiff.walk.json
+  SourceRig: docs/art/rigs/oysterSkiffIsoRig.js
+  DerivedFromRigSha256: 37f14babbe7232cfe51110edd841d37df67b6d9ea6ec005c61af4ad6295ced4a
+  LoaMeters: 5.5
+  Areas:
+  - Id: floor
+    Kind: 0
+    Outline:
+    - {x: 0.666, y: -1.54}
+    - {x: 0.675, y: -1.29}
+    - {x: 0.676, y: -1.04}
+    - {x: 0.673, y: -0.79}
+    - {x: 0.673, y: -0.54}
+    - {x: 0.673, y: -0.29}
+    - {x: 0.673, y: -0.04}
+    - {x: 0.674, y: 0.21}
+    - {x: 0.675, y: 0.46}
+    - {x: 0.674, y: 0.59}
+    - {x: -0.674, y: 0.59}
+    - {x: -0.675, y: 0.46}
+    - {x: -0.674, y: 0.21}
+    - {x: -0.673, y: -0.04}
+    - {x: -0.673, y: -0.29}
+    - {x: -0.673, y: -0.54}
+    - {x: -0.673, y: -0.79}
+    - {x: -0.676, y: -1.04}
+    - {x: -0.675, y: -1.29}
+    - {x: -0.666, y: -1.54}
+    Holes:
+    - Outline:
+      - {x: -1.03, y: -0.87}
+      - {x: -0.01, y: -0.87}
+      - {x: -0.01, y: 0.4}
+      - {x: -1.03, y: 0.4}
+    - Outline:
+      - {x: 0.03, y: 0}
+      - {x: 1.03, y: 0}
+      - {x: 1.03, y: 0.84}
+      - {x: 0.03, y: 0.84}
+    - Outline:
+      - {x: -1.03, y: -1.8}
+      - {x: -0.2, y: -1.8}
+      - {x: -0.2, y: -1.04}
+      - {x: -1.03, y: -1.04}
+    HeightPlane: {x: 0, y: 0, z: 0.05}
+    HeightResidualMax: 0
+    Bounds: {x: -0.676, y: -1.54, z: 0.676, w: 0.59}
+  Cleats:
+  - Id: bow_1
+    Type: bitt
+    PositionMeters: {x: 0, y: 2.42, z: 0.6861}
+  - Id: stern_port
+    Type: cleat
+    PositionMeters: {x: -0.8681, y: -2.45, z: 0.612}
+  - Id: stern_star
+    Type: cleat
+    PositionMeters: {x: 0.8681, y: -2.45, z: 0.612}
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0.3, y: -1.91, z: 0.38}
+  HelmStationSource: anchors.helm
+  WalkCenter: {x: 0, y: -0.475}
+  WalkHalfExtents: {x: 0.676, y: 1.0649999}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []

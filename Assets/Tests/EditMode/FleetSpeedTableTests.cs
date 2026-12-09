@@ -87,6 +87,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("boat.punt",                     Rule.AuditUnchangedKnots, 4.51f),
             ("boat.punt_upgraded",            Rule.AuditUnchangedKnots, 5.63f),
             // New hulls, bake 1: proposed speeds, for the owner to tune (paddle craft ride the rowing seam).
+            ("boat.oyster_skiff",             Rule.AuditUnchangedKnots, 8.00f),
             ("boat.lease_scow",               Rule.AuditUnchangedKnots, 6.00f),
             ("boat.sea_kayak",                Rule.AuditUnchangedKnots, 4.31f),   // paddled: both "oars"
             ("boat.cape_islander",            Rule.AuditUnchangedKnots, 8.16f),
