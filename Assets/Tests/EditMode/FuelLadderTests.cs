@@ -80,8 +80,9 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var h in Hulls())
                 if (h.FuelCapacityLitres <= 0f) tankless.Add(h.Id);
 
-            CollectionAssert.AreEqual(new[] { "boat.dory" }, tankless,
-                "§9.6.2 lists exactly one hull as '(none — she rows)'. Every other boat drinks something.");
+            // New hulls, bake 1: the sea kayak is paddled, so she carries no tank either.
+            CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.sea_kayak" }, tankless,
+                "§9.6.2 lists the hulls that row or paddle as '(none)'. Every other boat drinks something.");
         }
 
         [Test]

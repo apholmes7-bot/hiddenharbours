@@ -114,6 +114,8 @@ namespace HiddenHarbours.Tests.EditMode
             string[] expected =
             {
                 "boat.dory", "boat.dory_outboard", "boat.punt", "boat.punt_upgraded",
+                // New hulls, bake 1: the sea kayak is paddled home (on the rowing seam until paddling exists).
+                "boat.sea_kayak",
             };
 
             var rowable = new List<string>();

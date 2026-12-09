@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.lease_scow_iso
+  SourceSidecar: docs/art/rigs/gameplay/leaseScowIsoRig.lease_scow.walk.json
+  SourceRig: docs/art/rigs/leaseScowIsoRig.js
+  DerivedFromRigSha256: dcefca10815ac24a4987b04e08f41657ae48f481b9e84d105d7e5a46c96068ff
+  LoaMeters: 8
+  Areas:
+  - Id: deck
+    Kind: 0
+    Outline:
+    - {x: 1.16, y: -3.72}
+    - {x: 1.174, y: -3.47}
+    - {x: 1.187, y: -3.22}
+    - {x: 1.196, y: -2.97}
+    - {x: 1.2, y: -2.72}
+    - {x: 1.2, y: -2.47}
+    - {x: 1.2, y: -2.22}
+    - {x: 1.2, y: -1.97}
+    - {x: 1.2, y: -1.72}
+    - {x: 1.2, y: -1.47}
+    - {x: 1.2, y: -1.22}
+    - {x: 1.2, y: -0.97}
+    - {x: 1.2, y: -0.72}
+    - {x: 1.2, y: -0.47}
+    - {x: 1.2, y: -0.22}
+    - {x: 1.2, y: 0.03}
+    - {x: 1.2, y: 0.28}
+    - {x: 1.2, y: 0.53}
+    - {x: 1.2, y: 0.78}
+    - {x: 1.2, y: 1.03}
+    - {x: 1.2, y: 1.28}
+    - {x: 1.201, y: 1.53}
+    - {x: 1.201, y: 1.78}
+    - {x: 1.198, y: 2.03}
+    - {x: 1.194, y: 2.28}
+    - {x: 1.188, y: 2.53}
+    - {x: 1.178, y: 2.78}
+    - {x: 1.161, y: 3.03}
+    - {x: 1.124, y: 3.28}
+    - {x: -0.002, y: 3.308}
+    - {x: 0.002, y: 3.308}
+    - {x: -1.124, y: 3.28}
+    - {x: -1.161, y: 3.03}
+    - {x: -1.178, y: 2.78}
+    - {x: -1.188, y: 2.53}
+    - {x: -1.194, y: 2.28}
+    - {x: -1.198, y: 2.03}
+    - {x: -1.201, y: 1.78}
+    - {x: -1.201, y: 1.53}
+    - {x: -1.2, y: 1.28}
+    - {x: -1.2, y: 1.03}
+    - {x: -1.2, y: 0.78}
+    - {x: -1.2, y: 0.53}
+    - {x: -1.2, y: 0.28}
+    - {x: -1.2, y: 0.03}
+    - {x: -1.2, y: -0.22}
+    - {x: -1.2, y: -0.47}
+    - {x: -1.2, y: -0.72}
+    - {x: -1.2, y: -0.97}
+    - {x: -1.2, y: -1.22}
+    - {x: -1.2, y: -1.47}
+    - {x: -1.2, y: -1.72}
+    - {x: -1.2, y: -1.97}
+    - {x: -1.2, y: -2.22}
+    - {x: -1.2, y: -2.47}
+    - {x: -1.2, y: -2.72}
+    - {x: -1.196, y: -2.97}
+    - {x: -1.187, y: -3.22}
+    - {x: -1.174, y: -3.47}
+    - {x: -1.16, y: -3.72}
+    Holes:
+    - Outline:
+      - {x: 0.09, y: -4.23}
+      - {x: 1.69, y: -4.23}
+      - {x: 1.69, y: -3.05}
+      - {x: 0.09, y: -3.05}
+    - Outline:
+      - {x: -1.69, y: -4.23}
+      - {x: -0.23, y: -4.23}
+      - {x: -0.23, y: -3.1}
+      - {x: -1.69, y: -3.1}
+    - Outline:
+      - {x: -1.69, y: -3.18}
+      - {x: -0.04, y: -3.18}
+      - {x: -0.04, y: -1.6}
+      - {x: -1.69, y: -1.6}
+    - Outline:
+      - {x: 0.42, y: -3.15}
+      - {x: 1.69, y: -3.15}
+      - {x: 1.69, y: -0.11}
+      - {x: 0.42, y: -0.11}
+    - Outline:
+      - {x: -1.69, y: -1.05}
+      - {x: -0.42, y: -1.05}
+      - {x: -0.42, y: 0.15}
+      - {x: -1.69, y: 0.15}
+    - Outline:
+      - {x: -1.69, y: 0.42}
+      - {x: -0.41, y: 0.42}
+      - {x: -0.41, y: 2.48}
+      - {x: -1.69, y: 2.48}
+    - Outline:
+      - {x: 0.81, y: 1.08}
+      - {x: 1.69, y: 1.08}
+      - {x: 1.69, y: 1.82}
+      - {x: 0.81, y: 1.82}
+    - Outline:
+      - {x: 0.11, y: 2.11}
+      - {x: 0.99, y: 2.11}
+      - {x: 0.99, y: 2.99}
+      - {x: 0.11, y: 2.99}
+    HeightPlane: {x: 0, y: -2.2379196e-17, z: 0.55}
+    HeightResidualMax: 0
+    Bounds: {x: -1.201, y: -3.72, z: 1.201, w: 3.308}
+  Cleats:
+  - Id: bow_port
+    Type: bitt
+    PositionMeters: {x: -1.2896, y: 3.35, z: 0.85}
+  - Id: bow_star
+    Type: bitt
+    PositionMeters: {x: 1.2896, y: 3.35, z: 0.85}
+  - Id: stern_port
+    Type: bitt
+    PositionMeters: {x: -1.3075, y: -3.55, z: 0.85}
+  - Id: stern_star
+    Type: bitt
+    PositionMeters: {x: 1.3075, y: -3.55, z: 0.85}
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0.62, y: -3.5, z: 1}
+  HelmStationSource: anchors.helm
+  WalkCenter: {x: 0, y: -0.20599997}
+  WalkHalfExtents: {x: 1.201, y: 3.514}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []
