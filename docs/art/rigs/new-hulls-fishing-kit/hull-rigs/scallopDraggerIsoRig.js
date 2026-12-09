@@ -514,7 +514,7 @@
   const WZ0 = 4.61, WZ1 = 6.65, ROOFZ = 6.71;
   const xwz=(z)=> HXw;                                    // the wheelhouse's half breadth at height z: its sides are plumb
   const yFront=(z)=> FYb + (FYt-FYb)*(z-WZ0)/(WZ1-WZ0);
-  const BL = { sole:0.35, ceil:DECK-0.10, hx:2.60, y0:-0.50, y1:6.40 };   // the crew's deck under the house: six berths, the head, the dry stores
+  const BL = { sole:0.10, ceil:DECK-0.10, hx:2.60, y0:-0.50, y1:6.40 };   // the crew's deck under the house: six berths, the head, the dry stores
   // the doors: hinged weather-tight steel, both in aft walls, both swinging aft. The house door is to port of the mast.
   const DOOR  = { id:'house_door', kind:'hinge', face:'aft', y:HYa, x0:-1.35, x1:-0.45, z0:DECK+0.05, z1:4.10,
                   hinge:'port', swingDeg:110, maxDeg:110, clearAt:0.60, sillZ:DECK, lv:'house' };
@@ -943,12 +943,10 @@
       for(const sx of [-1,1]) pushAll(out, slab([sx*(hw-0.10),D.bail+0.08,0.06],[0.10,0.28,0.06],'steel',0.2,-0.6,xf));  // its shoes
       pushAll(out, slab([0,D.bail-0.28,0.28],[hw-0.10,0.11,0.03],'steel',1.8,0.6,xf));                                   // the pressure plate
       for(const sx of [-1,1]) pushAll(out, tube(xf([sx*(hw-0.32),D.bail-0.28,0.26]),xf([sx*(hw-0.32),D.bail,0.18]),0.04,'steel',0.2));
-      // the ring bag: steel rings linked in rows, drawn as a chequer of two near steel tones (a cell a ring's row
-      // wide), tapering to the club stick; its sides a darker step so the bag stands off the deck
-      { const n=6, m=8, bl=(D.bag-0.16)/n;
-        for(let k=0;k<n;k++){ const y=D.bail+0.12+(k+0.5)*bl, w=lerp(hw-0.05,hw-0.30,k/(n-1)), cw=w/m;
-          for(let c2=0;c2<2*m;c2++){ const lt=(k+c2)%2===0;
-            pushAll(out, slab([-w+(c2+0.5)*cw,y,0.12],[cw/2,bl/2,0.12],'steel',lt?2.6:1.6,lt?0.8:0.0,xf)); } } }
+      // the ring bag: four flat bands of ring rows in two near steel tones, tapering to the club stick; no chequer
+      { const n=4, bl=(D.bag-0.16)/n;
+        for(let k=0;k<n;k++){ const y=D.bail+0.12+(k+0.5)*bl, w=lerp(hw-0.05,hw-0.30,k/(n-1));
+          pushAll(out, slab([0,y,0.12],[w,bl/2,0.12],'steel',k%2?0.8:2.6,k%2?-0.4:0.6,xf)); } }
       pushAll(out, tube(xf([-(hw-0.26),D.bail+D.bag,0.14]),xf([hw-0.26,D.bail+D.bag,0.14]),0.07,'wood',0.6));            // the club stick
       if(t>0.02) pushAll(out, tube([Bk.x,Bk.y,Bk.z-0.17],xf([0,0,0.12]),0.04,'steel',-0.4));                             // the wire from the block
     }

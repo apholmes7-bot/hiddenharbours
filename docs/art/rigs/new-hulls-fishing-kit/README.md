@@ -50,7 +50,7 @@ The layout check takes about half a minute a hull, the wear check several minute
 | Levels | main_deck, house, bridge, below, foredeck, top | the same |
 | Rooms (cut keys) | mess and galley (`house`), wheelhouse (`bridge`), crew's deck with berths, head and dry stores (`below`); `deck` lifts nothing | the same arrangement, six berths |
 | Doors | `house_door` (aft wall, hinged to port, 0.9 x 2 m clear, 110 deg), `wheelhouse_door` (aft wall, hinged to starboard, 0.65 x 1.89 m, 105 deg); both are `doorFaces(t)` | the same |
-| Faces | 2591 exterior (default state), 738 room | 3107 exterior, 716 room |
+| Faces | 2597 exterior (default state), 738 room | 2187 exterior, 716 room |
 | Ramps | hull 12 (limit 16), room 6 (limit 24) | hull 11, room 6 |
 | Cell | 1024 x 880, pivot (512, 546), 32 px/m | 864 x 768, pivot (432, 476), 32 px/m |
 | Schemes | `spruce-green` (default), `fundy-blue`, `tar-black`, `black-buff`, `oxide-red` | the same five, default `fundy-blue` |
@@ -94,14 +94,14 @@ headings N to NW:
 
 | Hull | Per heading | Total |
 |---|---|---|
-| purse seiner | 172 607 147 505 268 454 170 537 | 2860 |
-| scallop dragger | 127 469 149 388 212 368 145 502 | 2360 |
+| purse seiner | 181 586 146 493 276 453 170 538 | 2843 |
+| scallop dragger | 119 436 141 366 210 348 135 482 | 2237 |
 | side dragger (fleet, no pass) | 500 760 469 901 570 744 628 805 | 5377 |
 | stern trawler (fleet, no pass) | 725 1509 853 1316 728 1872 543 953 | 8499 |
 
 So the raw pictures are about half as speckled as the fleet's two nearest hulls, but they are not clean. Fixed in
 the shapes where it was cheap: wires are 0.04 m (were 0.025 m and broke into dots), the draft marks and the name's
-letters are gone, the dredge's bag is a chequer of 5 px cells rather than thin bands. Not fixed: the rails'
+letters are gone, the dredge's bag is four broad flat bands. Not fixed: the rails'
 stanchions and the depth-edge darkening on thin gear, which make most of what is left; that is the fleet painter's
 behaviour and the same on every hull.
 
@@ -184,16 +184,28 @@ Fixed after the first review of the draft:
   ring bar down the starboard one; with `net` >= 0.5 the skiff is away (not drawn), and the white stubs on the
   transom are gone
 - dragger, the dredges were near black and read as hatch covers: still two, now 2.5 m wide (were 2.1 m), a light
-  steel bail in a triangle to the tow eye, a bright cutting bar and pressure plate, and the ring bag as a chequer of
-  two steel tones; the gallows' legs now stand on the rail cap so the wider dredges lie clear inside the bulwark
+  steel bail in a triangle to the tow eye, a bright cutting bar and pressure plate, and a ring bag in two steel
+  tones (first as a chequer, redrawn as flat bands in the second review); the gallows' legs now stand on the rail cap so the wider dredges lie clear inside the bulwark
 - dragger, the dredge clipped the rail between 0.5 and 1: new path (see "Dredge in between")
 - dragger, she looked as big as the 25 m side dragger: deck lowered 0.35 m (2.45 to 2.10) and the sheer 0.50 m
-  (bulwark 0.70 m amidships, was 0.85 m), house, mast and lamps with them; headroom below is now 1.65 m, as on the
-  side dragger; the shower's riser and the mirror were lowered to fit; all 30 builds still fit
+  (bulwark 0.70 m amidships, was 0.85 m), house, mast and lamps with them; headroom below fell to 1.65 m with it, which was
+  wrong: standing on the crew's deck and in the head then fitted only 12 of the 30 character builds (the berths, the
+  helm, the doors and the stairs still fitted 30 of 30). Put right in the second review, below
 - both, the mess table was 0.46 m wide: now 0.58 m x 1.48 m;
   wider than that closes the gap to the inboard bench
 - wear on the dragger: the scuffs were re-set for the lower topsides (scum to 0.39 m over the boot top, scuffs from
   0.45 m to just under the strake)
+
+Fixed after the second review:
+
+- dragger, the ring bag was a chequer of small cells and read as dither at 1x: now four flat bands in two steel
+  tones, no chequer
+- dragger, headroom below: the crew's deck sole is lowered 0.25 m (0.35 to 0.10 over the keel), so the headroom is
+  1.90 m again under the lower deck. The hull's depth allows it: the room fit check finds 0 of 2978 room vertices
+  outside the plating. Standing on the crew's deck and in the head is 30 of 30 builds again (layout check, lines
+  `stand_below_sole` and `stand_head_sole`); the stair below now climbs 0.10 to 2.12 m in ten treads
+- seiner, the cork line read as a straight striped pipe: the floats now wander in and out over the folds and sag
+  down the heap's side, each sitting on the web under it
 
 ## Diffs of the copied tools
 
@@ -335,7 +347,9 @@ the wheel waits on `helm_idle.wheelOpts`, as on the fleet.
    dragger.
 6. **Two dredges stay**, 2.5 m wide.
 
-Still open: crew and berths (7 and 6, one berth each, as built).
+7. **Crew and berths stay as built** (7 and 6, one berth each). The 0.58 m mess table is accepted.
+
+Nothing is open.
 
 ## What could not be verified here
 

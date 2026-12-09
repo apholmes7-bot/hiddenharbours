@@ -933,10 +933,12 @@
       faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',j%2?-0.9:-0.4,0,[0,1,0]); }
     for(const j of [0,nS-1]) for(let i=0;i+1<nT;i++){ const a=P(i,j), b=P(i+1,j), s=j?1:-1;                    // its toes, port and starboard
       faceO(out,[[a[0],a[1],DECK],[b[0],b[1],DECK],b,a],'net',(i%2?-0.3:-0.8),0,[s,0,0]); }
-    // the cork line: a string of floats laid along the port shoulder, touching, every fourth one orange
-    { const n=17;
-      for(let k=0;k<n;k++){ const t=lerp(0.07,0.93,(k+0.5)/n), y=lerp(N.y0,N.y1,t), x=-0.80*netHalf(y), z=DECK+netH(x,y,net)*1.12;
-        pushAll(out, box([x-0.06,y,z+0.10],[0.17,0.145,0.12],k%4===3?'safe':'cream',k%2?0.7:0.1)); } }
+    // the cork line: a string of floats thrown down the port shoulder; it wanders in and out over the folds and sags
+    // down the heap's side where it wanders out, each float sitting on the web under it; every fourth one orange
+    { const n=18;
+      for(let k=0;k<n;k++){ const u=(k+0.5)/n, t=lerp(0.07,0.93,u), y=lerp(N.y0,N.y1,t)+(hsh(k,11)-0.5)*0.08;
+        const fx=0.79+0.14*Math.sin(u*Math.PI*3.2+0.6)+(hsh(k,5)-0.5)*0.06, x=-fx*netHalf(y), z=DECK+netH(x,y,net)*(1.00+0.14*hsh(k,2));
+        pushAll(out, box([x,y,z+0.09],[0.15,0.135,0.11],k%4===3?'safe':'cream',k%2?0.7:0.1)); } }
     // the purse rings: steel rings on their ring bar along the starboard shoulder
     { const ya=lerp(N.y0,N.y1,0.08), yb=lerp(N.y0,N.y1,0.92), at=(y)=>{ const x=0.80*netHalf(y); return [x+0.06,y,DECK+netH(x,y,net)*1.12+0.20]; };
       for(let k=0;k<4;k++) pushAll(out, tube(at(lerp(ya,yb,k/4)),at(lerp(ya,yb,(k+1)/4)),0.045,'iron',0.4));

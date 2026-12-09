@@ -5,7 +5,7 @@
  "hull": "scallop_dragger",
  "label": "Scallop Dragger · 22 m",
  "kind": "ship",
- "derivedFromRigSha256": "9f93dd59557dd0f9491811475b4a1faa66fd8290cb110ad2bf2e2a590dba2a17",
+ "derivedFromRigSha256": "6195cecb6d91f6e15f13700cb31f1f0a35fc575b8faa54344ee499f28d31b44f",
  "authoring": "Written by the rig: ScallopDraggerIso.byId('scallop_dragger').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -778,10 +778,10 @@
      "axis": "y",
      "a0": 3.2,
      "a1": 5,
-     "z0": 0.35,
+     "z0": 0.1,
      "z1": 2.12
     },
-    "zMid": 1.235,
+    "zMid": 1.11,
     "cutHi": "house",
     "cutLo": "below",
     "poly": [
@@ -909,8 +909,8 @@
    {
     "id": "below_sole",
     "cut": "below",
-    "z": 0.35,
-    "headroom": 1.65,
+    "z": 0.1,
+    "headroom": 1.9,
     "poly": [
      [
       -0.16,
@@ -946,13 +946,13 @@
      ]
     ],
     "holes": [],
-    "note": "the crew’s deck: the aisle between the berths’ ends (three to port, three to starboard), the lobby at the stair’s foot with the dry stores’ doors, then forward past the head’s door to the bookshelf. 1.65 m under the deck plate."
+    "note": "the crew’s deck: the aisle between the berths’ ends (three to port, three to starboard), the lobby at the stair’s foot with the dry stores’ doors, then forward past the head’s door to the bookshelf. 1.9 m under the deck plate."
    },
    {
     "id": "head_sole",
     "cut": "below",
-    "z": 0.35,
-    "headroom": 1.65,
+    "z": 0.1,
+    "headroom": 1.9,
     "poly": [
      [
       -1.62,
@@ -1227,7 +1227,7 @@
    {
     "level": "below",
     "name": "the crew’s deck: six berths, the head, the dry stores",
-    "soleZ": 0.35,
+    "soleZ": 0.1,
     "ceilingZ": 2
    }
   ],
@@ -1260,7 +1260,7 @@
    "below": {
     "deck": "below",
     "kind": "hard",
-    "soleZ": 0.35,
+    "soleZ": 0.1,
     "ceilZ": 2
    },
    "foredeck": {
@@ -1300,7 +1300,7 @@
     "id": "berth_port_1",
     "interact": "berth_port_1",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (outboard)",
     "deckheadZ": 2,
     "poly": [
@@ -1326,7 +1326,7 @@
     "id": "berth_port_2",
     "interact": "berth_port_2",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (outboard)",
     "deckheadZ": 2,
     "poly": [
@@ -1352,7 +1352,7 @@
     "id": "berth_port_3",
     "interact": "berth_port_3",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (outboard)",
     "deckheadZ": 2,
     "poly": [
@@ -1378,7 +1378,7 @@
     "id": "berth_star_1",
     "interact": "berth_star_1",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (inboard, at the aisle)",
     "deckheadZ": 2,
     "poly": [
@@ -1404,7 +1404,7 @@
     "id": "berth_star_2",
     "interact": "berth_star_2",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (inboard, at the aisle)",
     "deckheadZ": 2,
     "poly": [
@@ -1430,7 +1430,7 @@
     "id": "berth_star_3",
     "interact": "berth_star_3",
     "kind": "midberth",
-    "topZ": 0.9,
+    "topZ": 0.65,
     "head": "port (inboard, at the aisle)",
     "deckheadZ": 2,
     "poly": [
@@ -1892,12 +1892,12 @@
    "at": {
     "x": -1.48,
     "y": -0.08,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": -0.07,
     "y": -0.08,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -1909,12 +1909,12 @@
    "at": {
     "x": -1.48,
     "y": 0.82,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": -0.07,
     "y": 0.82,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -1926,12 +1926,12 @@
    "at": {
     "x": -1.48,
     "y": 1.72,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": -0.07,
     "y": 1.72,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -1943,12 +1943,12 @@
    "at": {
     "x": 1.48,
     "y": -0.08,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": 0.07,
     "y": -0.08,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -1960,12 +1960,12 @@
    "at": {
     "x": 1.48,
     "y": 0.82,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": 0.07,
     "y": 0.82,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -1977,12 +1977,12 @@
    "at": {
     "x": 1.48,
     "y": 1.72,
-    "z": 0.9
+    "z": 0.65
    },
    "reach": {
     "x": 0.07,
     "y": 1.72,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -2343,12 +2343,12 @@
    "at": {
     "x": 2.11,
     "y": 3.3,
-    "z": 1.35
+    "z": 1.1
    },
    "reach": {
     "x": 2.11,
     "y": 2.9,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "below_sole"
   },
@@ -2360,12 +2360,12 @@
    "at": {
     "x": -2.2,
     "y": 5.87,
-    "z": 0.77
+    "z": 0.52
    },
    "reach": {
     "x": -1.6,
     "y": 5.7,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "head_sole"
   },
@@ -2378,12 +2378,12 @@
    "at": {
     "x": -1.25,
     "y": 6.22,
-    "z": 1.21
+    "z": 0.96
    },
    "reach": {
     "x": -1.25,
     "y": 5.76,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "head_sole",
    "note": "action wash with station sink is provisional: no wash-station anchor shape is on main yet (RIG-EDIT-LISTS §2.4)"
@@ -2397,12 +2397,12 @@
    "at": {
     "x": -2.225,
     "y": 3.815,
-    "z": 0.45
+    "z": 0.2
    },
    "reach": {
     "x": -1.6,
     "y": 3.865,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "head_sole",
    "note": "provisional, as basin"
@@ -2415,12 +2415,12 @@
    "at": {
     "x": -2,
     "y": 4.75,
-    "z": 0.79
+    "z": 0.54
    },
    "reach": {
     "x": -1.6,
     "y": 4.75,
-    "z": 0.35
+    "z": 0.1
    },
    "area": "head_sole",
    "note": "no consumer yet (RIG-EDIT-LISTS §2.4): drawn so the rig is not reopened"
@@ -2692,7 +2692,7 @@
      "pivot": [
       -1.513,
       -0.08,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2710,7 +2710,7 @@
      "pivot": [
       -1.513,
       0.82,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2728,7 +2728,7 @@
      "pivot": [
       -1.513,
       1.72,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2746,7 +2746,7 @@
      "pivot": [
       1.447,
       -0.08,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2764,7 +2764,7 @@
      "pivot": [
       1.447,
       0.82,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2782,7 +2782,7 @@
      "pivot": [
       1.447,
       1.72,
-      0.35
+      0.1
      ],
      "world_opts": {
       "bedZ": 0.55
@@ -2825,49 +2825,21 @@
      "id": "stand_below_sole",
      "what": "stand up on below_sole",
      "clip": "idle",
-     "headroom_m": 1.65,
-     "headroomMax_m": 1.65,
-     "stands_somewhere": 12,
-     "builds_ok": 12,
-     "of": 30,
-     "fit": [
-      "nan",
-      "packer",
-      "cutter",
-      "boy",
-      "girl",
-      "lightkeeper",
-      "mender",
-      "grocer",
-      "diver",
-      "cafe",
-      "mechanic",
-      "paperboy"
-     ]
+     "headroom_m": 1.9,
+     "headroomMax_m": 1.9,
+     "stands_somewhere": 30,
+     "builds_ok": 30,
+     "of": 30
     },
     {
      "id": "stand_head_sole",
      "what": "stand up on head_sole",
      "clip": "idle",
-     "headroom_m": 1.65,
-     "headroomMax_m": 1.65,
-     "stands_somewhere": 12,
-     "builds_ok": 12,
-     "of": 30,
-     "fit": [
-      "nan",
-      "packer",
-      "cutter",
-      "boy",
-      "girl",
-      "lightkeeper",
-      "mender",
-      "grocer",
-      "diver",
-      "cafe",
-      "mechanic",
-      "paperboy"
-     ]
+     "headroom_m": 1.9,
+     "headroomMax_m": 1.9,
+     "stands_somewhere": 30,
+     "builds_ok": 30,
+     "of": 30
     },
     {
      "id": "through_house_door",
@@ -2935,7 +2907,7 @@
     },
     {
      "id": "climb_stair_below",
-     "what": "stair_below (a stair), walked as its ramp 0.35 → 2.12 m, upright",
+     "what": "stair_below (a stair), walked as its ramp 0.1 → 2.12 m, upright",
      "clip": "walk",
      "clear_width_m": 0.76,
      "headroom_m": null,
@@ -2943,7 +2915,7 @@
       "axis": "y",
       "a0": 3.2,
       "a1": 5,
-      "z0": 0.35,
+      "z0": 0.1,
       "z1": 2.12
      },
      "waitsOn": [
