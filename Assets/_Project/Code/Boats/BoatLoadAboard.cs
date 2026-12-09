@@ -16,7 +16,7 @@ namespace HiddenHarbours.Boats
     /// <para><b>Sources.</b> Every <see cref="ILoadAboardSource"/> on this boat or its children is
     /// picked up on the first resolve after a hull is set (the hold's catch is one), and any module may
     /// add or remove its own at run time. Fuel is read from the boat's <see cref="IFuelVessel"/> when
-    /// the policy gives fuel a weight (off by default).</para>
+    /// the policy gives fuel a weight (on by default: GameConfig.BoatLoad.FuelKgPerLitre).</para>
     ///
     /// <para><b>Who reads it.</b> <see cref="BoatController"/> resolves it at the top of every physics
     /// tick and applies the factors; <see cref="MeshHullDriver"/> eases the drawn sink and trim after

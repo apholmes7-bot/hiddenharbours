@@ -96,9 +96,9 @@ namespace HiddenHarbours.Core
                  "0.8 to 4 t.")]
         [Min(0f)] public float DefaultTrapMassKg;
 
-        [Tooltip("ASSUMPTION. What a litre of fuel in her tank weighs, kg. 0 = fuel is not counted as " +
-                 "load (shipped): her hull mass already carries a working tank. Petrol is about 0.74, " +
-                 "diesel about 0.84.")]
+        [Tooltip("ASSUMPTION. What a litre of fuel in her tank weighs, kg, shared by every grade: petrol " +
+                 "is about 0.74 and diesel about 0.84, so 0.8 sits between them. Fuel counts as load, so " +
+                 "a brim-full tank weighs and she lightens as she burns. 0 = fuel is not counted.")]
         [Min(0f)] public float FuelKgPerLitre;
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace HiddenHarbours.Core
             MaxSternTrimDegrees = 2f,
             DraftResponseSeconds = 1.5f,
             DefaultTrapMassKg = 32f,
-            FuelKgPerLitre = 0f,
+            FuelKgPerLitre = 0.8f,
         };
     }
 }

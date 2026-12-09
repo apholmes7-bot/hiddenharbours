@@ -310,7 +310,20 @@ namespace HiddenHarbours.Fishing
             // The pot aboard is part of the boat's load (Core ILoadAboard on the boat root; Boats owns it).
             // A re-configure onto another boat moves the contribution with it.
             if (_loadLedger != null) _loadLedger.RemoveSource(this);
-            _loadLedger = boatRoot != null ? boatRoot.GetComponent<ILoadAboard>() : null;
+            _loadLedger = null;
+            EnsureLoadLedger();
+        }
+
+        /// <summary>
+        /// Register with the boat root's load ledger if not yet registered. Called at Configure AND when a
+        /// pot comes aboard: the boat mounts its ledger in its own Awake, and a Configure that runs before
+        /// that (a rig composed in one frame) finds nothing — the haul, which is the only moment the pot
+        /// starts to weigh, looks again. Event time only; never per frame.
+        /// </summary>
+        private void EnsureLoadLedger()
+        {
+            if (_loadLedger != null || _boatRoot == null) return;
+            _loadLedger = _boatRoot.GetComponent<ILoadAboard>();
             if (_loadLedger != null) _loadLedger.AddSource(this);
         }
 
@@ -345,6 +358,7 @@ namespace HiddenHarbours.Fishing
             _pot = new DeckPot(trap.Trap, trap.Trap.DeckWork, trap.InstanceId,
                                trap.PlacementGameTimeSeconds, trap.WorldSeed, catchItems,
                                trap.RegionId, haulDate);
+            EnsureLoadLedger();   // the pot now weighs: make sure the boat is counting it
             _holdSeconds = 0f;
             _recoilLeft = 0f;
             _holdVerb = DeckVerb.None;
