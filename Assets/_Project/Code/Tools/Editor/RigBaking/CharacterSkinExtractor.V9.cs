@@ -186,6 +186,10 @@ namespace HiddenHarbours.Tools.RigBaking
                     throw new InvalidOperationException(
                         $"{kit.ScriptPath} says it is '{rig}' pass {pass}; this reader is written for " +
                         $"'{kit.RigName}' pass {kit.Pass}.");
+
+                // The person row each preset bakes with (rig 12: head size and stance), in this host's copy
+                // of BUILDS only and before anything is built from it; nothing for a kit without person data.
+                CharacterPersonRows.Install(host, kit);
             }
             // A cast member's own clothes over a preset's body, in this host's copy of BUILDS only;
             // the rig's CAST10 and its bytes stay as they ship (CharacterOutfits).

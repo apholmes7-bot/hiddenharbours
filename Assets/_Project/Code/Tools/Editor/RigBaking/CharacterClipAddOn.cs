@@ -24,6 +24,16 @@ namespace HiddenHarbours.Tools.RigBaking
             "CharacterIso10.STOW.showClips.concat(CharacterIso10.STOW.clips,CharacterIso10.STOW.carryClips)",
             "CharacterIso10.STOW.carryClips");
 
+        /// <summary>Rig 12's copy of the same add-on (<c>character/rig12/stow/</c>, <c>CharacterIso12.STOW</c>
+        /// 1.3.0), unchanged but for the rig it names, so it takes the same eight <c>carryStow_&lt;facing&gt;</c>
+        /// clips.</summary>
+        public static readonly CharacterClipAddOn Stow12 = new CharacterClipAddOn(
+            "rig12-stow",
+            "docs/art/rigs/character/rig12/stow/Art/characterIsoRig12.stow.js",
+            "typeof CharacterIso12.STOW==='object'&&CharacterIso12.STOW!==null&&CharacterIso12.STOW.VERSION==='1.3.0'",
+            "CharacterIso12.STOW.showClips.concat(CharacterIso12.STOW.clips,CharacterIso12.STOW.carryClips)",
+            "CharacterIso12.STOW.carryClips");
+
         /// <summary>A short name, for messages.</summary>
         public readonly string Name;
 
