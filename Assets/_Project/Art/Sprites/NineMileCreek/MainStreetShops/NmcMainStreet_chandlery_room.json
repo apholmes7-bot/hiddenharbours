@@ -1,0 +1,126 @@
+{
+ "schema": "hidden-harbours/nmc-main-street-shop@1",
+ "generatedBy": "docs/art/rigs/nmc-main-street-shops-kit/bake.cjs",
+ "sprite": "NmcMainStreet_chandlery_room.png",
+ "kind": "room",
+ "building": "structure.nmc_chandlery",
+ "scene": "keyscene.nmc_main_street",
+ "piece": "chandleryRoom",
+ "name": "The chandlery: the shop floor",
+ "units": "metres, the building’s own frame: +x right, +y the street side, +z up; the pivot is the middle of the footprint on the ground (a room: on its floor). At dir 4 the street side faces the camera, so +x is to the picture’s left.",
+ "ppu": 32,
+ "dir": 4,
+ "w": 295,
+ "h": 222,
+ "pivotPx": [
+  147,
+  143
+ ],
+ "pivotUnity": [
+  0.498305,
+  0.355856
+ ],
+ "footprint": [
+  [
+   -4.5,
+   -3.5
+  ],
+  [
+   4.5,
+   -3.5
+  ],
+  [
+   4.5,
+   3.5
+  ],
+  [
+   -4.5,
+   3.5
+  ]
+ ],
+ "bounds": {
+  "x": [
+   -4.5,
+   4.5
+  ],
+  "y": [
+   -3.5,
+   3.5
+  ],
+  "z": [
+   0,
+   2.76
+  ]
+ },
+ "anchors": {
+  "door": {
+   "m": [
+    0,
+    3.5,
+    0
+   ],
+   "px": [
+    147,
+    214.99
+   ]
+  },
+  "doorInside": {
+   "m": [
+    0,
+    2.6,
+    0
+   ],
+   "px": [
+    147,
+    196.48
+   ]
+  },
+  "counter": {
+   "m": [
+    1,
+    0.6,
+    0
+   ],
+   "px": [
+    115,
+    155.34
+   ]
+  },
+  "keeper": {
+   "m": [
+    1,
+    -1,
+    0
+   ],
+   "px": [
+    115,
+    122.43
+   ]
+  },
+  "rodRack": {
+   "m": [
+    -2.6,
+    -0.65,
+    0
+   ],
+   "px": [
+    230.2,
+    129.63
+   ]
+  },
+  "backStoreDoor": {
+   "m": [
+    3.35,
+    -0.85,
+    0
+   ],
+   "px": [
+    39.8,
+    125.52
+   ]
+  }
+ },
+ "words": [],
+ "night": null,
+ "notes": "The street door is the building’s own, in the middle of the street side. The back store is behind the wall with the door, under the cut line, and is not drawn."
+}
