@@ -55,6 +55,7 @@ namespace HiddenHarbours.Art
     {
         private IsoFacetPropSetup _setup;
         private Material _facetMaterial;
+        private bool _flatSeaCutKeywordOn;
         private Texture2D _rampTex, _darkRampTex;
         private MeshRenderer _meshRenderer;
         // The bolted half's renderer. ⚠️ It MUST be held, not discarded: it needs the same per-boat
@@ -152,6 +153,7 @@ namespace HiddenHarbours.Art
                     "IsoFacet shader not found — see the shader compile-guard test.");
 
             _facetMaterial = new Material(facetShader) { hideFlags = HideFlags.HideAndDontSave };
+            _flatSeaCutKeywordOn = false;   // a new material carries no keyword; the next write sets it
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _darkRampTex);
             _facetMaterial.SetVector(IsoFacetShaderIds.LightN, IsoFacetMath.ShaderLightVector(setup.LightN));
@@ -263,6 +265,13 @@ namespace HiddenHarbours.Art
             // frame; each child draws in its own, so the plane is carried through that child's pose.
             // Zero (unladen, the displaced sea) stays zero, so the part draws exactly as before.
             Vector4 hullCut = _hull.FlatSeaCutPlane;
+            // The discard lives only in the HH_FLAT_SEA_CUT variant: on while her cut is, off otherwise.
+            bool cutOn = hullCut.w > 0f;
+            if (cutOn != _flatSeaCutKeywordOn)
+            {
+                _flatSeaCutKeywordOn = cutOn;
+                IsoFacetShaderIds.SetFlatSeaCut(_facetMaterial, cutOn);
+            }
             _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, CutInChildFrame(hullCut, _meshChild));
             _meshRenderer.SetPropertyBlock(_props);
             // ⚠️ AND THE BOLTED HALF (owner playtest 2026-07-25). Its renderer used to be discarded
@@ -286,20 +295,32 @@ namespace HiddenHarbours.Art
         /// The hull's level cut (<see cref="IsoFacetHullRenderer.FlatSeaCutPlane"/>, rig frame) restated
         /// in <paramref name="child"/>'s object frame. A child point <c>v</c> sits at <c>A·v + t</c> in the
         /// hull's posed mesh frame, so <c>dot(n, A·v + t) &lt; h</c> is <c>dot(Aᵀn, v) &lt; h − dot(n, t)</c>:
-        /// exact for any pose the fitting takes (swivel, tilt, clamp offset, a borrowed fit). Zero in,
+        /// exact for any pose the fitting takes (swivel, tilt, clamp offset, a borrowed fit). The result
+        /// is NORMALISED (normal and height both divided by <c>|Aᵀn|</c>, the same plane): a fitting scaled
+        /// down has a short <c>Aᵀn</c>, and the shader reads a unit normal as "a cut is live". Zero in,
         /// zero out.
         /// </summary>
         internal Vector4 CutInChildFrame(Vector4 hullCut, Transform child)
         {
             if (!(hullCut.w > 0f) || child == null || _hull == null || _hull.PosedMesh == null)
                 return Vector4.zero;
-            Matrix4x4 m = _hull.PosedMesh.worldToLocalMatrix * child.localToWorldMatrix;
+            return CutInFrame(hullCut, _hull.PosedMesh.worldToLocalMatrix * child.localToWorldMatrix);
+        }
+
+        /// <summary>The plane <paramref name="hullCut"/> (posed-mesh frame) restated in a frame whose
+        /// points map into the posed mesh by <paramref name="childToPosedMesh"/>, normalised. Zero for no
+        /// cut or a degenerate (zero-scale) frame.</summary>
+        internal static Vector4 CutInFrame(Vector4 hullCut, Matrix4x4 childToPosedMesh)
+        {
+            if (!(hullCut.w > 0f)) return Vector4.zero;
             var n = new Vector3(hullCut.x, hullCut.y, hullCut.z);
-            Vector3 nc = m.transpose.MultiplyVector(n);
-            // w may come out at or below zero (the child's origin stands above the line); the shader
-            // gates on the normal, not on w, so that is still the same plane.
-            float h = hullCut.w - Vector3.Dot(n, m.GetColumn(3));
-            return new Vector4(nc.x, nc.y, nc.z, h);
+            Vector3 nc = childToPosedMesh.transpose.MultiplyVector(n);
+            float length = nc.magnitude;
+            if (!(length > 1e-6f)) return Vector4.zero;
+            // h may come out at or below zero (the child's origin stands above the line); the shader
+            // gates on the normal, not on h, so that is still the same plane.
+            float h = hullCut.w - Vector3.Dot(n, childToPosedMesh.GetColumn(3));
+            return new Vector4(nc.x / length, nc.y / length, nc.z / length, h / length);
         }
 
         /// <summary>

@@ -364,11 +364,12 @@ MonoBehaviour:
     DraftStrength: 9
     MaxSinkFractionOfDraught: 0.45
     FlatSeaDeckClearanceMeters: 0.05
+    FlatSeaSettleFrames: 30
     SternTrimDegreesPerMetreSink: 10
     MaxSternTrimDegrees: 2
     DraftResponseSeconds: 1.5
     DefaultTrapMassKg: 32
-    FuelKgPerLitre: 0.8
+    FuelKgPerLitre: 0
   RodFight:
     TensionRisePerSec: 0.55
     TensionFallPerSec: 0.7

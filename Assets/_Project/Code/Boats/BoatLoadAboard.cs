@@ -16,7 +16,9 @@ namespace HiddenHarbours.Boats
     /// <para><b>Sources.</b> Every <see cref="ILoadAboardSource"/> on this boat or its children is
     /// picked up on the first resolve after a hull is set (the hold's catch is one), and any module may
     /// add or remove its own at run time. Fuel is read from the boat's <see cref="IFuelVessel"/> when
-    /// the policy gives fuel a weight (on by default: GameConfig.BoatLoad.FuelKgPerLitre).</para>
+    /// the policy gives fuel a weight (GameConfig.BoatLoad.FuelKgPerLitre; shipped at 0, so fuel is not
+    /// counted: every powered hull starts brim-full and would otherwise never be unladen). A source that
+    /// is a disabled component counts nothing until it is enabled again.</para>
     ///
     /// <para><b>Who reads it.</b> <see cref="BoatController"/> resolves it at the top of every physics
     /// tick and applies the factors; <see cref="MeshHullDriver"/> eases the drawn sink and trim after
@@ -54,14 +56,20 @@ namespace HiddenHarbours.Boats
         public float DrawnTrimDegrees => _drawnTrimDegrees;
 
         /// <summary>The hull the effect is resolved for. Set by <see cref="BoatController"/> whenever its
-        /// hull is set; a new hull looks for its sources again and its picture starts at rest.</summary>
+        /// hull is set (its <c>Awake</c> and every <c>SetHull</c>, so a boat moored, parked or swapped
+        /// before her first helm tick is already resolved for her own hull); a new hull looks for its
+        /// sources again. A different hull's picture starts at rest; setting the hull it already has
+        /// (the controller's first helm tick re-states it) keeps the eased picture where it is.</summary>
         public void SetHull(BoatHullDef hull)
         {
+            if (!ReferenceEquals(hull, _hull)) _drawnHasTime = false;
             _hull = hull;
             _halfBeamMeters = hull != null ? HullPresence.HalfBeamOf(hull) : 0f;
             _discoveryDone = false;
-            _drawnHasTime = false;
         }
+
+        /// <summary>The hull the effect is resolved for (null until one is set).</summary>
+        public BoatHullDef Hull => _hull;
 
         public void AddSource(ILoadAboardSource source)
         {
@@ -103,6 +111,11 @@ namespace HiddenHarbours.Boats
                     _sources.RemoveAt(i);
                     continue;
                 }
+                // A disabled component (or one on an inactive object) carries nothing aboard; it is kept,
+                // so enabling it again counts it without a second registration. (Not isActiveAndEnabled:
+                // that reads false for every behaviour outside play mode, which would empty an EditMode rig.)
+                if (source is Behaviour behaviour && !(behaviour.enabled && behaviour.gameObject.activeInHierarchy))
+                    continue;
                 float v = source.LoadAboardKg;
                 if (v > 0f) kg += v;
             }
@@ -118,12 +131,21 @@ namespace HiddenHarbours.Boats
         /// Ease the drawn sink and trim toward this tick's effect over the game clock (the
         /// <see cref="MeshHullDriver"/> trim precedent: a paused clock holds, a first call snaps).
         /// Picture only: nothing in the simulation reads the result. Exactly 0 for a hull that has
-        /// never carried a load.
+        /// never carried a load. With no game clock wired (an unwired rig) there is nothing to ease
+        /// over, so the picture is the effect at once; no engine clock is read.
         /// </summary>
         public void StepDrawn(out float sinkMeters, out float trimDegrees)
         {
-            double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : Time.timeAsDouble;
             float targetSink = _effect.SinkMeters, targetTrim = _effect.TrimDegrees;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null)
+            {
+                _drawnHasTime = false;
+                _drawnSinkMeters = sinkMeters = targetSink;
+                _drawnTrimDegrees = trimDegrees = targetTrim;
+                return;
+            }
+            double now = clock.TotalSeconds;
             if (!_drawnHasTime)
             {
                 _drawnHasTime = true;
@@ -151,6 +173,8 @@ namespace HiddenHarbours.Boats
             if (_discoveryDone) return;
             _discoveryDone = true;
             _discovered.Clear();
+            // Inactive objects are skipped here and a disabled component is skipped by Resolve, so a source
+            // switched off counts nothing however it was found.
             GetComponentsInChildren(false, _discovered);
             for (int i = 0; i < _discovered.Count; i++) AddSource(_discovered[i]);
             _discovered.Clear();

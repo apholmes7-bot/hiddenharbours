@@ -395,13 +395,26 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>The flat sea's cut, metres up from the keel (the Core seam's <c>FlatSeaCutMeters</c>):
-        /// the facet pass discards her below it. Pushed with the per-draw block every frame; 0 is
-        /// byte-identical.</summary>
+        /// the facet pass discards her below it. Pushed with the per-draw block every frame. Above 0 it
+        /// also turns on her instance material's <c>HH_FLAT_SEA_CUT</c> variant (the discard lives only
+        /// there); 0 turns it off, so an unladen hull runs the program with no cut at all.</summary>
         public float FlatSeaCutMeters
         {
             get => _flatSeaCutMeters;
-            set => _flatSeaCutMeters = value > 0f ? value : 0f;
+            set
+            {
+                _flatSeaCutMeters = value > 0f ? value : 0f;
+                bool on = _flatSeaCutMeters > 0f;
+                if (on == _flatSeaCutKeywordOn) return;   // set every frame by the driver: write on change only
+                _flatSeaCutKeywordOn = on;
+                IsoFacetShaderIds.SetFlatSeaCut(_facetMaterial, on);
+            }
         }
+        private bool _flatSeaCutKeywordOn;
+
+        /// <summary>True while her instance material runs the flat-sea-cut variant (tests).</summary>
+        internal bool FlatSeaCutVariantOn => _facetMaterial != null &&
+                                             _facetMaterial.IsKeywordEnabled(IsoFacetShaderIds.FlatSeaCutKeyword);
         private float _flatSeaCutMeters;
 
         /// <summary>
@@ -747,6 +760,8 @@ namespace HiddenHarbours.Art
                     "HiddenHarbours/IsoFacetOverlay must both import (see the compile guard test).");
 
             _facetMaterial = new Material(facetShader) { hideFlags = HideFlags.HideAndDontSave };
+            // A rebuilt material starts with no keywords: carry the flat sea's cut over to it.
+            if (_flatSeaCutKeywordOn) IsoFacetShaderIds.SetFlatSeaCut(_facetMaterial, true);
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _darkRampTex);
             _facetMaterial.SetVector(IsoFacetShaderIds.LightN, IsoFacetMath.ShaderLightVector(setup.LightN));

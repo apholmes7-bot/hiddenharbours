@@ -88,6 +88,11 @@ namespace HiddenHarbours.Core
                  "The displaced sea keeps her deck dry its own way and does not read this.")]
         [Min(0f)] public float FlatSeaDeckClearanceMeters;
 
+        [Tooltip("How many drawn frames she must have been afloat on the flat sea before the flat sea " +
+                 "draws her load (lowered and cut). Covers a region's first frames, before its displaced " +
+                 "sea has come up, and a hull just refloated: neither flashes a cut. 0 = at once.")]
+        [Min(0)] public int FlatSeaSettleFrames;
+
         [Tooltip("Stern-down trim per metre of load sink (degrees, drawn as bow-up pitch). A deck load " +
                  "rides aft on a working boat. 0 = she sinks level.")]
         [Min(0f)] public float SternTrimDegreesPerMetreSink;
@@ -105,9 +110,10 @@ namespace HiddenHarbours.Core
                  "0.8 to 4 t.")]
         [Min(0f)] public float DefaultTrapMassKg;
 
-        [Tooltip("ASSUMPTION. What a litre of fuel in her tank weighs, kg, shared by every grade: petrol " +
-                 "is about 0.74 and diesel about 0.84, so 0.8 sits between them. Fuel counts as load, so " +
-                 "a brim-full tank weighs and she lightens as she burns. 0 = fuel is not counted.")]
+        [Tooltip("What a litre of fuel in her tank weighs as load, kg. SHIPPED AT 0 (fuel not counted): " +
+                 "every powered hull starts brim-full, so any weight here makes no powered boat ever " +
+                 "unladen (drawn lower and trimmed from the first frame, and her deck riders and range " +
+                 "with her). The real figures, if it is turned on: petrol about 0.74, diesel about 0.84.")]
         [Min(0f)] public float FuelKgPerLitre;
 
         /// <summary>
@@ -132,11 +138,12 @@ namespace HiddenHarbours.Core
             DraftStrength = 9f,
             MaxSinkFractionOfDraught = 0.45f,
             FlatSeaDeckClearanceMeters = 0.05f,
+            FlatSeaSettleFrames = 30,
             SternTrimDegreesPerMetreSink = 10f,
             MaxSternTrimDegrees = 2f,
             DraftResponseSeconds = 1.5f,
             DefaultTrapMassKg = 32f,
-            FuelKgPerLitre = 0.8f,
+            FuelKgPerLitre = 0f,
         };
     }
 }

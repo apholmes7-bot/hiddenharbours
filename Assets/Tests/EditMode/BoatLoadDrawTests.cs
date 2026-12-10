@@ -11,13 +11,16 @@ namespace HiddenHarbours.Tests.EditMode
     /// <b>A laden hull is drawn lower on the flat face too.</b> The flat face draws no waterline on any
     /// hull, so <see cref="MeshHullDriver"/> lowers a laden hull by the sink as the camera sees a vertical metre, has the
     /// drawer hide her below the same height up from the keel (the flat sea's cut), and tells her passengers through
-    /// <see cref="MeshHullDriver.DrawnRideMeters"/>. An unladen hull, ledger or not, draws exactly as
-    /// before: no ride, no heave. Headless: a recording renderer, a stub load, the real Drive body.
+    /// <see cref="MeshHullDriver.DrawnRideMeters"/>. Only on a POSITIVE reading that she is afloat, held for the
+    /// policy's settle frames: no reading, aground, dried out or a region's first frames draw her whole. An unladen
+    /// hull, ledger or not, draws exactly as before: no ride, no heave. Headless: a recording renderer, a stub load,
+    /// a stub afloat reading, the real Drive body.
     /// </summary>
     public class BoatLoadDrawTests
     {
         const float Elevation = 40f;
         const int PxPerMetre = 32;
+        const float LobsterDeck = 0.5f;
 
         readonly List<Object> _spawned = new();
 
@@ -58,6 +61,17 @@ namespace HiddenHarbours.Tests.EditMode
             public float LoadAboardKg => Kg;
         }
 
+        sealed class Afloat : IHullAfloat
+        {
+            public bool HasReading = true;
+            public bool IsAfloat = true;
+            public bool TryReadAfloat(out bool afloat)
+            {
+                afloat = IsAfloat;
+                return HasReading;
+            }
+        }
+
         [SetUp]
         public void SetUp()
         {
@@ -76,7 +90,16 @@ namespace HiddenHarbours.Tests.EditMode
             _spawned.Clear();
         }
 
-        (MeshHullDriver driver, RecordingRenderer renderer, BoatLoadAboard ledger) Rig(float kg, float deckHeight = 0f)
+        static int SettleFrames => GameServices.BoatLoad.FlatSeaSettleFrames;
+
+        // Drive past the settle frames: the drive that first draws her load on the flat face.
+        static void DriveSettled(MeshHullDriver driver)
+        {
+            for (int i = 0; i <= SettleFrames; i++) driver.Drive();
+        }
+
+        (MeshHullDriver driver, RecordingRenderer renderer, BoatLoadAboard ledger, Afloat afloat) Rig(
+            float kg, float deckHeight = LobsterDeck, bool bindAfloat = true)
         {
             var hull = ScriptableObject.CreateInstance<BoatHullDef>();
             _spawned.Add(hull);
@@ -104,30 +127,39 @@ namespace HiddenHarbours.Tests.EditMode
             var driver = root.AddComponent<MeshHullDriver>();
             driver.Configure(visual, renderer, def, zeroHeadingDegrees: 0f);
             driver.BindLoad(ledger);
-            return (driver, renderer, ledger);
+            var afloat = new Afloat();
+            if (bindAfloat) driver.BindAfloat(afloat);
+            return (driver, renderer, ledger, afloat);
+        }
+
+        static void AssertDrawnWhole(MeshHullDriver driver, RecordingRenderer renderer, string why)
+        {
+            Assert.That(renderer.FlatSeaCutMeters, Is.EqualTo(0f), why);
+            Assert.That(renderer.RidePixels, Is.EqualTo(0f), why);
+            Assert.That(driver.DrawnRideMeters, Is.EqualTo(0f), why);
         }
 
         [Test]
         public void UnladenOnTheFlatFace_DrawsExactlyAsBefore()
         {
             Assert.IsFalse(DisplacedSea.IsActive, "these tests run on the flat face");
-            var (driver, renderer, _) = Rig(0f);
-            driver.Drive();
+            var (driver, renderer, _, _) = Rig(0f);
+            DriveSettled(driver);
             Assert.That(driver.LoadSinkMeters, Is.EqualTo(0f));
-            Assert.That(renderer.RidePixels, Is.EqualTo(0f));
             Assert.That(renderer.HeavePixels, Is.EqualTo(0f));
-            Assert.That(renderer.FlatSeaCutMeters, Is.EqualTo(0f));
-            Assert.That(driver.DrawnRideMeters, Is.EqualTo(0f));
+            AssertDrawnWhole(driver, renderer, "nothing aboard");
         }
 
         [Test]
         public void LadenOnTheFlatFace_SitsLowerByTheSinkLaw_AndHerPassengersComeDownWithHer()
         {
-            var (driver, renderer, ledger) = Rig(4068f);   // 125 pots of 32 kg and a full tank's worth
-            driver.Drive();                                 // the first drive snaps to her load
+            var (driver, renderer, ledger, _) = Rig(4000f);   // 125 pots of 32 kg
+            DriveSettled(driver);
             float sink = driver.LoadSinkMeters;
             Assert.That(sink, Is.GreaterThan(0f));
             Assert.That(sink, Is.EqualTo(ledger.Effect.SinkMeters));
+            Assert.That(sink, Is.LessThan(LobsterDeck - GameServices.BoatLoad.FlatSeaDeckClearanceMeters),
+                        "this load stays under her deck line, so the full sink is drawn");
             // Lowered by the sink as the camera sees a vertical metre, and cut at the same height up from
             // the keel, so the line where she meets the flat sea stays put.
             float expectedMeters = -sink * Mathf.Cos(Elevation * Mathf.Deg2Rad);
@@ -140,8 +172,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void LadenOnTheFlatFace_IsTrimmedByTheStern()
         {
-            var (driver, renderer, _) = Rig(4068f);
-            driver.Drive();
+            var (driver, renderer, _, _) = Rig(4000f);
+            DriveSettled(driver);
             Assert.That(driver.LoadTrimDegrees, Is.GreaterThan(0f));
             Assert.That(renderer.PitchDegrees, Is.EqualTo(driver.LoadTrimDegrees).Within(1e-5f));
         }
@@ -152,8 +184,8 @@ namespace HiddenHarbours.Tests.EditMode
             // A deck line under her sink: the cut (and the lowering with it) stops a clearance below it,
             // so her cockpit sole is never opened to the sea.
             const float deck = 0.2f;
-            var (driver, renderer, _) = Rig(4068f, deck);
-            driver.Drive();
+            var (driver, renderer, _, _) = Rig(4000f, deck);
+            DriveSettled(driver);
             float clearance = GameServices.BoatLoad.FlatSeaDeckClearanceMeters;
             Assert.That(clearance, Is.GreaterThan(0f));
             Assert.That(driver.LoadSinkMeters, Is.GreaterThan(deck), "the load would sink her past her deck");
@@ -163,12 +195,69 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void LadenWithNoDeckLine_IsNeverCut()
+        {
+            // No deck line means nowhere the cut is known to be safe: the flat face draws her whole.
+            var (driver, renderer, _, _) = Rig(4000f, deckHeight: 0f);
+            DriveSettled(driver);
+            Assert.That(driver.LoadSinkMeters, Is.GreaterThan(0f), "she is laden");
+            AssertDrawnWhole(driver, renderer, "a hull with no deck line has no safe cut");
+        }
+
+        [Test]
+        public void LadenWithNoAfloatReading_IsDrawnWhole()
+        {
+            var (driver, renderer, _, _) = Rig(4000f, bindAfloat: false);
+            DriveSettled(driver);
+            AssertDrawnWhole(driver, renderer, "no source can say she floats");
+
+            var (driver2, renderer2, _, afloat2) = Rig(4000f);
+            afloat2.HasReading = false;   // a controller that has not measured the water yet
+            DriveSettled(driver2);
+            AssertDrawnWhole(driver2, renderer2, "a source with no reading is no positive signal");
+        }
+
+        [Test]
+        public void LadenAndAground_OrDriedOut_IsDrawnWhole_AndRefloated_SettlesFirst()
+        {
+            var (driver, renderer, _, afloat) = Rig(4000f);
+            var aground = new Afloat { IsAfloat = false };
+            driver.BindAfloat(aground);   // her controller afloat, her tide ride dried out: aground wins
+            DriveSettled(driver);
+            AssertDrawnWhole(driver, renderer, "any source saying aground overrides");
+
+            driver.BindAfloat(afloat);
+            aground.HasReading = false;   // the tide comes back
+            for (int i = 0; i < SettleFrames; i++)
+            {
+                driver.Drive();
+                AssertDrawnWhole(driver, renderer, $"refloated frame {i}: still settling");
+            }
+            driver.Drive();
+            Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f), "afloat and settled: her load is drawn");
+        }
+
+        [Test]
+        public void ARegionsFirstFrames_DrawHerWhole_UntilSettled()
+        {
+            Assert.That(SettleFrames, Is.GreaterThan(0), "the shipped policy waits before it cuts");
+            var (driver, renderer, _, _) = Rig(4000f);
+            for (int i = 0; i < SettleFrames; i++)
+            {
+                driver.Drive();
+                AssertDrawnWhole(driver, renderer, $"frame {i}: the displaced sea may not be up yet");
+            }
+            driver.Drive();
+            Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f));
+        }
+
+        [Test]
         public void FlatSeaSink_IsTheLoadSink_BelowTheDeckClearance()
         {
             Assert.That(MeshHullDriver.FlatSeaSinkMeters(0f, 0.5f, 0.05f), Is.EqualTo(0f));
             Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.3f, 0.5f, 0.05f), Is.EqualTo(0.3f));
             Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0.5f, 0.05f), Is.EqualTo(0.45f).Within(1e-6f));
-            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0f, 0.05f), Is.EqualTo(0.6f), "no deck line, no limit");
+            Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0f, 0.05f), Is.EqualTo(0f), "no deck line, no cut");
             Assert.That(MeshHullDriver.FlatSeaSinkMeters(0.6f, 0.03f, 0.05f), Is.EqualTo(0f));
         }
     }

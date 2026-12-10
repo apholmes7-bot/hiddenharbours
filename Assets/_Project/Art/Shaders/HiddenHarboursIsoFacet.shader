@@ -121,6 +121,15 @@ Shader "HiddenHarbours/IsoFacet"
         //                  by its own turn band, carried in TEXCOORD1.w.
         #pragma multi_compile_local _ HH_LEVEL_GATE HH_FIGURE
 
+        // THE FLAT SEA'S CUT (a laden hull on the flat sea), a second, independent set. Everything it
+        // adds lives inside #ifdef HH_FLAT_SEA_CUT: the varying and the discard. IsoFacetHullRenderer
+        // and IsoFacetPropRenderer turn it on per instance material ONLY while the cut is above 0, so
+        // every other hull and fitting runs the program above with no discard and keeps early-Z.
+        // multi_compile_local for the same stripping reason as the set above (runtime materials).
+        // It combines with HH_LEVEL_GATE (a laden hull with a room); never with HH_FIGURE (a figure
+        // is never cut by this line), whose variant compiles it out regardless.
+        #pragma multi_compile_local _ HH_FLAT_SEA_CUT
+
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             // ⚠️ THE SLOT COUNT, AND IT IS MEASURED, NOT GUESSED. The stern-deck loop's worst beat
@@ -176,7 +185,8 @@ Shader "HiddenHarbours/IsoFacet"
             // height of the sea above that frame's origin; under means dot(xyz, positionOS) < w. The
             // gate is the normal (a unit vector when on), not w, which a fitting's frame may carry at or
             // below zero. All zero (unladen, the displaced sea, and any material nobody wrote to) leaves
-            // every pass byte-identical. Facet pass only. C# keeps the line below her cockpit sole.
+            // every pass byte-identical. Facet pass only, HH_FLAT_SEA_CUT variant only. C# keeps the line
+            // below her cockpit sole; a room's faces (HH_LEVEL_GATE's level tag) are never cut.
             float4 _HullFlatSeaCut;
 
 #ifndef HH_FIGURE
@@ -326,7 +336,9 @@ Shader "HiddenHarbours/IsoFacet"
 #ifndef HH_FIGURE
                 float3 causticPoint : TEXCOORD8; // plane-projected world XY and physical height
                 nointerpolation float4 causticFace : TEXCOORD9; // exterior, upward normal, ground-plane normal
+#ifdef HH_FLAT_SEA_CUT
                 float hullUp : TEXCOORD10;       // height up the cut's normal, metres (see _HullFlatSeaCut)
+#endif
 #else
                 float figureUp : TEXCOORD8;      // the posed vertex's height in the figure frame (m)
 #endif
@@ -382,7 +394,13 @@ Shader "HiddenHarbours/IsoFacet"
                 float planeLength2 = max(dot(_HHHullCausticPlane.xyz, _HHHullCausticPlane.xyz), 1e-6);
                 float height = dot(float4(wp, 1.0), _HHHullCausticPlane);
                 o.causticPoint = float3(wp.xy - _HHHullCausticPlane.xy * (height / planeLength2), height);
+#ifdef HH_FLAT_SEA_CUT
                 o.hullUp = dot(v.positionOS.xyz, _HullFlatSeaCut.xyz);
+#ifdef HH_LEVEL_GATE
+                // A room's faces are never under the flat sea's line: the gate alone decides them.
+                if (v.levelTag.y > 0.5) o.hullUp = 1.0e6;
+#endif
+#endif
                 bool causticFront = dot(wn, UNITY_MATRIX_V[2].xyz) >= 0.0;
                 int causticCode = (int)round(v.attrs.w);
                 bool causticInterior = causticCode == 1 || causticCode == (causticFront ? 2 : 3);
@@ -621,7 +639,9 @@ Shader "HiddenHarbours/IsoFacet"
                 if (hhUnder && (reflection || _HHFigureWaterLook.y < 0.5)) discard;
 #endif
 #ifndef HH_FIGURE
+#ifdef HH_FLAT_SEA_CUT
                 if (!reflection && dot(_HullFlatSeaCut.xyz, _HullFlatSeaCut.xyz) > 0.25 && i.hullUp < _HullFlatSeaCut.w) discard;
+#endif
                 // The caustic veins' painted reads take the sea's explicit gradients (CausticPattern.hlsl),
                 // taken here, ahead of every branch, from the unsnapped caustic point.
                 hhWorldDx = ddx(i.causticPoint.xy);

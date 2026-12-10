@@ -275,6 +275,10 @@ never referencing Fishing. The contract's rules:
 Guarded by `Assets/Tests/EditMode/FishingV2ContractTests.cs` (frozen ints, additive-struct,
 Def invariants).
 
+### 4.4a Load aboard (what a boat carries changes how she handles and sits) — ADR 0068 (Proposed)
+
+**`Core.ILoadAboardSource`** (one read, `LoadAboardKg`) **+ `Core.ILoadAboard`** (`AddSource` / `RemoveSource`): any module puts weight on a boat without Boats knowing what it is; Boats' `BoatLoadAboard` ledger sums it each tick and the helm and hull drawer read the result. Derived, never saved; policy in `GameConfig.BoatLoad`.
+
 ### 4.5 The helm's footprint (overlays and the camera keep clear of the helm without referencing UI) — ADR 0050
 
 **`Core.HelmFootprint` + `Core.HelmFootprintArea` + `Core.HelmFootprintChanged`** — one statement of

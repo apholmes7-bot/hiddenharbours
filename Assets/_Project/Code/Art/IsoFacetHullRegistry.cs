@@ -475,10 +475,26 @@ namespace HiddenHarbours.Art
         /// displaced sea is live — leaves the depth byte-identical to before ADR 0033.</summary>
         public static readonly int HullShear = Shader.PropertyToID("_HullShear");
 
-        /// <summary>The flat sea's cut for a laden hull: x = 1 while live, y = metres up from the keel
-        /// below which the facet pass discards. All-zero is byte-identical (see
+        /// <summary>The flat sea's cut for a laden hull: xyz = the cut's normal in the drawn mesh's own
+        /// frame (unit while live), w = the height along it below which the facet pass discards. Read
+        /// only by the <see cref="FlatSeaCutKeyword"/> variant (see
         /// <c>IHullMeshRenderer.FlatSeaCutMeters</c>).</summary>
         public static readonly int HullFlatSeaCut = Shader.PropertyToID("_HullFlatSeaCut");
+
+        /// <summary>The facet shader's flat-sea-cut keyword. <c>_local</c> and per instance material,
+        /// like <see cref="LevelGateKeyword"/>: turned on only while a cut is above 0 (a laden hull on
+        /// the flat sea, and her fittings with her), so every other hull runs the program without the
+        /// discard or its varying and keeps early depth rejection.</summary>
+        public const string FlatSeaCutKeyword = "HH_FLAT_SEA_CUT";
+
+        /// <summary>Turn the flat-sea-cut variant on or off on one instance material, writing only on a
+        /// change. Null-safe.</summary>
+        public static void SetFlatSeaCut(Material material, bool on)
+        {
+            if (material == null || material.IsKeywordEnabled(FlatSeaCutKeyword) == on) return;
+            if (on) material.EnableKeyword(FlatSeaCutKeyword);
+            else material.DisableKeyword(FlatSeaCutKeyword);
+        }
 
         /// <summary>The BASE of a hull's contiguous FORE BLOCK (already /255) — the deck-occupant
         /// split. Geometry nearer the camera than the occupants standing on her deck is written with

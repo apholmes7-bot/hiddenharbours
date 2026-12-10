@@ -171,7 +171,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _started = false;
         }
 
-        [UnityTest, Order(10000), Timeout(900000)]
+        [UnityTest, Order(10000), Timeout(180000)]
         public IEnumerator ALadenBoat_IsSlowerSteadierAndSitsLower()
         {
             var clock = new PlateClock();
@@ -323,7 +323,20 @@ namespace HiddenHarbours.Tests.PlayMode
                     Shader.SetGlobalVector("_DayNightTint", Color.white);
                     Shader.SetGlobalFloat("_SunElevation", 1);
                     Shader.SetGlobalVector("_SunDir", new Vector4(.4f, .8f, 0, 0));
-                    driver.Drive();
+                    // The flat sea draws her load only once she has read afloat for the settle frames.
+                    for (int k = 0; k <= GameServices.BoatLoad.FlatSeaSettleFrames; k++) driver.Drive();
+                    if (!wantDisplaced)
+                    {
+                        string gate = string.Format(CultureInfo.InvariantCulture,
+                            "flat gate {0}: afloat={1} frames={2} settle={3} loadSink={4:0.000} deck={5:0.000} cut={6:0.000}",
+                            c.Label, driver.ReadsAfloat(), driver.FlatAfloatFrames, GameServices.BoatLoad.FlatSeaSettleFrames,
+                            driver.LoadSinkMeters, driver.DeckHeightMeters, driver.FlatSeaCutDrawnMeters);
+                        notes.AppendLine(gate);
+                        Debug.Log("[boat-load-feel] " + gate);
+                        Assert.IsTrue(driver.ReadsAfloat(), $"{c.Label}: she must read afloat in open water");
+                        if (c.LoadKg > 0f)
+                            Assert.Greater(driver.FlatSeaCutDrawnMeters, 0f, $"{c.Label}: laden and afloat, the flat sea cuts her");
+                    }
                     shot.Sink = driver.LoadSinkMeters;
                     shot.Trim = driver.LoadTrimDegrees;
 
@@ -379,6 +392,40 @@ namespace HiddenHarbours.Tests.PlayMode
                 File.WriteAllText(numbersFile, numbers.ToString());
             }
             Debug.Log("[boat-load-feel] PLATE " + file + "\n" + numbers);
+
+            // THE UNLADEN BASELINE: the first case of each hull carries nothing at all (a full tank weighs
+            // nothing as shipped), so she is the empty boat exactly, and every laden case on that hull must
+            // beat her STRICTLY on every effect: slower, longer to coast, slower to turn, and less hull above
+            // both seas (decked hulls by at least a whole art pixel of topside).
+            Case baseline = null;
+            for (int i = 0; i < cases.Count; i++)
+            {
+                Case b = cases[i];
+                if (baseline == null || baseline.Path != b.Path)
+                {
+                    baseline = b;
+                    Assert.AreEqual(0f, b.LoadKg, $"{b.Label} is the unladen baseline");
+                    Assert.AreEqual(1f, b.SpeedFactor, $"{b.Label}: unladen speed");
+                    Assert.AreEqual(1f, b.InertiaFactor, $"{b.Label}: unladen inertia");
+                    Assert.AreEqual(0f, b.Shots[0].Sink, $"{b.Label}: unladen, flat");
+                    Assert.AreEqual(0f, b.Shots[1].Sink, $"{b.Label}: unladen, displaced");
+                    continue;
+                }
+                Assert.Less(b.Top, baseline.Top * 0.99f, $"{b.Label} is slower than {baseline.Label}");
+                Assert.Greater(b.Coast, baseline.Coast + 0.2f, $"{b.Label} coasts longer than {baseline.Label}");
+                Assert.Greater(b.Turn90, baseline.Turn90 + 0.05f, $"{b.Label} turns slower than {baseline.Label}");
+                for (int m = 0; m < 2; m++)
+                {
+                    Shot sa = baseline.Shots[m], sb = b.Shots[m];
+                    Assert.Greater(sb.Sink, 0f, $"{b.Label} sits lower on the {(m == 0 ? "flat" : "displaced")} sea");
+                    bool decked = sa.TopsideArt > 0f && sb.TopsideArt > 0f;
+                    float fa = decked ? sa.TopsideArt : sa.HullArt, fb = decked ? sb.TopsideArt : sb.HullArt;
+                    Assert.Greater(fa, 0f, $"{baseline.Label} was measured");
+                    Assert.Greater(fb, 0f, $"{b.Label} was measured");
+                    Assert.Less(fb, fa - (decked ? 1f : 0f),
+                                $"{b.Label} shows less hull above the {(m == 0 ? "flat" : "displaced")} sea than {baseline.Label}");
+                }
+            }
 
             // The direction of every effect, case against the lighter case before it on the same hull.
             for (int i = 1; i < cases.Count; i++)
@@ -639,7 +686,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (tank != null && hull.FuelCapacityLitres > 0f)
             {
                 tank.Configure(hull);
-                tank.Deliver(hull.FuelCapacityLitres);   // brim-full: fuel weighs
+                tank.Deliver(hull.FuelCapacityLitres);   // brim-full, as she starts (fuel weighs nothing as shipped)
             }
             if (c.Traps > 0) go.AddComponent<DeckLoadWeight>().Set(c.Traps, TrapKg);
             if (c.FullHold)

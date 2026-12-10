@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -98,6 +99,47 @@ namespace HiddenHarbours.Boats
         /// <summary>Point this driver at the boat's load ledger (called by the ledger at Start; a
         /// re-skin finds it again at <see cref="Configure"/>).</summary>
         public void BindLoad(BoatLoadAboard load) => _load = load;
+
+        // Who can say she is AFLOAT (the flat sea draws her load only on a positive reading): her
+        // controller (measured the water under her) and her tide ride (not dried out in her berth),
+        // found on this root at Configure; a test binds its own.
+        private readonly List<IHullAfloat> _afloat = new List<IHullAfloat>(2);
+        private int _flatAfloatFrames;
+        private float _flatSeaCutDrawnMeters;
+
+        /// <summary>The flat sea's cut this driver asked for on its last <see cref="Drive"/>, metres up
+        /// from the keel (0 = drawn whole). For tests and debug reads.</summary>
+        public float FlatSeaCutDrawnMeters => _flatSeaCutDrawnMeters;
+
+        /// <summary>How many drives in a row she has read afloat on the flat sea (tests, debug).</summary>
+        public int FlatAfloatFrames => _flatAfloatFrames;
+
+        /// <summary>Her deck line as configured, metres (tests, debug).</summary>
+        public float DeckHeightMeters => _deckHeightMeters;
+
+        /// <summary>Add a source of the afloat reading the flat sea's load picture needs (tests and rigs
+        /// with no controller; Configure finds the root's own).</summary>
+        public void BindAfloat(IHullAfloat source)
+        {
+            if (source != null && !_afloat.Contains(source)) _afloat.Add(source);
+        }
+
+        /// <summary>True when every source with a reading says she floats and at least one has one: the
+        /// positive signal the flat sea's load picture waits for. No source, no reading, or any source
+        /// saying aground (or dried out) is false.</summary>
+        public bool ReadsAfloat()
+        {
+            bool any = false;
+            for (int i = _afloat.Count - 1; i >= 0; i--)
+            {
+                IHullAfloat source = _afloat[i];
+                if (source == null || (source is Object o && o == null)) { _afloat.RemoveAt(i); continue; }
+                if (!source.TryReadAfloat(out bool afloat)) continue;
+                if (!afloat) return false;
+                any = true;
+            }
+            return any;
+        }
 
         /// <summary>The visual child the renderer draws under (kept screen-identity). Null = idle.</summary>
         public Transform Visual => _visual;
@@ -307,6 +349,9 @@ namespace HiddenHarbours.Boats
             if (load != null) _load = load;
             _loadSinkMeters = 0f;
             _loadTrimDegrees = 0f;
+            _flatAfloatFrames = 0;
+            var afloat = GetComponents<IHullAfloat>();
+            for (int i = 0; i < afloat.Length; i++) BindAfloat(afloat[i]);
         }
 
         private void LateUpdate() => Drive();
@@ -345,13 +390,14 @@ namespace HiddenHarbours.Boats
         /// <summary>
         /// The sink the FLAT face draws: her load sink, but never closer to her deck line than
         /// <paramref name="clearanceMeters"/> (the cut hides everything of her outside below it, and her
-        /// cockpit sole stands at the deck line). A hull with no deck line (0) is not limited. Exactly 0
-        /// for no sink.
+        /// cockpit sole stands at the deck line). A hull with no deck line (0) has nowhere the cut is
+        /// known to be safe, so the flat sea draws no sink for her at all (every boat hull authors one;
+        /// only road vehicles carry 0). Exactly 0 for no sink.
         /// </summary>
         public static float FlatSeaSinkMeters(float loadSinkMeters, float deckHeightMeters, float clearanceMeters)
         {
             if (!(loadSinkMeters > 0f)) return 0f;
-            if (!(deckHeightMeters > 0f)) return loadSinkMeters;
+            if (!(deckHeightMeters > 0f)) return 0f;
             return Mathf.Min(loadSinkMeters, Mathf.Max(0f, deckHeightMeters - Mathf.Max(0f, clearanceMeters)));
         }
 
@@ -417,6 +463,14 @@ namespace HiddenHarbours.Boats
             float ride = 0f;
             float rideMeters = 0f;
             float flatCut = 0f;
+            // The flat sea draws her load only on a POSITIVE reading that she is afloat on it: the
+            // displaced sea off, a source saying she floats (none saying aground or dried out), held for
+            // the policy's settle frames. A region's first frames before its displaced sea comes up, a
+            // hull aground, and one dried out in her berth all draw her whole, exactly as unladen.
+            bool flatAfloat = !DisplacedSea.IsActive && ReadsAfloat();
+            if (!flatAfloat) _flatAfloatFrames = 0;
+            else if (_flatAfloatFrames < int.MaxValue) _flatAfloatFrames++;
+            bool flatSettled = flatAfloat && _flatAfloatFrames > GameServices.BoatLoad.FlatSeaSettleFrames;
             if (DisplacedSea.IsActive)
             {
                 float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters + _loadSinkMeters,
@@ -425,7 +479,7 @@ namespace HiddenHarbours.Boats
                 ride = rideMeters * _pxPerMetre;
                 heave += ride;
             }
-            else if (_loadSinkMeters > 0f)
+            else if (_loadSinkMeters > 0f && flatSettled)
             {
                 // THE FLAT FACE. It draws no water against any hull: every hull is drawn whole, keel and
                 // all, so its waterline is in effect at the keel. A load sinks her into that: she is
@@ -444,6 +498,7 @@ namespace HiddenHarbours.Boats
                 heave += ride;
             }
             _renderer.FlatSeaCutMeters = flatCut;
+            _flatSeaCutDrawnMeters = flatCut;
             // Published for her PASSENGERS, from the one place that knows it (see DrawnRideMeters).
             // Written unconditionally, so the sea going off puts a rider back down rather than
             // leaving them held at the last crest.
@@ -493,5 +548,16 @@ namespace HiddenHarbours.Boats
             var directional = boatRoot.GetComponentInChildren<DirectionalBoatSprite>(true);
             return directional != null ? new SpriteHullPresenter(directional) : null;
         }
+    }
+
+    /// <summary>
+    /// <b>Is she afloat?</b> A reading the flat sea's load picture needs before it lowers and cuts a
+    /// laden hull (<see cref="MeshHullDriver.ReadsAfloat"/>). Boats-internal: her controller measures the
+    /// water under her each physics tick, her tide ride knows when the ebb has dried her out.
+    /// </summary>
+    public interface IHullAfloat
+    {
+        /// <summary>False when there is no reading yet; otherwise <paramref name="afloat"/> is it.</summary>
+        bool TryReadAfloat(out bool afloat);
     }
 }

@@ -318,6 +318,216 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(ledger.LoadKg, Is.EqualTo(0f));
         }
 
+        // ---- strict feel: each effect has its direction AND a minimum size --------------------
+        // The PlayMode plate shows the picture; these are the numbers it rests on, so a load that does
+        // nothing (or a tuning that drifts to "barely") fails here, headless, with no GPU.
+
+        [Test]
+        public void Unladen_IsTheBaseline_ForEveryHullThePlateShoots()
+        {
+            foreach (BoatHullDef hull in new[]
+                     {
+                         Hull(PropulsionType.Engine, 6800f, 7300f),                // lobster boat
+                         Hull(PropulsionType.Engine, 2500f, 2590f, 8.6f, 1.15f),   // inshore
+                         Hull(PropulsionType.Oars, 400f, 500f, 4.5f, 0.3f),        // dory
+                     })
+            {
+                BoatLoadEffect e = Resolve(hull, 0f);
+                Assert.That(e.SpeedFactor, Is.EqualTo(1f));
+                Assert.That(e.InertiaFactor, Is.EqualTo(1f));
+                Assert.That(e.TurnFactor, Is.EqualTo(1f));
+                Assert.That(e.SinkMeters, Is.EqualTo(0f));
+                Assert.That(e.TrimDegrees, Is.EqualTo(0f));
+            }
+        }
+
+        // hull, traps, half beam, then the least each effect must show: slowdown (1 - speed), extra
+        // inertia, lost helm (1 - turn), sink (m), stern trim (degrees).
+        [TestCase("lobster", 25, 2.5f, 0.03f, 0.04f, 0.02f, 0.10f, 1.0f)]
+        [TestCase("lobster", 125, 2.5f, 0.12f, 0.25f, 0.08f, 0.35f, 1.5f)]
+        [TestCase("inshore", 75, 2.0f, 0.20f, 0.40f, 0.12f, 0.30f, 1.5f)]
+        [TestCase("inshore", 125, 2.0f, 0.30f, 0.60f, 0.15f, 0.40f, 1.5f)]
+        public void AFullerDeck_ShowsEveryEffect_InItsDirection_AndAtLeastItsSize(
+            string which, int traps, float halfBeam, float minSlow, float minInertia, float minHelmLoss,
+            float minSink, float minTrim)
+        {
+            BoatHullDef hull = which == "lobster"
+                ? Hull(PropulsionType.Engine, 6800f, 7300f)
+                : Hull(PropulsionType.Engine, 2500f, 2590f, 8.6f, 1.15f);
+            BoatLoadEffect empty = Resolve(hull, 0f, halfBeam);
+            BoatLoadEffect laden = Resolve(hull, traps * TrapKg, halfBeam);
+            string at = $"{which} at {traps} traps";
+            Assert.That(laden.SpeedFactor, Is.LessThanOrEqualTo(empty.SpeedFactor - minSlow), at + ": slower");
+            Assert.That(laden.InertiaFactor, Is.GreaterThanOrEqualTo(empty.InertiaFactor + minInertia), at + ": heavier");
+            Assert.That(laden.TurnFactor, Is.LessThanOrEqualTo(empty.TurnFactor - minHelmLoss), at + ": duller helm");
+            Assert.That(laden.SinkMeters, Is.GreaterThanOrEqualTo(empty.SinkMeters + minSink), at + ": lower");
+            Assert.That(laden.TrimDegrees, Is.GreaterThanOrEqualTo(empty.TrimDegrees + minTrim), at + ": by the stern");
+        }
+
+        // ---- fuel is not load as shipped -------------------------------------------------------
+
+        [Test]
+        public void AFullTank_AndNothingElse_IsExactlyNeutral_UnderTheShippedSettings()
+        {
+            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            Assert.That(shipped, Is.Not.Null, "the shipped config");
+            Assert.That(BoatLoadSettings.Default.FuelKgPerLitre, Is.EqualTo(0f), "the code default counts no fuel");
+            Assert.That(shipped.BoatLoad.FuelKgPerLitre, Is.EqualTo(0f), "the shipped asset counts no fuel");
+
+            foreach (GameConfig config in new[] { null, shipped })
+            {
+                GameServices.Reset();
+                GameServices.Config = config;
+                try
+                {
+                    var go = new GameObject("brim-full");
+                    _made.Add(go);
+                    BoatHullDef hull = Hull(PropulsionType.Engine, 6800f, 7300f);
+                    hull.FuelCapacityLitres = 85f;
+                    var tank = go.AddComponent<BoatFuelTank>();
+                    tank.Configure(hull);
+                    tank.Deliver(hull.FuelCapacityLitres);
+                    Assert.That(tank.Litres, Is.EqualTo(85f), "brim-full, as every powered hull starts");
+                    var ledger = go.AddComponent<BoatLoadAboard>();
+                    ledger.SetHull(hull);
+                    BoatLoadEffect e = ledger.Resolve();
+                    string which = config == null ? "code default" : "shipped asset";
+                    Assert.That(ledger.LoadKg, Is.EqualTo(0f), which);
+                    Assert.That(e.IsNeutral, Is.True, which + ": a full tank alone is the unladen boat, exactly");
+                }
+                finally { GameServices.Reset(); }
+            }
+        }
+
+        // ---- the ledger knows her hull before the helm does ------------------------------------
+
+        private static readonly System.Reflection.BindingFlags Private =
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+
+        private static void Call(object target, string method, params object[] args)
+            => target.GetType().GetMethod(method, Private).Invoke(target, args);
+
+        [Test]
+        public void SetHull_TellsTheLedger_SoAMooredBoatIsLadenForHerOwnHull_BeforeAnyHelmTick()
+        {
+            var go = new GameObject("moored");
+            _made.Add(go);
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            ledger.AddSource(new FixedWeight(1000f));
+            var boat = go.AddComponent<BoatController>();
+            BoatHullDef dory = Hull(PropulsionType.Oars, 400f, 500f, 4.5f, 0.3f);
+            BoatHullDef lobster = Hull(PropulsionType.Engine, 6800f, 7300f);
+
+            boat.SetHull(dory);
+            Assert.That(ledger.Hull, Is.SameAs(dory));
+            BoatLoadEffect onDory = ledger.Resolve();
+            Assert.That(onDory.SinkMeters, Is.GreaterThan(0f), "resolved laden with no helm tick at all");
+
+            boat.SetHull(lobster);   // a swap while moored
+            Assert.That(ledger.Hull, Is.SameAs(lobster));
+            BoatLoadEffect onLobster = ledger.Resolve();
+            Assert.That(onLobster.InertiaFactor, Is.LessThan(onDory.InertiaFactor), "resolved for the new hull");
+        }
+
+        [Test]
+        public void Awake_TellsTheLedger_TheHullSheWasBuiltWith()
+        {
+            var go = new GameObject("loaded from a save");
+            _made.Add(go);
+            go.SetActive(false);
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            var boat = go.AddComponent<BoatController>();
+            BoatHullDef hull = Hull(PropulsionType.Engine, 6800f, 7300f);
+            typeof(BoatController).GetField("_hull", Private).SetValue(boat, hull);
+            Assert.That(ledger.Hull, Is.Null);
+            Call(boat, "Awake");
+            Assert.That(ledger.Hull, Is.SameAs(hull));
+        }
+
+        // ---- the body is written on a real change only, and restored exactly -------------------
+
+        [Test]
+        public void Inertia_IsWrittenOnAChangeBeyondItsTolerance_AndRestoredExactly_OnLeavingTheHelm_AndOnASwap()
+        {
+            var go = new GameObject("body");
+            _made.Add(go);
+            var boat = go.AddComponent<BoatController>();
+            BoatHullDef hull = Hull(PropulsionType.Engine, 6800f, 7300f);
+            boat.SetHull(hull);
+            var body = go.GetComponent<Rigidbody2D>();
+            typeof(BoatController).GetField("_rb", Private).SetValue(boat, body);
+            body.linearDamping = 0.4f;
+            body.angularDamping = 2f;
+            float mass = body.mass, linear = body.linearDamping, angular = body.angularDamping;
+
+            Call(boat, "ApplyLoadInertia", 1.5f);
+            Assert.That(body.mass, Is.EqualTo(mass * 1.5f).Within(1e-5f));
+            Assert.That(body.linearDamping, Is.EqualTo(linear / 1.5f).Within(1e-6f));
+
+            // Catch coming aboard a fish at a time: under the tolerance, nothing is rewritten.
+            Call(boat, "ApplyLoadInertia", 1.5004f);
+            Assert.That(body.mass, Is.EqualTo(mass * 1.5f).Within(1e-5f), "a drift under the tolerance is not written");
+            Call(boat, "ApplyLoadInertia", 1.6f);
+            Assert.That(body.mass, Is.EqualTo(mass * 1.6f).Within(1e-5f), "a real change is");
+
+            Call(boat, "OnDisable");
+            Assert.That(body.mass, Is.EqualTo(mass), "leaving the helm restores her body exactly");
+            Assert.That(body.linearDamping, Is.EqualTo(linear));
+            Assert.That(body.angularDamping, Is.EqualTo(angular));
+
+            Call(boat, "ApplyLoadInertia", 1.8f);
+            BoatHullDef bigger = Hull(PropulsionType.Engine, 9000f, 9000f);
+            boat.SetHull(bigger);
+            Assert.That(body.linearDamping, Is.EqualTo(linear), "a swap takes the old load out of the body first");
+            Assert.That(body.angularDamping, Is.EqualTo(angular));
+            Assert.That(body.mass, Is.Not.EqualTo(mass * 1.8f), "and the new hull's own mass is written");
+        }
+
+        // ---- a switched-off source carries nothing ---------------------------------------------
+
+        [Test]
+        public void ADisabledDeckLoad_CountsNothing_HoweverItWasFound()
+        {
+            var go = new GameObject("deck");
+            _made.Add(go);
+            var deck = go.AddComponent<DeckLoadWeight>();
+            deck.Set(10, 50f);
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            ledger.SetHull(Hull(PropulsionType.Engine, 6800f, 7300f));
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(500f), "discovered");
+            deck.enabled = false;
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(0f), "disabled, it carries nothing");
+            deck.enabled = true;
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(500f), "enabled again, it counts again");
+        }
+
+        [Test]
+        public void ADeckLoadEnabledBeforeTheLedger_IsStillTakenOff_WhenItIsDisabled()
+        {
+            var go = new GameObject("deck first");
+            _made.Add(go);
+            var deck = go.AddComponent<DeckLoadWeight>();
+            deck.Set(10, 50f);
+            Call(deck, "OnEnable");                       // no ledger yet: nothing to register with
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            ledger.SetHull(Hull(PropulsionType.Engine, 6800f, 7300f));
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(500f), "the ledger's discovery found it");
+            Call(deck, "OnDisable");                      // must find the ledger now, not trust a null
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(0f));
+        }
+
+        private sealed class FixedWeight : ILoadAboardSource
+        {
+            private readonly float _kg;
+            public FixedWeight(float kg) { _kg = kg; }
+            public float LoadAboardKg => _kg;
+        }
+
         private static CatchItem Cod(float kg)
             => new CatchItem("fish.atlantic_cod", "Atlantic cod", FishCategory.InshoreGroundfish, kg, 10, 0.5f);
     }

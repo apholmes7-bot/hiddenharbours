@@ -16,7 +16,7 @@ namespace HiddenHarbours.Boats
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(CapsuleCollider2D))]   // hull collider: bumps shore + dock pilings (cozy, no damage)
     [RequireComponent(typeof(BoatMooring))]         // the rope/mooring (tie-up vs drift) rides on every boat
-    public class BoatController : MonoBehaviour, IHullTrimSource
+    public class BoatController : MonoBehaviour, IHullTrimSource, IHullAfloat
     {
         /// <summary>Astern thrust as a fraction of ahead, like a real prop pushes backward weaker (~40%).</summary>
         public const float DefaultAsternFactor = 0.4f;
@@ -211,6 +211,18 @@ namespace HiddenHarbours.Boats
 
         public BoatHullDef Hull => _hull;
         public bool IsAground { get; private set; }
+
+        // True once a physics tick has measured the water under her (IsAground is then a reading, not a
+        // default). Cleared by a hull swap, which has not been measured yet.
+        private bool _hasGroundingReading;
+
+        /// <summary>The <see cref="IHullAfloat"/> reading: none until a physics tick (manned or the
+        /// unmanned drift) has measured the water under her, then afloat = not aground.</summary>
+        public bool TryReadAfloat(out bool afloat)
+        {
+            afloat = _hasGroundingReading && !IsAground;
+            return _hasGroundingReading;
+        }
         public Vector2 Velocity => _rb != null ? _rb.linearVelocity : Vector2.zero;
 
         /// <summary>
@@ -399,6 +411,9 @@ namespace HiddenHarbours.Boats
             // play-mode-only reason as the parts above; INERT with nothing aboard (every factor exactly 1).
             if (Application.isPlaying && GetComponent<BoatLoadAboard>() == null)
                 gameObject.AddComponent<BoatLoadAboard>();
+            // …and it knows her hull NOW, not at the first helm tick: a boat loaded moored, parked at a
+            // wharf or never boarded is resolved (and drawn) laden for her own hull from the first frame.
+            BindLoadLedger();
 
             _rb = GetComponent<Rigidbody2D>();
             _rb.gravityScale = 0f;
@@ -512,23 +527,42 @@ namespace HiddenHarbours.Boats
         {
             if (!_loadAboardResolved)
             {
-                _loadAboardResolved = true;
-                _loadAboard = GetComponent<BoatLoadAboard>();
-                if (_loadAboard != null) _loadAboard.SetHull(_hull);
+                BindLoadLedger();
+                _loadAboardResolved = true;   // looked up once per hull, misses included
             }
             return _loadAboard != null ? _loadAboard.Resolve() : BoatLoadEffect.Neutral;
         }
 
         /// <summary>
+        /// Find this boat's load ledger and tell it her hull. Called from <see cref="Awake"/>, from every
+        /// <see cref="SetHull"/> and, for a ledger mounted later, from the first helm tick — so the
+        /// ledger is never left resolving a moored or parked boat for no hull or for the last one.
+        /// </summary>
+        private void BindLoadLedger()
+        {
+            _loadAboard = GetComponent<BoatLoadAboard>();
+            _loadAboardResolved = _loadAboard != null;
+            if (_loadAboard != null) _loadAboard.SetHull(_hull);
+        }
+
+        // Below this change in the inertia factor the body is not rewritten (a slow drift, like catch
+        // coming aboard a fish at a time, rewrites mass and damping only when it adds up). A tolerance on
+        // a write, not a tunable: a 0.1% change in her time constant is not something anyone can feel.
+        private const float InertiaWriteEpsilon = 1e-3f;
+
+        /// <summary>
         /// Write the load's inertia into the body: mass × factor, linear and angular damping ÷ factor.
         /// The damping FORCE (mass × damping) is unchanged, so her top speed is left to the speed factor
         /// alone; what changes is her time constant (m / k): she gathers way, loses way and swings into
-        /// and out of a turn more slowly. Writes nothing while the factor is unchanged, and nothing at
-        /// all for an empty boat, so a fixture that set its own damping keeps it.
+        /// and out of a turn more slowly. Writes nothing while the factor is unchanged (within
+        /// <see cref="InertiaWriteEpsilon"/> while laden), and nothing at all for an empty boat, so a
+        /// fixture that set its own damping keeps it. Returning to 1 always writes, exactly.
         /// </summary>
         private void ApplyLoadInertia(float factor)
         {
             if (_rb == null || factor == _appliedInertia) return;
+            if (factor != 1f && _appliedInertia != 1f &&
+                Mathf.Abs(factor - _appliedInertia) < InertiaWriteEpsilon) return;
             if (_appliedInertia == 1f)
             {
                 _baseBodyMass = _rb.mass;
@@ -854,8 +888,9 @@ namespace HiddenHarbours.Boats
             // of the body first, so the mass written below is the new hull's own; the next tick lays the
             // load back on over it.
             ApplyLoadInertia(1f);
-            _loadAboardResolved = false;
             _load = BoatLoadEffect.Neutral;
+            _hasGroundingReading = false;
+            BindLoadLedger();
             if (_hull == null) return;
             var rb = _rb != null ? _rb : GetComponent<Rigidbody2D>();
             if (rb != null) rb.mass = BodyMassFor(_hull.MassKg);
@@ -982,6 +1017,7 @@ namespace HiddenHarbours.Boats
             if (agroundNow && !IsAground)
                 EventBus.Publish(new BoatGrounded(this, Mathf.Clamp01(_hull.DraughtMeters - waterDepth)));
             IsAground = agroundNow;
+            _hasGroundingReading = true;
 
             Vector2 fwd = transform.up;            // bow direction (top-down view)
             Vector2 vel = _rb.linearVelocity;

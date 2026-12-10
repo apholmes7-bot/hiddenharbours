@@ -25,12 +25,16 @@ namespace HiddenHarbours.Boats
         /// <summary>What each weighs, kg, the trap assumption standing in for 0.</summary>
         public float KgEach => _kgEach > 0f ? _kgEach : Mathf.Max(0f, GameServices.BoatLoad.DefaultTrapMassKg);
 
-        public float LoadAboardKg => _count > 0 ? _count * KgEach : 0f;
+        /// <summary>The weight aboard; nothing while this component is disabled or its object inactive.</summary>
+        public float LoadAboardKg => enabled && gameObject.activeInHierarchy && _count > 0 ? _count * KgEach : 0f;
 
         private ILoadAboard _ledger;
 
         // Added at run time after the ledger first looked for its sources: register directly (the ledger
-        // counts a source once however it arrives).
+        // counts a source once however it arrives). Enabled BEFORE the ledger is mounted (the controller
+        // mounts it in its own Awake), there is nothing to register with yet: the ledger's own discovery
+        // picks this up on its first resolve, and OnDisable looks the ledger up again rather than trusting
+        // a reference that was never set.
         private void OnEnable()
         {
             _ledger = GetComponentInParent<ILoadAboard>();
@@ -39,7 +43,8 @@ namespace HiddenHarbours.Boats
 
         private void OnDisable()
         {
-            if (_ledger != null) _ledger.RemoveSource(this);
+            ILoadAboard ledger = _ledger ?? GetComponentInParent<ILoadAboard>(true);
+            if (ledger != null && !(ledger is Object o && o == null)) ledger.RemoveSource(this);
             _ledger = null;
         }
 

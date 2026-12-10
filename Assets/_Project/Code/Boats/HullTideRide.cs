@@ -47,7 +47,7 @@ namespace HiddenHarbours.Boats
     /// accumulate every rounding error the tide ever made.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class HullTideRide : MonoBehaviour, IHullTideRide
+    public sealed class HullTideRide : MonoBehaviour, IHullTideRide, IHullAfloat
     {
         [Tooltip("The water level (m above chart datum) this hull's picture is CORRECT at — where her " +
                  "plan point puts her. 0 is the game's datum, which is mean water: a builder that " +
@@ -169,6 +169,14 @@ namespace HiddenHarbours.Boats
 
         /// <summary>True when the ebb has set her on the bottom where she lies.</summary>
         public bool IsAgroundNow() => TidalRide.IsAground(WaterLevelNow(), BedElevation, DraughtMetres);
+
+        /// <summary>The <see cref="IHullAfloat"/> reading: always one, afloat unless the ebb has set
+        /// her on the bottom where she lies (a boat dried out in her berth).</summary>
+        public bool TryReadAfloat(out bool afloat)
+        {
+            afloat = !IsAgroundNow();
+            return true;
+        }
 
         /// <summary>
         /// ⭐ <b>How far UP-SCREEN this hull's picture belongs right now</b>, in world units, measured
