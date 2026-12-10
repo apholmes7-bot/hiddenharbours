@@ -17,16 +17,31 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// New hulls, bake 1: the lease scow and the sea kayak, each afloat on
+    /// New hulls: the lease scow, the sea kayak (bake 1), the oyster skiff and the canoe (bake 2), each afloat on
     /// St Peters' sea beside the dory for scale, a skipper standing aboard each. Both boats are spawned by
     /// this test alone, as moored hulls from runtime owner records (no scene placement, no offer, no
     /// save). Three headings, noon and the half hour before sunset, at each hull's own game zoom, with a
-    /// 2x close-up cut from the same frame. A plate, not a gate: one review sheet, PNGs outside the repo.
+    /// 2x close-up cut from the same frame; then one row at noon in a raised sea at her crest and her trough,
+    /// so the waterline is seen while she rocks. HH_NEW_HULLS_BOATS (a comma list of boat asset names)
+    /// narrows the sheet. A plate, not a gate: one review sheet, PNGs outside the repo.
     /// </summary>
-    public class NewHullsBake1PlatePlayTests
+    public class NewHullsPlatePlayTests
     {
         const string SheetVariable = "HH_NEW_HULLS_SHEET";
-        static readonly string[] Boats = { "LeaseScow", "SeaKayak" };
+        const string BoatsVariable = "HH_NEW_HULLS_BOATS";
+        static readonly string[] AllBoats = { "LeaseScow", "SeaKayak", "OysterSkiff", "Canoe" };
+        /// <summary>The rocking row's sea: state 4 of 7, the oyster skiff's own limit (a moderate sea at
+        /// 3 of 7 barely moved the hulls on the first plate).</summary>
+        const float RockingSea01 = 4f / 7f;
+        /// <summary>The rocking row's heading, the engine seconds the sea runs before sampling, and the
+        /// sampling: <see cref="SeaSamples"/> instants <see cref="SeaSampleSeconds"/> apart, of which the
+        /// two nearest the crest (90 degrees) and the trough (270 degrees) of the hull's own rock are kept.</summary>
+        const float SeaHeading = 30f, SeaSettleSeconds = 3f, SeaSampleSeconds = 0.35f;
+        const int SeaSamples = 16;                   // 16 x 0.35 s spans a whole rock cycle and more
+        /// <summary>The largest single seek while the sea is moved on, game seconds.</summary>
+        const float SeaSubStepSeconds = 0.05f;
+        const float CrestPhase = 90f, TroughPhase = 270f;
+        const string SeaRow = "sea";
         static readonly float[] Headings = { 30f, 135f, 250f };
         const int TileW = 640, TileH = 400, Gap = 8;
         /// <summary>Clear water between the two hulls' sides, metres.</summary>
@@ -36,12 +51,13 @@ namespace HiddenHarbours.Tests.PlayMode
         const string DoryOwnerSkipper = "Assets/_Project/Data/Boats/Owners/ArsenaultLeo.asset";
 
         WharfNightStage _stage;
+        HiddenHarbours.Environment.EnvironmentService _env;
         readonly HashSet<GameObject> _before = new();
         readonly List<Object> _made = new();
         bool _loaded, _intro;
 
         static string Plates => Path.Combine(Directory.GetParent(Application.dataPath).FullName,
-            "artifacts/new-hulls-bake-1/plates");
+            "artifacts/new-hulls/plates");
 
         [UnitySetUp]
         public IEnumerator Snapshot()
@@ -54,6 +70,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator Restore()
         {
             Time.timeScale = 1f;
+            if (_env != null) { _env.DevForceSeaState = false; _env = null; }
+            if (GameServices.Clock != null) GameServices.Clock.TimeScale = 1f;
             foreach (var o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
             if (_stage != null) yield return _stage.TearDown();
@@ -76,7 +94,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator FourNewHulls_BesideTheDory_DayAndSunset()
+        public IEnumerator NewHulls_BesideTheDory_DayAndSunset_AndRockingInARaisedSea()
         {
             WharfNightStage.RequireAGraphicsDevice();
 #if UNITY_EDITOR
@@ -85,7 +103,9 @@ namespace HiddenHarbours.Tests.PlayMode
             var skipperB = Load<BoatOwnerDef>(DoryOwnerSkipper).Skipper;
             Assert.IsNotNull(skipperA, "a skipper to stand aboard"); Assert.IsNotNull(skipperB, "a skipper for the dory");
             var hulls = new List<BoatHullDef>();
-            foreach (string b in Boats) hulls.Add(Load<BoatHullDef>("Assets/_Project/Data/Boats/" + b + ".asset"));
+            string only = System.Environment.GetEnvironmentVariable(BoatsVariable);
+            string[] boats = string.IsNullOrEmpty(only) ? AllBoats : only.Split(',');
+            foreach (string b in boats) hulls.Add(Load<BoatHullDef>("Assets/_Project/Data/Boats/" + b + ".asset"));
 
             _intro = GameServices.OpeningCinematicRunning; _loaded = true;
             _stage = new WharfNightStage("StPeters", Plates);
@@ -139,15 +159,77 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
 
+            // The rocking row: noon, a raised sea, the hull and the dory at one heading, at her crest and trough.
+            yield return _stage.SetNight(12f);
+            _env = Object.FindFirstObjectByType<HiddenHarbours.Environment.EnvironmentService>();
+            Assert.IsNotNull(_env, "the region's environment, to raise the sea");
+            _env.DevSeaState01 = RockingSea01;
+            _env.DevForceSeaState = true;
+            foreach (BoatHullDef hull in hulls)
+            {
+                EventBus.Publish(new ActiveBoatChanged(hull.Id, hull.CameraWorldHeightMeters, hull.LengthMeters));
+                Vector2 bow = new Vector2(Mathf.Sin(SeaHeading * Mathf.Deg2Rad), Mathf.Cos(SeaHeading * Mathf.Deg2Rad));
+                Vector2 starboard = new Vector2(bow.y, -bow.x);
+                Vector2 doryAt = sea + starboard * (HalfBeam(hull) + HalfBeam(dory) + SideGapMeters);
+                var boat = Spawn(hull, skipperA, sea, SeaHeading);
+                var beside = Spawn(dory, skipperB, doryAt, SeaHeading);
+                yield return _stage.ReFrameOn((sea + doryAt) * .5f);
+                yield return RunTheSea(SeaSettleSeconds);
+                var motion = boat.GetComponentInChildren<BoatWaveMotion>();
+                Assert.IsNotNull(motion, hull.Id + ": no wave motion, so she cannot rock");
+                Vector3 vpBoat = _stage.Camera.WorldToViewportPoint(sea);
+                Vector3 vpMid = _stage.Camera.WorldToViewportPoint((sea + doryAt) * .5f);
+                float bestCrest = float.MaxValue, bestTrough = float.MaxValue, crestPhase = 0f, troughPhase = 0f;
+                var phases = new StringBuilder();
+                for (int s = 0; s < SeaSamples; s++)
+                {
+                    if (s > 0) yield return RunTheSea(SeaSampleSeconds);
+                    float phase = motion.RockPhaseDegrees;
+                    phases.Append(phase.ToString("0", CultureInfo.InvariantCulture)).Append(' ');
+                    float toCrest = Mathf.Abs(Mathf.DeltaAngle(phase, CrestPhase));
+                    float toTrough = Mathf.Abs(Mathf.DeltaAngle(phase, TroughPhase));
+                    int k = toCrest <= toTrough ? 0 : 1;      // the nearer of the two targets
+                    if (k == 0 ? toCrest >= bestCrest : toTrough >= bestTrough) continue;
+                    byte[] frame = _stage.Capture();
+                    if (k == 0) { bestCrest = toCrest; crestPhase = phase; } else { bestTrough = toTrough; troughPhase = phase; }
+                    string key = hull.Id + "|" + SeaRow + "|" + k;
+                    tiles[key + "|1x"] = Crop(frame, _stage.Width, _stage.Height, vpMid, 1);
+                    tiles[key + "|2x"] = Crop(frame, _stage.Width, _stage.Height, vpBoat, 2);
+                }
+                caption.AppendLine($"{hull.Id}|{SeaRow}: sea state {GameServices.Environment.Sample().SeaState01:0.00} " +
+                                   $"(forced {RockingSea01:0.00}); rocking {motion.IsRocking}; sampled phases {phases}; " +
+                                   $"kept crest {crestPhase:0} deg and trough {troughPhase:0} deg; hour {GameServices.Clock.HourOfDay:0.00}");
+                Assert.IsTrue(boat.IsPresented, hull.Id + " drew in the raised sea");
+                Object.DestroyImmediate(boat.gameObject); Object.DestroyImmediate(beside.gameObject);
+            }
+            _env.DevForceSeaState = false;
+
             string sheetPath = System.Environment.GetEnvironmentVariable(SheetVariable);
-            if (string.IsNullOrEmpty(sheetPath)) sheetPath = Path.Combine(Application.temporaryCachePath, Plates, "new-hulls-bake-1.png");
+            if (string.IsNullOrEmpty(sheetPath)) sheetPath = Path.Combine(Application.temporaryCachePath, Plates, "new-hulls.png");
             WriteSheet(sheetPath, hulls, hours, tiles);
             File.WriteAllText(Path.ChangeExtension(sheetPath, ".txt"), caption.ToString());
-            Debug.Log("[new-hulls-bake-1] sheet " + sheetPath + "\n" + caption);
+            Debug.Log("[new-hulls] sheet " + sheetPath + "\n" + caption);
 #else
             Assert.Ignore("Editor-authored plate");
             yield break;
 #endif
+        }
+
+        /// <summary>Move the sea on by <paramref name="seconds"/> of game time, in small seeks with a
+        /// rendered frame after each, so the hulls' rock (which reads the clock's flow, moved by a seek
+        /// as by the hour) follows it through its smoothing. Letting the clock run on wall time left the
+        /// first plate's sea at one phase: this fixture holds the clock at scale 0 for the hour's sake.</summary>
+        static IEnumerator RunTheSea(float seconds)
+        {
+            Time.timeScale = 1f;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(seconds / SeaSubStepSeconds));
+            for (int i = 0; i < steps; i++)
+            {
+                GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + seconds / steps);
+                yield return null;
+            }
+            Time.timeScale = 0f;
+            for (int i = 0; i < 2; i++) yield return null;
         }
 
         MooredBoat Spawn(BoatHullDef hull, CharacterVisualDef skipper, Vector2 at, float heading)
@@ -191,12 +273,14 @@ namespace HiddenHarbours.Tests.PlayMode
             return tile;
         }
 
-        /// <summary>One block per hull (top to bottom in <see cref="Boats"/> order); in each block one
-        /// row per heading, and the columns noon 1x, noon 2x, sunset 1x, sunset 2x.</summary>
+        /// <summary>One block per hull (top to bottom in the order loaded); in each block one row per
+        /// heading, with the columns noon 1x, noon 2x, sunset 1x, sunset 2x, and last the raised-sea row,
+        /// with the columns crest 1x, 2x, trough 1x, 2x.</summary>
         static void WriteSheet(string path, List<BoatHullDef> hulls, (string, float)[] hours,
                                Dictionary<string, Color32[]> tiles)
         {
-            int cols = hours.Length * 2, rows = hulls.Count * Headings.Length;
+            int perHull = Headings.Length + 1;
+            int cols = hours.Length * 2, rows = hulls.Count * perHull;
             int width = cols * TileW + (cols + 1) * Gap;
             int height = rows * TileH + (rows + 1) * Gap + (hulls.Count - 1) * Gap * 3;
             Assert.Less(height, 8000, "the sheet stays under 8000 px tall");
@@ -206,12 +290,14 @@ namespace HiddenHarbours.Tests.PlayMode
             int top = Gap;
             for (int b = 0; b < hulls.Count; b++)
             {
-                for (int r = 0; r < Headings.Length; r++)
+                for (int r = 0; r < perHull; r++)
                 {
                     for (int c = 0; c < cols; c++)
                     {
-                        string key = hulls[b].Id + "|" + Headings[r].ToString("000") + "|" + hours[c / 2].Item1 +
-                                     (c % 2 == 0 ? "|1x" : "|2x");
+                        string row = r < Headings.Length
+                            ? Headings[r].ToString("000") + "|" + hours[c / 2].Item1
+                            : SeaRow + "|" + (c / 2);
+                        string key = hulls[b].Id + "|" + row + (c % 2 == 0 ? "|1x" : "|2x");
                         if (!tiles.TryGetValue(key, out Color32[] tile)) continue;
                         int left = Gap + c * (TileW + Gap);
                         int bottom = height - top - TileH;   // texture rows run bottom-up

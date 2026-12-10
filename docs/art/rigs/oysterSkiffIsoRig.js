@@ -412,11 +412,12 @@
     for(let i=0;i<n;i++){ const a=2*Math.PI*i/n, a2=2*Math.PI*(i+1)/n, P=(r,t)=>v_add(c,v_add(v_mul(e1,r*Math.cos(t)),v_mul(e2,r*Math.sin(t))));
       face([P(ri,a),P(ro,a),P(ro,a2),P(ri,a2)],mat,b,db,nrm,tag); } }
 
+  const LINING_GAP = 0.006;                                            // m: the inside planking's after edge off the transom's plane
   const deckZ = (u) => sheerZ(u)-0.015;                               // the bow deck lies just under the rail cap
   (function build(){
     // ---- the shell: the flat bottom, the topsides in three bands, the inside, the rail cap ----
     for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG; SEC='hull';
-      face([skin(-1,u0,0,0.03),skin(-1,u1,0,0.03),skin(1,u1,0,0.03),skin(1,u0,0,0.03)],'bottom',-1.0,0,[0,0,-1]); }   // drawn in 3 cm under the chine: its edge does not peek past the boot
+      face([skin(-1,u0,0),skin(-1,u1,0),skin(1,u1,0),skin(1,u0,0)],'bottom',-1.0,0,[0,0,-1]); }   // out to the chine, no slot: through a slot beside it the sea is seen from below on the inside planking
     for(const side of [-1,1]){
       const out=[side,0.15,-0.2];
       for(let i=0;i<NSEG;i++){
@@ -424,8 +425,12 @@
         SEC='hull';
         for(let k=0;k<3;k++){ if(z0[k+1]-z0[k]<1e-6 && z1[k+1]-z1[k]<1e-6) continue;
           face([skinZ(side,u0,z0[k]),skinZ(side,u1,z1[k]),skinZ(side,u1,z1[k+1]),skinZ(side,u0,z0[k+1])],BAND_MAT[k],BAND_B[k],0,out); }
-        SEC='lining';
-        face([skinZ(side,u0,floorZ(u0),TH),skinZ(side,u1,floorZ(u1),TH),skin(side,u1,1,TH),skin(side,u0,1,TH)],'inner',-0.4,0,[-side,0,0.2]);
+        // THE INSIDE PLANKING. It stops at the bow deck's bulkhead (nothing under that deck is ever seen), and its after
+        // edge stands LINING_GAP off the transom's plane: an edge lying ON an outside plane is seen from outside the hull,
+        // and the bake then takes the face for outside surface and lets the sea draw on it inside the boat.
+        if(i<Math.round(U_FD*NSEG)){ SEC='lining';
+          const off=(p)=>i===0?[p[0],p[1]+LINING_GAP,p[2]]:p;
+          face([off(skinZ(side,u0,floorZ(u0),TH)),skinZ(side,u1,floorZ(u1),TH),skin(side,u1,1,TH),off(skin(side,u0,1,TH))],'inner',-0.4,0,[-side,0,0.2]); }
         SEC='cap';
         const s0=station(u0), s1=station(u1), zc0=capZ(u0), zc1=capZ(u1);
         const xo0=side*(s0.ws+0.015), xo1=side*(s1.ws+0.015), xi0=side*Math.max(0,s0.ws-CAP_W), xi1=side*Math.max(0,s1.ws-CAP_W);

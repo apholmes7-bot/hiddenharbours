@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc921807982d63243a7382a3fa1922d2, type: 3}
+  m_Name: CanoeIso
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatVisualDef
+  Id: visual.canoe_iso
+  Variant: 1
+  HullMesh: {fileID: 11400000, guid: 58de6646e4aa5f54392c10c5a1a89204, type: 2}
+  DesignWaterlineMeters: 0
+  Deck: {fileID: 11400000, guid: 373cebe3b8a8bd048b3b0a4f924fb9b2, type: 2}
+  Facings: []
+  ZeroHeadingDegrees: 0
+  FacingsAreCounterClockwise: 0
+  ArtBakeElevationDegrees: 40
+  SortingOrder: 1
+  RockGrid: []
+  RockFrameCount: 8
+  OarPort: []
+  OarStar: []
+  OarColumnCount: 10
+  OarPortMesh: {fileID: 0}
+  OarStarMesh: {fileID: 0}
+  OarSplash:
+    Enabled: 1
+    BladeReachMeters: 1.45
+    SplashReachMeters: 1.2
+    MinStrength: 0.35
+    SpeedShare: 0.35
+    SpeedForFullSplash: 2
+    CatchDropsMin: 3
+    CatchDropsMax: 8
+    DropletSpeed: 1.1
+    DropletLifetime: 0.4
+    DropletSize: 0.07
+    DropletVelocityRetain: 0.05
+    CatchFoamPuffs: 2
+    FoamPuffsPerSecond: 9
+    FoamLifetime: 1.6
+    FoamSize: 0.32
+    FoamStartAlpha: 0.75
+    FoamFadePower: 1.4
+    FoamSpreadFactor: 1.7
+    FoamScatterMeters: 0.12
+    FoamPushSpeed: 0.25
+    FoamVelocityRetain: 0.2
+    ReleaseDropsMin: 1
+    ReleaseDropsMax: 4
+    ReleaseDropletSpeed: 0.6
+    SwirlPuffs: 6
+    SwirlRadiusMeters: 0.13
+    SwirlSpinSpeed: 0.3
+    SwirlOpenShare: 0.35
+    SwirlLifetimeScale: 1.4
+    SwirlSizeScale: 0.55
+    RipplesAtCatch: 2
+    RipplesAtRelease: 1
+    RippleStaggerSeconds: 0.16
+    RippleEchoFade: 0.55
+    RippleStartRadius: 0.1
+    RippleEndRadius: 0.8
+    RippleLifetime: 1.4
+    RippleGentleSizeShare: 0.6
+    RippleStartAlpha: 0.5
+    RippleFadePower: 0.9
+    RippleSpreadEase: 2
+    RippleBandCentre: 0.82
+    RippleBandHalfWidth: 0.12
+    RippleColor: {r: 0.9, g: 0.95, b: 1, a: 1}
+    DripsPerSecond: 14
+    DripDecaySeconds: 0.3
+    DripSize: 0.035
+    DripScatterMeters: 0.12
+    DripRingScale: 0.3
+    DripRingLifetimeScale: 0.5
+    DripRingAlphaScale: 0.6
+    LifetimeJitter: 0.2
+    SizeJitter: 0.25
+    FoamPoolSize: 48
+    DropletPoolSize: 24
+    RipplePoolSize: 24
+    DripPoolSize: 16
+    FoamColor: {r: 0.92, g: 0.96, b: 1, a: 1}
+    DropletColor: {r: 0.95, g: 0.98, b: 1, a: 1}
+    SortingOrder: -1
+  Rowing:
+    Enabled: 1
+    GripInboardMeters: 0.55
+    LoomInboardMeters: 0.65
+    SeatLocalMeters: {x: 0, y: -0.76, z: 0.3056}
+    FootBraceLocalMeters: {x: 0.16, y: -1.48, z: 0.115}
+    LaybackDegrees: 6
+    ReachLeanMaxDegrees: 40
+    KneeClearanceMeters: 0.11
+    BodyClearanceMeters: 0.02
+    BodyClearLeanMaxDegrees: 12
+    BodyClearTwistMaxDegrees: 15
+    HandAboveKneeMeters: 0.2
+    HandAboveHipLineShareFromAhead: 0.13
+    LoomHalfThicknessMeters: 0.055
+    LoomClearanceMeters: 0.02
+    RestBladeDipDegrees: 17
+    RestSlumpDegrees: 8
+    RestBreathDegrees: 1.5
+    RestBreathSeconds: 4
+    RestHandAlongThigh: 0.86
+    RestHandAboveThighMeters: 0.07
+    RockLevelling: 1
+    RockLevelReachMeters: 1.45
+    BladeFloorMeters: 0.2
+  OarStow:
+    Enabled: 1
+    SweepDegrees: -95
+    DipDegrees: 0
+    PortLockLocalMeters: {x: -0.38, y: -0.33, z: 0.363}
+    CameraLiftMeters: 0.15
+  MotorLower: []
+  MotorUpper: []
+  MotorColumnCount: 9
+  MotorMaxSteerDegrees: 30
+  MotorVariant: 0
+  MotorFit: 0
+  MotorMesh: {fileID: 0}
+  MotorMeshFitmentOffsetMeters: {x: 0, y: 0, z: 0}
+  MotorFitMesh: {fileID: 0}
+  Tiller:
+    Enabled: 0
+    SeatLocalMeters: {x: 0, y: 0, z: 0}
+    PortFootBraceLocalMeters: {x: 0, y: 0, z: 0}
+    StarboardFootBraceLocalMeters: {x: 0, y: 0, z: 0}
+    SeatedState: 
+    FloorOriginLocalMeters: {x: 0, y: 0, z: 0}
+    FacingDeckBearingDegrees: 0
+    TillerGripAtRestLocalMeters: {x: 0, y: 0, z: 0}
+    IdleLeanDegrees: 0
+    SitUpPerThrottleDegrees: 0
+    BreathDegrees: 0
+    BreathSeconds: 4.5
+    RestHandAlongThigh: 0
+    RestHandAboveThighMeters: 0
+    ReachLeanMaxDegrees: 0
+    BodyClearanceMeters: 0
+    BodyClearLeanMaxDegrees: 0
+    BodyClearTwistMaxDegrees: 0
+    LookIntoTurnDegrees: 0
+    HeadLookIntoTurnDegrees: 0
+    GirthSlideMaxMeters: 0
+  HelmBarMesh: {fileID: 0}
+  MotorRockRollDegrees: 3.4
+  MotorRockPitchDegrees: 1.9
+  MotorRockHeavePixels: 1.3
+  MotorMountLocalMeters: {x: 0, y: -3.53, z: 0.72}
+  PilotStance: 0
+  OarsPilotDeckBearingDegrees: 180
+  SeatedHelmState: 
+  SeatedHelmFloorOrigin: {x: 0, y: 0, z: 0}
+  Interior: {fileID: 0}
+  CabinLightSwitches: []

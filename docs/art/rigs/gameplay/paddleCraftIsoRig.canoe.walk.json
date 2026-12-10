@@ -5,14 +5,14 @@
  "hull": "canoe",
  "label": "CANOE",
  "kind": "open",
- "derivedFromRigSha256": "730d3b1d98be8c2f464e2bdbafc97c03b2a9bebf351b344d3b0cd17105cb7503",
+ "derivedFromRigSha256": "617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608",
  "authoring": "Written by the rig: PaddleCraftIso.byId('canoe').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 4.9,
  "beam_m": 0.9,
  "DWL": 0.13,
- "cockpitZ": 0.03,
+ "cockpitZ": 0.05,
  "cell": {
   "W": 192,
   "H": 164,
@@ -79,7 +79,7 @@
    {
     "id": "bottom",
     "cut": "deck",
-    "z": 0.03,
+    "z": 0.05,
     "poly": [
      [
       0.02,
@@ -195,7 +195,7 @@
      ]
     ],
     "holes": [],
-    "note": "her bottom along the centreline, stern seat to bow seat and a little past each: 3.116 m long, 0.2 m of centre room. Whole: the seats (0.22 m over the bottom), the thwart and the yoke (0.295 m) cross it and are stepped over, under stepTol. A figure keeps to her centreline, as anyone does in a canoe."
+    "note": "her bottom along the centreline, stern seat to bow seat and a little past each: 3.116 m long, 0.2 m of centre room. Whole: the seats (0.2 m over the bottom), the thwart and the yoke (0.275 m) cross it and are stepped over, under stepTol. A figure keeps to her centreline, as anyone does in a canoe."
    }
   ]
  },
@@ -209,7 +209,7 @@
   "pilot": {
    "x": 0,
    "y": -1.05,
-   "z": 0.03
+   "z": 0.05
   },
   "seats": [
    {
@@ -306,7 +306,7 @@
    "reach": {
     "x": 0,
     "y": -1.05,
-    "z": 0.03
+    "z": 0.05
    },
    "area": "bottom",
    "seat": {
@@ -317,7 +317,7 @@
    "stand": {
     "x": 0,
     "y": -1.05,
-    "z": 0.03
+    "z": 0.05
    },
    "waitsOn": [
     "sit",
@@ -338,7 +338,7 @@
    "reach": {
     "x": 0,
     "y": 0.6,
-    "z": 0.03
+    "z": 0.05
    },
    "area": "bottom",
    "seat": {
@@ -379,7 +379,7 @@
    "id": "gunwales",
    "of": "area",
    "z": 0.34,
-   "reason": "the gunwales: 0.31 m over the bottom and 0.21 m over the water. Stepped over to board, never stood on. She has no ladder: a swimmer comes aboard over them (ladderOn).",
+   "reason": "the gunwales: 0.29 m over the bottom and 0.21 m over the water. Stepped over to board, never stood on. She has no ladder: a swimmer comes aboard over them (ladderOn).",
    "waitsOn": [
     "ladderOn"
    ]
@@ -387,7 +387,7 @@
   {
    "id": "ends",
    "of": "area",
-   "z": 0.03,
+   "z": 0.05,
    "reason": "beyond each seat she draws in under her end deck: no centre point fits."
   },
   {
@@ -398,7 +398,7 @@
     "y": -1.5,
     "z": 0.25
    },
-   "reason": "the stern seat, caned, 0.22 m over the bottom: the steering paddler’s place (anchors.helm). Sitting waits on sit, the stroke on paddle.",
+   "reason": "the stern seat, caned, 0.2 m over the bottom: the steering paddler’s place (anchors.helm). Sitting waits on sit, the stroke on paddle.",
    "waitsOn": [
     "sit",
     "paddle"

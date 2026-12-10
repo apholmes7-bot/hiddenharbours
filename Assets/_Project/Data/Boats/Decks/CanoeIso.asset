@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.canoe_iso
+  SourceSidecar: docs/art/rigs/gameplay/paddleCraftIsoRig.canoe.walk.json
+  SourceRig: docs/art/rigs/paddleCraftIsoRig.js
+  DerivedFromRigSha256: 617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608
+  LoaMeters: 4.9
+  Areas:
+  - Id: bottom
+    Kind: 0
+    Outline:
+    - {x: 0.02, y: -1.558}
+    - {x: 0.085, y: -1.318}
+    - {x: 0.1, y: -1.079}
+    - {x: 0.1, y: -0.839}
+    - {x: 0.1, y: -0.599}
+    - {x: 0.1, y: -0.36}
+    - {x: 0.1, y: -0.12}
+    - {x: 0.1, y: 0.12}
+    - {x: 0.1, y: 0.36}
+    - {x: 0.1, y: 0.599}
+    - {x: 0.1, y: 0.839}
+    - {x: 0.1, y: 1.079}
+    - {x: 0.085, y: 1.318}
+    - {x: 0.02, y: 1.558}
+    - {x: -0.02, y: 1.558}
+    - {x: -0.085, y: 1.318}
+    - {x: -0.1, y: 1.079}
+    - {x: -0.1, y: 0.839}
+    - {x: -0.1, y: 0.599}
+    - {x: -0.1, y: 0.36}
+    - {x: -0.1, y: 0.12}
+    - {x: -0.1, y: -0.12}
+    - {x: -0.1, y: -0.36}
+    - {x: -0.1, y: -0.599}
+    - {x: -0.1, y: -0.839}
+    - {x: -0.1, y: -1.079}
+    - {x: -0.085, y: -1.318}
+    - {x: -0.02, y: -1.558}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 0.05}
+    HeightResidualMax: 0
+    Bounds: {x: -0.1, y: -1.558, z: 0.1, w: 1.558}
+  Cleats:
+  - Id: bow_1
+    Type: eye
+    PositionMeters: {x: 0, y: 2.15, z: 0.5831}
+  - Id: stern_1
+    Type: eye
+    PositionMeters: {x: 0, y: -2.15, z: 0.5831}
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0, y: -1.5, z: 0.25}
+  HelmStationSource: anchors.helm
+  WalkCenter: {x: 0, y: 0}
+  WalkHalfExtents: {x: 0.1, y: 1.558}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []
