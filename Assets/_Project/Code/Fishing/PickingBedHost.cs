@@ -96,8 +96,9 @@ namespace HiddenHarbours.Fishing
             GameObject go = child != null ? child.gameObject : new GameObject(bed.Id);
             if (child == null) go.transform.SetParent(transform, false);
             go.transform.localPosition = new Vector3(bed.Position.x, bed.Position.y, 0f);
-            go.transform.localScale = bed.HasMarker
-                ? new Vector3(bed.MarkerScale, bed.MarkerScale, 1f) : Vector3.one;
+            // Bed art is drawn at its own pixel size (one pixel size on screen); the marker scale sizes the stand-in.
+            float scale = bed.MarkerDrawScale;
+            go.transform.localScale = new Vector3(scale, scale, 1f);
 
             SpriteRenderer marker = null;
             if (bed.HasMarker)

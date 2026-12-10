@@ -19,7 +19,8 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <summary>
     /// <b>The picking beds, photographed</b>: an explicitly requested GPU evidence run
     /// (<c>-pickingBedPlates &lt;folder&gt;</c>; CI has no graphics device and skips it). For every placed bed:
-    /// bare at a midday low water with the player standing at it, covered near a midday high water, and bare at
+    /// bare at a midday low water with the player standing at it, covered near a midday high water, just covered
+    /// at a midday mid tide (the water's edge over the bed), and bare at
     /// a night low water; a bed with its own art also picked down at that midday low water to its part-picked
     /// and bare pictures; plus one wide plate of the walk from the west trail foot at a midday low water. Each
     /// plate has a text file beside it with the hour, the water level and what the interact press would do.
@@ -31,6 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const int WideReferenceHeight = 900;
         const float BareMarginMetres = 0.15f;
         const float CoveredMarginMetres = 0.6f;
+        const float EdgeMarginMetres = 0.25f;
         const double ScanStepSeconds = 60d;
         const int ScanDays = 15;
         static readonly Vector2 WestTrailFoot = new Vector2(25f, -81f);
@@ -143,6 +145,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     ("low-day", Find(env, start, perDay, t => env.WaterLevelAt(t) < bed.UncoveredBelowMetres - BareMarginMetres, 11f, 15f)),
                     ("high-day", Find(env, start, perDay, t => env.WaterLevelAt(t) > bed.UncoveredBelowMetres + CoveredMarginMetres, 10f, 16f)),
+                    ("mid-day", Find(env, start, perDay, t => env.WaterLevelAt(t) > bed.UncoveredBelowMetres
+                        && env.WaterLevelAt(t) < bed.UncoveredBelowMetres + EdgeMarginMetres, 10f, 16f)),
                     ("low-night", Find(env, start, perDay, t => env.WaterLevelAt(t) < bed.UncoveredBelowMetres - BareMarginMetres, 22f, 26.5f)),
                 };
                 foreach (var shot in shots)

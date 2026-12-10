@@ -33,12 +33,13 @@ namespace HiddenHarbours.Fishing
                  "Full At Or Above; an empty bed (none left) always reads bare.")]
         [Range(0f, 1f)] public float BareAtOrBelowFraction = 0.25f;
 
-        [Header("Stand-in look and how the marker sits (used by the bed art too)")]
+        [Header("Stand-in look and how the marker sits (material and sorting are used by the bed art too)")]
         [Tooltip("Stand-in drawn when the bed has no Full Sprite (an existing shore-plant sprite).")]
         public Sprite MarkerSprite;
         [Tooltip("Optional material for the marker. Empty uses the renderer's default sprite material.")]
         public Material MarkerMaterial;
-        [Tooltip("Uniform scale of the marker sprite.")]
+        [Tooltip("Uniform scale of the stand-in marker sprite. The bed's own state art is always drawn at its " +
+                 "own pixel size, so it keeps one pixel size with the shore around it.")]
         [Min(0f)] public float MarkerScale = 1f;
         [Tooltip("Sorting order while the tide covers the bed (under the water surface, like submerged weed).")]
         public int MarkerSortingOrderCovered;
@@ -50,6 +51,10 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>True when the bed can be shown: a picture (state art or stand-in) and a positive, finite scale.</summary>
         public bool HasMarker => (HasStateLook || MarkerSprite != null) && Positive(MarkerScale);
+
+        /// <summary>The scale the bed's picture is drawn at: native (1) for state art, so its pixels match the
+        /// shore's; <see cref="MarkerScale"/> for the stand-in; 1 when nothing is drawn.</summary>
+        public float MarkerDrawScale => HasStateLook || !HasMarker ? 1f : MarkerScale;
 
         /// <summary>The thresholds make sense: both in 0..1 and bare strictly below full.</summary>
         public bool HasValidLookTuning => BareAtOrBelowFraction >= 0f && FullAtOrAboveFraction <= 1f

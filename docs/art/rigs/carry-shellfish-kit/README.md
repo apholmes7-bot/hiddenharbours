@@ -123,10 +123,14 @@ crate's 115 unchanged.
 
 ## In the game
 
-- **Beds: not in the game yet.** Placed alone, one 2 m piece reads as a hard-edged rectangle, so the bed pictures are
-  not imported and will be redrawn with ragged edges. The game's bed look rule is ready for them: `PickingBedDef`
-  `FullSprite` / `PartPickedSprite` / `BareSprite` with thresholds `FullAtOrAboveFraction` and
-  `BareAtOrBelowFraction`; until those are set, the shipped beds draw their stand-in.
+- **Beds: in the game, redrawn as ragged patches.** The 18 pictures under `Shore/ShellfishBeds/` (with
+  `shellfishBeds.js` and the two bed sidecars) are imported. Each placed St Peters bed names one variant in its
+  `PickingBedDef` (`FullSprite` / `PartPickedSprite` / `BareSprite`, thresholds `FullAtOrAboveFraction` 0.75 and
+  `BareAtOrBelowFraction` 0.25): ledge bench mussels A, west ledge mussels B, west trail mussels C, west trail oysters A.
+  The art draws at its own pixel size (the Def's `MarkerScale` sizes only the stand-in). The two bar-head beds have no
+  picture and stay unplaced. The kit's shared files (`bake.cjs`, `solid.js`, `lib/plan.cjs`, `containers.js`,
+  `sources.json`, the contract and the contact sheet) are main's older pass: re-baking the beds from here needs the
+  redraw pass of those files too.
 - **Containers.** `Data/Boats/Containers/FishTray.asset` (`container.fish_tray`, extended), `ClamTote.asset`
   (`container.clam_tote`) and `LobsterCrate.asset` (`container.lobster_crate`) carry the hands, capacity, weights,
   grips and standing pictures. The set-piece rows and their identity fixtures are not imported: the containers and beds
