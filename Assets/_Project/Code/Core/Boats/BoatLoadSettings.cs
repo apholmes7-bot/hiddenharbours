@@ -88,10 +88,11 @@ namespace HiddenHarbours.Core
                  "The displaced sea keeps her deck dry its own way and does not read this.")]
         [Min(0f)] public float FlatSeaDeckClearanceMeters;
 
-        [Tooltip("How many drawn frames she must have been afloat on the flat sea before the flat sea " +
-                 "draws her load (lowered and cut). Covers a region's first frames, before its displaced " +
-                 "sea has come up, and a hull just refloated: neither flashes a cut. 0 = at once.")]
-        [Min(0)] public int FlatSeaSettleFrames;
+        [Tooltip("How long (unscaled seconds) she must have been afloat on the flat sea before the flat " +
+                 "sea draws her load (lowered and cut). Covers a region's first moments, before its " +
+                 "displaced sea has come up, and a hull just refloated: neither flashes a cut. Counted in " +
+                 "real time, so the frame rate does not change it. Picture only. 0 = at once.")]
+        [Min(0f)] public float FlatSeaSettleSeconds;
 
         [Tooltip("Stern-down trim per metre of load sink (degrees, drawn as bow-up pitch). A deck load " +
                  "rides aft on a working boat. 0 = she sinks level.")]
@@ -104,7 +105,7 @@ namespace HiddenHarbours.Core
                  "exponential lag) — a pot set down settles her, it does not snap her. Picture only.")]
         [Min(0f)] public float DraftResponseSeconds;
 
-        // A pot's mass is not here: it is PotStackDef.PotMassKg, the one trap mass in data.
+        // A pot's mass is not here: each trap owns its own (TrapDef.MassKg).
         [Header("What weighs")]
         [Tooltip("What a litre of fuel in her tank weighs as load, kg. SHIPPED AT 0 (fuel not counted): " +
                  "every powered hull starts brim-full, so any weight here makes no powered boat ever " +
@@ -134,7 +135,7 @@ namespace HiddenHarbours.Core
             DraftStrength = 9f,
             MaxSinkFractionOfDraught = 0.45f,
             FlatSeaDeckClearanceMeters = 0.05f,
-            FlatSeaSettleFrames = 30,
+            FlatSeaSettleSeconds = 0.5f,
             SternTrimDegreesPerMetreSink = 10f,
             MaxSternTrimDegrees = 2f,
             DraftResponseSeconds = 1.5f,

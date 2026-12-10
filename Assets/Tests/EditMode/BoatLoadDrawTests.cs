@@ -90,13 +90,12 @@ namespace HiddenHarbours.Tests.EditMode
             _spawned.Clear();
         }
 
-        static int SettleFrames => GameServices.BoatLoad.FlatSeaSettleFrames;
+        static float SettleSeconds => GameServices.BoatLoad.FlatSeaSettleSeconds;
+        // A step of a tenth of the settle time: nine of them stay short of it whatever the float sum does.
+        static float Step => SettleSeconds / 10f;
 
-        // Drive past the settle frames: the drive that first draws her load on the flat face.
-        static void DriveSettled(MeshHullDriver driver)
-        {
-            for (int i = 0; i <= SettleFrames; i++) driver.Drive();
-        }
+        // One drive that passes the whole settle time: the drive that first draws her load on the flat face.
+        static void DriveSettled(MeshHullDriver driver) => driver.Drive(SettleSeconds);
 
         (MeshHullDriver driver, RecordingRenderer renderer, BoatLoadAboard ledger, Afloat afloat) Rig(
             float kg, float deckHeight = LobsterDeck, bool bindAfloat = true)
@@ -228,27 +227,55 @@ namespace HiddenHarbours.Tests.EditMode
 
             driver.BindAfloat(afloat);
             aground.HasReading = false;   // the tide comes back
-            for (int i = 0; i < SettleFrames; i++)
+            for (int i = 0; i < 9; i++)
             {
-                driver.Drive();
-                AssertDrawnWhole(driver, renderer, $"refloated frame {i}: still settling");
+                driver.Drive(Step);
+                AssertDrawnWhole(driver, renderer, $"refloated step {i}: still settling");
             }
-            driver.Drive();
+            driver.Drive(SettleSeconds);
             Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f), "afloat and settled: her load is drawn");
         }
 
         [Test]
         public void ARegionsFirstFrames_DrawHerWhole_UntilSettled()
         {
-            Assert.That(SettleFrames, Is.GreaterThan(0), "the shipped policy waits before it cuts");
+            Assert.That(SettleSeconds, Is.GreaterThan(0f), "the shipped policy waits before it cuts");
             var (driver, renderer, _, _) = Rig(4000f);
-            for (int i = 0; i < SettleFrames; i++)
+            for (int i = 0; i < 9; i++)
             {
-                driver.Drive();
-                AssertDrawnWhole(driver, renderer, $"frame {i}: the displaced sea may not be up yet");
+                driver.Drive(Step);
+                AssertDrawnWhole(driver, renderer, $"step {i}: the displaced sea may not be up yet");
             }
-            driver.Drive();
+            driver.Drive(SettleSeconds);
             Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f));
+        }
+
+        [Test]
+        public void TheSettle_IsTime_NotFrames()
+        {
+            // A fast frame rate does not cut her sooner: a thousand drives that add up to under the settle
+            // time still draw her whole, and the time passing is what settles her.
+            var (driver, renderer, _, _) = Rig(4000f);
+            float tiny = SettleSeconds / 2000f;
+            for (int i = 0; i < 1000; i++) driver.Drive(tiny);
+            AssertDrawnWhole(driver, renderer, "a thousand frames in half the settle time");
+            Assert.That(driver.FlatAfloatSeconds, Is.LessThan(SettleSeconds));
+            driver.Drive(SettleSeconds);
+            Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f), "the time has passed");
+        }
+
+        [Test]
+        public void Disabled_SheTakesHerCutWithHer()
+        {
+            var (driver, renderer, _, _) = Rig(4000f);
+            DriveSettled(driver);
+            Assert.That(renderer.FlatSeaCutMeters, Is.GreaterThan(0f), "laden and settled: cut");
+            typeof(MeshHullDriver).GetMethod("OnDisable",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(driver, null);   // EditMode does not run the lifecycle: call it as the engine would
+            Assert.That(renderer.FlatSeaCutMeters, Is.EqualTo(0f), "no stale cut (nor its variant) on a disabled hull");
+            Assert.That(driver.FlatSeaCutDrawnMeters, Is.EqualTo(0f));
+            Assert.That(driver.FlatAfloatSeconds, Is.EqualTo(0f), "re-enabled, she settles again");
         }
 
         [Test]

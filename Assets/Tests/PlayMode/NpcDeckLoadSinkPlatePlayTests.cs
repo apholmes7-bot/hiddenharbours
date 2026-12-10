@@ -24,8 +24,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private const string DayPath = "Assets/_Project/Data/Traps/StpLandryMoniquePotDay.asset";
         private const float NoonHour = 12f;
         private const int Seed = 1234;
-        // Frames given to each shot: past the flat sea's afloat settle frames, with the eased sink re-started at rest.
-        private const int ExtraSettleFrames = 10;
+        // Each shot waits out the flat sea's settle (unscaled seconds) plus this, with the eased sink re-started
+        // at rest, then a few frames so the settled pose is the one drawn.
+        private const float ExtraSettleSeconds = 0.25f;
+        private const int PostFrames = 3;
         private const float CropWidthMeters = 13f, CropHeightMeters = 9f;
 
         private WharfNightStage _stage;
@@ -90,7 +92,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 ledger.Resolve();
                 if (_stage.Camera == null) yield return _stage.FrameOn(at);
                 else yield return _stage.ReFrameOn(at);
-                for (int i = 0; i < GameServices.BoatLoad.FlatSeaSettleFrames + ExtraSettleFrames; i++)
+                float until = Time.unscaledTime + GameServices.BoatLoad.FlatSeaSettleSeconds + ExtraSettleSeconds;
+                for (int i = 0; Time.unscaledTime < until || i < PostFrames; i++)
                 {
                     _stacks.Tick(day, t, false);
                     yield return null;
@@ -100,7 +103,7 @@ namespace HiddenHarbours.Tests.PlayMode
                           $"ledger {ledger.LoadKg:0} kg, sink {ledger.Effect.SinkMeters * 100f:0.0} cm, trim " +
                           $"{ledger.Effect.TrimDegrees:0.00} deg, drawn sink {driver.LoadSinkMeters * 100f:0.0} cm, " +
                           $"ride {driver.DrawnRideMeters:0.000} m, flat cut {driver.FlatSeaCutDrawnMeters:0.000} m, " +
-                          $"afloat {driver.ReadsAfloat()} for {driver.FlatAfloatFrames} frames");
+                          $"afloat {driver.ReadsAfloat()} for {driver.FlatAfloatSeconds:0.00} s");
                 Assert.AreEqual(published != null ? published.DeckLoadKg : 0f, ledger.LoadKg, 1e-3f,
                                 $"{tag}: the ledger weighs what she publishes");
                 crops[s] = Crop(_stage.Capture(), at);

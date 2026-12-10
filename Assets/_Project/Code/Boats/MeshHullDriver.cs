@@ -104,15 +104,16 @@ namespace HiddenHarbours.Boats
         // controller (measured the water under her) and her tide ride (not dried out in her berth),
         // found on this root at Configure; a test binds its own.
         private readonly List<IHullAfloat> _afloat = new List<IHullAfloat>(2);
-        private int _flatAfloatFrames;
+        private float _flatAfloatSeconds;
         private float _flatSeaCutDrawnMeters;
 
         /// <summary>The flat sea's cut this driver asked for on its last <see cref="Drive"/>, metres up
         /// from the keel (0 = drawn whole). For tests and debug reads.</summary>
         public float FlatSeaCutDrawnMeters => _flatSeaCutDrawnMeters;
 
-        /// <summary>How many drives in a row she has read afloat on the flat sea (tests, debug).</summary>
-        public int FlatAfloatFrames => _flatAfloatFrames;
+        /// <summary>How long she has read afloat on the flat sea without a break, unscaled seconds
+        /// (tests, debug).</summary>
+        public float FlatAfloatSeconds => _flatAfloatSeconds;
 
         /// <summary>Her deck line as configured, metres (tests, debug).</summary>
         public float DeckHeightMeters => _deckHeightMeters;
@@ -349,7 +350,7 @@ namespace HiddenHarbours.Boats
             if (load != null) _load = load;
             _loadSinkMeters = 0f;
             _loadTrimDegrees = 0f;
-            _flatAfloatFrames = 0;
+            _flatAfloatSeconds = 0f;
             var afloat = GetComponents<IHullAfloat>();
             for (int i = 0; i < afloat.Length; i++) BindAfloat(afloat[i]);
         }
@@ -401,9 +402,26 @@ namespace HiddenHarbours.Boats
             return Mathf.Min(loadSinkMeters, Mathf.Max(0f, deckHeightMeters - Mathf.Max(0f, clearanceMeters)));
         }
 
+        /// <summary>
+        /// Leaving the scene or switched off, she takes her flat-sea cut with her: the renderer's cut (and
+        /// with it the cut's shader variant) goes back to 0, so a hull re-enabled on the displaced sea, or
+        /// one that is never driven again, cannot keep a stale cut. The afloat run starts again.
+        /// </summary>
+        private void OnDisable()
+        {
+            _flatAfloatSeconds = 0f;
+            _flatSeaCutDrawnMeters = 0f;
+            if (_renderer != null && !(_renderer is Object o && o == null)) _renderer.FlatSeaCutMeters = 0f;
+        }
+
         /// <summary>One pose push — the LateUpdate body, callable directly so EditMode tests (where
-        /// the player loop does not run) can drive the exact production path.</summary>
-        public void Drive()
+        /// the player loop does not run) can drive the exact production path. The flat sea's afloat
+        /// run is counted in this frame's unscaled seconds (picture only).</summary>
+        public void Drive() => Drive(Time.unscaledDeltaTime);
+
+        /// <summary>One pose push with the flat sea's afloat run advanced by
+        /// <paramref name="unscaledDeltaSeconds"/> (a test or plate states the time it means to pass).</summary>
+        public void Drive(float unscaledDeltaSeconds)
         {
             if (_renderer == null || _visual == null) return;
 
@@ -465,12 +483,14 @@ namespace HiddenHarbours.Boats
             float flatCut = 0f;
             // The flat sea draws her load only on a POSITIVE reading that she is afloat on it: the
             // displaced sea off, a source saying she floats (none saying aground or dried out), held for
-            // the policy's settle frames. A region's first frames before its displaced sea comes up, a
+            // the policy's settle time (unscaled seconds, so a slow frame rate or a paused game clock waits
+            // the same wall-clock beat). A region's first frames before its displaced sea comes up, a
             // hull aground, and one dried out in her berth all draw her whole, exactly as unladen.
             bool flatAfloat = !DisplacedSea.IsActive && ReadsAfloat();
-            if (!flatAfloat) _flatAfloatFrames = 0;
-            else if (_flatAfloatFrames < int.MaxValue) _flatAfloatFrames++;
-            bool flatSettled = flatAfloat && _flatAfloatFrames > GameServices.BoatLoad.FlatSeaSettleFrames;
+            float settleSeconds = GameServices.BoatLoad.FlatSeaSettleSeconds;
+            if (!flatAfloat) _flatAfloatSeconds = 0f;
+            else if (_flatAfloatSeconds < settleSeconds) _flatAfloatSeconds += Mathf.Max(0f, unscaledDeltaSeconds);
+            bool flatSettled = flatAfloat && _flatAfloatSeconds >= settleSeconds;
             if (DisplacedSea.IsActive)
             {
                 float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters + _loadSinkMeters,

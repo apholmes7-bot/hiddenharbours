@@ -24,7 +24,7 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// <b>A laden boat, measured and pictured.</b> A standard lobster boat at 0, 25 and 125 traps of
-    /// <see cref="DeckLoadWeight"/> (each one lobster pot at <c>PotStackDef.PotMassKg</c>, 32 kg as shipped), the rowed dory empty and at her heaviest realistic load
+    /// <see cref="DeckLoadWeight"/> (each one lobster pot at its trap's <c>TrapDef.MassKg</c>, 32 kg as shipped), the rowed dory empty and at her heaviest realistic load
     /// (8 traps and a full hold), and the 2.5 t inshore boat at 0, 75 and 125 traps (the small decked hull
     /// the draft curve must never drown; pictured on a second sheet, <c>HH_BOAT_LOAD_SMALL_PNG</c>), each driven
     /// through her real <see cref="BoatController"/> force pass on a glass sea with no wind and no tide,
@@ -50,6 +50,7 @@ namespace HiddenHarbours.Tests.PlayMode
     {
         const string LobsterPath = "Assets/_Project/Data/Boats/LobsterBoat.asset";
         const string DoryPath = "Assets/_Project/Data/Boats/Dory.asset";
+        const string LobsterTrapPath = "Assets/_Project/Data/Traps/LobsterTrap.asset";
         // The inshore boat (2.5 t, 8.6 m): the small decked hull the draft curve must never drown.
         const string InshorePath = "Assets/_Project/Data/Boats/LobsterInshoreOpenNorthumberland.asset";
         // The fixed sea time every shot is taken at (the drawn sink is given ShotSettleSeconds to arrive),
@@ -60,6 +61,8 @@ namespace HiddenHarbours.Tests.PlayMode
         // The player's hull collider, as PersistentCoreBuilder builds it (every owned hull shares it).
         static readonly Vector2 PlayerHullCapsule = new Vector2(1.7f, 4.0f);
         const int ArtPxPerMetre = 32;
+        // A bound on waiting out the flat sea's settle, past the settle itself (a stalled frame is not a hang).
+        const float MaxSettleWaitSeconds = 10f;
         const float ChangedThreshold = 0.07f;
         const int SeaRunRows = 6;   // the sea starts where the boat changes nothing for this many rows
         const int TileW = 1400, TileH = 640, LabelH = 120, Glyph = 4;
@@ -321,7 +324,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     // frames, not Drive() calls: the drawer's pose (heave, cut plane) reaches the GPU in the
                     // hull renderer's own LateUpdate, so a Drive() called here would set values nothing posts
                     // before the render below (the first shoot of this gate showed exactly that: trim only).
-                    for (int k = 0; k <= GameServices.BoatLoad.FlatSeaSettleFrames + 1; k++) yield return null;
+                    // The settle is unscaled seconds: wait them out (bounded), then two more frames so the
+                    // settled pose is the one posted.
+                    float settleUntil = Time.unscaledTime + GameServices.BoatLoad.FlatSeaSettleSeconds + MaxSettleWaitSeconds;
+                    while (driver.FlatAfloatSeconds < GameServices.BoatLoad.FlatSeaSettleSeconds && !wantDisplaced &&
+                           Time.unscaledTime < settleUntil)
+                        yield return null;
+                    yield return null;
+                    yield return null;
                     bridge.SendMessage("Update");
                     PushUniforms.Invoke(surface, null);
                     if (displaced != null && displaced.Displaced) SyncDisplaced.Invoke(displaced, new object[] { false });
@@ -331,8 +341,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (!wantDisplaced)
                     {
                         string gate = string.Format(CultureInfo.InvariantCulture,
-                            "flat gate {0}: afloat={1} frames={2} settle={3} loadSink={4:0.000} deck={5:0.000} cut={6:0.000}",
-                            c.Label, driver.ReadsAfloat(), driver.FlatAfloatFrames, GameServices.BoatLoad.FlatSeaSettleFrames,
+                            "flat gate {0}: afloat={1} for {2:0.00} s settle={3:0.00} s loadSink={4:0.000} deck={5:0.000} cut={6:0.000}",
+                            c.Label, driver.ReadsAfloat(), driver.FlatAfloatSeconds, GameServices.BoatLoad.FlatSeaSettleSeconds,
                             driver.LoadSinkMeters, driver.DeckHeightMeters, driver.FlatSeaCutDrawnMeters);
                         notes.AppendLine(gate);
                         Debug.Log("[boat-load-feel] " + gate);
@@ -691,7 +701,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 tank.Configure(hull);
                 tank.Deliver(hull.FuelCapacityLitres);   // brim-full, as she starts (fuel weighs nothing as shipped)
             }
-            if (c.Traps > 0) go.AddComponent<DeckLoadWeight>().Set(c.Traps);   // each at the pot stack's mass (the one trap mass in data)
+            if (c.Traps > 0) go.AddComponent<DeckLoadWeight>().Set(c.Traps,
+                    AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.TrapDef>(LobsterTrapPath).MassKg);   // the trap's own mass
             if (c.FullHold)
             {
                 var hold = go.AddComponent<ShipHold>();

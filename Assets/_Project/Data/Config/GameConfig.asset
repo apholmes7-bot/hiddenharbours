@@ -364,7 +364,7 @@ MonoBehaviour:
     DraftStrength: 9
     MaxSinkFractionOfDraught: 0.45
     FlatSeaDeckClearanceMeters: 0.05
-    FlatSeaSettleFrames: 30
+    FlatSeaSettleSeconds: 0.5
     SternTrimDegreesPerMetreSink: 10
     MaxSternTrimDegrees: 2
     DraftResponseSeconds: 1.5

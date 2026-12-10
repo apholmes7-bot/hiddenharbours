@@ -128,7 +128,9 @@ Shader "HiddenHarbours/IsoFacet"
         // multi_compile_local for the same stripping reason as the set above (runtime materials).
         // It combines with HH_LEVEL_GATE (a laden hull with a room); never with HH_FIGURE (a figure
         // is never cut by this line), whose variant compiles it out regardless.
-        #pragma multi_compile_local _ HH_FLAT_SEA_CUT
+        // The pragma is declared in the FACET pass only (below), not here: the guard and reflection
+        // passes never read the cut, so declaring it here would double their variants for nothing.
+        // Cost: the facet pass compiles 3 x 2 = 6 variants instead of 3; the other two passes keep 3.
 
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
@@ -903,6 +905,7 @@ Shader "HiddenHarbours/IsoFacet"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ HH_FLAT_SEA_CUT
             ENDHLSL
         }
 
