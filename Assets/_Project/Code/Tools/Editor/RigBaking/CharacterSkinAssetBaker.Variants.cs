@@ -7,9 +7,11 @@ using UnityEngine;
 namespace HiddenHarbours.Tools.RigBaking
 {
     // Proposal skins: a preset baked from a kit that is NOT the live one, into its own folder under its
-    // own id, beside the shipped skin of the same preset. Nothing links them: no CharacterVisualDef, no
-    // scene and no table names a variant, so the game draws exactly what it drew. They exist to be looked
-    // at next to what ships (the next-iteration art pass, 2026-11-11) and to be adopted or deleted.
+    // own id, beside the shipped skin of the same preset. A proposal is linked from nothing: no
+    // CharacterVisualDef, no scene and no table names it. They exist to be looked at next to what ships
+    // (the next-iteration art pass, 2026-11-11) and to be adopted or deleted. Adopted ones are the villagers
+    // moved to rig 12 (CharacterOutfits.Rig12VillagerKeys): same folder, same id form, and the villager's
+    // visual def names the skin; the rig 10 skin it replaced stays in place.
     //
     // The compose is the shipped one (ComposeV9 on a host that holds the variant's kit). This file only
     // chooses the kit, the path and the id, and writes the asset; Bake() and the cast bake are untouched.
@@ -52,6 +54,14 @@ namespace HiddenHarbours.Tools.RigBaking
         /// refresh keeps the list its asset holds.
         /// </summary>
         public static CharacterSkinDef BakeVariant(CharacterRigKit kit, string preset,
+                                                   Action<string, float> progress = null) =>
+            BakeVariant(kit, preset, withClipAddOns: false, progress);
+
+        /// <summary><see cref="BakeVariant(CharacterRigKit, string, Action{string, float})"/>, with the kit's clip
+        /// add-ons (<see cref="CharacterRigKit.ClipAddOns"/>: rig 12's stow copy) baked like the rig's own clips
+        /// when <paramref name="withClipAddOns"/>: a villager moved to rig 12 keeps the stowed-carry clips its
+        /// rig 10 skin has. Proposals are baked without them.</summary>
+        public static CharacterSkinDef BakeVariant(CharacterRigKit kit, string preset, bool withClipAddOns,
                                                    Action<string, float> progress = null)
         {
             if (kit == null) throw new ArgumentNullException(nameof(kit));
@@ -68,7 +78,8 @@ namespace HiddenHarbours.Tools.RigBaking
             SkinBake bake;
             using (IRigScriptHost host = RigScriptHostFactory.Create())
             {
-                CharacterSkinExtractor.Load9(host, kit);
+                if (withClipAddOns) CharacterSkinExtractor.Load9ForSkins(host, kit);
+                else CharacterSkinExtractor.Load9(host, kit);
                 bake = ComposeV9(host, preset, existing, progress);
             }
 
@@ -119,6 +130,32 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Headless entry (<c>-executeMethod</c>): only rig 12's proposal skins of
         /// <see cref="NextVariants"/>, so the rig 11 assets are not rewritten by the same run.</summary>
         public static void BakeRig12VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig12);
+
+        /// <summary>Headless entry (<c>-executeMethod</c>): the villagers moved to rig 12
+        /// (<see cref="CharacterOutfits.Rig12VillagerKeys"/>), each in its rig 10 outfit on rig 12's body, into
+        /// the same folder and id form as the proposals (<c>charskin.eileen_doiron_rig12</c>). Unlike a
+        /// proposal, the villager's visual def names this skin; the rig 10 skin stays where it is. Fails loud
+        /// on the first that fails and exits 1.</summary>
+        public static void BakeRig12VillagersCli()
+        {
+            string current = null;
+            try
+            {
+                int baked = 0;
+                foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+                {
+                    current = VariantStem(CharacterRigKit.Rig12, key);
+                    BakeVariant(CharacterRigKit.Rig12, key, withClipAddOns: true);
+                    baked++;
+                }
+                Debug.Log($"[char-skin] CLI rig 12 villager bake OK, {baked} skins.");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[char-skin] CLI rig 12 villager bake FAILED at '{current}': {e}");
+                EditorApplication.Exit(1);
+            }
+        }
 
         /// <summary>Every proposal skin of <see cref="NextVariants"/> from <paramref name="only"/> (null:
         /// every kit). Fails loud on the first that fails and exits 1.</summary>

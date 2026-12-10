@@ -69,6 +69,8 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.dory_outboard"] = Form.SmallOpen,
             ["boat.punt"] = Form.SmallOpen,
             ["boat.punt_upgraded"] = Form.SmallOpen,
+            ["boat.lease_scow"] = Form.SmallOpen,
+            ["boat.sea_kayak"] = Form.SmallOpen,
             // Sail: a small rise she holds.
             ["boat.sloop_30"] = Form.Sail,
             ["boat.sloop_88"] = Form.Sail,

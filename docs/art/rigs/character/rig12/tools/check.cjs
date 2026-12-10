@@ -48,6 +48,11 @@ for (const [p, make] of DATA) { const s = make(); if (WRITE) { fs.mkdirSync(path
   if (!fs.existsSync(abs(p))) { problems.push(p + ': missing'); continue; } if (fs.readFileSync(abs(p), 'utf8') === s) dataSame++; else problems.push(p + ': DIFFERS from its regeneration'); }
 say('data files: ' + dataSame + ' / ' + DATA.length + (WRITE ? ' written' : ' identical to their regeneration') + ' (' + secs() + ')');
 
+/* 12.4: every face state a clip sets has a shape on the face (idleCap set eyes 'down', which had none: no eyes were drawn on those frames) */
+{ const B = C.buildOf(C.normBuild('fisher')), G = new Set(B.mesh.faces.map((f) => f.group).filter(Boolean)); G.add('brows.flat'); const bad = {}; let n = 0;
+  for (const name of Object.keys(C.ANIMS)) { const cd = C.clipDef(name), A = C.ANIMS[cd.anim]; for (let k = 0; k < A.frames; k++) { const S = C.evalClip(name, C.uOf(cd.anim, k), B), fc = S.I && S.I.face; if (!fc) continue; n++; for (const sl of ['eyes', 'brows', 'mouth']) if (!G.has(sl + '.' + fc[sl])) bad[name + ' ' + sl + '.' + fc[sl]] = 1; } }
+  for (const k of Object.keys(bad)) problems.push('face state with no shape: ' + k);
+  say('face states: ' + Object.keys(bad).length + ' without a shape in ' + n + ' clip frames'); }
 /* 3. the golden suite: the thirty as they are, and the thirty as proposed */
 let gated = 0, gPass = 0;
 if (!QUICK) { const out = { schema: 'hidden-harbours/character-golden@4', rig: 'characterIsoRig12.js', revision: C.revision, derivedFromRigSha256: st.rig, posesDerivedFromRigSha256: st.poses, checksSha256: st.checks,

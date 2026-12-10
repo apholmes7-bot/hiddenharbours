@@ -170,6 +170,37 @@ namespace HiddenHarbours.Tools.RigBaking
                        ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),
         };
 
+        /// <summary>
+        /// The villagers moved to rig 12, a few at a time (batch 1, 2026-12-09: St Peters villagers who stay
+        /// ashore, wear no colour the run time paints over their outfit, and stand on a base whose rig 12 build is
+        /// rig 10.3's). Each wears its rig 10 outfit unchanged on rig 12's body (<see cref="Rig12Villagers"/>
+        /// copies the clothes, it never restates them), baked by <c>CharacterSkinAssetBaker.BakeRig12VillagersCli</c>
+        /// into its own skin beside the rig 10 one, which stays in place. Since 12.4's skin fix (<c>LONE_SKIN</c>: no
+        /// rule changes a skin facet's tone) every skin face keeps rig 10's tone, which Junior Poirier's bronze needed.
+        /// </summary>
+        public static readonly string[] Rig12VillagerKeys = { "eileen_doiron", "junior_poirier", "rose_macisaac" };
+
+        static Outfit[] _rig12Villagers;
+
+        /// <summary>The outfits of <see cref="Rig12VillagerKeys"/> on rig 12: each rig 10 outfit's key, base and
+        /// changes, on <see cref="CharacterRigKit.Rig12"/>. Kept out of <see cref="All"/>, which the cast bake and
+        /// the visual builders walk as the rig 10 cast.</summary>
+        public static Outfit[] Rig12Villagers
+        {
+            get
+            {
+                if (_rig12Villagers != null) return _rig12Villagers;
+                var list = new Outfit[Rig12VillagerKeys.Length];
+                for (int i = 0; i < list.Length; i++)
+                {
+                    Outfit o = Find(CharacterRigKit.Rig10, Rig12VillagerKeys[i]) ?? throw new InvalidOperationException(
+                        $"'{Rig12VillagerKeys[i]}' is moved to rig 12 and has no rig 10 outfit to copy.");
+                    list[i] = new Outfit(CharacterRigKit.Rig12, o.Key, o.Stem, o.BasePreset, o.BaseStem, o.Label, o.Changes);
+                }
+                return _rig12Villagers = list;
+            }
+        }
+
         /// <summary>A colour ramp the cast wears and the rig does not ship: installed, like an outfit,
         /// into a host's copy of the rig only (its palette table and the field's OPTIONS), so the rig paints
         /// it and its file keeps its pin. The builder contract lists it as cast-only
@@ -200,6 +231,9 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             foreach (Outfit o in All)
                 if (o.Kit == kit && string.Equals(o.Key, key, StringComparison.Ordinal)) return o;
+            if (kit == CharacterRigKit.Rig12)
+                foreach (Outfit o in Rig12Villagers)
+                    if (string.Equals(o.Key, key, StringComparison.Ordinal)) return o;
             return null;
         }
 
@@ -223,7 +257,8 @@ namespace HiddenHarbours.Tools.RigBaking
             if (kit == null) throw new ArgumentNullException(nameof(kit));
             string g = kit.GlobalName;
             if (kit == CharacterRigKit.Rig10) InstallCastRamps(host, g);
-            foreach (Outfit o in All)
+            Outfit[] outfits = kit == CharacterRigKit.Rig12 ? Rig12Villagers : All;
+            foreach (Outfit o in outfits)
             {
                 if (o.Kit != kit) continue;
                 if (host.EvaluateBool($"!!{g}.BUILDS[{Js(o.Key)}] && {g}.BUILDS[{Js(o.Key)}].__hhOutfit===true"))

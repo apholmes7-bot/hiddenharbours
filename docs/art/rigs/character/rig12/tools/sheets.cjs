@@ -108,6 +108,16 @@ if (want === 'all' || want === 'proof') {
   /* 12.3: the nine skins on the fisher, the hats at every head size, every garment in every stance */
   { const SK = C.OPTIONS.skin.filter((k) => A.OPTIONS.skin.indexOf(k) >= 0);
     both(grid(SK.map((sk) => [3, 4, 5].map((d) => [A, { build: Object.assign({}, A.normBuild('fisher'), { preset: null, skin: sk }), clip: 'idle', frame: 0, dir: d }]).concat([3, 4, 5].map((d) => [C, { build: Object.assign({}, proposed('fisher'), { skin: sk }), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/faces.nine-skins.fisher.before-after');
+    /* 12.4: the same person on rig 10.3 and on rig 12, every skin ramp, the body's own head size and stance (nothing proposed laid over),
+       so only the rig differs; and how many skin pixels sit on each tone of the ramp, 8 headings */
+    { const WHO2 = ['hand', 'skipper', 'nan'], same = (R, k, sk) => Object.assign({}, R.normBuild(k), { preset: null, skin: sk }), tones = {};
+      both(grid(SK.map((sk) => [].concat(...WHO2.map((k) => [3, 4].map((d) => [A, { build: same(A, k, sk), clip: 'idle', frame: 0, dir: d }]).concat([3, 4].map((d) => [C, { build: same(C, k, sk), clip: 'idle', frame: 0, dir: d }]))))), TIGHT), 'renders/proof/skins.rig10-rig12');
+      report.sheets['proof/skins.rig10-rig12'] = 'rows ' + SK.join(', ') + '; for each of ' + WHO2.join(', ') + ': rig 10.3 at SE, S then rig 12.4 at SE, S; the same build on both, regular head, plain stance';
+      const hexAt = (r, i) => '#' + [0, 1, 2].map((c) => r.rgba[i * 4 + c].toString(16).padStart(2, '0')).join('');
+      for (const k of WHO2) for (const sk of SK) { const row = {}; for (const [R, nm] of [[A, 'rig10'], [C, 'rig12']]) { const ramp = R.palettes.SKINS[sk], hist = ramp.map(() => 0);
+          for (let d = 0; d < 8; d++) { const r = R.render({ build: same(R, k, sk), clip: 'idle', frame: 0, dir: d }); for (let i = 0; i < r.face.length; i++) { const f = r.faces[r.face[i]]; if (!f || f.pt || !/^skin/.test(f.mat)) continue; const t = ramp.indexOf(hexAt(r, i)); if (t >= 0) hist[t]++; } } row[nm] = hist; }
+        row.sameRamp = JSON.stringify(A.palettes.SKINS[sk]) === JSON.stringify(C.palettes.SKINS[sk]); (tones[k] = tones[k] || {})[sk] = row; }
+      report.skinTones = { note: 'skin pixels on each tone of the skin ramp (darkest first), idle frame 0 over 8 headings, the same build on rig 10.3 and rig 12.4. No LONE rule changes a skin facet (LONE_SKIN). deep and ebony are new ramps in rig 12 (sameRamp false), by an earlier decision.', blackHairRampSameAsRig10: JSON.stringify(A.palettes.HAIRS.black) === JSON.stringify(C.palettes.HAIRS.black), per: tones }; }
     report.sheets['proof/faces.nine-skins.fisher.before-after'] = 'rows ' + SK.join(', ') + ' (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.4 at the big head';
     const HATK = C.OPTIONS.hat.filter((h) => h !== 'none');
     for (const hs of C.PERSON_OPTIONS.headSize) both(grid(HATK.map((h) => eight(C, C.normBuild(Object.assign({}, C.BUILDS.fisher, { hat: h }), { headSize: hs }), 'idle', 0)), TIGHT), 'renders/proof/hats.headSize.' + hs, 3);

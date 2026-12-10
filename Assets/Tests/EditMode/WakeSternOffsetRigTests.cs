@@ -58,6 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
             ("DoryIsoHullMesh",          "doryIsoRig.js",          @"\bconst L\s*=\s*([0-9.]+)"),
             ("LobsterBoatIsoHullMesh",   "lobsterBoatIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("PuntIsoHullMesh",          "puntIsoRig.js",          @"\bconst L\s*=\s*([0-9.]+)"),
+            // New hulls, bake 1. The paddle craft rig lofts the kayak first (its own L, TH 0.012).
+            ("LeaseScowIsoHullMesh",     "leaseScowIsoRig.js",     @"\bconst L\s*=\s*([0-9.]+)"),
+            ("SeaKayakIsoHullMesh",      "paddleCraftIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+),\s*TH\s*=\s*0\.012"),
             ("SideDraggerIsoHullMesh",   "sideDraggerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("SportSkiffIsoHullMesh",    "sportSkiffIsoRig.js",    @"\bconst L\s*=\s*([0-9.]+)"),
             ("SportSkiffMk2IsoHullMesh", "sportSkiffMk2IsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
@@ -123,6 +126,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // y : -L/2 + u*L   ·   y : (-0.5 + u) * B.L   ·   yOf = (u) => -L/2 + u*L
                 bool amidships = Regex.IsMatch(
                     src, @"y\s*(?::|Of\s*=\s*\(u\)\s*=>)\s*\(?\s*-\s*(?:0\.5|[A-Za-z0-9_.]+\s*/\s*2)");
+                // y : -HALF + u*L with HALF = L/2 (the lease scow's spelling of the same law).
+                amidships |= Regex.IsMatch(src, @"\bHALF\s*=\s*L\s*/\s*2\b") &&
+                             Regex.IsMatch(src, @"y\s*:\s*-\s*HALF\s*\+\s*u\s*\*\s*L\b");
                 if (hull.Rig == "expeditionYacht120IsoRig.js" || hull.Rig == "sportFisherIsoRig2.js")
                 {
                     // Both loft from yT = -L/2 to yB = L/2 through their published station law.
@@ -185,7 +191,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(43, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84 and the jetski; this table must cover every mesh.");
+            Assert.AreEqual(45, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow and the sea kayak; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

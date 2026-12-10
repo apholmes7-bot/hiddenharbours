@@ -108,7 +108,8 @@ namespace HiddenHarbours.Art.Editor
         /// a view-space normal, a seat decal's material-blend channel, a house's emitter sheet
         /// (one byte a texel: a glow level and its source, drop 14), or the tree kit's pass-4
         /// wind, phase and snow maps (packed leaf offsets and class bits, and the cover byte at
-        /// which a pixel turns to snow). They are matched on the file's stem, not its folder,
+        /// which a pixel turns to snow), or the pass-6 tree form sheet (bytes packed with a material, a tone step,
+        /// a self-shadow step and a turn order). They are matched on the file's stem, not its folder,
         /// because the kits interleave them with their albedo sheets.
         ///
         /// <para>⚠ This is not a guess about what the file contains — every sheet carrying one of
@@ -127,7 +128,8 @@ namespace HiddenHarbours.Art.Editor
                 || stem.EndsWith("_emit", StringComparison.Ordinal)
                 || stem.EndsWith("_wind", StringComparison.Ordinal)
                 || stem.EndsWith("_phase", StringComparison.Ordinal)
-                || stem.EndsWith("_snow", StringComparison.Ordinal);
+                || stem.EndsWith("_snow", StringComparison.Ordinal)
+                || stem.EndsWith("_form", StringComparison.Ordinal);
         }
 
         /// <summary>Tiling textures (animated water, parallax bands) wrap with Repeat.</summary>

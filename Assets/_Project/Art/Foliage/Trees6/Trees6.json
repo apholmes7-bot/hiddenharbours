@@ -1,0 +1,2609 @@
+{
+ "_note": "Baked by Art/_treeBake6.js from Art/treeIsoRig6.js. Regenerate rather than hand-edit.",
+ "pass": 6,
+ "ppu": 32,
+ "scale": 0.6,
+ "keyline": false,
+ "camera": {
+  "name": "ADR-0006/0022",
+  "view": "3/4 from S",
+  "elevDeg": 40,
+  "heightScale": 0.766,
+  "depthScale": 0.6428
+ },
+ "light": {
+  "baked": false,
+  "bands": 4,
+  "key": [
+   -0.539,
+   -0.1962,
+   0.8192
+  ],
+  "note": "nothing is lit in the albedo; mask R is the band (0 85 170 255) under the afternoon key, for readers that want a baked key"
+ },
+ "rules": {
+  "minShapePx": 3,
+  "note": "no foliage shape smaller than 3 x 3 px; one normal per clump face; binary alpha; no keyline"
+ },
+ "channels": {
+  "albedo": "RGBA, binary alpha, no AA, local colour only (the lit tone of the default state ramp)",
+  "mask": "R=key light (banded), G=back rim, B=depth (flat per clump), A=coverage",
+  "normal": "view-space normal, R=x G=y-up B=toward camera, one value per clump face",
+  "form": "R=clump centre east of the trunk, 128 + true m x 8 · G=clump centre height, true m x 8 · B=material << 4 | self-shadow 0-2 · A=turn order 1-254, 0 = wood",
+  "snow": "R=G=B = the cover x 254 at which the pixel turns to snow: 64, 128, 200; 255 never"
+ },
+ "materials": [
+  "none",
+  "folA",
+  "folB",
+  "bark",
+  "twig",
+  "snow"
+ ],
+ "palette": {
+  "navy": "#16242E",
+  "stormG": "#3A4248",
+  "fogG": "#6E7A80",
+  "mist": "#A7B0B3",
+  "haze": "#A9C7D4",
+  "foam": "#E8EEF0",
+  "tar": "#241A14",
+  "wood": "#5A4632",
+  "drift": "#8A6F4E",
+  "sand": "#B49A74",
+  "canvas": "#D8C39A",
+  "kelp": "#243A2E",
+  "glass": "#4F8A6B",
+  "moss": "#7FA87E",
+  "red": "#C0392B",
+  "orange": "#E07B27",
+  "yellow": "#E8B23A",
+  "warm": "#F4D58D",
+  "t0": "#13241D",
+  "sp2": "#284C3A",
+  "sp3": "#506E4F",
+  "bs3": "#4B634C",
+  "mp2": "#305725",
+  "mp3": "#587939",
+  "tm2": "#43602A",
+  "tm3": "#789040",
+  "wp2": "#375F40",
+  "wp3": "#608356",
+  "cb2": "#3A5A29",
+  "cb3": "#647E3D",
+  "bk2": "#382D24",
+  "bk3": "#6F5942",
+  "pg1": "#57524A",
+  "pa2": "#6C7168",
+  "pb3": "#C0BCAE",
+  "pa3": "#A9AB99",
+  "or1": "#6D4321",
+  "or2": "#9B6434",
+  "e5": "#7E2A20",
+  "e6": "#A8432A",
+  "e7": "#C8752E",
+  "e8": "#C1A040",
+  "e9": "#917A2C"
+ },
+ "paletteExtension": [
+  "t0",
+  "sp2",
+  "sp3",
+  "bs3",
+  "mp2",
+  "mp3",
+  "tm2",
+  "tm3",
+  "wp2",
+  "wp3",
+  "cb2",
+  "cb3",
+  "bk2",
+  "bk3",
+  "pg1",
+  "pa2",
+  "pb3",
+  "pa3",
+  "or1",
+  "or2",
+  "e5",
+  "e6",
+  "e7",
+  "e8",
+  "e9"
+ ],
+ "sheet": {
+  "layout": "rest",
+  "cols": 4,
+  "rows": 1,
+  "colAxis": "variant",
+  "rowAxis": "sway frame",
+  "swayWind": 0
+ },
+ "stages": {
+  "sapling": 0.22,
+  "young": 0.45,
+  "pole": 0.7,
+  "mature": 1
+ },
+ "states": {
+  "bare": {
+   "shape": "bare",
+   "wind": 0.45
+  },
+  "bud": {
+   "shape": "thin",
+   "wind": 0.6
+  },
+  "leafout": {
+   "shape": "thin",
+   "wind": 0.8
+  },
+  "summer": {
+   "shape": "full",
+   "wind": 1
+  },
+  "flush": {
+   "shape": "full",
+   "wind": 1
+  },
+  "peak": {
+   "shape": "full",
+   "wind": 1
+  },
+  "fall": {
+   "shape": "fall",
+   "wind": 0.75
+  }
+ },
+ "yearDays": 112,
+ "snowWind": 0.5,
+ "species": {
+  "BalsamFir": {
+   "name": "Balsam Fir",
+   "latin": "Abies balsamea",
+   "form": "spire",
+   "evergreen": true,
+   "states": [
+    "summer",
+    "flush"
+   ],
+   "shapes": [
+    "full"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "flush": {
+     "folA": [
+      "#243A2E",
+      "#284C3A",
+      "#506E4F",
+      "#506E4F"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "summer",
+    "flush"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "summer",
+     0
+    ],
+    [
+     "flush",
+     22
+    ],
+    [
+     "summer",
+     38
+    ]
+   ],
+   "turnDays": 4,
+   "staggerDays": 3
+  },
+  "BlackSpruce": {
+   "name": "Black Spruce",
+   "latin": "Picea mariana",
+   "form": "spire",
+   "evergreen": true,
+   "states": [
+    "summer",
+    "flush"
+   ],
+   "shapes": [
+    "full"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#4B634C"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#4B634C"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "flush": {
+     "folA": [
+      "#243A2E",
+      "#284C3A",
+      "#4B634C",
+      "#4B634C"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#4B634C"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "summer",
+    "flush"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "summer",
+     0
+    ],
+    [
+     "flush",
+     26
+    ],
+    [
+     "summer",
+     42
+    ]
+   ],
+   "turnDays": 4,
+   "staggerDays": 3
+  },
+  "RedMaple": {
+   "name": "Red Maple",
+   "latin": "Acer rubrum",
+   "form": "round",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "bud",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "bud": {
+     "folA": [
+      "#7E2A20",
+      "#A8432A",
+      "#A8432A",
+      "#C8752E"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#7E2A20",
+      "#A8432A",
+      "#A8432A"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#305725",
+      "#587939",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#305725",
+      "#587939",
+      "#587939"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#7E2A20",
+      "#A8432A",
+      "#A8432A",
+      "#C8752E"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#7E2A20",
+      "#A8432A",
+      "#C8752E"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#241A14",
+      "#7E2A20",
+      "#5A4632",
+      "#8A6F4E"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#7E2A20",
+      "#A8432A",
+      "#C8752E"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/2": {
+     "folA": [
+      "#7E2A20",
+      "#A8432A",
+      "#C8752E",
+      "#C8752E"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#A8432A",
+      "#A8432A",
+      "#C8752E"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/2": {
+     "folA": [
+      "#241A14",
+      "#7E2A20",
+      "#5A4632",
+      "#C8752E"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#A8432A",
+      "#C8752E",
+      "#C8752E"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/3": {
+     "folA": [
+      "#5A4632",
+      "#C8752E",
+      "#C8752E",
+      "#C1A040"
+     ],
+     "folB": [
+      "#7E2A20",
+      "#A8432A",
+      "#C8752E",
+      "#C1A040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/3": {
+     "folA": [
+      "#241A14",
+      "#5A4632",
+      "#C8752E",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#A8432A",
+      "#C8752E",
+      "#C8752E"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "bud",
+    "leafout",
+    "summer",
+    "peak",
+    "fall",
+    "peak/2",
+    "fall/2",
+    "peak/3",
+    "fall/3"
+   ],
+   "peakVariants": 3,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "bud",
+     6
+    ],
+    [
+     "leafout",
+     14
+    ],
+    [
+     "summer",
+     21
+    ],
+    [
+     "peak",
+     64
+    ],
+    [
+     "fall",
+     72
+    ],
+    [
+     "bare",
+     78
+    ]
+   ],
+   "turnDays": 8,
+   "staggerDays": 5
+  },
+  "RedOak": {
+   "name": "Red Oak",
+   "latin": "Quercus rubra",
+   "form": "round",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#382D24",
+      "#5A4632",
+      "#6D4321",
+      "#9B6434"
+     ],
+     "folB": [
+      "#382D24",
+      "#5A4632",
+      "#5A4632",
+      "#6D4321"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#305725",
+      "#587939",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#305725",
+      "#587939",
+      "#587939"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#305725",
+      "#587939"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#6D4321",
+      "#9B6434"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#6D4321",
+      "#6D4321"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#5A4632",
+      "#6D4321"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#6D4321",
+      "#9B6434"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/2": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#6D4321",
+      "#6D4321"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#382D24",
+      "#6D4321"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/2": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#5A4632",
+      "#6D4321"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#6D4321",
+      "#6D4321"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/3": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#5A4632",
+      "#8A6F4E"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#5A4632",
+      "#5A4632"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/3": {
+     "folA": [
+      "#241A14",
+      "#382D24",
+      "#5A4632",
+      "#5A4632"
+     ],
+     "folB": [
+      "#241A14",
+      "#382D24",
+      "#382D24",
+      "#5A4632"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall",
+    "peak/2",
+    "fall/2",
+    "peak/3",
+    "fall/3"
+   ],
+   "peakVariants": 3,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "leafout",
+     18
+    ],
+    [
+     "summer",
+     26
+    ],
+    [
+     "peak",
+     70
+    ],
+    [
+     "fall",
+     80
+    ],
+    [
+     "bare",
+     96
+    ]
+   ],
+   "turnDays": 8,
+   "staggerDays": 5
+  },
+  "RedSpruce": {
+   "name": "Red Spruce",
+   "latin": "Picea rubens",
+   "form": "spire",
+   "evergreen": true,
+   "states": [
+    "summer",
+    "flush"
+   ],
+   "shapes": [
+    "full"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "flush": {
+     "folA": [
+      "#243A2E",
+      "#284C3A",
+      "#506E4F",
+      "#506E4F"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#284C3A",
+      "#506E4F"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "summer",
+    "flush"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "summer",
+     0
+    ],
+    [
+     "flush",
+     24
+    ],
+    [
+     "summer",
+     40
+    ]
+   ],
+   "turnDays": 4,
+   "staggerDays": 3
+  },
+  "Tamarack": {
+   "name": "Tamarack",
+   "latin": "Larix laricina",
+   "form": "larch",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#43602A",
+      "#789040",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#43602A",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#917A2C"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "leafout",
+     14
+    ],
+    [
+     "summer",
+     23
+    ],
+    [
+     "peak",
+     72
+    ],
+    [
+     "fall",
+     79
+    ],
+    [
+     "bare",
+     84
+    ]
+   ],
+   "turnDays": 6,
+   "staggerDays": 4
+  },
+  "TremblingAspen": {
+   "name": "Trembling Aspen",
+   "latin": "Populus tremuloides",
+   "form": "oval",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#43602A",
+      "#789040",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#43602A",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#43602A",
+      "#789040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#917A2C"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/2": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#C1A040",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/2": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/3": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C8752E",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C8752E"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/3": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C8752E",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#C8752E"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#A9AB99"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall",
+    "peak/2",
+    "fall/2",
+    "peak/3",
+    "fall/3"
+   ],
+   "peakVariants": 3,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "leafout",
+     13
+    ],
+    [
+     "summer",
+     21
+    ],
+    [
+     "peak",
+     66
+    ],
+    [
+     "fall",
+     74
+    ],
+    [
+     "bare",
+     80
+    ]
+   ],
+   "turnDays": 5,
+   "staggerDays": 4
+  },
+  "WhiteBirch": {
+   "name": "White Birch",
+   "latin": "Betula papyrifera",
+   "form": "oval",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D",
+      "#647E3D"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#917A2C"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/2": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#917A2C"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/2": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "folB": [
+      "#241A14",
+      "#5A4632",
+      "#917A2C",
+      "#917A2C"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "peak/3": {
+     "folA": [
+      "#243A2E",
+      "#3A5A29",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "fall/3": {
+     "folA": [
+      "#5A4632",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#3A5A29",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "bark": [
+      "#382D24",
+      "#57524A",
+      "#6C7168",
+      "#C0BCAE"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "leafout",
+    "summer",
+    "peak",
+    "fall",
+    "peak/2",
+    "fall/2",
+    "peak/3",
+    "fall/3"
+   ],
+   "peakVariants": 3,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "leafout",
+     12
+    ],
+    [
+     "summer",
+     20
+    ],
+    [
+     "peak",
+     64
+    ],
+    [
+     "fall",
+     72
+    ],
+    [
+     "bare",
+     80
+    ]
+   ],
+   "turnDays": 6,
+   "staggerDays": 4
+  },
+  "WhiteCedar": {
+   "name": "E. White Cedar",
+   "latin": "Thuja occidentalis",
+   "form": "cedar",
+   "evergreen": true,
+   "states": [
+    "summer"
+   ],
+   "shapes": [
+    "full"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "summer"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "summer",
+     0
+    ]
+   ],
+   "turnDays": 4,
+   "staggerDays": 3
+  },
+  "WhitePine": {
+   "name": "E. White Pine",
+   "latin": "Pinus strobus",
+   "form": "pine",
+   "evergreen": true,
+   "states": [
+    "summer",
+    "flush"
+   ],
+   "shapes": [
+    "full"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#375F40",
+      "#608356"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#375F40",
+      "#608356"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    },
+    "flush": {
+     "folA": [
+      "#243A2E",
+      "#375F40",
+      "#608356",
+      "#608356"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#375F40",
+      "#608356"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ]
+    }
+   },
+   "rampRows": [
+    "summer",
+    "flush"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "summer",
+     0
+    ],
+    [
+     "flush",
+     20
+    ],
+    [
+     "summer",
+     36
+    ]
+   ],
+   "turnDays": 4,
+   "staggerDays": 3
+  }
+ },
+ "trees": {
+  "BalsamFir/mature": {
+   "species": "BalsamFir",
+   "stage": "mature",
+   "metres": 9.6,
+   "trueMetres": 16,
+   "cell": [
+    134,
+    248
+   ],
+   "pivot": [
+    66,
+    243
+   ],
+   "nearFlarePad": 4,
+   "windPad": 14,
+   "trunkAnchor": 0.0202,
+   "sheet": [
+    536,
+    248
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full"
+   ]
+  },
+  "BlackSpruce/mature": {
+   "species": "BlackSpruce",
+   "stage": "mature",
+   "metres": 6.6,
+   "trueMetres": 11,
+   "cell": [
+    90,
+    175
+   ],
+   "pivot": [
+    46,
+    170
+   ],
+   "nearFlarePad": 4,
+   "windPad": 13,
+   "trunkAnchor": 0.0286,
+   "sheet": [
+    360,
+    175
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full"
+   ]
+  },
+  "RedMaple/mature": {
+   "species": "RedMaple",
+   "stage": "mature",
+   "metres": 12,
+   "trueMetres": 20,
+   "cell": [
+    254,
+    316
+   ],
+   "pivot": [
+    125,
+    310
+   ],
+   "nearFlarePad": 5,
+   "windPad": 22,
+   "trunkAnchor": 0.019,
+   "sheet": [
+    1016,
+    316
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
+  "RedOak/mature": {
+   "species": "RedOak",
+   "stage": "mature",
+   "metres": 13.2,
+   "trueMetres": 22,
+   "cell": [
+    352,
+    333
+   ],
+   "pivot": [
+    175,
+    327
+   ],
+   "nearFlarePad": 5,
+   "windPad": 18,
+   "trunkAnchor": 0.018,
+   "sheet": [
+    1408,
+    333
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
+  "RedSpruce/mature": {
+   "species": "RedSpruce",
+   "stage": "mature",
+   "metres": 12.6,
+   "trueMetres": 21,
+   "cell": [
+    176,
+    321
+   ],
+   "pivot": [
+    90,
+    316
+   ],
+   "nearFlarePad": 4,
+   "windPad": 20,
+   "trunkAnchor": 0.0156,
+   "sheet": [
+    704,
+    321
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full"
+   ]
+  },
+  "Tamarack/mature": {
+   "species": "Tamarack",
+   "stage": "mature",
+   "metres": 10.2,
+   "trueMetres": 17,
+   "cell": [
+    153,
+    263
+   ],
+   "pivot": [
+    76,
+    258
+   ],
+   "nearFlarePad": 4,
+   "windPad": 22,
+   "trunkAnchor": 0.019,
+   "sheet": [
+    612,
+    263
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
+  "TremblingAspen/mature": {
+   "species": "TremblingAspen",
+   "stage": "mature",
+   "metres": 10.8,
+   "trueMetres": 18,
+   "cell": [
+    166,
+    288
+   ],
+   "pivot": [
+    83,
+    283
+   ],
+   "nearFlarePad": 4,
+   "windPad": 24,
+   "trunkAnchor": 0.0174,
+   "sheet": [
+    664,
+    288
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
+  "WhiteBirch/mature": {
+   "species": "WhiteBirch",
+   "stage": "mature",
+   "metres": 10.2,
+   "trueMetres": 17,
+   "cell": [
+    216,
+    270
+   ],
+   "pivot": [
+    109,
+    265
+   ],
+   "nearFlarePad": 4,
+   "windPad": 27,
+   "trunkAnchor": 0.0185,
+   "sheet": [
+    864,
+    270
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
+  "WhiteCedar/mature": {
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "metres": 7.8,
+   "trueMetres": 13,
+   "cell": [
+    132,
+    220
+   ],
+   "pivot": [
+    67,
+    202
+   ],
+   "nearFlarePad": 17,
+   "windPad": 10,
+   "trunkAnchor": 0.0818,
+   "sheet": [
+    528,
+    220
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full"
+   ]
+  },
+  "WhitePine/mature": {
+   "species": "WhitePine",
+   "stage": "mature",
+   "metres": 16.2,
+   "trueMetres": 27,
+   "cell": [
+    286,
+    430
+   ],
+   "pivot": [
+    145,
+    423
+   ],
+   "nearFlarePad": 6,
+   "windPad": 33,
+   "trunkAnchor": 0.0163,
+   "sheet": [
+    1144,
+    430
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full"
+   ]
+  }
+ }
+}

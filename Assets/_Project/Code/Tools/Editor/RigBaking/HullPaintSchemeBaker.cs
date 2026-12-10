@@ -330,6 +330,12 @@ namespace HiddenHarbours.Tools.RigBaking
             // Her default ('pine-tar') is the oiled wood she has worn since pass 1.
             PublishedWalkPaint("dory", "hullmesh.dory_iso", "DoryIso",
                 "paint.dory_", "dory_iso"),
+            // New hulls, bake 1: each bakes her DEFAULT scheme only for now; the rest of her
+            // schemes come in with her offer, when the paint choice means something to the player.
+            DefaultWalkPaint("leaseScow", "hullmesh.lease_scow_iso", "LeaseScowIso",
+                "paint.lease_scow_", "lease_scow"),
+            DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
+                "paint.sea_kayak_", "sea_kayak"),
 
         };
 
@@ -399,6 +405,18 @@ namespace HiddenHarbours.Tools.RigBaking
                           "F.forEach(function(f){var n=r[g[f.mat]];if(!t[n])t[n]=M[n];});return t;},{})",
                 schemeListExpr: "byId('" + hull + "').PAINTS.map(function(p){return [p.id,p.label,p.note||''];})",
                 defaultSchemeExpr: "byId('" + hull + "').defaultScheme");
+
+        /// <summary>A published walk hull that bakes only her default scheme: the same faces and
+        /// materials as <see cref="PublishedWalkPaint"/>, with the scheme list cut to the one the rig
+        /// names as its default.</summary>
+        static PaintedHull DefaultWalkPaint(string key, string meshId, string asset, string prefix, string hull)
+        {
+            PaintedHull all = PublishedWalkPaint(key, meshId, asset, prefix, hull);
+            return new PaintedHull(key, meshId, asset, prefix, all.MatsExpr,
+                schemeListExpr: "byId('" + hull + "').PAINTS.filter(function(p){return p.id==={G}.byId('" +
+                                hull + "').defaultScheme;}).map(function(p){return [p.id,p.label,p.note||''];})",
+                defaultSchemeExpr: all.DefaultSchemeExpr);
+        }
 
         /// <summary>
         /// <b>Hull rigs this baker deliberately does NOT paint, each with the reason</b> — the paint

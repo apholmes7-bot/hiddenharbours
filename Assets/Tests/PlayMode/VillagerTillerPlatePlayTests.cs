@@ -25,6 +25,10 @@ namespace HiddenHarbours.Tests.PlayMode
     /// </summary>
     public class VillagerTillerPlatePlayTests
     {
+        // The boarding move's hang guard, in unscaled seconds rather than frames (a fast headless
+        // runner turns hundreds of frames inside one move).
+        const float BoardingGuardSeconds = 10f;
+
         /// <summary>The player's own body, the broadest dressed figures, and the three long skirts. HH_TILLER_PLATE_SKINS
         /// (comma-separated skin keys) draws another list.</summary>
         static string[] Skins => System.Environment.GetEnvironmentVariable("HH_TILLER_PLATE_SKINS") is string s && s.Length > 0
@@ -119,7 +123,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (sw.WithinBoardReach() && sw.BoardableNow()) boarded = sw.BeginInteract();
                 }
             Assert.IsTrue(boarded, "the scene's boarding press succeeds");
-            for (int i = 0; i < 300 && sw.IsBoardingMove; i++) yield return null;
+            for (float t = 0f; t < BoardingGuardSeconds && sw.IsBoardingMove; t += Time.unscaledDeltaTime) yield return null;
             Assert.AreEqual(ControlMode.OnDeck, sw.Mode);
             player.transform.position = sw.HelmWorldPosition;
             Assert.IsTrue(sw.TakesTheHelmOnThisPress(), "the helm press is offered");

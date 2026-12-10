@@ -163,6 +163,37 @@ namespace HiddenHarbours.Fishing
         /// that lies at her berth all night. Her landing must be done by then.</summary>
         public double LeavesBerthSeconds { get; private set; }
         public int PotCount => SetPositions.Length;
+        /// <summary>Pots on her whole string (<see cref="NpcPotDayDef.StringPots"/>, never under today's section).</summary>
+        public int StringPots { get; private set; }
+        /// <summary>Sections in her string: the days it takes her to visit all of it.</summary>
+        public int Sections { get; private set; } = 1;
+        /// <summary>The section she works today (<see cref="SectionOn"/>).</summary>
+        public int Section { get; private set; }
+        /// <summary>When each trip of the day leaves her berth: one on a working day, several on setting day for a
+        /// string her deck cannot carry at once. Empty on a closed day.</summary>
+        public double[] TripDepartSeconds { get; private set; } = Array.Empty<double>();
+        /// <summary>Pots she carries out on each trip (setting day); 0 on a working day.</summary>
+        public int[] TripLoad { get; private set; } = Array.Empty<int>();
+        /// <summary>Setting day: when each pot of the whole string goes over the side. Empty on any other day.</summary>
+        public double[] StringSetStart { get; private set; } = Array.Empty<double>();
+
+        /// <summary>Her whole string's pot count: <see cref="NpcPotDayDef.StringPots"/>, at least one section.</summary>
+        public static int StringPotsOf(NpcPotDayDef def)
+            => def == null ? 0 : Mathf.Max(def.StringPots, def.PotCount);
+
+        /// <summary>The section of her string she works on day <paramref name="dayIndex"/>: she rotates through
+        /// them one a day. Pure; nothing saved.</summary>
+        public static int SectionOn(NpcPotDayDef def, int dayIndex)
+        {
+            if (def == null || def.PotCount < 1) return 0;
+            int sections = (StringPotsOf(def) + def.PotCount - 1) / def.PotCount;
+            int s = dayIndex % sections;
+            return s < 0 ? s + sections : s;
+        }
+
+        /// <summary>Which pot of her whole string today's pot <paramref name="potIndex"/> is.</summary>
+        public int StringIndexOf(int potIndex)
+            => StringPots <= 0 ? potIndex : (Section * PotCount + potIndex) % StringPots;
 
         /// <summary>Where today's set puts each pot.</summary>
         public Vector2[] SetPositions { get; private set; } = Array.Empty<Vector2>();
@@ -187,6 +218,7 @@ namespace HiddenHarbours.Fishing
             if (def == null) return "no Def";
             if (def.Trap == null) return "no Trap";
             if (def.PotCount < 1) return "PotCount is under 1";
+            if (def.StringPots > 0 && def.StringPots < def.PotCount) return "StringPots is under PotCount (today's section)";
             if (def.PassageOut == null || def.PassageOut.Length == 0) return "PassageOut is empty";
             if (def.PassageHome == null || def.PassageHome.Length == 0) return "PassageHome is empty";
             if (def.HarbourSpeed <= 0f || def.CruiseSpeed <= 0f || def.WorkSpeed <= 0f) return "a speed is not positive";
@@ -268,6 +300,11 @@ namespace HiddenHarbours.Fishing
         public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
             => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: false);
 
+        /// <summary>Day <paramref name="dayIndex"/> built as her setting day whatever her season says: what setting her
+        /// whole string would take (a def with no season never has one on the calendar).</summary>
+        public static NpcPotDay BuildSettingDay(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
+            => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: true);
+
         /// <summary>
         /// Builds the day under her season (<see cref="FishesOn"/>): a closed day is a day at the berth with
         /// her pots ashore, and the first open day after a closed one is setting day. A Def with no season
@@ -305,6 +342,9 @@ namespace HiddenHarbours.Fishing
             if (def.LiesToMooring) day.AlongsideFromSeconds = day.LeavesBerthSeconds = day.DayStartSeconds;
 
             int n = def.PotCount;
+            day.StringPots = StringPotsOf(def);
+            day.Sections = (day.StringPots + n - 1) / n;
+            day.Section = SectionOn(def, dayIndex);
             day.SetPositions = new Vector2[n];
             day.GaffStart = new double[n];
             day.HaulStart = new double[n];
@@ -345,6 +385,39 @@ namespace HiddenHarbours.Fishing
                 Turn = def.TurnSeconds,
             };
 
+            if (settingDay && day.StringPots > n)
+            {
+                SetInTrips(def, worldSeed, dayIndex, day, segments, ref cursor);
+            }
+            else
+            {
+                SailAndWork(def, worldSeed, dayIndex, day, segments, ref cursor, settingDay);
+                day.TripDepartSeconds = new[] { day.DepartSeconds };
+                day.TripLoad = new[] { settingDay ? n : 0 };
+                day.StringSetStart = settingDay ? (double[])day.SetStart.Clone() : Array.Empty<double>();
+            }
+
+            day.ReturnSeconds = cursor.T;
+            day.ActiveUntilSeconds = cursor.T;
+            if (def.LiesToMooring)
+            {
+                // Home: fast alongside while she lands, then back out to her mooring.
+                cursor.Dwell(segments, (float)(NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+                day.LeavesBerthSeconds = cursor.T;
+                cursor.Move(segments, def.MooringPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
+                cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.MooringHeadingDegrees);
+                day.ActiveUntilSeconds = cursor.T;
+            }
+            day._segments = segments.ToArray();
+            return day;
+        }
+
+        /// <summary>Out along her passage, the day's work at each pot of today's section, and home to her berth.
+        /// Exactly the day a one-section string has always had.</summary>
+        private static void SailAndWork(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
+                                        ref Cursor cursor, bool settingDay)
+        {
+            int n = def.PotCount;
             for (int k = 0; k < def.PassageOut.Length; k++)
             {
                 float speed = k < def.HarbourLegCount ? def.HarbourSpeed : def.CruiseSpeed;
@@ -388,6 +461,11 @@ namespace HiddenHarbours.Fishing
                 day.SetEnd[i] = cursor.T;
             }
 
+            SailHome(def, segments, ref cursor);
+        }
+
+        private static void SailHome(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor)
+        {
             for (int k = 0; k < def.PassageHome.Length; k++)
             {
                 float speed = k >= def.PassageHome.Length - def.HarbourLegCount ? def.HarbourSpeed : def.CruiseSpeed;
@@ -395,20 +473,73 @@ namespace HiddenHarbours.Fishing
             }
             cursor.Move(segments, def.BerthPosition, def.HarbourSpeed, NpcPotBoatStage.PassageHome, -1, holdHeading: false);
             cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.BerthHeadingDegrees);
+        }
 
-            day.ReturnSeconds = cursor.T;
-            day.ActiveUntilSeconds = cursor.T;
-            if (def.LiesToMooring)
+        /// <summary>
+        /// Setting day for a string bigger than today's section: she carries what her deck holds
+        /// (<see cref="NpcPotDayDef.PotsPerTrip"/>) and makes as many trips as the string needs, reloading at her
+        /// berth from the wharf stack between them. Every section is set on the same ground: string pot j goes
+        /// over at mark j mod PotCount, so a trip runs the marks once and puts its share of pots over at each. Pots
+        /// 0..PotCount-1 (today's section, the ones drawn as floats) go over on the first trip, at the first pot
+        /// of each mark.
+        /// </summary>
+        private static void SetInTrips(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
+                                       ref Cursor cursor)
+        {
+            int n = def.PotCount, total = day.StringPots;
+            int perTrip = def.PotsPerTrip > 0 ? Mathf.Min(def.PotsPerTrip, total) : total;
+            int trips = (total + perTrip - 1) / perTrip;
+            day.TripDepartSeconds = new double[trips];
+            day.TripLoad = new int[trips];
+            day.StringSetStart = new double[total];
+            float bearing = def.StringBearingDegrees;
+            for (int i = 0; i < n; i++) day.SetPositions[i] = PotPosition(def, worldSeed, dayIndex, i);
+
+            int first = 0;
+            for (int trip = 0; trip < trips; trip++)
             {
-                // Home: fast alongside while she lands, then back out to her mooring.
-                cursor.Dwell(segments, (float)(NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
-                day.LeavesBerthSeconds = cursor.T;
-                cursor.Move(segments, def.MooringPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
-                cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.MooringHeadingDegrees);
-                day.ActiveUntilSeconds = cursor.T;
+                int load = Mathf.Min(perTrip, total - first);
+                day.TripLoad[trip] = load;
+                if (trip > 0)
+                {
+                    // Alongside at her berth, loading the next trip off the wharf stack.
+                    cursor.Dwell(segments, load * def.ReloadSecondsPerPot, NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+                }
+                day.TripDepartSeconds[trip] = cursor.T;
+                for (int k = 0; k < def.PassageOut.Length; k++)
+                {
+                    float speed = k < def.HarbourLegCount ? def.HarbourSpeed : def.CruiseSpeed;
+                    cursor.Move(segments, def.PassageOut[k], speed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
+                }
+                bool atGround = false;
+                for (int m = 0; m < n; m++)
+                {
+                    // This trip's pots that belong at mark m, in string order.
+                    int count = 0;
+                    for (int j = first; j < first + load; j++) if (j % n == m) count++;
+                    if (count == 0) continue;
+                    Vector2 mark = day.SetPositions[m];
+                    if (!atGround)
+                        cursor.Move(segments, StationFor(def, mark), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
+                    else
+                        cursor.Move(segments, StationFor(def, mark), def.WorkSpeed, NpcPotBoatStage.Shifting, m, holdHeading: true);
+                    atGround = true;
+                    for (int j = first; j < first + load; j++)
+                    {
+                        if (j % n != m) continue;
+                        day.StringSetStart[j] = cursor.T;
+                        if (j < n)
+                        {
+                            day.GaffStart[j] = day.HaulStart[j] = day.HaulEnd[j] = day.SetStart[j] = cursor.T;
+                            day.SetEnd[j] = cursor.T + def.SetSeconds;
+                        }
+                        cursor.Dwell(segments, def.SetSeconds, NpcPotBoatStage.Setting, m, bearing);
+                    }
+                }
+                SailHome(def, segments, ref cursor);
+                first += load;
             }
-            day._segments = segments.ToArray();
-            return day;
+            day.DepartSeconds = day.TripDepartSeconds[0];
         }
 
         /// <summary>

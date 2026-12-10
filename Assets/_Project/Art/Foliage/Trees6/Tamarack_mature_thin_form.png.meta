@@ -1,0 +1,2106 @@
+fileFormatVersion: 2
+guid: 265fcb4329d9bc441a268ac9c94c8ea5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5376428858503645424
+    second: Tamarack_mature_thin_form_0
+  - first:
+      213: 6508097569821826929
+    second: Tamarack_mature_thin_form_1
+  - first:
+      213: -4725751298881812472
+    second: Tamarack_mature_thin_form_2
+  - first:
+      213: 4720170157257286619
+    second: Tamarack_mature_thin_form_3
+  - first:
+      213: 4431374988806845626
+    second: Tamarack_mature_thin_form_4
+  - first:
+      213: -5844010768111011895
+    second: Tamarack_mature_thin_form_5
+  - first:
+      213: -6949631237195342136
+    second: Tamarack_mature_thin_form_6
+  - first:
+      213: -7456137304884996793
+    second: Tamarack_mature_thin_form_7
+  - first:
+      213: -8026044889466478746
+    second: Tamarack_mature_thin_form_8
+  - first:
+      213: -79730486781406157
+    second: Tamarack_mature_thin_form_9
+  - first:
+      213: 7634483831994301322
+    second: Tamarack_mature_thin_form_10
+  - first:
+      213: -4799406330520041806
+    second: Tamarack_mature_thin_form_11
+  - first:
+      213: -1357861784069821359
+    second: Tamarack_mature_thin_form_12
+  - first:
+      213: -7975521060805143052
+    second: Tamarack_mature_thin_form_13
+  - first:
+      213: 4910409278504286961
+    second: Tamarack_mature_thin_form_14
+  - first:
+      213: -2568372013472409355
+    second: Tamarack_mature_thin_form_15
+  - first:
+      213: -5117882850515803473
+    second: Tamarack_mature_thin_form_16
+  - first:
+      213: 315146237460728441
+    second: Tamarack_mature_thin_form_17
+  - first:
+      213: -6080331237135240678
+    second: Tamarack_mature_thin_form_18
+  - first:
+      213: -2081800211289439266
+    second: Tamarack_mature_thin_form_19
+  - first:
+      213: 2566071125084365739
+    second: Tamarack_mature_thin_form_20
+  - first:
+      213: 2825717814421215547
+    second: Tamarack_mature_thin_form_21
+  - first:
+      213: 4549268410457309845
+    second: Tamarack_mature_thin_form_22
+  - first:
+      213: -5101805375752397188
+    second: Tamarack_mature_thin_form_23
+  - first:
+      213: 8009849493212911908
+    second: Tamarack_mature_thin_form_24
+  - first:
+      213: 4596685410396018810
+    second: Tamarack_mature_thin_form_25
+  - first:
+      213: 1014551544449127835
+    second: Tamarack_mature_thin_form_26
+  - first:
+      213: 741219394891570545
+    second: Tamarack_mature_thin_form_27
+  - first:
+      213: -8179548564547066486
+    second: Tamarack_mature_thin_form_28
+  - first:
+      213: -7224464315115740507
+    second: Tamarack_mature_thin_form_29
+  - first:
+      213: 5720328659837939859
+    second: Tamarack_mature_thin_form_30
+  - first:
+      213: -1497303092188827513
+    second: Tamarack_mature_thin_form_31
+  - first:
+      213: -7371361271739541696
+    second: Tamarack_mature_thin_form_32
+  - first:
+      213: -5559312539696980799
+    second: Tamarack_mature_thin_form_33
+  - first:
+      213: 2672990269558520256
+    second: Tamarack_mature_thin_form_34
+  - first:
+      213: -5488951648605722196
+    second: Tamarack_mature_thin_form_35
+  - first:
+      213: -4651715232409712963
+    second: Tamarack_mature_thin_form_36
+  - first:
+      213: 7758658072242806150
+    second: Tamarack_mature_thin_form_37
+  - first:
+      213: 4744823772116707304
+    second: Tamarack_mature_thin_form_38
+  - first:
+      213: 1115852295097307802
+    second: Tamarack_mature_thin_form_39
+  - first:
+      213: -2396532617044043814
+    second: Tamarack_mature_thin_form_40
+  - first:
+      213: 909175345985504332
+    second: Tamarack_mature_thin_form_41
+  - first:
+      213: 4869792663192370829
+    second: Tamarack_mature_thin_form_42
+  - first:
+      213: 66648096947662884
+    second: Tamarack_mature_thin_form_43
+  - first:
+      213: 5172023313184725079
+    second: Tamarack_mature_thin_form_44
+  - first:
+      213: -2985329742560001190
+    second: Tamarack_mature_thin_form_45
+  - first:
+      213: -8383468208479817111
+    second: Tamarack_mature_thin_form_46
+  - first:
+      213: -8382950135917390526
+    second: Tamarack_mature_thin_form_47
+  - first:
+      213: -6527001460897627972
+    second: Tamarack_mature_thin_form_48
+  - first:
+      213: 4327325918201518505
+    second: Tamarack_mature_thin_form_49
+  - first:
+      213: -6907318291073629782
+    second: Tamarack_mature_thin_form_50
+  - first:
+      213: -3225755643215341097
+    second: Tamarack_mature_thin_form_51
+  - first:
+      213: 6724318104243531296
+    second: Tamarack_mature_thin_form_52
+  - first:
+      213: -6137086085546816826
+    second: Tamarack_mature_thin_form_53
+  - first:
+      213: -3173946499990226239
+    second: Tamarack_mature_thin_form_54
+  - first:
+      213: 2778719765828943521
+    second: Tamarack_mature_thin_form_55
+  - first:
+      213: 1667143363922964841
+    second: Tamarack_mature_thin_form_56
+  - first:
+      213: -141226659878250738
+    second: Tamarack_mature_thin_form_57
+  - first:
+      213: 8420331467665038476
+    second: Tamarack_mature_thin_form_58
+  - first:
+      213: -138492217892102963
+    second: Tamarack_mature_thin_form_59
+  - first:
+      213: -8337539265879353069
+    second: Tamarack_mature_thin_form_60
+  - first:
+      213: -8041190273799459859
+    second: Tamarack_mature_thin_form_61
+  - first:
+      213: -8243283316242492561
+    second: Tamarack_mature_thin_form_62
+  - first:
+      213: 1809404457491396254
+    second: Tamarack_mature_thin_form_63
+  - first:
+      213: 8152550923230488945
+    second: Tamarack_mature_thin_form_64
+  - first:
+      213: 8889904611905722202
+    second: Tamarack_mature_thin_form_65
+  - first:
+      213: -2628813671195697636
+    second: Tamarack_mature_thin_form_66
+  - first:
+      213: 3023465445376155294
+    second: Tamarack_mature_thin_form_67
+  - first:
+      213: -4387591732520557111
+    second: Tamarack_mature_thin_form_68
+  - first:
+      213: -1798004062523257010
+    second: Tamarack_mature_thin_form_69
+  - first:
+      213: 7666520365609453070
+    second: Tamarack_mature_thin_form_70
+  - first:
+      213: -4029803768501650437
+    second: Tamarack_mature_thin_form_71
+  - first:
+      213: 463216840669720236
+    second: Tamarack_mature_thin_form_72
+  - first:
+      213: -7731516078342909535
+    second: Tamarack_mature_thin_form_73
+  - first:
+      213: -6654748527477434553
+    second: Tamarack_mature_thin_form_74
+  - first:
+      213: 288690283288499208
+    second: Tamarack_mature_thin_form_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_0
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 228
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0173bb050761365b0800000000000000
+      internalID: -5376428858503645424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 237
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f10d42248615a50800000000000000
+      internalID: 6508097569821826929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_2
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 229
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8080f455b32ca6eb0800000000000000
+      internalID: -4725751298881812472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_3
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 238
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd368bedfb9618140800000000000000
+      internalID: 4720170157257286619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_4
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 228
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4f16ae2186f7d30800000000000000
+      internalID: 4431374988806845626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 218
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c77f275b27e5eea0800000000000000
+      internalID: -5844010768111011895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_6
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 226
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce5303e533fd8f90800000000000000
+      internalID: -6949631237195342136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_7
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 217
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7459ac120aa768890800000000000000
+      internalID: -7456137304884996793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_8
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 222
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fd20462b2cd9090800000000000000
+      internalID: -8026044889466478746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_9
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 214
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33410a17b8db4eef0800000000000000
+      internalID: -79730486781406157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_10
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 192
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bbb71989223f960800000000000000
+      internalID: 7634483831994301322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_11
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 159
+        width: 36
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b68798ee55156db0800000000000000
+      internalID: -4799406330520041806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_12
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 215
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ca072d6e7e72de0800000000000000
+      internalID: -1357861784069821359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_13
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 203
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f51010f9d1415190800000000000000
+      internalID: -7975521060805143052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_14
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 209
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fab70be837452440800000000000000
+      internalID: 4910409278504286961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_15
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 207
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f81ce5f24f4b5cd0800000000000000
+      internalID: -2568372013472409355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_16
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 175
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa221f4c9a0a9f8b0800000000000000
+      internalID: -5117882850515803473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_17
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 198
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ac52055df9f5400800000000000000
+      internalID: 315146237460728441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_18
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 195
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12b7dd64f25e9ba0800000000000000
+      internalID: -6080331237135240678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_19
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 182
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed382c8dcb5fb13e0800000000000000
+      internalID: -2081800211289439266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_20
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 187
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba36a07b7148c9320800000000000000
+      internalID: 2566071125084365739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_21
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 186
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39d1148167f63720800000000000000
+      internalID: 2825717814421215547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_22
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 152
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592c639248f322f30800000000000000
+      internalID: 4549268410457309845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_23
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 162
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e99119a0fb239b0800000000000000
+      internalID: -5101805375752397188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_24
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 173
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4295c431da3b82f60800000000000000
+      internalID: 8009849493212911908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_25
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 152
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7810e6c605bacf30800000000000000
+      internalID: 4596685410396018810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_26
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 155
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95d63d1149641e00800000000000000
+      internalID: 1014551544449127835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_27
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 158
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d542dcc17594a00800000000000000
+      internalID: 741219394891570545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_28
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 137
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85ad1beae76c7e80800000000000000
+      internalID: -8179548564547066486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_29
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 158
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a26a057bfb8dbb90800000000000000
+      internalID: -7224464315115740507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_30
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 124
+        width: 26
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3907028cb90b26f40800000000000000
+      internalID: 5720328659837939859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_31
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 149
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780bdfc45c2883be0800000000000000
+      internalID: -1497303092188827513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_32
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 136
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04794ee7af9a3b990800000000000000
+      internalID: -7371361271739541696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_33
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 126
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cc9cfb13ba59d2b0800000000000000
+      internalID: -5559312539696980799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_34
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 136
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c97c11fc7e581520800000000000000
+      internalID: 2672990269558520256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_35
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 111
+        width: 49
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9af8bae8353d3b0800000000000000
+      internalID: -5488951648605722196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_36
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 136
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db602f754a9c17fb0800000000000000
+      internalID: -4651715232409712963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_37
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 144
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ddfb9d86a4cab60800000000000000
+      internalID: 7758658072242806150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_38
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 123
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e768d2e41009d140800000000000000
+      internalID: 4744823772116707304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_39
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 115
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92541710cd4c7f00800000000000000
+      internalID: 1115852295097307802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_40
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 134
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7d37c384ecdbed0800000000000000
+      internalID: -2396532617044043814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_41
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 115
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c444200092a0e9c00800000000000000
+      internalID: 909175345985504332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_42
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 94
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e726b30aaf49340800000000000000
+      internalID: 4869792663192370829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_43
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 119
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420758f4718cce000800000000000000
+      internalID: 66648096947662884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_44
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 118
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7581a600dc7b6c740800000000000000
+      internalID: 5172023313184725079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_45
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 110
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a538d458a6af196d0800000000000000
+      internalID: -2985329742560001190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_46
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 119
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962b7c7f410f7ab80800000000000000
+      internalID: -8383468208479817111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_47
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 101
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245d4d22447c9ab80800000000000000
+      internalID: -8382950135917390526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_48
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 108
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0cdbab0ce6b65a0800000000000000
+      internalID: -6527001460897627972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_49
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 88
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a91eb5deffbd0c30800000000000000
+      internalID: 4327325918201518505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_50
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 73
+        width: 43
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa18ffd5c964420a0800000000000000
+      internalID: -6907318291073629782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_51
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 87
+        width: 50
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d910f15550db33d0800000000000000
+      internalID: -3225755643215341097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_52
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 69
+        width: 49
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ee92850b3915d50800000000000000
+      internalID: 6724318104243531296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_53
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 102
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca4dfa88b0b4daa0800000000000000
+      internalID: -6137086085546816826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_54
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 103
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cafcfb7970e3f3d0800000000000000
+      internalID: -3173946499990226239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_55
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 99
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae379c97eeff8620800000000000000
+      internalID: 2778719765828943521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_56
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 94
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961374c7e02e22710800000000000000
+      internalID: 1667143363922964841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_57
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 94
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e075421e9134a0ef0800000000000000
+      internalID: -141226659878250738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_58
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 61
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8cd7356bd60bd470800000000000000
+      internalID: 8420331467665038476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_59
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 48
+        width: 22
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc9264cf0af31ef0800000000000000
+      internalID: -138492217892102963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_60
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 66
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319d36c363c1b4c80800000000000000
+      internalID: -8337539265879353069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_61
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 56
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb6bdecc04f76090800000000000000
+      internalID: -8041190273799459859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_62
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 82
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f635678af79f99d80800000000000000
+      internalID: -8243283316242492561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_63
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 80
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9678c774cb4c1910800000000000000
+      internalID: 1809404457491396254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_64
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 65
+        width: 59
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179af60eedda32170800000000000000
+      internalID: 8152550923230488945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_65
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 54
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a575fbfc4294f5b70800000000000000
+      internalID: 8889904611905722202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_66
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 66
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e90b3e4e3948bd0800000000000000
+      internalID: -2628813671195697636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_67
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 60
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e5056bdc185f920800000000000000
+      internalID: 3023465445376155294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_68
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 48
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5eba3d0942c13c0800000000000000
+      internalID: -4387591732520557111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_69
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 52
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f8794d4d43c07e0800000000000000
+      internalID: -1798004062523257010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_70
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 60
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06037f47a3f46a60800000000000000
+      internalID: 7666520365609453070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_71
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 45
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfbbde7c2d24318c0800000000000000
+      internalID: -4029803768501650437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_72
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 61
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caee81a234dad6600800000000000000
+      internalID: 463216840669720236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_73
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 53
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1562f071324b490800000000000000
+      internalID: -7731516078342909535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_74
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 55
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747572ef87595a3a0800000000000000
+      internalID: -6654748527477434553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tamarack_mature_thin_form_75
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 40
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80494897842a10400800000000000000
+      internalID: 288690283288499208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tamarack_mature_thin_form_0: -5376428858503645424
+      Tamarack_mature_thin_form_1: 6508097569821826929
+      Tamarack_mature_thin_form_10: 7634483831994301322
+      Tamarack_mature_thin_form_11: -4799406330520041806
+      Tamarack_mature_thin_form_12: -1357861784069821359
+      Tamarack_mature_thin_form_13: -7975521060805143052
+      Tamarack_mature_thin_form_14: 4910409278504286961
+      Tamarack_mature_thin_form_15: -2568372013472409355
+      Tamarack_mature_thin_form_16: -5117882850515803473
+      Tamarack_mature_thin_form_17: 315146237460728441
+      Tamarack_mature_thin_form_18: -6080331237135240678
+      Tamarack_mature_thin_form_19: -2081800211289439266
+      Tamarack_mature_thin_form_2: -4725751298881812472
+      Tamarack_mature_thin_form_20: 2566071125084365739
+      Tamarack_mature_thin_form_21: 2825717814421215547
+      Tamarack_mature_thin_form_22: 4549268410457309845
+      Tamarack_mature_thin_form_23: -5101805375752397188
+      Tamarack_mature_thin_form_24: 8009849493212911908
+      Tamarack_mature_thin_form_25: 4596685410396018810
+      Tamarack_mature_thin_form_26: 1014551544449127835
+      Tamarack_mature_thin_form_27: 741219394891570545
+      Tamarack_mature_thin_form_28: -8179548564547066486
+      Tamarack_mature_thin_form_29: -7224464315115740507
+      Tamarack_mature_thin_form_3: 4720170157257286619
+      Tamarack_mature_thin_form_30: 5720328659837939859
+      Tamarack_mature_thin_form_31: -1497303092188827513
+      Tamarack_mature_thin_form_32: -7371361271739541696
+      Tamarack_mature_thin_form_33: -5559312539696980799
+      Tamarack_mature_thin_form_34: 2672990269558520256
+      Tamarack_mature_thin_form_35: -5488951648605722196
+      Tamarack_mature_thin_form_36: -4651715232409712963
+      Tamarack_mature_thin_form_37: 7758658072242806150
+      Tamarack_mature_thin_form_38: 4744823772116707304
+      Tamarack_mature_thin_form_39: 1115852295097307802
+      Tamarack_mature_thin_form_4: 4431374988806845626
+      Tamarack_mature_thin_form_40: -2396532617044043814
+      Tamarack_mature_thin_form_41: 909175345985504332
+      Tamarack_mature_thin_form_42: 4869792663192370829
+      Tamarack_mature_thin_form_43: 66648096947662884
+      Tamarack_mature_thin_form_44: 5172023313184725079
+      Tamarack_mature_thin_form_45: -2985329742560001190
+      Tamarack_mature_thin_form_46: -8383468208479817111
+      Tamarack_mature_thin_form_47: -8382950135917390526
+      Tamarack_mature_thin_form_48: -6527001460897627972
+      Tamarack_mature_thin_form_49: 4327325918201518505
+      Tamarack_mature_thin_form_5: -5844010768111011895
+      Tamarack_mature_thin_form_50: -6907318291073629782
+      Tamarack_mature_thin_form_51: -3225755643215341097
+      Tamarack_mature_thin_form_52: 6724318104243531296
+      Tamarack_mature_thin_form_53: -6137086085546816826
+      Tamarack_mature_thin_form_54: -3173946499990226239
+      Tamarack_mature_thin_form_55: 2778719765828943521
+      Tamarack_mature_thin_form_56: 1667143363922964841
+      Tamarack_mature_thin_form_57: -141226659878250738
+      Tamarack_mature_thin_form_58: 8420331467665038476
+      Tamarack_mature_thin_form_59: -138492217892102963
+      Tamarack_mature_thin_form_6: -6949631237195342136
+      Tamarack_mature_thin_form_60: -8337539265879353069
+      Tamarack_mature_thin_form_61: -8041190273799459859
+      Tamarack_mature_thin_form_62: -8243283316242492561
+      Tamarack_mature_thin_form_63: 1809404457491396254
+      Tamarack_mature_thin_form_64: 8152550923230488945
+      Tamarack_mature_thin_form_65: 8889904611905722202
+      Tamarack_mature_thin_form_66: -2628813671195697636
+      Tamarack_mature_thin_form_67: 3023465445376155294
+      Tamarack_mature_thin_form_68: -4387591732520557111
+      Tamarack_mature_thin_form_69: -1798004062523257010
+      Tamarack_mature_thin_form_7: -7456137304884996793
+      Tamarack_mature_thin_form_70: 7666520365609453070
+      Tamarack_mature_thin_form_71: -4029803768501650437
+      Tamarack_mature_thin_form_72: 463216840669720236
+      Tamarack_mature_thin_form_73: -7731516078342909535
+      Tamarack_mature_thin_form_74: -6654748527477434553
+      Tamarack_mature_thin_form_75: 288690283288499208
+      Tamarack_mature_thin_form_8: -8026044889466478746
+      Tamarack_mature_thin_form_9: -79730486781406157
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using HiddenHarbours.Tools.RigBaking;
 using NUnit.Framework;
 
@@ -20,6 +22,115 @@ namespace HiddenHarbours.Tests.RigBaking
             "shape", "age", "height", "weight", "head", "skin", "hair", "hairStyle", "beard", "eyes",
             "eyeShape", "apronCol", "sex", "frame",
         };
+
+        /// <summary>
+        /// A villager moved to rig 12 wears exactly its rig 10 outfit (same base, same changes in the same order),
+        /// rig 12 answers every one of those fields as rig 10 does for the outfit, its visual names the rig 12
+        /// skin, and the rig 10 skin it replaced is still in place (deleting it is a later, separate decision).
+        /// </summary>
+        [Test]
+        public void EveryVillagerMovedToRig12_KeepsItsRig10Outfit_AndItsOldSkin()
+        {
+            using var host10 = RigScriptHostFactory.Create();
+            using var host12 = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9(host10, CharacterRigKit.Rig10);
+            CharacterSkinExtractor.Load9(host12, CharacterRigKit.Rig12);
+            string g10 = CharacterRigKit.Rig10.GlobalName, g12 = CharacterRigKit.Rig12.GlobalName;
+            Assert.IsNotEmpty(CharacterOutfits.Rig12VillagerKeys);
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                CharacterOutfits.Outfit o10 = CharacterOutfits.Find(CharacterRigKit.Rig10, key);
+                CharacterOutfits.Outfit o12 = CharacterOutfits.Find(CharacterRigKit.Rig12, key);
+                Assert.IsNotNull(o10, key + " has no rig 10 outfit");
+                Assert.IsNotNull(o12, key + " has no rig 12 outfit");
+                Assert.AreEqual(o10.BasePreset, o12.BasePreset, key);
+                Assert.AreEqual(o10.Changes, o12.Changes, key + ": the rig 12 outfit restates the clothes");
+                foreach (string field in new[] { "garment", "bottom", "outfit", "shirt", "hat", "hatCol", "apronCol",
+                                                 "skin", "hair", "hairStyle", "beard", "eyes", "sex", "frame" })
+                {
+                    string a = host10.EvaluateString($"String({g10}.normBuild('{key}')['{field}'])");
+                    string b = host12.EvaluateString($"String({g12}.normBuild('{key}')['{field}'])");
+                    Assert.AreEqual(a, b, $"{key}.{field} is '{a}' on rig 10 and '{b}' on rig 12");
+                }
+
+                var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterVisualDef>(
+                    $"Assets/_Project/Data/Characters/{o10.Stem}Iso.asset");
+                Assert.IsNotNull(visual, key + "'s visual def");
+                Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, key), visual.Skin != null ? visual.Skin.Id : null,
+                    key + "'s visual does not name its rig 12 skin");
+                Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset"), key + "'s rig 10 skin is gone");
+            }
+        }
+
+        /// <summary>
+        /// <b>Nobody's colours change when they move to rig 12.</b> For every villager moved: every material the
+        /// rig 10 and rig 12 skins share resolves to the same colours (skin, hair and clothes; a ramp id that means
+        /// another colour on rig 12, as black did to jet, fails here), every skin and hair material of the old skin
+        /// is in the new one, and every skin face keeps its rig 10 tone offset, part by part. No allowance: 12.4's
+        /// skin fix (<c>LONE_SKIN</c>) leaves skin facets as rig 10 lights them, and before it a one-tone-down on
+        /// the hands, neck, nose and ears read as a darker person on bronze skin.
+        /// </summary>
+        [Test]
+        public void EveryVillagerMovedToRig12_KeepsItsColours()
+        {
+            using var host10 = RigScriptHostFactory.Create();
+            using var host12 = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9(host10, CharacterRigKit.Rig10);
+            CharacterSkinExtractor.Load9(host12, CharacterRigKit.Rig12);
+            var problems = new List<string>();
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                var old = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset");
+                var now = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
+                Assert.IsNotNull(old, key + " rig 10 skin");
+                Assert.IsNotNull(now, key + " rig 12 skin");
+
+                // Resolved colours, material by material.
+                foreach (var m in old.Materials)
+                {
+                    int ni = Array.FindIndex(now.Materials, x => x.Name == m.Name);
+                    if (ni < 0)
+                    {
+                        if (m.Name.StartsWith("skin", StringComparison.Ordinal) || m.Name.StartsWith("hair", StringComparison.Ordinal) ||
+                            m.Name == "stub" || m.Name == "lip")
+                            problems.Add($"{key}: the rig 12 skin has no '{m.Name}'");
+                        continue;
+                    }
+                    var n = now.Materials[ni];
+                    bool same = m.Colors.Length == n.Colors.Length;
+                    for (int i = 0; same && i < m.Colors.Length; i++)
+                        same = m.Colors[i].r == n.Colors[i].r && m.Colors[i].g == n.Colors[i].g &&
+                               m.Colors[i].b == n.Colors[i].b && m.Colors[i].a == n.Colors[i].a;
+                    if (!same) problems.Add($"{key}: '{m.Name}' resolves to other colours on rig 12");
+                }
+
+                // Every skin face's tone offset by body part on each rig, as "part:material:offset" -> faces.
+                Dictionary<string, int> Tones(IRigScriptHost host, string g)
+                {
+                    string rows = host.EvaluateString(
+                        "(function(){var B=" + g + ".buildOf('" + key + "'),h={};" +
+                        "B.mesh.faces.forEach(function(f){if(!/^skin/.test(f.mat))return;var k=f.part+':'+f.mat+':'+(f.b||0);h[k]=(h[k]||0)+1;});" +
+                        "return Object.keys(h).map(function(k){return k+'='+h[k];}).join(' ');})()");
+                    var d = new Dictionary<string, int>(StringComparer.Ordinal);
+                    foreach (string row in rows.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                        d[row.Split('=')[0]] = int.Parse(row.Split('=')[1]);
+                    return d;
+                }
+                string Show(Dictionary<string, int> d)
+                {
+                    var keys = new List<string>(d.Keys); keys.Sort(StringComparer.Ordinal);
+                    return string.Join(" ", keys.ConvertAll(k => k + "=" + d[k]));
+                }
+                string t10 = Show(Tones(host10, CharacterRigKit.Rig10.GlobalName));
+                string t12 = Show(Tones(host12, CharacterRigKit.Rig12.GlobalName));
+                if (t10 != t12)
+                    problems.Add($"{key}: its skin faces do not keep their rig 10 tones: rig 10 [{t10}], rig 12 [{t12}]");
+            }
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
 
         [Test]
         public void EveryOutfit_AnswersItsFields_AndKeepsItsBasesBody()

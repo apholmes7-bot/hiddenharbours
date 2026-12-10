@@ -39,7 +39,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private const int ToastSlots = 4;
         private const float Eps = 0.01f;
         private const float PlaceTolerance = 1e-3f;
-        private const int FrameCap = 2000;   // a stalled clock ends the wait; the assertion then says so
+        // A stalled clock ends the wait after this much unscaled time past the wanted wait; the
+        // assertion then says so. Unscaled seconds, not frames: a fast headless runner turns 2000
+        // frames in well under a second.
+        private const float StallGuardSeconds = 10f;
 
         private readonly List<Object> _spawned = new();
         private GameObject _popupHost;   // only set when THIS test had to stand the popup up
@@ -282,11 +285,12 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>Wait until <paramref name="seconds"/> of the camera's clock have passed.</summary>
         private static IEnumerator WaitOnTheCamerasClock(float seconds)
         {
-            float waited = 0f;
-            for (int frames = 0; waited < seconds && frames < FrameCap; frames++)
+            float waited = 0f, wall = 0f;
+            while (waited < seconds && wall < seconds + StallGuardSeconds)
             {
                 yield return null;
                 waited += Time.deltaTime;
+                wall += Time.unscaledDeltaTime;
             }
         }
 

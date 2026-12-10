@@ -471,6 +471,25 @@ namespace HiddenHarbours.Tools.RigBaking
                 new[] { "Assets/_Project/Data/Boats/Visuals/MotorYacht84Iso.asset" }, new[] { "visual.motor_yacht84_iso" },
                 false, "Motor yacht 84", extraction: new RigHullExtraction { HullScope = "byId('motor_yacht_84')" }),
 
+            // ---- new hulls, bake 1: the lease scow and the sea kayak. The kayak is scoped to her own
+            // id on the paddle craft rig. Her floor is under the waterline, so her flotation is on her
+            // mesh def, as the dory's is (docs/design/fleet-flotation.md §10).
+            //
+            // ⚠️ THE CANOE, the rig's second hull, is NOT baked yet and cannot wait in BakeBlocked (her
+            // rig is baked through the kayak). Her measured block, 2026-12-09: baked from this rig, 13
+            // inside-lining vertices under the waterline carried side code 0 and the lining reached
+            // 0.016 m over the keel, inside the classifier's 4 mm band (HullLiningSeaGuardTests), so the
+            // sea would draw inside her. An art ask (the dory's LINING_FOOT fix); add her row here,
+            // scoped byId('canoe'), with her def when the rig is fixed.
+            new FleetHull("leaseScow", "docs/art/rigs/leaseScowIsoRig.js", "LeaseScowIso",
+                "Assets/_Project/Data/Boats/HullMeshes/LeaseScowIsoHullMesh.asset", "hullmesh.lease_scow_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/LeaseScowIso.asset" }, new[] { "visual.lease_scow_iso" },
+                false, "Lease scow", extraction: new RigHullExtraction { HullScope = "byId('lease_scow')" }),
+            new FleetHull("seaKayak", "docs/art/rigs/paddleCraftIsoRig.js", "PaddleCraftIso",
+                "Assets/_Project/Data/Boats/HullMeshes/SeaKayakIsoHullMesh.asset", "hullmesh.sea_kayak_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/SeaKayakIso.asset" }, new[] { "visual.sea_kayak_iso" },
+                false, "Sea kayak", extraction: new RigHullExtraction { HullScope = "byId('sea_kayak')" }),
+
         };
 
         /// <summary>
@@ -507,15 +526,16 @@ namespace HiddenHarbours.Tools.RigBaking
                 // landed without the editor; each waits here for her first bake, then moves to
                 // OneHullPerRig with her HullMeshDef, visual, deck and BoatHullDef in the same change.
                 // Each reason names her hull ids and what her bake owes; HullMeshFleetTests pins this
-                // list to exactly these twelve rigs, so a new entry needs that test edited too.
+                // list to exactly the rigs still waiting, so a new entry needs that test edited too.
+                // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; the
+                // oyster skiff baked but went back, with her measured reason.
+                ["docs/art/rigs/oysterSkiffIsoRig.js"] =
+                    "Bake run 2026-12-09 and refused by HullLiningSeaGuardTests: 16 inside-lining vertices " +
+                    "under the waterline (lowest 0.07 m) carry side code 0, so the sea would draw inside her. " +
+                    "An art ask (lift the lining off the bottom, the dory's LINING_FOOT fix), then bake " +
+                    "oyster_skiff (#1776): mesh, visual, deck; flotation on her def.",
                 ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
                     "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
-                ["docs/art/rigs/oysterSkiffIsoRig.js"] = Waits +
-                    "oyster_skiff (#1776): mesh, visual, deck; flotation goes on her def (floor under DWL).",
-                ["docs/art/rigs/leaseScowIsoRig.js"] = Waits +
-                    "lease_scow (#1776): mesh, visual, deck.",
-                ["docs/art/rigs/paddleCraftIsoRig.js"] = Waits +
-                    "sea_kayak and canoe (#1775), two scoped rows from one rig; flotation on their defs.",
                 ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
                     "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
                 ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +

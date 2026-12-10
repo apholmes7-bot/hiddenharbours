@@ -1,0 +1,3302 @@
+fileFormatVersion: 2
+guid: cd5a4f2dea67d854eb192cb63fb0ec12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2934485287919778773
+    second: RedMaple_mature_thin_form_0
+  - first:
+      213: -2869083456519394531
+    second: RedMaple_mature_thin_form_1
+  - first:
+      213: -5733899730818269086
+    second: RedMaple_mature_thin_form_2
+  - first:
+      213: 4048072984541467167
+    second: RedMaple_mature_thin_form_3
+  - first:
+      213: 2302220026385614944
+    second: RedMaple_mature_thin_form_4
+  - first:
+      213: -1925944640029087743
+    second: RedMaple_mature_thin_form_5
+  - first:
+      213: 3200932194882398997
+    second: RedMaple_mature_thin_form_6
+  - first:
+      213: -7502846188072338793
+    second: RedMaple_mature_thin_form_7
+  - first:
+      213: 4626269489737733070
+    second: RedMaple_mature_thin_form_8
+  - first:
+      213: -1879362221941216267
+    second: RedMaple_mature_thin_form_9
+  - first:
+      213: 8884201612109074152
+    second: RedMaple_mature_thin_form_10
+  - first:
+      213: 4585952059096478357
+    second: RedMaple_mature_thin_form_11
+  - first:
+      213: -8429385163952584049
+    second: RedMaple_mature_thin_form_12
+  - first:
+      213: 4329956503936994898
+    second: RedMaple_mature_thin_form_13
+  - first:
+      213: 6335896980780421914
+    second: RedMaple_mature_thin_form_14
+  - first:
+      213: 7770926018383217939
+    second: RedMaple_mature_thin_form_15
+  - first:
+      213: 9217906165576599304
+    second: RedMaple_mature_thin_form_16
+  - first:
+      213: 341424253682469780
+    second: RedMaple_mature_thin_form_17
+  - first:
+      213: 6436102133676972541
+    second: RedMaple_mature_thin_form_18
+  - first:
+      213: -5294952767185242130
+    second: RedMaple_mature_thin_form_19
+  - first:
+      213: -4083441627326016232
+    second: RedMaple_mature_thin_form_20
+  - first:
+      213: 3749008725685508069
+    second: RedMaple_mature_thin_form_21
+  - first:
+      213: 1405644072087948341
+    second: RedMaple_mature_thin_form_22
+  - first:
+      213: -1291901903776860672
+    second: RedMaple_mature_thin_form_23
+  - first:
+      213: 3171010638490427809
+    second: RedMaple_mature_thin_form_24
+  - first:
+      213: 5423569770403225108
+    second: RedMaple_mature_thin_form_25
+  - first:
+      213: 1390281373760476216
+    second: RedMaple_mature_thin_form_26
+  - first:
+      213: -5718667640626900686
+    second: RedMaple_mature_thin_form_27
+  - first:
+      213: -8299113074906982160
+    second: RedMaple_mature_thin_form_28
+  - first:
+      213: -3071298662514021230
+    second: RedMaple_mature_thin_form_29
+  - first:
+      213: 6846563263287511231
+    second: RedMaple_mature_thin_form_30
+  - first:
+      213: -6730783356453693720
+    second: RedMaple_mature_thin_form_31
+  - first:
+      213: -2580002417302056247
+    second: RedMaple_mature_thin_form_32
+  - first:
+      213: -4918402094989624452
+    second: RedMaple_mature_thin_form_33
+  - first:
+      213: -1500116970392254228
+    second: RedMaple_mature_thin_form_34
+  - first:
+      213: 201126358618638919
+    second: RedMaple_mature_thin_form_35
+  - first:
+      213: -2840407513285180491
+    second: RedMaple_mature_thin_form_36
+  - first:
+      213: -627704311533781788
+    second: RedMaple_mature_thin_form_37
+  - first:
+      213: 3283493725570226917
+    second: RedMaple_mature_thin_form_38
+  - first:
+      213: -1638325655181043073
+    second: RedMaple_mature_thin_form_39
+  - first:
+      213: -4933736706324714076
+    second: RedMaple_mature_thin_form_40
+  - first:
+      213: 8561624213908427320
+    second: RedMaple_mature_thin_form_41
+  - first:
+      213: 1851139141214230322
+    second: RedMaple_mature_thin_form_42
+  - first:
+      213: -2698302574731850542
+    second: RedMaple_mature_thin_form_43
+  - first:
+      213: 161750102588965134
+    second: RedMaple_mature_thin_form_44
+  - first:
+      213: 7396851822577368787
+    second: RedMaple_mature_thin_form_45
+  - first:
+      213: 2325813391230634526
+    second: RedMaple_mature_thin_form_46
+  - first:
+      213: -2383916997537172166
+    second: RedMaple_mature_thin_form_47
+  - first:
+      213: 5383624446911576093
+    second: RedMaple_mature_thin_form_48
+  - first:
+      213: 5197977095830955555
+    second: RedMaple_mature_thin_form_49
+  - first:
+      213: -8762775535587647732
+    second: RedMaple_mature_thin_form_50
+  - first:
+      213: 4496503112721098721
+    second: RedMaple_mature_thin_form_51
+  - first:
+      213: -6670285924217837514
+    second: RedMaple_mature_thin_form_52
+  - first:
+      213: -2945752790227712270
+    second: RedMaple_mature_thin_form_53
+  - first:
+      213: -8942650948497158701
+    second: RedMaple_mature_thin_form_54
+  - first:
+      213: 6746462787014040059
+    second: RedMaple_mature_thin_form_55
+  - first:
+      213: -5613116752385683082
+    second: RedMaple_mature_thin_form_56
+  - first:
+      213: 3812375298425764551
+    second: RedMaple_mature_thin_form_57
+  - first:
+      213: -7216822162179220694
+    second: RedMaple_mature_thin_form_58
+  - first:
+      213: -8821755388203353259
+    second: RedMaple_mature_thin_form_59
+  - first:
+      213: -1594685425952307774
+    second: RedMaple_mature_thin_form_60
+  - first:
+      213: -6764160211864334239
+    second: RedMaple_mature_thin_form_61
+  - first:
+      213: -5773734235531065115
+    second: RedMaple_mature_thin_form_62
+  - first:
+      213: 1925524504059895278
+    second: RedMaple_mature_thin_form_63
+  - first:
+      213: -4622883050904296453
+    second: RedMaple_mature_thin_form_64
+  - first:
+      213: -8262284336231830727
+    second: RedMaple_mature_thin_form_65
+  - first:
+      213: -5812346479800050020
+    second: RedMaple_mature_thin_form_66
+  - first:
+      213: 1783662255493694513
+    second: RedMaple_mature_thin_form_67
+  - first:
+      213: -7131023485381537730
+    second: RedMaple_mature_thin_form_68
+  - first:
+      213: 7149060924789490715
+    second: RedMaple_mature_thin_form_69
+  - first:
+      213: -485454697628737422
+    second: RedMaple_mature_thin_form_70
+  - first:
+      213: 3061170569611224345
+    second: RedMaple_mature_thin_form_71
+  - first:
+      213: 3267162004550707404
+    second: RedMaple_mature_thin_form_72
+  - first:
+      213: 5705581742152893892
+    second: RedMaple_mature_thin_form_73
+  - first:
+      213: 202475216222879439
+    second: RedMaple_mature_thin_form_74
+  - first:
+      213: -3175991922708711572
+    second: RedMaple_mature_thin_form_75
+  - first:
+      213: -4815979691791392127
+    second: RedMaple_mature_thin_form_76
+  - first:
+      213: -4151152023391307640
+    second: RedMaple_mature_thin_form_77
+  - first:
+      213: 4404624312028011100
+    second: RedMaple_mature_thin_form_78
+  - first:
+      213: -5209468235333334424
+    second: RedMaple_mature_thin_form_79
+  - first:
+      213: 3956114149635038255
+    second: RedMaple_mature_thin_form_80
+  - first:
+      213: 3521607965417909727
+    second: RedMaple_mature_thin_form_81
+  - first:
+      213: 2610028589561957216
+    second: RedMaple_mature_thin_form_82
+  - first:
+      213: 3666606965309633852
+    second: RedMaple_mature_thin_form_83
+  - first:
+      213: 5577711362998354862
+    second: RedMaple_mature_thin_form_84
+  - first:
+      213: -6788045881426522846
+    second: RedMaple_mature_thin_form_85
+  - first:
+      213: -831710773590028738
+    second: RedMaple_mature_thin_form_86
+  - first:
+      213: -4857421477306119297
+    second: RedMaple_mature_thin_form_87
+  - first:
+      213: 4729703366613576535
+    second: RedMaple_mature_thin_form_88
+  - first:
+      213: 5746846416371621535
+    second: RedMaple_mature_thin_form_89
+  - first:
+      213: -6051305481832584471
+    second: RedMaple_mature_thin_form_90
+  - first:
+      213: -7418400325730243159
+    second: RedMaple_mature_thin_form_91
+  - first:
+      213: -5969572804446418357
+    second: RedMaple_mature_thin_form_92
+  - first:
+      213: 2388621825515850681
+    second: RedMaple_mature_thin_form_93
+  - first:
+      213: -4110189689059545459
+    second: RedMaple_mature_thin_form_94
+  - first:
+      213: 8657762858715826616
+    second: RedMaple_mature_thin_form_95
+  - first:
+      213: 6114766543627295895
+    second: RedMaple_mature_thin_form_96
+  - first:
+      213: -2872492962997815199
+    second: RedMaple_mature_thin_form_97
+  - first:
+      213: -4180451769340364609
+    second: RedMaple_mature_thin_form_98
+  - first:
+      213: 1260038389303772001
+    second: RedMaple_mature_thin_form_99
+  - first:
+      213: -4713274957192586613
+    second: RedMaple_mature_thin_form_100
+  - first:
+      213: 773346842606838820
+    second: RedMaple_mature_thin_form_101
+  - first:
+      213: -263168268876304493
+    second: RedMaple_mature_thin_form_102
+  - first:
+      213: -4245161858222828204
+    second: RedMaple_mature_thin_form_103
+  - first:
+      213: -3003306830841759193
+    second: RedMaple_mature_thin_form_104
+  - first:
+      213: 7596413885660221649
+    second: RedMaple_mature_thin_form_105
+  - first:
+      213: -6621874824501121021
+    second: RedMaple_mature_thin_form_106
+  - first:
+      213: 2000936333064609308
+    second: RedMaple_mature_thin_form_107
+  - first:
+      213: 557522879980689132
+    second: RedMaple_mature_thin_form_108
+  - first:
+      213: -5348588911005561360
+    second: RedMaple_mature_thin_form_109
+  - first:
+      213: 1013765881499450720
+    second: RedMaple_mature_thin_form_110
+  - first:
+      213: 3573043596443672676
+    second: RedMaple_mature_thin_form_111
+  - first:
+      213: -9222638655947240746
+    second: RedMaple_mature_thin_form_112
+  - first:
+      213: 3539131365675126028
+    second: RedMaple_mature_thin_form_113
+  - first:
+      213: 68863157648520150
+    second: RedMaple_mature_thin_form_114
+  - first:
+      213: 6535527787902422556
+    second: RedMaple_mature_thin_form_115
+  - first:
+      213: -6049206439182453397
+    second: RedMaple_mature_thin_form_116
+  - first:
+      213: 6727603501226603330
+    second: RedMaple_mature_thin_form_117
+  - first:
+      213: -5141845589379863195
+    second: RedMaple_mature_thin_form_118
+  - first:
+      213: 9031926919325845183
+    second: RedMaple_mature_thin_form_119
+  - first:
+      213: -3676059004997987336
+    second: RedMaple_mature_thin_form_120
+  - first:
+      213: -2747420127716134548
+    second: RedMaple_mature_thin_form_121
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_0
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 285
+        width: 28
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db711162d269b820800000000000000
+      internalID: 2934485287919778773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_1
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 285
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b263f1cc7fe28d0800000000000000
+      internalID: -2869083456519394531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_2
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 292
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2608ed603981d60b0800000000000000
+      internalID: -5733899730818269086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_3
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 279
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12137c8ee4ad2830800000000000000
+      internalID: 4048072984541467167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_4
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 255
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06841839ae023ff10800000000000000
+      internalID: 2302220026385614944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_5
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 271
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108aff1dd8ba545e0800000000000000
+      internalID: -1925944640029087743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_6
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 237
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ba31a3fdefb6c20800000000000000
+      internalID: 3200932194882398997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_7
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 266
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79afd8bc42980e790800000000000000
+      internalID: -7502846188072338793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 236
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec39b03079fc33040800000000000000
+      internalID: 4626269489737733070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_9
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 204
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fba7e4340a2be5e0800000000000000
+      internalID: -1879362221941216267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_10
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 236
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eec6b2bb460b4b70800000000000000
+      internalID: 8884201612109074152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_11
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 229
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592ba6fa91394af30800000000000000
+      internalID: 4585952059096478357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_12
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 243
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a88abaadec40b80800000000000000
+      internalID: -8429385163952584049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_13
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 258
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25e8e0ecf78171c30800000000000000
+      internalID: 4329956503936994898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_14
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 251
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1313e82cb0ade750800000000000000
+      internalID: 6335896980780421914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_15
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 216
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3158295aa00e7db60800000000000000
+      internalID: 7770926018383217939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 229
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807831ca1d49cef70800000000000000
+      internalID: 9217906165576599304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_17
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 202
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b427ebc8bfcb400800000000000000
+      internalID: 341424253682469780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_18
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 237
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df913f76ac0a15950800000000000000
+      internalID: 6436102133676972541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_19
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 233
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7b379138c8486b0800000000000000
+      internalID: -5294952767185242130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_20
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 225
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81590369973b457c0800000000000000
+      internalID: -4083441627326016232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_21
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 222
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7135aa297270430800000000000000
+      internalID: 3749008725685508069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_22
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 202
+        width: 74
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c8f6d06d9d18310800000000000000
+      internalID: 1405644072087948341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_23
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 196
+        width: 49
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006bab4301e321ee0800000000000000
+      internalID: -1291901903776860672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_24
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 236
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1e43eff51b10c20800000000000000
+      internalID: 3171010638490427809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_25
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 208
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e5e6b88f3644b40800000000000000
+      internalID: 5423569770403225108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_26
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 222
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834d5dc1b854b4310800000000000000
+      internalID: 1390281373760476216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_27
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 208
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23199e3641633a0b0800000000000000
+      internalID: -5718667640626900686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_28
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 196
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f89e5301a0a3dc80800000000000000
+      internalID: -8299113074906982160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_29
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 206
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c28bd832e8065d0800000000000000
+      internalID: -3071298662514021230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_30
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 208
+        width: 32
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8cd786301e30f50800000000000000
+      internalID: 6846563263287511231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_31
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 222
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e65772d2347792a0800000000000000
+      internalID: -6730783356453693720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_32
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 218
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2df0d887df13cd0800000000000000
+      internalID: -2580002417302056247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_33
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 202
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b3b997a535ebbb0800000000000000
+      internalID: -4918402094989624452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_34
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 168
+        width: 85
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce80c3a30938e2be0800000000000000
+      internalID: -1500116970392254228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_35
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 215
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a8e688b5b8ac200800000000000000
+      internalID: 201126358618638919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_36
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 189
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b349417a68d498d0800000000000000
+      internalID: -2840407513285180491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_37
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 203
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec3c0f1142f947f0800000000000000
+      internalID: -627704311533781788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_38
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 203
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea56de8520519d20800000000000000
+      internalID: 3283493725570226917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_39
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 189
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a56803f7f7349e0800000000000000
+      internalID: -1638325655181043073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_40
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 208
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ada53c0b98d78bb0800000000000000
+      internalID: -4933736706324714076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_41
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 202
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83215627cdff0d670800000000000000
+      internalID: 8561624213908427320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_42
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 202
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23755edbd3190b910800000000000000
+      internalID: 1851139141214230322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_43
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 203
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc0690ca14bd8ad0800000000000000
+      internalID: -2698302574731850542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_44
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 194
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01c23f7cd6ae3200800000000000000
+      internalID: 161750102588965134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_45
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 210
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3debcecda85e6a660800000000000000
+      internalID: 7396851822577368787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_46
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 181
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a0626e4f2f64020800000000000000
+      internalID: 2325813391230634526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_47
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 158
+        width: 68
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35f7cb0f10aaeed0800000000000000
+      internalID: -2383916997537172166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_48
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 180
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18f54a29e976ba40800000000000000
+      internalID: 5383624446911576093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_49
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 194
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326ee9be0ace22840800000000000000
+      internalID: 5197977095830955555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_50
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 195
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f90dad31e546680800000000000000
+      internalID: -8762775535587647732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_51
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 181
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7ed2de1c9c66e30800000000000000
+      internalID: 4496503112721098721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_52
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 147
+        width: 61
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63825b8ea426e63a0800000000000000
+      internalID: -6670285924217837514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_53
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 186
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f68c5ec1759e17d0800000000000000
+      internalID: -2945752790227712270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_54
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 196
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd4480b75255e380800000000000000
+      internalID: -8942650948497158701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_55
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 187
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf91d56192040ad50800000000000000
+      internalID: 6746462787014040059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_56
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 181
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671d143ad043a12b0800000000000000
+      internalID: -5613116752385683082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_57
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 187
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca3425922748e430800000000000000
+      internalID: 3812375298425764551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_58
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 192
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b1428da72b8db90800000000000000
+      internalID: -7216822162179220694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_59
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 181
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b30cec634d29580800000000000000
+      internalID: -8821755388203353259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_60
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 114
+        width: 91
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5ce99dd0a8ed9e0800000000000000
+      internalID: -1594685425952307774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_61
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 181
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 160def71020e022a0800000000000000
+      internalID: -6764160211864334239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_62
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 181
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e8c8a7ad439fdfa0800000000000000
+      internalID: -5773734235531065115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_63
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 179
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeddcc6a556d8ba10800000000000000
+      internalID: 1925524504059895278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_64
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3eca8bb5838dfb0800000000000000
+      internalID: -4622883050904296453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_65
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 182
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ba0a1fb28765d80800000000000000
+      internalID: -8262284336231830727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_66
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 174
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e9608fba5665fa0800000000000000
+      internalID: -5812346479800050020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_67
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 181
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13449f10f57d0c810800000000000000
+      internalID: 1783662255493694513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_68
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 181
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e309ddcfbe3890d90800000000000000
+      internalID: -7131023485381537730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_69
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 174
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1404b3a801963360800000000000000
+      internalID: 7149060924789490715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_70
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 181
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2706b4946815349f0800000000000000
+      internalID: -485454697628737422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_71
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 167
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915ae8e0a667b7a20800000000000000
+      internalID: 3061170569611224345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_72
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 181
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8e5e0788a475d20800000000000000
+      internalID: 3267162004550707404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_73
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 166
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c54af17d5c4e2f40800000000000000
+      internalID: 5705581742152893892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_74
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 145
+        width: 68
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcef8cae2265fc200800000000000000
+      internalID: 202475216222879439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_75
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 167
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67ff656c2c9ce3d0800000000000000
+      internalID: -3175991922708711572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_76
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 162
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18267498cf33a2db0800000000000000
+      internalID: -4815979691791392127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_77
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 159
+        width: 50
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888fd1d7a352466c0800000000000000
+      internalID: -4151152023391307640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_78
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 171
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a9a7f997e502d30800000000000000
+      internalID: 4404624312028011100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_79
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 171
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a864cad3044b7b0800000000000000
+      internalID: -5209468235333334424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_80
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 127
+        width: 73
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c94e3dbd0f6e630800000000000000
+      internalID: 3956114149635038255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_81
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 166
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddabe849c34fd030800000000000000
+      internalID: 3521607965417909727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_82
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 166
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b44767c2fa83420800000000000000
+      internalID: 2610028589561957216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_83
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 166
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35f042cb9762e230800000000000000
+      internalID: 3666606965309633852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_84
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 139
+        width: 81
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea34d23cee2086d40800000000000000
+      internalID: 5577711362998354862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_85
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 157
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22dc4864c340cc1a0800000000000000
+      internalID: -6788045881426522846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_86
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 127
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e0d40457b2574f0800000000000000
+      internalID: -831710773590028738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_87
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 154
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7bc0d0f6e8f69cb0800000000000000
+      internalID: -4857421477306119297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_88
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 156
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ba8f3272843a140800000000000000
+      internalID: 4729703366613576535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_89
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 132
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e9e8a1e56e0cf40800000000000000
+      internalID: 5746846416371621535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_90
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 137
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eaaef7b9b1750ca0800000000000000
+      internalID: -6051305481832584471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_91
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 155
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ade437453c8c0990800000000000000
+      internalID: -7418400325730243159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_92
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 152
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a832a9921d72da0800000000000000
+      internalID: -5969572804446418357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_93
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 153
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bb0e9415e6162120800000000000000
+      internalID: 2388621825515850681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_94
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 155
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ee128214ca5f6c0800000000000000
+      internalID: -4110189689059545459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_95
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 150
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9c35ff27d862870800000000000000
+      internalID: 8657762858715826616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_96
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 148
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c195526c30cd450800000000000000
+      internalID: 6114766543627295895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_97
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 156
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168b4b88edad228d0800000000000000
+      internalID: -2872492962997815199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_98
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 139
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb870d7c34d0cf5c0800000000000000
+      internalID: -4180451769340364609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_99
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 139
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1638ec53d3e8c7110800000000000000
+      internalID: 1260038389303772001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_100
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 133
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a9acff565179eb0800000000000000
+      internalID: -4713274957192586613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_101
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 139
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42420c12bda7bba00800000000000000
+      internalID: 773346842606838820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_102
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 139
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f29719ad9095cf0800000000000000
+      internalID: -263168268876304493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_103
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 133
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455579228c72615c0800000000000000
+      internalID: -4245161858222828204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_104
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 145
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a3c2c795c1256d0800000000000000
+      internalID: -3003306830841759193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_105
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 139
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d05f957e22eb6960800000000000000
+      internalID: 7596413885660221649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_106
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 118
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300328a6eef5a14a0800000000000000
+      internalID: -6621874824501121021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_107
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e1d765ef0c4cb10800000000000000
+      internalID: 2000936333064609308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_108
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 103
+        width: 57
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6d66ffa18bcb700800000000000000
+      internalID: 557522879980689132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_109
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 131
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd8be539bef5c5b0800000000000000
+      internalID: -5348588911005561360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_110
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 131
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d7f24b2be911e00800000000000000
+      internalID: 1013765881499450720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_111
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 136
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460620d5830069130800000000000000
+      internalID: 3573043596443672676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_112
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 115
+        width: 43
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da8a7c810b920080800000000000000
+      internalID: -9222638655947240746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_113
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 131
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d4288d9358d1130800000000000000
+      internalID: 3539131365675126028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_114
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 136
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d370c15da6a4f000800000000000000
+      internalID: 68863157648520150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_115
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 132
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e4e9975ebd2ba50800000000000000
+      internalID: 6535527787902422556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_116
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 132
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65368b2bc6ec0ca0800000000000000
+      internalID: -6049206439182453397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_117
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 129
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24339407dbf3d5d50800000000000000
+      internalID: 6727603501226603330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_118
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 126
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56daa1bddae74a8b0800000000000000
+      internalID: -5141845589379863195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_119
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 124
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb684bf0ea9d75d70800000000000000
+      internalID: 9031926919325845183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_120
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 117
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f318b1cfc30cfcc0800000000000000
+      internalID: -3676059004997987336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_mature_thin_form_121
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 98
+        width: 43
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61b8b643f33fd9d0800000000000000
+      internalID: -2747420127716134548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RedMaple_mature_thin_form_0: 2934485287919778773
+      RedMaple_mature_thin_form_1: -2869083456519394531
+      RedMaple_mature_thin_form_10: 8884201612109074152
+      RedMaple_mature_thin_form_100: -4713274957192586613
+      RedMaple_mature_thin_form_101: 773346842606838820
+      RedMaple_mature_thin_form_102: -263168268876304493
+      RedMaple_mature_thin_form_103: -4245161858222828204
+      RedMaple_mature_thin_form_104: -3003306830841759193
+      RedMaple_mature_thin_form_105: 7596413885660221649
+      RedMaple_mature_thin_form_106: -6621874824501121021
+      RedMaple_mature_thin_form_107: 2000936333064609308
+      RedMaple_mature_thin_form_108: 557522879980689132
+      RedMaple_mature_thin_form_109: -5348588911005561360
+      RedMaple_mature_thin_form_11: 4585952059096478357
+      RedMaple_mature_thin_form_110: 1013765881499450720
+      RedMaple_mature_thin_form_111: 3573043596443672676
+      RedMaple_mature_thin_form_112: -9222638655947240746
+      RedMaple_mature_thin_form_113: 3539131365675126028
+      RedMaple_mature_thin_form_114: 68863157648520150
+      RedMaple_mature_thin_form_115: 6535527787902422556
+      RedMaple_mature_thin_form_116: -6049206439182453397
+      RedMaple_mature_thin_form_117: 6727603501226603330
+      RedMaple_mature_thin_form_118: -5141845589379863195
+      RedMaple_mature_thin_form_119: 9031926919325845183
+      RedMaple_mature_thin_form_12: -8429385163952584049
+      RedMaple_mature_thin_form_120: -3676059004997987336
+      RedMaple_mature_thin_form_121: -2747420127716134548
+      RedMaple_mature_thin_form_13: 4329956503936994898
+      RedMaple_mature_thin_form_14: 6335896980780421914
+      RedMaple_mature_thin_form_15: 7770926018383217939
+      RedMaple_mature_thin_form_16: 9217906165576599304
+      RedMaple_mature_thin_form_17: 341424253682469780
+      RedMaple_mature_thin_form_18: 6436102133676972541
+      RedMaple_mature_thin_form_19: -5294952767185242130
+      RedMaple_mature_thin_form_2: -5733899730818269086
+      RedMaple_mature_thin_form_20: -4083441627326016232
+      RedMaple_mature_thin_form_21: 3749008725685508069
+      RedMaple_mature_thin_form_22: 1405644072087948341
+      RedMaple_mature_thin_form_23: -1291901903776860672
+      RedMaple_mature_thin_form_24: 3171010638490427809
+      RedMaple_mature_thin_form_25: 5423569770403225108
+      RedMaple_mature_thin_form_26: 1390281373760476216
+      RedMaple_mature_thin_form_27: -5718667640626900686
+      RedMaple_mature_thin_form_28: -8299113074906982160
+      RedMaple_mature_thin_form_29: -3071298662514021230
+      RedMaple_mature_thin_form_3: 4048072984541467167
+      RedMaple_mature_thin_form_30: 6846563263287511231
+      RedMaple_mature_thin_form_31: -6730783356453693720
+      RedMaple_mature_thin_form_32: -2580002417302056247
+      RedMaple_mature_thin_form_33: -4918402094989624452
+      RedMaple_mature_thin_form_34: -1500116970392254228
+      RedMaple_mature_thin_form_35: 201126358618638919
+      RedMaple_mature_thin_form_36: -2840407513285180491
+      RedMaple_mature_thin_form_37: -627704311533781788
+      RedMaple_mature_thin_form_38: 3283493725570226917
+      RedMaple_mature_thin_form_39: -1638325655181043073
+      RedMaple_mature_thin_form_4: 2302220026385614944
+      RedMaple_mature_thin_form_40: -4933736706324714076
+      RedMaple_mature_thin_form_41: 8561624213908427320
+      RedMaple_mature_thin_form_42: 1851139141214230322
+      RedMaple_mature_thin_form_43: -2698302574731850542
+      RedMaple_mature_thin_form_44: 161750102588965134
+      RedMaple_mature_thin_form_45: 7396851822577368787
+      RedMaple_mature_thin_form_46: 2325813391230634526
+      RedMaple_mature_thin_form_47: -2383916997537172166
+      RedMaple_mature_thin_form_48: 5383624446911576093
+      RedMaple_mature_thin_form_49: 5197977095830955555
+      RedMaple_mature_thin_form_5: -1925944640029087743
+      RedMaple_mature_thin_form_50: -8762775535587647732
+      RedMaple_mature_thin_form_51: 4496503112721098721
+      RedMaple_mature_thin_form_52: -6670285924217837514
+      RedMaple_mature_thin_form_53: -2945752790227712270
+      RedMaple_mature_thin_form_54: -8942650948497158701
+      RedMaple_mature_thin_form_55: 6746462787014040059
+      RedMaple_mature_thin_form_56: -5613116752385683082
+      RedMaple_mature_thin_form_57: 3812375298425764551
+      RedMaple_mature_thin_form_58: -7216822162179220694
+      RedMaple_mature_thin_form_59: -8821755388203353259
+      RedMaple_mature_thin_form_6: 3200932194882398997
+      RedMaple_mature_thin_form_60: -1594685425952307774
+      RedMaple_mature_thin_form_61: -6764160211864334239
+      RedMaple_mature_thin_form_62: -5773734235531065115
+      RedMaple_mature_thin_form_63: 1925524504059895278
+      RedMaple_mature_thin_form_64: -4622883050904296453
+      RedMaple_mature_thin_form_65: -8262284336231830727
+      RedMaple_mature_thin_form_66: -5812346479800050020
+      RedMaple_mature_thin_form_67: 1783662255493694513
+      RedMaple_mature_thin_form_68: -7131023485381537730
+      RedMaple_mature_thin_form_69: 7149060924789490715
+      RedMaple_mature_thin_form_7: -7502846188072338793
+      RedMaple_mature_thin_form_70: -485454697628737422
+      RedMaple_mature_thin_form_71: 3061170569611224345
+      RedMaple_mature_thin_form_72: 3267162004550707404
+      RedMaple_mature_thin_form_73: 5705581742152893892
+      RedMaple_mature_thin_form_74: 202475216222879439
+      RedMaple_mature_thin_form_75: -3175991922708711572
+      RedMaple_mature_thin_form_76: -4815979691791392127
+      RedMaple_mature_thin_form_77: -4151152023391307640
+      RedMaple_mature_thin_form_78: 4404624312028011100
+      RedMaple_mature_thin_form_79: -5209468235333334424
+      RedMaple_mature_thin_form_8: 4626269489737733070
+      RedMaple_mature_thin_form_80: 3956114149635038255
+      RedMaple_mature_thin_form_81: 3521607965417909727
+      RedMaple_mature_thin_form_82: 2610028589561957216
+      RedMaple_mature_thin_form_83: 3666606965309633852
+      RedMaple_mature_thin_form_84: 5577711362998354862
+      RedMaple_mature_thin_form_85: -6788045881426522846
+      RedMaple_mature_thin_form_86: -831710773590028738
+      RedMaple_mature_thin_form_87: -4857421477306119297
+      RedMaple_mature_thin_form_88: 4729703366613576535
+      RedMaple_mature_thin_form_89: 5746846416371621535
+      RedMaple_mature_thin_form_9: -1879362221941216267
+      RedMaple_mature_thin_form_90: -6051305481832584471
+      RedMaple_mature_thin_form_91: -7418400325730243159
+      RedMaple_mature_thin_form_92: -5969572804446418357
+      RedMaple_mature_thin_form_93: 2388621825515850681
+      RedMaple_mature_thin_form_94: -4110189689059545459
+      RedMaple_mature_thin_form_95: 8657762858715826616
+      RedMaple_mature_thin_form_96: 6114766543627295895
+      RedMaple_mature_thin_form_97: -2872492962997815199
+      RedMaple_mature_thin_form_98: -4180451769340364609
+      RedMaple_mature_thin_form_99: 1260038389303772001
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

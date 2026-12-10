@@ -49,6 +49,15 @@ namespace HiddenHarbours.Fishing
                  "for the owner's *Wet.png states.")]
         public Sprite TrapSpriteWet;
 
+        [Tooltip("The pot DRY as a MESH standing on a mesh hull's deck: the trap rig's build baked as a hull " +
+                 "fitting (Hidden Harbours > Art > Bake Deck Gear Meshes). Drawn in the hull's own facet pass, so it " +
+                 "turns with her, takes her key light and is hidden by her near side pixel for pixel. Empty, or on a " +
+                 "sprite hull, = TrapSprite. Append-only art slot.")]
+        public HiddenHarbours.Core.HullPropMeshDef PotMesh;
+        [Tooltip("The pot WET as a mesh (the same build with its weed and the wet ramps). Empty = PotMesh stands in. " +
+                 "Append-only art slot.")]
+        public HiddenHarbours.Core.HullPropMeshDef PotMeshWet;
+
         [Header("Splash (the haul-break burst — pooled one-shot FX, data not code)")]
         [Tooltip("The splash flipbook played ONCE at the buoy when this pot breaks the surface at haul-end, " +
                  "and when a fresh set hits the water (T). Sheet cells in order; empty = no splash (the " +
