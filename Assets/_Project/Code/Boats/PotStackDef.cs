@@ -6,11 +6,12 @@ namespace HiddenHarbours.Boats
 {
     /// <summary>
     /// <b>One kind of pot as a stack</b>: how far apart its tiers sit, how high a stack may go on a deck and on a
-    /// washboard, what one pot weighs, and the meshes a stack is merged from.
+    /// washboard, and the meshes a stack is merged from. What one pot weighs is its trap's
+    /// (<c>TrapDef.MassKg</c>, named by <see cref="TrapDefId"/>), never this def's.
     ///
     /// <para>The geometry facts (step, height, plan) are the rig's and are written by the deck gear bake, never
     /// typed: the pot above stands with its floor on the crown lath of the one below, so the step is the rig's
-    /// own <c>STACK.step_m</c>. The caps and the mass are tuning, the owner's to change here.</para>
+    /// own <c>STACK.step_m</c>. The caps are tuning, the owner's to change here.</para>
     ///
     /// <para>The deck pot rig's step (0.44 m) is not <c>TrapDef.StackStepMeters</c> (0.40): that one belongs to
     /// the trap PICTURE rig, whose pot is a little smaller. A stack of meshes reads this def.</para>
@@ -45,13 +46,6 @@ namespace HiddenHarbours.Boats
 
         [Tooltip("The most pots one stack may hold on a washboard (the rail strip).")]
         [Min(0)] public int MaxTiersWashboard = 2;
-
-        [Tooltip("One pot, dry and ballasted, kilograms. ASSUMED (no source in the repo): a wooden bow-top is " +
-                 "about 30 kg dry and 35-40 kg wet. Read for the deck load a boat publishes (IDeckLoad), nothing else.")]
-        [Min(0f)] public float PotMassKg = 32f;
-
-        [Tooltip("True while PotMassKg is an assumption rather than a measured or ruled number.")]
-        public bool PotMassIsAssumption = true;
 
         [Tooltip("Per-tier lean of a hand-built stack, in steps of SlewMeters along the pot: tier k leans by " +
                  "SlewPattern[k % length].")]

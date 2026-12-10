@@ -80,6 +80,16 @@ namespace HiddenHarbours.Fishing
                  "FavorsSpeciesIds soft-weight the Build 3 catch roll.")]
         public string RequiredBaitId = "bait.herring";
 
+        [Header("Weight (a pot aboard is a load)")]
+        [Tooltip("One of these pots, dry and ballasted, kg: the ONE authored mass for this trap. Every load that " +
+                 "carries it reads this (the pot worked on the deck, another fisher's stacked deck), so a deck " +
+                 "stacked with them slows a boat and sits her lower. ASSUMED (no source in the repo): a wooden " +
+                 "bow-top is about 30 kg dry and 35-40 kg wet.")]
+        [Min(0f)] public float MassKg = 32f;
+
+        [Tooltip("True while MassKg is an assumption rather than a measured or ruled number.")]
+        public bool MassIsAssumption = true;
+
         [Header("Stacking (how she piles on a deck — TrapIso.STACK, per BUILD)")]
         [Tooltip("How far the next pot UP sits, in metres — the pot's own tier step. RIG DATA from " +
                  "TrapIso.STACK[build].step_m: a wooden bow-top needs 0.40 where a wire pot takes 0.38 " +

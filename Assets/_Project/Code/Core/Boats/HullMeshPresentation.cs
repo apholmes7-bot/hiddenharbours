@@ -48,6 +48,15 @@ namespace HiddenHarbours.Core
         /// </summary>
         float RidePixels { get; set; }
 
+        /// <summary>
+        /// <b>The flat sea's cut</b>, metres up from the keel (rig z): the drawer hides her below it.
+        /// The flat face draws no water against any hull, so a load that sinks her has nothing to
+        /// climb; this is the line it climbs to instead. 0 (the default, unladen, and always while the
+        /// displaced sea is up, where the water itself draws the waterline) leaves the render
+        /// byte-identical. Defaulted, so a drawer with no cut, and every test double, need not say so.
+        /// </summary>
+        float FlatSeaCutMeters { get => 0f; set { } }
+
         /// <summary>True when a hull setup is loaded and the renderer can draw.</summary>
         bool IsConfigured { get; }
 

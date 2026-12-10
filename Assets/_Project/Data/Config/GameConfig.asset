@@ -349,6 +349,26 @@ MonoBehaviour:
     DefaultMaxBowUpDegrees: 8
     DefaultMaxBowDownDegrees: 4
     DefaultResponseSeconds: 0.6
+  BoatLoad:
+    Enabled: 1
+    EngineReferencePowerPerKg: 1
+    EngineSpeedStrength: 0.75
+    OarReferencePowerPerKg: 1.5
+    OarSpeedStrength: 0.6
+    SailSpeedStrength: 0.5
+    MinSpeedFactor: 0.6
+    InertiaShare: 0.5
+    MaxInertiaFactor: 2
+    TurnStrength: 0.3
+    MinTurnFactor: 0.7
+    DraftStrength: 9
+    MaxSinkFractionOfDraught: 0.45
+    FlatSeaDeckClearanceMeters: 0.05
+    FlatSeaSettleSeconds: 0.5
+    SternTrimDegreesPerMetreSink: 10
+    MaxSternTrimDegrees: 2
+    DraftResponseSeconds: 1.5
+    FuelKgPerLitre: 0
   RodFight:
     TensionRisePerSec: 0.55
     TensionFallPerSec: 0.7

@@ -73,8 +73,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(2, def.MaxTiersWashboard);
             Assert.AreEqual(5, def.MaxTiersOn(DeckStackSurface.Deck));
             Assert.AreEqual(2, def.MaxTiersOn(DeckStackSurface.Washboard));
-            Assert.AreEqual(32f, def.PotMassKg);
-            Assert.IsTrue(def.PotMassIsAssumption, "the pot's mass is an assumption until it is ruled");
+            // The stack carries no mass: its trap does (one authored number per trap).
+            var trap = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.TrapDef>("Assets/_Project/Data/Traps/LobsterTrap.asset");
+            Assert.AreEqual(def.TrapDefId, trap.Id, "the stack names the trap it is made of");
+            Assert.AreEqual(32f, trap.MassKg);
+            Assert.IsTrue(trap.MassIsAssumption, "the pot's mass is an assumption until it is ruled");
             Assert.IsTrue(def.HasMeshes(), "bake the deck gear: the stack def is missing a mesh");
             Bounds b = def.PotMesh.Mesh.bounds;
             Assert.AreEqual(b.size.x, def.FootprintMeters.x, 0.002f, "the plan is the baked pot's own");

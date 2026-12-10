@@ -16,7 +16,7 @@ namespace HiddenHarbours.Boats
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(CapsuleCollider2D))]   // hull collider: bumps shore + dock pilings (cozy, no damage)
     [RequireComponent(typeof(BoatMooring))]         // the rope/mooring (tie-up vs drift) rides on every boat
-    public class BoatController : MonoBehaviour, IHullTrimSource
+    public class BoatController : MonoBehaviour, IHullTrimSource, IHullAfloat
     {
         /// <summary>Astern thrust as a fraction of ahead, like a real prop pushes backward weaker (~40%).</summary>
         public const float DefaultAsternFactor = 0.4f;
@@ -46,6 +46,14 @@ namespace HiddenHarbours.Boats
         /// number must read it here rather than transcribe 0.2 and quietly stop tracking it.</para>
         /// </summary>
         public const float HullLinearDamping = 0.2f;
+
+        /// <summary>
+        /// The body's own angular damping, handed to <c>Rigidbody2D.angularDamping</c> in <c>Awake</c>.
+        /// Named so the load pass (<see cref="ApplyLoadInertia"/>) and a reader of her turn rate use the
+        /// one number. Her steady turn rate is <c>T / (I · d)</c>; her turn's time constant is
+        /// <c>1 / d</c>.
+        /// </summary>
+        public const float HullAngularDamping = 2.5f;
 
         /// <summary>
         /// The physics body's mass for a hull of <paramref name="massKg"/>: design kilograms over 100,
@@ -203,6 +211,18 @@ namespace HiddenHarbours.Boats
 
         public BoatHullDef Hull => _hull;
         public bool IsAground { get; private set; }
+
+        // True once a physics tick has measured the water under her (IsAground is then a reading, not a
+        // default). Cleared by a hull swap, which has not been measured yet.
+        private bool _hasGroundingReading;
+
+        /// <summary>The <see cref="IHullAfloat"/> reading: none until a physics tick (manned or the
+        /// unmanned drift) has measured the water under her, then afloat = not aground.</summary>
+        public bool TryReadAfloat(out bool afloat)
+        {
+            afloat = _hasGroundingReading && !IsAground;
+            return _hasGroundingReading;
+        }
         public Vector2 Velocity => _rb != null ? _rb.linearVelocity : Vector2.zero;
 
         /// <summary>
@@ -385,10 +405,20 @@ namespace HiddenHarbours.Boats
             // in the registry installs HullPresence itself, which is also how a test says so on purpose.
             InstallHullPresence();
 
+            // ⭐ SHE CARRIES WEIGHT. The load ledger sums what is aboard (the hold's catch, a pot on the
+            // deck, anything a module adds through Core's ILoadAboard) and turns it into the factors the
+            // force pass applies and the sink the drawer shows. Same runtime-spawn pattern and the same
+            // play-mode-only reason as the parts above; INERT with nothing aboard (every factor exactly 1).
+            if (Application.isPlaying && GetComponent<BoatLoadAboard>() == null)
+                gameObject.AddComponent<BoatLoadAboard>();
+            // …and it knows her hull NOW, not at the first helm tick: a boat loaded moored, parked at a
+            // wharf or never boarded is resolved (and drawn) laden for her own hull from the first frame.
+            BindLoadLedger();
+
             _rb = GetComponent<Rigidbody2D>();
             _rb.gravityScale = 0f;
             _rb.linearDamping = HullLinearDamping;
-            _rb.angularDamping = 2.5f;
+            _rb.angularDamping = HullAngularDamping;
             // Don't tunnel the thin shore-edge / dock colliders when nudging up to the dock.
             _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             // INTERPOLATE (ADR 0022 phase 5, the second half of the owner's "stuttery" rocking).
@@ -474,6 +504,85 @@ namespace HiddenHarbours.Boats
         /// there. The helm let go under way (<see cref="Stop(bool)"/>, <c>levelAtOnce: false</c>) leaves
         /// it alone, so the bow she was carrying settles on her lag.</summary>
         public int TrimRestSerial => _trimRestSerial;
+
+        // --- Load (the project lead: "Slower depending on motor hp/upgrades. Hull sits lower, slower to
+        // respond to turns / holds momentum"). The ledger is looked up once per hull, misses included.
+        private BoatLoadAboard _loadAboard;
+        private bool _loadAboardResolved;
+        private BoatLoadEffect _load = BoatLoadEffect.Neutral;
+        // The inertia factor currently written into the body, and the body's own values before any was
+        // written. At 1 the body is untouched — exactly today's — and returning to 1 restores the
+        // captured values bit for bit rather than dividing back out.
+        private float _appliedInertia = 1f;
+        private float _baseBodyMass, _baseLinearDamping, _baseAngularDamping;
+
+        /// <summary>
+        /// What her load aboard did to her on the last physics tick (<see cref="BoatLoadMath"/>).
+        /// <see cref="BoatLoadEffect.Neutral"/> with nothing aboard, with the policy off, with no ledger
+        /// mounted (EditMode rigs), and on a tick that returned before the forces.
+        /// </summary>
+        public BoatLoadEffect LoadEffect => _load;
+
+        private BoatLoadEffect ResolveLoad()
+        {
+            if (!_loadAboardResolved)
+            {
+                BindLoadLedger();
+                _loadAboardResolved = true;   // looked up once per hull, misses included
+            }
+            return _loadAboard != null ? _loadAboard.Resolve() : BoatLoadEffect.Neutral;
+        }
+
+        /// <summary>
+        /// Find this boat's load ledger and tell it her hull. Called from <see cref="Awake"/>, from every
+        /// <see cref="SetHull"/> and, for a ledger mounted later, from the first helm tick — so the
+        /// ledger is never left resolving a moored or parked boat for no hull or for the last one.
+        /// </summary>
+        private void BindLoadLedger()
+        {
+            _loadAboard = GetComponent<BoatLoadAboard>();
+            _loadAboardResolved = _loadAboard != null;
+            if (_loadAboard != null) _loadAboard.SetHull(_hull);
+        }
+
+        // Below this change in the inertia factor the body is not rewritten (a slow drift, like catch
+        // coming aboard a fish at a time, rewrites mass and damping only when it adds up). A tolerance on
+        // a write, not a tunable: a 0.1% change in her time constant is not something anyone can feel.
+        private const float InertiaWriteEpsilon = 1e-3f;
+
+        /// <summary>
+        /// Write the load's inertia into the body: mass × factor, linear and angular damping ÷ factor.
+        /// The damping FORCE (mass × damping) is unchanged, so her top speed is left to the speed factor
+        /// alone; what changes is her time constant (m / k): she gathers way, loses way and swings into
+        /// and out of a turn more slowly. Writes nothing while the factor is unchanged (within
+        /// <see cref="InertiaWriteEpsilon"/> while laden), and nothing at all for an empty boat, so a
+        /// fixture that set its own damping keeps it. Returning to 1 always writes, exactly.
+        /// </summary>
+        private void ApplyLoadInertia(float factor)
+        {
+            if (_rb == null || factor == _appliedInertia) return;
+            if (factor != 1f && _appliedInertia != 1f &&
+                Mathf.Abs(factor - _appliedInertia) < InertiaWriteEpsilon) return;
+            if (_appliedInertia == 1f)
+            {
+                _baseBodyMass = _rb.mass;
+                _baseLinearDamping = _rb.linearDamping;
+                _baseAngularDamping = _rb.angularDamping;
+            }
+            if (factor == 1f)
+            {
+                _rb.mass = _baseBodyMass;
+                _rb.linearDamping = _baseLinearDamping;
+                _rb.angularDamping = _baseAngularDamping;
+            }
+            else
+            {
+                _rb.mass = _baseBodyMass * factor;
+                _rb.linearDamping = _baseLinearDamping / factor;
+                _rb.angularDamping = _baseAngularDamping / factor;
+            }
+            _appliedInertia = factor;
+        }
 
         /// <summary>
         /// Set helm input. Throttle is -1..1: ahead (forward) or astern (reverse, for backing onto the
@@ -775,6 +884,13 @@ namespace HiddenHarbours.Boats
             _trimRestSerial++;
             // A (re)built rig looks for its mooring and anchor again on the next sea-yaw pass.
             _seaYawPartsResolved = false;
+            // …and for its load ledger, which re-reads the new hull. The old hull's load inertia comes out
+            // of the body first, so the mass written below is the new hull's own; the next tick lays the
+            // load back on over it.
+            ApplyLoadInertia(1f);
+            _load = BoatLoadEffect.Neutral;
+            _hasGroundingReading = false;
+            BindLoadLedger();
             if (_hull == null) return;
             var rb = _rb != null ? _rb : GetComponent<Rigidbody2D>();
             if (rb != null) rb.mass = BodyMassFor(_hull.MassKg);
@@ -827,6 +943,10 @@ namespace HiddenHarbours.Boats
         private void OnDisable()
         {
             _trimTargetDegrees = 0f;
+            // The load's inertia rides the helm's force pass: with the helm left, the body goes back to
+            // its own values so the mooring that may now own her drifts the hull it was tuned on. The
+            // unmanned drift tick lays it back on. (The drawn sink is the ledger's and stays.)
+            ApplyLoadInertia(1f);
             Autopilot.Disengage(AutopilotDisengage.LeftHelm);
         }
 
@@ -870,6 +990,12 @@ namespace HiddenHarbours.Boats
             // through the disabled component in rigs where Awake hasn't cached it yet.
             if (_rb == null && (_rb = GetComponent<Rigidbody2D>()) == null) return;
 
+            // --- Load: what is aboard this tick, and what it does to her (rule 5: derived, never saved).
+            // The inertia goes into the body here; the speed and helm factors are read by the drive below.
+            // Nothing aboard = every factor exactly 1 and the body untouched. ---
+            _load = ResolveLoad();
+            ApplyLoadInertia(_load.InertiaFactor);
+
             EnvironmentSample env = GameServices.Environment != null
                 ? GameServices.Environment.Sample()
                 : default;
@@ -891,6 +1017,7 @@ namespace HiddenHarbours.Boats
             if (agroundNow && !IsAground)
                 EventBus.Publish(new BoatGrounded(this, Mathf.Clamp01(_hull.DraughtMeters - waterDepth)));
             IsAground = agroundNow;
+            _hasGroundingReading = true;
 
             Vector2 fwd = transform.up;            // bow direction (top-down view)
             Vector2 vel = _rb.linearVelocity;
@@ -1023,13 +1150,15 @@ namespace HiddenHarbours.Boats
         private void ApplyEngineDrive(Vector2 fwd, Vector2 vel, EnvironmentSample env)
         {
             // --- Engine thrust along the hull. Ahead full, astern weaker. Always live (never killed by ground). ---
-            float thrust = EngineThrust(_throttle, _hull.EnginePower, _asternThrustFactor) * ForceFeelScale;
+            // The load's speed factor scales the push (power to weight); exactly 1 with nothing aboard.
+            float thrust = EngineThrust(_throttle, _hull.EnginePower, _asternThrustFactor) * ForceFeelScale
+                           * _load.SpeedFactor;
             _rb.AddForce(fwd * thrust, ForceMode2D.Force);
             _trimDrive += thrust;
 
             // --- Rudder: authority scales with WAY (forward speed through the water, §2) — nil at rest. ---
             float way = Vector2.Dot(vel - env.CurrentVector, fwd);   // forward way through the moving water
-            _rb.AddTorque(RudderTorque(_steer, _hull.RudderAuthority, way) * RudderFeelScale);
+            _rb.AddTorque(RudderTorque(_steer, _hull.RudderAuthority, way) * RudderFeelScale * _load.TurnFactor);
         }
 
         /// <summary>
@@ -1076,7 +1205,9 @@ namespace HiddenHarbours.Boats
             // drive follows the mass rule and the damping constant rather than transcribing them.
             float resistance = SailDrive.LinearResistance(_hull.ForwardDrag, _rb.mass, _rb.linearDamping,
                                                           ForceFeelScale);
-            float thrust = SailDrive.ThrustFor(SailDrive.ToMetresPerSecond(targetKn), resistance);
+            // A laden hull makes less of the same wind: the load's (gentler, sail) speed factor.
+            float thrust = SailDrive.ThrustFor(SailDrive.ToMetresPerSecond(targetKn), resistance)
+                           * _load.SpeedFactor;
             if (thrust > 0f)
             {
                 _rb.AddForce(fwd * (thrust * ForceFeelScale), ForceMode2D.Force);
@@ -1092,7 +1223,8 @@ namespace HiddenHarbours.Boats
             // on cannot steer, under sail every bit as much as under power. In irons she loses steerage
             // exactly as she should, because the polar has taken her way off. ---
             float way = Vector2.Dot(vel - env.CurrentVector, fwd);
-            float rudder = RudderTorque(_steer, _hull.RudderAuthority, way, _hull.RudderFullAuthorityWayMs);
+            float rudder = RudderTorque(_steer, _hull.RudderAuthority, way, _hull.RudderFullAuthorityWayMs)
+                           * _load.TurnFactor;
             float payOff = SailDrive.IronsPayOffTorque(DrawnInIrons, wind.TrueAngleDeg, _steer, way,
                 _hull.IronsPayOffTorque, _hull.RudderFullAuthorityWayMs, wind.TrueKn, _hull.SailYawReferenceWindKn);
             float roundUp = SailDrive.UnmannedRoundUpTorque(unmanned, wind.TrueAngleDeg, targetKn,
@@ -1124,8 +1256,10 @@ namespace HiddenHarbours.Boats
             // Oar thrust + yaw always live — never killed by grounding (the player can always pull the oars).
             {
                 float left = _leftOar * portDrive, right = _rightOar * starDrive;
-                float thrust = OarThrust(left, right, _hull.OarPower) * ForceFeelScale;
-                float yaw    = OarYawTorque(left, right, _hull.OarPower, _hull.OarLateralOffset) * ForceFeelScale;
+                // The load's speed and helm factors; exactly 1 with nothing aboard.
+                float thrust = OarThrust(left, right, _hull.OarPower) * ForceFeelScale * _load.SpeedFactor;
+                float yaw    = OarYawTorque(left, right, _hull.OarPower, _hull.OarLateralOffset) * ForceFeelScale
+                               * _load.TurnFactor;
                 _rb.AddForce(fwd * thrust, ForceMode2D.Force);
                 _rb.AddTorque(yaw);
                 _trimDrive += thrust;

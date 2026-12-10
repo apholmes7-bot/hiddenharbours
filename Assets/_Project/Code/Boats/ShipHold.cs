@@ -8,11 +8,27 @@ namespace HiddenHarbours.Boats
     /// The boat's cargo hold. Capacity comes from the hull (HU). Implements <see cref="IHold"/> so
     /// Fishing fills it and the market empties it, all through the Core contract.
     /// </summary>
-    public class ShipHold : MonoBehaviour, IHold, IHoldRemove, IStorageContainer
+    public class ShipHold : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, ILoadAboardSource
     {
         [SerializeField] private BoatHullDef _hull;
 
         private readonly List<CatchItem> _items = new();
+
+        // The catch's weight, re-summed whenever the contents change (event time, never per tick), so
+        // the boat's load ledger reads it in O(1) every physics tick.
+        private float _heldKg;
+
+        /// <summary>What the catch in this hold weighs, kg (ILoadAboardSource): the boat's load ledger
+        /// counts it, so a full hold slows her and sits her lower. Derived from the items; never saved.</summary>
+        public float LoadAboardKg => _heldKg;
+
+        private void RecountWeight()
+        {
+            float kg = 0f;
+            for (int i = 0; i < _items.Count; i++)
+                if (_items[i].WeightKg > 0f) kg += _items[i].WeightKg;
+            _heldKg = kg;
+        }
 
         /// <summary>The fixed id of the player's boat hold (<see cref="StorageIds.BoatHold"/>). Only the
         /// region coordinator's persistent hold is listed in <see cref="PlayerStorage"/>; a region scene's
@@ -27,6 +43,7 @@ namespace HiddenHarbours.Boats
         {
             if (index < 0 || index >= _items.Count) return false;
             _items.RemoveAt(index);
+            RecountWeight();
             SyncToSave();
             return true;
         }
@@ -105,6 +122,7 @@ namespace HiddenHarbours.Boats
             if (!CatchKeep.MayKeep(in item)) return false;   // protected: release-only, never held
             if (_items.Count >= CapacityUnits) return false;
             _items.Add(item);
+            RecountWeight();
             SyncToSave();
             return true;
         }
@@ -112,6 +130,7 @@ namespace HiddenHarbours.Boats
         public void Clear()
         {
             _items.Clear();
+            RecountWeight();
             SyncToSave();
         }
 
@@ -127,6 +146,7 @@ namespace HiddenHarbours.Boats
             if (items != null)
                 for (int i = 0; i < items.Count; i++)
                     _items.Add(items[i]);
+            RecountWeight();
             SyncToSave();
         }
 

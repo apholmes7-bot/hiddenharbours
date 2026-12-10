@@ -579,6 +579,14 @@ namespace HiddenHarbours.Core
                  "exactly as before trim existed; that is the A/B.")]
         public HullTrimSettings HullTrim = HullTrimSettings.Default;
 
+        [Header("Boat load (a laden boat is slower, steadier and sits lower)")]
+        [Tooltip("World-wide policy for how the LOAD aboard changes a hull: top speed and acceleration " +
+                 "from power to weight (engine, oars and sail each their own strength), momentum held " +
+                 "longer and a slower helm, and the hull drawn sitting lower with a little stern-down " +
+                 "trim. The load is derived every tick from what is aboard and never saved. Zero load " +
+                 "is exactly the empty boat; Enabled off makes every load change nothing.")]
+        public BoatLoadSettings BoatLoad = BoatLoadSettings.Default;
+
         [Header("Fleet speed (the go-fast stays the fastest boat — owner 2026-11-13)")]
         [Tooltip("How far under the go-fast's own top speed every other planing hull is held, in m/s. " +
                  "The owner ruled (2026-11-13) that no planing hull may out-run the go-fast: a hull whose " +

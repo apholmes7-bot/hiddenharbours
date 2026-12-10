@@ -396,6 +396,45 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_ridePixels, value)) _ridePixels = value; }
         }
 
+        /// <summary>The flat sea's cut, metres up from the keel (the Core seam's <c>FlatSeaCutMeters</c>):
+        /// the facet pass discards her below it. Pushed with the per-draw block every frame. Above 0 it
+        /// also turns on her instance material's <c>HH_FLAT_SEA_CUT</c> variant (the discard lives only
+        /// there); 0 turns it off, so an unladen hull runs the program with no cut at all.</summary>
+        public float FlatSeaCutMeters
+        {
+            get => _flatSeaCutMeters;
+            set
+            {
+                _flatSeaCutMeters = value > 0f ? value : 0f;
+                bool on = _flatSeaCutMeters > 0f;
+                if (on == _flatSeaCutKeywordOn) return;   // set every frame by the driver: write on change only
+                _flatSeaCutKeywordOn = on;
+                IsoFacetShaderIds.SetFlatSeaCut(_facetMaterial, on);
+            }
+        }
+        private bool _flatSeaCutKeywordOn;
+
+        /// <summary>True while her instance material runs the flat-sea-cut variant (tests).</summary>
+        internal bool FlatSeaCutVariantOn => _facetMaterial != null &&
+                                             _facetMaterial.IsKeywordEnabled(IsoFacetShaderIds.FlatSeaCutKeyword);
+        private float _flatSeaCutMeters;
+
+        /// <summary>
+        /// <b>The flat sea's cut as a plane in her rig frame</b>: <c>xyz</c> = her own up (rig +Z),
+        /// <c>w</c> = the cut height, so a rig point is under the sea when <c>dot(xyz, p) &lt; w</c>.
+        /// Exactly <see cref="Vector4.zero"/> when there is no cut. Read by her fittings, which carry it
+        /// into their own frames, so an outboard leg is cut at her line.
+        ///
+        /// <para>⚠️ <b>Her own up, not the world's.</b> The cut tilts with her trim and heel. A level
+        /// plane was tried and measured: under a 2° stern trim it rose up her aft cockpit sole and opened
+        /// it to the sea (the lobster boat at 125 traps, the inshore boat at 75), and the mesh's interior
+        /// side codes cannot spare the sole, because from this camera her outer bottom reads as interior
+        /// too. Cut in her own frame the line stays a fixed height under her deck everywhere, which the
+        /// driver keeps clear of the sole.</para>
+        /// </summary>
+        internal Vector4 FlatSeaCutPlane
+            => _flatSeaCutMeters > 0f ? new Vector4(0f, 0f, 1f, _flatSeaCutMeters) : Vector4.zero;
+
         /// <summary>The id in [1,255] this hull writes into the facet buffer's alpha. 0 = not registered.</summary>
         public int HullId => _hullId;
 
@@ -744,6 +783,8 @@ namespace HiddenHarbours.Art
                     "HiddenHarbours/IsoFacetOverlay must both import (see the compile guard test).");
 
             _facetMaterial = new Material(facetShader) { hideFlags = HideFlags.HideAndDontSave };
+            // A rebuilt material starts with no keywords: carry the flat sea's cut over to it.
+            if (_flatSeaCutKeywordOn) IsoFacetShaderIds.SetFlatSeaCut(_facetMaterial, true);
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _darkRampTex);
             _facetMaterial.SetVector(IsoFacetShaderIds.LightN, IsoFacetMath.ShaderLightVector(setup.LightN));
@@ -1190,6 +1231,8 @@ namespace HiddenHarbours.Art
             // reproduces only when the origin excludes the heave offset.
             _props.SetVector(IsoFacetShaderIds.HullOrigin, origin);
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
+            // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
+            _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, FlatSeaCutPlane);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);

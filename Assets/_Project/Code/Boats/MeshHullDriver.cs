@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -83,6 +84,63 @@ namespace HiddenHarbours.Boats
         /// root, before the first drive after a <see cref="Configure"/>, and on the drive after a rest.
         /// </summary>
         public float TrimDegrees => _trimDegrees;
+
+        // Her LOAD (a laden boat sits lower): the ledger on this same root, found at Configure or bound
+        // by the ledger itself when it is mounted later. Null = no load seam (ambient fleet, moored
+        // skins) and the drive is exactly the unladen one.
+        private BoatLoadAboard _load;
+        private float _loadSinkMeters, _loadTrimDegrees;
+
+        /// <summary>The load sink (m) and stern-down trim (degrees, drawn as bow-up pitch) this driver
+        /// added on its last <see cref="Drive"/>. 0 with nothing aboard or no ledger.</summary>
+        public float LoadSinkMeters => _loadSinkMeters;
+        public float LoadTrimDegrees => _loadTrimDegrees;
+
+        /// <summary>Point this driver at the boat's load ledger (called by the ledger at Start; a
+        /// re-skin finds it again at <see cref="Configure"/>).</summary>
+        public void BindLoad(BoatLoadAboard load) => _load = load;
+
+        // Who can say she is AFLOAT (the flat sea draws her load only on a positive reading): her
+        // controller (measured the water under her) and her tide ride (not dried out in her berth),
+        // found on this root at Configure; a test binds its own.
+        private readonly List<IHullAfloat> _afloat = new List<IHullAfloat>(2);
+        private float _flatAfloatSeconds;
+        private float _flatSeaCutDrawnMeters;
+
+        /// <summary>The flat sea's cut this driver asked for on its last <see cref="Drive"/>, metres up
+        /// from the keel (0 = drawn whole). For tests and debug reads.</summary>
+        public float FlatSeaCutDrawnMeters => _flatSeaCutDrawnMeters;
+
+        /// <summary>How long she has read afloat on the flat sea without a break, unscaled seconds
+        /// (tests, debug).</summary>
+        public float FlatAfloatSeconds => _flatAfloatSeconds;
+
+        /// <summary>Her deck line as configured, metres (tests, debug).</summary>
+        public float DeckHeightMeters => _deckHeightMeters;
+
+        /// <summary>Add a source of the afloat reading the flat sea's load picture needs (tests and rigs
+        /// with no controller; Configure finds the root's own).</summary>
+        public void BindAfloat(IHullAfloat source)
+        {
+            if (source != null && !_afloat.Contains(source)) _afloat.Add(source);
+        }
+
+        /// <summary>True when every source with a reading says she floats and at least one has one: the
+        /// positive signal the flat sea's load picture waits for. No source, no reading, or any source
+        /// saying aground (or dried out) is false.</summary>
+        public bool ReadsAfloat()
+        {
+            bool any = false;
+            for (int i = _afloat.Count - 1; i >= 0; i--)
+            {
+                IHullAfloat source = _afloat[i];
+                if (source == null || (source is Object o && o == null)) { _afloat.RemoveAt(i); continue; }
+                if (!source.TryReadAfloat(out bool afloat)) continue;
+                if (!afloat) return false;
+                any = true;
+            }
+            return any;
+        }
 
         /// <summary>The visual child the renderer draws under (kept screen-identity). Null = idle.</summary>
         public Transform Visual => _visual;
@@ -273,6 +331,7 @@ namespace HiddenHarbours.Boats
                 _rockHeavePixels = def.RockHeavePixels;
                 _pxPerMetre = Mathf.Max(1, def.PxPerMetre);
                 _designWaterlineMeters = Mathf.Max(0f, def.RestingDraftMeters);
+                _deckHeightMeters = Mathf.Max(0f, def.WatertightDeckHeightMeters);
             }
             _rockLevel = true;
             _rockFrame = MountedRockPoseMath.LevelRockFrame;
@@ -287,6 +346,13 @@ namespace HiddenHarbours.Boats
             _trimSource = GetComponent<IHullTrimSource>();
             _trimDegrees = 0f;
             _trimHasLastTime = false;
+            var load = GetComponent<BoatLoadAboard>();
+            if (load != null) _load = load;
+            _loadSinkMeters = 0f;
+            _loadTrimDegrees = 0f;
+            _flatAfloatSeconds = 0f;
+            var afloat = GetComponents<IHullAfloat>();
+            for (int i = 0; i < afloat.Length; i++) BindAfloat(afloat[i]);
         }
 
         private void LateUpdate() => Drive();
@@ -320,9 +386,42 @@ namespace HiddenHarbours.Boats
             return _trimDegrees;
         }
 
+        private float _deckHeightMeters;
+
+        /// <summary>
+        /// The sink the FLAT face draws: her load sink, but never closer to her deck line than
+        /// <paramref name="clearanceMeters"/> (the cut hides everything of her outside below it, and her
+        /// cockpit sole stands at the deck line). A hull with no deck line (0) has nowhere the cut is
+        /// known to be safe, so the flat sea draws no sink for her at all (every boat hull authors one;
+        /// only road vehicles carry 0). Exactly 0 for no sink.
+        /// </summary>
+        public static float FlatSeaSinkMeters(float loadSinkMeters, float deckHeightMeters, float clearanceMeters)
+        {
+            if (!(loadSinkMeters > 0f)) return 0f;
+            if (!(deckHeightMeters > 0f)) return 0f;
+            return Mathf.Min(loadSinkMeters, Mathf.Max(0f, deckHeightMeters - Mathf.Max(0f, clearanceMeters)));
+        }
+
+        /// <summary>
+        /// Leaving the scene or switched off, she takes her flat-sea cut with her: the renderer's cut (and
+        /// with it the cut's shader variant) goes back to 0, so a hull re-enabled on the displaced sea, or
+        /// one that is never driven again, cannot keep a stale cut. The afloat run starts again.
+        /// </summary>
+        private void OnDisable()
+        {
+            _flatAfloatSeconds = 0f;
+            _flatSeaCutDrawnMeters = 0f;
+            if (_renderer != null && !(_renderer is Object o && o == null)) _renderer.FlatSeaCutMeters = 0f;
+        }
+
         /// <summary>One pose push — the LateUpdate body, callable directly so EditMode tests (where
-        /// the player loop does not run) can drive the exact production path.</summary>
-        public void Drive()
+        /// the player loop does not run) can drive the exact production path. The flat sea's afloat
+        /// run is counted in this frame's unscaled seconds (picture only).</summary>
+        public void Drive() => Drive(Time.unscaledDeltaTime);
+
+        /// <summary>One pose push with the flat sea's afloat run advanced by
+        /// <paramref name="unscaledDeltaSeconds"/> (a test or plate states the time it means to pass).</summary>
+        public void Drive(float unscaledDeltaSeconds)
         {
             if (_renderer == null || _visual == null) return;
 
@@ -372,15 +471,54 @@ namespace HiddenHarbours.Boats
             // ADR 0033 re-derived it out of the same z-test law; it was 1.1457 before.)
             // HullSettleMath inverts the projection off the def's own ElevationDeg, so the number an
             // owner types is the number the sea draws.
+            // Her LOAD deepens the waterline she settles at (the ledger's eased sink, metres) and trims
+            // her by the stern. Both exactly 0 with nothing aboard or no ledger, so the sum below is
+            // the def's waterline bit for bit and the pitch line is skipped.
+            _loadSinkMeters = 0f;
+            _loadTrimDegrees = 0f;
+            if (_load != null) _load.StepDrawn(out _loadSinkMeters, out _loadTrimDegrees);
+
             float ride = 0f;
             float rideMeters = 0f;
+            float flatCut = 0f;
+            // The flat sea draws her load only on a POSITIVE reading that she is afloat on it: the
+            // displaced sea off, a source saying she floats (none saying aground or dried out), held for
+            // the policy's settle time (unscaled seconds, so a slow frame rate or a paused game clock waits
+            // the same wall-clock beat). A region's first frames before its displaced sea comes up, a
+            // hull aground, and one dried out in her berth all draw her whole, exactly as unladen.
+            bool flatAfloat = !DisplacedSea.IsActive && ReadsAfloat();
+            float settleSeconds = GameServices.BoatLoad.FlatSeaSettleSeconds;
+            if (!flatAfloat) _flatAfloatSeconds = 0f;
+            else if (_flatAfloatSeconds < settleSeconds) _flatAfloatSeconds += Mathf.Max(0f, unscaledDeltaSeconds);
+            bool flatSettled = flatAfloat && _flatAfloatSeconds >= settleSeconds;
             if (DisplacedSea.IsActive)
             {
-                float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters, _elevationDegrees);
+                float sink = HullSettleMath.AppliedSinkMeters(_designWaterlineMeters + _loadSinkMeters,
+                                                              _elevationDegrees);
                 rideMeters = _displacedHeaveMeters - sink;
                 ride = rideMeters * _pxPerMetre;
                 heave += ride;
             }
+            else if (_loadSinkMeters > 0f && flatSettled)
+            {
+                // THE FLAT FACE. It draws no water against any hull: every hull is drawn whole, keel and
+                // all, so its waterline is in effect at the keel. A load sinks her into that: she is
+                // lowered by the sink as the camera sees a vertical metre (cos of the bake elevation),
+                // and the drawer hides her below the same height up from the keel, so the line where she
+                // meets the sea stays put on screen and her freeboard shrinks above it. Her passengers
+                // come down with her through DrawnRideMeters. Nothing aboard (0) skips this branch and
+                // the cut stays 0, so an unladen hull on the flat face draws exactly as before.
+                // The cut never reaches her deck: her cockpit sole (the def's watertight deck line)
+                // stays a clearance above it, or the cut would open the sole and show the sea through it.
+                float flatSink = FlatSeaSinkMeters(_loadSinkMeters, _deckHeightMeters,
+                                                   GameServices.BoatLoad.FlatSeaDeckClearanceMeters);
+                flatCut = flatSink;
+                rideMeters = -flatSink * Mathf.Cos(_elevationDegrees * Mathf.Deg2Rad);
+                ride = rideMeters * _pxPerMetre;
+                heave += ride;
+            }
+            _renderer.FlatSeaCutMeters = flatCut;
+            _flatSeaCutDrawnMeters = flatCut;
             // Published for her PASSENGERS, from the one place that knows it (see DrawnRideMeters).
             // Written unconditionally, so the sea going off puts a rider back down rather than
             // leaving them held at the last crest.
@@ -392,6 +530,7 @@ namespace HiddenHarbours.Boats
             // a boat that is not trimming draws the pre-trim float bit for bit.
             float trim = StepTrim();
             if (trim != 0f) _appliedPitchDegrees += trim;
+            if (_loadTrimDegrees != 0f) _appliedPitchDegrees += _loadTrimDegrees;
             _appliedHeaveMeters = heave / Mathf.Max(1e-4f, _pxPerMetre);
 
             _renderer.RollDegrees = _appliedRollDegrees;
@@ -429,5 +568,16 @@ namespace HiddenHarbours.Boats
             var directional = boatRoot.GetComponentInChildren<DirectionalBoatSprite>(true);
             return directional != null ? new SpriteHullPresenter(directional) : null;
         }
+    }
+
+    /// <summary>
+    /// <b>Is she afloat?</b> A reading the flat sea's load picture needs before it lowers and cuts a
+    /// laden hull (<see cref="MeshHullDriver.ReadsAfloat"/>). Boats-internal: her controller measures the
+    /// water under her each physics tick, her tide ride knows when the ebb has dried her out.
+    /// </summary>
+    public interface IHullAfloat
+    {
+        /// <summary>False when there is no reading yet; otherwise <paramref name="afloat"/> is it.</summary>
+        bool TryReadAfloat(out bool afloat);
     }
 }

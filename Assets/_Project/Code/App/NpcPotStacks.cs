@@ -81,8 +81,12 @@ namespace HiddenHarbours.App
             if (hull != null)
             {
                 _load = hull.gameObject.AddComponent<NpcDeckLoad>();
-                _load.MassPerPotKg = _stack != null ? _stack.PotMassKg : 0f;
-                _load.MassIsAssumption = _stack == null || _stack.PotMassIsAssumption;
+                // One pot weighs what its trap does: the day's own TrapDef (the trap she sets) owns the mass.
+                TrapDef trap = def != null ? def.Trap : null;
+                _load.MassPerPotKg = trap != null ? trap.MassKg : 0f;
+                _load.MassIsAssumption = trap == null || trap.MassIsAssumption;
+                // Her load ledger weighs what she publishes, for the drawn sink: a stacked deck sits lower.
+                DeckLoadAboardSource.Mount(hull.gameObject, hull.Owner != null ? hull.Owner.Boat : null);
             }
         }
 
