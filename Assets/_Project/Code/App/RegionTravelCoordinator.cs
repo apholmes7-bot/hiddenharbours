@@ -775,7 +775,7 @@ namespace HiddenHarbours.App
                 // issued behind it is not held for its threaded read: that load waits on this unload, which needs
                 // main-thread frames to finish (SceneLoadHold). Keep the unload OUT of the call's argument: a
                 // [Conditional] call drops its argument expressions with it.
-                SceneLoadHold.Track(unload);
+                SceneLoadHold.Track(unload, s.name);
             }
         }
 

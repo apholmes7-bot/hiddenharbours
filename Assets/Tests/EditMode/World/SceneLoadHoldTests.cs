@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using HiddenHarbours.Core;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace HiddenHarbours.Tests.World.EditMode
 {
@@ -168,6 +169,59 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.That(cond.ConditionString, Is.EqualTo("UNITY_EDITOR"));
         }
 
+        // ---- a load left unheld says so -----------------------------------------------------------------
+
+        [Test]
+        public void ALoadQueuedBehindAnotherOperation_IsNamedInOneWarning()
+        {
+            LogAssert.Expect(LogType.Warning, new Regex(
+                @"^\[SceneLoadHold\] scene load 'Somewhere' \(Additive\) was NOT held: 2 scene operation\(s\) in flight \("));
+            SceneLoadHold.WarnIfNotHeld("Somewhere", "Additive", 2, 0, SceneLoadHold.MaxTimeouts);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void ALoadPastTheSpentBudget_IsNamedInOneWarning()
+        {
+            LogAssert.Expect(LogType.Warning, new Regex(
+                @"^\[SceneLoadHold\] scene load 'Somewhere' \(Single\) was NOT held: the session's \d+ timed-out holds are spent"));
+            SceneLoadHold.WarnIfNotHeld("Somewhere", "Single", 0, SceneLoadHold.MaxTimeouts, SceneLoadHold.MaxTimeouts);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void AnUnnamedLoadIsStillReported()
+        {
+            LogAssert.Expect(LogType.Warning, new Regex(@"scene load '\(unnamed\)' \(mode unknown\) was NOT held"));
+            SceneLoadHold.WarnIfNotHeld(null, null, 1, 0, SceneLoadHold.MaxTimeouts);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void ALoadThatWouldBeHeld_LogsNothing()
+        {
+            SceneLoadHold.WarnIfNotHeld("Somewhere", "Additive", 0, 0, SceneLoadHold.MaxTimeouts);
+            SceneLoadHold.WarnIfNotHeld("Somewhere", "Additive", 0, SceneLoadHold.MaxTimeouts - 1, SceneLoadHold.MaxTimeouts);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void TheWarningIsCompiledOutOfReleasePlayers()
+        {
+            MethodInfo warn = typeof(SceneLoadHold).GetMethod(nameof(SceneLoadHold.WarnIfNotHeld));
+            Assert.That(warn, Is.Not.Null);
+            var conds = new System.Collections.Generic.List<string>();
+            foreach (ConditionalAttribute c in warn.GetCustomAttributes<ConditionalAttribute>()) conds.Add(c.ConditionString);
+            Assert.That(conds, Is.EquivalentTo(new[] { "UNITY_EDITOR", "DEVELOPMENT_BUILD" }));
+        }
+
+        [Test]
+        public void WithNothingTracked_TheInFlightListSaysSo()
+        {
+            if (SceneLoadHold.InFlight == 0)
+                Assert.That(SceneLoadHold.InFlightNames(), Is.EqualTo("none known"));
+        }
+
         /// <summary>A [Conditional] call drops its argument expressions in a player build, so a scene operation
         /// issued INSIDE <c>Track(...)</c> would silently never happen in a player.</summary>
         [Test]
@@ -185,7 +239,7 @@ namespace HiddenHarbours.Tests.World.EditMode
         {
             string path = Path.Combine(Application.dataPath, "_Project", "Code", "World", "RegionSceneLoader.cs");
             string src = File.ReadAllText(path);
-            int call = src.IndexOf("SceneLoadHold.HoldUntilRead(op)", System.StringComparison.Ordinal);
+            int call = src.IndexOf("SceneLoadHold.HoldUntilRead(op", System.StringComparison.Ordinal);
             Assert.That(call, Is.GreaterThan(0), "the region loader applies the hold");
             int open = src.LastIndexOf("#if UNITY_EDITOR", call, System.StringComparison.Ordinal);
             int close = src.LastIndexOf("#endif", call, System.StringComparison.Ordinal);

@@ -243,21 +243,22 @@ namespace HiddenHarbours.Tests.Support
         /// </summary>
         public static AsyncOperation StartLoad(string scene, LoadSceneMode mode)
         {
-            return HoldUntilRead(SceneManager.LoadSceneAsync(scene, mode));
+            return HoldUntilRead(SceneManager.LoadSceneAsync(scene, mode), scene);
         }
 
         /// <summary><see cref="StartLoad"/> for <see cref="EditorSceneManager.LoadSceneAsyncInPlayMode"/>.</summary>
         public static AsyncOperation StartLoadInPlayMode(string path, LoadSceneParameters parameters)
         {
-            return HoldUntilRead(EditorSceneManager.LoadSceneAsyncInPlayMode(path, parameters));
+            return HoldUntilRead(EditorSceneManager.LoadSceneAsyncInPlayMode(path, parameters), path);
         }
 
         // The shared Core hold's cap and session budget are sized for the game's loads; a test load holds with
         // its own (fourth slice). A load queued behind a tracked operation is left plain async, as in Core:
         // it waits on that operation, which needs frames, so holding could only run out the cap. Load and
         // LoadInPlayMode drain those first; a caller of StartLoad that did not is told so in the log.
-        static AsyncOperation HoldUntilRead(AsyncOperation op)
+        static AsyncOperation HoldUntilRead(AsyncOperation op, string scene)
         {
+            string what = "test load " + scene;   // the tracker's name for it, if a game load queues behind it
             if (op == null) return null;
             if (op.isDone || SceneLoadHold.InFlight > 0 || s_testHoldTimeouts >= MaxTestHoldTimeouts)
             {
@@ -265,7 +266,7 @@ namespace HiddenHarbours.Tests.Support
                     Debug.LogWarning("[SceneSettle] a test scene load was not held (" + SceneLoadHold.InFlight +
                         " tracked operation(s) in flight, " + s_testHoldTimeouts + " test hold timeouts): its read " +
                         "overlaps frames, where a delayed sprite destroy can deadlock the editor");
-                SceneLoadHold.Track(op);
+                SceneLoadHold.Track(op, what);
                 return op;
             }
 
@@ -285,7 +286,7 @@ namespace HiddenHarbours.Tests.Support
                     "); after " + MaxTestHoldTimeouts + " of these, later test loads this session are not held");
             }
             op.allowSceneActivation = true;
-            SceneLoadHold.Track(op);
+            SceneLoadHold.Track(op, what);
             return op;
         }
 
@@ -301,7 +302,7 @@ namespace HiddenHarbours.Tests.Support
             yield return WaitForPendingSceneOperations("unloading '" + name + "'");
             if (wasLoaded && !scene.isLoaded) yield break;
             AsyncOperation op = SceneManager.UnloadSceneAsync(scene);
-            SceneLoadHold.Track(op);   // a game load issued behind it is then not held (it would wait on this)
+            SceneLoadHold.Track(op, "test unload " + name);   // a game load issued behind it is then not held (it would wait on this)
             yield return Await(op, "unload of '" + name + "'");
         }
 
@@ -311,7 +312,7 @@ namespace HiddenHarbours.Tests.Support
             for (int i = 0; i < DrainFrames; i++) yield return null;
             yield return WaitForPendingSceneOperations("unloading '" + scene + "'");
             AsyncOperation op = SceneManager.UnloadSceneAsync(scene);
-            SceneLoadHold.Track(op);
+            SceneLoadHold.Track(op, "test unload " + scene);
             yield return Await(op, "unload of '" + scene + "'");
         }
 
