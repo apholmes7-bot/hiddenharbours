@@ -156,7 +156,8 @@ namespace HiddenHarbours.Fishing
                 }
 
                 // The player's own deck pot reads size, berried and keeper off the trap's rules: one reading, one truth.
-                var deck = new DeckPot(trap, trap.DeckWork, id, setAt, worldSeed, items);
+                // Her catch is kept under her own licence: the player's wallet does not gate it.
+                var deck = new DeckPot(trap, trap.DeckWork, id, setAt, worldSeed, items, null, default, playerLicences: false);
                 var animals = new NpcPotAnimal[deck.Animals.Count];
                 double t = today.HaulEnd[i];
                 result._deckStart[i] = t;

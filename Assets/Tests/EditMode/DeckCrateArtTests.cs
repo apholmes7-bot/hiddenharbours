@@ -85,7 +85,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(png.All(p => p.a == 0 || p.a == 255), "pixel art: every pixel is fully on or off");
 
             var ramps = new HashSet<string>();
-            foreach (string k in new[] { "WOOD", "GAP", "POST" })
+            foreach (string k in _host.EvaluateString("Object.keys(DeckCrate.RAMPS).join(',')").Split(','))
                 foreach (string hex in _host.EvaluateString($"DeckCrate.RAMPS.{k}.join(',')").Split(','))
                     ramps.Add(hex.ToLowerInvariant());
             var used = new HashSet<string>(png.Where(p => p.a != 0).Select(ToHex));

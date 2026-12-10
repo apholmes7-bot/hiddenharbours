@@ -126,6 +126,14 @@ namespace HiddenHarbours.Core
                  "depth buffer sorts them.")]
         public float[] LateralMountsMeters = Array.Empty<float>();
 
+        [Header("Deck gear (append-only)")]
+        [Tooltip("Loose gear that STANDS ON the deck (a lobster crate, a pot at the hauler) rather than a " +
+                 "fitting bolted outboard. Its pixels join the hull's deck-occupant split, so a figure " +
+                 "standing behind it is hidden by it, exactly as she is by the planking in front of her. " +
+                 "Off for oars, outboards and helm bars, which keep the hull's base id as they always have. " +
+                 "Written by the deck gear bake; never tuned.")]
+        public bool StandsOnDeck;
+
         /// <summary>
         /// True when this def carries everything the render path needs. Mirrors
         /// <see cref="HullMeshDef.IsUsable"/> — a fitting that is not usable must be REFUSED rather

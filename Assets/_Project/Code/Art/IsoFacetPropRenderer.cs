@@ -28,6 +28,10 @@ namespace HiddenHarbours.Art
 
         /// <summary>The point the fitting turns about, in hull-rig metres.</summary>
         public Vector3 PivotLocalMeters;
+
+        /// <summary>Gear that stands on the deck (a crate, a pot): its pixels join the hull's deck-occupant
+        /// split, so a figure standing behind it is hidden by it. False for oars and outboards.</summary>
+        public bool StandsOnDeck;
     }
 
     /// <summary>
@@ -258,6 +262,9 @@ namespace HiddenHarbours.Art
             // to. Read FROM the hull rather than re-derived here, so one law serves both.
             _props.SetVector(IsoFacetShaderIds.HullShear, _hull.DepthShear);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hull.HullId / 255f);
+            // Deck gear is hull geometry a figure can stand BEHIND: it takes the hull's occupant split, so
+            // a crate in front of the skipper hides her legs exactly as the planking in front of her does.
+            if (_setup != null && _setup.StandsOnDeck) _hull.WriteDeckSplit(_props);
             _meshRenderer.SetPropertyBlock(_props);
             // ⚠️ AND THE BOLTED HALF (owner playtest 2026-07-25). Its renderer used to be discarded
             // at the MakeChild call, so it never received this block. `_HullId` is not in the

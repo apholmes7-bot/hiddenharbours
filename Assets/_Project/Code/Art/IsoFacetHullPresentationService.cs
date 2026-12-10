@@ -414,6 +414,7 @@ namespace HiddenHarbours.Art
                 CellH = def.CellH,
                 ElevationDeg = def.ElevationDeg,
                 PivotLocalMeters = def.PivotLocalMeters,
+                StandsOnDeck = def.StandsOnDeck,
             };
         }
 

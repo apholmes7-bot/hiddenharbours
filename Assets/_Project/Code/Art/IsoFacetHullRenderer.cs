@@ -148,6 +148,8 @@ namespace HiddenHarbours.Art
         // scene (rule 7). Always sent whole, so a released slot's stale depth cannot survive on the
         // GPU behind a w of 0.
         private readonly Vector4[] _deckSlotVectors = new Vector4[DeckOccupantSlots];
+        // How many of those were live at the last ApplyPose: the count a deck fitting copies with them.
+        private int _publishedDeckOccupants;
         // Scratch for the rank read — packed with the ACTIVE depths and handed to the Core rule.
         // A field, not a local, so consulting a slot allocates nothing (rule 7).
         private readonly float[] _activeDepths = new float[DeckOccupantSlots];
@@ -482,6 +484,27 @@ namespace HiddenHarbours.Art
                 for (int i = 0; i < DeckOccupantSlots; i++) if (_deckSlots[i].Active) n++;
                 return n;
             }
+        }
+
+        /// <summary>
+        /// <b>The deck-occupant split, for a fitting that STANDS ON this deck</b> (a crate, a pot): the
+        /// fore-id block and this frame's published occupant depths, written into the fitting's own
+        /// property block, so its pixels nearer the camera than a figure aboard take a fore id exactly as
+        /// the hull's planking does and the figure's sprite is cut where the crate stands in front of her.
+        ///
+        /// <para>Only a fitting that opts in calls this (<c>HullPropMeshDef.StandsOnDeck</c>); the
+        /// oars and outboards keep writing the hull's base id, as they always have. The values are the
+        /// ones <see cref="ApplyPose"/> published to the hull this frame, so a fitting drawn after the
+        /// hull posed (every fitting's LateUpdate runs after the mesh driver's) reads the same split the
+        /// hull's own pixels were written with.</para>
+        /// </summary>
+        internal void WriteDeckSplit(MaterialPropertyBlock props)
+        {
+            if (props == null) return;
+            props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
+            props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);
+            props.SetVectorArray(IsoFacetShaderIds.DeckOccupant, _deckSlotVectors);
+            props.SetFloat(IsoFacetShaderIds.DeckOccupantCount, _publishedDeckOccupants);
         }
 
         /// <summary>
@@ -1139,6 +1162,7 @@ namespace HiddenHarbours.Art
             }
 
             int activeDeckSlots = UpdateDeckSlots();
+            _publishedDeckOccupants = activeDeckSlots;
             HullCausticLighting.Prepare(this, _setup.ReceivesWaterCaustics && _hasInteriorFaces,
                 _causticVertices, out _causticPlane, out _causticSettings);
             _props ??= new MaterialPropertyBlock();

@@ -20,6 +20,8 @@ MonoBehaviour:
   BuoyDraftMeters: 0.08
   BuoyFreeboardMeters: 0.17
   TrapSpriteWet: {fileID: 21300000, guid: 4d6c8b8694ff1d2a4f7ddfc547b47f5b, type: 3}
+  PotMesh: {fileID: 11400000, guid: 8d9c526cae449c648b536ecf3a56f670, type: 2}
+  PotMeshWet: {fileID: 11400000, guid: e74b148f2a1519b48ae8bdab6a0d0d51, type: 2}
   SplashBurstFrames:
   - {fileID: -1164736854261958497, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
   - {fileID: 732158073382240692, guid: 14b020d426052fa8ed59edf86df76859, type: 3}

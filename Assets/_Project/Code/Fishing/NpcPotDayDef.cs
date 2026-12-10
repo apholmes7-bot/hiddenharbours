@@ -108,8 +108,27 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Compass bearing the string runs along from pot 0 (0 = North, clockwise). She works it bow-on to this.")]
         public float StringBearingDegrees = 0f;
 
-        [Tooltip("Pots on the string.")]
+        [Tooltip("Pots she works in one day: the section of her string she hauls and sets today. Every mark, timing " +
+                 "and pot index in her day is this section's.")]
         [Range(1, 24)] public int PotCount = 6;
+
+        [Tooltip("Pots on her whole string (her licence's trap count). She works one section (PotCount) a day and " +
+                 "rotates through the sections, so the whole string is visited over StringPots / PotCount days. The " +
+                 "sections are worked on the same ground, so her day's marks and timings never depend on which " +
+                 "section it is. 0 = the string is one section.")]
+        [Min(0)] public int StringPots = 0;
+
+        [Tooltip("Pots she can carry in one trip on setting day: what her deck holds stacked (the deck pot packer's " +
+                 "capacity for her hull). A string larger than this goes out in several trips, reloading at her " +
+                 "berth between them. 0 = the whole string in one trip.")]
+        [Min(0)] public int PotsPerTrip = 0;
+
+        [Tooltip("Clock seconds per pot to load her deck from the wharf stack between trips on setting day.")]
+        [Min(0f)] public float ReloadSecondsPerPot = 4f;
+
+        [Tooltip("Where her pots are stacked on the wharf, when the rule read off her berth and landing route would " +
+                 "put them in the way. Off = the rule.")]
+        public ShoreStackPlacement ShoreStack;
 
         [Tooltip("Metres between pots along the string.")]
         [Min(1f)] public float PotSpacingMeters = 14f;
@@ -240,6 +259,31 @@ namespace HiddenHarbours.Fishing
                  "crates on deck use LandingCrateSprite at every heading.")]
         public Sprite[] DeckCrateFacings = Array.Empty<Sprite>();
 
+        [Tooltip("Her deck crates as a MESH on her mesh hull: the deck-crate rig baked as a hull fitting (Hidden " +
+                 "Harbours > Art > Bake Deck Gear Meshes). Drawn in her own facet pass, so a crate turns with her at " +
+                 "every heading, takes her key light and is hidden by her bulwark and wheelhouse pixel for pixel. " +
+                 "Empty, or on a sprite hull, = the DeckCrateFacings pictures above.")]
+        public HiddenHarbours.Core.HullPropMeshDef DeckCrateMesh;
+
+        [Tooltip("The crate's footprint, metres across her hull (x) and along it (y): the deck-crate rig's DIMS " +
+                 "(length x width). A picture crate publishes the corner of this footprint nearest the camera as its " +
+                 "depth on a mesh hull, so the planking under the crate does not cut its near side away. (0, 0) = the " +
+                 "middle of the crate, the rule a standing figure uses.")]
+        public Vector2 DeckCrateFootprintMeters;
+
+        [Tooltip("How the pot lies at her hauler while it is aboard, degrees turned from square across her hull " +
+                 "(the pot's long side runs across): 0 lays it ACROSS her rail with a D-shaped end outboard, so at the " +
+                 "side-on headings the camera mostly sees her from, the arch of the bow-top faces the camera; 90 lays it " +
+                 "fore and aft, where only its slatted flank shows and it reads as a box. Read only when the " +
+                 "pot is drawn as a mesh (TrapDef.PotMesh).")]
+        public float PotAboardYawDegrees = 0f;
+
+        [Tooltip("How far aft of the hauler the pot is landed while it is worked, metres along her hull. A hauled pot " +
+                 "is landed on her starboard washboard (the rail's height and its line are read off her hull's own deck " +
+                 "data, never typed here), BESIDE her where she stands at the hauler, so she does not cover it at any " +
+                 "heading. Read only when the pot is drawn as a mesh (TrapDef.PotMesh). Negative lands it forward.")]
+        public float PotRestAftOfHaulerMeters = 1.0f;
+
         [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 
@@ -300,5 +344,32 @@ namespace HiddenHarbours.Fishing
 
         [Tooltip("Sorting order of the rope and of a pot seen at the rail.")]
         public int RopeSortingOrder = 2;
+    }
+
+    /// <summary>Where a fisher's wharf stack stands when it is placed by hand rather than by the berth rule.</summary>
+    [Serializable]
+    public struct ShoreStackPlacement
+    {
+        [Tooltip("Draw no wharf stack at her berth: the berth rule would crowd something there and no place has "
+                 + "been chosen by hand yet. Her deck stack is drawn all the same.")]
+        public bool NoStack;
+
+        [Tooltip("Use these numbers instead of the berth rule.")]
+        public bool Override;
+
+        [Tooltip("The corner of the block, metres from the top of her ladder (LandingRoute[0]).")]
+        public Vector2 OffsetFromLadder;
+
+        [Tooltip("World direction the stacks of a row run in (snapped to an axis).")]
+        public Vector2 RowRunsToward;
+
+        [Tooltip("World direction the next row steps in (snapped to an axis).")]
+        public Vector2 RowsStepToward;
+
+        [Tooltip("Stacks in a row. 0 = the pot stack def's number.")]
+        [Min(0)] public int StacksPerRow;
+
+        [Tooltip("Extra metres between one row and the next: an aisle she can walk down.")]
+        [Min(0f)] public float RowGapMeters;
     }
 }

@@ -15,11 +15,17 @@ MonoBehaviour:
   Id: potday.nmc_arsenault_leo
   OwnerId: owner.arsenault_leo
   RegionSceneName: NineMileCreek
+  Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
   BerthPosition: {x: 101, y: 83}
   BerthHeadingDegrees: 90
   DraughtMeters: 1.3
   KeelClearanceMeters: 0.2
+  LiesToMooring: 0
+  MooringPosition: {x: 0, y: 0}
+  MooringHeadingDegrees: 90
+  AlongsideBeforeDepartSeconds: 120
+  AlongsideAfterLandingSeconds: 20
   DepartHour: 4.75
   DepartJitterMinutes: 20
   PassageOut:
@@ -46,6 +52,17 @@ MonoBehaviour:
   StringStart: {x: 284, y: 16}
   StringBearingDegrees: 0
   PotCount: 6
+  StringPots: 80
+  PotsPerTrip: 44
+  ReloadSecondsPerPot: 4
+  ShoreStack:
+    NoStack: 0
+    Override: 1
+    OffsetFromLadder: {x: 2.3, y: 0.7}
+    RowRunsToward: {x: 1, y: 0}
+    RowsStepToward: {x: 0, y: 1}
+    StacksPerRow: 8
+    RowGapMeters: 0
   PotSpacingMeters: 14
   DailyShiftMeters: 3
   LayAlongsideMeters: 3.2
@@ -101,9 +118,17 @@ MonoBehaviour:
   - {fileID: 9160085478911256876, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
   - {fileID: -4508951484400415427, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
   - {fileID: 3351591792137250174, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  DeckCrateMesh: {fileID: 11400000, guid: a3309743ddf93b444b069a01b401eb4d, type: 2}
+  DeckCrateFootprintMeters: {x: 0.72, y: 0.56}
+  PotAboardYawDegrees: 0
+  PotRestAftOfHaulerMeters: 1
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7
+  CrewStepSeconds: 0.55
+  CrewStepHopMeters: 0.35
+  CrewStandLocalMeters: {x: -0.6, y: -3.5}
+  CrewDeckWalkMetersPerSecond: 2.5
   RopeLengthMeters: 10.5
   FloodBearingDegrees: 270
   FullStreamRiseMetersPerHour: 1

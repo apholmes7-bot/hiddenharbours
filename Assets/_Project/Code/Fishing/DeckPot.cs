@@ -146,6 +146,16 @@ namespace HiddenHarbours.Fishing
         /// unknown date or a species/region with no season entry changes nothing.</summary>
         public DeckPot(TrapDef trap, DeckWorkDef def, string instanceId, double placementGameTimeSeconds,
                        int worldSeed, IReadOnlyList<CatchItem> catchItems, string regionId, SeasonDate haulDate)
+            : this(trap, def, instanceId, placementGameTimeSeconds, worldSeed, catchItems, regionId, haulDate, true)
+        {
+        }
+
+        /// <summary>As above, and <paramref name="playerLicences"/> says whose licences gate the haul. True for
+        /// the player's own pots. False for another fisher's pots (the NPC setting day): their catch is kept
+        /// under their own licence, so the player's wallet must not send their lobster back.</summary>
+        public DeckPot(TrapDef trap, DeckWorkDef def, string instanceId, double placementGameTimeSeconds,
+                       int worldSeed, IReadOnlyList<CatchItem> catchItems, string regionId, SeasonDate haulDate,
+                       bool playerLicences)
         {
             Trap = trap;
             Def = def;
@@ -203,7 +213,7 @@ namespace HiddenHarbours.Fishing
                 // any deck work, and is recorded nowhere. Already Returned, so no grab, band or auto-resolve
                 // ever touches it (and an unlicensed protected animal is not documented: the licence wins).
                 // The controller says the one line for the haul (PotDeckWorkController.BringAboard).
-                a.Unlicensed = UnlicensedCatch.MustReleaseHauled(item.SpeciesId, regionId);
+                a.Unlicensed = playerLicences && UnlicensedCatch.MustReleaseHauled(item.SpeciesId, regionId);
                 if (a.Unlicensed)
                 {
                     a.Keeper = false;
