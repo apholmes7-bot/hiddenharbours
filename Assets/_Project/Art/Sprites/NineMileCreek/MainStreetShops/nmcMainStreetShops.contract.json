@@ -22,6 +22,10 @@
    "sha256Lf": "f631228c03d700807ff5958d9e44d55512697b93f1a11cc50f6e58c92c9d205f"
   }
  ],
+ "letterer": {
+  "path": "docs/art/rigs/nmc-wholesale-homes-kit/bake.cjs",
+  "sha256Lf": "bad2c7b342a41e1f20481b2774f5990ff2e86d015ee8cdfa71c3790f6a3082f0"
+ },
  "pictures": [
   {
    "file": "NmcMainStreet_chandlery.png",
@@ -38,7 +42,7 @@
    ],
    "footprintWidthMetres": 9,
    "footprintDepthMetres": 7,
-   "pngBytes": 3594
+   "pngBytes": 3692
   },
   {
    "file": "NmcMainStreet_chandlery_room.png",

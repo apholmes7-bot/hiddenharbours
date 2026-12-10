@@ -79,8 +79,8 @@
  "words": [
   {
    "id": "words.nmc_chandlery",
-   "text": "",
-   "note": "blank in the picture: the game letters it",
+   "text": "CHANDLERY",
+   "note": "lettered by the bake in the town’s sign capitals, ink #2a3d53 (the rig’s own words)",
    "cornersPx": [
     [
      28.6,
@@ -98,15 +98,44 @@
      28.6,
      200.08
     ]
+   ],
+   "boardPx": [
+    28,
+    190,
+    281,
+    199
    ]
   },
   {
    "id": "words.nmc_chandlery_sign",
    "text": "",
-   "note": "blank in the picture: the game letters it",
+   "note": "blank in the picture: no words for it yet",
    "cornersPx": null
   }
  ],
- "night": null,
+ "lights": [
+  {
+   "id": "lamp.door",
+   "m": [
+    0,
+    3.63,
+    2.51
+   ],
+   "atPx": [
+    155,
+    208.34
+   ]
+  }
+ ],
+ "night": {
+  "sprite": "NmcMainStreet_chandlery_night.png",
+  "litPixels": 12816,
+  "sky": {
+   "time": 22.5,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "note": "the windows lit and the door lamp on, over the picture from dusk to dawn (the set piece’s lamp rule); same size and pivot"
+ },
  "notes": "Stand it with local +Y to Water Street (dir 4 on the street’s north side). The windows and the door lamp glow with o.lit while it is open or after dusk."
 }

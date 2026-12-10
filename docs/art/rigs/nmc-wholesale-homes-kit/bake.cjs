@@ -199,4 +199,4 @@ if (require.main === module) {
   for (const line of bakeAll(outFor, ASSETS)) console.log(line);
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (ASSETS ? ' (into Assets, with metas)' : ' (source sprites, no metas)'));
 }
-module.exports = { load, bakeAll, BUILDINGS, PROPS, FONT, letter };
+module.exports = { load, bakeAll, BUILDINGS, PROPS, FONT, letter, inkOf };

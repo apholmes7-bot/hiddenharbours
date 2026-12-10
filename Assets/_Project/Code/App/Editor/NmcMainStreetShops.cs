@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
+using HiddenHarbours.World;
 using UnityEditor;
 using UnityEngine;
 using static HiddenHarbours.App.Editor.NmcBuildingShells;
@@ -156,7 +157,17 @@ namespace HiddenHarbours.App.Editor
             /// <summary>Where the exterior picture's import pivot stands from the plan centre, plan metres, and where
             /// its front wall's foot is (both read from the art; see <see cref="ExteriorPlacement"/>).</summary>
             public Func<(Vector2 pivotFromCentreMetres, float frontFootFromCentreMetres)> Placement;
+            /// <summary>The front (<see cref="StoreFrontDef"/>): its id, its asset's name, the lit overlay drawn over the
+            /// exterior from dusk to dawn (same size and pivot), and the exterior's lamps, each its id and where its bulb
+            /// is in the picture (pixels from the top-left).</summary>
+            public string FrontId, FrontAsset, Night;
+            public Func<List<(string id, Vector2 px)>> LampsPx;
         }
+
+        /// <summary>The post office block's two pendant lamps over POST OFFICE, where the town bake painted their
+        /// shades in <c>Town/msBlock_1471e2.png</c> (pixels from the top-left; the bake wrote no lamp anchors for its
+        /// blocks, so these are read off the picture, and a test holds them to the shades' dark iron).</summary>
+        public static readonly Vector2[] PostOfficePendantsPx = { new Vector2(54f, 254.5f), new Vector2(245f, 254.5f) };
 
         public static readonly Dressing ChandleryArt = new Dressing
         {
@@ -166,6 +177,9 @@ namespace HiddenHarbours.App.Editor
             RoomSidecar = ArtFolder + "/NmcMainStreet_chandlery_room.json",
             // the building's picture is pivoted at its ground point, the middle of its footprint
             Placement = () => (Vector2.zero, SidecarFootprint(ArtFolder + "/NmcMainStreet_chandlery.json").yMin),
+            FrontId = "storefront.nmc_chandlery", FrontAsset = "NmcChandleryStoreFront",
+            Night = ArtFolder + "/NmcMainStreet_chandlery_night.png",
+            LampsPx = () => SidecarLamps(ArtFolder + "/NmcMainStreet_chandlery.json"),
         };
 
         public static readonly Dressing PostOfficeArt = new Dressing
@@ -181,6 +195,9 @@ namespace HiddenHarbours.App.Editor
                 Vector2 centre = new Vector2(wall.center.x, wall.center.y);
                 return (-centre, wall.yMin - centre.y);
             },
+            FrontId = "storefront.nmc_main_street_post_office", FrontAsset = "NmcPostOfficeStoreFront",
+            Night = TownArtFolder + "/msBlock_1471e2_night.png",
+            LampsPx = () => PostOfficePendantsPx.Select((p, i) => ("lamp.pendant" + i, p)).ToList(),
         };
 
         public static readonly Dressing[] All = { ChandleryArt, PostOfficeArt };
@@ -231,6 +248,21 @@ namespace HiddenHarbours.App.Editor
                 .Select(p => new Vector2(p.Items[0].Float(rowId), p.Items[1].Float(rowId))).ToList();
             if (pts.Count < 3) throw new Refusal($"{path}: {rowId} has no wall.");
             return Rect.MinMaxRect(pts.Min(p => p.x), pts.Min(p => p.y), pts.Max(p => p.x), pts.Max(p => p.y));
+        }
+
+        /// <summary>A building sidecar's lamps (<c>"lights"</c>: each an id, its model point and its pixel).</summary>
+        public static List<(string id, Vector2 px)> SidecarLamps(string path)
+        {
+            if (!File.Exists(path)) throw new Refusal($"{path} is missing; the main street shops' art is not in this checkout.");
+            var lamps = System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(path),
+                    "\"id\"\\s*:\\s*\"(lamp\\.[a-z0-9_]+)\"\\s*,\\s*\"m\"\\s*:\\s*\\[[^\\]]*\\]\\s*,\\s*\"atPx\"\\s*:\\s*\\[\\s*(-?[0-9.]+)\\s*,\\s*(-?[0-9.]+)\\s*\\]")
+                .Cast<System.Text.RegularExpressions.Match>()
+                .Select(m => (m.Groups[1].Value, new Vector2(
+                    float.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture),
+                    float.Parse(m.Groups[3].Value, System.Globalization.CultureInfo.InvariantCulture))))
+                .ToList();
+            if (lamps.Count == 0) throw new Refusal($"{path} names no lamp; re-bake the main street shops kit.");
+            return lamps;
         }
 
         /// <summary>A room sidecar's anchor (metres, the building's frame) as a point in the shell's model frame.</summary>
@@ -328,8 +360,65 @@ namespace HiddenHarbours.App.Editor
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
+            foreach (Dressing d in All) lines.Add(PlanFront(d, apply));
             if (apply) AssetDatabase.SaveAssets();
             return lines;
+        }
+
+        public static string FrontPath(Dressing d) => $"{NmcBuildingArt.FrontFolder}/{d.FrontAsset}.asset";
+
+        /// <summary>
+        /// The front a building's night hangs on, as its art says: the lit overlay over the exterior (windows, and the
+        /// chandlery's door lamp on its lettered fascia), shown from dusk to dawn by the shared sky as every lit pane in
+        /// the village is, and a light at each lamp's bulb through the village's one lamp look, as the wholesalers'
+        /// goosenecks have. Both are on the wall, so they go with it while the player is inside. Nothing here is open or
+        /// shut: neither building has a keeper's hours yet, so no piece waits on them (the hours stay the Def's own).
+        /// </summary>
+        public static StoreFrontDef WantedFront(Dressing d)
+        {
+            Sprite ext = LoadSprite(d.Exterior), night = LoadSprite(d.Night);
+            if (night.rect.size != ext.rect.size || (night.pivot - ext.pivot).sqrMagnitude > 1e-4f)
+                throw new Refusal($"{d.Night} is not the size and pivot of {d.Exterior}.");
+            (Vector2 at, _) = ExteriorPlacement(d);
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            def.name = d.FrontAsset;
+            def.Id = d.FrontId;
+            def.ShopId = "";
+            def.BuildingName = d.Shell.Name;
+            def.Material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(NmcBuildingArt.VillagePropsMaterialGuid));
+            def.Pieces = new List<StoreFrontPiece> { new StoreFrontPiece { Id = "front.night", Offset = at, HideWhileInside = true, NightSprite = night } };
+            foreach ((string id, Vector2 px) in d.LampsPx())
+                def.Pieces.Add(new StoreFrontPiece
+                {
+                    Id = "front." + id.Replace("lamp.", "lamp_"), Offset = at + NmcBuildingArt.PixelOffset(ext, px.x, px.y),
+                    HideWhileInside = true, Glows = true,
+                });
+            return def;
+        }
+
+        static string PlanFront(Dressing d, bool apply)
+        {
+            string path = FrontPath(d);
+            StoreFrontDef want = WantedFront(d), have = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(path);
+            if (have != null && EditorJsonUtility.ToJson(have) == EditorJsonUtility.ToJson(want))
+            {
+                Object.DestroyImmediate(want);
+                return $"same  {d.Shell.Name}: its front ({d.FrontId}) is as its art says.";
+            }
+            string line = $"{(apply ? "DID " : "WOULD")} {d.Shell.Name}: {(have == null ? "write" : "rewrite")} {path} (the lit overlay, {want.Pieces.Count - 1} lamp(s))";
+            if (!apply) { Object.DestroyImmediate(want); return line; }
+            if (have == null)
+            {
+                Directory.CreateDirectory(NmcBuildingArt.FrontFolder);
+                AssetDatabase.CreateAsset(want, path);
+            }
+            else
+            {
+                EditorUtility.CopySerialized(want, have);
+                EditorUtility.SetDirty(have);
+                Object.DestroyImmediate(want);
+            }
+            return line;
         }
 
         /// <summary>Dress a loaded prefab in place; returns what changed (empty: it was already dressed).</summary>

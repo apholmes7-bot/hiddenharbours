@@ -116,8 +116,14 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        /// <summary>A front's plate is framed a little up the screen from the door, so the roof and the street both show.</summary>
-        static Vector2 FrameOf(NmcMainStreetShops.Dressing d) => d.Shell.Centre + new Vector2(0f, d.Shell.LengthMetres * 0.15f);
+        /// <summary>A front's plate is framed on the middle of its exterior picture, so the whole roof and the walk under
+        /// the front both show (the post office's block stands tall over its front wall).</summary>
+        static Vector2 FrameOf(NmcMainStreetShops.Dressing d)
+        {
+            (Vector2 at, _) = NmcMainStreetShops.ExteriorPlacement(d);
+            Sprite s = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(d.Exterior).OfType<Sprite>().First();
+            return d.Shell.Centre + at + new Vector2(0f, (s.rect.height * 0.5f - s.pivot.y) / s.pixelsPerUnit);
+        }
 
         [UnityTest, Timeout(600000)]
         public IEnumerator PlatesOfTheFronts_NoonAndNight_AndEachRoomWithThePlayerInIt()
@@ -131,6 +137,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return _stage.Load();
             yield return FindTheWalker();
             NmcMainStreetShops.Dressing first = NmcMainStreetShops.All[0];
+            // The post office's block stands against the region's north edge (its parapet is past the authored extent),
+            // so the game's camera, held inside that extent, cannot show its whole roof. For the front plates only the
+            // camera is let past the edge; the extent is put back before the rooms.
+            Rect bounds = GameServices.CurrentRegionBounds;
+            GameServices.CurrentRegionBounds = default;
             foreach (float hour in new[] { 12f, 22f })
             {
                 yield return _stage.SetNight(hour);
@@ -146,6 +157,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     _stage.SavePlate($"front-{(hour < 18f ? "noon" : "night")}-{d.Shell.Name}.png", _stage.Capture());
                 }
             }
+            GameServices.CurrentRegionBounds = bounds;
 
             yield return _stage.SetNight(12f);
             foreach (NmcMainStreetShops.Dressing d in NmcMainStreetShops.All)

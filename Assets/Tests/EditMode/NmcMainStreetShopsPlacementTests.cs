@@ -137,8 +137,80 @@ namespace HiddenHarbours.Tests.EditMode
         public void ASecondDressingRunChangesNothing()
         {
             List<string> lines = NmcMainStreetShops.Plan(apply: false);
-            Assert.That(lines.Count, Is.EqualTo(NmcMainStreetShops.All.Length));
+            Assert.That(lines.Count, Is.EqualTo(2 * NmcMainStreetShops.All.Length), "a prefab line and a front line each");
             foreach (string line in lines) Assert.That(line, Does.StartWith("same"), line);
+        }
+
+        // ---- the night and the sign ----------------------------------------------------------------------
+
+        static StoreFrontDef Front(NmcMainStreetShops.Dressing d)
+        {
+            StoreFrontDef[] all = Resources.LoadAll<StoreFrontDef>(StoreFrontDef.ResourcesFolder);
+            Assert.That(all.Count(f => f.Id == d.FrontId), Is.EqualTo(1), "exactly one " + d.FrontId);
+            return all.Single(f => f.Id == d.FrontId);
+        }
+
+        static Texture2D Png(string path)
+        {
+            var t = new Texture2D(2, 2);
+            Assert.That(t.LoadImage(System.IO.File.ReadAllBytes(path)), Is.True, path);
+            return t;
+        }
+
+        [Test]
+        public void EachFront_HangsTheLitOverlayOnItsBuilding_AndALightAtEachLamp([ValueSource(nameof(Names))] string name)
+        {
+            NmcMainStreetShops.Dressing d = Of(name);
+            StoreFrontDef front = Front(d);
+            Assert.That(front.BuildingName, Is.EqualTo(d.Shell.Name));
+            StoreFrontPiece night = front.Pieces.Single(p => p.NightSprite != null);
+            Assert.That(AssetDatabase.GetAssetPath(night.NightSprite), Is.EqualTo(d.Night));
+            Assert.That(night.HideWhileInside, Is.True, "the overlay is the wall's: away while he is inside");
+            Assert.That(night.NightOnlyWhileOpen || night.NightSpriteWhileOpen != null, Is.False, "no hours yet: lit dusk to dawn");
+            (Vector2 at, float sortFoot) = NmcMainStreetShops.ExteriorPlacement(d);
+            Assert.That(Vector2.Distance(night.Offset, at), Is.LessThan(Tolerance), "over the exterior, on its pivot");
+
+            var lamps = front.Pieces.Where(p => p.Glows).ToList();
+            Assert.That(lamps.Count, Is.EqualTo(d.LampsPx().Count).And.GreaterThan(0));
+            Assert.That(lamps.All(p => p.HideWhileInside && !p.GlowsOnlyWhileOpen), Is.True, "on the wall, lit all night");
+            var ext = AssetDatabase.LoadAllAssetsAtPath(d.Exterior).OfType<Sprite>().First();
+            foreach (StoreFrontPiece lamp in lamps)
+            {
+                // the bulb is on the building's face: inside the picture, above its front wall's foot
+                Vector2 px = (lamp.Offset - at) * ext.pixelsPerUnit + ext.pivot;
+                Assert.That(ext.rect.Contains(new Vector2(px.x, px.y)), Is.True, lamp.Id + " inside the picture");
+                Assert.That(lamp.Offset.y, Is.GreaterThan(at.y + sortFoot), lamp.Id + " above the front wall's foot");
+            }
+        }
+
+        [Test]
+        public void TheChandlerysDoorLamp_IsLitInItsOverlay_AndThePostOfficesPendants_AreOnTheirPaintedShades()
+        {
+            NmcMainStreetShops.Dressing ch = NmcMainStreetShops.ChandleryArt, po = NmcMainStreetShops.PostOfficeArt;
+            Texture2D overlay = Png(ch.Night);
+            foreach ((string id, Vector2 px) in ch.LampsPx())
+                Assert.That(overlay.GetPixel((int)px.x, overlay.height - 1 - (int)px.y).a, Is.EqualTo(1f), id + " glows in the overlay");
+            Texture2D block = Png(po.Exterior);
+            foreach (Vector2 px in NmcMainStreetShops.PostOfficePendantsPx)
+            {
+                Color c = block.GetPixel((int)px.x, block.height - 1 - (int)px.y);
+                Assert.That(c.a, Is.EqualTo(1f), $"{px}: painted");
+                Assert.That(c.r + c.g + c.b, Is.LessThan(0.75f), $"{px}: on a pendant's dark iron shade, not the board or the brick");
+            }
+        }
+
+        [Test]
+        public void TheChandlerysFascia_IsLetteredWithTheSetPiecesOwnWords()
+        {
+            string side = System.IO.File.ReadAllText(NmcMainStreetShops.ArtFolder + "/NmcMainStreet_chandlery.json");
+            var m = System.Text.RegularExpressions.Regex.Match(side, "\"id\"\\s*:\\s*\"words\\.nmc_chandlery\"\\s*,\\s*\"text\"\\s*:\\s*\"([^\"]*)\"");
+            Assert.That(m.Success, Is.True, "the sidecar names the fascia's words");
+            Assert.That(m.Groups[1].Value, Is.Not.Empty, "the fascia is lettered");
+            var piece = AssetDatabase.LoadAssetAtPath<SetPieceDef>("Assets/_Project/Data/SetPieces/SetPiece_nmc_chandlery.asset");
+            Assert.That(piece, Is.Not.Null);
+            Assert.That(piece.GameplayJson, Does.Contain("\"id\":\"words.nmc_chandlery\",\"text\":\"" + m.Groups[1].Value + "\""),
+                "the words are the set piece's own, not invented");
+            Assert.That(side, Does.Match("\"id\"\\s*:\\s*\"words\\.nmc_chandlery_sign\"\\s*,\\s*\"text\"\\s*:\\s*\"\""), "the hanging sign stays blank");
         }
     }
 }
