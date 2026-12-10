@@ -1,0 +1,107 @@
+using System.Collections.Generic;
+using UnityEngine;
+using HiddenHarbours.Core;
+
+namespace HiddenHarbours.Boats
+{
+    /// <summary>
+    /// <b>The player's deck stack</b>: a stack spot on his own boat (<see cref="IPotStackSpot"/>), holding what the
+    /// deck's packer columns hold (<see cref="DeckPotPacker"/> off her deck and the pot stowage), and what it carries
+    /// published as a Core <see cref="IDeckLoad"/> so the boat's load ledger weighs every pot aboard: she slows and
+    /// sits lower as he loads. The count is read from <see cref="PlayerPotStacks.State"/>; nothing here is saved.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class PlayerDeckPotStack : MonoBehaviour, IPotStackSpot, IDeckLoad
+    {
+        private string _spotId = "";
+        private float _reach;
+        private float _massPerPotKg;
+        private bool _massIsAssumption = true;
+        private List<PotColumn> _columns = new List<PotColumn>();
+        private DeckPotStowageDef _stowage;
+
+        /// <summary>The deck's packer columns, in the hull's deck metres.</summary>
+        public IReadOnlyList<PotColumn> Columns => _columns;
+        public DeckPotStowageDef Stowage => _stowage;
+
+        /// <summary>
+        /// Lay the stack out on <paramref name="deck"/> with <paramref name="pot"/>'s stowage, weigh each pot at
+        /// <paramref name="massPerPotKg"/> (its own trap's mass), and mount the boat's load ledger for
+        /// <paramref name="hull"/> with this stack as a source.
+        /// </summary>
+        public void Configure(string spotId, BoatDeckDef deck, BoatHullDef hull, PotStackDef pot, float massPerPotKg,
+                              bool massIsAssumption, float reachMeters)
+        {
+            _spotId = spotId ?? "";
+            _reach = Mathf.Max(0f, reachMeters);
+            _massPerPotKg = Mathf.Max(0f, massPerPotKg);
+            _massIsAssumption = massIsAssumption;
+            _stowage = pot != null ? pot.StowageFor(deck) : null;
+            _columns = _stowage != null ? DeckPotPacker.Pack(deck, _stowage, pot) : new List<PotColumn>();
+            DeckLoadAboardSource.Mount(gameObject, hull);
+            if (enabled && gameObject.activeInHierarchy) PotStackSpots.Register(this);
+        }
+
+        private void OnEnable() => PotStackSpots.Register(this);
+        private void OnDisable() => PotStackSpots.Unregister(this);
+
+        // ---- IPotStackSpot ------------------------------------------------------------------------------
+        public string SpotId => _spotId;
+        public bool IsDeck => true;
+        public int Capacity => DeckPotPacker.Capacity(_columns);
+        public Vector2 WorldPosition => transform.position;
+        public float ReachMeters => _reach;
+        public bool IsLive => this != null && enabled && gameObject.activeInHierarchy && !string.IsNullOrEmpty(_spotId) && _columns.Count > 0;
+
+        // ---- IDeckLoad ----------------------------------------------------------------------------------
+        public int PotsAboard => Mathf.Min(PlayerPotStacks.State.CountAt(_spotId), Capacity);
+        public float DeckLoadKg => PotsAboard * _massPerPotKg;
+        public bool MassIsAssumption => _massIsAssumption;
+    }
+
+    /// <summary>
+    /// <b>A wharf spot for the player's pots</b>: a block laid out like another fisher's wharf stack, at a corner
+    /// read from data (<see cref="WharfPotStackSpotEntry"/>), holding its rows of stacks
+    /// (<see cref="PotStackDef.ShoreTiers"/> high).
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class WharfPotStackSpot : MonoBehaviour, IPotStackSpot
+    {
+        private WharfPotStackSpotEntry _entry;
+        private int _tiers = 1;
+        private Vector2 _middle;
+
+        public WharfPotStackSpotEntry Entry => _entry;
+
+        public void Configure(WharfPotStackSpotEntry entry, PotStackDef pot)
+        {
+            _entry = entry;
+            _tiers = pot != null ? Mathf.Max(1, pot.ShoreTiers) : 1;
+            transform.position = new Vector3(entry.Corner.x, entry.Corner.y, 0f);
+            _middle = Middle(pot);
+            if (enabled && gameObject.activeInHierarchy) PotStackSpots.Register(this);
+        }
+
+        private void OnEnable() => PotStackSpots.Register(this);
+        private void OnDisable() => PotStackSpots.Unregister(this);
+
+        /// <summary>The middle of the full block: where he stands to reach it.</summary>
+        public Vector2 Middle(PotStackDef pot)
+        {
+            if (pot == null) return _entry.Corner;
+            Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);
+            Vector2 ax = _entry.RowRunsToward.normalized, ay = _entry.RowsStepToward.normalized;
+            float along = Mathf.Max(1, _entry.StacksPerRow) * (Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + 0.04f);
+            float inland = Mathf.Max(1, _entry.Rows) * (Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + 0.04f);
+            return _entry.Corner + 0.5f * (ax * along + ay * inland);
+        }
+
+        public string SpotId => _entry.SpotId ?? "";
+        public bool IsDeck => false;
+        public int Capacity => Mathf.Max(1, _entry.StacksPerRow) * Mathf.Max(1, _entry.Rows) * _tiers;
+        public Vector2 WorldPosition => _middle;
+        public float ReachMeters => _entry.ReachMeters;
+        public bool IsLive => this != null && enabled && gameObject.activeInHierarchy && !string.IsNullOrEmpty(_entry.SpotId);
+
+    }
+}

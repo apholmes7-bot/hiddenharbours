@@ -433,6 +433,9 @@ namespace HiddenHarbours.Fishing
             // on stock; Build 4's real placement flow will require the bait first).
         }
 
+        /// <summary>The registered trap with this stable id, or null (the pot stacks read its art and mass).</summary>
+        public TrapDef TrapById(string id) => FindTrap(id);
+
         private TrapDef FindTrap(string id)
         {
             if (_trapRegistry == null || string.IsNullOrEmpty(id)) return null;

@@ -229,7 +229,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 if (p.name.StartsWith("NpcPotShoreStack_") || p.name.StartsWith("NpcPotDeckStack")) return true;
                 if (p.GetComponent<MooredBoat>() != null || p.GetComponent<PlayerWalkController>() != null) return true;
-                if (p.name == "GullFlock") return true;
+                if (p.name == "GullFlock" || p.name == "DustMotes") return true;   // drifting ambient, not furniture
                 if (p.GetComponent<ParkedVehicle>() != null || p.GetComponent<ParkedTrailer>() != null) return true;
             }
             return false;
