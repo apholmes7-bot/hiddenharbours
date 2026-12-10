@@ -1,0 +1,327 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.1.0",
+  "key": "pubTable",
+  "id": "prop.tavern_pub_table",
+  "name": "Round pub table",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "bar",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 0.72,
+    "d": 0.72,
+    "h": 0.75,
+    "px": {
+      "w": 23,
+      "d": 23
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.36,
+      0.36
+    ],
+    "n": [
+      -0.36,
+      0.36
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.355,
+      0.355
+    ],
+    "y": [
+      -0.36,
+      0.36
+    ],
+    "z": [
+      -0.004,
+      0.75
+    ]
+  },
+  "layer": "raised",
+  "walk": "solid",
+  "mount": "ground",
+  "wall": null,
+  "hang": null,
+  "hangZ": null,
+  "anchor": {
+    "kind": "floor contact",
+    "z": 0,
+    "note": "The pivot is the floor centre of the footprint."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "y-sorted with figures on its front edge, the footprint's show-face side",
+    "frontY": 0.36
+  },
+  "colliders": [
+    {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+        [
+          0.36,
+          0.36
+        ],
+        [
+          -0.36,
+          0.36
+        ],
+        [
+          -0.36,
+          -0.36
+        ],
+        [
+          0.36,
+          -0.36
+        ]
+      ]
+    }
+  ],
+  "points": {
+    "tabletop": [
+      0,
+      0,
+      0.75
+    ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 37,
+      "h": 45,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 37,
+      "h": 46,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 38,
+      "h": 44,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 37,
+      "h": 46,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 37,
+      "h": 45,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 37,
+      "h": 46,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 38,
+      "h": 44,
+      "pivot": [
+        18,
+        32
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 37,
+      "h": 46,
+      "pivot": [
+        18,
+        32
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_pubTable.png",
+    "cell": [
+      25,
+      34
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          12,
+          28
+        ],
+        "crop": [
+          6,
+          4
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          12,
+          27
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          12,
+          28
+        ],
+        "crop": [
+          6,
+          4
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          12,
+          27
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          12,
+          28
+        ],
+        "crop": [
+          6,
+          4
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          12,
+          27
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          13,
+          28
+        ],
+        "crop": [
+          5,
+          4
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          12,
+          27
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      }
+    ]
+  },
+  "notes": "An oak round top, 0.72 m across, on a cast-iron column and four feet. Two or three pub stools round it."
+}

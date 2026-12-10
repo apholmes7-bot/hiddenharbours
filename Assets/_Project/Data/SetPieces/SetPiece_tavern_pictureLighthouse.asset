@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_pictureLighthouse
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_picture_lighthouse
+  DisplayName: 'Picture: a lighthouse on the rocks'
+  RigKey: pictureLighthouse
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: behind
+  Mount: wall
+  BoundsMin: {x: -0.156, y: 0.004, z: 1.31}
+  BoundsMax: {x: 0.156, y: 0.055, z: 1.784}
+  Frames:
+  - Sprite: {fileID: 1524738096, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 24, y: 27}
+    NativePivot: {x: 11, y: 7}
+    Crop: {x: 5, y: 2}
+    Pivot: {x: 6, y: 5}
+  - Sprite: {fileID: 1074373634, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 23, y: 31}
+    NativePivot: {x: 10, y: 9}
+    Crop: {x: 5, y: 5}
+    Pivot: {x: 5, y: 4}
+  - Sprite: {fileID: -1403140100, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 16, y: 33}
+    NativePivot: {x: 6, y: 9}
+    Crop: {x: 1, y: 5}
+    Pivot: {x: 5, y: 4}
+  - Sprite: {fileID: -1670961411, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 23, y: 31}
+    NativePivot: {x: 10, y: 8}
+    Crop: {x: 5, y: 4}
+    Pivot: {x: 5, y: 4}
+  - Sprite: {fileID: -1112606036, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 24, y: 27}
+    NativePivot: {x: 11, y: 6}
+    Crop: {x: 5, y: 2}
+    Pivot: {x: 6, y: 4}
+  - Sprite: {fileID: 367035741, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 23, y: 31}
+    NativePivot: {x: 11, y: 8}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 7, y: 4}
+  - Sprite: {fileID: -217841824, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 16, y: 33}
+    NativePivot: {x: 8, y: 9}
+    Crop: {x: 2, y: 5}
+    Pivot: {x: 6, y: 4}
+  - Sprite: {fileID: 2036546112, guid: 530961807188c14dcb2f1645ff4d7f3d, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 23, y: 31}
+    NativePivot: {x: 11, y: 9}
+    Crop: {x: 4, y: 5}
+    Pivot: {x: 7, y: 4}
+  CellSize: {x: 12, y: 20}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: hang
+    Position: {x: 0, y: 0, z: 1.795}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"pictureLighthouse","id":"prop.tavern_picture_lighthouse","name":"Picture: a lighthouse on the rocks","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.313,"d":0.06,"h":1.78,"px":{"w":10,"d":2},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.15625,0.15625],"n":[-0.06,0]},"bounds":{"x":[-0.156,0.156],"y":[0.004,0.055],"z":[1.31,1.784]},"layer":"raised","walk":"behind","mount":"wall","wall":"north","hang":1.78,"hangZ":1.795,"anchor":{"kind":"hanging point","z":1.795,"note":"The pivot is the hook on the wall, 1.795 m above the floor point at the wall''s foot (the design height 1.78 m, snapped to a whole pixel). The wall plane is the piece''s back."},"sort":{"layer":"raised","rule":"with the wall it hangs on: behind every figure in the room, over the wall''s own tiles"},"colliders":[],"points":{"hang":[0,0,1.795]},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":24,"h":27,"pivot":[11,7]},{"dir":7,"w":23,"h":31,"pivot":[10,9]},{"dir":6,"w":16,"h":33,"pivot":[6,9]},{"dir":5,"w":23,"h":31,"pivot":[10,8]},{"dir":4,"w":24,"h":27,"pivot":[11,6]},{"dir":3,"w":23,"h":31,"pivot":[11,8]},{"dir":2,"w":16,"h":33,"pivot":[8,9]},{"dir":1,"w":23,"h":31,"pivot":[11,9]}],"sheet":{"file":"SetPiece_tavern_pictureLighthouse.png","cell":[12,20],"frames":[{"frame":0,"dir":0,"pivot":[6,5],"crop":[5,2]},{"frame":1,"dir":7,"pivot":[5,4],"crop":[5,5]},{"frame":2,"dir":6,"pivot":[5,4],"crop":[1,5]},{"frame":3,"dir":5,"pivot":[5,4],"crop":[5,4]},{"frame":4,"dir":4,"pivot":[6,4],"crop":[5,2]},{"frame":5,"dir":3,"pivot":[7,4],"crop":[4,4]},{"frame":6,"dir":2,"pivot":[6,4],"crop":[2,5]},{"frame":7,"dir":1,"pivot":[7,4],"crop":[4,5]}]},"notes":"A white-framed portrait of a red-capped lighthouse on its rock, 0.31 x 0.45 m. Hangs from its top centre at 1.78 m."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

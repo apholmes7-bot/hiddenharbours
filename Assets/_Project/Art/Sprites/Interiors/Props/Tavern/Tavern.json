@@ -1,0 +1,1360 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-sheets@1",
+  "generatedBy": "TavernFurniture 1.1.0",
+  "kit": "docs/art/rigs/tavern-flat-and-bar-kit",
+  "pixelsPerMetre": 32,
+  "elevationDeg": 40,
+  "facings": 8,
+  "frameOrder": "frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot",
+  "lamps": "drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left), with its kind and a suggested colour",
+  "pieces": [
+    {
+      "key": "diningTable",
+      "id": "prop.tavern_dining_table",
+      "sheet": "SetPiece_tavern_diningTable.png",
+      "light": null,
+      "cell": [
+        48,
+        48
+      ],
+      "pivots": [
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          24,
+          34
+        ]
+      ],
+      "size": {
+        "w": 1.2,
+        "d": 0.8,
+        "h": 0.76
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "diningChair",
+      "id": "prop.tavern_dining_chair",
+      "sheet": "SetPiece_tavern_diningChair.png",
+      "light": null,
+      "cell": [
+        22,
+        37
+      ],
+      "pivots": [
+        [
+          11,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          27
+        ]
+      ],
+      "size": {
+        "w": 0.44,
+        "d": 0.44,
+        "h": 0.96
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "wardrobe",
+      "id": "prop.tavern_wardrobe",
+      "sheet": "SetPiece_tavern_wardrobe.png",
+      "light": null,
+      "cell": [
+        43,
+        75
+      ],
+      "pivots": [
+        [
+          21,
+          62
+        ],
+        [
+          21,
+          62
+        ],
+        [
+          21,
+          62
+        ],
+        [
+          21,
+          62
+        ],
+        [
+          21,
+          62
+        ],
+        [
+          22,
+          62
+        ],
+        [
+          21,
+          62
+        ],
+        [
+          22,
+          62
+        ]
+      ],
+      "size": {
+        "w": 1.125,
+        "d": 0.6,
+        "h": 2
+      },
+      "mount": "ground",
+      "wall": "north",
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "bookshelf",
+      "id": "prop.tavern_bookshelf",
+      "sheet": "SetPiece_tavern_bookshelf.png",
+      "light": null,
+      "cell": [
+        34,
+        69
+      ],
+      "pivots": [
+        [
+          17,
+          58
+        ],
+        [
+          17,
+          58
+        ],
+        [
+          16,
+          58
+        ],
+        [
+          17,
+          58
+        ],
+        [
+          17,
+          58
+        ],
+        [
+          17,
+          58
+        ],
+        [
+          17,
+          58
+        ],
+        [
+          17,
+          58
+        ]
+      ],
+      "size": {
+        "w": 0.938,
+        "d": 0.32,
+        "h": 1.9
+      },
+      "mount": "ground",
+      "wall": "north",
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "writingDesk",
+      "id": "prop.tavern_writing_desk",
+      "sheet": "SetPiece_tavern_writingDesk.png",
+      "light": null,
+      "cell": [
+        40,
+        43
+      ],
+      "pivots": [
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          20,
+          31
+        ]
+      ],
+      "size": {
+        "w": 1.1,
+        "d": 0.55,
+        "h": 0.82
+      },
+      "mount": "ground",
+      "wall": "north",
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "coatStand",
+      "id": "prop.tavern_coat_stand",
+      "sheet": "SetPiece_tavern_coatStand.png",
+      "light": null,
+      "cell": [
+        20,
+        56
+      ],
+      "pivots": [
+        [
+          10,
+          50
+        ],
+        [
+          9,
+          50
+        ],
+        [
+          9,
+          50
+        ],
+        [
+          9,
+          50
+        ],
+        [
+          10,
+          50
+        ],
+        [
+          11,
+          50
+        ],
+        [
+          10,
+          50
+        ],
+        [
+          11,
+          50
+        ]
+      ],
+      "size": {
+        "w": 0.5,
+        "d": 0.5,
+        "h": 1.96
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "braidedRug",
+      "id": "prop.tavern_braided_rug",
+      "sheet": "SetPiece_tavern_braidedRug.png",
+      "light": null,
+      "cell": [
+        66,
+        43
+      ],
+      "pivots": [
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          22
+        ],
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          22
+        ],
+        [
+          33,
+          21
+        ]
+      ],
+      "size": {
+        "w": 2,
+        "d": 1.3,
+        "h": 0.01
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor centre"
+    },
+    {
+      "key": "woodBox",
+      "id": "prop.tavern_wood_box",
+      "sheet": "SetPiece_tavern_woodBox.png",
+      "light": null,
+      "cell": [
+        28,
+        29
+      ],
+      "pivots": [
+        [
+          14,
+          19
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          14,
+          21
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          14,
+          21
+        ],
+        [
+          14,
+          19
+        ]
+      ],
+      "size": {
+        "w": 0.7,
+        "d": 0.45,
+        "h": 0.62
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "pictureSchooner",
+      "id": "prop.tavern_picture_schooner",
+      "sheet": "SetPiece_tavern_pictureSchooner.png",
+      "light": null,
+      "cell": [
+        18,
+        22
+      ],
+      "pivots": [
+        [
+          9,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "size": {
+        "w": 0.5,
+        "d": 0.06,
+        "h": 1.75
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 1.754,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "pictureHarbour",
+      "id": "prop.tavern_picture_harbour",
+      "sheet": "SetPiece_tavern_pictureHarbour.png",
+      "light": null,
+      "cell": [
+        22,
+        25
+      ],
+      "pivots": [
+        [
+          11,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "size": {
+        "w": 0.625,
+        "d": 0.06,
+        "h": 1.76
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 1.754,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "pictureLighthouse",
+      "id": "prop.tavern_picture_lighthouse",
+      "sheet": "SetPiece_tavern_pictureLighthouse.png",
+      "light": null,
+      "cell": [
+        12,
+        20
+      ],
+      "pivots": [
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "size": {
+        "w": 0.313,
+        "d": 0.06,
+        "h": 1.78
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 1.795,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "floorLamp",
+      "id": "prop.tavern_floor_lamp",
+      "sheet": "SetPiece_tavern_floorLamp.png",
+      "light": {
+        "kind": "incandescent",
+        "era": "rustic",
+        "colour": "#ffd9a0",
+        "at": [
+          0,
+          0,
+          1.36
+        ],
+        "pixels": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "cell": [
+        16,
+        46
+      ],
+      "pivots": [
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          8,
+          42
+        ]
+      ],
+      "size": {
+        "w": 0.44,
+        "d": 0.44,
+        "h": 1.56
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "tableLampBrass",
+      "id": "prop.tavern_table_lamp_brass",
+      "sheet": "SetPiece_tavern_tableLampBrass.png",
+      "light": {
+        "kind": "incandescent",
+        "era": "rustic",
+        "colour": "#ffd9a0",
+        "at": [
+          0,
+          0,
+          0.38
+        ],
+        "pixels": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "cell": [
+        10,
+        18
+      ],
+      "pivots": [
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          15
+        ]
+      ],
+      "size": {
+        "w": 0.28,
+        "d": 0.28,
+        "h": 0.5
+      },
+      "mount": "table",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "base on a tabletop"
+    },
+    {
+      "key": "tableLampJar",
+      "id": "prop.tavern_table_lamp_jar",
+      "sheet": "SetPiece_tavern_tableLampJar.png",
+      "light": {
+        "kind": "incandescent",
+        "era": "rustic",
+        "colour": "#ffd9a0",
+        "at": [
+          0,
+          0,
+          0.33
+        ],
+        "pixels": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      },
+      "cell": [
+        12,
+        16
+      ],
+      "pivots": [
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "size": {
+        "w": 0.34,
+        "d": 0.34,
+        "h": 0.46
+      },
+      "mount": "table",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "base on a tabletop"
+    },
+    {
+      "key": "dartboard",
+      "id": "prop.tavern_dartboard",
+      "sheet": "SetPiece_tavern_dartboard.png",
+      "light": null,
+      "cell": [
+        42,
+        43
+      ],
+      "pivots": [
+        [
+          21,
+          14
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          14
+        ]
+      ],
+      "size": {
+        "w": 1.25,
+        "d": 0.05,
+        "h": 2.04
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 2.04,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "wallClock",
+      "id": "prop.tavern_wall_clock",
+      "sheet": "SetPiece_tavern_wallClock.png",
+      "light": null,
+      "cell": [
+        14,
+        21
+      ],
+      "pivots": [
+        [
+          7,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "size": {
+        "w": 0.4,
+        "d": 0.08,
+        "h": 2.2
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 2.203,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "chalkboard",
+      "id": "prop.tavern_chalkboard",
+      "sheet": "SetPiece_tavern_chalkboard.png",
+      "light": null,
+      "cell": [
+        58,
+        74
+      ],
+      "pivots": [
+        [
+          29,
+          19
+        ],
+        [
+          28,
+          19
+        ],
+        [
+          28,
+          19
+        ],
+        [
+          28,
+          18
+        ],
+        [
+          29,
+          19
+        ],
+        [
+          29,
+          18
+        ],
+        [
+          29,
+          19
+        ],
+        [
+          29,
+          19
+        ]
+      ],
+      "size": {
+        "w": 1.75,
+        "d": 0.05,
+        "h": 2.38
+      },
+      "mount": "wall",
+      "wall": "north",
+      "hangZ": 2.366,
+      "anchor": "hanging point"
+    },
+    {
+      "key": "backBar",
+      "id": "prop.tavern_back_bar",
+      "sheet": "SetPiece_tavern_backBar.png",
+      "light": null,
+      "cell": [
+        82,
+        107
+      ],
+      "pivots": [
+        [
+          41,
+          79
+        ],
+        [
+          41,
+          79
+        ],
+        [
+          40,
+          81
+        ],
+        [
+          41,
+          81
+        ],
+        [
+          41,
+          81
+        ],
+        [
+          41,
+          81
+        ],
+        [
+          41,
+          81
+        ],
+        [
+          41,
+          79
+        ]
+      ],
+      "size": {
+        "w": 2.4,
+        "d": 0.5,
+        "h": 2.22
+      },
+      "mount": "ground",
+      "wall": "north",
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "pubTable",
+      "id": "prop.tavern_pub_table",
+      "sheet": "SetPiece_tavern_pubTable.png",
+      "light": null,
+      "cell": [
+        25,
+        34
+      ],
+      "pivots": [
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          12,
+          27
+        ]
+      ],
+      "size": {
+        "w": 0.72,
+        "d": 0.72,
+        "h": 0.75
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "pubStool",
+      "id": "prop.tavern_pub_stool",
+      "sheet": "SetPiece_tavern_pubStool.png",
+      "light": null,
+      "cell": [
+        16,
+        21
+      ],
+      "pivots": [
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "size": {
+        "w": 0.36,
+        "d": 0.36,
+        "h": 0.48
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "highTop",
+      "id": "prop.tavern_high_top",
+      "sheet": "SetPiece_tavern_highTop.png",
+      "light": null,
+      "cell": [
+        32,
+        43
+      ],
+      "pivots": [
+        [
+          16,
+          35
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          35
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          35
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          35
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "size": {
+        "w": 0.66,
+        "d": 0.66,
+        "h": 1.06
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "highStool",
+      "id": "prop.tavern_high_stool",
+      "sheet": "SetPiece_tavern_highStool.png",
+      "light": null,
+      "cell": [
+        18,
+        30
+      ],
+      "pivots": [
+        [
+          9,
+          25
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          24
+        ]
+      ],
+      "size": {
+        "w": 0.38,
+        "d": 0.38,
+        "h": 0.77
+      },
+      "mount": "ground",
+      "wall": null,
+      "hangZ": null,
+      "anchor": "floor contact"
+    },
+    {
+      "key": "booth",
+      "id": "prop.tavern_booth",
+      "sheet": "SetPiece_tavern_booth.png",
+      "light": null,
+      "cell": [
+        76,
+        79
+      ],
+      "pivots": [
+        [
+          38,
+          55
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          38,
+          54
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          38,
+          54
+        ],
+        [
+          38,
+          55
+        ]
+      ],
+      "size": {
+        "w": 1.9,
+        "d": 1.3,
+        "h": 1.2
+      },
+      "mount": "ground",
+      "wall": "north",
+      "hangZ": null,
+      "anchor": "floor contact"
+    }
+  ]
+}
