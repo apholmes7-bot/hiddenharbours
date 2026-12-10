@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_braidedRug
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_braided_rug
+  DisplayName: Braided rag rug
+  RigKey: braidedRug
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: floor
+  Walk: 'on'
+  Mount: ground
+  BoundsMin: {x: -0.998, y: -0.649, z: 0.004}
+  BoundsMax: {x: 0.998, y: 0.649, z: 0.01}
+  Frames:
+  - Sprite: {fileID: 43349491, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 78, y: 41}
+    NativePivot: {x: 38, y: 20}
+    Crop: {x: 5, y: -1}
+    Pivot: {x: 33, y: 21}
+  - Sprite: {fileID: 552094995, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 68, y: 49}
+    NativePivot: {x: 33, y: 24}
+    Crop: {x: 0, y: 3}
+    Pivot: {x: 33, y: 21}
+  - Sprite: {fileID: -1506493256, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 56, y: 56}
+    NativePivot: {x: 27, y: 27}
+    Crop: {x: -6, y: 5}
+    Pivot: {x: 33, y: 22}
+  - Sprite: {fileID: -1599723066, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 68, y: 49}
+    NativePivot: {x: 33, y: 24}
+    Crop: {x: 0, y: 3}
+    Pivot: {x: 33, y: 21}
+  - Sprite: {fileID: -1212948632, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 78, y: 41}
+    NativePivot: {x: 38, y: 20}
+    Crop: {x: 5, y: -1}
+    Pivot: {x: 33, y: 21}
+  - Sprite: {fileID: 62500189, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 68, y: 49}
+    NativePivot: {x: 33, y: 24}
+    Crop: {x: 0, y: 3}
+    Pivot: {x: 33, y: 21}
+  - Sprite: {fileID: -2051671805, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 56, y: 56}
+    NativePivot: {x: 27, y: 27}
+    Crop: {x: -6, y: 5}
+    Pivot: {x: 33, y: 22}
+  - Sprite: {fileID: -1133004969, guid: f2163d903d6d197fe22220ff5149490d, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 68, y: 49}
+    NativePivot: {x: 33, y: 24}
+    Crop: {x: 0, y: 3}
+    Pivot: {x: 33, y: 21}
+  CellSize: {x: 66, y: 43}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors: []
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"braidedRug","id":"prop.tavern_braided_rug","name":"Braided rag rug","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":2,"d":1.3,"h":0.01,"px":{"w":64,"d":42},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-1,1],"n":[-0.65,0.65]},"bounds":{"x":[-0.998,0.998],"y":[-0.649,0.649],"z":[0.004,0.01]},"layer":"floor","walk":"on","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor centre","z":0,"note":"The pivot is the centre of the rug on the floor."},"sort":{"layer":"floor","rule":"under every figure and every raised piece (floor layer)"},"colliders":[],"points":{},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":78,"h":41,"pivot":[38,20]},{"dir":7,"w":68,"h":49,"pivot":[33,24]},{"dir":6,"w":56,"h":56,"pivot":[27,27]},{"dir":5,"w":68,"h":49,"pivot":[33,24]},{"dir":4,"w":78,"h":41,"pivot":[38,20]},{"dir":3,"w":68,"h":49,"pivot":[33,24]},{"dir":2,"w":56,"h":56,"pivot":[27,27]},{"dir":1,"w":68,"h":49,"pivot":[33,24]}],"sheet":{"file":"SetPiece_tavern_braidedRug.png","cell":[66,43],"frames":[{"frame":0,"dir":0,"pivot":[33,21],"crop":[5,-1]},{"frame":1,"dir":7,"pivot":[33,21],"crop":[0,3]},{"frame":2,"dir":6,"pivot":[33,22],"crop":[-6,5]},{"frame":3,"dir":5,"pivot":[33,21],"crop":[0,3]},{"frame":4,"dir":4,"pivot":[33,21],"crop":[5,-1]},{"frame":5,"dir":3,"pivot":[33,21],"crop":[0,3]},{"frame":6,"dir":2,"pivot":[33,22],"crop":[-6,5]},{"frame":7,"dir":1,"pivot":[33,21],"crop":[0,3]}]},"notes":"An oval braided rag rug, 2.0 x 1.3 m, in rings of navy, cream, red and mustard. Lies under every figure (floor layer)."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
