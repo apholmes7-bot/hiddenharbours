@@ -234,7 +234,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(bed.Id, site.name);
                 Assert.AreEqual(bed.Position, (Vector2)site.transform.localPosition);
                 Assert.IsNotNull(site.Marker);
-                Assert.AreSame(bed.MarkerSprite, site.Marker.sprite);
+                Assert.AreSame(bed.LookSpriteFor(PickingBedLookState.Full), site.Marker.sprite);
+                Assert.AreEqual(bed.MarkerDrawScale, site.transform.localScale.x, 1e-6f, bed.Id);
                 Assert.AreEqual(bed.Id, site.Id);
                 Assert.AreEqual(bed.ReachMetres, site.ReachMeters);
                 Assert.AreEqual(InteractPriority.ToolTarget, site.Priority);

@@ -33,7 +33,7 @@ The coordinates come from `StPetersBarHead` flat transects 1 and 3. The threshol
 
 ## Host and placement
 
-`PickingBedHost` (Fishing) is one scene object that lists bed Defs. On wake it stands one `PickingBedSite` per valid, distinct bed at the bed's `Position` in the host's local frame, with the bed's stand-in marker: an existing shore-plant wrack sprite named on the Def (`MarkerSprite`, `MarkerScale`, and a sorting order for covered and bare). No bed sprite exists yet; the shellfish are read as being under the weed.
+`PickingBedHost` (Fishing) is one scene object that lists bed Defs. On wake it stands one `PickingBedSite` per valid, distinct bed at the bed's `Position` in the host's local frame, with the bed's own art: the full, part-picked and bare pictures named on the Def (`FullSprite`, `PartPickedSprite`, `BareSprite`, from `Art/Sprites/Shore/ShellfishBeds/`), drawn at their own pixel size with the bottom-centre pivot on `Position`, and a sorting order for covered and bare. A bed without its own art falls back to the stand-in marker, an existing shore-plant wrack sprite (`MarkerSprite` at `MarkerScale`).
 
 `PickingBedSite` is the interactable. It offers "Pick" on the one interact verb only while the bed is bare (Core `WaterLevelAt` below `UncoveredBelowMetres`), has stock, and he has a hand free for a catch; that gate is what lets it sit on the tool-target rung without hiding "put it down". A press runs `TryPick` with his `ICatchHands`, so the shellfish lands in his hand exactly like a dug clam and goes in the bucket with the carry verb. With no hands published it falls back to `GameServices.PlayerHold`, as the clam dig does. Refusals say the session's reason on the `DevNotice` channel.
 

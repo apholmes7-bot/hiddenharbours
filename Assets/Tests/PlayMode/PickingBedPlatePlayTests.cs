@@ -19,7 +19,8 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <summary>
     /// <b>The picking beds, photographed</b>: an explicitly requested GPU evidence run
     /// (<c>-pickingBedPlates &lt;folder&gt;</c>; CI has no graphics device and skips it). For every placed bed:
-    /// bare at a midday low water with the player standing at it, covered near a midday high water, and bare at
+    /// bare at a midday low water with the player standing at it, covered near a midday high water, just covered
+    /// at a midday mid tide (the water's edge over the bed), and bare at
     /// a night low water; a bed with its own art also picked down at that midday low water to its part-picked
     /// and bare pictures; plus one wide plate of the walk from the west trail foot at a midday low water. Each
     /// plate has a text file beside it with the hour, the water level and what the interact press would do.
@@ -31,10 +32,15 @@ namespace HiddenHarbours.Tests.PlayMode
         const int WideReferenceHeight = 900;
         const float BareMarginMetres = 0.15f;
         const float CoveredMarginMetres = 0.6f;
+        const float EdgeMarginMetres = 0.25f;
         const double ScanStepSeconds = 60d;
         const int ScanDays = 15;
         static readonly Vector2 WestTrailFoot = new Vector2(25f, -81f);
         static readonly Vector2 StandOffset = new Vector2(0f, -0.6f);
+        // Beside the bed: a metre south of its near edge and off to the east, so his figure does not cover it.
+        static readonly Vector2 BesideOffset = new Vector2(1.5f, -1f);
+        // On the bed: the middle of its picture (the anchor is the picture's near edge).
+        static readonly Vector2 OnBedOffset = new Vector2(0f, 0.6f);
 
         WharfNightStage _stage;
         ISaveService _previousSave;
@@ -143,6 +149,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     ("low-day", Find(env, start, perDay, t => env.WaterLevelAt(t) < bed.UncoveredBelowMetres - BareMarginMetres, 11f, 15f)),
                     ("high-day", Find(env, start, perDay, t => env.WaterLevelAt(t) > bed.UncoveredBelowMetres + CoveredMarginMetres, 10f, 16f)),
+                    ("mid-day", Find(env, start, perDay, t => env.WaterLevelAt(t) > bed.UncoveredBelowMetres
+                        && env.WaterLevelAt(t) < bed.UncoveredBelowMetres + EdgeMarginMetres, 10f, 16f)),
                     ("low-night", Find(env, start, perDay, t => env.WaterLevelAt(t) < bed.UncoveredBelowMetres - BareMarginMetres, 22f, 26.5f)),
                 };
                 foreach (var shot in shots)
@@ -160,6 +168,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (bed.HasStateLook)
                 {
                     yield return Settle(clock, shots[0].time);
+                    string bedName = bed.Id.Substring("pickingbed.".Length);
+                    // Full, with him standing on the bed, then beside it (clear of the picture) for each state.
+                    Place(walk, body, spot + OnBedOffset);
+                    yield return Lens(gameReferenceHeight, spot, cameraZ);
+                    Write(output, $"{bedName}-low-day-full-on", _stage.Capture());
+                    Place(walk, body, spot + BesideOffset);
+                    yield return Lens(gameReferenceHeight, spot, cameraZ);
+                    Write(output, $"{bedName}-low-day-full-beside", _stage.Capture());
                     Place(walk, body, spot + StandOffset);
                     foreach (PickingBedLookState want in new[] { PickingBedLookState.PartPicked, PickingBedLookState.Bare })
                     {
@@ -176,6 +192,10 @@ namespace HiddenHarbours.Tests.PlayMode
                         Write(output, name, _stage.Capture());
                         index.AppendLine($"{name}: state={site.LookState} left={session.RemainingAt(clock.TotalSeconds)}/{bed.Capacity} " +
                                          $"sprite={(site.Marker != null && site.Marker.sprite != null ? site.Marker.sprite.name : "none")}");
+                        Place(walk, body, spot + BesideOffset);
+                        yield return Lens(gameReferenceHeight, spot, cameraZ);
+                        Write(output, name + "-beside", _stage.Capture());
+                        Place(walk, body, spot + StandOffset);
                     }
                     PickingBedRegistry.Reset();
                     site.RefreshLookNow();
