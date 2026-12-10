@@ -37,6 +37,10 @@ namespace HiddenHarbours.Tests.PlayMode
         const int ScanDays = 15;
         static readonly Vector2 WestTrailFoot = new Vector2(25f, -81f);
         static readonly Vector2 StandOffset = new Vector2(0f, -0.6f);
+        // Beside the bed: a metre south of its near edge and off to the east, so his figure does not cover it.
+        static readonly Vector2 BesideOffset = new Vector2(1.5f, -1f);
+        // On the bed: the middle of its picture (the anchor is the picture's near edge).
+        static readonly Vector2 OnBedOffset = new Vector2(0f, 0.6f);
 
         WharfNightStage _stage;
         ISaveService _previousSave;
@@ -164,6 +168,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (bed.HasStateLook)
                 {
                     yield return Settle(clock, shots[0].time);
+                    string bedName = bed.Id.Substring("pickingbed.".Length);
+                    // Full, with him standing on the bed, then beside it (clear of the picture) for each state.
+                    Place(walk, body, spot + OnBedOffset);
+                    yield return Lens(gameReferenceHeight, spot, cameraZ);
+                    Write(output, $"{bedName}-low-day-full-on", _stage.Capture());
+                    Place(walk, body, spot + BesideOffset);
+                    yield return Lens(gameReferenceHeight, spot, cameraZ);
+                    Write(output, $"{bedName}-low-day-full-beside", _stage.Capture());
                     Place(walk, body, spot + StandOffset);
                     foreach (PickingBedLookState want in new[] { PickingBedLookState.PartPicked, PickingBedLookState.Bare })
                     {
@@ -180,6 +192,10 @@ namespace HiddenHarbours.Tests.PlayMode
                         Write(output, name, _stage.Capture());
                         index.AppendLine($"{name}: state={site.LookState} left={session.RemainingAt(clock.TotalSeconds)}/{bed.Capacity} " +
                                          $"sprite={(site.Marker != null && site.Marker.sprite != null ? site.Marker.sprite.name : "none")}");
+                        Place(walk, body, spot + BesideOffset);
+                        yield return Lens(gameReferenceHeight, spot, cameraZ);
+                        Write(output, name + "-beside", _stage.Capture());
+                        Place(walk, body, spot + StandOffset);
                     }
                     PickingBedRegistry.Reset();
                     site.RefreshLookNow();

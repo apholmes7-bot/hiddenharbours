@@ -25,6 +25,7 @@ MonoBehaviour:
   BareSprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
   FullAtOrAboveFraction: 0.75
   BareAtOrBelowFraction: 0.25
+  PlantClearanceMetres: 0.25
   MarkerSprite: {fileID: -480496990, guid: 3e0c4c744b7eae6653bdbb0e6efb932c, type: 3}
   MarkerMaterial: {fileID: 0}
   MarkerScale: 0.6875
