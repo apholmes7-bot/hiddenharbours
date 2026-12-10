@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using UnityEngine;
@@ -8,6 +9,7 @@ using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
+using HiddenHarbours.Vehicles;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
@@ -85,22 +87,14 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return Stage();
             PotStackHands hands = Hands();
-            var entry = new WharfPotStackSpotEntry
-            {
-                SpotId = "spot.plate_wharf",
-                SceneName = "StPeters",
-                Corner = new Vector2(209.9f, 3.87f),
-                RowRunsToward = Vector2.left,
-                RowsStepToward = Vector2.up,
-                StacksPerRow = 8,
-                Rows = 1,
-                ReachMeters = 4f,
-            };
+            Assert.IsNotEmpty(_def.WharfSpots, "his wharf spot is in the data");
+            WharfPotStackSpotEntry entry = _def.WharfSpots[0];
             WharfPotStackSpot wharf = PlayerPotStacksRuntime.SpawnWharf(entry, NpcPotStacks.Pot, default);
             var view = wharf.GetComponent<PlayerPotStackPresenter>();
             var source = new Loft(60);
             PlayerPotStacks.State.Seed(new[] { new PotStackRecord(source.SpotId, Lobster, 60) });
-            Assert.AreEqual(40, wharf.Capacity, "8 stacks of 5");
+            Assert.AreEqual(40, wharf.Capacity, "his spot holds 40");
+            Assert.AreEqual(40, PlayerPotStacks.WharfCapacity(entry), "the data's count agrees with the spot's");
             Vector2 at = wharf.WorldPosition + new Vector2(0f, 0.6f);
             int frame = 0;
             foreach (int target in new[] { 3, 17, 40 })
@@ -129,6 +123,239 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(PotStackRefusal.None, hands.TryStackHeld(source));
             Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(wharf), "and he can take one back off");
             Assert.AreEqual(39, PlayerPotStacks.State.CountAt(wharf.SpotId));
+
+            // The pot in his arms is drawn with the trap mesh, between both hands, and turns with him.
+            var iso = hands.GetComponentInChildren<IsoCharacterSprite>();
+            Assert.IsNotNull(iso, "his drawn body");
+            CarriableTrap pot = hands.Carried;
+            Assert.IsNotNull(pot);
+            Assert.IsTrue(pot.HasMesh, "drawn with the trap mesh, not the flat sprite");
+            Assert.AreEqual(2, ((IHandsNeeded)pot).HandsNeeded);
+            hands.transform.position = wharf.WorldPosition + new Vector2(1.2f, -2.2f);
+            Vector2 me = hands.transform.position;
+            foreach (Facing f in new[] { Facing.Down, Facing.Right, Facing.Up, Facing.Left })
+            {
+                iso.HoldHeading(f == Facing.Up ? 0f : f == Facing.Right ? 90f : f == Facing.Down ? 180f : 270f);
+                for (int i = 0; i < 4; i++) yield return null;
+                bool across = f == Facing.Down || f == Facing.Up;
+                Vector2 rel = (Vector2)pot.transform.position - me;
+                Debug.Log($"[{PlateDir}] carried, facing {f}: shown facing {pot.LastFacing}, pot at {rel.x:0.00},{rel.y:0.00} m from his feet, across {pot.ShowsAcross}");
+                Assert.AreEqual(across, pot.ShowsAcross, $"facing {f} (shown facing {pot.LastFacing}): the pot's length {(across ? "across his chest" : "along his body")}");
+                yield return Frame(me + new Vector2(0f, 0.8f));
+                SaveCrop($"carry-{(int)f}-{f}.png", _stage.Capture(), me + new Vector2(0f, 0.8f), 4f, 4f);
+            }
+            iso.ReleaseHeading();
+        }
+
+        /// <summary>
+        /// <b>His wharf spot at St Peters, a dry run.</b> Spots are run-time data, never scene objects: this lists what
+        /// the runtime would make for the shipped entry (one spot object and the block it draws), checks the block is
+        /// on the wharf planks, clear of where he comes ashore, of Monique's whole string and her ladder, of every
+        /// fisher's landing walk and of anything standing on the wharf, then builds it full and plates it. When the
+        /// shipped data has no St Peters spot yet, it scans the wharf and plates the best clear candidate instead
+        /// (the proposal), logging the runners-up.
+        /// </summary>
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator StPeters_HisWharfSpot_DryRun()
+        {
+            yield return Stage();
+            Vector2 arrival = Arrival();
+            NpcPotDayDef[] fishers = FishersHere();
+            var theirs = new List<Rect>();
+            var walks = new List<Vector2[]>();
+            foreach (NpcPotDayDef f in fishers)
+            {
+                if (!f.ShoreStack.NoStack) theirs.Add(Block(f));
+                if (f.LandingRoute != null && f.LandingRoute.Length > 0) walks.Add(f.LandingRoute);
+                Debug.Log($"[{PlateDir}] fisher here: {f.Id}, block {(f.ShoreStack.NoStack ? "none" : Describe(Block(f)))}");
+            }
+            Vector2 dory = HisBoatAt();
+            var feet = new List<Rect>();
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>())
+            {
+                if (IgnoredHere(r.transform) || r is ParticleSystemRenderer || !r.enabled) continue;
+                Bounds b = r.bounds;
+                if (b.size.x > 10f || b.size.y > 10f) continue;
+                feet.Add(Rect.MinMaxRect(b.min.x, b.min.y, b.max.x, b.min.y + Mathf.Min(0.4f, b.size.y)));
+            }
+            foreach (ParkedVehicle v in Object.FindObjectsByType<ParkedVehicle>()) feet.Add(VehicleFoot(v));
+            foreach (ParkedTrailer v in Object.FindObjectsByType<ParkedTrailer>()) feet.Add(VehicleFoot(v));
+
+            WharfPotStackSpotEntry entry = default;
+            bool shipped = false;
+            foreach (WharfPotStackSpotEntry e in _def.WharfSpots)
+                if (e.SceneName == "StPeters") { entry = e; shipped = true; }
+            if (!shipped)
+            {
+                var found = new List<(float score, WharfPotStackSpotEntry e, Rect b)>();
+                var layouts = new[] { (Vector2.left, 8, 1), (Vector2.right, 8, 1), (Vector2.left, 4, 2), (Vector2.right, 4, 2) };
+                for (float x = 185f; x <= 230f; x += 0.25f)
+                    for (float y = 0f; y <= 12f; y += 0.25f)
+                        foreach ((Vector2 run, int per, int rows) in layouts)
+                        {
+                            var e = new WharfPotStackSpotEntry
+                            {
+                                SpotId = "spot.stp_wharf_player", SceneName = "StPeters", Corner = new Vector2(x, y),
+                                RowRunsToward = run, RowsStepToward = Vector2.up, StacksPerRow = per, Rows = rows, ReachMeters = 2.5f,
+                            };
+                            Rect b = BlockOf(e);
+                            if (Why(b, arrival, theirs, walks, feet) != null) continue;
+                            found.Add((Vector2.Distance(b.center, dory), e, b));
+                        }
+                Assert.IsNotEmpty(found, "no clear spot for his stack anywhere on the St Peters wharf");
+                found.Sort((a, b) => a.score.CompareTo(b.score));
+                for (int i = 0; i < Mathf.Min(8, found.Count); i++)
+                    Debug.Log($"[{PlateDir}] candidate {i}: corner {found[i].e.Corner.x:0.00},{found[i].e.Corner.y:0.00} run {found[i].e.RowRunsToward} " +
+                              $"{found[i].e.StacksPerRow}x{found[i].e.Rows}, block {Describe(found[i].b)}, {found[i].score:0.0} m from his boat");
+                entry = found[0].e;
+            }
+
+            Rect block = BlockOf(entry);
+            string why = Why(block, arrival, theirs, walks, feet);
+            Assert.IsNull(why, $"{entry.SpotId}: {why}");
+            int capacity = PlayerPotStacks.WharfCapacity(entry);
+            Debug.Log($"[{PlateDir}] DRY RUN ({(shipped ? "shipped entry" : "proposed, not in the data yet")}): would make 1 object " +
+                      $"'PlayerPotStackSpot_{entry.SpotId}' in scene {entry.SceneName} (run-time only, no scene edit): corner " +
+                      $"{entry.Corner.x:0.00},{entry.Corner.y:0.00}, rows run {entry.RowRunsToward}, step {entry.RowsStepToward}, " +
+                      $"{entry.StacksPerRow} stacks x {entry.Rows} rows x {PlayerPotStacks.ShoreTiers} high = {capacity} pots, block " +
+                      $"{Describe(block)}, reach {entry.ReachMeters:0.0} m; {Vector2.Distance(block.center, arrival):0.0} m from where he " +
+                      $"comes ashore, {Vector2.Distance(block.center, dory):0.0} m from his boat");
+
+            WharfPotStackSpot wharf = PlayerPotStacksRuntime.SpawnWharf(entry, NpcPotStacks.Pot, default);
+            PlayerPotStacks.State.Seed(null);
+            Assert.AreEqual(capacity, PlayerPotStacks.State.AddDirect(entry.SpotId, Lobster, capacity, capacity), "built full");
+            PlayerPotStacks.NotifyChanged();
+            yield return null;
+            yield return null;
+            Assert.AreEqual(capacity, wharf.GetComponent<PlayerPotStackPresenter>().Shown);
+            Vector2 at = 0.5f * (block.center + arrival);
+            yield return Frame(at);
+            SaveCrop("stp-his-wharf-spot.png", _stage.Capture(), at, 16f, 9f);
+        }
+
+        /// <summary>Null when <paramref name="b"/> is a fit spot for his stack, else why not.</summary>
+        private static string Why(Rect b, Vector2 arrival, List<Rect> theirs, List<Vector2[]> walks, List<Rect> feet)
+        {
+            const float aisle = 0.8f;
+            if (Distance(b, arrival) < 1.5f) return "too near where he comes ashore";
+            foreach (Rect t in theirs)
+                if (Rect.MinMaxRect(t.xMin - aisle, t.yMin - aisle, t.xMax + aisle, t.yMax + aisle).Overlaps(b)) return "crowds another fisher's stack";
+            foreach (Vector2[] w in walks)
+            {
+                if (Distance(b, w[0]) < aisle) return "crowds a ladder";
+                for (int i = 0; i + 1 < w.Length; i++)
+                    if (SegmentNear(b, w[i], w[i + 1], aisle)) return "on a fisher's landing walk";
+            }
+            Rect inner = Rect.MinMaxRect(b.xMin + 0.03f, b.yMin + 0.03f, b.xMax - 0.03f, b.yMax - 0.03f);
+            foreach (Collider2D c in Physics2D.OverlapBoxAll(inner.center, inner.size, 0f))
+                if (!c.isTrigger && !IgnoredHere(c.transform)) return "on " + c.name;
+            foreach (Rect f in feet) if (f.Overlaps(inner)) return "on something standing on the wharf";
+            for (int i = 0; i <= 2; i++)
+                for (int j = 0; j <= 2; j++)
+                {
+                    var p = new Vector2(Mathf.Lerp(b.xMin + 0.02f, b.xMax - 0.02f, i / 2f), Mathf.Lerp(b.yMin + 0.02f, b.yMax - 0.02f, j / 2f));
+                    if (!StandableSurfaces.TryGetDeckElevationNow(p, out _)) return "off the wharf planks";
+                }
+            return null;
+        }
+
+        private static bool SegmentNear(Rect b, Vector2 a, Vector2 c, float clear)
+        {
+            for (int k = 0; k <= 20; k++)
+                if (Distance(b, Vector2.Lerp(a, c, k / 20f)) < clear) return true;
+            return false;
+        }
+
+        private static float Distance(Rect r, Vector2 p)
+        {
+            float dx = Mathf.Max(r.xMin - p.x, 0f, p.x - r.xMax), dy = Mathf.Max(r.yMin - p.y, 0f, p.y - r.yMax);
+            return Mathf.Sqrt(dx * dx + dy * dy);
+        }
+
+        private static Rect BlockOf(WharfPotStackSpotEntry e)
+        {
+            var cols = new List<PotColumn>();
+            NpcPotStacks.PlanBlock(NpcPotStacks.Pot, e.RowRunsToward, e.RowsStepToward, e.StacksPerRow, 0f,
+                                   PlayerPotStacks.WharfCapacity(e), cols);
+            return Bounds(cols, e.Corner);
+        }
+
+        private static Rect Block(NpcPotDayDef def)
+        {
+            Assert.IsTrue(NpcPotStacks.TryShorePlan(def, NpcPotStacks.Pot, NpcPotDay.StringPotsOf(def), out List<PotColumn> cols, out _, out Vector2 at), def.Id);
+            return Bounds(cols, at);
+        }
+
+        private static Rect Bounds(List<PotColumn> cols, Vector2 at)
+        {
+            Rect b = default;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                var r = new Rect(cols[i].PlanRect.position + at, cols[i].PlanRect.size);
+                b = i == 0 ? r : Rect.MinMaxRect(Mathf.Min(b.xMin, r.xMin), Mathf.Min(b.yMin, r.yMin), Mathf.Max(b.xMax, r.xMax), Mathf.Max(b.yMax, r.yMax));
+            }
+            return b;
+        }
+
+        private static string Describe(Rect b) => $"x {b.xMin:0.00}..{b.xMax:0.00} y {b.yMin:0.00}..{b.yMax:0.00}";
+
+        private static NpcPotDayDef[] FishersHere()
+        {
+            var list = new List<NpcPotDayDef>();
+#if UNITY_EDITOR
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:NpcPotDayDef"))
+            {
+                var def = UnityEditor.AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                if (def == null) continue;
+                foreach (MooredBoat m in Object.FindObjectsByType<MooredBoat>())
+                    if (m.Owner != null && m.Owner.Id == def.OwnerId) { list.Add(def); break; }
+            }
+#endif
+            Assert.IsNotEmpty(list, "Monique keeps her boat here");
+            return list.ToArray();
+        }
+
+        private static Vector2 Arrival()
+        {
+            var walk = Object.FindFirstObjectByType<PlayerWalkController>();
+            Assert.IsNotNull(walk, "no player walking here");
+            return walk.transform.position;
+        }
+
+        /// <summary>Where his own boat lies (the first player boat in the scene), else where he comes ashore.</summary>
+        private static Vector2 HisBoatAt()
+        {
+            foreach (BoatController b in Object.FindObjectsByType<BoatController>())
+            {
+                Debug.Log($"[{PlateDir}] his boat here: {b.name} ({(b.Hull != null ? b.Hull.Id : "no hull")}) at {(Vector2)b.transform.position}");
+                return b.transform.position;
+            }
+            return Arrival();
+        }
+
+        private static Rect VehicleFoot(Component v)
+        {
+            Bounds b = default;
+            bool any = false;
+            foreach (Renderer r in v.GetComponentsInChildren<Renderer>())
+            {
+                if (!r.enabled || r is ParticleSystemRenderer || r.bounds.size.x > 8f || r.bounds.size.y > 8f) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            }
+            if (!any) return new Rect((Vector2)v.transform.position, Vector2.zero);
+            return Rect.MinMaxRect(b.min.x, b.min.y, b.max.x, b.min.y + 0.7f * b.size.y);
+        }
+
+        private static bool IgnoredHere(Transform t)
+        {
+            for (Transform p = t; p != null; p = p.parent)
+            {
+                if (p.name.StartsWith("NpcPotShoreStack_") || p.name.StartsWith("NpcPotDeckStack") || p.name.StartsWith("PlayerPot")) return true;
+                if (p.GetComponent<MooredBoat>() != null || p.GetComponent<PlayerWalkController>() != null) return true;
+                if (p.GetComponent<BoatController>() != null) return true;
+                if (p.name == "GullFlock" || p.name == "DustMotes") return true;
+            }
+            return false;
         }
 
         // ---- helpers --------------------------------------------------------------------------------------

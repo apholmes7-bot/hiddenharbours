@@ -420,7 +420,7 @@ namespace HiddenHarbours.Fishing
         public void AutoResolvePot()
         {
             if (_pot == null) return;
-
+            string trapId = _pot.Trap != null ? _pot.Trap.Id : "";
             var landed = new List<CatchItem>(_pot.Animals.Count);   // event-time alloc, never per frame
             var released = new List<CatchItem>();                     // event-time alloc, never per frame
             _pot.AutoResolve(_hold, landed, released, out int kept, out int returned, out int noRoom);
@@ -435,6 +435,12 @@ namespace HiddenHarbours.Fishing
             EventBus.Publish(new DevNotice(summary));
             Debug.Log($"[DeckWork] Auto-resolved the deck pot: {kept} kept, {returned} returned, {noRoom} no room.");
             ClearPot();
+            // Brought back for good: the worked pot stops weighing (ClearPot) and the same pot goes onto the deck
+            // stack of the boat he skippers when it has room, else it is his again in the locker's remainder. One
+            // pot, one place, never weighed twice (PlayerPotStacks).
+            SaveData stackSave = GameServices.Save?.Current;
+            if (PlayerPotStacks.Def != null && stackSave != null && !string.IsNullOrEmpty(trapId))
+                PlayerPotStacks.ReturnFromWork(trapId, PlayerPotStacks.ActiveDeck(stackSave));
             // The cozy square-away is not a toss: ClearPot published the moment, and this follows it with
             // the honest idle so the deck does not sit showing a throw that nobody made.
             PublishBeat();

@@ -10,21 +10,57 @@ namespace HiddenHarbours.Player
     /// off into both arms. Carrying a pot near a spot with room it offers "Stack the pot". Everything it changes is
     /// the Core ledger (<see cref="PlayerPotStacks"/>); the stacks and the boat's load follow from that.
     /// </summary>
+    /// <summary>
+    /// <b>The pictures of a carried pot</b>, wired by the app from the trap's own art: its flat sprite and the mesh
+    /// dressing (<see cref="CarriableTrap.AttachMesh"/>). Art factories, the same for every player; no player state.
+    /// </summary>
+    public static class CarriedPotPictures
+    {
+        /// <summary>The flat picture of a carried pot by trap id (the fallback).</summary>
+        public static Func<string, Sprite> Sprites;
+
+        /// <summary>Dresses a carried pot in its trap mesh (null leaves the flat sprite).</summary>
+        public static Action<CarriableTrap> Dresser;
+
+        public static Sprite Sprite(string trapDefId) => Sprites != null ? Sprites(trapDefId) : null;
+
+        public static void Dress(CarriableTrap pot) => Dresser?.Invoke(pot);
+    }
+
     [DisallowMultipleComponent]
     public sealed class PotStackHands : MonoBehaviour, IInteractable
     {
         public const string StackLabel = "Stack the pot";
         public const string TakeLabel = "Take a pot";
 
-        /// <summary>The picture of a carried pot by trap id (wired by the app from the trap's own art).</summary>
-        public static Func<string, Sprite> TrapSprites;
+        /// <summary>The hands on this same player object (this component belongs to one player: each player has his own).</summary>
+        public CarryHands Hands { get { return GetComponent<CarryHands>(); } }
 
-        private CarryHands _hands;
-
-        public CarryHands Hands => _hands != null ? _hands : (_hands = GetComponent<CarryHands>());
+        /// <summary>The key his pots are carried under in the ledger: his hands' save key (per player).</summary>
+        public string CarrierKey
+        {
+            get
+            {
+                CarryHands hands = Hands;
+                return hands != null ? hands.SaveKey : "";
+            }
+        }
 
         private void OnEnable() => Interactables.Register(this);
         private void OnDisable() => Interactables.Unregister(this);
+
+        /// <summary>
+        /// A pot in his arms that the ledger no longer has in his hands went over the side (set from his arms aboard
+        /// a boat with no deck stack): its picture goes too. Two reads a frame, no allocation.
+        /// </summary>
+        private void LateUpdate()
+        {
+            if (PlayerPotStacks.State.CarriedBy(CarrierKey).Count > 0) return;
+            CarriableTrap pot = Carried;
+            if (pot == null) return;
+            Hands.TryStowInto(pot, transform);
+            Destroy(pot.gameObject);
+        }
 
         /// <summary>The pot in his arms, or null.</summary>
         public CarriableTrap Carried
@@ -46,9 +82,9 @@ namespace HiddenHarbours.Player
         public PotStackRefusal TryStackHeld(IPotStackSpot spot)
         {
             CarriableTrap pot = Carried;
-            if (pot == null || PlayerPotStacks.State.Carried <= 0) return PotStackRefusal.NothingCarried;
+            if (pot == null || PlayerPotStacks.State.CarriedBy(CarrierKey).Count <= 0) return PotStackRefusal.NothingCarried;
             if (spot == null) return PotStackRefusal.NoSpot;
-            PotStackRefusal why = PlayerPotStacks.TryStack(spot);
+            PotStackRefusal why = PlayerPotStacks.TryStack(spot, CarrierKey);
             if (why != PotStackRefusal.None) return why;
             Hands.TryStowInto(pot, transform);
             Destroy(pot.gameObject);
@@ -62,15 +98,16 @@ namespace HiddenHarbours.Player
         {
             if (spot == null) return PotStackRefusal.NoSpot;
             if (Carried != null || !HandsFree()) return PotStackRefusal.NothingCarried;
-            PotStackRefusal why = PlayerPotStacks.TryTake(spot, out string trap);
+            PotStackRefusal why = PlayerPotStacks.TryTake(spot, CarrierKey, out string trap);
             if (why != PotStackRefusal.None) return why;
-            Sprite art = TrapSprites != null ? TrapSprites(trap) : null;
+            Sprite art = CarriedPotPictures.Sprite(trap);
             CarriableTrap pot = CarriableTrap.Create(trap, art, null);
             pot.transform.position = transform.position;
+            CarriedPotPictures.Dress(pot);
             if (Hands.TryPickUp(pot) != CarryRefusal.None)
             {
                 // His arms would not take it after all: it goes back on the stack it came off.
-                PlayerPotStacks.TryStack(spot);
+                PlayerPotStacks.TryStack(spot, CarrierKey);
                 Destroy(pot.gameObject);
                 return PotStackRefusal.NothingCarried;
             }
@@ -116,7 +153,7 @@ namespace HiddenHarbours.Player
             {
                 IPotStackSpot s = Spot;
                 if (s == null || Hands == null) return false;
-                if (Stacking) return PlayerPotStacks.State.CanStack(s.SpotId, s.Capacity) == PotStackRefusal.None;
+                if (Stacking) return PlayerPotStacks.State.CanStack(s.SpotId, s.Capacity, CarrierKey) == PotStackRefusal.None;
                 return HandsFree() && PlayerPotStacks.State.CanTake(s.SpotId) == PotStackRefusal.None;
             }
         }

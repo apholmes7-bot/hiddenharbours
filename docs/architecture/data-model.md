@@ -527,6 +527,23 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >
 > **Opening a v31 save in an older build puts every pallet back where its scene put it**; everything else stays.
 
+> **Save schema v32 (the player's pot stacks; granted 2026-12-10, ADR 0069)**: `SaveData` gained ONE append-only
+> list, `PotStacks` (`PotStackRecord` in Core/Traps/PotStacks.cs). The `v31→v32` step gives it an empty list;
+> nothing else moves.
+>
+> - `PotStacks` (`SpotId` = a wharf spot id from `PlayerPotStacksDef.WharfSpots`, or `spot.player_deck.<hull id>`;
+>   `TrapDefId`; `Count`): one row per stack of his own pots. **Owned stays `PotStock`**: a row only says where some
+>   of the pots he owns stand. The rest are set (`PlacedTraps`), worked on a deck, in his arms, or in the locker.
+> - Written from the stacks' snapshot on `SaveSnapshotting`. A pot in his arms is written back on the stack it
+>   came from (else the nearest of his stacks of that trap with room, else left out and stowed at the next load).
+>   No held pot is saved.
+> - Repair (`PotStackRows.Heal`, asset-free, idempotent): null, nameless and empty rows dropped; a repeat of a spot
+>   merged when it is the same trap, dropped when not; then no trap may have more stacked than owned less set.
+> - An older save's owned, unset lobster pots are stowed on his wharf spot when the game binds to it (as many as
+>   fit; the rest stay in the locker); so is any pot he comes to own later. The starter crab pot stays in the locker.
+>
+> **Opening a v32 save in an older build puts all his pots back in the locker**; everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and

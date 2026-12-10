@@ -27,8 +27,8 @@ namespace HiddenHarbours.Core
     /// <summary>
     /// <b>The player's own pot stacks, as data.</b> His licence's pot allowance (the tier ladder), the stacks he
     /// starts with, where his pots may stand ashore, and how near he must be to stack or take one. One asset at
-    /// <see cref="ResourcePath"/>. The stacks themselves are not saved yet: every load starts from
-    /// <see cref="Starting"/>.
+    /// <see cref="ResourcePath"/>. The stacks themselves are saved (<see cref="SaveData.PotStacks"/>, v32); <see cref="Starting"/>
+    /// only seeds a session with no save (fixtures).
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/Traps/Player Pot Stacks", fileName = "PlayerPotStacks")]
     public sealed class PlayerPotStacksDef : ScriptableObject
@@ -46,7 +46,7 @@ namespace HiddenHarbours.Core
         [Tooltip("Which tier his licence is (an index into LicenceTierPots).")]
         [Min(0)] public int LicenceTier;
 
-        [Tooltip("The stacks a game begins with. With no save step, every load begins here.")]
+        [Tooltip("The stacks a session with no save begins with (fixtures). A game begins from its save.")]
         public PotStackRecord[] Starting = Array.Empty<PotStackRecord>();
 
         [Tooltip("The spot id of his own boat's deck stack.")]
@@ -54,6 +54,9 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Metres from the deck's stack within which he can stack or take a pot aboard.")]
         [Min(0f)] public float DeckReachMeters = 2.5f;
+
+        [Tooltip("Metres above his feet the foot of a carried pot is lifted to when the hands pose it by his feet (his chest), so it is held, not dragged.")]
+        [Min(0f)] public float CarryChestLiftMeters = 0.75f;
 
         public WharfPotStackSpotEntry[] WharfSpots = Array.Empty<WharfPotStackSpotEntry>();
 

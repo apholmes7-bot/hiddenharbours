@@ -16,6 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         private const string Lobster = "trap.lobster";
         private const string Crab = "trap.crab";
+        private const string Me = "player.local";
         private const string DefPath = "Assets/_Project/Data/Resources/Catalog/Traps/PlayerPotStacks.asset";
         private const string PotPath = "Assets/_Project/Data/Resources/Catalog/Boats/LobsterPotStack.asset";
         private const string TrapPath = "Assets/_Project/Data/Traps/LobsterTrap.asset";
@@ -37,22 +38,22 @@ namespace HiddenHarbours.Tests.EditMode
             var s = new PotStacksState();
             s.Seed(new[] { new PotStackRecord("wharf", Lobster, 5) });
             Assert.AreEqual(5, s.HeldPots);
-            Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", out string trap));
+            Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", Me, out string trap));
             Assert.AreEqual(Lobster, trap);
             Assert.AreEqual(4, s.CountAt("wharf"));
             Assert.AreEqual(1, s.Carried);
             Assert.AreEqual(5, s.HeldPots, "in his hands, still his");
-            Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 10));
+            Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 10, Me));
             Assert.AreEqual(1, s.CountAt("deck"));
             Assert.AreEqual(0, s.Carried);
             Assert.AreEqual(5, s.HeldPots);
-            Assert.AreEqual(PotStackRefusal.NothingCarried, s.TryStack("deck", 10), "nothing in hand to stack");
+            Assert.AreEqual(PotStackRefusal.NothingCarried, s.TryStack("deck", 10, Me), "nothing in hand to stack");
             for (int i = 0; i < 4; i++)
             {
-                Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", out _));
-                Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 10));
+                Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", Me, out _));
+                Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 10, Me));
             }
-            Assert.AreEqual(PotStackRefusal.Empty, s.TryTake("wharf", out _));
+            Assert.AreEqual(PotStackRefusal.Empty, s.TryTake("wharf", Me, out _));
             Assert.AreEqual(5, s.CountAt("deck"));
             Assert.AreEqual("", s.TrapAt("wharf"), "an empty spot holds no kind");
         }
@@ -62,10 +63,10 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var s = new PotStacksState();
             s.Seed(new[] { new PotStackRecord("wharf", Lobster, 2), new PotStackRecord("shed", Crab, 1) });
-            Assert.AreEqual(PotStackRefusal.None, s.TryTake("shed", out _));
-            Assert.AreEqual(PotStackRefusal.OtherTrap, s.TryStack("wharf", 40));
+            Assert.AreEqual(PotStackRefusal.None, s.TryTake("shed", Me, out _));
+            Assert.AreEqual(PotStackRefusal.OtherTrap, s.TryStack("wharf", 40, Me));
             Assert.AreEqual(1, s.Carried, "refused: still in his hands");
-            Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 40));
+            Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 40, Me));
             Assert.AreEqual(Crab, s.TrapAt("deck"));
         }
 
@@ -106,12 +107,12 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(new[] { 40, 80, 120 }[tier], cap);
                     var s = new PotStacksState();
                     s.Seed(new[] { new PotStackRecord("wharf", Lobster, cap - 1) });
-                    Assert.AreEqual(PotStackRefusal.None, s.TryTakeLoose(Lobster, cap), "the last pot the licence allows");
+                    Assert.AreEqual(PotStackRefusal.None, s.TryTakeLoose(Lobster, cap, Me), "the last pot the licence allows");
                     Assert.AreEqual(cap, s.HeldPots);
-                    Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 999));
-                    Assert.AreEqual(PotStackRefusal.LicenceCap, s.TryTakeLoose(Lobster, cap), $"tier {tier}: one over");
+                    Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 999, Me));
+                    Assert.AreEqual(PotStackRefusal.LicenceCap, s.TryTakeLoose(Lobster, cap, Me), $"tier {tier}: one over");
                     Assert.AreEqual(cap, s.HeldPots);
-                    Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", out _), "moving his own pots is never capped");
+                    Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", Me, out _), "moving his own pots is never capped");
                 }
                 tiered.LicenceTier = 9;
                 Assert.AreEqual(120, tiered.LicenceCap, "past the top tier reads the top tier");
@@ -132,11 +133,11 @@ namespace HiddenHarbours.Tests.EditMode
             var wharf = new Spot("wharf", expected + 3);
             for (int i = 0; i < expected; i++)
             {
-                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, out _));
-                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryStack(deck), $"pot {i + 1}");
+                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
+                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryStack(deck, Me), $"pot {i + 1}");
             }
-            Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, out _));
-            Assert.AreEqual(PotStackRefusal.SpotFull, PlayerPotStacks.TryStack(deck), "the deck is full");
+            Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
+            Assert.AreEqual(PotStackRefusal.SpotFull, PlayerPotStacks.TryStack(deck, Me), "the deck is full");
             Assert.AreEqual(expected, deck.PotsAboard);
             Assert.AreEqual(1, PlayerPotStacks.State.Carried);
         }
@@ -155,8 +156,8 @@ namespace HiddenHarbours.Tests.EditMode
             float lastSpeed = 1f, lastSink = 0f;
             for (int n = 1; n <= cap; n++)
             {
-                PlayerPotStacks.TryTake(wharf, out _);
-                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryStack(deck));
+                PlayerPotStacks.TryTake(wharf, Me, out _);
+                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryStack(deck, Me));
                 BoatLoadEffect e = ledger.Resolve();
                 Assert.AreEqual(n * trap.MassKg, e.LoadKg, 1e-3f, $"{n} pots aboard");
                 Assert.AreEqual(n, deck.PotsAboard);

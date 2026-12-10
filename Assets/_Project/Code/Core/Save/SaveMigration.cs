@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 31;
+        public const int CurrentVersion = 32;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -482,6 +482,17 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 31;
             }
 
+            // ---- v31 -> v32: the player's pot stacks (granted 2026-12-10, ADR 0069). Where his pots stand, one row
+            // per stack (spot, trap, count). An older save had no rows: the list starts empty and nothing else moves.
+            // His owned, unset pots are not placed here (placing needs his wharf spot, which is data the save does
+            // not know): the stacks stow them on his wharf spot when the game binds to this save. Once this step has
+            // shipped, anything new is v33.
+            if (data.SchemaVersion < 32)
+            {
+                data.PotStacks = new System.Collections.Generic.List<PotStackRecord>();
+                data.SchemaVersion = 32;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -547,6 +558,7 @@ namespace HiddenHarbours.Core
             CarriedItemRows.Heal(data);   // null-repairs both v30 lists, then the one-thing-one-place rule
             PickingBedRows.Heal(data);    // null-repairs the v30 bed rows: one row per bed, finite times only
             PalletRows.Heal(data);        // null-repairs the v31 pallet rows: one row per pallet, finite spots only
+            PotStackRows.Heal(data);      // null-repairs the v32 stack rows: one row per spot, never more than owned
             // Same defensive spirit as the null-repair above, for the one field where a zero is not a
             // value but a crash: a hand-edited JSON, or a row written by a build between the field landing
             // and this heal, would otherwise divide by it. Idempotent — after the v9 step there is nothing

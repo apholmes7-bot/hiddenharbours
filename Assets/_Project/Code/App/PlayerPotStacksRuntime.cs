@@ -46,8 +46,10 @@ namespace HiddenHarbours.App
         public static void Begin(PlayerPotStacksDef def)
         {
             _begun = true;
+            if (NpcPotStacks.Pot != null) PlayerPotStacks.ShoreTiers = Mathf.Max(1, NpcPotStacks.Pot.ShoreTiers);
             PlayerPotStacks.Begin(def);
-            PotStackHands.TrapSprites = id =>
+            CarriedPotPictures.Dresser = DressCarried;
+            CarriedPotPictures.Sprites = id =>
             {
                 TrapDef trap = FindTrap(id);
                 return trap != null ? (trap.TrapSprite != null ? trap.TrapSprite : trap.TrapSpriteWet) : null;
@@ -58,7 +60,50 @@ namespace HiddenHarbours.App
         public static void End()
         {
             _begun = false;
-            PotStackHands.TrapSprites = null;
+            CarriedPotPictures.Sprites = null;
+            CarriedPotPictures.Dresser = null;
+            PlayerPotStacks.End();
+        }
+
+        /// <summary>
+        /// Dress a carried pot in the pot mesh the stacks draw (<see cref="PotStackDef.PotMesh"/>, the same build as
+        /// every stacked pot): one picture with its length across his chest, one along his body. Only the stacks'
+        /// own trap has that mesh; any other kind keeps its flat sprite.
+        /// </summary>
+        public static void DressCarried(CarriableTrap trap)
+        {
+            PotStackDef pot = NpcPotStacks.Pot;
+            if (trap == null || pot == null || pot.PotMesh == null || trap.TrapDefId != pot.TrapDefId) return;
+            var made = new List<Object>();
+            GameObject across = OnePot(pot, alongBody: false, made, out IHullMeshRenderer acrossRenderer);
+            GameObject along = OnePot(pot, alongBody: true, made, out IHullMeshRenderer alongRenderer);
+            if (across == null || along == null)
+            {
+                foreach (Object o in made) if (o != null) Object.Destroy(o);
+                return;
+            }
+            trap.AttachMesh(across, acrossRenderer, along, alongRenderer, made,
+                            PlayerPotStacks.Def != null ? PlayerPotStacks.Def.CarryChestLiftMeters : 0.75f);
+        }
+
+        private static GameObject OnePot(PotStackDef pot, bool alongBody, List<Object> made, out IHullMeshRenderer renderer)
+        {
+            renderer = null;
+            var cols = new List<PotColumn>();
+            int[] tiers = NpcPotStacks.PlanBlock(pot, Vector2.right, Vector2.up, 1, 0f, 1, cols);
+            if (cols.Count != 1) return null;
+            PotColumn c = cols[0];
+            c.BaseLocalMeters = Vector3.zero;   // the pot's foot on the carry pivot
+            if (!alongBody)
+            {
+                c.AlongHull = false;
+                c.HalfExtentsMeters = new Vector2(c.HalfExtentsMeters.y, c.HalfExtentsMeters.x);
+            }
+            cols[0] = c;
+            GameObject go = NpcPotStacks.GroundBlock(pot, cols, tiers, Vector2.zero,
+                                                     alongBody ? "CarriedPotAlong" : "CarriedPotAcross", made, out _);
+            if (go != null) renderer = go.GetComponent<IHullMeshRenderer>();
+            return go;
         }
 
         /// <summary>The trap with this id from the scene's trap registry, or null.</summary>
@@ -91,7 +136,9 @@ namespace HiddenHarbours.App
 
         /// <summary>The deck spot id for a hull: one stack per boat.</summary>
         public static string DeckSpotId(PlayerPotStacksDef def, BoatHullDef hull)
-            => (def != null ? def.DeckSpotId : "spot.player_deck") + "." + (hull != null ? hull.Id : "hull");
+            => PlayerPotStacks.Def == def || def == null
+                ? PlayerPotStacks.DeckSpotOf(hull != null ? hull.Id : "")
+                : (string.IsNullOrEmpty(def.DeckSpotId) ? "spot.player_deck" : def.DeckSpotId) + "." + (hull != null ? hull.Id : "hull");
 
         public static PlayerDeckPotStack MountDeck(GameObject root, BoatDeckDef deck, BoatHullDef hull, PotStackDef pot,
                                                    TrapDef trap, PlayerPotStacksDef def)

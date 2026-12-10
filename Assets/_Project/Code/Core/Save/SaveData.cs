@@ -613,6 +613,19 @@ namespace HiddenHarbours.Core
         /// start with none: every pallet stands where its scene puts it.
         /// </summary>
         public List<PalletRowDto> Pallets = new();
+
+        // ---- save v32: the player's pot stacks -------------------------------------------------------------
+
+        /// <summary>
+        /// <b>The player's own pot stacks</b>, one row per stack: the spot it stands on (a wharf spot or a hull's
+        /// deck), the trap it is of and how many pots are in it (<see cref="PotStackRecord"/>). Written from the
+        /// stacks' snapshot just before every save, with a pot in his arms put back on the stack it came from (or
+        /// the nearest of his stacks with room); no held pot is ever saved. The pots he OWNS stay
+        /// <see cref="PotStock"/>: a row only says where some of them stand, and the load repair never lets a
+        /// kind's rows hold more than he owns and has not set (<see cref="PotStackRows"/>). Added in v32. An older
+        /// save starts with none, and its owned, unset pots are stowed on his wharf spot at the first load.
+        /// </summary>
+        public List<PotStackRecord> PotStacks = new();
     }
 
     /// <summary>

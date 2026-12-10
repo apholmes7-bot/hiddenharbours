@@ -57,7 +57,11 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Register the "pots currently aboard of this kind" source the fresh-set stock gate
         /// consults (the deck-work controller registers itself on Configure). Null to clear.</summary>
-        public void SetAboardPotCounter(System.Func<string, int> counter) => _aboardPotCounter = counter;
+        public void SetAboardPotCounter(System.Func<string, int> counter)
+        {
+            _aboardPotCounter = counter;
+            PlayerPotStacks.AboardCounter = counter;   // the stacks' one tally counts the worked pot too
+        }
 
         /// <summary>Pots of <paramref name="trapDefId"/> currently ABOARD (the transient deck pot).
         /// 0 when no source is registered or nothing is aboard.</summary>
@@ -168,10 +172,11 @@ namespace HiddenHarbours.Fishing
         /// phrase the "too shoal to set here" / "no bait" prompt. Reads the deterministic water level +
         /// terrain through Core (<see cref="GameServices"/>), so the gate matches the SAME depth the
         /// walkability/boat-cross/shader read (rule 5). <paramref name="placedTrap"/> is the live trap on
-        /// success, else null.
+        /// success, else null. <paramref name="actorKey"/> is the save key of the player setting it (empty = the local
+        /// player, the SavePlayerKeys convention): a pot in HIS arms can go over the side.
         /// </summary>
         public PlaceResult TryPlaceGated(TrapDef trapDef, BaitDef bait, Vector2 position, string regionId,
-                                         out PlacedTrap placedTrap)
+                                         out PlacedTrap placedTrap, string actorKey = "")
         {
             placedTrap = null;
             if (trapDef == null) { Debug.LogWarning("[PlacedTrapService] No trap def to place."); return PlaceResult.NoTrap; }
@@ -182,7 +187,14 @@ namespace HiddenHarbours.Fishing
             // waiting on the deck can never double as a second, conjured set). The deck RE-SET
             // (TryPlacePreBaited) sets the pot that is ALREADY aboard and is deliberately NOT gated —
             // that flow is stock-neutral by construction.
-            if (PotLocker.AvailableCount(GameServices.Save?.Current, trapDef.Id, AboardPotCount(trapDef.Id)) <= 0)
+            // With his pot stacks running (PlayerPotStacks), the pots he owns are one tally: a fresh set comes off
+            // the deck stack of the boat he skippers, else from his arms, else from the locker's remainder (pots on
+            // no stack at all); a pot standing on a wharf stack is not aboard and cannot be set from here.
+            SaveData stockSave = GameServices.Save?.Current;
+            bool stacks = PlayerPotStacks.Def != null && stockSave != null;
+            if (stacks
+                    ? PlayerPotStacks.SetSourceFor(stockSave, trapDef.Id, PlayerPotStacks.ActiveDeck(stockSave), actorKey) == PotSetSource.None
+                    : PotLocker.AvailableCount(stockSave, trapDef.Id, AboardPotCount(trapDef.Id)) <= 0)
             {
                 Debug.Log($"[PlacedTrapService] No spare {trapDef.DisplayName} in the locker — the shipwright sells them.");
                 return PlaceResult.NoPotStock;
@@ -206,7 +218,14 @@ namespace HiddenHarbours.Fishing
                 return PlaceResult.NoBait;
             }
 
+            // Where the pot came from is read BEFORE it is written to the bottom: once it is deployed the
+            // locker's remainder already counts it gone, so the stack must give it up in the same breath.
+            PotSetSource from = stacks
+                ? PlayerPotStacks.SetSourceFor(stockSave, trapDef.Id, PlayerPotStacks.ActiveDeck(stockSave), actorKey)
+                : PotSetSource.None;
             placedTrap = PlaceTrap(trapDef, bait, position, regionId);
+            if (placedTrap != null && from != PotSetSource.None)
+                PlayerPotStacks.TakeForSet(stockSave, trapDef.Id, PlayerPotStacks.ActiveDeck(stockSave), from, actorKey);
             return placedTrap != null ? PlaceResult.Placed : PlaceResult.NoTrap;
         }
 
@@ -282,8 +301,13 @@ namespace HiddenHarbours.Fishing
             if (trap == null) return false;
             bool landed = trap.TryHaul(hold, in ctx);
             if (!landed) return false;
-
+            string trapId = trap.Trap != null ? trap.Trap.Id : "";
             RemoveTrap(trap);
+            // Landed for good (no deck work): the pot goes onto the deck stack of the boat he skippers when it has
+            // room, else it is his again in the locker's remainder. Never both.
+            SaveData save = GameServices.Save?.Current;
+            if (PlayerPotStacks.Def != null && save != null && !string.IsNullOrEmpty(trapId))
+                PlayerPotStacks.ReturnFromWork(trapId, PlayerPotStacks.ActiveDeck(save));
             return true;
         }
 
