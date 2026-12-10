@@ -91,8 +91,9 @@ namespace HiddenHarbours.Boats
             if (pot == null) return _entry.Corner;
             Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);
             Vector2 ax = _entry.RowRunsToward.normalized, ay = _entry.RowsStepToward.normalized;
-            float along = Mathf.Max(1, _entry.StacksPerRow) * (Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + 0.04f);
-            float inland = Mathf.Max(1, _entry.Rows) * (Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + 0.04f);
+            const float gap = PotStackDef.BlockCellGapMeters;
+            float along = Mathf.Max(1, _entry.StacksPerRow) * (Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap);
+            float inland = Mathf.Max(1, _entry.Rows) * (Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap);
             return _entry.Corner + 0.5f * (ax * along + ay * inland);
         }
 

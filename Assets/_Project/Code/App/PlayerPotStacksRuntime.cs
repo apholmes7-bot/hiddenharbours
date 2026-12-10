@@ -46,7 +46,7 @@ namespace HiddenHarbours.App
         public static void Begin(PlayerPotStacksDef def)
         {
             _begun = true;
-            if (NpcPotStacks.Pot != null) PlayerPotStacks.ShoreTiers = Mathf.Max(1, NpcPotStacks.Pot.ShoreTiers);
+            if (NpcPotStacks.Pot != null) PlayerPotStacks.ShoreTiers = NpcPotStacks.Pot.ShoreTiers;   // from the pot data
             PlayerPotStacks.Begin(def);
             CarriedPotPictures.Dresser = DressCarried;
             CarriedPotPictures.Sprites = id =>
@@ -73,7 +73,8 @@ namespace HiddenHarbours.App
         public static void DressCarried(CarriableTrap trap)
         {
             PotStackDef pot = NpcPotStacks.Pot;
-            if (trap == null || pot == null || pot.PotMesh == null || trap.TrapDefId != pot.TrapDefId) return;
+            PlayerPotStacksDef def = PlayerPotStacks.Def;
+            if (trap == null || def == null || pot == null || pot.PotMesh == null || trap.TrapDefId != pot.TrapDefId) return;
             var made = new List<Object>();
             GameObject across = OnePot(pot, alongBody: false, made, out IHullMeshRenderer acrossRenderer);
             GameObject along = OnePot(pot, alongBody: true, made, out IHullMeshRenderer alongRenderer);
@@ -82,8 +83,7 @@ namespace HiddenHarbours.App
                 foreach (Object o in made) if (o != null) Object.Destroy(o);
                 return;
             }
-            trap.AttachMesh(across, acrossRenderer, along, alongRenderer, made,
-                            PlayerPotStacks.Def != null ? PlayerPotStacks.Def.CarryChestLiftMeters : 0.75f);
+            trap.AttachMesh(across, acrossRenderer, along, alongRenderer, made, def.CarryChestLiftMeters);
         }
 
         private static GameObject OnePot(PotStackDef pot, bool alongBody, List<Object> made, out IHullMeshRenderer renderer)
@@ -136,9 +136,7 @@ namespace HiddenHarbours.App
 
         /// <summary>The deck spot id for a hull: one stack per boat.</summary>
         public static string DeckSpotId(PlayerPotStacksDef def, BoatHullDef hull)
-            => PlayerPotStacks.Def == def || def == null
-                ? PlayerPotStacks.DeckSpotOf(hull != null ? hull.Id : "")
-                : (string.IsNullOrEmpty(def.DeckSpotId) ? "spot.player_deck" : def.DeckSpotId) + "." + (hull != null ? hull.Id : "hull");
+            => PlayerPotStacks.DeckSpotOf(def != null ? def : PlayerPotStacks.Def, hull != null ? hull.Id : "");
 
         public static PlayerDeckPotStack MountDeck(GameObject root, BoatDeckDef deck, BoatHullDef hull, PotStackDef pot,
                                                    TrapDef trap, PlayerPotStacksDef def)

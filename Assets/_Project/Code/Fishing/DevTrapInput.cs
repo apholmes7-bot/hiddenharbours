@@ -47,6 +47,8 @@ namespace HiddenHarbours.Fishing
         [SerializeField] private BaitDef _bait;
         [Tooltip("The region id placed traps are tagged with (scene-per-region).")]
         [SerializeField] private string _regionId = "region.st_peters";
+        [Tooltip("The save key of the player these keys set traps for (his CarryHands.SaveKey): only a pot in HIS arms can go over the side.")]
+        [SerializeField] private string _setterKey = SavePlayerKeys.Local;
 
         [Header("Dev supply grant (greybox — real acquisition is a later ECONOMY offer)")]
         [Tooltip("How many bait the G key grants per press, so the loop is playable before the economy sells " +
@@ -148,7 +150,7 @@ namespace HiddenHarbours.Fishing
             var deck = DeckWork;
             if (deck != null && deck.HasPotAboard) return TrySetDeckPot(deck, pos);
 
-            var result = _service.TryPlaceGated(_trapDef, _bait, pos, _regionId, out _);
+            var result = _service.TryPlaceGated(_trapDef, _bait, pos, _regionId, _setterKey, out _);
             EventBus.Publish(new DevNotice(result switch
             {
                 PlacedTrapService.PlaceResult.Placed => NoticePotSet,

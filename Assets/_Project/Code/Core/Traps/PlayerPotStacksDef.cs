@@ -35,6 +35,9 @@ namespace HiddenHarbours.Core
     {
         public const string ResourcePath = "Catalog/Traps/PlayerPotStacks";
 
+        /// <summary>The deck spot id used when the data names none: one constant, read by the ledger and the runtime.</summary>
+        public const string DefaultDeckSpotId = "spot.player_deck";
+
         public string Id = "potstacks.player";
 
         [Tooltip("The trap his stacks are of (a TrapDef id).")]
@@ -43,14 +46,14 @@ namespace HiddenHarbours.Core
         [Tooltip("The pots each licence tier allows, smallest first (40 / 80 / 120).")]
         public int[] LicenceTierPots = { 40, 80, 120 };
 
-        [Tooltip("Which tier his licence is (an index into LicenceTierPots).")]
+        [Tooltip("Which tier his licence is (an index into LicenceTierPots). Data for now: the licence he holds in the save carries no tier yet.")]
         [Min(0)] public int LicenceTier;
 
         [Tooltip("The stacks a session with no save begins with (fixtures). A game begins from its save.")]
         public PotStackRecord[] Starting = Array.Empty<PotStackRecord>();
 
         [Tooltip("The spot id of his own boat's deck stack.")]
-        public string DeckSpotId = "spot.player_deck";
+        public string DeckSpotId = DefaultDeckSpotId;
 
         [Tooltip("Metres from the deck's stack within which he can stack or take a pot aboard.")]
         [Min(0f)] public float DeckReachMeters = 2.5f;
@@ -60,7 +63,7 @@ namespace HiddenHarbours.Core
 
         public WharfPotStackSpotEntry[] WharfSpots = Array.Empty<WharfPotStackSpotEntry>();
 
-        /// <summary>The pots his licence allows: the tier's allowance, or 0 with no tiers.</summary>
+        /// <summary>The pots his licence allows out of the locker at once: the tier's allowance, or 0 with no tiers.</summary>
         public int LicenceCap
         {
             get

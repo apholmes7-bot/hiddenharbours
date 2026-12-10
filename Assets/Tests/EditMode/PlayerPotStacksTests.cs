@@ -5,6 +5,7 @@ using UnityEngine;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
+using HiddenHarbours.Player;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -22,11 +23,13 @@ namespace HiddenHarbours.Tests.EditMode
         private const string TrapPath = "Assets/_Project/Data/Traps/LobsterTrap.asset";
 
         private GameObject _boat;
+        private GameObject _him;
 
         [TearDown]
         public void TearDown()
         {
             if (_boat != null) Object.DestroyImmediate(_boat);
+            if (_him != null) Object.DestroyImmediate(_him);
             PlayerPotStacks.State.Seed(null);
         }
 
@@ -89,10 +92,33 @@ namespace HiddenHarbours.Tests.EditMode
         [System.Serializable]
         private sealed class Wrapper { public PotStackRecord[] Rows; }
 
+        [Test]
+        public void BringingAPotOut_NeedsOneInTheLocker_TheSameTrap_AndRoom()
+        {
+            var s = new PotStacksState();
+            s.Seed(new[] { new PotStackRecord("shed", Crab, 1), new PotStackRecord("wharf", Lobster, 3) });
+            Assert.AreEqual(PotStackRefusal.NoneInLocker, s.TryBringOut("wharf", Lobster, 40, 0, 3, 40), "none left in the locker");
+            Assert.AreEqual(PotStackRefusal.OtherTrap, s.TryBringOut("shed", Lobster, 40, 2, 3, 40), "the crab stack takes no lobster pot");
+            Assert.AreEqual(PotStackRefusal.SpotFull, s.TryBringOut("wharf", Lobster, 3, 2, 3, 40), "the spot is full");
+            Assert.AreEqual(PotStackRefusal.NoSpot, s.TryBringOut("", Lobster, 40, 2, 3, 40));
+            Assert.AreEqual(3, s.CountAt("wharf"), "every refusal changed nothing");
+            Assert.AreEqual(PotStackRefusal.None, s.TryBringOut("wharf", Lobster, 40, 2, 3, 40));
+            Assert.AreEqual(4, s.CountAt("wharf"));
+        }
+
+        [Test]
+        public void TheDeckSpotId_HasOneDefault()
+        {
+            Assert.AreEqual("spot.player_deck", PlayerPotStacksDef.DefaultDeckSpotId);
+            Assert.AreEqual("spot.player_deck.boat.x", PlayerPotStacks.DeckSpotOf(null, "boat.x"));
+            var def = AssetDatabase.LoadAssetAtPath<PlayerPotStacksDef>(DefPath);
+            Assert.AreEqual(PlayerPotStacksDef.DefaultDeckSpotId, def.DeckSpotId, "the shipped data uses the default");
+        }
+
         // ---- the licence cap ----------------------------------------------------------------------------
 
         [Test]
-        public void TheLicenceTiers_Are40_80_120_AndALoosePotIsRefusedAtTheCap()
+        public void TheLicenceTiers_Are40_80_120_AndBringingAPotOutIsRefusedAtTheCap()
         {
             var def = AssetDatabase.LoadAssetAtPath<PlayerPotStacksDef>(DefPath);
             Assert.IsNotNull(def, DefPath);
@@ -107,17 +133,46 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(new[] { 40, 80, 120 }[tier], cap);
                     var s = new PotStacksState();
                     s.Seed(new[] { new PotStackRecord("wharf", Lobster, cap - 1) });
-                    Assert.AreEqual(PotStackRefusal.None, s.TryTakeLoose(Lobster, cap, Me), "the last pot the licence allows");
-                    Assert.AreEqual(cap, s.HeldPots);
-                    Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 999, Me));
-                    Assert.AreEqual(PotStackRefusal.LicenceCap, s.TryTakeLoose(Lobster, cap, Me), $"tier {tier}: one over");
-                    Assert.AreEqual(cap, s.HeldPots);
+                    // He owns cap + 5: cap - 1 are out of the locker (on the stack), 6 are in it.
+                    Assert.AreEqual(PotStackRefusal.None, s.TryBringOut("wharf", Lobster, 999, 6, cap - 1, cap),
+                                    "the last pot the licence allows out of the locker");
+                    Assert.AreEqual(cap, s.CountAt("wharf"));
+                    Assert.AreEqual(PotStackRefusal.LicenceCap, s.TryBringOut("wharf", Lobster, 999, 5, cap, cap), $"tier {tier}: one over");
+                    Assert.AreEqual(cap, s.CountAt("wharf"), "refused: nothing moved");
                     Assert.AreEqual(PotStackRefusal.None, s.TryTake("wharf", Me, out _), "moving his own pots is never capped");
+                    Assert.AreEqual(PotStackRefusal.None, s.TryStack("deck", 999, Me));
                 }
                 tiered.LicenceTier = 9;
                 Assert.AreEqual(120, tiered.LicenceCap, "past the top tier reads the top tier");
             }
             finally { Object.DestroyImmediate(tiered); }
+        }
+
+        // ---- his pot in his arms ------------------------------------------------------------------------
+
+        [Test]
+        public void HisPot_CannotBePutDownOrStowedLoose_SoTakePutDownTakeNeverRaisesHisCarriedCount()
+        {
+            _him = new GameObject("Him");
+            _him.AddComponent<Rigidbody2D>().gravityScale = 0f;
+            _him.AddComponent<PlayerWalkController>();
+            CarryHands hands = _him.AddComponent<CarryHands>();
+            PotStackHands pots = _him.AddComponent<PotStackHands>();
+            PlayerPotStacks.State.Seed(new[] { new PotStackRecord("wharf", Lobster, 3) });
+            var wharf = new Spot("wharf", 3);
+
+            Assert.AreEqual(PotStackRefusal.None, pots.TryTakeOne(wharf));
+            CarriableTrap pot = pots.Carried;
+            Assert.IsNotNull(pot, "in both arms");
+            string key = pots.CarrierKey;
+            Assert.AreEqual(CarryRefusal.GoesOnAStack, hands.TryPlace(pot), "no loose put-down ashore");
+            Assert.AreEqual(CarryRefusal.GoesOnAStack, hands.TryPlace(pot, true), "nor on a deck");
+            Assert.IsFalse(hands.TryStowInto(pot, _him.transform), "nor into a rack or holder");
+            Assert.AreSame(pot, pots.Carried, "still in his arms");
+            Assert.AreNotEqual(PotStackRefusal.None, pots.TryTakeOne(wharf), "his arms are full: no second pot");
+            Assert.AreEqual(1, PlayerPotStacks.State.CarriedBy(key).Count, "take, put-down, take: still one");
+            Assert.AreEqual(2, PlayerPotStacks.State.CountAt("wharf"), "and the stack gave up only one");
+            Assert.AreEqual(3, PlayerPotStacks.State.HeldPots, "no pot made or lost");
         }
 
         // ---- the deck: packer limit and weight ----------------------------------------------------------
@@ -190,7 +245,7 @@ namespace HiddenHarbours.Tests.EditMode
             ledger = _boat.AddComponent<BoatLoadAboard>();
             ledger.SetHull(hull);
             var deck = _boat.AddComponent<PlayerDeckPotStack>();
-            deck.Configure("spot.player_deck." + hull.Id, deckDef, hull, pot, trap.MassKg, trap.MassIsAssumption, 4f);
+            deck.Configure(PlayerPotStacks.DeckSpotOf(null, hull.Id), deckDef, hull, pot, trap.MassKg, trap.MassIsAssumption, 4f);
             PlayerPotStacks.State.Seed(null);
             return deck;
         }

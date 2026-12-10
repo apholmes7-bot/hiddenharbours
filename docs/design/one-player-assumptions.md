@@ -677,7 +677,7 @@ The stacks of a save stand in the world and are counted against the one pot lock
 - `static|Core/Traps/PotStacks.cs|PlayerPotStacks.Def` (1) -- SHARED -- The stacks' data asset (wharf spots, licence ladder); read-only content, one per session.
 - `static|Core/Traps/PotStacks.cs|PlayerPotStacks.Changed` (1) -- SHARED -- Redraw signal for the shared stacks; every presenter listens, no player is selected.
 - `static|Core/Traps/PotStacks.cs|PlayerPotStacks.ShoreTiers` (1) -- SHARED -- How high a wharf stack goes, copied from the shared pot data.
-- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.AboardCounter` (1) -- UNSURE -- Counts the one worked deck pot (the deck work is single-boat today); key it by hull when two boats work pots at once.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.AboardCounters` (1) -- SHARED -- A registry of every deck-work controller's worked-pot count, summed (never last-writer-wins), so two boats working pots at once are both counted.
 - `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.AutoBind` (1) -- SHARED -- A fixture switch for the session wiring; selects no player.
 - `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime._begun` (1) -- SHARED -- The shared ledger is begun once per session; selects no player.
 - `accessor|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.LoadDef` (1) -- SHARED -- Loads the shared stacks data asset from Resources; selects no player.

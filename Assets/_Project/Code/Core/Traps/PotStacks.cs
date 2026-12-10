@@ -44,6 +44,8 @@ namespace HiddenHarbours.Core
         Empty = 5,
         /// <summary>No pot is in his hands to stack.</summary>
         NothingCarried = 6,
+        /// <summary>Every pot he owns of this kind is already out: set, aboard, stacked or in arms.</summary>
+        NoneInLocker = 7,
     }
 
     /// <summary>
@@ -95,8 +97,9 @@ namespace HiddenHarbours.Core
         /// The rows as a save keeps them: <see cref="Snapshot"/>, with every pot in someone's arms put back on the
         /// stack it came from when that has room (by <paramref name="capacityOf"/>), else on another stack of the same
         /// trap with room, nearest first by <paramref name="distanceTo"/> (from the stack it came from). A pot that
-        /// fits nowhere is left out of the rows: it is still owned, and a load stows it with the other unplaced pots.
-        /// Live state is untouched.
+        /// fits nowhere is left out of the rows: it is still owned, and counts as in the locker after a load. A spot
+        /// that is not live reads its capacity as the count it already holds, so it is never written above what was
+        /// read. Live state is untouched.
         /// </summary>
         public List<PotStackRecord> SaveRows(Func<string, int> capacityOf, Func<string, string, float> distanceTo = null)
         {
@@ -273,17 +276,39 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Lift a loose pot (one that is in no stack: bought, given, brought up from the bottom) into
-        /// <paramref name="carrier"/>'s arms. This is where the licence cap bites: at most <paramref name="licenceCap"/> pots.
+        /// Can one pot of <paramref name="trapDefId"/> come out of the locker onto <paramref name="spotId"/>?
+        /// <paramref name="unplaced"/> is how many of his owned pots are in the locker; <paramref name="outOfLocker"/>
+        /// is how many are already out (set, aboard, stacked, in arms). This is where the licence cap bites: at most
+        /// <paramref name="licenceCap"/> pots out of the locker.
         /// </summary>
-        public PotStackRefusal TryTakeLoose(string trapDefId, int licenceCap, string carrier)
+        public PotStackRefusal CanBringOut(string spotId, string trapDefId, int spotCapacity, int unplaced,
+                                           int outOfLocker, int licenceCap)
         {
-            if (string.IsNullOrEmpty(trapDefId)) return PotStackRefusal.NothingCarried;
-            if (HeldPots >= licenceCap) return PotStackRefusal.LicenceCap;
-            Carry c = CarriedBy(carrier);
-            _carried[carrier ?? ""] = new Carry { Count = c.Count + 1, TrapDefId = trapDefId, FromSpotId = "" };
+            if (string.IsNullOrEmpty(spotId) || string.IsNullOrEmpty(trapDefId)) return PotStackRefusal.NoSpot;
+            if (unplaced <= 0) return PotStackRefusal.NoneInLocker;
+            if (outOfLocker >= licenceCap) return PotStackRefusal.LicenceCap;
+            PotStackRecord r = Find(spotId);
+            if (r != null && r.Count > 0 && r.TrapDefId != trapDefId) return PotStackRefusal.OtherTrap;
+            if ((r != null ? r.Count : 0) >= spotCapacity) return PotStackRefusal.SpotFull;
             return PotStackRefusal.None;
         }
+
+        /// <summary>Bring one pot out of the locker onto <paramref name="spotId"/> (see <see cref="CanBringOut"/>).</summary>
+        public PotStackRefusal TryBringOut(string spotId, string trapDefId, int spotCapacity, int unplaced,
+                                           int outOfLocker, int licenceCap)
+        {
+            PotStackRefusal why = CanBringOut(spotId, trapDefId, spotCapacity, unplaced, outOfLocker, licenceCap);
+            if (why != PotStackRefusal.None) return why;
+            AddDirect(spotId, trapDefId, 1, spotCapacity);
+            return PotStackRefusal.None;
+        }
+
+        /// <summary>
+        /// Trim every stack to <paramref name="knownCapacity"/> where that is known (a value of zero or more; a
+        /// negative value means the spot is not live and its row keeps its count). Pots trimmed off are not lost:
+        /// they are still owned and count as in the locker. Returns how many were trimmed.
+        /// </summary>
+        public int CapTo(Func<string, int> knownCapacity) => PotStackRows.Cap(_records, knownCapacity);
 
         /// <summary>The pot in <paramref name="carrier"/>'s arms leaves the ledger (set over the side, stacked). False when none is held.</summary>
         public bool ReleaseCarried(string carrier)
@@ -327,7 +352,10 @@ namespace HiddenHarbours.Core
 
         public static void Register(IPotStackSpot spot)
         {
-            if (spot != null && !Spots.Contains(spot)) Spots.Add(spot);
+            if (spot == null) return;
+            if (!Spots.Contains(spot)) Spots.Add(spot);
+            // A spot registers again once configured: a deck now known trims a row the save held above its room.
+            PlayerPotStacks.CapToLiveSpots();
         }
 
         public static void Unregister(IPotStackSpot spot) => Spots.Remove(spot);
@@ -375,9 +403,10 @@ namespace HiddenHarbours.Core
     /// (<see cref="PotLocker.OwnedCount"/>) are the pots that exist; each is set on the bottom
     /// (<see cref="SaveData.PlacedTraps"/>), worked on a deck (the aboard counter), in his arms, on one of his
     /// stacks (<see cref="SaveData.PotStacks"/>, saved since v32), or, when none of those, kept in the locker
-    /// (<see cref="Unplaced"/>). Buying a pot, and every load, stows the locker's pots onto his wharf spots while
-    /// they have room. Anyone who changes the stacks calls <see cref="NotifyChanged"/> so they are redrawn and
-    /// re-weighed.
+    /// (<see cref="Unplaced"/>). Nothing moves a pot onto a stack on its own: a load, a bind and a purchase leave
+    /// the locker as it was, and a pot reaches a stack only by his own act ("Bring a pot out" at his wharf spot,
+    /// or stacking the pot in his arms). Anyone who changes the stacks calls <see cref="NotifyChanged"/> so they
+    /// are redrawn and re-weighed.
     /// </summary>
     public static class PlayerPotStacks
     {
@@ -397,18 +426,42 @@ namespace HiddenHarbours.Core
 
         public static PlayerPotStacksDef Def { get; private set; }
 
-        /// <summary>How many pots of a kind are being worked on a deck right now (wired by the deck work).</summary>
-        public static Func<string, int> AboardCounter;
+        /// <summary>
+        /// Every source of pots being worked on a deck right now (each deck-work controller registers its own).
+        /// <see cref="AboardOf"/> sums them, so two decks worked at once both count; no source replaces another.
+        /// </summary>
+        private static readonly List<Func<string, int>> AboardCounters = new List<Func<string, int>>();
+
+        public static void AddAboardCounter(Func<string, int> counter)
+        {
+            if (counter != null && !AboardCounters.Contains(counter)) AboardCounters.Add(counter);
+        }
+
+        public static void RemoveAboardCounter(Func<string, int> counter) => AboardCounters.Remove(counter);
+
+        /// <summary>Pots of <paramref name="trapDefId"/> being worked on every deck.</summary>
+        public static int AboardOf(string trapDefId)
+        {
+            int n = 0;
+            for (int i = 0; i < AboardCounters.Count; i++) n += Mathf.Max(0, AboardCounters[i](trapDefId));
+            return n;
+        }
 
         public static event Action Changed;
 
-        /// <summary>How high one wharf stack goes (the shore pot's tiers; the runtime sets it from the pot data).</summary>
-        public static int ShoreTiers = 5;
+        /// <summary>
+        /// How high one wharf stack goes: the shore pot's tiers (<c>PotStackDef.ShoreTiers</c>), set by the runtime
+        /// from that data. Zero until it is set, and a wharf spot then holds nothing.
+        /// </summary>
+        public static int ShoreTiers;
 
         /// <summary>The spot id of his deck stack aboard the hull <paramref name="hullId"/>: one per hull.</summary>
-        public static string DeckSpotOf(string hullId)
-            => (Def != null && !string.IsNullOrEmpty(Def.DeckSpotId) ? Def.DeckSpotId : "spot.player_deck") + "." +
-               (string.IsNullOrEmpty(hullId) ? "hull" : hullId);
+        public static string DeckSpotOf(string hullId) => DeckSpotOf(Def, hullId);
+
+        /// <summary>The deck spot id <paramref name="def"/> names for the hull <paramref name="hullId"/>.</summary>
+        public static string DeckSpotOf(PlayerPotStacksDef def, string hullId)
+            => (def != null && !string.IsNullOrEmpty(def.DeckSpotId) ? def.DeckSpotId : PlayerPotStacksDef.DefaultDeckSpotId) +
+               "." + (string.IsNullOrEmpty(hullId) ? "hull" : hullId);
 
         /// <summary>The live deck stack of the hull he is skipper of (<see cref="SaveData.ActiveHullId"/>), or null.</summary>
         public static IPotStackSpot ActiveDeck(SaveData save)
@@ -416,9 +469,13 @@ namespace HiddenHarbours.Core
 
         /// <summary>The pots a wharf spot holds: stacks per row x rows x <see cref="ShoreTiers"/>.</summary>
         public static int WharfCapacity(WharfPotStackSpotEntry e)
-            => Mathf.Max(1, e.StacksPerRow) * Mathf.Max(1, e.Rows) * Mathf.Max(1, ShoreTiers);
+            => Mathf.Max(1, e.StacksPerRow) * Mathf.Max(1, e.Rows) * Mathf.Max(0, ShoreTiers);
 
-        /// <summary>The licence's pot allowance, as data (not enforced at a purchase: see the stacks' PR).</summary>
+        /// <summary>
+        /// The licence's pot allowance: how many of his pots may be out of the locker at once. Read where a pot
+        /// leaves the locker for a stack (<see cref="TryBringOut"/>); a purchase is not capped. The tier is data
+        /// (<see cref="PlayerPotStacksDef.LicenceTier"/>): the licence he holds in the save carries no tier yet.
+        /// </summary>
         public static int LicenceCap => Def != null ? Def.LicenceCap : 0;
 
         /// <summary>
@@ -442,13 +499,15 @@ namespace HiddenHarbours.Core
             Def = null;
             _bound = null;
             _state.Seed(null);
-            AboardCounter = null;
+            AboardCounters.Clear();
+            ShoreTiers = 0;
             EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
         }
 
         /// <summary>
-        /// When the current save is not the one the stacks are bound to (a load, a new game), bind to its rows
-        /// and stow the locker's pots onto his wharf spots. Idempotent; cheap when nothing changed.
+        /// When the current save is not the one the stacks are bound to (a load, a new game), bind to its rows.
+        /// A row for a live spot is trimmed to that spot's room (the rest stays in the locker); nothing is stowed.
+        /// Idempotent; cheap when nothing changed.
         /// </summary>
         public static void EnsureBound()
         {
@@ -457,7 +516,20 @@ namespace HiddenHarbours.Core
             _bound = save;
             save.PotStacks ??= new List<PotStackRecord>();
             _state.Seed(save.PotStacks);
-            StowUnplaced(save);
+            _state.CapTo(LiveCapacity);
+        }
+
+        /// <summary>Trim every stack whose spot is live to that spot's room. Called when a spot registers.</summary>
+        public static void CapToLiveSpots()
+        {
+            if (_state.CapTo(LiveCapacity) > 0) NotifyChanged();
+        }
+
+        /// <summary>A live spot's room, or -1 when the spot is not live (its row keeps its count).</summary>
+        private static int LiveCapacity(string spotId)
+        {
+            IPotStackSpot s = PotStackSpots.ById(spotId);
+            return s != null ? s.Capacity : -1;
         }
 
         /// <summary>
@@ -470,7 +542,7 @@ namespace HiddenHarbours.Core
             PotStacksState s = ReferenceEquals(save, _bound) ? _state : null;
             int stacked = s != null ? s.StackedOf(trapDefId) : StackedIn(save, trapDefId);
             int carried = s != null ? s.CarriedOf(trapDefId) : 0;
-            int aboard = AboardCounter != null ? Mathf.Max(0, AboardCounter(trapDefId)) : 0;
+            int aboard = AboardOf(trapDefId);
             return PotLocker.OwnedCount(save, trapDefId) - PotLocker.DeployedCount(save, trapDefId) - stacked - carried - aboard;
         }
 
@@ -483,26 +555,37 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Stow the locker's pots of his stacking trap (<see cref="PlayerPotStacksDef.TrapDefId"/>, the kind the stack
-        /// art draws) onto his wharf spots (<see cref="PlayerPotStacksDef.WharfSpots"/>, in order) while they have
-        /// room. Other kinds (the starter crab pot) keep the locker's behaviour: they are set from the locker as
-        /// before. Returns how many were stowed. Called on every bind (so an older save's unset pots go onto his
-        /// wharf spot) and whenever he comes to own more (<see cref="PotLocker.AddOwned"/>).
+        /// "Bring a pot out": one of his locker pots of the stacking trap (<see cref="PlayerPotStacksDef.TrapDefId"/>,
+        /// the kind the stack art draws) goes onto the wharf spot <paramref name="spot"/>, by his own act. Refused
+        /// on a deck, with none in the locker, at the licence cap (pots out of the locker), on another trap's stack,
+        /// or when the spot is full. Nothing changes on a refusal.
         /// </summary>
-        public static int StowUnplaced(SaveData save)
+        public static PotStackRefusal TryBringOut(SaveData save, IPotStackSpot spot)
         {
-            if (save?.PotStock == null || Def == null || Def.WharfSpots == null || Def.WharfSpots.Length == 0) return 0;
-            if (!ReferenceEquals(save, _bound) || string.IsNullOrEmpty(Def.TrapDefId)) return 0;
-            int free = Unplaced(save, Def.TrapDefId), stowed = 0;
-            foreach (WharfPotStackSpotEntry spot in Def.WharfSpots)
-            {
-                if (free <= 0) break;
-                int n = _state.AddDirect(spot.SpotId, Def.TrapDefId, free, WharfCapacity(spot));
-                free -= n;
-                stowed += n;
-            }
-            if (stowed > 0) NotifyChanged();
-            return stowed;
+            PotStackRefusal why = CanBringOut(save, spot, out string trap, out int unplaced, out int outOfLocker);
+            if (why != PotStackRefusal.None) return why;
+            why = State.TryBringOut(spot.SpotId, trap, spot.Capacity, unplaced, outOfLocker, LicenceCap);
+            if (why == PotStackRefusal.None) NotifyChanged();
+            return why;
+        }
+
+        /// <summary>Would <see cref="TryBringOut"/> succeed here? Changes nothing.</summary>
+        public static PotStackRefusal CanBringOut(SaveData save, IPotStackSpot spot)
+            => CanBringOut(save, spot, out _, out _, out _);
+
+        private static PotStackRefusal CanBringOut(SaveData save, IPotStackSpot spot, out string trap, out int unplaced,
+                                                   out int outOfLocker)
+        {
+            trap = Def != null ? Def.TrapDefId : "";
+            unplaced = 0;
+            outOfLocker = 0;
+            if (save == null || spot == null || !spot.IsLive || spot.IsDeck || string.IsNullOrEmpty(trap))
+                return PotStackRefusal.NoSpot;
+            PotStacksState s = State;   // bound to the save first
+            if (!ReferenceEquals(save, _bound)) return PotStackRefusal.NoSpot;
+            unplaced = Unplaced(save, trap);
+            outOfLocker = PotLocker.OwnedCount(save, trap) - Mathf.Max(0, unplaced);
+            return s.CanBringOut(spot.SpotId, trap, spot.Capacity, unplaced, outOfLocker, LicenceCap);
         }
 
         /// <summary>
@@ -532,14 +615,19 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// A pot of <paramref name="trapDefId"/> hauled and kept aboard for good: onto <paramref name="deck"/>'s
-        /// stack when it has room (it stops weighing as the worked pot the same moment it weighs in the stack),
-        /// else it is simply his again in the locker. True when it went onto the stack.
+        /// A pot of <paramref name="trapDefId"/> hauled and kept aboard for good, called once it is off the bottom
+        /// and no longer worked: onto <paramref name="deck"/>'s stack when it is the stack's own trap
+        /// (<see cref="PlayerPotStacksDef.TrapDefId"/>) and the deck has room, else it is simply his again in the
+        /// locker. Refused when <paramref name="save"/> is not the save the stacks are bound to, or when no owned pot
+        /// of that kind is left in the locker to put there (stacked plus set may never exceed owned). True when it
+        /// went onto the stack.
         /// </summary>
-        public static bool ReturnFromWork(string trapDefId, IPotStackSpot deck)
+        public static bool ReturnFromWork(SaveData save, string trapDefId, IPotStackSpot deck)
         {
-            if (deck == null || !deck.IsLive) return false;
-            if (State.AddDirect(deck.SpotId, trapDefId, 1, deck.Capacity) <= 0) return false;
+            if (save == null || deck == null || !deck.IsLive || Def == null || trapDefId != Def.TrapDefId) return false;
+            PotStacksState s = State;   // bound to the save first
+            if (!ReferenceEquals(save, _bound) || Unplaced(save, trapDefId) < 1) return false;
+            if (s.AddDirect(deck.SpotId, trapDefId, 1, deck.Capacity) <= 0) return false;
             NotifyChanged();
             return true;
         }
@@ -581,14 +669,17 @@ namespace HiddenHarbours.Core
             });
         }
 
-        /// <summary>The pots spot <paramref name="spotId"/> holds: a live spot's own, else a wharf entry's, else no limit.</summary>
+        /// <summary>
+        /// The pots spot <paramref name="spotId"/> holds: a live spot's own, else a wharf entry's, else (a deck that is
+        /// not live) the count it already holds, so a save never writes it above what was read.
+        /// </summary>
         public static int CapacityOf(string spotId)
         {
             IPotStackSpot s = PotStackSpots.ById(spotId);
             if (s != null) return s.Capacity;
             if (Def?.WharfSpots != null)
                 foreach (WharfPotStackSpotEntry e in Def.WharfSpots) if (e.SpotId == spotId) return WharfCapacity(e);
-            return int.MaxValue;
+            return _state.CountAt(spotId);
         }
 
         /// <summary>A plain sentence for a refusal, for the toast.</summary>
@@ -600,6 +691,7 @@ namespace HiddenHarbours.Core
             PotStackRefusal.Empty => "No pots left on this stack.",
             PotStackRefusal.NothingCarried => "You have no pot in hand.",
             PotStackRefusal.NoSpot => "Nowhere to stack a pot here.",
+            PotStackRefusal.NoneInLocker => "No pots left in the locker.",
             _ => "",
         };
     }
@@ -614,11 +706,38 @@ namespace HiddenHarbours.Core
         /// A null row, a row with no spot or trap id, or a count that is not above zero is dropped. A second row for
         /// a spot already seen is merged into the first when it is the same trap and dropped when it is not. Then
         /// no kind may have more pots stacked than he owns and has not set (owned less set): the excess is taken off
-        /// the last rows first. Ids are never rewritten and the remaining rows keep their order.
+        /// the last rows first. Ids are never rewritten and the remaining rows keep their order. When
+        /// <paramref name="knownCapacity"/> is given, a row whose spot it knows (zero or more) is also trimmed to that
+        /// room; the trimmed pots stay owned and count as in the locker.
         /// </summary>
-        public static void Heal(SaveData save)
+        public static void Heal(SaveData save, Func<string, int> knownCapacity = null)
         {
             if (save == null) return;
+            HealRows(save);
+            if (knownCapacity != null) Cap(save.PotStacks, knownCapacity);
+        }
+
+        /// <summary>
+        /// Trim each row to <paramref name="knownCapacity"/> of its spot when that is zero or more; a negative value
+        /// (the spot is not known) leaves the row as it is. Returns how many pots were trimmed.
+        /// </summary>
+        public static int Cap(List<PotStackRecord> rows, Func<string, int> knownCapacity)
+        {
+            if (rows == null || knownCapacity == null) return 0;
+            int trimmed = 0;
+            foreach (PotStackRecord r in rows)
+            {
+                if (r == null) continue;
+                int cap = knownCapacity(r.SpotId);
+                if (cap < 0 || r.Count <= cap) continue;
+                trimmed += r.Count - cap;
+                r.Count = cap;
+            }
+            return trimmed;
+        }
+
+        private static void HealRows(SaveData save)
+        {
             save.PotStacks ??= new List<PotStackRecord>();
             List<PotStackRecord> rows = save.PotStacks;
             var first = new Dictionary<string, PotStackRecord>(StringComparer.Ordinal);

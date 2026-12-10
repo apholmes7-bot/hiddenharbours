@@ -171,7 +171,7 @@ namespace HiddenHarbours.Tests.EditMode
             _save.BaitStock.Add(new BaitStock("bait.herring", 2));
             var svc = MakeService();
 
-            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out PlacedTrap placed);
+            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out PlacedTrap placed);
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed, result);
             Assert.IsNotNull(placed, "the live trap was returned");
@@ -187,7 +187,7 @@ namespace HiddenHarbours.Tests.EditMode
             _terrain.Elevation = 2f;   // depth 2 m < 3 → too shoal
             var svc = MakeService();
 
-            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out PlacedTrap placed);
+            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out PlacedTrap placed);
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.TooShallow, result);
             Assert.IsNull(placed);
@@ -202,7 +202,7 @@ namespace HiddenHarbours.Tests.EditMode
             // Deep water, but the locker is empty of herring.
             var svc = MakeService();
 
-            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out PlacedTrap placed);
+            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out PlacedTrap placed);
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoBait, result);
             Assert.IsNull(placed);
@@ -220,7 +220,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(TrapPlacement.IsDeepEnough(depth, _trap.MinSoakDepthMeters));
             Assert.IsFalse(TrapPlacement.CanPlaceAt(_trap, _env, _terrain, _clock.Seconds, Vector2.zero));
             Assert.AreNotEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out var placed));
+                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out var placed));
             Assert.IsNull(placed);
             Assert.AreEqual(0, svc.Live.Count);
             Assert.AreEqual(0, _save.PlacedTraps.Count);
@@ -247,7 +247,7 @@ namespace HiddenHarbours.Tests.EditMode
             PlacedTrap placed;
             var result = prebaited
                 ? svc.TryPlacePreBaited(_trap, _bait, Vector2.zero, "region.st_peters", out placed)
-                : svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out placed);
+                : svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out placed);
             Assert.AreEqual(PlacedTrapService.PlaceResult.TooDeep, result);
             Assert.IsNull(placed);
             Assert.AreEqual(0, svc.Live.Count);
@@ -276,7 +276,7 @@ namespace HiddenHarbours.Tests.EditMode
             PlacedTrap placed;
             var result = prebaited
                 ? svc.TryPlacePreBaited(_trap, loaded, Vector2.zero, "region.st_peters", out placed)
-                : svc.TryPlaceGated(_trap, loaded, Vector2.zero, "region.st_peters", out placed);
+                : svc.TryPlaceGated(_trap, loaded, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out placed);
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoBait, result);
             Assert.IsNull(placed);
             Assert.AreEqual(0, svc.Live.Count);
@@ -291,7 +291,7 @@ namespace HiddenHarbours.Tests.EditMode
             _trap.RequiredBaitId = "";
             var svc = MakeService();
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, null, Vector2.zero, "region.st_peters", out var placed));
+                svc.TryPlaceGated(_trap, null, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out var placed));
             Assert.IsNotNull(placed);
             Assert.AreEqual("", placed.BaitId);
             Assert.AreEqual(1, _save.PlacedTraps.Count);

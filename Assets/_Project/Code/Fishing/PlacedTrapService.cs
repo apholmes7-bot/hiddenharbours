@@ -60,7 +60,6 @@ namespace HiddenHarbours.Fishing
         public void SetAboardPotCounter(System.Func<string, int> counter)
         {
             _aboardPotCounter = counter;
-            PlayerPotStacks.AboardCounter = counter;   // the stacks' one tally counts the worked pot too
         }
 
         /// <summary>Pots of <paramref name="trapDefId"/> currently ABOARD (the transient deck pot).
@@ -172,11 +171,11 @@ namespace HiddenHarbours.Fishing
         /// phrase the "too shoal to set here" / "no bait" prompt. Reads the deterministic water level +
         /// terrain through Core (<see cref="GameServices"/>), so the gate matches the SAME depth the
         /// walkability/boat-cross/shader read (rule 5). <paramref name="placedTrap"/> is the live trap on
-        /// success, else null. <paramref name="actorKey"/> is the save key of the player setting it (empty = the local
-        /// player, the SavePlayerKeys convention): a pot in HIS arms can go over the side.
+        /// success, else null. <paramref name="actorKey"/> is the save key of the player setting it (his
+        /// <c>CarryHands.SaveKey</c>), always given by the caller: only a pot in HIS arms can go over the side.
         /// </summary>
         public PlaceResult TryPlaceGated(TrapDef trapDef, BaitDef bait, Vector2 position, string regionId,
-                                         out PlacedTrap placedTrap, string actorKey = "")
+                                         string actorKey, out PlacedTrap placedTrap)
         {
             placedTrap = null;
             if (trapDef == null) { Debug.LogWarning("[PlacedTrapService] No trap def to place."); return PlaceResult.NoTrap; }
@@ -307,7 +306,7 @@ namespace HiddenHarbours.Fishing
             // room, else it is his again in the locker's remainder. Never both.
             SaveData save = GameServices.Save?.Current;
             if (PlayerPotStacks.Def != null && save != null && !string.IsNullOrEmpty(trapId))
-                PlayerPotStacks.ReturnFromWork(trapId, PlayerPotStacks.ActiveDeck(save));
+                PlayerPotStacks.ReturnFromWork(save, trapId, PlayerPotStacks.ActiveDeck(save));
             return true;
         }
 

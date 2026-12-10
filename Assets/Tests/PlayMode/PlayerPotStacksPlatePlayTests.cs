@@ -30,9 +30,27 @@ namespace HiddenHarbours.Tests.PlayMode
         private bool _npcAutoWas, _autoWas;
         private PlayerPotStacksDef _def;
 
+        private ISaveService _saveWas;
+        private bool _swappedSave;
+
+        /// <summary>An in-memory save for one plate: nothing is ever written.</summary>
+        private sealed class PlateSave : ISaveService
+        {
+            public PlateSave(SaveData data) { Current = data; }
+            public SaveData Current { get; }
+            public bool GetFlag(string key) => false;
+            public void SetFlag(string key, bool value) { }
+            public void Save() { }
+        }
+
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (_swappedSave)
+            {
+                GameServices.Save = _saveWas;
+                _swappedSave = false;
+            }
             PlayerPotStacks.State.Seed(null);
             PlayerPotStacksRuntime.End();
             if (_def != null) Object.Destroy(_def);
@@ -91,37 +109,46 @@ namespace HiddenHarbours.Tests.PlayMode
             WharfPotStackSpotEntry entry = _def.WharfSpots[0];
             WharfPotStackSpot wharf = PlayerPotStacksRuntime.SpawnWharf(entry, NpcPotStacks.Pot, default);
             var view = wharf.GetComponent<PlayerPotStackPresenter>();
-            var source = new Loft(60);
-            PlayerPotStacks.State.Seed(new[] { new PotStackRecord(source.SpotId, Lobster, 60) });
             Assert.AreEqual(40, wharf.Capacity, "his spot holds 40");
             Assert.AreEqual(40, PlayerPotStacks.WharfCapacity(entry), "the data's count agrees with the spot's");
+
+            // A save held in memory for this plate only (never written anywhere): he owns 45 lobster pots, all in
+            // the locker, none set and none stacked. The top licence tier, so the 40-pot spot fills under the cap.
+            SaveData save = SaveMigration.NewGame();
+            save.PotStock ??= new List<PotStock>();
+            save.PotStock.RemoveAll(p => p.TrapDefId == Lobster);
+            save.PotStock.Add(new PotStock(Lobster, 45));
+            _saveWas = GameServices.Save;
+            _swappedSave = true;
+            GameServices.Save = new PlateSave(save);
+            _def.LicenceTier = _def.LicenceTierPots.Length - 1;
+            Assert.AreEqual(45, PlayerPotStacks.Unplaced(save, Lobster), "45 in the locker, none stacked");
+
+            // He stands at his spot with his hands free: the one thing offered is to bring a pot out of the locker.
+            hands.transform.position = wharf.WorldPosition;
+            Assert.AreEqual(PotStackHands.BringOutLabel, hands.VerbLabel, "at an empty spot: bring a pot out");
+            Assert.IsTrue(hands.IsAvailable);
+            hands.Interact(default(InteractActor));
+            Assert.AreEqual(1, PlayerPotStacks.State.CountAt(wharf.SpotId), "one press, one pot out of the locker");
+            Assert.AreEqual(2, hands.ActionCount, "with a pot on the stack he can also take one");
+
             Vector2 at = wharf.WorldPosition + new Vector2(0f, 0.6f);
             int frame = 0;
             foreach (int target in new[] { 3, 17, 40 })
             {
                 while (PlayerPotStacks.State.CountAt(wharf.SpotId) < target)
-                {
-                    Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(source));
-                    Assert.AreEqual(PotStackRefusal.None, hands.TryStackHeld(wharf));
-                }
-                if (target < 40)
-                {
-                    // He has the next one in his arms, standing at the stack.
-                    Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(source));
-                    hands.transform.position = wharf.WorldPosition + new Vector2(0.4f, -1.3f);
-                }
+                    Assert.AreEqual(PotStackRefusal.None, hands.TryBringOut(wharf), "bring a pot out");
+                hands.transform.position = wharf.WorldPosition + new Vector2(0.4f, -1.3f);
                 yield return null;
                 yield return null;
                 Assert.AreEqual(target, view.Shown, "drawn as counted");
-                Debug.Log($"[{PlateDir}] wharf {target}/{wharf.Capacity}, carried {PlayerPotStacks.State.Carried}");
+                Debug.Log($"[{PlateDir}] wharf {target}/{wharf.Capacity} brought out of the locker, {PlayerPotStacks.Unplaced(save, Lobster)} left in it");
                 yield return Frame(at);
                 SaveCrop($"wharf-{frame++}-{target}.png", _stage.Capture(), at, 12f, 7f);
-                if (target < 40) Assert.AreEqual(PotStackRefusal.None, hands.TryStackHeld(wharf));
             }
-            Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(source));
-            Assert.AreEqual(PotStackRefusal.SpotFull, hands.TryStackHeld(wharf));
-            Assert.AreEqual(PotStackRefusal.None, hands.TryStackHeld(source));
-            Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(wharf), "and he can take one back off");
+            Assert.AreEqual(PotStackRefusal.SpotFull, hands.TryBringOut(wharf), "a full spot takes no more");
+            Assert.AreEqual(5, PlayerPotStacks.Unplaced(save, Lobster), "the other five stay in the locker");
+            Assert.AreEqual(PotStackRefusal.None, hands.TryTakeOne(wharf), "and he can take one off");
             Assert.AreEqual(39, PlayerPotStacks.State.CountAt(wharf.SpotId));
 
             // The pot in his arms is drawn with the trap mesh, between both hands, and turns with him.

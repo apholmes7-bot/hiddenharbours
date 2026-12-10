@@ -288,7 +288,9 @@ namespace HiddenHarbours.Fishing
         /// without this a pot brought aboard would sit dead until the next mode transition.</summary>
         public void SeedDeckGate(bool onDeck) => _onDeck = onDeck;
 
-        private void OnGameLoaded(GameLoaded _) => AutoResolvePot();
+        // A load squares away the previous session's pot, but that pot is not one of the loaded save's: it is
+        // never put onto a stack of the new save.
+        private void OnGameLoaded(GameLoaded _) => AutoResolvePot(returnToStack: false);
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => AutoResolvePot();
 
@@ -306,7 +308,9 @@ namespace HiddenHarbours.Fishing
             // count against the fresh-set stock gate (available = owned − deployed − ABOARD). Register
             // this controller as the service's aboard source (same-module wiring; the method reference
             // allocates once here, never per query).
-            if (_service != null) _service.SetAboardPotCounter(CountAboardOf);
+            _countAboard ??= CountAboardOf;
+            if (_service != null) _service.SetAboardPotCounter(_countAboard);
+            PlayerPotStacks.AddAboardCounter(_countAboard);   // the stacks' tally sums every deck being worked
 
             // The pot aboard is part of the boat's load (Core ILoadAboard on the boat root; Boats owns it).
             // A re-configure onto another boat moves the contribution with it.
@@ -332,7 +336,11 @@ namespace HiddenHarbours.Fishing
         {
             if (_loadLedger != null) _loadLedger.RemoveSource(this);
             _loadLedger = null;
+            if (_countAboard != null) PlayerPotStacks.RemoveAboardCounter(_countAboard);
         }
+
+        private System.Func<string, int> _countAboard;
+        private SaveData _potSave;
 
         /// <summary>How many pots of <paramref name="trapDefId"/> are ABOARD this deck right now:
         /// 1 while the hauled pot of that kind rides the deck, else 0 (one deck pot at a time by
@@ -359,6 +367,7 @@ namespace HiddenHarbours.Fishing
             _pot = new DeckPot(trap.Trap, trap.Trap.DeckWork, trap.InstanceId,
                                trap.PlacementGameTimeSeconds, trap.WorldSeed, catchItems,
                                trap.RegionId, haulDate);
+            _potSave = GameServices.Save?.Current;   // the save this pot belongs to (a load never takes it into another)
             EnsureLoadLedger();   // the pot now weighs: make sure the boat is counting it
             _holdSeconds = 0f;
             _recoilLeft = 0f;
@@ -417,9 +426,12 @@ namespace HiddenHarbours.Fishing
         /// through the unchanged <see cref="FishCaught"/> land path; ONE summary toast, nothing silent.
         /// Safe to call any time (no-op without a pot). Public so tests and teardown paths can drive it.
         /// </summary>
-        public void AutoResolvePot()
+        public void AutoResolvePot() => AutoResolvePot(returnToStack: true);
+
+        private void AutoResolvePot(bool returnToStack)
         {
             if (_pot == null) return;
+            SaveData potSave = _potSave;
             string trapId = _pot.Trap != null ? _pot.Trap.Id : "";
             var landed = new List<CatchItem>(_pot.Animals.Count);   // event-time alloc, never per frame
             var released = new List<CatchItem>();                     // event-time alloc, never per frame
@@ -438,9 +450,11 @@ namespace HiddenHarbours.Fishing
             // Brought back for good: the worked pot stops weighing (ClearPot) and the same pot goes onto the deck
             // stack of the boat he skippers when it has room, else it is his again in the locker's remainder. One
             // pot, one place, never weighed twice (PlayerPotStacks).
+            // Only into the save the pot came aboard under: a load in between leaves it out of the new save.
             SaveData stackSave = GameServices.Save?.Current;
-            if (PlayerPotStacks.Def != null && stackSave != null && !string.IsNullOrEmpty(trapId))
-                PlayerPotStacks.ReturnFromWork(trapId, PlayerPotStacks.ActiveDeck(stackSave));
+            if (returnToStack && PlayerPotStacks.Def != null && stackSave != null && ReferenceEquals(stackSave, potSave) &&
+                !string.IsNullOrEmpty(trapId))
+                PlayerPotStacks.ReturnFromWork(stackSave, trapId, PlayerPotStacks.ActiveDeck(stackSave));
             // The cozy square-away is not a toss: ClearPot published the moment, and this follows it with
             // the honest idle so the deck does not sit showing a throw that nobody made.
             PublishBeat();

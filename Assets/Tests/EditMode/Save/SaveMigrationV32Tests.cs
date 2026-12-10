@@ -11,9 +11,11 @@ namespace HiddenHarbours.Tests.EditMode
     /// v31 -> v32: THE PLAYER'S POT STACKS (one bump for one list). Pins the obligations of a schema bump: a real v31
     /// file loads as v32 with no stack rows and nothing else in it moves; a v32 file round-trips byte for byte; the rows
     /// come back exactly; the load repair is asset-free and idempotent and never lets the rows hold more pots than he
-    /// owns and has not set. Then the one tally: an older save's owned, unset pots go onto his wharf spot at the first
-    /// load, a pot in his arms at a save is written back on its stack, a bought pot goes onto his wharf spot, a set pot
-    /// comes off his deck stack and a pot brought back for good goes onto it, never counted twice.
+    /// owns and has not set. Then the one tally: an older save and a purchase leave every pot in the locker, settable as
+    /// before; a pot reaches a stack only by his own act ("Bring a pot out", capped by the licence); a pot in his arms at a
+    /// save is written back on its stack; a set pot comes off his deck stack and a lobster pot brought back for good goes
+    /// onto it, never counted twice, never into another save, and never a crab pot; a deck row is trimmed to its room once
+    /// the deck is known.
     /// </summary>
     public class SaveMigrationV32Tests
     {
@@ -156,7 +158,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Wharf, loaded.PotStacks[0].SpotId);
             Assert.AreEqual(Lobster, loaded.PotStacks[0].TrapDefId);
             Assert.AreEqual(7, loaded.PotStacks[0].Count);
-            Assert.AreEqual("spot.player_deck." + Hull, loaded.PotStacks[1].SpotId);
+            Assert.AreEqual(PlayerPotStacks.DeckSpotOf(null, Hull), loaded.PotStacks[1].SpotId);
             Assert.AreEqual(3, loaded.PotStacks[1].Count);
         }
 
@@ -216,29 +218,71 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- 4. one tally -------------------------------------------------------------------------------
 
         [Test]
-        public void AnOlderSave_FirstLoad_PutsHisOwnedUnsetPotsOnHisWharfSpot_AndTheCrabPotStaysInTheLocker()
+        public void AnOlderSave_FirstLoad_KeepsEveryUnsetPotInTheLocker_SettableAsBefore()
         {
             SaveData save = Play(SaveSerialization.FromJson(V31File));
-            Assert.AreEqual(10, PlayerPotStacks.State.CountAt(Wharf), "12 owned less 2 set");
-            Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster), "every lobster pot is somewhere");
-            Assert.AreEqual(1, PlayerPotStacks.Unplaced(save, Crab), "the starter crab pot is set from the locker as before");
-            Assert.AreEqual(12, PotLocker.OwnedCount(save, Lobster), "owned is unchanged: one tally");
+            Spot(Wharf, false, PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]), new Vector2(205f, 4f));
+            Assert.AreEqual(0, PlayerPotStacks.State.CountAt(Wharf), "nothing is stowed at a load");
+            Assert.AreEqual(10, PlayerPotStacks.Unplaced(save, Lobster), "12 owned less 2 set, all in the locker");
+            Assert.AreEqual(1, PlayerPotStacks.Unplaced(save, Crab));
+            Assert.AreEqual(PotSetSource.Locker, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me), "set from the locker, from any boat");
             PlayerPotStacks.WriteTo(save);
-            Assert.AreEqual(1, save.PotStacks.Count);
+            Assert.AreEqual(0, save.PotStacks.Count, "the next save writes no stack he did not build");
+            Play(SaveSerialization.FromJson(SaveSerialization.ToJson(save)));
+            Assert.AreEqual(0, PlayerPotStacks.State.CountAt(Wharf), "nor does a reload stow anything");
+        }
+
+        [Test]
+        public void ABoughtPot_StaysInTheLocker_AsBefore()
+        {
+            SaveData save = Play(SaveMigration.NewGame());
+            Spot(Wharf, false, PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]), new Vector2(205f, 4f));
+            PotLocker.AddOwned(save, Lobster, 3);
+            Assert.AreEqual(0, PlayerPotStacks.State.CountAt(Wharf), "a purchase stows nothing");
+            Assert.AreEqual(3, PlayerPotStacks.Unplaced(save, Lobster));
+            Assert.AreEqual(PotSetSource.Locker, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me));
+        }
+
+        [Test]
+        public void BringAPotOut_TakesOneLockerPotOntoHisWharfSpot_UntilTheLockerIsEmpty()
+        {
+            SaveData save = Play(SaveSerialization.FromJson(V31File));
+            IPotStackSpot wharf = Spot(Wharf, false, PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]), new Vector2(205f, 4f));
+            BringOut(wharf, 10);
+            Assert.AreEqual(10, PlayerPotStacks.State.CountAt(Wharf));
+            Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster));
+            Assert.AreEqual(12, PotLocker.OwnedCount(save, Lobster), "owned is unchanged: one tally");
+            Assert.AreEqual(PotStackRefusal.NoneInLocker, PlayerPotStacks.TryBringOut(save, wharf), "the locker is empty");
+            Assert.AreEqual(10, PlayerPotStacks.State.CountAt(Wharf));
+            PlayerPotStacks.WriteTo(save);
             Assert.AreEqual(10, save.PotStacks[0].Count, "and the next save keeps them there");
         }
 
         [Test]
-        public void ABoughtPot_GoesOntoHisWharfSpot_ThenIntoTheLockerWhenTheSpotIsFull()
+        public void BringAPotOut_IsRefusedOnADeck_AndOnAnotherSave()
         {
-            SaveData save = Play(SaveMigration.NewGame());
-            int cap = PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]);
-            PotLocker.AddOwned(save, Lobster, 1);
-            Assert.AreEqual(1, PlayerPotStacks.State.CountAt(Wharf));
-            PotLocker.AddOwned(save, Lobster, cap);
-            Assert.AreEqual(cap, PlayerPotStacks.State.CountAt(Wharf), "full");
-            Assert.AreEqual(1, PlayerPotStacks.Unplaced(save, Lobster), "the one that does not fit is his, in the locker");
-            Assert.AreEqual(PotSetSource.Locker, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me), "and settable from there, as before");
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.ActiveHullId = Hull;
+            Play(save);
+            IPotStackSpot deck = Spot(PlayerPotStacks.DeckSpotOf(Hull), true, 8, new Vector2(212f, 1f));
+            IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
+            Assert.AreEqual(PotStackRefusal.NoSpot, PlayerPotStacks.TryBringOut(save, deck), "only at his wharf spot");
+            Assert.AreEqual(PotStackRefusal.NoSpot, PlayerPotStacks.TryBringOut(SaveMigration.NewGame(), wharf), "not the save he plays");
+            Assert.AreEqual(0, PlayerPotStacks.State.StackedPots);
+        }
+
+        [Test]
+        public void BringAPotOut_StopsAtTheLicenceCap_CountedOverEveryPotOutOfTheLocker()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.PotStock[0] = new PotStock(Lobster, 45);
+            Play(save);
+            Assert.AreEqual(40, PlayerPotStacks.LicenceCap, "tier 0");
+            IPotStackSpot wharf = Spot(Wharf, false, 100, new Vector2(205f, 4f));
+            BringOut(wharf, 38);   // 2 set + 38 stacked = 40 out of the locker
+            Assert.AreEqual(PotStackRefusal.LicenceCap, PlayerPotStacks.TryBringOut(save, wharf));
+            Assert.AreEqual(38, PlayerPotStacks.State.CountAt(Wharf));
+            Assert.AreEqual(5, PlayerPotStacks.Unplaced(save, Lobster), "the rest stay his, in the locker");
         }
 
         [Test]
@@ -246,6 +290,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             SaveData save = Play(SaveSerialization.FromJson(V31File));
             IPotStackSpot wharf = Spot(Wharf, false, PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]), new Vector2(205f, 4f));
+            BringOut(wharf, 10);
             Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
             PlayerPotStacks.WriteTo(save);
             Assert.AreEqual(10, save.PotStacks[0].Count, "written back where it came from");
@@ -272,7 +317,7 @@ namespace HiddenHarbours.Tests.EditMode
             List<PotStackRecord> none = s.SaveRows(id => id == "a" ? 3 : 1, (from, id) => dist[id]);
             int total = 0;
             foreach (PotStackRecord r in none) total += r.Count;
-            Assert.AreEqual(5, total, "nowhere fits: left out of the rows, still owned, stowed again at the next load");
+            Assert.AreEqual(5, total, "nowhere fits: left out of the rows, still owned, in the locker after a load");
         }
 
         [Test]
@@ -284,6 +329,7 @@ namespace HiddenHarbours.Tests.EditMode
             string deckId = PlayerPotStacks.DeckSpotOf(Hull);
             IPotStackSpot deck = Spot(deckId, true, 8, new Vector2(212f, 1f));
             IPotStackSpot wharf = Spot(Wharf, false, PlayerPotStacks.WharfCapacity(_def.WharfSpots[0]), new Vector2(205f, 4f));
+            BringOut(wharf, 10);
             for (int i = 0; i < 3; i++)
             {
                 Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
@@ -291,7 +337,8 @@ namespace HiddenHarbours.Tests.EditMode
             }
             Assert.AreSame(deck, PlayerPotStacks.ActiveDeck(save));
             int aboard = 0;
-            PlayerPotStacks.AboardCounter = id => id == Lobster ? aboard : 0;
+            Func<string, int> counter = id => id == Lobster ? aboard : 0;
+            PlayerPotStacks.AddAboardCounter(counter);
 
             PotSetSource from = PlayerPotStacks.SetSourceFor(save, Lobster, deck, Me);
             Assert.AreEqual(PotSetSource.DeckStack, from);
@@ -304,22 +351,50 @@ namespace HiddenHarbours.Tests.EditMode
             save.PlacedTraps.RemoveAll(t => t.InstanceId == "trap.3");
             aboard = 1;
             Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster));
+            Assert.IsFalse(PlayerPotStacks.ReturnFromWork(save, Lobster, deck), "still the worked pot: nothing to put on the stack");
             Assert.AreEqual(2, PlayerPotStacks.State.CountAt(deckId), "the worked pot is not in the stack");
             // Brought back for good: it stops being the worked pot and goes onto the stack in the same breath.
             aboard = 0;
-            Assert.IsTrue(PlayerPotStacks.ReturnFromWork(Lobster, deck));
+            Assert.IsTrue(PlayerPotStacks.ReturnFromWork(save, Lobster, deck));
             Assert.AreEqual(3, PlayerPotStacks.State.CountAt(deckId));
             Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster), "one pot, one place");
+            Assert.IsFalse(PlayerPotStacks.ReturnFromWork(save, Lobster, deck), "a second return would make a pot: refused");
+            Assert.AreEqual(3, PlayerPotStacks.State.CountAt(deckId));
+        }
+
+        [Test]
+        public void ACrabPotHauledForGood_GoesToTheLocker_NeverOntoTheLobsterDeckStack()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.ActiveHullId = Hull;
+            Play(save);
+            IPotStackSpot deck = Spot(PlayerPotStacks.DeckSpotOf(Hull), true, 8, new Vector2(212f, 1f));
+            Assert.AreEqual(1, PlayerPotStacks.Unplaced(save, Crab), "the crab pot, just hauled, is in the locker");
+            Assert.IsFalse(PlayerPotStacks.ReturnFromWork(save, Crab, deck), "only the stack's own trap goes onto it");
+            Assert.AreEqual(0, PlayerPotStacks.State.CountAt(deck.SpotId));
+            Assert.AreEqual(1, PlayerPotStacks.Unplaced(save, Crab), "still his, in the locker");
+        }
+
+        [Test]
+        public void AReturnIntoAnotherSave_IsRefused()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.ActiveHullId = Hull;
+            Play(save);
+            IPotStackSpot deck = Spot(PlayerPotStacks.DeckSpotOf(Hull), true, 8, new Vector2(212f, 1f));
+            SaveData earlier = SaveSerialization.FromJson(V31File);
+            Assert.IsFalse(PlayerPotStacks.ReturnFromWork(earlier, Lobster, deck), "a previous session's pot is not this save's");
+            Assert.AreEqual(0, PlayerPotStacks.State.CountAt(deck.SpotId));
         }
 
         [Test]
         public void APotOnHisWharfStack_CannotBeSetFromTheBoat()
         {
             SaveData save = Play(SaveSerialization.FromJson(V31File));
-            Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster));
+            IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
+            BringOut(wharf, 10);
             Assert.AreEqual(PotSetSource.None, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me),
                 "all ten stand ashore: he must carry one aboard or stack them on his deck first");
-            IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
             PlayerPotStacks.TryTake(wharf, Me, out _);
             Assert.AreEqual(PotSetSource.Carried, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me), "one carried aboard can go over");
             PlayerPotStacks.TakeForSet(save, Lobster, null, PotSetSource.Carried, Me);
@@ -327,10 +402,29 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TwoCarriers_EachSetOnlyFromTheirOwnArms()
+        {
+            SaveData save = Play(SaveSerialization.FromJson(V31File));
+            IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
+            BringOut(wharf, 10);
+            Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
+            Assert.AreEqual(PotSetSource.Carried, PlayerPotStacks.SetSourceFor(save, Lobster, null, Me));
+            Assert.AreEqual(PotSetSource.None, PlayerPotStacks.SetSourceFor(save, Lobster, null, Friend),
+                "his pot is not hers to set, and none is left in the locker");
+            Assert.AreEqual(PotSetSource.None, PlayerPotStacks.SetSourceFor(save, Lobster, null, ""),
+                "an empty key is nobody's arms");
+            Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Friend, out _));
+            PlayerPotStacks.TakeForSet(save, Lobster, null, PotSetSource.Carried, Friend);
+            Assert.AreEqual(1, PlayerPotStacks.State.CarriedBy(Me).Count, "her set leaves his arms alone");
+            Assert.AreEqual(0, PlayerPotStacks.State.CarriedBy(Friend).Count);
+        }
+
+        [Test]
         public void TwoPlayers_EachCarryTheirOwnPot_AndASaveWritesBothBack()
         {
             SaveData save = Play(SaveSerialization.FromJson(V31File));
             IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
+            BringOut(wharf, 10);
             Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Me, out _));
             Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryTake(wharf, Friend, out _));
             Assert.AreEqual(1, PlayerPotStacks.State.CarriedBy(Me).Count, "his pot is his");
@@ -342,6 +436,59 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, PlayerPotStacks.State.CarriedBy(Me).Count, "her stacking leaves his arms alone");
             Assert.AreEqual(PotStackRefusal.NothingCarried, PlayerPotStacks.TryStack(wharf, Friend), "she has nothing left to stack");
         }
+
+        [Test]
+        public void TwoDecksWorkedAtOnce_BothCount()
+        {
+            SaveData save = Play(SaveSerialization.FromJson(V31File));
+            Func<string, int> one = id => id == Lobster ? 1 : 0, other = id => id == Lobster ? 1 : 0;
+            PlayerPotStacks.AddAboardCounter(one);
+            PlayerPotStacks.AddAboardCounter(other);
+            PlayerPotStacks.AddAboardCounter(one);
+            Assert.AreEqual(2, PlayerPotStacks.AboardOf(Lobster), "summed, not the last one registered; one source counted once");
+            Assert.AreEqual(8, PlayerPotStacks.Unplaced(save, Lobster));
+            PlayerPotStacks.RemoveAboardCounter(one);
+            Assert.AreEqual(1, PlayerPotStacks.AboardOf(Lobster));
+        }
+
+        // ---- 5. a deck's room ---------------------------------------------------------------------------
+
+        [Test]
+        public void ADeckRow_IsTrimmedToTheDeckOnceKnown_TheRestStaysInTheLocker()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.PotStacks.Add(new PotStackRecord(PlayerPotStacks.DeckSpotOf(Hull), Lobster, 10));
+            Play(save);
+            Assert.AreEqual(10, PlayerPotStacks.State.CountAt(PlayerPotStacks.DeckSpotOf(Hull)), "a deck not live keeps its row");
+            Assert.AreEqual(10, PlayerPotStacks.CapacityOf(PlayerPotStacks.DeckSpotOf(Hull)), "and is never written above what was read");
+            Spot(PlayerPotStacks.DeckSpotOf(Hull), true, 8, new Vector2(212f, 1f));
+            Assert.AreEqual(8, PlayerPotStacks.State.CountAt(PlayerPotStacks.DeckSpotOf(Hull)), "the deck holds 8");
+            Assert.AreEqual(2, PlayerPotStacks.Unplaced(save, Lobster), "the overflow is in the locker, not lost");
+            PlayerPotStacks.WriteTo(save);
+            Assert.AreEqual(8, save.PotStacks[0].Count);
+        }
+
+        [Test]
+        public void Repair_TrimsARowToAKnownRoom_AndLeavesAnUnknownSpotAlone()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.PotStacks.Add(new PotStackRecord("deck.known", Lobster, 6));
+            save.PotStacks.Add(new PotStackRecord("deck.unknown", Lobster, 4));
+            PotStackRows.Heal(save, id => id == "deck.known" ? 5 : -1);
+            Assert.AreEqual(5, save.PotStacks[0].Count);
+            Assert.AreEqual(4, save.PotStacks[1].Count);
+        }
+
+        [Test]
+        public void ABindCapsAtLiveSpots_WithoutStowing()
+        {
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.PotStacks.Add(new PotStackRecord(Wharf, Lobster, 6));
+            Spot(Wharf, false, 4, new Vector2(205f, 4f));
+            Play(save);
+            Assert.AreEqual(4, PlayerPotStacks.State.CountAt(Wharf), "a live spot's room is known at the bind");
+            Assert.AreEqual(4, PlayerPotStacks.State.StackedPots, "and nothing else was stowed");
+        }
         // ---- helpers ------------------------------------------------------------------------------------
 
         /// <summary>A v32 game: seven pots on his wharf spot and three on his boat's deck, as the stacks write them.</summary>
@@ -349,7 +496,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             SaveData save = SaveSerialization.FromJson(V31File);
             save.PotStacks.Add(new PotStackRecord(Wharf, Lobster, 7));
-            save.PotStacks.Add(new PotStackRecord("spot.player_deck." + Hull, Lobster, 3));
+            save.PotStacks.Add(new PotStackRecord(PlayerPotStacks.DeckSpotOf(null, Hull), Lobster, 3));
             return save;
         }
 
@@ -370,9 +517,15 @@ namespace HiddenHarbours.Tests.EditMode
                 };
             }
             GameServices.Save = new FakeSave(save);
-            PlayerPotStacks.AboardCounter = null;
+            PlayerPotStacks.ShoreTiers = 5;   // the shore pot's tiers, as the runtime sets them from the pot data
             PlayerPotStacks.Begin(_def);
             return save;
+        }
+
+        private void BringOut(IPotStackSpot spot, int count)
+        {
+            for (int i = 0; i < count; i++)
+                Assert.AreEqual(PotStackRefusal.None, PlayerPotStacks.TryBringOut(GameServices.Save.Current, spot), $"pot {i + 1}");
         }
 
         private IPotStackSpot Spot(string id, bool deck, int capacity, Vector2 at)

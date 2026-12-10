@@ -28,10 +28,11 @@ namespace HiddenHarbours.Player
     }
 
     [DisallowMultipleComponent]
-    public sealed class PotStackHands : MonoBehaviour, IInteractable
+    public sealed class PotStackHands : MonoBehaviour, IInteractable, IMultiActionInteractable
     {
         public const string StackLabel = "Stack the pot";
         public const string TakeLabel = "Take a pot";
+        public const string BringOutLabel = "Bring a pot out";
 
         /// <summary>The hands on this same player object (this component belongs to one player: each player has his own).</summary>
         public CarryHands Hands { get { return GetComponent<CarryHands>(); } }
@@ -58,7 +59,7 @@ namespace HiddenHarbours.Player
             if (PlayerPotStacks.State.CarriedBy(CarrierKey).Count > 0) return;
             CarriableTrap pot = Carried;
             if (pot == null) return;
-            Hands.TryStowInto(pot, transform);
+            Hands.LetGoOfPot(pot, transform);
             Destroy(pot.gameObject);
         }
 
@@ -86,7 +87,7 @@ namespace HiddenHarbours.Player
             if (spot == null) return PotStackRefusal.NoSpot;
             PotStackRefusal why = PlayerPotStacks.TryStack(spot, CarrierKey);
             if (why != PotStackRefusal.None) return why;
-            Hands.TryStowInto(pot, transform);
+            Hands.LetGoOfPot(pot, transform);
             Destroy(pot.gameObject);
             return PotStackRefusal.None;
         }
@@ -122,11 +123,87 @@ namespace HiddenHarbours.Player
             return slots == null ? !hands.IsCarrying : slots.CanTake(HandLoad.Container, true) == HandSlotRefusal.None;
         }
 
-        // ---- IInteractable --------------------------------------------------------------------------------
+        /// <summary>
+        /// "Bring a pot out": one of his locker pots onto the nearest wharf spot's stack, by his own act. Each press
+        /// brings one (the interaction system fires a held key once). Nothing changes on a refusal.
+        /// </summary>
+        public PotStackRefusal TryBringOut() => TryBringOut(Spot);
+
+        public PotStackRefusal TryBringOut(IPotStackSpot spot)
+        {
+            if (spot == null || Carried != null) return PotStackRefusal.NoSpot;
+            return PlayerPotStacks.TryBringOut(GameServices.Save?.Current, spot);
+        }
+
+        // ---- IInteractable / IMultiActionInteractable ------------------------------------------------------
+        private enum Act { None, Stack, Take, BringOut }
+
         private bool Stacking => Carried != null;
 
-        public string Id => Stacking ? "potstack.stack" : "potstack.take";
-        public string VerbLabel => Stacking ? StackLabel : TakeLabel;
+        private bool CanTakeHere(IPotStackSpot s)
+            => s != null && HandsFree() && PlayerPotStacks.State.CanTake(s.SpotId) == PotStackRefusal.None;
+
+        private static bool CanBringOutHere(IPotStackSpot s)
+            => s != null && !s.IsDeck && PlayerPotStacks.CanBringOut(GameServices.Save?.Current, s) == PotStackRefusal.None;
+
+        /// <summary>The <paramref name="index"/>th action offered here right now: only the ones that can be done.</summary>
+        private Act ActionAt(int index)
+        {
+            IPotStackSpot s = Spot;
+            if (s == null || Hands == null) return Act.None;
+            if (Stacking)
+                return index == 0 && PlayerPotStacks.State.CanStack(s.SpotId, s.Capacity, CarrierKey) == PotStackRefusal.None
+                    ? Act.Stack : Act.None;
+            int n = 0;
+            if (CanTakeHere(s) && n++ == index) return Act.Take;
+            if (CanBringOutHere(s) && n++ == index) return Act.BringOut;
+            return Act.None;
+        }
+
+        public int ActionCount
+        {
+            get
+            {
+                int n = 0;
+                while (n < 2 && ActionAt(n) != Act.None) n++;
+                return n;
+            }
+        }
+
+        public string ActionLabel(int index) => LabelOf(ActionAt(index));
+        public bool ActionAvailable(int index) => ActionAt(index) != Act.None;
+        public void Interact(in InteractActor actor, int index) => Do(ActionAt(index));
+
+        private static string LabelOf(Act a) => a switch
+        {
+            Act.Stack => StackLabel,
+            Act.Take => TakeLabel,
+            Act.BringOut => BringOutLabel,
+            _ => "",
+        };
+
+        private void Do(Act a)
+        {
+            if (a == Act.Stack) TryStackHeld();
+            else if (a == Act.Take) TryTakeOne();
+            else if (a == Act.BringOut) TryBringOut();
+        }
+
+        public string Id => ActionAt(0) switch
+        {
+            Act.Stack => "potstack.stack",
+            Act.BringOut => "potstack.bring_out",
+            _ => "potstack.take",
+        };
+
+        public string VerbLabel
+        {
+            get
+            {
+                Act a = ActionAt(0);
+                return a != Act.None ? LabelOf(a) : (Stacking ? StackLabel : TakeLabel);
+            }
+        }
         public Vector2 WorldPosition
         {
             get
@@ -147,21 +224,9 @@ namespace HiddenHarbours.Player
         public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
         public bool RequiresFacing => false;
 
-        public bool IsAvailable
-        {
-            get
-            {
-                IPotStackSpot s = Spot;
-                if (s == null || Hands == null) return false;
-                if (Stacking) return PlayerPotStacks.State.CanStack(s.SpotId, s.Capacity, CarrierKey) == PotStackRefusal.None;
-                return HandsFree() && PlayerPotStacks.State.CanTake(s.SpotId) == PotStackRefusal.None;
-            }
-        }
+        public bool IsAvailable => ActionAt(0) != Act.None;
 
-        public void Interact(in InteractActor actor)
-        {
-            if (Stacking) TryStackHeld();
-            else TryTakeOne();
-        }
+        /// <summary>A plain press: the one action offered (with two, the chooser calls the indexed form).</summary>
+        public void Interact(in InteractActor actor) => Do(ActionAt(0));
     }
 }

@@ -259,7 +259,7 @@ namespace HiddenHarbours.App
             ax = Snap(ax);
             ay = Snap(ay);
             perRow = Mathf.Max(1, perRow);
-            const float gap = 0.04f;
+            const float gap = PotStackDef.BlockCellGapMeters;
             Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);   // length north-south: ends to camera
             float cellAlong = Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap;
             float cellInland = Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap;

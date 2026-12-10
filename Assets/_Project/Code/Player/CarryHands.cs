@@ -618,6 +618,7 @@ namespace HiddenHarbours.Player
         /// </summary>
         public CarryRefusal TryPlace(ICarriable thing)
         {
+            if (thing is CarriableTrap) return CarryRefusal.GoesOnAStack;   // his pot leaves his arms only by the stacks
             // Standing on a deck: the thing goes down on THAT deck, in the hull's frame, or stays in hand.
             if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
                 return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
@@ -673,6 +674,7 @@ namespace HiddenHarbours.Player
         {
             CarryHandSide side = _slots.SideOf(thing);
             if (side == CarryHandSide.None) return CarryRefusal.NothingCarried;
+            if (thing is CarriableTrap) return CarryRefusal.GoesOnAStack;
             if (thing is not IDeckSetDownItem item) return CarryRefusal.StaysInHandAboard;
             if (deck == null) return CarryRefusal.NoDeck;
 
@@ -717,6 +719,18 @@ namespace HiddenHarbours.Player
         /// </para>
         /// </summary>
         public bool TryStowInto(ICarriable thing, Transform holder)
+        {
+            if (thing is CarriableTrap) return false;   // his pot leaves his arms only by the stacks (LetGoOfPot)
+            return StowInto(thing, holder);
+        }
+
+        /// <summary>
+        /// The stacks' own way for his pot to leave his arms: the ledger has already moved it (onto a stack, over
+        /// the side, back at a save), so the picture goes from his hands. Nothing else may let a pot go.
+        /// </summary>
+        internal bool LetGoOfPot(CarriableTrap pot, Transform holder) => StowInto(pot, holder);
+
+        private bool StowInto(ICarriable thing, Transform holder)
         {
             if (holder == null || thing == null || thing.Transform == null) return false;
             if (_slots.SideOf(thing) == CarryHandSide.None) return false;

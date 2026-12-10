@@ -19,6 +19,10 @@ namespace HiddenHarbours.Boats
     [CreateAssetMenu(menuName = "Hidden Harbours/Pot Stack", fileName = "PotStack")]
     public sealed class PotStackDef : ScriptableObject
     {
+        /// <summary>The clear gap between two neighbouring stacks of a ground block, metres: one value read by the
+        /// block planner and by a wharf spot's middle.</summary>
+        public const float BlockCellGapMeters = 0.04f;
+
         [Header("Identity")]
         [Tooltip("Stable id, append-only: potstack.snake_case.")]
         public string Id = "";

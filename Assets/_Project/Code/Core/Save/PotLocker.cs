@@ -46,12 +46,10 @@ namespace HiddenHarbours.Core
                 {
                     int total = save.PotStock[i].Count + count;
                     save.PotStock[i] = new PotStock(trapDefId, total);
-                    PlayerPotStacks.StowUnplaced(save);   // a new pot goes onto his wharf spot while it has room
                     return total;
                 }
             }
             save.PotStock.Add(new PotStock(trapDefId, count));
-            PlayerPotStacks.StowUnplaced(save);
             return count;
         }
 

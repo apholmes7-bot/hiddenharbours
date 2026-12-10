@@ -535,12 +535,17 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   `TrapDefId`; `Count`): one row per stack of his own pots. **Owned stays `PotStock`**: a row only says where some
 >   of the pots he owns stand. The rest are set (`PlacedTraps`), worked on a deck, in his arms, or in the locker.
 > - Written from the stacks' snapshot on `SaveSnapshotting`. A pot in his arms is written back on the stack it
->   came from (else the nearest of his stacks of that trap with room, else left out and stowed at the next load).
->   No held pot is saved.
+>   came from (else the nearest of his stacks of that trap with room, else left out: in the locker after a load).
+>   No held pot is saved. A deck that is not live is never written above the count read for it.
 > - Repair (`PotStackRows.Heal`, asset-free, idempotent): null, nameless and empty rows dropped; a repeat of a spot
 >   merged when it is the same trap, dropped when not; then no trap may have more stacked than owned less set.
-> - An older save's owned, unset lobster pots are stowed on his wharf spot when the game binds to it (as many as
->   fit; the rest stay in the locker); so is any pot he comes to own later. The starter crab pot stays in the locker.
+>   When a deck becomes live, a row above its room is trimmed to it; the trimmed pots are in the locker.
+> - Nothing is stowed at a load or a purchase: an older save and a bought pot leave every pot in the locker, settable
+>   as before. A pot reaches a stack only by his own act ("Bring a pot out" at his wharf spot, one lobster pot per
+>   press, capped by the licence allowance over every pot out of the locker). Only a lobster pot hauled for good goes
+>   back onto a deck stack; a crab pot goes to the locker.
+> - Not saved: the licence tier (data, `PlayerPotStacksDef.LicenceTier`, until the held licence carries one), the
+>   pot in his arms, the worked deck pot.
 >
 > **Opening a v32 save in an older build puts all his pots back in the locker**; everything else stays.
 
