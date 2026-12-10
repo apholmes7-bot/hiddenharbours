@@ -317,14 +317,17 @@ namespace HiddenHarbours.Tests.PlayMode
                     for (int f = 0; f < 3; f++) yield return null;
                     clock.TotalSeconds = ShotSeaSeconds;   // the drawn sink eases on the game clock: let it arrive
                     for (int f = 0; f < 3; f++) yield return null;
+                    // The flat sea draws her load only once she has read afloat for the settle frames. Real
+                    // frames, not Drive() calls: the drawer's pose (heave, cut plane) reaches the GPU in the
+                    // hull renderer's own LateUpdate, so a Drive() called here would set values nothing posts
+                    // before the render below (the first shoot of this gate showed exactly that: trim only).
+                    for (int k = 0; k <= GameServices.BoatLoad.FlatSeaSettleFrames + 1; k++) yield return null;
                     bridge.SendMessage("Update");
                     PushUniforms.Invoke(surface, null);
                     if (displaced != null && displaced.Displaced) SyncDisplaced.Invoke(displaced, new object[] { false });
                     Shader.SetGlobalVector("_DayNightTint", Color.white);
                     Shader.SetGlobalFloat("_SunElevation", 1);
                     Shader.SetGlobalVector("_SunDir", new Vector4(.4f, .8f, 0, 0));
-                    // The flat sea draws her load only once she has read afloat for the settle frames.
-                    for (int k = 0; k <= GameServices.BoatLoad.FlatSeaSettleFrames; k++) driver.Drive();
                     if (!wantDisplaced)
                     {
                         string gate = string.Format(CultureInfo.InvariantCulture,
