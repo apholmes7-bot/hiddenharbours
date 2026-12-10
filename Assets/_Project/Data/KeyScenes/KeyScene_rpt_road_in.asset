@@ -1,0 +1,453 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_road_in
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_road_in
+  DisplayName: the road in
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_road_in
+  Placed: 0
+  Pieces:
+  - Id: structure.rpt_strand_house
+    Kind: building
+    Owner: 
+    Kit: RptRoad (rice-point-kit)
+    Piece: strandHouse
+    State: 
+    At: {x: 300, y: -62}
+    Z: 5.5
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[12,8,7.5]'
+    - Key: rpt.note
+      Value: 'a storey-and-a-half Cape, white shingles, a glassed porch to the south; a residence: kitchen and bathroom (kitchen window by the back door, a small bathroom window, a plumbing vent through the roof)'
+    - Key: rpt.group
+      Value: D
+    - Key: rpt.groundZ
+      Value: 5.5
+  - Id: prop.rpt_strand_house_mailbox
+    Kind: setPiece
+    Owner: 
+    Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
+    Piece: mailbox
+    State: 
+    At: {x: 302, y: -51}
+    Z: 5.984
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC mailbox
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.984
+  - Id: prop.rpt_strand_house_fence
+    Kind: setPiece
+    Owner: 
+    Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence
+    Piece: picketFence
+    State: 
+    At: {x: 300, y: -67.5}
+    Z: 5.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC shore lane picket fence
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.4
+  - Id: prop.rpt_strand_house_clothesline
+    Kind: setPiece
+    Owner: 
+    Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline
+    Piece: clothesline
+    State: 
+    At: {x: 310, y: -64}
+    Z: 5.491
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC shore lane clothesline
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.491
+  - Id: structure.rpt_cove_house
+    Kind: building
+    Owner: 
+    Kit: RptRoad (rice-point-kit)
+    Piece: coveHouse
+    State: 
+    At: {x: 140, y: -44}
+    Z: 5.1
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[9,7,5]'
+    - Key: rpt.note
+      Value: 'a small bungalow with a deck over the cove; a residence: kitchen and bathroom'
+    - Key: rpt.group
+      Value: D
+    - Key: rpt.groundZ
+      Value: 5.1
+  - Id: prop.rpt_cove_house_mailbox
+    Kind: setPiece
+    Owner: 
+    Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
+    Piece: mailbox
+    State: 
+    At: {x: 142, y: -19.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC mailbox
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 6
+  - Id: prop.rpt_cove_house_wood
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: woodStack
+    State: 
+    At: {x: 147, y: -42}
+    Z: 5.284
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.284
+  - Id: structure.rpt_brook_house
+    Kind: building
+    Owner: 
+    Kit: RptRoad (rice-point-kit)
+    Piece: brookHouse
+    State: 
+    At: {x: 78, y: 42}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[10,7,7.5]'
+    - Key: rpt.note
+      Value: 'a storey-and-a-half house, its door to the brook''s wood; a residence: kitchen and bathroom'
+    - Key: rpt.group
+      Value: D
+    - Key: rpt.groundZ
+      Value: 6
+  - Id: prop.rpt_brook_house_mailbox
+    Kind: setPiece
+    Owner: 
+    Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
+    Piece: mailbox
+    State: 
+    At: {x: 73, y: 8}
+    Z: 5.99
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC mailbox
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.99
+  - Id: prop.rpt_brook_house_garden
+    Kind: setPiece
+    Owner: 
+    Kit: yardIso
+    Piece: vegRows
+    State: 
+    At: {x: 88, y: 42}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: 'the yard kit''s vegetable rows'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 6
+  - Id: structure.rpt_marsh_cottage
+    Kind: building
+    Owner: 
+    Kit: RptRoad (rice-point-kit)
+    Piece: marshCottage
+    State: 
+    At: {x: -40, y: -2}
+    Z: 4.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[8,6,6]'
+    - Key: rpt.note
+      Value: 'a fisherman''s cottage, shingled, its back to the road, its window over the marsh; a residence: kitchen and bathroom'
+    - Key: rpt.group
+      Value: D
+    - Key: rpt.groundZ
+      Value: 4.6
+  - Id: prop.rpt_marsh_cottage_mailbox
+    Kind: setPiece
+    Owner: 
+    Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
+    Piece: mailbox
+    State: 
+    At: {x: -38, y: 7.2}
+    Z: 5.954
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC mailbox
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.954
+  - Id: prop.rpt_marsh_cottage_clothesline
+    Kind: setPiece
+    Owner: 
+    Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline
+    Piece: clothesline
+    State: 
+    At: {x: -32, y: -4}
+    Z: 4.261
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC shore lane clothesline
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4.261
+  - Id: structure.rpt_wharf_house
+    Kind: building
+    Owner: 
+    Kit: RptRoad (rice-point-kit)
+    Piece: wharfHouse
+    State: 
+    At: {x: -92, y: -57}
+    Z: 4.7
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[8,7,8.5]'
+    - Key: rpt.note
+      Value: 'two storeys, clapboard: the old buyer''s house at the slip''s head, the crew''s bunkhouse once the wharf works (the package''s stage 2); a residence: kitchen and bathroom'
+    - Key: rpt.group
+      Value: D
+    - Key: rpt.groundZ
+      Value: 4.7
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []
