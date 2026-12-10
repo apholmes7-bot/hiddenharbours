@@ -1,0 +1,263 @@
+{
+ "schema": "hidden-harbours/cmb-marina-piece@1",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+ "key": "CmbMarina_Washrooms",
+ "piece": "washroomBlock",
+ "kind": "cmbWashrooms",
+ "name": "The washrooms and showers",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina_ashore"
+ ],
+ "ids": [
+  "structure.cmb_marina_washrooms"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbMarina_Washrooms.png",
+  "w": 214,
+  "h": 219,
+  "pivotPx": [
+   107,
+   148
+  ],
+  "pivotUnity": [
+   0.5,
+   0.324201
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbMarina_Washrooms_glow.png"
+ },
+ "size": {
+  "w": 6,
+  "d": 5,
+  "h": 5.32,
+  "floor": 0.15
+ },
+ "bounds": {
+  "e": [
+   -3.3,
+   3.3
+  ],
+  "n": [
+   -3.4,
+   2.75
+  ],
+  "z": [
+   0,
+   5.285
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -3.05,
+  3.05,
+  -2.55,
+  2.55
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.05,
+     -2.55
+    ],
+    [
+     3.05,
+     -2.55
+    ],
+    [
+     3.05,
+     2.55
+    ],
+    [
+     -3.05,
+     2.55
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.55,
+  "pivotYOffsetUnits": -1.639,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "mensDoor",
+   "verb": "enter",
+   "at": [
+    -2.2,
+    -2.5,
+    0.15
+   ],
+   "stand": [
+    -2.2,
+    -3.2
+   ],
+   "px": [
+    36.6,
+    195.746
+   ]
+  },
+  {
+   "id": "womensDoor",
+   "verb": "enter",
+   "at": [
+    2.2,
+    -2.5,
+    0.15
+   ],
+   "stand": [
+    2.2,
+    -3.2
+   ],
+   "px": [
+    177.4,
+    195.746
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [
+  {
+   "id": "washrooms",
+   "rows": [
+    "prop.cmb_washrooms_sign"
+   ],
+   "words": "WASHROOMS SHOWERS",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
+   "cornersM": [
+    [
+     -1.05,
+     -2.56,
+     2.07
+    ],
+    [
+     1.05,
+     -2.56,
+     2.07
+    ],
+    [
+     1.05,
+     -2.56,
+     2.83
+    ],
+    [
+     -1.05,
+     -2.56,
+     2.83
+    ]
+   ],
+   "cornersPx": [
+    [
+     73.4,
+     149.914
+    ],
+    [
+     140.6,
+     149.914
+    ],
+    [
+     140.6,
+     131.284
+    ],
+    [
+     73.4,
+     131.284
+    ]
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "light": {
+  "emitters": [
+   "glow",
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -1.4,
+     -2.8,
+     1.97
+    ],
+    "px": [
+     62.2,
+     157.302
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.588,
+     -2.84,
+     3.19
+    ],
+    "px": [
+     88.184,
+     128.219
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.588,
+     -2.84,
+     3.19
+    ],
+    "px": [
+     125.816,
+     128.219
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    -2.2,
+    -2.5,
+    0.15
+   ],
+   "facing": "S",
+   "px": [
+    36.6,
+    195.746
+   ]
+  },
+  "glowingWindows": 1,
+  "interior": null,
+  "kitchen": null,
+  "bathroom": "men’s and women’s washrooms with showers",
+  "windows": "high frosted lights, no cross frames",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}
