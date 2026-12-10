@@ -1,0 +1,605 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.punt_tiller",
+  "name": "The heavier punt tiller, drawn at each lean (card, cell 195x228, a pivot per frame)",
+  "size": [
+    195,
+    228
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "card",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/punt_tiller_body.png",
+    "cell": [
+      195,
+      228
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/punt_tiller_overlay.png",
+    "cell": [
+      195,
+      228
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "arm",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        195,
+        228
+      ],
+      "drive": "frame = lean_step = round((swing / 45 + 1) * 4): 0 is 45 deg one way, 4 upright, 8 the other (the handle swings opposite the turn, as HelmOverlayHost does today). Place frame i so that its pivot_each[i] lands on the clamp pivot on screen; draw the frame INSTEAD of rotating the card",
+      "value": "steer (the throttle segments and run lamps are stamped over it)",
+      "leans_deg": [
+        -45.0,
+        -33.75,
+        -22.5,
+        -11.25,
+        0.0,
+        11.25,
+        22.5,
+        33.75,
+        45.0
+      ],
+      "pivot_each": [
+        [
+          156,
+          156
+        ],
+        [
+          129,
+          177
+        ],
+        [
+          97,
+          192
+        ],
+        [
+          62,
+          199
+        ],
+        [
+          40,
+          200
+        ],
+        [
+          41,
+          199
+        ],
+        [
+          41,
+          192
+        ],
+        [
+          41,
+          177
+        ],
+        [
+          39,
+          156
+        ]
+      ],
+      "sheet": "sheets/punt_tiller_arm.png",
+      "frames": 9,
+      "columns": 9,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "arm_broken",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        195,
+        228
+      ],
+      "drive": "the broken state: the same lean frames with a split arm, engine stopped; same pivot_each as arm",
+      "value": "steer",
+      "pivot_each": [
+        [
+          156,
+          156
+        ],
+        [
+          129,
+          177
+        ],
+        [
+          97,
+          192
+        ],
+        [
+          62,
+          199
+        ],
+        [
+          40,
+          200
+        ],
+        [
+          41,
+          199
+        ],
+        [
+          41,
+          192
+        ],
+        [
+          41,
+          177
+        ],
+        [
+          39,
+          156
+        ]
+      ],
+      "sheet": "sheets/punt_tiller_arm_broken.png",
+      "frames": 9,
+      "columns": 9,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "throttle_seg",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        14,
+        14
+      ],
+      "drive": "stamp frame lean_step * 8 + j at at_each[that frame], in the arm frame's own cell, for every j below round(throttle * 8) (j 0 is the lowest segment: 0-4 green, 5-6 amber, 7 red)",
+      "value": "throttle 0..1",
+      "at_each": [
+        [
+          114,
+          87
+        ],
+        [
+          106,
+          79
+        ],
+        [
+          100,
+          72
+        ],
+        [
+          92,
+          64
+        ],
+        [
+          84,
+          56
+        ],
+        [
+          76,
+          48
+        ],
+        [
+          68,
+          41
+        ],
+        [
+          60,
+          33
+        ],
+        [
+          100,
+          103
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          89,
+          85
+        ],
+        [
+          83,
+          76
+        ],
+        [
+          77,
+          66
+        ],
+        [
+          70,
+          57
+        ],
+        [
+          63,
+          48
+        ],
+        [
+          57,
+          39
+        ],
+        [
+          81,
+          116
+        ],
+        [
+          77,
+          105
+        ],
+        [
+          75,
+          95
+        ],
+        [
+          70,
+          85
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          56,
+          54
+        ],
+        [
+          52,
+          44
+        ],
+        [
+          61,
+          123
+        ],
+        [
+          59,
+          112
+        ],
+        [
+          58,
+          101
+        ],
+        [
+          56,
+          90
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          52,
+          69
+        ],
+        [
+          48,
+          58
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          53,
+          127
+        ],
+        [
+          53,
+          116
+        ],
+        [
+          53,
+          105
+        ],
+        [
+          55,
+          94
+        ],
+        [
+          55,
+          83
+        ],
+        [
+          55,
+          72
+        ],
+        [
+          53,
+          61
+        ],
+        [
+          53,
+          50
+        ],
+        [
+          66,
+          130
+        ],
+        [
+          69,
+          119
+        ],
+        [
+          71,
+          109
+        ],
+        [
+          75,
+          98
+        ],
+        [
+          77,
+          87
+        ],
+        [
+          79,
+          76
+        ],
+        [
+          79,
+          66
+        ],
+        [
+          82,
+          55
+        ],
+        [
+          78,
+          130
+        ],
+        [
+          82,
+          120
+        ],
+        [
+          86,
+          110
+        ],
+        [
+          92,
+          100
+        ],
+        [
+          96,
+          90
+        ],
+        [
+          101,
+          79
+        ],
+        [
+          103,
+          69
+        ],
+        [
+          107,
+          59
+        ],
+        [
+          88,
+          124
+        ],
+        [
+          94,
+          115
+        ],
+        [
+          100,
+          107
+        ],
+        [
+          107,
+          97
+        ],
+        [
+          113,
+          88
+        ],
+        [
+          120,
+          79
+        ],
+        [
+          125,
+          69
+        ],
+        [
+          131,
+          60
+        ],
+        [
+          94,
+          114
+        ],
+        [
+          102,
+          106
+        ],
+        [
+          110,
+          100
+        ],
+        [
+          119,
+          92
+        ],
+        [
+          126,
+          84
+        ],
+        [
+          134,
+          76
+        ],
+        [
+          141,
+          68
+        ],
+        [
+          149,
+          60
+        ]
+      ],
+      "sheet": "sheets/punt_tiller_throttle_seg.png",
+      "frames": 72,
+      "columns": 72,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    },
+    {
+      "name": "run_lamps",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        28,
+        21
+      ],
+      "drive": "stamp frame lean_step at at_each[lean_step], in the arm frame's own cell, while the engine runs",
+      "value": "engine running (the green run lamp and the teal cooling-water telltale)",
+      "at_each": [
+        [
+          106,
+          110
+        ],
+        [
+          85,
+          126
+        ],
+        [
+          61,
+          137
+        ],
+        [
+          35,
+          143
+        ],
+        [
+          23,
+          144
+        ],
+        [
+          35,
+          141
+        ],
+        [
+          45,
+          135
+        ],
+        [
+          56,
+          122
+        ],
+        [
+          64,
+          106
+        ]
+      ],
+      "sheet": "sheets/punt_tiller_run_lamps.png",
+      "frames": 9,
+      "columns": 9,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {
+    "stop": {
+      "x": 28,
+      "y": 22,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "stop_hit_per_lean": [
+    [
+      27,
+      27,
+      24,
+      24
+    ],
+    [
+      25,
+      27,
+      24,
+      24
+    ],
+    [
+      21,
+      27,
+      24,
+      24
+    ],
+    [
+      18,
+      24,
+      24,
+      24
+    ],
+    [
+      28,
+      22,
+      24,
+      24
+    ],
+    [
+      61,
+      24,
+      24,
+      24
+    ],
+    [
+      93,
+      27,
+      24,
+      24
+    ],
+    [
+      121,
+      27,
+      24,
+      24
+    ],
+    [
+      144,
+      27,
+      24,
+      24
+    ]
+  ],
+  "reads": "the arm leans with the helm; the lit segments in the channel on the grip's right shoulder are the throttle; the red button with the pale square stops the motor; the gear rocker carries chevrons (ahead above, astern below) and the gear piece beside the card lights the gear",
+  "replaces": "the dory outboard's small tiller on the punt and punt_upgraded (a stand-in); and the rotated-raster lean (HelmOverlayHost rotates the card's RectTransform, so at k>1 its pixels turn into rotated squares: mixels). These frames are drawn at each lean instead",
+  "carried_by": "punt, punt_upgraded (650 and 825 engine power)",
+  "host_note": "each frame is cut to the tiller's own extent at that lean, in one shared 195x228 cell; pivot_each gives the clamp pivot inside each frame (TillerRig's 60, 214). Place the frame so that point sits where the old card's pivot did, then stamp the lit throttle segments and the run lamps at their at_each, measured from the same frame's top-left"
+}

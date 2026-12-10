@@ -19,21 +19,30 @@ MonoBehaviour:
   LeftOfWheel:
   - Kind: 0
     Width: 16
+    Art: {fileID: 0}
   - Kind: 1
     Width: 134
+    Art: {fileID: 0}
   - Kind: 2
-    Width: 128
+    Width: 112
+    Art: {fileID: 11400000, guid: 3c8becfeec62441ab09aef194e7f4669, type: 2}
   - Kind: 3
-    Width: 104
+    Width: 112
+    Art: {fileID: 0}
   RightOfWheel:
   - Kind: 6
     Width: 112
+    Art: {fileID: 11400000, guid: 871465b5704042c48c5f3c37f6e73ab9, type: 2}
   - Kind: 8
-    Width: 128
+    Width: 88
+    Art: {fileID: 11400000, guid: b455843eea9d439e828a1f04b243f8fd, type: 2}
   - Kind: 9
     Width: 120
+    Art: {fileID: 11400000, guid: 864bd8ab1989453ca7f0539fe0897e81, type: 2}
   - Kind: 0
     Width: 16
+    Art: {fileID: 0}
+  WheelArt: {fileID: 11400000, guid: 27a4f97cdee14ffe91022ffe1f7a4356, type: 2}
   Dials:
     WindDialFrames: 72
     CompassFrames: 72
@@ -41,3 +50,4 @@ MonoBehaviour:
     WindSpeedFullScaleKn: 40
     SpeedLogFrames: 41
     SpeedLogFullScaleKn: 20
+    LowFuel01: 0.13

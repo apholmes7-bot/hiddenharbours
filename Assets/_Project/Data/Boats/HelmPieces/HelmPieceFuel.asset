@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceFuel
+  m_EditorClassIdentifier:
+  Id: helm_piece.fuel
+  Size: {x: 88, y: 144}
+  Body: {fileID: 2800000, guid: 0355b5423b0946a3a6493a1a90b4ac99, type: 3}
+  Overlay: {fileID: 2800000, guid: 64bfc9aee17e4e789e6b6bc870e4e3f3, type: 3}
+  Parts:
+  - Name: needle
+    Sheet: {fileID: 2800000, guid: a72bff69280b475aae1b71ad5214a952, type: 3}
+    At: {x: 13, y: 29}
+    Cell: {x: 63, y: 63}
+    Frames: 25
+    Columns: 25
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: lamp
+    Sheet: {fileID: 2800000, guid: 8cf44d76db4c431bb4b7a1be4a109526, type: 3}
+    At: {x: 36, y: 106}
+    Cell: {x: 17, y: 17}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

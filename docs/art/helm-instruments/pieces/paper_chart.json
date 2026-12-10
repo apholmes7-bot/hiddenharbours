@@ -1,0 +1,43 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.paper_chart",
+  "name": "Paper chart in a vinyl case (the plotter's cheap, period alternative)",
+  "size": [
+    112,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/paper_chart_body.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/paper_chart_overlay.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [],
+  "hits": {},
+  "reads": "land, shoal, contour, a rose and the pencilled course; no words, no live position (it is paper)",
+  "moving_parts": "none: the host may stamp the plotter's flag or mark sprites as pencil marks if wanted"
+}

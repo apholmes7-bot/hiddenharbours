@@ -170,6 +170,16 @@ namespace HiddenHarbours.UI
         private readonly bool[] _shownLit = new bool[Max];
         private readonly bool[] _shownPlateNight = new bool[Max];
 
+        // ---- imported piece art (resolved on a layout change; null = the rig-drawn piece) ----------
+        // The art record's part names the painter drives (helm-instruments pieces/<piece>.json).
+        public const string NeedlePart = "needle", LampPart = "lamp", CardPart = "card", LitPart = "lit";
+        public const string SpokesPart = "spokes", KingPart = "king";
+        private readonly HelmPieceDef[] _art = new HelmPieceDef[Max];
+        private readonly int[] _partA = new int[Max];       // the piece's main part (needle, card, spokes, lamps)
+        private readonly int[] _partB = new int[Max];       // its second part (fuel lamp, king spoke), or −1
+        private readonly int[] _shownArtKey = new int[Max]; // the frame key each art piece shows
+        private bool _cropTach, _cropSwitches, _cropFuel;   // which chrome cuts the band still draws
+
         // The pilot bands' depth string, formatted only when the reading or the units change.
         private bool _fmtHas;
         private float _fmtMetres = float.NaN;
@@ -225,6 +235,10 @@ namespace HiddenHarbours.UI
 
         /// <summary>The <paramref name="i"/>th piece's surface (test seam; null for the caps).</summary>
         public DrawSurface SurfaceOf(int i) => _surfaces[i];
+
+        /// <summary>Is the <paramref name="i"/>th piece drawn from imported art (its layout names art the
+        /// band can read)? For the drive this is its gear column; the lever stays rig-drawn.</summary>
+        public bool ArtShown(int i) => i >= 0 && i < Max && _art[i] != null;
 
         /// <summary>Texture uploads since construction (test seam: rule 7's "only on a change").</summary>
         public int UploadCount { get; private set; }
@@ -295,6 +309,7 @@ namespace HiddenHarbours.UI
             _readsSpeed = _band.IndexOf(HelmBandPieceKind.SpeedLog) >= 0;
             _screenW = _screenH = -1;      // the rects follow on the next Layout
             Invalidate();
+            ResolveArt();
             if (_count == 0) return;
             for (int i = 0; i < _count; i++)
             {
@@ -309,6 +324,62 @@ namespace HiddenHarbours.UI
             if (_chrome == null || _chrome.Width != cw || _chrome.Height != ch) _chrome = new DrawSurface(cw, ch);
             if (_wheelCell == null) _wheelCell = new DrawSurface(WheelRigRender.W, WheelRigRender.H);
             if (_leverCell == null) _leverCell = new DrawSurface(LeverRigRender.W, LeverRigRender.H);
+        }
+
+        // Which pieces draw from imported art: the layout names it, the painter drives that kind, the art
+        // has the parts the kind reads, and its sheets can be read. Anything else keeps the rig's piece.
+        private void ResolveArt()
+        {
+            _cropTach = _cropSwitches = _cropFuel = false;
+            for (int i = 0; i < Max; i++)
+            {
+                _art[i] = null;
+                _partA[i] = _partB[i] = -1;
+            }
+            for (int i = 0; i < _count; i++)
+            {
+                HelmBandPiece p = _band[i];
+                HelmPieceDef art = p.Art;
+                int room = p.Kind == HelmBandPieceKind.Drive ? HelmBandGeometry.GearW : p.W;
+                if (art != null && PartsFor(p.Kind, art, out int a, out int b) && HelmPieceBlit.TryPrepare(art, room))
+                {
+                    _art[i] = art;
+                    _partA[i] = a;
+                    _partB[i] = b;
+                }
+                if (_art[i] != null) continue;
+                if (p.Kind == HelmBandPieceKind.Tach) _cropTach = true;
+                else if (p.Kind == HelmBandPieceKind.Switches) _cropSwitches = true;
+                else if (p.Kind == HelmBandPieceKind.Fuel) _cropFuel = true;
+            }
+        }
+
+        // The parts each kind reads from its art (false = this kind is not drawn from art yet).
+        private static bool PartsFor(HelmBandPieceKind kind, HelmPieceDef art, out int a, out int b)
+        {
+            a = b = -1;
+            switch (kind)
+            {
+                case HelmBandPieceKind.Tach:
+                    a = art.PartIndex(NeedlePart);
+                    return a >= 0;
+                case HelmBandPieceKind.Fuel:
+                    a = art.PartIndex(NeedlePart);
+                    b = art.PartIndex(LampPart);
+                    return a >= 0;
+                case HelmBandPieceKind.Compass:
+                    a = art.PartIndex(CardPart);
+                    return a >= 0;
+                case HelmBandPieceKind.Drive:
+                    a = art.PartIndex(LitPart);
+                    return a >= 0 && art.Parts[a].Frames >= 3;
+                case HelmBandPieceKind.Wheel:
+                    a = art.PartIndex(SpokesPart);
+                    b = art.PartIndex(KingPart);
+                    return a >= 0 && b >= 0;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>Forget everything shown (hull swap, style change) so the next paint is full.</summary>
@@ -331,6 +402,7 @@ namespace HiddenHarbours.UI
                 _shownLabel[i] = null;
                 _shownDigits[i] = null;
                 _shownLit[i] = false;
+                _shownArtKey[i] = int.MinValue;
             }
         }
 
@@ -412,10 +484,20 @@ namespace HiddenHarbours.UI
             bool all = _rig != _shownRig;
 
             // ---- the three chrome cuts: one raster, then only the cuts whose own state moved ----
+            // A piece drawn from imported art is not cut from the chrome, so its own state moving costs
+            // no raster.
             bool chromeFrame = all || running != _shownRunning || night != _shownNight || browKey != _shownBrowKey;
-            bool tachDirty = chromeFrame || driveKey != _shownTachKey;
-            bool switchDirty = chromeFrame || anchorFitted != _shownAnchorFitted || anchorDown != _shownAnchorDown;
-            bool fuelDirty = chromeFrame || fuelKey != _shownFuelKey;
+            bool tachDirty = _cropTach && (chromeFrame || driveKey != _shownTachKey);
+            bool switchDirty = _cropSwitches && (chromeFrame || anchorFitted != _shownAnchorFitted || anchorDown != _shownAnchorDown);
+            bool fuelDirty = _cropFuel && (chromeFrame || fuelKey != _shownFuelKey);
+            if (!_cropTach && !_cropSwitches && !_cropFuel)
+            {
+                _shownRunning = running;           // no cut to raster: the panel lights still switch
+                _shownNight = night;
+                _shownBrowKey = browKey;
+                _shownAnchorFitted = anchorFitted;
+                _shownAnchorDown = anchorDown;
+            }
             if (tachDirty || switchDirty || fuelDirty)
             {
                 RenderChrome(in fit, running, drive, rpm01, fuel01, night, anchorFitted, anchorDown);
@@ -423,6 +505,7 @@ namespace HiddenHarbours.UI
                 for (int i = 0; i < _count; i++)
                 {
                     HelmBandPiece p = _band[i];
+                    if (_art[i] != null) continue;
                     bool dirty = (p.Kind == HelmBandPieceKind.Tach && tachDirty)
                                  || (p.Kind == HelmBandPieceKind.Switches && switchDirty)
                                  || (p.Kind == HelmBandPieceKind.Fuel && fuelDirty);
@@ -442,6 +525,22 @@ namespace HiddenHarbours.UI
             for (int i = 0; i < _count; i++)
             {
                 HelmBandPiece p = _band[i];
+                HelmPieceDef art = _art[i];
+                if (art != null && p.Kind != HelmBandPieceKind.Drive)
+                {
+                    int key = ArtKey(p.Kind, i, art, in fit, rpm01, fuel01, headingDeg, night);
+                    if (!all && key == _shownArtKey[i]) continue;
+                    PaintArt(i, p.Kind, art, in fit, key, night);
+                    Upload(i);
+                    _shownArtKey[i] = key;
+                    if (p.Kind == HelmBandPieceKind.Compass)
+                    {
+                        _shownCompass = fit.Compass;
+                        _shownHeadingKey = headingKey;
+                        _shownCompassNight = night;
+                    }
+                    continue;
+                }
                 switch (p.Kind)
                 {
                     case HelmBandPieceKind.Wheel:
@@ -454,7 +553,7 @@ namespace HiddenHarbours.UI
                     case HelmBandPieceKind.Drive:
                         if (!all && driveKey == _shownLeverKey && finish == _shownFinish && gear == _shownGear
                             && night == _shownDriveNight) break;
-                        PaintDrive(_surfaces[i], drive, finish, gear, night);
+                        PaintDrive(_surfaces[i], drive, finish, gear, night, art, _partA[i]);
                         Upload(i);
                         _shownLeverKey = driveKey;
                         _shownFinish = finish;
@@ -533,7 +632,10 @@ namespace HiddenHarbours.UI
                               rows * _wheelCell.Width);
         }
 
-        private void PaintDrive(DrawSurface piece, float drive, HelmLeverFinish finish, int gear, bool night)
+        // The lever through its window, then the gear column: the imported gear lamps when the layout
+        // names them (frame 0 ahead, 1 neutral, 2 astern, exactly one lit at a manned helm), else the letter.
+        private void PaintDrive(DrawSurface piece, float drive, HelmLeverFinish finish, int gear, bool night,
+                                HelmPieceDef gearArt, int litPart)
         {
             LeverRigRender.Render(_leverCell, drive, finish);
             piece.Clear();
@@ -541,8 +643,72 @@ namespace HiddenHarbours.UI
                 System.Array.Copy(_leverCell.Pixels,
                                   (HelmBandGeometry.DriveWindowY + y) * _leverCell.Width + HelmBandGeometry.DriveWindowX,
                                   piece.Pixels, y * piece.Width, HelmBandGeometry.DriveWindowW);
+            if (gearArt != null)
+            {
+                HelmPieceState state = HelmPieceBlit.StateFor(night);
+                int x = HelmBandGeometry.GearX;
+                HelmPieceBlit.Body(piece, x, gearArt, state);
+                HelmPieceBlit.Part(piece, x, gearArt, litPart, gear > 0 ? 0 : (gear < 0 ? 2 : 1), 0);
+                HelmPieceBlit.Overlay(piece, x, gearArt, state);
+                return;
+            }
             string letter = gear > 0 ? GearForward : (gear < 0 ? GearReverse : GearNeutral);
             HelmBandPlateRender.GearLetter(piece, HelmBandGeometry.GearX, HelmBandGeometry.GearW, letter, night);
+        }
+
+        // An art piece's change key: the frames it would draw and the panel lights, packed into one int.
+        private int ArtKey(HelmBandPieceKind kind, int i, HelmPieceDef art, in HelmFit fit, float rpm01,
+                           float fuel01, float headingDeg, bool night)
+        {
+            int n = night ? 1 : 0;
+            switch (kind)
+            {
+                case HelmBandPieceKind.Tach:
+                    return HelmPieceBlit.NeedleFrame(rpm01, art.Parts[_partA[i]].Frames) * 2 + n;
+                case HelmBandPieceKind.Fuel:
+                    int lit = _partB[i] >= 0 && fuel01 < _dials.LowFuel01 ? 1 : 0;
+                    return (HelmPieceBlit.NeedleFrame(fuel01, art.Parts[_partA[i]].Frames) * 2 + lit) * 2 + n;
+                case HelmBandPieceKind.Compass:
+                    // An empty mount is the blank housing whatever the heading: it costs nothing as the hull turns.
+                    if (fit.Compass == CompassMount.None) return -2 + n;
+                    return HelmBandDials.AngleFrame(headingDeg, art.Parts[_partA[i]].Frames) * 2 + n;
+                case HelmBandPieceKind.Wheel:
+                    return HelmPieceBlit.WheelStamp(_spin.Deg, art.Parts[_partB[i]].Frames) * 2 + n;
+                default:
+                    return n;
+            }
+        }
+
+        // Paint an art piece from its key: body, parts, overlay, centred in its slot.
+        private void PaintArt(int i, HelmBandPieceKind kind, HelmPieceDef art, in HelmFit fit, int key, bool night)
+        {
+            DrawSurface s = _surfaces[i];
+            if (kind == HelmBandPieceKind.Compass && fit.Compass == CompassMount.None)
+            {
+                HelmBandPlateRender.Blank(s, night);
+                return;
+            }
+            HelmPieceState state = HelmPieceBlit.StateFor(night);
+            int row = night ? 1 : 0;
+            int frames = key >> 1;                  // the needle, card or wheel stamp (the fuel adds its lamp)
+            int x = (s.Width - art.Size.x) / 2;
+            s.Clear();
+            HelmPieceBlit.Body(s, x, art, state);
+            switch (kind)
+            {
+                case HelmBandPieceKind.Fuel:
+                    HelmPieceBlit.Part(s, x, art, _partA[i], frames >> 1, row);
+                    if ((frames & 1) == 1) HelmPieceBlit.Part(s, x, art, _partB[i], 0, row);
+                    break;
+                case HelmBandPieceKind.Wheel:
+                    HelmPieceBlit.Part(s, x, art, _partA[i], frames % art.Parts[_partA[i]].Frames, row);
+                    HelmPieceBlit.Part(s, x, art, _partB[i], frames, row);
+                    break;
+                default:
+                    HelmPieceBlit.Part(s, x, art, _partA[i], frames, row);
+                    break;
+            }
+            HelmPieceBlit.Overlay(s, x, art, state);
         }
 
         private static void PaintCompass(DrawSurface piece, CompassMount mount, int headingKey, bool night)

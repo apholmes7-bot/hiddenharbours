@@ -138,12 +138,13 @@ namespace HiddenHarbours.Tests.UI.EditMode
         {
             int side = (HelmBandGeometry.SpanW - HelmBandGeometry.WheelW) / 2;
             Assert.AreEqual(512, side, "each side of the wheel has 512 of the 1280, its end cap included");
-            Assert.AreEqual(494, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Left));
-            Assert.AreEqual(468, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Right));
-            Assert.AreEqual(382, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Left));
-            Assert.AreEqual(376, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Right));
-            Assert.Greater(HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Right) + HelmBandGeometry.PlateW, side,
-                "why the radar's housing goes left: on the right, where the dash's brow order puts it, that side needs 572");
+            Assert.AreEqual(506, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Left));
+            Assert.AreEqual(456, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Right));
+            Assert.AreEqual(374, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Left));
+            Assert.AreEqual(336, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Right));
+            HelmBand novi = HelmBandGeometry.For(ConsoleRigKind.Novi);
+            Assert.Greater(novi.SideW(HelmBandSide.Right) + novi[novi.IndexOf(HelmBandPieceKind.RadarPlate)].W, side,
+                "why the radar's housing goes left: on the right, where the dash's brow order puts it, that side needs 568");
 
             foreach (ConsoleRigKind rig in Rigs)
             {
