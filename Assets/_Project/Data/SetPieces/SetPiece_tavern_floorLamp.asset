@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_floorLamp
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_floor_lamp
+  DisplayName: Floor lamp
+  RigKey: floorLamp
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.214, y: -0.22, z: 0}
+  BoundsMax: {x: 0.214, y: 0.22, z: 1.56}
+  Frames:
+  - Sprite: {fileID: 1119693120, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: -1749123989, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: 2076083216, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 29, y: 58}
+    NativePivot: {x: 14, y: 48}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: 1699304426, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: -840159554, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: -1152329699, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: -1487663646, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 29, y: 58}
+    NativePivot: {x: 14, y: 48}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 8, y: 42}
+  - Sprite: {fileID: 298221081, guid: 84eb9504a31a5483bc67b299e66d742f, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 28, y: 59}
+    NativePivot: {x: 13, y: 48}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 8, y: 42}
+  CellSize: {x: 16, y: 46}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.22, y: 0.22}
+    - {x: -0.22, y: 0.22}
+    - {x: -0.22, y: -0.22}
+    - {x: 0.22, y: -0.22}
+  Anchors:
+  - Name: light
+    Position: {x: 0, y: 0, z: 1.36}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 1
+  Light:
+    Emitters:
+    - light
+    When: switched on
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"floorLamp","id":"prop.tavern_floor_lamp","name":"Floor lamp","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.44,"d":0.44,"h":1.56,"px":{"w":14,"d":14},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.22,0.22],"n":[-0.22,0.22]},"bounds":{"x":[-0.214,0.214],"y":[-0.22,0.22],"z":[0,1.56]},"layer":"raised","walk":"solid","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.22},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.22,0.22],[-0.22,0.22],[-0.22,-0.22],[0.22,-0.22]]}],"points":{"light":[0,0,1.36]},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":{"by":"the game","when":"switched on","note":"The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture. kind is the lamp''s kind (Round 6) and era the era it follows (Round 7); colour, intensity and radius are suggestions, set locally.","points":[{"name":"light","kind":"incandescent","era":"rustic","at":[0,0,1.36],"height":1.36,"colour":"#ffd9a0","intensity":0.9,"radius":1.6,"pixels":[{"frame":0,"dir":0,"px":[8,8.66],"pixel":[8,8]},{"frame":1,"dir":7,"px":[8,8.66],"pixel":[8,8]},{"frame":2,"dir":6,"px":[8,8.66],"pixel":[8,8]},{"frame":3,"dir":5,"px":[8,8.66],"pixel":[8,8]},{"frame":4,"dir":4,"px":[8,8.66],"pixel":[8,8]},{"frame":5,"dir":3,"px":[8,8.66],"pixel":[8,8]},{"frame":6,"dir":2,"px":[8,8.66],"pixel":[8,8]},{"frame":7,"dir":1,"px":[8,8.66],"pixel":[8,8]}]}],"pixelNote":"px: the light point in the frame''s cell, pixels from the cell''s top-left (the pivot plus SetPieceDef.ScreenOffsetPx); pixel: the pixel it falls in"},"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":28,"h":59,"pivot":[13,48]},{"dir":7,"w":28,"h":59,"pivot":[13,48]},{"dir":6,"w":29,"h":58,"pivot":[14,48]},{"dir":5,"w":28,"h":59,"pivot":[13,48]},{"dir":4,"w":28,"h":59,"pivot":[13,48]},{"dir":3,"w":28,"h":59,"pivot":[13,48]},{"dir":2,"w":29,"h":58,"pivot":[14,48]},{"dir":1,"w":28,"h":59,"pivot":[13,48]}],"sheet":{"file":"SetPiece_tavern_floorLamp.png","cell":[16,46],"frames":[{"frame":0,"dir":0,"pivot":[8,42],"crop":[5,6]},{"frame":1,"dir":7,"pivot":[8,42],"crop":[5,6]},{"frame":2,"dir":6,"pivot":[8,42],"crop":[6,6]},{"frame":3,"dir":5,"pivot":[8,42],"crop":[5,6]},{"frame":4,"dir":4,"pivot":[8,42],"crop":[5,6]},{"frame":5,"dir":3,"pivot":[8,42],"crop":[5,6]},{"frame":6,"dir":2,"pivot":[8,42],"crop":[6,6]},{"frame":7,"dir":1,"pivot":[8,42],"crop":[5,6]}]},"notes":"A brass standard lamp with a linen drum shade, drawn unlit. The game lights it at its light point, inside the shade at 1.36 m."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

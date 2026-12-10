@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_diningChair
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_dining_chair
+  DisplayName: Ladder-back chair
+  RigKey: diningChair
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.21, y: -0.21, z: 0}
+  BoundsMax: {x: 0.21, y: 0.21, z: 0.96}
+  Frames:
+  - Sprite: {fileID: 1127811538, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 28, y: 39}
+    NativePivot: {x: 13, y: 27}
+    Crop: {x: 2, y: 1}
+    Pivot: {x: 11, y: 26}
+  - Sprite: {fileID: -857936982, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 34, y: 45}
+    NativePivot: {x: 16, y: 31}
+    Crop: {x: 5, y: 4}
+    Pivot: {x: 11, y: 27}
+  - Sprite: {fileID: -683443831, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 28, y: 46}
+    NativePivot: {x: 13, y: 34}
+    Crop: {x: 2, y: 4}
+    Pivot: {x: 11, y: 30}
+  - Sprite: {fileID: 2071449641, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 34, y: 50}
+    NativePivot: {x: 16, y: 36}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 11, y: 30}
+  - Sprite: {fileID: 1388900932, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 28, y: 46}
+    NativePivot: {x: 13, y: 34}
+    Crop: {x: 2, y: 4}
+    Pivot: {x: 11, y: 30}
+  - Sprite: {fileID: -949521157, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 34, y: 50}
+    NativePivot: {x: 16, y: 36}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 11, y: 30}
+  - Sprite: {fileID: -1773579117, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 28, y: 46}
+    NativePivot: {x: 13, y: 34}
+    Crop: {x: 2, y: 4}
+    Pivot: {x: 11, y: 30}
+  - Sprite: {fileID: -359773853, guid: 27857489b8e9720c34daa496e4786b2a, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 34, y: 45}
+    NativePivot: {x: 16, y: 31}
+    Crop: {x: 5, y: 4}
+    Pivot: {x: 11, y: 27}
+  CellSize: {x: 22, y: 37}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.22, y: 0.22}
+    - {x: -0.22, y: 0.22}
+    - {x: -0.22, y: -0.22}
+    - {x: 0.22, y: -0.22}
+  Anchors:
+  - Name: seat
+    Position: {x: 0, y: 0, z: 0.46}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"diningChair","id":"prop.tavern_dining_chair","name":"Ladder-back chair","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.44,"d":0.44,"h":0.96,"px":{"w":14,"d":14},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.22,0.22],"n":[-0.22,0.22]},"bounds":{"x":[-0.21,0.21],"y":[-0.21,0.21],"z":[0,0.96]},"layer":"raised","walk":"solid","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.22},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.22,0.22],[-0.22,0.22],[-0.22,-0.22],[0.22,-0.22]]}],"points":{"seat":[0,0,0.46]},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":28,"h":39,"pivot":[13,27]},{"dir":7,"w":34,"h":45,"pivot":[16,31]},{"dir":6,"w":28,"h":46,"pivot":[13,34]},{"dir":5,"w":34,"h":50,"pivot":[16,36]},{"dir":4,"w":28,"h":46,"pivot":[13,34]},{"dir":3,"w":34,"h":50,"pivot":[16,36]},{"dir":2,"w":28,"h":46,"pivot":[13,34]},{"dir":1,"w":34,"h":45,"pivot":[16,31]}],"sheet":{"file":"SetPiece_tavern_diningChair.png","cell":[22,37],"frames":[{"frame":0,"dir":0,"pivot":[11,26],"crop":[2,1]},{"frame":1,"dir":7,"pivot":[11,27],"crop":[5,4]},{"frame":2,"dir":6,"pivot":[11,30],"crop":[2,4]},{"frame":3,"dir":5,"pivot":[11,30],"crop":[5,6]},{"frame":4,"dir":4,"pivot":[11,30],"crop":[2,4]},{"frame":5,"dir":3,"pivot":[11,30],"crop":[5,6]},{"frame":6,"dir":2,"pivot":[11,30],"crop":[2,4]},{"frame":7,"dir":1,"pivot":[11,27],"crop":[5,4]}]},"notes":"Oak with a rush seat; its back on +n. Faces the camera at dir 4; at a table end use dir 6 (west end, facing east) and dir 2 (east end, facing west)."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
