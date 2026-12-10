@@ -527,6 +527,28 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >
 > **Opening a v31 save in an older build puts every pallet back where its scene put it**; everything else stays.
 
+> **Save schema v32 (the player's pot stacks; granted 2026-12-10, ADR 0069)**: `SaveData` gained ONE append-only
+> list, `PotStacks` (`PotStackRecord` in Core/Traps/PotStacks.cs). The `v31→v32` step gives it an empty list;
+> nothing else moves.
+>
+> - `PotStacks` (`SpotId` = a wharf spot id from `PlayerPotStacksDef.WharfSpots`, or `spot.player_deck.<hull id>`;
+>   `TrapDefId`; `Count`): one row per stack of his own pots. **Owned stays `PotStock`**: a row only says where some
+>   of the pots he owns stand. The rest are set (`PlacedTraps`), worked on a deck, in his arms, or in the locker.
+> - Written from the stacks' snapshot on `SaveSnapshotting`. A pot in his arms is written back on the stack it
+>   came from (else the nearest of his stacks of that trap with room, else left out: in the locker after a load).
+>   No held pot is saved. A deck that is not live is never written above the count read for it.
+> - Repair (`PotStackRows.Heal`, asset-free, idempotent): null, nameless and empty rows dropped; a repeat of a spot
+>   merged when it is the same trap, dropped when not; then no trap may have more stacked than owned less set.
+>   When a deck becomes live, a row above its room is trimmed to it; the trimmed pots are in the locker.
+> - Nothing is stowed at a load or a purchase: an older save and a bought pot leave every pot in the locker, settable
+>   as before. A pot reaches a stack only by his own act ("Bring a pot out" at his wharf spot, one lobster pot per
+>   press, capped by the licence allowance over every pot out of the locker). Only a lobster pot hauled for good goes
+>   back onto a deck stack; a crab pot goes to the locker.
+> - Not saved: the licence tier (data, `PlayerPotStacksDef.LicenceTier`, until the held licence carries one), the
+>   pot in his arms, the worked deck pot.
+>
+> **Opening a v32 save in an older build puts all his pots back in the locker**; everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and

@@ -136,6 +136,11 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (ShoppingBagDto bag in whole.ShoppingBags)
                     foreach (BagItemDto item in bag.Items)
                         SupplyLocker.Add(whole, item.SupplyId, item.Count);
+            // A stacked pot is a pot he OWNS and has not set (the load repair trims a stack to that). The generic fill
+            // stacks traps he owns none of; own them as well.
+            if (value is SaveData owner)
+                foreach (PotStackRecord stack in owner.PotStacks)
+                    PotLocker.AddOwned(owner, stack.TrapDefId, stack.Count);
             return value;
         }
 

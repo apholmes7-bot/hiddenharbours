@@ -69,6 +69,7 @@ When you add an ADR, add its row here in the same PR.
 | 0064 | [Save v27: clothes, the clothing rack's sales, skills and fitted rod parts](0064-save-v27.md) | **Proposed** (owner 2026-11-25 "Yes, plan v27"; he sees `docs/design/save-v27-field-list.md` before it merges and accepts it by merging) |
 | 0067 | [Save v29: relationships grow and are saved](0067-save-v29-relationships.md) | **Proposed** (owner 2026-12-04 "yes build relationships properly, save change is fine"; he accepts it by merging) |
 | 0068 | [Load aboard: one Core seam for what a boat carries](0068-load-aboard-seam.md) | **Proposed** (draft with the boat-load slice; `lead-architect` accepts it on merge) |
+| 0069 | [Save v32: the player's pot stacks](0069-save-v32-player-pot-stacks.md) | **Proposed** (save step granted 2026-12-10; accepted by merging) |
 
 **Conventions.** `Proposed` = awaiting the named decider; `Accepted` = ratified (by the owner where
 the ADR says so, otherwise by `lead-architect` on merge); `Implemented` = accepted and the code

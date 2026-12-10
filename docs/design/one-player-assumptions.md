@@ -667,3 +667,18 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Shops/SoldOutSignsDirector.cs|SoldOutSignsDirector._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Shops/StoreFrontsDirector.cs|StoreFrontsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
+
+### Pot stacks (one save's stacks; save v32)
+
+The stacks of a save stand in the world and are counted against the one pot locker, so the ledger is shared; the pots in anyone's arms are kept per carrier, keyed by his hands' save key (`PotStacksState.CarriedBy`), and the set gate takes the acting player's key. What remains one per session:
+
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks._state` (1) -- SHARED -- The stacks of the one save (rows keyed by spot); carried pots inside it are already keyed per carrier. Keep it shared and let the host resolve each take and stack.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks._bound` (1) -- SHARED -- Which save the shared stacks are bound to; one save is loaded per session.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.Def` (1) -- SHARED -- The stacks' data asset (wharf spots, licence ladder); read-only content, one per session.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.Changed` (1) -- SHARED -- Redraw signal for the shared stacks; every presenter listens, no player is selected.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.ShoreTiers` (1) -- SHARED -- How high a wharf stack goes, copied from the shared pot data.
+- `static|Core/Traps/PotStacks.cs|PlayerPotStacks.AboardCounters` (1) -- SHARED -- A registry of every deck-work controller's worked-pot count, summed (never last-writer-wins), so two boats working pots at once are both counted.
+- `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.AutoBind` (1) -- SHARED -- A fixture switch for the session wiring; selects no player.
+- `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime._begun` (1) -- SHARED -- The shared ledger is begun once per session; selects no player.
+- `accessor|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.LoadDef` (1) -- SHARED -- Loads the shared stacks data asset from Resources; selects no player.
+- `lookup|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.FindTrap|FindFirstObjectByType<PlacedTrapService>` (1) -- SHARED -- Finds the trap registry service to read a trap's art and mass; resolve it from the region when two regions are live.

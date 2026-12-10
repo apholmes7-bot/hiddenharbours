@@ -167,10 +167,13 @@ namespace HiddenHarbours.App
         }
 
         /// <summary>Her hull's mesh visual when she has one that can carry fittings, else null.</summary>
-        public static GameObject HostOf(MooredBoat hull)
+        public static GameObject HostOf(MooredBoat hull) => HostOf(hull != null ? hull.gameObject : null);
+
+        /// <summary>The mesh visual of the boat at <paramref name="root"/> when it can carry fittings, else null.</summary>
+        public static GameObject HostOf(GameObject root)
         {
-            if (hull == null) return null;
-            IBoatHullPresenter p = BoatHullPresenterHost.Resolve(hull.gameObject);
+            if (root == null) return null;
+            IBoatHullPresenter p = BoatHullPresenterHost.Resolve(root);
             if (p == null || p.Visual == null || p.DeckOccupants == null || p.DeckOccupants.Capacity <= 0) return null;
             return p.Visual.gameObject;
         }
@@ -239,14 +242,30 @@ namespace HiddenHarbours.App
                 rowGap = Mathf.Max(0f, placed.RowGapMeters);
             }
 
-            const float gap = 0.04f;
+            origin = start;
+            tiers = PlanBlock(pot, ax, ay, perRow, rowGap, count, columns);
+            return true;
+        }
+
+        /// <summary>
+        /// The layout of a ground block of <paramref name="count"/> pots: stacks of <see cref="PotStackDef.ShoreTiers"/>,
+        /// <paramref name="perRow"/> to a row running toward <paramref name="ax"/>, rows stepping toward
+        /// <paramref name="ay"/> with <paramref name="rowGap"/> metres between them, every pot's round ends to the camera.
+        /// Columns are added to <paramref name="columns"/> in metres from the block's corner; returns each stack's tiers.
+        /// </summary>
+        public static int[] PlanBlock(PotStackDef pot, Vector2 ax, Vector2 ay, int perRow, float rowGap, int count,
+                                      List<PotColumn> columns)
+        {
+            ax = Snap(ax);
+            ay = Snap(ay);
+            perRow = Mathf.Max(1, perRow);
+            const float gap = PotStackDef.BlockCellGapMeters;
             Vector2 plan = new Vector2(pot.FootprintMeters.y, pot.FootprintMeters.x);   // length north-south: ends to camera
             float cellAlong = Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap;
             float cellInland = Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap;
             int perStack = Mathf.Max(1, pot.ShoreTiers);
-            int stacks = (count + perStack - 1) / perStack;
-            origin = start;
-            tiers = new int[stacks];
+            int stacks = count > 0 ? (count + perStack - 1) / perStack : 0;
+            var tiers = new int[stacks];
             for (int s = 0; s < stacks; s++)
             {
                 int row = s / perRow, col = s % perRow;
@@ -261,7 +280,7 @@ namespace HiddenHarbours.App
                 });
                 tiers[s] = Mathf.Min(perStack, count - s * perStack);
             }
-            return true;
+            return tiers;
         }
 
         private static Vector2 Snap(Vector2 v) =>

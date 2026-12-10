@@ -35,10 +35,10 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- 1. an older save ---------------------------------------------------------------------------
 
         [Test]
-        public void TheSchemaIs31()
+        public void TheSchemaIsAtLeast31()
         {
-            Assert.AreEqual(31, SaveMigration.CurrentVersion,
-                "moved pallets took v31; another change that bumps the save renumbers to v32");
+            Assert.GreaterOrEqual(SaveMigration.CurrentVersion, 31,
+                "moved pallets took v31; a later change that bumps the save takes the next number");
         }
 
         [Test]
@@ -102,10 +102,10 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ANewGame_IsV31_WithNoPalletRows()
+        public void ANewGame_IsCurrent_WithNoPalletRows()
         {
             SaveData save = SaveMigration.NewGame();
-            Assert.AreEqual(31, save.SchemaVersion);
+            Assert.AreEqual(SaveMigration.CurrentVersion, save.SchemaVersion);
             Assert.AreEqual(0, save.Pallets.Count);
         }
 

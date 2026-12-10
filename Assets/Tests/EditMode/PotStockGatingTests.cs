@@ -127,7 +127,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var svc = MakeService();
 
-            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out PlacedTrap placed);
+            var result = svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out PlacedTrap placed);
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock, result);
             Assert.IsNull(placed);
@@ -143,11 +143,11 @@ namespace HiddenHarbours.Tests.EditMode
             var svc = MakeService();
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(0f, 0f), "region.st_peters", out _), "1st of 2");
+                svc.TryPlaceGated(_trap, _bait, new Vector2(0f, 0f), "region.st_peters", SavePlayerKeys.Local, out _), "1st of 2");
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", out _), "2nd of 2");
+                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", SavePlayerKeys.Local, out _), "2nd of 2");
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(10f, 0f), "region.st_peters", out _),
+                svc.TryPlaceGated(_trap, _bait, new Vector2(10f, 0f), "region.st_peters", SavePlayerKeys.Local, out _),
                 "both owned pots are in the water — the third set needs a purchase (the P2 wheel)");
 
             Assert.AreEqual(2, svc.Live.Count);
@@ -162,15 +162,15 @@ namespace HiddenHarbours.Tests.EditMode
             var svc = MakeService();
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out PlacedTrap placed));
+                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out PlacedTrap placed));
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", out _));
+                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", SavePlayerKeys.Local, out _));
 
             // Haul/clear her out of the world — the DTO leaves the save, the pot is spare again.
             svc.RemoveTrap(placed);
             Assert.AreEqual(1, PotLocker.AvailableCount(_save, _trap.Id, 0));
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", out _),
+                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", SavePlayerKeys.Local, out _),
                 "the same owned pot sets again — nothing was consumed, only relocated");
         }
 
@@ -186,12 +186,12 @@ namespace HiddenHarbours.Tests.EditMode
             svc.SetAboardPotCounter(id => id == _trap.Id ? 1 : 0);
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock,
-                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out _),
+                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out _),
                 "the one owned pot is riding the deck — a fresh set may not conjure a second");
 
             svc.SetAboardPotCounter(null);   // deck cleared
             Assert.AreEqual(PlacedTrapService.PlaceResult.Placed,
-                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", out _));
+                svc.TryPlaceGated(_trap, _bait, Vector2.zero, "region.st_peters", SavePlayerKeys.Local, out _));
         }
 
         [Test]
@@ -233,7 +233,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, svc.AboardPotCount(_trap.Id), "the deck pot reports itself aboard");
             Assert.AreEqual(0, svc.AboardPotCount("trap.crab"), "only its own kind");
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock,
-                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", out _),
+                svc.TryPlaceGated(_trap, _bait, new Vector2(5f, 0f), "region.st_peters", SavePlayerKeys.Local, out _),
                 "owned 1 − deployed 0 − aboard 1 = none spare");
 
             deck.ClearPot();

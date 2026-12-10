@@ -43,6 +43,9 @@ namespace HiddenHarbours.Player
         DeckFull,
         /// <summary>Aboard, and this is not a thing that goes down on a deck (a fish, the shopping bag).</summary>
         StaysInHandAboard,
+        /// <summary>One of his own pots: it goes onto a stack or over the side, never down loose (the stacks'
+        /// ledger holds it in his arms until then).</summary>
+        GoesOnAStack,
     }
 
     /// <summary>
@@ -334,6 +337,7 @@ namespace HiddenHarbours.Player
             CarryRefusal.SpotTaken => "Something's already there.",
             CarryRefusal.DeckFull => "No more room on this deck.",
             CarryRefusal.StaysInHandAboard => "Better keep hold of that aboard.",
+            CarryRefusal.GoesOnAStack => "Stack it or set it; a pot is not put down loose.",
             _ => null,
         };
 
