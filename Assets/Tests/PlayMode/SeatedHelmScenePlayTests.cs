@@ -21,6 +21,10 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <summary>The actual St Peters picker, board/helm presses, camera and facet pipeline.</summary>
     public class SeatedHelmScenePlayTests
     {
+        // The boarding move's hang guard, in unscaled seconds rather than frames (a fast headless
+        // runner turns hundreds of frames inside one move).
+        const float BoardingGuardSeconds = 10f;
+
         WharfNightStage _stage;
         bool _intro;
         readonly HashSet<GameObject> _before = new();
@@ -112,7 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
             }
             Assert.IsTrue(boarded, "The scene's boarding press must succeed");
-            for (int i = 0; i < 300 && sw.IsBoardingMove; i++) yield return null;
+            for (float t = 0f; t < BoardingGuardSeconds && sw.IsBoardingMove; t += Time.unscaledDeltaTime) yield return null;
             Assert.AreEqual(ControlMode.OnDeck, sw.Mode);
             player.transform.position = sw.HelmWorldPosition;
             Assert.IsTrue(sw.TakesTheHelmOnThisPress(), "The real helm press is offered");
