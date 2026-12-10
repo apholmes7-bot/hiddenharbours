@@ -1,5 +1,4 @@
 using UnityEngine;
-using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Fishing
 {
@@ -80,17 +79,6 @@ namespace HiddenHarbours.Fishing
         [Tooltip("The BaitDef id this trap must be baited with. Names a real BaitDef (validated). The bait's " +
                  "FavorsSpeciesIds soft-weight the Build 3 catch roll.")]
         public string RequiredBaitId = "bait.herring";
-
-        [Header("Weight (a deck of pots is a load — GameConfig.BoatLoad)")]
-        [Tooltip("What one of these pots weighs aboard, empty, in kg. Counted in the boat's load while it " +
-                 "rides the deck, so a deck stacked with pots slows her and sits her lower. 0 = not yet " +
-                 "weighed: the shared assumption GameConfig.BoatLoad.DefaultTrapMassKg (32 kg) applies. " +
-                 "A pot asset written before this field existed reads 0 and so takes the assumption.")]
-        [Min(0f)] public float MassKg = 0f;
-
-        /// <summary>This pot's mass aboard, kg: its own <see cref="MassKg"/>, else the shared assumption.</summary>
-        public float MassAboardKg(in BoatLoadSettings settings)
-            => MassKg > 0f ? MassKg : Mathf.Max(0f, settings.DefaultTrapMassKg);
 
         [Header("Stacking (how she piles on a deck — TrapIso.STACK, per BUILD)")]
         [Tooltip("How far the next pot UP sits, in metres — the pot's own tier step. RIG DATA from " +

@@ -24,7 +24,7 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// <b>A laden boat, measured and pictured.</b> A standard lobster boat at 0, 25 and 125 traps of
-    /// <see cref="DeckLoadWeight"/> (32 kg each), the rowed dory empty and at her heaviest realistic load
+    /// <see cref="DeckLoadWeight"/> (each one lobster pot at <c>PotStackDef.PotMassKg</c>, 32 kg as shipped), the rowed dory empty and at her heaviest realistic load
     /// (8 traps and a full hold), and the 2.5 t inshore boat at 0, 75 and 125 traps (the small decked hull
     /// the draft curve must never drown; pictured on a second sheet, <c>HH_BOAT_LOAD_SMALL_PNG</c>), each driven
     /// through her real <see cref="BoatController"/> force pass on a glass sea with no wind and no tide,
@@ -55,7 +55,7 @@ namespace HiddenHarbours.Tests.PlayMode
         // The fixed sea time every shot is taken at (the drawn sink is given ShotSettleSeconds to arrive),
         // so the displaced sea stands the same under every hull and the rows compare like for like.
         const double ShotSeaSeconds = 900, ShotSettleSeconds = 60;
-        const float TrapKg = 32f, CatchUnitKg = 5f, StoppedMps = 0.1f;
+        const float CatchUnitKg = 5f, StoppedMps = 0.1f;
         const float MaxDriveSeconds = 240f, MaxCoastSeconds = 400f, MaxTurnSeconds = 120f;
         // The player's hull collider, as PersistentCoreBuilder builds it (every owned hull shares it).
         static readonly Vector2 PlayerHullCapsule = new Vector2(1.7f, 4.0f);
@@ -688,7 +688,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 tank.Configure(hull);
                 tank.Deliver(hull.FuelCapacityLitres);   // brim-full, as she starts (fuel weighs nothing as shipped)
             }
-            if (c.Traps > 0) go.AddComponent<DeckLoadWeight>().Set(c.Traps, TrapKg);
+            if (c.Traps > 0) go.AddComponent<DeckLoadWeight>().Set(c.Traps);   // each at the pot stack's mass (the one trap mass in data)
             if (c.FullHold)
             {
                 var hold = go.AddComponent<ShipHold>();

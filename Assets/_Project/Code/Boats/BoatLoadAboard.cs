@@ -71,6 +71,28 @@ namespace HiddenHarbours.Boats
         /// <summary>The hull the effect is resolved for (null until one is set).</summary>
         public BoatHullDef Hull => _hull;
 
+        private static PotStackDef _potStack;
+        private static bool _potStackLooked;
+
+        /// <summary>One lobster pot's mass aboard, kg: <see cref="PotStackDef.PotMassKg"/> on the pot stack
+        /// asset, the one trap mass in data. Read once (the asset is loaded whether or not its meshes are
+        /// baked); 0 if it is not in the build.</summary>
+        public static float OnePotMassKg
+        {
+            get
+            {
+                if (!_potStackLooked)
+                {
+                    _potStackLooked = true;
+                    _potStack = Resources.Load<PotStackDef>(PotStackDef.ResourcePath);
+                }
+                return _potStack != null ? Mathf.Max(0f, _potStack.PotMassKg) : 0f;
+            }
+        }
+
+        /// <inheritdoc />
+        public float PotMassKg => OnePotMassKg;
+
         public void AddSource(ILoadAboardSource source)
         {
             if (source == null || _sources.Contains(source)) return;

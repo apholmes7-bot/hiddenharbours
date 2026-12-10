@@ -368,7 +368,6 @@ MonoBehaviour:
     SternTrimDegreesPerMetreSink: 10
     MaxSternTrimDegrees: 2
     DraftResponseSeconds: 1.5
-    DefaultTrapMassKg: 32
     FuelKgPerLitre: 0
   RodFight:
     TensionRisePerSec: 0.55

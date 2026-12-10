@@ -4,7 +4,7 @@
   0068 is used to stay clear of branches in flight; renumber freely, nothing in code depends on the number.
 - **Owner:** lead-architect (seam), gameplay-systems (the ledger and its readers)
 - **Touches:** Core (`ILoadAboard`, `ILoadAboardSource`, `BoatLoadSettings` on `GameConfig`), Boats (`BoatLoadAboard`,
-  `BoatLoadMath`, `DeckLoadWeight`, `BoatController`, `MeshHullDriver`), Art (the flat sea's cut in
+  `BoatLoadMath`, `DeckLoadWeight`, `DeckLoadAboardSource` (weighs a Core `IDeckLoad`), `BoatController`, `MeshHullDriver`), Art (the flat sea's cut in
   `IsoFacetHullRenderer` / `IsoFacetPropRenderer` and the facet shader's `HH_FLAT_SEA_CUT` variant).
 
 ## In plain words
@@ -25,7 +25,10 @@ reading their concrete classes. A seam is needed in Core.
 
 1. **`ILoadAboardSource`** (Core): one read, `float LoadAboardKg`. Anything that carries weight on a boat implements
    it. A source that is a disabled component counts nothing.
-2. **`ILoadAboard`** (Core): `AddSource` / `RemoveSource`. The boat's ledger implements it; a module registers
+2. **`ILoadAboard`** (Core): `AddSource` / `RemoveSource`, and `PotMassKg`, the one trap mass in data
+   (`PotStackDef.PotMassKg`) handed to a module that puts a pot aboard so it keeps no constant of its own. A boat that
+   publishes a Core `IDeckLoad` (another fisher's) is weighed through the `DeckLoadAboardSource` adapter, for her
+   drawn sink only. The boat's ledger implements it; a module registers
    its source at run time without knowing what the boat is. Sources on the boat or its children are also found on
    their own the first time the ledger resolves for a hull.
 3. **The ledger** (`BoatLoadAboard`, Boats) sums the sources each physics tick and resolves the effect through pure

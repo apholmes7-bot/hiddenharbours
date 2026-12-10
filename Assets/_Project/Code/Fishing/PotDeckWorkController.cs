@@ -55,10 +55,11 @@ namespace HiddenHarbours.Fishing
         // deck weighs, so it counts in her load while it is aboard.
         private ILoadAboard _loadLedger;
 
-        /// <summary>What the pot on this deck weighs, kg (ILoadAboardSource): its TrapDef's mass, else
-        /// the shared trap assumption. 0 with no pot aboard. Derived from the deck state; never saved.</summary>
+        /// <summary>What the pot on this deck weighs, kg (ILoadAboardSource): one pot at the ledger's
+        /// pot mass (the one trap mass in data, read through the Core seam). 0 with no pot aboard.
+        /// Derived from the deck state; never saved.</summary>
         public float LoadAboardKg =>
-            _pot != null && _pot.Trap != null ? _pot.Trap.MassAboardKg(GameServices.BoatLoad) : 0f;
+            _pot != null && _loadLedger != null ? _loadLedger.PotMassKg : 0f;
 
         /// <summary>The contextual deck verb the current hold is performing.</summary>
         public enum DeckVerb

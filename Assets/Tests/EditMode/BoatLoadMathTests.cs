@@ -521,6 +521,90 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(ledger.LoadKg, Is.EqualTo(0f));
         }
 
+        // ---- one trap mass, in data -------------------------------------------------------------
+
+        [Test]
+        public void APot_WeighsThePotStacksMass_TheOneTrapMassInData()
+        {
+            var stack = Resources.Load<PotStackDef>(PotStackDef.ResourcePath);
+            Assert.That(stack, Is.Not.Null, "the pot stack asset ships in Resources");
+            Assert.That(stack.PotMassKg, Is.GreaterThan(0f));
+            Assert.That(BoatLoadAboard.OnePotMassKg, Is.EqualTo(stack.PotMassKg));
+
+            var go = new GameObject("pots");
+            _made.Add(go);
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            Assert.That(((ILoadAboard)ledger).PotMassKg, Is.EqualTo(stack.PotMassKg), "the seam a pot module reads");
+            var deck = go.AddComponent<DeckLoadWeight>();
+            deck.Set(3);
+            Assert.That(deck.KgEach, Is.EqualTo(stack.PotMassKg), "0 kg each = one pot from the data");
+            ledger.SetHull(Hull(PropulsionType.Engine, 6800f, 7300f));
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(3f * stack.PotMassKg).Within(1e-4f));
+        }
+
+        // ---- another fisher's published deck load, weighed for the drawn sink ---------------------
+
+        private sealed class PublishedDeck : MonoBehaviour, IDeckLoad
+        {
+            public int PotsAboard { get; set; }
+            public float MassPerPotKg { get; set; }
+            public bool MassIsAssumption => true;
+            public float DeckLoadKg => PotsAboard * MassPerPotKg;
+        }
+
+        [Test]
+        public void APublishedDeckLoad_SinksHer_AndHerEmptyDeck_IsExactlyNeutral()
+        {
+            var go = new GameObject("npc boat");
+            _made.Add(go);
+            BoatHullDef hull = Hull(PropulsionType.Engine, 6800f, 7300f);
+            var published = go.AddComponent<PublishedDeck>();
+            published.MassPerPotKg = BoatLoadAboard.OnePotMassKg;
+
+            DeckLoadAboardSource source = DeckLoadAboardSource.Mount(go, hull);
+            var ledger = go.GetComponent<BoatLoadAboard>();
+            Assert.That(source, Is.Not.Null);
+            Assert.That(ledger, Is.Not.Null, "a boat with no ledger is given one");
+            Assert.That(ledger.Hull, Is.SameAs(hull), "told the hull she floats on");
+            Assert.That(DeckLoadAboardSource.Mount(go, hull), Is.SameAs(source), "idempotent");
+
+            Assert.That(ledger.Resolve().IsNeutral, Is.True, "no pots aboard: exactly the empty boat");
+
+            published.PotsAboard = 25;
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(published.DeckLoadKg).Within(1e-4f));
+            float sink25 = ledger.Effect.SinkMeters;
+            Assert.That(sink25, Is.GreaterThan(0.05f), "25 pots draw her visibly lower");
+
+            published.PotsAboard = 75;
+            ledger.Resolve();
+            Assert.That(ledger.Effect.SinkMeters, Is.GreaterThan(sink25), "a fuller deck sits lower still");
+
+            published.PotsAboard = 0;
+            Assert.That(ledger.Resolve().IsNeutral, Is.True, "set over the side: back to the empty boat");
+
+            published.PotsAboard = 25;
+            Object.DestroyImmediate(published);
+            ledger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(0f), "a publisher gone weighs nothing");
+        }
+
+        [Test]
+        public void MountingADeckSource_KeepsTheHullAControllerAlreadySet()
+        {
+            var go = new GameObject("own boat");
+            _made.Add(go);
+            BoatHullDef own = Hull(PropulsionType.Engine, 6800f, 7300f);
+            BoatHullDef other = Hull(PropulsionType.Engine, 2500f, 3000f);
+            var ledger = go.AddComponent<BoatLoadAboard>();
+            ledger.SetHull(own);
+            go.AddComponent<PublishedDeck>();
+            DeckLoadAboardSource.Mount(go, other);
+            Assert.That(ledger.Hull, Is.SameAs(own));
+            Assert.That(go.GetComponents<BoatLoadAboard>().Length, Is.EqualTo(1));
+        }
+
         private sealed class FixedWeight : ILoadAboardSource
         {
             private readonly float _kg;

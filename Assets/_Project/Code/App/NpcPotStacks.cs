@@ -83,6 +83,8 @@ namespace HiddenHarbours.App
                 _load = hull.gameObject.AddComponent<NpcDeckLoad>();
                 _load.MassPerPotKg = _stack != null ? _stack.PotMassKg : 0f;
                 _load.MassIsAssumption = _stack == null || _stack.PotMassIsAssumption;
+                // Her load ledger weighs what she publishes, for the drawn sink: a stacked deck sits lower.
+                DeckLoadAboardSource.Mount(hull.gameObject, hull.Owner != null ? hull.Owner.Boat : null);
             }
         }
 

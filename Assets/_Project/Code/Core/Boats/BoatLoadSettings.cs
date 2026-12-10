@@ -104,12 +104,8 @@ namespace HiddenHarbours.Core
                  "exponential lag) — a pot set down settles her, it does not snap her. Picture only.")]
         [Min(0f)] public float DraftResponseSeconds;
 
-        [Header("What weighs (assumptions until each item carries its own mass)")]
-        [Tooltip("ASSUMPTION. What one trap weighs when its TrapDef does not say (TrapDef.MassKg = 0), " +
-                 "in kg. 32 kg is a wire lobster trap with ballast; a full deck of 25 to 125 traps is " +
-                 "0.8 to 4 t.")]
-        [Min(0f)] public float DefaultTrapMassKg;
-
+        // A pot's mass is not here: it is PotStackDef.PotMassKg, the one trap mass in data.
+        [Header("What weighs")]
         [Tooltip("What a litre of fuel in her tank weighs as load, kg. SHIPPED AT 0 (fuel not counted): " +
                  "every powered hull starts brim-full, so any weight here makes no powered boat ever " +
                  "unladen (drawn lower and trimmed from the first frame, and her deck riders and range " +
@@ -142,7 +138,6 @@ namespace HiddenHarbours.Core
             SternTrimDegreesPerMetreSink = 10f,
             MaxSternTrimDegrees = 2f,
             DraftResponseSeconds = 1.5f,
-            DefaultTrapMassKg = 32f,
             FuelKgPerLitre = 0f,
         };
     }

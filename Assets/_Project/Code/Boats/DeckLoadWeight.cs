@@ -6,7 +6,7 @@ namespace HiddenHarbours.Boats
     /// <summary>
     /// <b>A counted deck load</b> — N items of a stated mass riding a boat, as one load source. Put it on
     /// a boat root (or a child) and the boat's load ledger counts it: 125 × 32 kg is a full deck of
-    /// lobster traps. This is how a feel test or a plate puts a known load aboard today, and the shape
+    /// lobster pots at the pot stack's mass. This is how a feel test or a plate puts a known load aboard today, and the shape
     /// a deck-stack system can drive later (<see cref="Set"/>) until it carries its own source.
     ///
     /// <para>Nothing here is saved; whatever owns the count owns its persistence.</para>
@@ -16,14 +16,14 @@ namespace HiddenHarbours.Boats
         [Tooltip("How many items ride the deck.")]
         [Min(0)] [SerializeField] private int _count;
 
-        [Tooltip("What each weighs, kg. 0 = the shared trap assumption (GameConfig.BoatLoad.DefaultTrapMassKg).")]
+        [Tooltip("What each weighs, kg. 0 = one lobster pot (PotStackDef.PotMassKg, the one trap mass in data).")]
         [Min(0f)] [SerializeField] private float _kgEach;
 
         /// <summary>How many items ride the deck.</summary>
         public int Count => _count;
 
-        /// <summary>What each weighs, kg, the trap assumption standing in for 0.</summary>
-        public float KgEach => _kgEach > 0f ? _kgEach : Mathf.Max(0f, GameServices.BoatLoad.DefaultTrapMassKg);
+        /// <summary>What each weighs, kg: one pot's mass from the pot stack data standing in for 0.</summary>
+        public float KgEach => _kgEach > 0f ? _kgEach : BoatLoadAboard.OnePotMassKg;
 
         /// <summary>The weight aboard; nothing while this component is disabled or its object inactive.</summary>
         public float LoadAboardKg => enabled && gameObject.activeInHierarchy && _count > 0 ? _count * KgEach : 0f;
@@ -48,7 +48,7 @@ namespace HiddenHarbours.Boats
             _ledger = null;
         }
 
-        /// <summary>Set the count and (optionally) the per-item mass; 0 kg keeps the trap assumption.</summary>
+        /// <summary>Set the count and (optionally) the per-item mass; 0 kg weighs each as one pot.</summary>
         public void Set(int count, float kgEach = 0f)
         {
             _count = Mathf.Max(0, count);
