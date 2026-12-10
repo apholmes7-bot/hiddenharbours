@@ -597,7 +597,8 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>Every shell this file places, in step order.</summary>
         public static readonly Shell[] All = { FishPlant, CommunityHall, BoatGearWholesaler, FishingGearWholesaler,
-                                                NmcSaleHouses.Saltbox, NmcSaleHouses.CentreGable, NmcSaleHouses.Bungalow };
+                                                NmcSaleHouses.Saltbox, NmcSaleHouses.CentreGable, NmcSaleHouses.Bungalow,
+                                                NmcMainStreetShops.Chandlery, NmcMainStreetShops.PostOffice };
 
         /// <summary>The metres a Def's footprint tile covers (<c>nmc-gym.md</c>: one tile, one metre).</summary>
         public const float TileMetres = 1f;
