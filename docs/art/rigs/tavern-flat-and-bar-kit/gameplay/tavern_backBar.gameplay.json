@@ -1,0 +1,332 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.1.0",
+  "key": "backBar",
+  "id": "prop.tavern_back_bar",
+  "name": "Back bar with bottles",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "bar",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 2.4,
+    "d": 0.5,
+    "h": 2.22,
+    "px": {
+      "w": 77,
+      "d": 16
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -1.2,
+      1.2
+    ],
+    "n": [
+      -0.25,
+      0.25
+    ]
+  },
+  "bounds": {
+    "x": [
+      -1.24,
+      1.24
+    ],
+    "y": [
+      -0.25,
+      0.27
+    ],
+    "z": [
+      0,
+      2.22
+    ]
+  },
+  "layer": "raised",
+  "walk": "solid",
+  "mount": "ground",
+  "wall": "north",
+  "hang": null,
+  "hangZ": null,
+  "anchor": {
+    "kind": "floor contact",
+    "z": 0,
+    "note": "The pivot is the floor centre of the footprint."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "y-sorted with figures on its front edge, the footprint's show-face side",
+    "frontY": 0.25
+  },
+  "colliders": [
+    {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+        [
+          1.2,
+          0.25
+        ],
+        [
+          -1.2,
+          0.25
+        ],
+        [
+          -1.2,
+          -0.25
+        ],
+        [
+          1.2,
+          -0.25
+        ]
+      ]
+    }
+  ],
+  "points": {
+    "keeper": [
+      0,
+      0.65,
+      0
+    ],
+    "worktop": [
+      0,
+      0,
+      0.96
+    ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 94,
+      "h": 75,
+      "pivot": [
+        46,
+        62
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 82,
+      "h": 109,
+      "pivot": [
+        40,
+        80
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 31,
+      "h": 119,
+      "pivot": [
+        15,
+        86
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 82,
+      "h": 112,
+      "pivot": [
+        40,
+        83
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 94,
+      "h": 79,
+      "pivot": [
+        46,
+        66
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 82,
+      "h": 112,
+      "pivot": [
+        40,
+        83
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 31,
+      "h": 119,
+      "pivot": [
+        15,
+        86
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 82,
+      "h": 109,
+      "pivot": [
+        40,
+        80
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_backBar.png",
+    "cell": [
+      82,
+      107
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          41,
+          79
+        ],
+        "crop": [
+          5,
+          -17
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          41,
+          79
+        ],
+        "crop": [
+          -1,
+          1
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          40,
+          81
+        ],
+        "crop": [
+          -25,
+          5
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          41,
+          81
+        ],
+        "crop": [
+          -1,
+          2
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          41,
+          81
+        ],
+        "crop": [
+          5,
+          -15
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          41,
+          81
+        ],
+        "crop": [
+          -1,
+          2
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          41,
+          81
+        ],
+        "crop": [
+          -26,
+          5
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          41,
+          79
+        ],
+        "crop": [
+          -1,
+          1
+        ]
+      }
+    ]
+  },
+  "notes": "A walnut back bar, 2.4 m: a cupboard base with an oak worktop and a row of glasses, a mirror back and three shelves of bottles in green, amber, clear and brown glass. Backs onto the north wall (back at n +0.25)."
+}

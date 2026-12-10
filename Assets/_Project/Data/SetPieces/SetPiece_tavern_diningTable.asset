@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_diningTable
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_dining_table
+  DisplayName: Dining table for two
+  RigKey: diningTable
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.6, y: -0.4, z: 0}
+  BoundsMax: {x: 0.6, y: 0.4, z: 0.766}
+  Frames:
+  - Sprite: {fileID: -2001716861, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 53, y: 49}
+    NativePivot: {x: 26, y: 33}
+    Crop: {x: 2, y: -1}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: 1857516235, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 60, y: 61}
+    NativePivot: {x: 29, y: 40}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: 871938340, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 40, y: 57}
+    NativePivot: {x: 19, y: 37}
+    Crop: {x: -5, y: 3}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: -1655044109, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 60, y: 61}
+    NativePivot: {x: 29, y: 40}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: -1822674349, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 53, y: 49}
+    NativePivot: {x: 26, y: 33}
+    Crop: {x: 2, y: -1}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: 887663690, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 60, y: 61}
+    NativePivot: {x: 29, y: 40}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: 1246692539, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 40, y: 57}
+    NativePivot: {x: 19, y: 37}
+    Crop: {x: -5, y: 3}
+    Pivot: {x: 24, y: 34}
+  - Sprite: {fileID: -1916435774, guid: 347a88eb093c572122ea34c9933ed02c, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 60, y: 61}
+    NativePivot: {x: 29, y: 40}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 24, y: 34}
+  CellSize: {x: 48, y: 48}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.6, y: 0.4}
+    - {x: -0.6, y: 0.4}
+    - {x: -0.6, y: -0.4}
+    - {x: 0.6, y: -0.4}
+  Anchors:
+  - Name: tabletop
+    Position: {x: 0, y: 0, z: 0.76}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"diningTable","id":"prop.tavern_dining_table","name":"Dining table for two","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":1.2,"d":0.8,"h":0.76,"px":{"w":38,"d":26},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.6,0.6],"n":[-0.4,0.4]},"bounds":{"x":[-0.6,0.6],"y":[-0.4,0.4],"z":[0,0.766]},"layer":"raised","walk":"solid","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.4},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.6,0.4],[-0.6,0.4],[-0.6,-0.4],[0.6,-0.4]]}],"points":{"tabletop":[0,0,0.76]},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":53,"h":49,"pivot":[26,33]},{"dir":7,"w":60,"h":61,"pivot":[29,40]},{"dir":6,"w":40,"h":57,"pivot":[19,37]},{"dir":5,"w":60,"h":61,"pivot":[29,40]},{"dir":4,"w":53,"h":49,"pivot":[26,33]},{"dir":3,"w":60,"h":61,"pivot":[29,40]},{"dir":2,"w":40,"h":57,"pivot":[19,37]},{"dir":1,"w":60,"h":61,"pivot":[29,40]}],"sheet":{"file":"SetPiece_tavern_diningTable.png","cell":[48,48],"frames":[{"frame":0,"dir":0,"pivot":[24,34],"crop":[2,-1]},{"frame":1,"dir":7,"pivot":[24,34],"crop":[5,6]},{"frame":2,"dir":6,"pivot":[24,34],"crop":[-5,3]},{"frame":3,"dir":5,"pivot":[24,34],"crop":[5,6]},{"frame":4,"dir":4,"pivot":[24,34],"crop":[2,-1]},{"frame":5,"dir":3,"pivot":[24,34],"crop":[5,6]},{"frame":6,"dir":2,"pivot":[24,34],"crop":[-5,3]},{"frame":7,"dir":1,"pivot":[24,34],"crop":[5,6]}]},"notes":"Oak, a linen runner down its middle. Its chairs go at the east and west ends, facing in (the chair at dir 2 and dir 6)."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

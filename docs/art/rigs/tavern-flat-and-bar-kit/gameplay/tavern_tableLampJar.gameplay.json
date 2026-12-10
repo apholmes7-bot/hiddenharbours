@@ -1,0 +1,422 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.1.0",
+  "key": "tableLampJar",
+  "id": "prop.tavern_table_lamp_jar",
+  "name": "Table lamp, blue ginger jar",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "flat",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 0.34,
+    "d": 0.34,
+    "h": 0.46,
+    "px": {
+      "w": 11,
+      "d": 11
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.17,
+      0.17
+    ],
+    "n": [
+      -0.17,
+      0.17
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.164,
+      0.164
+    ],
+    "y": [
+      -0.164,
+      0.164
+    ],
+    "z": [
+      0,
+      0.46
+    ]
+  },
+  "layer": "raised",
+  "walk": "behind",
+  "mount": "table",
+  "wall": null,
+  "hang": null,
+  "hangZ": null,
+  "anchor": {
+    "kind": "base on a tabletop",
+    "z": 0,
+    "note": "The pivot is the base's contact point. Set it on a table, desk or shelf top (the furniture's tabletop/desktop/worktop point)."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "just after the furniture it stands on (that piece's sort line, nudged forward)"
+  },
+  "colliders": [],
+  "points": {
+    "light": [
+      0,
+      0,
+      0.33
+    ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
+  },
+  "light": {
+    "by": "the game",
+    "when": "switched on",
+    "note": "The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture. kind is the lamp's kind (Round 6) and era the era it follows (Round 7); colour, intensity and radius are suggestions, set locally.",
+    "points": [
+      {
+        "name": "light",
+        "kind": "incandescent",
+        "era": "rustic",
+        "at": [
+          0,
+          0,
+          0.33
+        ],
+        "height": 0.33,
+        "colour": "#ffd9a0",
+        "intensity": 0.6,
+        "radius": 0.9,
+        "pixels": [
+          {
+            "frame": 0,
+            "dir": 0,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 1,
+            "dir": 7,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 2,
+            "dir": 6,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 3,
+            "dir": 5,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 4,
+            "dir": 4,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 5,
+            "dir": 3,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 6,
+            "dir": 2,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 7,
+            "dir": 1,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "pixelNote": "px: the light point in the frame's cell, pixels from the cell's top-left (the pivot plus SetPieceDef.ScreenOffsetPx); pixel: the pixel it falls in"
+  },
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 25,
+      "h": 28,
+      "pivot": [
+        12,
+        19
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_tableLampJar.png",
+    "cell": [
+      12,
+      16
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          6,
+          14
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      }
+    ]
+  },
+  "notes": "A blue glazed ginger-jar lamp with an empire shade, drawn unlit (the game lights it at its light point, 0.33 m above the base). Its anchor is the base: stand it on the furniture top."
+}

@@ -711,6 +711,8 @@ namespace HiddenHarbours.App.Editor
                 var litObjects = new List<GameObject>();
                 var flatLit = new List<GameObject>();
                 Furnish(furniture, upper, lift, front.NightSortingOrder, def, pieceDefs, litObjects, flatLit);
+                // The furniture kit's pieces beside them (StPetersTavernKit), so a rebuilt prefab keeps them.
+                StPetersTavernKit.StandInBuild(furniture, upper, lift);
                 int drawn = StandRoomPieces(go.transform, furniture, upper, lift);
                 LightTheRooms(go.transform);
                 int fixtures = StandFlatFixtures(interior, upper);
