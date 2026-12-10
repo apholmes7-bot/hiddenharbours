@@ -38,12 +38,13 @@ node docs/art/rigs/nmc-main-street-shops-kit/review/contact-sheet.cjs
 ## Light
 
 The building is lit by the set-pieces kit's reference sky, with the light pass asked for flat tones. A room is lit by an
-overcast sky with the pass's occlusion and sun maps off, so nothing inside throws a painted shadow.
+overcast sky with the pass's occlusion and sun maps off, so nothing inside throws a painted shadow. The pass reads an
+occlusion resolution of 0 as its default, so the bake sets a room's sky visibility to full itself: every floor is one flat
+tone, with no dark contact patches round the fixtures.
 
 ## What still reads wrong
 
 - **The rooms are muted.** The overcast sky that removes the painted shadows also greys the wood and the goods.
-- **Faint darker patches on the floors** round the feet of the fixtures remain from the light pass.
 - **The rod rack is small at game size:** eight rods, each 2 px wide, on a dark board. It reads as a rack at 4x; at 1x it is a row
   of pale and dark sticks.
 - **The box wall has fifty doors, not two hundred.** A door has to sit at least 2 px from its neighbour.

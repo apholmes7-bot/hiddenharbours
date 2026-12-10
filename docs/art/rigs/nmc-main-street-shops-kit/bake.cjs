@@ -30,7 +30,11 @@ const lfSha = (f) => crypto.createHash('sha256').update(fs.readFileSync(path.joi
 const r2 = (v) => Math.round(v * 100) / 100;
 
 function draw(ctx, P) { const SP = ctx.NmcSetPieces, LT = ctx.CoastalPass.light, b = SP.PIECES[P.piece].build(SP.spec(P.piece, {})), mdl = LT.model(b.faces, b.mats, P.maps), c = SP.cellOf({ b }, DIR);
-  const rgba = LT.relight(LT.frame(mdl, c.C, c.w, c.h), ctx.WeatherSky.at(P.sky), { lit: false, outline: false, flatLight: true });
+  const fr = LT.frame(mdl, c.C, c.w, c.h);
+  /* the pass reads aoRes 0 as "use the default 12", so asking for no occlusion map still painted dark contact patches on the
+     floors. A room with no occlusion sees the whole sky everywhere: its sky visibility is full, every floor one flat tone. */
+  if (!P.maps.aoRes) fr.sv = new Uint8Array(c.w * c.h).fill(255);
+  const rgba = LT.relight(fr, ctx.WeatherSky.at(P.sky), { lit: false, outline: false, flatLight: true });
   const px = (p) => { const q = SP.projRaw(p, c.C); return [r2(c.px + q[0]), r2(c.py + q[1])]; };
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z1 = 0; for (const f of b.faces) for (const p of f.v) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); z1 = Math.max(z1, p[2]); }
   const anchors = {}; for (const [k, v] of Object.entries(b.anchors || {})) if (Array.isArray(v) && v.length === 3 && typeof v[0] === 'number') anchors[k] = { m: v.map(r2), px: px(v) };
