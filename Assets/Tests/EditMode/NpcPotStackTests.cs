@@ -269,8 +269,11 @@ namespace HiddenHarbours.Tests.EditMode
             try
             {
                 NpcDeckLoad load = go.AddComponent<NpcDeckLoad>();
-                load.MassPerPotKg = Stack().PotMassKg;
-                load.MassIsAssumption = Stack().PotMassIsAssumption;
+                // A pot weighs what its trap does: the stack names its trap, and the trap owns the mass.
+                TrapDef trap = AssetDatabase.LoadAssetAtPath<TrapDef>("Assets/_Project/Data/Traps/LobsterTrap.asset");
+                Assert.AreEqual(Stack().TrapDefId, trap.Id);
+                load.MassPerPotKg = trap.MassKg;
+                load.MassIsAssumption = trap.MassIsAssumption;
                 load.PotsAboard = 25;
                 IDeckLoad read = go.GetComponent<IDeckLoad>();
                 Assert.IsNotNull(read, "read through Core");

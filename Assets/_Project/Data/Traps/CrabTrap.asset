@@ -35,6 +35,8 @@ MonoBehaviour:
   - fish.rock_crab
   - fish.green_crab
   RequiredBaitId: bait.fish_scrap
+  MassKg: 32
+  MassIsAssumption: 1
   StackStepMeters: 0.3
   StackSlew:
   - 0

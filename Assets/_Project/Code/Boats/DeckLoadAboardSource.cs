@@ -11,7 +11,7 @@ namespace HiddenHarbours.Boats
     ///
     /// <para><b>Drawn sink only.</b> Those boats are kinematic: nothing reads the ledger's speed, inertia or helm
     /// factors on them; <see cref="MeshHullDriver"/> reads its eased sink and trim. The publisher owns the count
-    /// and the mass (the pot stack's <c>PotMassKg</c>, the one trap mass in data); nothing here is saved.</para>
+    /// and the mass (its trap's <c>TrapDef.MassKg</c>, the one authored number per trap); nothing here is saved.</para>
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class DeckLoadAboardSource : MonoBehaviour, ILoadAboardSource

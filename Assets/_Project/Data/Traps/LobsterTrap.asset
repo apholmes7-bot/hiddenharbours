@@ -36,6 +36,8 @@ MonoBehaviour:
   AllowedCatchFishIds:
   - fish.lobster
   RequiredBaitId: bait.herring
+  MassKg: 32
+  MassIsAssumption: 1
   StackStepMeters: 0.4
   StackSlew:
   - 0

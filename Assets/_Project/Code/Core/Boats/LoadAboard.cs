@@ -31,10 +31,5 @@ namespace HiddenHarbours.Core
 
         /// <summary>Stop counting <paramref name="source"/>. Removing an unknown source does nothing.</summary>
         void RemoveSource(ILoadAboardSource source);
-
-        /// <summary>What one lobster pot weighs aboard, kg: the one trap mass in data (the pot stack's
-        /// <c>PotMassKg</c>), so a module that puts a pot on the deck weighs it without a constant of its
-        /// own. 0 when the pot stack data is not in the build.</summary>
-        float PotMassKg { get; }
     }
 }

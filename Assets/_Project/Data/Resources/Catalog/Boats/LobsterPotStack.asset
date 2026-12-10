@@ -20,8 +20,6 @@ MonoBehaviour:
   StepMeters: 0.44
   MaxTiersDeck: 5
   MaxTiersWashboard: 2
-  PotMassKg: 32
-  PotMassIsAssumption: 1
   SlewPattern: 00000000ffffffff01000000ffffffff0000000001000000
   SlewMeters: 0.02
   FarBelowPixelsPerMetre: 24
