@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Fishing;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -15,7 +16,10 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public class BoatLoadMathTests
     {
-        private const float TrapKg = 32f;
+        const string LobsterTrapPath = "Assets/_Project/Data/Traps/LobsterTrap.asset";
+        const string CrabTrapPath = "Assets/_Project/Data/Traps/CrabTrap.asset";
+        // One lobster pot, read off its trap: the one authored number (no test-side constant).
+        private static float TrapKg => UnityEditor.AssetDatabase.LoadAssetAtPath<TrapDef>(LobsterTrapPath).MassKg;
         private readonly List<Object> _made = new List<Object>();
 
         [TearDown]
@@ -295,7 +299,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(e.SpeedFactor, Is.LessThan(1f));
 
             hold.Clear();
-            deck.Set(0);
+            deck.Set(0, TrapKg);
             Assert.That(ledger.Resolve().IsNeutral, Is.True, "unloaded is the empty boat again, exactly");
             Assert.That(ledger.LoadKg, Is.EqualTo(0f));
         }
@@ -524,23 +528,28 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- one trap mass, in data -------------------------------------------------------------
 
         [Test]
-        public void APot_WeighsThePotStacksMass_TheOneTrapMassInData()
+        public void EveryTrap_OwnsItsOneMass_AndTheStackNamesTheTrapItIsMadeOf()
         {
+            var lobster = UnityEditor.AssetDatabase.LoadAssetAtPath<TrapDef>(LobsterTrapPath);
+            var crab = UnityEditor.AssetDatabase.LoadAssetAtPath<TrapDef>(CrabTrapPath);
+            Assert.That(lobster, Is.Not.Null, LobsterTrapPath);
+            Assert.That(crab, Is.Not.Null, CrabTrapPath);
+            Assert.That(lobster.MassKg, Is.EqualTo(32f), "the lobster pot weighs what it did");
+            Assert.That(crab.MassKg, Is.EqualTo(32f), "the crab trap is authored on its own, the same for now");
+            Assert.That(lobster.MassIsAssumption && crab.MassIsAssumption, Is.True, "both are assumptions until ruled");
+
             var stack = Resources.Load<PotStackDef>(PotStackDef.ResourcePath);
             Assert.That(stack, Is.Not.Null, "the pot stack asset ships in Resources");
-            Assert.That(stack.PotMassKg, Is.GreaterThan(0f));
-            Assert.That(BoatLoadAboard.OnePotMassKg, Is.EqualTo(stack.PotMassKg));
+            Assert.That(stack.TrapDefId, Is.EqualTo(lobster.Id), "a stack weighs the trap it is made of");
 
             var go = new GameObject("pots");
             _made.Add(go);
             var ledger = go.AddComponent<BoatLoadAboard>();
-            Assert.That(((ILoadAboard)ledger).PotMassKg, Is.EqualTo(stack.PotMassKg), "the seam a pot module reads");
             var deck = go.AddComponent<DeckLoadWeight>();
-            deck.Set(3);
-            Assert.That(deck.KgEach, Is.EqualTo(stack.PotMassKg), "0 kg each = one pot from the data");
+            deck.Set(3, lobster.MassKg);
             ledger.SetHull(Hull(PropulsionType.Engine, 6800f, 7300f));
             ledger.Resolve();
-            Assert.That(ledger.LoadKg, Is.EqualTo(3f * stack.PotMassKg).Within(1e-4f));
+            Assert.That(ledger.LoadKg, Is.EqualTo(3f * lobster.MassKg).Within(1e-4f));
         }
 
         // ---- another fisher's published deck load, weighed for the drawn sink ---------------------
@@ -560,7 +569,7 @@ namespace HiddenHarbours.Tests.EditMode
             _made.Add(go);
             BoatHullDef hull = Hull(PropulsionType.Engine, 6800f, 7300f);
             var published = go.AddComponent<PublishedDeck>();
-            published.MassPerPotKg = BoatLoadAboard.OnePotMassKg;
+            published.MassPerPotKg = TrapKg;
 
             DeckLoadAboardSource source = DeckLoadAboardSource.Mount(go, hull);
             var ledger = go.GetComponent<BoatLoadAboard>();
@@ -603,6 +612,34 @@ namespace HiddenHarbours.Tests.EditMode
             DeckLoadAboardSource.Mount(go, other);
             Assert.That(ledger.Hull, Is.SameAs(own));
             Assert.That(go.GetComponents<BoatLoadAboard>().Length, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ABoatCarriedAboard_KeepsHerOwnSources_TheyAreNotCountedTwice()
+        {
+            var carrier = new GameObject("carrier");
+            _made.Add(carrier);
+            carrier.AddComponent<DeckLoadWeight>().Set(1, 100f);
+            var ledger = carrier.AddComponent<BoatLoadAboard>();
+            ledger.SetHull(Hull(PropulsionType.Engine, 6800f, 7300f));
+
+            var dory = new GameObject("dory aboard");
+            dory.transform.SetParent(carrier.transform, false);
+            dory.AddComponent<DeckLoadWeight>().Set(1, 50f);
+            var doryLedger = dory.AddComponent<BoatLoadAboard>();
+            doryLedger.SetHull(Hull(PropulsionType.Oars, 400f, 0f));
+            var doryChild = new GameObject("her thwart");
+            doryChild.transform.SetParent(dory.transform, false);
+            doryChild.AddComponent<DeckLoadWeight>().Set(1, 25f);
+
+            var hold = new GameObject("hold");
+            hold.transform.SetParent(carrier.transform, false);
+            hold.AddComponent<DeckLoadWeight>().Set(1, 10f);
+
+            ledger.Resolve();
+            doryLedger.Resolve();
+            Assert.That(ledger.LoadKg, Is.EqualTo(110f), "her own deck and her own child, not the dory's");
+            Assert.That(doryLedger.LoadKg, Is.EqualTo(75f), "the dory counts her own");
         }
 
         private sealed class FixedWeight : ILoadAboardSource

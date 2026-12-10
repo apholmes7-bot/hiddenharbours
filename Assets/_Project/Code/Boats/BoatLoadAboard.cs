@@ -33,6 +33,7 @@ namespace HiddenHarbours.Boats
 
         private readonly List<ILoadAboardSource> _sources = new List<ILoadAboardSource>();
         private readonly List<ILoadAboardSource> _discovered = new List<ILoadAboardSource>();
+        private readonly List<ILoadAboardSource> _discoveredHere = new List<ILoadAboardSource>();
         private bool _discoveryDone;
         private IFuelVessel _fuel;
 
@@ -70,28 +71,6 @@ namespace HiddenHarbours.Boats
 
         /// <summary>The hull the effect is resolved for (null until one is set).</summary>
         public BoatHullDef Hull => _hull;
-
-        private static PotStackDef _potStack;
-        private static bool _potStackLooked;
-
-        /// <summary>One lobster pot's mass aboard, kg: <see cref="PotStackDef.PotMassKg"/> on the pot stack
-        /// asset, the one trap mass in data. Read once (the asset is loaded whether or not its meshes are
-        /// baked); 0 if it is not in the build.</summary>
-        public static float OnePotMassKg
-        {
-            get
-            {
-                if (!_potStackLooked)
-                {
-                    _potStackLooked = true;
-                    _potStack = Resources.Load<PotStackDef>(PotStackDef.ResourcePath);
-                }
-                return _potStack != null ? Mathf.Max(0f, _potStack.PotMassKg) : 0f;
-            }
-        }
-
-        /// <inheritdoc />
-        public float PotMassKg => OnePotMassKg;
 
         public void AddSource(ILoadAboardSource source)
         {
@@ -196,11 +175,22 @@ namespace HiddenHarbours.Boats
             _discoveryDone = true;
             _discovered.Clear();
             // Inactive objects are skipped here and a disabled component is skipped by Resolve, so a source
-            // switched off counts nothing however it was found.
-            GetComponentsInChildren(false, _discovered);
+            // switched off counts nothing however it was found. The walk stops at a child with a ledger of
+            // its own (a boat carried aboard): her sources are hers, never counted twice.
+            Collect(transform, _discovered);
             for (int i = 0; i < _discovered.Count; i++) AddSource(_discovered[i]);
             _discovered.Clear();
             _fuel = GetComponent<IFuelVessel>();
+        }
+
+        private void Collect(Transform node, List<ILoadAboardSource> into)
+        {
+            if (!node.gameObject.activeInHierarchy) return;
+            if (node != transform && node.GetComponent<ILoadAboard>() != null) return;
+            node.GetComponents(_discoveredHere);
+            into.AddRange(_discoveredHere);
+            _discoveredHere.Clear();
+            for (int i = 0; i < node.childCount; i++) Collect(node.GetChild(i), into);
         }
     }
 }
