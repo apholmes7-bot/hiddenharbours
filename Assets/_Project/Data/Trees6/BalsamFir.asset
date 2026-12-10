@@ -148,4 +148,6 @@ MonoBehaviour:
   PeakVariants: 1
   PeakPickMultiplier: 4.618
   SnowWindShare: 0.5
+  PaleBark: 0
+  Broadleaf: 0
   RigSha256: a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd
