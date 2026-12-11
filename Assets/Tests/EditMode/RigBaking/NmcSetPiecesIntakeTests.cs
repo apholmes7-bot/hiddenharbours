@@ -405,7 +405,9 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (string record in Directory.GetFiles(Abs("Assets/_Project/Data/KeyScenes"), "*.asset"))
             {
                 string text = File.ReadAllText(record);
-                if (!Pieces.Any(p => text.Contains(p.Id))) continue;
+                // Whole ids only: structure.nmc_restaurant is not structure.nmc_restaurant_bar (the town bridge record's
+                // takeover note names the bar, which the main street places).
+                if (!Pieces.Any(p => Regex.IsMatch(text, Regex.Escape(p.Id) + @"(?![A-Za-z0-9_])"))) continue;
                 bool wharf = Path.GetFileName(record) == "KeyScene_nmc_wharf.asset";
                 Assert.That(Regex.IsMatch(text, @"(?m)^  Placed: " + (wharf ? "1" : "0") + @"\r?$"), Is.True, record);
                 Match list = Regex.Match(text, @"(?m)^  PlacementIds:(?: \[\])?(?:\r?\n  - [^\r\n]*)*");

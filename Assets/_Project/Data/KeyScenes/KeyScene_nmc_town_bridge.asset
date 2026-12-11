@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_town_bridge/scene.json,
     54359 bytes, sha256 2d81e0686d420c3cc53f71015e49a9d6dcddbd18ab0b9fdb40777f29d399499b
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_route91_bridge
     Kind: setPiece
@@ -2876,4 +2876,56 @@ MonoBehaviour:
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
   - structure.nmc_apartments_2
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_route91_bridge
+  - structure.nmc_river_wall_00
+  - structure.nmc_river_wall_01
+  - structure.nmc_river_wall_02
+  - structure.nmc_river_wall_03
+  - structure.nmc_river_wall_04
+  - structure.nmc_river_wall_05
+  - structure.nmc_river_wall_06
+  - structure.nmc_river_wall_07
+  - structure.nmc_river_wall_08
+  - structure.nmc_river_wall_09
+  - structure.nmc_river_wall_10
+  - structure.nmc_river_wall_11
+  - structure.nmc_river_wall_12
+  - structure.nmc_town_north_00
+  - structure.nmc_town_north_01
+  - structure.nmc_town_north_02
+  - structure.nmc_town_north_03
+  - structure.nmc_town_north_04
+  - structure.nmc_town_north_05
+  - structure.nmc_town_south_00
+  - structure.nmc_town_south_01
+  - structure.nmc_town_south_02
+  - structure.nmc_town_south_03
+  - structure.nmc_town_south_04
+  - structure.nmc_town_north_spur_01
+  - structure.nmc_wall_stairs_01
+  - structure.nmc_town_north_spur_02
+  - structure.nmc_town_north_spur_03
+  - structure.nmc_wall_stairs_02
+  - structure.nmc_bank_stairs_01
+  - structure.nmc_bank_stairs_02
+  - structure.nmc_river_deck
+  - prop.nmc_boardwalk_lamp_n_01
+  - prop.nmc_boardwalk_lamp_n_02
+  - prop.nmc_boardwalk_lamp_n_03
+  - prop.nmc_boardwalk_lamp_n_04
+  - prop.nmc_boardwalk_lamp_n_05
+  - prop.nmc_boardwalk_lamp_n_06
+  - prop.nmc_boardwalk_lamp_n_07
+  - prop.nmc_boardwalk_lamp_n_08
+  - prop.nmc_boardwalk_lamp_s_01
+  - prop.nmc_boardwalk_lamp_s_02
+  - prop.nmc_boardwalk_lamp_s_03
+  - prop.nmc_boardwalk_lamp_s_04
+  - prop.nmc_boardwalk_lamp_s_05
+  - prop.nmc_boardwalk_lamp_s_06
+  - prop.nmc_street_lamp_w_01
+  - prop.nmc_street_lamp_w_02
+  - prop.nmc_street_lamp_w_03
+  - prop.nmc_street_lamp_w_04
+  - prop.nmc_street_lamp_w_05

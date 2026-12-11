@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_the_falls/scene.json,
     24021 bytes, sha256 84a30ea30e0ae7a856446d6498468aed55e98eae625b3ae91be317bc41e3ead9
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_the_falls_water
     Kind: setPiece
@@ -744,4 +744,10 @@ MonoBehaviour:
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
   - structure.nmc_apartments_2
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_the_falls_water
+  - structure.nmc_falls_deck
+  - structure.nmc_falls_deck_landing
+  - prop.nmc_lookout_rail
+  - prop.nmc_lookout_bench
+  - prop.nmc_falls_sign

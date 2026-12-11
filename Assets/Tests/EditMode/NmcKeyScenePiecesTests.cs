@@ -35,7 +35,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), Is.EqualTo(before), "a preview never writes the scene");
                 Assert.That(Records(), Is.EqualTo(records), "a preview never writes a record");
                 Assert.That(patches.Count, Is.EqualTo(2));
-                Assert.That(patches.All(p => !p.IsEmpty), Is.True, "both roots are new");
+                // Both records are placed and their roots stand: the preview plans nothing the scene does not already hold.
+                Assert.That(patches.All(p => p.IsEmpty), Is.True, "the committed roots are what the records plan");
                 Dictionary<string, Step.ScenePlan> plans = Step.PlanScenes(Step.ScenesById(Step.PreviewSceneIds)).ToDictionary(p => p.Scene.Id);
                 // Counted from the two bake manifests: every baked row resolves to its sprite.
                 Assert.That(plans["keyscene.nmc_town_bridge"].Placed.Count(p => p.art.Route.EndsWith("TownBridge.bake.json")), Is.EqualTo(52));

@@ -128,6 +128,24 @@ namespace HiddenHarbours.Tests.EditMode
         public void PhaseB_EachOwnedRowIsPlacedExactlyOnce(string scene, int count)
         {
             var ids = Rows(KeyScene(scene)).Select(r => Field(r, "Id")).ToArray();
+            string[] stepIds = StepPlacementIds(KeyScene(scene));
+            if (stepIds.Length > 0)
+            {
+                // Placed by the creek's key-scene step (21): its root holds one object per row it draws, named by the row's
+                // id, and the record lists exactly those. Rows it does not draw (another kit's: rocks, boats) wait for
+                // their own step, and stand nowhere twice.
+                Assert.That(ids.Length, Is.EqualTo(count));
+                Assert.That(Field(File.ReadAllText(KeyScene(scene)), "Placed"), Is.EqualTo("1"));
+                Assert.That(stepIds, Is.Unique, "the record lists a row twice");
+                Assert.That(stepIds.Except(ids), Is.Empty, "the record lists a row it does not hold");
+                var named = SceneDocuments().Where(d => d.StartsWith("1 &", StringComparison.Ordinal))
+                    .Select(d => Field(d, "m_Name")).Where(ids.Contains).ToArray();
+                foreach (string id in stepIds)
+                    Assert.That(named.Count(n => n == id), Is.EqualTo(1), id + " stands exactly once");
+                foreach (string id in ids.Except(stepIds))
+                    Assert.That(named.Count(n => n == id), Is.LessThanOrEqualTo(1), id + " stands at most once");
+                return;
+            }
             var placements = PlacedIds(SceneDocuments()).Where(p => ids.Contains(p.Id)).ToArray();
             if (placements.Length == 0 && Field(File.ReadAllText(KeyScene(scene)), "Placed") == "0")
                 Assert.Ignore("H7 Phase B: " + scene + " has no placements; art/scene work follows H9. No editor proof in Phase A.");
@@ -215,6 +233,15 @@ namespace HiddenHarbours.Tests.EditMode
         internal static object Member(object value, string key) => DeckSidecarJson.Member(value, key);
         internal static string String(object value, string key) => DeckSidecarJson.String(Member(value, key));
         internal static List<object> Array(object value) => DeckSidecarJson.AsArray(value) ?? throw new FormatException("Expected JSON array");
+        /// <summary>The record's <c>PlacementIds</c> list (empty when the key-scene step has not placed it).</summary>
+        static string[] StepPlacementIds(string path)
+        {
+            Match m = Regex.Match(File.ReadAllText(path).Replace("\r\n", "\n"), @"(?m)^  PlacementIds:\n((?:  - [^\n]+\n?)+)");
+            return m.Success
+                ? m.Groups[1].Value.Split('\n').Where(l => l.StartsWith("  - ", StringComparison.Ordinal)).Select(l => l.Substring(4).Trim()).ToArray()
+                : System.Array.Empty<string>();
+        }
+
         internal static string[] SceneDocuments() => Regex.Split(File.ReadAllText(ScenePath), @"(?m)^--- !u!").Skip(1).ToArray();
         static string Ref(string text, string field) => Regex.Match(Field(text, field), @"fileID: (\d+)").Groups[1].Value;
         static (string Id, string GameObject)[] PlacedIds(string[] docs) => docs.Where(d => d.StartsWith("114 &", StringComparison.Ordinal))
