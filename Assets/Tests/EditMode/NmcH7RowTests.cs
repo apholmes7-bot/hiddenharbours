@@ -128,12 +128,25 @@ namespace HiddenHarbours.Tests.EditMode
         public void PhaseB_EachOwnedRowIsPlacedExactlyOnce(string scene, int count)
         {
             var ids = Rows(KeyScene(scene)).Select(r => Field(r, "Id")).ToArray();
-            var placements = PlacedIds(SceneDocuments()).Where(p => ids.Contains(p.Id)).ToArray();
+            string[] docs = SceneDocuments();
+            // A row stands as a SetPiecePlacement (_placementId / _id) or, placed by the creek's key-scene step (21), as
+            // an object under its root named by the row's id. One entry per (row, GameObject).
+            var placements = PlacedIds(docs).Where(p => ids.Contains(p.Id))
+                .Concat(docs.Where(d => d.StartsWith("1 &", StringComparison.Ordinal) && ids.Contains(Field(d, "m_Name")))
+                    .Select(d => (Id: Field(d, "m_Name"), GameObject: Regex.Match(d, @"^1 &(\d+)").Groups[1].Value)))
+                .Distinct().ToArray();
             if (placements.Length == 0 && Field(File.ReadAllText(KeyScene(scene)), "Placed") == "0")
                 Assert.Ignore("H7 Phase B: " + scene + " has no placements; art/scene work follows H9. No editor proof in Phase A.");
             Assert.That(ids.Length, Is.EqualTo(count));
-            Assert.That(placements.Select(p => p.Id), Is.EquivalentTo(ids), "partial placement, duplicate id or missing row");
+            WaitingOnAnotherKit.TryGetValue(scene, out string[] waiting);
+            waiting = waiting ?? System.Array.Empty<string>();
+            Assert.That(waiting.Except(ids), Is.Empty, scene + ": a waiting row the record does not hold");
+            Assert.That(placements.Select(p => p.Id), Is.EquivalentTo(ids.Except(waiting)),
+                "partial placement, duplicate id or missing row (only the named rows may wait on another kit)");
             Assert.That(Field(File.ReadAllText(KeyScene(scene)), "Placed"), Is.EqualTo("1"));
+            string[] listed = StepPlacementIds(KeyScene(scene));
+            if (listed.Length > 0)
+                Assert.That(listed, Is.EquivalentTo(ids.Except(waiting)), scene + ": the record lists exactly the rows that stand");
         }
 
         [Test]
@@ -215,6 +228,23 @@ namespace HiddenHarbours.Tests.EditMode
         internal static object Member(object value, string key) => DeckSidecarJson.Member(value, key);
         internal static string String(object value, string key) => DeckSidecarJson.String(Member(value, key));
         internal static List<object> Array(object value) => DeckSidecarJson.AsArray(value) ?? throw new FormatException("Expected JSON array");
+        /// <summary>Rows a placed key scene does not stand because another kit owns them, by name. A row missing from the
+        /// scene and not named here fails Phase B.</summary>
+        static readonly Dictionary<string, string[]> WaitingOnAnotherKit = new Dictionary<string, string[]>
+        {
+            // the town dory is the boat kit's (DoryIso); step 21 does not draw boats
+            { "town_bridge", new[] { "boat.nmc_town_dory" } },
+        };
+
+        /// <summary>The record's <c>PlacementIds</c> list (empty when the key-scene step has not placed it).</summary>
+        static string[] StepPlacementIds(string path)
+        {
+            Match m = Regex.Match(File.ReadAllText(path).Replace("\r\n", "\n"), @"(?m)^  PlacementIds:\n((?:  - [^\n]+\n?)+)");
+            return m.Success
+                ? m.Groups[1].Value.Split('\n').Where(l => l.StartsWith("  - ", StringComparison.Ordinal)).Select(l => l.Substring(4).Trim()).ToArray()
+                : System.Array.Empty<string>();
+        }
+
         internal static string[] SceneDocuments() => Regex.Split(File.ReadAllText(ScenePath), @"(?m)^--- !u!").Skip(1).ToArray();
         static string Ref(string text, string field) => Regex.Match(Field(text, field), @"fileID: (\d+)").Groups[1].Value;
         static (string Id, string GameObject)[] PlacedIds(string[] docs) => docs.Where(d => d.StartsWith("114 &", StringComparison.Ordinal))

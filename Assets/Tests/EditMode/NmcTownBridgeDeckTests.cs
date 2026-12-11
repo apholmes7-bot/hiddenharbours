@@ -140,12 +140,16 @@ namespace HiddenHarbours.Tests.EditMode
             List<LayerPatch> all = Approaches.PlanAll(text, plan, out string after);
             Assert.That(all.Count, Is.EqualTo(1 + Approaches.PlantingRoots.Length));
             int Count(string s, string name) => s.Split('\n').Count(l => l.Trim() == "m_Name: " + name);
-            // the spruce and the sweet gale the field planter stood where the deck now runs
-            Assert.That(Count(text, "BlackSpruce_3") - Count(after, "BlackSpruce_3"), Is.EqualTo(1));
-            Assert.That(Count(text, "SweetGale_3") - Count(after, "SweetGale_3"), Is.EqualTo(1));
+            // the spruce and the sweet gale the field planter stood where the deck now runs were cleared when the step was
+            // applied (one each, 12-11): the committed scene holds nothing more for it to clear
+            Assert.That(all.All(p => p.IsEmpty), Is.True, "the committed scene is the cleared one");
+            Assert.That(Count(text, "BlackSpruce_3") - Count(after, "BlackSpruce_3"), Is.EqualTo(0));
+            Assert.That(Count(text, "SweetGale_3") - Count(after, "SweetGale_3"), Is.EqualTo(0));
             Assert.That(Approaches.PlanAll(after, Approaches.PlanApproaches(bridgePlaced: true), out _).All(p => p.IsEmpty), Is.True);
-            // and nothing while the bridge is not placed
-            Assert.That(Approaches.PlanAll(text, Approaches.PlanApproaches(bridgePlaced: false), out _).Count, Is.EqualTo(1));
+            // and, with the approaches standing, the step refuses to plan as if the bridge were not placed (it never
+            // leaves approaches without their bridge)
+            Assert.That(() => Approaches.PlanAll(text, Approaches.PlanApproaches(bridgePlaced: false), out _),
+                Throws.Exception.With.Message.Contains("while the town bridge is not placed"));
         }
     }
 }
