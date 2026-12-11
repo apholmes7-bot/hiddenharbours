@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e72940bfdac646969b26b2e0ba3cb020, type: 3}
+  m_Name: CoastGuardLifeboatIso
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatInteriorDef
+  Id: interior.coast_guard_lifeboat_iso
+  FitsHulls:
+  - CoastGuardLifeboatIso
+  SourceSidecar: docs/art/rigs/gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json
+  SourceInteriorRig: docs/art/rigs/lifeboatIsoRig.js
+  SourceHullRig: docs/art/rigs/lifeboatIsoRig.js
+  InteriorRigSha256: c2f87bc39547bdb5ede9e27abf3a12f7b84bd64693d6d46d932dd2234c110767
+  HullRigSha256: c2f87bc39547bdb5ede9e27abf3a12f7b84bd64693d6d46d932dd2234c110767
+  PixelsPerMetre: 32
+  CellPixels: {x: 592, y: 496}
+  PivotPixels: {x: 296, y: 290}
+  FootprintOutline:
+  - {x: -0.47, y: -3.09}
+  - {x: -0.109999985, y: -3.09}
+  - {x: -0.11, y: -2.85}
+  - {x: 0.46999997, y: -2.85}
+  - {x: 0.47, y: -1.3}
+  - {x: 0.22, y: -1.3}
+  - {x: 0.22, y: -0.29000008}
+  - {x: 0.7900001, y: -0.29}
+  - {x: 0.79, y: -0.11}
+  - {x: -0.18, y: -0.11}
+  - {x: -0.18, y: 0.79}
+  - {x: -0.37, y: 0.79}
+  - {x: -0.37, y: -0.29000002}
+  - {x: -0.22, y: -0.29}
+  - {x: -0.22, y: -1.3}
+  - {x: -0.47, y: -1.3}
+  Levels:
+  - Id: house
+    SoleZMeters: 2.37
+    Outline:
+    - {x: -0.47, y: -3.09}
+    - {x: -0.109999985, y: -3.09}
+    - {x: -0.11, y: -2.85}
+    - {x: 0.46999997, y: -2.85}
+    - {x: 0.47, y: -1.3}
+    - {x: -0.47, y: -1.3}
+    Obstructions: []
+  - Id: bridge
+    SoleZMeters: 2.55
+    Outline:
+    - {x: -0.37, y: -0.29}
+    - {x: 0.7900001, y: -0.29}
+    - {x: 0.79, y: -0.11}
+    - {x: -0.18, y: -0.11}
+    - {x: -0.18, y: 0.79}
+    - {x: -0.37, y: 0.79}
+    Obstructions: []
+  Door:
+    EntryLanding:
+      OpeningStart: {x: 0, y: 0}
+      OpeningEnd: {x: 0, y: 0}
+      UpperPlateau: []
+      HeightMetres: 0
+      RouteId: 
+    OpeningMode: 0
+    OpeningReason: 
+    Id: cabin_door
+    Side: aft
+    ClearWidthMeters: 0.8
+    ClearHeightMeters: 1.92
+    PullConeDegrees: 30
+    PullReachClearWidths: 1
+    CrossingConeDegrees: 60
+    CrossingSettleSeconds: 0.16
+    ThresholdPoint: {x: -0.4, y: -3.4, z: 2.35}
+    Mechanism: 1
+    KeepClear:
+    - {x: -0.8, y: -3.415}
+    - {x: 0.04, y: -3.415}
+    - {x: 0.018, y: -3.606}
+    - {x: -0.047, y: -3.787}
+    - {x: -0.151, y: -3.948}
+    - {x: -0.289, y: -4.081}
+    - {x: -0.453, y: -4.18}
+    - {x: -0.636, y: -4.239}
+    - {x: -0.827, y: -4.255}
+    - {x: -1.017, y: -4.226}
+    CueFrames: 0
+    CueMillisecondsPerFrame: 0
+    CueReversedOnExit: 1
+  AdditionalDoors: []
+  InternalPassages: []
+  Anchors:
+  - Id: helm
+    Action: helm
+    ReachPoint: {x: -0.2, y: 0.42, z: 2.55}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: upper_helm
+    Action: helm
+    ReachPoint: {x: 0.78, y: 0.42, z: 4.88}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: cabin_door
+    Action: open_close
+    ReachPoint: {x: -0.4, y: -3.83, z: 2.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: tow_post
+    Action: tow
+    ReachPoint: {x: 0, y: -6.08, z: 2.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: recovery_well
+    Action: recover
+    ReachPoint: {x: 1.4, y: -5.833, z: 2.05}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: searchlight
+    Action: aim
+    ReachPoint: {x: -0.6, y: -0.18, z: 4.88}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: tow_bitt
+    Action: make_fast
+    ReachPoint: {x: 0, y: 4.39, z: 2.976}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  Routes:
+  - Id: fore_steps_star
+    FromLevel: side_deck_star
+    ToLevel: fore_deck_1c
+    Mechanism: InteriorStair
+    Exterior: 1
+    TotalRiseMeters: 0.40700006
+    Placed: 1
+    FromPoint: {x: 1.415, y: 1.25, z: 2.35}
+    ToPoint: {x: 1.415, y: 2.42, z: 2.757}
+    NotPlacedBecause: 
+  - Id: fore_steps_port
+    FromLevel: side_deck_port
+    ToLevel: fore_deck_1c
+    Mechanism: InteriorStair
+    Exterior: 1
+    TotalRiseMeters: 0.40700006
+    Placed: 1
+    FromPoint: {x: -1.415, y: 1.25, z: 2.35}
+    ToPoint: {x: -1.415, y: 2.42, z: 2.757}
+    NotPlacedBecause: 
+  - Id: bridge_steps
+    FromLevel: house
+    ToLevel: bridge
+    Mechanism: InteriorStair
+    Exterior: 0
+    TotalRiseMeters: 0.18000007
+    Placed: 1
+    FromPoint: {x: 0, y: -1.5, z: 2.37}
+    ToPoint: {x: 0, y: -0.26, z: 2.55}
+    NotPlacedBecause: 
+  - Id: roof_ladder
+    FromLevel: aft_deck
+    ToLevel: cabin_top
+    Mechanism: vertical_ladder
+    Exterior: 1
+    TotalRiseMeters: 2.23
+    Placed: 1
+    FromPoint: {x: 0.79999995, y: -3.95, z: 2.35}
+    ToPoint: {x: 0.79999995, y: -3.07, z: 4.58}
+    NotPlacedBecause: 
+  FloorToleranceMetres: 0.1
+  RouteEndReachMetres: 0.3
+  RidesHullRock: 1

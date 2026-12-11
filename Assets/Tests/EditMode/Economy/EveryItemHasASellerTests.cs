@@ -105,6 +105,11 @@ namespace HiddenHarbours.Tests.Economy
             ["boat.lease_scow"] = "needs shop: a working boatyard (offer not placed yet)",
             ["boat.sea_kayak"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
             ["boat.canoe"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
+            // Bake 3: the fishing and service hulls.
+            ["boat.purse_seiner"] = "needs shop: a ship broker (offer not placed yet)",
+            ["boat.scallop_dragger"] = "needs shop: a ship broker (offer not placed yet)",
+            ["boat.coast_guard_lifeboat"] = "service boat, not for sale: the lifeboat station's own; needs: a lifeboat station",
+            ["boat.harbour_tug"] = "service boat, not for sale: the harbour's own tug; needs: a harbour authority",
 
             // ---- Pleasure craft: a working yard does not sell these ----------------------------------
             ["boat.bowrider"] = "needs shop: a pleasure-boat dealer",

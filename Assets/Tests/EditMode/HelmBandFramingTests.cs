@@ -54,6 +54,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             "boat.coastal_packet @3840x2160",
             "boat.expedition_yacht_120 @1280x800",
+            "boat.harbour_tug @1280x800",
+            "boat.scallop_dragger @1280x800",
             "boat.sport_fisher_convertible @1280x720",
             "boat.sport_fisher_skybridge @1920x1080",
             "boat.sport_fisher_skybridge @3840x2160",

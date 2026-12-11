@@ -528,7 +528,7 @@
   const ST_FD = { xa:1.75, xb:2.35, y0:7.15, y1:BRK, n:6 };
   // ---- the scallop gear, bow to stern down the working deck ----
   const MAST = { y:0.26, r:0.16, top:10.25, xtree:7.85 };                                // stepped on the deck against the house's aft wall
-  const WINCH = { y:-0.85, hx:1.30, hy:0.50, drumX:0.62, drumHx:0.42, z:DECK+0.74 };     // the tow winch, athwartships abaft the mast: a drum for each dredge's wire
+  const WINCH = { y:-1.25, hx:1.30, hy:0.50, drumX:0.62, drumHx:0.42, z:DECK+0.74 };     // the tow winch, athwartships abaft the mast: a drum for each dredge's wire
   const HATCHES = [ { id:'hold_hatch', x:0, y:-2.90 } ].map(h=>Object.assign(h, { hw:0.80, hl:0.70, h:0.30, maxDeg:95 }));   // the fish hold's hatch, hinged on its forward edge
   const TABLE = { x0:1.55, x1:2.75, y0:-4.45, y1:-2.35, z:DECK+0.86 };                   // the culling table, to starboard
   const SHUCK = { y0:-4.60, y1:-1.90, roofIn:0.95, zr:DECK+2.20, benchIn:0.72, benchZ:DECK+0.90, stations:[-4.10,-3.25,-2.40] };   // the shucking shelter at the port bulwark
@@ -1811,9 +1811,10 @@
       { id:'wheelhouse_door', action:'open_close', label:'Wheelhouse door', prompt:'Open · shut', state:'doorOpen', clearAt:DOOR_SPECS[1].clearAt,
         at:nlPt({ x:(WDOOR.x0+WDOOR.x1)/2, y:WYa, z:(WDOOR.z0+WDOOR.z1)/2 }), reach:{ x:q3((WDOOR.x0+WDOOR.x1)/2), y:q3(BR.y0+R+0.20), z:BR.z0 }, area:'wheelhouse' },
     ].concat(BERTHS.map(B=>({ id:B.id, action:'sleep', label:'Berth', prompt:'Turn in', at:{ x:q3((B.x0+B.x1)/2), y:q3((B.y0+B.y1)/2), z:q3(B.top) },
-        reach:{ x:q3(B.side<0 ? B.x1+R+0.09 : B.x0-R-0.09), y:q3((B.y0+B.y1)/2), z:BW.z0 }, area:'below_sole' })), [
-      { id:'tow_winch', action:'haul', label:'Tow winch', prompt:'Heave · slack the tow wires', state:'winch', at:nlPt({ x:0, y:WINCH.y, z:WINCH.z }), reach:{ x:0, y:q3(WINCH.y-WINCH.hy-R-0.12), z:DECK }, area:'work_deck',
-        note:'the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, a wire leading aft to each gallows' },
+        reach:{ x:q3(B.side<0 ? B.x1+R : B.x0-R), y:q3((B.y0+B.y1)/2+B.side*0.18), z:BW.z0 }, area:'below_sole',
+        note:'each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth\u2019s middle, starboard 0.18 forward), so no two are under 0.45 m apart' })), [
+      { id:'tow_winch', action:'haul', label:'Tow winch', prompt:'Heave · slack the tow wires', state:'winch', at:nlPt({ x:0, y:WINCH.y, z:WINCH.z }), reach:{ x:q3(-(WINCH.hx+R+0.28)), y:q3(WINCH.y), z:DECK }, area:'work_deck',
+        note:'the brake levers are at the winch’s port end: the winchman stands at that end, facing inboard, a wire leading aft to each gallows' },
       { id:'dredge_port', action:'shoot_haul', label:'Port dredge', prompt:'Shoot · haul the dredge', state:'dredgePort', at:nlPt({ x:-DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:-0.10, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',
         note:'from the aisle between the dredges, at the cutting bar' },
       { id:'dredge_star', action:'shoot_haul', label:'Starboard dredge', prompt:'Shoot · haul the dredge', state:'dredgeStar', at:nlPt({ x:DRG.x, y:DRG.yApex-DRG.bail, z:DECK+0.20 }), reach:{ x:0.10, y:q3(DRG.yApex-DRG.bail), z:DECK }, area:'work_deck',

@@ -437,3 +437,10 @@ cut on the same diagonals as the outer faces. Re-baked, the guard finds none. He
 `HullMeshDef`, as the kayak's do, with `WakeSternOffsetMeters` 2.45 (half her 4.9 m loft) and gameplay
 `DraughtMeters` 0.35. The kayak, re-baked from the same rig both times, came out with the same vertices,
 indices and bounds; only her deck's rig stamp moved.
+**Bake 3 (2026-12-11): the purse seiner, the rescue lifeboat, the scallop dragger and the harbour tug.** Each
+is baked from her rig on main, which matches her kit's last fix blob for blob (the dragger's 1.9 m headroom
+below, the tug's raised wheelhouse). All four keep their table rows above, and each `HullMeshDef` carries her
+row exactly, with `WakeSternOffsetMeters` half her rig's loft length `L` (seiner 13.5, lifeboat 7.0, dragger
+11.0, tug 10.6). Their gameplay `DraughtMeters` follow the 1/0.38 rule to the fleet's 0.05 m: seiner 3.05,
+lifeboat 3.70, dragger 2.50, tug 4.20. The lifeboat's and the tug's are deep for their length because their
+drawn drafts are (see above); move the drawn draft first if they read deep, and these follow.
