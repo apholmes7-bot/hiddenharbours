@@ -220,7 +220,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             Vector3 station = deck.HelmStationLocalMeters;
-            HullMeshDef.Cut byTheRule = BoatHelmRoom.CutAt(def, mesh, station, out string room);
+            HullMeshDef.Cut byTheRule = BoatHelmRoom.CutAt(def, mesh, deck, station, out string room);
             Assert.IsTrue(Same(byTheRule, cutaway.HelmRoomCut),
                 $"{hullName}: the cutaway her installer built holds {Describe(cutaway.HelmRoomCut)} for the wheel; " +
                 $"her data says {Describe(byTheRule)} (room '{room}')");
@@ -315,7 +315,7 @@ namespace HiddenHarbours.Tests.EditMode
             room = null;
             if (!visual.Deck.HasHelmStation) return HullMeshDef.Cut.None;
             return BoatHelmRoom.CutAt(visual.Interior, visual.HasHullMesh() ? visual.HullMesh : null,
-                                      visual.Deck.HelmStationLocalMeters, out room);
+                                      visual.Deck, visual.Deck.HelmStationLocalMeters, out room);
         }
 
         /// <summary>Does her level table carry a row for this deck id and declare it open?</summary>

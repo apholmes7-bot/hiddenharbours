@@ -241,7 +241,7 @@ namespace HiddenHarbours.Tests.Support
     /// </summary>
     public sealed class CabinLevelGrid
     {
-        public const double Resolution = 0.02;
+        public const double Resolution = BoatCabinWalkMath.WalkGridCellMetres;
 
         public readonly BoatInteriorLevel Level;
         public readonly double X0;
