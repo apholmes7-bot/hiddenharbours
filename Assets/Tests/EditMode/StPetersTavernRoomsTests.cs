@@ -83,22 +83,34 @@ namespace HiddenHarbours.Tests.EditMode
                         "the staff door opens behind the counter, out of the customers' side");
         }
 
-        /// <summary>Round 9: the way behind the bar, from the counter's back to the back shelf's front, takes a
-        /// man's feet with room to spare (the walker's foot circle and its contact skin), or the staff door and
-        /// the stair beyond it are out of reach. At the old row the gap was exactly the feet: impassable.</summary>
+        /// <summary>Round 9: the way behind the bar, from the counter's back to the front of what stands on the
+        /// back wall behind it (the furniture kit's back bar since it replaced the plain shelf), takes a man's
+        /// feet with room to spare (the walker's foot circle and its contact skin), or the staff door and the
+        /// stair beyond it are out of reach. At the old row the gap was exactly the feet: impassable. And the
+        /// back bar's east end leaves him the same room to turn up into the staff door.</summary>
         [Test]
         public void TheWayBehindTheBar_TakesHisFeet()
         {
             const float FootRadius = 0.35f;   // the player's foot circle (PersistentCoreBuilder)
             const float Spare = 0.1f;
             StPetersTavern.Piece counter = StPetersTavern.Furniture.Single(p => p.Name == "bar counter");
-            StPetersTavern.Piece shelf = StPetersTavern.Furniture.Single(p => p.Name == "back shelf");
             Assert.That(counter.Facing % 4, Is.EqualTo(0), "the counter stands square to the room");
-            Assert.That(shelf.Facing % 4, Is.EqualTo(0), "the shelf stands square to the room");
-            float back = counter.Offset.y + counter.Sheet.FootD * SpriteLightMath.GroundDepthScale * 0.5f;
-            float front = shelf.Offset.y - shelf.Sheet.FootD * SpriteLightMath.GroundDepthScale * 0.5f;
-            Assert.That(front - back, Is.GreaterThanOrEqualTo(2f * FootRadius + Spare),
-                        $"behind the bar: {back:0.00} to {front:0.00}");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = Object.Instantiate(prefab);
+            try
+            {
+                var plan = StPetersTavernKit.Plan(new StPetersTavernKit.EditorKitAssets(),
+                                                  StPetersTavern.UpperLift(go.GetComponent<BuildingInterior>()));
+                StPetersTavernKit.Stood bar = plan.Single(s => s.Piece.Name == "back bar");
+                Assert.That(bar.Piece.RigDir, Is.EqualTo(StPetersTavernKit.FacingCamera), "the back bar stands square to the room");
+                float back = counter.Offset.y + counter.Sheet.FootD * SpriteLightMath.GroundDepthScale * 0.5f;
+                float front = bar.FootMin.y;
+                Assert.That(front - back, Is.GreaterThanOrEqualTo(2f * FootRadius + Spare),
+                            $"behind the bar: {back:0.00} to {front:0.00}");
+                Assert.That(StPetersTavern.Rooms.PartitionX0 - bar.FootMax.x, Is.GreaterThanOrEqualTo(FootRadius + Spare),
+                            "room to turn up into the staff door past the back bar's east end");
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         // ---- the backroom ------------------------------------------------------------------------

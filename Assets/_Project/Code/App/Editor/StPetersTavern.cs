@@ -138,17 +138,19 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        /// <summary>The six seats the villagers' days name, each on a stool in <see cref="Furniture"/> (there are
-        /// more stools than seats: the room is laid for a busier night than the island has people). The bar runs
-        /// along the backroom partition east of the door; the round table by the stove stands at the west end,
-        /// where the chimney is.</summary>
+        /// <summary>The six seats the villagers' days name, each on a stool in <see cref="Furniture"/> or on a bench
+        /// of the kit's west booth (<see cref="StPetersTavernKit"/>; there are more seats than people: the room is
+        /// laid for a busier night than the island has). The bar runs along the backroom partition east of the
+        /// door; the two booths stand against the back wall west of the bar, each under a window, where the round
+        /// tables by the stove and at the back stood. The table seats A and B are the west booth's two benches
+        /// (its <c>seatW</c> and <c>seatE</c> points), the sitters facing each other across its table.</summary>
         public static readonly Seat[] Seats =
         {
             new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 0.8f), 0f, "a stool at the bar, the west end"),
             new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 0.8f), 0f, "a stool at the bar, the middle"),
             new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 0.8f), 0f, "a stool at the bar, the east end"),
-            new Seat(StPetersRoutines.StationTavernTableA, new Vector2(-5.05f, 1.15f), 90f, "the round table by the stove, its west stool"),
-            new Seat(StPetersRoutines.StationTavernTableB, new Vector2(-3.35f, 1.15f), 270f, "the round table by the stove, its east stool"),
+            new Seat(StPetersRoutines.StationTavernTableA, new Vector2(StPetersTavernKit.WestBoothX - StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 90f, "the west booth, its west bench"),
+            new Seat(StPetersRoutines.StationTavernTableB, new Vector2(StPetersTavernKit.WestBoothX + StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 270f, "the west booth, its east bench"),
             new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
         };
 
@@ -158,7 +160,7 @@ namespace HiddenHarbours.App.Editor
         public static readonly Seat[] Posts =
         {
             new Seat(StPetersRoutines.StationTavernKeeper, new Vector2(1.77f, 2.05f), 180f,
-                     "behind the bar, between the counter and the back shelf, facing the room"),
+                     "behind the bar, between the counter and the back bar, facing the room"),
             new Seat(StPetersRoutines.StationHomeTavern, new Vector2(5.3f, -1.2f), 0f,
                      "the foot of the stair in the backroom, up to the flat over the barroom"),
             new Seat(StPetersRoutines.StationTavernFlatBed, new Vector2(-3.5f, -0.9f), 270f,
@@ -399,8 +401,9 @@ namespace HiddenHarbours.App.Editor
         /// <b>The furniture, three rooms</b> (round 5). Offsets from the storey's ground centre, world metres.
         ///
         /// <para><b>The barroom</b> (x -5.72 to the partition at 2.87): the counter along the partition's west
-        /// side, its plain front to the room and its flap at the west end, the open shelf behind it, three stools
-        /// at the bar; four round tables, two along the back by the stove and two by the front, a stool each side.
+        /// side, its plain front to the room and its flap at the west end, three stools at the bar; two round
+        /// tables by the front, a stool each side. The back bar behind the counter and the two booths along the
+        /// back wall are the furniture kit's (<see cref="StPetersTavernKit"/>).
         /// Three wall lamps along the back wall and one at the door end on each side, the east one on the
         /// partition.</para>
         ///
@@ -420,18 +423,12 @@ namespace HiddenHarbours.App.Editor
             // The counter's row is BarCounterY (round 9): far enough from the back shelf to walk behind.
             // ---- the barroom
             new Piece("bar counter", BarCounter, 4, new Vector2(1.77f, BarCounterY), true),
-            // Round 9: west along the back wall, so its east end leaves him room to turn up into the staff door
-            // (centred on the counter, its corner and the partition's left a pinch narrower than his feet).
-            new Piece("back shelf", BackShelf, 0, new Vector2(1.4f, 2.5f), true),
+            // The back shelf behind the counter and the two round tables along the back wall (by the stove and at
+            // the back) with their four stools are gone: the kit's back bar and two booths stand there instead
+            // (StPetersTavernKit.Retired, which takes them out of a stood prefab).
             new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 0.8f), false),
             new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 0.8f), false),
             new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 0.8f), false),
-            new Piece("round table by the stove", RoundTable, 0, new Vector2(-4.2f, 1.15f), true),
-            new Piece("stove table stool west", Stool, 0, new Vector2(-5.05f, 1.15f), false),
-            new Piece("stove table stool east", Stool, 0, new Vector2(-3.35f, 1.15f), false),
-            new Piece("round table at the back", RoundTable, 0, new Vector2(-1.7f, 1.15f), true),
-            new Piece("back table stool west", Stool, 0, new Vector2(-2.55f, 1.15f), false),
-            new Piece("back table stool east", Stool, 0, new Vector2(-0.85f, 1.15f), false),
             new Piece("round table by the door", RoundTable, 0, new Vector2(-3.6f, -1.35f), true),
             new Piece("door table stool west", Stool, 0, new Vector2(-4.45f, -1.35f), false),
             new Piece("door table stool east", Stool, 0, new Vector2(-2.75f, -1.35f), false),
@@ -440,7 +437,9 @@ namespace HiddenHarbours.App.Editor
             new Piece("east table stool east", Stool, 0, new Vector2(2.55f, -1.35f), false),
             new Piece("wall lamp far west", WallLamp, 0, new Vector2(-3.9f, 2.62f), false, lamp: true),
             new Piece("wall lamp west", WallLamp, 0, new Vector2(-1.4f, 2.62f), false, lamp: true),
-            new Piece("wall lamp east", WallLamp, 0, new Vector2(0.4f, 2.62f), false, lamp: true),
+            // In the west half of the pier between the third and fourth windows: the kit's back bar stands from
+            // the pier's middle east, over the fourth window, and would hide the lamp where it hung (0.4).
+            new Piece("wall lamp east", WallLamp, 0, new Vector2(-0.25f, 2.62f), false, lamp: true),
             // The door end: one lamp on each side wall, in front of the front tables, so the people at them are
             // lit on the faces the camera sees (the back-wall lamps are behind them). The east one hangs on the
             // partition. Both stand far enough back from the front wall that their pools stay indoors.
@@ -470,13 +469,16 @@ namespace HiddenHarbours.App.Editor
 
             // ---- the flat
             new Piece("bed", KitBed, 2, new Vector2(-4.69f, -0.32f), true, room: TavernRoom.Flat),
-            new Piece("dresser", KitDresser, 0, new Vector2(-2.6f, 2.45f), true, room: TavernRoom.Flat),
+            // Against the closet's east wall (north of its door), so the kit's wardrobe and bookshelf stand beside
+            // it on the north wall.
+            new Piece("dresser", KitDresser, 0, new Vector2(-3.45f, 2.45f), true, room: TavernRoom.Flat),
             new Piece("rug", Rug, 0, new Vector2(3.05f, -1.7f), false, room: TavernRoom.Flat),
             new Piece("armchair east", Armchair, 2, new Vector2(4.2f, -1.7f), true, room: TavernRoom.Flat),
             new Piece("armchair west", Armchair, 6, new Vector2(1.9f, -1.7f), true, room: TavernRoom.Flat),
             // The flat's knee wall is lower than the lamp's drawing, so its back lamp is stood a little forward
             // of the wall, where its picture reaches the wall's top and not the roof above it.
-            new Piece("wall lamp flat back", WallLamp, 0, new Vector2(-1.0f, 2.05f), false, lamp: true,
+            // Between the writing desk and the kitchen: where it hung (-1.0) the kit's bookshelf stands now.
+            new Piece("wall lamp flat back", WallLamp, 0, new Vector2(0.9f, 2.05f), false, lamp: true,
                       room: TavernRoom.Flat),
             new Piece("wall lamp flat west", WallLamp, WestWallLampFacing, new Vector2(-5.65f, -1.6f), false,
                       lamp: true, wall: LampWall.West, room: TavernRoom.Flat),

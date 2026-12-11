@@ -161,9 +161,18 @@ placeable object, and there is no interior-prop Def type.
   - `NineMileCreek/FuelStop/SetPiece_firewood.png` and `Wharf/Decor/chalkSign.png` are outdoor pieces.
   - `CoastalPass.cottagePlan` draws a writing desk, bookcase and long clock only inside its room sheets.
 
+## Where the pieces stand
+
+The tavern stands them (`Assets/_Project/Code/App/Editor/StPetersTavernKit.cs`, step `TavernKitFurniture`, dry run
+first). In the bar the back bar replaced the plain back shelf, two booths replaced the two round tables along the back
+wall (the west booth's benches are two of the villagers' seats), and the chalkboard stands on the back bar's top with
+the harbour picture beside it. In the flat the wardrobe and bookshelf stand on the north wall between the dresser and
+the writing desk. The dartboard, the lighthouse picture, the pub table and the pub stool are not placed: no pier of the
+window wall is wide enough for the dartboard at a height it can be played, and the table and stool double the bar's own.
+
 ## Not done here
 
-- Placing the pieces in a room or scene, the tavern's building record, room and scene, and lighting code.
+- Lighting code.
 - The lamps' light: the light points are recorded, and no code lights them yet.
 - The editor import has not been run: slicing is in the metas, and Unity has not imported them.
 - The chalkboard's words are painted into the picture, as the handoff asked. The set-piece convention for boards the game

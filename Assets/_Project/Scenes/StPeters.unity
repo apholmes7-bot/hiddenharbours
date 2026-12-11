@@ -89095,17 +89095,17 @@ MonoBehaviour:
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the east end
   - Id: station.st_peters.tavern_table_a
-    Position: {x: -12.3, y: 9.8375}
+    Position: {x: -10.945, y: 11.0715}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: the round table by the stove, its west stool
+    Why: the west booth, its west bench
   - Id: station.st_peters.tavern_table_b
-    Position: {x: -10.6, y: 9.8375}
+    Position: {x: -9.675, y: 11.0715}
     StandHeadingDegrees: 270
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: the round table by the stove, its east stool
+    Why: the west booth, its east bench
   - Id: station.st_peters.tavern_table_c
     Position: {x: -11.7, y: 7.3375}
     StandHeadingDegrees: 90
@@ -89117,7 +89117,7 @@ MonoBehaviour:
     StandHeadingDegrees: 180
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: behind the bar, between the counter and the back shelf, facing the room
+    Why: behind the bar, between the counter and the back bar, facing the room
   - Id: station.st_peters.home_tavern
     Position: {x: -1.9499998, y: 7.4875}
     StandHeadingDegrees: 0
