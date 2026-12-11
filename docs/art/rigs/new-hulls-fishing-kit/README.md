@@ -207,6 +207,16 @@ Fixed after the second review:
 - seiner, the cork line read as a straight striped pipe: the floats now wander in and out over the folds and sag
   down the heap's side, each sitting on the web under it
 
+Fixed after the first game bake (cabin checks):
+
+- both, the berths' "Turn in" reach points stood 0.14 m apart across the aisle: each facing pair is now staggered
+  along the aisle, port at x -0.16 and 0.18 m aft of its berth's middle, starboard at x +0.16 and 0.18 m forward.
+  The nearest two on one deck are 0.48 m apart (a facing pair); the next nearest 0.63 m
+- both, the deckhouse door opened onto the winch 0.72 m aft of its sill: the winch is moved 0.40 m aft (y -0.85 to
+  -1.25), so its walk hole's forward edge is at y -0.52 and there is 1.12 m of clear deck straight aft of the sill and
+  1.19 m along a line 20 degrees to starboard of that; the mast is where it was. The winch's reach point moved from
+  abaft it (now closed by the hatch's hole) to its port end, x -1.81, y -1.25
+
 ## Diffs of the copied tools
 
 `checks/hull-layout-check.mjs` is **byte-identical** to `tools/rig-recipes/hull-layout-check.mjs`. It holds no
