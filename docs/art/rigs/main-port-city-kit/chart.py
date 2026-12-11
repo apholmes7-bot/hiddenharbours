@@ -137,7 +137,7 @@ for x,y in [(334,448),(348,449),(362,447)]:
     pier(x,y,22,3)
     for j in [7,15,22]:d.line((x,y+j,x+8,y+j),fill=paper,width=2)
 pier(380,438,26,6)
-for x,y in [(405,437),(430,446)]: 
+for x,y in [(405,437),(430,446)]:
     pier(x,y,41,3)
     for j in [12,25,38]:d.line((x,y+j,x+20,y+j),fill=paper,width=2)
 pier(476,432,48,5);pier(507,426,36,5)
@@ -172,6 +172,10 @@ d.polygon([(466,209),(478,201),(489,218),(477,226)],fill=roof)
 d.polygon([(322,420),(346,405),(356,420),(332,435)],fill=brick)
 d.polygon([(329,420),(345,410),(350,417),(334,427)],fill=paper)
 label((320,674),'ROCKY POINT');label((79,59),'ROUTE 91');label((602,61),'RACETRACK');label((870,307),'FAR BANK')
+d.line([(562,506),(550,525),(506,525)],fill=cream,width=1)
+label((473,525),'FISH PIER',cream,11)
+d.line([(659,487),(690,503),(725,503)],fill=cream,width=1)
+label((748,503),'TERMINAL',cream,11)
 def badge(draw,x,y,t,fill=ink,r=12):
     draw.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=cream,width=1)
     draw.text((x,y),t,font=font(r,'Sans-Bold'),fill=cream,anchor='mm')
