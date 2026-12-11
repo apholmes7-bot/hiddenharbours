@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.harbour_tug_iso
+  SourceSidecar: docs/art/rigs/gameplay/harbourTugIsoRig.harbour_tug.walk.json
+  SourceRig: docs/art/rigs/harbourTugIsoRig.js
+  DerivedFromRigSha256: 2b75fe90d22a2d25030dcccc415d7646d0e0f27810eda8a0bfa0d94baeb4c368
+  LoaMeters: 22
+  Areas:
+  - Id: towing_deck
+    Kind: 0
+    Outline:
+    - {x: 1.551, y: -10.066}
+    - {x: 1.849, y: -9.386}
+    - {x: 2.139, y: -8.707}
+    - {x: 2.423, y: -8.027}
+    - {x: 2.59, y: -7.347}
+    - {x: 2.736, y: -6.668}
+    - {x: 2.876, y: -5.988}
+    - {x: 3.01, y: -5.308}
+    - {x: 3.107, y: -3.949}
+    - {x: 3.194, y: -2.59}
+    - {x: 3.203, y: -1.91}
+    - {x: -3.203, y: -1.91}
+    - {x: -3.194, y: -2.59}
+    - {x: -3.107, y: -3.949}
+    - {x: -3.01, y: -5.308}
+    - {x: -2.876, y: -5.988}
+    - {x: -2.736, y: -6.668}
+    - {x: -2.59, y: -7.347}
+    - {x: -2.423, y: -8.027}
+    - {x: -2.139, y: -8.707}
+    - {x: -1.849, y: -9.386}
+    - {x: -1.551, y: -10.066}
+    Holes:
+    - Outline:
+      - {x: -1.8, y: -4.68}
+      - {x: 1.48, y: -4.68}
+      - {x: 1.48, y: -3.12}
+      - {x: -1.8, y: -3.12}
+    - Outline:
+      - {x: -1.43, y: -7.48}
+      - {x: 1.43, y: -7.48}
+      - {x: 1.43, y: -5.23}
+      - {x: -1.43, y: -5.23}
+    - Outline:
+      - {x: -0.59, y: -9.69}
+      - {x: 0.59, y: -9.69}
+      - {x: 0.59, y: -8.51}
+      - {x: -0.59, y: -8.51}
+    - Outline:
+      - {x: 1.101, y: -10.12}
+      - {x: 1.961, y: -10.12}
+      - {x: 1.961, y: -8.78}
+      - {x: 1.101, y: -8.78}
+    - Outline:
+      - {x: -1.101, y: -8.78}
+      - {x: -1.961, y: -8.78}
+      - {x: -1.961, y: -10.12}
+      - {x: -1.101, y: -10.12}
+    - Outline:
+      - {x: 2.577, y: -3.57}
+      - {x: 3.437, y: -3.57}
+      - {x: 3.437, y: -2.23}
+      - {x: 2.577, y: -2.23}
+    - Outline:
+      - {x: -2.577, y: -2.23}
+      - {x: -3.437, y: -2.23}
+      - {x: -3.437, y: -3.57}
+      - {x: -2.577, y: -3.57}
+    - Outline:
+      - {x: 2.577, y: -4.17}
+      - {x: 3.457, y: -4.17}
+      - {x: 3.457, y: -3.23}
+      - {x: 2.577, y: -3.23}
+    - Outline:
+      - {x: -2.577, y: -3.23}
+      - {x: -3.457, y: -3.23}
+      - {x: -3.457, y: -4.17}
+      - {x: -2.577, y: -4.17}
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: -3.203, y: -10.066, z: 3.203, w: -1.91}
+  - Id: side_deck_star
+    Kind: 0
+    Outline:
+    - {x: 2.56, y: -2.05}
+    - {x: 3.201, y: -2.05}
+    - {x: 3.223, y: -0.292}
+    - {x: 3.222, y: 0.147}
+    - {x: 3.153, y: 2.345}
+    - {x: 3.12, y: 2.785}
+    - {x: 3.042, y: 3.224}
+    - {x: 2.56, y: 3.224}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: 2.56, y: -2.05, z: 3.223, w: 3.224}
+  - Id: side_deck_port
+    Kind: 0
+    Outline:
+    - {x: -2.56, y: 3.224}
+    - {x: -3.042, y: 3.224}
+    - {x: -3.12, y: 2.785}
+    - {x: -3.153, y: 2.345}
+    - {x: -3.222, y: 0.147}
+    - {x: -3.223, y: -0.292}
+    - {x: -3.201, y: -2.05}
+    - {x: -2.56, y: -2.05}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: -3.223, y: -2.05, z: -2.56, w: 3.224}
+  - Id: focsle_deck_1c
+    Kind: 0
+    Outline:
+    - {x: 3.232, y: 4.954}
+    - {x: 3.176, y: 5.499}
+    - {x: 2.991, y: 6.094}
+    - {x: -2.991, y: 6.094}
+    - {x: -3.176, y: 5.499}
+    - {x: -3.232, y: 4.954}
+    Holes:
+    - Outline:
+      - {x: 0.77, y: 5.43}
+      - {x: 1.63, y: 5.43}
+      - {x: 1.63, y: 6.77}
+      - {x: 0.77, y: 6.77}
+    - Outline:
+      - {x: -0.77, y: 6.77}
+      - {x: -1.63, y: 6.77}
+      - {x: -1.63, y: 5.43}
+      - {x: -0.77, y: 5.43}
+    HeightPlane: {x: 0, y: 0.20175442, z: 2.6375086}
+    HeightResidualMax: 0.00000023841858
+    Bounds: {x: -3.232, y: 4.954, z: 3.232, w: 6.094}
+  - Id: focsle_deck_2c
+    Kind: 0
+    Outline:
+    - {x: 2.991, y: 6.094}
+    - {x: 2.28, y: 8.344}
+    - {x: 2.086, y: 8.694}
+    - {x: 1.168, y: 9.794}
+    - {x: -1.168, y: 9.794}
+    - {x: -2.048, y: 8.744}
+    - {x: -2.086, y: 8.694}
+    - {x: -2.255, y: 8.394}
+    - {x: -2.28, y: 8.344}
+    - {x: -2.991, y: 6.094}
+    Holes:
+    - Outline:
+      - {x: -1.05, y: 6.79}
+      - {x: 1.05, y: 6.79}
+      - {x: 1.05, y: 8.01}
+      - {x: -1.05, y: 8.01}
+    - Outline:
+      - {x: -0.13, y: 7.47}
+      - {x: 0.69, y: 7.47}
+      - {x: 0.69, y: 9.63}
+      - {x: -0.13, y: 9.63}
+    - Outline:
+      - {x: 0.77, y: 5.43}
+      - {x: 1.63, y: 5.43}
+      - {x: 1.63, y: 6.77}
+      - {x: 0.77, y: 6.77}
+    - Outline:
+      - {x: -0.77, y: 6.77}
+      - {x: -1.63, y: 6.77}
+      - {x: -1.63, y: 5.43}
+      - {x: -0.77, y: 5.43}
+    HeightPlane: {x: -0.000000020247073, y: 0.25216225, z: 2.356323}
+    HeightResidualMax: 0.00000047683716
+    Bounds: {x: -2.991, y: 6.094, z: 2.991, w: 9.794}
+  - Id: focsle_deck_3c
+    Kind: 0
+    Outline:
+    - {x: 1.168, y: 9.794}
+    - {x: 0.305, y: 10.784}
+    - {x: -0.305, y: 10.784}
+    - {x: -1.168, y: 9.794}
+    Holes: []
+    HeightPlane: {x: 0, y: 0.23030254, z: 2.551417}
+    HeightResidualMax: 0
+    Bounds: {x: -1.168, y: 9.794, z: 1.168, w: 10.784}
+  - Id: house_doorway
+    Kind: 0
+    Outline:
+    - {x: -0.22, y: -1.95}
+    - {x: 0.22, y: -1.95}
+    - {x: 0.22, y: -1.27}
+    - {x: -0.22, y: -1.27}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: -0.22, y: -1.95, z: 0.22, w: -1.27}
+  - Id: wheelhouse_doorway
+    Kind: 0
+    Outline:
+    - {x: 1.18, y: 0.15}
+    - {x: 1.42, y: 0.15}
+    - {x: 1.42, y: 0.83}
+    - {x: 1.18, y: 0.83}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 5.48}
+    HeightResidualMax: 0
+    Bounds: {x: 1.18, y: 0.15, z: 1.42, w: 0.83}
+  - Id: boat_deck
+    Kind: 0
+    Outline:
+    - {x: 1.21, y: -1.36}
+    - {x: 2.04, y: -1.36}
+    - {x: 2.04, y: -0.54}
+    - {x: 1.21, y: -0.54}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 4.76}
+    HeightResidualMax: 0
+    Bounds: {x: 1.21, y: -1.36, z: 2.04, w: -0.54}
+  - Id: washboard_port
+    Kind: 1
+    Outline:
+    - {x: -3.537, y: -1.6}
+    - {x: -3.546, y: -0.806}
+    - {x: -3.556, y: -0.012}
+    - {x: -3.532, y: 0.782}
+    - {x: -3.507, y: 1.576}
+    - {x: -3.482, y: 2.37}
+    - {x: -3.383, y: 3.164}
+    - {x: -2.3, y: 3.164}
+    - {x: -2.3990002, y: 2.37}
+    - {x: -2.424, y: 1.576}
+    - {x: -2.4490001, y: 0.782}
+    - {x: -2.473, y: -0.012}
+    - {x: -2.463, y: -0.806}
+    - {x: -2.454, y: -1.6}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: -3.556, y: -1.6, z: -2.3, w: 3.164}
+  - Id: washboard_starboard
+    Kind: 1
+    Outline:
+    - {x: 3.537, y: -1.6}
+    - {x: 3.546, y: -0.806}
+    - {x: 3.556, y: -0.012}
+    - {x: 3.532, y: 0.782}
+    - {x: 3.507, y: 1.576}
+    - {x: 3.482, y: 2.37}
+    - {x: 3.383, y: 3.164}
+    - {x: 2.3, y: 3.164}
+    - {x: 2.3990002, y: 2.37}
+    - {x: 2.424, y: 1.576}
+    - {x: 2.4490001, y: 0.782}
+    - {x: 2.473, y: -0.012}
+    - {x: 2.463, y: -0.806}
+    - {x: 2.454, y: -1.6}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 2.5}
+    HeightResidualMax: 0
+    Bounds: {x: 2.3, y: -1.6, z: 3.556, w: 3.164}
+  Cleats:
+  - Id: bow_port
+    Type: bollard
+    PositionMeters: {x: -1.2, y: 6.1, z: 4.386}
+  - Id: bow_star
+    Type: bollard
+    PositionMeters: {x: 1.2, y: 6.1, z: 4.386}
+  - Id: mid_port
+    Type: bollard
+    PositionMeters: {x: -3.007, y: -2.9, z: 3}
+  - Id: mid_star
+    Type: bollard
+    PositionMeters: {x: 3.007, y: -2.9, z: 3}
+  - Id: quarter_port
+    Type: bollard
+    PositionMeters: {x: -1.531, y: -9.45, z: 3}
+  - Id: quarter_star
+    Type: bollard
+    PositionMeters: {x: 1.531, y: -9.45, z: 3}
+  - Id: capstan
+    Type: capstan
+    PositionMeters: {x: 0, y: -9.1, z: 3.12}
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0.2, y: 2.85, z: 5.99}
+  HelmStationSource: anchors.helm
+  WalkCenter: {x: 0, y: 0.3590002}
+  WalkHalfExtents: {x: 3.232, y: 10.425}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []

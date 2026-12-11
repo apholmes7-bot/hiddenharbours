@@ -160,7 +160,10 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Hulls whose cabin, as committed, has no wall spot out of the helm and every door: the
         /// switch keeps its rule point and answers only where the helm does not. Named, not fixed with
         /// made-up geometry; each is the data owner's to resolve (a dash switch, or new cabin data).
-        /// ExpressCruiserIso: her helm sits 1.4 m from her door in a small cabin.</summary>
-        static readonly string[] HullsWithNoClearSpot = { "ExpressCruiserIso" };
+        /// ExpressCruiserIso: her helm sits 1.4 m from her door in a small cabin.
+        /// CoastGuardLifeboatIso: her cabin is 0.94 x 1.79 m and her bridge 1.16 x 1.08 m round the helm;
+        /// of the 45 wall samples the best, (0.47, -1.52) on the cabin sole, comes 0.739 m from her helm at
+        /// its worst heading against the 0.75 m clearance (the door's 1.3 m reach it clears at 1.323 m).</summary>
+        static readonly string[] HullsWithNoClearSpot = { "ExpressCruiserIso", "CoastGuardLifeboatIso" };
     }
 }

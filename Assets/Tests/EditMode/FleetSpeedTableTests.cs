@@ -91,6 +91,11 @@ namespace HiddenHarbours.Tests.EditMode
             ("boat.lease_scow",               Rule.AuditUnchangedKnots, 6.00f),
             ("boat.canoe",                    Rule.AuditUnchangedKnots, 3.80f),   // paddled: both "oars"
             ("boat.sea_kayak",                Rule.AuditUnchangedKnots, 4.31f),   // paddled: both "oars"
+            // New hulls, bake 3: proposed speeds for the fishing and service hulls, for the owner to tune.
+            ("boat.purse_seiner",             Rule.AuditUnchangedKnots, 6.90f),
+            ("boat.coast_guard_lifeboat",     Rule.AuditUnchangedKnots, 10.00f),
+            ("boat.scallop_dragger",          Rule.AuditUnchangedKnots, 6.60f),
+            ("boat.harbour_tug",              Rule.AuditUnchangedKnots, 6.50f),
             ("boat.cape_islander",            Rule.AuditUnchangedKnots, 8.16f),
             ("boat.lobster_boat",             Rule.AuditUnchangedKnots, 8.45f),
             ("boat.lobster_inshore_hardtop_fundy",            Rule.AuditUnchangedKnots, 7.57f),

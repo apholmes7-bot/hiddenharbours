@@ -340,6 +340,17 @@ namespace HiddenHarbours.Tools.RigBaking
                 "paint.canoe_", "canoe"),
             DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
                 "paint.sea_kayak_", "sea_kayak"),
+            // New hulls, bake 3: the fishing and service hulls publish SCHEMES / schemeIds /
+            // defaultScheme and no PAINTS record (the stern trawlers' way), so their default-only row
+            // reads the scheme from SCHEMES.
+            DefaultSchemesPaint("purseSeiner", "hullmesh.purse_seiner_iso", "PurseSeinerIso",
+                "paint.purse_seiner_", "purse_seiner"),
+            DefaultSchemesPaint("coastGuardLifeboat", "hullmesh.coast_guard_lifeboat_iso", "CoastGuardLifeboatIso",
+                "paint.coast_guard_lifeboat_", "coast_guard_lifeboat"),
+            DefaultSchemesPaint("scallopDragger", "hullmesh.scallop_dragger_iso", "ScallopDraggerIso",
+                "paint.scallop_dragger_", "scallop_dragger"),
+            DefaultSchemesPaint("harbourTug", "hullmesh.harbour_tug_iso", "HarbourTugIso",
+                "paint.harbour_tug_", "harbour_tug"),
 
         };
 
@@ -419,6 +430,19 @@ namespace HiddenHarbours.Tools.RigBaking
             return new PaintedHull(key, meshId, asset, prefix, all.MatsExpr,
                 schemeListExpr: "byId('" + hull + "').PAINTS.filter(function(p){return p.id==={G}.byId('" +
                                 hull + "').defaultScheme;}).map(function(p){return [p.id,p.label,p.note||''];})",
+                defaultSchemeExpr: all.DefaultSchemeExpr);
+        }
+
+        /// <summary>A walk hull that publishes <c>SCHEMES</c> / <c>schemeIds</c> / <c>defaultScheme</c>
+        /// and no <c>PAINTS</c> record, baking only her default scheme: the same faces and materials as
+        /// <see cref="PublishedWalkPaint"/>, with the scheme list read off <c>SCHEMES</c>.</summary>
+        static PaintedHull DefaultSchemesPaint(string key, string meshId, string asset, string prefix, string hull)
+        {
+            PaintedHull all = PublishedWalkPaint(key, meshId, asset, prefix, hull);
+            return new PaintedHull(key, meshId, asset, prefix, all.MatsExpr,
+                schemeListExpr: "schemeIds.filter(function(id){return id==={G}.byId('" + hull +
+                                "').defaultScheme;}).map(function(id){var s={G}.SCHEMES[id];" +
+                                "return [id,s.name||'',s.note||''];})",
                 defaultSchemeExpr: all.DefaultSchemeExpr);
         }
 

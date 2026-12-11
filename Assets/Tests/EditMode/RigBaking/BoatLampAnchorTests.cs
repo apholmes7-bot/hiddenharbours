@@ -133,8 +133,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(27, counted,
-                "nine rigs publish navMounts and they dress twenty-seven hulls between them (the " +
+            Assert.AreEqual(31, counted,
+                "thirteen rigs publish navMounts and they dress thirty-one hulls between them (the " +
                 "lobster generator alone makes eighteen). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
@@ -477,10 +477,11 @@ namespace HiddenHarbours.Tests.RigBaking
 
             // The line has real air on both sides — the fleet is not balanced on it. Every hull that
             // clears does so by 2.3 m or more; every hull that does not falls short by 0.9 m or more.
-            Assert.AreEqual(21, withBeam,
-                "twenty-one hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
-                "past their own bow: the cape, the lobster boat, her eighteen variants and the sport " +
-                "fisher convertible.");
+            Assert.AreEqual(25, withBeam,
+                "twenty-five hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
+                "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
+                "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
+                "rescue lifeboat.");
             Assert.AreEqual(6, without,
                 "and six are not — the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +

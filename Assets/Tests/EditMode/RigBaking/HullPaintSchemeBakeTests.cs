@@ -373,7 +373,12 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>New hulls, bake 1: baked with their rig's default scheme only, by instruction, until
         /// each has an offer and the paint choice means something. Their rigs carry five or six schemes
         /// each; take a hull off this list when her other schemes are baked.</summary>
-        static readonly HashSet<string> DefaultSchemeOnlyForNow = new HashSet<string> { "leaseScow", "seaKayak", "oysterSkiff", "canoe" };
+        static readonly HashSet<string> DefaultSchemeOnlyForNow = new HashSet<string>
+        {
+            "leaseScow", "seaKayak", "oysterSkiff", "canoe",
+            // Bake 3: the fishing and service hulls.
+            "purseSeiner", "coastGuardLifeboat", "scallopDragger", "harbourTug",
+        };
 
         [Test]
         public void ReportSchemeCount()
