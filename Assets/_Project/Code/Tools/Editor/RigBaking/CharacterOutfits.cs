@@ -177,8 +177,15 @@ namespace HiddenHarbours.Tools.RigBaking
         /// copies the clothes, it never restates them), baked by <c>CharacterSkinAssetBaker.BakeRig12VillagersCli</c>
         /// into its own skin beside the rig 10 one, which stays in place. Since 12.4's skin fix (<c>LONE_SKIN</c>: no
         /// rule changes a skin facet's tone) every skin face keeps rig 10's tone, which Junior Poirier's bronze needed.
+        /// Batch 2 (2026-12-11), the same rules: the St Peters people met in the first week who were still on rig 10
+        /// and who stay ashore (Hubert behind the tavern bar, Basil on the wharf, Aunt Ginny, Odile Marchand).
+        /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
-        public static readonly string[] Rig12VillagerKeys = { "eileen_doiron", "junior_poirier", "rose_macisaac" };
+        public static readonly string[] Rig12VillagerKeys =
+        {
+            "eileen_doiron", "junior_poirier", "rose_macisaac",
+            "hubert", "basil", "aunt_ginny", "odile_marchand",
+        };
 
         static Outfit[] _rig12Villagers;
 
