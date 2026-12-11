@@ -17,9 +17,41 @@ The south camera sits at 40°. A metre across the picture is 32 native pixels. A
 
 ## What is drawn
 
-Three shared-wall frontages use common sash, door, sign and cornice pieces. The pub has two floors above its door. Bolt House has a raised pediment and striped canopy. Kettle Stores has a cedar front with a low parapet. Soundings House stacks three sets of rooms above a portico. The Exchange carries a clock above a short slate ridge. Beacon Chapel has two narrow spires and a rose window. The freight jib, concrete quay section and terrace shade complete the study. The sectional quay repeats along the public and working waterfronts.
+Kettle Stores, Bolt House and Latch & Keg use the main-street builder’s native shop bays. Each door leaf is 1.24 m wide, the width of the chandlery leaf, and 2.62 m high, the main-street shop height. Display sills, heads, transom bars and recessed stock are taken directly from the shopping street. The chandlery uses a 2.33 m leaf and 2.55 × 1.95 m display openings. Its storefront and the post office on the comparison plate are pixel-identical to their checked-in bakes.
 
-The base picture carries unlit lenses and dark glass. The night study uses the existing warm-glass function on window-face tags. The fascia’s letter mask has the same pivot as its day picture. The night plate adds the pavement cast from the boardwalk lamps. People, vegetation and vessels use a night grade for this sheet. Their moving shadows and navigation lights belong to the editor review.
+| Building | Storeys and street detail |
+|---|---|
+| Kettle Stores | 4.20 m shop, 2.70 m upper rooms. Three capped sash windows, a green striped awning and a dormer under a cross-ridge shingle roof. |
+| Bolt House | 4.20 m shop, 2.85 m upper rooms. Off-centre door, hooded sash windows, bracketed cornice and two chimney pots on the standing-seam roof. |
+| Latch & Keg | 4.25 m public room, 3.05 m upper rooms. Segmental brick lintels, right-hand door, bottle display and a pale-lettered fascia under a hipped slate roof. |
+| Soundings House | Two 3.45 m floors in the sandstone base, two 3.95 m floors in the brick setback and a 4.00 m top floor. Railings follow the roof terraces around the corners. |
+| Tide Exchange | Two 3.90 m floors below the hipped roof. The clock centre is 13.40 m above the ground. |
+| Beacon Chapel | One open nave, 9.50 m to the eaves. Side lancets and buttresses run the length of the close. The two spires reach 31.05 m including finials. |
+
+The chandlery gives the roof calibration. Its 7.00 m building depth, 0.35 m eave and 2.40 m rise give a 3.85 m run and a 2.64 m drop from ridge to eave. At 40° and 32 px/m, that near slope projects to **144 px**, against **118 px** for the 4.80 m wall, a ratio of **1.22** before eave occlusion. In the bake the roof and fascia together occupy roughly 160 rows. Every shop uses the same camera and world units. Kettle’s roof turns its ridge along the street, Bolt’s faces the street gable-first, and the public house has four roof planes. The short rear pitches use continuous laps where staggered shingle joints would collapse to isolated pixels.
+
+The five villagers come from the original idle sheets for Ginny, Nan, the packer, the skipper and the deck boss. They retain their native poses and heights. Ginny’s three-quarter pose measures 44 opaque pixels from hat to soles. A 1.80 m standing reference projects to 44.1 px vertically at this camera angle (57.6 px before projection). Ginny stands beside the chandlery on Spindle Row and beside the chapel on the landmark plate.
+
+The base pictures carry unlit glass and lenses. The night composite retains the sash rails, lowers blinds in selected rooms and uses stepped glass with a darker edge. An occupied upper room uses a lower glass step than an open shop. The Exchange dial takes the brightest fixed light. Industrial rooflights stay dark at this hour. Quay lamps show their lenses. Ground lighting, moving shadows and hull reflections belong to the local lighting pass.
+
+### Texture cost after the redraw
+
+One uncompressed native RGBA32 colour cell uses four bytes per pixel. The table includes transparent padding as drawn. An equally sized RGBA overlay would double that column. Figure, plant and comparison-shop cells already belong to their source kits.
+
+| Revised study | Native cell in pixels | Colour only, MiB |
+|---|---:|---:|
+| Kettle Stores | 318 × 401 | 0.49 |
+| Bolt House | 298 × 427 | 0.49 |
+| Latch & Keg | 350 × 415 | 0.55 |
+| Soundings House | 891 × 859 | 2.92 |
+| Tide Exchange | 711 × 677 | 1.84 |
+| Beacon Chapel | 668 × 910 | 2.32 |
+| Freight jib | 607 × 651 | 1.51 |
+| Quay section | 392 × 222 | 0.33 |
+| Terrace shade | 84 × 86 | 0.03 |
+| **Nine colour cells** | | **10.47** |
+
+For the three shops the colour cells plus full-sized overlays total about 3.05 MiB. The three landmarks with matching overlays total about 14.15 MiB. Both fit their existing allowances of 8 and 15 MiB respectively. The full kit’s **32 MiB** planning envelope includes the proposed pieces beyond these nine. Packing, sliced bays and actual residency need a local profile.
 
 ## Sources examined
 
@@ -48,7 +80,7 @@ python docs/art/rigs/main-port-city-kit/sheets.py /tmp/landing-cells
 python docs/art/rigs/main-port-city-kit/chart.py
 ```
 
-The plant-kit host registers the new metric models in memory. The scratch directory receives the cell pictures, projected pivot, window counts and sign/lamp anchor records. Only the review plates are written under proofs. Base art, night composites and annotation have separate jobs. Enlarge the finished plate once with nearest-neighbour sampling for 4×.
+The street host builds the shop bays and roofs. The plant host builds the landmarks and pier pieces in memory. The scratch directory receives the cell pictures, projected pivot, window counts and sign/lamp anchor records. Only the review plates are written under proofs. Base art, night composites and annotation have separate jobs. Enlarge the finished plate once with nearest-neighbour sampling for 4×.
 
 ## Local import sequence
 

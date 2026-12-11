@@ -79,11 +79,11 @@ Costs are **planning envelopes in MiB**, RGBA32, one south-camera facing, no mip
 2. Open the park landing and the first shopping block, connect streets to the civic green, then bring the three marina classes and working faces into use. Fit the selected interiors and pedestrian crossings. Check door reach, service-vehicle turns, mooring, seasonal wind and low water locally.
 3. Open freight handling, rentals, owned businesses and dispatch when those game systems are ready. Add the inland residential blocks and bridge approach last.
 
-## Owner choices
+## Owner decisions
 
-- **Extent:** compact 96 buildings or larger 152? Pick compact first. Its park-to-bridge walk fits one errand loop.
-- **First landing:** park basin, hotel wharf or freight office? Pick the park basin, where all three berth sizes are visible.
-- **Skyline at dusk:** chapel, Exchange clock or hotel sign as the brightest fixed point? Pick the clock below the navigation lights. Its face also works by day.
-- **Passenger terminal:** occasional visiting liner or scheduled passenger service? Pick a visiting liner for the first walkable version.
+- Use the compact extent with 96 buildings.
+- Open the park basin for the first landing.
+- Make the Tide Exchange clock the brightest fixed point at dusk.
+- Receive a visiting liner at the passenger terminal.
 
 [Proofs, rig sources and local import sequence](../art/rigs/main-port-city-kit/README.md)

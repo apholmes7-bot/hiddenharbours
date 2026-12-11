@@ -9,7 +9,9 @@ fs.mkdirSync(out,{recursive:true});
 const c = load(), kit = c.NmcFishPlant;
 vm.runInContext(fs.readFileSync(path.join(__dirname,'portRig.js'),'utf8'),c);
 c.PortCity.install(kit);
-const records = {};
+const mode=process.argv[3] || 'all';
+const index=path.join(out,'cells.json');
+const records = mode !== 'all' && fs.existsSync(index) ? JSON.parse(fs.readFileSync(index)) : {};
 const night = c.WeatherSky.at({time:22.5,cloud:.05,wind:.3});
 function save(key,r,data) {
   fs.writeFileSync(path.join(out,key+'.png'),png(r.w,r.h,data));
@@ -18,14 +20,15 @@ function overlay(base,layer) {
   if (!layer) return;
   for(let i=0;i<base.length;i+=4) if(layer[i+3]) base.set(layer.subarray(i,i+4),i);
 }
-// Choose the most frequent existing ramp step per visible face. This keeps the
+// Choose the most frequent ramp step per face and drawn material course. Keep the
 // renderer's directional light and silhouette while removing granular occlusion.
-function flatFaces(frame,rgba) {
+function materialSteps(frame,rgba) {
   const counts=new Map(), fid=frame.gb.fid, occupied=frame.gb.a;
   for(let i=0;i<fid.length;i++) {
     if(!occupied[i]) continue;
-    let face=counts.get(fid[i]);
-    if(!face) {face=new Map();counts.set(fid[i],face);}
+    const id=fid[i]*16+frame.gb.sb[i];
+    let face=counts.get(id);
+    if(!face) {face=new Map();counts.set(id,face);}
     const j=4*i, tone=(rgba[j]<<16)|(rgba[j+1]<<8)|rgba[j+2];
     face.set(tone,(face.get(tone)||0)+1);
   }
@@ -36,7 +39,7 @@ function flatFaces(frame,rgba) {
     tones.set(id,bestTone);
   }
   for(let i=0;i<fid.length;i++) if(occupied[i]){
-    const t=tones.get(fid[i]),j=4*i;
+    const t=tones.get(fid[i]*16+frame.gb.sb[i]),j=4*i;
     rgba[j]=t>>16;rgba[j+1]=(t>>8)&255;rgba[j+2]=t&255;
   }
 }
@@ -45,34 +48,75 @@ function draw(key,api,dir=4,opts={}) {
   const dark=api.relight(r.frame,night,{lit:0});
   const lit=api.relight(r.frame,night,{lit:1});
   if(c.PortCity.pieces[key]) {
-    flatFaces(r.frame,r.rgba); flatFaces(r.frame,dark);
+    materialSteps(r.frame,r.rgba); materialSteps(r.frame,dark);
     // Restore the native-size sign letters after shading the face beneath them.
     api.letter(r.frame,r.rgba,opts);
     api.letter(r.frame,dark,opts);
   }
   const mask=glass.glowOf(key,{...r,rgba:lit});
+  const gb=r.frame.gb;
+  for(let i=0;i<r.w*r.h;i++) {
+    if(!gb.a[i]) continue;
+    const emitter=r.frame.mdl.EM[gb.em[i]], tag=r.frame.mdl.TAGS[gb.tg[i]];
+    if(key==='fishPlant' && emitter==='rooflight') mask.rgba[i*4+3]=0;
+    if(key==='exchange' && tag==='clockFace') dark.set([255,246,224,255],4*i);
+  }
   overlay(dark,mask.rgba);
   overlay(dark,r.glow);
   // Only the lens takes the lamp colour in this separate lighting study.
-  const gb=r.frame.gb;
   for(let i=0;i<r.w*r.h;i++) if(gb.a[i] && r.frame.mdl.EM[gb.em[i]]==='lamp')
-    dark.set([242,237,207,255],4*i);
+    dark.set([198,180,142,255],4*i);
   save(key,r,r.rgba);save(key+'-night',r,dark);
   records[key]={pivot:[r.px,r.py],label:c.PortCity.pieces[key],panes:mask.panes.length??mask.panes,
     anchors:api.anchors(key,dir,opts)};
 }
-for(const k of Object.keys(c.PortCity.pieces)) draw(k,kit);
+const frontage=require('./frontages.cjs');
+const plaza=require('../nmc-main-street-plaza-kit/lib/draw.cjs');
+const host=require('../nmc-main-street-plaza-kit/lib/host.cjs').load();
+frontage.fitRoofs(host);
+if(mode!=='landmarks'){
+  const variants=require('../nmc-main-street-plaza-kit/lib/plan.cjs').plan(host).variants;
+  const post=[...variants.values()].find(v=>v.users.includes('structure.nmc_main_street_post_office'));
+  const p=plaza.render(host,post);
+  save('post',p,p.rgba); records.post={pivot:[p.px,p.py]};
+  const shops=require('../nmc-main-street-shops-kit/bake.cjs').build(), n='NmcMainStreet_chandlery';
+  fs.writeFileSync(path.join(out,'chandlery.png'),shops[n+'.png'].bytes);
+  records.chandlery={pivot:JSON.parse(shops[n+'.json'].text).pivotPx};
+  for(const [key,opts] of Object.entries(frontage)){
+    const variant={...post,opts,name:key};
+    const day=plaza.render(host,variant);
+    const raw=host.NmcStores.render('msBlock',4,{...opts,sky:night});
+    const fr=raw.fr, gb=fr.gb;
+    materialSteps(fr,day.rgba);
+    // Empty flats and pulled roller blinds stay dark in the pane-only overlay.
+    const upper=fr.mdl.TAGS.map(t=>t==='win.glass');
+    for(let i=0;i<gb.a.length;i++) if(gb.a[i] && upper[gb.tg[i]]){
+      const em=fr.mdl.EM[gb.em[i]]||'';
+      const window=Number(em.split(':')[1]);
+      if(em.startsWith('dim') || (window%3===0 && gb.Z[i] > opts.fl[0]+1.55)) gb.em[i]=0;
+    }
+    const g=plaza.glassOverlay(fr);
+    const dark=raw.rgba;
+    materialSteps(fr,dark);
+    for(let j=0;j<dark.length;j+=4){
+
+      if(upper[gb.tg[j/4]] && g.rgba[j+3]){
+        const tone=g.rgba[j]===246?plaza.GLASS.mid:g.rgba[j]===230?plaza.GLASS.edge:plaza.GLASS.shade;
+        g.rgba.set(tone,j);
+      }
+    }
+    overlay(dark,g.rgba);
+    if(key==='tap') overlay(dark,plaza.signGlow(host,fr,variant).rgba);
+    save(key,day,day.rgba);save(key+'-night',day,dark);
+    records[key]={pivot:[day.px,day.py],label:c.PortCity.pieces[key],panes:g.panes};
+  }
+}
+if(mode==='shops'){ fs.writeFileSync(index,JSON.stringify(records,null,2));process.exit(0); }
+for(const k of Object.keys(c.PortCity.pieces)) if(!frontage[k]) draw(k,kit);
+if(mode==='landmarks'){fs.writeFileSync(index,JSON.stringify(records,null,2));process.exit(0);}
 for(const k of ['boardwalkLamp','bench','lifeRingPost']) draw(k,c.NmcSetPieces);
 draw('fishPlant',kit);
-const shops=require('../nmc-main-street-shops-kit/bake.cjs').build();
-const n='NmcMainStreet_chandlery';
-fs.writeFileSync(path.join(out,'chandlery.png'),shops[n+'.png'].bytes);
-records.chandlery={pivot:JSON.parse(shops[n+'.json'].text).pivotPx};
-const host=require('../nmc-main-street-plaza-kit/lib/host.cjs').load();
-const variants=require('../nmc-main-street-plaza-kit/lib/plan.cjs').plan(host).variants;
-const post=[...variants.values()].find(v=>v.users.includes('structure.nmc_main_street_post_office'));
-const p=require('../nmc-main-street-plaza-kit/lib/draw.cjs').render(host,post);
-save('post',p,p.rgba); records.post={pivot:[p.px,p.py]};
+draw('toteStack',kit);
 for(const [file,api,key,dir] of [['harbourTugIsoRig.js','HarbourTugIso','tug',2],['doryIsoRig.js','DoryIso','dory',3],['cruiserIsoRig.js','CruiserIso','cruiser',6]]){
   vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),c);
   const boat=c[api], options={outline:false,keyline:false,flat:true};
