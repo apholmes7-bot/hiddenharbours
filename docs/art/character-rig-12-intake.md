@@ -148,3 +148,10 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
   - Junior was taken out once, when 12.4 still drew the hands, neck, nose and ears a tone down; on his bronze skin
     that read as a darker person. The rig's skin fix (`LONE_SKIN`) put skin facets back as rig 10 lights them,
     and he is in again.
+- **Batch 2 (2026-12-11).** Hubert, Basil, Aunt Ginny and Odile Marchand: the St Peters people met in the first
+  week who were still on rig 10 and pass every rule above. Same route as batch 1; plate:
+  `Tests/PlayMode/VillagersRig12Batch2PlatePlayTests.cs` (one sheet per villager, rig 10 left and rig 12 right,
+  four standing facings and front and side walk frames at 3x and game zoom, then the villager in play by day).
+  - Still on rig 10 at St Peters: Marguerite LeBlanc and Alban Doucet (painted over at run time). The skippers
+    who keep a boat (Leo Arsenault, Marie Gallant, Yvette Doiron, Ross MacDonald, Alma Boudreau) wait for the
+    seated helm and oars states.
