@@ -57,6 +57,12 @@ namespace HiddenHarbours.Boats
         /// (<see cref="BoatCabinThreshold.OnTheWallLineMetres"/>), which has to admit it.</summary>
         public const float ClearEpsilonMetres = 0.001f;
 
+        /// <summary>The side of one cell of the walk grid a cabin sole is measured on, metres: the
+        /// narrowest floor that counts as somewhere to stand. The clamp never lands her in a strip of sole
+        /// narrower than this (<see cref="PullOntoTheSole"/>); the tests' walk graph rasters every level at
+        /// this size.</summary>
+        public const double WalkGridCellMetres = 0.02;
+
         // ---- the frame -------------------------------------------------------------------------------
 
         /// <summary>
@@ -165,17 +171,45 @@ namespace HiddenHarbours.Boats
         ///
         /// <para>The inward direction is the one that brought her here (outside → edge). A point already
         /// ON the outline has no such direction, so it borrows the sole's own centre.</para>
+        ///
+        /// <para><b>Never into a sliver.</b> The nearest edge can border a strip of sole narrower than one
+        /// walk-grid cell (a seat hole turned into a notch leaves one beside it), and a walker put there
+        /// stands on no floor the walk measures. So a pull that lands with less than
+        /// <see cref="WalkGridCellMetres"/> of sole behind it goes instead to the nearest point of any
+        /// edge that has that much; where no edge has, the nearest edge stands.</para>
         /// </summary>
         private static Vector2 PullOntoTheSole(BoatInteriorLevel level, Vector2 p)
         {
-            if (DeckAreaMath.Contains(level.Outline, p)) return p;
+            Vector2[] outline = level.Outline;
+            if (DeckAreaMath.Contains(outline, p)) return p;
 
-            Vector2 edge = DeckAreaMath.ClosestPointOnOutline(level.Outline, p, out float sqr);
-            Vector2 inward = sqr > 1e-12f ? edge - p : CentroidOf(level.Outline) - edge;
-            return inward.sqrMagnitude > 1e-12f
-                       ? edge + inward.normalized * ClearEpsilonMetres
-                       : edge;
+            Vector2 edge = DeckAreaMath.ClosestPointOnOutline(outline, p, out float sqr);
+            Vector2 inward = sqr > 1e-12f ? edge - p : CentroidOf(outline) - edge;
+            if (inward.sqrMagnitude <= 1e-12f) return edge;
+            Vector2 nearest = edge + inward.normalized * ClearEpsilonMetres;
+            if (sqr <= 1e-12f || HasStandingRoom(outline, nearest, inward)) return nearest;
+
+            // Every edge in order, the first of equally near ones kept: a function of the data.
+            Vector2 best = nearest;
+            float bestSqr = float.PositiveInfinity;
+            for (int i = 0; i < outline.Length; i++)
+            {
+                Vector2 onEdge = DeckAreaMath.ClosestPointOnSegment(outline[i], outline[(i + 1) % outline.Length], p);
+                Vector2 toEdge = onEdge - p;
+                float edgeSqr = toEdge.sqrMagnitude;
+                if (edgeSqr <= 1e-12f || edgeSqr >= bestSqr) continue;
+                Vector2 candidate = onEdge + toEdge.normalized * ClearEpsilonMetres;
+                if (!DeckAreaMath.Contains(outline, candidate) || !HasStandingRoom(outline, candidate, toEdge)) continue;
+                best = candidate;
+                bestSqr = edgeSqr;
+            }
+            return best;
         }
+
+        /// <summary>Is there sole one walk-grid cell further along <paramref name="inward"/> from
+        /// <paramref name="at"/>? False is a strip of floor too narrow to stand in.</summary>
+        private static bool HasStandingRoom(Vector2[] outline, Vector2 at, Vector2 inward)
+            => DeckAreaMath.Contains(outline, at + inward.normalized * (float)WalkGridCellMetres);
 
         /// <summary>Out of a footprint by the nearest edge, plus a hair — so the crossing test on the next
         /// tick cannot report the walker as still inside the thing they were just pushed out of.</summary>

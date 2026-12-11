@@ -41,8 +41,20 @@ namespace HiddenHarbours.Boats
         /// <param name="stationLocalMeters">The helm station, hull-local metres, z above the keel.</param>
         public static HullMeshDef.Cut CutAt(BoatInteriorDef def, HullMeshDef mesh, Vector3 stationLocalMeters,
                                             out string roomId)
+            => CutAt(def, mesh, null, stationLocalMeters, out roomId);
+
+        /// <summary>
+        /// <see cref="CutAt(BoatInteriorDef, HullMeshDef, Vector3, out string)"/>, with her deck def to
+        /// say where an open deck higher than a room's sole actually lies in plan. Such a deck is the
+        /// floor under her only where one of the deck's walk areas holds the station in plan at a height
+        /// between the room's sole and the station: a foredeck forward of a bridge does not stand her on
+        /// it at a wheel aft of it. Null, or a deck with no walkable area, keeps the heights-only answer.
+        /// </summary>
+        public static HullMeshDef.Cut CutAt(BoatInteriorDef def, HullMeshDef mesh, BoatDeckDef deck,
+                                            Vector3 stationLocalMeters, out string roomId)
         {
             roomId = null;
+            if (deck != null && !deck.HasWalkableDeck()) deck = null;
             if (mesh == null || mesh.LevelTags == null) return HullMeshDef.Cut.None;
 
             float tolerance = def != null ? def.FloorTolerance : BoatInteriorDef.DefaultFloorToleranceMetres;
@@ -66,7 +78,7 @@ namespace HiddenHarbours.Boats
                     float ceiling = TryEnclosedRowFor(mesh, level.Id, out HullMeshDef.LevelTag row)
                         ? row.CeilingZMeters
                         : 0f;
-                    if (!Holds(mesh, level.SoleZMeters, ceiling, level.Outline, plan, z, tolerance)) continue;
+                    if (!Holds(mesh, deck, level.SoleZMeters, ceiling, level.Outline, plan, z, tolerance)) continue;
                     if (level.SoleZMeters <= bestSole) continue;
                     bestSole = level.SoleZMeters;
                     best = cut;
@@ -81,7 +93,7 @@ namespace HiddenHarbours.Boats
                 if (!row.Enclosed || NamesALevel(levels, row.DeckId) || NamesALevel(levels, row.LevelId)) continue;
                 HullMeshDef.Cut cut = BoatInterior.LandingCut(mesh, row, out string key);
                 if (!cut.Opens) continue;
-                if (!Holds(mesh, row.SoleZMeters, row.CeilingZMeters, null, plan, z, tolerance)) continue;
+                if (!Holds(mesh, deck, row.SoleZMeters, row.CeilingZMeters, null, plan, z, tolerance)) continue;
                 if (row.SoleZMeters <= bestSole) continue;
                 bestSole = row.SoleZMeters;
                 best = cut;
@@ -94,10 +106,11 @@ namespace HiddenHarbours.Boats
         /// Does a room with this sole, ceiling and outline hold the station? On or over its sole (less
         /// the floor tolerance), under its ceiling (or, where the table gives none, on the sole), with
         /// no open deck between its sole and the station, and holding her in plan where an open deck
-        /// ties its sole.
+        /// ties its sole. With a <paramref name="deck"/>, a deck between the sole and the station only
+        /// counts where one of its walk areas lies under her (<see cref="DeckUnderHer"/>).
         /// </summary>
-        private static bool Holds(HullMeshDef mesh, float sole, float ceiling, Vector2[] outline, Vector2 plan,
-                                  float z, float tolerance)
+        private static bool Holds(HullMeshDef mesh, BoatDeckDef deck, float sole, float ceiling, Vector2[] outline,
+                                  Vector2 plan, float z, float tolerance)
         {
             if (z < sole - tolerance) return false;
             if (ceiling > sole) { if (z >= ceiling) return false; }
@@ -107,12 +120,37 @@ namespace HiddenHarbours.Boats
             {
                 HullMeshDef.LevelTag open = mesh.LevelTags[i];
                 if (open.Enclosed || open.SoleZMeters > z + tolerance) continue;   // a room, or a deck over her head
-                if (open.SoleZMeters > sole + tolerance) return false;             // she stands on that deck, over this room
+                if (open.SoleZMeters > sole + tolerance)
+                {
+                    // She stands on that deck, over this room, if it is under her in plan.
+                    if (deck == null || DeckUnderHer(deck, sole, plan, z, tolerance)) return false;
+                    continue;
+                }
                 if (Mathf.Abs(open.SoleZMeters - sole) > tolerance) continue;      // a deck below this room's floor
                 // A deck at this room's own height: only the outline can say which she is on.
                 if (outline == null || outline.Length < 3 || !DeckAreaMath.Contains(outline, plan)) return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Does a walk area of <paramref name="deck"/> lie under the station: its outline holds her in
+        /// plan, at a height over the room's <paramref name="sole"/> (past the tolerance) and not over her
+        /// feet? Only the walkable decks are asked, by outline alone (a hole cut for a console she stands
+        /// at is still that deck under her).
+        /// </summary>
+        private static bool DeckUnderHer(BoatDeckDef deck, float sole, Vector2 plan, float z, float tolerance)
+        {
+            DeckArea[] areas = deck.Areas;
+            for (int i = 0; i < areas.Length; i++)
+            {
+                DeckArea area = areas[i];
+                if (area == null || area.Kind != DeckAreaKind.Deck || !area.IsUsable()) continue;
+                if (!DeckAreaMath.Contains(area.Outline, plan)) continue;
+                float height = DeckAreaMath.HeightAt(area.HeightPlane, plan);
+                if (height > sole + tolerance && height <= z + tolerance) return true;
+            }
+            return false;
         }
 
         /// <summary>The enclosed row of the level table that roofs def level <paramref name="levelId"/>:
