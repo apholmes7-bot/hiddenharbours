@@ -30,7 +30,7 @@
         }
         function sash(x,y,z,width,height,style='trim',lit=true) {
           panel(x,y+.03,z-.10,width+.24,height+.20,style,'casing');
-          panel(x,y+.06,z,width,height,'glass','glass',lit?'win':null);
+          panel(x,y+.06,z,width,height,'glass','glass',lit ? (lit==='low'?'win:low':'win') : null);
           if(lit && z>3 && Math.floor(x+2*z)%4===0)
             panel(x,y+.078,z+height*.61,width,height*.39,'wood','rollerBlind');
           panel(x,y+.09,z+height*.54,width,.075,style,'meetingRail');
@@ -70,19 +70,9 @@
           lights.push({id:'light.'+key+'.'+lights.length,at:[x,y+.45,z+.12],lamp:'incandescent',era:'mid'});
         }
         if(key==='hotel') {
-          for(const [width,depth,z,height,y] of [[24,14,0,6.9,0],[20,10,7,7.9,-1],[14,7,15,4,-2.4]]) {
+          for(const [width,depth,z,height,y] of [[24,14,0,6.9,0],[20,10,7,3.9,-1],[14,7,11.12,3.2,-2.4]]) {
             slab(width,depth,z,height,z===0?'stoneCity':'brickCity',y);
-            // Rooms turn the two side elevations at the same sill and head.
-            for(const end of [-1,1]) for(let n=-depth/2+1.45;n<depth/2-.6;n+=2.8){
-              for(let floor=0;floor<(height>5?2:1);floor++){
-                const x=end*width/2, cy=y+n, sill=z+1+floor*3.4;
-                const pane=(off,dz,hw,dh,mat,tag,em)=>H.panelX(faces,x+end*off,end,cy-hw,cy+hw,sill+dz,sill+dz+dh,mat,0,tag,null,em);
-                pane(.025,-.10,.77,2,'board','casing');
-                pane(.05,0,.65,1.8,'glass','glass',Math.round(cy+floor)%3?'win':null);
-                pane(.07,.88,.65,.09,'wood','rail');pane(.075,0,.045,1.8,'wood','muntin');
-              }
-            }
-            if(z<15){
+            if(z<11){
               const railZ=z+height+.25, ey=y+depth/2-.2;
               for(let x=-width/2+.3;x<width/2;x+=.85)
                 box(x-.035,x+.035,ey-.04,ey+.04,railZ,railZ+.78,'iron','baluster');
@@ -98,26 +88,37 @@
             const count=Math.floor(width/2.9), floors=height>5?2:1;
             for(let i=0;i<count;i++) for(let j=0;j<floors;j++){
               const x=(i+.5-count/2)*width/count;
-              sash(x,y+depth/2,z+1+j*3.4,1.56,1.86,'board',(i+j)%4!==1);
+              const room=z===0 ? (j===0?'LDLLDLDL':'DldLDlDL')[i] :
+                (z===7?'lDLDDl':'DLld')[i];
+              const sill=z+(z>7?.69:.88)+j*3.4, ww=z===0?1.32:1.16, wh=z===0?1.7:1.56;
+              sash(x,y+depth/2,sill,ww,wh,'board',room==='D'?false:room==='L'?true:'low');
+              if(room==='l' || room==='d'){
+                panel(x,y+depth/2+.082,sill+wh*.44,ww,wh*.56,'wood','linenBlind');
+              }
+              // A sandstone lintel and projecting sill frame each guest room.
+              box(x-ww/2-.15,x+ww/2+.15,y+depth/2,y+depth/2+.18,sill+wh+.1,sill+wh+.27,'stoneCity','lintel');
             }
           }
           // Roof access and vent bank sit behind the top coping.
-          slab(4.2,3.3,19.22,1.65,'brickCity',-2.8,-2.5);
-          slab(4.5,3.55,20.87,.18,'galv',-2.8,-2.5);
+          slab(4.2,3.3,14.54,1.65,'brickCity',-2.8,-2.5);
+          slab(4.5,3.55,16.19,.18,'galv',-2.8,-2.5);
           for(const side of [-1,1]){
             const eaveY=-2.8+side*1.9;
-            face([[-4.9,eaveY,21],[-.1,eaveY,21],[-.1,-2.8,22.2],[-4.9,-2.8,22.2]],'slateCity','slate');
+            face([[-4.9,eaveY,16.32],[-.1,eaveY,16.32],[-.1,-2.8,17.52],[-4.9,-2.8,17.52]],'slateCity','slate');
           }
           for(const x of [-4.89,-.11])
-            face([[x,-4.7,21],[x,-.9,21],[x,-2.8,22.2]],'brickCity','gable');
+            face([[x,-4.7,16.32],[x,-.9,16.32],[x,-2.8,17.52]],'brickCity','gable');
           for(const x of [1.8,3.65]) {
-            slab(1.18,1.5,19.22,.64,'alum',-2.9,x);
-            for(const off of [-.30,0,.30]) slab(.12,1.10,19.86,.06,'iron',-2.9,x+off);
+            slab(1.18,1.5,14.54,.64,'alum',-2.9,x);
+            for(const off of [-.30,0,.30]) slab(.12,1.10,15.18,.06,'iron',-2.9,x+off);
           }
           for(const x of [-11.6,11.6,-6.8,6.8]) box(x-.15,x+.15,front,front+.20,0,6.9,'board','quoin');
-          slab(6,3.1,3.45,.45,'skylite',front+.85);
-          for(const x of [-2.65,2.65]) cyl(x,front+2.1,0,3.46,.16,.16,8,'board','porch');
-          door(0,front,2.2); sign('SOUNDINGS',front+.1,4.6,6,true);
+          slab(6,1.55,3.54,.25,'skylite',front+.50);
+          slab(6.18,1.64,3.79,.12,'trim',front+.50);
+          for(const x of [-2.65,2.65]) cyl(x,front+1.12,0,3.54,.16,.16,8,'board','porch');
+          door(0,front,2.2);
+          panel(0,front+.22,.04,.09,2.39,'wood','lobbyDoorStile');
+          sign('SOUNDINGS',front+1.33,3.00,5.35,true);
           for(const x of [-3.5,3.5]) lamp(x,front,2.8);
         } else if(key==='exchange') {
           slab(w,d,0,7.8,'board'); slab(w+.45,d+.45,7.8,.35,'trim');
@@ -246,11 +247,17 @@
         if(['hotel','chapel','exchange'].includes(key)){
           // Material coordinates are bound to the building before its lot is turned.
           const frac=x=>x-Math.floor(x);
-          const bond=(run,course,joint)=>(u,v)=>{
+          const bond=(run,course,joint,weather=false)=>(u,v)=>{
             const row=Math.floor(v/course);
-            return frac(v/course)<joint/course || frac(u/run+(row%2)*.5)<joint/run ? -1 : 0;
+            const col=u/run+(row%2)*.5;
+            if(frac(v/course)<joint/course || frac(col)<joint/run) return -1;
+            const unit=Math.floor(col);
+            let mix=Math.imul(unit+197,374761393)^Math.imul(row+311,668265263);
+            mix=Math.imul(mix^(mix>>>13),1274126177);
+            const step=(mix^(mix>>>16))>>>0;
+            return weather && step%17<3 ? 1 : 0;
           };
-          const brick=bond(.56,.22,.045), stone=bond(1.16,.46,.055), slate=bond(.34,.20,.04);
+          const brick=bond(.48,.18,.030,true), stone=bond(.88,.33,.045,true), slate=bond(.34,.20,.034,true);
           for(const f of faces){
             const verts=f.v, vertical=verts.some(p=>p[2]!==verts[0][2]);
             if((f.tag==='course'||f.tag==='body'||f.tag==='gable'||f.tag==='buttress') && vertical){
@@ -272,17 +279,6 @@
               f.uv=verts.map(([x,y,z])=>[(x*ny-y*nx)/run,z*slope]);
             }
           }
-          const angle=({hotel:-18,chapel:23,exchange:-8})[key]*Math.PI/180;
-          const turn=([x,y,z])=>[x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle),z];
-          for(const f of faces) f.v=f.v.map(turn);
-          // Keep the hotel name on a street-facing blade with independent lettering.
-          for(const word of words){
-            const face=faces.find(f=>f.tag===word.id), centre=turn([0,front+.82,4.6]);
-            const half=3.0, [x,y,z]=centre;
-            word.corners=[[x+half,y,z],[x-half,y,z],[x-half,y,z+.72],[x+half,y,z+.72]];
-            if(face) face.v=word.corners;
-          }
-          for(const a of [...lights,...signs]) a.at=turn(a.at);
         }
         return {faces,mats:H.allMats(faces),anchors:{words,signs,lights}};
       }};

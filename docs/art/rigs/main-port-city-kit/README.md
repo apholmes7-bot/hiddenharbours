@@ -9,7 +9,7 @@
 | Harbour chart | [1 metre per map pixel](proofs/region.png) | [4×](proofs/region-4x.png) |
 | South-east waterfront, 14.00 | [1×](proofs/waterfront-day.png) | [4×](proofs/waterfront-day-4x.png) |
 | Same placements, 22.30 | [1×](proofs/waterfront-night.png) | [4×](proofs/waterfront-night-4x.png) |
-| Spindle Row and two Nine Mile Creek shops | [1×](proofs/shopping-block.png) | [4×](proofs/shopping-block-4x.png) |
+| Spindle Row in daylight and at dusk, with two Nine Mile Creek shops | [1×](proofs/shopping-block.png) | [4×](proofs/shopping-block-4x.png) |
 | Hotel, Exchange and chapel with figures | [1×](proofs/landmarks.png) | [4×](proofs/landmarks-4x.png) |
 | All nine new exterior studies, with footprint labels | [1×](proofs/kit.png) | [4×](proofs/kit-4x.png) |
 
@@ -17,22 +17,26 @@ The south camera sits at 40°. A metre across the picture is 32 native pixels. A
 
 ## What is drawn
 
-Kettle Stores, Bolt House and Latch & Keg use the main-street builder’s native shop bays. Each door leaf is 1.24 m wide, the width of the chandlery leaf, and 2.62 m high, the main-street shop height. Display sills, heads, transom bars and recessed stock are taken directly from the shopping street. The chandlery uses a 2.33 m leaf and 2.55 × 1.95 m display openings. Its storefront and the post office on the comparison plate are pixel-identical to their checked-in bakes.
+In the supplied chandlery view, the roof spans about 304 screen pixels and the figure at its door is about 43 px tall. The baked comparison roof spans 304 opaque columns. The 44 px Ginny pose stands at the corresponding door in both exposures. The inn close-up supplies the roof reference: the light changes across whole shingles, and the dark lines continue in courses from chimney to eave. The brick corner and bookshop boards supply the city references for segmental and round arches, projecting sills, striped canvas and pools of warm light over the brick walk. The chandlery and post-office colour bakes and the main-street review boards opened as PNG images in this checkout.
+
+The principal door leaves are 1.24 × 2.33 m, matching the chandlery. At this camera that is about 40 px wide and 57 px high. The separate transom fills the space up to the main-street shop head. The two comparison shops retain their original day cells. The shops and figures stay in exactly the same places across both exposures.
 
 | Building | Storeys and street detail |
 |---|---|
 | Kettle Stores | 4.20 m shop, 2.70 m upper rooms. Three capped sash windows, a green striped awning and a dormer under a cross-ridge shingle roof. |
-| Bolt House | 4.20 m shop, 2.85 m upper rooms. Off-centre door, hooded sash windows, bracketed cornice and two chimney pots on the standing-seam roof. |
-| Latch & Keg | 4.25 m public room, 3.05 m upper rooms. Segmental brick lintels, right-hand door, bottle display and a pale-lettered fascia under a hipped slate roof. |
-| Soundings House | Two 3.45 m floors in the sandstone base, two 3.95 m floors in the brick setback and a 4.00 m top floor. Railings follow the roof terraces around the corners. |
+| Bolt House | 4.20 m shop, 2.85 m upper rooms. Blue clapboard, a pair of hooded sash windows, two chimneys and a green standing-seam roof. |
+| Latch & Keg | 4.25 m public room, 3.05 m upper rooms. Four arched upper windows, right-hand door, bottle display, green public-house awning and a cream-lettered fascia below a hipped slate roof. |
+| Soundings House | Two 3.45 m floors in the sandstone base, a 3.90 m brick setback and a 3.20 m top floor. Setbacks expose the terraces in the front-on view. |
 | Tide Exchange | Two 3.90 m floors below the hipped roof. The clock centre is 13.40 m above the ground. |
 | Beacon Chapel | One open nave, 9.50 m to the eaves. Side lancets and buttresses run the length of the close. The two spires reach 31.05 m including finials. |
 
-The chandlery gives the roof calibration. Its 7.00 m building depth, 0.35 m eave and 2.40 m rise give a 3.85 m run and a 2.64 m drop from ridge to eave. At 40° and 32 px/m, that near slope projects to **144 px**, against **118 px** for the 4.80 m wall, a ratio of **1.22** before eave occlusion. In the bake the roof and fascia together occupy roughly 160 rows. Every shop uses the same camera and world units. Kettle’s roof turns its ridge along the street, Bolt’s faces the street gable-first, and the public house has four roof planes. The short rear pitches use continuous laps where staggered shingle joints would collapse to isolated pixels.
+The chandlery gives the roof calibration. Its 7.00 m building depth, 0.35 m eave and 2.40 m rise give a 3.85 m run and a 2.64 m drop from ridge to eave. At 40° and 32 px/m, that near slope projects to **144 px**, against **118 px** for the 4.80 m wall, a ratio of **1.22** before eave occlusion. In the bake the roof and fascia together occupy roughly 160 rows. Every shop uses the same camera and world units. Kettle’s roof turns its ridge along the street, Bolt’s standing seams follow the pitch away from its central ridge, and the public house has four roof planes. The short rear pitches use continuous laps where staggered shingle joints would collapse to isolated pixels.
 
 The five villagers come from the original idle sheets for Ginny, Nan, the packer, the skipper and the deck boss. They retain their native poses and heights. Ginny’s three-quarter pose measures 44 opaque pixels from hat to soles. A 1.80 m standing reference projects to 44.1 px vertically at this camera angle (57.6 px before projection). Ginny stands beside the chandlery on Spindle Row and beside the chapel on the landmark plate.
 
-The base pictures carry unlit glass and lenses. The night composite retains the sash rails, lowers blinds in selected rooms and uses stepped glass with a darker edge. An occupied upper room uses a lower glass step than an open shop. The Exchange dial takes the brightest fixed light. Industrial rooflights stay dark at this hour. Quay lamps show their lenses. Ground lighting, moving shadows and hull reflections belong to the local lighting pass.
+All façades face south, with the same fixed 40° camera. The town parcels run north–south and east–west on the chart. On the waterfront sheet all three shop thresholds share a street grade with the hotel entrance, with a native villager beside each. The hotel is four storeys and each shop is two.
+
+The shopping sheet shows 14.00 and 20.45 in one view. Lit glass uses stepped amber and cream tones, with dark sash bars and unoccupied rooms. Selected blinds obscure only the upper part of the glass. The two sign lamps on each shop light nearby surfaces according to distance in metres. Street lamps brighten the pavers and the kerb in the proof composite, allowing joints and brick colours to show through. The base colour cells carry no lamp pools. Bright hotel rooms, half-drawn blinds and dark guest rooms group by floor. At the plant, the lobby and active work areas stay lit, idle clerestory bays are dark and one office blind is drawn. The Exchange clock remains the brightest fixed point on the night approach.
 
 ### Texture cost after the redraw
 
@@ -43,15 +47,15 @@ One uncompressed native RGBA32 colour cell uses four bytes per pixel. The table 
 | Kettle Stores | 318 × 401 | 0.49 |
 | Bolt House | 298 × 427 | 0.49 |
 | Latch & Keg | 350 × 415 | 0.55 |
-| Soundings House | 891 × 859 | 2.92 |
-| Tide Exchange | 711 × 677 | 1.84 |
-| Beacon Chapel | 668 × 910 | 2.32 |
+| Soundings House | 787 × 674 | 2.02 |
+| Tide Exchange | 662 × 669 | 1.69 |
+| Beacon Chapel | 465 × 857 | 1.52 |
 | Freight jib | 607 × 651 | 1.51 |
 | Quay section | 392 × 222 | 0.33 |
 | Terrace shade | 84 × 86 | 0.03 |
-| **Nine colour cells** | | **10.47** |
+| **Nine colour cells** | | **8.63** |
 
-For the three shops the colour cells plus full-sized overlays total about 3.05 MiB. The three landmarks with matching overlays total about 14.15 MiB. Both fit their existing allowances of 8 and 15 MiB respectively. The full kit’s **32 MiB** planning envelope includes the proposed pieces beyond these nine. Packing, sliced bays and actual residency need a local profile.
+For the three shops the colour cells plus full-sized overlays total about 3.05 MiB. The three landmarks with matching overlays total about 10.47 MiB. Both fit their existing allowances of 8 and 15 MiB respectively. The full kit’s **32 MiB** planning envelope includes the proposed pieces beyond these nine. Packing, sliced bays and actual residency need a local profile.
 
 ## Sources examined
 
@@ -72,7 +76,7 @@ The current key scenes supply three specific precedents. The bridge keeps the pu
 
 ## Reproduce the plates
 
-From the repository root, with Node, Python, Pillow, DejaVu fonts and the repository’s LFS art available:
+From the repository root, with Node, Python, Pillow, NumPy, DejaVu fonts and the repository’s LFS art available:
 
 ```sh
 node docs/art/rigs/main-port-city-kit/render.cjs /tmp/landing-cells

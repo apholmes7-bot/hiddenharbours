@@ -58,7 +58,19 @@ function draw(key,api,dir=4,opts={}) {
   for(let i=0;i<r.w*r.h;i++) {
     if(!gb.a[i]) continue;
     const emitter=r.frame.mdl.EM[gb.em[i]], tag=r.frame.mdl.TAGS[gb.tg[i]];
-    if(key==='fishPlant' && emitter==='rooflight') mask.rgba[i*4+3]=0;
+    let dim=emitter==='win:low';
+    if(key==='fishPlant'){
+      const group=/^window\.clerestory(\d+)$/.exec(tag||'');
+      const schedule=group?'DDLldDDLLDDD'[Number(group[1])] : null;
+      if(emitter==='rooflight' || schedule==='D' || ['window.officeW','window.changing','window.wash'].includes(tag))
+        mask.rgba[i*4+3]=0;
+      dim=dim || schedule==='l' || schedule==='d' || tag==='window.staffE';
+      if(tag==='window.officeM' && gb.Z[i]>1.57) mask.rgba[i*4+3]=0;
+    }
+    if(dim && mask.rgba[i*4+3]){
+      const r=mask.rgba[i*4];
+      mask.rgba.set(r===246?[230,179,90]:r===230?[200,139,61]:[147,96,43],i*4);
+    }
     if(key==='exchange' && tag==='clockFace') dark.set([255,246,224,255],4*i);
   }
   overlay(dark,mask.rgba);
@@ -78,37 +90,67 @@ if(mode!=='landmarks'){
   const variants=require('../nmc-main-street-plaza-kit/lib/plan.cjs').plan(host).variants;
   const post=[...variants.values()].find(v=>v.users.includes('structure.nmc_main_street_post_office'));
   const p=plaza.render(host,post);
-  save('post',p,p.rgba); records.post={pivot:[p.px,p.py]};
+  save('post',p,p.rgba);
+  const postFrame=host.NmcStores.frame('msBlock',4,post.opts);
+  const duskSky=host.WeatherSky.at({time:20.75,cloud:.18,wind:.3});
+  const postDusk=host.CoastalPass.light.relight(postFrame,duskSky,{emit:()=>0,lights:[],outline:false});
+  materialSteps(postFrame,postDusk);
+  overlay(postDusk,plaza.glassOverlay(postFrame).rgba);save('post-dusk',p,postDusk);
+  records.post={pivot:[p.px,p.py]};
   const shops=require('../nmc-main-street-shops-kit/bake.cjs').build(), n='NmcMainStreet_chandlery';
   fs.writeFileSync(path.join(out,'chandlery.png'),shops[n+'.png'].bytes);
+  const chand=c.NmcSetPieces.render('chandlery',4,{flat:true,lit:0,outline:false});
+  const chandDusk=c.NmcSetPieces.relight(chand.frame,duskSky,{lit:0});
+  materialSteps(chand.frame,chandDusk);
+  const letterer=require('../nmc-wholesale-homes-kit/bake.cjs');
+  const signs=c.NmcSetPieces.built('chandlery',{}).b.anchors.words;
+  for(const sign of signs) if(sign.text) letterer.letter(chand.frame,chandDusk,sign,[24,32,40]);
+  overlay(chandDusk,plaza.glassOverlay(chand.frame).rgba);save('chandlery-dusk',chand,chandDusk);
   records.chandlery={pivot:JSON.parse(shops[n+'.json'].text).pivotPx};
   for(const [key,opts] of Object.entries(frontage)){
     const variant={...post,opts,name:key};
     const day=plaza.render(host,variant);
-    const raw=host.NmcStores.render('msBlock',4,{...opts,sky:night});
-    const fr=raw.fr, gb=fr.gb;
+    const fr=host.NmcStores.frame('msBlock',4,opts), gb=fr.gb;
     materialSteps(fr,day.rgba);
-    // Empty flats and pulled roller blinds stay dark in the pane-only overlay.
     const upper=fr.mdl.TAGS.map(t=>t==='win.glass');
     for(let i=0;i<gb.a.length;i++) if(gb.a[i] && upper[gb.tg[i]]){
       const em=fr.mdl.EM[gb.em[i]]||'';
-      const window=Number(em.split(':')[1]);
-      if(em.startsWith('dim') || (window%3===0 && gb.Z[i] > opts.fl[0]+1.55)) gb.em[i]=0;
+      const room=Number(em.split(':')[1]);
+      const floor=opts.fl[0]+(gb.Z[i]>opts.fl[0]+opts.fl[1]?opts.fl[1]:0);
+      if(em.startsWith('dim') || (room%4===0 && gb.Z[i]>floor+2.00)) gb.em[i]=0;
     }
-    const g=plaza.glassOverlay(fr);
-    const dark=raw.rgba;
-    materialSteps(fr,dark);
-    for(let j=0;j<dark.length;j+=4){
-
-      if(upper[gb.tg[j/4]] && g.rgba[j+3]){
-        const tone=g.rgba[j]===246?plaza.GLASS.mid:g.rgba[j]===230?plaza.GLASS.edge:plaza.GLASS.shade;
-        g.rgba.set(tone,j);
+    const glass=plaza.glassOverlay(fr);
+    const facts=plaza.facts(host,variant,day);
+    for(const [suffix,time] of [['night',22.5],['dusk',20.75]]){
+      const sky=host.WeatherSky.at({time,cloud:.18,wind:.3});
+      const rgba=host.CoastalPass.light.relight(fr,sky,{emit:()=>0,lights:[],outline:false});
+      materialSteps(fr,rgba);
+      // Sample warm light only on visible material in this review exposure.
+      // The unlit colour cell and the glass mask remain independent of fixtures.
+      for(let i=0;i<gb.a.length;i++) if(gb.a[i]){
+        let light=0;
+        for(const lamp of fr.mdl.lamps){
+          const dx=gb.X[i]-lamp.p[0], dy=gb.Y[i]-lamp.p[1], dz=gb.Z[i]-lamp.p[2];
+          const distance=(dx*dx+dy*dy+dz*dz)/(lamp.r*lamp.r);
+          const falloff=Math.max(0,1-distance);
+          light+=lamp.I*falloff*falloff;
+        }
+        const j=4*i, t=Math.min(.91,light*1.9);
+        if(t) for(let c=0;c<3;c++){
+          const warm=Math.min(255,day.rgba[j+c]*[1.18,.92,.64][c]+[47,31,17][c]);
+          rgba[j+c]+=t*(warm-rgba[j+c]);
+        }
+        if(glass.rgba[j+3]){
+          // The street boards have a narrow amber reveal around pale panes.
+          // Leave the sash and the room blind visible across both halves.
+          const pane=glass.rgba.subarray(j,j+3);
+          rgba.set(upper[gb.tg[i]] && pane[0]===200 ? plaza.GLASS.mid : pane,j);
+        }
       }
+      save(key+'-'+suffix,day,rgba);
     }
-    overlay(dark,g.rgba);
-    if(key==='tap') overlay(dark,plaza.signGlow(host,fr,variant).rgba);
-    save(key,day,day.rgba);save(key+'-night',day,dark);
-    records[key]={pivot:[day.px,day.py],label:c.PortCity.pieces[key],panes:g.panes};
+    save(key,day,day.rgba);
+    records[key]={pivot:[day.px,day.py],label:c.PortCity.pieces[key],panes:glass.panes,lights:facts.lights};
   }
 }
 if(mode==='shops'){ fs.writeFileSync(index,JSON.stringify(records,null,2));process.exit(0); }

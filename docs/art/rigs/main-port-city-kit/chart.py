@@ -64,9 +64,8 @@ for i in range(20):
 # Draw urban parcels on a separate layer clipped to the peninsula.
 base=chart.copy()
 urban=ImageDraw.Draw(base)
-a=math.radians(37)
 def xy(u,v):
-    return (round(472+math.cos(a)*u+math.sin(a)*v),round(235-math.sin(a)*u+math.cos(a)*v))
+    return round(472+u),round(235+v)
 def block(u,v,w,h,fill):
     urban.polygon([xy(u,v),xy(u+w,v),xy(u+w,v+h),xy(u,v+h)],fill=fill)
 # Regular survey blocks at the core. Tree lots and service yards occupy whole blocks
@@ -80,7 +79,7 @@ for u in range(-520,521,52):
     urban.line([xy(u-3,-650),xy(u-3,650)],fill=street,width=5)
 for v in range(-540,541,60):
     urban.line([xy(-640,v-3),xy(640,v-3)],fill=street,width=5)
-urban.line([xy(-27,-540),xy(-27,560)],fill=paper,width=9)
+urban.line([xy(-3,-540),xy(-3,560)],fill=paper,width=9)
 for u,v,x,y in roadblocks:
     if (435<x<520 and 186<y<261) or (382<x<458 and 376<y<430):continue
     if y>290 and x>530:
@@ -120,7 +119,7 @@ def polygon(vertices,colour): d.polygon([xy(*p) for p in vertices],fill=colour)
 polygon([(-37,-33),(3,-33),(3,16),(-37,16)],grass)
 for u,v,w,h in [(-34,-27,17,10),(-17,-11,13,19)]:
     polygon([(u,v),(u+w,v),(u+w,v+h),(u,v+h)],stone)
-d.line([(29,68),(115,75),(197,75),(262,77),(327,103)],fill=street,width=10)
+d.line([(29,68),(115,75),(197,75),(261,75),(261,112),(313,112)],fill=street,width=10)
 d.line([(678,198),(719,215),(813,218),(873,208),(900,196)],fill=stone,width=14)
 d.line([(678,198),(719,215),(813,218),(873,208),(900,196)],fill=street,width=8)
 d.rounded_rectangle((569,73,642,111),radius=19,fill=brick)
@@ -128,7 +127,7 @@ d.rounded_rectangle((578,81,633,103),radius=11,fill=grass)
 d.polygon([(659,172),(694,151),(710,178),(702,207),(676,197)],fill=stone)
 for x,y in [(675,174),(687,168),(688,183)]:d.ellipse((x-5,y-5,x+5,y+5),fill=cream)
 d.polygon([(536,373),(647,307),(664,333),(582,390),(550,405)],fill=stone)
-for x,y in [(559,377),(578,366),(597,354),(616,342)]:d.polygon([(x-5,y),(x+7,y-7),(x+12,y),(x,y+8)],fill=roof)
+for x,y in [(559,377),(578,366),(597,354),(616,342)]:d.rectangle((x-6,y-4,x+6,y+3),fill=roof)
 # Public, yacht and commercial berths. All dimensions here are local metres.
 def pier(x,y,length,width):
     d.rectangle((x-width//2,y,x+width//2,y+length),fill=stone)
@@ -165,12 +164,12 @@ def label(pos,text,fill=ink,fs=13):
     d.text(pos,text,font=font(fs,'SansCondensed-Bold'),fill=fill,stroke_width=2,stroke_fill=sea if fill==cream else street,anchor='mm')
 for x,y,t in [(76,513,'WEST RIVER'),(156,183,'NORTH RIVER'),(779,119,'EAST RIVER'),(361,584,'INNER HARBOUR'),(475,703,'MOUTH')]:label((x,y),t,cream)
 # Civic and hotel roofs, set in public ground with room for a footpath.
-d.polygon([(431,209),(474,179),(503,219),(460,249)],fill=grass)
-d.line([(440,237),(477,211),(488,227)],fill=paper,width=3)
-d.polygon([(437,207),(455,195),(462,206),(444,218)],fill=stone)
-d.polygon([(466,209),(478,201),(489,218),(477,226)],fill=roof)
-d.polygon([(322,420),(346,405),(356,420),(332,435)],fill=brick)
-d.polygon([(329,420),(345,410),(350,417),(334,427)],fill=paper)
+d.rectangle((426,181,501,245),fill=grass)
+d.line([(435,237),(435,226),(489,226),(489,200)],fill=paper,width=3)
+d.rectangle((436,193,456,205),fill=stone)
+d.rectangle((467,196,481,218),fill=roof)
+d.rectangle((321,407,345,421),fill=brick)
+d.rectangle((325,409,340,416),fill=paper)
 label((320,674),'ROCKY POINT');label((79,59),'ROUTE 91');label((602,61),'RACETRACK');label((870,307),'FAR BANK')
 d.line([(562,506),(550,525),(506,525)],fill=cream,width=1)
 label((473,525),'FISH PIER',cream,11)

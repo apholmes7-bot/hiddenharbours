@@ -5,6 +5,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 from random import Random
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
@@ -22,6 +23,47 @@ def night_grade(im):
     r,g,b,a=im.split()
     return Image.merge('RGBA',(r.point(lambda n:14+n*.27),g.point(lambda n:23+n*.29),b.point(lambda n:36+n*.32),a))
 @lru_cache(None)
+def brick_tile(dark):
+    # Each colour change belongs to a whole paver. At 32 PPU a stretcher is
+    # 0.25 m wide and a bed course occupies three pixels on the ground plane.
+    ground=Image.new('RGB',(288,144),'#49414a' if dark else '#a68b78')
+    d=ImageDraw.Draw(ground)
+    brick=['#83614f','#966b54','#a1775e','#916c5c','#ad8067','#9d7564']
+    if dark: brick=['#36333c','#3a343d','#413a41','#3b363e','#463d42','#3f3940']
+    rng=Random(49)
+    for y in range(0,144,3):
+        shift=(y//3%2)*4
+        for x in range(-shift,288,8):
+            d.rectangle((x,y,x+6,y+1),fill=rng.choice(brick))
+    # Narrow end-on courses divide the walk into bays.
+    for y in (0,72):
+        for x in range(0,288,4):
+            d.rectangle((x,y,x+2,y+5),fill=brick[(x//4)%len(brick)])
+    return ground
+
+def pave(im,polygon,dark):
+    mask=Image.new('1',im.size);ImageDraw.Draw(mask).polygon(polygon,fill=1)
+    box=mask.getbbox()
+    if not box: return
+    left,top,right,bottom=box; tile=brick_tile(dark)
+    field=Image.new('RGB',(right-left,bottom-top))
+    for y in range(-(top%tile.height),field.height,tile.height):
+        for x in range(-(left%tile.width),field.width,tile.width): field.paste(tile,(x,y))
+    im.paste(field,(left,top),mask.crop(box))
+
+def pavement_light(im,x,y,reach,strength):
+    # Composited before people and buildings. The falloff reveals the existing
+    # brick, curb and road colours continuously across their shared boundary.
+    ry=round(reach*math.sin(math.radians(40)))
+    l,t=max(0,x-reach),max(0,y-ry); r,b=min(im.width,x+reach+1),min(im.height,y+ry+1)
+    if r<=l or b<=t:return
+    yy,xx=np.ogrid[t:b,l:r]
+    power=strength*np.maximum(0,1-((xx-x)/reach)**2-((yy-y)/ry)**2)**2
+    patch=np.asarray(im.crop((l,t,r,b))).astype(float)
+    patch+=power[:,:,None]*(patch*.54+[79,54,27])
+    im.paste(Image.fromarray(np.uint8(np.clip(patch,0,255))),(l,t))
+
+@lru_cache(None)
 def sprite(k,night=False):
     if k.startswith('tree'):
         species,variant=k[4:].split('-')
@@ -34,9 +76,12 @@ def sprite(k,night=False):
         im=Image.open(ROOT/f'Assets/_Project/Art/Characters/Iso/{folder}/{name}_idle.png').convert('RGBA')
         im=im.crop((0,i*92,64,(i+1)*92))
     else:
-        has_night=(CELLS/(k+'-night.png')).exists()
-        im=Image.open(CELLS/(k+('-night' if night and has_night else '')+'.png')).convert('RGBA')
-        if has_night:return im
+        suffix='-dusk' if night=='dusk' else '-night'
+        if night and (CELLS/(k+suffix+'.png')).is_file():
+            return Image.open(CELLS/(k+suffix+'.png')).convert('RGBA')
+        if night and (CELLS/(k+'-night.png')).is_file():
+            return Image.open(CELLS/(k+'-night.png')).convert('RGBA')
+        im=Image.open(CELLS/(k+'.png')).convert('RGBA')
     return night_grade(im) if night else im
 def place(im,k,x,y,night=False):
     pic=sprite(k,night)
@@ -76,52 +121,48 @@ def harbour(night):
     joint='#3a4343' if night else '#96978c'; curb='#565b58' if night else '#cbccc2'
     im=Image.new('RGB',(w,h),grass);d=ImageDraw.Draw(im)
     # Stone grounds surrounding complete lots. The walks join the shore road.
-    for pts in [[(0,212),(570,188),(687,620),(0,680)],
-                [(602,360),(1270,270),(1490,760),(650,848)],
-                [(1510,445),(1960,310),(2254,790),(1720,959)],
-                [(2375,372),(3050,297),(3190,795),(2460,890)],
-                [(3710,216),(w,216),(w,924),(3710,924)]]:
-        d.polygon(pts,fill=walk)
-    for x in [620,1470,2280,3220]:
-        d.polygon([(x-262,0),(x-159,0),(x+112,781),(x+4,794)],fill=street)
-    d.polygon([(0,693),(w,638),(w,733),(0,803)],fill=street)
-    d.polygon([(0,796),(w,727),(w,1090),(0,1090)],fill=granite)
-    for x in (328,1200,2332,3180):
+    for left,top,right,bottom in [(0,240,674,810),(729,281,1510,909),(1710,312,2290,910),
+                                  (2430,320,3108,910),(3210,265,3530,813),(3695,208,w,938)]:
+        d.rectangle((left,top,right,bottom),fill=walk)
+    for x in [684,1555,2300,3550]:
+        d.rectangle((x,0,x+87,850),fill=street)
+    d.rectangle((0,743,w,818),fill=street)
+    d.rectangle((0,821,w,1090),fill=granite)
+    for x in (681,1555,2300,3550):
         for n in range(6):
-            xx=x+n*12
-            yy=789-int(xx*.012)
-            d.polygon([(xx,yy),(xx+6,yy),(xx-22,yy-74),(xx-28,yy-74)],fill=walk)
+            xx=x+n*15
+            d.rectangle((xx,754,xx+7,813),fill=walk)
     # Apron expansion joints stop at the curb. Sightlines between landmarks stay open.
     for x in range(-15,w,192):
         d.line((x,914,x+34,1058),fill=joint,width=2)
     d.line((0,916,w,916),fill=curb,width=4)
     # A close, a pair of Exchange lawns and a paved hotel forecourt interrupt
     # the shore-road surface. Keep the doors and the seaward walk connected.
-    for poly in [[(617,784),(1430,619),(1578,856),(758,975)],
-                 [(1603,623),(2054,510),(2296,856),(1810,977)],
-                 [(2405,644),(3065,597),(3193,903),(2477,954)]]:
-        d.polygon(poly,fill=walk,outline=curb,width=4)
-    for poly in [[(1516,751),(1627,728),(1708,911),(1582,939)],
-                 [(2294,752),(2421,738),(2455,902),(2339,912)],
-                 [(2985,843),(3156,823),(3172,873),(3002,897)]]:
-        d.polygon(poly,fill=grass,outline=curb,width=5)
+    for left,top,right,bottom in [(749,653,1541,958),(1712,593,2265,958),(2460,643,3173,948)]:
+        d.rectangle((left,top,right,bottom),fill=walk,outline=curb,width=4)
+    for left,top,right,bottom in [(1603,842,1688,945),(2340,840,2446,939),(3117,839,3160,916)]:
+        d.rectangle((left,top,right,bottom),fill=grass,outline=curb,width=5)
     waterline(d,1102,w,night)
     for x in range(-160,w+386,384):place(im,'quay',x,1102,night)
-    lots=[(190,502,'grocer'),(550,542,'draper'),(3325,475,'tap'),
-          (1130,708,'hotel'),(2002,684,'chapel'),(2822,694,'exchange'),
+    pave(im,[(0,933),(3210,933),(3210,1049),(0,1049)],night)
+    lamps=[144,540,840,1465,1690,2300,2530,3210,3940,5026]
+    if night:
+        for x in lamps:pavement_light(im,x,1045,112,.55)
+    lots=[(178,897,'grocer'),(504,897,'draper'),(3360,897,'tap'),
+          (1130,753,'hotel'),(2002,684,'chapel'),(2822,694,'exchange'),
           (3950,788,'crane'),(4530,540,'fishPlant')]
     trees=[(70,264,'treeRedMaple-1'),(718,350,'treeWhiteCedar-2'),
            (1535,344,'treeRedMaple-2'),(1705,319,'treeWhiteCedar-0'),
            (2348,596,'treeRedMaple-1'),(1610,875,'treeWhiteCedar-2')]
     for x,y,k in sorted(lots+trees,key=lambda lot:lot[1]):place(im,k,x,y,night)
-    for x in [144,540,840,1465,1690,2300,2530,3210,3940,5026]:
+    for x in lamps:
         place(im,'boardwalkLamp',x,1051,night)
     for x,y,k in [(338,893,'bench'),(991,924,'table'),(1104,925,'table'),(1208,962,'table'),
                   (1460,907,'bench'),(1740,947,'bench'),(2150,967,'bench'),
                   (3080,968,'lifeRingPost'),(4240,889,'toteStack'),(4330,906,'toteStack'),
                   (4580,963,'lifeRingPost')]:place(im,k,x,y,night)
-    for i,(x,y) in enumerate([(190,565),(575,588),(1201,957),(1086,957),(1450,955),
-                              (2002,1055),(2800,934),(3080,982),(3550,970),(4320,983)]):
+    for i,(x,y) in enumerate([(178,930),(504,930),(1201,957),(1130,939),(1450,955),
+                              (2002,1055),(2800,934),(3080,982),(3360,930),(4320,983)]):
         place(im,'person'+str(i%5),x,y,night)
     place(im,'float',749,1362,night)
     place(im,'dory',477,1497,night)
@@ -131,21 +172,49 @@ def harbour(night):
                   'HARBOUR APPROACH    /    '+('22.30   •   NIGHT LIGHTS' if night else '14.00   •   DAYLIGHT'),
                   '03' if night else '02','WEST     Spindle Row   /   Hotel terrace   /   Chapel close   /   Exchange steps   /   Freight apron     EAST')
 def block():
-    w,h=1930,645
-    im=Image.new('RGB',(w,h),'#849071');d=ImageDraw.Draw(im)
-    d.rectangle((0,394,w,552),fill='#bfbfb2');d.rectangle((0,553,w,h),fill='#7a8185')
-    d.rectangle((0,548,w,554),fill='#96978c')
-    for x in range(58,w,112):
-        d.line((x,490,x,548),fill='#acada0',width=2)
-    # The plaza builder uses the front threshold as its origin. The chandlery
-    # uses the building centre, 3.5 plan metres behind the front door.
-    for x,k in [(180,'grocer'),(530,'draper'),(886,'tap'),(1335,'chandlery'),(1720,'post')]:
-        place(im,k,x,480-(round(3.5*32*math.sin(math.radians(40))) if k=='chandlery' else 0))
-    for x,i in [(255,4),(493,1),(898,3),(1280,0),(1735,2)]:place(im,'person'+str(i),x,522)
-    place(im,'boardwalkLamp',1120,531)
-    page=framed(im,'Spindle Row','STREET STUDY    /    FRONTAGE AND SCALE','04',
-                'CITY BLOCK     Kettle Stores   /   Bolt House   /   Latch & Keg                       NINE MILE CREEK     Chandlery   /   Post office')
-    return page
+    w,h=1950,690
+    def exposure(dusk):
+        grass='#303639' if dusk else '#737e65'
+        road='#363841' if dusk else '#646968'
+        edge='#565962' if dusk else '#a8a69a'
+        im=Image.new('RGB',(w,h),grass);d=ImageDraw.Draw(im)
+        # A service street borders the backs of the lots. Brick extends out to
+        # the kerb and turns down the lane between the two sets of frontages.
+        d.rectangle((0,57,w,145),fill=road)
+        d.rectangle((0,444,w,h),fill=road)
+        pave(im,[(0,425),(1020,425),(1020,145),(1130,145),(1130,425),(w,425),(w,603),(0,603)],dusk)
+        d.rectangle((0,602,w,609),fill=edge)
+        for x in range(0,w,62):
+            d.line((x,603,x+2,608),fill=road)
+        for x in range(80,w,154):d.rectangle((x,665,x+70,668),fill='#777469' if dusk else '#c3bba0')
+        for x in range(1017,1135,20):
+            d.polygon([(x,621),(x+10,621),(x,680),(x-10,680)],fill='#777469' if dusk else '#c3bfb0')
+        # A planted pocket and a seat mark the mouth of the pedestrian lane.
+        d.rounded_rectangle((1046,452,1123,531),radius=9,fill=edge)
+        d.rounded_rectangle((1050,456,1119,527),radius=7,fill=grass)
+        lights=[95,478,910,1190,1594,1880]
+        if dusk:
+            for x in lights:pavement_light(im,x,578,120,.69)
+        view='dusk' if dusk else False
+        for x,k in [(176,'grocer'),(475,'draper'),(796,'tap'),(1337,'chandlery'),(1693,'post')]:
+            threshold=507
+            y=threshold-(round(3.5*32*math.sin(math.radians(40))) if k=='chandlery' else 0)
+            place(im,k,x,y,view)
+        place(im,'treeRedMaple-3',1085,506,view)
+        for x,y,k in [(66,548,'bench'),(867,548,'table'),(958,549,'table'),(1493,550,'bench')]:
+            place(im,k,x,y,view)
+        for x,i in [(181,4),(467,1),(830,3),(1337,0),(1694,2)]:place(im,'person'+str(i),x,553,view)
+        for x in lights:place(im,'boardwalkLamp',x,584,view)
+        return im
+    gap=66
+    stacked=Image.new('RGB',(w,2*h+gap),paper)
+    stacked.paste(exposure(False),(0,0));stacked.paste(exposure(True),(0,h+gap))
+    d=ImageDraw.Draw(stacked)
+    write(d,(4,h+13),'20.45   /   DUSK',26,'SansCondensed-Bold',accent)
+    write(d,(w-5,h+15),'Same doors, lamps and villagers',24,'SansCondensed',muted,'ra')
+    return framed(stacked,'Spindle Row','STREET STUDY    /    14.00  DAYLIGHT','04',
+                  'Kettle Stores   /   Bolt House   /   Latch & Keg                          NINE MILE CREEK     Chandlery   /   Post office')
+
 def landmarks():
     im=Image.new('RGB',(2770,1130),'#849071');d=ImageDraw.Draw(im)
     d.rectangle((0,787,2770,1024),fill='#bfbfb2');d.rectangle((0,1025,2770,1130),fill='#737872')
