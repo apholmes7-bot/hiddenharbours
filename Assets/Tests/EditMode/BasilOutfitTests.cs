@@ -1,8 +1,12 @@
+using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tools.RigBaking;
 using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -19,6 +23,14 @@ namespace HiddenHarbours.Tests.EditMode
         const string BasilVisualPath = "Assets/_Project/Data/Characters/BasilIso.asset";
         const string SkipperVisualPath = "Assets/_Project/Data/Characters/SkipperIso.asset";
         const string StPetersScene = "Assets/_Project/Scenes/StPeters.unity";
+        const string BasilRig10SkinPath = "Assets/_Project/Data/Characters/Skin/basil.asset";
+        static string Rig12SkinId => CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, "basil");
+
+        // The seated boat states the rig 12 skins do not bake yet (the intake doc: "stay ashore").
+        static readonly string[] SeatedBoatStatesRig12LacksYet =
+        {
+            "drive_helm_bowrider", "drive_helm_express_cruiser", "drive_helm_go_fast", "astride_helm_jet_ski", "row_oars",
+        };
 
         static NpcDef Npc(string asset)
         {
@@ -37,8 +49,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(basil.Build.Visual, "Basil's build has no visual def");
             Assert.AreEqual("visual.basil_iso", basil.Build.Visual.Id);
             Assert.IsNotNull(basil.Build.Visual.Skin, "Basil's visual def links no skin, so he would draw as sprites");
-            Assert.AreEqual("charskin.basil", basil.Build.Visual.Skin.Id);
+            // Basil moved to rig 12 in villager batch 2 (2026-12-11): his visual names his own outfit's rig 12 skin,
+            // and the rig 10 skin he wore until then stays in place.
+            Assert.AreEqual(Rig12SkinId, basil.Build.Visual.Skin.Id);
             Assert.AreEqual("basil", basil.Build.Visual.Skin.Preset);
+            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(BasilRig10SkinPath), "Basil's rig 10 skin is gone");
             Assert.IsTrue(basil.Build.Visual.Skin.IsUsable(), "Basil's skin does not read as usable");
             Assert.IsTrue(basil.HasBakedBody, "Basil's build reads as no baked body");
         }
@@ -58,16 +73,39 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreNotEqual("charskin.basil", hector.Build.Visual.Skin.Id);
         }
 
+        /// <summary>
+        /// Basil draws as a mesh in every state the skipper does and every state his own rig 10 skin did, so he
+        /// never drops to sprites mid-routine. The one exception is the seated boat states rig 12 does not bake
+        /// yet (the three drive helms, the jet ski and the oars): allowed missing only while Basil skippers no
+        /// boat, which is held here too. Any other missing state fails.
+        /// </summary>
         [Test]
         public void BasilsSkin_IsNotTheSkippersAndDrawsTheSameStates()
         {
             CharacterSkinDef basil = Npc("BasilSamson").Build.Visual.Skin;
             CharacterSkinDef skipper = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(SkipperVisualPath)?.Skin;
+            CharacterSkinDef rig10 = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(BasilRig10SkinPath);
             Assert.IsNotNull(skipper, "the skipper's visual links no skin");
+            Assert.IsNotNull(rig10, "Basil's rig 10 skin is gone");
             Assert.AreNotSame(skipper, basil);
-            CollectionAssert.AreEquivalent(skipper.MeshStates, basil.MeshStates,
-                "Basil should draw as a mesh in every state the skipper does, so he never drops to the " +
-                "skipper's sprites mid-routine");
+            Assert.AreNotEqual(skipper.Id, basil.Id);
+
+            foreach (var (name, other) in new[] { ("the skipper", skipper), ("his rig 10 skin", rig10) })
+            {
+                var missing = other.MeshStates.Except(basil.MeshStates).OrderBy(s => s, StringComparer.Ordinal).ToList();
+                var unexpected = missing.Where(s => Array.IndexOf(SeatedBoatStatesRig12LacksYet, s) < 0).ToList();
+                CollectionAssert.IsEmpty(unexpected,
+                    $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}. He would fall to sprites " +
+                    "mid-routine");
+            }
+
+            string basilVisual = AssetDatabase.GetAssetPath(Npc("BasilSamson").Build.Visual);
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatOwnerDef"))
+            {
+                var owner = AssetDatabase.LoadAssetAtPath<BoatOwnerDef>(AssetDatabase.GUIDToAssetPath(guid));
+                Assert.IsFalse(owner != null && owner.Skipper != null && AssetDatabase.GetAssetPath(owner.Skipper) == basilVisual,
+                    $"{owner?.name} has Basil skipper a boat, but his skin has no seated helm or oars states");
+            }
         }
 
         [Test]
