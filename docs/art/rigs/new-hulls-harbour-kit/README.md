@@ -32,7 +32,7 @@ in this change.
    (`head_doorway`, `head`), 30 of 30 builds stand in both. Its partitions are drawn to 1.25 m so the room is seen
    into under the cutaway.
 3. **Lone pixels, in the shapes.** Raw counts over the eight headings fell from 1627 to 1041 (lifeboat) and from
-   1962 to 1059 (tug; 1094 after the third pass). See "Single pixels" for what was changed, what `tidy()` reaches, and what is left.
+   1962 to 1059 (tug; 1094 after the third pass, 1092 after the fourth; lifeboat 1036 after the fourth). See "Single pixels" for what was changed, what `tidy()` reaches, and what is left.
 4. **Tug underwater form.** A round bilge, a forefoot cut away and rounding up into the stem, a run rising aft from
    amidships to a counter that tucks to the waterline. 1.60 m of her is drawn under the waterline amidships (it was
    3.00 m); the 25 m side dragger draws 1.10 m. She is not drawn to a tug's true draught: see "Not met".
@@ -56,6 +56,27 @@ in this change.
   now 1094 over the eight headings (61 178 118 166 132 158 101 180): the steps and their rail added a few.
 - **Not done: a wash-station interact in the tug's head.** The head is a walk-in room with a basin drawn, but no
   interact was added: the walk files here use only actions the fleet already has, and a wash action is not one.
+
+## Fourth pass: three fixes from the first game bake
+
+The first bake of both hulls failed the cabin checks. Three changes, each in the rig's own `walk()` with the drawn
+fitting moved to match, and the walk files written again by `checks/hull-walk.mjs --write`:
+
+- **Tug, the pockets at the deckhouse corners.** The two cowl vents stood just abaft the house's corners. They now
+  stand at the bulwarks, hard abaft the midship bollards, so each vent and its bollard make one block against the
+  deck's edge. New holes in `towing_deck`: x +/-2.577 to +/-3.457, y -4.17 to -3.23 (they were x +/-1.36 to
+  +/-2.24, y -2.72 to -1.78). Nothing stands between the house's aft wall line (y -1.91) and the winch (y -3.12).
+- **Lifeboat, the cabin door.** The tow reel and the towing post moved 0.40 m aft: their hole in `aft_deck` is now
+  x -0.65 to 0.65, y -5.94 to -4.48 (its forward edge was y -4.08), 1.08 m abaft the door sill. The vent moved from
+  beside the door to the locker's after end (hole x -1.84 to -1.04, y -6.04 to -5.24, joined to the locker's), so
+  the way from the door to the port side deck is open.
+- **Lifeboat, the bridge floor.** The helm chair is cut out of `bridge_sole`'s outline; the area has no hole.
+  Outline: (-0.37, -0.29) (0.79, -0.29) (0.79, -0.11) (-0.18, -0.11) (-0.18, 0.79) (-0.37, 0.79). The strip abaft
+  the chair is 0.18 m wide and the one to port 0.19 m (walker's centre).
+- Checks re-run: walks byte for byte, 68 of 68, 14 of 14, character fit unchanged. Raw lone pixels: lifeboat 1036
+  (87 184 99 181 77 159 92 157), tug 1092 (59 180 118 164 136 154 101 180). All proof sheets repainted.
+- The copies of these two rigs and walk files that the local team imported elsewhere in the repository are not
+  touched by this change; they need importing again from this folder.
 
 Settled by the review and followed: the drawn draught of 1.60 m stays; sizes stay (14.6 m and 22 m); the tug is a service boat, not player-owned; the
 first parts to animate are the doors and the tow line (its anchors are in each walk file under `anchors.tow`).
@@ -120,7 +141,7 @@ Not met, or met with a caveat:
   rubbing strake runs up to the sheer and stands 0.12 to 0.16 m off (no hair of hull paint over it); window frames
   are 0.09 m; rails have no mid rail and are two pixels thick; freeing ports are taller; the tyres are two tones,
   not eight; the pudding's strands lie flush. Raw lone pixels, N NE E SE S SW W NW, before `tidy()`:
-  lifeboat 89 183 103 183 73 159 90 161 (1041; was 1627), tug 61 178 118 166 132 158 101 180 (1094; was 1962).
+  lifeboat 87 184 99 181 77 159 92 157 (1036; was 1627), tug 59 180 118 164 136 154 101 180 (1092; was 1962).
   What is left is of two kinds. About a quarter comes from the fleet painter's edge pass (the far pixel at a depth
   step is darkened two tones; along a stepped diagonal that leaves single pixels). The rest are where a face's
   slanted edge crosses pixel rows on the four diagonal headings. Neither can be drawn out of the shapes; the
@@ -270,7 +291,7 @@ things differ from the template on purpose: every paint's `dith` is 0, and the p
 - Interacts: helm, both doors, `galley` (cook), four berths, towing winch, towing hook, capstan, windlass. Six
   double bollards and the capstan in `cleats`.
 - On deck: the rope pudding round the stem, six tyres a side, the towing winch, the hook on its post, the towing
-  bow from rail to rail (2.05 m clear, walked under), the capstan, two cowl vents, the funnel on the boat deck, the
+  bow from rail to rail (2.05 m clear, walked under), the capstan, two cowl vents at the bulwarks abaft the midship bollards, the funnel on the boat deck, the
   fire monitor, the searchlight and the radar on the wheelhouse top, the windlass forward.
 - Ramps: 10 to 11 on the hull by scheme, 12 in the rooms.
 
