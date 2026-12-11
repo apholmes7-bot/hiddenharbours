@@ -634,7 +634,12 @@ namespace HiddenHarbours.Tests.EditMode
             // Round 5: the front tables' people sit on the tables' stools; the door-end lamps hang a little north
             // of the stools' row so their pools stay indoors (the evening-indoors fix), still in front of the back
             // tables' people, whose faces the back-wall lamps behind them cannot light.
-            float backTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem).Max(p => p.Offset.y);
+            // The back row: the round tables, and the furniture kit's booths along the back wall that replaced
+            // the two back tables.
+            float backTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem)
+                                             .Select(p => p.Offset.y)
+                                             .Concat(StPetersTavernKit.Furniture.Where(p => p.Key == "booth").Select(p => p.Offset.y))
+                                             .Max();
             foreach (StPetersTavern.Piece p in doorEnd)
             {
                 Assert.That(p.Offset.y, Is.LessThan(backTables), p.Name);
@@ -725,10 +730,12 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(bi.Footprint.Contains(StPetersTavern.Site + p.Offset, 0f), Is.True, p.Name);
                 // Each storey's pieces on that storey's floor and each room's on its side of the partition.
                 Assert.DoesNotThrow(() => StPetersTavern.CheckAgainstTheRoom());
+                // Each seat is a stool, or a bench of one of the furniture kit's booths (which holds it by id).
                 foreach (StPetersTavern.Seat s in StPetersTavern.Seats)
                     Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
-                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
-                                s.Id + " sits on a stool");
+                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f) ||
+                                StPetersTavernKit.Furniture.Any(p => p.Seats.Contains(s.Id)), Is.True,
+                                s.Id + " sits on a stool or a booth's bench");
                 Transform furniture = go.transform.Find("Furniture");
                 Assert.That(furniture, Is.Not.Null);
                 Assert.That(furniture.childCount, Is.GreaterThanOrEqualTo(StPetersTavern.Furniture.Count(p => p.Level == 0)));

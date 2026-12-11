@@ -26,8 +26,12 @@ namespace HiddenHarbours.App.Editor
     /// nothing to do. The scene is not touched: it holds an instance of the prefab. <see cref="StPetersTavern.BuildPrefab"/>
     /// stands the same pieces, so a rebuilt prefab keeps them.</para>
     ///
-    /// <para><b>Complementing, not duplicating.</b> The bar keeps its counter, back shelf, round tables and stools.
-    /// The kit's back bar, pub table and pub stool are alternatives to those and are not placed here.</para>
+    /// <para><b>Replacing, not doubling.</b> The kit's back bar stands where the tavern's plain back shelf stood,
+    /// and its two booths where the two round tables along the back wall stood with their stools: those pieces
+    /// are out of <see cref="StPetersTavern.Furniture"/>, and the step takes them out of a prefab that still has
+    /// them (<see cref="Retired"/>). The kit's pub table and pub stool double the bar's own and are not placed.
+    /// Three of the tavern's own pieces stand somewhere new to make room (<see cref="Moved"/>); the step moves
+    /// them in the prefab to where <see cref="StPetersTavern.Furniture"/> now says.</para>
     /// </summary>
     public static class StPetersTavernKit
     {
@@ -51,9 +55,31 @@ namespace HiddenHarbours.App.Editor
         /// tavern's own back-wall lamps stand on (their foot), so a hung piece and a lamp share one wall.</summary>
         public const float BackWallY = 2.62f;
 
+        /// <summary>The line the back wall's foot is drawn on in the room picture, from the storey's ground
+        /// centre (measured off the barroom and flat plates, 2026-12-11): a piece backed onto the back wall
+        /// stands with its back on it.</summary>
+        public const float BackWallFootY = 2.80f;
+
+        /// <summary>The booths: along the back wall, each centred under a window so its table end sits below the
+        /// sill and its two high bench backs stand on the piers either side (the west one under the second
+        /// window from the west, the east one under the third), backs on the wall.</summary>
+        public const float WestBoothX = -3.06f, EastBoothX = -1.04f;
+        /// <summary>The booth's centre line: its back (half its depth, 1.3 m at the ground's depth scale, from its
+        /// centre) on the wall's foot.</summary>
+        public const float BoothY = 2.384f;
+        /// <summary>How far each bench's seat is from the booth's centre, east and west (its sidecar's
+        /// <c>seatW</c> and <c>seatE</c> points).</summary>
+        public const float BoothSeatAcross = 0.635f;
+
         /// <summary>How the piece stands: on the floor, on the floor and walked over, hung on the back wall, or
         /// stood on another piece's top.</summary>
         public enum Mount { Floor, FloorLayer, Wall, OnTop }
+
+        /// <summary>Where a floor piece is ranked among the figures: at its pivot (the floor centre), at its
+        /// front edge (its sidecar's rule for a piece backed onto a wall: anyone in front of it draws over it), or
+        /// just inside its back edge (a booth: the people sat on its benches, inside its footprint, draw over
+        /// it).</summary>
+        public enum Rank { Pivot, Front, Back }
 
         /// <summary>One kit piece in the tavern.</summary>
         public readonly struct KitPiece
@@ -65,11 +91,24 @@ namespace HiddenHarbours.App.Editor
             public readonly Mount How;
             /// <summary>For <see cref="Mount.OnTop"/>: the piece it stands on and that piece's anchor.</summary>
             public readonly string On, OnAnchor;
+            /// <summary>For a floor piece: where it is ranked.</summary>
+            public readonly Rank RankAt;
+            /// <summary>For a wall piece: its hook's height, metres, when not its Def's (hung higher, over
+            /// something standing against the wall); NaN for the Def's own.</summary>
+            public readonly float HookZ;
+            /// <summary>For a wall piece: the kit piece it is drawn over (ranked just in front of that piece's front
+            /// edge), or null to rank at the wall's foot.</summary>
+            public readonly string Over;
+            /// <summary>The tavern's seats (station ids) that are this piece's own (a booth's benches): they stand
+            /// inside its footprint, so the clearance check does not hold them to it.</summary>
+            public readonly string[] Seats;
 
             public KitPiece(string name, string key, int rigDir, Vector2 offset, StPetersTavern.TavernRoom room,
-                            Mount how = Mount.Floor, string on = null, string onAnchor = null)
+                            Mount how = Mount.Floor, string on = null, string onAnchor = null, Rank rank = Rank.Pivot,
+                            float hookZ = float.NaN, string over = null, string[] seats = null)
             {
                 Name = name; Key = key; RigDir = rigDir; Offset = offset; Room = room; How = how; On = on; OnAnchor = onAnchor;
+                RankAt = rank; HookZ = hookZ; Over = over; Seats = seats ?? Array.Empty<string>();
             }
 
             public int Level => Room == StPetersTavern.TavernRoom.Flat ? 1 : 0;
@@ -84,26 +123,40 @@ namespace HiddenHarbours.App.Editor
         /// The pieces. Offsets from the storey's ground centre (the barroom's wall pieces: x along the back wall,
         /// y <see cref="BackWallY"/>; a piece stood on another: no offset of its own).
         ///
-        /// <para><b>The bar.</b> Its back wall is six windows with a lamp between most of them, so only the two
-        /// bays a window wide or less take a hung piece: the clock in the bay west of the middle window, the harbour
-        /// picture in the bay east of it beside the east lamp. The chalkboard (1.75 m) and the open dartboard
-        /// (1.25 m) fit no bay without covering a window and are not hung. A high table with two high stools in the
-        /// front-west corner by the window (the booth is too deep for that corner: it would crowd the door table's
-        /// west seat); the wood box at the foot of the stove.</para>
+        /// <para><b>The bar.</b> Its back wall is six windows (sills 0.87 m, heads 2.22 m) with piers about 0.9 m
+        /// wide between them and a lamp on most piers. The back bar stands behind the counter where the plain shelf
+        /// stood, its east end as far east as leaves him room to turn into the staff door and short of the fifth
+        /// window, so it stands in front of the fourth window (the shelf had covered most of it). Two booths stand
+        /// along the back wall west of it, where the round tables by the stove and at the back stood, each centred
+        /// under a window: the table end below the sill, the bench backs on the piers. The west booth's benches
+        /// are the table seats A and B (<see cref="StPetersTavern.Seats"/>). The clock keeps its pier; the east
+        /// lamp moved into the west half of its pier, clear of the back bar. Above the back bar the wall is clear
+        /// of windows to its top (3.4 m): the chalkboard stands on the back bar's top against the wall, drawn over
+        /// its cornice, and the harbour picture hangs beside it, above the bar's top. The open dartboard (1.25 m)
+        /// fits no pier and no wall at a height it can be thrown at (the side walls are drawn edge on, the
+        /// partition is cut to a wall base), and is not hung. A high table with two high stools in the front-west
+        /// corner by the window; the wood box at the foot of the stove.</para>
         ///
         /// <para><b>The backroom.</b> The schooner picture on the back wall west of the tool shelf.</para>
         ///
-        /// <para><b>The flat.</b> Its back wall is a knee wall under the roof, so nothing is hung and nothing tall
-        /// (the wardrobe, the bookshelf) stands against it. A dining table for two on the braided rug in the open
-        /// middle with a jar lamp; the writing desk on the north wall between the dresser and the kitchen, a brass
-        /// lamp on it and a chair at it; the floor lamp beside the west armchair; the coat stand in the front-west
-        /// corner.</para>
+        /// <para><b>The flat.</b> Its back wall is a knee wall under the roof, so nothing is hung on it, and a tall
+        /// piece stands a little forward of it, as far as keeps its top under the wall's cap. A dining table for
+        /// two on the braided rug in the open middle with a jar lamp; along the north wall from the closet: the
+        /// dresser, the wardrobe, the bookshelf, the writing desk with a brass lamp on it and a chair at it, then
+        /// the kitchen; the floor lamp beside the west armchair; the coat stand in the front-west corner.</para>
         /// </summary>
         public static readonly KitPiece[] Furniture =
         {
             // ---- the bar
             new KitPiece("wall clock", "wallClock", FacingCamera, new Vector2(-1.95f, BackWallY), Bar, Mount.Wall),
-            new KitPiece("picture harbour", "pictureHarbour", FacingCamera, new Vector2(-0.1f, BackWallY), Bar, Mount.Wall),
+            new KitPiece("back bar", "backBar", FacingCamera, new Vector2(1.15f, BackWallFootY - 0.16f), Bar, rank: Rank.Front),
+            new KitPiece("booth west", "booth", FacingCamera, new Vector2(WestBoothX, BoothY), Bar, rank: Rank.Back,
+                         seats: new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB }),
+            new KitPiece("booth east", "booth", FacingCamera, new Vector2(EastBoothX, BoothY), Bar, rank: Rank.Back),
+            new KitPiece("picture harbour", "pictureHarbour", FacingCamera, new Vector2(0.23f, BackWallY), Bar, Mount.Wall,
+                         hookZ: 2.95f),
+            new KitPiece("chalkboard", "chalkboard", FacingCamera, new Vector2(1.48f, BackWallY), Bar, Mount.Wall,
+                         hookZ: 3.6f, over: "back bar"),
             new KitPiece("high top", "highTop", FacingCamera, new Vector2(-5.2f, -2.35f), Bar),
             new KitPiece("high stool east", "highStool", FacingWest, new Vector2(-4.6f, -2.35f), Bar),
             new KitPiece("high stool north", "highStool", FacingCamera, new Vector2(-5.2f, -1.8f), Bar),
@@ -118,12 +171,29 @@ namespace HiddenHarbours.App.Editor
             new KitPiece("dining chair west", "diningChair", FacingEast, new Vector2(-1.88f, -0.5f), Flat),
             new KitPiece("dining chair east", "diningChair", FacingWest, new Vector2(-0.12f, -0.5f), Flat),
             new KitPiece("table lamp jar", "tableLampJar", FacingCamera, Vector2.zero, Flat, Mount.OnTop, "dining table", "tabletop"),
+            new KitPiece("wardrobe", "wardrobe", FacingCamera, new Vector2(-2.33f, 2.31f), Flat),
+            new KitPiece("bookshelf", "bookshelf", FacingCamera, new Vector2(-1.21f, 2.45f), Flat),
             new KitPiece("writing desk", "writingDesk", FacingCamera, new Vector2(0.1f, 2.45f), Flat),
             new KitPiece("desk chair", "diningChair", FacingNorth, new Vector2(0.1f, 2.07f), Flat),
             new KitPiece("table lamp brass", "tableLampBrass", FacingCamera, Vector2.zero, Flat, Mount.OnTop, "writing desk", "desktop"),
             new KitPiece("floor lamp", "floorLamp", FacingCamera, new Vector2(1.12f, -1.45f), Flat),
             new KitPiece("flat coat stand", "coatStand", FacingCamera, new Vector2(-5.4f, -2.35f), Flat),
         };
+
+        /// <summary>The tavern's own pieces the kit's replace (the back shelf by the back bar, the two back tables
+        /// and their stools by the booths): no longer in <see cref="StPetersTavern.Furniture"/>, and taken out of
+        /// the ground floor's furniture root by the step where a prefab still has them.</summary>
+        public static readonly string[] Retired =
+        {
+            "back shelf",
+            "round table by the stove", "stove table stool west", "stove table stool east",
+            "round table at the back", "back table stool west", "back table stool east",
+        };
+
+        /// <summary>The tavern's own pieces stood somewhere new to make room for the kit's: the bar's east back
+        /// lamp (clear of the back bar), the flat's dresser and its back lamp (clear of the wardrobe and
+        /// bookshelf). The step moves each to where <see cref="StPetersTavern.Furniture"/> says.</summary>
+        public static readonly string[] Moved = { "wall lamp east", "dresser", "wall lamp flat back" };
 
         // ---- the plan ------------------------------------------------------------------------------------
 
@@ -153,6 +223,12 @@ namespace HiddenHarbours.App.Editor
         {
             public SetPieceDef Load(string path) => AssetDatabase.LoadAssetAtPath<SetPieceDef>(path);
         }
+
+        /// <summary>How far in front of the piece it is drawn over a wall piece with <see cref="KitPiece.Over"/> is
+        /// ranked: one whole step of the Y-sort (it sorts in quarter metres, <see cref="HiddenHarbours.Core.SortingBands.OrdersPerMetre"/>),
+        /// or the two round to one order and either may draw on top. And how far inside its back edge a
+        /// <see cref="Rank.Back"/> piece is ranked: a hair, so it is never ranked on the wall behind it.</summary>
+        public const float OverRankMetres = 1f / HiddenHarbours.Core.SortingBands.OrdersPerMetre, BackRankInsetMetres = 0.02f;
 
         /// <summary>How high a point at height <paramref name="z"/> draws over its foot, in screen metres, by the
         /// kit's own camera.</summary>
@@ -189,9 +265,16 @@ namespace HiddenHarbours.App.Editor
                     {
                         if (def.Mount != "wall") throw new Refusal($"{def.Id} is not a wall piece (mount '{def.Mount}').");
                         if (p.RigDir != FacingCamera) throw new Refusal($"{p.Name}: a wall piece hangs on the back wall, facing the camera.");
-                        float up = ScreenLift(def, HangZ(def), p.RigDir);
+                        float up = ScreenLift(def, float.IsNaN(p.HookZ) ? HangZ(def) : p.HookZ, p.RigDir);
                         s.Local = p.Offset + storey + new Vector2(0f, up);
-                        s.SortPivotYOffset = -up;   // ranked at the wall's foot: behind everything in the room
+                        if (p.Over == null)
+                            s.SortPivotYOffset = -up;   // ranked at the wall's foot: behind everything in the room
+                        else
+                        {
+                            // drawn over the piece it stands above, still behind anyone in front of that piece
+                            if (!byName.TryGetValue(p.Over, out Stood under)) throw new Refusal($"{p.Name} is drawn over '{p.Over}', which is not placed before it.");
+                            s.SortPivotYOffset = (under.FootMin.y + storey.y - OverRankMetres) - s.Local.y;
+                        }
                         break;
                     }
                     case Mount.OnTop:
@@ -232,6 +315,11 @@ namespace HiddenHarbours.App.Editor
                     s.FootMax = p.Offset + new Vector2(all.Max(q => q.x), all.Max(q => q.y));
                 }
                 else s.FootMin = s.FootMax = p.Offset;
+                if (p.How == Mount.Floor && p.RankAt != Rank.Pivot)
+                {
+                    if (s.Walls.Count == 0) throw new Refusal($"{p.Name} is ranked by its footprint but has none.");
+                    s.SortPivotYOffset = p.RankAt == Rank.Front ? s.FootMin.y - p.Offset.y : s.FootMax.y - BackRankInsetMetres - p.Offset.y;
+                }
                 byName[p.Name] = s;
                 plan.Add(s);
             }
@@ -262,6 +350,47 @@ namespace HiddenHarbours.App.Editor
                 Write(go, root, s);
             }
             return result;
+        }
+
+        /// <summary>What the step does to one of the tavern's own pieces: nothing, takes it out
+        /// (<see cref="Retired"/>), or moves it (<see cref="Moved"/>).</summary>
+        public enum OwnChange { Unchanged, Removed, Moved }
+
+        /// <summary>Take the <see cref="Retired"/> pieces out of the furniture roots and move the
+        /// <see cref="Moved"/> ones to where <see cref="StPetersTavern.Furniture"/> says (the flat's lifted by
+        /// <paramref name="lift"/>). A piece is found by its name among the roots' direct children that are not a
+        /// kit piece. With <paramref name="apply"/> false nothing is touched. Refuses a moved piece that is missing
+        /// or not in the furniture list, or a retired one that still is.</summary>
+        public static List<(string name, OwnChange change)> Tidy(Transform ground, Transform upper, Vector2 lift, bool apply)
+        {
+            var result = new List<(string, OwnChange)>();
+            foreach (string name in Retired)
+            {
+                if (StPetersTavern.Furniture.Any(p => p.Name == name))
+                    throw new Refusal($"'{name}' is retired but still in the tavern's furniture list.");
+                List<Transform> found = OwnChildren(ground, name).Concat(OwnChildren(upper, name)).ToList();
+                result.Add((name, found.Count == 0 ? OwnChange.Unchanged : OwnChange.Removed));
+                if (apply) foreach (Transform t in found) Object.DestroyImmediate(t.gameObject);
+            }
+            foreach (string name in Moved)
+            {
+                StPetersTavern.Piece own = StPetersTavern.Furniture.FirstOrDefault(p => p.Name == name);
+                if (own.Name != name) throw new Refusal($"'{name}' is to be moved but is not in the tavern's furniture list.");
+                Transform root = own.Level == 1 ? upper : ground;
+                Transform t = OwnChildren(root, name).SingleOrDefault()
+                              ?? throw new Refusal($"the prefab has no single '{name}' under {root.name} to move.");
+                Vector2 want = own.Offset + (own.Level == 1 ? lift : Vector2.zero);
+                bool same = ((Vector2)t.localPosition - want).sqrMagnitude <= Tolerance * Tolerance;
+                result.Add((name, same ? OwnChange.Unchanged : OwnChange.Moved));
+                if (apply && !same) t.localPosition = new Vector3(want.x, want.y, t.localPosition.z);
+            }
+            return result;
+        }
+
+        static IEnumerable<Transform> OwnChildren(Transform root, string name)
+        {
+            foreach (Transform t in root)
+                if (t.name == name && t.GetComponent<SetPiecePlacement>() == null) yield return t;
         }
 
         static void Write(GameObject go, Transform root, Stood s)
@@ -323,8 +452,11 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>Stand the kit in a tavern being built (<see cref="StPetersTavern.BuildPrefab"/>).</summary>
-        public static int StandInBuild(Transform ground, Transform upper, Vector2 lift) =>
-            Stand(ground, upper, Plan(new EditorKitAssets(), lift), apply: true).Count;
+        public static int StandInBuild(Transform ground, Transform upper, Vector2 lift)
+        {
+            Tidy(ground, upper, lift, apply: true);
+            return Stand(ground, upper, Plan(new EditorKitAssets(), lift), apply: true).Count;
+        }
 
         // ---- the step ------------------------------------------------------------------------------------
 
@@ -348,12 +480,18 @@ namespace HiddenHarbours.App.Editor
                                   ?? throw new Refusal($"{StPetersTavern.PrefabPath} has no {BuildingInteriorStander.UpperPropsChildName}.");
                 var interior = root.GetComponent<HiddenHarbours.World.BuildingInterior>()
                                ?? throw new Refusal($"{StPetersTavern.PrefabPath} has no BuildingInterior.");
-                List<Stood> plan = Plan(new EditorKitAssets(), StPetersTavern.UpperLift(interior));
+                Vector2 lift = StPetersTavern.UpperLift(interior);
+                List<Stood> plan = Plan(new EditorKitAssets(), lift);
                 string clear = CheckClearances(plan);
+                var tidy = Tidy(ground, upper, lift, apply);
                 var stood = Stand(ground, upper, plan, apply);
-                int written = stood.Count(x => x.change != Change.Unchanged);
+                int tidied = tidy.Count(x => x.change != OwnChange.Unchanged);
+                int written = stood.Count(x => x.change != Change.Unchanged) + tidied;
                 var log = new StringBuilder();
-                log.Append($"{LogPrefix} {StepName} {(apply ? "applied" : "dry run")}: {written} of {stood.Count} piece(s) to write; {clear}\n");
+                log.Append($"{LogPrefix} {StepName} {(apply ? "applied" : "dry run")}: {written - tidied} of {stood.Count} piece(s) " +
+                           $"to write, {tidied} of the tavern's own to take out or move; {clear}\n");
+                foreach (var (name, change) in tidy)
+                    log.Append($"{LogPrefix}   {change,-9} the tavern's own {name}\n");
                 foreach (var (s, change) in stood)
                     log.Append(string.Format(CultureInfo.InvariantCulture, "{0}   {1,-9} {2} ({3}, dir {4}) at {5:0.###}, {6:0.###} in the {7}\n",
                         LogPrefix, change, s.Piece.Name, s.Def.Id, s.Piece.RigDir, s.Local.x, s.Local.y,
@@ -376,7 +514,12 @@ namespace HiddenHarbours.App.Editor
         /// <c>-executeMethod HiddenHarbours.App.Editor.StPetersTavernKit.ApplyBatch</c></summary>
         public static void ApplyBatch() => Batch(true);
 
-        static void Batch(bool apply)
+        /// <summary>Batch: <see cref="ApplyBatch"/>, then the tavern's own scene step (dry run, then applied), so
+        /// the seats the booth now holds are laid where the villagers' days send them.
+        /// <c>-executeMethod HiddenHarbours.App.Editor.StPetersTavernKit.ApplyWithSeatsBatch</c></summary>
+        public static void ApplyWithSeatsBatch() => Batch(true, seats: true);
+
+        static void Batch(bool apply, bool seats = false)
         {
             try
             {
@@ -388,6 +531,13 @@ namespace HiddenHarbours.App.Editor
                     int again = Run(true);
                     if (again != 0) throw new Refusal($"the second run would write {again} piece(s): the step is not idempotent.");
                     Debug.Log($"{LogPrefix} second run wrote nothing.");
+                }
+                if (seats)
+                {
+                    AssetDatabase.Refresh();
+                    StPetersTavern.Run(false);
+                    StPetersTavern.Run(true);
+                    AssetDatabase.SaveAssets();
                 }
                 EditorApplication.Exit(0);
             }
@@ -435,6 +585,8 @@ namespace HiddenHarbours.App.Editor
                 foreach (var (what, point, level) in StandingPoints())
                 {
                     if (level != s.Piece.Level) continue;
+                    // a booth's own benches are inside its footprint; the sitter is on them, not in its way
+                    if (s.Piece.Seats.Contains(what)) continue;
                     float gap = GapToBox(point, s.FootMin, s.FootMax);
                     // a seat is a person's centre: his feet (half the pass) must clear the piece
                     if (gap < WalkerPassMetres * 0.5f)
