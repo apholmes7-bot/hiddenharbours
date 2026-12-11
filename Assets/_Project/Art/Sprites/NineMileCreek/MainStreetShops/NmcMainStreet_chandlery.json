@@ -1,0 +1,141 @@
+{
+ "schema": "hidden-harbours/nmc-main-street-shop@1",
+ "generatedBy": "docs/art/rigs/nmc-main-street-shops-kit/bake.cjs",
+ "sprite": "NmcMainStreet_chandlery.png",
+ "kind": "building",
+ "building": "structure.nmc_chandlery",
+ "scene": "keyscene.nmc_main_street",
+ "piece": "chandlery",
+ "name": "The chandlery (the rod vendor)",
+ "units": "metres, the building’s own frame: +x right, +y the street side, +z up; the pivot is the middle of the footprint on the ground (a room: on its floor). At dir 4 the street side faces the camera, so +x is to the picture’s left.",
+ "ppu": 32,
+ "dir": 4,
+ "w": 311,
+ "h": 294,
+ "pivotPx": [
+  155,
+  195
+ ],
+ "pivotUnity": [
+  0.498392,
+  0.336735
+ ],
+ "footprint": [
+  [
+   -4.5,
+   -3.5
+  ],
+  [
+   4.5,
+   -3.5
+  ],
+  [
+   4.5,
+   3.5
+  ],
+  [
+   -4.5,
+   3.5
+  ]
+ ],
+ "bounds": {
+  "x": [
+   -4.74,
+   4.75
+  ],
+  "y": [
+   -3.85,
+   4.7
+  ],
+  "z": [
+   0,
+   7.2
+  ]
+ },
+ "anchors": {
+  "door": {
+   "m": [
+    0,
+    4.7,
+    0
+   ],
+   "px": [
+    155,
+    291.68
+   ]
+  },
+  "counter": {
+   "m": [
+    0,
+    1.2,
+    0
+   ],
+   "px": [
+    155,
+    219.68
+   ]
+  }
+ },
+ "words": [
+  {
+   "id": "words.nmc_chandlery",
+   "text": "CHANDLERY",
+   "note": "lettered by the bake in the town’s sign capitals, ink #2a3d53 (the rig’s own words)",
+   "cornersPx": [
+    [
+     28.6,
+     189.79
+    ],
+    [
+     281.4,
+     189.79
+    ],
+    [
+     281.4,
+     200.08
+    ],
+    [
+     28.6,
+     200.08
+    ]
+   ],
+   "boardPx": [
+    28,
+    190,
+    281,
+    199
+   ]
+  },
+  {
+   "id": "words.nmc_chandlery_sign",
+   "text": "",
+   "note": "blank in the picture: no words for it yet",
+   "cornersPx": null
+  }
+ ],
+ "lights": [
+  {
+   "id": "lamp.door",
+   "m": [
+    0,
+    3.63,
+    2.51
+   ],
+   "atPx": [
+    155,
+    208.34
+   ]
+  }
+ ],
+ "night": {
+  "sprite": "NmcMainStreet_chandlery_night.png",
+  "litPixels": 12816,
+  "sky": {
+   "time": 22.5,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "note": "the windows lit and the door lamp on, over the picture from dusk to dawn (the set piece’s lamp rule); same size and pivot"
+ },
+ "notes": "Stand it with local +Y to Water Street (dir 4 on the street’s north side). The windows and the door lamp glow with o.lit while it is open or after dusk."
+}

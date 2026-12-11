@@ -450,18 +450,23 @@ namespace HiddenHarbours.Tests.EditMode
             // WashStationPoint and its appliance art): no travel component. Re-counted: 29 sources to 32.
             // The keel-up dory in the Whelps cottage yard adds one source: a sprite, a YSortSprite and a polygon
             // collider, no nested prefab and no travel component. Re-counted: 33.
+            // The main street's chandlery and post office (keyscene.nmc_main_street) are two more seamless-interior
+            // shells like the wholesalers: a BuildingInterior, sprites, YSort and wall colliders, no nested prefab and
+            // no travel component. Re-counted: 35.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampPondCulvert.prefab",
                 "Assets/_Project/Prefabs/Bridges/Route91RiverBridge.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab",
+                "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcChandlery.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseCentreGable.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseHipBungalow.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseShoreLaneSaltbox.prefab",
+                "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcPostOffice.prefab",
                 "Assets/_Project/Prefabs/Buildings/StPeters/Tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_DoryKeelUp.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",

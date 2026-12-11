@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab099dfc13a6426ba6d691cf5af78109, type: 3}
+  m_Name: NmcChandleryStoreFront
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.StoreFrontDef
+  Id: storefront.nmc_chandlery
+  ShopId: 
+  BuildingName: NmcChandlery
+  OpensHour: 7
+  ClosesHour: 19
+  CheckRealSeconds: 1
+  NightSortingOrder: 32765
+  LitFromHour: 0
+  Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  Pieces:
+  - Id: front.night
+    Sprite: {fileID: 0}
+    Offset: {x: 0, y: 0}
+    SortingOrder: 0
+    OnlyWhileOpen: 0
+    HideWhileInside: 1
+    Glows: 0
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: -6224473998064641691, guid: 8883611d015896356f37160cbd7ddb31, type: 3}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
+    NightSpriteWhileOpen: {fileID: 0}
+  - Id: front.lamp_door
+    Sprite: {fileID: 0}
+    Offset: {x: 0, y: -0.4168749}
+    SortingOrder: 0
+    OnlyWhileOpen: 0
+    HideWhileInside: 1
+    Glows: 1
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: 0}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
+    NightSpriteWhileOpen: {fileID: 0}

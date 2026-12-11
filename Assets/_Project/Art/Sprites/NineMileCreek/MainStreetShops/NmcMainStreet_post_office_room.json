@@ -1,0 +1,160 @@
+{
+ "schema": "hidden-harbours/nmc-main-street-shop@1",
+ "generatedBy": "docs/art/rigs/nmc-main-street-shops-kit/bake.cjs",
+ "sprite": "NmcMainStreet_post_office_room.png",
+ "kind": "room",
+ "building": "structure.nmc_main_street_post_office",
+ "scene": "keyscene.nmc_main_street",
+ "piece": "postOfficeRoom",
+ "name": "The post office: the lobby, the counter and the sorting room",
+ "units": "metres, the building’s own frame: +x right, +y the street side, +z up; the pivot is the middle of the footprint on the ground (a room: on its floor). At dir 4 the street side faces the camera, so +x is to the picture’s left.",
+ "ppu": 32,
+ "dir": 4,
+ "w": 288,
+ "h": 275,
+ "pivotPx": [
+  144,
+  170
+ ],
+ "pivotUnity": [
+  0.5,
+  0.381818
+ ],
+ "footprint": [
+  [
+   -4.375,
+   -4.8
+  ],
+  [
+   4.375,
+   -4.8
+  ],
+  [
+   4.375,
+   4.8
+  ],
+  [
+   -4.375,
+   4.8
+  ]
+ ],
+ "bounds": {
+  "x": [
+   -4.37,
+   4.38
+  ],
+  "y": [
+   -4.8,
+   4.8
+  ],
+  "z": [
+   0,
+   2.76
+  ]
+ },
+ "anchors": {
+  "door": {
+   "m": [
+    0,
+    4.8,
+    0
+   ],
+   "px": [
+    144,
+    268.73
+   ]
+  },
+  "doorInside": {
+   "m": [
+    0,
+    3.9,
+    0
+   ],
+   "px": [
+    144,
+    250.22
+   ]
+  },
+  "wicketWest": {
+   "m": [
+    0,
+    1.8,
+    0
+   ],
+   "px": [
+    144,
+    207.02
+   ]
+  },
+  "wicketEast": {
+   "m": [
+    1.7,
+    1.8,
+    0
+   ],
+   "px": [
+    89.6,
+    207.02
+   ]
+  },
+  "keeper": {
+   "m": [
+    0.8,
+    0,
+    0
+   ],
+   "px": [
+    118.4,
+    170
+   ]
+  },
+  "boxes": {
+   "m": [
+    -2.55,
+    1.6,
+    0
+   ],
+   "px": [
+    225.6,
+    202.91
+   ]
+  },
+  "staffDoor": {
+   "m": [
+    3.45,
+    1.4,
+    0
+   ],
+   "px": [
+    33.6,
+    198.8
+   ]
+  },
+  "writingDesk": {
+   "m": [
+    3.5,
+    3.5,
+    0
+   ],
+   "px": [
+    32,
+    241.99
+   ]
+  },
+  "bench": {
+   "m": [
+    -3.3,
+    4.2,
+    0
+   ],
+   "px": [
+    249.6,
+    256.39
+   ]
+  }
+ },
+ "words": [],
+ "lights": [],
+ "night": null,
+ "notes": "The street door is the building’s own centre door. The box wall shows fifty doors standing for the record’s two hundred boxes: a door has to be drawn at least 2 px from its neighbour."
+}
