@@ -529,7 +529,7 @@
   const MAST = { y:0.26, r:0.17, top:12.40, xtree:8.40, plat:10.00 };                 // stepped on the deck against the house's aft wall
   const BOOM = { heel:{ x:0, y:MAST.y-0.22, z:6.30 }, len:11.40, lo:9, hi:38, rest:0.30 };   // the power-block boom: heeled on the mast, topped between lo and hi degrees
   const PBLOCK = { r:0.44, w:0.30, drop:1.15 };                                         // the power block: a rubber-faced sheave hung from the boom's head
-  const WINCH = { y:-0.85, hx:1.30, hy:0.50, drumX:0.62, drumHx:0.42, z:DECK+0.74 };   // the purse winch, athwartships abaft the mast
+  const WINCH = { y:-1.25, hx:1.30, hy:0.50, drumX:0.62, drumHx:0.42, z:DECK+0.74 };   // the purse winch, athwartships abaft the mast
   const DAVIT = { y:-0.90, in:0.30, zt:DECK+2.70, out:0.55, hy:0.60 };                  // the purse davit at the starboard rail: the rings come aboard under it
   const PUMP  = { y:-3.80, in:0.95, hy:0.55 };                                          // the fish pump and its dewatering box at the starboard rail
   const HATCHES = [ { id:'rsw_hatch_port_fwd', x:-0.95, y:-2.80 }, { id:'rsw_hatch_star_fwd', x:0.95, y:-2.80 },
@@ -1856,9 +1856,10 @@
       { id:'wheelhouse_door', action:'open_close', label:'Wheelhouse door', prompt:'Open · shut', state:'doorOpen', clearAt:DOOR_SPECS[1].clearAt,
         at:nlPt({ x:(WDOOR.x0+WDOOR.x1)/2, y:WYa, z:(WDOOR.z0+WDOOR.z1)/2 }), reach:{ x:q3((WDOOR.x0+WDOOR.x1)/2), y:q3(BR.y0+R+0.20), z:BR.z0 }, area:'wheelhouse' },
     ].concat(BERTHS.map(B=>({ id:B.id, action:'sleep', label:'Berth', prompt:'Turn in', at:{ x:q3((B.x0+B.x1)/2), y:q3((B.y0+B.y1)/2), z:q3(B.top) },
-        reach:{ x:q3(B.side<0 ? B.x1+R+0.09 : B.x0-R-0.09), y:q3((B.y0+B.y1)/2), z:BW.z0 }, area:'below_sole' })), [
-      { id:'purse_winch', action:'haul', label:'Purse winch', prompt:'Purse · slack away', state:'winch', at:nlPt({ x:0, y:WINCH.y, z:WINCH.z }), reach:{ x:0, y:q3(WINCH.y-WINCH.hy-R-0.12), z:DECK }, area:'work_deck',
-        note:'the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, the purse lines leading out to the davit on his right' },
+        reach:{ x:q3(B.side<0 ? B.x1+R : B.x0-R), y:q3((B.y0+B.y1)/2+B.side*0.18), z:BW.z0 }, area:'below_sole',
+        note:'each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth\u2019s middle, starboard 0.18 forward), so no two are under 0.45 m apart' })), [
+      { id:'purse_winch', action:'haul', label:'Purse winch', prompt:'Purse · slack away', state:'winch', at:nlPt({ x:0, y:WINCH.y, z:WINCH.z }), reach:{ x:q3(-(WINCH.hx+R+0.28)), y:q3(WINCH.y), z:DECK }, area:'work_deck',
+        note:'the brake levers are at the winch’s port end: the winchman stands at that end, facing inboard, the purse lines leading out to the davit on his right' },
       { id:'purse_davit', action:'haul', label:'Purse davit', prompt:'Take the rings aboard', state:'winch', at:nlPt({ x:railAt(DAVIT.y).x+DAVIT.out, y:DAVIT.y, z:DAVIT.zt-0.34 }), reach:{ x:q3(davX-0.75-R-0.12), y:DAVIT.y, z:DECK }, area:'work_deck',
         note:'the rings come up to the davit’s two blocks at the starboard rail; the ring hand stands inboard of its strut' },
       { id:'seine', action:'shoot_haul', label:'Seine net', prompt:'Let go · dry up the net', state:'net', at:nlPt({ x:0, y:NETS.y1-0.6, z:DECK+NETS.h*0.8 }), reach:{ x:0, y:q3(yPf+0.10), z:DECK }, area:'work_deck',

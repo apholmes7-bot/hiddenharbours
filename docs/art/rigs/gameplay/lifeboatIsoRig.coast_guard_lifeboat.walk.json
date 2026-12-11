@@ -5,7 +5,7 @@
  "hull": "coast_guard_lifeboat",
  "label": "Rescue Lifeboat · 14.6 m",
  "kind": "cabin",
- "derivedFromRigSha256": "af4503389daf129cc00a7781531f6c6c713918c0644893fdfd61bd5f6deda079",
+ "derivedFromRigSha256": "c2f87bc39547bdb5ede9e27abf3a12f7b84bd64693d6d46d932dd2234c110767",
  "authoring": "Written by the rig: LifeboatIso.byId('coast_guard_lifeboat').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -124,19 +124,19 @@
      [
       [
        -0.65,
-       -5.54
+       -5.94
       ],
       [
        0.65,
-       -5.54
+       -5.94
       ],
       [
        0.65,
-       -4.08
+       -4.48
       ],
       [
        -0.65,
-       -4.08
+       -4.48
       ]
      ],
      [
@@ -159,24 +159,24 @@
      ],
      [
       [
-       -1.45,
-       -4.12
+       -1.84,
+       -6.04
       ],
       [
-       -0.65,
-       -4.12
+       -1.04,
+       -6.04
       ],
       [
-       -0.65,
-       -3.32
+       -1.04,
+       -5.24
       ],
       [
-       -1.45,
-       -3.32
+       -1.84,
+       -5.24
       ]
      ]
     ],
-    "note": "the after deck, from the taffrail to the cabin’s aft wall: the cabin door and the ladder to the cabin roof open onto it, a side deck runs forward from each of its corners, and its starboard edge steps down into the recovery well between y -6.417 and -5.25. Holes: the tow reel and the towing post (one), the rescue gear locker, the vent. The engine room’s hatches are flush: walked over."
+    "note": "the after deck, from the taffrail to the cabin’s aft wall: the cabin door and the ladder to the cabin roof open onto it, a side deck runs forward from each of its corners, and its starboard edge steps down into the recovery well between y -6.417 and -5.25. Holes: the tow reel and the towing post (one), the rescue gear locker, the vent (hard against the locker’s after end, so the two make one block and the deck straight aft of the door is clear). The engine room’s hatches are flush: walked over."
    },
    {
     "id": "recovery_well",
@@ -619,6 +619,14 @@
      ],
      [
       0.79,
+      -0.11
+     ],
+     [
+      -0.18,
+      -0.11
+     ],
+     [
+      -0.18,
       0.79
      ],
      [
@@ -626,27 +634,8 @@
       0.79
      ]
     ],
-    "holes": [
-     [
-      [
-       -0.18,
-       -0.11
-      ],
-      [
-       0.78,
-       -0.11
-      ],
-      [
-       0.78,
-       0.85
-      ],
-      [
-       -0.18,
-       0.85
-      ]
-     ]
-    ],
-    "note": "the bridge: from the archway forward between the settee (port) and the helm chair to the console; the hole is the helm chair"
+    "holes": [],
+    "note": "the bridge: from the archway forward between the settee (port) and the helm chair to the console; the helm chair is cut out of the outline (its starboard forward corner), so the floor has no hole"
    },
    {
     "id": "roof_ladder",
@@ -1047,12 +1036,12 @@
   "tow": {
    "post": {
     "x": 0,
-    "y": -5.15,
+    "y": -5.55,
     "z": 3.07
    },
    "reel": {
     "x": 0,
-    "y": -4.55,
+    "y": -4.95,
     "z": 2.87
    },
    "sternLead": {
@@ -1205,12 +1194,12 @@
    "state": "tow",
    "at": {
     "x": 0,
-    "y": -5.15,
+    "y": -5.55,
     "z": 3.07
    },
    "reach": {
     "x": 0,
-    "y": -5.68,
+    "y": -6.08,
     "z": 2.35
    },
    "area": "aft_deck",

@@ -5,7 +5,7 @@
  "hull": "harbour_tug",
  "label": "Harbour Tug · 22 m",
  "kind": "ship",
- "derivedFromRigSha256": "fe28d09980520ee944a6d8978a8b79870ba0eb37f0e846d60da910067f69e89c",
+ "derivedFromRigSha256": "2b75fe90d22a2d25030dcccc415d7646d0e0f27810eda8a0bfa0d94baeb4c368",
  "authoring": "Written by the rig: HarbourTugIso.byId('harbour_tug').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -301,42 +301,42 @@
      ],
      [
       [
-       1.36,
-       -2.72
+       2.577,
+       -4.17
       ],
       [
-       2.24,
-       -2.72
+       3.457,
+       -4.17
       ],
       [
-       2.24,
-       -1.78
+       3.457,
+       -3.23
       ],
       [
-       1.36,
-       -1.78
+       2.577,
+       -3.23
       ]
      ],
      [
       [
-       -1.36,
-       -1.78
+       -2.577,
+       -3.23
       ],
       [
-       -2.24,
-       -1.78
+       -3.457,
+       -3.23
       ],
       [
-       -2.24,
-       -2.72
+       -3.457,
+       -4.17
       ],
       [
-       -1.36,
-       -2.72
+       -2.577,
+       -4.17
       ]
      ]
     ],
-    "note": "the towing deck, from the taffrail to the deckhouse’s aft wall: the house door opens onto it and a side deck runs forward from each of its corners. Holes: the towing winch and its motor, the towing hook’s post and its swing, the capstan, the four double bollards, the two cowl vents. The engine room’s hatches are flush: walked over. The towing bow arches over it at 2.05 m, its feet on the bulwarks: walked under."
+    "note": "the towing deck, from the taffrail to the deckhouse’s aft wall: the house door opens onto it and a side deck runs forward from each of its corners. Holes: the towing winch and its motor, the towing hook’s post and its swing, the capstan, the four double bollards, the two cowl vents (each stands at the bulwark hard abaft a midship bollard, so the two holes make one block against the deck’s edge and the deck abaft the house’s corners is clear). The engine room’s hatches are flush: walked over. The towing bow arches over it at 2.05 m, its feet on the bulwarks: walked under."
    },
    {
     "id": "side_deck_star",

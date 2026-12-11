@@ -312,7 +312,8 @@
   const HATCHES = [ { x0:-1.75, x1:-0.75 }, { x0:0.75, x1:1.75 } ].map(h=>Object.assign(h,{ y0:-8.90, y1:-8.00 }));   // the engine room's two flush hatches
   const CAPSTAN = { y:-9.10, r:0.26, h:0.62 };
   const QBOLL = { y:-9.45, in:0.62 }, MBOLL = { y:-2.90, in:0.50 };            // double bollards: on the quarters, and abreast the winch
-  const VENTS = [ { x:-1.80, y:-2.15 }, { x:1.80, y:-2.15 } ];                 // the engine room's cowl vents, abaft the house
+  const VENT_X = +(dwY(MBOLL.y)-MBOLL.in+0.01).toFixed(3);
+  const VENTS = [ { x:-VENT_X, y:-3.60 }, { x:VENT_X, y:-3.60 } ];             // the engine room's cowl vents: at the bulwarks, hard abaft the midship bollards
   const TYRE_U = [0.16,0.26,0.36,0.46,0.56,0.66];                              // the tyre fenders' stations along the sheer
   const FUNNEL = { y:-0.62, r:0.86, zt:WZ0+5.10, rake:0.36 };                  // the funnel, on the boat deck abaft the wheelhouse
   const MAST = { y:+(WYa+1.30).toFixed(3), zt:ROOFZ+3.10, tree:ROOFZ+2.00 };
@@ -1341,7 +1342,7 @@
                 nlGrow(-0.36,CAPSTAN.y-0.36,0.36,CAPSTAN.y+0.36,R), boll(qx,QBOLL.y), mirror(boll(qx,QBOLL.y)), boll(mx,MBOLL.y), mirror(boll(mx,MBOLL.y)),
                 nlGrow(VENTS[1].x-0.21,VENTS[1].y-0.34,VENTS[1].x+0.21,VENTS[1].y+0.14,R), mirror(nlGrow(VENTS[1].x-0.21,VENTS[1].y-0.34,VENTS[1].x+0.21,VENTS[1].y+0.14,R)) ],
         note:'the towing deck, from the taffrail to the deckhouse’s aft wall: the house door opens onto it and a side deck runs forward from each of its corners. Holes: the towing winch and its motor, the towing hook’s post and its swing, '+
-          'the capstan, the four double bollards, the two cowl vents. The engine room’s hatches are flush: walked over. The towing bow arches over it at '+q3(ARCH.z-DECK)+' m, its feet on the bulwarks: walked under.' }); }
+          'the capstan, the four double bollards, the two cowl vents (each stands at the bulwark hard abaft a midship bollard, so the two holes make one block against the deck’s edge and the deck abaft the house’s corners is clear). The engine room’s hatches are flush: walked over. The towing bow arches over it at '+q3(ARCH.z-DECK)+' m, its feet on the bulwarks: walked under.' }); }
     // -- the side decks past the house: BOTH sides, wide; each runs on inboard of its stair to the break --
     // -- the side decks past the house: BOTH sides; each ends at the foot of its stair to the fo'c'sle head --
     const inL=HXl+0.03+R, yA=HYa-0.45, yB=ST_FD.y0+0.06;
