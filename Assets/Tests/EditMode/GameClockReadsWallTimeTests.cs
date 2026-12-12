@@ -65,9 +65,14 @@ namespace HiddenHarbours.Tests.EditMode
         {
             string path = Path.Combine(Application.dataPath, "_Project", "Code", "Environment", "GameClock.cs");
             string src = File.ReadAllText(path);
-            StringAssert.Contains("Advance(Time.unscaledDeltaTime)", src, "Update integrates wall time");
+            StringAssert.Contains("Advance(WallFrame.DeltaSeconds)", src, "Update integrates wall time");
             StringAssert.DoesNotContain("Time.deltaTime", src, "the sim clock never reads the scaled delta");
             StringAssert.DoesNotContain("Time.timeScale =", src, "the clock never writes the feel channel");
+            // The wall frame is the unscaled delta (or a fixed-rate capture's step), never the scaled one.
+            string wall = File.ReadAllText(Path.Combine(Application.dataPath, "_Project", "Code", "Core", "Time", "WallFrame.cs"));
+            StringAssert.Contains("Time.unscaledDeltaTime", wall, "outside a capture the wall frame is the unscaled delta");
+            StringAssert.DoesNotContain("Time.deltaTime", wall, "the wall frame never reads the scaled delta");
+            StringAssert.DoesNotContain("timeScale *", wall, "nor scales by the feel channel");
         }
     }
 }

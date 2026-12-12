@@ -143,12 +143,15 @@ namespace HiddenHarbours.Environment
         /// <c>(seed, gameTime)</c> and a feel dip must not slow the tide. <see cref="IsPaused"/> is the only
         /// pause and <see cref="TimeScale"/> the only rate (<c>ShellPause</c>: "there is no second clock").
         /// </summary>
-        private void Update() => Advance(Time.unscaledDeltaTime);
+        /// <remarks>Under a fixed-rate capture the wall time a frame stands for is the capture step
+        /// (<see cref="WallFrame"/>), so a recording's day runs at the video's pace, not the render's.</remarks>
+        private void Update() => Advance(WallFrame.DeltaSeconds);
 
         /// <summary>
         /// Integrate <paramref name="wallSeconds"/> of real time at <see cref="TimeScale"/> and fire the
         /// day/season rollovers. Public so a test can drive the clock without a frame; a game passes
-        /// <c>Time.unscaledDeltaTime</c> and nothing else.
+        /// <see cref="WallFrame.DeltaSeconds"/> (the unscaled delta, or a fixed-rate capture's step) and
+        /// nothing else.
         /// </summary>
         public void Advance(float wallSeconds)
         {
