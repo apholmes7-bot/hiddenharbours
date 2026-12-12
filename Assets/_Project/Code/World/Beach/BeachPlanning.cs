@@ -488,7 +488,11 @@ namespace HiddenHarbours.World
                     home.DepartureHour = leave;
                     stops[w++] = home;
                 }
+                int onward = w;
                 for (int i = block + 1; i < n; i++) stops[w++] = authored[i];
+                // Staying their usual time, they leave at the block's hour and are late for it: the appointment is
+                // not kept today, so the planner must not pull the walk earlier into the stay.
+                if (!keepAppointment) stops[onward].ArriveBy = false;
 
                 outing = new BeachOuting
                 {
