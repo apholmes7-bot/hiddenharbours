@@ -234,6 +234,28 @@ namespace HiddenHarbours.Tests.EditMode
         {
             // the town dory is the boat kit's (DoryIso); step 21 does not draw boats
             { "town_bridge", new[] { "boat.nmc_town_dory" } },
+            // step 31: the chandlery (27), the post office (28) and the boat gear wholesaler on the east block's lot (22)
+            // stand as their own shells; the cars are the bake's reference only and the vans, pickup and truck the road
+            // fleet's (vehicles are driveable meshes); the benches, picnic tables and street lamps wait on the shared set
+            // pieces kit, which draws none for this scene
+            { "main_street", new[]
+            {
+                "structure.nmc_chandlery", "structure.nmc_main_street_post_office", "structure.nmc_main_street_east_block",
+                "prop.nmc_square_bench_1", "prop.nmc_square_bench_2", "prop.nmc_square_bench_3", "prop.nmc_square_bench_4",
+                "prop.nmc_main_street_bench_1", "prop.nmc_main_street_bench_2",
+                "prop.nmc_square_picnic_1", "prop.nmc_square_picnic_2",
+                "prop.nmc_water_street_lamp_1", "prop.nmc_water_street_lamp_2", "prop.nmc_water_street_lamp_3",
+                "prop.nmc_water_street_lamp_4", "prop.nmc_water_street_lamp_5", "prop.nmc_water_street_lamp_6",
+                "prop.nmc_water_street_lamp_7", "prop.nmc_route_91_town_lamp_1", "prop.nmc_route_91_town_lamp_2",
+                "prop.nmc_main_street_lot_lamp_1", "prop.nmc_main_street_lot_lamp_2", "prop.nmc_main_street_lot_lamp_3",
+                "prop.nmc_water_street_east_lamp_1", "prop.nmc_water_street_east_lamp_2", "prop.nmc_water_street_east_lamp_3",
+                "vehicle.nmc_water_street_car_a1", "vehicle.nmc_water_street_car_a2", "vehicle.nmc_water_street_car_a4",
+                "vehicle.nmc_water_street_car_a5", "vehicle.nmc_water_street_car_a6", "vehicle.nmc_water_street_car_b1",
+                "vehicle.nmc_lot_car_s0", "vehicle.nmc_lot_car_s1", "vehicle.nmc_lot_car_s3", "vehicle.nmc_lot_car_s4",
+                "vehicle.nmc_lot_car_s6", "vehicle.nmc_lot_car_s8", "vehicle.nmc_lot_car_s11", "vehicle.nmc_lot_car_n0",
+                "vehicle.nmc_lot_car_n2", "vehicle.nmc_lot_car_n3", "vehicle.nmc_lot_car_n5",
+                "vehicle.nmc_bakery_van", "vehicle.nmc_outfitter_van", "vehicle.nmc_lot_pickup", "vehicle.nmc_water_street_truck",
+            } },
         };
 
         /// <summary>The record's <c>PlacementIds</c> list (empty when the key-scene step has not placed it).</summary>

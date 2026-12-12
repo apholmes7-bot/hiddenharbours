@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.World;
@@ -52,7 +53,7 @@ namespace HiddenHarbours.App.Editor
         public const string TownSchema = "hidden-harbours/nmc-town-today@1";
 
         /// <summary>The creek's scenes another step places: never placed here, so never placed twice.</summary>
-        public static readonly string[] PlacedByTheirOwnSteps = { "keyscene.nmc_wharf", "keyscene.nmc_fuel_stop" };
+        public static readonly string[] PlacedByTheirOwnSteps = { "keyscene.nmc_wharf", "keyscene.nmc_fuel_stop", NineMileCreekMainStreet.SceneId };
 
         // =====================================================================================================
         //  What a row resolves to
@@ -378,7 +379,11 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The town bake (main street, the plaza): a row per record row, its picture by name under the sprite
-        /// folder (null when another route draws it), its lit picture, its sort line and its walk-blocking polygons.</summary>
+        /// folder (null when another route draws it), its lit overlay, its sort line and its walk-blocking polygons.
+        /// The bake's <c>_night</c> picture holds the lit panes only and its <c>_glow</c> a lit sign only (every other
+        /// pixel clear, the day picture's size and pivot: its README), so either is an overlay over the day picture, the
+        /// lit glass, never a whole night picture to swap in; the panes win when a row has both. A row the bake marks
+        /// <c>referenceOnly</c> (its cars and forklift: vehicles are driveable meshes) is not a picture to place.</summary>
         static void ReadTown(string file, Json json, Dictionary<string, Dictionary<string, ManifestRow>> all)
         {
             string scene = json.Get("scene").Str(file + " scene");
@@ -389,11 +394,13 @@ namespace HiddenHarbours.App.Editor
                 string id = r.Get("id").Str(file + " id");
                 Json sprite = r.Get("sprite");
                 if (sprite == null || sprite.Kind == Json.Of.Null) continue;
-                Json night = r.Get("night");
+                if (r.Get("referenceOnly")?.IsTrue == true) continue;
+                Json night = r.Get("night"), glow = r.Get("glow");
+                Json lit = night != null && night.Kind != Json.Of.Null ? night : glow != null && glow.Kind != Json.Of.Null ? glow : null;
                 var row = new ManifestRow
                 {
                     File = file, SpritePath = folder + "/" + sprite.Str(id) + ".png", SpriteName = sprite.Str(id),
-                    NightPath = night == null || night.Kind == Json.Of.Null ? null : folder + "/" + night.Str(id) + ".png",
+                    GlowPath = lit == null ? null : folder + "/" + lit.Str(id) + ".png",
                     HasSortY = r.Get("sortY") != null && r.Get("sortY").Kind == Json.Of.Number,
                     WallsInPieceFrame = (r.Get("kit")?.Text ?? "").StartsWith(PieceFrameKitPrefix, StringComparison.Ordinal),
                 };
@@ -525,7 +532,73 @@ namespace HiddenHarbours.App.Editor
                     Walls = WallsOf(d.def.Colliders, frame, row.Id),
                 };
             }
+            // A building another kit was to draw, redrawn as a Def of this scene under the row's own id (the missing
+            // buildings: the restaurant and bar), rendered at the row's one facing only. Its lit panes are the
+            // missing-buildings manifest's glow for that Def; it sorts at the sort line its sidecar names (its front
+            // wall's foot, north of the ground point), as the street's blocks sort at theirs.
+            var byId = OwnDefs().Where(v => v.def.Id == row.Id).ToList();
+            if (byId.Count > 1) throw new Refusal($"{Step}: two Defs of {row.Id}'s scene carry its id.");
+            if (byId.Count == 1)
+            {
+                var own = byId[0];
+                int frame = SetPieceDef.FrameForRigDir(row.Dir);
+                Match rendered = Regex.Match(own.def.GameplayJson ?? "", "\"renderDir\"\\s*:\\s*(-?[0-9]+)");
+                if (own.def.Frames.Length != SetPieceDef.Facings
+                    && (!rendered.Success || int.Parse(rendered.Groups[1].Value, CultureInfo.InvariantCulture) != row.Dir))
+                    throw new Refusal($"{Step}: {own.path} is drawn at one facing, not {row.Id}'s dir {row.Dir}.");
+                Match line = Regex.Match(own.def.GameplayJson ?? "", "\"sortLine\"\\s*:\\s*\\{\\s*\"y\"\\s*:\\s*(-?[0-9.]+)");
+                string glowPath = MissingBuildingGlows().TryGetValue(Path.GetFileName(own.path), out string g) ? g : null;
+                var r = new Resolved
+                {
+                    Route = own.path, Def = own.def, DefPath = own.path,
+                    Sprite = own.def.SpriteFor(frame) ?? throw new Refusal($"{Step}: {own.path} has no sprite for {row.Id}'s facing."),
+                    SortY = line.Success ? row.At.y + float.Parse(line.Groups[1].Value, CultureInfo.InvariantCulture)
+                        : row.HasSortY ? row.SortY : row.At.y,
+                    Walls = WallsOf(own.def.Colliders, frame, row.Id),
+                    GlowPath = glowPath,
+                    Glow = glowPath == null ? null : LoadSprite(glowPath, Path.GetFileNameWithoutExtension(glowPath), 0),
+                };
+                if (r.Glow != null && (r.Glow.rect.size != r.Sprite.rect.size || r.Glow.pivot != r.Sprite.pivot))
+                    throw new Refusal($"{Step}: {row.Id}'s lit-window overlay is not its day picture's size and ground point.");
+                return r;
+            }
             return null;
+        }
+
+        static string s_planning;
+
+        /// <summary>Every Def of the scene being planned that has a picture, whatever its facings.</summary>
+        static List<(SetPieceDef def, string path)> OwnDefs()
+        {
+            var own = new List<(SetPieceDef, string)>();
+            foreach (string guid in AssetDatabase.FindAssets("t:SetPieceDef", new[] { SetPieceFolder }).OrderBy(g => g, StringComparer.Ordinal))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var def = AssetDatabase.LoadAssetAtPath<SetPieceDef>(path);
+                if (def != null && def.SceneId == s_planning && def.Frames != null && def.Frames.Length > 0 && def.Frames.All(f => f?.Sprite != null))
+                    own.Add((def, path));
+            }
+            return own;
+        }
+
+        public const string MissingBuildingsManifest = "Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/NmcMissingBuildings.sprites.json";
+        public const string MissingBuildingsSchema = "hidden-harbours/nmc-missing-buildings-sprites@1";
+
+        /// <summary>The missing-buildings bake's lit-pane pictures, by the Def file each building's sprite feeds.</summary>
+        static Dictionary<string, string> MissingBuildingGlows()
+        {
+            var glows = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (!File.Exists(MissingBuildingsManifest)) return glows;
+            Json json = Json.Parse(File.ReadAllText(MissingBuildingsManifest), MissingBuildingsManifest);
+            if (json.Get("schema")?.Text != MissingBuildingsSchema) throw new Refusal($"{Step}: {MissingBuildingsManifest} is not {MissingBuildingsSchema}.");
+            foreach (Json s in json.Get("sprites").Items)
+            {
+                Json def = s.Get("setPieceDef"), glow = s.Get("glow");
+                if (def == null || def.Kind == Json.Of.Null || glow == null || glow.Kind == Json.Of.Null) continue;
+                glows[def.Str(MissingBuildingsManifest + " setPieceDef")] =
+                    s.Get("folder").Str(MissingBuildingsManifest + " folder") + "/" + glow.Str(MissingBuildingsManifest + " glow");
+            }
+            return glows;
         }
 
         // =====================================================================================================
@@ -572,6 +645,7 @@ namespace HiddenHarbours.App.Editor
             foreach (var (scene, path) in scenes)
             {
                 var plan = new ScenePlan { Scene = scene, ScenePath = path };
+                s_planning = scene.Id;
                 manifests.TryGetValue(scene.Id, out var manifest);
                 var defs = SceneDefs(scene.Id);
                 var only = new HashSet<string>(scene.PlacementIds ?? Array.Empty<string>(), StringComparer.Ordinal);
@@ -610,7 +684,7 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>One scene's root, whole: a re-plan on what it wrote is empty.</summary>
-        public static LayerPatch PlaceScene(SceneYaml scene, ScenePlan plan)
+        public static LayerPatch PlaceScene(SceneYaml scene, ScenePlan plan, string step = Step)
         {
             string name = plan.RootName;
             Doc current = W.ExistingRoot(scene, name);
@@ -678,7 +752,7 @@ namespace HiddenHarbours.App.Editor
             }
             wanted.Insert(0, (name + "/go", W.GameObjectYaml(go, name, new[] { tr })));
             wanted.Insert(1, (name + "/tr", W.TransformYaml(tr, go, Vector2.zero, children, 0)));
-            return W.WriteRoot(scene, name, go, wanted, Step);
+            return W.WriteRoot(scene, name, go, wanted, step);
         }
 
         /// <summary>Every placed scene's patch on <paramref name="sceneText"/>, in id order, each on the text the one before
