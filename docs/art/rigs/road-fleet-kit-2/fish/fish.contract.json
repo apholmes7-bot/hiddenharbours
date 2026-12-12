@@ -1,0 +1,936 @@
+{
+  "kit": "road-fleet-kit-2/fish",
+  "rig": "landingsReeferIsoRig.js",
+  "exportSymbol": "LandingsReeferIso",
+  "body": "landings_reefer",
+  "label": "Fish buyer reefer",
+  "kind": "road_vehicle",
+  "rigSha256": "9f014374d6c0ec3eb321f8d8b74375e3ed05225d3557ddd19be0f0657f68fb3f",
+  "bake": {
+    "scale_px_per_m": 32,
+    "cell": {
+      "W": 480,
+      "H": 416
+    },
+    "pivot": {
+      "x": 240,
+      "y": 246
+    },
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45,
+      "projection": "orthographic from south, flat facets"
+    },
+    "keyline": {
+      "default": false
+    }
+  },
+  "paints": [
+    "white",
+    "red",
+    "blue",
+    "greyShingle",
+    "fish"
+  ],
+  "anchors": {
+    "wheelFL": {
+      "x": 211.84,
+      "y": 183.83052765266,
+      "d": -1.646372880063,
+      "m": [
+        -0.88,
+        2.51,
+        0.43
+      ]
+    },
+    "wheelRLi": {
+      "x": 219.52,
+      "y": 290.7903859045,
+      "d": 2.337058224155,
+      "m": [
+        -0.64,
+        -2.69,
+        0.43
+      ]
+    },
+    "wheelRLo": {
+      "x": 210.56,
+      "y": 290.7903859045,
+      "d": 2.337058224155,
+      "m": [
+        -0.92,
+        -2.69,
+        0.43
+      ]
+    },
+    "wheelFR": {
+      "x": 268.16,
+      "y": 183.83052765266,
+      "d": -1.646372880063,
+      "m": [
+        0.88,
+        2.51,
+        0.43
+      ]
+    },
+    "wheelRRi": {
+      "x": 260.48,
+      "y": 290.7903859045,
+      "d": 2.337058224155,
+      "m": [
+        0.64,
+        -2.69,
+        0.43
+      ]
+    },
+    "wheelRRo": {
+      "x": 269.44,
+      "y": 290.7903859045,
+      "d": 2.337058224155,
+      "m": [
+        0.92,
+        -2.69,
+        0.43
+      ]
+    },
+    "hoodLatch": {
+      "x": 240,
+      "y": 137.854730550696,
+      "d": -1.693992803093,
+      "m": [
+        0,
+        3.47,
+        1.5
+      ]
+    },
+    "hitch": {
+      "x": 240,
+      "y": 330.36531889803,
+      "d": 3.997606601245,
+      "m": [
+        0,
+        -4.757,
+        0.55
+      ]
+    },
+    "seat": {
+      "x": 222.7008,
+      "y": 195.001710241309,
+      "d": -0.079096717451,
+      "m": [
+        -0.5406,
+        1.085,
+        1.17
+      ]
+    },
+    "drive": {
+      "x": 187.52,
+      "y": 223.682414191683,
+      "d": -0.831158220784,
+      "m": [
+        -1.64,
+        1.085,
+        0
+      ]
+    }
+  },
+  "builds": {
+    "coastal": {
+      "sidecar": "coastal.gameplay.json",
+      "dims": {
+        "loa_m": 8.45,
+        "width_over_fenders_m": 2.48,
+        "width_over_mirrors_m": 2.68,
+        "height_m": 3.72,
+        "wheelbase_m": 5.2,
+        "wheels": 6,
+        "mass_kg": 6130,
+        "payload_kg": 5300,
+        "collider_bbox": {
+          "x": [
+            -1.24,
+            1.24
+          ],
+          "y": [
+            -4.81,
+            3.64
+          ],
+          "z": [
+            0,
+            3.72
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            742,
+            813
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.02,
+            1.84,
+            0.78
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            908,
+            979
+          ],
+          "axis": "z",
+          "pivot": [
+            1.02,
+            1.84,
+            0.78
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "slide",
+          "parent": "body",
+          "faces": [
+            1270,
+            1287
+          ],
+          "delta": [
+            0.08,
+            -1.21,
+            0
+          ],
+          "pop": 0.18,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnL",
+          "parent": "body",
+          "faces": [
+            1444,
+            1487
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.057,
+            -4.65,
+            1.16
+          ],
+          "degrees": -103,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnR",
+          "parent": "body",
+          "faces": [
+            1488,
+            1531
+          ],
+          "axis": "z",
+          "pivot": [
+            1.057,
+            -4.65,
+            1.16
+          ],
+          "degrees": 103,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1654,
+            1787
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.88,
+            2.51,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1788,
+            1943
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.78,
+            -2.69,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1944,
+            2077
+          ],
+          "axis": "x",
+          "pivot": [
+            0.88,
+            2.51,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            2078,
+            2233
+          ],
+          "axis": "x",
+          "pivot": [
+            0.78,
+            -2.69,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    },
+    "overnight": {
+      "sidecar": "overnight.gameplay.json",
+      "dims": {
+        "loa_m": 8.45,
+        "width_over_fenders_m": 2.48,
+        "width_over_mirrors_m": 2.68,
+        "height_m": 3.72,
+        "wheelbase_m": 5.2,
+        "wheels": 6,
+        "mass_kg": 6250,
+        "payload_kg": 5180,
+        "collider_bbox": {
+          "x": [
+            -1.24,
+            1.24
+          ],
+          "y": [
+            -4.81,
+            3.64
+          ],
+          "z": [
+            0,
+            3.72
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            742,
+            813
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.02,
+            1.84,
+            0.78
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            908,
+            979
+          ],
+          "axis": "z",
+          "pivot": [
+            1.02,
+            1.84,
+            0.78
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "slide",
+          "parent": "body",
+          "faces": [
+            1270,
+            1287
+          ],
+          "delta": [
+            0.08,
+            -1.21,
+            0
+          ],
+          "pop": 0.18,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnL",
+          "parent": "body",
+          "faces": [
+            1444,
+            1487
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.057,
+            -4.65,
+            1.16
+          ],
+          "degrees": -103,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnR",
+          "parent": "body",
+          "faces": [
+            1488,
+            1531
+          ],
+          "axis": "z",
+          "pivot": [
+            1.057,
+            -4.65,
+            1.16
+          ],
+          "degrees": 103,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1706,
+            1839
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.88,
+            2.51,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1840,
+            1995
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.78,
+            -2.69,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1996,
+            2129
+          ],
+          "axis": "x",
+          "pivot": [
+            0.88,
+            2.51,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            2130,
+            2285
+          ],
+          "axis": "x",
+          "pivot": [
+            0.78,
+            -2.69,
+            0.43
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    }
+  },
+  "sidecar": "coastal.gameplay.json",
+  "reference": "ConvBoxIso",
+  "sheets": {
+    "day": {
+      "cols": 4,
+      "cell": [
+        374,
+        301
+      ],
+      "pivot": [
+        187,
+        205
+      ],
+      "frames": [
+        [
+          0,
+          {}
+        ],
+        [
+          1,
+          {}
+        ],
+        [
+          2,
+          {}
+        ],
+        [
+          3,
+          {}
+        ],
+        [
+          4,
+          {}
+        ],
+        [
+          5,
+          {}
+        ],
+        [
+          6,
+          {}
+        ],
+        [
+          7,
+          {}
+        ],
+        [
+          0,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          1,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          2,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          4,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          6,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          7,
+          {
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "coastal"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "coastal"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "coastal",
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "coastal",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "overnight"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "overnight"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "overnight",
+            "dL": 1,
+            "dR": 1,
+            "slide": 1,
+            "barnL": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "overnight",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "fish"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "fish"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "reference": "ConvBoxIso"
+          }
+        ]
+      ]
+    },
+    "night": {
+      "cols": 4,
+      "cell": [
+        318,
+        284
+      ],
+      "pivot": [
+        159,
+        188
+      ],
+      "frames": [
+        [
+          0,
+          {
+            "night": true
+          }
+        ],
+        [
+          1,
+          {
+            "night": true
+          }
+        ],
+        [
+          2,
+          {
+            "night": true
+          }
+        ],
+        [
+          3,
+          {
+            "night": true
+          }
+        ],
+        [
+          4,
+          {
+            "night": true
+          }
+        ],
+        [
+          5,
+          {
+            "night": true
+          }
+        ],
+        [
+          6,
+          {
+            "night": true
+          }
+        ],
+        [
+          7,
+          {
+            "night": true
+          }
+        ]
+      ]
+    }
+  },
+  "painted_bbox": {
+    "N": [
+      197,
+      136,
+      282,
+      336
+    ],
+    "NE": [
+      131,
+      131,
+      371,
+      313
+    ],
+    "E": [
+      123,
+      133,
+      393,
+      266
+    ],
+    "SE": [
+      131,
+      74,
+      371,
+      305
+    ],
+    "S": [
+      197,
+      63,
+      282,
+      310
+    ],
+    "SW": [
+      108,
+      74,
+      348,
+      305
+    ],
+    "W": [
+      86,
+      133,
+      356,
+      266
+    ],
+    "NW": [
+      108,
+      131,
+      348,
+      316
+    ]
+  }
+}

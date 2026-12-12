@@ -1,0 +1,1206 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.banks_boom",
+  "rig": "road-fleet-kit-2/crane/craneIsoRig.js",
+  "sidecar": "road-fleet-kit-2/crane/boom.gameplay.json",
+  "exportSymbol": "CraneIso",
+  "pick": "boom",
+  "variant": "boom",
+  "kind": "road_vehicle",
+  "label": "Island crane truck",
+  "derivedFromRigSha256": "a474ad12f6c0473f9afdeac9c141350657c8e20c866d9a666b37f0f649484e4c",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "axes": "+x curb side, +y nose, +z up",
+    "origin": "road at z=0"
+  },
+  "BODY": {
+    "loa_m": 8.146,
+    "width_over_fenders_m": 2.505,
+    "width_over_mirrors_m": 2.68,
+    "height_m": 3.19,
+    "wheelbase_m": 5.053,
+    "wheels": 6,
+    "mass_kg": 6780,
+    "payload_kg": 3890,
+    "collider_bbox": {
+      "x": [
+        -1.2525,
+        1.2525
+      ],
+      "y": [
+        -4.446,
+        3.7
+      ],
+      "z": [
+        0,
+        3.19
+      ]
+    }
+  },
+  "CAB": {
+    "floor": {
+      "z": 0.78,
+      "headroom_m": 1.854
+    },
+    "helm": {
+      "side": "street",
+      "seat_ref": [
+        -0.5406,
+        1.111,
+        1.17
+      ]
+    }
+  },
+  "SEATS": [
+    {
+      "id": "driver",
+      "seat_ref": [
+        -0.5406,
+        1.111,
+        1.17
+      ]
+    }
+  ],
+  "INTERACT": [
+    {
+      "id": "drive",
+      "action": "enter_drive",
+      "at": "driver",
+      "reach_point": [
+        -1.64,
+        1.111,
+        0
+      ]
+    }
+  ],
+  "THRESHOLD": [
+    {
+      "id": "dL",
+      "side": "L",
+      "clear_width_m": 1.01,
+      "sill_z": 0.78,
+      "head_z": 2.634,
+      "clear_height_m": 1.854
+    },
+    {
+      "id": "dR",
+      "side": "R",
+      "clear_width_m": 1.01,
+      "sill_z": 0.78,
+      "head_z": 2.634,
+      "clear_height_m": 1.854
+    }
+  ],
+  "ARTICULATION": [
+    {
+      "param": "dL",
+      "parent": "body",
+      "faces": [
+        742,
+        813
+      ],
+      "axis": "z",
+      "pivot": [
+        -1.02,
+        1.866,
+        0.78
+      ],
+      "degrees": -67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "dR",
+      "parent": "body",
+      "faces": [
+        908,
+        979
+      ],
+      "axis": "z",
+      "pivot": [
+        1.02,
+        1.866,
+        0.78
+      ],
+      "degrees": 67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "lift",
+      "parent": "slew",
+      "faces": [
+        1392,
+        1459
+      ],
+      "axis": "x",
+      "pivot": [
+        0,
+        0.07,
+        2.99
+      ],
+      "degrees": -48,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "slew",
+      "parent": "body",
+      "faces": [
+        1344,
+        1459
+      ],
+      "axis": "z",
+      "pivot": [
+        0,
+        0.07,
+        1.605
+      ],
+      "degrees": 92,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "wFL",
+      "parent": "body",
+      "faces": [
+        1474,
+        1607
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.88,
+        2.536,
+        0.43
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFL",
+      "steers": true
+    },
+    {
+      "param": "wRL",
+      "parent": "body",
+      "faces": [
+        1608,
+        1763
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.78,
+        -2.517,
+        0.43
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRL",
+      "steers": false
+    },
+    {
+      "param": "wFR",
+      "parent": "body",
+      "faces": [
+        1764,
+        1897
+      ],
+      "axis": "x",
+      "pivot": [
+        0.88,
+        2.536,
+        0.43
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFR",
+      "steers": true
+    },
+    {
+      "param": "wRR",
+      "parent": "body",
+      "faces": [
+        1898,
+        2053
+      ],
+      "axis": "x",
+      "pivot": [
+        0.78,
+        -2.517,
+        0.43
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRR",
+      "steers": false
+    }
+  ],
+  "WHEELS": {
+    "radius_m": 0.43,
+    "tire_width_m": 0.25,
+    "axles": {
+      "front_y": 2.536,
+      "rear_y": -2.517,
+      "stations_y": [
+        2.536,
+        -2.517
+      ],
+      "wheelbase_m": 5.053
+    },
+    "list": [
+      {
+        "id": "FL",
+        "pos": [
+          -0.88,
+          2.536,
+          0.43
+        ],
+        "role": "steer",
+        "roll": "wFL"
+      },
+      {
+        "id": "RLi",
+        "pos": [
+          -0.64,
+          -2.517,
+          0.43
+        ],
+        "role": "dual_inner",
+        "roll": "wRL"
+      },
+      {
+        "id": "RLo",
+        "pos": [
+          -0.92,
+          -2.517,
+          0.43
+        ],
+        "role": "dual_outer",
+        "roll": "wRL"
+      },
+      {
+        "id": "FR",
+        "pos": [
+          0.88,
+          2.536,
+          0.43
+        ],
+        "role": "steer",
+        "roll": "wFR"
+      },
+      {
+        "id": "RRi",
+        "pos": [
+          0.64,
+          -2.517,
+          0.43
+        ],
+        "role": "dual_inner",
+        "roll": "wRR"
+      },
+      {
+        "id": "RRo",
+        "pos": [
+          0.92,
+          -2.517,
+          0.43
+        ],
+        "role": "dual_outer",
+        "roll": "wRR"
+      }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [
+      -1,
+      1
+    ],
+    "sense": "+1 left",
+    "track_m": 1.76,
+    "max_deg": {
+      "inner": 32,
+      "outer": 27.16588657565
+    },
+    "radius_rear_centre_m": 8.966490375244,
+    "radius_outer_tyre_centre_m": 11.067347546263
+  },
+  "SUSPENSION": {
+    "input_range": [
+      -1,
+      1
+    ],
+    "travel_m": {
+      "front": 0.09,
+      "rear": 0.11
+    },
+    "applies_to": "body only, positive compresses"
+  },
+  "TOW": {
+    "hitch": {
+      "id": "hitch_rear",
+      "type": "receiver_ball",
+      "default": true,
+      "coupling_point": [
+        0,
+        -4.393,
+        0.55
+      ],
+      "ball_top_z": 0.6,
+      "receiver": {
+        "x": [
+          -0.11,
+          0.11
+        ],
+        "y": [
+          -4.406,
+          -4.186
+        ],
+        "z": [
+          0.41,
+          0.52
+        ]
+      }
+    },
+    "max_kg": 2400,
+    "front_hooks": []
+  },
+  "LIGHTS": {
+    "lenses": [
+      {
+        "lens": "tail",
+        "pos": [
+          -0.75,
+          -4.351,
+          0.596
+        ],
+        "size": [
+          0.19,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 192
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.59,
+          -4.351,
+          0.596
+        ],
+        "size": [
+          0.09,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 198
+      },
+      {
+        "lens": "tail",
+        "pos": [
+          0.75,
+          -4.351,
+          0.596
+        ],
+        "size": [
+          0.19,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 204
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.59,
+          -4.351,
+          0.596
+        ],
+        "size": [
+          0.09,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 210
+      },
+      {
+        "lens": "head",
+        "pos": [
+          -0.88265,
+          3.607,
+          1.338
+        ],
+        "size": [
+          0.4597,
+          0.035,
+          0.153
+        ],
+        "parent": "body",
+        "face": 448
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -1.1525,
+          3.607,
+          1.325
+        ],
+        "size": [
+          0.074,
+          0.042,
+          0.182
+        ],
+        "parent": "body",
+        "face": 454
+      },
+      {
+        "lens": "head",
+        "pos": [
+          0.88265,
+          3.607,
+          1.338
+        ],
+        "size": [
+          0.4597,
+          0.035,
+          0.153
+        ],
+        "parent": "body",
+        "face": 472
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          1.1525,
+          3.607,
+          1.325
+        ],
+        "size": [
+          0.074,
+          0.042,
+          0.182
+        ],
+        "parent": "body",
+        "face": 478
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.8,
+          1.623,
+          2.747
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 550
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.27,
+          1.623,
+          2.747
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 556
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0,
+          1.623,
+          2.747
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 562
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.27,
+          1.623,
+          2.747
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 568
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.8,
+          1.623,
+          2.747
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 574
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -1.226,
+          -4.111,
+          1.099
+        ],
+        "size": [
+          0.05,
+          0.11,
+          0.07
+        ],
+        "parent": "body",
+        "face": 1206
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -1.226,
+          0.459,
+          1.099
+        ],
+        "size": [
+          0.05,
+          0.11,
+          0.07
+        ],
+        "parent": "body",
+        "face": 1212
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          1.226,
+          -4.111,
+          1.099
+        ],
+        "size": [
+          0.05,
+          0.11,
+          0.07
+        ],
+        "parent": "body",
+        "face": 1266
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          1.226,
+          0.459,
+          1.099
+        ],
+        "size": [
+          0.05,
+          0.11,
+          0.07
+        ],
+        "parent": "body",
+        "face": 1272
+      }
+    ],
+    "world_light_emitters": []
+  },
+  "LETTERING": {
+    "company": "Banks Island Supply",
+    "paint": "supply",
+    "quads": [
+      {
+        "face": 1466,
+        "side": "L",
+        "parent": "body"
+      },
+      {
+        "face": 1473,
+        "side": "R",
+        "parent": "body"
+      }
+    ]
+  },
+  "CARGO": {
+    "floor": {
+      "polygon": [
+        [
+          -1.201,
+          -4.231
+        ],
+        [
+          1.201,
+          -4.231
+        ],
+        [
+          1.201,
+          -0.48
+        ],
+        [
+          -1.201,
+          -0.48
+        ]
+      ],
+      "size_m": [
+        2.402,
+        3.751
+      ],
+      "z": 1.169,
+      "load_height_m": 1.169
+    },
+    "clear_height_m": 0.88,
+    "deck_height_m": 1.169,
+    "openings": []
+  },
+  "cargo": {
+    "payloadKg": 3890,
+    "basis": "Proposed body rating in kg, including containers and tare",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.536
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -2.517
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.banks_boom_boom",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -1.201,
+            -4.231
+          ],
+          [
+            1.201,
+            -4.231
+          ],
+          [
+            1.201,
+            -0.48
+          ],
+          [
+            -1.201,
+            -0.48
+          ]
+        ],
+        "z": 1.169,
+        "clearHeight": 0.88,
+        "tieDowns": [
+          {
+            "x": -1.201,
+            "y": -4.231,
+            "z": 1.169
+          },
+          {
+            "x": 1.201,
+            "y": -4.231,
+            "z": 1.169
+          },
+          {
+            "x": 1.201,
+            "y": -0.48,
+            "z": 1.169
+          },
+          {
+            "x": -1.201,
+            "y": -0.48,
+            "z": 1.169
+          }
+        ],
+        "loose": {
+          "kg": 3890,
+          "litres": 6342
+        },
+        "palletSlots": [
+          {
+            "id": "slot.banks_boom_boom_p0",
+            "anchor": {
+              "x": -0.518,
+              "y": -1.0995,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c0",
+              "slot.banks_boom_boom_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_p1",
+            "anchor": {
+              "x": 0.518,
+              "y": -1.0995,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c1",
+              "slot.banks_boom_boom_c3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_p2",
+            "anchor": {
+              "x": -0.518,
+              "y": -2.3385,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c2",
+              "slot.banks_boom_boom_c4",
+              "slot.banks_boom_boom_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_p3",
+            "anchor": {
+              "x": 0.518,
+              "y": -2.3385,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c3",
+              "slot.banks_boom_boom_c5",
+              "slot.banks_boom_boom_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_p4",
+            "anchor": {
+              "x": -0.518,
+              "y": -3.5775,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c6",
+              "slot.banks_boom_boom_c8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_p5",
+            "anchor": {
+              "x": 0.518,
+              "y": -3.5775,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 1.016,
+            "depth": 1.219,
+            "accepts": [
+              "pallet.gma"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_c7",
+              "slot.banks_boom_boom_c9"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "id": "slot.banks_boom_boom_c0",
+            "anchor": {
+              "x": -0.48,
+              "y": -0.815,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p0"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c1",
+            "anchor": {
+              "x": 0.48,
+              "y": -0.815,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p1"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c2",
+            "anchor": {
+              "x": -0.48,
+              "y": -1.485,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p0",
+              "slot.banks_boom_boom_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c3",
+            "anchor": {
+              "x": 0.48,
+              "y": -1.485,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p1",
+              "slot.banks_boom_boom_p3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c4",
+            "anchor": {
+              "x": -0.48,
+              "y": -2.155,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c5",
+            "anchor": {
+              "x": 0.48,
+              "y": -2.155,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c6",
+            "anchor": {
+              "x": -0.48,
+              "y": -2.825,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p2",
+              "slot.banks_boom_boom_p4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c7",
+            "anchor": {
+              "x": 0.48,
+              "y": -2.825,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p3",
+              "slot.banks_boom_boom_p5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c8",
+            "anchor": {
+              "x": -0.48,
+              "y": -3.495,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "id": "slot.banks_boom_boom_c9",
+            "anchor": {
+              "x": 0.48,
+              "y": -3.495,
+              "z": 1.169
+            },
+            "heading": 0,
+            "access": "access.banks_boom_boom_rear",
+            "side": "rear",
+            "width": 0.94,
+            "depth": 0.65,
+            "accepts": [
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.banks_boom_boom_p5"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.banks_boom_boom_rear",
+            "action": "storage",
+            "label": "Island crane truck",
+            "prompt": "Load from rear",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -4.231,
+              "z": 1.169
+            },
+            "reach": {
+              "x": 0,
+              "y": -5.226,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 2.402,
+            "height": 0.88,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": {
+              "slot": "slot.banks_boom_boom_p0",
+              "from": {
+                "x": -0.518,
+                "y": -6.446,
+                "z": 0
+              },
+              "to": {
+                "x": -0.518,
+                "y": -3.161,
+                "z": 1.249
+              },
+              "visible_facings": [
+                "N",
+                "NE",
+                "NW"
+              ],
+              "transfer": "relay"
+            }
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "crane": {
+        "slewPivot": [
+          0,
+          0.07,
+          1.605
+        ],
+        "stowedClearance": 0.88,
+        "hook": "pinned for transport"
+      }
+    }
+  },
+  "_excluded": {
+    "loads": "Separate shared artwork",
+    "physics": "No drive or tow simulation"
+  },
+  "_confirm": {
+    "ratings": "Author estimates for mass, payload and towing. Confirm before import."
+  }
+}

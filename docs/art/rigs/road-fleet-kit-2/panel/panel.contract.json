@@ -1,0 +1,916 @@
+{
+  "kit": "road-fleet-kit-2/panel",
+  "rig": "panelIsoRig.js",
+  "exportSymbol": "PanelIso",
+  "body": "creek_panel",
+  "label": "Low roof panel van",
+  "kind": "road_vehicle",
+  "rigSha256": "4c8081a4ab76cc42651fbd05d9b21cacb572e035ede5d03c17e4e33c0e1faf8d",
+  "bake": {
+    "scale_px_per_m": 32,
+    "cell": {
+      "W": 480,
+      "H": 416
+    },
+    "pivot": {
+      "x": 240,
+      "y": 246
+    },
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45,
+      "projection": "orthographic from south, flat facets"
+    },
+    "keyline": {
+      "default": false
+    }
+  },
+  "paints": [
+    "white",
+    "red",
+    "blue",
+    "greyShingle",
+    "chandler"
+  ],
+  "anchors": {
+    "wheelFL": {
+      "x": 214.24,
+      "y": 199.974767191262,
+      "d": -1.182027968395,
+      "m": [
+        -0.805,
+        1.83,
+        0.342
+      ]
+    },
+    "wheelRL": {
+      "x": 214.144,
+      "y": 267.236062668862,
+      "d": 1.322937360604,
+      "m": [
+        -0.808,
+        -1.44,
+        0.342
+      ]
+    },
+    "wheelFR": {
+      "x": 265.76,
+      "y": 199.974767191262,
+      "d": -1.182027968395,
+      "m": [
+        0.805,
+        1.83,
+        0.342
+      ]
+    },
+    "wheelRR": {
+      "x": 265.856,
+      "y": 267.236062668862,
+      "d": 1.322937360604,
+      "m": [
+        0.808,
+        -1.44,
+        0.342
+      ]
+    },
+    "hoodLatch": {
+      "x": 240,
+      "y": 166.955708535291,
+      "d": -1.216937749908,
+      "m": [
+        0,
+        2.52,
+        1.11
+      ]
+    },
+    "hitch": {
+      "x": 240,
+      "y": 289.345238438186,
+      "d": 2.423252753422,
+      "m": [
+        0,
+        -2.727,
+        0.52
+      ]
+    },
+    "seat": {
+      "x": 223.3792,
+      "y": 214.532705373153,
+      "d": 0.18156530997,
+      "m": [
+        -0.5194,
+        0.493,
+        0.87
+      ]
+    },
+    "drive": {
+      "x": 188.8,
+      "y": 235.859382669585,
+      "d": -0.377659910458,
+      "m": [
+        -1.6,
+        0.493,
+        0
+      ]
+    }
+  },
+  "builds": {
+    "blind": {
+      "sidecar": "blind.gameplay.json",
+      "dims": {
+        "loa_m": 5.47,
+        "width_over_fenders_m": 2.07,
+        "width_over_mirrors_m": 2.6,
+        "height_m": 2.11,
+        "wheelbase_m": 3.27,
+        "wheels": 4,
+        "mass_kg": 2180,
+        "payload_kg": 1100,
+        "collider_bbox": {
+          "x": [
+            -1.035,
+            1.035
+          ],
+          "y": [
+            -2.78,
+            2.69
+          ],
+          "z": [
+            0,
+            2.11
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            658,
+            729
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.98,
+            1.248,
+            0.48
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            818,
+            889
+          ],
+          "axis": "z",
+          "pivot": [
+            0.98,
+            1.248,
+            0.48
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnL",
+          "parent": "body",
+          "faces": [
+            1186,
+            1209
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.875,
+            -2.63,
+            0.585
+          ],
+          "degrees": -104,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "slide",
+          "parent": "body",
+          "faces": [
+            1336,
+            1365
+          ],
+          "delta": [
+            0.152,
+            -0.96,
+            0
+          ],
+          "pop": 0.18,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnR",
+          "parent": "body",
+          "faces": [
+            1396,
+            1419
+          ],
+          "axis": "z",
+          "pivot": [
+            0.875,
+            -2.63,
+            0.585
+          ],
+          "degrees": 104,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1484,
+            1617
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.805,
+            1.83,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1618,
+            1751
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.808,
+            -1.44,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1752,
+            1885
+          ],
+          "axis": "x",
+          "pivot": [
+            0.805,
+            1.83,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            1886,
+            2019
+          ],
+          "axis": "x",
+          "pivot": [
+            0.808,
+            -1.44,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    },
+    "glazed": {
+      "sidecar": "glazed.gameplay.json",
+      "dims": {
+        "loa_m": 5.47,
+        "width_over_fenders_m": 2.07,
+        "width_over_mirrors_m": 2.6,
+        "height_m": 2.11,
+        "wheelbase_m": 3.27,
+        "wheels": 4,
+        "mass_kg": 2210,
+        "payload_kg": 1070,
+        "collider_bbox": {
+          "x": [
+            -1.035,
+            1.035
+          ],
+          "y": [
+            -2.78,
+            2.69
+          ],
+          "z": [
+            0,
+            2.11
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            658,
+            729
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.98,
+            1.248,
+            0.48
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            818,
+            889
+          ],
+          "axis": "z",
+          "pivot": [
+            0.98,
+            1.248,
+            0.48
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnL",
+          "parent": "body",
+          "faces": [
+            1186,
+            1215
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.875,
+            -2.63,
+            0.585
+          ],
+          "degrees": -104,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "slide",
+          "parent": "body",
+          "faces": [
+            1342,
+            1383
+          ],
+          "delta": [
+            0.152,
+            -0.96,
+            0
+          ],
+          "pop": 0.18,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "barnR",
+          "parent": "body",
+          "faces": [
+            1414,
+            1443
+          ],
+          "axis": "z",
+          "pivot": [
+            0.875,
+            -2.63,
+            0.585
+          ],
+          "degrees": 104,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1508,
+            1641
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.805,
+            1.83,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1642,
+            1775
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.808,
+            -1.44,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1776,
+            1909
+          ],
+          "axis": "x",
+          "pivot": [
+            0.805,
+            1.83,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            1910,
+            2043
+          ],
+          "axis": "x",
+          "pivot": [
+            0.808,
+            -1.44,
+            0.342
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    }
+  },
+  "sidecar": "blind.gameplay.json",
+  "reference": "VanIso",
+  "sheets": {
+    "day": {
+      "cols": 4,
+      "cell": [
+        232,
+        188
+      ],
+      "pivot": [
+        116,
+        126
+      ],
+      "frames": [
+        [
+          0,
+          {}
+        ],
+        [
+          1,
+          {}
+        ],
+        [
+          2,
+          {}
+        ],
+        [
+          3,
+          {}
+        ],
+        [
+          4,
+          {}
+        ],
+        [
+          5,
+          {}
+        ],
+        [
+          6,
+          {}
+        ],
+        [
+          7,
+          {}
+        ],
+        [
+          0,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          1,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          2,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          4,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          6,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          7,
+          {
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "blind"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "blind"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "blind",
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "blind",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "glazed"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "glazed"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "glazed",
+            "dL": 1,
+            "dR": 1,
+            "barnL": 1,
+            "slide": 1,
+            "barnR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "glazed",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "chandler"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "chandler"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "reference": "VanIso"
+          }
+        ]
+      ]
+    },
+    "night": {
+      "cols": 4,
+      "cell": [
+        188,
+        163
+      ],
+      "pivot": [
+        94,
+        109
+      ],
+      "frames": [
+        [
+          0,
+          {
+            "night": true
+          }
+        ],
+        [
+          1,
+          {
+            "night": true
+          }
+        ],
+        [
+          2,
+          {
+            "night": true
+          }
+        ],
+        [
+          3,
+          {
+            "night": true
+          }
+        ],
+        [
+          4,
+          {
+            "night": true
+          }
+        ],
+        [
+          5,
+          {
+            "night": true
+          }
+        ],
+        [
+          6,
+          {
+            "night": true
+          }
+        ],
+        [
+          7,
+          {
+            "night": true
+          }
+        ]
+      ]
+    }
+  },
+  "painted_bbox": {
+    "N": [
+      198,
+      164,
+      281,
+      294
+    ],
+    "NE": [
+      157,
+      167,
+      321,
+      285
+    ],
+    "E": [
+      154,
+      175,
+      328,
+      264
+    ],
+    "SE": [
+      157,
+      144,
+      321,
+      290
+    ],
+    "S": [
+      198,
+      142,
+      281,
+      292
+    ],
+    "SW": [
+      158,
+      144,
+      322,
+      290
+    ],
+    "W": [
+      151,
+      176,
+      325,
+      264
+    ],
+    "NW": [
+      158,
+      167,
+      322,
+      286
+    ]
+  }
+}

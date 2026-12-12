@@ -1,0 +1,890 @@
+{
+  "kit": "road-fleet-kit-2/oil",
+  "rig": "oilIsoRig.js",
+  "exportSymbol": "OilIso",
+  "body": "ironbound_oil",
+  "label": "Island oil delivery",
+  "kind": "road_vehicle",
+  "rigSha256": "e62a00d71c52d0e918ab9f9595abe83a9170284234445c285fe1d8a4ae7e4853",
+  "bake": {
+    "scale_px_per_m": 32,
+    "cell": {
+      "W": 480,
+      "H": 416
+    },
+    "pivot": {
+      "x": 240,
+      "y": 246
+    },
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45,
+      "projection": "orthographic from south, flat facets"
+    },
+    "keyline": {
+      "default": false
+    }
+  },
+  "paints": [
+    "white",
+    "red",
+    "blue",
+    "greyShingle",
+    "fuel"
+  ],
+  "anchors": {
+    "wheelFL": {
+      "x": 212,
+      "y": 188.164989154272,
+      "d": -1.498949079927,
+      "m": [
+        -0.875,
+        2.31,
+        0.421
+      ]
+    },
+    "wheelRLi": {
+      "x": 219.52,
+      "y": 275.584104071641,
+      "d": 1.756739803329,
+      "m": [
+        -0.64,
+        -1.94,
+        0.421
+      ]
+    },
+    "wheelRLo": {
+      "x": 210.56,
+      "y": 275.584104071641,
+      "d": 1.756739803329,
+      "m": [
+        -0.92,
+        -1.94,
+        0.421
+      ]
+    },
+    "wheelFR": {
+      "x": 268,
+      "y": 188.164989154272,
+      "d": -1.498949079927,
+      "m": [
+        0.875,
+        2.31,
+        0.421
+      ]
+    },
+    "wheelRRi": {
+      "x": 260.48,
+      "y": 275.584104071641,
+      "d": 1.756739803329,
+      "m": [
+        0.64,
+        -1.94,
+        0.421
+      ]
+    },
+    "wheelRRo": {
+      "x": 269.44,
+      "y": 275.584104071641,
+      "d": 1.756739803329,
+      "m": [
+        0.92,
+        -1.94,
+        0.421
+      ]
+    },
+    "hoodLatch": {
+      "x": 240,
+      "y": 143.614107533487,
+      "d": -1.47950035902,
+      "m": [
+        0,
+        3.19,
+        1.5
+      ]
+    },
+    "hitch": {
+      "x": 240,
+      "y": 312.675803879456,
+      "d": 3.338808380162,
+      "m": [
+        0,
+        -3.897,
+        0.55
+      ]
+    },
+    "seat": {
+      "x": 222.7008,
+      "y": 198.930428111713,
+      "d": 0.067217771185,
+      "m": [
+        -0.5406,
+        0.894,
+        1.17
+      ]
+    },
+    "drive": {
+      "x": 187.52,
+      "y": 227.611132062087,
+      "d": -0.684843732148,
+      "m": [
+        -1.64,
+        0.894,
+        0
+      ]
+    }
+  },
+  "builds": {
+    "oil": {
+      "sidecar": "oil.gameplay.json",
+      "dims": {
+        "loa_m": 7.31,
+        "width_over_fenders_m": 2.42,
+        "width_over_mirrors_m": 2.68,
+        "height_m": 3.07,
+        "wheelbase_m": 4.25,
+        "wheels": 6,
+        "mass_kg": 5280,
+        "payload_kg": 5100,
+        "collider_bbox": {
+          "x": [
+            -1.21,
+            1.21
+          ],
+          "y": [
+            -3.95,
+            3.36
+          ],
+          "z": [
+            0,
+            3.07
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            742,
+            813
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.02,
+            1.649,
+            0.78
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            908,
+            979
+          ],
+          "axis": "z",
+          "pivot": [
+            1.02,
+            1.649,
+            0.78
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "lockerL",
+          "parent": "body",
+          "faces": [
+            1374,
+            1403
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.845,
+            -3.88,
+            1.2
+          ],
+          "degrees": -111,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "lockerR",
+          "parent": "body",
+          "faces": [
+            1422,
+            1451
+          ],
+          "axis": "z",
+          "pivot": [
+            0.845,
+            -3.88,
+            1.2
+          ],
+          "degrees": 111,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1636,
+            1769
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.875,
+            2.31,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1770,
+            1925
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.78,
+            -1.94,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1926,
+            2059
+          ],
+          "axis": "x",
+          "pivot": [
+            0.875,
+            2.31,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            2060,
+            2215
+          ],
+          "axis": "x",
+          "pivot": [
+            0.78,
+            -1.94,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    },
+    "split": {
+      "sidecar": "split.gameplay.json",
+      "dims": {
+        "loa_m": 7.31,
+        "width_over_fenders_m": 2.42,
+        "width_over_mirrors_m": 2.68,
+        "height_m": 3.07,
+        "wheelbase_m": 4.25,
+        "wheels": 6,
+        "mass_kg": 5420,
+        "payload_kg": 4960,
+        "collider_bbox": {
+          "x": [
+            -1.21,
+            1.21
+          ],
+          "y": [
+            -3.95,
+            3.36
+          ],
+          "z": [
+            0,
+            3.07
+          ]
+        }
+      },
+      "articulation": [
+        {
+          "param": "dL",
+          "parent": "body",
+          "faces": [
+            742,
+            813
+          ],
+          "axis": "z",
+          "pivot": [
+            -1.02,
+            1.649,
+            0.78
+          ],
+          "degrees": -67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "dR",
+          "parent": "body",
+          "faces": [
+            908,
+            979
+          ],
+          "axis": "z",
+          "pivot": [
+            1.02,
+            1.649,
+            0.78
+          ],
+          "degrees": 67,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "lockerL",
+          "parent": "body",
+          "faces": [
+            1408,
+            1437
+          ],
+          "axis": "z",
+          "pivot": [
+            -0.845,
+            -3.88,
+            1.2
+          ],
+          "degrees": -111,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "lockerR",
+          "parent": "body",
+          "faces": [
+            1456,
+            1485
+          ],
+          "axis": "z",
+          "pivot": [
+            0.845,
+            -3.88,
+            1.2
+          ],
+          "degrees": 111,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "param": "wFL",
+          "parent": "body",
+          "faces": [
+            1670,
+            1803
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.875,
+            2.31,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFL",
+          "steers": true
+        },
+        {
+          "param": "wRL",
+          "parent": "body",
+          "faces": [
+            1804,
+            1959
+          ],
+          "axis": "x",
+          "pivot": [
+            -0.78,
+            -1.94,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRL",
+          "steers": false
+        },
+        {
+          "param": "wFR",
+          "parent": "body",
+          "faces": [
+            1960,
+            2093
+          ],
+          "axis": "x",
+          "pivot": [
+            0.875,
+            2.31,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wFR",
+          "steers": true
+        },
+        {
+          "param": "wRR",
+          "parent": "body",
+          "faces": [
+            2094,
+            2249
+          ],
+          "axis": "x",
+          "pivot": [
+            0.78,
+            -1.94,
+            0.421
+          ],
+          "degrees": -360,
+          "range": [
+            0,
+            1
+          ],
+          "probe": "wRR",
+          "steers": false
+        }
+      ]
+    }
+  },
+  "sidecar": "oil.gameplay.json",
+  "reference": "ConvBoxIso",
+  "sheets": {
+    "day": {
+      "cols": 4,
+      "cell": [
+        308,
+        269
+      ],
+      "pivot": [
+        154,
+        185
+      ],
+      "frames": [
+        [
+          0,
+          {}
+        ],
+        [
+          1,
+          {}
+        ],
+        [
+          2,
+          {}
+        ],
+        [
+          3,
+          {}
+        ],
+        [
+          4,
+          {}
+        ],
+        [
+          5,
+          {}
+        ],
+        [
+          6,
+          {}
+        ],
+        [
+          7,
+          {}
+        ],
+        [
+          0,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          1,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          2,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          4,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          6,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          7,
+          {
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "oil"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "oil"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "oil",
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "oil",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "variant": "split"
+          }
+        ],
+        [
+          1,
+          {
+            "variant": "split"
+          }
+        ],
+        [
+          7,
+          {
+            "variant": "split",
+            "dL": 1,
+            "dR": 1,
+            "lockerL": 1,
+            "lockerR": 1
+          }
+        ],
+        [
+          5,
+          {
+            "variant": "split",
+            "weather": 1
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "red"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "blue"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "greyShingle"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "fuel"
+          }
+        ],
+        [
+          7,
+          {
+            "paint": "fuel"
+          }
+        ],
+        [
+          3,
+          {
+            "paint": "white"
+          }
+        ],
+        [
+          3,
+          {
+            "reference": "ConvBoxIso"
+          }
+        ]
+      ]
+    },
+    "night": {
+      "cols": 4,
+      "cell": [
+        262,
+        224
+      ],
+      "pivot": [
+        131,
+        146
+      ],
+      "frames": [
+        [
+          0,
+          {
+            "night": true
+          }
+        ],
+        [
+          1,
+          {
+            "night": true
+          }
+        ],
+        [
+          2,
+          {
+            "night": true
+          }
+        ],
+        [
+          3,
+          {
+            "night": true
+          }
+        ],
+        [
+          4,
+          {
+            "night": true
+          }
+        ],
+        [
+          5,
+          {
+            "night": true
+          }
+        ],
+        [
+          6,
+          {
+            "night": true
+          }
+        ],
+        [
+          7,
+          {
+            "night": true
+          }
+        ]
+      ]
+    }
+  },
+  "painted_bbox": {
+    "N": [
+      197,
+      141,
+      282,
+      318
+    ],
+    "NE": [
+      138,
+      145,
+      349,
+      301
+    ],
+    "E": [
+      132,
+      162,
+      365,
+      266
+    ],
+    "SE": [
+      138,
+      119,
+      349,
+      301
+    ],
+    "S": [
+      197,
+      105,
+      282,
+      304
+    ],
+    "SW": [
+      130,
+      119,
+      341,
+      301
+    ],
+    "W": [
+      114,
+      162,
+      347,
+      266
+    ],
+    "NW": [
+      130,
+      145,
+      341,
+      303
+    ]
+  }
+}

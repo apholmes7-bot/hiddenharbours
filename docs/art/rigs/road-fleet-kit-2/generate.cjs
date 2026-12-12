@@ -5,9 +5,11 @@ const read=f=>fs.readFileSync(f,'utf8');
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const dirs=()=>fs.readdirSync('.').filter(d=>fs.existsSync(d+'/body.js'));
 function source(dir){
-  const symbol=dir[0].toUpperCase()+dir.slice(1)+'Iso';
+  const symbol=({fish:'LandingsReeferIso',tractor:'BanksTractorIso'})[dir]||dir[0].toUpperCase()+dir.slice(1)+'Iso';
   const rig=symbol[0].toLowerCase()+symbol.slice(1)+'Rig.js';
-  const text=read('chassis.js').replace('/* MODEL */',read(dir+'/body.js')).replace('root.SYMBOL','root.'+symbol);
+  const body=read(dir+'/body.js');
+  const parts=['freight','van','coupler'].filter(k=>body.includes({freight:'freightBox(',van:'vanShell(',coupler:'fifthWheel('}[k]));
+  const text=read('chassis.js').replace('/* MODEL */',[body,...parts.map(k=>read(k+'.js'))].join('\n')).replace('root.SYMBOL','root.'+symbol);
   const ctx={};vm.compileFunction(text,['globalThis'])(ctx);
   return {r:ctx[symbol],rig,symbol,text};
 }
@@ -49,7 +51,7 @@ function legacy(name){
   return ctx[name];
 }
 module.exports.legacy=legacy;
-const stringify=o=>JSON.stringify(o,(_,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n';
+const stringify=o=>JSON.stringify(o,(_,v)=>typeof v==='number'?+v.toFixed(12):v,2)+'\n';
 if(require.main===module){
   for(const dir of process.argv.length>2?process.argv.slice(2):dirs()){
     const src=source(dir),{r,rig,symbol,text}=src,write=(name,data)=>fs.writeFileSync(dir+'/'+name,data);

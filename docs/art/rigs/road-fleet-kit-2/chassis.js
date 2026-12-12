@@ -85,7 +85,7 @@ function assemble(s){
   const bump=tail+.14, w=g.width/2, arch=r+.115, cowl=axF-arch-.07;
   const belt=floor+(g.light?.77:.86), top=roof-.14;
   const seat=[-c*.53,cowl-.81,floor+.39], way=[-c-.62,seat[1],0];
-  const hitch=[0,tail+.053,g.van?.52:.55], latch=[0,nose-.17,belt-.14];
+  const hitch=g.tandem?[0,-2.3,1.18]:[0,tail+.053,g.van?.52:.55], latch=[0,nose-.17,belt-.14];
   const facts={axes,lamps,lettering,wheels,doors,openings,seat,way,hitch,latch,cowl};
   let group='body';
   function face(mat,v,b=0){F.push({mat,v,b,db:0,group});}
@@ -130,14 +130,16 @@ function assemble(s){
     move(k,{axis,pivot,degrees,range:[0,1]},fn,p=>rotate(p,axis,pivot,value(k)*degrees*rad));
   }
   function slide(k,delta,fn){
-    move(k,{delta,range:[0,1]},fn,p=>add(p,scale(delta,value(k))));
+    const pop=k==='slide'?.18:0, u=value(k);
+    const displacement=pop?[delta[0]*Math.min(1,u/pop),delta[1]*Math.max(0,(u-pop)/(1-pop)),0]:scale(delta,u);
+    move(k,{delta,pop,range:[0,1]},fn,p=>add(p,displacement));
   }
   function lamp(m,x,y,z,X,Y,Z){
     lamps.push({lens:m,pos:[x,y,z],size:[X,Y,Z],parent:group,face:F.length});
     box(m,x-X/2,x+X/2,y-Y/2,y+Y/2,z-Z/2,z+Z/2,1.4);
   }
-  function signs(x,y,Y,z,h){
-    for(const sign of sides){
+  function signs(x,y,Y,z,h,which=sides){
+    for(const sign of which){
       box('trim',sign*(x+.003),sign*(x+.022),y,Y,z,z+h);
       const X=sign*(x+.024);
       lettering.push({face:F.length,side:side(sign),parent:group});
@@ -168,26 +170,32 @@ function assemble(s){
   for(const t of sides){
     box('iron',t*.28,t*.39,bump,nose-.22,.41,.59);
     const y=back-.32;
-    if(!g.van&&!g.light){
+    if(!g.van&&!g.light&&!g.tandem){
       rod('steel',[t*.76,y-.22,.62],[t*.76,y+.22,.62],.24,12);
       for(const d of [-.15,.15])rod('iron',[t*.76,y+d-.02,.62],[t*.76,y+d+.02,.62],.25,12);
     }
-    box('rubber',t*(g.dual?.51:.7),t*(g.dual?1.06:.97),g.rears[g.rears.length-1]-arch-.05,g.rears[g.rears.length-1]-arch,.14,r+.25);
-    box('steel',t*.68,t*.95,g.rears[g.rears.length-1]-arch-.065,g.rears[g.rears.length-1]-arch-.05,.19,.235);
+    box('rubber',t*(g.dual?.51:.7),t*(g.dual?1.06:.97),g.rears[g.rears.length-1]-(g.tandem?r+.014:arch)-.03,g.rears[g.rears.length-1]-(g.tandem?r+.014:arch),.14,r+.25);
+    box('steel',t*.68,t*.95,g.rears[g.rears.length-1]-(g.tandem?r+.014:arch)-.036,g.rears[g.rears.length-1]-(g.tandem?r+.014:arch)-.031,.19,.235);
   }
-  rod('iron',[.31,bump+.6,.36],[.57,bump,.36],.064);
-  rod('steel',[.57,bump,.36],[.6,bump-.08,.36],.07);
-  box('steel',-.87,.87,bump-.03,bump+.12,.51,.68);
-  if(!g.tandem)for(const t of sides)box('iron',t*.27,t*.39,bump+.02,bump+.175,.52,g.support||.97);
-  box('iron',-.11,.11,tail+.04,bump+.12,.41,.52);
-  rod('bright',[0,tail+.053,.48],[0,tail+.053,hitch[2]+.05],.053);
-  box('iron',-.48,-.1,bump-.055,bump,.52,.66);
-  box('enamel',-.45,-.13,bump-.058,bump-.055,.54,.64);
-  for(const t of sides){
-    lamp('tail',t*.75,bump-.045,.596,.19,.05,.11);
-    lamp('amber',t*.59,bump-.045,.596,.09,.05,.11);
+  if(!g.tandem){
+    rod('iron',[.31,bump+.6,.36],[.57,bump,.36],.064);
+    rod('steel',[.57,bump,.36],[.6,bump-.08,.36],.07);
+    box('steel',-.87,.87,bump-.03,bump+.12,.51,.68);
+    for(const t of sides)box('iron',t*.27,t*.39,bump+.02,bump+.175,.52,g.support||g.deckZ||.97);
+    box('iron',-.11,.11,tail+.04,bump+.12,.41,.52);
+    rod('bright',[0,tail+.053,.456],[0,tail+.053,hitch[2]+.05],.053);
+    box('iron',-.48,-.1,bump-.055,bump,.52,.66);
+    box('enamel',-.45,-.13,bump-.058,bump-.055,.54,.64);
+    for(const t of sides){
+      lamp('tail',t*.75,bump-.045,.596,.19,.05,.11);
+      lamp('amber',t*.59,bump-.045,.596,.09,.05,.11);
+    }
+  }else{
+    box('iron',-.42,.42,tail,tail+.17,.51,.74);
+    box('steel',-.21,.21,tail-.001,tail+.014,.53,.696);
+    box('enamel',-.166,.166,tail-.002,tail,.55,.666);
+    for(const t of sides)lamp('tail',t*.31,tail+.023,.622,.147,.051,.117);
   }
-
   // Open wheel wells. The cheeks end outside the tyre's swept half-width.
   function fender(y,hw,high,front=false){
     const half=arch+.045, base=r+.035, rise=r+(front?g.tf:g.tr)+.095;
@@ -208,8 +216,10 @@ function assemble(s){
       }
     }
   }
+  const fenderStart=F.length;
   const hoodZ=Math.max(belt-.13,2*r+g.tf+.205);
   fender(axF,w,hoodZ,true);
+  facts.fenders=[fenderStart,F.length-1];
   const grille=nose-.145, hoodW=c*.77;
   box('iron',-.41,.41,cowl,grille,.53,hoodZ);
   bevel('paint',-hoodW,hoodW,cowl-.04,grille,hoodZ-.11,hoodZ+.065,.075);
@@ -224,6 +234,11 @@ function assemble(s){
   box('steel',-c*.61,c*.61,grille-.01,grille+.04,r+.22,hoodZ);
   box('iron',-c*.56,c*.56,grille+.04,grille+.054,r+.25,hoodZ-.045);
   for(let z=r+.31;z<hoodZ-.08;z+=.128)box('steel',-c*.54,c*.54,grille+.053,grille+.073,z,z+.048);
+  if(g.light){
+    // A shorter grille and wider indicator surrounds distinguish the light chassis.
+    box('paint',-.604,.604,grille+.078,grille+.091,hoodZ-.11,hoodZ+.007);
+    box('steel',-.524,.524,grille+.077,grille+.093,r+.249,r+.318);
+  }
   for(const t of sides){
     box('iron',t*.635*c,t*(w-.055),grille-.015,grille+.039,lightZ-.14,lightZ+.12);
     lamp('head',t*(.64*c+w-.14)/2,grille+.052,lightZ+.013,w-.14-.64*c,.035,.153);
@@ -232,13 +247,13 @@ function assemble(s){
   }
 
   // Cab. A glazed header and sill frame a clear centre, including on the opaque mesh path.
-  const yTop=cowl-.31, cabH=roof-floor, doorBack=cowl-1.115;
+  const yTop=cowl-.31, doorBack=cowl-1.115;
   bevel('paint',-c,c,back,cowl,floor-.12,floor,.05);
   box('iron',-.88,.88,back+.05,cowl-.43,floor,floor+.045);
   box('paint',-c,c,cowl-.06,cowl+.03,floor,belt);
   box('iron',-c+.05,c-.05,cowl-.33,cowl-.04,belt-.2,belt+.03);
   box('paint',-c,c,back,back+.055,floor,belt);
-  box('glass',-c+.08,c-.08,back,back+.034,belt,top);
+  box(g.sleeper?'paint':'glass',-c+.08,c-.08,back,back+.034,belt,top);
   bevel('paint',-c,c,back-.016,yTop+.06,top,roof-.097,.095);
   bevel('paint',-c+.05,c-.05,back+.026,yTop+.022,roof-.097,roof-.053,.11,.4);
   for(const x of [-.8,-.27,0,.27,.8])lamp('amber',x,yTop+.012,roof-.027,.1,.117,.054);
@@ -251,7 +266,18 @@ function assemble(s){
     bar('iron',wind(t*.19,.03),wind(t*.64,.21),.028);
     bar('rubber',wind(t*.36,.14),wind(t*.84,.22),.042);
     box('paint',x-t*.09,x,back,back+.095,floor,top);
-    if(doorBack>back+.1){
+    if(g.cab==='crew'||g.cab==='extended'){
+      const Y=doorBack-.057,A=back+.099,key='dR'+side(t);
+      doors.push({id:key,side:side(t),clear_width_m:Y-A,sill_z:floor,head_z:top,clear_height_m:top-floor});
+      box('paint',x-t*.07,x,Y,doorBack,floor,top);
+      hinge(key,'z',[x,Y,floor],t*64,()=>{
+        box('paint',x-t*.08,x,A,Y-.013,floor,belt);
+        box('trim',x,x+t*.019,A,Y-.019,belt-.19,belt-.092);
+        box('glass',x-t*.063,x,A,Y-.017,belt,top);
+        box('paint',x,x+t*.018,A,A+.072,belt,top);
+        box('iron',x,x+t*.045,A+.119,A+.324,belt-.127,belt-.059);
+      });
+    }else if(doorBack>back+.1){
       box('paint',x-t*.08,x,back+.09,doorBack,floor,belt);
       box(g.sleeper?'paint':'glass',x-t*.055,x,back+.09,doorBack,belt,top);
       if(g.sleeper)box('glass',x,x+t*.027,back+.26,back+.84,belt+.21,top-.15);
@@ -291,9 +317,27 @@ function assemble(s){
     box('steel',x-t*.21,x+t*.14,doorBack-.01,cowl-.03,floor-.23,floor-.157);
     if(floor>.71)box('iron',x-t*.12,x+t*.163,doorBack+.08,cowl-.12,floor-.43,floor-.364);
   }
-  rod('steel',[-c,doorBack-.064,belt-.32],[-c-.054,doorBack-.064,belt-.32],.089);
-  rod('iron',[-c-.056,doorBack-.064,belt-.32],[-c-.073,doorBack-.064,belt-.32],.059);
+  const fillerY=g.cab?back+.045:doorBack-.063;
+  rod('steel',[-c,fillerY,belt-.32],[-c-.054,fillerY,belt-.32],.089);
+  rod('iron',[-c-.056,fillerY,belt-.32],[-c-.073,fillerY,belt-.32],.059);
+  if(!g.light){
+    // Rain visor and cowl vents.
+    bevel('paint',-c,c,yTop-.063,yTop+.167,top-.013,top+.043,.042);
+    for(const t of sides){
+      box('iron',t*.482,t*.712,cowl+.09,cowl+.316,hoodZ+.061,hoodZ+.074);
+      for(let i=0;i<3;i++)box('steel',t*.515,t*.708,cowl+.117+i*.07,cowl+.152+i*.07,hoodZ+.073,hoodZ+.086);
+    }
+  }
+  const startBody=F.length;
   coachwork({g,s,box,bevel,bar,rod,loft,face,hinge,slide,lamp,cargo,opening,signs,deck,fender,facts,move,value});
+  // Cutaway roles are metadata only. Keep these tags out of the hull level namespace.
+  if(facts.cargo){
+    const z=facts.cargo.floor.z;
+    for(let i=startBody;i<F.length;i++){
+      const f=F[i];
+      f.role=f.v.every(p=>p[2]>g.height-.144)?'roof':f.v.some(p=>p[2]>z+.17)?'shell':'cargo';
+    }
+  }
   // Body heave and pitch: exactly rigid, with requested vertical offsets at both axle stations.
   const rear=-s.susR*g.tr, pitch=Math.asin((-s.susF*g.tf-rear)/g.wheelbase);
   if(rear||pitch)for(const f of F) f.v=f.v.map(p=>add(rotate(p,'x',[0,axR,r],pitch),[0,0,rear]));

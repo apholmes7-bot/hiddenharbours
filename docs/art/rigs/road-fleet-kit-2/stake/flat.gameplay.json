@@ -8,7 +8,7 @@
   "variant": "flat",
   "kind": "road_vehicle",
   "label": "Wharf stake truck",
-  "derivedFromRigSha256": "4d8daa78b3c220186dea1930ee4162a9a5093ceb8ce840df70965fad2cc625a1",
+  "derivedFromRigSha256": "12ce0fff0950ea51e3bd42ecf0b37f6b15e43c4ae48f5b9e4f1f7d6b70c5cde8",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -136,8 +136,8 @@
       "param": "wFL",
       "parent": "body",
       "faces": [
-        1330,
-        1463
+        1388,
+        1521
       ],
       "axis": "x",
       "pivot": [
@@ -157,8 +157,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1464,
-        1619
+        1522,
+        1677
       ],
       "axis": "x",
       "pivot": [
@@ -178,8 +178,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1620,
-        1753
+        1678,
+        1811
       ],
       "axis": "x",
       "pivot": [
@@ -199,8 +199,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1754,
-        1909
+        1812,
+        1967
       ],
       "axis": "x",
       "pivot": [
@@ -302,10 +302,10 @@
     "track_m": 1.78,
     "max_deg": {
       "inner": 32,
-      "outer": 26.7692216
+      "outer": 26.769221600079
     },
-    "radius_rear_centre_m": 8.347558905,
-    "radius_outer_tyre_centre_m": 10.346404908
+    "radius_rear_centre_m": 8.347558905331,
+    "radius_outer_tyre_centre_m": 10.346404908444
   },
   "SUSPENSION": {
     "input_range": [
@@ -557,7 +557,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1142
+        "face": 1200
       },
       {
         "lens": "amber",
@@ -572,7 +572,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1148
+        "face": 1206
       },
       {
         "lens": "amber",
@@ -587,7 +587,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1196
+        "face": 1254
       },
       {
         "lens": "amber",
@@ -602,7 +602,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1202
+        "face": 1260
       }
     ],
     "world_light_emitters": []
@@ -612,12 +612,12 @@
     "paint": "supply",
     "quads": [
       {
-        "face": 1322,
+        "face": 1380,
         "side": "L",
         "parent": "body"
       },
       {
-        "face": 1329,
+        "face": 1387,
         "side": "R",
         "parent": "body"
       }

@@ -54,3 +54,4 @@ module.exports=(r,old,write)=>{
   sheet('night',dirs({night:true}),4);
   return {sheets,painted_bbox};
 };
+module.exports.png=png;

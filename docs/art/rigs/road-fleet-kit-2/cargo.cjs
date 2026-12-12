@@ -9,7 +9,7 @@ module.exports=function layout(g,f){
   const c=f.cargo;
   if(!c)return spec;
   const key=g.key+'_'+g.id, poly=c.floor.polygon, z=c.floor.z;
-  const [[,y0],[,],[,y1]]=poly;
+  const y0=poly[0][1],y1=Math.max(...poly.map(p=>p[1]));
   const a=c.reserveFrom??y0,b=c.reserveTo??y1;
   const door=c.openings[0],cover=g.cover||'open', clearHeight=c.clear_height_m??1.65;
   const span=Math.min(c.floor.size_m[0],door?.clear_width_m||Infinity,c.throat||Infinity);

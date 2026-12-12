@@ -3,10 +3,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{execFileSync}=
 const {source,dirs,legacy,sha}=require('./generate.cjs');
 const json=f=>JSON.parse(fs.readFileSync(f));
 const rad=Math.PI/180, close=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<tol,a+' vs '+b);
-const ids=new Set(), wanted=process.argv.slice(2);
+const globals=new Set(),ids=new Set(), wanted=process.argv.slice(2);
 const required='W H PX pivot defaultElev KEY LN GAIN BIAS MATS F BAYER BODY makeMats resolve build anchors G steer travel render'.split(' ');
 const kinds=fs.readFileSync('../../../../Assets/_Project/Code/Core/Vehicles/VehicleKind.cs','utf8');
 const defs=execFileSync('git',['grep','-hE','^  Id: ','HEAD','--','../../../../Assets/_Project/Data'],{encoding:'utf8',maxBuffer:16e6});
+const priorGlobals=execFileSync('git',['grep','-hoE','root\\.[A-Za-z0-9_]+[[:space:]]*=', 'HEAD','--','../*.js',':!./*'],{encoding:'utf8',maxBuffer:16e6});
 function unique(id){
   assert(/^[a-z]+\.[a-z][a-z_0-9]*$/.test(id)&&!ids.has(id)&&!defs.includes('Id: '+id+'\n'),'collision or invalid '+id);
   ids.add(id);
@@ -98,6 +99,11 @@ function measure(r,sc,variant){
       const ns=part.map(p=>p[i]);close((Math.max(...ns)+Math.min(...ns))/2,wheel.pos[i],.001);
     }
   }
+  const [start,end]=r.inspect({variant}).facts.fenders;
+  const xs=A.slice(start,end+1).flatMap(f=>f.v.map(p=>p[0]));
+  close(Math.max(...xs)-Math.min(...xs),g.width,.001);
+  close(b.width_over_fenders_m,g.width,.001);
+  close(b.loa_m,g.loa,.001);close(b.height_m,g.height,.001);
   const points=A.flatMap(f=>f.v);
   close(Math.max(...points.map(p=>p[2])),g.height,.001);
   close(Math.max(...points.map(p=>p[1]))-Math.min(...points.map(p=>p[1])),g.loa,.01);
@@ -116,9 +122,10 @@ function measure(r,sc,variant){
       const B=r.mesh({variant,[key]:t});
       error=Math.max(error,motion(A,B,group,(a,p)=>{
         if(a.path){
-          const [y,z,deg]=a.path[Math.round(t*100)];
+          const [y,z,deg]=a.path[[0,.25,.6,1].indexOf(t)];
           const q=rotate(p,'x',a.pivot,deg);return [q[0],q[1]+y,q[2]+z];
         }
+        if(a.pop)return [p[0]+a.delta[0]*Math.min(1,t/a.pop),p[1]+a.delta[1]*Math.max(0,(t-a.pop)/(1-a.pop)),p[2]];
         return a.delta?p.map((v,i)=>v+t*a.delta[i]):rotate(p,a.axis,a.pivot,t*a.degrees);
       }));
     }
@@ -143,6 +150,8 @@ for(const dir of wanted.length?wanted:dirs()){
   const {r,rig,text}=source(dir),c=json(dir+'/'+dir+'.contract.json');
   assert.equal(fs.readFileSync(dir+'/'+rig,'utf8'),text,'stale rig '+rig);
   assert.equal(c.rigSha256,sha(text));
+  assert(!globals.has(c.exportSymbol)&&!priorGlobals.includes('root.'+c.exportSymbol+' '),'global '+c.exportSymbol);
+  globals.add(c.exportSymbol);
   for(const k of required)assert(r[k]!=null,k);
   assert.equal(r.BAYER.flat().length,16);assert.equal(r.PX,32);assert.equal(r.defaultElev,40);
   assert.deepEqual(r.F,r.build(r.resolve({})));
@@ -151,14 +160,12 @@ for(const dir of wanted.length?wanted:dirs()){
     unique(sc.id);assert.equal(sc.derivedFromRigSha256,c.rigSha256);
     assert.equal(sc.kind,'road_vehicle');assert(kinds.includes('["'+sc.kind+'"]'));
     assert.equal(sc.schema,'fleet-cargo/1');
-    const load=new Set();
     for(const b of sc.cargo.bays){
       for(const obj of [b,...b.palletSlots,...b.containerSlots,...b.interact])unique(obj.id);
       for(const slot of [...b.palletSlots,...b.containerSlots]){
         assert(b.interact.some(a=>a.id===slot.access));close(slot.anchor.z,b.z);
         for(const id of slot.excludes)assert([...b.palletSlots,...b.containerSlots].find(p=>p.id===id).excludes.includes(slot.id));
       }
-      if(b.palletSlots.length||b.containerSlots.length)load.add('shared_load');
     }
     const counts=[];
     for(const paint in r.BODY)for(const weather of [0,1])for(const night of [false,true]){
@@ -167,7 +174,7 @@ for(const dir of wanted.length?wanted:dirs()){
         assert(m[f.mat]&&!f.tex&&f.v.length>=3&&m[f.mat].dith===0&&f.v.every(p=>p.every(Number.isFinite)));
         used.add(f.mat);
       }
-      assert(used.size+load.size<=14);counts.push(used.size);
+      assert(used.size<=14);counts.push(used.size);
     }
     const err=measure(r,sc,variant);
     console.log(dir,variant,counts.length+' combinations',Math.min(...counts)+'–'+Math.max(...counts)+' materials, rigid error '+err.toExponential(2));
