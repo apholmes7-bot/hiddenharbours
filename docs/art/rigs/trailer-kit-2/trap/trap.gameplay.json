@@ -3,7 +3,7 @@
   "exportSymbol": "TrapTrailerIso",
   "kind": "towed_bodies",
   "label": "Lobster pot carrier",
-  "derivedFromRigSha256": "3548d26fffe0ef84fd5e393a85850d3e9f11e10c3bf52c2be31137feef7948dc",
+  "derivedFromRigSha256": "7f9fde0ddbe3d942b31fb4cbc5a5fbb8282b1f10c32719ea74b88877eebd3327",
   "variant": "trap",
   "cargo_schema": "fleet-cargo/1",
   "frame": {
@@ -43,7 +43,7 @@
       "BODY": {
         "loa_m": 5.346818674,
         "width_m": 2.5535,
-        "height_m": 2.578,
+        "height_m": 3.293,
         "deck_z": 0.91,
         "axles_y": [
           -0.41375
@@ -62,7 +62,7 @@
           ],
           "z": [
             0,
-            2.578
+            3.293
           ]
         }
       },
@@ -84,7 +84,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -103,7 +108,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -122,7 +132,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -141,7 +156,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -160,7 +180,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -179,7 +204,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -446,7 +476,7 @@
               ]
             ],
             "z": 0.91,
-            "clearHeight": 1.65,
+            "clearHeight": 2.31,
             "tieDowns": [
               {
                 "x": -1.22,
@@ -568,7 +598,7 @@
                 "side": "rear",
                 "kind": "open",
                 "width": 2.34,
-                "height": 1.65,
+                "height": 2.31,
                 "visible_facings": [
                   "N",
                   "NE",
@@ -618,9 +648,92 @@
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
           "potRack": {
             "load": "trap.lobster",
-            "high": 3,
-            "step": 0.51,
-            "mode": "Dedicated rack only. Exclude every other booking. General slots remain single tier."
+            "normal": 4,
+            "high": 5,
+            "unitKg": 32,
+            "massIsAssumption": true,
+            "def": "Assets/_Project/Data/Traps/LobsterTrap.asset",
+            "height": 0.51,
+            "step": 0.44,
+            "runnerM": 0.07,
+            "mode": "Restrained rack only. Keep the bay exclusive. Ordinary slots are single tier.",
+            "prototype": "Five full tiers exceed payload. Use the tandem for 50.",
+            "tareParts": [
+              {
+                "part": "running gear",
+                "kg": 120,
+                "z": 0.31
+              },
+              {
+                "part": "frame and deck",
+                "kg": 380,
+                "z": 0.81
+              },
+              {
+                "part": "rack and restraint",
+                "kg": 90,
+                "z": 2.045
+              }
+            ],
+            "tareZ": 0.896694915,
+            "cases": [
+              {
+                "tiers": 4,
+                "slots": [
+                  "slot.trailer_trap_short_pot_1",
+                  "slot.trailer_trap_short_pot_2",
+                  "slot.trailer_trap_short_pot_3",
+                  "slot.trailer_trap_short_pot_4",
+                  "slot.trailer_trap_short_pot_5",
+                  "slot.trailer_trap_short_pot_6",
+                  "slot.trailer_trap_short_pot_7",
+                  "slot.trailer_trap_short_pot_8",
+                  "slot.trailer_trap_short_pot_9",
+                  "slot.trailer_trap_short_pot_10"
+                ],
+                "count": 40,
+                "kg": 1280,
+                "gross": 1870,
+                "stackM": 1.83,
+                "topZ": 2.74,
+                "cargoZ": 1.825,
+                "cgZ": 1.532112299,
+                "hitchKg": 207.777777778,
+                "perAxleKg": 1662.222222222,
+                "liftG": 0.620784202,
+                "marginKg": 140,
+                "withinPayload": true,
+                "use": "normal"
+              },
+              {
+                "tiers": 5,
+                "slots": [
+                  "slot.trailer_trap_short_pot_1",
+                  "slot.trailer_trap_short_pot_2",
+                  "slot.trailer_trap_short_pot_3",
+                  "slot.trailer_trap_short_pot_4",
+                  "slot.trailer_trap_short_pot_5",
+                  "slot.trailer_trap_short_pot_6",
+                  "slot.trailer_trap_short_pot_7",
+                  "slot.trailer_trap_short_pot_8",
+                  "slot.trailer_trap_short_pot_9",
+                  "slot.trailer_trap_short_pot_10"
+                ],
+                "count": 50,
+                "kg": 1600,
+                "gross": 2190,
+                "stackM": 2.27,
+                "topZ": 3.18,
+                "cargoZ": 2.045,
+                "cgZ": 1.735639269,
+                "hitchKg": 243.333333333,
+                "perAxleKg": 1946.666666667,
+                "liftG": 0.547988933,
+                "marginKg": -180,
+                "withinPayload": false,
+                "use": "rejected: over payload"
+              }
+            ]
           }
         }
       },
@@ -649,7 +762,7 @@
       ],
       "rig": "trailer-kit-2/trap/trap.rig.js",
       "sidecar": "trailer-kit-2/trap/trap.gameplay.json",
-      "derivedFromRigSha256": "3548d26fffe0ef84fd5e393a85850d3e9f11e10c3bf52c2be31137feef7948dc"
+      "derivedFromRigSha256": "7f9fde0ddbe3d942b31fb4cbc5a5fbb8282b1f10c32719ea74b88877eebd3327"
     },
     "trap_long": {
       "id": "vehiclemesh.trailer_trap_long",
@@ -660,7 +773,7 @@
       "BODY": {
         "loa_m": 6.806818674,
         "width_m": 2.5535,
-        "height_m": 2.628,
+        "height_m": 3.343,
         "deck_z": 0.96,
         "axles_y": [
           -0.075,
@@ -680,7 +793,7 @@
           ],
           "z": [
             0,
-            2.628
+            3.343
           ]
         }
       },
@@ -702,7 +815,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -721,7 +839,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -740,7 +863,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -759,7 +887,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -778,7 +911,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -797,7 +935,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -1120,7 +1263,7 @@
               ]
             ],
             "z": 0.96,
-            "clearHeight": 1.65,
+            "clearHeight": 2.31,
             "tieDowns": [
               {
                 "x": -1.22,
@@ -1281,7 +1424,7 @@
                 "side": "rear",
                 "kind": "open",
                 "width": 2.34,
-                "height": 1.65,
+                "height": 2.31,
                 "visible_facings": [
                   "N",
                   "NE",
@@ -1332,9 +1475,128 @@
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
           "potRack": {
             "load": "trap.lobster",
-            "high": 3,
-            "step": 0.51,
-            "mode": "Dedicated rack only. Exclude every other booking. General slots remain single tier."
+            "normal": 4,
+            "high": 5,
+            "unitKg": 32,
+            "massIsAssumption": true,
+            "def": "Assets/_Project/Data/Traps/LobsterTrap.asset",
+            "height": 0.51,
+            "step": 0.44,
+            "runnerM": 0.07,
+            "mode": "Restrained rack only. Keep the bay exclusive. Ordinary slots are single tier.",
+            "prototype": "Centre 50 pots on the middle five rows.",
+            "tareParts": [
+              {
+                "part": "running gear",
+                "kg": 240,
+                "z": 0.335
+              },
+              {
+                "part": "frame and deck",
+                "kg": 480,
+                "z": 0.86
+              },
+              {
+                "part": "rack and restraint",
+                "kg": 125,
+                "z": 2.095
+              }
+            ],
+            "tareZ": 0.893579882,
+            "cases": [
+              {
+                "tiers": 4,
+                "slots": [
+                  "slot.trailer_trap_long_pot_1",
+                  "slot.trailer_trap_long_pot_2",
+                  "slot.trailer_trap_long_pot_3",
+                  "slot.trailer_trap_long_pot_4",
+                  "slot.trailer_trap_long_pot_5",
+                  "slot.trailer_trap_long_pot_6",
+                  "slot.trailer_trap_long_pot_7",
+                  "slot.trailer_trap_long_pot_8",
+                  "slot.trailer_trap_long_pot_9",
+                  "slot.trailer_trap_long_pot_10",
+                  "slot.trailer_trap_long_pot_11",
+                  "slot.trailer_trap_long_pot_12",
+                  "slot.trailer_trap_long_pot_13",
+                  "slot.trailer_trap_long_pot_14"
+                ],
+                "count": 56,
+                "kg": 1792,
+                "gross": 2637,
+                "stackM": 1.83,
+                "topZ": 2.79,
+                "cargoZ": 1.875,
+                "cgZ": 1.560513841,
+                "hitchKg": 293,
+                "perAxleKg": 1172,
+                "liftG": 0.609485854,
+                "marginKg": 448,
+                "withinPayload": true,
+                "use": "normal"
+              },
+              {
+                "tiers": 5,
+                "slots": [
+                  "slot.trailer_trap_long_pot_1",
+                  "slot.trailer_trap_long_pot_2",
+                  "slot.trailer_trap_long_pot_3",
+                  "slot.trailer_trap_long_pot_4",
+                  "slot.trailer_trap_long_pot_5",
+                  "slot.trailer_trap_long_pot_6",
+                  "slot.trailer_trap_long_pot_7",
+                  "slot.trailer_trap_long_pot_8",
+                  "slot.trailer_trap_long_pot_9",
+                  "slot.trailer_trap_long_pot_10",
+                  "slot.trailer_trap_long_pot_11",
+                  "slot.trailer_trap_long_pot_12",
+                  "slot.trailer_trap_long_pot_13",
+                  "slot.trailer_trap_long_pot_14"
+                ],
+                "count": 70,
+                "kg": 2240,
+                "gross": 3085,
+                "stackM": 2.27,
+                "topZ": 3.23,
+                "cargoZ": 2.095,
+                "cgZ": 1.765923825,
+                "hitchKg": 342.777777778,
+                "perAxleKg": 1371.111111111,
+                "liftG": 0.538591245,
+                "marginKg": 0,
+                "withinPayload": true,
+                "use": "restrained maximum"
+              },
+              {
+                "tiers": 5,
+                "slots": [
+                  "slot.trailer_trap_long_pot_3",
+                  "slot.trailer_trap_long_pot_4",
+                  "slot.trailer_trap_long_pot_5",
+                  "slot.trailer_trap_long_pot_6",
+                  "slot.trailer_trap_long_pot_7",
+                  "slot.trailer_trap_long_pot_8",
+                  "slot.trailer_trap_long_pot_9",
+                  "slot.trailer_trap_long_pot_10",
+                  "slot.trailer_trap_long_pot_11",
+                  "slot.trailer_trap_long_pot_12"
+                ],
+                "count": 50,
+                "kg": 1600,
+                "gross": 2445,
+                "stackM": 2.27,
+                "topZ": 3.23,
+                "cargoZ": 2.095,
+                "cgZ": 1.679785276,
+                "hitchKg": 271.666666667,
+                "perAxleKg": 1086.666666667,
+                "liftG": 0.566209934,
+                "marginKg": 640,
+                "withinPayload": true,
+                "use": "restrained maximum"
+              }
+            ]
           }
         }
       },
@@ -1363,7 +1625,7 @@
       ],
       "rig": "trailer-kit-2/trap/trap.rig.js",
       "sidecar": "trailer-kit-2/trap/trap.gameplay.json",
-      "derivedFromRigSha256": "3548d26fffe0ef84fd5e393a85850d3e9f11e10c3bf52c2be31137feef7948dc"
+      "derivedFromRigSha256": "7f9fde0ddbe3d942b31fb4cbc5a5fbb8282b1f10c32719ea74b88877eebd3327"
     }
   }
 }

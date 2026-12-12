@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {tow,boat,bounds,project,read}=require('./sources.cjs')
+const {tow,boat,bounds,project,read,gear}=require('./sources.cjs')
 const {minimum}=require('./cradle.cjs')
 const {cargoTypes,intersects}=require('./cargo.cjs')
 const {payload}=require('./proofs.cjs')
@@ -59,6 +59,57 @@ function fit(s,faces){
   })
   return errors
 }
+function checkPots(s,d,mats){
+  const {bays:[bay],extra:{potRack:r}}=d.cargo
+  const {faces,stack}=gear('trap')
+  const slots=bay.containerSlots.filter(q=>q.accepts.includes('trap.lobster'))
+  assert(slots.every(q=>q.stack===1))
+  if(!s.pots){assert.equal(r,undefined);return}
+  assert.equal(r.normal,4);assert.equal(r.high,5)
+  const kg=+read(project+'/Data/Traps/LobsterTrap.asset').match(/^  MassKg: (.+)$/m)[1]
+  assert.equal(r.unitKg,kg)
+  near(r.height,bounds(faces).hi[2]);near(r.step,stack.step_m)
+  near(r.step+stack.contact.floor,r.height)
+  // Below the upper floor only the runners and bottom side laths project.
+  // Clip the lower pot against their footprints to check vertical clearance.
+  const inverse=faces.map(f=>({v:f.v.map(([x,y,z])=>[x,y,-z])}))
+  for(const f of faces){
+    const {lo,hi}=bounds([f])
+    if(lo[2]>=r.runnerM-1e-8)continue
+    const top=-minimum(inverse,lo[0],hi[0],lo[1],hi[1])
+    assert(top<=lo[2]+r.step+1e-7,'nested pot collision')
+  }
+  assert.equal(slots.length,s.axles.length===1?10:14)
+  assert.deepEqual(r.cases.map(c=>c.count),s.axles.length===1?[40,50]:[56,70,50])
+  near(r.tareParts.reduce((n,t)=>n+t.kg,0),s.tare)
+  for(const c of r.cases){
+    const loaded=slots.filter(q=>c.slots.includes(q.id))
+    const groups=payload(s,bay,mats,c)
+    assert.equal(groups.length,c.count+1)
+    assert.equal(c.count,loaded.length*c.tiers)
+    near(c.kg,kg*c.count);near(c.gross,c.kg+s.tare)
+    assert.equal(c.withinPayload,c.kg<=s.payload)
+    assert.equal(c.withinPayload,!(s.axles.length===1&&c.tiers===5))
+    near(c.marginKg,s.payload-c.kg)
+    const restraints=groups.at(-1).faces.map(f=>bounds([f]))
+    const pot=bounds(faces)
+    let momentZ=r.tareParts.reduce((n,t)=>n+t.kg*t.z,0),momentX=0,momentY=0,top=0
+    for(const {offset:[x,y,z]} of groups.slice(0,-1)){
+      assert(loaded.some(q=>Math.abs(q.anchor.x-x)<1e-7&&Math.abs(q.anchor.y-y)<1e-7))
+      momentX+=kg*x;momentY+=kg*y;momentZ+=kg*(z+r.height/2)
+      top=Math.max(top,z+r.height)
+      for(const {lo,hi} of restraints){
+        const p=[x,y,z-bay.z]
+        assert(p.some((v,i)=>v+pot.hi[i]<=lo[i]+1e-7||v+pot.lo[i]>=hi[i]-1e-7),'strap overlap')
+      }
+    }
+    near(top,c.topZ);near(c.stackM,top-bay.z);assert(c.stackM<bay.clearHeight)
+    near(momentX,0);near(momentY,0);near(momentZ,c.gross*c.cgZ,1e-5)
+    near(c.hitchKg+c.perAxleKg*s.axles.length,c.gross)
+    near(c.hitchKg*s.pin+c.perAxleKg*s.axles.reduce((a,b)=>a+b),momentY)
+    near(c.liftG*momentZ,c.perAxleKg*s.axles.length*s.track,1e-5)
+  }
+}
 function booking(s,d){
   const {payloadKg,bays:[bay],axles}=d.cargo
   const [[x0,y0],[x1],[,y1]]=bay.poly
@@ -99,7 +150,9 @@ function booking(s,d){
   const pallets=bay.palletSlots
   group('full pallet grid',pallets,Math.min(s.family==='live_fish'?320:448,Math.floor(payloadKg/pallets.length)))
   group('lobster crates',bay.containerSlots.filter(k=>k.accepts.includes('container.lobster_crate')).slice(0,Math.floor(payloadKg/45)),45)
-  group('pots',bay.containerSlots.filter(k=>k.accepts.includes('trap.lobster')).map(k=>({...k,stack:d.cargo.extra.potRack.high})),32)
+  // Keep rejected visual studies outside the bookable mass scenarios.
+  if(s.pots)for(const c of d.cargo.extra.potRack.cases)if(c.withinPayload)
+    record(c.count+' pots / '+c.tiers+' tiers',c.kg,c.hitchKg-reaction(s.tare,0))
   if(s.boat)record(s.boat,s.cradle.kg,reaction(s.cradle.kg,0))
   if(s.tank)record('water',s.tank,reaction(s.tank,0))
   record('rated loose',payloadKg,reaction(payloadKg,(y0+y1)/2))
@@ -114,6 +167,15 @@ function verify(V,key,d){
   assert.equal(V.PX,32)
   const {faces,axes}=V.assembly(V.resolve(o))
   const counts={},bay=d.cargo.bays[0]
+  checkPots(s,d,V.MATS)
+  if(s.removable){
+    const swap=d.cargo.extra.changeover
+    assert(swap.workshopOnly&&swap.requiresEmpty&&swap.exclusive)
+  }
+  if(s.boat)assert.equal(d.cargo.extra.cradle.specialistDrawingOnly,s.boat==='fast')
+  if(s.family==='curtain')assert(bay.interact.every(a=>a.side==='rear'))
+  for(const q of bay.containerSlots)if(q.accepts.includes('container.lobster_crate'))
+    assert(q.accepts.includes('container.research_hand_pail'))
   let worst_m=0
   for(const rack of (s.removable?[false,true]:[false])){
     const base={...o,rack},asm=V.assembly(V.resolve(base))
@@ -145,7 +207,8 @@ function verify(V,key,d){
   const geometry=rest.map(f=>({...bounds([f]),tag:f.part})).filter(f=>f.hi[2]>bay.z+1e-7)
   for(const slot of [...bay.palletSlots,...bay.containerSlots]){
     const {x,y,z}=slot.anchor,w=slot.width/2,l=slot.depth/2
-    const h=Math.max(...slot.accepts.map(k=>cargoTypes[k][2]*slot.stack))
+    const h=slot.accepts.includes('trap.lobster')?d.cargo.extra.potRack.cases[1].stackM:
+      Math.max(...slot.accepts.map(k=>cargoTypes[k][2]*slot.stack))
     for(const {lo,hi,tag} of geometry)
       if(lo[2]<z+h-1e-7&&lo[0]<x+w-1e-7&&hi[0]>x-w+1e-7&&lo[1]<y+l-1e-7&&hi[1]>y-l+1e-7)
         throw Error(slot.id+' runs into '+tag+' '+lo+' '+hi)
@@ -160,6 +223,7 @@ function verify(V,key,d){
   for(const link of d.COUPLING){
     const t=tow(link.vehicle), opts={...o,tow:link.vehicle}, A=V.anchors(0,opts)
     assert.equal(t.type,link.type)
+    if(link.ratedTowKg==null||link.ratedVerticalKg==null||s.boat==='fast')assert.equal(link.enabled,false)
     const p=A.kingpin||A.coupler
     const world=p.m.map((v,i)=>v+[0,t.pos[1]-s.pin,0][i])
     world.forEach((v,i)=>near(v,t.pos[i],.01))

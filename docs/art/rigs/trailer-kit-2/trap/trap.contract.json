@@ -3,7 +3,7 @@
   "exportSymbol": "TrapTrailerIso",
   "kind": "towed_bodies",
   "label": "Lobster pot carrier",
-  "derivedFromRigSha256": "3548d26fffe0ef84fd5e393a85850d3e9f11e10c3bf52c2be31137feef7948dc",
+  "derivedFromRigSha256": "7f9fde0ddbe3d942b31fb4cbc5a5fbb8282b1f10c32719ea74b88877eebd3327",
   "kit": "trailer-kit-2/trap",
   "bake": {
     "scale_px_per_m": 32,
@@ -103,7 +103,7 @@
       "dims": {
         "loa_m": 5.346818674,
         "width_m": 2.5535,
-        "height_m": 2.578,
+        "height_m": 3.293,
         "deck_z": 0.91,
         "axles_y": [
           -0.41375
@@ -122,7 +122,7 @@
           ],
           "z": [
             0,
-            2.578
+            3.293
           ]
         }
       },
@@ -150,7 +150,7 @@
         "render",
         "cellOf"
       ],
-      "faces": 1185,
+      "faces": 1353,
       "axes": {
         "gear": {
           "translation": [
@@ -204,151 +204,151 @@
       },
       "worst_m": 2.482534153247273e-16,
       "used": 9,
-      "full": 10,
+      "full": 11,
       "counts": {
         "body/white/0/0": [
           9,
-          10
+          11
         ],
         "body/white/0/1": [
           9,
-          10
+          11
         ],
         "body/white/1/0": [
           9,
-          10
+          11
         ],
         "body/white/1/1": [
           9,
-          10
+          11
         ],
         "body/blue/0/0": [
           9,
-          10
+          11
         ],
         "body/blue/0/1": [
           9,
-          10
+          11
         ],
         "body/blue/1/0": [
           9,
-          10
+          11
         ],
         "body/blue/1/1": [
           9,
-          10
+          11
         ],
         "body/greyShingle/0/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/0/1": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/1": [
           9,
-          10
+          11
         ],
         "body/red/0/0": [
           9,
-          10
+          11
         ],
         "body/red/0/1": [
           9,
-          10
+          11
         ],
         "body/red/1/0": [
           9,
-          10
+          11
         ],
         "body/red/1/1": [
           9,
-          10
+          11
         ],
         "body/fish/0/0": [
           9,
-          10
+          11
         ],
         "body/fish/0/1": [
           9,
-          10
+          11
         ],
         "body/fish/1/0": [
           9,
-          10
+          11
         ],
         "body/fish/1/1": [
           9,
-          10
+          11
         ],
         "body/chandler/0/0": [
           9,
-          10
+          11
         ],
         "body/chandler/0/1": [
           9,
-          10
+          11
         ],
         "body/chandler/1/0": [
           9,
-          10
+          11
         ],
         "body/chandler/1/1": [
           9,
-          10
+          11
         ],
         "body/fuel/0/0": [
           9,
-          10
+          11
         ],
         "body/fuel/0/1": [
           9,
-          10
+          11
         ],
         "body/fuel/1/0": [
           9,
-          10
+          11
         ],
         "body/fuel/1/1": [
           9,
-          10
+          11
         ],
         "body/supply/0/0": [
           9,
-          10
+          11
         ],
         "body/supply/0/1": [
           9,
-          10
+          11
         ],
         "body/supply/1/0": [
           9,
-          10
+          11
         ],
         "body/supply/1/1": [
           9,
-          10
+          11
         ],
         "body/movers/0/0": [
           9,
-          9
+          11
         ],
         "body/movers/0/1": [
           9,
-          9
+          11
         ],
         "body/movers/1/0": [
           9,
-          9
+          11
         ],
         "body/movers/1/1": [
           9,
-          9
+          11
         ]
       },
       "contactResiduals_m": [],
@@ -378,11 +378,11 @@
           "flag": "no published tow or vertical rating"
         },
         {
-          "name": "pots",
-          "kg": 960,
-          "gross": 1550,
-          "hitchKg": 172.22222222222223,
-          "perAxleKg": 1377.7777777777778,
+          "name": "40 pots / 4 tiers",
+          "kg": 1280,
+          "gross": 1870,
+          "hitchKg": 207.77777777799997,
+          "perAxleKg": 1662.222222222,
           "flag": "no published tow or vertical rating"
         },
         {
@@ -403,7 +403,7 @@
       "dims": {
         "loa_m": 6.806818674,
         "width_m": 2.5535,
-        "height_m": 2.628,
+        "height_m": 3.343,
         "deck_z": 0.96,
         "axles_y": [
           -0.075,
@@ -423,7 +423,7 @@
           ],
           "z": [
             0,
-            2.628
+            3.343
           ]
         }
       },
@@ -451,7 +451,7 @@
         "render",
         "cellOf"
       ],
-      "faces": 1845,
+      "faces": 2049,
       "axes": {
         "gear": {
           "translation": [
@@ -541,151 +541,151 @@
       },
       "worst_m": 2.237726045655905e-16,
       "used": 9,
-      "full": 10,
+      "full": 11,
       "counts": {
         "body/white/0/0": [
           9,
-          10
+          11
         ],
         "body/white/0/1": [
           9,
-          10
+          11
         ],
         "body/white/1/0": [
           9,
-          10
+          11
         ],
         "body/white/1/1": [
           9,
-          10
+          11
         ],
         "body/blue/0/0": [
           9,
-          10
+          11
         ],
         "body/blue/0/1": [
           9,
-          10
+          11
         ],
         "body/blue/1/0": [
           9,
-          10
+          11
         ],
         "body/blue/1/1": [
           9,
-          10
+          11
         ],
         "body/greyShingle/0/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/0/1": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/1": [
           9,
-          10
+          11
         ],
         "body/red/0/0": [
           9,
-          10
+          11
         ],
         "body/red/0/1": [
           9,
-          10
+          11
         ],
         "body/red/1/0": [
           9,
-          10
+          11
         ],
         "body/red/1/1": [
           9,
-          10
+          11
         ],
         "body/fish/0/0": [
           9,
-          10
+          11
         ],
         "body/fish/0/1": [
           9,
-          10
+          11
         ],
         "body/fish/1/0": [
           9,
-          10
+          11
         ],
         "body/fish/1/1": [
           9,
-          10
+          11
         ],
         "body/chandler/0/0": [
           9,
-          10
+          11
         ],
         "body/chandler/0/1": [
           9,
-          10
+          11
         ],
         "body/chandler/1/0": [
           9,
-          10
+          11
         ],
         "body/chandler/1/1": [
           9,
-          10
+          11
         ],
         "body/fuel/0/0": [
           9,
-          10
+          11
         ],
         "body/fuel/0/1": [
           9,
-          10
+          11
         ],
         "body/fuel/1/0": [
           9,
-          10
+          11
         ],
         "body/fuel/1/1": [
           9,
-          10
+          11
         ],
         "body/supply/0/0": [
           9,
-          10
+          11
         ],
         "body/supply/0/1": [
           9,
-          10
+          11
         ],
         "body/supply/1/0": [
           9,
-          10
+          11
         ],
         "body/supply/1/1": [
           9,
-          10
+          11
         ],
         "body/movers/0/0": [
           9,
-          9
+          11
         ],
         "body/movers/0/1": [
           9,
-          9
+          11
         ],
         "body/movers/1/0": [
           9,
-          9
+          11
         ],
         "body/movers/1/1": [
           9,
-          9
+          11
         ]
       },
       "contactResiduals_m": [],
@@ -715,11 +715,27 @@
           "flag": "no published tow or vertical rating"
         },
         {
-          "name": "pots",
-          "kg": 1344,
-          "gross": 2189,
-          "hitchKg": 243.22222222222229,
-          "perAxleKg": 972.8888888888889,
+          "name": "56 pots / 4 tiers",
+          "kg": 1792,
+          "gross": 2637,
+          "hitchKg": 293,
+          "perAxleKg": 1172,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "70 pots / 5 tiers",
+          "kg": 2240,
+          "gross": 3085,
+          "hitchKg": 342.777777778,
+          "perAxleKg": 1371.111111111,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "50 pots / 5 tiers",
+          "kg": 1600,
+          "gross": 2445,
+          "hitchKg": 271.666666667,
+          "perAxleKg": 1086.6666666665,
           "flag": "no published tow or vertical rating"
         },
         {

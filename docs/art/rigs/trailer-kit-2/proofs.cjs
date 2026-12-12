@@ -21,19 +21,23 @@ function remap(load,mats){
   for(const [k,v] of Object.entries(load.mats)){
     const src=mid(v)
     const dist=m=>mid(mats[m]).reduce((n,c,i)=>n+(c-src[i])**2,0)
-    names[k]=slots.reduce((a,b)=>dist(a)<dist(b)?a:b)
+    const wood=load.stack&&{SIDE:'wood',MID:'cream',HEAD:'cream',NET:'iron'}[k]
+    names[k]=wood||slots.reduce((a,b)=>dist(a)<dist(b)?a:b)
   }
   return load.faces.map(f=>({v:f.v,mat:names[f.mat],b:f.b||0}))
 }
-function payload(s,bay,mats){
+const {seats,restraint,rack}=require('./pots.cjs')
+function payload(s,bay,mats,example){
   const groups=[]
   if(s.boat)groups.push({faces:remap(boat(s.boat),mats),offset:s.cradle.origin,mats})
   if(s.family==='trap'){
     const faces=remap(gear('trap'),mats)
-    for(const slot of bay.containerSlots.filter(k=>k.accepts.includes('trap.lobster'))){
+    const load=example||rack(s,bay).cases[1]
+    for(const slot of seats(bay).filter(k=>load.slots.includes(k.id))){
       const {x,y,z}=slot.anchor
-      for(let j=0;j<3;j++)groups.push({faces,mats,offset:[x,y,z+j*.51]})
+      for(let j=0;j<load.tiers;j++)groups.push({faces,mats,offset:[x,y,z+j*s.pots.step]})
     }
+    groups.push({faces:restraint(bay,load),mats,offset:[0,0,bay.z]})
   }
   return groups
 }
@@ -53,10 +57,10 @@ function plan(bay,containers){
     const y=Y(fork.to.x)
     im.rect(X(fork.to.y),y-1,X(fork.from.y)-X(fork.to.y),3,0xd8bd7c)
     im.rect(X(fork.to.y),y-5,3,11,0xd8bd7c)
-    im.label('FORK '+fork.to.z.toFixed(2),X(y0)+14,y+7)
+    im.label('FORK '+fork.to.z.toFixed(2),X(y0)+14,y-10)
   }
   im.rect(X(reach.y)-3,Y(reach.x)-3,7,7,0xa33124)
-  im.label('HAND',X(reach.y)-8,Y(reach.x)-11)
+  im.label('HAND',X(reach.y)-8,Y(reach.x)+7)
   im.label('NOSE',4,im.h-12)
   im.label('Z '+bay.z.toFixed(2)+' M',im.w-52,im.h-12)
   return im
@@ -70,7 +74,7 @@ function proofs(V,key,d){
     let faces=V.build(ctx)
     if(o.look&&s.cover)faces=faces.filter(f=>!['roof','barnL','barnR','ramp'].includes(f.part)&&(f.part!=='shell'||f.v.every(([x,y])=>x>0||y>s.l/2-.20)))
     const groups=[{faces,mats}]
-    if(o.special)groups.push(...payload(s,bay,mats))
+    if(o.special)groups.push(...payload(s,bay,mats,o.example))
     if(o.tow){
       const t=tow(o.tow)
       groups.push({...t,offset:[-t.pos[0],s.pin-t.pos[1],0]})
@@ -113,7 +117,7 @@ function proofs(V,key,d){
     if(row.length)rows.push(row)
   }
   pack(V.order.map((k,i)=>shot(k+' / PARK',i)),4)
-  pack(s.mates.map((m,i)=>shot(m.key+' / '+m.z.toFixed(2),i%2?7:1,
+  pack(s.mates.map((m,i)=>shot(m.key+' / '+m.z.toFixed(2)+' / FIT ONLY',i%2?7:1,
     {tow:m.key,gear:0,paint:jobs[i%4],special:!!s.boat})),2)
   pack(jobs.slice(0,4).map((paint,i)=>shot(paint+(i===3?' / WORN':''),3,{paint,weather:i===3})),4)
   const overlay=s.removable?'RACK / ':s.cover?'CUT / ':''
@@ -128,11 +132,32 @@ function proofs(V,key,d){
   const views=[['TOTES','container.research_portable_tote_65'],['TUBS','container.research_fish_tub_460'],['LUMBER','load.fleet_lumber']]
   pack(views.filter(([_,id])=>bay.containerSlots.some(k=>k.accepts.includes(id)))
     .map(([name,id])=>({name:'PLAN / '+name,im:plan(bay,id)})),3)
-  if(s.boat||s.family==='trap')pack([shot('LADEN / '+(s.boat||'POTS'),3,{special:true,paint:'fish'}),
-    shot('LADEN / PROFILE',2,{special:true,paint:'red'}),
-    ...(s.boat?[]:[{name:'PLAN / POTS',im:plan(bay,'trap.lobster')}])],3)
+  if(s.boat)pack([shot('LADEN / '+s.boat,3,{special:true,paint:'fish'}),
+    shot('LADEN / PROFILE',2,{special:true,paint:'red'})],2)
+  if(s.pots)for(const [i,example] of d.cargo.extra.potRack.cases.entries()){
+    const options={special:true,example,paint:'fish'}
+    const tag=['WORKING',example.withinPayload?'FULL':'REJECT / OVER BY '+(-example.marginKg)+' KG','CENTRED'][i]
+    const choice={...bay,containerSlots:seats(bay).filter(k=>example.slots.includes(k.id))}
+    const facts=canvas(165,115,0xe7e9e0)
+    const accent=example.withinPayload?0x26635e:0xa33124
+    facts.rect(0,0,facts.w,19,accent)
+    facts.label(example.withinPayload?(i===0?'NORMAL LOAD':'FIVE TIERS'):'OVER PAYLOAD',6,4,0xf3f4ec,2)
+    for(const [j,line] of [
+      'STACK      '+example.stackM.toFixed(2)+' M',
+      'TOP Z      '+example.topZ.toFixed(2)+' M',
+      'TRAPS      '+example.kg+' KG',
+      'GROSS      '+example.gross+' KG',
+      'CG Z       '+example.cgZ.toFixed(3)+' M',
+      'TONGUE     '+example.hitchKg.toFixed(1)+' KG'
+    ].entries())facts.label(line,5,24+j*15,0x27343c,2)
+    pack([shot(tag+' / '+example.tiers+' HIGH / '+example.count+' POTS',7,options),
+      shot('PROFILE / '+example.kg+' KG / '+example.stackM.toFixed(2)+' M',2,options),
+      shot('HEADBOARD / '+example.gross+' KG GROSS',3,options),
+      {name:'PLAN / '+example.slots.length+' STACKS',im:plan(choice,'trap.lobster')},
+      {name:'ESTIMATES / TOW OFF',im:facts}],5)
+  }
   if(s.tank)pack([0,.5,1].map(fill=>shot('LIQUID / '+Math.round(fill*s.tank)+' L',7,{fill,section:true,paint:'fuel'})),3)
-  const sheet=layout(key.replaceAll('_',' ')+'   /   '+s.l.toFixed(2)+' M',rows)
+  const sheet=layout(key.replaceAll('_',' ')+'   /   '+s.l.toFixed(2)+' M'+(s.boat==='fast'?' / SPECIALIST DRAWING':''),rows)
   return [png(sheet,1),png(sheet,4)]
 }
 module.exports={proofs,payload}

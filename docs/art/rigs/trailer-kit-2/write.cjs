@@ -60,7 +60,8 @@ function body(V,key){
   const C=s.mates.map(({key:vehicle,type,z})=>{
     const t=tow(vehicle)
     return {vehicle,type,pos:[0,s.pin,z],height_m:z,target:t.pos,sidecar:t.sidePath,
-      ratedTowKg:null,ratedVerticalKg:null,status:'unrated'}
+      ratedTowKg:null,ratedVerticalKg:null,enabled:false,status:'disabled',
+      reasons:['missing tow rating','missing vertical rating',...(s.boat==='fast'?['specialist drawing pending tow and route approval']:[])]}
   })
   const info=cargo(s,axes,ties)
   const bay=info.bays[0], index=faces.findIndex(f=>f.part==='lettering')

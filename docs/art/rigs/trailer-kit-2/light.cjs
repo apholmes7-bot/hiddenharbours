@@ -86,18 +86,30 @@ function dump({s,a,b,z,sides,box,bar,move,hinge}){
     box(0,a,z+h+.185,s.w,.31,.055,'iron')
   })
 }
-function trap({s,a,b,z,sides,box,bar,planks}){
+function trap({s,a,b,z,sides,box,bar,planks,part}){
   planks(-a,a,z)
-  for(const side of sides){
-    const x=side*(b-.04)
-    for(let y=-a+.16;y<a;y+=.72){
-      box(x,y,z-.01,.091,.16,.18,'galv')
-      box(x,y,z+.085,.055,.105,.012,'iron')
+  const H=s.clear+.035
+  part('potRack',()=>{
+    // Fixed stakes, side rails and headboard clear the five-tier envelope.
+    for(const side of sides){
+      const x=side*(b-.04)
+      for(let y=-a+.16;y<a;y+=.72){
+        box(x,y,z-.01,.091,.16,.18,'galv')
+        box(x,y,z+.085,.055,.105,.012,'iron')
+      }
+      const bays=s.axles.length===1?3:4
+      for(let j=0;j<=bays;j++){
+        const y=(a-.065)*(2*j/bays-1)
+        box(x,y,z+H/2,.072,.072,H,'paint')
+        box(x,y,z+.18,.08,.092,.3,'galv')
+        box(x,y,z+H,.08,.086,.066,'galv')
+      }
+      for(const h of [.29,1.18,H])box(x,0,z+h,.058,s.l-.074,.064,'paint')
+      bar([x,a-.06,z+H-.09],[x,a-.96,z+.26],.026)
     }
-    for(const y of [a-.065,-a+.065,.08])box(x,y,z+.82,.078,.074,1.64,'paint')
-    bar([x,a-.04,z+1.12],[x,a-.9,z],.037)
-  }
-  for(let i=0;i<7;i++)box(0,a-.046,z+i*.23+.115,s.w,.067,.17,'wood',i%2?-.55:0)
-  box(0,a-.04,z+1.63,s.w,.105,.076,'paint')
+    for(let i=0;i<9;i++)box(0,a-.046,z+(i+.5)*H/9,s.w,.067,.176,'wood',i%2?-.55:0)
+    for(const x of [-.52,.52])box(x,a-.035,z+H/2,.065,.064,H,'paint')
+    box(0,a-.04,z+H,s.w,.085,.076,'paint')
+  })
 }
 module.exports={utility,hauler,enclosed,dump,trap}

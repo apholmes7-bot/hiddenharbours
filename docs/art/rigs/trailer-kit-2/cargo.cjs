@@ -1,6 +1,7 @@
 // fleet-cargo/1. The ordering and all exclusions are real data (no implicit
 // mutual exclusion by category). Half loads refer to fill, not a new Def.
 const {read,project}=require('./sources.cjs')
+const {rack,potId,unitKg}=require('./pots.cjs')
 const goods=id=>read(project+'/Data/GoodsModelResearch/'+id+'Research.asset')
 const cargoTypes={
   'pallet.gma':[1.016,1.219,.14,20,1],
@@ -14,7 +15,7 @@ const cargoTypes={
   'fuelstore.gas_jerry_s20':[.356,.188,.546,17.1,1],
   'load.fleet_lumber':[.48,1.2,.27,80,1],
   'load.fleet_sacks':[.78,.48,.22,25,2],
-  'trap.lobster':[1.128,.69,.51,32,1]
+  [potId]:[1.128,.69,.51,unitKg,1]
 }
 for(const kind of ['HandPail','PortableTote65','PortableTote70','LowPan','FishTub460','FishTub660']){
   const data=goods(kind), value=k=>data.match(new RegExp(k+': (\\S+)'))[1]
@@ -72,12 +73,14 @@ function cargo(s,axes,ties){
     palletSlots,containerSlots,interact,
     cutaway:inside?{ghost:{loading:['shell']},gate:{loading:['roof','shell','barnL','barnR','ramp']},shows:{loading:'floor'}}:null}
   const extra={drawOrder:'Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.'}
-  if(s.removable)extra.changeover='Fit rack:true for the entire bay. Remove and empty it before fitting the dedicated module.'
-  if(s.boat)extra.cradle=s.cradle
+  if(s.removable)extra.changeover={workshopOnly:true,requiresEmpty:true,exclusive:true,generalBuild:{rack:true},dedicatedBuild:{rack:false}}
+  if(s.boat)extra.cradle={...s.cradle,specialistDrawingOnly:s.boat==='fast',
+    needsTowAndRouteApproval:s.boat==='fast'}
   if(s.tank)extra.tank={litres:s.tank,fluid:['water','fuel'],grossMaxKg:s.payload,centre:pt(0,0,z+s.R+.1)}
   if(s.family==='dump')extra.transfer='Open the chassis gate fully before transfer or tip. Lower the box before latching. Tip empty or loose only.'
   if(s.family==='live_fish')extra.liveWell='Use palletload.fish_totes for the visible stacks. Closed circulation is a proposal.'
-  if(s.family==='trap')extra.potRack={load:'trap.lobster',high:3,step:.51,mode:'Dedicated rack only. Exclude every other booking. General slots remain single tier.'}
+  if(s.pots)extra.potRack=rack(s,bay)
+  if(s.family==='curtain')extra.access='Rear only. Side curtain fixed.'
   if(s.step)extra.upperDeck={z:1.32,length:s.step,stowage:false}
   if(s.cover==='refrigerated')extra.reefer={setPointC:2}
   if(axes.tip)extra.tip={part:'tip',pivot:axes.tip.pivot,degrees:axes.tip.degrees,travel:'empty or loose only'}

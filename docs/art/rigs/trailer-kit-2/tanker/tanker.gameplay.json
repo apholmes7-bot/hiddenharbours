@@ -85,7 +85,12 @@
           "sidecar": "gameplay/vehicles/aeroSemiIsoRig.aeroSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "classic",
@@ -104,7 +109,12 @@
           "sidecar": "gameplay/vehicles/classicSemiIsoRig.classicSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -767,7 +777,17 @@
         ],
         "extra": {
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
-          "changeover": "Fit rack:true for the entire bay. Remove and empty it before fitting the dedicated module.",
+          "changeover": {
+            "workshopOnly": true,
+            "requiresEmpty": true,
+            "exclusive": true,
+            "generalBuild": {
+              "rack": true
+            },
+            "dedicatedBuild": {
+              "rack": false
+            }
+          },
           "tank": {
             "litres": 16000,
             "fluid": [
@@ -861,7 +881,12 @@
           "sidecar": "gameplay/vehicles/aeroSemiIsoRig.aeroSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "classic",
@@ -880,7 +905,12 @@
           "sidecar": "gameplay/vehicles/classicSemiIsoRig.classicSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -1670,7 +1700,17 @@
         ],
         "extra": {
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
-          "changeover": "Fit rack:true for the entire bay. Remove and empty it before fitting the dedicated module.",
+          "changeover": {
+            "workshopOnly": true,
+            "requiresEmpty": true,
+            "exclusive": true,
+            "generalBuild": {
+              "rack": true
+            },
+            "dedicatedBuild": {
+              "rack": false
+            }
+          },
           "tank": {
             "litres": 22000,
             "fluid": [

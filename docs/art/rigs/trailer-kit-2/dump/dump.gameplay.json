@@ -84,7 +84,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -103,7 +108,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -122,7 +132,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -141,7 +156,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -160,7 +180,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -179,7 +204,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -685,7 +715,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -704,7 +739,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -723,7 +763,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -742,7 +787,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -761,7 +811,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -780,7 +835,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {

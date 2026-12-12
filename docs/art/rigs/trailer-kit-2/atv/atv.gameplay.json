@@ -84,7 +84,12 @@
           "sidecar": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -103,7 +108,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -534,7 +544,12 @@
           "sidecar": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -553,7 +568,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {

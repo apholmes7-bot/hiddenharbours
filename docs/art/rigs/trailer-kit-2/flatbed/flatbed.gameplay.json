@@ -85,7 +85,12 @@
           "sidecar": "gameplay/vehicles/aeroSemiIsoRig.aeroSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "classic",
@@ -104,7 +109,12 @@
           "sidecar": "gameplay/vehicles/classicSemiIsoRig.classicSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -927,7 +937,12 @@
           "sidecar": "gameplay/vehicles/aeroSemiIsoRig.aeroSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "classic",
@@ -946,7 +961,12 @@
           "sidecar": "gameplay/vehicles/classicSemiIsoRig.classicSemi.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {

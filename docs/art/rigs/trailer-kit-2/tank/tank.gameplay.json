@@ -84,7 +84,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -103,7 +108,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -122,7 +132,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -141,7 +156,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -160,7 +180,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -179,7 +204,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -553,7 +583,17 @@
         ],
         "extra": {
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
-          "changeover": "Fit rack:true for the entire bay. Remove and empty it before fitting the dedicated module.",
+          "changeover": {
+            "workshopOnly": true,
+            "requiresEmpty": true,
+            "exclusive": true,
+            "generalBuild": {
+              "rack": true
+            },
+            "dedicatedBuild": {
+              "rack": false
+            }
+          },
           "tank": {
             "litres": 750,
             "fluid": [
@@ -647,7 +687,12 @@
           "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m350",
@@ -666,7 +711,12 @@
           "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m3500",
@@ -685,7 +735,12 @@
           "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "m2500",
@@ -704,7 +759,12 @@
           "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "high",
@@ -723,7 +783,12 @@
           "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         },
         {
           "vehicle": "tractor",
@@ -742,7 +807,12 @@
           "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
           "ratedTowKg": null,
           "ratedVerticalKg": null,
-          "status": "unrated"
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
         }
       ],
       "GEAR": {
@@ -1200,7 +1270,17 @@
         ],
         "extra": {
           "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id.",
-          "changeover": "Fit rack:true for the entire bay. Remove and empty it before fitting the dedicated module.",
+          "changeover": {
+            "workshopOnly": true,
+            "requiresEmpty": true,
+            "exclusive": true,
+            "generalBuild": {
+              "rack": true
+            },
+            "dedicatedBuild": {
+              "rack": false
+            }
+          },
           "tank": {
             "litres": 1800,
             "fluid": [

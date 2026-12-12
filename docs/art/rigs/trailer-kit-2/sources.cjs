@@ -76,6 +76,6 @@ function gear(id){
   const pot=source('deck-crate-kit/deckPotRig.js','',iso).DeckPot
   faces=pot.faces(false)
   mats=pot.MATS
-  return cache[id]={faces,mats,...bounds(faces)}
+  return cache[id]={faces,mats,stack:pot.STACK,dims:pot.DIMS,...bounds(faces)}
 }
 module.exports={read,source,project,bounds,tow,boat,gear}

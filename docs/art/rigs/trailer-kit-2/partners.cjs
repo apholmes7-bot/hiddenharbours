@@ -7,8 +7,8 @@ const {cargoTypes}=require('./cargo.cjs')
 const {bounds}=require('./sources.cjs')
 const raster=require('./raster.cjs')
 process.chdir(__dirname)
-const cargoRev='279c9d5ae7fd2462a764c2abaea1780243b8a383'
-const truckRev='c1872dcd1a71fe9178b8b1f5298925c5717095ac'
+const cargoRev='ac4efd4835f2b91b930a0f517d03518d92cb0d54'
+const truckRev='ac210b23b7c01125810f90b4b779b9d98b276b20'
 const write=process.argv.includes('--write')
 const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:12e6})
 const folder=rev=>'docs/art/rigs/'+(rev===cargoRev?'fleet-cargo-kit':'road-fleet-kit-2')+'/'
@@ -51,7 +51,7 @@ for(const file of files(truckRev).filter(p=>p.endsWith('.gameplay.json'))){
   for(const [type,target] of [['ball',hitch?.coupling_point||hitch?.ball],['kingpin',fifth?.coupling_point]]){
     const blocked=type==='kingpin'&&doc.cargo.extra?.coupling?.includes('1.466')
     if(!target&&(hitch||fifth||type==='kingpin'))continue
-    peers.vehicles.push({id:doc.id,file,blocked:!!blocked,type:target?type:null,target:target||null,towKg:doc.TOW?.max_kg??null})
+    peers.vehicles.push({id:doc.id,file,blocked:!!blocked,type:target?type:null,target:target||null,towKg:blocked?null:doc.TOW?.max_kg??null})
     if(!target)continue
     const ctx={}
     vm.runInNewContext(show(truckRev,doc.rig.replace('road-fleet-kit-2/','')),ctx)
@@ -115,7 +115,9 @@ for(const family of fs.readdirSync('.').filter(k=>fs.existsSync(k+'/'+k+'.gamepl
       const gross=s.tare+s.payload
       const status=v.blocked?'rails foul':v.max<s.tare?'over empty':v.max==null?'unrated':v.max>=gross?'within gross':'over gross'
       mates.push({truck:v.id,type:v.type,tongue:link.vehicle,error_m:error,status,
-        towKg:v.max??null,verticalRatingKg:null,maxCargoKg:v.blocked||v.max==null?null:Math.min(s.payload,Math.max(0,v.max-s.tare))})
+        enabled:false,reasons:['missing vertical rating',...(v.blocked?['display-only plate and rail conflict']:[]),
+          ...(s.boat==='fast'?['specialist drawing pending tow and route approval']:[])],
+        towKg:v.blocked?null:v.max??null,verticalRatingKg:null,maxCargoKg:v.blocked||v.max==null?null:Math.min(s.payload,Math.max(0,v.max-s.tare))})
       shots.push(shot(shots.length%2?7:1,[{faces:V.mesh(opts),mats:V.makeMats(opts),offset:[0,0,0]},{...v,offset}],
         key+' / '+v.id.split('.')[1]+' / '+status))
     }
@@ -136,11 +138,15 @@ for(const family of fs.readdirSync('.').filter(k=>fs.existsSync(k+'/'+k+'.gamepl
     const {groups,load}=loaded(host,bay,kind,bay.palletSlots,kg)
     assert(load.grossKg<=s.payload)
     load.materials=palletMaterials[kind]
+    for(const m of mates){
+      assert(!m.enabled&&m.verticalRatingKg===null)
+      if(m.status==='rails foul')assert(m.maxCargoKg===null&&m.towKg===null)
+    }
     peers.bodies[key]={id:d.id,mates,load,palletMaterials}
     rows.push([shot(7,groups,key+' / '+count+' X '+kg+' KG / '+load.materials+' MATERIALS'),
       shot(2,groups,'PROFILE / '+load.grossKg+' KG')])
   }
-  const im=layout(family.replaceAll('_',' ')+' / FLEET FIT',rows)
+  const im=layout(family.replaceAll('_',' ')+' / FIT ONLY / TOW OFF',rows)
   for(const n of [1,4])output(family+'/fleet-'+n+'x.png',png(im,n))
 }
 output('partners.json',JSON.stringify(peers,null,2)+'\n')

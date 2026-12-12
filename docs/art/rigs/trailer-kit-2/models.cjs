@@ -21,6 +21,11 @@ function model(family,label,draw,mates,rows){
     })
     s.removable=!!s.boat||!!s.tank
     if(s.boat)s.cradle=fit(s)
+    if(family==='trap'){
+      const {recipe,stackHeight}=require('./pots.cjs')
+      s.pots=recipe(n)
+      s.clear=stackHeight(s.pots.high)+.04
+    }
     const span=Math.ceil((Math.max(s.pin,l/2+2.7)+.8)*32/16)*16
     s.cell={W:2*span,H:Math.ceil((span*1.3+176)/16)*16,pivot:{x:span,y:Math.ceil(span*.65)+161},defaultElev:40}
     specs[key]=s
