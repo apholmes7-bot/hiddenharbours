@@ -1,0 +1,1627 @@
+{
+  "rig": "enclosed.rig.js",
+  "exportSymbol": "EnclosedTrailerIso",
+  "kind": "towed_bodies",
+  "label": "Enclosed cargo",
+  "derivedFromRigSha256": "ad45144d75a021b9abf6885d3cdc103dbe52d0a9c9c905e9eaba122aee1122b1",
+  "variant": "enclosed",
+  "cargo_schema": "fleet-cargo/1",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "origin": "body centre on road",
+    "axes": "+x curb, +y nose, +z up",
+    "heading_independent": true,
+    "cells": {
+      "enclosed_short": {
+        "W": 384,
+        "H": 432,
+        "pivot": {
+          "x": 192,
+          "y": 286
+        },
+        "defaultElev": 40
+      },
+      "enclosed_long": {
+        "W": 416,
+        "H": 448,
+        "pivot": {
+          "x": 208,
+          "y": 297
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "bodies": {
+    "enclosed_short": {
+      "id": "vehiclemesh.trailer_enclosed_short",
+      "schema": "fleet-cargo/1",
+      "pick": "enclosed_short",
+      "label": "Enclosed cargo",
+      "kind": "towed_bodies",
+      "BODY": {
+        "loa_m": 5.656318674,
+        "width_m": 2.2335,
+        "height_m": 2.972,
+        "deck_z": 0.71,
+        "axles_y": [
+          -0.05,
+          -0.81
+        ],
+        "wheels": 4,
+        "tare_kg": 880,
+        "payload_kg": 1980,
+        "collider_bbox": {
+          "x": [
+            -1.0905,
+            1.143
+          ],
+          "y": [
+            -2.1545,
+            3.501818674
+          ],
+          "z": [
+            0,
+            2.972
+          ]
+        }
+      },
+      "COUPLING": [
+        {
+          "vehicle": "dually",
+          "type": "ball",
+          "pos": [
+            0,
+            3.44,
+            0.55
+          ],
+          "height_m": 0.55,
+          "target": [
+            0,
+            -3.36,
+            0.55
+          ],
+          "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m350",
+          "type": "ball",
+          "pos": [
+            0,
+            3.44,
+            0.62
+          ],
+          "height_m": 0.62,
+          "target": [
+            0,
+            -3.48,
+            0.62
+          ],
+          "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m3500",
+          "type": "ball",
+          "pos": [
+            0,
+            3.44,
+            0.62
+          ],
+          "height_m": 0.62,
+          "target": [
+            0,
+            -3.59,
+            0.62
+          ],
+          "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m2500",
+          "type": "ball",
+          "pos": [
+            0,
+            3.44,
+            0.66
+          ],
+          "height_m": 0.66,
+          "target": [
+            0,
+            -3.3,
+            0.66
+          ],
+          "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "high",
+          "type": "ball",
+          "pos": [
+            0,
+            3.44,
+            0.52
+          ],
+          "height_m": 0.52,
+          "target": [
+            0,
+            -3.08,
+            0.52
+          ],
+          "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        }
+      ],
+      "GEAR": {
+        "translation": [
+          0,
+          0,
+          -0.215
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "first": 108,
+        "count": 12,
+        "parked": 1,
+        "coupled": 0
+      },
+      "WHEELS": {
+        "source": "road-fleet-kit/trailers/trailerIsoRig.js / wheelAt",
+        "radius_m": 0.285,
+        "track_m": 1.77,
+        "tyre_width_m": 0.171,
+        "duals": false,
+        "roll": "roll + wL or wR + individual key, revolutions",
+        "parts": {
+          "wheelL1": {
+            "pivot": [
+              -0.885,
+              -0.05,
+              0.285
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "L",
+            "axle": 1,
+            "first": 130,
+            "count": 289
+          },
+          "wheelR1": {
+            "pivot": [
+              0.885,
+              -0.05,
+              0.285
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "R",
+            "axle": 1,
+            "first": 419,
+            "count": 289
+          },
+          "wheelL2": {
+            "pivot": [
+              -0.885,
+              -0.81,
+              0.285
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "L",
+            "axle": 2,
+            "first": 718,
+            "count": 289
+          },
+          "wheelR2": {
+            "pivot": [
+              0.885,
+              -0.81,
+              0.285
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "R",
+            "axle": 2,
+            "first": 1007,
+            "count": 289
+          }
+        }
+      },
+      "DOORS": {
+        "sideDoor": {
+          "pivot": [
+            1.075,
+            1.75,
+            0.71
+          ],
+          "degrees": 109,
+          "axis": "z",
+          "range": [
+            0,
+            1
+          ],
+          "first": 1603,
+          "count": 24
+        },
+        "ramp": {
+          "pivot": [
+            0,
+            -2.06,
+            0.71
+          ],
+          "degrees": 110.578180365,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "first": 1627,
+          "count": 78
+        }
+      },
+      "ATTACH": {
+        "lamps": [
+          {
+            "pos": [
+              -0.945,
+              -2.079,
+              0.625
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              -0.955,
+              2.07,
+              0.64
+            ],
+            "mat": "lensA",
+            "front": true
+          },
+          {
+            "pos": [
+              0.945,
+              -2.079,
+              0.625
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              0.955,
+              2.07,
+              0.64
+            ],
+            "mat": "lensA",
+            "front": true
+          },
+          {
+            "pos": [
+              -0.955,
+              -2.084,
+              2.69
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              0.955,
+              -2.084,
+              2.69
+            ],
+            "mat": "lensR",
+            "front": false
+          }
+        ],
+        "tie_downs": [
+          [
+            -1.035,
+            -1.87,
+            0.71
+          ],
+          [
+            -1.035,
+            -0.623333333,
+            0.71
+          ],
+          [
+            -1.035,
+            0.623333333,
+            0.71
+          ],
+          [
+            -1.035,
+            1.87,
+            0.71
+          ],
+          [
+            1.035,
+            -1.87,
+            0.71
+          ],
+          [
+            1.035,
+            -0.623333333,
+            0.71
+          ],
+          [
+            1.035,
+            0.623333333,
+            0.71
+          ],
+          [
+            1.035,
+            1.87,
+            0.71
+          ]
+        ]
+      },
+      "LETTERING": [
+        {
+          "side": "right",
+          "face": 1428,
+          "quad": [
+            [
+              1.093,
+              0.4792,
+              0.594
+            ],
+            [
+              1.093,
+              1.88,
+              0.594
+            ],
+            [
+              1.093,
+              1.88,
+              0.692
+            ],
+            [
+              1.093,
+              0.4792,
+              0.692
+            ]
+          ]
+        }
+      ],
+      "CARGO": {
+        "deck": {
+          "polygon": [
+            [
+              -0.985,
+              -1.955
+            ],
+            [
+              0.985,
+              -1.955
+            ],
+            [
+              0.985,
+              1.955
+            ],
+            [
+              -0.985,
+              1.955
+            ]
+          ],
+          "z": 0.71
+        },
+        "tie_downs": [
+          [
+            -1.035,
+            -1.87,
+            0.71
+          ],
+          [
+            -1.035,
+            -0.623333333,
+            0.71
+          ],
+          [
+            -1.035,
+            0.623333333,
+            0.71
+          ],
+          [
+            -1.035,
+            1.87,
+            0.71
+          ],
+          [
+            1.035,
+            -1.87,
+            0.71
+          ],
+          [
+            1.035,
+            -0.623333333,
+            0.71
+          ],
+          [
+            1.035,
+            0.623333333,
+            0.71
+          ],
+          [
+            1.035,
+            1.87,
+            0.71
+          ]
+        ]
+      },
+      "cargo": {
+        "payloadKg": 1980,
+        "basis": "Proposed gross cargo limit including carriers. Apply it across all slots and tiers.",
+        "bays": [
+          {
+            "id": "bay.trailer_enclosed_short_deck",
+            "floorType": "box",
+            "cover": "enclosed",
+            "poly": [
+              [
+                -0.985,
+                -1.955
+              ],
+              [
+                0.985,
+                -1.955
+              ],
+              [
+                0.985,
+                1.955
+              ],
+              [
+                -0.985,
+                1.955
+              ]
+            ],
+            "z": 0.71,
+            "clearHeight": 2.02,
+            "tieDowns": [
+              {
+                "x": -1.035,
+                "y": -1.87,
+                "z": 0.71
+              },
+              {
+                "x": -1.035,
+                "y": -0.623333333,
+                "z": 0.71
+              },
+              {
+                "x": -1.035,
+                "y": 0.623333333,
+                "z": 0.71
+              },
+              {
+                "x": -1.035,
+                "y": 1.87,
+                "z": 0.71
+              },
+              {
+                "x": 1.035,
+                "y": -1.87,
+                "z": 0.71
+              },
+              {
+                "x": 1.035,
+                "y": -0.623333333,
+                "z": 0.71
+              },
+              {
+                "x": 1.035,
+                "y": 0.623333333,
+                "z": 0.71
+              },
+              {
+                "x": 1.035,
+                "y": 1.87,
+                "z": 0.71
+              }
+            ],
+            "loose": {
+              "litres": 1925,
+              "kg": 1980
+            },
+            "palletSlots": [
+              {"id":"slot.trailer_enclosed_short_gma_1","anchor":{"x":0,"y":1.244,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tote_1","slot.trailer_enclosed_short_tote_2","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tote_5","slot.trailer_enclosed_short_tote_6","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_gma_2","anchor":{"x":0,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_gma_3","anchor":{"x":0,"y":-1.244,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tote_13","slot.trailer_enclosed_short_tote_14","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tote_17","slot.trailer_enclosed_short_tote_18","slot.trailer_enclosed_short_tub_3"],"draw":"inside"}
+            ],
+            "containerSlots": [
+              {"id":"slot.trailer_enclosed_short_crate_1","anchor":{"x":-0.4675,"y":1.5875,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_tote_1","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_2","anchor":{"x":0.4675,"y":1.5875,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tote_2","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_3","anchor":{"x":-0.4675,"y":0.9525,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tote_5","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_4","anchor":{"x":0.4675,"y":0.9525,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tote_6","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_5","anchor":{"x":-0.4675,"y":0.3175,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_6","anchor":{"x":0.4675,"y":0.3175,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_7","anchor":{"x":-0.4675,"y":-0.3175,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_8","anchor":{"x":0.4675,"y":-0.3175,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_9","anchor":{"x":-0.4675,"y":-0.9525,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tote_13","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_10","anchor":{"x":0.4675,"y":-0.9525,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tote_14","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_11","anchor":{"x":-0.4675,"y":-1.5875,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tote_17","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_crate_12","anchor":{"x":0.4675,"y":-1.5875,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tote_18","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_1","anchor":{"x":-0.505,"y":1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_tote_1","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tote_5","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_2","anchor":{"x":0,"y":1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_tote_1","slot.trailer_enclosed_short_tote_2","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tote_5","slot.trailer_enclosed_short_tote_6","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_3","anchor":{"x":0.505,"y":1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_tote_2","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tote_6","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_4","anchor":{"x":-0.505,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_5","anchor":{"x":0,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_6","anchor":{"x":0.505,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_7","anchor":{"x":-0.505,"y":-1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_13","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tote_17","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_8","anchor":{"x":0,"y":-1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tote_13","slot.trailer_enclosed_short_tote_14","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tote_17","slot.trailer_enclosed_short_tote_18","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_plank_9","anchor":{"x":0.505,"y":-1.225,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tote_14","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tote_18","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_1","anchor":{"x":-0.3875,"y":1.7,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_2","anchor":{"x":0.3875,"y":1.7,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_3","anchor":{"x":-0.3875,"y":1.275,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_4","anchor":{"x":0.3875,"y":1.275,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_5","anchor":{"x":-0.3875,"y":0.85,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_6","anchor":{"x":0.3875,"y":0.85,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_7","anchor":{"x":-0.3875,"y":0.425,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_8","anchor":{"x":0.3875,"y":0.425,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tub_1","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_9","anchor":{"x":-0.3875,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_10","anchor":{"x":0.3875,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_11","anchor":{"x":-0.3875,"y":-0.425,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_12","anchor":{"x":0.3875,"y":-0.425,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tub_2","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_13","anchor":{"x":-0.3875,"y":-0.85,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_14","anchor":{"x":0.3875,"y":-0.85,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_15","anchor":{"x":-0.3875,"y":-1.275,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_16","anchor":{"x":0.3875,"y":-1.275,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_17","anchor":{"x":-0.3875,"y":-1.7,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tote_18","anchor":{"x":0.3875,"y":-1.7,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tub_1","anchor":{"x":0,"y":1.055,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_1","slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_1","slot.trailer_enclosed_short_crate_2","slot.trailer_enclosed_short_crate_3","slot.trailer_enclosed_short_crate_4","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_plank_1","slot.trailer_enclosed_short_plank_2","slot.trailer_enclosed_short_plank_3","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tote_1","slot.trailer_enclosed_short_tote_2","slot.trailer_enclosed_short_tote_3","slot.trailer_enclosed_short_tote_4","slot.trailer_enclosed_short_tote_5","slot.trailer_enclosed_short_tote_6","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_8"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tub_2","anchor":{"x":0,"y":0,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_crate_5","slot.trailer_enclosed_short_crate_6","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_tote_7","slot.trailer_enclosed_short_tote_8","slot.trailer_enclosed_short_tote_9","slot.trailer_enclosed_short_tote_10","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_12"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_short_tub_3","anchor":{"x":0,"y":-1.055,"z":0.71},"heading":0,"access":"access.trailer_enclosed_short_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_short_gma_2","slot.trailer_enclosed_short_gma_3","slot.trailer_enclosed_short_crate_7","slot.trailer_enclosed_short_crate_8","slot.trailer_enclosed_short_crate_9","slot.trailer_enclosed_short_crate_10","slot.trailer_enclosed_short_crate_11","slot.trailer_enclosed_short_crate_12","slot.trailer_enclosed_short_plank_4","slot.trailer_enclosed_short_plank_5","slot.trailer_enclosed_short_plank_6","slot.trailer_enclosed_short_plank_7","slot.trailer_enclosed_short_plank_8","slot.trailer_enclosed_short_plank_9","slot.trailer_enclosed_short_tote_11","slot.trailer_enclosed_short_tote_12","slot.trailer_enclosed_short_tote_13","slot.trailer_enclosed_short_tote_14","slot.trailer_enclosed_short_tote_15","slot.trailer_enclosed_short_tote_16","slot.trailer_enclosed_short_tote_17","slot.trailer_enclosed_short_tote_18"],"draw":"inside"}
+            ],
+            "interact": [
+              {
+                "id": "access.trailer_enclosed_short_rear",
+                "action": "storage",
+                "label": "Rear sill",
+                "prompt": "Load or unload",
+                "area": "road",
+                "at": {
+                  "x": 0,
+                  "y": -2.06,
+                  "z": 0.71
+                },
+                "reach": {
+                  "x": 0,
+                  "y": -4.96,
+                  "z": 0
+                },
+                "side": "rear",
+                "kind": "ramp",
+                "width": 1.97,
+                "height": 2.02,
+                "visible_facings": [
+                  "N",
+                  "NE",
+                  "NW"
+                ],
+                "state": [
+                  "ramp"
+                ],
+                "clearAt": 1,
+                "fork": {
+                  "slot": "slot.trailer_enclosed_short_gma_1",
+                  "from": {
+                    "x": 0,
+                    "y": -5.46,
+                    "z": 0
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": -1.17,
+                    "z": 0.79
+                  },
+                  "visible_facings": [
+                    "N",
+                    "NE",
+                    "NW"
+                  ],
+                  "transfer": "relay"
+                }
+              },
+              {
+                "id": "access.trailer_enclosed_short_curb_door",
+                "action": "storage",
+                "label": "Curb door",
+                "prompt": "Load or unload",
+                "area": "road",
+                "at": {
+                  "x": 0.985,
+                  "y": 1.29,
+                  "z": 0.71
+                },
+                "reach": {
+                  "x": 1.865,
+                  "y": 1.29,
+                  "z": 0
+                },
+                "side": "right",
+                "kind": "side_door",
+                "width": 0.88,
+                "height": 2.02,
+                "visible_facings": [
+                  "NE",
+                  "E",
+                  "SE"
+                ],
+                "state": [
+                  "sideDoor"
+                ],
+                "clearAt": 1,
+                "fork": null
+              }
+            ],
+            "cutaway": {
+              "ghost": {
+                "loading": [
+                  "shell"
+                ]
+              },
+              "gate": {
+                "loading": [
+                  "roof",
+                  "shell",
+                  "barnL",
+                  "barnR",
+                  "ramp"
+                ]
+              },
+              "shows": {
+                "loading": "floor"
+              }
+            }
+          }
+        ],
+        "axles": [
+          {
+            "kind": "pin",
+            "y": [
+              3.44
+            ]
+          },
+          {
+            "kind": "bogie",
+            "y": [
+              -0.05,
+              -0.81
+            ]
+          }
+        ],
+        "extra": {
+          "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id."
+        }
+      },
+      "THRESHOLD": [
+        {
+          "x": 0,
+          "y": -2.06,
+          "z": 0.71
+        },
+        {
+          "x": 0.985,
+          "y": 1.29,
+          "z": 0.71
+        }
+      ],
+      "INTERACT": [
+        {
+          "id": "access.trailer_enclosed_short_rear",
+          "action": "storage",
+          "at": {
+            "x": 0,
+            "y": -2.06,
+            "z": 0.71
+          },
+          "reach_point": {
+            "x": 0,
+            "y": -4.96,
+            "z": 0
+          }
+        },
+        {
+          "id": "access.trailer_enclosed_short_curb_door",
+          "action": "storage",
+          "at": {
+            "x": 0.985,
+            "y": 1.29,
+            "z": 0.71
+          },
+          "reach_point": {
+            "x": 1.865,
+            "y": 1.29,
+            "z": 0
+          }
+        }
+      ],
+      "rig": "trailer-kit-2/enclosed/enclosed.rig.js",
+      "sidecar": "trailer-kit-2/enclosed/enclosed.gameplay.json",
+      "derivedFromRigSha256": "ad45144d75a021b9abf6885d3cdc103dbe52d0a9c9c905e9eaba122aee1122b1"
+    },
+    "enclosed_long": {
+      "id": "vehiclemesh.trailer_enclosed_long",
+      "schema": "fleet-cargo/1",
+      "pick": "enclosed_long",
+      "label": "Enclosed cargo",
+      "kind": "towed_bodies",
+      "BODY": {
+        "loa_m": 6.896318674,
+        "width_m": 2.3935,
+        "height_m": 3.132,
+        "deck_z": 0.73,
+        "axles_y": [
+          -0.1175,
+          -0.8975
+        ],
+        "wheels": 4,
+        "tare_kg": 1130,
+        "payload_kg": 2520,
+        "collider_bbox": {
+          "x": [
+            -1.1705,
+            1.223
+          ],
+          "y": [
+            -2.7745,
+            4.121818674
+          ],
+          "z": [
+            0,
+            3.132
+          ]
+        }
+      },
+      "COUPLING": [
+        {
+          "vehicle": "dually",
+          "type": "ball",
+          "pos": [
+            0,
+            4.06,
+            0.55
+          ],
+          "height_m": 0.55,
+          "target": [
+            0,
+            -3.36,
+            0.55
+          ],
+          "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m350",
+          "type": "ball",
+          "pos": [
+            0,
+            4.06,
+            0.62
+          ],
+          "height_m": 0.62,
+          "target": [
+            0,
+            -3.48,
+            0.62
+          ],
+          "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m3500",
+          "type": "ball",
+          "pos": [
+            0,
+            4.06,
+            0.62
+          ],
+          "height_m": 0.62,
+          "target": [
+            0,
+            -3.59,
+            0.62
+          ],
+          "sidecar": "gameplay/vehicles/modern3500.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "m2500",
+          "type": "ball",
+          "pos": [
+            0,
+            4.06,
+            0.66
+          ],
+          "height_m": 0.66,
+          "target": [
+            0,
+            -3.3,
+            0.66
+          ],
+          "sidecar": "gameplay/vehicles/modern2500.rig.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        },
+        {
+          "vehicle": "high",
+          "type": "ball",
+          "pos": [
+            0,
+            4.06,
+            0.52
+          ],
+          "height_m": 0.52,
+          "target": [
+            0,
+            -3.08,
+            0.52
+          ],
+          "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
+          "ratedTowKg": null,
+          "ratedVerticalKg": null,
+          "enabled": false,
+          "status": "disabled",
+          "reasons": [
+            "missing tow rating",
+            "missing vertical rating"
+          ]
+        }
+      ],
+      "GEAR": {
+        "translation": [
+          0,
+          0,
+          -0.215
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "first": 108,
+        "count": 12,
+        "parked": 1,
+        "coupled": 0
+      },
+      "WHEELS": {
+        "source": "road-fleet-kit/trailers/trailerIsoRig.js / wheelAt",
+        "radius_m": 0.295,
+        "track_m": 1.93,
+        "tyre_width_m": 0.177,
+        "duals": false,
+        "roll": "roll + wL or wR + individual key, revolutions",
+        "parts": {
+          "wheelL1": {
+            "pivot": [
+              -0.965,
+              -0.1175,
+              0.295
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "L",
+            "axle": 1,
+            "first": 130,
+            "count": 289
+          },
+          "wheelR1": {
+            "pivot": [
+              0.965,
+              -0.1175,
+              0.295
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "R",
+            "axle": 1,
+            "first": 419,
+            "count": 289
+          },
+          "wheelL2": {
+            "pivot": [
+              -0.965,
+              -0.8975,
+              0.295
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "L",
+            "axle": 2,
+            "first": 718,
+            "count": 289
+          },
+          "wheelR2": {
+            "pivot": [
+              0.965,
+              -0.8975,
+              0.295
+            ],
+            "degrees": 360,
+            "axis": "x",
+            "range": [
+              0,
+              1
+            ],
+            "units": "revolutions",
+            "side": "R",
+            "axle": 2,
+            "first": 1007,
+            "count": 289
+          }
+        }
+      },
+      "DOORS": {
+        "sideDoor": {
+          "pivot": [
+            1.155,
+            2.37,
+            0.73
+          ],
+          "degrees": 109,
+          "axis": "z",
+          "range": [
+            0,
+            1
+          ],
+          "first": 1633,
+          "count": 24
+        },
+        "ramp": {
+          "pivot": [
+            0,
+            -2.68,
+            0.73
+          ],
+          "degrees": 109.75281527,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "first": 1657,
+          "count": 78
+        }
+      },
+      "ATTACH": {
+        "lamps": [
+          {
+            "pos": [
+              -1.025,
+              -2.699,
+              0.645
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              -1.035,
+              2.69,
+              0.66
+            ],
+            "mat": "lensA",
+            "front": true
+          },
+          {
+            "pos": [
+              1.025,
+              -2.699,
+              0.645
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              1.035,
+              2.69,
+              0.66
+            ],
+            "mat": "lensA",
+            "front": true
+          },
+          {
+            "pos": [
+              -1.035,
+              -2.704,
+              2.85
+            ],
+            "mat": "lensR",
+            "front": false
+          },
+          {
+            "pos": [
+              1.035,
+              -2.704,
+              2.85
+            ],
+            "mat": "lensR",
+            "front": false
+          }
+        ],
+        "tie_downs": [
+          [
+            -1.115,
+            -2.49,
+            0.73
+          ],
+          [
+            -1.115,
+            -1.245,
+            0.73
+          ],
+          [
+            -1.115,
+            0,
+            0.73
+          ],
+          [
+            -1.115,
+            1.245,
+            0.73
+          ],
+          [
+            -1.115,
+            2.49,
+            0.73
+          ],
+          [
+            1.115,
+            -2.49,
+            0.73
+          ],
+          [
+            1.115,
+            -1.245,
+            0.73
+          ],
+          [
+            1.115,
+            0,
+            0.73
+          ],
+          [
+            1.115,
+            1.245,
+            0.73
+          ],
+          [
+            1.115,
+            2.49,
+            0.73
+          ]
+        ]
+      },
+      "LETTERING": [
+        {
+          "side": "right",
+          "face": 1452,
+          "quad": [
+            [
+              1.173,
+              1.08,
+              0.614
+            ],
+            [
+              1.173,
+              2.5,
+              0.614
+            ],
+            [
+              1.173,
+              2.5,
+              0.712
+            ],
+            [
+              1.173,
+              1.08,
+              0.712
+            ]
+          ]
+        }
+      ],
+      "CARGO": {
+        "deck": {
+          "polygon": [
+            [
+              -1.065,
+              -2.575
+            ],
+            [
+              1.065,
+              -2.575
+            ],
+            [
+              1.065,
+              2.575
+            ],
+            [
+              -1.065,
+              2.575
+            ]
+          ],
+          "z": 0.73
+        },
+        "tie_downs": [
+          [
+            -1.115,
+            -2.49,
+            0.73
+          ],
+          [
+            -1.115,
+            -1.245,
+            0.73
+          ],
+          [
+            -1.115,
+            0,
+            0.73
+          ],
+          [
+            -1.115,
+            1.245,
+            0.73
+          ],
+          [
+            -1.115,
+            2.49,
+            0.73
+          ],
+          [
+            1.115,
+            -2.49,
+            0.73
+          ],
+          [
+            1.115,
+            -1.245,
+            0.73
+          ],
+          [
+            1.115,
+            0,
+            0.73
+          ],
+          [
+            1.115,
+            1.245,
+            0.73
+          ],
+          [
+            1.115,
+            2.49,
+            0.73
+          ]
+        ]
+      },
+      "cargo": {
+        "payloadKg": 2520,
+        "basis": "Proposed gross cargo limit including carriers. Apply it across all slots and tiers.",
+        "bays": [
+          {
+            "id": "bay.trailer_enclosed_long_deck",
+            "floorType": "box",
+            "cover": "enclosed",
+            "poly": [
+              [
+                -1.065,
+                -2.575
+              ],
+              [
+                1.065,
+                -2.575
+              ],
+              [
+                1.065,
+                2.575
+              ],
+              [
+                -1.065,
+                2.575
+              ]
+            ],
+            "z": 0.73,
+            "clearHeight": 2.16,
+            "tieDowns": [
+              {
+                "x": -1.115,
+                "y": -2.49,
+                "z": 0.73
+              },
+              {
+                "x": -1.115,
+                "y": -1.245,
+                "z": 0.73
+              },
+              {
+                "x": -1.115,
+                "y": 0,
+                "z": 0.73
+              },
+              {
+                "x": -1.115,
+                "y": 1.245,
+                "z": 0.73
+              },
+              {
+                "x": -1.115,
+                "y": 2.49,
+                "z": 0.73
+              },
+              {
+                "x": 1.115,
+                "y": -2.49,
+                "z": 0.73
+              },
+              {
+                "x": 1.115,
+                "y": -1.245,
+                "z": 0.73
+              },
+              {
+                "x": 1.115,
+                "y": 0,
+                "z": 0.73
+              },
+              {
+                "x": 1.115,
+                "y": 1.245,
+                "z": 0.73
+              },
+              {
+                "x": 1.115,
+                "y": 2.49,
+                "z": 0.73
+              }
+            ],
+            "loose": {
+              "litres": 2742,
+              "kg": 2520
+            },
+            "palletSlots": [
+              {"id":"slot.trailer_enclosed_long_gma_1","anchor":{"x":-0.5205,"y":1.866,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_tote_1","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tote_5","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_2","anchor":{"x":0.5205,"y":1.866,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_tote_2","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tote_6","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_3","anchor":{"x":-0.5205,"y":0.622,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tote_11","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_4","anchor":{"x":0.5205,"y":0.622,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tote_12","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_5","anchor":{"x":-0.5205,"y":-0.622,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_tote_13","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_6","anchor":{"x":0.5205,"y":-0.622,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_tote_14","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_7","anchor":{"x":-0.5205,"y":-1.866,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tote_19","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tote_23","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_gma_8","anchor":{"x":0.5205,"y":-1.866,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.groceries","palletload.wrapped_cartons","palletload.fish_totes","palletload.propane"],"stack":1,"excludes":["slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tote_20","slot.trailer_enclosed_long_tote_22","slot.trailer_enclosed_long_tote_24","slot.trailer_enclosed_long_tub_4"],"draw":"inside"}
+            ],
+            "containerSlots": [
+              {"id":"slot.trailer_enclosed_long_crate_1","anchor":{"x":-0.4675,"y":2.2225,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_tote_1","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_2","anchor":{"x":0.4675,"y":2.2225,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_tote_2","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_3","anchor":{"x":-0.4675,"y":1.5875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tote_5","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_4","anchor":{"x":0.4675,"y":1.5875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tote_6","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_5","anchor":{"x":-0.4675,"y":0.9525,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_6","anchor":{"x":0.4675,"y":0.9525,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_7","anchor":{"x":-0.4675,"y":0.3175,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tote_11","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_8","anchor":{"x":0.4675,"y":0.3175,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tote_12","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_9","anchor":{"x":-0.4675,"y":-0.3175,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_tote_13","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_10","anchor":{"x":0.4675,"y":-0.3175,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_tote_14","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_11","anchor":{"x":-0.4675,"y":-0.9525,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_12","anchor":{"x":0.4675,"y":-0.9525,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_13","anchor":{"x":-0.4675,"y":-1.5875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tote_19","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_14","anchor":{"x":0.4675,"y":-1.5875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tote_20","slot.trailer_enclosed_long_tote_22","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_15","anchor":{"x":-0.4675,"y":-2.2225,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tote_23","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_crate_16","anchor":{"x":0.4675,"y":-2.2225,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.91,"depth":0.61,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s20","load.fleet_sacks"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tote_22","slot.trailer_enclosed_long_tote_24","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_1","anchor":{"x":-0.7575,"y":1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_tote_1","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tote_5","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_2","anchor":{"x":-0.2525,"y":1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_tote_1","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tote_5","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_3","anchor":{"x":0.2525,"y":1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_tote_2","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tote_6","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_4","anchor":{"x":0.7575,"y":1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_tote_2","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tote_6","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_5","anchor":{"x":-0.7575,"y":0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tote_11","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_6","anchor":{"x":-0.2525,"y":0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tote_11","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_7","anchor":{"x":0.2525,"y":0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tote_12","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_8","anchor":{"x":0.7575,"y":0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tote_12","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_9","anchor":{"x":-0.7575,"y":-0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_tote_13","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_10","anchor":{"x":-0.2525,"y":-0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_tote_13","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_11","anchor":{"x":0.2525,"y":-0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_tote_14","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_12","anchor":{"x":0.7575,"y":-0.6125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_tote_14","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_13","anchor":{"x":-0.7575,"y":-1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tote_19","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tote_23","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_14","anchor":{"x":-0.2525,"y":-1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tote_19","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tote_23","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_15","anchor":{"x":0.2525,"y":-1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tote_20","slot.trailer_enclosed_long_tote_22","slot.trailer_enclosed_long_tote_24","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_plank_16","anchor":{"x":0.7575,"y":-1.8375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tote_20","slot.trailer_enclosed_long_tote_22","slot.trailer_enclosed_long_tote_24","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_1","anchor":{"x":-0.3875,"y":2.3375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_2","anchor":{"x":0.3875,"y":2.3375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_3","anchor":{"x":-0.3875,"y":1.9125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_4","anchor":{"x":0.3875,"y":1.9125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_5","anchor":{"x":-0.3875,"y":1.4875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_6","anchor":{"x":0.3875,"y":1.4875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_tub_1"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_7","anchor":{"x":-0.3875,"y":1.0625,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_8","anchor":{"x":0.3875,"y":1.0625,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tub_1","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_9","anchor":{"x":-0.3875,"y":0.6375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_10","anchor":{"x":0.3875,"y":0.6375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_11","anchor":{"x":-0.3875,"y":0.2125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_12","anchor":{"x":0.3875,"y":0.2125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tub_2"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_13","anchor":{"x":-0.3875,"y":-0.2125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_14","anchor":{"x":0.3875,"y":-0.2125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_15","anchor":{"x":-0.3875,"y":-0.6375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_16","anchor":{"x":0.3875,"y":-0.6375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_tub_3"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_17","anchor":{"x":-0.3875,"y":-1.0625,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_18","anchor":{"x":0.3875,"y":-1.0625,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tub_3","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_19","anchor":{"x":-0.3875,"y":-1.4875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_20","anchor":{"x":0.3875,"y":-1.4875,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_21","anchor":{"x":-0.3875,"y":-1.9125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_22","anchor":{"x":0.3875,"y":-1.9125,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tub_4"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_23","anchor":{"x":-0.3875,"y":-2.3375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tote_24","anchor":{"x":0.3875,"y":-2.3375,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":0.75,"depth":0.4,"accepts":["container.research_portable_tote_65"],"stack":2,"excludes":["slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tub_1","anchor":{"x":0,"y":1.5825,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_1","slot.trailer_enclosed_long_gma_2","slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_1","slot.trailer_enclosed_long_crate_2","slot.trailer_enclosed_long_crate_3","slot.trailer_enclosed_long_crate_4","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_plank_1","slot.trailer_enclosed_long_plank_2","slot.trailer_enclosed_long_plank_3","slot.trailer_enclosed_long_plank_4","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tote_3","slot.trailer_enclosed_long_tote_4","slot.trailer_enclosed_long_tote_5","slot.trailer_enclosed_long_tote_6","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_8"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tub_2","anchor":{"x":0,"y":0.5275,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_3","slot.trailer_enclosed_long_gma_4","slot.trailer_enclosed_long_crate_5","slot.trailer_enclosed_long_crate_6","slot.trailer_enclosed_long_crate_7","slot.trailer_enclosed_long_crate_8","slot.trailer_enclosed_long_plank_5","slot.trailer_enclosed_long_plank_6","slot.trailer_enclosed_long_plank_7","slot.trailer_enclosed_long_plank_8","slot.trailer_enclosed_long_tote_7","slot.trailer_enclosed_long_tote_8","slot.trailer_enclosed_long_tote_9","slot.trailer_enclosed_long_tote_10","slot.trailer_enclosed_long_tote_11","slot.trailer_enclosed_long_tote_12"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tub_3","anchor":{"x":0,"y":-0.5275,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_crate_9","slot.trailer_enclosed_long_crate_10","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_tote_13","slot.trailer_enclosed_long_tote_14","slot.trailer_enclosed_long_tote_15","slot.trailer_enclosed_long_tote_16","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tote_18"],"draw":"inside"},
+              {"id":"slot.trailer_enclosed_long_tub_4","anchor":{"x":0,"y":-1.5825,"z":0.73},"heading":0,"access":"access.trailer_enclosed_long_rear","side":"rear","width":1.23,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660"],"stack":1,"excludes":["slot.trailer_enclosed_long_gma_5","slot.trailer_enclosed_long_gma_6","slot.trailer_enclosed_long_gma_7","slot.trailer_enclosed_long_gma_8","slot.trailer_enclosed_long_crate_11","slot.trailer_enclosed_long_crate_12","slot.trailer_enclosed_long_crate_13","slot.trailer_enclosed_long_crate_14","slot.trailer_enclosed_long_crate_15","slot.trailer_enclosed_long_crate_16","slot.trailer_enclosed_long_plank_9","slot.trailer_enclosed_long_plank_10","slot.trailer_enclosed_long_plank_11","slot.trailer_enclosed_long_plank_12","slot.trailer_enclosed_long_plank_13","slot.trailer_enclosed_long_plank_14","slot.trailer_enclosed_long_plank_15","slot.trailer_enclosed_long_plank_16","slot.trailer_enclosed_long_tote_17","slot.trailer_enclosed_long_tote_18","slot.trailer_enclosed_long_tote_19","slot.trailer_enclosed_long_tote_20","slot.trailer_enclosed_long_tote_21","slot.trailer_enclosed_long_tote_22"],"draw":"inside"}
+            ],
+            "interact": [
+              {
+                "id": "access.trailer_enclosed_long_rear",
+                "action": "storage",
+                "label": "Rear sill",
+                "prompt": "Load or unload",
+                "area": "road",
+                "at": {
+                  "x": 0,
+                  "y": -2.68,
+                  "z": 0.73
+                },
+                "reach": {
+                  "x": 0,
+                  "y": -5.58,
+                  "z": 0
+                },
+                "side": "rear",
+                "kind": "ramp",
+                "width": 2.13,
+                "height": 2.16,
+                "visible_facings": [
+                  "N",
+                  "NE",
+                  "NW"
+                ],
+                "state": [
+                  "ramp"
+                ],
+                "clearAt": 1,
+                "fork": {
+                  "slot": "slot.trailer_enclosed_long_gma_1",
+                  "from": {
+                    "x": -0.5205,
+                    "y": -6.08,
+                    "z": 0
+                  },
+                  "to": {
+                    "x": -0.5205,
+                    "y": -1.79,
+                    "z": 0.81
+                  },
+                  "visible_facings": [
+                    "N",
+                    "NE",
+                    "NW"
+                  ],
+                  "transfer": "relay"
+                }
+              },
+              {
+                "id": "access.trailer_enclosed_long_curb_door",
+                "action": "storage",
+                "label": "Curb door",
+                "prompt": "Load or unload",
+                "area": "road",
+                "at": {
+                  "x": 1.065,
+                  "y": 1.91,
+                  "z": 0.73
+                },
+                "reach": {
+                  "x": 1.945,
+                  "y": 1.91,
+                  "z": 0
+                },
+                "side": "right",
+                "kind": "side_door",
+                "width": 0.88,
+                "height": 2.16,
+                "visible_facings": [
+                  "NE",
+                  "E",
+                  "SE"
+                ],
+                "state": [
+                  "sideDoor"
+                ],
+                "clearAt": 1,
+                "fork": null
+              }
+            ],
+            "cutaway": {
+              "ghost": {
+                "loading": [
+                  "shell"
+                ]
+              },
+              "gate": {
+                "loading": [
+                  "roof",
+                  "shell",
+                  "barnL",
+                  "barnR",
+                  "ramp"
+                ]
+              },
+              "shows": {
+                "loading": "floor"
+              }
+            }
+          }
+        ],
+        "axles": [
+          {
+            "kind": "pin",
+            "y": [
+              4.06
+            ]
+          },
+          {
+            "kind": "bogie",
+            "y": [
+              -0.1175,
+              -0.8975
+            ]
+          }
+        ],
+        "extra": {
+          "drawOrder": "Depth-sort anchors back to front per heading, then bottom to top within a stack. Break ties by slot id."
+        }
+      },
+      "THRESHOLD": [
+        {
+          "x": 0,
+          "y": -2.68,
+          "z": 0.73
+        },
+        {
+          "x": 1.065,
+          "y": 1.91,
+          "z": 0.73
+        }
+      ],
+      "INTERACT": [
+        {
+          "id": "access.trailer_enclosed_long_rear",
+          "action": "storage",
+          "at": {
+            "x": 0,
+            "y": -2.68,
+            "z": 0.73
+          },
+          "reach_point": {
+            "x": 0,
+            "y": -5.58,
+            "z": 0
+          }
+        },
+        {
+          "id": "access.trailer_enclosed_long_curb_door",
+          "action": "storage",
+          "at": {
+            "x": 1.065,
+            "y": 1.91,
+            "z": 0.73
+          },
+          "reach_point": {
+            "x": 1.945,
+            "y": 1.91,
+            "z": 0
+          }
+        }
+      ],
+      "rig": "trailer-kit-2/enclosed/enclosed.rig.js",
+      "sidecar": "trailer-kit-2/enclosed/enclosed.gameplay.json",
+      "derivedFromRigSha256": "ad45144d75a021b9abf6885d3cdc103dbe52d0a9c9c905e9eaba122aee1122b1"
+    }
+  }
+}
