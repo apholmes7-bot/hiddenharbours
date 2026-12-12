@@ -1,0 +1,1404 @@
+{
+ "schema": "nmc-sale-house-room-art@1",
+ "id": "interior.nmc_sale_house_bungalow",
+ "structure": "structure.nmc_sale_house_bungalow",
+ "home": null,
+ "name": "Hip-roof bungalow",
+ "era": "mid",
+ "plan": "plans/hip_bungalow.json",
+ "rig": {
+  "chain": [
+   "docs/art/rigs/interiorPropRig.js",
+   "docs/art/rigs/village-return/houses-kit/Art/coastalPass.js",
+   "docs/art/rigs/building-lifecycle-kit/buildingLifecycleRig.js",
+   "docs/art/rigs/village-return/houses-kit/Art/houseIsoRig.js",
+   "docs/art/rigs/village-return/houses-kit/Art/interiorIsoRig.js"
+  ],
+  "loadTimePatches": [
+   "the house's own plan, when one is given",
+   "its floors, one band per room",
+   "(closing the bracket the line above opens)",
+   "a band may stop short of the side walls",
+   "its carpets where the plan lays them (the fixed front-room carpet only in the fixed plan)"
+  ],
+  "facings": 8,
+  "ppu": 32,
+  "cellOrder": "cell i shows dir (8 - i) % 8, as InteriorRigBaker packs it",
+  "crop": "the union of the eight renders plus 1 px"
+ },
+ "pivotNote": "pivotPx is the FLOOR CENTRE in cropped-cell px from the cell top-left; Unity pivot = (pivotX / cellW, (cellH - pivotY) / cellH), as Interiors.json",
+ "boxes": [
+  {
+   "key": "nmcHipBungalow",
+   "label": "the one floor",
+   "sheet": "Interior_nmcHipBungalow.png",
+   "w": 1736,
+   "h": 686,
+   "cols": 4,
+   "rows": 2,
+   "cellW": 434,
+   "cellH": 343,
+   "cropX": 373,
+   "cropY": 357,
+   "pivotPx": [
+    217,
+    203
+   ],
+   "pivotUnity": [
+    0.5,
+    0.408
+   ],
+   "footprintMetres": {
+    "Wd": 11.5,
+    "Ln": 7.5
+   },
+   "dims": {
+    "Wd": 11.5,
+    "Ln": 7.5,
+    "wallH": 3.6,
+    "fH": 0.55,
+    "plate": 2.55,
+    "peakZ": 2.55,
+    "storeyZ": 0.55,
+    "ext": "shingleCottage",
+    "fam": "house"
+   },
+   "offsetMetres": [
+    0,
+    0
+   ],
+   "doorMetres": [
+    0,
+    3.75
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "dir": 0,
+     "roomsPx": {
+      "living": [
+       242.6,
+       97.675,
+       401,
+       215.342
+      ],
+      "hall": [
+       197.8,
+       97.675,
+       242.6,
+       215.342
+      ],
+      "corridor": [
+       33,
+       166.582,
+       197.8,
+       215.342
+      ],
+      "bedroom1": [
+       108.2,
+       97.675,
+       197.8,
+       194.772
+      ],
+      "bedroom2": [
+       33,
+       97.675,
+       108.2,
+       194.772
+      ],
+      "kitchen": [
+       242.6,
+       187.151,
+       401,
+       280.135
+      ],
+      "bath": [
+       159.4,
+       187.151,
+       242.6,
+       280.135
+      ],
+      "utility": [
+       33,
+       187.151,
+       159.4,
+       280.135
+      ]
+     },
+     "rect": [
+      0,
+      0,
+      434,
+      343
+     ],
+     "doorPx": [
+      217,
+      125.865
+     ],
+     "rigDoorAnchorPx": [
+      217,
+      125.865
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 1,
+     "dir": 7,
+     "roomsPx": {
+      "living": [
+       221.525,
+       131.903,
+       431.96,
+       295.358
+      ],
+      "hall": [
+       189.847,
+       111.54,
+       319.955,
+       223.362
+      ],
+      "corridor": [
+       73.316,
+       85.36,
+       212.475,
+       203
+      ],
+      "bedroom1": [
+       149.118,
+       70.816,
+       288.276,
+       188.455
+      ],
+      "bedroom2": [
+       95.943,
+       36.636,
+       224.92,
+       147.73
+      ],
+      "kitchen": [
+       150.249,
+       195.172,
+       333.531,
+       341.174
+      ],
+      "bath": [
+       91.418,
+       157.356,
+       221.525,
+       269.178
+      ],
+      "utility": [
+       2.04,
+       99.905,
+       162.694,
+       231.362
+      ]
+     },
+     "rect": [
+      434,
+      0,
+      434,
+      343
+     ],
+     "doorPx": [
+      301.853,
+      148.458
+     ],
+     "rigDoorAnchorPx": [
+      301.853,
+      148.458
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 2,
+     "dir": 6,
+     "roomsPx": {
+      "living": [
+       197.8,
+       191.265,
+       337,
+       321.273
+      ],
+      "hall": [
+       197.8,
+       162.468,
+       337,
+       219.455
+      ],
+      "corridor": [
+       197.8,
+       56.537,
+       229.8,
+       190.658
+      ],
+      "bedroom1": [
+       229.8,
+       104.874,
+       337,
+       190.658
+      ],
+      "bedroom2": [
+       229.8,
+       56.537,
+       337,
+       133.065
+      ],
+      "kitchen": [
+       97,
+       191.265,
+       197.8,
+       321.273
+      ],
+      "bath": [
+       97,
+       137.785,
+       197.8,
+       219.455
+      ],
+      "utility": [
+       97,
+       56.537,
+       197.8,
+       165.975
+      ]
+     },
+     "rect": [
+      868,
+      0,
+      434,
+      343
+     ],
+     "doorPx": [
+      337,
+      203
+     ],
+     "rigDoorAnchorPx": [
+      337,
+      203
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 3,
+     "dir": 5,
+     "roomsPx": {
+      "living": [
+       73.316,
+       177.718,
+       283.751,
+       341.174
+      ],
+      "hall": [
+       185.322,
+       157.356,
+       315.429,
+       269.178
+      ],
+      "corridor": [
+       217,
+       82.451,
+       356.159,
+       200.091
+      ],
+      "bedroom1": [
+       239.627,
+       131.176,
+       378.786,
+       248.816
+      ],
+      "bedroom2": [
+       302.984,
+       96.996,
+       431.96,
+       208.091
+      ],
+      "kitchen": [
+       2.04,
+       131.903,
+       185.322,
+       277.905
+      ],
+      "bath": [
+       114.045,
+       94.087,
+       244.153,
+       205.909
+      ],
+      "utility": [
+       172.877,
+       36.636,
+       333.531,
+       168.093
+      ]
+     },
+     "rect": [
+      1302,
+      0,
+      434,
+      343
+     ],
+     "doorPx": [
+      301.853,
+      257.542
+     ],
+     "rigDoorAnchorPx": [
+      301.853,
+      257.542
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 4,
+     "dir": 4,
+     "roomsPx": {
+      "living": [
+       33,
+       162.468,
+       191.4,
+       280.135
+      ],
+      "hall": [
+       191.4,
+       162.468,
+       236.2,
+       280.135
+      ],
+      "corridor": [
+       236.2,
+       162.468,
+       401,
+       211.228
+      ],
+      "bedroom1": [
+       236.2,
+       183.037,
+       325.8,
+       280.135
+      ],
+      "bedroom2": [
+       325.8,
+       183.037,
+       401,
+       280.135
+      ],
+      "kitchen": [
+       33,
+       97.675,
+       191.4,
+       190.658
+      ],
+      "bath": [
+       191.4,
+       97.675,
+       274.6,
+       190.658
+      ],
+      "utility": [
+       274.6,
+       97.675,
+       401,
+       190.658
+      ]
+     },
+     "rect": [
+      0,
+      343,
+      434,
+      343
+     ],
+     "doorPx": [
+      217,
+      280.135
+     ],
+     "rigDoorAnchorPx": [
+      217,
+      280.135
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 5,
+     "dir": 3,
+     "roomsPx": {
+      "living": [
+       2.04,
+       82.451,
+       212.475,
+       245.907
+      ],
+      "hall": [
+       114.045,
+       154.447,
+       244.153,
+       266.269
+      ],
+      "corridor": [
+       221.525,
+       174.81,
+       360.684,
+       292.449
+      ],
+      "bedroom1": [
+       145.724,
+       189.354,
+       284.882,
+       306.994
+      ],
+      "bedroom2": [
+       209.08,
+       230.079,
+       338.057,
+       341.174
+      ],
+      "kitchen": [
+       100.469,
+       36.636,
+       283.751,
+       182.638
+      ],
+      "bath": [
+       212.475,
+       108.632,
+       342.582,
+       220.454
+      ],
+      "utility": [
+       271.306,
+       146.448,
+       431.96,
+       277.905
+      ]
+     },
+     "rect": [
+      434,
+      343,
+      434,
+      343
+     ],
+     "doorPx": [
+      132.147,
+      257.542
+     ],
+     "rigDoorAnchorPx": [
+      132.147,
+      257.542
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 6,
+     "dir": 2,
+     "roomsPx": {
+      "living": [
+       97,
+       56.537,
+       236.2,
+       186.545
+      ],
+      "hall": [
+       97,
+       158.354,
+       236.2,
+       215.342
+      ],
+      "corridor": [
+       204.2,
+       187.151,
+       236.2,
+       321.273
+      ],
+      "bedroom1": [
+       97,
+       187.151,
+       204.2,
+       272.935
+      ],
+      "bedroom2": [
+       97,
+       244.745,
+       204.2,
+       321.273
+      ],
+      "kitchen": [
+       236.2,
+       56.537,
+       337,
+       186.545
+      ],
+      "bath": [
+       236.2,
+       158.354,
+       337,
+       240.025
+      ],
+      "utility": [
+       236.2,
+       211.834,
+       337,
+       321.273
+      ]
+     },
+     "rect": [
+      868,
+      343,
+      434,
+      343
+     ],
+     "doorPx": [
+      97,
+      203
+     ],
+     "rigDoorAnchorPx": [
+      97,
+      203
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    },
+    {
+     "cell": 7,
+     "dir": 1,
+     "roomsPx": {
+      "living": [
+       150.249,
+       36.636,
+       360.684,
+       200.091
+      ],
+      "hall": [
+       118.571,
+       108.632,
+       248.678,
+       220.454
+      ],
+      "corridor": [
+       77.841,
+       177.718,
+       217,
+       295.358
+      ],
+      "bedroom1": [
+       55.214,
+       128.994,
+       194.373,
+       246.634
+      ],
+      "bedroom2": [
+       2.04,
+       169.719,
+       131.016,
+       280.814
+      ],
+      "kitchen": [
+       248.678,
+       99.905,
+       431.96,
+       245.907
+      ],
+      "bath": [
+       189.847,
+       171.901,
+       319.955,
+       283.723
+      ],
+      "utility": [
+       100.469,
+       209.717,
+       261.123,
+       341.174
+      ]
+     },
+     "rect": [
+      1302,
+      343,
+      434,
+      343
+     ],
+     "doorPx": [
+      132.147,
+      148.458
+     ],
+     "rigDoorAnchorPx": [
+      132.147,
+      148.458
+     ],
+     "floorPx": [
+      217,
+      203
+     ],
+     "offsetPx": [
+      0,
+      0
+     ]
+    }
+   ],
+   "rooms": [
+    {
+     "id": "living",
+     "kind": "living",
+     "name": "Living room",
+     "need": "main room",
+     "x": [
+      0.8,
+      5.75
+     ],
+     "y": [
+      -0.6,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "hall",
+     "kind": "hall",
+     "name": "Hall",
+     "need": null,
+     "x": [
+      -0.6,
+      0.8
+     ],
+     "y": [
+      -0.6,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "corridor",
+     "kind": "hall",
+     "name": "Bedroom corridor",
+     "need": null,
+     "x": [
+      -5.75,
+      -0.6
+     ],
+     "y": [
+      -0.6,
+      0.4
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom1",
+     "kind": "bedroom",
+     "name": "Bedroom",
+     "need": "bedroom",
+     "x": [
+      -3.4,
+      -0.6
+     ],
+     "y": [
+      0.4,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom2",
+     "kind": "bedroom",
+     "name": "Small bedroom",
+     "need": null,
+     "x": [
+      -5.75,
+      -3.4
+     ],
+     "y": [
+      0.4,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "kitchen",
+     "kind": "kitchen",
+     "name": "Kitchen",
+     "need": "kitchen",
+     "x": [
+      0.8,
+      5.75
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "bath",
+     "kind": "bath",
+     "name": "Bathroom",
+     "need": "bathroom",
+     "x": [
+      -1.8,
+      0.8
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "utility",
+     "kind": "utility",
+     "name": "Utility room",
+     "need": null,
+     "x": [
+      -5.75,
+      -1.8
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    }
+   ],
+   "partitions": [
+    [
+     0.74,
+     0.86,
+     -0.6,
+     0.4
+    ],
+    [
+     0.74,
+     0.86,
+     2.8,
+     3.59
+    ],
+    [
+     -0.66,
+     -0.54,
+     0.4,
+     3.59
+    ],
+    [
+     -5.59,
+     -4.9,
+     0.34,
+     0.46
+    ],
+    [
+     -4,
+     -2.4,
+     0.34,
+     0.46
+    ],
+    [
+     -1.5,
+     -0.6,
+     0.34,
+     0.46
+    ],
+    [
+     -3.46,
+     -3.34,
+     0.4,
+     3.59
+    ],
+    [
+     -5.59,
+     -3.5,
+     -0.66,
+     -0.54
+    ],
+    [
+     -2.7,
+     -0.3,
+     -0.66,
+     -0.54
+    ],
+    [
+     0.5,
+     1.2,
+     -0.66,
+     -0.54
+    ],
+    [
+     2.2,
+     5.59,
+     -0.66,
+     -0.54
+    ],
+    [
+     -1.86,
+     -1.74,
+     -3.59,
+     -0.6
+    ],
+    [
+     0.74,
+     0.86,
+     -3.59,
+     -0.6
+    ]
+   ],
+   "doorways": [
+    {
+     "why": "doorway",
+     "x0": 0,
+     "x1": 1.6,
+     "y0": 0.4,
+     "y1": 2.8
+    },
+    {
+     "why": "doorway",
+     "x0": -4.9,
+     "x1": -4,
+     "y0": -0.4,
+     "y1": 1.2
+    },
+    {
+     "why": "doorway",
+     "x0": -2.4,
+     "x1": -1.5,
+     "y0": -0.4,
+     "y1": 1.2
+    },
+    {
+     "why": "doorway",
+     "x0": -3.5,
+     "x1": -2.7,
+     "y0": -1.4,
+     "y1": 0.2
+    },
+    {
+     "why": "doorway",
+     "x0": -0.3,
+     "x1": 0.5,
+     "y0": -1.4,
+     "y1": 0.2
+    },
+    {
+     "why": "doorway",
+     "x0": 1.2,
+     "x1": 2.2,
+     "y0": -1.4,
+     "y1": 0.2
+    },
+    {
+     "why": "front door",
+     "x0": -0.5,
+     "x1": 0.5,
+     "y0": 2.35,
+     "y1": 3.75
+    }
+   ],
+   "stair": null,
+   "furniture": [
+    {
+     "id": "sofa",
+     "prop": "sofa",
+     "era": "modern",
+     "room": "living",
+     "x": 5.12,
+     "y": 1.62,
+     "face": "W",
+     "size": [
+      0.88,
+      2.18,
+      0.8
+     ],
+     "options": {
+      "fabric": "blue"
+     }
+    },
+    {
+     "id": "armchair",
+     "prop": "armchair",
+     "era": "any",
+     "room": "living",
+     "x": 2.435,
+     "y": 3.2,
+     "face": "N",
+     "size": [
+      0.72,
+      0.72,
+      0.86
+     ],
+     "options": {}
+    },
+    {
+     "id": "shelf",
+     "prop": "shelf",
+     "era": "any",
+     "room": "living",
+     "x": 4.087,
+     "y": -0.36,
+     "face": "S",
+     "size": [
+      1.22,
+      0.3,
+      1.7
+     ],
+     "options": {
+      "len": 0.4
+     }
+    },
+    {
+     "id": "range",
+     "prop": "range",
+     "era": "any",
+     "room": "kitchen",
+     "x": 2.025,
+     "y": -3.2,
+     "face": "S",
+     "size": [
+      1.24,
+      0.72,
+      1.92
+     ],
+     "options": {}
+    },
+    {
+     "id": "sink",
+     "prop": "wetSink",
+     "era": "any",
+     "room": "kitchen",
+     "x": 3.248,
+     "y": -3.25,
+     "face": "S",
+     "size": [
+      1.12,
+      0.62,
+      1.22
+     ],
+     "options": {}
+    },
+    {
+     "id": "counter",
+     "prop": "counter",
+     "era": "any",
+     "room": "kitchen",
+     "x": 5.25,
+     "y": -2.685,
+     "face": "W",
+     "size": [
+      0.62,
+      1.75,
+      0.9
+     ],
+     "options": {
+      "len": 0.3
+     }
+    },
+    {
+     "id": "fridge",
+     "prop": "fridge",
+     "era": "modern",
+     "room": "kitchen",
+     "x": 5.22,
+     "y": -1.05,
+     "face": "W",
+     "size": [
+      0.68,
+      0.72,
+      1.81
+     ],
+     "options": {}
+    },
+    {
+     "id": "table",
+     "prop": "table",
+     "era": "any",
+     "room": "kitchen",
+     "x": 3.4,
+     "y": -1.75,
+     "face": "S",
+     "size": [
+      1.1,
+      0.78,
+      0.74
+     ],
+     "options": {
+      "wood": "oak",
+      "len": 0
+     }
+    },
+    {
+     "id": "table_chair1",
+     "prop": "chair",
+     "era": "any",
+     "room": "kitchen",
+     "x": 3.4,
+     "y": -2.36,
+     "face": "S",
+     "size": [
+      0.44,
+      0.42,
+      1.075
+     ],
+     "options": {
+      "wood": "oak"
+     }
+    },
+    {
+     "id": "table_chair2",
+     "prop": "chair",
+     "era": "any",
+     "room": "kitchen",
+     "x": 3.4,
+     "y": -1.14,
+     "face": "N",
+     "size": [
+      0.44,
+      0.42,
+      1.075
+     ],
+     "options": {
+      "wood": "oak"
+     }
+    },
+    {
+     "id": "tub",
+     "prop": "tub",
+     "era": "any",
+     "room": "bath",
+     "x": -0.5,
+     "y": -3.16,
+     "face": "E",
+     "size": [
+      1.6,
+      0.8,
+      0.75
+     ],
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "toilet",
+     "prop": "toilet",
+     "era": "any",
+     "room": "bath",
+     "x": -1.35,
+     "y": -1.882,
+     "face": "E",
+     "size": [
+      0.72,
+      0.44,
+      0.84
+     ],
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "basin",
+     "prop": "vanity",
+     "era": "modern",
+     "room": "bath",
+     "x": 0.45,
+     "y": -1.998,
+     "face": "W",
+     "size": [
+      0.52,
+      1.1,
+      1.06
+     ],
+     "options": {}
+    },
+    {
+     "id": "bed",
+     "prop": "bed",
+     "era": "any",
+     "room": "bedroom1",
+     "x": -2.285,
+     "y": 2.025,
+     "face": "E",
+     "size": [
+      2.05,
+      1.02,
+      0.95
+     ],
+     "options": {
+      "variant": 1,
+      "wood": "walnut",
+      "fabric": "rustOrange",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "dresser",
+     "prop": "dresser",
+     "era": "any",
+     "room": "bedroom1",
+     "x": -0.94,
+     "y": 2.232,
+     "face": "W",
+     "size": [
+      0.5,
+      1,
+      0.95
+     ],
+     "options": {
+      "wood": "walnut"
+     }
+    },
+    {
+     "id": "bed2",
+     "prop": "bed",
+     "era": "any",
+     "room": "bedroom2",
+     "x": -4.535,
+     "y": 2.025,
+     "face": "E",
+     "size": [
+      2.05,
+      1.5,
+      0.95
+     ],
+     "options": {
+      "variant": 0,
+      "wood": "pine",
+      "fabric": "sage",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "washer",
+     "prop": "washer",
+     "era": "modern",
+     "room": "utility",
+     "x": -4.646,
+     "y": -3.25,
+     "face": "S",
+     "size": [
+      0.6,
+      0.62,
+      0.91
+     ],
+     "options": {}
+    },
+    {
+     "id": "washtub",
+     "prop": "washtub",
+     "era": "period",
+     "room": "utility",
+     "x": -3.874,
+     "y": -3.22,
+     "face": "S",
+     "size": [
+      0.68,
+      0.68,
+      0.804
+     ],
+     "options": {}
+    },
+    {
+     "id": "shelf2",
+     "prop": "shelf",
+     "era": "any",
+     "room": "utility",
+     "x": -5.41,
+     "y": -2.125,
+     "face": "E",
+     "size": [
+      0.3,
+      1.06,
+      1.7
+     ],
+     "options": {
+      "len": 0.2
+     }
+    }
+   ],
+   "carpets": [
+    {
+     "id": "rug",
+     "room": "living",
+     "colour": "clay",
+     "x": [
+      2.69,
+      4.51
+     ],
+     "y": [
+      1.075,
+      2.125
+     ],
+     "drawnBy": "CoastalPass cottage carpet"
+    }
+   ],
+   "stations": [
+    {
+     "kind": "Stove",
+     "prop": "range",
+     "room": "kitchen",
+     "at": [
+      2.025,
+      -3.2
+     ],
+     "wall": "Back",
+     "footprint": [
+      1.24,
+      0.72
+     ]
+    },
+    {
+     "kind": "KitchenSink",
+     "prop": "wetSink",
+     "room": "kitchen",
+     "at": [
+      3.248,
+      -3.25
+     ],
+     "wall": "Back",
+     "footprint": [
+      1.12,
+      0.62
+     ]
+    },
+    {
+     "kind": "PrepCounter",
+     "prop": "counter",
+     "room": "kitchen",
+     "at": [
+      5.25,
+      -2.685
+     ],
+     "wall": "Left",
+     "footprint": [
+      0.62,
+      1.75
+     ]
+    },
+    {
+     "kind": "Fridge",
+     "prop": "fridge",
+     "room": "kitchen",
+     "at": [
+      5.22,
+      -1.05
+     ],
+     "wall": "Left",
+     "footprint": [
+      0.68,
+      0.72
+     ]
+    },
+    {
+     "kind": "Bath",
+     "prop": "tub",
+     "room": "bath",
+     "at": [
+      -0.5,
+      -3.16
+     ],
+     "wall": "Back",
+     "footprint": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "kind": "Toilet",
+     "prop": "toilet",
+     "room": "bath",
+     "at": [
+      -1.35,
+      -1.882
+     ],
+     "wall": "Right",
+     "footprint": [
+      0.72,
+      0.44
+     ]
+    },
+    {
+     "kind": "BathroomSink",
+     "prop": "vanity",
+     "room": "bath",
+     "at": [
+      0.45,
+      -1.998
+     ],
+     "wall": "Left",
+     "footprint": [
+      0.52,
+      1.1
+     ]
+    }
+   ],
+   "warnings": [],
+   "lonePixelsCleared": [
+    22,
+    7,
+    10,
+    20,
+    22,
+    18,
+    11,
+    9
+   ]
+  }
+ ],
+ "required": [
+  {
+   "room": "kitchen",
+   "present": true
+  },
+  {
+   "room": "bathroom",
+   "present": true
+  },
+  {
+   "room": "bedroom",
+   "present": true
+  },
+  {
+   "room": "main room",
+   "present": true
+  }
+ ],
+ "furnitureAdded": []
+}
