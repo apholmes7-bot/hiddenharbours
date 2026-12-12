@@ -24,7 +24,7 @@
 (function (root) {
   'use strict';
   if (root.TavernProps) return;
-  const VERSION = '1.0.0', EDGE = 0.12;
+  const VERSION = '1.1.0', EDGE = 0.12;
 
   /* ---- ramps: dark to light, flat tones; gain, bias, lo, hi and off as the rig's own materials take them ---- */
   const M = (ramp, o) => Object.assign({ ramp, gain: 2.4, bias: 1.8, lo: 1, hi: 4, off: 0 }, o || {});
@@ -34,7 +34,10 @@
     tp_jug:     M(['#462c1a', '#5f3c23', '#7a4e2e', '#95643b', '#ae7c4b']),
     tp_ale:     M(['#55300f', '#774515', '#9a5e1d', '#bb7c2b', '#d3a043']),
     tp_foam:    M(['#b9ae95', '#cdc3a9', '#ded5bd', '#ebe4cf', '#f3eedf']),
-    tp_glass:   M(['#5f777a', '#7e9799', '#9fb6b6', '#bfd2cf', '#d9e6e2']),
+    /* glass a step darker and cooler than a white or cream shirt, so a glass held at the chest still reads at 1x; the pint's mouth, seen from
+       above, is darker again and reads as its rim */
+    tp_glass:   M(['#3f6470', '#527d89', '#6797a1', '#80b0b8', '#9cc6cc']),
+    tp_glassrim: M(['#1f3238', '#283f46', '#324d55', '#3d5c65', '#4a6c75']),
     tp_whisky:  M(['#5a3311', '#7c4817', '#a0631f', '#bf812d', '#d6a246']),
     tp_cloth:   M(['#8b8778', '#a8a491', '#c2bea9', '#d7d3bf', '#e7e4d2']),
     tp_bottle:  M(['#0e271a', '#163a27', '#1f5035', '#2b6846', '#3c8259']),
@@ -105,7 +108,7 @@
     glass_small: () => { const D = DIMS.glass, z0 = -D.gripUp, z1 = D.h - D.gripUp;
       return { faces: cyl('tp_glass', 0, D.out, z0, z1, D.r, D.rTop, 6, 'tp_whisky'), anchors: { base: [0, D.out, z0], rim: [0, D.out, z1], mouth: [0, D.out - D.rTop, z1] } }; },
     glass_pint: () => { const D = DIMS.pint, z0 = -D.gripUp, z1 = D.h - D.gripUp;
-      return { faces: cyl('tp_glass', 0, D.out, z0, z1, D.r, D.rTop, 8, 'tp_glass'), anchors: { base: [0, D.out, z0], rim: [0, D.out, z1], mouth: [0, D.out - D.rTop, z1], cloth: [0, D.out, z1 - 0.03] } }; },
+      return { faces: cyl('tp_glass', 0, D.out, z0, z1, D.r, D.rTop, 8, 'tp_glassrim'), anchors: { base: [0, D.out, z0], rim: [0, D.out, z1], mouth: [0, D.out - D.rTop, z1], cloth: [0, D.out, z1 - 0.03] } }; },
     cloth: () => { const D = DIMS.cloth; return { faces: box('tp_cloth', -D.w / 2, D.w / 2, -D.d / 2, D.d / 2, -D.t, 0), anchors: { under: [0, 0, -D.t] } }; },
     bottle: () => { const D = DIMS.bottle, z0 = -D.gripUp, zb = z0 + D.body, z1 = z0 + D.h;
       const F = cyl('tp_bottle', 0, D.out, z0, zb, D.r, D.r, 8, null)

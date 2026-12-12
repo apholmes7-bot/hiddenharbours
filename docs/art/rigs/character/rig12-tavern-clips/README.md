@@ -1,6 +1,6 @@
 # Tavern life: clips and hand props for character rig 12
 
-Thirty clips for an evening in the tavern: opening a door, drinking, the keeper at work behind the bar, a small band,
+Thirty-eight clips for an evening in the tavern: opening a door, drinking, the keeper at work behind the bar, a small band,
 talk and laughter, a waltz, and a few extras. They come with the hand props they need (mugs, glasses, cloth, bottle,
 jug, five instruments, cards). This is an **add-on** to rig 12 in the same form as the stow add-on (`rig12/stow`):
 
@@ -28,8 +28,8 @@ Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no
 
 ## The clips
 
-Frames × ms. A one-shot starts on its first base pose and ends on its second, so it cuts in and out with no pop. A loop of
-its own pops on entry (see the owner questions).
+Frames × ms. A one-shot starts on its first base pose and ends on its second, so it cuts in and out with no pop. The bar
+loops are entered and left through their pick-ups and put-downs. Any other loop of its own pops on entry.
 
 | Clip | Group | Base | Kind | Length | In → out | Props | Bodies |
 |------|-------|------|------|--------|----------|-------|--------|
@@ -43,6 +43,14 @@ its own pops on entry (see the owner questions).
 | `barPullPint` | bar | standing | loop | 16 x 120 ms = 1.92 s | its own | glass_pint | not children |
 | `barPolishGlass` | bar | standing | loop | 12 x 140 ms = 1.68 s | its own | glass_pint, cloth | not children |
 | `barServe` | bar | standing | one-shot | 16 x 100 ms = 1.60 s | idle f0 → idle f0 | mug_stoneware | not children |
+| `barPickUpCloth` | bar | standing | one-shot | 10 x 100 ms = 1.00 s | idle f0 → barWipe f0 | cloth | not children |
+| `barPutDownCloth` | bar | standing | one-shot | 10 x 100 ms = 1.00 s | barWipe f0 → idle f0 | cloth | not children |
+| `barPickUpJug` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | idle f0 → barPour f0 | jug, mug_stoneware | not children |
+| `barPutDownJug` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | barPour f0 → idle f0 | jug, mug_stoneware | not children |
+| `barPickUpGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | idle f0 → barPullPint f0 | glass_pint | not children |
+| `barPutDownGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | barPullPint f0 → idle f0 | glass_pint | not children |
+| `barPickUpGlassAndCloth` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | idle f0 → barPolishGlass f0 | glass_pint, cloth | not children |
+| `barPutDownGlassAndCloth` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | barPolishGlass f0 → idle f0 | glass_pint, cloth | not children |
 | `playFiddle` | band | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | fiddle, bow | not children |
 | `playWhistle` | band | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | whistle | all ten |
 | `playAccordion` | band | seated | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | accordion_w05 … w21 | all ten |
@@ -82,6 +90,19 @@ What each does:
   - `barPullPint`: two pulls of the beer engine's handle a loop, with a pint glass tilted under the spout.
   - `barPolishGlass`: the cloth turns inside a glass held at chest height.
   - `barServe`: a mug is set on the counter and slid across, then the hand comes home.
+  - **Into and out of the loops.** Each bar loop has a pick-up (from idle into the loop's frame 0) and a put-down (from the
+    loop's frame 0 back to idle). Between the loops each piece stands on the counter at its own place (see "Heights and places
+    assumed").
+    - Pick-up: the hand reaches to the piece, grips it, and carries it to where the loop holds it, lifted clear of the counter and
+      turned to the loop's angle. Meanwhile the other hand goes to its own place in the loop: the counter's edge for the wipe,
+      the mug for the pour, the tap's handle for the pint. The body leans into the loop's stance.
+    - Put-down: the same clip played backward, the pieces set down where they were taken from.
+    - `barPickUpCloth`, `barPutDownCloth`: the cloth, for `barWipe`.
+    - `barPickUpJug`, `barPutDownJug`: the jug, for `barPour`. The mug stays on the counter, and the left hand takes it on the
+      way in and leaves it on the way out.
+    - `barPickUpGlass`, `barPutDownGlass`: the pint glass, for `barPullPint`. It is set down full.
+    - `barPickUpGlassAndCloth`, `barPutDownGlassAndCloth`: the glass in the left hand and the cloth in the right, for
+      `barPolishGlass`.
 - **Band.** A slow waltz. Each player keeps time with a sway once a bar and a dip or nod on the downbeat; the seated players
   tap the right foot on every beat.
   - `playFiddle`: under the chin. The bow is square to the strings and turns at the beat: down-bow on the even beats,
@@ -120,6 +141,7 @@ These were measured from the tavern kit and the furniture as placed.
 | Customer standing at the bar | the counter's near edge 0.27 m ahead of the pivot |
 | Keeper behind the bar | the counter's near edge 0.24 m ahead of the pivot |
 | Back-bar worktop | 0.96 m |
+| The keeper's pieces between the loops, on the counter (each piece's grip point, from his pivot) | cloth 0.26 m right, 0.30 m ahead; jug 0.30 m right, 0.32 m ahead; pint glass 0.20 m left, 0.31 m ahead. Each pick-up's sidecar lists them under `surface.bar.rests`. |
 | Tables | 0.76 m |
 | Seats | sitIdle's seat is 0.44 m. The tavern's stools, benches and chairs are 0.46–0.48 m, so the game lifts a seated figure by the difference: 1 px at 32 px/m. The index file lists the lift per seat. |
 | Door | latch 1.00 m up, 0.06 m in from the free edge, leaf 0.80 m wide. Push: hinge on his left, 0.30 m ahead. Pull: hinge further left, 0.40 m ahead. For shorter arms the place is brought in by the arm's ratio, and each body's sidecar gives its own hinge and plane. |
@@ -142,7 +164,7 @@ claps and dance steps land on the beat (frame 0 of each beat).
 None of this is in this pull request. Each item needs a game-side change by its owner.
 
 1. **An add-on entry** (`CharacterClipAddOn`, as for the stow add-on): load `Art/characterIsoRig12.tavern.js` between the rig and
-   the poses; take the 30 clip names.
+   the poses; take the 38 clip names.
 2. **A held-prop family for the tavern props** (`HeldPropFleet` / the held-prop bake, ADR 0053). Register the `TavernProps.held`
    pieces with ids under a new family, for example `heldprop.tavern_<piece>`. That is C#.
 3. **Draw the props per frame** from the sidecar.
@@ -161,7 +183,10 @@ None of this is in this pull request. Each item needs a game-side change by its 
 
 - **The small props are 2 to 4 pixels.** This covers the mugs, glasses, whistle, tipper and cards. The drink reads by the arm
   and the tipped head more than by the mug, and a pewter mug is grey on a grey sheet.
-- **`barPolishGlass`.** The pale glass sits against a white shirt; at 1x it reads as hands at the chest.
+- **The glasses.** A glass is now a step darker and cooler than a white or cream shirt, and the pint's mouth is darker again,
+  so it shows as a rim. At 1x the pint in `barPolishGlass` and the pick-ups is still only 4 or 5 pixels, mostly under the hands.
+  Against the white and cream shirts (Fisher, Packer, Nan), the glass's edge pixels now differ clearly from the shirt (none
+  within a near tone, against 14% before).
 - **The whistle** is one pixel wide at SE and S.
 - **The bow** is square to the strings, so at SE and NW it rises past his head like an aerial on some frames. That is true to
   the instrument but odd at 1x.
@@ -185,7 +210,8 @@ None of this is in this pull request. Each item needs a game-side change by its 
   inherit that, no worse than 2 mm beyond it.
 - **No finger motion**: at this size the hands are mitts. The playing is carried by the bow, the bellows, the strum, the
   tipper and the body keeping time.
-- **The bar loops start with the piece already in hand** (cloth, jug, glass). Going from idle into them pops; see question 1.
+- **`barServe` starts with the mug already in his hand** at idle f0, so the mug appears there. The game should play it after
+  something that leaves him a mug, or accept the mug appearing.
 
 ## Checks
 
@@ -195,44 +221,46 @@ cutter, packer, nan, ginny, boy, girl). Every gate passes:
 | Gate | What it checks |
 |------|----------------|
 | `order` | Loaded after the poses, the add-on refuses to install. |
-| `tables` | The 30 clips are in the tables, mount `free`; rig 12's own entries are its frozen string. |
+| `tables` | The 38 clips are in the tables, mount `free`; rig 12's own entries are its frozen string. |
 | `untouched` | Every rig 12 clip exports byte for byte the same with and without the add-on, on every body; idle renders the same pixels. |
 | `props` | The sizes the poses use agree with `tavernProps.js`. No prop has a keyline. Every piece drawn is one its clip names. |
 | `bodies` | Every clip poses on every body it is made for. A clip is left off only by age, for the reasons given. |
 | `loops` | **Loop first and last agree**: frame u = 1 is frame 0 (skinned vertices within rig 12's 1 µm gate, the face, every prop). The beat pins are right on every frame. |
-| `ends` | A one-shot's first and last frames are its base poses (within the same gate): no pop. |
+| `ends` | A one-shot's first and last frames are its base poses (within the same gate): no pop. Where a pick-up or put-down meets a bar loop, the pieces on that frame are the loop's frame-0 pieces (same piece, hand, place and attitude), and at the idle end no piece is in hand. |
 | `planted` | **No foot slide**: a planted foot moves at most 2 mm between frames, the door's root motion taken off. The worst is 1.4 mm, in the door's step. |
 | `reach` | **Hands meet their targets within a pixel** (31 mm) on every frame: latch, leaf, grips, second-hand anchors, the counter, the table, the partner's hand. The worst is 13 mm (Cutter, the fiddle's neck); almost all are under 1 mm. No limb is shorter of its target than in its base pose by more than 2 mm. |
 | `travel` | The largest single-frame move is within rig 12's travel gate on every body. |
 | `cell` | The figure stays in the 80 x 104 cell at every direction on every frame (2 px smallest margin). |
 | `materials` | **Material count with a prop in hand**: the body's slots plus the props one frame draws stay within the 32 tone slots. The highest is 26 (Hand and Packer: 23 + 3). |
-| `rigChecks` | Rig 12's own checks pass with the add-on loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 30 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. |
+| `rigChecks` | Rig 12's own checks pass with the add-on loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 38 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. |
 | `sidecar`, `sheet`, `sums` | The files are what the rig makes now. |
 
-## Owner questions
+## Owner decisions
 
-Each question has two or three choices. The pick is first and is what the kit does now.
+The owner took the pick (a) on all seven questions below. Question 1 is the one that needed new work: the eight pick-ups and
+put-downs above. On question 5, a 6/8 jig set is a possible later addition, not part of this kit.
 
 1. **The bar loops start with the piece in hand.** How should the keeper get into them?
-   - **(a) Pick:** add a short pick-up and put-down one-shot for each (cloth, jug, glass).
+   - **(a) Chosen, and done:** add a short pick-up and put-down one-shot for each (cloth, jug, glass). The glass has two pairs,
+     one for each loop that holds it (`barPullPint`, and `barPolishGlass` with the cloth).
    - (b) Cut into them while the counter hides his hands.
    - (c) Accept the pop.
 2. **The couple dance.**
-   - **(a) Pick:** keep the side-by-side balance.
+   - **(a) Chosen:** keep the side-by-side balance.
    - (b) Make a two-figure "couple" sprite (one mesh) for a turning waltz in hold.
    - (c) Drop the couple and keep the solo box step.
 3. **Children at the bar and the fiddle.**
-   - **(a) Pick:** leave them off.
+   - **(a) Chosen:** leave them off.
    - (b) Make child clips (arms up at the counter) and a half-size fiddle piece.
 4. **Seats are 0.46–0.48 m, sitIdle's seat is 0.44 m.**
-   - **(a) Pick:** the game lifts the seated figure 1 px.
+   - **(a) Chosen:** the game lifts the seated figure 1 px.
    - (b) Make the seated clips again at 0.47 m.
 5. **The tune.**
-   - **(a) Pick:** keep the 66 bpm 3/4 waltz, driven by the music's clock.
+   - **(a) Chosen:** keep the 66 bpm 3/4 waltz, driven by the music's clock.
    - (b) Add a second set at a livelier 6/8 jig (about 110 bpm) for busy nights.
 6. **The door leaf.**
-   - **(a) Pick:** the game turns a leaf mesh by `angle_deg` each frame.
+   - **(a) Chosen:** the game turns a leaf mesh by `angle_deg` each frame.
    - (b) Bake the leaf as sprite states per facing (about 7 a door).
 7. **Leaning drink at the bar.**
-   - **(a) Pick:** `leanOnBar` covers it (forearm on the bar).
+   - **(a) Chosen:** `leanOnBar` covers it (forearm on the bar).
    - (b) Raise the counter to 1.05 m (a common pub height) and make an elbow-on-bar drink.

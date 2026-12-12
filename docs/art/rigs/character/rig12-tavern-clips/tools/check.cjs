@@ -21,7 +21,9 @@
                 same place and attitude). The band, dance and clap loops are BEAT_FRAMES x BEAT_MS, and pins.tavern.beat on frame k
                 is beat floor(k / framesPerBeat), phase (k mod framesPerBeat) / framesPerBeat.
      ends       a one-shot's frame 0 is its ends[0] clip's frame 0 and its last frame its ends[1] clip's frame 0 (skinned vertices
-                within the gate, the face the same): no pop either side.
+                within the gate, the face the same): no pop either side. Where an end is a tavern clip (the bar's pick-ups and
+                put-downs), the seam frame draws that clip's frame-0 pieces (piece, hand, place, attitude), and the other end, on
+                idle, has no piece in hand.
      planted    a foot on the ground on two frames in a row has not moved between them (FOOT_SLIDE_M), the door's root motion
                 (pins.tavern.travel_m) taken off.
      reach      every hand with a target (a latch, a prop's grip or anchor, a surface) meets it within one pixel (PX_M) on every
@@ -109,7 +111,7 @@ function paintWithProps(S, B, P, dir) { const cam = C.camOf({ dir }), faces = C.
   for (const pr of ((P.tavern && P.tavern.props) || [])) for (const f of TP.placed(pr.piece, pr.R, pr.p)) faces.push(f);
   const hq = C.proj(fkp(S.W[B.sk.ix.head], B.D.headMid), cam), snap = [Math.round(hq.sx - 0.5) + 0.5 - hq.sx, Math.round(hq.sy - 0.5) + 0.5 - hq.sy];
   const R = C.paint(faces, cam, mats, { snap }); R.nFig = nFig; return R; }
-const G = { bodies: [], loops: { worst: 0, at: '', faces: 0, props: 0, beat: 0 }, ends: { worst: 0, at: '', faces: 0 }, planted: { worst: 0, at: '', over: 0 },
+const G = { bodies: [], loops: { worst: 0, at: '', faces: 0, props: 0, beat: 0 }, ends: { worst: 0, at: '', faces: 0, props: 0, propsAt: [] }, planted: { worst: 0, at: '', over: 0 },
   reach: { worst: 0, at: '', over: 0, ik: 0, ikAt: '', ikOver: 0 }, travel: { over: 0, rows: [] }, cell: { spare: 99, at: '', out: 0, propOut: [] }, materials: { over: 0, rows: [] },
   surface: 0, drawn: [] };
 const sidecars = {};
@@ -149,7 +151,12 @@ for (const b of BUILDS) {
     if (c.oneShot) { const ref = (e) => { const m = /^(\w+) f0/.exec(e); const S = C.evalClip(m[1], 0, B); return { V: sk(B, S.W), face: S.I.face }; };
       const e0 = ref(c.ends[0]), e1 = ref(c.ends[1]), last = fr[fr.length - 1], d0 = maxDelta(fr[0].V, e0.V), d1 = maxDelta(last.V, e1.V);
       if (d0 > G.ends.worst) { G.ends.worst = d0; G.ends.at = b + ' ' + n + ' f0 vs ' + c.ends[0]; } if (d1 > G.ends.worst) { G.ends.worst = d1; G.ends.at = b + ' ' + n + ' f' + (fr.length - 1) + ' vs ' + c.ends[1]; }
-      if (JSON.stringify(fr[0].S.I.face) !== JSON.stringify(e0.face) || JSON.stringify(last.S.I.face) !== JSON.stringify(e1.face)) G.ends.faces++; }
+      if (JSON.stringify(fr[0].S.I.face) !== JSON.stringify(e0.face) || JSON.stringify(last.S.I.face) !== JSON.stringify(e1.face)) G.ends.faces++;
+      /* the pieces across a seam with a tavern clip: the same pieces in the same hands, places and attitudes; nothing in hand at the idle end */
+      const seam = (P) => JSON.stringify(P.tavern.props.map((x) => ({ piece: x.piece, hand: x.hand, held: x.held, p: r4(x.p), R: x.R.map((v) => +v.toFixed(4)) })));
+      const clipOf = (e) => /^(\w+) f0/.exec(e)[1], tav = c.ends.map((e) => !!T.CLIPS[clipOf(e)]);
+      c.ends.forEach((e, i) => { const f = i ? last : fr[0];
+        if (tav[i] ? seam(C.pinsOf(C.evalClip(clipOf(e), 0, B))) !== seam(f.P) : tav[1 - i] && f.P.tavern.props.some((x) => x.hand)) { G.ends.props++; G.ends.propsAt.push(b + ' ' + n + ' ' + (i ? 'last' : 'f0')); } }); }
     // cell and materials
     if (!QUICK || b === 'fisher') for (let k = 0; k < fr.length; k++) { const { S, P } = fr[k];
       const used = new Set(); for (const pr of P.tavern.props) for (const f of TP.held.faces(pr.piece)) used.add(f.mat);
@@ -174,7 +181,8 @@ for (const b of BUILDS) {
   ok('bodies', ex.length === 0, BUILDS.length + ' bodies x ' + CLIPS.length + ' clips; left off by age: ' + (Object.keys(per).map((n) => n + ' (' + per[n].join(', ') + ')').join('; ') || 'none'));
   for (const k of Object.keys(T.TUNABLES.notFor)) note('notFor ' + k + ': ' + T.TUNABLES.notFor[k].why); }
 ok('loops', G.loops.worst < GATE && !G.loops.faces && !G.loops.props && !G.loops.beat, 'worst wrap ' + G.loops.worst.toFixed(7) + ' m' + (G.loops.at ? ' (' + G.loops.at + ')' : '') + ', gate ' + GATE + '; faces off: ' + G.loops.faces + '; props off: ' + G.loops.props + '; beat pins off: ' + G.loops.beat);
-ok('ends', G.ends.worst < GATE && !G.ends.faces, 'worst skinned vertex ' + G.ends.worst.toFixed(7) + ' m' + (G.ends.at ? ' (' + G.ends.at + ')' : '') + ', gate ' + GATE + '; faces off: ' + G.ends.faces);
+ok('ends', G.ends.worst < GATE && !G.ends.faces && !G.ends.props, 'worst skinned vertex ' + G.ends.worst.toFixed(7) + ' m' + (G.ends.at ? ' (' + G.ends.at + ')' : '') + ', gate ' + GATE + '; faces off: ' + G.ends.faces +
+  '; pieces off at a seam with a tavern clip: ' + G.ends.props + (G.ends.propsAt.length ? ' (' + G.ends.propsAt.slice(0, 4).join(', ') + ')' : ''));
 ok('planted', !G.planted.over, 'worst planted-foot move ' + (G.planted.worst * 1000).toFixed(2) + ' mm' + (G.planted.at ? ' (' + G.planted.at + ')' : '') + ', gate ' + FOOT_SLIDE_M * 1000 + ' mm');
 ok('reach', !G.reach.over && !G.reach.ikOver && !G.drawn.length && !G.surface, 'worst hand off its target ' + (G.reach.worst * 1000).toFixed(1) + ' mm (' + G.reach.at + '), gate one pixel ' + (PX_M * 1000).toFixed(1) +
   ' mm; worst limb short beyond its base ' + (G.reach.ik * 1000).toFixed(1) + ' mm' + (G.reach.ikAt ? ' (' + G.reach.ikAt + ')' : '') + ', gate ' + IK_SLACK_M * 1000 + ' mm; pieces drawn but not named: ' + G.drawn.length + '; surfaces that move: ' + G.surface);
