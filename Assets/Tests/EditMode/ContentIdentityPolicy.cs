@@ -234,6 +234,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.LotDef", new[] { "lot" } },
             { "HiddenHarbours.World.NotebookGearPageDef", new[] { "notebook_page" } },
             { "HiddenHarbours.World.NpcAnglingActivityDef", new[] { "npc_activity" } },
+            { "HiddenHarbours.World.NpcSeatedActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcDef", new[] { "npc" } },
             { "HiddenHarbours.World.PathDef", new[] { "path" } },
             { "HiddenHarbours.World.PhotoRequestDef", new[] { "photo_request" } },
