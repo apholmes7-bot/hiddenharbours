@@ -45,7 +45,7 @@
   if (C.posesLoaded) throw new Error('characterIsoRig12.tavern.js: load it BEFORE characterIsoRig12.poses.js (rig, then tavern, then poses)');
   if (!/^12\./.test(C.revision)) throw new Error('characterIsoRig12.tavern.js: written for rig 12, found ' + C.revision);
   if (C.TAVERN) return;
-  const VERSION = '1.1.0', OF = 'characterIsoRig12 ' + C.revision;
+  const VERSION = '1.2.0', OF = 'characterIsoRig12 ' + C.revision;
 
   /* ---- every number the clips are made from (metres, degrees; heights of things in the room are metres and do not scale) ---- */
   const TUNABLES = {
@@ -69,8 +69,9 @@
       /* the pieces' places on the counter between the loops (each piece's grip point, x and y; it stands on the counter) and their attitude
          there (yaw, pitch, roll, as the loop holds it); the pick-up's clock (shares of the clip: the hand to the piece, the carry to the loop's
          frame 0, the other hand to its place, the body into the loop's stance) and how far each piece lifts clear of the counter on the way */
-      rest: { cloth: [0.26, 0.30], jug: [0.30, 0.32], glass_pint: [-0.20, 0.31] }, restAtt: { cloth: [0, 0, 0], jug: [-90, 0, 0], glass_pint: [90, 0, 0] },
-      take: { reach: [0.0, 0.36], carry: [0.46, 1.0], other: [0.30, 0.92], body: [0.0, 0.90], lift: { cloth: 0.02, jug: 0.03, glass_pint: 0.04 } } },
+      rest: { cloth: [0.26, 0.30], jug: [0.30, 0.32], glass_pint: [-0.20, 0.31], glass_pint_full: [-0.20, 0.31] },
+      restAtt: { cloth: [0, 0, 0], jug: [-90, 0, 0], glass_pint: [90, 0, 0], glass_pint_full: [90, 0, 0] },
+      take: { reach: [0.0, 0.36], carry: [0.46, 1.0], other: [0.30, 0.92], body: [0.0, 0.90], lift: { cloth: 0.02, jug: 0.03, glass_pint: 0.04, glass_pint_full: 0.04 } } },
     /* the door: the leaf's hinge on his left, the plane ahead of the pivot, the leaf's width, the latch's height and its inset from the free edge */
     door: { push: { plane: 0.30, hinge: -0.42, width: 0.80, latchIn: 0.06, latchZ: 1.00, release: 30, openTo: 90, slideIn: 0.10 },
             pull: { plane: 0.40, hinge: -0.92, width: 0.80, latchIn: 0.06, latchZ: 1.00, release: 52, openTo: 90, slideIn: 0.0 },
@@ -124,15 +125,15 @@
     toast:          { frames: 26, ms: 100, oneShot: true, group: 'drink', base: 'seat', props: ['mug_pewter'], ends: ['sitIdle f0', 'sitIdle f0'] },
     barWipe:        { frames: 16, ms: 110, group: 'bar', base: 'stand', props: ['cloth'], notFor: 'bar' },
     barPour:        { frames: 16, ms: 120, group: 'bar', base: 'stand', props: ['jug', 'mug_stoneware'], notFor: 'bar' },
-    barPullPint:    { frames: 16, ms: 120, group: 'bar', base: 'stand', props: ['glass_pint'], notFor: 'bar' },
+    barPullPint:    { frames: 16, ms: 120, group: 'bar', base: 'stand', props: ['glass_pint_full'], notFor: 'bar' },
     barPolishGlass: { frames: 12, ms: 140, group: 'bar', base: 'stand', props: ['glass_pint', 'cloth'], notFor: 'bar' },
     barServe:       { frames: 16, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['mug_stoneware'], ends: ['idle f0', 'idle f0'], notFor: 'bar' },
     barPickUpCloth: { frames: 10, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['cloth'], ends: ['idle f0', 'barWipe f0'], notFor: 'bar' },
     barPutDownCloth:{ frames: 10, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['cloth'], ends: ['barWipe f0', 'idle f0'], notFor: 'bar' },
     barPickUpJug:   { frames: 14, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['jug', 'mug_stoneware'], ends: ['idle f0', 'barPour f0'], notFor: 'bar' },
     barPutDownJug:  { frames: 14, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['jug', 'mug_stoneware'], ends: ['barPour f0', 'idle f0'], notFor: 'bar' },
-    barPickUpGlass: { frames: 12, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint'], ends: ['idle f0', 'barPullPint f0'], notFor: 'bar' },
-    barPutDownGlass:{ frames: 12, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint'], ends: ['barPullPint f0', 'idle f0'], notFor: 'bar' },
+    barPickUpGlass: { frames: 12, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint_full'], ends: ['idle f0', 'barPullPint f0'], notFor: 'bar' },
+    barPutDownGlass:{ frames: 12, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint_full'], ends: ['barPullPint f0', 'idle f0'], notFor: 'bar' },
     barPickUpGlassAndCloth:  { frames: 14, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint', 'cloth'], ends: ['idle f0', 'barPolishGlass f0'], notFor: 'bar' },
     barPutDownGlassAndCloth: { frames: 14, ms: 100, oneShot: true, group: 'bar', base: 'stand', props: ['glass_pint', 'cloth'], ends: ['barPolishGlass f0', 'idle f0'], notFor: 'bar' },
     playFiddle:     { frames: BEAT_FRAMES, ms: BEAT_MS, group: 'band', base: 'stand', props: ['fiddle', 'bow'], beats: BPL0, notFor: 'fiddle' },
@@ -373,7 +374,7 @@
     const g = KP.glassUnderTap, gR = mat3.mul(mat3.Rx(-28), mat3.att(90, 0, 0)), gp = gripFor(g, gR, [0, PR.pint.out, 0]);
     reach(I, K, 'L', gp, [-0.6, -0.7, -0.4]); I.head.pitch += 12; I.head.yaw += 4;
     const P = pin(I, { phase: 'pull', progress: +u.toFixed(3), surface: keeperSurface(), tap: { base: r4([TP.base[0], TP.base[1], barZ]), len: TP.len, angle_deg: +pull.toFixed(2), knob: r4(knob) } });
-    propAt(I, 'glass_pint', 'L', gp, gR, true); P.contact.R = { on: 'tap handle', at: r4(knob) }; };
+    propAt(I, 'glass_pint_full', 'L', gp, gR, true); P.contact.R = { on: 'tap handle', at: r4(knob) }; };
   const frac2 = (u) => (u * 2) % 1;     // two pulls a loop
   POSE.barPolishGlass = (u, I, K) => { keeperBase(I, K, u, 3);
     const c = KP.polish, ang = 2 * Math.PI * u, gR = mat3.mul(mat3.att(90 + 20 * Math.sin(ang), 0, 0), mat3.I()), gp = gripFor(c, gR, [0, PR.pint.out, 0]);
@@ -410,7 +411,7 @@
     const D = mat3.mul(R1, trn(R0)), th = Math.acos(Math.max(-1, Math.min(1, (D[0] + D[4] + D[8] - 1) / 2))), s2 = 2 * Math.sin(th);
     if (th < 1e-9 || Math.abs(s2) < 1e-9) return a < 0.5 ? R0.slice() : R1.slice();
     return mat3.mul(axisR([(D[7] - D[5]) / s2, (D[2] - D[6]) / s2, (D[3] - D[1]) / s2], th * a), R0); }
-  const upOf = { cloth: PR.cloth.t, jug: PR.jug.gripUp, glass_pint: PR.pint.gripUp };
+  const upOf = { cloth: PR.cloth.t, jug: PR.jug.gripUp, glass_pint: PR.pint.gripUp, glass_pint_full: PR.pint.gripUp };
   function pickUp(u, I, K, o, back) {
     const TK = KP.take; let t = tOf(u, CLIPS[o.clip].frames); if (back) t = 1 - t;
     const J0 = base(K, 'idle', 0), J1 = loopAt(K, o.loop), T1 = J1.pins.tavern, takes = {};
@@ -440,8 +441,8 @@
   POSE.barPutDownCloth = (u, I, K) => pickUp(u, I, K, { clip: 'barPutDownCloth', loop: 'barWipe', take: ['cloth'] }, true);
   POSE.barPickUpJug = (u, I, K) => pickUp(u, I, K, { clip: 'barPickUpJug', loop: 'barPour', take: ['jug'] });
   POSE.barPutDownJug = (u, I, K) => pickUp(u, I, K, { clip: 'barPutDownJug', loop: 'barPour', take: ['jug'] }, true);
-  POSE.barPickUpGlass = (u, I, K) => pickUp(u, I, K, { clip: 'barPickUpGlass', loop: 'barPullPint', take: ['glass_pint'] });
-  POSE.barPutDownGlass = (u, I, K) => pickUp(u, I, K, { clip: 'barPutDownGlass', loop: 'barPullPint', take: ['glass_pint'] }, true);
+  POSE.barPickUpGlass = (u, I, K) => pickUp(u, I, K, { clip: 'barPickUpGlass', loop: 'barPullPint', take: ['glass_pint_full'] });
+  POSE.barPutDownGlass = (u, I, K) => pickUp(u, I, K, { clip: 'barPutDownGlass', loop: 'barPullPint', take: ['glass_pint_full'] }, true);
   POSE.barPickUpGlassAndCloth = (u, I, K) => pickUp(u, I, K, { clip: 'barPickUpGlassAndCloth', loop: 'barPolishGlass', take: ['glass_pint', 'cloth'] });
   POSE.barPutDownGlassAndCloth = (u, I, K) => pickUp(u, I, K, { clip: 'barPutDownGlassAndCloth', loop: 'barPolishGlass', take: ['glass_pint', 'cloth'] }, true);
 

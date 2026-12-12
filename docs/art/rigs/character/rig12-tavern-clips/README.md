@@ -18,7 +18,7 @@ Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no
 | File | What it is |
 |------|------------|
 | `Art/characterIsoRig12.tavern.js` | The add-on. Load order: `characterIsoRig12.js`, then this file, then `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN`. Every number is in its `TUNABLES`. |
-| `Art/tavernProps.js` | The hand props (`globalThis.TavernProps`): 20 pieces in the held-prop contract (`held.variants`, `faces`, `mats`, `grip`, `keyline` false, `pose`, `lines`, `edge`), plus `anchors(v)` for the second hand and the contact points. Not needed to pose or bake a clip. |
+| `Art/tavernProps.js` | The hand props (`globalThis.TavernProps`): 21 pieces in the held-prop contract (`held.variants`, `faces`, `mats`, `grip`, `keyline` false, `pose`, `lines`, `edge`), plus `anchors(v)` for the second hand and the contact points. Not needed to pose or bake a clip. |
 | `gameplay/characterIsoRig12.tavern.clips.json` | The index: every clip (frames, ms, seconds, loop or one-shot, base, props, ends, beats), the tempo and the clock rule, the room heights, the door, the bar, the seat lift, the exclusions, the props' sizes and anchors. |
 | `gameplay/characterIsoRig12.<body>.tavern.gameplay.json` | One per core body. For every clip made for that body, per frame: the props drawn (piece, hand, grip point, attitude), the hands' contacts, the door leaf, the beat, the bellows, the palms, and how far each targeted palm is from its target. |
 | `previews/characterIsoRig12.tavern.<clip>.1x.png`, `.4x.png` | One proof sheet per clip: rows are the Fisher then Nan, each at NE, SE, SW and NW; one column per frame; props drawn in; mid-grey ground. A row is empty where a clip is not made for that body. |
@@ -40,15 +40,15 @@ loops are entered and left through their pick-ups and put-downs. Any other loop 
 | `toast` | drink | seated | one-shot | 26 x 100 ms = 2.60 s | sitIdle f0 → sitIdle f0 | mug_pewter | all ten |
 | `barWipe` | bar | standing | loop | 16 x 110 ms = 1.76 s | its own | cloth | not children |
 | `barPour` | bar | standing | loop | 16 x 120 ms = 1.92 s | its own | jug, mug_stoneware | not children |
-| `barPullPint` | bar | standing | loop | 16 x 120 ms = 1.92 s | its own | glass_pint | not children |
+| `barPullPint` | bar | standing | loop | 16 x 120 ms = 1.92 s | its own | glass_pint_full | not children |
 | `barPolishGlass` | bar | standing | loop | 12 x 140 ms = 1.68 s | its own | glass_pint, cloth | not children |
 | `barServe` | bar | standing | one-shot | 16 x 100 ms = 1.60 s | idle f0 → idle f0 | mug_stoneware | not children |
 | `barPickUpCloth` | bar | standing | one-shot | 10 x 100 ms = 1.00 s | idle f0 → barWipe f0 | cloth | not children |
 | `barPutDownCloth` | bar | standing | one-shot | 10 x 100 ms = 1.00 s | barWipe f0 → idle f0 | cloth | not children |
 | `barPickUpJug` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | idle f0 → barPour f0 | jug, mug_stoneware | not children |
 | `barPutDownJug` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | barPour f0 → idle f0 | jug, mug_stoneware | not children |
-| `barPickUpGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | idle f0 → barPullPint f0 | glass_pint | not children |
-| `barPutDownGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | barPullPint f0 → idle f0 | glass_pint | not children |
+| `barPickUpGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | idle f0 → barPullPint f0 | glass_pint_full | not children |
+| `barPutDownGlass` | bar | standing | one-shot | 12 x 100 ms = 1.20 s | barPullPint f0 → idle f0 | glass_pint_full | not children |
 | `barPickUpGlassAndCloth` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | idle f0 → barPolishGlass f0 | glass_pint, cloth | not children |
 | `barPutDownGlassAndCloth` | bar | standing | one-shot | 14 x 100 ms = 1.40 s | barPolishGlass f0 → idle f0 | glass_pint, cloth | not children |
 | `playFiddle` | band | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | fiddle, bow | not children |
@@ -87,7 +87,8 @@ What each does:
 - **Bar** (the keeper behind the counter, the counter's near edge 0.24 m ahead of his pivot).
   - `barWipe`: the cloth goes side to side on the counter, the other palm on its edge.
   - `barPour`: the jug tips over a mug that his left hand steadies by the handle.
-  - `barPullPint`: two pulls of the beer engine's handle a loop, with a pint glass tilted under the spout.
+  - `barPullPint`: two pulls of the beer engine's handle a loop, with the pint tilted under the spout. The pint is drawn
+    full (`glass_pint_full`: amber, with a pale head), so it reads as a pint the way the mug and jug do.
   - `barPolishGlass`: the cloth turns inside a glass held at chest height.
   - `barServe`: a mug is set on the counter and slid across, then the hand comes home.
   - **Into and out of the loops.** Each bar loop has a pick-up (from idle into the loop's frame 0) and a put-down (from the
@@ -100,7 +101,7 @@ What each does:
     - `barPickUpCloth`, `barPutDownCloth`: the cloth, for `barWipe`.
     - `barPickUpJug`, `barPutDownJug`: the jug, for `barPour`. The mug stays on the counter, and the left hand takes it on the
       way in and leaves it on the way out.
-    - `barPickUpGlass`, `barPutDownGlass`: the pint glass, for `barPullPint`. It is set down full.
+    - `barPickUpGlass`, `barPutDownGlass`: the pint (`glass_pint_full`), for `barPullPint`.
     - `barPickUpGlassAndCloth`, `barPutDownGlassAndCloth`: the glass in the left hand and the cloth in the right, for
       `barPolishGlass`.
 - **Band.** A slow waltz. Each player keeps time with a sway once a bar and a dip or nod on the downbeat; the seated players
@@ -183,10 +184,12 @@ None of this is in this pull request. Each item needs a game-side change by its 
 
 - **The small props are 2 to 4 pixels.** This covers the mugs, glasses, whistle, tipper and cards. The drink reads by the arm
   and the tipped head more than by the mug, and a pewter mug is grey on a grey sheet.
-- **The glasses.** A glass is now a step darker and cooler than a white or cream shirt, and the pint's mouth is darker again,
-  so it shows as a rim. At 1x the pint in `barPolishGlass` and the pick-ups is still only 4 or 5 pixels, mostly under the hands.
-  Against the white and cream shirts (Fisher, Packer, Nan), the glass's edge pixels now differ clearly from the shirt (none
-  within a near tone, against 14% before).
+- **The pints.**
+  - The pulled pint (`barPullPint` and its pick-up and put-down) is amber with a pale head. At 1x it shows 4 to 9 pixels,
+    both amber and head from every direction it can be seen from. From N, and from NE and NW on Deckboss, his body hides it.
+  - The empty glass being polished is a step darker and cooler than a white or cream shirt, and its mouth is darker again,
+    so it shows as a rim. It is still only 4 or 5 pixels, mostly under the hands. Against the white and cream shirts
+    (Fisher, Packer, Nan), none of its edge pixels is now a near tone of the shirt, against 14% before.
 - **The whistle** is one pixel wide at SE and S.
 - **The bow** is square to the strings, so at SE and NW it rises past his head like an aerial on some frames. That is true to
   the instrument but odd at 1x.
@@ -210,6 +213,9 @@ None of this is in this pull request. Each item needs a game-side change by its 
   inherit that, no worse than 2 mm beyond it.
 - **No finger motion**: at this size the hands are mitts. The playing is carried by the bow, the bellows, the strum, the
   tipper and the body keeping time.
+- **The pint does not fill as it is pulled.** `barPullPint` is a loop, and a fill would empty again each time it restarts.
+  The pint is drawn full on the counter, in his hand and under the tap. A pint that fills would need a one-shot pull with
+  fill states.
 - **`barServe` starts with the mug already in his hand** at idle f0, so the mug appears there. The game should play it after
   something that leaves him a mug, or accept the mug appearing.
 
