@@ -338,7 +338,8 @@ namespace HiddenHarbours.World
                 _plan = RoutinePlanner.BuildFromStops(_routine.Id, _stops, _lanes,
                                                       _routine.WalkSpeedMetresPerSecond,
                                                       _routine.CatchUpSpeedMetresPerSecond,
-                                                      out _blockInteriors, out problem);
+                                                      out _blockInteriors, out problem,
+                                                      GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay);
             else
                 _stops = System.Array.Empty<RoutineStop>();
 
