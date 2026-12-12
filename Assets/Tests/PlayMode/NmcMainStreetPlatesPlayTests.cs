@@ -102,7 +102,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 Bounds c = new Bounds(at[0], Vector3.zero);
                 foreach (Vector2 a in at) c.Encapsulate(a);
                 foreach (SpriteRenderer r in drawn.Where(r => rows.Contains(r.gameObject.name))) c.Encapsulate(WorldBounds(r));
-                foreach (GameObject shell in sceneRoots.Where(g => shells.Contains(g.name)))
+                // the shells stand under their steps' roots (NmcBuildings), found by name anywhere in the scene
+                GameObject[] found = sceneRoots.SelectMany(g => g.GetComponentsInChildren<Transform>(true))
+                    .Where(t => shells.Contains(t.name)).Select(t => t.gameObject).ToArray();
+                Assert.That(found.Select(g => g.name).Distinct().Count(), Is.EqualTo(shells.Length), name + ": the scene holds every shell of " + string.Join(", ", shells));
+                foreach (GameObject shell in found)
                     foreach (SpriteRenderer r in shell.GetComponentsInChildren<SpriteRenderer>().Where(r => r.sprite != null && r.enabled))
                         c.Encapsulate(WorldBounds(r));
                 for (var e = Pair(root, c.center, Mathf.Max(PlateWorldHeightMetres, Fit(c)), $"street-{when}-{name}"); e.MoveNext();) yield return e.Current;
