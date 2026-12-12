@@ -7,6 +7,11 @@ const {layout}=require('./layout.cjs')
 const {source}=require('./source.cjs')
 const {validate,load,id}=require('./schema.cjs')
 const epsilon=1e-7
+const carrier=fs.readFileSync(path.resolve(__dirname,
+  '../../../../Assets/_Project/Data/Resources/IslandSupply/Carriers/PalletGma.asset'),'utf8')
+const tareKg=Number(carrier.match(/TareKg: (\d+)/)[1])
+const ratedGross=tareKg+Number(carrier.match(/CapacityKg: (\d+)/)[1])
+assert.equal(loads['pallet.gma'].kg,tareKg)
 const ids=new Set()
 function unique(x){assert(id(x)&&!ids.has(x),'Duplicate or invalid id '+x);ids.add(x)}
 const same=(a,b)=>Math.abs(a-b)<epsilon
@@ -216,6 +221,8 @@ function evaluate(h) {
     const gross=max(c.bays.flatMap(b=>b.palletSlots.concat(b.containerSlots)),k)
     if(gross>c.payloadKg)console.log('OVERLOAD',d.id,k,gross)
   }
+  const rated=c.bays.reduce((total,b)=>total+b.palletSlots.length*ratedGross,0)
+  if(rated>c.payloadKg)console.log('OVERLOAD',d.id,'all pallets at rated gross',rated)
   assert(full<=c.payloadKg&&c.bays.reduce((s,b)=>s+b.loose.kg,0)<=c.payloadKg)
   // Include the closed assembly even when hidden, plus the actual proof
   // configurations (also covers a coupled pup and the temporary fork loads).

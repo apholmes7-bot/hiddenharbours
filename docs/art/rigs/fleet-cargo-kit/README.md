@@ -131,3 +131,139 @@ full shading and geometry contract, discard texture callbacks and verify each
 rigid part over all its vertices. Reserve `extra` (optional object under cargo)
 for pending extensions only. A new rig may embed just the cargo object using
 its own root metadata. Use the same field names and units.
+
+## Fleet index
+
+Read the [load plate at 1×](proof/loads-1x.png) or [at 4×](proof/loads-4x.png)
+alongside [the metric catalogue](loads.json). The links below open the additive
+sidecar and its two proof sheets. Each count fills the floor with one alternative.
+Crates are 45 kg lobster crates, two high where allowed. Zero permanent capacity
+leaves implements and articulated trailers free to carry their own loads.
+
+| Sidecar | Contact z, m | Payload, kg | GMA | Crates | Loose L | Sheets |
+|---|---:|---:|---:|---:|---:|---|
+| [vehicle.dually_3500](vehicle.dually_3500.json) | 0.95 | 1500 | 1 | 4 | 1250 | [1×](proof/vehicle.dually_3500-1x.png) · [4×](proof/vehicle.dually_3500-4x.png) |
+| [vehicle.modern_350](vehicle.modern_350.json) | 0.96 | 1400 | 1 | 6 | 1400 | [1×](proof/vehicle.modern_350-1x.png) · [4×](proof/vehicle.modern_350-4x.png) |
+| [vehicle.modern_2500](vehicle.modern_2500.json) | 1.02 | 1000 | 1 | 6 | 1700 | [1×](proof/vehicle.modern_2500-1x.png) · [4×](proof/vehicle.modern_2500-4x.png) |
+| [vehicle.modern_3500](vehicle.modern_3500.json) | 1.04 | 1800 | 1 | 4 | 1350 | [1×](proof/vehicle.modern_3500-1x.png) · [4×](proof/vehicle.modern_3500-4x.png) |
+| [vehicle.cabover_box](vehicle.cabover_box.json) | 0.92 | 3400 | 3 | 28 | 9000 | [1×](proof/vehicle.cabover_box-1x.png) · [4×](proof/vehicle.cabover_box-4x.png) |
+| [vehicle.conv_box](vehicle.conv_box.json) | 1.1 | 8200 | 8 | 36 | 16800 | [1×](proof/vehicle.conv_box-1x.png) · [4×](proof/vehicle.conv_box-4x.png) |
+| [vehicle.hightop_van](vehicle.hightop_van.json) | 0.55 | 1500 | 2 | 10 | 3600 | [1×](proof/vehicle.hightop_van-1x.png) · [4×](proof/vehicle.hightop_van-4x.png) |
+| [vehicle.aero_semi](vehicle.aero_semi.json) | — | 0 | 0 | 0 | 0 | [1×](proof/vehicle.aero_semi-1x.png) · [4×](proof/vehicle.aero_semi-4x.png) |
+| [vehicle.classic_semi](vehicle.classic_semi.json) | — | 0 | 0 | 0 | 0 | [1×](proof/vehicle.classic_semi-1x.png) · [4×](proof/vehicle.classic_semi-4x.png) |
+| [vehicle.family_van](vehicle.family_van.json) | 0.36 | 75 | 0 | 0 | 95 | [1×](proof/vehicle.family_van-1x.png) · [4×](proof/vehicle.family_van-4x.png) |
+| [vehicle.sedan_4door](vehicle.sedan_4door.json) | 0.46 | 110 | 0 | 0 | 180 | [1×](proof/vehicle.sedan_4door-1x.png) · [4×](proof/vehicle.sedan_4door-4x.png) |
+| [vehicle.suv_4door](vehicle.suv_4door.json) | 0.52 | 200 | 0 | 2 | 310 | [1×](proof/vehicle.suv_4door-1x.png) · [4×](proof/vehicle.suv_4door-4x.png) |
+| [vehicle.compact_tractor](vehicle.compact_tractor.json) | — | 0 | 0 | 0 | 0 | [1×](proof/vehicle.compact_tractor-1x.png) · [4×](proof/vehicle.compact_tractor-4x.png) |
+| [vehicle.forklift](vehicle.forklift.json) | — | 0 | 0 | 0 | 0 | [1×](proof/vehicle.forklift-1x.png) · [4×](proof/vehicle.forklift-4x.png) |
+| [vehicle.otter_8x8](vehicle.otter_8x8.json) | 1.324 | 25 | 0 | 0 | 0 | [1×](proof/vehicle.otter_8x8-1x.png) · [4×](proof/vehicle.otter_8x8-4x.png) |
+| [vehicle.enduro_250](vehicle.enduro_250.json) | — | 0 | 0 | 0 | 0 | [1×](proof/vehicle.enduro_250-1x.png) · [4×](proof/vehicle.enduro_250-4x.png) |
+| [vehicle.trike_200](vehicle.trike_200.json) | 0.714 | 10 | 0 | 0 | 0 | [1×](proof/vehicle.trike_200-1x.png) · [4×](proof/vehicle.trike_200-4x.png) |
+| [vehicle.utility_quad](vehicle.utility_quad.json) | 0.814 / 0.834 | 135 | 0 | 0 | 0 | [1×](proof/vehicle.utility_quad-1x.png) · [4×](proof/vehicle.utility_quad-4x.png) |
+| [vehiclemesh.trailer_flatbed_28](vehiclemesh.trailer_flatbed_28.json) | 1.195 | 11000 | 12 | 52 | 12000 | [1×](proof/vehiclemesh.trailer_flatbed_28-1x.png) · [4×](proof/vehiclemesh.trailer_flatbed_28-4x.png) |
+| [vehiclemesh.trailer_flatbed_53](vehiclemesh.trailer_flatbed_53.json) | 1.195 | 23000 | 26 | 102 | 25000 | [1×](proof/vehiclemesh.trailer_flatbed_53-1x.png) · [4×](proof/vehiclemesh.trailer_flatbed_53-4x.png) |
+| [vehiclemesh.trailer_reefer_28](vehiclemesh.trailer_reefer_28.json) | 1.3 | 10000 | 12 | 50 | 26000 | [1×](proof/vehiclemesh.trailer_reefer_28-1x.png) · [4×](proof/vehiclemesh.trailer_reefer_28-4x.png) |
+| [vehiclemesh.trailer_reefer_53](vehiclemesh.trailer_reefer_53.json) | 1.3 | 21500 | 25 | 102 | 49000 | [1×](proof/vehiclemesh.trailer_reefer_53-1x.png) · [4×](proof/vehiclemesh.trailer_reefer_53-4x.png) |
+
+The two open trailers have a 1.18 m deck datum with 15 mm raised woodwork,
+hence 1.195 m contact. The front 115 mm are reserved for the headboard.
+Keep clear of the air line at the nose. The long flatbed moves the front
+right pallet outboard. The narrower long reefer loses that position. The
+cabover's 2.00 m box takes a single file of pallets. Its 1.90 m opening
+is narrower still. The high-top's 1.24 m wheel-well passage governs both rows.
+
+Use the body floor, deck or bay polygon, clipped at the wheel tubs. For racks
+use the top of the bars and avoid the seat and grips. The passenger bodies
+have no freight floor polygon. The family van retains the last seat row, leaving
+240 mm behind it. Only the narrow can footprints fit. The SUV keeps the central
+1.20 m between arches. Their sills require a hand lift. The sedan has a proposed
+liner at 0.46 m over the pan, with 0.88 m of depth under the lid and shelf.
+All three are too short for a pallet in either orientation. A footprint records
+physical fit only. Apply handling, contents, restraint and passenger restrictions
+separately before offering storage.
+
+Payload and loose limits are proposed except where the basis cites a carrier.
+Keep the quad's front and rear limits at 45 and 90 kg respectively. The two
+carrier records allow 50 L each. For now the bare racks take strapped items
+only, with zero allowance for undrawn loose goods. The loose kg
+allowance is capped at the lesser of payload and 0.65 kg/L rounded down. Open
+height caps, rack limits without carriers, restraint anchors without sockets,
+walker offsets missing from the original and proposed loads need owner review.
+Four full clam totes in the sedan weigh **116 kg against 110 kg**. Refuse that
+combination. The full plate uses three and a 5 kg coil. A rated GMA could weigh
+1020 kg gross, which exceeds even some one-pallet bookings. The cage examples
+are 225.516 and 396.032 kg including 35 kg of cage hardware. Account for the
+hardware once when reconciling with the current goods-only calculation.
+
+The fork path ends at withdrawal height, 80 mm above the receiving surface.
+Carry at 105 mm above it plus clearance. A supported bridge at the tail and
+an inside mover are assumed for every relay. Keep the heel outside the bumper
+or lowered gate. The transfer from that support to the first anchor is a
+separate move. Match load centre, gross mass, lift and insertion to the actual
+implement. At 0.50 m centre the base ratings are 1500 and 600 kg, reducing to
+80% at full lift. The tractor cannot set a pallet on the raised flatbed or
+reefer. Its drawn tine top runs 0.10–1.30 m, 40 mm above its implement values.
+
+## Moving parts
+
+Read travel as 0 closed to 1 fully open. For an X hinge the pair below is
+(y,z). For Z it is (x,y). Rotations follow the right-hand rule in the rig.
+
+| Body | Path in metres and degrees |
+|---|---|
+| Dually, 350, 2500, 3500 | X (−3.03,1.00), (−3.16,0.97), (−2.98,1.03), (−3.285,1.055), all +92° |
+| High-top | Z (±0.98,−2.92) ±96°. Curb slider travels +0.085 x over the first sixth, −1.16 y from 0.10 to 1 |
+| Reefers | Z (±1.19,−L/2+0.02) ±255°, L from the body pick |
+| SUV | Z (0.74,−2.06) +90°, spare included |
+| Family van | X (−2.16,1.66) −80° |
+| Sedan | X (−1.58,0.92) −78°, replacing the static lid face on the composite |
+| Cabover and conventional shutters | 12 and 15 individual slats at 0.16 pitch. Rise at y −3.03 and −5.03, turn on a 0.10 radius, then run forward at z 2.88 and 3.52 |
+| Both box lifts | Follow the original stow and dock points through 0.45, unfold the second plate through 0.70 and lower to ground by 1. Two telescoping rams have four rigid sections each, with sockets 0.50 forward of the short original pivots |
+
+The box composite omits the original changing shutter and lift faces before
+adding these parts. Use separate transforms for each slat, plate and ram stage.
+No existing host in this roster needs a curtain or a ramp. The proof cutaway
+classifies upper shell faces by position on a copy. Assign explicit shell and
+hold groups at import. The open-door view keeps the real occlusion.
+
+## Reproduce and reuse
+
+Run from this directory with Node 24 and the LFS pictures available. No packages
+are needed. The first two commands inspect the files as supplied.
+
+```sh
+node check.cjs
+node check-proof.cjs
+node proof.cjs hightop_van loads
+```
+
+Run `node proof.cjs` without arguments to redraw all plates. Use `node layout.cjs`
+only to re-author the JSON after reviewing a source change. `check.cjs` compares
+the files with their source hashes, deterministic layouts and the actual host
+faces. It reports each example's support reactions, maximum used materials,
+moving vertex count and worst rigid residual in metres. It prints overloads
+for homogeneous fills and a separate maximum-gross pallet scenario. Evaluate
+actual mixed bookings at transaction time.
+
+```js
+const {hosts, prepare, mesh, art, manifest, aboard} = require('./compose.cjs')
+const van = prepare(hosts.find(([name]) => name === 'hightop_van'))
+const first = van.doc.cargo.bays[0].palletSlots[0]
+const single = art.place(mesh('palletload.fish_totes'), first.anchor, first.heading)
+const open = van.body(true, false).concat(single)
+const cutaway = van.body(true, true).concat(aboard(manifest(van.doc)))
+```
+
+`mesh(key, half)` supplies original pot, wire and can geometry and carry dimensions
+through `source.cjs`. Keep donor globals available for those looks. `FleetCargoIso`
+and `CargoDoors` expose the geometry and shading symbols. Load the former first.
+The host adapter evaluates private builders in memory, preserves the wheel faces
+and binds the existing body colours to the shared stepped palette. The 14-key
+table covers the entire assembly. No new livery or painted lettering is used.
+
+On plans the nose points right. Amber crosses mark walkers and teal lines mark
+tines. Numbers follow the pallet or small-container sequence. Tub, pot and
+board alternatives are in the JSON. Half fills round up by position, using a
+half look for a lone pallet and one unit for a lone stack. An opaque single
+can keeps its silhouette. The tractors with fifth wheels show a coupled 28 ft
+flatbed. The lifting machines show a temporary bait load. The enduro has no rack.
