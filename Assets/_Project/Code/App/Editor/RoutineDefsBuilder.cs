@@ -38,11 +38,16 @@ namespace HiddenHarbours.App.Editor
         // Shorthand so a day reads as a table rather than as constructor noise.
         const string ActivitiesFolder = "Assets/_Project/Data/NPCs/Activities";
 
+        // The seats in the tavern, by what is done there (Data/NPCs/Activities).
+        const string BarStool = "BarStoolSeatActivity";
+        const string Booth = "BoothSeatActivity";
+
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
-                               string doingAsset = null) =>
+                               string doingAsset = null, bool arriveBy = false) =>
             new RoutineEntry
             {
                 StartHour = hour, StationId = station, Activity = activity, Why = why,
+                ArriveByStartHour = arriveBy,
                 // What they do there, by the activity asset's name under Data/NPCs/Activities (or nothing).
                 Doing = string.IsNullOrEmpty(doingAsset)
                     ? null
@@ -98,7 +103,8 @@ namespace HiddenHarbours.App.Editor
                         At(18.00f, StPetersRoutines.StationGreenA, RoutineActivity.Recreation,
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
-                           "off the green and into the tavern for the last of the evening, a stool at the bar"),
+                           "off the green and into the tavern for the last of the evening, a stool at the bar",
+                           BarStool, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
@@ -120,7 +126,8 @@ namespace HiddenHarbours.App.Editor
                         At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
                         At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
-                           "her talk on the green done, across the road to the tavern, the round table by the stove"),
+                           "her talk on the green done, across the road to the tavern, the round table by the stove",
+                           Booth, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
@@ -137,14 +144,16 @@ namespace HiddenHarbours.App.Editor
                         At(8.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "down the lane and in — the schoolhouse door faces the green, so you see it open"),
                         At(12.25f, StPetersRoutines.StationTavernTableB, RoutineActivity.Errand,
-                           "her dinner hour in the tavern, the one place open at noon with a table to sit at"),
+                           "her dinner hour in the tavern, the one place open at noon with a table to sit at",
+                           Booth),
                         At(13.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "afternoon lessons"),
                         At(17.50f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Recreation,
                            "out the painted dirt path west to the head of the flats: the sun goes down " +
                            "over the bar, and this is the only place on the island you can watch it"),
                         At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
-                           "back up the island in the dusk and into the tavern on the way home"),
+                           "back up the island in the dusk and into the tavern on the way home",
+                           Booth, arriveBy: true),
                         At(22.25f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),
@@ -168,7 +177,8 @@ namespace HiddenHarbours.App.Editor
                         At(19.00f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
-                           "off the green and into the tavern, the middle stool"),
+                           "off the green and into the tavern, stood at the bar by the middle stool, talking " +
+                           "to the keeper", arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
@@ -185,13 +195,16 @@ namespace HiddenHarbours.App.Editor
                     {
                         At(5.00f, StPetersRoutines.StationWharfHead, RoutineActivity.Work,
                            "away before anyone, up the wharf from the slip head, watching the water"),
-                        At(12.00f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
+                        At(11.50f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
                            "down to the shoreward end of the planks — where a boat's line gets taken"),
-                        At(15.00f, StPetersRoutines.StationWharfHead, RoutineActivity.Recreation,
+                        At(12.50f, StPetersRoutines.StationWharfHead, RoutineActivity.Recreation,
                            "back out to the pier head with a rod. He is who is there when you come home " +
                            "under power", doingAsset: "WharfRodActivity"),
+                        // Arrive-by: his walk to the tavern is ~218 m at 0.95 m/s, three game hours, so he
+                        // leaves the rod at about half past two to be on his stool at half past five.
                         At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "the whole island again in the dusk, and into the tavern at the end of it"),
+                           "the whole island again in the dusk, and into the tavern at the end of it",
+                           BarStool, arriveBy: true),
                         At(22.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
                            "across the green and in"),
                     }),

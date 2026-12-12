@@ -276,7 +276,9 @@ namespace HiddenHarbours.Tests.EditMode
                 int pc = RoutineLaneTree.WritePolyline(t.Parents, t.Positions, t.ViaStart, t.ViaCount, t.Via, nodePath, count, poly);
                 float travel = RoutineSchedule.TravelHours(RoutineLaneTree.PolylineLength(poly, 0, pc),
                                                            r.WalkSpeedMetresPerSecond, secondsPerGameHour);
-                float arrives = hours[i] + r.ScheduleJitterMinutes / 60f + travel;
+                // An arrive-by block's hour is its arrival (it sets off early by this very walk); any other's is
+                // its departure.
+                float arrives = hours[i] + r.ScheduleJitterMinutes / 60f + (r.Entries[i].ArriveByStartHour ? 0f : travel);
                 if (arrives <= 21f) inside.Add($"{r.Id} (in by {arrives:0.00})");
             }
             Assert.That(inside.Count, Is.GreaterThanOrEqualTo(4),

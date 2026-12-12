@@ -60174,7 +60174,7 @@ MonoBehaviour:
   - {x: 183.5, y: 4.392827}
   - {x: 207, y: 4.752202}
   - {x: -7.25, y: 4.6375}
-  _nodeParents: ffffffff000000000100000001000000010000000000000000000000000000000000000000000000000000000a00000000000000
+  _nodeParents: ffffffff00000000010000000100000001000000000000000000000000000000000000000c000000000000000a00000000000000
   _nodeNames:
   - green
   - lane_store
@@ -60190,7 +60190,7 @@ MonoBehaviour:
   - wharf_head
   - lane_tavern
   _viaStart: 00000000000000000000000000000000000000000000000000000000000000000000000000000000020000000800000008000000
-  _viaCount: 00000000000000000000000000000000000000000000000000000000000000000000000002000000060000000000000000000000
+  _viaCount: 00000000000000000000000000000000000000000000000000000000000000000000000002000000060000000000000001000000
   _via:
   - {x: -29.140698, y: 2.157101}
   - {x: -12.873958, y: 1.5494719}
@@ -60200,6 +60200,7 @@ MonoBehaviour:
   - {x: 143.16467, y: 2.8126361}
   - {x: 95.99209, y: -3.408348}
   - {x: 49.159676, y: -0.5176468}
+  - {x: -0.8499999, y: 4.6375}
   - {x: 49.159676, y: -0.5176468}
 --- !u!1 &1169405513
 GameObject:
@@ -89306,36 +89307,54 @@ MonoBehaviour:
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the west end
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -6.18, y: 8.6375}
   - Id: station.st_peters.tavern_bar_b
     Position: {x: -5.48, y: 9.4875}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the middle
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -5.48, y: 8.6375}
   - Id: station.st_peters.tavern_bar_c
     Position: {x: -4.7799997, y: 9.4875}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the east end
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -4.7799997, y: 8.6375}
   - Id: station.st_peters.tavern_table_a
     Position: {x: -10.945, y: 11.0715}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: the west booth, its west bench
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -10.945, y: 8.6375}
   - Id: station.st_peters.tavern_table_b
     Position: {x: -9.675, y: 11.0715}
     StandHeadingDegrees: 270
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: the west booth, its east bench
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -9.675, y: 8.6375}
   - Id: station.st_peters.tavern_table_c
     Position: {x: -11.7, y: 7.3375}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: the round table by the door, its west stool
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -11.7, y: 8.6375}
   - Id: station.st_peters.tavern_keeper
     Position: {x: -5.48, y: 10.7375}
     StandHeadingDegrees: 180
@@ -124462,8 +124481,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 700000001}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -1, w: -0.00000004371139}
-  m_LocalPosition: {x: 0.96000004, y: 30.870575, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
+  m_LocalPosition: {x: 8, y: 32.941776, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124565,8 +124584,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 700000043}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -1, w: -0.00000004371139}
-  m_LocalPosition: {x: -1.1799998, y: 30.870575, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
+  m_LocalPosition: {x: 8, y: 34.317345, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124668,8 +124687,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 700000085}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -1, w: -0.00000004371139}
-  m_LocalPosition: {x: -3.1099997, y: 30.870575, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
+  m_LocalPosition: {x: 8, y: 35.557922, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -369,8 +369,11 @@ namespace HiddenHarbours.App.Editor
             //     node is the digger's own validated spot rather than the bar head itself, because the bar
             //     FLOODS at every tide (crest 0.88 m against a 2.2 m spring high) and a lane must not end
             //     in the sea.
-            Add(LaneFlatsHead, JuniorSpot, nGreen,
-                InteriorBends(StPetersStarterSplat.VillageToBarHeadPath()));
+            // Its parent is the tavern's door yard (set below, once that node exists), not the green: the
+            // painted dirt's last stretch to the green runs past the tavern's front, so a walker off the flats
+            // for the tavern used to walk 9.75 m on past its door to the green and back again (promo clip 2).
+            int nFlats = Add(LaneFlatsHead, JuniorSpot, nGreen,
+                             InteriorBends(StPetersStarterSplat.VillageToBarHeadPath()));
 
             // --- EAST, on the painted dirt: down the island to the slip, then out along the planks. The
             //     slip end lands ON the wharf deck (BerthTo is inside StPetersWharf.DeckFootprint), which
@@ -382,7 +385,10 @@ namespace HiddenHarbours.App.Editor
 
             // --- WEST, on the road past the green: the tavern's door yard (owner, 2026-12-03). Last, so the
             //     committed scene's table gained it as one appended node and every older index stands.
-            Add(LaneTavern, StPetersTavern.Dooryard, nGreen);
+            //     Its one bend comes in along the door yard's line, clear of the kegs, crate and bench in front of
+            //     the house (StPetersTavern.ApproachBend); and the flats hang off it (above).
+            int nTavern = Add(LaneTavern, StPetersTavern.Dooryard, nGreen, new[] { StPetersTavern.ApproachBend });
+            parents[nFlats] = nTavern;
 
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());

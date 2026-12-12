@@ -38,6 +38,8 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_table_a
     Activity: 3
     Why: her talk on the green done, across the road to the tavern, the round table by the stove
+    Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
+    ArriveByStartHour: 1
   - StartHour: 23.25
     StationId: station.st_peters.home_store
     Activity: 0

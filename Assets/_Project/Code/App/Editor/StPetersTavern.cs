@@ -120,6 +120,33 @@ namespace HiddenHarbours.App.Editor
 
         public static Vector2 Dooryard => Site + DooryardOffset;
 
+        /// <summary>
+        /// The bend the walk in from the green takes, from the door yard (promo clip 2: walkers came straight off the
+        /// green through the two kegs and the crate by the delivery door, and grazed the bench). Due east of the
+        /// door yard, past the kegs and crate (<see cref="YardKegOffset"/> .. <see cref="YardCrateOffset"/>, local x
+        /// 3.3 to 3.95) and the downspout's rain barrel at the east corner (local x ~5.6): the last stretch to the door
+        /// then runs along the door yard's own line, 0.75 m in front of the yard pieces and 1 m in front of the bench.
+        /// </summary>
+        public static readonly Vector2 ApproachBendOffset = new Vector2(6.4f, 0f);
+
+        /// <summary>The approach bend in world metres.</summary>
+        public static Vector2 ApproachBend => Dooryard + ApproachBendOffset;
+
+        /// <summary>
+        /// The barroom's aisle, as a y offset from the ground centre: the clear strip between the round tables'
+        /// tops (y -1.35 + 0.62) and the bar stools (y 0.8 - 0.2). A seat is walked to from the door straight up to
+        /// the aisle, along it, then straight to the seat, so nobody walks through a table (promo clip 2).
+        /// </summary>
+        public const float AisleY = -0.05f;
+
+        /// <summary>The way across the barroom from the door to a ground-floor seat, door end first, as offsets
+        /// from the ground centre: up the middle (the door is on the centre line) to the aisle, then along it to
+        /// under the seat. Null for the keeper's places, which are walked to from behind the bar and the stair.</summary>
+        public static Vector2[] InsideWayOffsets(Seat s) =>
+            s.Level != 0 || !Seats.Any(seat => seat.Id == s.Id)
+                ? null
+                : new[] { new Vector2(0f, AisleY), new Vector2(s.Offset.x, AisleY) };
+
         /// <summary>One seat: an offset from the ground centre and the way the sitter faces (0 = north,
         /// clockwise).</summary>
         public readonly struct Seat
@@ -565,7 +592,11 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The seats' rows at <paramref name="site"/>, the flat's stood where the flat is drawn and walked
         /// to by <paramref name="stair"/>.</summary>
         public static List<TavernStationRow> Rows(Vector2 site, StairFacts stair) => AllStations.Select(s => s.Level == 0
-            ? new TavernStationRow { Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why }
+            ? new TavernStationRow
+            {
+                Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why,
+                InsideWay = InsideWayOffsets(s)?.Select(p => site + p).ToArray(),
+            }
             : new TavernStationRow
             {
                 Id = s.Id, Position = site + s.Offset + stair.Lift, Heading = s.Heading, Why = s.Why,
@@ -581,6 +612,7 @@ namespace HiddenHarbours.App.Editor
             {
                 Id = s.Id, Position = (Vector2)tavern.transform.position + s.Offset, StandHeadingDegrees = s.Heading,
                 Interior = tavern, LaneNodeName = StPetersRoutines.LaneTavern, Why = s.Why,
+                InsideWay = InsideWayOffsets(s)?.Select(p => (Vector2)tavern.transform.position + p).ToArray(),
             });
 
         static string SpriteName(string stem, int facing) => $"{stem}_d{facing}";

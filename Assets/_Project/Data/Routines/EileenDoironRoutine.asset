@@ -29,6 +29,7 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_table_b
     Activity: 2
     Why: her dinner hour in the tavern, the one place open at noon with a table to sit at
+    Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
   - StartHour: 13.25
     StationId: station.st_peters.school_desk
     Activity: 1
@@ -42,6 +43,8 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_table_b
     Activity: 3
     Why: back up the island in the dusk and into the tavern on the way home
+    Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
+    ArriveByStartHour: 1
   - StartHour: 22.25
     StationId: station.st_peters.home_farmhouse
     Activity: 0

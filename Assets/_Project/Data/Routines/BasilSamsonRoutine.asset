@@ -20,12 +20,12 @@ MonoBehaviour:
     StationId: station.st_peters.wharf_head
     Activity: 1
     Why: away before anyone, up the wharf from the slip head, watching the water
-  - StartHour: 12
+  - StartHour: 11.5
     StationId: station.st_peters.slip_head
     Activity: 1
     Why: "down to the shoreward end of the planks \u2014 where a boat's line gets
       taken"
-  - StartHour: 15
+  - StartHour: 12.5
     StationId: station.st_peters.wharf_head
     Activity: 3
     Why: back out to the pier head with a rod. He is who is there when you come home
@@ -35,6 +35,8 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_bar_a
     Activity: 3
     Why: the whole island again in the dusk, and into the tavern at the end of it
+    Doing: {fileID: 11400000, guid: a1939c2ae4cd4aa497770ff918fc28e5, type: 2}
+    ArriveByStartHour: 1
   - StartHour: 22.5
     StationId: station.st_peters.home_sage_b
     Activity: 0

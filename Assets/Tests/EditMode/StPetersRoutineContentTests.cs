@@ -635,7 +635,8 @@ namespace HiddenHarbours.Tests.EditMode
                     float metres = RoutineLaneTree.PolylineLength(poly, 0, pc);
                     float travel = RoutineSchedule.TravelHours(metres, r.WalkSpeedMetresPerSecond,
                                                                secondsPerGameHour);
-                    float block = RoutineSchedule.GapHours(hours, i);
+                    // An arrive-by block walks BEFORE its hour, inside the block before it.
+                    float block = RoutineSchedule.GapHours(hours, r.Entries[i].ArriveByStartHour ? from : i);
 
                     Assert.That(travel, Is.LessThan(block),
                                 $"'{r.Id}' block {i} ({a} → {b}) is {metres:0} m, which is " +
