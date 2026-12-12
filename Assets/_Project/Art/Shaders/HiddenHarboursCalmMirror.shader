@@ -13,10 +13,13 @@
 //      the crew aboard and figures ashore are redrawn there mirrored about the water plane, so the water
 //      shows them as seen from below. The water's own object reflection hands this share over
 //      (_HHCalmMirrorHandover), so nothing reflects twice.
-//   2. THE FLIP, for sprites: walk up the screen to the first standing pixel (the base, where it meets the
+//   2. THE FLIP, for sprites: walk up the screen to the first pixel that stands (the base, where it meets the
 //      water) and show the pixel as far above the base as this one is below it. Vertical faces (wharf faces,
-//      piles, cliffs) match a true mirror this way. Meshes are never flipped: a base or a sample that is a
-//      mesh pixel is skipped, which also keeps a wharf deck behind a moored hull out of the water under her.
+//      piles, cliffs) match a true mirror this way. Meshes are never flipped: the search looks through them
+//      (the true layer draws them) and a sample on one shows nothing. A thing whose flip shows nothing at a
+//      pixel (a gull, anything on the water shorter than the pixel lies below it) is walked past, so it covers
+//      the reflection behind it only where its own mirrored shape is; a thing standing on land ends the search.
+//      The taps sit on a grid of screen rows, so every pixel of a column finds the same base.
 //   3. DECKS (WaterMirrorSettings.DeckAware): every standable deck's DRAWN top arrives as convex quads with the
 //      height on screen of the face under its front edge (freeboard x HeightScale). A deck top faces the sky, so
 //      it is never mirrored: under a deck the flip is replaced by a true mirror about the deck's waterline (the
@@ -103,6 +106,39 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
             float StandShare(float a) { return saturate((a - 0.75) * 8.0 + 0.5); }
             bool IsStanding(float a) { return a > 0.75; }
             bool IsMesh(float a) { return a > 0.80 && a < 0.95; }
+            // A pixel the flip may stand on: a standing sprite pixel, never a mesh (the true layer draws meshes).
+            bool IsSolid(float a) { return IsStanding(a) && !IsMesh(a); }
+
+            // How many bases one water pixel may try before it gives up (a gull in front of a pile in front of a
+            // wharf is three). Bounds the cost; the search's taps are bounded by the reach on their own.
+            #define HH_MAX_BASES 3
+
+            // Of the 2 x need art pixels from basePx up the column, how many are solid.
+            float Solid(float2 uv, float basePx, float artPx, float texY, float need)
+            {
+                float n = 0.0;
+                [loop] for (float k = 0.0; k < 2.0 * need; k += 1.0)
+                {
+                    float y = uv.y + (basePx + k * artPx) * texY;
+                    if (y >= 1.0) break;
+                    n += IsSolid(Tap(float2(uv.x, y)).a) ? 1.0 : 0.0;
+                }
+                return n;
+            }
+
+            // Whether the art pixel at basePx in this column, the art columns either side and the art row above
+            // are all solid (3 x 2 art pixels).
+            bool SolidBlock(float2 uv, float basePx, float artPx, float artPxX, float texY)
+            {
+                [unroll] for (int j = 0; j < 2; j++)
+                {
+                    float y = uv.y + (basePx + j * artPx) * texY;
+                    if (y >= 1.0) return false;
+                    [unroll] for (int i = -1; i <= 1; i++)
+                        if (!IsSolid(Tap(float2(uv.x + i * artPxX * _CalmMirrorTexel.x, y)).a)) return false;
+                }
+                return true;
+            }
 
             float Hash21(float2 p) { p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
             float VNoise(float2 p)
@@ -177,36 +213,57 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
                 float tl = saturate(strength * water);
                 if (dbg > 1.5 && dbg < 2.5) return float4(lerp(c.rgb, float3(1, 0, 1), tcov), c.a);
 
-                // 2) THE FLIP: up the screen to the first standing pixel, past water and ground.
+                // 2) THE FLIP: up the screen to a BASE, past water, ground, meshes and specks, and show the pixel
+                //    as far above the base as this one is below it. Up to HH_MAX_BASES bases are tried: a base
+                //    whose flip shows nothing here (a gull, a pile, anything standing on the water and shorter
+                //    than this pixel lies below it) is walked past and the search goes on to what stands behind
+                //    it, so a blocker covers the reflection only where its own mirrored shape is, never a column
+                //    under it (the clip's rectangles). Something standing on LAND ends the search: nothing
+                //    behind it is mirrored. Meshes are not flipped (the true layer draws them) and are looked
+                //    through. Twin: CalmMirrorMath.PickFlip.
                 float texY = _CalmMirrorTexel.y;
                 float maxPx = _CalmMirrorParams2.x, stepPx = max(_CalmMirrorParams2.y, 1.0);
-                float basePx = -1.0;
-                [loop] for (float d = stepPx; d <= maxPx; d += stepPx)
-                {
-                    float2 q = float2(uv.x, uv.y + d * texY);
-                    if (q.y >= 1.0) break;
-                    if (IsStanding(Tap(q).a))
-                    {
-                        basePx = d;
-                        [loop] for (float r = 1.0; r < stepPx; r += 1.0)   // refine to the exact first pixel
-                            if (IsStanding(Tap(float2(uv.x, uv.y + (d - stepPx + r) * texY)).a)) { basePx = d - stepPx + r; break; }
-                        break;
-                    }
-                }
+                float artPx = max(pxPerArt.y, 1.0);
+                float need = _CalmMirrorReach.z + 1.0;
                 float3 o = c.rgb;
                 float mPerPx = _CalmMirrorRect.w * texY;   // world units per screen pixel, up the screen
-                if (basePx >= 0.0)
+                float axisEdge = 1.0 - saturate(_HHCalmMirrorCentreAxis);   // 1 = mirror about the base's lower edge
+                // The taps sit on a grid of SCREEN ROWS, not at steps from this pixel. Stepped from the pixel, the
+                // taps of two pixels in one column fell on different rows of a dithered foot, found different
+                // bases, and the column's reflection came and went pixel by pixel: the dotted curtain under the
+                // cliffs. On the grid every water pixel of a column below a thing sees the same taps above it,
+                // so it finds the same base.
+                float row = floor(uv.y / texY);
+                float d0 = stepPx - (row - floor(row / stepPx) * stepPx);   // 1 .. stepPx: the first grid row above
+                float last = 0.0;   // every pixel up to here has been looked at
+                int bases = 0;
+                bool ended = false;
+                [loop] for (float d = d0; d <= maxPx && !ended && bases < HH_MAX_BASES; d += stepPx)
                 {
-                    float baseA = Tap(float2(uv.x, uv.y + basePx * texY)).a;
-                    // A base must stand MinStandPixels art pixels tall: thin rings, splashes and lines on the
-                    // water are not mirrored, and neither is anything above them.
-                    bool tall = true;
-                    [loop] for (float k = 1.0; k <= _CalmMirrorReach.z; k += 1.0)
-                        if (!IsStanding(Tap(float2(uv.x, uv.y + (basePx + k * pxPerArt.y) * texY)).a)) { tall = false; break; }
-                    float axisEdge = 1.0 - saturate(_HHCalmMirrorCentreAxis);   // 1 = mirror about the base's lower edge
+                    if (uv.y + d * texY >= 1.0) break;
+                    if (!IsSolid(Tap(float2(uv.x, uv.y + d * texY)).a)) { last = d; continue; }
+                    float basePx = d;
+                    [loop] for (float r = last + 1.0; r < d; r += 1.0)   // refine to the exact first pixel
+                        if (IsSolid(Tap(float2(uv.x, uv.y + r * texY)).a)) { basePx = r; break; }
+                    // A base must STAND: at least MinStandPixels + 1 of the 2 x (MinStandPixels + 1) art pixels
+                    // from it up are solid. Thin rings, splashes and lines on the water fail and are looked past,
+                    // and so are the dissolve dots and foam flecks at a cliff's foot, which stopped the search on
+                    // their own; the dissolved foot itself still passes. The tap itself is the second candidate.
+                    float solid = Solid(uv, basePx, artPx, texY, need);
+                    if (solid < need && basePx < d) { basePx = d; solid = Solid(uv, basePx, artPx, texY, need); }
+                    last = d;
+                    if (solid < need) continue;
+                    // THE AXIS: the first art row, at most 3 x need art pixels up, where this column and the
+                    // art columns either side are solid two rows deep. A dissolved foot is rock under the water:
+                    // the axis is its top, the waterline, at the same height in every column (on the first
+                    // solid row the columns of a dither pattern step up and down, and the mirrored face tore
+                    // into vertical streaks). A thing too thin for that block keeps its first solid row.
+                    [loop] for (float ka = 0.0; ka < 3.0 * need; ka += 1.0)
+                        if (SolidBlock(uv, basePx + ka * artPx, artPx, max(pxPerArt.x, 1.0), texY)) { basePx += ka * artPx; break; }
+                    bases++;
+                    bool shown = true;
                     float2 s = float2(uv.x + dxArt * pxPerArt.x * _CalmMirrorTexel.x,
                                       uv.y + (2.0 * basePx - axisEdge + dyArt * pxPerArt.y) * texY);
-                    if (tall && !IsMesh(baseA))
                     {
                         // 3) DECKS: which deck's face is this base (the nearest front edge above it), and does the
                         //    plain flip's sample reach into or past any deck top above the base?
@@ -260,12 +317,31 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
                         else if (!pastTop && s.y < 1.0 && s.x > 0.0 && s.x < 1.0)
                         {
                             float4 m = Tap(s);
+                            // A one-pixel hole in the thing (a dissolve dot at a cliff's foot) takes the art
+                            // pixel above it, so the mirrored foot reads as flat rock, not as a field of dots.
+                            if (!IsSolid(m.a))
+                            {
+                                float2 s2 = float2(s.x, s.y + artPx * texY);
+                                float4 m2 = s2.y < 1.0 ? Tap(s2) : float4(0, 0, 0, 0);
+                                if (IsSolid(m2.a) && IsSolid(Tap(float2(s.x, s.y - artPx * texY)).a)) m = m2;
+                            }
                             float stand = IsMesh(m.a) ? 0.0 : StandShare(m.a);
                             float reach = 1.0 - smoothstep(_CalmMirrorReach.x, max(_CalmMirrorReach.y, _CalmMirrorReach.x + 1.0), reachD);
                             float w = saturate(strength * water * stand * (1.0 - brk) * reach);
                             o = lerp(c.rgb, m.rgb * _CalmMirrorParams2.z, w);
+                            shown = stand > 0.0;
                         }
                     }
+                    if (shown) break;
+                    // MISSED: this pixel lies further below the thing than the thing is tall. Walk past its
+                    // standing run; if it stood on the water the search goes on to what stands behind it, and if
+                    // it stood on land (ground above its run, or the screen's edge) nothing behind it reflects.
+                    float e = d + stepPx;
+                    [loop] for (; e <= maxPx && uv.y + e * texY < 1.0; e += stepPx)
+                        if (!IsStanding(Tap(float2(uv.x, uv.y + e * texY)).a)) break;
+                    if (e > maxPx || uv.y + e * texY >= 1.0 || WaterShare(Tap(float2(uv.x, uv.y + e * texY)).a) <= 0.0) { ended = true; break; }
+                    last = e;
+                    d = e;
                 }
                 o = lerp(o, trueCol, tw) + trueLit * tl;
                 return float4(o, c.a);
