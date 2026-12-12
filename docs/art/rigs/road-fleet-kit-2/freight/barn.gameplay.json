@@ -8,7 +8,7 @@
   "variant": "barn",
   "kind": "road_vehicle",
   "label": "Island freight box",
-  "derivedFromRigSha256": "40a32059db028c776d1d9d9dda5a478273a09dfa05277ee79b8f877287b455ef",
+  "derivedFromRigSha256": "a05042d92ed2eead7f334afcaca95277611e0bd19acf924307b7fc75ee31ed66",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -486,12 +486,12 @@
       {
         "lens": "head",
         "pos": [
-          -0.8814,
+          -0.8746,
           4.207,
           1.338
         ],
         "size": [
-          0.4572,
+          0.4178,
           0.035,
           0.153
         ],
@@ -501,7 +501,7 @@
       {
         "lens": "amber",
         "pos": [
-          -1.15,
+          -1.139,
           4.207,
           1.325
         ],
@@ -516,12 +516,12 @@
       {
         "lens": "head",
         "pos": [
-          0.8814,
+          0.8746,
           4.207,
           1.338
         ],
         "size": [
-          0.4572,
+          0.4178,
           0.035,
           0.153
         ],
@@ -531,7 +531,7 @@
       {
         "lens": "amber",
         "pos": [
-          1.15,
+          1.139,
           4.207,
           1.325
         ],
@@ -1713,7 +1713,7 @@
               },
               "to": {
                 "x": -0.518,
-                "y": -3.9,
+                "y": -4.34,
                 "z": 1.18
               },
               "visible_facings": [
@@ -1764,6 +1764,7 @@
           },
           "gate": {
             "loading": [
+              "shell",
               "roof"
             ]
           },

@@ -8,7 +8,7 @@
   "variant": "rack",
   "kind": "road_vehicle",
   "label": "Wharf service pickup",
-  "derivedFromRigSha256": "3bbb1f17763af3060fba0367f6989cc28d8244ffff064008c577b4fe3f7df67e",
+  "derivedFromRigSha256": "cefe55dd76ff8060fd4be0cce2c168614cf4a4dd7c4de591d1867094819e80f7",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -80,7 +80,7 @@
       "action": "open_close_load",
       "reach_point": [
         0,
-        -4.1,
+        -4.421,
         0
       ]
     }
@@ -117,8 +117,8 @@
       "param": "dL",
       "parent": "body",
       "faces": [
-        658,
-        729
+        646,
+        717
       ],
       "axis": "z",
       "pivot": [
@@ -136,8 +136,8 @@
       "param": "dR",
       "parent": "body",
       "faces": [
-        818,
-        889
+        806,
+        877
       ],
       "axis": "z",
       "pivot": [
@@ -155,8 +155,8 @@
       "param": "binL0",
       "parent": "body",
       "faces": [
-        1090,
-        1107
+        1078,
+        1095
       ],
       "axis": "z",
       "pivot": [
@@ -174,8 +174,8 @@
       "param": "binL1",
       "parent": "body",
       "faces": [
-        1132,
-        1149
+        1120,
+        1137
       ],
       "axis": "z",
       "pivot": [
@@ -193,8 +193,8 @@
       "param": "binL2",
       "parent": "body",
       "faces": [
-        1180,
-        1204
+        1168,
+        1192
       ],
       "axis": "z",
       "pivot": [
@@ -212,8 +212,8 @@
       "param": "binR0",
       "parent": "body",
       "faces": [
-        1289,
-        1306
+        1277,
+        1294
       ],
       "axis": "z",
       "pivot": [
@@ -231,8 +231,8 @@
       "param": "binR1",
       "parent": "body",
       "faces": [
-        1331,
-        1348
+        1319,
+        1336
       ],
       "axis": "z",
       "pivot": [
@@ -250,8 +250,8 @@
       "param": "binR2",
       "parent": "body",
       "faces": [
-        1379,
-        1403
+        1367,
+        1391
       ],
       "axis": "z",
       "pivot": [
@@ -269,8 +269,8 @@
       "param": "gate",
       "parent": "body",
       "faces": [
-        1458,
-        1469
+        1446,
+        1457
       ],
       "axis": "x",
       "pivot": [
@@ -288,8 +288,8 @@
       "param": "wFL",
       "parent": "body",
       "faces": [
-        1470,
-        1603
+        1458,
+        1591
       ],
       "axis": "x",
       "pivot": [
@@ -309,8 +309,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1604,
-        1737
+        1592,
+        1725
       ],
       "axis": "x",
       "pivot": [
@@ -330,8 +330,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1738,
-        1871
+        1726,
+        1859
       ],
       "axis": "x",
       "pivot": [
@@ -351,8 +351,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1872,
-        2005
+        1860,
+        1993
       ],
       "axis": "x",
       "pivot": [
@@ -544,22 +544,22 @@
       {
         "lens": "head",
         "pos": [
-          -0.79372,
+          -0.78728,
           2.947,
           1.058
         ],
         "size": [
-          0.31256,
+          0.27244,
           0.035,
           0.153
         ],
         "parent": "body",
-        "face": 364
+        "face": 352
       },
       {
         "lens": "amber",
         "pos": [
-          -0.99,
+          -0.979,
           2.947,
           1.045
         ],
@@ -569,27 +569,27 @@
           0.182
         ],
         "parent": "body",
-        "face": 370
+        "face": 358
       },
       {
         "lens": "head",
         "pos": [
-          0.79372,
+          0.78728,
           2.947,
           1.058
         ],
         "size": [
-          0.31256,
+          0.27244,
           0.035,
           0.153
         ],
         "parent": "body",
-        "face": 388
+        "face": 376
       },
       {
         "lens": "amber",
         "pos": [
-          0.99,
+          0.979,
           2.947,
           1.045
         ],
@@ -599,7 +599,7 @@
           0.182
         ],
         "parent": "body",
-        "face": 394
+        "face": 382
       },
       {
         "lens": "amber",
@@ -614,7 +614,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 466
+        "face": 454
       },
       {
         "lens": "amber",
@@ -629,7 +629,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 472
+        "face": 460
       },
       {
         "lens": "amber",
@@ -644,7 +644,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 478
+        "face": 466
       },
       {
         "lens": "amber",
@@ -659,7 +659,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 484
+        "face": 472
       },
       {
         "lens": "amber",
@@ -674,7 +674,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 490
+        "face": 478
       },
       {
         "lens": "tail",
@@ -689,7 +689,7 @@
           0.28
         ],
         "parent": "body",
-        "face": 1235
+        "face": 1223
       },
       {
         "lens": "tail",
@@ -704,7 +704,7 @@
           0.28
         ],
         "parent": "body",
-        "face": 1434
+        "face": 1422
       }
     ],
     "world_light_emitters": []
@@ -714,12 +714,12 @@
     "paint": "chandler",
     "quads": [
       {
-        "face": 1204,
+        "face": 1192,
         "side": "L",
         "parent": "binL2"
       },
       {
-        "face": 1403,
+        "face": 1391,
         "side": "R",
         "parent": "binR2"
       }
@@ -996,7 +996,7 @@
             },
             "reach": {
               "x": 0,
-              "y": -4.1,
+              "y": -4.421,
               "z": 0
             },
             "side": "rear",
@@ -1016,12 +1016,12 @@
               "slot": "slot.wharf_service_rack_p0",
               "from": {
                 "x": 0,
-                "y": -5.32,
+                "y": -5.641,
                 "z": 0
               },
               "to": {
                 "x": 0,
-                "y": -2.038,
+                "y": -2.681,
                 "z": 0.946
               },
               "visible_facings": [

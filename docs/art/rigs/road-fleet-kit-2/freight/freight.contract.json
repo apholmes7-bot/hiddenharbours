@@ -5,7 +5,7 @@
   "body": "strait_freight",
   "label": "Island freight box",
   "kind": "road_vehicle",
-  "rigSha256": "40a32059db028c776d1d9d9dda5a478273a09dfa05277ee79b8f877287b455ef",
+  "rigSha256": "a05042d92ed2eead7f334afcaca95277611e0bd19acf924307b7fc75ee31ed66",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {

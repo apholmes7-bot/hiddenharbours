@@ -5,7 +5,7 @@
   "body": "quarry_tipper",
   "label": "Single rear axle tipper",
   "kind": "road_vehicle",
-  "rigSha256": "9cbaeea2efe2e56a86e529233179fa865991a8395361ae727b1e7ba7b115ad94",
+  "rigSha256": "53519b0cf28ea47b4e59c0b0738ec30cbac475aabb005460026946fd43857fc0",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -177,8 +177,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            730,
-            801
+            842,
+            913
           ],
           "axis": "z",
           "pivot": [
@@ -196,8 +196,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            884,
-            955
+            996,
+            1067
           ],
           "axis": "z",
           "pivot": [
@@ -215,8 +215,8 @@
           "param": "gate",
           "parent": "tip",
           "faces": [
-            1268,
-            1315
+            1332,
+            1379
           ],
           "axis": "x",
           "pivot": [
@@ -234,8 +234,8 @@
           "param": "tip",
           "parent": "body",
           "faces": [
-            1104,
-            1315
+            1168,
+            1379
           ],
           "axis": "x",
           "pivot": [
@@ -253,8 +253,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1316,
-            1449
+            1380,
+            1513
           ],
           "axis": "x",
           "pivot": [
@@ -274,8 +274,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1450,
-            1605
+            1514,
+            1669
           ],
           "axis": "x",
           "pivot": [
@@ -295,8 +295,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1606,
-            1739
+            1670,
+            1803
           ],
           "axis": "x",
           "pivot": [
@@ -316,8 +316,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1740,
-            1895
+            1804,
+            1959
           ],
           "axis": "x",
           "pivot": [
@@ -366,8 +366,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            730,
-            801
+            842,
+            913
           ],
           "axis": "z",
           "pivot": [
@@ -385,8 +385,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            884,
-            955
+            996,
+            1067
           ],
           "axis": "z",
           "pivot": [
@@ -404,8 +404,8 @@
           "param": "gate",
           "parent": "tip",
           "faces": [
-            1268,
-            1315
+            1332,
+            1379
           ],
           "axis": "x",
           "pivot": [
@@ -423,8 +423,8 @@
           "param": "tip",
           "parent": "body",
           "faces": [
-            1104,
-            1315
+            1168,
+            1379
           ],
           "axis": "x",
           "pivot": [
@@ -442,8 +442,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1316,
-            1449
+            1380,
+            1513
           ],
           "axis": "x",
           "pivot": [
@@ -463,8 +463,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1450,
-            1605
+            1514,
+            1669
           ],
           "axis": "x",
           "pivot": [
@@ -484,8 +484,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1606,
-            1739
+            1670,
+            1803
           ],
           "axis": "x",
           "pivot": [
@@ -505,8 +505,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1740,
-            1895
+            1804,
+            1959
           ],
           "axis": "x",
           "pivot": [
@@ -840,7 +840,7 @@
   "painted_bbox": {
     "N": [
       197,
-      139,
+      135,
       282,
       310
     ],

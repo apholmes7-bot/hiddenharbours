@@ -8,7 +8,7 @@
   "variant": "glazed",
   "kind": "road_vehicle",
   "label": "Low roof panel van",
-  "derivedFromRigSha256": "4c8081a4ab76cc42651fbd05d9b21cacb572e035ede5d03c17e4e33c0e1faf8d",
+  "derivedFromRigSha256": "314649945be51852bf3c6ad649772c20941207fc46e2f6cad43f857908724863",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -140,8 +140,8 @@
       "param": "dL",
       "parent": "body",
       "faces": [
-        658,
-        729
+        646,
+        717
       ],
       "axis": "z",
       "pivot": [
@@ -159,8 +159,8 @@
       "param": "dR",
       "parent": "body",
       "faces": [
-        818,
-        889
+        806,
+        877
       ],
       "axis": "z",
       "pivot": [
@@ -178,8 +178,8 @@
       "param": "barnL",
       "parent": "body",
       "faces": [
-        1186,
-        1215
+        1174,
+        1203
       ],
       "axis": "z",
       "pivot": [
@@ -197,8 +197,8 @@
       "param": "slide",
       "parent": "body",
       "faces": [
-        1342,
-        1383
+        1330,
+        1371
       ],
       "delta": [
         0.152,
@@ -215,8 +215,8 @@
       "param": "barnR",
       "parent": "body",
       "faces": [
-        1414,
-        1443
+        1402,
+        1431
       ],
       "axis": "z",
       "pivot": [
@@ -234,8 +234,8 @@
       "param": "wFL",
       "parent": "body",
       "faces": [
-        1508,
-        1641
+        1496,
+        1629
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1642,
-        1775
+        1630,
+        1763
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1776,
-        1909
+        1764,
+        1897
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1910,
-        2043
+        1898,
+        2031
       ],
       "axis": "x",
       "pivot": [
@@ -490,22 +490,22 @@
       {
         "lens": "head",
         "pos": [
-          -0.7611,
+          -0.7549,
           2.597,
           0.948
         ],
         "size": [
-          0.2678,
+          0.2272,
           0.035,
           0.153
         ],
         "parent": "body",
-        "face": 364
+        "face": 352
       },
       {
         "lens": "amber",
         "pos": [
-          -0.935,
+          -0.924,
           2.597,
           0.935
         ],
@@ -515,27 +515,27 @@
           0.182
         ],
         "parent": "body",
-        "face": 370
+        "face": 358
       },
       {
         "lens": "head",
         "pos": [
-          0.7611,
+          0.7549,
           2.597,
           0.948
         ],
         "size": [
-          0.2678,
+          0.2272,
           0.035,
           0.153
         ],
         "parent": "body",
-        "face": 388
+        "face": 376
       },
       {
         "lens": "amber",
         "pos": [
-          0.935,
+          0.924,
           2.597,
           0.935
         ],
@@ -545,7 +545,7 @@
           0.182
         ],
         "parent": "body",
-        "face": 394
+        "face": 382
       },
       {
         "lens": "amber",
@@ -560,7 +560,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 466
+        "face": 454
       },
       {
         "lens": "amber",
@@ -575,7 +575,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 472
+        "face": 460
       },
       {
         "lens": "amber",
@@ -590,7 +590,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 478
+        "face": 466
       },
       {
         "lens": "amber",
@@ -605,7 +605,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 484
+        "face": 472
       },
       {
         "lens": "amber",
@@ -620,7 +620,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 490
+        "face": 478
       },
       {
         "lens": "tail",
@@ -635,7 +635,7 @@
           0.47
         ],
         "parent": "body",
-        "face": 1174
+        "face": 1162
       },
       {
         "lens": "amber",
@@ -650,7 +650,7 @@
           0.123
         ],
         "parent": "body",
-        "face": 1180
+        "face": 1168
       },
       {
         "lens": "tail",
@@ -665,7 +665,7 @@
           0.47
         ],
         "parent": "body",
-        "face": 1402
+        "face": 1390
       },
       {
         "lens": "amber",
@@ -680,7 +680,7 @@
           0.123
         ],
         "parent": "body",
-        "face": 1408
+        "face": 1396
       }
     ],
     "world_light_emitters": []
@@ -690,12 +690,12 @@
     "paint": "chandler",
     "quads": [
       {
-        "face": 1500,
+        "face": 1488,
         "side": "L",
         "parent": "body"
       },
       {
-        "face": 1507,
+        "face": 1495,
         "side": "R",
         "parent": "body"
       }
@@ -1092,7 +1092,7 @@
               },
               "to": {
                 "x": 0,
-                "y": -1.495,
+                "y": -1.82,
                 "z": 0.665
               },
               "visible_facings": [
@@ -1143,6 +1143,7 @@
           },
           "gate": {
             "loading": [
+              "shell",
               "roof"
             ]
           },

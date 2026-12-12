@@ -1,5 +1,5 @@
 const model={
-  key:'ironbound_oil',label:'Island oil delivery',job:'fuel',reference:'ConvBoxIso',
+  key:'ironbound_oil',label:'Island oil delivery',job:'fuel',reference:'ConvBoxIso', workHood:true,
   nose:3.36,tail:-3.95,width:2.42,height:3.07,cabTop:2.66,cabBack:.46,
   axF:2.31,axR:-1.94,wheelR:.421,frontWX:.875,dual:true,
   mass:5280,payload:5100,variants:[{id:'oil',litres:6000},{id:'split',litres:5700,mass:5420,payload:4960}]
@@ -22,7 +22,7 @@ function coachwork({g,box,rod,loft,bar,face,hinge,lamp,signs,facts}){
     box('trim',t*1.11,t*1.175,a+.04,b-.16,z+.19,z+.24);
     for(const y of [a+.15,b-.28])lamp('amber',t*1.13,y,1.06,.065,.128,.086);
     const x=1.18*t,y=a+.68;
-    for(const [m,X,d] of [['enamel',x,.244],['tail',x+t*.009,.175]])
+    for(const [m,X,d] of [['enamel',x,.244],['redPaint',x+t*.009,.175]])
       face(m,[[X,y,z-d],[X,y+d,z],[X,y,z+d],[X,y-d,z]]);
   }
   for(const y of g.id==='split'?[-2.39,-.77]:[-1.58]){
@@ -47,7 +47,7 @@ function coachwork({g,box,rod,loft,bar,face,hinge,lamp,signs,facts}){
   rod('paint',[-.28,-3.81,1.13],[-.28,-3.844,1.13],.11,12);
   for(const x of [.36,.66]){
     rod('bright',[x,-3.56,1.28],[x,-3.73,1.28],.126);
-    box('amber',x-.047,x+.047,-3.78,-3.67,.79,1.11);
+    box('trim',x-.047,x+.047,-3.78,-3.67,.79,1.11);
   }
   box('steel',-.94,.94,-3.91,-3.47,1.59,1.66);
   signs(1.174,-2.36,-.56,1.8,.32);

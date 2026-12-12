@@ -5,7 +5,7 @@
   "body": "wharf_service",
   "label": "Wharf service pickup",
   "kind": "road_vehicle",
-  "rigSha256": "3bbb1f17763af3060fba0367f6989cc28d8244ffff064008c577b4fe3f7df67e",
+  "rigSha256": "cefe55dd76ff8060fd4be0cce2c168614cf4a4dd7c4de591d1867094819e80f7",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -157,8 +157,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            658,
-            729
+            646,
+            717
           ],
           "axis": "z",
           "pivot": [
@@ -176,8 +176,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            818,
-            889
+            806,
+            877
           ],
           "axis": "z",
           "pivot": [
@@ -195,8 +195,8 @@
           "param": "binL0",
           "parent": "body",
           "faces": [
-            1090,
-            1107
+            1078,
+            1095
           ],
           "axis": "z",
           "pivot": [
@@ -214,8 +214,8 @@
           "param": "binL1",
           "parent": "body",
           "faces": [
-            1132,
-            1149
+            1120,
+            1137
           ],
           "axis": "z",
           "pivot": [
@@ -233,8 +233,8 @@
           "param": "binL2",
           "parent": "body",
           "faces": [
-            1180,
-            1204
+            1168,
+            1192
           ],
           "axis": "z",
           "pivot": [
@@ -252,8 +252,8 @@
           "param": "binR0",
           "parent": "body",
           "faces": [
-            1289,
-            1306
+            1277,
+            1294
           ],
           "axis": "z",
           "pivot": [
@@ -271,8 +271,8 @@
           "param": "binR1",
           "parent": "body",
           "faces": [
-            1331,
-            1348
+            1319,
+            1336
           ],
           "axis": "z",
           "pivot": [
@@ -290,8 +290,8 @@
           "param": "binR2",
           "parent": "body",
           "faces": [
-            1379,
-            1403
+            1367,
+            1391
           ],
           "axis": "z",
           "pivot": [
@@ -309,8 +309,8 @@
           "param": "gate",
           "parent": "body",
           "faces": [
-            1458,
-            1469
+            1446,
+            1457
           ],
           "axis": "x",
           "pivot": [
@@ -328,8 +328,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1470,
-            1603
+            1458,
+            1591
           ],
           "axis": "x",
           "pivot": [
@@ -349,8 +349,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1604,
-            1737
+            1592,
+            1725
           ],
           "axis": "x",
           "pivot": [
@@ -370,8 +370,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1738,
-            1871
+            1726,
+            1859
           ],
           "axis": "x",
           "pivot": [
@@ -391,8 +391,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1872,
-            2005
+            1860,
+            1993
           ],
           "axis": "x",
           "pivot": [
@@ -441,8 +441,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            658,
-            729
+            646,
+            717
           ],
           "axis": "z",
           "pivot": [
@@ -460,8 +460,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            818,
-            889
+            806,
+            877
           ],
           "axis": "z",
           "pivot": [
@@ -479,8 +479,8 @@
           "param": "binL0",
           "parent": "body",
           "faces": [
-            1090,
-            1107
+            1078,
+            1095
           ],
           "axis": "z",
           "pivot": [
@@ -498,8 +498,8 @@
           "param": "binL1",
           "parent": "body",
           "faces": [
-            1132,
-            1149
+            1120,
+            1137
           ],
           "axis": "z",
           "pivot": [
@@ -517,8 +517,8 @@
           "param": "binL2",
           "parent": "body",
           "faces": [
-            1180,
-            1204
+            1168,
+            1192
           ],
           "axis": "z",
           "pivot": [
@@ -536,8 +536,8 @@
           "param": "binR0",
           "parent": "body",
           "faces": [
-            1289,
-            1306
+            1277,
+            1294
           ],
           "axis": "z",
           "pivot": [
@@ -555,8 +555,8 @@
           "param": "binR1",
           "parent": "body",
           "faces": [
-            1331,
-            1348
+            1319,
+            1336
           ],
           "axis": "z",
           "pivot": [
@@ -574,8 +574,8 @@
           "param": "binR2",
           "parent": "body",
           "faces": [
-            1379,
-            1403
+            1367,
+            1391
           ],
           "axis": "z",
           "pivot": [
@@ -593,8 +593,8 @@
           "param": "gate",
           "parent": "body",
           "faces": [
-            1486,
-            1497
+            1474,
+            1485
           ],
           "axis": "x",
           "pivot": [
@@ -612,8 +612,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1498,
-            1631
+            1486,
+            1619
           ],
           "axis": "x",
           "pivot": [
@@ -633,8 +633,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1632,
-            1765
+            1620,
+            1753
           ],
           "axis": "x",
           "pivot": [
@@ -654,8 +654,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1766,
-            1899
+            1754,
+            1887
           ],
           "axis": "x",
           "pivot": [
@@ -675,8 +675,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1900,
-            2033
+            1888,
+            2021
           ],
           "axis": "x",
           "pivot": [

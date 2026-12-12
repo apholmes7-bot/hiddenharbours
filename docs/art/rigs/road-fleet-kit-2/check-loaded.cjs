@@ -3,7 +3,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
 const {source,dirs}=require('./generate.cjs');
-const ref=process.env.CARGO_REF||'bdedeeb161041c62dbc3158698f2f7371fe53598';
+const ref=process.env.CARGO_REF||'279c9d5ae7fd2462a764c2abaea1780243b8a383';
 const read=f=>execFileSync('git',['show',ref+':docs/art/rigs/fleet-cargo-kit/'+f],{encoding:'utf8'});
 const ctx={};
 for(const f of ['solid.js','containers.js'])vm.runInNewContext(fs.readFileSync('../carry-shellfish-kit/'+f,'utf8'),ctx);
@@ -11,22 +11,64 @@ vm.runInNewContext(read('fleetCargoIsoRig.js'),ctx);
 const art=ctx.FleetCargoIso,loads=JSON.parse(read('loads.json'));
 const map={white:'enamel',cream:'enamel',tan:'wood',green:'cargoBlue',blue:'cargoBlue',teal:'cargoBlue',red:'cargoRed'};
 const cache=new Map();
+const schemaModule={exports:{}};
+vm.runInNewContext(read('schema.cjs'),{module:schemaModule,require:name=>{
+  assert.equal(name,'node:assert/strict');return assert;
+}});
+const {validate,cargo}=schemaModule.exports;
+function fit(sc,F,r){
+  validate(sc.cargo,cargo);
+  const boxes=F.map(f=>{
+    const span=i=>{const n=f.v.map(p=>p[i]);return [Math.min(...n),Math.max(...n)];};
+    return [...span(0),...span(1),...span(2)];
+  });
+  for(const bay of sc.cargo.bays){
+    for(const entry of bay.interact){
+      if(entry.fork){
+        const {to}=entry.fork;
+        let edge=sc.BODY.collider_bbox.y[0];
+        if(['tailgate','liftgate'].includes(entry.kind)){
+          const [a,b]=sc.ARTICULATION.find(a=>a.param==='gate').faces;
+          const gate=r.mesh({variant:sc.variant,gate:1}).slice(a,b+1);
+          edge=Math.min(edge,...gate.flatMap(face=>face.v.map(p=>p[1])));
+        }
+        assert(to.y-1.07<edge&&entry.reach.y<edge&&to.y>edge&&Math.abs(to.x)+.508<=entry.width/2);
+        assert(Math.abs(to.z-bay.z-.08)<1e-9&&entry.fork.transfer==='relay');
+      }
+      for(const k of entry.state)assert(sc.ARTICULATION.some(a=>a.param===k||a.control===k));
+    }
+    for(const q of [...bay.palletSlots,...bay.containerSlots]){
+      const {x,y,z}=q.anchor,w=q.width/2,d=q.depth/2,H=Math.max(...q.accepts.map(k=>loads[k].height));
+      for(const [X,Y] of [[x-w,y-d],[x-w,y+d],[x+w,y-d],[x+w,y+d]]){
+        const right=bay.poly.filter(([u,v],i)=>{
+          const [,b]=bay.poly[(i+1)%bay.poly.length];
+          return (v>Y)!==(b>Y)&&u>X;
+        });
+        assert(right.length%2,q.id+' outside floor');
+      }
+      const hit=boxes.findIndex(([a,b,c,e,h,H0])=>a<x+w-1e-6&&b>x-w+1e-6&&c<y+d-1e-6&&e>y-d+1e-6&&h<z+H-1e-6&&H0>z+1e-6);
+      if(hit>=0)throw Error('Occupied '+q.id+' '+[x,y,z,H]+' intersects '+F[hit].group+' '+boxes[hit]);
+    }
+  }
+}
 function load(key){
   if(!cache.has(key))cache.set(key,art.cargo(key).map(f=>({...f,mat:map[f.mat]||f.mat})));
   return cache.get(key);
 }
 const pictures=[],rows=[];
 const sharedNames=new Set();
-for(const file of execFileSync('git',['ls-tree','--name-only',ref+':docs/art/rigs/fleet-cargo-kit'],{encoding:'utf8'}).split('\n')){
+for(const file of execFileSync('git',['ls-tree','--full-tree','--name-only',ref+':docs/art/rigs/fleet-cargo-kit'],{encoding:'utf8'}).split('\n')){
   if(!/^vehicle.*\.json$/.test(file))continue;
   for(const m of read(file).matchAll(/"id"\s*:\s*"([^"]+)"/g))sharedNames.add(m[1]);
 }
+assert(sharedNames.size>0,'Missing cargo ids');
 for(const dir of dirs()){
   const {r}=source(dir);
   for(const variant of r.list()){
     const sc=JSON.parse(fs.readFileSync(dir+'/'+variant+'.gameplay.json'));
     for(const m of JSON.stringify(sc).matchAll(/"id":"([a-z]+\.[^"]+)"/g))assert(!sharedNames.has(m[1]),m[1]);
-    const o={variant},F=r.mesh(o),g=r.chassis(variant).G;
+    const F=r.mesh({variant}),g=r.chassis(variant).G;
+    fit(sc,F,r);
     // Union of every accepted look bounds even a mixed manifest on this build.
     const used=new Set(F.map(f=>f.mat)),base=used.size;
     let full=[],count=0;
@@ -41,7 +83,8 @@ for(const dir of dirs()){
             for(const face of load(key))used.add(face.mat);
           }
           const choices=slot.accepts.filter(k=>mass+loads[k].kg<=sc.cargo.payloadKg);
-          const key=choices.includes('palletload.fish_totes')?'palletload.fish_totes':choices[i%choices.length];
+          const preferred=g.job==='fish'?'palletload.fish_totes':'palletload.groceries';
+          const key=choices.includes(preferred)?preferred:choices.includes('palletload.fish_totes')?'palletload.fish_totes':choices[i%choices.length];
           assert(key,'rating exceeded on '+variant);
           faces.push(...art.place(load(key),slot.anchor,slot.heading));mass+=loads[key].kg;
         }
@@ -53,7 +96,7 @@ for(const dir of dirs()){
     rows.push([dir,variant,base,used.size,count].join(' | '));
     if(!process.argv.includes('--write')||!count||variant!==r.G.id)continue;
     const cutaway=sc.cargo.bays[0].cutaway;
-    const visible=cutaway?F.filter(f=>f.role!=='roof'&&f.role!=='shell'):F;
+    const visible=cutaway?F.filter(f=>f.role!=='roof'&&f.role!=='shell'&&f.group!=='gate'&&!f.group.startsWith('slat')):F;
     pictures.push([variant,r.raster(1,visible.concat(full),mats)]);
   }
 }

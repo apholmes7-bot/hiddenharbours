@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const model={
-  key:'ironbound_oil',label:'Island oil delivery',job:'fuel',reference:'ConvBoxIso',
+  key:'ironbound_oil',label:'Island oil delivery',job:'fuel',reference:'ConvBoxIso', workHood:true,
   nose:3.36,tail:-3.95,width:2.42,height:3.07,cabTop:2.66,cabBack:.46,
   axF:2.31,axR:-1.94,wheelR:.421,frontWX:.875,dual:true,
   mass:5280,payload:5100,variants:[{id:'oil',litres:6000},{id:'split',litres:5700,mass:5420,payload:4960}]
@@ -25,7 +25,7 @@ function coachwork({g,box,rod,loft,bar,face,hinge,lamp,signs,facts}){
     box('trim',t*1.11,t*1.175,a+.04,b-.16,z+.19,z+.24);
     for(const y of [a+.15,b-.28])lamp('amber',t*1.13,y,1.06,.065,.128,.086);
     const x=1.18*t,y=a+.68;
-    for(const [m,X,d] of [['enamel',x,.244],['tail',x+t*.009,.175]])
+    for(const [m,X,d] of [['enamel',x,.244],['redPaint',x+t*.009,.175]])
       face(m,[[X,y,z-d],[X,y+d,z],[X,y,z+d],[X,y-d,z]]);
   }
   for(const y of g.id==='split'?[-2.39,-.77]:[-1.58]){
@@ -50,7 +50,7 @@ function coachwork({g,box,rod,loft,bar,face,hinge,lamp,signs,facts}){
   rod('paint',[-.28,-3.81,1.13],[-.28,-3.844,1.13],.11,12);
   for(const x of [.36,.66]){
     rod('bright',[x,-3.56,1.28],[x,-3.73,1.28],.126);
-    box('amber',x-.047,x+.047,-3.78,-3.67,.79,1.11);
+    box('trim',x-.047,x+.047,-3.78,-3.67,.79,1.11);
   }
   box('steel',-.94,.94,-3.91,-3.47,1.59,1.66);
   signs(1.174,-2.36,-.56,1.8,.32);
@@ -86,7 +86,7 @@ BODY[livery]=BODY[base]||extra[base];
 function makeMats(s){
   const paint=BODY[s.paint], trim=s.paint===livery?(BODY[accent]||extra[accent]):paint;
   const m={
-    paint, trim, enamel:BODY.white,
+    paint, trim, enamel:BODY.white, redPaint:BODY.red,
     iron:['#111216','#1c1e23','#2a2d33','#3a3e46','#4d525a','#636970'],
     rubber:['#121417','#191c20','#22262b','#2c3137','#383e45','#464d55'],
     steel:['#565b5f','#6d7276','#868b8f','#a0a5a8','#bbbfc1','#d6d9da'],
@@ -122,6 +122,7 @@ function spec(id){
   g.wheelbase=g.axF-g.axR;
   g.loa=g.nose-g.tail;
   g.rears=g.tandem?[g.axR+.6,g.axR-.6]:[g.axR];
+  if(g.tandem)[g.tandA,g.tandB]=g.rears;
   g.wheels=2+g.rears.length*(g.dual?4:2);
   return g;
 }
@@ -224,7 +225,7 @@ function assemble(s){
   }
   // Twin rails leave room for the inner rear tyre and the steering envelope.
   for(const t of sides){
-    box('iron',t*.28,t*.39,bump,nose-.22,.41,.59);
+    box('iron',t*.28,t*.39,bump,nose-.22,g.van?.323:.41,g.van?.481:.59);
     const y=back-.32;
     if(!g.van&&!g.light&&!g.tandem){
       rod('steel',[t*.76,y-.22,.62],[t*.76,y+.22,.62],.24,12);
@@ -279,7 +280,23 @@ function assemble(s){
   const grille=nose-.145, hoodW=c*.77;
   box('iron',-.41,.41,cowl,grille,.53,hoodZ);
   bevel('paint',-hoodW,hoodW,cowl-.04,grille,hoodZ-.11,hoodZ+.065,.075);
-  loft('paint',[
+  if(g.van){
+    // Shallow full-width pressing on the short van nose.
+    loft('paint',[
+      [[-.79,cowl,hoodZ+.048],[.79,cowl,hoodZ+.048],[.74,grille-.02,hoodZ+.048],[-.74,grille-.02,hoodZ+.048]],
+      [[-.71,cowl,hoodZ+.125],[.71,cowl,hoodZ+.125],[.63,grille-.09,hoodZ+.067],[-.63,grille-.09,hoodZ+.067]]
+    ]);
+    box('iron',-.69,.69,cowl+.033,cowl+.106,hoodZ+.12,hoodZ+.134);
+  }else if(g.tandem||g.workHood){
+    // Raised radiator, centre hinge and side inlet louvres.
+    const cap=g.tandem?.315:.185;
+    bevel('paint',-.575,.575,cowl,grille+.03,hoodZ+.051,hoodZ+cap,.069);
+    box('steel',-.024,.024,cowl+.02,grille-.025,hoodZ+cap,hoodZ+cap+.018);
+    for(const t of sides)for(let j=0;j<5;j++){
+      const y=grille-.252-.083*j;
+      box('iron',t*.575,t*.592,y,y+.042,hoodZ+.078,hoodZ+cap-.014);
+    }
+  }else loft('paint',[
     [[-.56,cowl,hoodZ+.06],[.56,cowl,hoodZ+.06],[.48,grille-.06,hoodZ+.06],[-.48,grille-.06,hoodZ+.06]],
     [[-.43,cowl,hoodZ+.15],[.43,cowl,hoodZ+.15],[.37,grille-.11,hoodZ+.085],[-.37,grille-.11,hoodZ+.085]]
   ]);
@@ -287,18 +304,31 @@ function assemble(s){
   bevel('steel',-w,w,grille-.025,nose,r-.02,r+.21,.07);
   box('iron',-.31,.31,nose-.009,nose+.001,r+.02,r+.17);
   box('enamel',-.17,.17,nose,nose+.002,r+.034,r+.15);
-  box('steel',-c*.61,c*.61,grille-.01,grille+.04,r+.22,hoodZ);
-  box('iron',-c*.56,c*.56,grille+.04,grille+.054,r+.25,hoodZ-.045);
-  for(let z=r+.31;z<hoodZ-.08;z+=.128)box('steel',-c*.54,c*.54,grille+.053,grille+.073,z,z+.048);
-  if(g.light){
-    // A shorter grille and wider indicator surrounds distinguish the light chassis.
-    box('paint',-.604,.604,grille+.078,grille+.091,hoodZ-.11,hoodZ+.007);
-    box('steel',-.524,.524,grille+.077,grille+.093,r+.249,r+.318);
+  const upright=g.tandem||g.workHood;
+  const surround=g.van?'iron':g.workHood?'paint':'steel';
+  const crown=hoodZ+(g.tandem?.315:g.workHood?.185:g.van?-.081:0);
+  const span=g.tandem?.576:c*.61;
+  box(surround,-span,span,grille-.01,grille+.04,r+.22,crown);
+  box('iron',.055-span,span-.055,grille+.04,grille+.054,r+.25,crown-.055);
+  if(upright){
+    for(let i=-4;i<=4;i++)box(g.tandem?'bright':'steel',i*.11-.021,i*.11+.021,grille+.054,grille+.083,r+.25,crown-.055);
+    for(const z of [r+.26,crown-.12])box('steel',-span,span,grille+.084,grille+.095,z,z+.046);
+  }else{
+    const pitch=g.van?.178:g.light?.153:.128;
+    for(let z=r+.31;z<crown-.09;z+=pitch)box(g.van?'bright':'steel',.074-span,span-.074,grille+.053,grille+.073,z,z+.048);
+    if(g.light)box('paint',-span,span,grille+.078,grille+.091,crown-.058,hoodZ+.007);
   }
   for(const t of sides){
-    box('iron',t*.635*c,t*(w-.055),grille-.015,grille+.039,lightZ-.14,lightZ+.12);
-    lamp('head',t*(.64*c+w-.14)/2,grille+.052,lightZ+.013,w-.14-.64*c,.035,.153);
-    lamp('amber',t*(w-.10),grille+.052,lightZ,.074,.042,.182);
+    const inner=span+.03,outer=w-.066;
+    box('iron',t*inner,t*outer,grille-.015,grille+.039,lightZ-.14,lightZ+.12);
+    if(upright){
+      const d=(outer-inner)/2;
+      for(const i of [.5,1.5])lamp('head',t*(inner+d*i),grille+.058,lightZ+.022,d-.034,.045,.149);
+      lamp('amber',t*(inner+outer)/2,grille+.052,lightZ-.092,outer-inner-.064,.042,.052);
+    }else{
+      lamp('head',t*(inner+outer-.087)/2,grille+.052,lightZ+.013,outer-inner-.114,.035,.153);
+      lamp('amber',t*(outer-.045),grille+.052,lightZ,.074,.042,.182);
+    }
     box('rubber',t*.52,t*.79,nose-.01,nose,r+.02,r+.15);
   }
 
@@ -310,7 +340,7 @@ function assemble(s){
   box('iron',-c+.05,c-.05,cowl-.33,cowl-.04,belt-.2,belt+.03);
   box('paint',-c,c,back,back+.055,floor,belt);
   box(g.sleeper?'paint':'glass',-c+.08,c-.08,back,back+.034,belt,top);
-  bevel('paint',-c,c,back-.016,yTop+.06,top,roof-.097,.095);
+  bevel('paint',-c,c,back-(g.tandem?0:.016),yTop+.06,top,roof-.097,.095);
   bevel('paint',-c+.05,c-.05,back+.026,yTop+.022,roof-.097,roof-.053,.11,.4);
   for(const x of [-.8,-.27,0,.27,.8])lamp('amber',x,yTop+.012,roof-.027,.1,.117,.054);
   const wind=(x,k)=>[x,cowl-.31*k,belt+(top-belt)*k];
@@ -355,7 +385,9 @@ function assemble(s){
     const k='d'+side(t);
     doors.push({id:k,side:side(t),clear_width_m:1.01,sill_z:floor,head_z:top,clear_height_m:top-floor});
     hinge(k,'z',[x,cowl-.055,floor],t*67,()=>{
-      box('paint',x-t*.063,x,doorBack+.015,cowl-.06,floor+.008,belt);
+      // Flush lower strip. A raised lip catches intermittent light at 32 px/m.
+      box(s.weather>=.5?'steel':'paint',x-t*.063,x,doorBack+.015,cowl-.06,floor,floor+.137,s.weather>=.5?-1:0);
+      box('paint',x-t*.063,x,doorBack+.015,cowl-.06,floor+.137,belt);
       box('trim',x,x+t*.022,doorBack+.031,cowl-.085,belt-.19,belt-.092);
       box('glass',x-t*.05,x,doorBack+.033,yTop,belt, belt+.086);
       box('paint',x-t*.064,x,doorBack+.015,doorBack+.086,belt,top);
@@ -366,7 +398,6 @@ function assemble(s){
         bar('iron',[x,cowl-.26,h],[x+t*.228,cowl-.24,h+.08],.039);
       box('iron',x+t*.19,x+t*.32,cowl-.31,cowl-.205,belt+.059,belt+.448);
       box('bright',x+t*.208,x+t*.304,cowl-.325,cowl-.31,belt+.11,belt+.423);
-      box(s.weather>=.5?'steel':'paint',x,x+t*.018,doorBack+.06,cowl-.105,floor+.04,floor+.137,s.weather>=.5?-1:0);
     });
     bar('bright',[x+t*.033,doorBack-.023,belt-.38],[x+t*.033,doorBack-.023,belt+.092],.041);
     for(const z of [belt-.38,belt+.092])bar('steel',[x-t*.045,doorBack-.023,z],[x+t*.04,doorBack-.023,z],.04);
@@ -379,7 +410,7 @@ function assemble(s){
   if(!g.light){
     // Rain visor and cowl vents.
     bevel('paint',-c,c,yTop-.063,yTop+.167,top-.013,top+.043,.042);
-    for(const t of sides){
+    if(!upright)for(const t of sides){
       box('iron',t*.482,t*.712,cowl+.09,cowl+.316,hoodZ+.061,hoodZ+.074);
       for(let i=0;i<3;i++)box('steel',t*.515,t*.708,cowl+.117+i*.07,cowl+.152+i*.07,hoodZ+.073,hoodZ+.086);
     }
@@ -454,7 +485,7 @@ function raster(dir,faces,mats,yaw=0){
       const X=x+.5-a.x,Y=y+.5-a.y, l=(X*k-Y*h)/det,m=(Y*u-X*v)/det;
       if(l< -1e-8||m< -1e-8||l+m>1+1e-8)continue;
       const z=a.d+l*(b.d-a.d)+m*(c.d-a.d),i=y*W+x;
-      if(z<=depth[i])continue;
+      if(z<depth[i]-1e-9)continue;
       depth[i]=z;data[i*4]=rgb>>16;data[i*4+1]=(rgb>>8)&255;data[i*4+2]=rgb&255;data[i*4+3]=255;
     }
   }

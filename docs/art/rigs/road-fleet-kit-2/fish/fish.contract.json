@@ -5,7 +5,7 @@
   "body": "landings_reefer",
   "label": "Fish buyer reefer",
   "kind": "road_vehicle",
-  "rigSha256": "9f014374d6c0ec3eb321f8d8b74375e3ed05225d3557ddd19be0f0657f68fb3f",
+  "rigSha256": "f9ff345d3e02702681ce6de6a95acb061b3350d6e454a435db447932d8d72a5a",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {

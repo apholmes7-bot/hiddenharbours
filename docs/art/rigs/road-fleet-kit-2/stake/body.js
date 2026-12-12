@@ -1,6 +1,6 @@
 // A wharf hauler. All side boards, pockets and rear stakes lift out as one kit.
 const model = {
-  key:'wharf_stake', label:'Wharf stake truck', job:'supply', reference:'ConvBoxIso',
+  key:'wharf_stake', label:'Wharf stake truck', job:'supply', reference:'ConvBoxIso', workHood:true,
   nose:3.5, tail:-4.19, width:2.46, height:2.87, cabTop:2.73, cabBack:.61,
   axF:2.48, axR:-2.18, wheelR:.42, frontWX:.89, dual:true,
   mass:4340, payload:4200, tow:3000,

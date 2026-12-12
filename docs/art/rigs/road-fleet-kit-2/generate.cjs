@@ -21,6 +21,10 @@ function sidecar(dir,src,variant){
   const radius=wheelbase/Math.tan(steer.maxInnerDeg*Math.PI/180)+frontWX;
   const hitch=g.tow&&!g.tandem?{id:'hitch_rear',type:'receiver_ball',default:true,coupling_point:f.hitch,
     ball_top_z:f.hitch[2]+.05,receiver:{x:[-.11,.11],y:[g.tail+.04,g.tail+.26],z:[.41,.52]}}:null;
+  // Work from the outer edge of the deployed gate, including its hardware.
+  const rearEdge=f.cargo?.openings[0]?.kind?.endsWith('gate')&&!g.noFork
+    ?Math.min(g.tail,...r.mesh({variant,gate:1}).filter(face=>face.group==='gate').flatMap(face=>face.v.map(p=>p[1])))
+    :g.tail;
   const xs=F.flatMap(f=>f.v.map(p=>Math.abs(p[0])));
   return {schema:'fleet-cargo/1',id:'vehicle.'+g.key+(variant===r.G.id?'':'_'+variant),
     rig:'road-fleet-kit-2/'+dir+'/'+rig,sidecar:'road-fleet-kit-2/'+dir+'/'+variant+'.gameplay.json',
@@ -31,7 +35,7 @@ function sidecar(dir,src,variant){
       collider_bbox:{x:[-g.width/2,g.width/2],y:[g.tail,g.nose],z:[0,g.height]}},
     CAB:{floor:{z:g.floor,headroom_m:g.cabTop-.14-g.floor},helm:{side:'street',seat_ref:f.seat}},
     SEATS:[{id:'driver',seat_ref:f.seat}],INTERACT:[{id:'drive',action:'enter_drive',at:'driver',reach_point:f.way},
-      ...f.openings.map(e=>({id:e.id,at:e.id,action:'open_close_load',reach_point:e.side==='tail'?[0,g.tail-.78,0]:[g.width/2+.76,e.y,0]}))],
+      ...f.openings.map(e=>({id:e.id,at:e.id,action:'open_close_load',reach_point:e.side==='tail'?[0,rearEdge-.78,0]:[g.width/2+.76,e.y,0]}))],
     THRESHOLD:[...f.doors,...f.openings],ARTICULATION:f.axes,
     WHEELS:{radius_m:wheelR,tire_width_m:g.tireW,axles:{front_y:axF,rear_y:axR,stations_y:[axF,...g.rears],wheelbase_m:wheelbase},list:f.wheels},
     STEERING:{param:'steer',range:[-1,1],sense:'+1 left',track_m:frontWX*2,max_deg:{inner:steer.maxInnerDeg,outer:steer.maxOuterDeg},
@@ -39,7 +43,7 @@ function sidecar(dir,src,variant){
     SUSPENSION:{input_range:[-1,1],travel_m:{front:travel.F,rear:travel.R},applies_to:'body only, positive compresses'},
     TOW:{hitch,max_kg:g.tow,front_hooks:[],...(f.fifth?{fifth_wheel:f.fifth,swing_clearance:{kingpin_to_cabback_m:g.cabBack-f.fifth.coupling_point[1]}}:{})},
     LIGHTS:{lenses:f.lamps,world_light_emitters:[]},LETTERING:{company:r.company,paint:r.livery,quads:f.lettering},
-    CARGO:f.cargo||null,cargo:layout(g,f),_excluded:{loads:'Separate shared artwork',physics:'No drive or tow simulation'},
+    CARGO:f.cargo||null,cargo:layout(g,f,rearEdge),_excluded:{loads:'Separate shared artwork',physics:'No drive or tow simulation'},
     _confirm:{ratings:'Author estimates for mass, payload and towing. Confirm before import.'}};
 }
 function legacy(name){

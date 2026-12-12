@@ -1,5 +1,5 @@
 const model={
-  key:'quarry_tipper',label:'Single rear axle tipper',job:'supply',reference:'ConvBoxIso',
+  key:'quarry_tipper',label:'Single rear axle tipper',job:'supply',reference:'ConvBoxIso', workHood:true,
   nose:3.47,tail:-3.58,width:2.51,height:2.92,cabTop:2.72,cabBack:.52,
   axF:2.36,axR:-1.92,wheelR:.458,frontWX:.913,dual:true,deckZ:1.29,
   mass:6240,payload:6980,noFork:true,variants:[{id:'gravel',wall:.84},{id:'high',wall:1.225,mass:6510,payload:6710}]

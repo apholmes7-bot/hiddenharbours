@@ -80,9 +80,55 @@ function clearance(r,g,sc,A,variant){
     }
   }
 }
+function connections(g,A,sc){
+  const fifth=sc.TOW.fifth_wheel;
+  if(!fifth)return;
+  const pin=json('../gameplay/vehicles/trailerIsoRig.trailers.gameplay.json').KINGPIN;
+  const [x,y,z]=fifth.coupling_point;
+  close(z,pin.coupled_deck_z);
+  assert(fifth.slot.half_width>=pin.pin.r);
+  if(g.tandem){
+    const radius=Math.hypot(pin.width_m/2,pin.set_from_nose_m);
+    const first=Math.min(...A.flatMap(f=>f.v.filter(p=>p[2]>z+1e-8).map(p=>p[1])));
+    assert(first-y>radius,'nose sweep obstruction at '+first);
+    close(first-y,sc.TOW.swing_clearance.kingpin_to_cabback_m,.001);
+    for(const p of Object.values(pin.coupling_point_by_body))close(p[2],z);
+  }else assert(sc.cargo.extra.coupling.includes('rails'));
+}
+function nested(r,A,axes,variant){
+  // Test simultaneous inner and outer moves, including every face
+  // outside the subtree, without taking the rig's posed pivots on trust.
+  for(const child of axes.filter(a=>a.parent!=='body')){
+    const base=axes.find(a=>a.param===child.parent);
+    assert(child.faces[0]>=base.faces[0]&&child.faces[1]<=base.faces[1]);
+    const t=.66,B=r.mesh({variant,[child.param]:t,[base.param]:t});
+    function apply(a,p){
+      return a.delta?p.map((v,i)=>v+t*a.delta[i]):rotate(p,a.axis,a.pivot,a.degrees*t);
+    }
+    motion(A,B,[child,base],(a,p)=>apply(base,a===child?apply(a,p):p));
+  }
+  for(const key of ['wRL','wRR']){
+    const rear=axes.filter(a=>a.probe===key);
+    motion(A,r.mesh({variant,[key]:.25}),rear,(a,p)=>rotate(p,'x',a.pivot,-90));
+  }
+  const spinning=axes.filter(a=>a.probe),locks=r.chassis(variant).steer.angles(-1);
+  motion(A,r.mesh({variant,roll:.25,steer:-1}),spinning,(a,p)=>{
+    const q=rotate(p,'x',a.pivot,-90);
+    return a.steers?rotate(q,'z',a.pivot,locks[a.param[2]]):q;
+  });
+}
 function measure(r,sc,variant){
   const {G:g,steer,travel}=r.chassis(variant),A=r.mesh({variant}),axes=sc.ARTICULATION;
   const {WHEELS:w,STEERING:t,BODY:b,SUSPENSION:s}=sc;
+  // A lens is a six-face solid. Other hardware must never light at night.
+  const lenses=new Set();
+  for(const lamp of sc.LIGHTS.lenses)for(let j=0;j<6;j++){
+    const index=lamp.face+j;
+    assert.equal(A[index].mat,lamp.lens);
+    assert.equal(A[index].group,lamp.parent);
+    lenses.add(index);
+  }
+  for(const [i,face] of A.entries())assert.equal(lenses.has(i),['head','tail','amber'].includes(face.mat));
   assert.equal(w.list.length,g.wheels);
   const [fl,fr]=w.list.filter(w=>w.role==='steer').map(w=>w.pos);
   const rear=[...new Set(w.list.filter(w=>w.role!=='steer').map(w=>w.pos[1]))];
@@ -140,6 +186,7 @@ function measure(r,sc,variant){
     }
   }
   clearance(r,g,sc,A,variant);
+  nested(r,A,axes,variant);connections(g,A,sc);
   if(g.match){
     const old=legacy(g.reference).dims();
     for(const key of ['loa','width','height','wheelbase','wheels'])close(g[key],old[key],.01);

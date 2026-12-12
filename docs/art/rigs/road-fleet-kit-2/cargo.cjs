@@ -2,7 +2,7 @@
 // fleet-cargo/1, embedded form. Reserve a conservative central rectangle even
 // when the walk polygon continues around tyre boxes or into the door recess.
 const point=(x,y,z)=>({x,y,z});
-module.exports=function layout(g,f){
+module.exports=function layout(g,f,rearEdge){
   const spec={payloadKg:g.payload,basis:'Proposed body rating in kg, including containers and tare',
     axles:[{kind:'front',y:[g.axF]},{kind:g.tandem?'bogie':'rear',y:g.rears}],bays:[]};
   if(f.extra)spec.extra=f.extra;
@@ -15,11 +15,11 @@ module.exports=function layout(g,f){
   const span=Math.min(c.floor.size_m[0],door?.clear_width_m||Infinity,c.throat||Infinity);
   const width=door?.clear_width_m||span,height=door?.clear_height_m||clearHeight;
   const state=door?.state||(door?[door.id]:[]);
-  const access='access.'+key+'_rear',draw=cover==='open'?'deck':'inside';
+  const access='access.'+key+'_rear',draw=['enclosed','refrigerated'].includes(cover)?'inside':'deck';
   const bay={id:'bay.'+key,floorType:g.floorType||'flat',cover,poly,z,clearHeight,
     tieDowns:poly.map(([x,y])=>point(x,y,z)),loose:{kg:g.payload,litres:Math.floor((b-a)*span*clearHeight*800)},
     palletSlots:[],containerSlots:[],interact:[],cutaway:draw==='deck'?null:
-      {ghost:{loading:['shell']},gate:{loading:['roof']},shows:{loading:'cargo'}}};
+      {ghost:{loading:['shell']},gate:{loading:['shell','roof']},shows:{loading:'cargo'}}};
   const add=(slots,prefix,count,w,d,accepts)=>{
     const rows=Math.floor((b-a)/(d+.02));
     for(let j=0;j<rows;j++)for(let i=0;i<count;i++){
@@ -36,15 +36,15 @@ module.exports=function layout(g,f){
   }
   add(bay.containerSlots,'c',Math.floor(span/.96),.94,.65,['container.lobster_crate','container.fish_tray','container.clam_tote']);
   for(const p of bay.palletSlots)for(const t of bay.containerSlots){
-    if(Math.abs(p.anchor.x-t.anchor.x)*2<p.width+t.width&&Math.abs(p.anchor.y-t.anchor.y)*2<p.depth+t.depth){
+    if(Math.abs(p.anchor.x-t.anchor.x)*2<p.width+t.width+.01&&Math.abs(p.anchor.y-t.anchor.y)*2<p.depth+t.depth+.01){
       p.excludes.push(t.id);t.excludes.push(p.id);
     }
   }
   const visible_facings=['N','NE','NW'],first=bay.palletSlots[0];
-  const fork=first?{slot:first.id,from:point(first.anchor.x,g.tail-2,0),to:point(first.anchor.x,a+1.07,z+.08),
+  const fork=first?{slot:first.id,from:point(first.anchor.x,rearEdge-2,0),to:point(first.anchor.x,rearEdge+.96,z+.08),
     visible_facings,transfer:'relay'}:null;
   const rear={id:access,action:'storage',label:g.label,prompt:'Load from rear',area:'road',at:point(0,y0,z),
-    reach:point(0,g.tail-.78,0),side:'rear',kind:door?.kind||'open',width,height,visible_facings,
+    reach:point(0,rearEdge-.78,0),side:'rear',kind:door?.kind||'open',width,height,visible_facings,
     state,clearAt:state.length?1:0,fork};
   bay.interact.push(rear);
   for(const entry of c.openings.slice(1)){

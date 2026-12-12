@@ -8,7 +8,7 @@
   "variant": "flat",
   "kind": "road_vehicle",
   "label": "Wharf stake truck",
-  "derivedFromRigSha256": "12ce0fff0950ea51e3bd42ecf0b37f6b15e43c4ae48f5b9e4f1f7d6b70c5cde8",
+  "derivedFromRigSha256": "41290074ce0073582aab3bd4b2dfb140d6ba45442dc45ea36a7860d1e6df166a",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -98,8 +98,8 @@
       "param": "dL",
       "parent": "body",
       "faces": [
-        742,
-        813
+        854,
+        925
       ],
       "axis": "z",
       "pivot": [
@@ -117,8 +117,8 @@
       "param": "dR",
       "parent": "body",
       "faces": [
-        908,
-        979
+        1020,
+        1091
       ],
       "axis": "z",
       "pivot": [
@@ -136,8 +136,8 @@
       "param": "wFL",
       "parent": "body",
       "faces": [
-        1388,
-        1521
+        1452,
+        1585
       ],
       "axis": "x",
       "pivot": [
@@ -157,8 +157,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1522,
-        1677
+        1586,
+        1741
       ],
       "axis": "x",
       "pivot": [
@@ -178,8 +178,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1678,
-        1811
+        1742,
+        1875
       ],
       "axis": "x",
       "pivot": [
@@ -199,8 +199,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1812,
-        1967
+        1876,
+        2031
       ],
       "axis": "x",
       "pivot": [
@@ -412,62 +412,92 @@
       {
         "lens": "head",
         "pos": [
-          -0.8714,
-          3.407,
-          1.338
+          -0.78015,
+          3.413,
+          1.347
         ],
         "size": [
-          0.4372,
-          0.035,
-          0.153
+          0.2219,
+          0.045,
+          0.149
         ],
         "parent": "body",
-        "face": 448
-      },
-      {
-        "lens": "amber",
-        "pos": [
-          -1.13,
-          3.407,
-          1.325
-        ],
-        "size": [
-          0.074,
-          0.042,
-          0.182
-        ],
-        "parent": "body",
-        "face": 454
+        "face": 548
       },
       {
         "lens": "head",
         "pos": [
-          0.8714,
-          3.407,
-          1.338
+          -1.03605,
+          3.413,
+          1.347
         ],
         "size": [
-          0.4372,
-          0.035,
-          0.153
+          0.2219,
+          0.045,
+          0.149
         ],
         "parent": "body",
-        "face": 472
+        "face": 554
       },
       {
         "lens": "amber",
         "pos": [
-          1.13,
+          -0.9081,
           3.407,
-          1.325
+          1.233
         ],
         "size": [
-          0.074,
+          0.4478,
           0.042,
-          0.182
+          0.052
         ],
         "parent": "body",
-        "face": 478
+        "face": 560
+      },
+      {
+        "lens": "head",
+        "pos": [
+          0.78015,
+          3.413,
+          1.347
+        ],
+        "size": [
+          0.2219,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 578
+      },
+      {
+        "lens": "head",
+        "pos": [
+          1.03605,
+          3.413,
+          1.347
+        ],
+        "size": [
+          0.2219,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 584
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.9081,
+          3.407,
+          1.233
+        ],
+        "size": [
+          0.4478,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 590
       },
       {
         "lens": "amber",
@@ -482,7 +512,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 550
+        "face": 662
       },
       {
         "lens": "amber",
@@ -497,7 +527,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 556
+        "face": 668
       },
       {
         "lens": "amber",
@@ -512,7 +542,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 562
+        "face": 674
       },
       {
         "lens": "amber",
@@ -527,7 +557,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 568
+        "face": 680
       },
       {
         "lens": "amber",
@@ -542,7 +572,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 574
+        "face": 686
       },
       {
         "lens": "amber",
@@ -557,7 +587,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1200
+        "face": 1264
       },
       {
         "lens": "amber",
@@ -572,7 +602,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1206
+        "face": 1270
       },
       {
         "lens": "amber",
@@ -587,7 +617,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1254
+        "face": 1318
       },
       {
         "lens": "amber",
@@ -602,7 +632,7 @@
           0.07
         ],
         "parent": "body",
-        "face": 1260
+        "face": 1324
       }
     ],
     "world_light_emitters": []
@@ -612,12 +642,12 @@
     "paint": "supply",
     "quads": [
       {
-        "face": 1380,
+        "face": 1444,
         "side": "L",
         "parent": "body"
       },
       {
-        "face": 1387,
+        "face": 1451,
         "side": "R",
         "parent": "body"
       }
@@ -1197,7 +1227,7 @@
               },
               "to": {
                 "x": -0.518,
-                "y": -2.86,
+                "y": -3.23,
                 "z": 1.22
               },
               "visible_facings": [

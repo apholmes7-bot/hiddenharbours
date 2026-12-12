@@ -5,7 +5,7 @@
   "body": "wharf_stake",
   "label": "Wharf stake truck",
   "kind": "road_vehicle",
-  "rigSha256": "12ce0fff0950ea51e3bd42ecf0b37f6b15e43c4ae48f5b9e4f1f7d6b70c5cde8",
+  "rigSha256": "41290074ce0073582aab3bd4b2dfb140d6ba45442dc45ea36a7860d1e6df166a",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -177,8 +177,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            742,
-            813
+            854,
+            925
           ],
           "axis": "z",
           "pivot": [
@@ -196,8 +196,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            908,
-            979
+            1020,
+            1091
           ],
           "axis": "z",
           "pivot": [
@@ -215,8 +215,8 @@
           "param": "gate",
           "parent": "body",
           "faces": [
-            1566,
-            1613
+            1630,
+            1677
           ],
           "axis": "x",
           "pivot": [
@@ -234,8 +234,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1628,
-            1761
+            1692,
+            1825
           ],
           "axis": "x",
           "pivot": [
@@ -255,8 +255,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1762,
-            1917
+            1826,
+            1981
           ],
           "axis": "x",
           "pivot": [
@@ -276,8 +276,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1918,
-            2051
+            1982,
+            2115
           ],
           "axis": "x",
           "pivot": [
@@ -297,8 +297,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            2052,
-            2207
+            2116,
+            2271
           ],
           "axis": "x",
           "pivot": [
@@ -347,8 +347,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            742,
-            813
+            854,
+            925
           ],
           "axis": "z",
           "pivot": [
@@ -366,8 +366,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            908,
-            979
+            1020,
+            1091
           ],
           "axis": "z",
           "pivot": [
@@ -385,8 +385,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1388,
-            1521
+            1452,
+            1585
           ],
           "axis": "x",
           "pivot": [
@@ -406,8 +406,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1522,
-            1677
+            1586,
+            1741
           ],
           "axis": "x",
           "pivot": [
@@ -427,8 +427,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1678,
-            1811
+            1742,
+            1875
           ],
           "axis": "x",
           "pivot": [
@@ -448,8 +448,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1812,
-            1967
+            1876,
+            2031
           ],
           "axis": "x",
           "pivot": [
@@ -772,7 +772,7 @@
   "painted_bbox": {
     "N": [
       197,
-      138,
+      135,
       282,
       323
     ],

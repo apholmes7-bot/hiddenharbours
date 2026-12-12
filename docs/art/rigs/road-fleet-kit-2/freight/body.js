@@ -11,7 +11,7 @@ const model={
     {id:'short',tail:-4.1,axR:-2.22,sideDoor:true,mass:6630,payload:6300},
     {id:'barn',match:true,sideDoor:true},
     {id:'long',tail:-6.32,axR:-3.616,rollup:true,sideDoor:true,mass:7920,payload:8520},
-    {id:'curtain',match:true,curtain:true,cover:'covered',mass:7080}
+    {id:'curtain',match:true,curtain:true,mass:7080}
   ]
 };
 function coachwork(ctx){freightBox(ctx);}
@@ -44,7 +44,7 @@ function platform({box,bar,hinge,slide,facts},a,z){
     hinge('gate','x',[0,y,z-.057],90,()=>{
       box('steel',-1.09,1.09,y-.043,y+.045,z-.056,z+1.172);
       for(const x of [-.92,-.46,0,.46,.92])box('iron',x-.026,x+.026,y-.052,y-.04,z+.017,z+1.11);
-      box('amber',-1.09,1.09,y-.05,y+.04,z+1.093,z+1.17);
+      box('trim',-1.09,1.09,y-.05,y+.04,z+1.093,z+1.17);
     });
   });
   for(const x of [-1.145,1.145])bar('iron',[x,y,.214],[x,y,z+1.225],.087);

@@ -5,7 +5,7 @@
   "body": "strait_cube",
   "label": "Cutaway moving van",
   "kind": "road_vehicle",
-  "rigSha256": "159007c2b05c26350d8d7acaee8e904fcc4aa33207f634881ad624efce7fe065",
+  "rigSha256": "99e2b25ade8939e9dfeb6d8b766204e33c88535d54bb3bc0babf0454449b2acc",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -177,8 +177,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            658,
-            729
+            646,
+            717
           ],
           "axis": "z",
           "pivot": [
@@ -196,8 +196,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            818,
-            889
+            806,
+            877
           ],
           "axis": "z",
           "pivot": [
@@ -215,8 +215,8 @@
           "param": "barnL",
           "parent": "body",
           "faces": [
-            1218,
-            1261
+            1206,
+            1249
           ],
           "axis": "z",
           "pivot": [
@@ -234,8 +234,8 @@
           "param": "barnR",
           "parent": "body",
           "faces": [
-            1262,
-            1305
+            1250,
+            1293
           ],
           "axis": "z",
           "pivot": [
@@ -253,8 +253,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1374,
-            1507
+            1362,
+            1495
           ],
           "axis": "x",
           "pivot": [
@@ -274,8 +274,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1508,
-            1663
+            1496,
+            1651
           ],
           "axis": "x",
           "pivot": [
@@ -295,8 +295,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1664,
-            1797
+            1652,
+            1785
           ],
           "axis": "x",
           "pivot": [
@@ -316,8 +316,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1798,
-            1953
+            1786,
+            1941
           ],
           "axis": "x",
           "pivot": [
@@ -366,8 +366,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            658,
-            729
+            646,
+            717
           ],
           "axis": "z",
           "pivot": [
@@ -385,8 +385,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            818,
-            889
+            806,
+            877
           ],
           "axis": "z",
           "pivot": [
@@ -404,8 +404,8 @@
           "param": "slide",
           "parent": "body",
           "faces": [
-            1104,
-            1121
+            1092,
+            1109
           ],
           "delta": [
             0.08,
@@ -422,8 +422,8 @@
           "param": "barnL",
           "parent": "body",
           "faces": [
-            1266,
-            1309
+            1254,
+            1297
           ],
           "axis": "z",
           "pivot": [
@@ -441,8 +441,8 @@
           "param": "barnR",
           "parent": "body",
           "faces": [
-            1310,
-            1353
+            1298,
+            1341
           ],
           "axis": "z",
           "pivot": [
@@ -460,8 +460,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1422,
-            1555
+            1410,
+            1543
           ],
           "axis": "x",
           "pivot": [
@@ -481,8 +481,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1556,
-            1711
+            1544,
+            1699
           ],
           "axis": "x",
           "pivot": [
@@ -502,8 +502,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1712,
-            1845
+            1700,
+            1833
           ],
           "axis": "x",
           "pivot": [
@@ -523,8 +523,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1846,
-            2001
+            1834,
+            1989
           ],
           "axis": "x",
           "pivot": [

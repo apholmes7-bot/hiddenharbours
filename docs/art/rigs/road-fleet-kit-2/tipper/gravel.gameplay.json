@@ -8,7 +8,7 @@
   "variant": "gravel",
   "kind": "road_vehicle",
   "label": "Single rear axle tipper",
-  "derivedFromRigSha256": "9cbaeea2efe2e56a86e529233179fa865991a8395361ae727b1e7ba7b115ad94",
+  "derivedFromRigSha256": "53519b0cf28ea47b4e59c0b0738ec30cbac475aabb005460026946fd43857fc0",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -117,8 +117,8 @@
       "param": "dL",
       "parent": "body",
       "faces": [
-        730,
-        801
+        842,
+        913
       ],
       "axis": "z",
       "pivot": [
@@ -136,8 +136,8 @@
       "param": "dR",
       "parent": "body",
       "faces": [
-        884,
-        955
+        996,
+        1067
       ],
       "axis": "z",
       "pivot": [
@@ -155,8 +155,8 @@
       "param": "gate",
       "parent": "tip",
       "faces": [
-        1268,
-        1315
+        1332,
+        1379
       ],
       "axis": "x",
       "pivot": [
@@ -174,8 +174,8 @@
       "param": "tip",
       "parent": "body",
       "faces": [
-        1104,
-        1315
+        1168,
+        1379
       ],
       "axis": "x",
       "pivot": [
@@ -193,8 +193,8 @@
       "param": "wFL",
       "parent": "body",
       "faces": [
-        1316,
-        1449
+        1380,
+        1513
       ],
       "axis": "x",
       "pivot": [
@@ -214,8 +214,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1450,
-        1605
+        1514,
+        1669
       ],
       "axis": "x",
       "pivot": [
@@ -235,8 +235,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1606,
-        1739
+        1670,
+        1803
       ],
       "axis": "x",
       "pivot": [
@@ -256,8 +256,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1740,
-        1895
+        1804,
+        1959
       ],
       "axis": "x",
       "pivot": [
@@ -445,62 +445,92 @@
       {
         "lens": "head",
         "pos": [
-          -0.8839,
-          3.377,
-          1.338
+          -0.7864,
+          3.383,
+          1.347
         ],
         "size": [
-          0.4622,
-          0.035,
-          0.153
+          0.2344,
+          0.045,
+          0.149
         ],
         "parent": "body",
-        "face": 448
-      },
-      {
-        "lens": "amber",
-        "pos": [
-          -1.155,
-          3.377,
-          1.325
-        ],
-        "size": [
-          0.074,
-          0.042,
-          0.182
-        ],
-        "parent": "body",
-        "face": 454
+        "face": 548
       },
       {
         "lens": "head",
         "pos": [
-          0.8839,
-          3.377,
-          1.338
+          -1.0548,
+          3.383,
+          1.347
         ],
         "size": [
-          0.4622,
-          0.035,
-          0.153
+          0.2344,
+          0.045,
+          0.149
         ],
         "parent": "body",
-        "face": 472
+        "face": 554
       },
       {
         "lens": "amber",
         "pos": [
-          1.155,
+          -0.9206,
           3.377,
-          1.325
+          1.233
         ],
         "size": [
-          0.074,
+          0.4728,
           0.042,
-          0.182
+          0.052
         ],
         "parent": "body",
-        "face": 478
+        "face": 560
+      },
+      {
+        "lens": "head",
+        "pos": [
+          0.7864,
+          3.383,
+          1.347
+        ],
+        "size": [
+          0.2344,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 578
+      },
+      {
+        "lens": "head",
+        "pos": [
+          1.0548,
+          3.383,
+          1.347
+        ],
+        "size": [
+          0.2344,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 584
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.9206,
+          3.377,
+          1.233
+        ],
+        "size": [
+          0.4728,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 590
       },
       {
         "lens": "amber",
@@ -515,7 +545,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 550
+        "face": 662
       },
       {
         "lens": "amber",
@@ -530,7 +560,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 556
+        "face": 668
       },
       {
         "lens": "amber",
@@ -545,7 +575,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 562
+        "face": 674
       },
       {
         "lens": "amber",
@@ -560,7 +590,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 568
+        "face": 680
       },
       {
         "lens": "amber",
@@ -575,7 +605,7 @@
           0.054
         ],
         "parent": "body",
-        "face": 574
+        "face": 686
       },
       {
         "lens": "amber",
@@ -590,7 +620,7 @@
           0.082
         ],
         "parent": "tip",
-        "face": 1176
+        "face": 1240
       },
       {
         "lens": "tail",
@@ -605,7 +635,7 @@
           0.153
         ],
         "parent": "tip",
-        "face": 1182
+        "face": 1246
       },
       {
         "lens": "amber",
@@ -620,7 +650,7 @@
           0.082
         ],
         "parent": "tip",
-        "face": 1242
+        "face": 1306
       },
       {
         "lens": "tail",
@@ -635,7 +665,7 @@
           0.153
         ],
         "parent": "tip",
-        "face": 1248
+        "face": 1312
       }
     ],
     "world_light_emitters": []
@@ -645,12 +675,12 @@
     "paint": "supply",
     "quads": [
       {
-        "face": 1260,
+        "face": 1324,
         "side": "L",
         "parent": "tip"
       },
       {
-        "face": 1267,
+        "face": 1331,
         "side": "R",
         "parent": "tip"
       }

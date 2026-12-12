@@ -8,7 +8,7 @@
   "variant": "coastal",
   "kind": "road_vehicle",
   "label": "Fish buyer reefer",
-  "derivedFromRigSha256": "9f014374d6c0ec3eb321f8d8b74375e3ed05225d3557ddd19be0f0657f68fb3f",
+  "derivedFromRigSha256": "f9ff345d3e02702681ce6de6a95acb061b3350d6e454a435db447932d8d72a5a",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -486,12 +486,12 @@
       {
         "lens": "head",
         "pos": [
-          -0.8764,
+          -0.8696,
           3.547,
           1.338
         ],
         "size": [
-          0.4472,
+          0.4078,
           0.035,
           0.153
         ],
@@ -501,7 +501,7 @@
       {
         "lens": "amber",
         "pos": [
-          -1.14,
+          -1.129,
           3.547,
           1.325
         ],
@@ -516,12 +516,12 @@
       {
         "lens": "head",
         "pos": [
-          0.8764,
+          0.8696,
           3.547,
           1.338
         ],
         "size": [
-          0.4472,
+          0.4078,
           0.035,
           0.153
         ],
@@ -531,7 +531,7 @@
       {
         "lens": "amber",
         "pos": [
-          1.14,
+          1.129,
           3.547,
           1.325
         ],
@@ -1549,7 +1549,7 @@
               },
               "to": {
                 "x": -0.518,
-                "y": -3.44,
+                "y": -3.85,
                 "z": 1.24
               },
               "visible_facings": [
@@ -1600,6 +1600,7 @@
           },
           "gate": {
             "loading": [
+              "shell",
               "roof"
             ]
           },

@@ -5,7 +5,7 @@
   "body": "banks_tractor",
   "label": "Island road tractor",
   "kind": "road_vehicle",
-  "rigSha256": "6cab2dda9f1bf6d41247575e4b7a27a71eff1c6e586fb9ff0f66461e8c0f2388",
+  "rigSha256": "da8ade67634f5664d4225159164908e314cb532dc7bac366d4daeb031c9d6efe",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -227,8 +227,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            610,
-            681
+            710,
+            781
           ],
           "axis": "z",
           "pivot": [
@@ -246,8 +246,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            782,
-            853
+            882,
+            953
           ],
           "axis": "z",
           "pivot": [
@@ -265,8 +265,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1294,
-            1427
+            1346,
+            1479
           ],
           "axis": "x",
           "pivot": [
@@ -286,8 +286,8 @@
           "param": "wRL1",
           "parent": "body",
           "faces": [
-            1428,
-            1583
+            1480,
+            1635
           ],
           "axis": "x",
           "pivot": [
@@ -307,8 +307,8 @@
           "param": "wRL2",
           "parent": "body",
           "faces": [
-            1584,
-            1739
+            1636,
+            1791
           ],
           "axis": "x",
           "pivot": [
@@ -328,8 +328,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1740,
-            1873
+            1792,
+            1925
           ],
           "axis": "x",
           "pivot": [
@@ -349,8 +349,8 @@
           "param": "wRR1",
           "parent": "body",
           "faces": [
-            1874,
-            2029
+            1926,
+            2081
           ],
           "axis": "x",
           "pivot": [
@@ -370,8 +370,8 @@
           "param": "wRR2",
           "parent": "body",
           "faces": [
-            2030,
-            2185
+            2082,
+            2237
           ],
           "axis": "x",
           "pivot": [
@@ -420,8 +420,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            604,
-            675
+            704,
+            775
           ],
           "axis": "z",
           "pivot": [
@@ -439,8 +439,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            770,
-            841
+            870,
+            941
           ],
           "axis": "z",
           "pivot": [
@@ -458,8 +458,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1256,
-            1389
+            1308,
+            1441
           ],
           "axis": "x",
           "pivot": [
@@ -479,8 +479,8 @@
           "param": "wRL1",
           "parent": "body",
           "faces": [
-            1390,
-            1545
+            1442,
+            1597
           ],
           "axis": "x",
           "pivot": [
@@ -500,8 +500,8 @@
           "param": "wRL2",
           "parent": "body",
           "faces": [
-            1546,
-            1701
+            1598,
+            1753
           ],
           "axis": "x",
           "pivot": [
@@ -521,8 +521,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1702,
-            1835
+            1754,
+            1887
           ],
           "axis": "x",
           "pivot": [
@@ -542,8 +542,8 @@
           "param": "wRR1",
           "parent": "body",
           "faces": [
-            1836,
-            1991
+            1888,
+            2043
           ],
           "axis": "x",
           "pivot": [
@@ -563,8 +563,8 @@
           "param": "wRR2",
           "parent": "body",
           "faces": [
-            1992,
-            2147
+            2044,
+            2199
           ],
           "axis": "x",
           "pivot": [
@@ -590,11 +590,11 @@
       "cols": 4,
       "cell": [
         298,
-        226
+        233
       ],
       "pivot": [
         149,
-        140
+        147
       ],
       "frames": [
         [
@@ -817,11 +817,11 @@
       "cols": 4,
       "cell": [
         298,
-        226
+        233
       ],
       "pivot": [
         149,
-        140
+        147
       ],
       "frames": [
         [
@@ -878,7 +878,7 @@
   "painted_bbox": {
     "N": [
       191,
-      111,
+      104,
       288,
       310
     ],

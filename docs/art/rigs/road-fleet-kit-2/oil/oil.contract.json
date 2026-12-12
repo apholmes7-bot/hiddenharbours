@@ -5,7 +5,7 @@
   "body": "ironbound_oil",
   "label": "Island oil delivery",
   "kind": "road_vehicle",
-  "rigSha256": "e62a00d71c52d0e918ab9f9595abe83a9170284234445c285fe1d8a4ae7e4853",
+  "rigSha256": "c149350fcdc55d2e9e7d2571376ae066af4624771575909f3dac823afea670b1",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -177,8 +177,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            742,
-            813
+            854,
+            925
           ],
           "axis": "z",
           "pivot": [
@@ -196,8 +196,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            908,
-            979
+            1020,
+            1091
           ],
           "axis": "z",
           "pivot": [
@@ -215,8 +215,8 @@
           "param": "lockerL",
           "parent": "body",
           "faces": [
-            1374,
-            1403
+            1438,
+            1467
           ],
           "axis": "z",
           "pivot": [
@@ -234,8 +234,8 @@
           "param": "lockerR",
           "parent": "body",
           "faces": [
-            1422,
-            1451
+            1486,
+            1515
           ],
           "axis": "z",
           "pivot": [
@@ -253,8 +253,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1636,
-            1769
+            1700,
+            1833
           ],
           "axis": "x",
           "pivot": [
@@ -274,8 +274,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1770,
-            1925
+            1834,
+            1989
           ],
           "axis": "x",
           "pivot": [
@@ -295,8 +295,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1926,
-            2059
+            1990,
+            2123
           ],
           "axis": "x",
           "pivot": [
@@ -316,8 +316,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            2060,
-            2215
+            2124,
+            2279
           ],
           "axis": "x",
           "pivot": [
@@ -366,8 +366,8 @@
           "param": "dL",
           "parent": "body",
           "faces": [
-            742,
-            813
+            854,
+            925
           ],
           "axis": "z",
           "pivot": [
@@ -385,8 +385,8 @@
           "param": "dR",
           "parent": "body",
           "faces": [
-            908,
-            979
+            1020,
+            1091
           ],
           "axis": "z",
           "pivot": [
@@ -404,8 +404,8 @@
           "param": "lockerL",
           "parent": "body",
           "faces": [
-            1408,
-            1437
+            1472,
+            1501
           ],
           "axis": "z",
           "pivot": [
@@ -423,8 +423,8 @@
           "param": "lockerR",
           "parent": "body",
           "faces": [
-            1456,
-            1485
+            1520,
+            1549
           ],
           "axis": "z",
           "pivot": [
@@ -442,8 +442,8 @@
           "param": "wFL",
           "parent": "body",
           "faces": [
-            1670,
-            1803
+            1734,
+            1867
           ],
           "axis": "x",
           "pivot": [
@@ -463,8 +463,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1804,
-            1959
+            1868,
+            2023
           ],
           "axis": "x",
           "pivot": [
@@ -484,8 +484,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1960,
-            2093
+            2024,
+            2157
           ],
           "axis": "x",
           "pivot": [
@@ -505,8 +505,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            2094,
-            2249
+            2158,
+            2313
           ],
           "axis": "x",
           "pivot": [
@@ -840,7 +840,7 @@
   "painted_bbox": {
     "N": [
       197,
-      141,
+      137,
       282,
       318
     ],
