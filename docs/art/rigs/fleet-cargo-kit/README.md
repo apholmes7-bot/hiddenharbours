@@ -2,9 +2,9 @@
 
 ## Changes
 
-- 2026-12-12 · Renamed the 320 × 320 × 380 mm research container to **Bucket**
-  (`container.research_bucket`). Use this id in every new `accepts` list. Its
-  footprint and mass limits are unchanged. No schema field names changed.
+- 2026-12-12 · Restored the bucket's append-only repository id in the load
+  catalogue and every slot. **Bucket** is its display name. The trailer
+  references already use the correct id. No schema field names changed.
 - 2026-12-12 · Recorded the owner's balance, transfer, mixed booking and
   passenger rules below. Labelled proposed limits in each sidecar's `basis`.
 - 2026-12-12 · Initial shared schema, version 1.
@@ -126,12 +126,8 @@ bucket (320 × 320) and tubs 460 and 660 (1230 × 1030). Fuel uses fuelstore ids
 trap.lobster uses the pot mesh. Keep extra clearance for projecting parts.
 Look keys describe drawings, never new container classes.
 
-The bucket uses `container.research_bucket` so the existing `container.bucket`
-item keeps its own identity. Its proposed gross limit is 20 kg, with an 8 kg
-hand limit. `catalogId(id)` in `source.cjs` maps the original research id by
-asset GUID (`3befe119b3c74942803924cffd46e1fa`). Apply it to older external
-slot lists before looking up `loads.json`. The catalogue publishes only the new
-key. The source definition and its file name remain outside this kit.
+Use the id in the [bucket definition](../../../../Assets/_Project/Data/GoodsModelResearch/HandPailResearch.asset)
+directly. The proposed limits are 20 kg gross and 8 kg by hand.
 
 Retain TOW.hitch, TOW.fifth_wheel.coupling_point and KINGPIN on the host.
 Aero and classic plates are [0,−2.4,1.18] and [0,−2.3,1.18]. Pin y is 3.365
@@ -266,8 +262,11 @@ node proof.cjs hightop_van loads
 Run `node proof.cjs` without arguments to redraw all plates. Use `node layout.cjs`
 only to re-author the JSON after reviewing a source change. `check.cjs` compares
 the files with their source hashes, deterministic layouts and the actual host
-faces. It reports each example's support reactions, maximum used materials,
-moving vertex count and worst rigid residual in metres. It prints overloads
+faces. It also checks vehicle, carrier and load references against the identity
+ledger, additions and current assets. The four `load.fleet_*` drawings, bays,
+access points and slots have local definitions in this kit. The check reports
+each example's support reactions, maximum used materials, moving vertex count
+and worst rigid residual in metres. It prints overloads
 for homogeneous fills and a separate maximum-gross pallet scenario. Evaluate
 actual mixed bookings at transaction time.
 

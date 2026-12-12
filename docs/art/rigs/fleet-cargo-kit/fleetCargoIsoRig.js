@@ -114,7 +114,7 @@
       const fish=key==='container.fish_tray'
       const d=donors.CarryContainers.PIECES[fish?'fishTray':'clamTote'].DIMS
       tray(out,0,0,0,d.length,d.width,d.height,fish?'blue':'green')
-    } else if(key==='container.research_bucket'){
+    } else if(key==='container.research_hand_pail'){
       const lo=ring(0,0,0,.119,.119),hi=ring(0,0,.335,.16,.16)
       band(out,lo,hi,'steel')
       cylinder(out,0,0,.335,.16,.045,'white')

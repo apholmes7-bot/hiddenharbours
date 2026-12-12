@@ -1,7 +1,7 @@
 // Source review only. Check the whole proposed manifest again on every change.
 // grossKg includes the carrier, packaging and contents of every tier in the row.
 const assert=require('node:assert/strict')
-const {canTareKg,catalogId}=require('./source.cjs')
+const {canTareKg}=require('./source.cjs')
 const loads=require('./loads.json')
 
 function bookingKg(doc,plan,loose=[]){
@@ -16,14 +16,14 @@ function bookingKg(doc,plan,loose=[]){
     const location=slots.get(slot.id)
     assert(location,'Unknown slot')
     const {bay,q}=location
-    const id=catalogId(key),load=loads[id]
-    assert(load&&q.accepts.some(k=>catalogId(k)===id),'Incompatible footprint')
+    const load=loads[key]
+    assert(load&&q.accepts.includes(key),'Incompatible footprint')
     assert(Number.isInteger(n)&&n>0&&n<=Math.min(load.stack,q.stack),'Stack limit')
     assert(!occupied.has(q.id)&&!locked.has(q.id)&&!q.excludes.some(i=>occupied.has(i)),'Reserved floor')
     assert(Number.isFinite(grossKg)&&grossKg>0,'Missing gross mass')
     if(bay.floorType==='boot'){
-      const can=Object.hasOwn(canTareKg,id)
-      assert(!containsFuel&&(!can||(empty===true&&grossKg===n*canTareKg[id])),'Passenger fuel restricted')
+      const can=Object.hasOwn(canTareKg,key)
+      assert(!containsFuel&&(!can||(empty===true&&grossKg===n*canTareKg[key])),'Passenger fuel restricted')
     }
     drawn.add(bay.id)
     occupied.add(q.id)

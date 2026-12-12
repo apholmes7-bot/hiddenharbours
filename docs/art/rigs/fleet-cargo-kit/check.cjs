@@ -4,7 +4,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {hosts,prepare,manifest,art,doors,mesh,loads,aboard,stage}=require('./compose.cjs')
 const {layout}=require('./layout.cjs')
-const {source,catalogId}=require('./source.cjs')
+const {source}=require('./source.cjs')
 const {bookingKg}=require('./booking.cjs')
 const {validate,load,id}=require('./schema.cjs')
 const epsilon=1e-7
@@ -161,12 +161,49 @@ function used(faces){
   assert(set.size<=14)
   return set.size
 }
+// Check each external id against both the historical ledger and the current
+// asset with the same GUID. Bay, access, slot and drawing ids belong to this kit.
+function checkIdentities(docs){
+  const assets=path.resolve(__dirname,'../../../../Assets')
+  const fixtures=path.join(assets,'Tests/EditMode/Fixtures')
+  const additions=path.join(fixtures,'DefIdentityAdditions')
+  const json=file=>JSON.parse(fs.readFileSync(file,'utf8'))
+  const entries=json(path.join(fixtures,'DefIdentityLedger.json')).Entries
+  for(const file of fs.readdirSync(additions)){
+    if(file.endsWith('.json'))entries.push(json(path.join(additions,file)))
+  }
+  const refs=new Set(docs.map(d=>d.id))
+  for(const key of Object.keys(loads))if(!key.startsWith('load.fleet_'))refs.add(key)
+  const notes=docs.map(d=>d.cargo.basis).concat(Object.values(loads).map(l=>l.source))
+  for(const note of notes)for(const ref of note.match(/\bcarrier\.[a-z0-9_]+/g)||[])refs.add(ref)
+  const wanted=new Map()
+  for(const key of refs){
+    const rows=entries.filter(e=>e.Id===key)
+    assert.equal(rows.length,1,'Expected one ledger entry for '+key)
+    wanted.set(rows[0].Guid,key)
+  }
+  assert.equal(wanted.size,refs.size,'Multiple ids reference the same asset')
+  for(const e of entries)assert(!ids.has(e.Id),'Kit id conflicts with ledger '+e.Id)
+  const data=path.join(assets,'_Project/Data')
+  for(const file of fs.readdirSync(data,{recursive:true})){
+    if(!file.endsWith('.asset.meta'))continue
+    const meta=path.join(data,file)
+    const guid=fs.readFileSync(meta,'utf8').match(/^guid: (\w+)/m)?.[1]
+    if(!wanted.has(guid))continue
+    const asset=fs.readFileSync(meta.slice(0,-5),'utf8')
+    assert.equal(asset.match(/^ +Id: (\S+)/m)?.[1],wanted.get(guid),'Identity mismatch in '+file)
+    wanted.delete(guid)
+  }
+  assert.equal(wanted.size,0,'Missing assets for '+[...wanted.values()].join(', '))
+  console.log(refs.size,'repository ids resolved against the ledger and assets')
+}
+
 function catalog(){
   for(const api of [art,doors])for(const k of ['BAYER','BIAS','F','GAIN','KEY','LN','MATS','PX','geometry','build','resolve'])
     assert(api[k]!=null,k)
   for(const [key,l] of Object.entries(loads)){
     validate(l,load,key)
-    if(key.startsWith('load.')||key==='container.research_bucket')unique(key)
+    if(key.startsWith('load.fleet_'))unique(key)
     for(const half of key.startsWith('pallet')?[true,false]:[false]){
       const faces=mesh(key,half);used(faces)
       const points=faces.flatMap(f=>f.v)
@@ -199,10 +236,9 @@ function catalog(){
   const research=path.join(data,'GoodsModelResearch')
   for(const file of fs.readdirSync(research).filter(f=>f.endsWith('.asset')&&!f.startsWith('Handling'))){
     const f=fs.readFileSync(path.join(research,file),'utf8')
-    const original=f.match(/Id: (\S+)/)[1]
-    const key=catalogId(original),l=loads[key]
-    if(key==='container.research_bucket'){
-      assert.equal(mesh(original),mesh(key))
+    const key=f.match(/Id: (\S+)/)[1],l=loads[key]
+    assert(l,'Missing research load '+key)
+    if(key==='container.research_hand_pail'){
       assert.equal(Number(f.match(/MaxHandGrossMassG: (\d+)/)[1]),8000)
     }
     const size=f.match(/Outside: .*LengthMm: (\d+), WidthMm: (\d+), HeightMm: (\d+)/)
@@ -279,6 +315,12 @@ decisions()
 assert.deepEqual(fs.readdirSync(__dirname).filter(s=>/^vehicle.*\.json$/.test(s)).sort(),
   hosts.map(h=>source(h).meta.id+'.json').sort())
 console.log('name payload pallets crates litres exampleKg frontKg rearKg mats movingVertices residualM')
-for(const h of hosts)evaluate(prepare(h))
+const docs=[]
+for(const row of hosts){
+  const h=prepare(row)
+  evaluate(h)
+  docs.push(h.doc)
+}
+checkIdentities(docs)
 assert(materials.size<=14)
 console.log(ids.size,'distinct added ids,',materials.size,'material keys across all drawings')

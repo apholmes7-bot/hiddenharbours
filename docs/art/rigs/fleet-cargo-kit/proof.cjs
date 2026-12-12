@@ -123,7 +123,7 @@ function sheet(h,i){
 function library(){
   const items=[]
   for(const [k,l] of Object.entries(loads)){
-    const name=title(k.split('.')[1].replace(/^(research|fleet)_/,''))
+    const name=k==='container.research_hand_pail'?'BUCKET':title(k.split('.')[1].replace(/^(research|fleet)_/,''))
     if(k.startsWith('palletload.'))items.push([name+' HALF',mesh(k,true)])
     items.push([name,mesh(k)])
     if(k==='container.lobster_crate')items.push(['CRATES X2',mesh(k).concat(art.place(mesh(k),{x:0,y:0,z:l.height}))])

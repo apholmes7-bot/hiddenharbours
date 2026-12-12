@@ -1,11 +1,10 @@
-const {source,hosts,load,goods,catalogId,canTareKg}=require('./source.cjs')
+const {source,hosts,load,goods,canTareKg}=require('./source.cjs')
 require('./fleetCargoIsoRig.js')
 require('./cargoDoors.js')
 const art=globalThis.FleetCargoIso, doors=globalThis.CargoDoors
 const loads=require('./loads.json'), donors=goods()
 const cache=new Map()
 function mesh(key,half=false,empty=false) {
-  key=catalogId(key)
   const id=key+(half?'/half':'')+(empty?'/empty':'')
   if(!cache.has(id))cache.set(id,art.cargo(key,half,donors,empty))
   return cache.get(id)
@@ -86,7 +85,7 @@ function manifest(doc){
   for(const bay of doc.cargo.bays) {
     const slots=bay.palletSlots.length?bay.palletSlots:bay.containerSlots
     for(const [i,q] of slots.entries()){
-      let key=catalogId(q.accepts[0])
+      let key=q.accepts[0]
       if(slots===bay.palletSlots){
         const looks=['fish_totes','groceries','propane','wrapped_cartons']
         const offset=['vehicle.dually_3500','vehicle.modern_350','vehicle.modern_2500','vehicle.modern_3500'].indexOf(doc.id)
@@ -102,8 +101,7 @@ function manifest(doc){
 }
 function aboard(plan,half=false) {
   const out=[]
-  for(const [i,{slot:q,key:raw,n,empty}] of plan.entries()){
-    const key=catalogId(raw)
+  for(const [i,{slot:q,key,n,empty}] of plan.entries()){
     if(half&&i>=Math.ceil(plan.length/2))break
     const count=half&&plan.length===1?1:n
     for(let j=0;j<count;j++){

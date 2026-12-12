@@ -10,7 +10,7 @@
   "container.research_portable_tote_65":{"width":0.75,"depth":0.4,"height":0.41,"kg":30,"stack":2,"source":"PortableTote65Research, proposed operating limits, lid required for stack"},
   "container.research_portable_tote_70":{"width":0.75,"depth":0.5,"height":0.34,"kg":50,"stack":1,"source":"PortableTote70Research, proposed operating limits"},
   "container.research_low_pan": {"width":0.65,"depth":0.45,"height":0.16,"kg":16,"stack":3,"source":"LowPanResearch, proposed dimensions and limits"},
-  "container.research_bucket":{"width":0.32,"depth":0.32,"height":0.38,"kg":20,"stack":1,"source":"Bucket, proposed dimensions and mass limits, hand maximum 8 kg"},
+  "container.research_hand_pail":{"width":0.32,"depth":0.32,"height":0.38,"kg":20,"stack":1,"source":"Bucket, proposed dimensions and mass limits, hand maximum 8 kg"},
   "container.research_fish_tub_460":{"width":1.23,"depth":1.03,"height":0.58,"kg":500,"stack":1,"source":"FishTub460Research, proposed operating limits"},
   "container.research_fish_tub_660":{"width":1.23,"depth":1.03,"height":0.75,"kg":700,"stack":1,"source":"FishTub660Research, proposed operating limits"},
   "fuelstore.gas_jerry_s5":    {"width":0.276,"depth":0.146,"height":0.368,"kg":4.53,"stack":1,"source":"jerry_s5_gas + FuelIso including cap"},

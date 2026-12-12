@@ -75,7 +75,7 @@
         },
         "palletSlots": [],
         "containerSlots": [
-          {"id":"slot.fleet_utility_quad_front_c1","anchor":{"x":0,"y":0.7,"z":0.814},"heading":0,"access":"access.fleet_utility_quad_front_open_front","side":"front","width":0.75,"depth":0.45,"accepts":["container.clam_tote","container.research_portable_tote_65","container.research_low_pan","container.research_bucket","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
+          {"id":"slot.fleet_utility_quad_front_c1","anchor":{"x":0,"y":0.7,"z":0.814},"heading":0,"access":"access.fleet_utility_quad_front_open_front","side":"front","width":0.75,"depth":0.45,"accepts":["container.clam_tote","container.research_portable_tote_65","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
         ],
         "interact": [
           {
