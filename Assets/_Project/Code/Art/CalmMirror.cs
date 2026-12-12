@@ -121,6 +121,94 @@ namespace HiddenHarbours.Art
             return n;
         }
 
+        /// <summary>How many bases one water pixel may try (HH_MAX_BASES in HiddenHarboursCalmMirror.shader).</summary>
+        public const int MaxBases = 3;
+
+        /// <summary>The shader's pixel classes, read off the colour target's alpha.</summary>
+        public static bool IsStanding(float a) => a > 0.75f;
+        public static bool IsMesh(float a) => a > 0.80f && a < 0.95f;
+        public static bool IsSolid(float a) => IsStanding(a) && !IsMesh(a);
+        public static float StandShare(float a) => Mathf.Clamp01((a - 0.75f) * 8f + 0.5f);
+        public static float WaterShare(float a) => Mathf.Clamp01(1f - a * 4f);
+
+        /// <summary>
+        /// Twin of the calm mirror's FLIP search (HiddenHarboursCalmMirror.shader, step 2), decks and ripple left
+        /// out: which base the water pixel at <paramref name="pixelRow"/> mirrors, or -1 when the flip shows nothing
+        /// there. <paramref name="column"/> is one screen column's class alpha by screen row, counted UP the screen
+        /// (rows past its end are off screen). <paramref name="sampleRow"/> is the row whose picture the pixel shows.
+        /// The taps sit on a grid of rows (multiples of <paramref name="stepPx"/>), a base must have
+        /// <paramref name="minStandPixels"/> + 1 solid art pixels among the 2 x (that) above it, meshes are looked
+        /// through, and a thing whose flip misses is walked past unless it stands on land.
+        /// Change one, change BOTH in the same PR.
+        /// </summary>
+        public static int PickFlip(float[] column, int pixelRow, int stepPx, int artPx, float minStandPixels,
+                                   int maxPx, out int sampleRow)
+            => PickFlip(column, null, null, pixelRow, stepPx, artPx, minStandPixels, maxPx, out sampleRow);
+
+        /// <summary>The same, with the art columns either side (<paramref name="left"/>, <paramref name="right"/>;
+        /// null = nothing solid there), which place the axis: the first art row, at most 3 x (MinStandPixels + 1)
+        /// art pixels above the base, where all three columns are solid two art rows deep (the waterline of a
+        /// dissolved foot). A thing too thin for that keeps its first solid row.</summary>
+        public static int PickFlip(float[] column, float[] left, float[] right, int pixelRow, int stepPx, int artPx,
+                                   float minStandPixels, int maxPx, out int sampleRow)
+        {
+            sampleRow = -1;
+            stepPx = Mathf.Max(stepPx, 1);
+            artPx = Mathf.Max(artPx, 1);
+            float need = minStandPixels + 1f;
+            float At(int d) { int r = pixelRow + d; return r >= 0 && r < column.Length ? column[r] : 0f; }
+            bool On(int d) => pixelRow + d < column.Length;
+            float Solid(int b)
+            {
+                float n = 0f;
+                for (int k = 0; k < 2f * need; k++)
+                {
+                    if (!On(b + k * artPx)) break;
+                    if (IsSolid(At(b + k * artPx))) n++;
+                }
+                return n;
+            }
+
+            bool SolidIn(float[] c, int d) { int r = pixelRow + d; return c != null && r >= 0 && r < c.Length && IsSolid(c[r]); }
+            bool SolidBlock(int b)
+            {
+                for (int j = 0; j < 2; j++)
+                {
+                    int y = b + j * artPx;
+                    if (!On(y) || !SolidIn(left, y) || !SolidIn(column, y) || !SolidIn(right, y)) return false;
+                }
+                return true;
+            }
+
+            int d0 = stepPx - (pixelRow % stepPx + stepPx) % stepPx;
+            int last = 0, bases = 0;
+            for (int d = d0; d <= maxPx && bases < MaxBases; d += stepPx)
+            {
+                if (!On(d)) break;
+                if (!IsSolid(At(d))) { last = d; continue; }
+                int b = d;
+                for (int r = last + 1; r < d; r++) if (IsSolid(At(r))) { b = r; break; }
+                float solid = Solid(b);
+                if (solid < need && b < d) { b = d; solid = Solid(b); }
+                last = d;
+                if (solid < need) continue;
+                for (int ka = 0; ka < 3f * need; ka++)
+                    if (SolidBlock(b + ka * artPx)) { b += ka * artPx; break; }
+                bases++;
+                int s = 2 * b - 1;   // the base pixel's lower edge is the axis
+                if (!On(s)) return -1;   // the picture is off screen: nothing shown, and nothing behind it either
+                float m = At(s);
+                if (!IsSolid(m) && On(s + artPx) && IsSolid(At(s + artPx)) && IsSolid(At(s - artPx))) { m = At(s + artPx); s += artPx; }
+                if (!IsMesh(m) && StandShare(m) > 0f) { sampleRow = pixelRow + s; return b; }
+                int e = d + stepPx;
+                for (; e <= maxPx && On(e); e += stepPx) if (!IsStanding(At(e))) break;
+                if (e > maxPx || !On(e) || WaterShare(At(e)) <= 0f) return -1;
+                last = e;
+                d = e;
+            }
+            return -1;
+        }
+
         internal static float Smooth(float a, float b, float x)
         {
             float t = Mathf.Clamp01((x - a) / Mathf.Max(b - a, 1e-4f));
