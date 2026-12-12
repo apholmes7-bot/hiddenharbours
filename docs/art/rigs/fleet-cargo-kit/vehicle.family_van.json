@@ -1,0 +1,134 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.family_van",
+  "rig": "family-van-kit/familyVanIsoRig.js",
+  "sidecar": "gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json",
+  "pick": "familyVan",
+  "derivedFromRigSha256": "1e0627e628158b9bb527dd774cd11b712ff8952a3fae6a9696265ad8c17d2ce2",
+  "cargo": {
+    "payloadKg": 75,
+    "basis": "Proposed working load, pending owner review",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          1.45
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.45
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_family_van_main",
+        "floorType": "boot",
+        "cover": "enclosed",
+        "poly": [
+          [
+            -0.76,
+            -2.22
+          ],
+          [
+            0.76,
+            -2.22
+          ],
+          [
+            0.76,
+            -1.98
+          ],
+          [
+            -0.76,
+            -1.98
+          ]
+        ],
+        "z": 0.36,
+        "clearHeight": 0.76,
+        "tieDowns": [
+          {
+            "x": -0.73,
+            "y": -2.18,
+            "z": 0.36
+          },
+          {
+            "x": 0.73,
+            "y": -2.18,
+            "z": 0.36
+          },
+          {
+            "x": -0.73,
+            "y": -2.02,
+            "z": 0.36
+          },
+          {
+            "x": 0.73,
+            "y": -2.02,
+            "z": 0.36
+          }
+        ],
+        "loose": {
+          "litres": 95,
+          "kg": 61
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_family_van_main_c1","anchor":{"x":-0.57,"y":-2.1,"z":0.36},"heading":0,"access":"access.fleet_family_van_main_liftgate_rear","side":"rear","width":0.356,"depth":0.188,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_family_van_main_c2","anchor":{"x":-0.19,"y":-2.1,"z":0.36},"heading":0,"access":"access.fleet_family_van_main_liftgate_rear","side":"rear","width":0.356,"depth":0.188,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_family_van_main_c3","anchor":{"x":0.19,"y":-2.1,"z":0.36},"heading":0,"access":"access.fleet_family_van_main_liftgate_rear","side":"rear","width":0.356,"depth":0.188,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_family_van_main_c4","anchor":{"x":0.57,"y":-2.1,"z":0.36},"heading":0,"access":"access.fleet_family_van_main_liftgate_rear","side":"rear","width":0.356,"depth":0.188,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20"],"stack":1,"excludes":[],"draw":"inside"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_family_van_main_liftgate_rear",
+            "action": "storage",
+            "label": "liftgate",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -2.22,
+              "z": 0.36
+            },
+            "reach": {
+              "x": 0,
+              "y": -3.026,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "liftgate",
+            "width": 1.52,
+            "height": 1.12,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "gate"
+            ],
+            "clearAt": 1,
+            "fork": null
+          }
+        ],
+        "cutaway": {
+          "ghost": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "gate": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "shows": {
+            "loading": "hold"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.otter_8x8",
+  "rig": "otter-iso-kit/amphibIsoRig.js",
+  "sidecar": "gameplay/vehicles/amphibIsoRig.otter8x8.gameplay.json",
+  "pick": "otter8x8",
+  "derivedFromRigSha256": "0815c67a372f1fa9e1f6e1ae88f89d7973b6e7628709b09f748d576494183d4a",
+  "cargo": {
+    "payloadKg": 25,
+    "basis": "Proposed working load, pending owner review",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          1.02,
+          0.34
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.34,
+          -1.02
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_otter_8x8_rack",
+        "floorType": "rack",
+        "cover": "open",
+        "poly": [
+          [
+            -0.46,
+            -1.42
+          ],
+          [
+            0.46,
+            -1.42
+          ],
+          [
+            0.46,
+            -1.1
+          ],
+          [
+            -0.46,
+            -1.1
+          ]
+        ],
+        "z": 1.324,
+        "clearHeight": 0.62,
+        "tieDowns": [
+          {
+            "x": -0.43,
+            "y": -1.38,
+            "z": 1.324
+          },
+          {
+            "x": 0.43,
+            "y": -1.38,
+            "z": 1.324
+          },
+          {
+            "x": -0.43,
+            "y": -1.14,
+            "z": 1.324
+          },
+          {
+            "x": 0.43,
+            "y": -1.14,
+            "z": 1.324
+          }
+        ],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_otter_8x8_rack_c1","anchor":{"x":-0.23,"y":-1.26,"z":1.324},"heading":0,"access":"access.fleet_otter_8x8_rack_open_rear","side":"rear","width":0.42,"depth":0.24,"accepts":["fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"},
+          {"id":"slot.fleet_otter_8x8_rack_c2","anchor":{"x":0.23,"y":-1.26,"z":1.324},"heading":0,"access":"access.fleet_otter_8x8_rack_open_rear","side":"rear","width":0.42,"depth":0.24,"accepts":["fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_otter_8x8_rack_open_rear",
+            "action": "storage",
+            "label": "open",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -1.42,
+              "z": 1.324
+            },
+            "reach": {
+              "x": 0,
+              "y": -2.1,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 0.92,
+            "height": 0.62,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ]
+  }
+}

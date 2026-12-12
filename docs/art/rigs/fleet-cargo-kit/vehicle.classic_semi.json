@@ -1,0 +1,28 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.classic_semi",
+  "rig": "road-fleet-kit/semi-classic/classicSemiIsoRig.js",
+  "sidecar": "gameplay/vehicles/classicSemiIsoRig.classicSemi.gameplay.json",
+  "pick": "classicSemi",
+  "derivedFromRigSha256": "e426416186bebd8848faa49f00d7d84f944db1ca7f39bb350686e3b067ce9138",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "No stowage surface. Coupling, saddle and lifting implements are separate.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          3.45
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.6,
+          -2.8
+        ]
+      }
+    ],
+    "bays": []
+  }
+}

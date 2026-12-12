@@ -1,0 +1,203 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.utility_quad",
+  "rig": "atv-pack/atvIsoRig.js",
+  "sidecar": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
+  "pick": "quad",
+  "derivedFromRigSha256": "7793bff92534e4482443cd2fef4f8f5fe658dce4325679abe1a8e47b6bfad54b",
+  "cargo": {
+    "payloadKg": 135,
+    "basis": "carrier.atv_front_rack + carrier.atv_rear_rack, strapped loads only",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          0.64
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.64
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_utility_quad_front",
+        "floorType": "rack",
+        "cover": "open",
+        "poly": [
+          [
+            -0.4,
+            0.46
+          ],
+          [
+            0.4,
+            0.46
+          ],
+          [
+            0.4,
+            0.94
+          ],
+          [
+            -0.4,
+            0.94
+          ]
+        ],
+        "z": 0.814,
+        "clearHeight": 0.62,
+        "tieDowns": [
+          {
+            "x": -0.37,
+            "y": 0.5,
+            "z": 0.814
+          },
+          {
+            "x": 0.37,
+            "y": 0.5,
+            "z": 0.814
+          },
+          {
+            "x": -0.37,
+            "y": 0.9,
+            "z": 0.814
+          },
+          {
+            "x": 0.37,
+            "y": 0.9,
+            "z": 0.814
+          }
+        ],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_utility_quad_front_c1","anchor":{"x":0,"y":0.7,"z":0.814},"heading":0,"access":"access.fleet_utility_quad_front_open_front","side":"front","width":0.75,"depth":0.45,"accepts":["container.clam_tote","container.research_portable_tote_65","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_utility_quad_front_open_front",
+            "action": "storage",
+            "label": "open",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": 0.94,
+              "z": 0.814
+            },
+            "reach": {
+              "x": 0,
+              "y": 1.558,
+              "z": 0
+            },
+            "side": "front",
+            "kind": "open",
+            "width": 0.8,
+            "height": 0.62,
+            "visible_facings": [
+              "SE",
+              "S",
+              "SW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      },
+      {
+        "id": "bay.fleet_utility_quad_rear",
+        "floorType": "rack",
+        "cover": "open",
+        "poly": [
+          [
+            -0.46,
+            -0.98
+          ],
+          [
+            0.46,
+            -0.98
+          ],
+          [
+            0.46,
+            -0.7
+          ],
+          [
+            -0.46,
+            -0.7
+          ]
+        ],
+        "z": 0.834,
+        "clearHeight": 0.62,
+        "tieDowns": [
+          {
+            "x": -0.43,
+            "y": -0.94,
+            "z": 0.834
+          },
+          {
+            "x": 0.43,
+            "y": -0.94,
+            "z": 0.834
+          },
+          {
+            "x": -0.43,
+            "y": -0.74,
+            "z": 0.834
+          },
+          {
+            "x": 0.43,
+            "y": -0.74,
+            "z": 0.834
+          }
+        ],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_utility_quad_rear_c1","anchor":{"x":-0.23,"y":-0.84,"z":0.834},"heading":0,"access":"access.fleet_utility_quad_rear_open_rear","side":"rear","width":0.42,"depth":0.24,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"},
+          {"id":"slot.fleet_utility_quad_rear_c2","anchor":{"x":0.23,"y":-0.84,"z":0.834},"heading":0,"access":"access.fleet_utility_quad_rear_open_rear","side":"rear","width":0.42,"depth":0.24,"accepts":["fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_utility_quad_rear_open_rear",
+            "action": "storage",
+            "label": "open",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -0.98,
+              "z": 0.834
+            },
+            "reach": {
+              "x": 0,
+              "y": -1.72,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 0.92,
+            "height": 0.62,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ]
+  }
+}

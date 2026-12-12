@@ -1,0 +1,173 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.dually_3500",
+  "rig": "dually-iso-kit/vehicleIsoRig.js",
+  "sidecar": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json",
+  "pick": "dually3500",
+  "derivedFromRigSha256": "748f96ebfc0a7e32bddf6f2f2dc9b457c803fa6dd9919e041967e098fca2df7a",
+  "cargo": {
+    "payloadKg": 1500,
+    "basis": "Proposed working load, pending owner review",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.18
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -2.12
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_dually_3500_main",
+        "floorType": "pickup",
+        "cover": "open",
+        "poly": [
+          [
+            -0.88,
+            -3.06
+          ],
+          [
+            0.88,
+            -3.06
+          ],
+          [
+            0.88,
+            -2.67
+          ],
+          [
+            0.56,
+            -2.67
+          ],
+          [
+            0.56,
+            -1.57
+          ],
+          [
+            0.88,
+            -1.57
+          ],
+          [
+            0.88,
+            -1.16
+          ],
+          [
+            -0.88,
+            -1.16
+          ],
+          [
+            -0.88,
+            -1.57
+          ],
+          [
+            -0.56,
+            -1.57
+          ],
+          [
+            -0.56,
+            -2.67
+          ],
+          [
+            -0.88,
+            -2.67
+          ]
+        ],
+        "z": 0.95,
+        "clearHeight": 1.6,
+        "tieDowns": [
+          {
+            "x": -0.85,
+            "y": -3.02,
+            "z": 0.95
+          },
+          {
+            "x": 0.85,
+            "y": -3.02,
+            "z": 0.95
+          },
+          {
+            "x": -0.85,
+            "y": -1.2,
+            "z": 0.95
+          },
+          {
+            "x": 0.85,
+            "y": -1.2,
+            "z": 0.95
+          }
+        ],
+        "loose": {
+          "litres": 1250,
+          "kg": 812
+        },
+        "palletSlots": [
+          {"id":"slot.fleet_dually_3500_main_p1","anchor":{"x":0,"y":-2.085,"z":0.95},"heading":0,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_dually_3500_main_h1","slot.fleet_dually_3500_main_l1","slot.fleet_dually_3500_main_l2","slot.fleet_dually_3500_main_c1","slot.fleet_dually_3500_main_c2"],"draw":"deck"}
+        ],
+        "containerSlots": [
+          {"id":"slot.fleet_dually_3500_main_h1","anchor":{"x":0,"y":-2.085,"z":0.95},"heading":90,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_dually_3500_main_p1","slot.fleet_dually_3500_main_l1","slot.fleet_dually_3500_main_l2","slot.fleet_dually_3500_main_c1","slot.fleet_dually_3500_main_c2"],"draw":"deck"},
+          {"id":"slot.fleet_dually_3500_main_l1","anchor":{"x":-0.249,"y":-2.085,"z":0.95},"heading":0,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_dually_3500_main_p1","slot.fleet_dually_3500_main_h1","slot.fleet_dually_3500_main_c1","slot.fleet_dually_3500_main_c2"],"draw":"deck"},
+          {"id":"slot.fleet_dually_3500_main_l2","anchor":{"x":0.249,"y":-2.085,"z":0.95},"heading":0,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_dually_3500_main_p1","slot.fleet_dually_3500_main_h1","slot.fleet_dually_3500_main_c1","slot.fleet_dually_3500_main_c2"],"draw":"deck"},
+          {"id":"slot.fleet_dually_3500_main_c1","anchor":{"x":0,"y":-1.779,"z":0.95},"heading":0,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_dually_3500_main_p1","slot.fleet_dually_3500_main_h1","slot.fleet_dually_3500_main_l1","slot.fleet_dually_3500_main_l2"],"draw":"deck"},
+          {"id":"slot.fleet_dually_3500_main_c2","anchor":{"x":0,"y":-2.391,"z":0.95},"heading":0,"access":"access.fleet_dually_3500_main_tailgate_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_dually_3500_main_p1","slot.fleet_dually_3500_main_h1","slot.fleet_dually_3500_main_l1","slot.fleet_dually_3500_main_l2"],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_dually_3500_main_tailgate_rear",
+            "action": "storage",
+            "label": "tailgate",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -3.06,
+              "z": 0.95
+            },
+            "reach": {
+              "x": 0,
+              "y": -4.18,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "tailgate",
+            "width": 1.76,
+            "height": 1.6,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "gate"
+            ],
+            "clearAt": 1,
+            "fork": {
+              "slot": "slot.fleet_dually_3500_main_p1",
+              "from": {
+                "x": 0,
+                "y": -5.34,
+                "z": 0
+              },
+              "to": {
+                "x": 0,
+                "y": -1.99,
+                "z": 1.03
+              },
+              "visible_facings": [
+                "N",
+                "NE",
+                "NW"
+              ],
+              "transfer": "relay"
+            }
+          }
+        ],
+        "cutaway": null
+      }
+    ]
+  }
+}
