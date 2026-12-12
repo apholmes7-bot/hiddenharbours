@@ -328,8 +328,6 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Player/Photography/PlayerPhotoCamera.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // PRESENTATION, base line(s) 100: Cosmetic froth animation only.
             new SourceAllowance("Player/PlayerFrothPresenter.cs", "030c0681464ab12b0b3d7fde3f73462ad646d7ad4e009941da9502440cc32bc7", 1),
-            // PRESENTATION, base line(s) 994: Drawn churn and shudder phases only.
-            new SourceAllowance("Player/RodFightPresenter.cs", "f40d0e39b1dec542ba398cd2dfc9ad0dcebc513c86b5bb9695bcc90ce38c84e0", 1),
             // MENTION, current line(s) 1049: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
             new SourceAllowance("Player/RodFightPresenter.cs", "189fd952bfe7ee89408386d11196a8684d7a0b82e4448b4da35808b043aeb057", 1),
             // PRESENTATION, current line(s) 1173: Drawn rod-line shudder phase only; the render call also passes the cast's settle, which reads no clock.
