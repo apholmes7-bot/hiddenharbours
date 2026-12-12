@@ -394,5 +394,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(1, Regex.Matches(mat, @"(?m)^    - _LowSunHueHold: 0\.4$").Count);
             Assert.AreEqual(1, Regex.Matches(mat, @"(?m)^    - _SunGlitterForm: 1$").Count);
         }
+
+        [Test]
+        public void SparkleDrift_IsZero_AtDialZero_AndRidesTheWindAtTheChopsSpeed()
+        {
+            Assert.AreEqual(Vector2.zero, WaterLowSun.SparkleDrift(new Vector2(1f, 0f), 0.09f, 100f, 0f));
+            Vector2 d = WaterLowSun.SparkleDrift(new Vector2(3f, 4f), 0.1f, 10f, 1f);
+            Assert.AreEqual(0.6f, d.x, 1e-4f);
+            Assert.AreEqual(0.8f, d.y, 1e-4f);
+            Vector2 none = WaterLowSun.SparkleDrift(Vector2.zero, 0.1f, 10f, 1f);
+            Assert.AreEqual(0f, none.x, 1e-4f, "no wind: the +Y fallback, as the chop has");
+            Assert.AreEqual(1f, none.y, 1e-4f);
+        }
+
+        [Test]
+        public void Sparkles_DriftWithTheWindChop_InTheShader_AndTheShippedWaterDriftsThem()
+        {
+            string src = File.ReadAllText(WaterShaderPath);
+            Assert.AreEqual(0f, ShaderFloat(src, "_SunGlitterDrift"), "the shader default is the world-fixed grid");
+            StringAssert.Contains("SunSparkle(Pixelize(worldXY + SunSparkleDrift(t)), lit, t)", src);
+            string mat = File.ReadAllText(WaterMaterialPath);
+            Assert.AreEqual(1, Regex.Matches(mat, @"(?m)^    - _SunGlitterDrift: 1$").Count);
+        }
     }
 }
