@@ -8,8 +8,8 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class StPetersLandingPropsTests
     {
-        static readonly string[] Ids={"prop.stp_landing_cart","prop.stp_landing_traps","prop.stp_landing_totes"};
-        static readonly string[] Keys={"landingCart","landingTraps","landingTotes"};
+        static readonly string[] Ids={"prop.stp_landing_cart","prop.stp_landing_traps","prop.stp_landing_totes","prop.stp_landing_rope"};
+        static readonly string[] Keys={"landingCart","landingTraps","landingTotes","landingRope"};
         static KeySceneDef Scene(string id,int dir)
         {
             return KeySceneTestData.NewKeyScene("keyscene.stp_landing",KeySceneTestData.Piece(id,
@@ -17,7 +17,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
         [Test] public void LandingIdsUseTheirOwnRecipeFrames()
         {
-            for(int n=0;n<3;n++)for(int dir=0;dir<8;dir++)
+            for(int n=0;n<Ids.Length;n++)for(int dir=0;dir<8;dir++)
             {
                 var scene=Scene(Ids[n],dir);var assets=new FakeKeySceneAssets();
                 assets.SetPieces.Add(Keys[n],FakeKeySceneAssets.SetPiece(Keys[n],Ids[n]));

@@ -21,6 +21,10 @@ namespace HiddenHarbours.Tests.PlayMode
         [Serializable] sealed class LandingFittingHeight { public LandingFittingMap[] maps; }
         [Serializable] sealed class LandingFittingOptions { public float top; }
 
+        // Retired: this was the art-only proof that swapped the pictures in temporarily on the old lip tyres. The tyres
+        // and the coiled line now stand in the scene (step landing-tyres; the key-scene step's LandingRecipeKeys), so its
+        // "before" no longer exists. StPeters_LandingFittings_Placed_AtHighLowAndNight_AndTheTavernFrontAtNight takes the plates.
+        [Ignore("superseded: the landing fittings stand in the scene; see StPeters_LandingFittings_Placed_AtHighLowAndNight_AndTheTavernFrontAtNight")]
         [UnityTest] public IEnumerator StPeters_LandingFittings_BeforeAndAfterAtBothBoards()
         {
             RequireAGraphicsDevice();yield return LoadRegion(StPeters);EnsureTheFollow();HoldTheMood();
