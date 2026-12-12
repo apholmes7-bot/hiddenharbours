@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Vehicles;
+using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -51,64 +52,47 @@ namespace HiddenHarbours.Tests.EditMode
         static Vector2 Stand(int i) => StPetersMachines.StandFor(i, Beams());
 
         // =============================================================================================
-        //  1. THE ROW IS DERIVED — no typed coordinate anywhere in it
+        //  1. THE COLUMN IS DERIVED — no typed coordinate anywhere in it
         // =============================================================================================
 
-        /// <summary>The row is measured from the store's OWN gate — the single point
-        /// <see cref="StPetersYards"/> already publishes for the lane edge of the shop's forecourt —
-        /// rather than from a second statement of where the frontage is.</summary>
+        /// <summary>The column is measured in GROUND metres down the gable and foreshortened into world y,
+        /// and keeps the published beams plus <see cref="StPetersMachines.GapMetres"/> between bodies.</summary>
         [Test]
-        public void ForecourtOffset_UsesGroundMetres_AndKeepsThePublishedBeamGaps()
+        public void SideLot_UsesGroundMetres_AndKeepsThePublishedBeamGaps()
         {
-            var gate = new Vector2(2.5f,29.585f);
-            var beams = new[] { 1.28f,1.2f,.86f };
+            var hull = new Vector4(-1.5f, 32.209f, 6.5f, 38.636f);
+            var beams = new[] { 1.28f, 1.2f, .86f };
             Vector2 previous = Vector2.zero;
-            for (int i=0;i<beams.Length;i++)
+            for (int i = 0; i < beams.Length; i++)
             {
-                Vector2 at = StPetersMachines.StandFromGate(gate,Vector2.down,i,beams);
-                Assert.That((at.y-gate.y)/HiddenHarbours.Core.IsoGround.GroundDepthScale,
-                    Is.EqualTo(StPetersMachines.StandOffMetres).Within(.00001f));
-                if (i>0) Assert.That(previous.x-at.x,
-                    Is.EqualTo((beams[i-1]+beams[i])*.5f+StPetersMachines.GapMetres).Within(.00001f));
+                Vector2 at = StPetersMachines.StandBesideGable(hull, i, beams);
+                Assert.That(at.x - hull.z, Is.EqualTo(StPetersMachines.SideLotCentreOffWallMetres).Within(1e-5f));
+                if (i == 0)
+                    Assert.That((at.y - hull.y) / IsoGround.GroundDepthScale,
+                        Is.EqualTo(StPetersMachines.SideLotSetBackMetres + beams[0] * .5f).Within(1e-4f));
+                else
+                    Assert.That((at.y - previous.y) / IsoGround.GroundDepthScale,
+                        Is.EqualTo((beams[i - 1] + beams[i]) * .5f + StPetersMachines.GapMetres).Within(1e-4f));
                 previous = at;
             }
         }
 
+        /// <summary>The column is measured from the shop building's OWN footprint — the village plan's box
+        /// at the lot — rather than from a second statement of where its walls are.</summary>
         [Test]
-        public void TheRowIsMeasuredFromTheStoresOwnYardGate()
+        public void TheColumnIsMeasuredFromTheShopsOwnFootprint()
         {
-            Vector2 gate = Vector2.positiveInfinity;
-            foreach (Yard y in StPetersYards.Yards)
-                if (y.Name == StPetersYards.GeneralStoreYard) gate = y.Gates[0];
-
-            Assert.That(gate.x, Is.Not.EqualTo(float.PositiveInfinity),
-                "the general store has no yard any more — the row has lost the thing it derives from.");
-            Assert.That(Vector2.Distance(StPetersMachines.Gate, gate), Is.LessThan(1e-4f),
-                "StPetersMachines.Gate must BE the yard's gate, not a copy of where it used to be.");
-        }
-
-        /// <summary>Every door on this island faces the green and no row carries an angle
-        /// (<see cref="StPetersYards"/>'s own law). The row inherits that: its outward direction is the
-        /// shop's, and its own axis is square to it.</summary>
-        [Test]
-        public void TheRowTurnsWithTheVillageRatherThanCarryingAnAngle()
-        {
-            Vector2 expected = (StPetersBuilder.VillageGreen - Store).normalized;
-
-            Assert.That(Vector2.Distance(StPetersMachines.Forward, expected), Is.LessThan(1e-5f),
-                "the shop faces the green; the machines are set out from that and nothing else.");
-            Assert.That(StPetersMachines.Across.magnitude, Is.EqualTo(1f).Within(1e-5f));
-            Assert.That(Vector2.Dot(StPetersMachines.Across, StPetersMachines.Forward),
-                Is.EqualTo(0f).Within(1e-5f),
-                "the row runs ACROSS the frontage; a row with any forward component in it would walk " +
-                "out into the green as it grew.");
+            Vector4 hull = StPetersVillageYards.HullFor(StPetersYards.GeneralStoreYard);
+            Assert.That(Vector4.Distance(StPetersMachines.StoreHull, hull), Is.LessThan(1e-4f));
+            Assert.That(hull.z, Is.GreaterThan(hull.x), "the shop's box is not a box");
+            Assert.That(Store.x, Is.InRange(hull.x, hull.z), "the store's lot is not inside its own building box");
         }
 
         /// <summary>
         /// ⭐ <b>Noses OUT, and it is not a taste.</b> The enduro has no reverse worth the name (1.2 m/s
         /// — her class has no reverse gear at all), so a machine parked nose-in would have to be pushed
-        /// out of the row before she could be ridden. <c>transform.up</c> is the nose, the fleet's one
-        /// heading convention.
+        /// out of the column before she could be ridden. Out, here, is away from the gable onto the open
+        /// grass. <c>transform.up</c> is the nose, the fleet's one heading convention.
         /// </summary>
         [Test]
         public void EveryMachineIsParkedNoseOut()
@@ -117,17 +101,20 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.That(nose.z, Is.EqualTo(0f).Within(1e-5f), "a ground vehicle's nose stays on the map");
             Assert.That(Vector2.Distance(new Vector2(nose.x, nose.y), StPetersMachines.Forward),
-                Is.LessThan(1e-4f),
-                "her nose points the way the shop faces — out toward the green, ready to ride away.");
+                Is.LessThan(1e-4f), "her nose points out from the gable, ready to ride away.");
+            Assert.That(Vector2.Dot(StPetersMachines.Forward, Stand(0) - Store), Is.GreaterThan(0f),
+                "out is AWAY from the shop, not into its wall.");
+            Assert.That(Vector2.Dot(StPetersMachines.Across, StPetersMachines.Forward), Is.EqualTo(0f).Within(1e-5f),
+                "the column runs along the gable, square to the way they point.");
         }
 
         // =============================================================================================
-        //  2. THREE MACHINES FIT, WITH ROOM TO GET ON ONE
+        //  2. THREE MACHINES FIT, WITH ROOM TO GET ON ONE, AND NOT ON THE DOORSTEP
         // =============================================================================================
 
         /// <summary>⭐ The spacing is the ART's: each gap is that pair's own published beams plus
-        /// <see cref="StPetersMachines.GapMetres"/> of clear ground, so a re-bake that widens one
-        /// machine widens the gaps beside her instead of quietly overlapping her neighbour.</summary>
+        /// <see cref="StPetersMachines.GapMetres"/> of clear ground (in ground metres, so the
+        /// foreshortened world distance is divided back out).</summary>
         [Test]
         public void NeighboursAreSpacedByTheirOwnPublishedBeams()
         {
@@ -135,94 +122,85 @@ namespace HiddenHarbours.Tests.EditMode
 
             for (int i = 1; i < beams.Count; i++)
             {
-                float centres = Vector2.Distance(Stand(i - 1), Stand(i));
+                float centres = Ground(Stand(i)) - Ground(Stand(i - 1));
                 float expected = beams[i - 1] * 0.5f + StPetersMachines.GapMetres + beams[i] * 0.5f;
-
-                Assert.That(centres, Is.EqualTo(expected).Within(1e-4f),
+                Assert.That(centres, Is.EqualTo(expected).Within(1e-3f),
                     $"{StPetersMachines.Row[i - 1].Name} → {StPetersMachines.Row[i].Name}");
-                Assert.That(centres - beams[i - 1] * 0.5f - beams[i] * 0.5f,
-                    Is.GreaterThanOrEqualTo(StPetersMachines.GapMetres - 1e-4f),
-                    "clear ground between two BODIES is what a person walking the row experiences.");
+                Assert.That(Stand(i).x, Is.EqualTo(Stand(i - 1).x).Within(1e-4f), "one straight column");
             }
         }
 
         /// <summary>
         /// ⭐⭐ <b>Every machine's two ways on are reachable, and none of them is inside a neighbour.</b>
-        ///
-        /// <para>This is the failure PR 1 measured in a different place and it is the one that would
-        /// hurt here: a saddle publishes its mount points 1.15–1.19 m off its own centreline, so three
-        /// machines parked a shade too close leave the middle one mountable from one side only — and
-        /// silently, because <c>InteractResolver</c> refuses by distance and says nothing.</para>
+        /// A saddle publishes its mount points 1.15–1.19 m off its own centreline (her ±x, which after the
+        /// heading is ±<see cref="StPetersMachines.Across"/>), so three machines a shade too close leave the
+        /// middle one mountable from one side only — and silently.
         /// </summary>
         [Test]
         public void NoMachinesWayOnFallsInsideHerNeighbour()
         {
             List<float> beams = Beams();
-            Vector2 across = StPetersMachines.Across;
 
             for (int i = 0; i < beams.Count; i++)
             {
                 var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(StPetersMachines.Row[i].DefPath);
                 Assert.IsNotNull(def, StPetersMachines.Row[i].DefPath);
-
-                // Her reach points lie on her own +x/−x, which after the row's heading is ±Across.
                 float reach = Mathf.Abs(def.Mesh.DriveDoorLocal.x);
                 Assert.That(reach, Is.GreaterThan(0f), $"{def.name} publishes no way on");
 
                 foreach (int sign in new[] { -1, 1 })
                 {
-                    Vector2 point = Stand(i) + across * (reach * sign);
-
+                    float point = Ground(Stand(i)) + reach * sign;
                     for (int j = 0; j < beams.Count; j++)
                     {
                         if (j == i) continue;
-                        float along = Mathf.Abs(Vector2.Dot(point - Stand(j), across));
-                        Assert.That(along, Is.GreaterThan(beams[j] * 0.5f),
-                            $"{StPetersMachines.Row[i].Name}'s way on at {point} is inside " +
-                            $"{StPetersMachines.Row[j].Name}'s body. A rider standing exactly where " +
-                            "the art says she may mount would be standing in the next machine.");
+                        Assert.That(Mathf.Abs(point - Ground(Stand(j))), Is.GreaterThan(beams[j] * 0.5f),
+                            $"{StPetersMachines.Row[i].Name}'s way on is inside {StPetersMachines.Row[j].Name}'s body.");
                     }
                 }
             }
         }
 
-        /// <summary>The gate the fence data already publishes stays walkable: the row starts clear of
-        /// the opening rather than parking a quad across the shop's own path.</summary>
+        /// <summary>
+        /// ⭐⭐ <b>Promo clip 2: off the doorstep.</b> Every body stands BESIDE the shop — behind its front
+        /// line, its tail clear of the east gable wall, its nose short of the post office's lawn — and well
+        /// away from the shop's door walk (the gate to the door) and the bench by the door, so nobody walks
+        /// round a quad to get in.
+        /// </summary>
         [Test]
-        public void TheShopsGateIsNotBlocked()
+        public void TheyStandBesideTheShop_NotOnItsDoorstep()
         {
-            List<float> beams = Beams();
-            float nearEdge = Mathf.Abs(Vector2.Dot(Stand(0) - StPetersMachines.Gate,
-                                                   StPetersMachines.Across)) - beams[0] * 0.5f;
-
-            Assert.That(nearEdge, Is.GreaterThanOrEqualTo(YardPlan.GateWidthMetres * 0.5f - 1e-4f),
-                "the nearest machine stands clear of the gate's half-width, so the opening the fence " +
-                "data publishes is still an opening.");
-        }
-
-        /// <summary>They stand OUTSIDE the shop's yard, not on it — the store's forecourt is
-        /// <c>MownStyle.Striped</c> and somebody cuts it. Still within its frontage, so they read as
-        /// belonging to the shop rather than abandoned on the green.</summary>
-        [Test]
-        public void TheRowStandsInTheForecourtAndInsideItsFrontage()
-        {
-            Yard store = default;
-            foreach (Yard y in StPetersYards.Yards)
-                if (y.Name == StPetersYards.GeneralStoreYard) store = y;
+            Vector4 hull = StPetersMachines.StoreHull;
+            float postLawnWest = float.PositiveInfinity;
+            foreach (Vector2 corner in StPetersVillageYards.Read<YardDef>("yard.st_peters.post_office").Outline)
+                postLawnWest = Mathf.Min(postLawnWest, corner.x);
 
             List<float> beams = Beams();
+            Vector2 gate = StPetersMachines.Gate;
+            var door = new Vector2(Store.x, hull.y);
             for (int i = 0; i < beams.Count; i++)
             {
+                string who = StPetersMachines.Row[i].Name;
+                var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(StPetersMachines.Row[i].DefPath);
                 Vector2 p = Stand(i);
-                Assert.IsTrue(store.Contains(p),
-                    $"{StPetersMachines.Row[i].Name} is outside the shop's forecourt.");
+                float tail = p.x + def.Mesh.ColliderMinMeters.y;   // nose +x: her local -y is world -x
+                float nose = p.x + def.Mesh.ColliderMaxMeters.y;
+                float front = p.y - beams[i] * 0.5f * IsoGround.GroundDepthScale;
 
-                float across = Mathf.Abs(Vector2.Dot(p - StPetersMachines.Gate, StPetersMachines.Across))
-                               + beams[i] * 0.5f;
-                Assert.That(across, Is.LessThanOrEqualTo(13.0f * 0.5f + 1e-3f),
-                    $"{StPetersMachines.Row[i].Name} has walked past the end of the shop's own " +
-                    "frontage and is now standing in front of the neighbour's yard.");
+                Assert.That(front, Is.GreaterThanOrEqualTo(hull.y), $"{who} pokes out in front of the shop.");
+                Assert.That(tail - hull.z, Is.GreaterThanOrEqualTo(0.3f), $"{who}'s tail is in the gable wall.");
+                Assert.That(nose, Is.LessThan(postLawnWest), $"{who}'s nose is on the post office's lawn.");
+                Assert.That(DistanceToSegment(p, gate, door), Is.GreaterThan(3.5f), $"{who} is on the shop's door walk.");
             }
+        }
+
+        static float Ground(Vector2 p) => (p.y - StPetersMachines.StoreHull.y) / IsoGround.GroundDepthScale;
+
+        static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
+        {
+            Vector2 ab = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(ab.sqrMagnitude, 1e-6f));
+            return Vector2.Distance(p, a + ab * t);
         }
 
         // =============================================================================================
