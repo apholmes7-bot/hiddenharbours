@@ -50,7 +50,7 @@ function floors(h) {
   const f=c.floor||c.deck||c.bay
   const [[,a],[w],[,b]]=f.polygon||f.floor_polygon
   const z=f.z||f.floor_z
-  if(c.deck) return [{w,a,b:round(b-.115),z,height:2.65,type:'flat',door:'open'}]
+  if(c.deck) return [{w,a,b:round(b-.115),z:round(z+.015),height:2.65,type:'flat',door:'open'}]
   if(c.bay) return [{w,a,b,z,height:f.headroom_m,type:'box',door:'rear_doors',
     entry:c.door_entry.clear_width_m,head:c.door_entry.clear_height_m,cold:true}]
   if(c.door_entry && G.slats) return [{w,a,b,z,height:c.walls.headroom_m,type:'box',door:'roll_up',
@@ -119,11 +119,20 @@ function bay(h,f,litres,payloadKg) {
     // Centre the grid in the narrowest continuous lane. Reserve the door skin
     // and sill at the rear. Cartons and tubs use the same floor as the pallets.
     const aft=a+(type==='pickup'?.065:.025)
+    // The trailer glad-hand line crosses the front right lane. At the
+    // flatbed rail we can shift the front pallet clear. Reefers are narrower.
     const len=b-aft-.015
     function grid(dx,dy,place) {
       const cols=Math.floor((2*r-.015)/(dx+.012)), rows=Math.floor((len+.012)/(dy+.012))
-      for(let j=0;j<rows;j++) for(let i=0;i<cols;i++)
-        place((i-(cols-1)/2)*(dx+.018),aft+len/2+(rows-1-2*j)*(dy+.012)/2)
+      for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) {
+        let x=(i-(cols-1)/2)*(dx+.018)
+        const y=aft+len/2+(rows-1-2*j)*(dy+.012)/2
+        if(BODY.kingpin_y && x+dx/2>.08 && x-dx/2<.18 && y+dy/2>BODY.collider_bbox.y[0]*-1-.32){
+          if(type==='flat' && dx===1.016) x=.7
+          else continue
+        }
+        place(x,y)
+      }
     }
     if(type!=='boot') {
       grid(1.016,1.219,(x,y)=>slot('p',x,y,1.016,1.219,0,pallets))
@@ -131,13 +140,18 @@ function bay(h,f,litres,payloadKg) {
       grid(.48,1.2,(x,y)=>slot('l',x,y,.48,1.2,0,['load.fleet_lumber']))
       const first=palletSlots[0]
       const x=first.anchor.x
-      primary.fork={slot:first.id,from:point(x,rearY-2),to:point(x,a+1.07,z+.08),
+      // Keep the carriage clear of the lowered tailgate or bumper. These
+      // are withdrawal positions on a supported bridge, not free reaches.
+      const heel=door==='tailgate' ? Math.min(rearY,a-.56)-.06 : rearY-.08
+      primary.fork={slot:first.id,from:point(x,rearY-2),to:point(x,heel+1.07,z+.08),
         visible_facings:facings.rear,transfer:'relay'}
     }
     const size=small.filter(k=>loads[k].height<Math.min(head,height)-.005)
-    grid(.9,.6,(x,y)=>{
+    if(name==='sedan_4door') {
+      grid(.56,.38,(x,y)=>slot('c',x,y,.56,.38,0,size.filter(k=>loads[k].width<=.56&&loads[k].depth<=.38)))
+    } else grid(.9,.6,(x,y)=>{
       const via=type==='flat'?interact[x<0?1:2]:name==='hightop_van'&&y>-.35?interact[1]:primary
-      slot('c',x,y,.9,.6,0,size,name==='sedan_4door'?1:2,via)
+      slot('c',x,y,.9,.6,0,size,2,via)
     })
   }
   const slots=palletSlots.concat(containerSlots)

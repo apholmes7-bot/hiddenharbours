@@ -75,7 +75,10 @@
         },
         "palletSlots": [],
         "containerSlots": [
-          {"id":"slot.fleet_sedan_4door_main_c1","anchor":{"x":0,"y":-1.595,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil","load.fleet_sacks"],"stack":1,"excludes":[],"draw":"inside"}
+          {"id":"slot.fleet_sedan_4door_main_c1","anchor":{"x":-0.289,"y":-1.399,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c2","anchor":{"x":0.289,"y":-1.399,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c3","anchor":{"x":-0.289,"y":-1.791,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c4","anchor":{"x":0.289,"y":-1.791,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"}
         ],
         "interact": [
           {
