@@ -89302,32 +89302,32 @@ MonoBehaviour:
       OPPOSITE wall to a house's and 1.68 m off its centre, both MEASURED \u2014
       see InsideStandPoint"
   - Id: station.st_peters.tavern_bar_a
-    Position: {x: -6.18, y: 9.4875}
+    Position: {x: -5.83, y: 9.4875}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: a stool at the bar, the west end
+    Why: standing at the bar between the west and middle stools
     InsideWay:
     - {x: -7.25, y: 8.6375}
-    - {x: -6.18, y: 8.6375}
+    - {x: -5.83, y: 8.6375}
   - Id: station.st_peters.tavern_bar_b
-    Position: {x: -5.48, y: 9.4875}
+    Position: {x: -5.13, y: 9.4875}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: a stool at the bar, the middle
+    Why: standing at the bar between the middle and east stools
     InsideWay:
     - {x: -7.25, y: 8.6375}
-    - {x: -5.48, y: 8.6375}
+    - {x: -5.13, y: 8.6375}
   - Id: station.st_peters.tavern_bar_c
-    Position: {x: -4.7799997, y: 9.4875}
+    Position: {x: -6.5299997, y: 9.4875}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: a stool at the bar, the east end
+    Why: standing at the bar's west end, beside the west stool
     InsideWay:
     - {x: -7.25, y: 8.6375}
-    - {x: -4.7799997, y: 8.6375}
+    - {x: -6.5299997, y: 8.6375}
   - Id: station.st_peters.tavern_table_a
     Position: {x: -10.945, y: 11.0715}
     StandHeadingDegrees: 90

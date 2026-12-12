@@ -39,7 +39,6 @@ namespace HiddenHarbours.App.Editor
         const string ActivitiesFolder = "Assets/_Project/Data/NPCs/Activities";
 
         // The seats in the tavern, by what is done there (Data/NPCs/Activities).
-        const string BarStool = "BarStoolSeatActivity";
         const string Booth = "BoothSeatActivity";
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
@@ -103,8 +102,8 @@ namespace HiddenHarbours.App.Editor
                         At(18.00f, StPetersRoutines.StationGreenA, RoutineActivity.Recreation,
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
-                           "off the green and into the tavern for the last of the evening, a stool at the bar",
-                           BarStool, arriveBy: true),
+                           "off the green and into the tavern for the last of the evening, a place at the bar",
+                           arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
@@ -201,10 +200,10 @@ namespace HiddenHarbours.App.Editor
                            "back out to the pier head with a rod. He is who is there when you come home " +
                            "under power", doingAsset: "WharfRodActivity"),
                         // Arrive-by: his walk to the tavern is ~218 m at 0.95 m/s, three game hours, so he
-                        // leaves the rod at about half past two to be on his stool at half past five.
+                        // leaves the rod at about half past two to be at the bar at half past five.
                         At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
                            "the whole island again in the dusk, and into the tavern at the end of it",
-                           BarStool, arriveBy: true),
+                           arriveBy: true),
                         At(22.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
                            "across the green and in"),
                     }),

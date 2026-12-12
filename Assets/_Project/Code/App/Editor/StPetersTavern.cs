@@ -173,9 +173,13 @@ namespace HiddenHarbours.App.Editor
         /// (its <c>seatW</c> and <c>seatE</c> points), the sitters facing each other across its table.</summary>
         public static readonly Seat[] Seats =
         {
-            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 0.8f), 0f, "a stool at the bar, the west end"),
-            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 0.8f), 0f, "a stool at the bar, the middle"),
-            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 0.8f), 0f, "a stool at the bar, the east end"),
+            // The bar's three places are where a drinker STANDS at the counter, beside the stools rather than in
+            // them (promo clip 2: stood on a stool's spot he was drawn between the stool and the counter): in the
+            // two gaps between the stools and at the row's west end, facing the keeper. Nobody can sit yet (no skin
+            // carries a seated clip); when one does, a stool seat is a station of its own.
+            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(BarStandWestGapX, 0.8f), 0f, "standing at the bar between the west and middle stools"),
+            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(BarStandEastGapX, 0.8f), 0f, "standing at the bar between the middle and east stools"),
+            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(BarStandWestEndX, 0.8f), 0f, "standing at the bar's west end, beside the west stool"),
             new Seat(StPetersRoutines.StationTavernTableA, new Vector2(StPetersTavernKit.WestBoothX - StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 90f, "the west booth, its west bench"),
             new Seat(StPetersRoutines.StationTavernTableB, new Vector2(StPetersTavernKit.WestBoothX + StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 270f, "the west booth, its east bench"),
             new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
@@ -424,6 +428,13 @@ namespace HiddenHarbours.App.Editor
         /// the gap is 0.90 m; the stools and the bar seats come south with it.</summary>
         public const float BarCounterY = 1.3f;
 
+        /// <summary>The bar stools' columns, and the places a drinker stands at the counter beside them: midway in
+        /// each gap, and half a gap west of the west stool.</summary>
+        public const float BarStoolWestX = 1.07f, BarStoolMiddleX = 1.77f, BarStoolEastX = 2.47f;
+        public const float BarStandWestGapX = (BarStoolWestX + BarStoolMiddleX) * 0.5f;
+        public const float BarStandEastGapX = (BarStoolMiddleX + BarStoolEastX) * 0.5f;
+        public const float BarStandWestEndX = BarStoolWestX - (BarStoolMiddleX - BarStoolWestX) * 0.5f;
+
         /// <summary>
         /// <b>The furniture, three rooms</b> (round 5). Offsets from the storey's ground centre, world metres.
         ///
@@ -453,9 +464,9 @@ namespace HiddenHarbours.App.Editor
             // The back shelf behind the counter and the two round tables along the back wall (by the stove and at
             // the back) with their four stools are gone: the kit's back bar and two booths stand there instead
             // (StPetersTavernKit.Retired, which takes them out of a stood prefab).
-            new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 0.8f), false),
-            new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 0.8f), false),
-            new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 0.8f), false),
+            new Piece("bar stool west", Stool, 0, new Vector2(BarStoolWestX, 0.8f), false),
+            new Piece("bar stool middle", Stool, 0, new Vector2(BarStoolMiddleX, 0.8f), false),
+            new Piece("bar stool east", Stool, 0, new Vector2(BarStoolEastX, 0.8f), false),
             new Piece("round table by the door", RoundTable, 0, new Vector2(-3.6f, -1.35f), true),
             new Piece("door table stool west", Stool, 0, new Vector2(-4.45f, -1.35f), false),
             new Piece("door table stool east", Stool, 0, new Vector2(-2.75f, -1.35f), false),

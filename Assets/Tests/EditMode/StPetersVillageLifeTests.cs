@@ -66,18 +66,21 @@ namespace HiddenHarbours.Tests.EditMode
                         "from the flats to the tavern by way of the green is the overshoot");
         }
 
-        /// <summary>Every tavern block of an evening is an appointment (arrive-by), and the seats that are sat on name a
-        /// seated activity whose pose is a clip every villager's skin draws.</summary>
+        static NpcSeatedActivityDef[] Seats() => new[] { "BarStoolSeatActivity", "BoothSeatActivity" }
+            .Select(n => AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>($"{ActivitiesFolder}/{n}.asset")).ToArray();
+
+        /// <summary>Every tavern block of an evening is an appointment (arrive-by), and the seats name a seated
+        /// activity, so the villagers sit as soon as their skins carry the seated clip it names.</summary>
         [Test]
-        public void TheTavernsEveningBlocks_AreArriveBy_AndSatDown()
+        public void TheTavernsEveningBlocks_AreArriveBy_AndNameASeat()
         {
-            var seated = new[] { "BarStoolSeatActivity", "BoothSeatActivity" }
-                .Select(n => AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>($"{ActivitiesFolder}/{n}.asset")).ToArray();
-            foreach (NpcSeatedActivityDef s in seated)
+            foreach (NpcSeatedActivityDef s in Seats())
             {
                 Assert.That(s, Is.Not.Null);
                 Assert.That(s.Id, Does.StartWith(NpcActivityDef.IdPrefix));
-                Assert.That(s.PoseState, Does.StartWith("drive_helm_"), "a seated-helm clip: a person sat, feet on the floor");
+                Assert.That(s.PoseState, Is.Not.Empty);
+                Assert.That(s.PoseState, Does.Not.StartWith("drive_helm_"),
+                            "a borrowed helm pose reads as somebody gripping a wheel, not sat at a table");
             }
 
             int evening = 0, sat = 0;
@@ -91,7 +94,39 @@ namespace HiddenHarbours.Tests.EditMode
                     if (e.Doing is NpcSeatedActivityDef) sat++;
                 }
             Assert.That(evening, Is.GreaterThanOrEqualTo(5));
-            Assert.That(sat, Is.GreaterThanOrEqualTo(4), "most of an evening's drinkers sit down");
+            // The booth's two sit; the bar's drinkers stand at the counter (its places are standing places).
+            Assert.That(sat, Is.GreaterThanOrEqualTo(2), "the booth's drinkers have their seat named");
+        }
+
+        /// <summary>The seated pose is shown only on a skin that draws the seat's own clip: a skin without it (every
+        /// skin, until the seated clips are drawn) keeps the villager standing, and one that has it sits.</summary>
+        [Test]
+        public void ASeatIsSatOnOnlyByASkinThatDrawsItsClip()
+        {
+            foreach (NpcSeatedActivityDef s in Seats())
+            {
+                Assert.That(s.DrawsOn(null), Is.False);
+                foreach (string guid in AssetDatabase.FindAssets("t:CharacterSkinDef"))
+                {
+                    var skin = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (skin == null) continue;
+                    bool has = skin.MeshStates != null && System.Array.IndexOf(skin.MeshStates, s.PoseState) >= 0 &&
+                               skin.TryGetClip(s.PoseState, out _);
+                    Assert.That(s.DrawsOn(skin), Is.EqualTo(has), $"{s.Id} on {skin.name}");
+                }
+
+                // A seat naming a clip a skin has is sat on: the path the drawn clips drop into.
+                var borrowed = Object.Instantiate(s);
+                try
+                {
+                    var marguerite = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                        "Assets/_Project/Data/Characters/Skin/marguerite_leblanc.asset");
+                    Assert.That(marguerite, Is.Not.Null);
+                    borrowed.PoseState = "idle";
+                    Assert.That(borrowed.DrawsOn(marguerite), Is.True);
+                }
+                finally { Object.DestroyImmediate(borrowed); }
+            }
         }
 
         static float Segment(Vector2 p, Vector2 a, Vector2 b)

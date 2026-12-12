@@ -255,7 +255,9 @@ namespace HiddenHarbours.World
             if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
                 return false;
             seated = plan.DoingAt(pose.BlockIndex) as NpcSeatedActivityDef;
-            return seated != null && !string.IsNullOrEmpty(seated.PoseState);
+            // Only on a skin with the seated clip itself: anywhere else she stands at the seat.
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            return seated != null && seated.DrawsOn(visual != null ? visual.Skin : null);
         }
 
         /// <summary>This frame's angler answer, worked out once per frame and clock reading.</summary>

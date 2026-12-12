@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: BoothSeatActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcSeatedActivityDef
   Id: npc_activity.sit_booth
-  PoseState: drive_helm_bowrider
+  PoseState: sit_bench
   PoseScrub01: 0

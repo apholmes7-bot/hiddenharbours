@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: BarStoolSeatActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcSeatedActivityDef
   Id: npc_activity.sit_bar_stool
-  PoseState: drive_helm_go_fast
+  PoseState: sit_stool
   PoseScrub01: 0
