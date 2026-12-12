@@ -62,7 +62,7 @@ function coachwork(ctx){
   }
   if(g.plate){
     fifthWheel(ctx,g.axR-.4);
-    facts.extra={coupling:'Check the trailer underside against the 1.466 m bed rails. No standard trailer clearance claimed.'};
+    facts.extra={coupling:'Display-only fifth wheel until a compatible raised-neck trailer has been measured. Bed rails reach 1.466 m. The rear receiver is separate.'};
   }else{
     cargo(.927,a+.04,b-.075,z,g.cap?.984:null);
     const p=facts.cargo.floor.polygon;

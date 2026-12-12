@@ -1,6 +1,6 @@
 # Trailer matches
 
-Trailer draft at `ba32fa13c5fef23c49930cdc242c00044c744863`. Figures in kg. Each vehicle column gives the maximum added trailer load after subtracting tare and applying both limits. A dash means no matching coupling. The plate pickup uses its ball for light trailers. Its raised bed rails obstruct every semi. Fish, freight, oil and tipper have no rated tow point.
+Trailer draft at `ba32fa13c5fef23c49930cdc242c00044c744863`. Figures in kg. Each vehicle column gives the maximum added trailer load after subtracting tare and applying both limits. A dash means no matching coupling. The plate column covers the pickup’s rear ball only. Its fifth wheel is display-only until a compatible raised-neck trailer has been measured. The bed rails obstruct every current semi. Fish, freight, oil and tipper have no rated tow point.
 
 Counts across individual vehicle builds and matching hardware include 271 at full gross, 125 needing a lighter load, 14 rejected for rail interference. These are static proposals. Check actual load distribution, vertical ratings, ball size, working clearance and braking locally before allowing any combination.
 

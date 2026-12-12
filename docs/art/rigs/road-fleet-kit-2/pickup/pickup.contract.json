@@ -5,7 +5,7 @@
   "body": "banks_pickup",
   "label": "Island work pickup",
   "kind": "road_vehicle",
-  "rigSha256": "e2b5bf13170a6f0b1427deccdd95b83a5b21f11b2c8e646877d047516e867f09",
+  "rigSha256": "8f57344de46731d2b63aa618da269ff4c7940517acf50709651819e25f1c2fb8",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {

@@ -3,7 +3,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
 const {source,dirs}=require('./generate.cjs');
-const ref=process.env.CARGO_REF||'279c9d5ae7fd2462a764c2abaea1780243b8a383';
+const ref=process.env.CARGO_REF||'df03a4713571dacc8f12debf8362dba18fc9d05f';
 const read=f=>execFileSync('git',['show',ref+':docs/art/rigs/fleet-cargo-kit/'+f],{encoding:'utf8'});
 const ctx={};
 for(const f of ['solid.js','containers.js'])vm.runInNewContext(fs.readFileSync('../carry-shellfish-kit/'+f,'utf8'),ctx);
@@ -16,6 +16,8 @@ vm.runInNewContext(read('schema.cjs'),{module:schemaModule,require:name=>{
   assert.equal(name,'node:assert/strict');return assert;
 }});
 const {validate,cargo}=schemaModule.exports;
+const tineLength=require('../gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json').FORKS.tines.length;
+const rearClearances=[];
 function fit(sc,F,r){
   validate(sc.cargo,cargo);
   const boxes=F.map(f=>{
@@ -25,14 +27,20 @@ function fit(sc,F,r){
   for(const bay of sc.cargo.bays){
     for(const entry of bay.interact){
       if(entry.fork){
-        const {to}=entry.fork;
-        let edge=sc.BODY.collider_bbox.y[0];
+        const {from,to}=entry.fork;
+        const rear=sc.BODY.collider_bbox.y[0];
+        // Straight rear approaches put the heel closest to the truck at transfer.
+        assert(entry.side==='rear'&&from.y<to.y&&from.x===to.x,entry.id);
+        const heel=to.y-tineLength;
+        let edge=rear;
         if(['tailgate','liftgate'].includes(entry.kind)){
           const [a,b]=sc.ARTICULATION.find(a=>a.param==='gate').faces;
           const gate=r.mesh({variant:sc.variant,gate:1}).slice(a,b+1);
           edge=Math.min(edge,...gate.flatMap(face=>face.v.map(p=>p[1])));
         }
-        assert(to.y-1.07<edge&&entry.reach.y<edge&&to.y>edge&&Math.abs(to.x)+.508<=entry.width/2);
+        assert(edge-heel>=.110-1e-9,entry.id+' fork heel clearance '+(edge-heel)+' m');
+        rearClearances.push({collider:rear-heel,deployed:edge-heel});
+        assert(from.y<edge&&entry.reach.y<edge&&to.y>edge&&Math.abs(to.x)+.508<=entry.width/2);
         assert(Math.abs(to.z-bay.z-.08)<1e-9&&entry.fork.transfer==='relay');
       }
       for(const k of entry.state)assert(sc.ARTICULATION.some(a=>a.param===k||a.control===k));
@@ -100,6 +108,10 @@ for(const dir of dirs()){
     pictures.push([variant,r.raster(1,visible.concat(full),mats)]);
   }
 }
+assert.equal(rearClearances.length,28,'Check every published rear fork approach');
+const least=key=>Math.min(...rearClearances.map(r=>r[key])).toFixed(3);
+console.error(rearClearances.length+' rear fork approaches, minimum heel clearance '+least('collider')+
+  ' m behind collider, '+least('deployed')+' m with gates deployed');
 console.log(rows.join('\n'));
 if(process.argv.includes('--write')){
   const {png}=require('./sheets.cjs'),cw=318,ch=246,W=3*cw,H=ch*Math.ceil(pictures.length/3),out=Buffer.alloc(W*H*4);

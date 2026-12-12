@@ -1,6 +1,6 @@
 # Full layouts
 
-Shared cargo at `279c9d5ae7fd2462a764c2abaea1780243b8a383`. Each bay was filled separately with pallets and with containers. The upper bound includes every accepted load material, even across mutually exclusive slots. Pictures show the pallet layout where available and containers elsewhere for each default bay, in row order. Closed bodies are cut away.
+Shared cargo at `df03a4713571dacc8f12debf8362dba18fc9d05f`. Each bay was filled separately with pallets and with containers. The upper bound includes every accepted load material, even across mutually exclusive slots. Pictures show the pallet layout where available and containers elsewhere for each default bay, in row order. Closed bodies are cut away.
 
 boom · moving · coastal · dock · crew · blind · crew_long · rack · stake · gravel
 

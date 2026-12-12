@@ -8,7 +8,7 @@
   "variant": "crew_short",
   "kind": "road_vehicle",
   "label": "Island work pickup",
-  "derivedFromRigSha256": "e2b5bf13170a6f0b1427deccdd95b83a5b21f11b2c8e646877d047516e867f09",
+  "derivedFromRigSha256": "8f57344de46731d2b63aa618da269ff4c7940517acf50709651819e25f1c2fb8",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
