@@ -396,7 +396,9 @@ namespace HiddenHarbours.Tests.RigBaking
                     int copies = piece.Key == "officeTrailer" ? 1 : piece.Key == "fishMarket" || piece.Key == "restaurant" ? 3 :
                         h5Copies * (piece.Key == "harbourLight" ? 1 : 3);
                     bool here = Path.GetFullPath(scene) == patched;
-                    Assert.That(Regex.Matches(text, Regex.Escape(piece.Id)).Count, Is.EqualTo(here ? copies : 0), scene + ": " + piece.Id);
+                    // Whole ids only, as for the records below: the main street's structure.nmc_restaurant_bar and
+                    // structure.nmc_restaurant_terrace stand under its root by their own ids, and are not this Def.
+                    Assert.That(Regex.Matches(text, Regex.Escape(piece.Id) + @"(?![A-Za-z0-9_])").Count, Is.EqualTo(here ? copies : 0), scene + ": " + piece.Id);
                     string guid = AssetDatabase.AssetPathToGUID($"Assets/_Project/Data/SetPieces/SetPiece_{piece.Key}.asset");
                     Assert.That(guid, Is.Not.Empty);
                     Assert.That(Regex.Matches(text, guid).Count, Is.EqualTo(here ? (h5Copies > 0 ? h5Copies : copies > 0 ? 1 : 0) : 0), scene + ": " + piece.Key);

@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_main_street/scene.json,
     174312 bytes, sha256 a55e91c363758e5e475a6793c168ed7e5b26037dd67f130ae79ce41d1096fe18
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_main_street_outfitter
     Kind: building
@@ -5649,4 +5649,48 @@ MonoBehaviour:
   - prop.nmc_yard_rack_01
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_main_street_outfitter
+  - structure.nmc_main_street_flowers
+  - structure.nmc_main_street_antiques
+  - structure.nmc_main_street_west_block
+  - structure.nmc_main_street_corner_block
+  - structure.nmc_main_street_gallery
+  - structure.nmc_main_street_pharmacy
+  - structure.nmc_main_street_wine
+  - structure.nmc_main_street_visitor
+  - structure.nmc_main_street_east_corner
+  - structure.nmc_main_street_east_decker
+  - structure.nmc_main_street_east_captains
+  - structure.nmc_main_street_east_row
+  - structure.nmc_restaurant_bar
+  - structure.nmc_restaurant_terrace
+  - structure.nmc_square_fountain
+  - structure.nmc_town_sign
+  - structure.nmc_square_kiosk
+  - structure.nmc_bandstand
+  - structure.nmc_tot_lot
+  - prop.nmc_square_drink
+  - prop.nmc_square_bins
+  - prop.nmc_square_hoops
+  - prop.nmc_square_bed_1
+  - prop.nmc_square_bed_2
+  - prop.nmc_square_bed_3
+  - prop.nmc_square_bed_4
+  - prop.nmc_water_street_tree_1
+  - prop.nmc_water_street_tree_2
+  - prop.nmc_water_street_tree_3
+  - prop.nmc_route_91_town_tree
+  - prop.nmc_main_street_bins_w
+  - prop.nmc_main_street_bins_e
+  - prop.nmc_main_street_hoops_w
+  - structure.nmc_bus_shelter
+  - prop.nmc_outfitter_kayaks_1
+  - prop.nmc_outfitter_kayaks_2
+  - prop.nmc_outfitter_canoe
+  - prop.nmc_post_office_flag
+  - structure.nmc_lot_chargers
+  - prop.nmc_lot_access_10
+  - prop.nmc_lot_access_11
+  - prop.nmc_east_court_bins
+  - prop.nmc_main_street_hoops_e
