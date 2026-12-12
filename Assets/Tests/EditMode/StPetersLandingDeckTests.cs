@@ -284,6 +284,8 @@ namespace HiddenHarbours.Tests.EditMode
             // Re-pinned for the fender strings: 90 documents (two kit tyres of three documents out, four strings
             // of four in); the two retired tyres leave the protected set (39 -> 35) and the Fittings transform's
             // child list is the only protected change.
+            // Re-pinned for the landing's two tyre fenders (step landing-tyres): 98 documents (two tyres of four
+            // in, under Fittings); again the Fittings transform's child list is the only protected change.
             Assert.That(scene.SubtreeOf(wharf.FileId).Count, Is.EqualTo(proof.expectedWharfDocuments));
             string text = string.Join("\n", proof.protectedWharfIds.OrderBy(id => id).Select(id => scene.Require(id, "protected wharf document").Text));
             Assert.That(proof.protectedWharfIds.Length, Is.EqualTo(35));
