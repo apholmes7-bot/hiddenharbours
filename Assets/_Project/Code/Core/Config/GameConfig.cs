@@ -3934,6 +3934,22 @@ namespace HiddenHarbours.Core
                  "is only the open rings round her (they frame her, sorted behind her), never the column and " +
                  "crown of a break that would pile onto her. 0 = the whole splash.")]
         [Min(0)] public int ThrashChurnFirstSplashFrame;
+        [Tooltip("IN THE DEEP FIGHT, THE RINGS. While she is hooked and down, the open rings of the fisher's " +
+                 "splash flipbook (from Thrash Churn First Splash Frame on) spread from where the line enters " +
+                 "the water every this many seconds of the deep fight, counted on the fight's own clock. Rings " +
+                 "spread and fade; nothing circles her. 0 = off.")]
+        [Min(0f)] public float HookedRingPeriodSeconds;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. How deep (m) her dark shape is drawn under the point where the " +
+                 "line enters the water: the three-quarter view draws it this depth times cos 40 lower on the " +
+                 "screen, her head under the line. 0 = at the water point.")]
+        [Min(0f)] public float HookedShadeDepthM;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her shape's width as a share of her length (her length is the " +
+                 "landed fish's, as the hands will hold her).")]
+        [Range(0.05f, 1f)] public float HookedShadeWidthOfLength;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her length (m) when the catch has no held mesh to measure.")]
+        [Min(0.05f)] public float HookedShadeFallbackLengthM;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her shape's one flat colour; its alpha lets the sea through.")]
+        public Color HookedShadeColor;
         [Tooltip("AT THE SURFACE, BY THE FISHER. Half the width (m) of the fisher's drawn figure round his feet. " +
                  "A darting fish whose drawn mouth would fall inside his figure (where the line, behind him, " +
                  "cannot be seen) is drawn thrashing at the surface instead, mouth clear of him.")]
@@ -4015,6 +4031,11 @@ namespace HiddenHarbours.Core
             FishUnderwaterTint = new Color(0.45f, 0.66f, 0.72f, 0.55f),
             ThrashChurnPeriodSeconds = 0.9f,
             ThrashChurnFirstSplashFrame = 5,
+            HookedRingPeriodSeconds = 1.1f,
+            HookedShadeDepthM = 0.25f,
+            HookedShadeWidthOfLength = 0.3f,
+            HookedShadeFallbackLengthM = 0.35f,
+            HookedShadeColor = new Color(0.07f, 0.12f, 0.13f, 0.55f),
             FisherFigureHalfWidthM = 0.35f,
             FisherFigureHeightM = 1.7f,
             LandLiftTravelSeconds = 1f,

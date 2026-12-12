@@ -373,8 +373,10 @@ namespace HiddenHarbours.Art
 
         private void Update()
         {
-            // The ONLY engine clock read in the system. Unscaled: a wing beat is a wing beat.
-            float dt = Time.unscaledDeltaTime;
+            // The ONLY engine clock read in the system. Unscaled: a wing beat is a wing beat. Wall time as
+            // the frame stands for it (WallFrame): a fixed-rate capture's step, not the seconds the frame
+            // took to render, or every bird races in a recording.
+            float dt = WallFrame.DeltaSeconds;
             _pendingSeconds += dt;
             _tickTimer -= dt;
             if (_tickTimer > 0f) return;
