@@ -7,7 +7,7 @@
   "derivedFromRigSha256": "0815c67a372f1fa9e1f6e1ae88f89d7973b6e7628709b09f748d576494183d4a",
   "cargo": {
     "payloadKg": 25,
-    "basis": "Proposed working load, pending owner review",
+    "basis": "Proposed payload 25 kg for balance review. Proposed loose volume 0 L per bay. Proposed loose mass 0 kg per bay. Proposed open height cap 0.62 m. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
     "axles": [
       {
         "kind": "front",

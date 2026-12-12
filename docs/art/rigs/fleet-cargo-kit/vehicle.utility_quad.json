@@ -7,7 +7,7 @@
   "derivedFromRigSha256": "7793bff92534e4482443cd2fef4f8f5fe658dce4325679abe1a8e47b6bfad54b",
   "cargo": {
     "payloadKg": 135,
-    "basis": "carrier.atv_front_rack + carrier.atv_rear_rack, strapped loads only",
+    "basis": "Payload 135 kg from carrier.atv_front_rack (45 kg) + carrier.atv_rear_rack (90 kg). Proposed loose volume 0 L per bay. Proposed loose mass 0 kg per bay. Proposed open height cap 0.62 m. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
     "axles": [
       {
         "kind": "front",
@@ -75,7 +75,7 @@
         },
         "palletSlots": [],
         "containerSlots": [
-          {"id":"slot.fleet_utility_quad_front_c1","anchor":{"x":0,"y":0.7,"z":0.814},"heading":0,"access":"access.fleet_utility_quad_front_open_front","side":"front","width":0.75,"depth":0.45,"accepts":["container.clam_tote","container.research_portable_tote_65","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
+          {"id":"slot.fleet_utility_quad_front_c1","anchor":{"x":0,"y":0.7,"z":0.814},"heading":0,"access":"access.fleet_utility_quad_front_open_front","side":"front","width":0.75,"depth":0.45,"accepts":["container.clam_tote","container.research_portable_tote_65","container.research_low_pan","container.research_bucket","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil"],"stack":1,"excludes":[],"draw":"deck"}
         ],
         "interact": [
           {

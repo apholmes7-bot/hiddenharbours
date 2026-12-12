@@ -2,8 +2,12 @@
 
 ## Changes
 
+- 2026-12-12 · Renamed the 320 × 320 × 380 mm research container to **Bucket**
+  (`container.research_bucket`). Use this id in every new `accepts` list. Its
+  footprint and mass limits are unchanged. No schema field names changed.
+- 2026-12-12 · Recorded the owner's balance, transfer, mixed booking and
+  passenger rules below. Labelled proposed limits in each sidecar's `basis`.
 - 2026-12-12 · Initial shared schema, version 1.
-
 
 Read `<id>.json` alongside the vehicle gameplay file. These additions never replace its
 `CARGO`, `BODY`, `THRESHOLD` or `INTERACT`. Use the exact body pick even if a default
@@ -64,6 +68,7 @@ stable strings of the form `type.snake_case`. References retain their source ids
   revealed level. Draw deck loads depth-tested with the host. Inside loads are
   hidden closed, depth-tested through an open door and revealed by lifting the
   specified shell in loading view. A closed box never shows through its roof.
+  A closed curtain body uses `enclosed` with `inside` slots and a cutaway.
 * `loads.json` maps load ids to `width`, `depth`, `height`, `kg` (gross example
   or maximum including contents), `stack` and `source` (reference string).
   Use the actual goods mass for a transaction. A pallet always uses pallet.gma.
@@ -117,9 +122,16 @@ Use existing ids as footprint references. `accepts` uses `pallet.gma` and
 for the carried set. The latter three use carry-shellfish-kit and the matching
 grips. The boat Defs have no shared footprint enum. GoodsModelResearch gives
 Outside (mm) for the 65 and 70 L totes (750 × 400 / 500), low pan (650 × 450),
-pail (320 × 320) and tubs 460 and 660 (1230 × 1030). Fuel uses fuelstore ids,
+bucket (320 × 320) and tubs 460 and 660 (1230 × 1030). Fuel uses fuelstore ids,
 trap.lobster uses the pot mesh. Keep extra clearance for projecting parts.
 Look keys describe drawings, never new container classes.
+
+The bucket uses `container.research_bucket` so the existing `container.bucket`
+item keeps its own identity. Its proposed gross limit is 20 kg, with an 8 kg
+hand limit. `catalogId(id)` in `source.cjs` maps the original research id by
+asset GUID (`3befe119b3c74942803924cffd46e1fa`). Apply it to older external
+slot lists before looking up `loads.json`. The catalogue publishes only the new
+key. The source definition and its file name remain outside this kit.
 
 Retain TOW.hitch, TOW.fifth_wheel.coupling_point and KINGPIN on the host.
 Aero and classic plates are [0,−2.4,1.18] and [0,−2.3,1.18]. Pin y is 3.365
@@ -182,13 +194,27 @@ All three are too short for a pallet in either orientation. A footprint records
 physical fit only. Apply handling, contents, restraint and passenger restrictions
 separately before offering storage.
 
+## Owner decisions for balance review
+
+- Use the proposed payloads for balance review. Require sign-off on real ratings
+  before release. Each `basis` distinguishes proposed values from carrier data.
+- Deep loading uses a supported relay and an internal mover. Never place a load
+  at a deep anchor in a single fork reach.
+- Mix pallets and containers in non-conflicting positions. Check both directions
+  of each exclusion on every change. Loose goods require an empty bay and
+  reserve that whole bay until removed.
+- Retain four sedan positions. Check the current gross mass on every change.
+  Passenger fuel remains restricted pending a ruling. Keep the can footprints
+  available for empty cans only. The family van plate shows four empty 20 L
+  cans weighing 2.2 kg each, 8.8 kg in total.
+
 Payload and loose limits are proposed except where the basis cites a carrier.
 Keep the quad's front and rear limits at 45 and 90 kg respectively. The two
 carrier records allow 50 L each. For now the bare racks take strapped items
 only, with zero allowance for undrawn loose goods. The loose kg
 allowance is capped at the lesser of payload and 0.65 kg/L rounded down. Open
 height caps, rack limits without carriers, restraint anchors without sockets,
-walker offsets missing from the original and proposed loads need owner review.
+walker offsets missing from the original and proposed loads remain provisional.
 Four full clam totes in the sedan weigh **116 kg against 110 kg**. Refuse that
 combination. The full plate uses three and a 5 kg coil. A rated GMA could weigh
 1020 kg gross, which exceeds even some one-pallet bookings. The cage examples
@@ -197,7 +223,7 @@ hardware once when reconciling with the current goods-only calculation.
 
 The fork path ends at withdrawal height, 80 mm above the receiving surface.
 Carry at 105 mm above it plus clearance. A supported bridge at the tail and
-an inside mover are assumed for every relay. Keep the heel outside the bumper
+an internal mover are required for every relay. Keep the heel outside the bumper
 or lowered gate. The transfer from that support to the first anchor is a
 separate move. Match load centre, gross mass, lift and insertion to the actual
 implement. At 0.50 m centre the base ratings are 1500 and 600 kg, reducing to
@@ -244,6 +270,14 @@ faces. It reports each example's support reactions, maximum used materials,
 moving vertex count and worst rigid residual in metres. It prints overloads
 for homogeneous fills and a separate maximum-gross pallet scenario. Evaluate
 actual mixed bookings at transaction time.
+
+`bookingKg(doc, plan, loose)` in `booking.cjs` checks a complete candidate
+manifest for this source review. Each plan entry carries `slot`, `key`, unit
+count `n` and actual `grossKg` across all its tiers. Mark an empty can with
+`empty: true` and use its tare. A loose entry gives `bayId`, `litres` and
+`kg`. Mark fuel in either kind with `containsFuel: true`. The check rejects
+blocked slots, excessive stacks, mixed loose and drawn freight in one bay,
+passenger fuel and gross weight over payload. It does not change the game.
 
 ```js
 const {hosts, prepare, mesh, art, manifest, aboard} = require('./compose.cjs')

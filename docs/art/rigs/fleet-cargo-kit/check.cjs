@@ -4,7 +4,8 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {hosts,prepare,manifest,art,doors,mesh,loads,aboard,stage}=require('./compose.cjs')
 const {layout}=require('./layout.cjs')
-const {source}=require('./source.cjs')
+const {source,catalogId}=require('./source.cjs')
+const {bookingKg}=require('./booking.cjs')
 const {validate,load,id}=require('./schema.cjs')
 const epsilon=1e-7
 const carrier=fs.readFileSync(path.resolve(__dirname,
@@ -165,7 +166,7 @@ function catalog(){
     assert(api[k]!=null,k)
   for(const [key,l] of Object.entries(loads)){
     validate(l,load,key)
-    if(key.startsWith('load.'))unique(key)
+    if(key.startsWith('load.')||key==='container.research_bucket')unique(key)
     for(const half of key.startsWith('pallet')?[true,false]:[false]){
       const faces=mesh(key,half);used(faces)
       const points=faces.flatMap(f=>f.v)
@@ -198,7 +199,12 @@ function catalog(){
   const research=path.join(data,'GoodsModelResearch')
   for(const file of fs.readdirSync(research).filter(f=>f.endsWith('.asset')&&!f.startsWith('Handling'))){
     const f=fs.readFileSync(path.join(research,file),'utf8')
-    const l=loads[f.match(/Id: (\S+)/)[1]]
+    const original=f.match(/Id: (\S+)/)[1]
+    const key=catalogId(original),l=loads[key]
+    if(key==='container.research_bucket'){
+      assert.equal(mesh(original),mesh(key))
+      assert.equal(Number(f.match(/MaxHandGrossMassG: (\d+)/)[1]),8000)
+    }
     const size=f.match(/Outside: .*LengthMm: (\d+), WidthMm: (\d+), HeightMm: (\d+)/)
     assert.deepEqual([l.width,l.depth,l.height],size.slice(1).map(x=>Number(x)/1000))
     assert.equal(l.stack,Number(f.match(/MaxStackCount: (\d+)/)[1]))
@@ -209,11 +215,16 @@ function catalog(){
 function evaluate(h) {
   const d=h.doc,c=d.cargo
   validate(d)
+  if(c.bays.length){
+    assert(c.basis.includes('Proposed loose mass')&&c.basis.includes('sign-off before release'))
+    if(!c.basis.includes('carrier.'))assert(c.basis.includes('Proposed payload '+c.payloadKg+' kg'))
+    for(const a of c.bays.flatMap(b=>b.interact))if(a.fork)assert.equal(a.fork.transfer,'relay')
+  }
   assert.equal(h.root.derivedFromRigSha256,d.derivedFromRigSha256)
   assert.deepEqual(d,JSON.parse(JSON.stringify(layout(h))))
   const geo=h.body().map(bounds)
   for(const b of c.bays)checkBay(h,b,geo)
-  const plan=manifest(d),cargo=aboard(plan),full=plan.reduce((s,p)=>s+p.n*loads[p.key].kg,0)
+  const plan=manifest(d),cargo=aboard(plan),full=bookingKg(d,plan)
   const all=c.bays.flatMap(b=>b.containerSlots)
   const crates=all.filter(q=>q.accepts.includes('container.lobster_crate'))
   const max=(slots,key)=>slots.reduce((v,q)=>v+(q.accepts.includes(key)?Math.min(q.stack,loads[key].stack)*loads[key].kg:0),0)
@@ -232,11 +243,39 @@ function evaluate(h) {
   const {vertices,worst}=motion(h)
   const [f,r]=c.axles.map(g=>g.y.reduce((a,b)=>a+b,0)/g.y.length)
   assert(f>r)
-  const front=plan.reduce((v,p)=>v+p.n*loads[p.key].kg*(p.slot.anchor.y-r)/(f-r),0)
+  const front=plan.reduce((v,p)=>v+p.grossKg*(p.slot.anchor.y-r)/(f-r),0)
   console.log(h.name,c.payloadKg,c.bays.reduce((s,b)=>s+b.palletSlots.length,0),max(crates,'container.lobster_crate')/45,
     c.bays.reduce((s,b)=>s+b.loose.litres,0),full.toFixed(2),front.toFixed(1),(full-front).toFixed(1),m,vertices,worst.toExponential(2))
 }
+function decisions(){
+  const {load}=require('./source.cjs')
+  const sedan=load('vehicle.sedan_4door'),boot=sedan.cargo.bays[0]
+  const totes=boot.containerSlots.map(slot=>({slot,key:'container.clam_tote',n:1,grossKg:29}))
+  assert.equal(totes.length,4)
+  assert.throws(()=>bookingKg(sedan,totes),/Payload exceeded/)
+  totes[3].grossKg=23
+  assert.equal(bookingKg(sedan,totes),110)
+  totes[3].grossKg+=.01
+  assert.throws(()=>bookingKg(sedan,totes),/Payload exceeded/)
+  const van=load('vehicle.family_van'),empty=manifest(van)
+  assert.equal(bookingKg(van,empty),8.8)
+  assert.throws(()=>bookingKg(van,[{...empty[0],grossKg:17.1}]),/Passenger fuel/)
+  assert.throws(()=>bookingKg(van,[{...empty[0],empty:false,grossKg:17.1}]),/Passenger fuel/)
+  assert.throws(()=>bookingKg(sedan,[],[{bayId:boot.id,litres:2,kg:2,containsFuel:true}]),/Passenger fuel/)
+
+  const box=load('vehicle.cabover_box'),bay=box.cargo.bays[0],p=manifest(box)[0]
+  const crate=q=>({slot:q,key:'container.lobster_crate',n:1,grossKg:45})
+  const options=bay.containerSlots.filter(q=>q.accepts.includes('container.lobster_crate'))
+  const blocked=crate(options.find(q=>p.slot.excludes.includes(q.id)))
+  const free=crate(options.find(q=>!p.slot.excludes.includes(q.id)))
+  for(const pair of [[p,blocked],[blocked,p]])assert.throws(()=>bookingKg(box,pair),/Reserved floor/)
+  for(const pair of [[p,free],[free,p]])assert.equal(bookingKg(box,pair),p.grossKg+45)
+  const bulk=[{bayId:bay.id,litres:50,kg:15}]
+  assert.throws(()=>bookingKg(box,[p],bulk),/empty bay/)
+  assert.equal(bookingKg(box,[],bulk),15)
+}
 catalog()
+decisions()
 assert.deepEqual(fs.readdirSync(__dirname).filter(s=>/^vehicle.*\.json$/.test(s)).sort(),
   hosts.map(h=>source(h).meta.id+'.json').sort())
 console.log('name payload pallets crates litres exampleKg frontKg rearKg mats movingVertices residualM')

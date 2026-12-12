@@ -1,12 +1,13 @@
-const {source,hosts,load,goods}=require('./source.cjs')
+const {source,hosts,load,goods,catalogId,canTareKg}=require('./source.cjs')
 require('./fleetCargoIsoRig.js')
 require('./cargoDoors.js')
 const art=globalThis.FleetCargoIso, doors=globalThis.CargoDoors
 const loads=require('./loads.json'), donors=goods()
 const cache=new Map()
-function mesh(key,half=false) {
-  const id=key+(half?'/half':'')
-  if(!cache.has(id))cache.set(id,art.cargo(key,half,donors))
+function mesh(key,half=false,empty=false) {
+  key=catalogId(key)
+  const id=key+(half?'/half':'')+(empty?'/empty':'')
+  if(!cache.has(id))cache.set(id,art.cargo(key,half,donors,empty))
   return cache.get(id)
 }
 
@@ -85,26 +86,29 @@ function manifest(doc){
   for(const bay of doc.cargo.bays) {
     const slots=bay.palletSlots.length?bay.palletSlots:bay.containerSlots
     for(const [i,q] of slots.entries()){
-      let key=q.accepts[0]
+      let key=catalogId(q.accepts[0])
       if(slots===bay.palletSlots){
         const looks=['fish_totes','groceries','propane','wrapped_cartons']
         const offset=['vehicle.dually_3500','vehicle.modern_350','vehicle.modern_2500','vehicle.modern_3500'].indexOf(doc.id)
         key='palletload.'+looks[(i+Math.max(0,offset))%4]
       } else if(doc.id==='vehicle.family_van')key='fuelstore.gas_jerry_s20'
       else if(q.accepts.includes('load.fleet_coil')&&(i===1||q.side==='front'))key='load.fleet_coil'
-      plan.push({slot:q,key,n:Math.min(q.stack,loads[key].stack)})
+      const n=Math.min(q.stack,loads[key].stack)
+      const empty=bay.floorType==='boot' && Object.hasOwn(canTareKg,key)
+      plan.push({slot:q,key,n,empty,grossKg:n*(empty?canTareKg[key]:loads[key].kg)})
     }
   }
   return plan
 }
 function aboard(plan,half=false) {
   const out=[]
-  for(const [i,{slot:q,key,n}] of plan.entries()){
+  for(const [i,{slot:q,key:raw,n,empty}] of plan.entries()){
+    const key=catalogId(raw)
     if(half&&i>=Math.ceil(plan.length/2))break
     const count=half&&plan.length===1?1:n
     for(let j=0;j<count;j++){
       const a={...q.anchor,z:q.anchor.z+j*loads[key].height}
-      out.push(...art.place(mesh(key,half&&plan.length===1),a,q.heading))
+      out.push(...art.place(mesh(key,half&&plan.length===1,empty),a,q.heading))
     }
   }
   return out

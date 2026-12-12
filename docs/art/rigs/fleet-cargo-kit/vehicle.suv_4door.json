@@ -7,7 +7,7 @@
   "derivedFromRigSha256": "acd07201ee82f8f187ebe3cdbf0a2cc030fd67fcfbab27a2e22748c3165f864e",
   "cargo": {
     "payloadKg": 200,
-    "basis": "Proposed working load, pending owner review",
+    "basis": "Proposed payload 200 kg for balance review. Proposed loose volume 310 L per bay. Proposed loose mass 200 kg per bay. Proposed boot envelope within the measured body. Passenger fuel restricted pending a ruling. Empty cans only. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
     "axles": [
       {
         "kind": "front",
@@ -75,7 +75,7 @@
         },
         "palletSlots": [],
         "containerSlots": [
-          {"id":"slot.fleet_suv_4door_main_c1","anchor":{"x":0,"y":-1.635,"z":0.52},"heading":0,"access":"access.fleet_suv_4door_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":[],"draw":"inside"}
+          {"id":"slot.fleet_suv_4door_main_c1","anchor":{"x":0,"y":-1.635,"z":0.52},"heading":0,"access":"access.fleet_suv_4door_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_bucket","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":[],"draw":"inside"}
         ],
         "interact": [
           {

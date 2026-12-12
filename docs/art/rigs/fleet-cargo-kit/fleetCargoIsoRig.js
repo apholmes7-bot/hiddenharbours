@@ -88,7 +88,7 @@
       for(const z of [.17,.14+n*.22-.115])box(out,0,0,z,.91,1.21,.08,'white')
     }
   }
-  function cargo(key,half=false,donors=root) {
+  function cargo(key,half=false,donors=root,empty=false) {
     const out=[]
     const importFaces=(faces,map)=>faces.map(f=>F(f.v,map[f.mat]))
     if(key.startsWith('pallet')) loaded(out,key,half)
@@ -97,7 +97,7 @@
     else if(key==='load.fleet_wire') return importFaces(donors.wire({build:'wire'}),{
       OAK:'wood',WIRE:'teal',NET:'green',ROPE:'cream',VOID:'iron'})
     else if(key.startsWith('fuelstore.'))return importFaces(
-      donors.fuel('jerry',key.split('_').pop(),{fill:1,wear:'new'}).F,
+      donors.fuel('jerry',key.split('_').pop(),{fill:empty?0:1,wear:'new'}).F,
       {body:'red',wet:'red',men:'amber',code:'cream'})
     else if(key==='container.lobster_crate'){
       const {length:w,width:d,height:h}=donors.CarryContainers.PIECES.lobsterCrate.DIMS
@@ -114,7 +114,7 @@
       const fish=key==='container.fish_tray'
       const d=donors.CarryContainers.PIECES[fish?'fishTray':'clamTote'].DIMS
       tray(out,0,0,0,d.length,d.width,d.height,fish?'blue':'green')
-    } else if(key==='container.research_hand_pail'){
+    } else if(key==='container.research_bucket'){
       const lo=ring(0,0,0,.119,.119),hi=ring(0,0,.335,.16,.16)
       band(out,lo,hi,'steel')
       cylinder(out,0,0,.335,.16,.045,'white')
@@ -148,8 +148,8 @@
     }
     return out
   }
-  const resolve=(o={})=>({key:o.key||'pallet.gma',half:!!o.half})
-  const build=(o=resolve())=>cargo(o.key,o.half)
+  const resolve=(o={})=>({key:o.key||'pallet.gma',half:!!o.half,empty:!!o.empty})
+  const build=(o=resolve())=>cargo(o.key,o.half,root,o.empty)
   root.FleetCargoIso={PX,W:128,H:128,pivot:{x:64,y:96},defaultElev:40,KEY:colors[0],
     BAYER,BIAS:1,GAIN:1,LN:[0,0,1],MATS,F,colors,box,place,cargo,resolve,build,
     geometry:(o)=>({faces:build(resolve(o))}),faces:o=>build(resolve(o))}

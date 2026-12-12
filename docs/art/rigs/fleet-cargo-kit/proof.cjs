@@ -98,7 +98,7 @@ function sheet(h,i){
   const {payloadKg,bays}=h.doc.cargo
   const dims=bays.map(b=>b.z).join(' / ')
   const detail=plate?'28 FT PUP / TRAILER LOAD ONLY':implement?'FORK CARRIAGE / NO STORAGE':
-    !bays.length?'SADDLE ONLY':payloadKg+' KG / DECK '+dims+' M'
+    !bays.length?'SADDLE ONLY':(h.name==='family_van'?'EMPTY CANS / ':'')+payloadKg+' KG / DECK '+dims+' M'
   heading(p,serial(i+1)+' / '+title(h.name),detail)
   let y=40
   const panels=items.concat([[example.doc.cargo.bays.some(b=>b.palletSlots.length)?'PLAN / PALLETS':'PLAN / HAND',plans[0]],

@@ -7,7 +7,7 @@
   "derivedFromRigSha256": "1e0627e628158b9bb527dd774cd11b712ff8952a3fae6a9696265ad8c17d2ce2",
   "cargo": {
     "payloadKg": 75,
-    "basis": "Proposed working load, pending owner review",
+    "basis": "Proposed payload 75 kg for balance review. Proposed loose volume 95 L per bay. Proposed loose mass 61 kg per bay. Proposed boot envelope within the measured body. Passenger fuel restricted pending a ruling. Empty cans only. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
     "axles": [
       {
         "kind": "front",

@@ -8,6 +8,22 @@ const rigs = path.resolve(__dirname, '..')
 const read = file => fs.readFileSync(path.join(rigs, file), 'utf8')
 const load = id => JSON.parse(fs.readFileSync(path.join(__dirname, id + '.json')))
 
+// The research asset is pinned outside this kit. Resolve its original id by
+// stable asset identity so old drafts can be read without publishing a second key.
+const data=path.resolve(__dirname,'../../../../Assets/_Project/Data')
+const research=path.join(data,'GoodsModelResearch')
+const bucketMeta=fs.readdirSync(research).find(file=>file.endsWith('.asset.meta') &&
+  fs.readFileSync(path.join(research,file),'utf8').includes('guid: 3befe119b3c74942803924cffd46e1fa'))
+if(!bucketMeta) throw Error('Missing bucket research source')
+const bucketId=fs.readFileSync(path.join(research,bucketMeta.slice(0,-5)),'utf8').match(/Id: (\S+)/)[1]
+const catalogId=id=>id===bucketId?'container.research_bucket':id
+
+const canTareKg={}
+for(const size of ['s5','s20']){
+  const def=fs.readFileSync(path.join(data,'FuelContainers','jerry_'+size+'_gas.asset'),'utf8')
+  canTareKg[def.match(/Id: (\S+)/)[1]]=Number(def.match(/TareKg: ([\d.]+)/)[1])
+}
+
 function run(ctx, file, marker, expose) {
   let src = read(file)
   if (marker) {
@@ -66,4 +82,4 @@ function source([name, base, variant]) {
   return {name, meta:{schema:'fleet-cargo/1',id,rig,sidecar,pick,derivedFromRigSha256:sha},
     root, data, api, pose, faces}
 }
-module.exports = {source, hosts, load, goods, read}
+module.exports = {source, hosts, load, goods, read, catalogId, canTareKg}

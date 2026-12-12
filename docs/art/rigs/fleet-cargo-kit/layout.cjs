@@ -21,7 +21,7 @@ const estimates = {
   trailer_flatbed_28:[11000,12000],trailer_reefer_28:[10000,26000],
   trailer_flatbed_53:[23000,25000],trailer_reefer_53:[21500,49000],
   family_van:[75,95],suv_4door:[200,310],sedan_4door:[110,180],
-  otter_8x8:[25,0],trike_200:[10,0],utility_quad:[135,0,'carrier.atv_front_rack + carrier.atv_rear_rack, strapped loads only']
+  otter_8x8:[25,0],trike_200:[10,0],utility_quad:[135,0,'carrier.atv_front_rack (45 kg) + carrier.atv_rear_rack (90 kg)']
 }
 
 function supports({BODY,WHEELS}) {
@@ -172,10 +172,27 @@ function bay(h,f,litres,payloadKg) {
 }
 
 function layout(h) {
-  const [payloadKg,litres,basis='Proposed working load, pending owner review']=estimates[h.name]||
-    [0,0,'No stowage surface. Coupling, saddle and lifting implements are separate.']
+  const [payloadKg,litres,carrier]=estimates[h.name]||[0,0]
   const bays=floors(h).map(f=>bay(h,f,litres,payloadKg))
-  return {...h.meta,cargo:{payloadKg,basis,axles:supports(h.data),bays}}
+  // Keep provenance on the existing basis field so embedded readers need no
+  // new keys. Distinguish sourced ratings from our proposed operating limits.
+  const notes=[]
+  if(!bays.length)notes.push('No stowage surface. Coupling, saddle and lifting implements are separate.')
+  else {
+    notes.push(carrier?'Payload '+payloadKg+' kg from '+carrier+'.':
+      'Proposed payload '+payloadKg+' kg for balance review.')
+    if(h.name==='modern_2500')notes.push('Loose volume '+litres+' L from '+carrier+'.')
+    else notes.push('Proposed loose volume '+litres+' L per bay.')
+    notes.push('Proposed loose mass '+bays[0].loose.kg+' kg per bay.')
+    if(bays[0].cover==='open')notes.push('Proposed open height cap '+bays[0].clearHeight+' m.')
+    if(bays[0].floorType==='boot'){
+      notes.push('Proposed boot envelope within the measured body. Passenger fuel restricted pending a ruling. Empty cans only.')
+      if(h.name==='sedan_4door')notes.push('Proposed liner at z '+bays[0].z+' m. Check actual gross mass across all four positions.')
+    }
+    notes.push('Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable.')
+    notes.push('Real ratings require sign-off before release.')
+  }
+  return {...h.meta,cargo:{payloadKg,basis:notes.join(' '),axles:supports(h.data),bays}}
 }
 
 if(require.main===module) for(const row of hosts) {
