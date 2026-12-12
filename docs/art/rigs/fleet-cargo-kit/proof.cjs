@@ -1,7 +1,7 @@
 // Run with no arguments for the whole fleet, or body names for a spot check.
 const fs=require('node:fs')
 const path=require('node:path')
-const {hosts,art,prepare,manifest,aboard,mesh,loads}=require('./compose.cjs')
+const {hosts,art,prepare,stage,mesh,loads}=require('./compose.cjs')
 const {Plate,render}=require('./raster.cjs')
 const folder=path.join(__dirname,'proof')
 fs.mkdirSync(folder,{recursive:true})
@@ -70,29 +70,7 @@ function drawPlan(h,containers=false){
 }
 
 function samples(h) {
-  let example=h,shift,implement=h.data.FORKS
-  const plate=h.data.TOW?.fifth_wheel
-  if(plate) {
-    example=prepare(hosts.find(([n])=>n==='trailer_flatbed_28'))
-    shift={x:0,y:plate.coupling_point[1]-example.data.BODY.kingpin_y,z:0}
-  }
-  const plan=manifest(example.doc),noBay=!plan.length
-  const crates=example.doc.cargo.bays.flatMap(b=>b.containerSlots)
-    .filter(s=>s.accepts.includes('container.lobster_crate'))
-    .map(slot=>({slot,key:'container.lobster_crate',n:Math.min(slot.stack,2)}))
-  function scene(level,open=false,cut=false,alt=false){
-    const faces=h.body(open,cut,implement?{forks:1,lift:(.3-implement.fork_heel[2])/implement.travel_m}:{})
-    if(implement&&level){
-      const [x,y]=implement.fork_heel
-      faces.push(...art.place(mesh('palletload.fish_totes',level===1),{x,y:y+.6095,z:.3-.105}))
-    } else if(!noBay){
-      const inside=example.doc.cargo.bays[0].cutaway
-      const freight=level&&(!inside||open||cut)?aboard(alt&&crates.length?crates:plan,level===1):[]
-      if(plate)faces.push(...art.place(example.body(false,false,{gear:0}).concat(freight),shift))
-      else faces.push(...freight)
-    }
-    return faces
-  }
+  const {scene,example,implement,plate,noBay,crates}=stage(h)
   const inside=!!example.doc.cargo.bays[0]?.cutaway
   const active=example.doc.cargo.bays.some(b=>b.interact.some(x=>x.state.length))
   const full=scene(2,false,inside)

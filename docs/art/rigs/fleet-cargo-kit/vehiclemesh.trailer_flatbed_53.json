@@ -389,9 +389,9 @@
             "width": 16.035,
             "height": 2.65,
             "visible_facings": [
-              "NW",
-              "W",
-              "SW"
+              "NE",
+              "E",
+              "SE"
             ],
             "state": [],
             "clearAt": 0,
@@ -418,9 +418,9 @@
             "width": 16.035,
             "height": 2.65,
             "visible_facings": [
-              "NE",
-              "E",
-              "SE"
+              "SW",
+              "W",
+              "NW"
             ],
             "state": [],
             "clearAt": 0,

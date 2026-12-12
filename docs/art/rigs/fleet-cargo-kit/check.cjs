@@ -2,8 +2,9 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
-const {hosts,prepare,manifest,art,doors,mesh,loads,aboard}=require('./compose.cjs')
+const {hosts,prepare,manifest,art,doors,mesh,loads,aboard,stage}=require('./compose.cjs')
 const {layout}=require('./layout.cjs')
+const {source}=require('./source.cjs')
 const {validate,load,id}=require('./schema.cjs')
 const epsilon=1e-7
 const ids=new Set()
@@ -46,7 +47,9 @@ function checkBay(h,b,geometry) {
   }
   for(const a of b.interact){
     unique(a.id);accesses.set(a.id,a);outside(a.reach)
+    const normals={rear:'N',front:'S',right:'W',left:'E'}
     assert.equal(a.visible_facings.length,new Set(a.visible_facings).size)
+    assert(a.visible_facings.every(d=>d.includes(normals[a.side])),a.id+' faces away')
     for(const k of a.state)assert(h.moving[k]||Object.keys(doors.parts(h.api.G||{})).some(s=>s===k||s.startsWith(k+'_')))
     if(a.fork){
       const {slot,from,to}=a.fork
@@ -171,6 +174,15 @@ function catalog(){
   }
   const data=path.resolve(__dirname,'../../../../Assets/_Project/Data')
   const def=file=>fs.readFileSync(path.join(data,file+'.asset'),'utf8')
+  {
+    const d=require('./source.cjs').goods()
+    for(const [k,ref] of Object.entries({clam_tote:'clamTote',lobster_crate:'lobsterCrate',fish_tray:'fishTray'})){
+      const entry=loads['container.'+k],dims=d.CarryContainers.PIECES[ref].DIMS
+      assert.deepEqual([entry.width,entry.depth,entry.height],[dims.length,dims.width,dims.height])
+      const asset=def('Boats/Containers/'+ref[0].toUpperCase()+ref.slice(1))
+      assert(asset.includes('FullWeightKg: '+entry.kg+'\n'))
+    }
+  }
   const gma=def('Vehicles/Pallets/PalletGma')
   for(const [field,n] of Object.entries({WidthMeters:1.016,DepthMeters:1.219,DeckHeightMeters:.14,
     PocketBottomMeters:.016,PocketTopMeters:.105,FourWay:0}))assert(gma.includes(field+': '+n+'\n'))
@@ -205,7 +217,11 @@ function evaluate(h) {
     if(gross>c.payloadKg)console.log('OVERLOAD',d.id,k,gross)
   }
   assert(full<=c.payloadKg&&c.bays.reduce((s,b)=>s+b.loose.kg,0)<=c.payloadKg)
-  const m=Math.max(used(h.body().concat(cargo)),used(h.body(true).concat(cargo)),used(h.body(true,true).concat(cargo)))
+  // Include the closed assembly even when hidden, plus the actual proof
+  // configurations (also covers a coupled pup and the temporary fork loads).
+  const {scene}=stage(h)
+  const m=Math.max(used(h.body().concat(cargo)),used(scene(2)),used(scene(2,true)),
+    used(scene(2,true,true)),used(scene(2,true,true,true)),used(scene(1,false,true)))
   const {vertices,worst}=motion(h)
   const [f,r]=c.axles.map(g=>g.y.reduce((a,b)=>a+b,0)/g.y.length)
   assert(f>r)
@@ -215,7 +231,7 @@ function evaluate(h) {
 }
 catalog()
 assert.deepEqual(fs.readdirSync(__dirname).filter(s=>/^vehicle.*\.json$/.test(s)).sort(),
-  hosts.map(h=>require('./source.cjs').source(h).meta.id+'.json').sort())
+  hosts.map(h=>source(h).meta.id+'.json').sort())
 console.log('name payload pallets crates litres exampleKg frontKg rearKg mats movingVertices residualM')
 for(const h of hosts)evaluate(prepare(h))
 assert(materials.size<=14)

@@ -9,7 +9,7 @@
   // the entire composite, including the vehicle. Index 0 is the body paint.
   const colors='16242E 1E3A4C 2F6079 4A8AA6 A9C7D4 3A4248 6E7A80 A7B0B3 E8EEF0 241A14 5A4632 8A6F4E B49A74 D8C39A 243A2E 4F8A6B 7FA87E C0392B E07B27 E8B23A 2BA39A F4D58D'.split(' ').map(x=>'#'+x)
   const ramp=(...steps)=>({ramp:steps.map(i=>colors[i])})
-  const MATS={paint:ramp(6,7,8),rubber:ramp(0,0,5),iron:ramp(5,5,6),steel:ramp(5,6,7),
+  const MATS={paint:ramp(6,7,8),rubber:ramp(0,0,5),iron:ramp(5,5,6),steel:ramp(5,6,4),
     glass:ramp(1,2,4),white:ramp(7,4,8),wood:ramp(10,11,12),tan:ramp(11,12,13),
     red:ramp(17,17,18),amber:ramp(18,19,21),green:ramp(14,15,16),blue:ramp(2,3,4),
     teal:ramp(2,15,20),cream:ramp(12,13,21)}
@@ -46,7 +46,8 @@
   }
   function pallet(out) {
     for(const x of [-.489,0,.489]) box(out,x,0,.016,.038,1.219,.089,'wood')
-    for(let i=-2;i<=2;i++) box(out,0,i*.26975,0,1.016,.14,.016,'wood')
+    for(const s of [-1,1])box(out,0,s*.5395,0,1.016,.14,.016,'wood')
+    for(const i of [-1,0,1])box(out,0,i*.27,0,1.016,.089,.016,'wood')
     // Two 140 mm end boards, five 89 mm internal boards, six equal gaps.
     for(const s of [-1,1])box(out,0,s*.5395,.105,1.016,.14,.035,'tan')
     for(let i=-2;i<=2;i++)box(out,0,i*(.089+.494/6),.105,1.016,.089,.035,i%2?'tan':'wood')
@@ -69,7 +70,7 @@
         tray(out,0,s*.25,.14+.2*i,.8,.5,.2,i===1&&s===-1?'red':'blue')
     } else if(key==='palletload.propane'){
       for(let j=0;j<4;j++)for(let i=0;i<(j%2?2:3);i++)for(let k=0;k<(half?1:2);k++){
-        const x=(i-(j%2 ? .5 : 1))*.31,y=(j-1.5)*.27,z=.14+.46*k
+        const x=(i-(j%2 ? .5 : 1))*.305,y=(j-1.5)*.2641,z=.14+.46*k
         cylinder(out,x,y,z,.1525,.38,'white')
         cylinder(out,x,y,z+.38,.078,.08,'steel')
       }
@@ -148,7 +149,7 @@
     return out
   }
   const resolve=(o={})=>({key:o.key||'pallet.gma',half:!!o.half})
-  const build=o=>cargo(o.key,o.half)
+  const build=(o=resolve())=>cargo(o.key,o.half)
   root.FleetCargoIso={PX,W:128,H:128,pivot:{x:64,y:96},defaultElev:40,KEY:colors[0],
     BAYER,BIAS:1,GAIN:1,LN:[0,0,1],MATS,F,colors,box,place,cargo,resolve,build,
     geometry:(o)=>({faces:build(resolve(o))}),faces:o=>build(resolve(o))}

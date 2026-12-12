@@ -97,6 +97,6 @@
     return {}
   }
   const resolve=(o={})=>o
-  const build=o=>Object.values(parts(o.G||{deckY:-1.58,deckZf:.92,deckZr:.9,tailY:-2.12},o)).flat()
+  const build=(o={})=>Object.values(parts(o.G||{deckY:-1.58,deckZf:.92,deckZr:.9,tailY:-2.12},o)).flat()
   root.CargoDoors={...root.FleetCargoIso,axes,parts,resolve,build,faces:build,geometry:o=>({faces:build(o||{})})}
 })(globalThis)

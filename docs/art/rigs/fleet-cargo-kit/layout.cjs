@@ -10,7 +10,7 @@ const ids = Object.keys(loads)
 const pallets = ids.filter(k=>k.startsWith('pallet'))
 const small = ids.filter(k=>!pallets.includes(k) && loads[k].width<=.9 && loads[k].depth<=.6)
 const heavy = ['container.research_fish_tub_460','container.research_fish_tub_660','trap.lobster','load.fleet_wire']
-const facings = {rear:['N','NE','NW'],right:['NE','E','SE'],left:['NW','W','SW'],front:['SE','S','SW']}
+const facings = {rear:['N','NE','NW'],right:['SW','W','NW'],left:['NE','E','SE'],front:['SE','S','SW']}
 
 // Proposed kg and litres except for the documented carrier matches. Separate
 // passenger loads from occupants and implements from permanently stowed freight.
@@ -40,7 +40,7 @@ function floors(h) {
     return {key,w:x[1],a:key==='front'?.46:y[0],b:name==='trike_200'?-.73:y[1],
       z:round(z+(c.rack ? .024 : .014)),height:.62,type:'rack',door:'open'}
   })
-  if (name==='sedan_4door') return [{w:.6,a:-2.04,b:G.doorR[0]-.04,z:.46,height:G.deckZr-.46,
+  if (name==='sedan_4door') return [{w:.6,a:-2.04,b:round(G.doorR[0]-.04),z:.46,height:G.deckZr-.46,
     type:'boot',door:'lid',entry:1.2,head:.43}]
   if (name==='family_van') return [{w:G.hwGate,a:-2.22,b:-1.98,z:G.floorZ,height:.76,
     type:'boot',door:'liftgate',head:1.12}]
@@ -88,15 +88,22 @@ function bay(h,f,litres,payloadKg) {
   }
   const front=key==='front'
   const rearY=BODY.collider_bbox.y[0]
+  const published=h.data.INTERACT||h.root.INTERACT||[]
+  const reach=(key,fallback)=>{
+    const p=key && published.find(i=>i.id===key)?.reach_point
+    return Array.isArray(p)?point(...p):fallback
+  }
+  const rearKey={tailgate:'tailgate',roll_up:'rollup',rear_doors:'barn',open:key==='rear'?'rack_rear':'rack'}[door]
+  const offset=f.cold?1.6:door==='liftgate'?1.24:door==='tailgate'?.84:.62
   const states={tailgate:['gate'],rear_doors:name==='suv_4door'?['gate']:['barnL','barnR'],
     roll_up:['rollup'],liftgate:['gate'],lid:['lid']}
-  const primary=front?access('front','open',point(0,b,z),point(0,BODY.collider_bbox.y[1]+.5),entry,head):
-    access('rear',door,point(0,a,z),point(0,rearY-(door==='tailgate'?.84:.62)),entry,head,states[door])
+  const primary=front?access('front','open',point(0,b,z),reach('rack_front',point(0,BODY.collider_bbox.y[1]+.5)),entry,head):
+    access('rear',door,point(0,a,z),reach(rearKey,point(0,rearY-offset)),entry,head,states[door])
   if(door==='roll_up') {
     const edge=G.gate.deployY-G.gate.mainD-G.gate.flipD
-    access('rear','liftgate',point(0,edge,G.gate.groundZ),point(0,edge-.5),G.gate.hwPlat*2-.04,head,['rollup','gate'])
+    access('rear','liftgate',point(0,edge,G.gate.groundZ),point(0,edge-.5),round(G.gate.hwPlat*2-.04),head,['rollup','gate'])
   }
-  if(name==='hightop_van') access('right','side_door',point(1.01,-.02,z),point(1.63,-.02),1.16,1.51,['slide'])
+  if(name==='hightop_van') access('right','side_door',point(1.01,-.02,z),reach('slide',point(1.63,-.02)),1.16,1.51,['slide'])
   if(type==='flat') for(const s of [-1,1])
     access(s<0?'left':'right','open',point(s*w,0,z),point(s*(w+.55),0),b-a,height)
 
