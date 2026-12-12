@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>StakeIso · Road fleet</title>
+<style>
+body{background:#16242e;color:#e8eef0;font:16px system-ui;margin:2em auto;max-width:74em;padding:0 1em}
+main{display:flex;flex-wrap:wrap;gap:1em}canvas{image-rendering:pixelated;background:#6e7a80;width:100%;height:auto}
+section{flex:1 1 450px;overflow:auto}aside{flex:1 0 220px;max-width:19em}
+label{display:flex;justify-content:space-between;margin:.6em 0} select,button{font:inherit}a,output{color:#f4d58d}
+</style>
+<h1></h1><main><section><canvas></canvas></section>
+<aside><label>Build<select id="version"></select></label><label>Paint<select id="paint"></select></label>
+<label>Heading<select id="dir"></select></label><label>Scale<select id="zoom"><option>1</option><option>4</option></select></label>
+<label>Night<input type="checkbox" id="night"></label><label>Salt wear<input type="checkbox" id="wear"></label>
+<div id="axes"></div><button id="reset">Reset pose</button> <output></output></aside></main>
+<p>Sheets at <a href="day.png">1×</a> and <a href="day4.png">4×</a> · Night at <a href="night.png">1×</a> and <a href="night4.png">4×</a></p>
+<script src="stakeIsoRig.js"></script><script>
+const rig=StakeIso,el=q=>document.querySelector(q),canvas=el('canvas');
+canvas.width=rig.W;canvas.height=rig.H;el('h1').textContent=rig.model.label;
+function menu(q,values,current){for(const v of values)el(q).add(new Option(v,v,false,current===v))}
+menu('#version',rig.list());menu('#paint',Object.keys(rig.BODY),rig.livery);menu('#dir',rig.order,'SE');
+function controls(){
+  const f=rig.inspect({variant:el('#version').value}).facts;
+  const keys=[...new Set(f.axes.filter(a=>!a.probe).map(a=>a.control||a.param)), 'roll','steer','susF','susR'];
+  el('#axes').replaceChildren();
+  for(const key of keys){
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.append(key,input);Object.assign(input,{type:'range',name:key,min:['steer','susF','susR'].includes(key)?-1:0,max:1,step:.01,value:0});
+    el('#axes').append(label);
+  }
+  draw();
+}
+function draw(){
+  const o={paint:el('#paint').value,variant:el('#version').value,night:el('#night').checked,weather:+el('#wear').checked};
+  for(const input of document.querySelectorAll('#axes input'))o[input.name]=+input.value;
+  const faces=rig.mesh(o),n=new Set(faces.map(f=>f.mat)).size;
+  if(n>14||!faces.length||faces.some(f=>!rig.MATS[f.mat]||!f.v.flat().every(Number.isFinite)))throw Error('Mesh contract');
+  canvas.style.width=rig.W*Number(el('#zoom').value)+'px';
+  canvas.getContext('2d').putImageData(new ImageData(rig.render(el('#dir').selectedIndex,o),rig.W,rig.H),0,0);
+  el('output').value=faces.length+' faces · '+n+' materials';
+}
+el('#version').onchange=controls;el('#reset').onclick=controls;document.oninput=draw;controls();
+</script></html>
