@@ -583,6 +583,11 @@ MonoBehaviour:
     FishUnderwaterTint: {r: 0.45, g: 0.66, b: 0.72, a: 0.55}
     ThrashChurnPeriodSeconds: 0.9
     ThrashChurnFirstSplashFrame: 5
+    HookedRingPeriodSeconds: 1.1
+    HookedShadeDepthM: 0.25
+    HookedShadeWidthOfLength: 0.3
+    HookedShadeFallbackLengthM: 0.35
+    HookedShadeColor: {r: 0.07, g: 0.12, b: 0.13, a: 0.55}
     FisherFigureHalfWidthM: 0.35
     FisherFigureHeightM: 1.7
     LandLiftTravelSeconds: 1
