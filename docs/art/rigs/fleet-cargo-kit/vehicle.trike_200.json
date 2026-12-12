@@ -1,0 +1,115 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.trike_200",
+  "rig": "atv-pack/atvIsoRig.js",
+  "sidecar": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
+  "pick": "trike",
+  "derivedFromRigSha256": "7793bff92534e4482443cd2fef4f8f5fe658dce4325679abe1a8e47b6bfad54b",
+  "cargo": {
+    "payloadKg": 10,
+    "basis": "Proposed payload 10 kg for balance review. Proposed loose volume 0 L per bay. Proposed loose mass 0 kg per bay. Proposed open height cap 0.62 m. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          0.6
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.6
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_trike_200_rear",
+        "floorType": "rack",
+        "cover": "open",
+        "poly": [
+          [
+            -0.26,
+            -0.9
+          ],
+          [
+            0.26,
+            -0.9
+          ],
+          [
+            0.26,
+            -0.73
+          ],
+          [
+            -0.26,
+            -0.73
+          ]
+        ],
+        "z": 0.714,
+        "clearHeight": 0.62,
+        "tieDowns": [
+          {
+            "x": -0.23,
+            "y": -0.86,
+            "z": 0.714
+          },
+          {
+            "x": 0.23,
+            "y": -0.86,
+            "z": 0.714
+          },
+          {
+            "x": -0.23,
+            "y": -0.77,
+            "z": 0.714
+          },
+          {
+            "x": 0.23,
+            "y": -0.77,
+            "z": 0.714
+          }
+        ],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_trike_200_rear_c1","anchor":{"x":0,"y":-0.815,"z":0.714},"heading":0,"access":"access.fleet_trike_200_rear_open_rear","side":"rear","width":0.276,"depth":0.146,"accepts":["fuelstore.gas_jerry_s5"],"stack":1,"excludes":[],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_trike_200_rear_open_rear",
+            "action": "storage",
+            "label": "open",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -0.9,
+              "z": 0.714
+            },
+            "reach": {
+              "x": 0,
+              "y": -1.535,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 0.52,
+            "height": 0.62,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.hightop_van",
+  "rig": "road-fleet-kit/hightop-van/vanIsoRig.js",
+  "sidecar": "gameplay/vehicles/vanIsoRig.hightopVan.gameplay.json",
+  "pick": "hightopVan",
+  "derivedFromRigSha256": "ebfeff32d9cf82aa05bd694419df3a08b1213e60282e261e949629d74d134684",
+  "cargo": {
+    "payloadKg": 1500,
+    "basis": "Proposed payload 1500 kg for balance review. Proposed loose volume 3600 L per bay. Proposed loose mass 1500 kg per bay. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.2
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.76
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_hightop_van_main",
+        "floorType": "box",
+        "cover": "enclosed",
+        "poly": [
+          [
+            -0.94,
+            -2.82
+          ],
+          [
+            0.94,
+            -2.82
+          ],
+          [
+            0.94,
+            -2.26
+          ],
+          [
+            0.62,
+            -2.26
+          ],
+          [
+            0.62,
+            -1.26
+          ],
+          [
+            0.94,
+            -1.26
+          ],
+          [
+            0.94,
+            0.56
+          ],
+          [
+            -0.94,
+            0.56
+          ],
+          [
+            -0.94,
+            -1.26
+          ],
+          [
+            -0.62,
+            -1.26
+          ],
+          [
+            -0.62,
+            -2.26
+          ],
+          [
+            -0.94,
+            -2.26
+          ]
+        ],
+        "z": 0.55,
+        "clearHeight": 2.03,
+        "tieDowns": [
+          {
+            "x": -0.91,
+            "y": -2.78,
+            "z": 0.55
+          },
+          {
+            "x": 0.91,
+            "y": -2.78,
+            "z": 0.55
+          },
+          {
+            "x": -0.91,
+            "y": 0.52,
+            "z": 0.55
+          },
+          {
+            "x": 0.91,
+            "y": 0.52,
+            "z": 0.55
+          }
+        ],
+        "loose": {
+          "litres": 3600,
+          "kg": 1500
+        },
+        "palletSlots": [
+          {"id":"slot.fleet_hightop_van_main_p1","anchor":{"x":0,"y":-0.5095,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_l1","slot.fleet_hightop_van_main_l2","slot.fleet_hightop_van_main_c1","slot.fleet_hightop_van_main_c2","slot.fleet_hightop_van_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_p2","anchor":{"x":0,"y":-1.7405,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_l3","slot.fleet_hightop_van_main_l4","slot.fleet_hightop_van_main_c3","slot.fleet_hightop_van_main_c4","slot.fleet_hightop_van_main_c5"],"draw":"inside"}
+        ],
+        "containerSlots": [
+          {"id":"slot.fleet_hightop_van_main_h1","anchor":{"x":0,"y":-0.491,"z":0.55},"heading":90,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_l1","slot.fleet_hightop_van_main_l2","slot.fleet_hightop_van_main_c1","slot.fleet_hightop_van_main_c2","slot.fleet_hightop_van_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_h2","anchor":{"x":0,"y":-1.759,"z":0.55},"heading":90,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_l3","slot.fleet_hightop_van_main_l4","slot.fleet_hightop_van_main_c3","slot.fleet_hightop_van_main_c4","slot.fleet_hightop_van_main_c5"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_l1","anchor":{"x":-0.249,"y":-0.519,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_c1","slot.fleet_hightop_van_main_c2","slot.fleet_hightop_van_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_l2","anchor":{"x":0.249,"y":-0.519,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_c1","slot.fleet_hightop_van_main_c2","slot.fleet_hightop_van_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_l3","anchor":{"x":-0.249,"y":-1.731,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_c3","slot.fleet_hightop_van_main_c4","slot.fleet_hightop_van_main_c5"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_l4","anchor":{"x":0.249,"y":-1.731,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_c3","slot.fleet_hightop_van_main_c4","slot.fleet_hightop_van_main_c5"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_c1","anchor":{"x":0,"y":0.099,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_side_door_right","side":"right","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_l1","slot.fleet_hightop_van_main_l2"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_c2","anchor":{"x":0,"y":-0.513,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_l1","slot.fleet_hightop_van_main_l2"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_c3","anchor":{"x":0,"y":-1.125,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_hightop_van_main_p1","slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_h1","slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_l1","slot.fleet_hightop_van_main_l2","slot.fleet_hightop_van_main_l3","slot.fleet_hightop_van_main_l4"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_c4","anchor":{"x":0,"y":-1.737,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_l3","slot.fleet_hightop_van_main_l4"],"draw":"inside"},
+          {"id":"slot.fleet_hightop_van_main_c5","anchor":{"x":0,"y":-2.349,"z":0.55},"heading":0,"access":"access.fleet_hightop_van_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_hightop_van_main_p2","slot.fleet_hightop_van_main_h2","slot.fleet_hightop_van_main_l3","slot.fleet_hightop_van_main_l4"],"draw":"inside"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_hightop_van_main_rear_doors_rear",
+            "action": "storage",
+            "label": "rear doors",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -2.82,
+              "z": 0.55
+            },
+            "reach": {
+              "x": 0,
+              "y": -4.05,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "rear_doors",
+            "width": 1.84,
+            "height": 1.75,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "barnL",
+              "barnR"
+            ],
+            "clearAt": 1,
+            "fork": {
+              "slot": "slot.fleet_hightop_van_main_p1",
+              "from": {
+                "x": 0,
+                "y": -5.04,
+                "z": 0
+              },
+              "to": {
+                "x": 0,
+                "y": -2.05,
+                "z": 0.63
+              },
+              "visible_facings": [
+                "N",
+                "NE",
+                "NW"
+              ],
+              "transfer": "relay"
+            }
+          },
+          {
+            "id": "access.fleet_hightop_van_main_side_door_right",
+            "action": "storage",
+            "label": "side door",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 1.01,
+              "y": -0.02,
+              "z": 0.55
+            },
+            "reach": {
+              "x": 1.9,
+              "y": -0.02,
+              "z": 0
+            },
+            "side": "right",
+            "kind": "side_door",
+            "width": 1.16,
+            "height": 1.51,
+            "visible_facings": [
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [
+              "slide"
+            ],
+            "clearAt": 1,
+            "fork": null
+          }
+        ],
+        "cutaway": {
+          "ghost": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "gate": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "shows": {
+            "loading": "hold"
+          }
+        }
+      }
+    ]
+  }
+}

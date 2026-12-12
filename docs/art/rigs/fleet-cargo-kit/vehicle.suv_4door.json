@@ -1,0 +1,131 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.suv_4door",
+  "rig": "suv-kit/suvIsoRig.js",
+  "sidecar": "gameplay/vehicles/suvIsoRig.suv4door.gameplay.json",
+  "pick": "suv4door",
+  "derivedFromRigSha256": "acd07201ee82f8f187ebe3cdbf0a2cc030fd67fcfbab27a2e22748c3165f864e",
+  "cargo": {
+    "payloadKg": 200,
+    "basis": "Proposed payload 200 kg for balance review. Proposed loose volume 310 L per bay. Proposed loose mass 200 kg per bay. Proposed boot envelope within the measured body. Passenger fuel restricted pending a ruling. Empty cans only. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          1.4
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.3
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_suv_4door_main",
+        "floorType": "boot",
+        "cover": "enclosed",
+        "poly": [
+          [
+            -0.6,
+            -2.02
+          ],
+          [
+            0.6,
+            -2.02
+          ],
+          [
+            0.6,
+            -1.26
+          ],
+          [
+            -0.6,
+            -1.26
+          ]
+        ],
+        "z": 0.52,
+        "clearHeight": 1.1,
+        "tieDowns": [
+          {
+            "x": -0.57,
+            "y": -1.98,
+            "z": 0.52
+          },
+          {
+            "x": 0.57,
+            "y": -1.98,
+            "z": 0.52
+          },
+          {
+            "x": -0.57,
+            "y": -1.3,
+            "z": 0.52
+          },
+          {
+            "x": 0.57,
+            "y": -1.3,
+            "z": 0.52
+          }
+        ],
+        "loose": {
+          "litres": 310,
+          "kg": 200
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_suv_4door_main_c1","anchor":{"x":0,"y":-1.635,"z":0.52},"heading":0,"access":"access.fleet_suv_4door_main_rear_doors_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":[],"draw":"inside"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_suv_4door_main_rear_doors_rear",
+            "action": "storage",
+            "label": "rear doors",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -2.02,
+              "z": 0.52
+            },
+            "reach": {
+              "x": 0,
+              "y": -2.932,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "rear_doors",
+            "width": 1.2,
+            "height": 1,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "gate"
+            ],
+            "clearAt": 1,
+            "fork": null
+          }
+        ],
+        "cutaway": {
+          "ghost": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "gate": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "shows": {
+            "loading": "hold"
+          }
+        }
+      }
+    ]
+  }
+}

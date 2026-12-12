@@ -1,0 +1,235 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.conv_box",
+  "rig": "road-fleet-kit/boxtruck-conventional/convBoxIsoRig.js",
+  "sidecar": "gameplay/vehicles/convBoxIsoRig.convBox.gameplay.json",
+  "pick": "convBox",
+  "derivedFromRigSha256": "f85f435fe703126720dd31dd5f548b798e0bf78ec0e96976548b42686d147674",
+  "cargo": {
+    "payloadKg": 8200,
+    "basis": "Proposed payload 8200 kg for balance review. Proposed loose volume 16800 L per bay. Proposed loose mass 8200 kg per bay. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          3.2
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -2.9
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_conv_box_main",
+        "floorType": "box",
+        "cover": "enclosed",
+        "poly": [
+          [
+            -1.14,
+            -5.04
+          ],
+          [
+            1.14,
+            -5.04
+          ],
+          [
+            1.14,
+            1.06
+          ],
+          [
+            -1.14,
+            1.06
+          ]
+        ],
+        "z": 1.1,
+        "clearHeight": 2.5,
+        "tieDowns": [
+          {
+            "x": -1.11,
+            "y": -5,
+            "z": 1.1
+          },
+          {
+            "x": 1.11,
+            "y": -5,
+            "z": 1.1
+          },
+          {
+            "x": -1.11,
+            "y": 1.02,
+            "z": 1.1
+          },
+          {
+            "x": 1.11,
+            "y": 1.02,
+            "z": 1.1
+          }
+        ],
+        "loose": {
+          "litres": 16800,
+          "kg": 8200
+        },
+        "palletSlots": [
+          {"id":"slot.fleet_conv_box_main_p1","anchor":{"x":-0.517,"y":-0.1385,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_l1","slot.fleet_conv_box_main_l2","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6","slot.fleet_conv_box_main_c1","slot.fleet_conv_box_main_c3","slot.fleet_conv_box_main_c5"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p2","anchor":{"x":0.517,"y":-0.1385,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_l3","slot.fleet_conv_box_main_l4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8","slot.fleet_conv_box_main_c2","slot.fleet_conv_box_main_c4","slot.fleet_conv_box_main_c6"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p3","anchor":{"x":-0.517,"y":-1.3695,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10","slot.fleet_conv_box_main_c5","slot.fleet_conv_box_main_c7","slot.fleet_conv_box_main_c9"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p4","anchor":{"x":0.517,"y":-1.3695,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12","slot.fleet_conv_box_main_c6","slot.fleet_conv_box_main_c8","slot.fleet_conv_box_main_c10"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p5","anchor":{"x":-0.517,"y":-2.6005,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14","slot.fleet_conv_box_main_c9","slot.fleet_conv_box_main_c11","slot.fleet_conv_box_main_c13"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p6","anchor":{"x":0.517,"y":-2.6005,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16","slot.fleet_conv_box_main_c10","slot.fleet_conv_box_main_c12","slot.fleet_conv_box_main_c14"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p7","anchor":{"x":-0.517,"y":-3.8315,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14","slot.fleet_conv_box_main_l17","slot.fleet_conv_box_main_l18","slot.fleet_conv_box_main_c13","slot.fleet_conv_box_main_c15","slot.fleet_conv_box_main_c17"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_p8","anchor":{"x":0.517,"y":-3.8315,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16","slot.fleet_conv_box_main_l19","slot.fleet_conv_box_main_l20","slot.fleet_conv_box_main_c14","slot.fleet_conv_box_main_c16","slot.fleet_conv_box_main_c18"],"draw":"inside"}
+        ],
+        "containerSlots": [
+          {"id":"slot.fleet_conv_box_main_h1","anchor":{"x":-0.524,"y":-0.083,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_l1","slot.fleet_conv_box_main_l2","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6","slot.fleet_conv_box_main_c1","slot.fleet_conv_box_main_c3","slot.fleet_conv_box_main_c5"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h2","anchor":{"x":0.524,"y":-0.083,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_l3","slot.fleet_conv_box_main_l4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8","slot.fleet_conv_box_main_c2","slot.fleet_conv_box_main_c4","slot.fleet_conv_box_main_c6"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h3","anchor":{"x":-0.524,"y":-1.351,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10","slot.fleet_conv_box_main_c5","slot.fleet_conv_box_main_c7","slot.fleet_conv_box_main_c9"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h4","anchor":{"x":0.524,"y":-1.351,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12","slot.fleet_conv_box_main_c6","slot.fleet_conv_box_main_c8","slot.fleet_conv_box_main_c10"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h5","anchor":{"x":-0.524,"y":-2.619,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14","slot.fleet_conv_box_main_c9","slot.fleet_conv_box_main_c11","slot.fleet_conv_box_main_c13"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h6","anchor":{"x":0.524,"y":-2.619,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16","slot.fleet_conv_box_main_c10","slot.fleet_conv_box_main_c12","slot.fleet_conv_box_main_c14"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h7","anchor":{"x":-0.524,"y":-3.887,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14","slot.fleet_conv_box_main_l17","slot.fleet_conv_box_main_l18","slot.fleet_conv_box_main_c13","slot.fleet_conv_box_main_c15","slot.fleet_conv_box_main_c17"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_h8","anchor":{"x":0.524,"y":-3.887,"z":1.1},"heading":90,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16","slot.fleet_conv_box_main_l19","slot.fleet_conv_box_main_l20","slot.fleet_conv_box_main_c14","slot.fleet_conv_box_main_c16","slot.fleet_conv_box_main_c18"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l1","anchor":{"x":-0.747,"y":0.439,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_c1","slot.fleet_conv_box_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l2","anchor":{"x":-0.249,"y":0.439,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_c1","slot.fleet_conv_box_main_c3"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l3","anchor":{"x":0.249,"y":0.439,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_c2","slot.fleet_conv_box_main_c4"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l4","anchor":{"x":0.747,"y":0.439,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_c2","slot.fleet_conv_box_main_c4"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l5","anchor":{"x":-0.747,"y":-0.773,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_c3","slot.fleet_conv_box_main_c5","slot.fleet_conv_box_main_c7"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l6","anchor":{"x":-0.249,"y":-0.773,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_c3","slot.fleet_conv_box_main_c5","slot.fleet_conv_box_main_c7"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l7","anchor":{"x":0.249,"y":-0.773,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_c4","slot.fleet_conv_box_main_c6","slot.fleet_conv_box_main_c8"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l8","anchor":{"x":0.747,"y":-0.773,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_c4","slot.fleet_conv_box_main_c6","slot.fleet_conv_box_main_c8"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l9","anchor":{"x":-0.747,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_c7","slot.fleet_conv_box_main_c9","slot.fleet_conv_box_main_c11"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l10","anchor":{"x":-0.249,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_c7","slot.fleet_conv_box_main_c9","slot.fleet_conv_box_main_c11"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l11","anchor":{"x":0.249,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_c8","slot.fleet_conv_box_main_c10","slot.fleet_conv_box_main_c12"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l12","anchor":{"x":0.747,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_c8","slot.fleet_conv_box_main_c10","slot.fleet_conv_box_main_c12"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l13","anchor":{"x":-0.747,"y":-3.197,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_c11","slot.fleet_conv_box_main_c13","slot.fleet_conv_box_main_c15"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l14","anchor":{"x":-0.249,"y":-3.197,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_c11","slot.fleet_conv_box_main_c13","slot.fleet_conv_box_main_c15"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l15","anchor":{"x":0.249,"y":-3.197,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_c12","slot.fleet_conv_box_main_c14","slot.fleet_conv_box_main_c16"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l16","anchor":{"x":0.747,"y":-3.197,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_c12","slot.fleet_conv_box_main_c14","slot.fleet_conv_box_main_c16"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l17","anchor":{"x":-0.747,"y":-4.409,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_c15","slot.fleet_conv_box_main_c17"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l18","anchor":{"x":-0.249,"y":-4.409,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_c15","slot.fleet_conv_box_main_c17"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l19","anchor":{"x":0.249,"y":-4.409,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_c16","slot.fleet_conv_box_main_c18"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_l20","anchor":{"x":0.747,"y":-4.409,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_c16","slot.fleet_conv_box_main_c18"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c1","anchor":{"x":-0.459,"y":0.463,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_l1","slot.fleet_conv_box_main_l2"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c2","anchor":{"x":0.459,"y":0.463,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_l3","slot.fleet_conv_box_main_l4"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c3","anchor":{"x":-0.459,"y":-0.149,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_l1","slot.fleet_conv_box_main_l2","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c4","anchor":{"x":0.459,"y":-0.149,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_l3","slot.fleet_conv_box_main_l4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c5","anchor":{"x":-0.459,"y":-0.761,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p1","slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_h1","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c6","anchor":{"x":0.459,"y":-0.761,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p2","slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_h2","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c7","anchor":{"x":-0.459,"y":-1.373,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_l5","slot.fleet_conv_box_main_l6","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c8","anchor":{"x":0.459,"y":-1.373,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_l7","slot.fleet_conv_box_main_l8","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c9","anchor":{"x":-0.459,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p3","slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_h3","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c10","anchor":{"x":0.459,"y":-1.985,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p4","slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_h4","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c11","anchor":{"x":-0.459,"y":-2.597,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_l9","slot.fleet_conv_box_main_l10","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c12","anchor":{"x":0.459,"y":-2.597,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_l11","slot.fleet_conv_box_main_l12","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c13","anchor":{"x":-0.459,"y":-3.209,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p5","slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h5","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c14","anchor":{"x":0.459,"y":-3.209,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p6","slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h6","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c15","anchor":{"x":-0.459,"y":-3.821,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_l13","slot.fleet_conv_box_main_l14","slot.fleet_conv_box_main_l17","slot.fleet_conv_box_main_l18"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c16","anchor":{"x":0.459,"y":-3.821,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_l15","slot.fleet_conv_box_main_l16","slot.fleet_conv_box_main_l19","slot.fleet_conv_box_main_l20"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c17","anchor":{"x":-0.459,"y":-4.433,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p7","slot.fleet_conv_box_main_h7","slot.fleet_conv_box_main_l17","slot.fleet_conv_box_main_l18"],"draw":"inside"},
+          {"id":"slot.fleet_conv_box_main_c18","anchor":{"x":0.459,"y":-4.433,"z":1.1},"heading":0,"access":"access.fleet_conv_box_main_roll_up_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_conv_box_main_p8","slot.fleet_conv_box_main_h8","slot.fleet_conv_box_main_l19","slot.fleet_conv_box_main_l20"],"draw":"inside"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_conv_box_main_roll_up_rear",
+            "action": "storage",
+            "label": "roll up",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -5.04,
+              "z": 1.1
+            },
+            "reach": {
+              "x": 0,
+              "y": -5.75,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "roll_up",
+            "width": 2.2,
+            "height": 2.3,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "rollup"
+            ],
+            "clearAt": 1,
+            "fork": {
+              "slot": "slot.fleet_conv_box_main_p1",
+              "from": {
+                "x": -0.517,
+                "y": -7.3,
+                "z": 0
+              },
+              "to": {
+                "x": -0.517,
+                "y": -4.31,
+                "z": 1.18
+              },
+              "visible_facings": [
+                "N",
+                "NE",
+                "NW"
+              ],
+              "transfer": "relay"
+            }
+          },
+          {
+            "id": "access.fleet_conv_box_main_liftgate_rear",
+            "action": "storage",
+            "label": "liftgate",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -6.52,
+              "z": 0.03
+            },
+            "reach": {
+              "x": 0,
+              "y": -7.02,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "liftgate",
+            "width": 2.16,
+            "height": 2.3,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "rollup",
+              "gate"
+            ],
+            "clearAt": 1,
+            "fork": null
+          }
+        ],
+        "cutaway": {
+          "ghost": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "gate": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "shows": {
+            "loading": "hold"
+          }
+        }
+      }
+    ]
+  }
+}
