@@ -1,0 +1,1039 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_wharf
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_wharf
+  DisplayName: the trawler wharf
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_wharf
+  Placed: 0
+  Pieces:
+  - Id: crib.rpt_head
+    Kind: setPiece
+    Owner: 
+    Kit: wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)
+    Piece: crib
+    State: 
+    At: {x: -60.796, y: -105.852}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[26,-7]'
+    - Key: rpt.sizeM
+      Value: '[12,38,6.5]'
+    - Key: rpt.note
+      Value: 'the head crib, its deck +3.4; a whole wharfRig2 module, not tiles'
+    - Key: rpt.reference
+      Value: 'the shared crib family, baked for NMC by nmc-marina-kit/checks/bake-water-side.cjs; Rice Point needs its own layout bake (12 x 38 head, deck +3.4, bed to -7)'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: crib.rpt_approach
+    Kind: setPiece
+    Owner: 
+    Kit: wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)
+    Piece: crib
+    State: 
+    At: {x: -79.616, y: -87.968}
+    Z: 3.7
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 7
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[1,0]'
+    - Key: rpt.sizeM
+      Value: '[8,38,5]'
+    - Key: rpt.note
+      Value: 'the approach crib, its deck ramping from the yard''s +4.0 to the head''s +3.4'
+    - Key: rpt.reference
+      Value: as crib.rpt_head
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.7
+  - Id: prop.rpt_bollard_face_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -62.866, y: -121.729}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,-22]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.note
+      Value: timber bollard, iron-capped, on the face every 8 m
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_bollard_face_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -59.123, y: -114.659}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,-14]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_bollard_face_3
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -55.379, y: -107.588}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,-6]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_bollard_face_4
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -51.636, y: -100.518}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,2]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 2.13
+  - Id: prop.rpt_bollard_face_5
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -47.893, y: -93.448}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,10]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_bollard_end_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -71.267, y: -121.355}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[24,-25.6]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.note
+      Value: 'on the end; the package calls the two end bollards rotted stumps on an unused wharf'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.345
+  - Id: prop.rpt_bollard_end_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: bollard
+    State: 
+    At: {x: -65.964, y: -124.162}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[30,-25.6]'
+    - Key: rpt.sizeM
+      Value: '[0.4,0.4,0.7]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: ladder.rpt_face_north
+    Kind: setPiece
+    Owner: 
+    Kit: wharf-fender-kit
+    Piece: prop.wharf_ladder_nmc
+    State: 
+    At: {x: -49.411, y: -97.17}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[32,6]'
+    - Key: rpt.sizeM
+      Value: '[0.6,0.3,6.2]'
+    - Key: rpt.reference
+      Value: 'Art/Sprites (SetPiece_wharfLadderNmc): drawn for a +3.4 deck and the 0 +/- 2.2 tide, which Rice Point shares'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -2.523
+  - Id: ladder.rpt_face_south
+    Kind: setPiece
+    Owner: 
+    Kit: wharf-fender-kit
+    Piece: prop.wharf_ladder_nmc
+    State: 
+    At: {x: -60.641, y: -118.381}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[32,-18]'
+    - Key: rpt.sizeM
+      Value: '[0.6,0.3,6.2]'
+    - Key: rpt.reference
+      Value: as ladder.rpt_face_north
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -1.007
+  - Id: ladder.rpt_end
+    Kind: setPiece
+    Owner: 
+    Kit: wharf-fender-kit
+    Piece: prop.wharf_ladder_nmc
+    State: 
+    At: {x: -69.687, y: -122.644}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[26,-26]'
+    - Key: rpt.sizeM
+      Value: '[0.6,0.3,6.2]'
+    - Key: rpt.reference
+      Value: as ladder.rpt_face_north
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -2.428
+  - Id: ladder.rpt_inner
+    Kind: setPiece
+    Owner: 
+    Kit: wharf-fender-kit
+    Piece: prop.wharf_ladder_nmc
+    State: 
+    At: {x: -69.842, y: -110.115}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 1
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[20,-15]'
+    - Key: rpt.sizeM
+      Value: '[0.6,0.3,6.2]'
+    - Key: rpt.reference
+      Value: as ladder.rpt_face_north
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -1.688
+  - Id: prop.rpt_wharf_lamp_1
+    Kind: setPiece
+    Owner: 
+    Kit: fuelStopRig (pass 6)
+    Piece: lampPole
+    State: 
+    At: {x: -78.628, y: -83.965}
+    Z: 3.716
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[0,4]'
+    - Key: rpt.reference
+      Value: SetPiece_lampPole, as the NMC wharf uses it
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 0.618
+  - Id: prop.rpt_wharf_lamp_2
+    Kind: setPiece
+    Owner: 
+    Kit: fuelStopRig (pass 6)
+    Piece: lampPole
+    State: 
+    At: {x: -65.579, y: -99.925}
+    Z: 3.416
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[19,-4]'
+    - Key: rpt.reference
+      Value: SetPiece_lampPole
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -1.571
+  - Id: prop.rpt_wharf_lamp_3
+    Kind: setPiece
+    Owner: 
+    Kit: fuelStopRig (pass 6)
+    Piece: lampPole
+    State: 
+    At: {x: -64.332, y: -123.216}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31,-24]'
+    - Key: rpt.reference
+      Value: SetPiece_lampPole
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_derrick
+    Kind: setPiece
+    Owner: 
+    Kit: nmcSetPieces
+    Piece: wharfCrane
+    State: 
+    At: {x: -58.135, y: -110.656}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[30.6,-10]'
+    - Key: rpt.note
+      Value: lifts the catch out of the hold at the face
+    - Key: rpt.reference
+      Value: 'the NMC wharf crane (nmc-set-pieces-kit); its jib swings over the berth'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: shed.rpt_head_shed
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: gearStore
+    State: 
+    At: {x: -53.544, y: -92.153}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[26,8.5]'
+    - Key: rpt.sizeM
+      Value: '[6,5,4.2]'
+    - Key: rpt.note
+      Value: 'the head shed rebuilt as the wharf''s gear store; a word sign on its face wall, two gooseneck lamps, single-pane windows'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: structure.rpt_ice_house
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: iceHouse
+    State: 
+    At: {x: -58.665, y: -100.757}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[25.5,-1.5]'
+    - Key: rpt.sizeM
+      Value: '[7,7,7.5]'
+    - Key: rpt.note
+      Value: 'the ice house: a flake-ice plant over an insulated bin, its chute to the face; a word sign on the face wall'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_ice_chute
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: iceChute
+    State: 
+    At: {x: -55.572, y: -102.395}
+    Z: 7.9
+    StandsOn: mount
+    MountHost: structure.rpt_ice_house
+    MountAnchor: chute
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[29,-1.5]'
+    - Key: rpt.sizeM
+      Value: '[0.7,5,0.7]'
+    - Key: rpt.note
+      Value: 'a hinged steel chute from the ice house''s face wall, 4.5 m over the deck, out over the hold of a boat at the face'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_totes_1
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: toteStack
+    State: 
+    At: {x: -62.252, y: -110.739}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[27,-12]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_totes_2
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: toteStack
+    State: 
+    At: {x: -64.748, y: -112.247}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[25.5,-14.5]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_totes_3
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: toteStack
+    State: 
+    At: {x: -63.682, y: -114.508}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[27.5,-16]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_fish_boxes
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: crateStack
+    State: 
+    At: {x: -68.595, y: -114.17}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[23,-18]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_trawl_doors
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: trawlDoor
+    State: 
+    At: {x: -71.376, y: -118.355}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[22.5,-23]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_head_net_pile
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netPile
+    State: 
+    At: {x: -58.275, y: -93.609}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[22.5,5]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_fuel_bowser
+    Kind: setPiece
+    Owner: 
+    Kit: fuel-storage-kit
+    Piece: pump_sSingle_diesel
+    State: 
+    At: {x: -64.254, y: -119.863}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[29.5,-21]'
+    - Key: rpt.reference
+      Value: 'Art/Sprites/FuelStorage; the hose is drawn at runtime'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_water_standpipe
+    Kind: setPiece
+    Owner: 
+    Kit: Utility
+    Piece: standpipe
+    State: 
+    At: {x: -51.522, y: -99.447}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.2,3]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Utility
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: gull.rpt_wharf_gull_1
+    Kind: gull
+    Owner: 
+    Kit: seagull
+    Piece: perch
+    State: 
+    At: {x: -55.379, y: -107.588}
+    Z: 4.1
+    StandsOn: mount
+    MountHost: prop.rpt_bollard_face_3
+    MountAnchor: top
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[31.6,-6]'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: gull.rpt_wharf_gull_2
+    Kind: gull
+    Owner: 
+    Kit: seagull
+    Piece: perch
+    State: 
+    At: {x: -63.968, y: -117.185}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[28.5,-18.5]'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: boat.rpt_face_trawler
+    Kind: boat
+    Owner: trawler lane (Data/Trawlers/RicePointFaceTrawlDay.asset)
+    Kit: 'trawler (the trawler lane''s)'
+    Piece: berth.rpt_trawler_face
+    State: 
+    At: {x: -50.191, y: -111.467}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[38,-7]'
+    - Key: rpt.note
+      Value: 'the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here'
+    - Key: rpt.group
+      Value: owned
+    - Key: rpt.groundZ
+      Value: -7
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

@@ -1,0 +1,355 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_point_ledges
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_point_ledges
+  DisplayName: the point at spring low
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_point_ledges
+  Placed: 0
+  Pieces:
+  - Id: structure.rpt_point_house
+    Kind: building
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: pointHouse
+    State: 
+    At: {x: -165, y: -78}
+    Z: 4.9
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[10,8,7.5]'
+    - Key: rpt.note
+      Value: 'a storey-and-a-half house on the point''s bank top, its front to the ledges; the home for sale (Data/Homes/RicePointPointHouse.asset names it); a residence: kitchen and bathroom'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: 4.9
+  - Id: prop.rpt_point_house_clothesline
+    Kind: setPiece
+    Owner: 
+    Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline
+    Piece: clothesline
+    State: 
+    At: {x: -156, y: -80}
+    Z: 5.035
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: the NMC shore lane clothesline
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.035
+  - Id: prop.rpt_point_house_wood
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: woodStack
+    State: 
+    At: {x: -172.5, y: -75}
+    Z: 4.735
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4.735
+  - Id: prop.rpt_point_bench
+    Kind: setPiece
+    Owner: 
+    Kit: NmcSetPieces 1.4.0, bench
+    Piece: bench
+    State: 
+    At: {x: -148, y: -99}
+    Z: 4.857
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.note
+      Value: on the bank top above the round-the-point path, looking over the ledges
+    - Key: rpt.reference
+      Value: the NMC set-pieces bench
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4.857
+  - Id: rock.rpt_ledge_rock_1
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: skerry
+    State: 
+    At: {x: -118, y: -146}
+    Z: -0.641
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.641
+  - Id: rock.rpt_ledge_rock_2
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: slab
+    State: 
+    At: {x: -130, y: -142}
+    Z: -0.634
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.634
+  - Id: rock.rpt_ledge_rock_3
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: knuckle
+    State: 
+    At: {x: -142, y: -138}
+    Z: -0.747
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.747
+  - Id: rock.rpt_ledge_rock_4
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: rock
+    State: 
+    At: {x: -150, y: -128}
+    Z: -0.625
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.625
+  - Id: rock.rpt_ledge_rock_5
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: slab
+    State: 
+    At: {x: -165, y: -118}
+    Z: -0.66
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.66
+  - Id: rock.rpt_ledge_rock_6
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: rock
+    State: 
+    At: {x: -180, y: -106}
+    Z: -0.457
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.457
+  - Id: gull.rpt_ledge_gull
+    Kind: gull
+    Owner: 
+    Kit: seagull
+    Piece: perch
+    State: 
+    At: {x: -125, y: -148}
+    Z: -0.783
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.783
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

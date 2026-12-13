@@ -1,0 +1,347 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_fish_landing
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_fish_landing
+  DisplayName: the fish landing
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_fish_landing
+  Placed: 0
+  Pieces:
+  - Id: structure.rpt_truck_dock
+    Kind: setPiece
+    Owner: 
+    Kit: RptLanding (rice-point-kit)
+    Piece: truckDock
+    State: 
+    At: {x: -120.817, y: -80.299}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 7
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-39,-12.5]'
+    - Key: rpt.sizeM
+      Value: '[6,7,1.2]'
+    - Key: rpt.note
+      Value: 'a timber loading platform at truck-bed height, rubbing strip and two steps; the reefer backs to it'
+    - Key: rpt.group
+      Value: B
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: structure.rpt_time_clock
+    Kind: building
+    Owner: 
+    Kit: RptLanding (rice-point-kit)
+    Piece: timeClockShed
+    State: 
+    At: {x: -119.486, y: -73.083}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-41.2,-5.5]'
+    - Key: rpt.sizeM
+      Value: '[1.8,1.5,2.6]'
+    - Key: rpt.note
+      Value: 'a booth for the crew''s punch clock, one window'
+    - Key: rpt.group
+      Value: B
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: vehicle.rpt_landing_dually
+    Kind: vehicle
+    Owner: 
+    Kit: VehicleIso (Art/vehicleIsoRig.js), its dually3500
+    Piece: VehicleIso
+    State: 
+    At: {x: -117.074, y: -73.229}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 7
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-39,-4.5]'
+    - Key: rpt.note
+      Value: backed to the dock, nose to the turning circle
+    - Key: rpt.reference
+      Value: 'vehicle.dually_3500 (owner ruling 2026-11-12: the truck run to the NMC plant); a mesh rig with no sprite yet, baked in group B'
+    - Key: rpt.group
+      Value: B
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: vehicle.rpt_landing_forklift
+    Kind: vehicle
+    Owner: 
+    Kit: shipyardRig2 (forklift)
+    Piece: forklift
+    State: 
+    At: {x: -106.286, y: -80.637}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-26,-6]'
+    - Key: rpt.reference
+      Value: 'the shipyard rig''s forklift, a rig with no sprite yet, baked in group B'
+    - Key: rpt.group
+      Value: B
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_landing_pallet_1
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: pallet
+    State: 
+    At: {x: -118.451, y: -84.381}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-35,-15]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_landing_pallet_2
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: pallet
+    State: 
+    At: {x: -117.516, y: -82.613}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-35,-13]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_landing_totes
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: toteStack
+    State: 
+    At: {x: -114.786, y: -80.663}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-33.5,-10]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_landing_scale
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: weighScale
+    State: 
+    At: {x: -97.349, y: -73.375}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-21.5,4.6]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_landing_lamp
+    Kind: setPiece
+    Owner: 
+    Kit: fuelStopRig (pass 6)
+    Piece: lampPole
+    State: 
+    At: {x: -114.916, y: -86.252}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-31,-15]'
+    - Key: rpt.reference
+      Value: SetPiece_lampPole
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: gull.rpt_landing_gull
+    Kind: gull
+    Owner: 
+    Kit: seagull
+    Piece: perch
+    State: 
+    At: {x: -113.876, y: -80.014}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-33,-9]'
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

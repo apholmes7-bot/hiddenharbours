@@ -1,0 +1,387 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_beached_trawler
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_beached_trawler
+  DisplayName: the beached trawler
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_beached_trawler
+  Placed: 0
+  Pieces:
+  - Id: wreck.rpt_stern_trawler
+    Kind: boat
+    Owner: RicePointWrecks (Data/Wrecks/RicePointSternTrawler.asset)
+    Kit: sternTrawlerIsoRig
+    Piece: Boats/SternTrawler.asset
+    State: 
+    At: {x: -120, y: -124}
+    Z: 0.934
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.note
+      Value: 'already in RicePoint.unity from its WreckDef (heading 85, heel -65); never placed again. A wrecked paint scheme exists (SternTrawlerIso_Wrecked.asset) though the WreckDef''s Paint is empty'
+    - Key: rpt.group
+      Value: owned
+    - Key: rpt.groundZ
+      Value: 0.934
+  - Id: prop.rpt_wreck_plate_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptShore (rice-point-kit)
+    Piece: rustedPlate
+    State: 
+    At: {x: -113, y: -127}
+    Z: 0.359
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[1.6,1,0.1]'
+    - Key: rpt.note
+      Value: a sheet of hull plate torn off, rust on old red paint
+    - Key: rpt.group
+      Value: C
+    - Key: rpt.groundZ
+      Value: 0.359
+  - Id: prop.rpt_wreck_plate_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptShore (rice-point-kit)
+    Piece: rustedPlate
+    State: 
+    At: {x: -127, y: -120}
+    Z: 1.158
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[1.6,1,0.1]'
+    - Key: rpt.group
+      Value: C
+    - Key: rpt.groundZ
+      Value: 1.158
+  - Id: prop.rpt_wreck_cable
+    Kind: setPiece
+    Owner: 
+    Kit: RptShore (rice-point-kit)
+    Piece: wireCable
+    State: 
+    At: {x: -116, y: -131}
+    Z: -0.013
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[3,1.5,0.2]'
+    - Key: rpt.note
+      Value: a loop of rusted trawl warp half in the sand
+    - Key: rpt.group
+      Value: C
+    - Key: rpt.groundZ
+      Value: -0.013
+  - Id: prop.rpt_wreck_lifebuoy
+    Kind: setPiece
+    Owner: 
+    Kit: RptShore (rice-point-kit)
+    Piece: lifebuoy
+    State: 
+    At: {x: -131, y: -126}
+    Z: 0.069
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[0.75,0.75,0.12]'
+    - Key: rpt.note
+      Value: 'the trawler''s ring, faded, rope gone, the name worn off'
+    - Key: rpt.group
+      Value: C
+    - Key: rpt.groundZ
+      Value: 0.069
+  - Id: prop.rpt_wreck_rope
+    Kind: setPiece
+    Owner: 
+    Kit: shoreFinds
+    Piece: RopeScrap
+    State: 
+    At: {x: -109, y: -123}
+    Z: 0.725
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: FindsIso shore finds
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 0.725
+  - Id: prop.rpt_wreck_float
+    Kind: setPiece
+    Owner: 
+    Kit: shoreFinds
+    Piece: NetFloat
+    State: 
+    At: {x: -124, y: -132}
+    Z: -0.139
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: FindsIso shore finds
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.139
+  - Id: prop.rpt_wreck_driftwood
+    Kind: setPiece
+    Owner: 
+    Kit: shoreFinds
+    Piece: Driftwood
+    State: 
+    At: {x: -133, y: -116}
+    Z: 1.284
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: FindsIso shore finds
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 1.284
+  - Id: rock.rpt_wreck_rock_1
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: knuckle
+    State: 
+    At: {x: -106, y: -132}
+    Z: -0.253
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.253
+  - Id: rock.rpt_wreck_rock_2
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: slab
+    State: 
+    At: {x: -137, y: -130}
+    Z: -0.259
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.259
+  - Id: rock.rpt_wreck_rock_3
+    Kind: rock
+    Owner: 
+    Kit: pxRockIso3
+    Piece: rock
+    State: 
+    At: {x: -112, y: -137}
+    Z: -0.335
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.reference
+      Value: Art/Sprites/Shore/RockPx
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: -0.335
+  - Id: gull.rpt_wreck_gull
+    Kind: gull
+    Owner: 
+    Kit: seagull
+    Piece: perch
+    State: 
+    At: {x: -123, y: -127}
+    Z: 0.375
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 0.375
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

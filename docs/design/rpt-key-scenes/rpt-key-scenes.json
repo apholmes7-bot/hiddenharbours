@@ -1,0 +1,163 @@
+{
+  "schema": "hidden-harbours/rpt-key-scene-plan@1",
+  "about": "Rice Point's key scenes and every row in them, the source write-records.cjs writes the KeySceneDef records from. Every row is unplaced: a row says what stands where and how big, the placement step puts it in the scene. A row's place is region metres (at) or the wharf's own frame (uv: u out from the shore east-south-east, v along it north-north-east, from the ground package's wharf.frame). Heights are read by the script, never typed: ground rows off the height raster, deck rows off the wharf deck, mount rows from the host anchor given here.",
+  "legend": {
+    "group": "A wharf and harbour works, B landing and trucks, C the shore, D the road and houses, E the point: the pull request that draws the piece. ref: the piece already exists, the row names where. owned: another lane's piece, shown so the scene reads whole; not drawn or placed here.",
+    "size": "metres [width across the front, depth front to back, height to the top]",
+    "dir": "the kit's facing: 0 N, then counterclockwise (2 W, 4 S, 5 SE, 6 E, 7 NE). The wharf frame sits 28 degrees off the grid: its face looks to bearing 118 (nearest SE, dir 5) and the approach runs to bearing 28 (nearest NE, dir 7). Pieces drawn for Rice Point are drawn square to the wharf frame, not to the nearest of eight."
+  },
+  "scenes": [
+    {
+      "id": "keyscene.rpt_wharf",
+      "name": "the trawler wharf",
+      "box": [-100, -36, -134, -72],
+      "rows": [
+        { "id": "crib.rpt_head", "kind": "setPiece", "group": "ref", "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)", "piece": "crib", "uv": [26, -7], "standsOn": "deck", "dir": 5, "size": [12, 38, 6.5], "ref": "the shared crib family, baked for NMC by nmc-marina-kit/checks/bake-water-side.cjs; Rice Point needs its own layout bake (12 x 38 head, deck +3.4, bed to -7)", "note": "the head crib, its deck +3.4; a whole wharfRig2 module, not tiles" },
+        { "id": "crib.rpt_approach", "kind": "setPiece", "group": "ref", "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)", "piece": "crib", "uv": [1, 0], "standsOn": "deck", "dir": 7, "size": [8, 38, 5], "ref": "as crib.rpt_head", "note": "the approach crib, its deck ramping from the yard's +4.0 to the head's +3.4" },
+        { "id": "prop.rpt_bollard_face_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [31.6, -22], "standsOn": "deck", "size": [0.4, 0.4, 0.7], "note": "timber bollard, iron-capped, on the face every 8 m" },
+        { "id": "prop.rpt_bollard_face_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [31.6, -14], "standsOn": "deck", "size": [0.4, 0.4, 0.7] },
+        { "id": "prop.rpt_bollard_face_3", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [31.6, -6], "standsOn": "deck", "size": [0.4, 0.4, 0.7] },
+        { "id": "prop.rpt_bollard_face_4", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [31.6, 2], "standsOn": "deck", "size": [0.4, 0.4, 0.7] },
+        { "id": "prop.rpt_bollard_face_5", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [31.6, 10], "standsOn": "deck", "size": [0.4, 0.4, 0.7] },
+        { "id": "prop.rpt_bollard_end_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [24, -25.6], "standsOn": "deck", "size": [0.4, 0.4, 0.7], "note": "on the end; the package calls the two end bollards rotted stumps on an unused wharf" },
+        { "id": "prop.rpt_bollard_end_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "bollard", "uv": [30, -25.6], "standsOn": "deck", "size": [0.4, 0.4, 0.7] },
+        { "id": "ladder.rpt_face_north", "kind": "setPiece", "group": "ref", "kit": "wharf-fender-kit", "piece": "prop.wharf_ladder_nmc", "uv": [32, 6], "standsOn": "deck", "dir": 5, "size": [0.6, 0.3, 6.2], "ref": "Art/Sprites (SetPiece_wharfLadderNmc): drawn for a +3.4 deck and the 0 +/- 2.2 tide, which Rice Point shares" },
+        { "id": "ladder.rpt_face_south", "kind": "setPiece", "group": "ref", "kit": "wharf-fender-kit", "piece": "prop.wharf_ladder_nmc", "uv": [32, -18], "standsOn": "deck", "dir": 5, "size": [0.6, 0.3, 6.2], "ref": "as ladder.rpt_face_north" },
+        { "id": "ladder.rpt_end", "kind": "setPiece", "group": "ref", "kit": "wharf-fender-kit", "piece": "prop.wharf_ladder_nmc", "uv": [26, -26], "standsOn": "deck", "dir": 3, "size": [0.6, 0.3, 6.2], "ref": "as ladder.rpt_face_north" },
+        { "id": "ladder.rpt_inner", "kind": "setPiece", "group": "ref", "kit": "wharf-fender-kit", "piece": "prop.wharf_ladder_nmc", "uv": [20, -15], "standsOn": "deck", "dir": 1, "size": [0.6, 0.3, 6.2], "ref": "as ladder.rpt_face_north" },
+        { "id": "prop.rpt_wharf_lamp_1", "kind": "setPiece", "group": "ref", "kit": "fuelStopRig (pass 6)", "piece": "lampPole", "uv": [0, 4], "standsOn": "deck", "ref": "SetPiece_lampPole, as the NMC wharf uses it" },
+        { "id": "prop.rpt_wharf_lamp_2", "kind": "setPiece", "group": "ref", "kit": "fuelStopRig (pass 6)", "piece": "lampPole", "uv": [19, -4], "standsOn": "deck", "ref": "SetPiece_lampPole" },
+        { "id": "prop.rpt_wharf_lamp_3", "kind": "setPiece", "group": "ref", "kit": "fuelStopRig (pass 6)", "piece": "lampPole", "uv": [31, -24], "standsOn": "deck", "ref": "SetPiece_lampPole" },
+        { "id": "prop.rpt_head_derrick", "kind": "setPiece", "group": "ref", "kit": "nmcSetPieces", "piece": "wharfCrane", "uv": [30.6, -10], "standsOn": "deck", "dir": 5, "ref": "the NMC wharf crane (nmc-set-pieces-kit); its jib swings over the berth", "note": "lifts the catch out of the hold at the face" },
+        { "id": "shed.rpt_head_shed", "kind": "building", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "gearStore", "uv": [26, 8.5], "standsOn": "deck", "dir": 5, "size": [6, 5, 4.2], "note": "the head shed rebuilt as the wharf's gear store; a word sign on its face wall, two gooseneck lamps, single-pane windows", "sign": "GEAR STORE" },
+        { "id": "structure.rpt_ice_house", "kind": "building", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "iceHouse", "uv": [25.5, -1.5], "standsOn": "deck", "dir": 5, "size": [7, 7, 7.5], "note": "the ice house: a flake-ice plant over an insulated bin, its chute to the face; a word sign on the face wall", "sign": "ICE" },
+        { "id": "prop.rpt_ice_chute", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "iceChute", "uv": [29, -1.5], "standsOn": "mount", "host": "structure.rpt_ice_house", "anchor": "chute", "anchorZ": 7.9, "dir": 5, "size": [0.7, 5, 0.7], "note": "a hinged steel chute from the ice house's face wall, 4.5 m over the deck, out over the hold of a boat at the face" },
+        { "id": "prop.rpt_head_totes_1", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "toteStack", "uv": [27, -12], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_head_totes_2", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "toteStack", "uv": [25.5, -14.5], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_head_totes_3", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "toteStack", "uv": [27.5, -16], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_head_fish_boxes", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "crateStack", "uv": [23, -18], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_head_trawl_doors", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "trawlDoor", "uv": [22.5, -23], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_head_net_pile", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "netPile", "uv": [22.5, 5], "standsOn": "deck", "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_fuel_bowser", "kind": "setPiece", "group": "ref", "kit": "fuel-storage-kit", "piece": "pump_sSingle_diesel", "uv": [29.5, -21], "standsOn": "deck", "dir": 5, "ref": "Art/Sprites/FuelStorage; the hose is drawn at runtime" },
+        { "id": "prop.rpt_water_standpipe", "kind": "setPiece", "group": "ref", "kit": "Utility", "piece": "standpipe", "uv": [31.2, 3], "standsOn": "deck", "ref": "Art/Sprites/Utility" },
+        { "id": "gull.rpt_wharf_gull_1", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [31.6, -6], "standsOn": "mount", "host": "prop.rpt_bollard_face_3", "anchor": "top", "anchorZ": 4.1 },
+        { "id": "gull.rpt_wharf_gull_2", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [28.5, -18.5], "standsOn": "deck" },
+        { "id": "boat.rpt_face_trawler", "kind": "boat", "group": "owned", "owner": "trawler lane (Data/Trawlers/RicePointFaceTrawlDay.asset)", "kit": "trawler (the trawler lane's)", "piece": "berth.rpt_trawler_face", "uv": [38, -7], "standsOn": "water", "dir": 5, "note": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here" }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_harbour_works",
+      "name": "the harbour works",
+      "box": [-142, -88, -100, -50],
+      "rows": [
+        { "id": "shed.rpt_store", "kind": "building", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "harbourOffice", "uv": [-28, -12], "dir": 7, "size": [12, 8, 5.5], "note": "the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night", "sign": "HARBOUR OFFICE" },
+        { "id": "structure.rpt_net_loft", "kind": "building", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "netLoft", "uv": [-55, -3], "dir": 6, "size": [8, 14, 8.5], "note": "two storeys: a gear store below, a loft above for mending trawl nets, a loading door and beam in the gable; proposed on the shed pad (the package's stage-3 cold store site)", "sign": "NET LOFT" },
+        { "id": "structure.rpt_weigh_shed", "kind": "building", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "weighShed", "uv": [-20.2, 7.75], "dir": 6, "size": [3.6, 4.4, 3.4], "note": "a small shed over the platform scale where the catch is weighed before the truck", "sign": "WEIGH SCALE" },
+        { "id": "prop.rpt_net_rack_1", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "netFrame", "uv": [-47, -8], "ref": "Art/Sprites/Wharf/Decor (the mending rack)" },
+        { "id": "prop.rpt_net_rack_2", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "netFrame", "uv": [-47, -3], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_yard_net_pile", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "netPile", "uv": [-46, 2], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_yard_trawl_doors", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "trawlDoor", "uv": [-45, 6.5], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_net_reel", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "netReel", "uv": [-49, -13], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_wire_reel_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "wireReel", "uv": [-49, 6], "size": [1.4, 1.0, 1.4], "note": "a timber drum of trawl warp on its side" },
+        { "id": "prop.rpt_wire_reel_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "wireReel", "uv": [-47.5, 8.5], "size": [1.4, 1.0, 1.4] },
+        { "id": "prop.rpt_yard_wood_stack", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "woodStack", "uv": [-36, -18], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_office_bench", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "bench", "uv": [-24, -7.2], "dir": 7, "ref": "Art/Sprites/Wharf/Decor" }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_fish_landing",
+      "name": "the fish landing",
+      "box": [-128, -86, -96, -52],
+      "rows": [
+        { "id": "structure.rpt_truck_dock", "kind": "setPiece", "group": "B", "kit": "RptLanding (rice-point-kit)", "piece": "truckDock", "uv": [-39, -12.5], "dir": 7, "size": [6, 7, 1.2], "note": "a timber loading platform at truck-bed height, rubbing strip and two steps; the reefer backs to it" },
+        { "id": "structure.rpt_time_clock", "kind": "building", "group": "B", "kit": "RptLanding (rice-point-kit)", "piece": "timeClockShed", "uv": [-41.2, -5.5], "dir": 6, "size": [1.8, 1.5, 2.6], "note": "a booth for the crew's punch clock, one window" },
+        { "id": "vehicle.rpt_landing_dually", "kind": "vehicle", "group": "B", "kit": "VehicleIso (Art/vehicleIsoRig.js), its dually3500", "piece": "VehicleIso", "uv": [-39, -4.5], "dir": 7, "ref": "vehicle.dually_3500 (owner ruling 2026-11-12: the truck run to the NMC plant); a mesh rig with no sprite yet, baked in group B", "note": "backed to the dock, nose to the turning circle" },
+        { "id": "vehicle.rpt_landing_forklift", "kind": "vehicle", "group": "B", "kit": "shipyardRig2 (forklift)", "piece": "forklift", "uv": [-26, -6], "dir": 5, "ref": "the shipyard rig's forklift, a rig with no sprite yet, baked in group B" },
+        { "id": "prop.rpt_landing_pallet_1", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "pallet", "uv": [-35, -15], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_landing_pallet_2", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "pallet", "uv": [-35, -13], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_landing_totes", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "toteStack", "uv": [-33.5, -10], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_landing_scale", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "weighScale", "uv": [-21.5, 4.6], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_landing_lamp", "kind": "setPiece", "group": "ref", "kit": "fuelStopRig (pass 6)", "piece": "lampPole", "uv": [-31, -15], "ref": "SetPiece_lampPole" },
+        { "id": "gull.rpt_landing_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [-33, -9], "standsOn": "ground" }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_beached_trawler",
+      "name": "the beached trawler",
+      "box": [-150, -95, -140, -108],
+      "rows": [
+        { "id": "wreck.rpt_stern_trawler", "kind": "boat", "group": "owned", "owner": "RicePointWrecks (Data/Wrecks/RicePointSternTrawler.asset)", "kit": "sternTrawlerIsoRig", "piece": "Boats/SternTrawler.asset", "at": [-120, -124], "dir": 6, "note": "already in RicePoint.unity from its WreckDef (heading 85, heel -65); never placed again. A wrecked paint scheme exists (SternTrawlerIso_Wrecked.asset) though the WreckDef's Paint is empty" },
+        { "id": "prop.rpt_wreck_plate_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "rustedPlate", "at": [-113, -127], "size": [1.6, 1.0, 0.1], "note": "a sheet of hull plate torn off, rust on old red paint" },
+        { "id": "prop.rpt_wreck_plate_2", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "rustedPlate", "at": [-127, -120], "dir": 2, "size": [1.6, 1.0, 0.1] },
+        { "id": "prop.rpt_wreck_cable", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wireCable", "at": [-116, -131], "size": [3, 1.5, 0.2], "note": "a loop of rusted trawl warp half in the sand" },
+        { "id": "prop.rpt_wreck_lifebuoy", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "lifebuoy", "at": [-131, -126], "size": [0.75, 0.75, 0.12], "note": "the trawler's ring, faded, rope gone, the name worn off" },
+        { "id": "prop.rpt_wreck_rope", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "RopeScrap", "at": [-109, -123], "ref": "FindsIso shore finds" },
+        { "id": "prop.rpt_wreck_float", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "NetFloat", "at": [-124, -132], "ref": "FindsIso shore finds" },
+        { "id": "prop.rpt_wreck_driftwood", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "Driftwood", "at": [-133, -116], "ref": "FindsIso shore finds" },
+        { "id": "rock.rpt_wreck_rock_1", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "knuckle", "at": [-106, -132], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_wreck_rock_2", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "slab", "at": [-137, -130], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_wreck_rock_3", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-112, -137], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "gull.rpt_wreck_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-123, -127] }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_cove_marsh",
+      "name": "the cove head",
+      "box": [-60, 30, -60, 15],
+      "rows": [
+        { "id": "plant.rpt_marsh_cordgrass_1", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Cordgrass", "at": [-32, -36.6], "ref": "Art/Sprites/Shore/Plants", "note": "the low marsh edge" },
+        { "id": "plant.rpt_marsh_cordgrass_2", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Cordgrass", "at": [-8.7, -30.7], "ref": "Art/Sprites/Shore/Plants" },
+        { "id": "plant.rpt_marsh_cordgrass_3", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Cordgrass", "at": [5.3, -25], "ref": "Art/Sprites/Shore/Plants" },
+        { "id": "plant.rpt_marsh_hay_1", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "SaltmeadowHay", "at": [-25.1, -27.9], "ref": "Art/Sprites/Shore/Plants", "note": "the high marsh platform" },
+        { "id": "plant.rpt_marsh_hay_2", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "SaltmeadowHay", "at": [-5.1, -21.4], "ref": "Art/Sprites/Shore/Plants" },
+        { "id": "plant.rpt_marsh_rush_1", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "BlackRush", "at": [-32.3, -24.6], "ref": "Art/Sprites/Shore/Plants", "note": "the marsh's upper edge" },
+        { "id": "plant.rpt_marsh_rush_2", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "BlackRush", "at": [-9.3, -17.6], "ref": "Art/Sprites/Shore/Plants" },
+        { "id": "plant.rpt_marsh_glasswort", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Glasswort", "at": [-16, -27], "ref": "Art/Sprites/Shore/Plants", "note": "in the panne" },
+        { "id": "plant.rpt_marsh_threesquare", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Threesquare", "at": [-39.7, -31.3], "ref": "Art/Sprites/Shore/Plants" },
+        { "id": "plant.rpt_marsh_cattail", "kind": "plant", "group": "ref", "kit": "shorePlantRig", "piece": "Cattail", "at": [8, -6], "ref": "Art/Sprites/Shore/Plants", "note": "on the brook bank above the marsh, where the water is fresh" },
+        { "id": "prop.rpt_marsh_driftwood_1", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "Driftwood", "at": [-20, -18.5], "ref": "FindsIso shore finds", "note": "on the spring wrack line" },
+        { "id": "prop.rpt_marsh_driftwood_2", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "Driftwood", "at": [-36, -27], "ref": "FindsIso shore finds" },
+        { "id": "prop.rpt_marsh_trap_lath", "kind": "setPiece", "group": "ref", "kit": "shoreFinds", "piece": "TrapLath", "at": [-2, -19.5], "ref": "FindsIso shore finds" }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_road_in",
+      "name": "the road in",
+      "box": [-100, 310, -70, 50],
+      "rows": [
+        { "id": "structure.rpt_strand_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "strandHouse", "at": [300, -62], "dir": 4, "size": [12, 8, 7.5], "note": "a storey-and-a-half Cape, white shingles, a glassed porch to the south; a residence: kitchen and bathroom (kitchen window by the back door, a small bathroom window, a plumbing vent through the roof)" },
+        { "id": "prop.rpt_strand_house_mailbox", "kind": "setPiece", "group": "ref", "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox", "piece": "mailbox", "at": [302, -51], "ref": "the NMC mailbox" },
+        { "id": "prop.rpt_strand_house_fence", "kind": "setPiece", "group": "ref", "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence", "piece": "picketFence", "at": [300, -67.5], "ref": "the NMC shore lane picket fence" },
+        { "id": "prop.rpt_strand_house_clothesline", "kind": "setPiece", "group": "ref", "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline", "piece": "clothesline", "at": [310, -64], "ref": "the NMC shore lane clothesline" },
+        { "id": "structure.rpt_cove_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "coveHouse", "at": [140, -44], "dir": 4, "size": [9, 7, 5], "note": "a small bungalow with a deck over the cove; a residence: kitchen and bathroom" },
+        { "id": "prop.rpt_cove_house_mailbox", "kind": "setPiece", "group": "ref", "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox", "piece": "mailbox", "at": [142, -19.8], "ref": "the NMC mailbox" },
+        { "id": "prop.rpt_cove_house_wood", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "woodStack", "at": [147, -42], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "structure.rpt_brook_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "brookHouse", "at": [78, 42], "dir": 2, "size": [10, 7, 7.5], "note": "a storey-and-a-half house, its door to the brook's wood; a residence: kitchen and bathroom" },
+        { "id": "prop.rpt_brook_house_mailbox", "kind": "setPiece", "group": "ref", "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox", "piece": "mailbox", "at": [73, 8], "ref": "the NMC mailbox" },
+        { "id": "prop.rpt_brook_house_garden", "kind": "setPiece", "group": "ref", "kit": "yardIso", "piece": "vegRows", "at": [88, 42], "ref": "the yard kit's vegetable rows" },
+        { "id": "structure.rpt_marsh_cottage", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "marshCottage", "at": [-40, -2], "dir": 4, "size": [8, 6, 6], "note": "a fisherman's cottage, shingled, its back to the road, its window over the marsh; a residence: kitchen and bathroom" },
+        { "id": "prop.rpt_marsh_cottage_mailbox", "kind": "setPiece", "group": "ref", "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox", "piece": "mailbox", "at": [-38, 7.2], "ref": "the NMC mailbox" },
+        { "id": "prop.rpt_marsh_cottage_clothesline", "kind": "setPiece", "group": "ref", "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline", "piece": "clothesline", "at": [-32, -4], "ref": "the NMC shore lane clothesline" },
+        { "id": "structure.rpt_wharf_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "wharfHouse", "at": [-92, -57], "dir": 6, "size": [8, 7, 8.5], "note": "two storeys, clapboard: the old buyer's house at the slip's head, the crew's bunkhouse once the wharf works (the package's stage 2); a residence: kitchen and bathroom" }
+      ]
+    },
+    {
+      "id": "keyscene.rpt_point_ledges",
+      "name": "the point at spring low",
+      "box": [-215, -95, -165, -60],
+      "rows": [
+        { "id": "structure.rpt_point_house", "kind": "building", "group": "E", "kit": "RptPoint (rice-point-kit)", "piece": "pointHouse", "at": [-165, -78], "dir": 4, "size": [10, 8, 7.5], "note": "a storey-and-a-half house on the point's bank top, its front to the ledges; the home for sale (Data/Homes/RicePointPointHouse.asset names it); a residence: kitchen and bathroom" },
+        { "id": "prop.rpt_point_house_clothesline", "kind": "setPiece", "group": "ref", "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline", "piece": "clothesline", "at": [-156, -80], "ref": "the NMC shore lane clothesline" },
+        { "id": "prop.rpt_point_house_wood", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "woodStack", "at": [-172.5, -75], "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_point_bench", "kind": "setPiece", "group": "ref", "kit": "NmcSetPieces 1.4.0, bench", "piece": "bench", "at": [-148, -99], "dir": 3, "ref": "the NMC set-pieces bench", "note": "on the bank top above the round-the-point path, looking over the ledges" },
+        { "id": "rock.rpt_ledge_rock_1", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "skerry", "at": [-118, -146], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_ledge_rock_2", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "slab", "at": [-130, -142], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_ledge_rock_3", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "knuckle", "at": [-142, -138], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_ledge_rock_4", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-150, -128], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_ledge_rock_5", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "slab", "at": [-165, -118], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "rock.rpt_ledge_rock_6", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-180, -106], "ref": "Art/Sprites/Shore/RockPx" },
+        { "id": "gull.rpt_ledge_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-125, -148] }
+      ]
+    }
+  ]
+}
