@@ -417,7 +417,7 @@ namespace HiddenHarbours.Boats
         /// <summary>One pose push — the LateUpdate body, callable directly so EditMode tests (where
         /// the player loop does not run) can drive the exact production path. The flat sea's afloat
         /// run is counted in this frame's unscaled seconds (picture only).</summary>
-        public void Drive() => Drive(Time.unscaledDeltaTime);
+        public void Drive() => Drive(WallFrame.DeltaSeconds);
 
         /// <summary>One pose push with the flat sea's afloat run advanced by
         /// <paramref name="unscaledDeltaSeconds"/> (a test or plate states the time it means to pass).</summary>

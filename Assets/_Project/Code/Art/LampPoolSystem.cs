@@ -220,7 +220,7 @@ namespace HiddenHarbours.Art
             // paused game (a menu, a photo, a plate fixture freezing engine time) never chose again, and the
             // slots stayed with the lamps round wherever the camera had been: measured 2026-12-04, all eight
             // pools 200 m away at the creek's wharf while the camera stood in the campground.
-            float dt = Time.unscaledDeltaTime;
+            float dt = HiddenHarbours.Core.WallFrame.DeltaSeconds;
             _timer -= dt;
             bool reselect = _timer <= 0f;
             if (reselect) _timer = p.RefreshHz > 0f ? 1f / p.RefreshHz : 0.1f;

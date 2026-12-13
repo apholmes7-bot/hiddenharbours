@@ -397,7 +397,7 @@ namespace HiddenHarbours.App
         public void OnControlModeChanged(ControlModeChanged e)
         {
             Transform next = e.Mode == ControlMode.Aboard ? _boatTarget : _onFootTarget;
-            if (next != null) Target = next;
+            if (next != null && !FramingHeld) Target = next;
             _mode = e.Mode;
             _modeKnown = true;
             // Both deck-context flags are released by leaving the deck. The haul because it is deck
@@ -706,14 +706,14 @@ namespace HiddenHarbours.App
         private void LateUpdate()
         {
             FollowTarget(Time.deltaTime);
-            TickFrame(Time.timeAsDouble, Time.unscaledDeltaTime, _targetSpeedMps);
+            TickFrame(Time.timeAsDouble, WallFrame.DeltaSeconds, _targetSpeedMps);
         }
 
         /// <summary>
         /// The rest of the frame after the follow, in the order the comments below defend: zoom
         /// policy → framing tween → <b>feel</b> (juice PR 2) → pixel snap → clamp. Public with explicit
         /// time so EditMode tests drive a whole frame; in play <paramref name="unscaledDt"/> is
-        /// <c>Time.unscaledDeltaTime</c> (charter §3: PR 3's hit-stop must not freeze a shake mid-frame).
+        /// the wall frame (<c>WallFrame.DeltaSeconds</c>, the unscaled delta) (charter §3: PR 3's hit-stop must not freeze a shake mid-frame).
         /// </summary>
         public void TickFrame(double nowSeconds, float unscaledDt, float targetSpeedMps)
         {
@@ -890,6 +890,7 @@ namespace HiddenHarbours.App
         public void TickZoom(double nowSeconds)
         {
             if (!_modeKnown) return; // hold the builder-authored initial framing until control declares itself
+            if (FramingHeld) return; // a set shot owns the framing until it lets go (see FramingHeld)
             CameraFraming desired = CameraZoomPolicy.DesiredFraming(_mode, _haulLive, _haulTightensZoom,
                                                                     _carriedAboard);
             if (!_zoomPolicy.TryCommit(desired, nowSeconds, _zoomHoldSeconds)) return;
@@ -902,6 +903,29 @@ namespace HiddenHarbours.App
             _playerBandOffset = 0;
             SetFraming(WorldHeightFor(desired), TweenSecondsFor(desired));
         }
+
+        /// <summary>
+        /// <b>Hold a set framing</b> (recording fault, 2026-12-13). While true, a control change does not
+        /// swap the follow target and the zoom policy commits nothing, so a shot that placed the camera
+        /// with <see cref="Target"/> and <see cref="SetFraming"/> keeps it when the player stands up, sits
+        /// down or steps ashore. The mode is still recorded, so letting go hands the camera straight back
+        /// to the policy, which commits the framing for wherever the player now is (through its usual
+        /// hold) on the next tick. False by default and nothing in the game sets it: in play, the re-frame
+        /// on standing is the designed eased deck zoom (<c>_deckZoomTweenSeconds</c>), not a fault. Not
+        /// saved.
+        /// </summary>
+        public bool FramingHeld
+        {
+            get => _framingHeld;
+            set
+            {
+                _framingHeld = value;
+                if (value || !_modeKnown) return;
+                Transform next = _mode == ControlMode.Aboard ? _boatTarget : _onFootTarget;
+                if (next != null) Target = next;   // letting go follows whoever is in control now
+            }
+        }
+        private bool _framingHeld;
 
         /// <summary>The framing the camera has actually committed to right now, and whether it has
         /// committed at all. Read-only; public so a test can ask what the player is being shown rather

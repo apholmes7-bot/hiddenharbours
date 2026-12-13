@@ -401,7 +401,7 @@ namespace HiddenHarbours.Boats
         {
             Tick(Time.deltaTime);
             // Unscaled: a paused game still owes a freshly skinned hull her standing door.
-            KeepLeafInStep(Time.unscaledDeltaTime);
+            KeepLeafInStep(WallFrame.DeltaSeconds);
         }
 
         // ---- the press and the cue ------------------------------------------------------------
