@@ -1,237 +1,237 @@
 # Needs a rig revision
 
-Split the indicated faces from the stationary shell before animating. The axis runs through the listed point in metres. Track and lift points are approximate design references. For a handle or slat keep the complete hardware with its leaf. No new cut is present here.
+All nine stay closed. Each axis runs through the listed point in metres. For shutters the point identifies the track corner or first slat. The occupant is shown through existing glazing. See the linked records for face numbers.
 
 Vehicle | Control | Line | Face set | Reason
 ---|---|---|---|---
-[camper.nmc_camp_a6](use/camper.nmc_camp_a6.json) | swing | z 0.851, 0.52, 0.68 | 43 faces in revisions.faces | Retessellated handle on leaf. Step moves separately.
-[dwelling.camper_clipper](use/dwelling.camper_clipper.json) | swing | z 0.946, 0.44, 0.7 | 35 faces in revisions.faces | Retessellated handle on leaf. Step moves separately.
-[vehicle.cabover_box](use/vehicle.cabover_box.json) | rollup | x 0, -3.3, 2.84 | buildRollup including hardware | Separate slats at horizontal track joints. Retain native roll path.
-[vehicle.cabover_box](use/vehicle.cabover_box.json) | gate | x 0, -2.708, 0.786 | buildGate including both folds and linkage | Multiple platform hinges and lift linkage
-[vehicle.conv_box](use/vehicle.conv_box.json) | rollup | x 0, -5.3, 3.4 | buildRollup including hardware | Separate slats at horizontal track joints. Retain native roll path.
-[vehicle.conv_box](use/vehicle.conv_box.json) | gate | x 0, -4.697, 0.886 | buildGate including both folds and linkage | Multiple platform hinges and lift linkage
-[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | trunk | x 0, -1.52, 0.88 | split rear deck and rear fascia above bumper, carry latch and plate | Fixed deck
-[vehicle.strait_freight](use/vehicle.strait_freight.json) | rollup | x 0, -5.3, 3.191 | 210 faces in revisions.faces | Separate slats at horizontal track joints. Retain native roll path.
-[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | rollup | x 0, -6.317, 3.191 | 210 faces in revisions.faces | Separate slats at horizontal track joints. Retain native roll path.
+[camper.nmc_camp_a6](use/camper.nmc_camp_a6.json) | swing | z 0.851, 0.52, 0.68 | 43 faces in revisions.faces | Bind the handle tube to the same fixed vertex ring as the leaf and rotate both 104° about the forward jamb. Export the step separately with its own delayed cue beginning at 42%.
+[dwelling.camper_clipper](use/dwelling.camper_clipper.json) | swing | z 0.946, 0.44, 0.7 | 35 faces in revisions.faces | Bind the handle tube to the same fixed vertex ring as the leaf and rotate both 104° about the forward jamb. Export the step separately with its own delayed cue beginning at 42%.
+[vehicle.cabover_box](use/vehicle.cabover_box.json) | rollup | x 0, -3.03, 2.8 | buildRollup including hardware | Keep 12 rigid 0.16 m slats. Replace the discontinuous track corner with linked x joints into z 2.88. Keep the bottom rail and handle bound below the first slat across the 1.5 m cutoff. Leave both rails fixed.
+[vehicle.cabover_box](use/vehicle.cabover_box.json) | gate | x 0, -2.62, 0.56 | buildGate including both folds and linkage | Separate the support arms, 0.62 m platform and 0.58 m flip leaf. Carry the fold axis on the platform edge. Deploy to y -3.1 at z 0.92 by 45%, unfold 180° by 70%, then lower to z 0.03.
+[vehicle.conv_box](use/vehicle.conv_box.json) | rollup | x 0, -5.03, 3.4 | buildRollup including hardware | Keep 15 rigid 0.16 m slats. Replace the discontinuous track corner with linked x joints into z 3.52. Keep the bottom rail and handle bound below the first slat across the 1.5 m cutoff. Leave both rails fixed.
+[vehicle.conv_box](use/vehicle.conv_box.json) | gate | x 0, -4.6, 0.64 | buildGate including both folds and linkage | Separate the support arms, 0.66 m platform and 0.6 m flip leaf. Carry the fold axis on the platform edge. Deploy to y -5.26 at z 1.1 by 45%, unfold 180° by 70%, then lower to z 0.03.
+[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | trunk | x 0, -1.58, 0.92 | deck between x ±0.82 and the inset rear panel above z 0.80 | Separate the lid from both quarters at the deck step. Bind the latch to it. Keep lights, lower plate recess and bumper stationary.
+[vehicle.strait_freight](use/vehicle.strait_freight.json) | rollup | x 0, -4.962, 1.167 | 210 faces in revisions.faces | Preserve the 17 separate slat groups (1432 through 1641). Export each local x pivot and path under rollup, with hardware on its own slat. No single leaf rotation.
+[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | rollup | x 0, -5.982, 1.167 | 210 faces in revisions.faces | Preserve the 17 separate slat groups (1510 through 1719). Export each local x pivot and path under rollup, with hardware on its own slat. No single leaf rotation.
 
-## Exact motion with sampled penetration
+## Sweep classification
 
-The control moves rigidly, but the original mesh crosses a stationary face at the recorded fraction. Inspect the two faces, including their thickness and any shared jamb. The linked record gives the full moving set, hinge or translation, and reserved area. These are review holds even where the contact looks cosmetic.
+Zero travel is a hold. Separate the moving and fixed faces listed before enabling that source path. A shortened limit is a fraction of the original travel and does not certify that a ramp reaches ground. Joint means every sampled crossing stayed within one pixel of the hinge.
 
-Vehicle | Control | Moving × stationary face | Fraction
----|---|---|---
-[vehicle.aero_semi](use/vehicle.aero_semi.json) | dL | 2812 × 254 | 0.0588
-[vehicle.aero_semi](use/vehicle.aero_semi.json) | dR | 2949 × 257 | 0.0588
-[vehicle.cabover_box](use/vehicle.cabover_box.json) | dL | 671 × 353 | 0.0588
-[vehicle.cabover_box](use/vehicle.cabover_box.json) | dR | 808 × 534 | 0.0588
-[vehicle.classic_semi](use/vehicle.classic_semi.json) | dL | 2976 × 2717 | 0.0588
-[vehicle.classic_semi](use/vehicle.classic_semi.json) | dR | 3119 × 2866 | 0.0588
-[vehicle.conv_box](use/vehicle.conv_box.json) | dL | 1982 × 1727 | 0.0588
-[vehicle.conv_box](use/vehicle.conv_box.json) | dR | 2119 × 53 | 0.0588
-[vehicle.family_van](use/vehicle.family_van.json) | gate | 323 × 129 | 0.0500
-[vehicle.family_van](use/vehicle.family_van.json) | slide | 312 × 190 | 0.1250
-[vehicle.modern_2500](use/vehicle.modern_2500.json) | dFL | 1366 × 320 | 0.0588
-[vehicle.modern_2500](use/vehicle.modern_2500.json) | dFR | 1407 × 517 | 0.0588
-[vehicle.modern_2500](use/vehicle.modern_2500.json) | dRL | 1448 × 1093 | 0.0588
-[vehicle.modern_2500](use/vehicle.modern_2500.json) | dRR | 1469 × 1099 | 0.0588
-[vehicle.modern_2500](use/vehicle.modern_2500.json) | gate | 1858 × 1856 | 0.0435
-[vehicle.modern_350](use/vehicle.modern_350.json) | dFL | 1390 × 1194 | 0.0588
-[vehicle.modern_350](use/vehicle.modern_350.json) | dFR | 1442 × 1194 | 0.0588
-[vehicle.modern_350](use/vehicle.modern_350.json) | dRL | 1475 × 1148 | 0.0588
-[vehicle.modern_350](use/vehicle.modern_350.json) | dRR | 1495 × 1154 | 0.0588
-[vehicle.modern_350](use/vehicle.modern_350.json) | gate | 1883 × 1881 | 0.0435
-[vehicle.modern_3500](use/vehicle.modern_3500.json) | dFL | 1148 × 918 | 0.0588
-[vehicle.modern_3500](use/vehicle.modern_3500.json) | dFR | 1200 × 918 | 0.0588
-[vehicle.modern_3500](use/vehicle.modern_3500.json) | dRL | 1251 × 918 | 0.0588
-[vehicle.modern_3500](use/vehicle.modern_3500.json) | dRR | 1278 × 918 | 0.0588
-[vehicle.modern_3500](use/vehicle.modern_3500.json) | gate | 1609 × 1406 | 0.0435
-[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | dRL | 344 × 739 | 0.0625
-[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | dRR | 320 × 623 | 0.0625
-[vehicle.suv_4door](use/vehicle.suv_4door.json) | dFL | 389 × 30 | 0.0625
-[vehicle.suv_4door](use/vehicle.suv_4door.json) | dFR | 341 × 72 | 0.0625
-[vehiclemesh.trailer_reefer_28](use/vehiclemesh.trailer_reefer_28.json) | barnL | 300 × 423 | 0.0156
-[vehiclemesh.trailer_reefer_28](use/vehiclemesh.trailer_reefer_28.json) | barnR | 228 × 429 | 0.0156
-[vehiclemesh.trailer_reefer_53](use/vehiclemesh.trailer_reefer_53.json) | barnL | 335 × 458 | 0.0156
-[vehiclemesh.trailer_reefer_53](use/vehiclemesh.trailer_reefer_53.json) | barnR | 263 × 464 | 0.0156
-[vehicle.hightop_van](use/vehicle.hightop_van.json) | slide | 1954 × 1564 | 0.1250
-[vehicle.hightop_van](use/vehicle.hightop_van.json) | dFL | 1675 × 1325 | 0.0625
-[vehicle.hightop_van](use/vehicle.hightop_van.json) | dFR | 1812 × 1425 | 0.0625
-[vehicle.hightop_van](use/vehicle.hightop_van.json) | barnL | 1965 × 76 | 0.0417
-[vehicle.hightop_van](use/vehicle.hightop_van.json) | barnR | 2027 × 76 | 0.0417
-[vehicle.dually_3500](use/vehicle.dually_3500.json) | gate | 490 × 481 | 0.0435
-[vehicle.dually_3500](use/vehicle.dually_3500.json) | dFL | 379 × 217 | 0.0625
-[vehicle.dually_3500](use/vehicle.dually_3500.json) | dFR | 344 × 223 | 0.0625
-[vehicle.dually_3500](use/vehicle.dually_3500.json) | dRL | 431 × 219 | 0.0625
-[vehicle.dually_3500](use/vehicle.dually_3500.json) | dRR | 414 × 225 | 0.0625
-[vehicle.banks_boom_bolsters](use/vehicle.banks_boom_bolsters.json) | dL | 749 × 1011 | 0.0588
-[vehicle.banks_boom_bolsters](use/vehicle.banks_boom_bolsters.json) | dR | 917 × 512 | 0.0588
-[vehicle.banks_boom](use/vehicle.banks_boom.json) | dL | 749 × 1011 | 0.0588
-[vehicle.banks_boom](use/vehicle.banks_boom.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_cube](use/vehicle.strait_cube.json) | dL | 653 × 903 | 0.0588
-[vehicle.strait_cube](use/vehicle.strait_cube.json) | dR | 815 × 416 | 0.0588
-[vehicle.strait_cube](use/vehicle.strait_cube.json) | barnL | 1218 × 1063 | 0.1923
-[vehicle.strait_cube](use/vehicle.strait_cube.json) | barnR | 1262 × 1189 | 0.1923
-[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | dL | 653 × 903 | 0.0588
-[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | dR | 815 × 416 | 0.0588
-[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | barnL | 1266 × 1063 | 0.1923
-[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | barnR | 1310 × 1237 | 0.1923
-[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | dL | 749 × 1011 | 0.0588
-[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | dR | 917 × 512 | 0.0588
-[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | barnL | 1456 × 1241 | 0.1923
-[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | barnR | 1500 × 1427 | 0.1923
-[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | dL | 749 × 1011 | 0.0588
-[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | dR | 917 × 512 | 0.0588
-[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | barnL | 1456 × 1241 | 0.1923
-[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | barnR | 1500 × 1427 | 0.1923
-[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | dL | 749 × 1011 | 0.0588
-[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | barnL | 1498 × 1259 | 0.1923
-[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | barnR | 1542 × 1469 | 0.1923
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | dL | 749 × 1011 | 0.0588
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat0 | 1272 × 1306 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat1 | 1296 × 1330 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat2 | 1320 × 1354 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat3 | 1344 × 1378 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat4 | 1368 × 1402 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat5 | 1392 × 1426 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat6 | 1416 × 1450 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat7 | 1440 × 1474 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat8 | 1464 × 1498 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat9 | 1488 × 1522 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat10 | 1512 × 1546 | 0.0625
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat11 | 1540 × 1589 | 0.5000
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | barnL | 1678 × 1259 | 0.1923
-[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | barnR | 1722 × 1649 | 0.1923
-[vehicle.strait_freight](use/vehicle.strait_freight.json) | dL | 749 × 1011 | 0.0588
-[vehicle.strait_freight](use/vehicle.strait_freight.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_freight](use/vehicle.strait_freight.json) | lower | 1642 × 181 | 0.4375
-[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | dL | 749 × 1011 | 0.0588
-[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | dL | 749 × 1011 | 0.0588
-[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | dR | 917 × 512 | 0.0588
-[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | barnL | 1456 × 1241 | 0.1923
-[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | barnR | 1500 × 1427 | 0.1923
-[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | dL | 653 × 903 | 0.0588
-[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | dR | 815 × 416 | 0.0588
-[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | barnL | 1174 × 61 | 0.0385
-[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | barnR | 1384 × 61 | 0.0385
-[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | dL | 653 × 903 | 0.0588
-[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | dR | 815 × 416 | 0.0588
-[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | barnL | 1210 × 61 | 0.0385
-[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | barnR | 1462 × 61 | 0.0385
-[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | dL | 653 × 903 | 0.0588
-[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | dR | 815 × 416 | 0.0588
-[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | barnL | 1174 × 61 | 0.0385
-[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | barnR | 1384 × 61 | 0.0385
-[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | dL | 861 × 1123 | 0.0588
-[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | dR | 1029 × 624 | 0.0588
-[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | lockerL | 1439 × 1432 | 0.0357
-[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | lockerR | 1487 × 1480 | 0.0357
-[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | dL | 861 × 1123 | 0.0588
-[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | dR | 1029 × 624 | 0.0588
-[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | lockerL | 1473 × 1466 | 0.0357
-[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | lockerR | 1521 × 1514 | 0.0357
-[vehicle.creek_panel](use/vehicle.creek_panel.json) | dL | 653 × 903 | 0.0588
-[vehicle.creek_panel](use/vehicle.creek_panel.json) | dR | 815 × 416 | 0.0588
-[vehicle.creek_panel](use/vehicle.creek_panel.json) | barnL | 1174 × 61 | 0.0385
-[vehicle.creek_panel](use/vehicle.creek_panel.json) | barnR | 1384 × 61 | 0.0385
-[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | dL | 653 × 903 | 0.0588
-[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | dR | 815 × 416 | 0.0588
-[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | barnL | 1174 × 61 | 0.0385
-[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | barnR | 1402 × 61 | 0.0385
-[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dRL | 523 × 952 | 0.0625
-[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | gate | 1194 × 67 | 0.0435
-[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dRL | 523 × 952 | 0.0625
-[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | gate | 1194 × 67 | 0.0435
-[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dRL | 523 × 952 | 0.0625
-[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dRL | 523 × 950 | 0.0625
-[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | gate | 1194 × 67 | 0.0435
-[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dRL | 523 × 950 | 0.0625
-[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | gate | 1194 × 67 | 0.0435
-[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dRL | 523 × 952 | 0.0625
-[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | gate | 1194 × 67 | 0.0435
-[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | dL | 654 × 416 | 0.0588
-[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | dR | 815 × 416 | 0.0588
-[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | gate | 1134 × 67 | 0.0435
-[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | dL | 654 × 416 | 0.0588
-[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | dR | 815 × 416 | 0.0588
-[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | gate | 1134 × 67 | 0.0435
-[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dRL | 523 × 952 | 0.0625
-[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dL | 678 × 416 | 0.0588
-[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dR | 863 × 416 | 0.0588
-[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | gate | 1218 × 67 | 0.0435
-[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | cap | 1244 × 1231 | 0.9231
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | dL | 653 × 903 | 0.0588
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | dR | 815 × 416 | 0.0588
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binL0 | 1081 × 1120 | 0.5909
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binL1 | 1120 × 1169 | 0.5909
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binR0 | 1279 × 1319 | 0.5909
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binR1 | 1319 × 1368 | 0.5909
-[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | gate | 1474 × 67 | 0.0435
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | dL | 653 × 903 | 0.0588
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | dR | 815 × 416 | 0.0588
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | binL0 | 1081 × 1120 | 0.5909
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | binL1 | 1120 × 1169 | 0.5909
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | binR0 | 1279 × 1319 | 0.5909
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | binR1 | 1319 × 1368 | 0.5909
-[vehicle.wharf_service](use/vehicle.wharf_service.json) | gate | 1446 × 67 | 0.0435
-[vehicle.wharf_stake_flat](use/vehicle.wharf_stake_flat.json) | dL | 861 × 1123 | 0.0588
-[vehicle.wharf_stake_flat](use/vehicle.wharf_stake_flat.json) | dR | 1029 × 624 | 0.0588
-[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | dL | 861 × 1123 | 0.0588
-[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | dR | 1029 × 624 | 0.0588
-[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | gate | 1654 × 1164 | 0.9583
-[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | dL | 849 × 1099 | 0.0588
-[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | dR | 1005 × 624 | 0.0588
-[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | gate | 1368 × 1199 | 0.0385
-[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | dL | 849 × 1099 | 0.0588
-[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | dR | 1005 × 624 | 0.0588
-[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | gate | 1368 × 1199 | 0.0385
-[vehicle.banks_tractor_day](use/vehicle.banks_tractor_day.json) | dL | 711 × 973 | 0.0588
-[vehicle.banks_tractor_day](use/vehicle.banks_tractor_day.json) | dR | 879 × 474 | 0.0588
-[vehicle.banks_tractor](use/vehicle.banks_tractor.json) | dL | 717 × 985 | 0.0588
-[vehicle.banks_tractor](use/vehicle.banks_tractor.json) | dR | 891 × 474 | 0.0588
-[vehiclemesh.trailer_atv_short](use/vehiclemesh.trailer_atv_short.json) | tailgate | 957 × 850 | 0.0385
-[vehiclemesh.trailer_atv_long](use/vehiclemesh.trailer_atv_long.json) | tailgate | 957 × 850 | 0.0385
-[vehiclemesh.trailer_curtain_36](use/vehiclemesh.trailer_curtain_36.json) | barnL | 2855 × 1903 | 0.0156
-[vehiclemesh.trailer_curtain_36](use/vehiclemesh.trailer_curtain_36.json) | barnR | 2929 × 2335 | 0.0156
-[vehiclemesh.trailer_curtain_48](use/vehiclemesh.trailer_curtain_48.json) | barnL | 3197 × 1975 | 0.0156
-[vehiclemesh.trailer_curtain_48](use/vehiclemesh.trailer_curtain_48.json) | barnR | 3271 × 2533 | 0.0156
-[vehiclemesh.trailer_dry_van_28](use/vehiclemesh.trailer_dry_van_28.json) | barnL | 1479 × 1223 | 0.0156
-[vehiclemesh.trailer_dry_van_28](use/vehiclemesh.trailer_dry_van_28.json) | barnR | 1553 × 1313 | 0.0156
-[vehiclemesh.trailer_dry_van_53](use/vehiclemesh.trailer_dry_van_53.json) | barnL | 2369 × 1999 | 0.0156
-[vehiclemesh.trailer_dry_van_53](use/vehiclemesh.trailer_dry_van_53.json) | barnR | 2443 × 2125 | 0.0156
-[vehiclemesh.trailer_dump_short](use/vehiclemesh.trailer_dump_short.json) | tailgate | 891 × 800 | 0.9259
-[vehiclemesh.trailer_dump_long](use/vehiclemesh.trailer_dump_long.json) | tailgate | 1455 × 1352 | 0.9259
-[vehiclemesh.trailer_enclosed_short](use/vehiclemesh.trailer_enclosed_short.json) | sideDoor | 1607 × 1561 | 0.0357
-[vehiclemesh.trailer_enclosed_short](use/vehiclemesh.trailer_enclosed_short.json) | ramp | 1627 × 1297 | 0.8214
-[vehiclemesh.trailer_enclosed_long](use/vehiclemesh.trailer_enclosed_long.json) | sideDoor | 1637 × 1591 | 0.0357
-[vehiclemesh.trailer_enclosed_long](use/vehiclemesh.trailer_enclosed_long.json) | ramp | 1657 × 1297 | 0.8214
-[vehiclemesh.trailer_hauler_short](use/vehiclemesh.trailer_hauler_short.json) | rampL | 1507 × 1351 | 0.6207
-[vehiclemesh.trailer_hauler_short](use/vehiclemesh.trailer_hauler_short.json) | rampR | 1639 × 1417 | 0.6207
-[vehiclemesh.trailer_hauler_long](use/vehiclemesh.trailer_hauler_long.json) | rampL | 1531 × 1363 | 0.6207
-[vehiclemesh.trailer_hauler_long](use/vehiclemesh.trailer_hauler_long.json) | rampR | 1669 × 1441 | 0.6207
-[vehiclemesh.trailer_reefer_36](use/vehiclemesh.trailer_reefer_36.json) | barnL | 2195 × 1903 | 0.0156
-[vehiclemesh.trailer_reefer_36](use/vehiclemesh.trailer_reefer_36.json) | barnR | 2269 × 2005 | 0.0156
-[vehiclemesh.trailer_reefer_48](use/vehiclemesh.trailer_reefer_48.json) | barnL | 2321 × 1975 | 0.0156
-[vehiclemesh.trailer_reefer_48](use/vehiclemesh.trailer_reefer_48.json) | barnR | 2395 × 2095 | 0.0156
-[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | dropL | 919 × 993 | 0.0588
-[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | dropR | 955 × 993 | 0.0588
-[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | gate | 1075 × 758 | 0.0333
-[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | dropL | 949 × 1023 | 0.0588
-[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | dropR | 985 × 1023 | 0.0588
-[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | gate | 1105 × 758 | 0.0333
-[vehiclemesh.trailer_wagon_single](use/vehiclemesh.trailer_wagon_single.json) | tailgate | 1059 × 879 | 0.0417
-[vehiclemesh.trailer_wagon_tandem](use/vehiclemesh.trailer_wagon_tandem.json) | tailgate | 1683 × 1503 | 0.0417
+Vehicle | Control | Moving × stationary face | Materials | Fraction | Class | Travel limit
+---|---|---|---|---|---|---
+[vehicle.aero_semi](use/vehicle.aero_semi.json) | dL | 2812 × 254 | p2Liner × paint | 0.0588 | fault | 0
+[vehicle.aero_semi](use/vehicle.aero_semi.json) | dR | 2949 × 257 | p2Liner × paint | 0.0588 | fault | 0
+[vehicle.cabover_box](use/vehicle.cabover_box.json) | dL | 671 × 353 | p2Liner × rubber | 0.0588 | fault | 0
+[vehicle.cabover_box](use/vehicle.cabover_box.json) | dR | 808 × 534 | p2Liner × rubber | 0.0588 | fault | 0
+[vehicle.classic_semi](use/vehicle.classic_semi.json) | dL | 2976 × 2717 | p2Glass × p2Glass | 0.0588 | fault | 0
+[vehicle.classic_semi](use/vehicle.classic_semi.json) | dR | 3119 × 2866 | p2Glass × p2Glass | 0.0588 | fault | 0
+[vehicle.conv_box](use/vehicle.conv_box.json) | dL | 1982 × 1727 | p2Liner × p2Liner | 0.0588 | fault | 0
+[vehicle.conv_box](use/vehicle.conv_box.json) | dR | 2119 × 53 | p2Liner × galv | 0.0588 | fault | 0
+[vehicle.family_van](use/vehicle.family_van.json) | gate | 323 × 129 | leaf × paint | 0.0500 | fault | 0
+[vehicle.family_van](use/vehicle.family_van.json) | slide | 312 × 190 | leaf × plastic | 0.1250 | fault | 0
+[vehicle.modern_2500](use/vehicle.modern_2500.json) | dFL | 1382 × 1189 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_2500](use/vehicle.modern_2500.json) | dFR | 1423 × 1189 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_2500](use/vehicle.modern_2500.json) | dRL | 1453 × 1190 | rubber × cloth | 0.0588 | fault | 0
+[vehicle.modern_2500](use/vehicle.modern_2500.json) | dRR | 1474 × 1190 | rubber × cloth | 0.0588 | fault | 0
+[vehicle.modern_2500](use/vehicle.modern_2500.json) | gate | 1858 × 1856 | paint × paint | 0.0435 | fault | 0
+[vehicle.modern_350](use/vehicle.modern_350.json) | dFL | 1390 × 1194 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_350](use/vehicle.modern_350.json) | dFR | 1442 × 1194 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_350](use/vehicle.modern_350.json) | dRL | 1479 × 1195 | rubber × cloth | 0.0588 | fault | 0
+[vehicle.modern_350](use/vehicle.modern_350.json) | dRR | 1499 × 1195 | rubber × cloth | 0.0588 | fault | 0
+[vehicle.modern_350](use/vehicle.modern_350.json) | gate | 1883 × 1881 | paint × paint | 0.0435 | fault | 0
+[vehicle.modern_3500](use/vehicle.modern_3500.json) | dFL | 1148 × 918 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_3500](use/vehicle.modern_3500.json) | dFR | 1200 × 918 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_3500](use/vehicle.modern_3500.json) | dRL | 1251 × 918 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_3500](use/vehicle.modern_3500.json) | dRR | 1278 × 918 | cloth × shade | 0.0588 | fault | 0
+[vehicle.modern_3500](use/vehicle.modern_3500.json) | gate | 1609 × 1406 | paint × bedliner | 0.0435 | fault | 0
+[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | dRL | 344 × 739 | leaf × alloy | 0.0625 | fault | 0
+[vehicle.sedan_4door](use/vehicle.sedan_4door.json) | dRR | 320 × 623 | leaf × alloy | 0.0625 | fault | 0
+[vehicle.suv_4door](use/vehicle.suv_4door.json) | dFL | 389 × 30 | plastic × plastic | 0.0625 | joint | 1
+[vehicle.suv_4door](use/vehicle.suv_4door.json) | dFR | 341 × 72 | plastic × plastic | 0.0625 | joint | 1
+[vehiclemesh.trailer_reefer_28](use/vehiclemesh.trailer_reefer_28.json) | barnL | 300 × 423 | paint × lensR | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_28](use/vehiclemesh.trailer_reefer_28.json) | barnR | 228 × 429 | paint × lensR | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_53](use/vehiclemesh.trailer_reefer_53.json) | barnL | 335 × 458 | paint × lensR | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_53](use/vehiclemesh.trailer_reefer_53.json) | barnR | 263 × 464 | paint × lensR | 0.0156 | fault | 0
+[vehicle.hightop_van](use/vehicle.hightop_van.json) | slide | 1954 × 1564 | leaf × paint | 0.1250 | fault | 0
+[vehicle.hightop_van](use/vehicle.hightop_van.json) | dFL | 1675 × 1325 | p2Liner × rubber | 0.0625 | fault | 0
+[vehicle.hightop_van](use/vehicle.hightop_van.json) | dFR | 1812 × 1425 | p2Liner × rubber | 0.0625 | fault | 0
+[vehicle.hightop_van](use/vehicle.hightop_van.json) | barnL | 1965 × 76 | paint × galv | 0.0417 | fault | 0
+[vehicle.hightop_van](use/vehicle.hightop_van.json) | barnR | 2027 × 76 | paint × galv | 0.0417 | fault | 0
+[vehicle.dually_3500](use/vehicle.dually_3500.json) | gate | 490 × 481 | paint × lensR | 0.0435 | fault | 0
+[vehicle.dually_3500](use/vehicle.dually_3500.json) | dFL | 381 × 280 | paint × shade | 0.0625 | fault | 0
+[vehicle.dually_3500](use/vehicle.dually_3500.json) | dFR | 346 × 279 | paint × shade | 0.0625 | fault | 0
+[vehicle.dually_3500](use/vehicle.dually_3500.json) | dRL | 433 × 280 | paint × shade | 0.0625 | fault | 0
+[vehicle.dually_3500](use/vehicle.dually_3500.json) | dRR | 416 × 279 | paint × shade | 0.0625 | fault | 0
+[vehicle.banks_boom_bolsters](use/vehicle.banks_boom_bolsters.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.banks_boom_bolsters](use/vehicle.banks_boom_bolsters.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_boom](use/vehicle.banks_boom.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.banks_boom](use/vehicle.banks_boom.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_cube](use/vehicle.strait_cube.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_cube](use/vehicle.strait_cube.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_cube](use/vehicle.strait_cube.json) | barnL | 1218 × 1063 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_cube](use/vehicle.strait_cube.json) | barnR | 1262 × 1189 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | barnL | 1266 × 1063 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_cube_parcel](use/vehicle.strait_cube_parcel.json) | barnR | 1310 × 1237 | steel × steel | 0.1923 | fault | 0
+[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | barnL | 1456 × 1241 | steel × steel | 0.1923 | fault | 0
+[vehicle.landings_reefer](use/vehicle.landings_reefer.json) | barnR | 1500 × 1427 | steel × steel | 0.1923 | fault | 0
+[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | barnL | 1456 × 1241 | steel × steel | 0.1923 | fault | 0
+[vehicle.landings_reefer_overnight](use/vehicle.landings_reefer_overnight.json) | barnR | 1500 × 1427 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | barnL | 1498 × 1259 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight_barn](use/vehicle.strait_freight_barn.json) | barnR | 1542 × 1469 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat0 | 1272 × 1306 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat1 | 1296 × 1330 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat2 | 1320 × 1354 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat3 | 1344 × 1378 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat4 | 1368 × 1402 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat5 | 1392 × 1426 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat6 | 1416 × 1450 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat7 | 1440 × 1474 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat8 | 1464 × 1498 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat9 | 1488 × 1522 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat10 | 1512 × 1546 | paint × steel | 0.0625 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | pleat11 | 1540 × 1589 | trim × steel | 0.5000 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | barnL | 1678 × 1259 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight_curtain](use/vehicle.strait_freight_curtain.json) | barnR | 1722 × 1649 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight](use/vehicle.strait_freight.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_freight](use/vehicle.strait_freight.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_freight](use/vehicle.strait_freight.json) | lower | 1642 × 181 | steel × iron | 0.4375 | fault | 0
+[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_freight_long](use/vehicle.strait_freight_long.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | dL | 749 × 1011 | paint × steel | 0.0588 | fault | 0
+[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | dR | 917 × 512 | paint × iron | 0.0588 | fault | 0
+[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | barnL | 1456 × 1241 | steel × steel | 0.1923 | fault | 0
+[vehicle.strait_freight_short](use/vehicle.strait_freight_short.json) | barnR | 1500 × 1427 | steel × steel | 0.1923 | fault | 0
+[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | barnL | 1174 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_highroof_cold](use/vehicle.creek_highroof_cold.json) | barnR | 1384 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | barnL | 1210 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_highroof](use/vehicle.creek_highroof.json) | barnR | 1462 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | barnL | 1174 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_highroof_ladder](use/vehicle.creek_highroof_ladder.json) | barnR | 1384 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | dL | 861 × 1123 | paint × steel | 0.0588 | fault | 0
+[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | dR | 1029 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | lockerL | 1439 × 1680 | paint × steel | 0.0357 | fault | 0
+[vehicle.ironbound_oil](use/vehicle.ironbound_oil.json) | lockerR | 1487 × 1680 | paint × steel | 0.0357 | fault | 0
+[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | dL | 861 × 1123 | paint × steel | 0.0588 | fault | 0
+[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | dR | 1029 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | lockerL | 1473 × 1714 | paint × steel | 0.0357 | fault | 0
+[vehicle.ironbound_oil_split](use/vehicle.ironbound_oil_split.json) | lockerR | 1521 × 1714 | paint × steel | 0.0357 | fault | 0
+[vehicle.creek_panel](use/vehicle.creek_panel.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.creek_panel](use/vehicle.creek_panel.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.creek_panel](use/vehicle.creek_panel.json) | barnL | 1174 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_panel](use/vehicle.creek_panel.json) | barnR | 1384 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | barnL | 1174 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.creek_panel_glazed](use/vehicle.creek_panel_glazed.json) | barnR | 1402 × 61 | paint × steel | 0.0385 | fault | 0
+[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dRL | 523 × 952 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup](use/vehicle.banks_pickup.json) | gate | 1194 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dRL | 523 × 952 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_crew_short](use/vehicle.banks_pickup_crew_short.json) | gate | 1194 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dRL | 523 × 952 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_deck](use/vehicle.banks_pickup_deck.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dRL | 523 × 950 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_extended_long](use/vehicle.banks_pickup_extended_long.json) | gate | 1194 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dRL | 523 × 950 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_extended_short](use/vehicle.banks_pickup_extended_short.json) | gate | 1194 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dRL | 523 × 952 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_plate](use/vehicle.banks_pickup_plate.json) | gate | 1194 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | dL | 654 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_regular_long](use/vehicle.banks_pickup_regular_long.json) | gate | 1134 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | dL | 654 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_regular_short](use/vehicle.banks_pickup_regular_short.json) | gate | 1134 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dRL | 523 × 952 | paint × steel | 0.0625 | fault | 0
+[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dL | 678 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | dR | 863 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | gate | 1218 × 67 | paint × iron | 0.5217 | fault | 0.47
+[vehicle.banks_pickup_topper](use/vehicle.banks_pickup_topper.json) | cap | 1244 × 1231 | glass × paint | 0.9231 | fault | 0.88
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binL0 | 1081 × 1120 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binL1 | 1120 × 1169 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binR0 | 1279 × 1319 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | binR1 | 1319 × 1368 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service_pipe](use/vehicle.wharf_service_pipe.json) | gate | 1474 × 67 | paint × iron | 0.0435 | fault | 0
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | dL | 653 × 903 | paint × steel | 0.0588 | fault | 0
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | dR | 815 × 416 | paint × iron | 0.0588 | fault | 0
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | binL0 | 1081 × 1120 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | binL1 | 1120 × 1169 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | binR0 | 1279 × 1319 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | binR1 | 1319 × 1368 | paint × paint | 0.5909 | fault | 0.54
+[vehicle.wharf_service](use/vehicle.wharf_service.json) | gate | 1446 × 67 | paint × iron | 0.0435 | fault | 0
+[vehicle.wharf_stake_flat](use/vehicle.wharf_stake_flat.json) | dL | 861 × 1123 | paint × steel | 0.0588 | fault | 0
+[vehicle.wharf_stake_flat](use/vehicle.wharf_stake_flat.json) | dR | 1029 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | dL | 861 × 1123 | paint × steel | 0.0588 | fault | 0
+[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | dR | 1029 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.wharf_stake](use/vehicle.wharf_stake.json) | gate | 1654 × 1164 | paint × wood | 0.9583 | fault | 0.91
+[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | dL | 849 × 1099 | paint × steel | 0.0588 | fault | 0
+[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | dR | 1005 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.quarry_tipper](use/vehicle.quarry_tipper.json) | gate | 1368 × 1199 | iron × trim | 0.0385 | fault | 0
+[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | dL | 849 × 1099 | paint × steel | 0.0588 | fault | 0
+[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | dR | 1005 × 624 | paint × iron | 0.0588 | fault | 0
+[vehicle.quarry_tipper_high](use/vehicle.quarry_tipper_high.json) | gate | 1368 × 1199 | iron × trim | 0.0385 | fault | 0
+[vehicle.banks_tractor_day](use/vehicle.banks_tractor_day.json) | dL | 711 × 973 | paint × steel | 0.0588 | fault | 0
+[vehicle.banks_tractor_day](use/vehicle.banks_tractor_day.json) | dR | 879 × 474 | paint × iron | 0.0588 | fault | 0
+[vehicle.banks_tractor](use/vehicle.banks_tractor.json) | dL | 717 × 985 | paint × steel | 0.0588 | fault | 0
+[vehicle.banks_tractor](use/vehicle.banks_tractor.json) | dR | 891 × 474 | paint × iron | 0.0588 | fault | 0
+[vehiclemesh.trailer_atv_short](use/vehiclemesh.trailer_atv_short.json) | tailgate | 957 × 850 | paint × paint | 0.0385 | fault | 0
+[vehiclemesh.trailer_atv_long](use/vehiclemesh.trailer_atv_long.json) | tailgate | 957 × 850 | paint × paint | 0.0385 | fault | 0
+[vehiclemesh.trailer_curtain_36](use/vehiclemesh.trailer_curtain_36.json) | barnL | 2855 × 1904 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_curtain_36](use/vehiclemesh.trailer_curtain_36.json) | barnR | 2929 × 2338 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_curtain_48](use/vehiclemesh.trailer_curtain_48.json) | barnL | 3197 × 1976 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_curtain_48](use/vehiclemesh.trailer_curtain_48.json) | barnR | 3271 × 2536 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_dry_van_28](use/vehiclemesh.trailer_dry_van_28.json) | barnL | 1479 × 1224 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_dry_van_28](use/vehiclemesh.trailer_dry_van_28.json) | barnR | 1553 × 1316 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_dry_van_53](use/vehiclemesh.trailer_dry_van_53.json) | barnL | 2369 × 2000 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_dry_van_53](use/vehiclemesh.trailer_dry_van_53.json) | barnR | 2443 × 2128 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_dump_short](use/vehiclemesh.trailer_dump_short.json) | tailgate | 891 × 800 | galv × lensR | 0.9259 | fault | 0.88
+[vehiclemesh.trailer_dump_long](use/vehiclemesh.trailer_dump_long.json) | tailgate | 1455 × 1352 | galv × lensR | 0.9259 | fault | 0.88
+[vehiclemesh.trailer_enclosed_short](use/vehiclemesh.trailer_enclosed_short.json) | sideDoor | 1608 × 1561 | panel × panel | 0.0357 | fault | 0
+[vehiclemesh.trailer_enclosed_short](use/vehiclemesh.trailer_enclosed_short.json) | ramp | 1627 × 1299 | paint × paint | 0.8214 | fault | 0
+[vehiclemesh.trailer_enclosed_long](use/vehiclemesh.trailer_enclosed_long.json) | sideDoor | 1638 × 1591 | panel × panel | 0.0357 | fault | 0
+[vehiclemesh.trailer_enclosed_long](use/vehiclemesh.trailer_enclosed_long.json) | ramp | 1657 × 1299 | paint × paint | 0.8214 | fault | 0.78
+[vehiclemesh.trailer_hauler_short](use/vehiclemesh.trailer_hauler_short.json) | rampL | 1507 × 1351 | paint × lensR | 0.6207 | fault | 0.58
+[vehiclemesh.trailer_hauler_short](use/vehiclemesh.trailer_hauler_short.json) | rampR | 1639 × 1417 | paint × lensR | 0.6207 | fault | 0.58
+[vehiclemesh.trailer_hauler_long](use/vehiclemesh.trailer_hauler_long.json) | rampL | 1531 × 1363 | paint × lensR | 0.6207 | fault | 0.58
+[vehiclemesh.trailer_hauler_long](use/vehiclemesh.trailer_hauler_long.json) | rampR | 1669 × 1441 | paint × lensR | 0.6207 | fault | 0.58
+[vehiclemesh.trailer_reefer_36](use/vehiclemesh.trailer_reefer_36.json) | barnL | 2195 × 1904 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_36](use/vehiclemesh.trailer_reefer_36.json) | barnR | 2269 × 2008 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_48](use/vehiclemesh.trailer_reefer_48.json) | barnL | 2321 × 1976 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_reefer_48](use/vehiclemesh.trailer_reefer_48.json) | barnR | 2395 × 2098 | paint × paint | 0.0156 | fault | 0
+[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | dropL | 920 × 993 | wood × paint | 0.0588 | fault | 0
+[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | dropR | 956 × 993 | wood × paint | 0.0588 | fault | 0
+[vehiclemesh.trailer_utility_short](use/vehiclemesh.trailer_utility_short.json) | gate | 1075 × 799 | paint × lensR | 0.1667 | fault | 0
+[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | dropL | 950 × 1023 | wood × paint | 0.0588 | fault | 0
+[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | dropR | 986 × 1023 | wood × paint | 0.0588 | fault | 0
+[vehiclemesh.trailer_utility_long](use/vehiclemesh.trailer_utility_long.json) | gate | 1105 × 811 | paint × lensR | 0.1667 | fault | 0
+[vehiclemesh.trailer_wagon_single](use/vehiclemesh.trailer_wagon_single.json) | tailgate | 1059 × 880 | wood × wood | 0.0417 | fault | 0
+[vehiclemesh.trailer_wagon_tandem](use/vehiclemesh.trailer_wagon_tandem.json) | tailgate | 1683 × 1504 | wood × wood | 0.0417 | fault | 0
