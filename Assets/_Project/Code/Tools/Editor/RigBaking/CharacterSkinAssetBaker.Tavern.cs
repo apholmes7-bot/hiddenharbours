@@ -60,6 +60,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
                 current = "the switch";
                 EnableRig12TavernStates();
+                current = TavernPropTrackStep;
+                Debug.Log(WriteRig12TavernPropTracks(dryRun: false));
                 AssetDatabase.SaveAssets();
                 Debug.Log("[tavern] CLI OK");
                 EditorApplication.Exit(0);

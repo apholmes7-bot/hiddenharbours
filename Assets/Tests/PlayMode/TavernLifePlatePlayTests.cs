@@ -209,9 +209,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < 2; i++) yield return null;
                 bool beat = stand.TryGetFigureBeat(out string key, out _, out float scrub, out _);
                 var figure = stand.GetComponentInChildren<IsoCharacterFigureRenderer>();
-                report.Append(string.Format(CultureInfo.InvariantCulture, "  cell {0}: flow {1:F3} hour {2:F3} stand {3} {4} scrub {5:F3} drawn {6} f{7} lift {8}\n",
+                var presenter = stand.GetComponentInChildren<CharacterFigurePresenter>();
+                int props = presenter != null && presenter.ClipProps != null ? presenter.ClipProps.DrawnCount : 0;
+                report.Append(string.Format(CultureInfo.InvariantCulture, "  cell {0}: flow {1:F3} hour {2:F3} stand {3} {4} scrub {5:F3} drawn {6} f{7} lift {8} step {9:F2} props {10}\n",
                     k, t, clock.HourOfDay, beat ? "beat" : "none", key, scrub,
-                    figure != null ? figure.DrawnStateKey : "-", figure != null ? figure.DrawnFrame : -1, stand.FigureLiftPx));
+                    figure != null ? figure.DrawnStateKey : "-", figure != null ? figure.DrawnFrame : -1, stand.FigureLiftPx,
+                    figure != null ? figure.AshoreStepMetres : 0f, props));
                 crops.Add(CropAround(_stage.Capture(), at));
             }
             WriteSheet(Path.Combine(output, name + ".png"), crops);

@@ -652,6 +652,13 @@ namespace HiddenHarbours.Core
                  "inspectable but nothing draws from it yet — which is this PR's shipped state.")]
         public string[] MeshStates = Array.Empty<string>();
 
+        [Header("Clip props (the hand props a clip draws, per frame)")]
+        [Tooltip("One track per clip that puts a prop in view (rig 12's tavern clips: mugs, cloth, jug, glass, " +
+                 "instruments, cards), baked from the rig's own per-frame pins for this build. Written by the " +
+                 "tavern prop step (CharacterSkinAssetBaker.WriteRig12TavernPropTracks), not the skin bake. Empty = " +
+                 "no clip of this skin draws a prop of its own.")]
+        public ClipPropTrack[] ClipProps = Array.Empty<ClipPropTrack>();
+
         [Header("Small-boat seats (written by the bake from CharacterOutfits)")]
         [Tooltip("True when this figure is never sat at a tiller: a dressed figure whose coat or life vest the " +
                  "tiller arm passes through even after the seat's girth slide (TillerStationConfig." +
@@ -760,6 +767,21 @@ namespace HiddenHarbours.Core
                         return true;
                     }
             clip = default;
+            return false;
+        }
+
+        /// <summary>The prop track of <paramref name="stateKey"/>'s clip (<see cref="ClipProps"/>), when it has a
+        /// well-formed one. Linear over a few dozen entries; a presenter resolves it once per clip change.</summary>
+        public bool TryGetClipProps(string stateKey, out ClipPropTrack track)
+        {
+            if (ClipProps != null && !string.IsNullOrEmpty(stateKey))
+                foreach (ClipPropTrack t in ClipProps)
+                    if (string.Equals(t.StateKey, stateKey, StringComparison.Ordinal) && t.WellFormed)
+                    {
+                        track = t;
+                        return true;
+                    }
+            track = default;
             return false;
         }
 

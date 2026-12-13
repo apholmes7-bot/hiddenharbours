@@ -1499,6 +1499,36 @@ namespace HiddenHarbours.Tools.RigBaking
                         "return {ramps:ramps,lines:lines};}" +
                         "};})()",
                 },
+                // ---- the tavern's hand props (rig 12's tavern clips, tavernProps.js) ----------------------------
+                // The file is props only: it exports its pieces through the held contract (held, MATS) and nothing
+                // of a camera. Its pieces are painted by rig 12's own painter ("every material is a ramp the rig's
+                // own painter steps ... at the rig's camera and scale"), so the cell, the scale, the elevation, the
+                // keyline colour and the key light are read off CharacterIso12 (the entry's prerequisite), never
+                // retyped: W/H/pivot, PX, ELEV, SHADING.keyline and SHADING.fleetKey (the fleet's light, the one the
+                // other held props shade by).
+                // ⚠️ THE TONE WINDOW. Rig 12 steps a material by clamp(round(s*gain + bias + b), lo, hi) + off; the
+                // held path clamps to the whole ramp. Every tavern material carries one gain and lo..hi = 1..4 of a
+                // five-tone ramp, so toneMats hands the held path each ramp's lo..hi slice and BIAS is bias - lo:
+                // clamp(round(x - lo), 0, hi - lo) picks ramp[lo + i], the same tone as the rig's clamp. Both throw
+                // when the materials stop sharing a gain or a bias - lo, rather than baking one material wrong.
+                // dith 0: flat stepped tones (owner ruling 2026-12-05, no dots), as the kit draws them.
+                ["tavernProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["PX"] = "root.CharacterIso12.PX",
+                    ["cell"] = "{W:root.CharacterIso12.W,H:root.CharacterIso12.H,pivot:root.CharacterIso12.pivot}",
+                    ["defaultElev"] = "root.CharacterIso12.ELEV",
+                    ["KEY"] = "root.CharacterIso12.SHADING.keyline",
+                    ["LN"] = "root.CharacterIso12.SHADING.fleetKey",
+                    ["GAIN"] =
+                        "(function(){var v=null;for(var k in MATS){var x=MATS[k].gain;" +
+                        "if(v!==null&&x!==v)throw new Error('TavernProps: the materials differ in gain');v=x;}return v;})()",
+                    ["BIAS"] =
+                        "(function(){var v=null;for(var k in MATS){var x=MATS[k].bias-MATS[k].lo;" +
+                        "if(v!==null&&x!==v)throw new Error('TavernProps: the materials differ in bias - lo');v=x;}return v;})()",
+                    ["toneMats"] =
+                        "function(v){var M=held.mats(v),o={};for(var k in M){var m=M[k];" +
+                        "o[k]={ramp:m.ramp.slice(m.lo,m.hi+1),off:m.off||0,dith:0};}return o;}",
+                },
             };
 
         /// <summary>One extra object literal a rig has to have widened before the exported one can
@@ -1587,6 +1617,20 @@ namespace HiddenHarbours.Tools.RigBaking
                         Why = "the pose bake has to resolve (build, u, power, carry, opts) exactly " +
                               "as the rig's own render() does; resolveOpts is module-private and " +
                               "re-deriving it in C# is how a bake ships the wrong character.",
+                    },
+                },
+                // The tavern props guard their load (`if (root.TavernProps) return;`), so the extractor's pass 2,
+                // which runs the widened file over pass 1's global, would return before installing it and read
+                // pass 1's unwidened literal. This turns the guard into "replace it": the widened file installs.
+                // Nothing else in the file moves.
+                ["tavernProps.js"] = new[]
+                {
+                    new InnerWidening
+                    {
+                        AnchorPattern = @"if \(root\.TavernProps\)",
+                        Insert = " delete root.TavernProps; else if (false)",
+                        Why = "the props guard their load, so the widened file pass 2 runs would return early and " +
+                              "leave pass 1's literal, which carries none of rig 12's cell, scale or light.",
                     },
                 },
             };

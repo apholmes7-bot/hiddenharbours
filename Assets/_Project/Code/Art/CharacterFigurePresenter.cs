@@ -354,6 +354,7 @@ namespace HiddenHarbours.Art
             _workInBeat = false;
             PoseStand(stand, aboard);
             SettleHeldProp();
+            SettleClipProps();
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
             _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null
                                      : _ashoreFigure != null && _ashoreFigure.Visible ? _ashoreFigure : _figure);
@@ -641,6 +642,8 @@ namespace HiddenHarbours.Art
             _ashoreFigure.SetAshoreYaw(yaw);
             // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
             _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
+            // A villager at a counter her walk cannot reach (the keeper behind the bar) is drawn a step ahead to it.
+            _ashoreFigure.SetAshoreStepMetres(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : 0f);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
@@ -787,6 +790,35 @@ namespace HiddenHarbours.Art
             _heldProp.TryDraw(config != null && config.MeshHandToolInHand, _workProp, HeldPropSockets.RightHandTool,
                               _ashoreFigure, width);
         }
+
+        /// <summary>
+        /// The props the clip drawn this frame puts in view of its own (<see cref="CharacterSkinDef.ClipProps"/>: the
+        /// tavern's mugs, cloth, jug), on her ashore figure where the clip's frame puts them; hidden on every other
+        /// frame. Runs after the pose, so the frame drawn is the one read. A clip with no track costs one lookup per
+        /// clip change.
+        /// </summary>
+        private void SettleClipProps()
+        {
+            bool showing = DrawsInsteadOfSprite && _ashoreFigure != null && _ashoreFigure.Visible
+                           && _ashoreFigure.SkinDef != null && _ashoreFigure.SkinDef.ClipProps != null
+                           && _ashoreFigure.SkinDef.ClipProps.Length > 0;
+            if (!showing)
+            {
+                if (_clipProps != null && _clipProps.Drawing) _clipProps.Hide();
+                return;
+            }
+            GameConfig config = GameServices.Config;
+            _clipProps ??= new FigureClipPropMeshes(transform, ClipPropObjectName);
+            _clipProps.TryDraw(config != null && config.MeshHandToolInHand, _ashoreFigure);
+        }
+
+        /// <summary>The name of the objects a clip's own props are drawn on.</summary>
+        public const string ClipPropObjectName = "MeshCastClipProp";
+
+        private FigureClipPropMeshes _clipProps;
+
+        /// <summary>The driver of the clip's own props, once made. For tests and plates.</summary>
+        public FigureClipPropMeshes ClipProps => _clipProps;
 
         private FigureHeldPropMesh HeldProp() =>
             _heldProp ??= new FigureHeldPropMesh(transform, HeldPropObjectName, IsoCharacterFigureRenderer.HeldReachHandTool);
@@ -1037,6 +1069,11 @@ namespace HiddenHarbours.Art
             {
                 _heldProp.Dispose();
                 _heldProp = null;
+            }
+            if (_clipProps != null)
+            {
+                _clipProps.Dispose();
+                _clipProps = null;
             }
             if (_ashoreFigure != null)
             {
