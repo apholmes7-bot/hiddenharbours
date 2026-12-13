@@ -42,7 +42,6 @@ namespace HiddenHarbours.Tests.PlayMode
         bool _capturing;
         Behaviour _lens;
         int _refX, _refY;
-        object _crop;
         bool _lensEnabled;
 
         sealed class PlateSave : ISaveService
@@ -97,7 +96,6 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_lens);
             _refX = Read<int>("refResolutionX");
             _refY = Read<int>("refResolutionY");
-            _crop = Read<object>("cropFrame");
             _lensEnabled = _lens.enabled;
 
             // Inside: the player stands in the taproom, so the shell comes away as in play.
@@ -333,7 +331,6 @@ namespace HiddenHarbours.Tests.PlayMode
             int referenceHeight = Mathf.RoundToInt(GameLensHalfHeight * 2f * widen * Read<int>("assetsPPU"));
             Write("refResolutionY", referenceHeight);
             Write("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
-            Write("cropFrame", Enum.Parse(_crop.GetType(), "None"));
             _lens.enabled = true;
             Time.timeScale = 1f;
             yield return null;
@@ -351,7 +348,6 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 Write("refResolutionX", _refX);
                 Write("refResolutionY", _refY);
-                Write("cropFrame", _crop);
                 _lens.enabled = _lensEnabled;
                 _lens = null;
             }
