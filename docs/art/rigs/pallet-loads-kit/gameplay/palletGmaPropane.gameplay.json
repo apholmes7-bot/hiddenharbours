@@ -1,0 +1,1294 @@
+{
+  "schema": "hidden-harbours/pallet-load@1",
+  "generatedBy": "docs/art/rigs/pallet-loads-kit/bake.cjs",
+  "key": "palletGmaPropane",
+  "id": "prop.pallet_gma_propane",
+  "name": "Pallet of propane",
+  "what": "a pallet.gma with a steel cage of 20 lb propane cylinders: full 20 cylinders (two tiers), half 10 (one tier)",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "view": "the true 40 degree view at all eight facings (the diagonals too), as main’s vehicle rigs and its wharf pallet draw it",
+  "anchor": "the ground under the middle of the pallet (on forks: the same point, raised by the lift)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "facings": "rig dir d heads the pallet (+y) d x 45 degrees counterclockwise from north: a Pallet at HeadingDegrees h shows rig dir round(h / 45) mod 8",
+  "pallet": {
+    "id": "pallet.gma",
+    "carrier": "carrier.pallet_gma",
+    "depthM": 1.219,
+    "widthM": 1.016,
+    "pocketBottomM": 0.016,
+    "pocketTopM": 0.105,
+    "deckHeightM": 0.14,
+    "fourWay": false,
+    "tareKg": 20,
+    "capacityKg": 1000,
+    "capacityLitres": 1486,
+    "depthIs": "along the stringers, the way the forks go in (the pallet’s own +y, its heading)",
+    "widthIs": "across, the entry face (+x)",
+    "pockets": {
+      "perEnd": 2,
+      "widthM": 0.451,
+      "heightM": 0.089,
+      "centresX": [
+        -0.2445,
+        0.2445
+      ],
+      "openFrom": "the two 40 inch ends (two-way)"
+    },
+    "built": {
+      "stringers": "3, 38 mm wide, the full depth",
+      "bottomBoards": "5, 16 mm thick",
+      "deckBoards": "7, 35 mm thick: two 140 mm lead boards, five of 89 mm",
+      "deckGapM": 0.0823,
+      "sideNotches": "not drawn: main records the pallet as two-way and has no notch data"
+    }
+  },
+  "pocketsClear": "every load stands on the deck inside the footprint; nothing hangs below the deck, so each end’s two pockets show as two dark openings wherever that end faces the camera",
+  "states": [
+    "full",
+    "half"
+  ],
+  "loads": {
+    "full": {
+      "state": "full",
+      "what": "20 full 20 lb propane cylinders standing in a steel cage, 2 tiers of ten",
+      "count": 20,
+      "unit": "20 lb cylinder",
+      "unitSize": [
+        0.305,
+        0.305,
+        0.46
+      ],
+      "unitKg": 17.0516,
+      "sizeM": [
+        1.016,
+        1.219,
+        0.92
+      ],
+      "heightAboveDeckM": 0.92,
+      "overallHeightM": 1.06,
+      "goods": [
+        {
+          "good": "islandgood.propane",
+          "units": 181.4,
+          "unit": "kg of propane",
+          "kgPerUnit": 1.88,
+          "litresPerUnit": 3.6
+        }
+      ],
+      "goodsKg": 341.032,
+      "goodsLitres": 653.04,
+      "extraKg": 35,
+      "extraNote": "the cage, 50 mm light-gauge square tube, about 35 kg: not a good, and not in the pallet’s tare",
+      "tareKg": 20,
+      "grossKg": 396.032,
+      "forkCodeGrossKg": 361.032,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods = 361.032 kg; 35 kg (the cage, 50 mm light-gauge square tube, about 35 kg: not a good, and not in the pallet’s tare) is not counted",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        -0.0227,
+        0.5388
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.1507,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    },
+    "half": {
+      "state": "half",
+      "what": "10 full 20 lb propane cylinders standing in a steel cage, 1 tier of ten",
+      "count": 10,
+      "unit": "20 lb cylinder",
+      "unitSize": [
+        0.305,
+        0.305,
+        0.46
+      ],
+      "unitKg": 17.0516,
+      "sizeM": [
+        1.016,
+        1.219,
+        0.92
+      ],
+      "heightAboveDeckM": 0.92,
+      "overallHeightM": 1.06,
+      "goods": [
+        {
+          "good": "islandgood.propane",
+          "units": 90.7,
+          "unit": "kg of propane",
+          "kgPerUnit": 1.88,
+          "litresPerUnit": 3.6
+        }
+      ],
+      "goodsKg": 170.516,
+      "goodsLitres": 326.52,
+      "extraKg": 35,
+      "extraNote": "the cage, 50 mm light-gauge square tube, about 35 kg: not a good, and not in the pallet’s tare",
+      "tareKg": 20,
+      "grossKg": 225.516,
+      "forkCodeGrossKg": 190.516,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods = 190.516 kg; 35 kg (the cage, 50 mm light-gauge square tube, about 35 kg: not a good, and not in the pallet’s tare) is not counted",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        -0.0199,
+        0.3488
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.2,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    }
+  },
+  "anchors": {
+    "full": {
+      "centreOfMass": [
+        0,
+        -0.0227,
+        0.5388
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        1.06
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    },
+    "half": {
+      "centreOfMass": [
+        0,
+        -0.0199,
+        0.3488
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        1.06
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    }
+  },
+  "anchorsAre": "metres from the pivot: pocket<End><Side> = the middle of a pocket’s mouth (front = the +y end, L = -x); deckTop, loadTop, centreOfMass",
+  "sortLine": "y-sort at the pivot (its ground point); on forks, the machine sorts the load",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk while it stands on the ground)",
+  "footprints": [
+    {
+      "dir": 0,
+      "heads": "N",
+      "points": [
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "heads": "NW",
+      "points": [
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "heads": "W",
+      "points": [
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "heads": "SW",
+      "points": [
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "heads": "S",
+      "points": [
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "heads": "SE",
+      "points": [
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "heads": "E",
+      "points": [
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "heads": "NE",
+      "points": [
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ]
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "name": "PalletGmaPropane_Full_N",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_N.png",
+      "state": "full",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 52,
+      "pivotPx": [
+        16,
+        39
+      ],
+      "pivotUnity": [
+        0.5,
+        0.25
+      ],
+      "metres": [
+        1,
+        1.625
+      ],
+      "guid": "a27574904f911443d0270d2714d0cee5",
+      "fileID": "-320273646664184153",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 50.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        35.5681
+      ],
+      "loadTopPx": [
+        16,
+        13.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_NW",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_NW.png",
+      "state": "full",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "459d92082a34edde7d71181868305a31",
+      "fileID": "5097875942222785505",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 45.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_W",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_W.png",
+      "state": "full",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 46,
+      "pivotPx": [
+        20,
+        36
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2174
+      ],
+      "metres": [
+        1.25,
+        1.4375
+      ],
+      "guid": "7c1cc7e51002fb339e9fd6263c28e80c",
+      "fileID": "6698716390631419948",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 29.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        32.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_SW",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_SW.png",
+      "state": "full",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "e461cb71d251bbe874d22c565c9e854c",
+      "fileID": "-7234899167950239895",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 28.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_S",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_S.png",
+      "state": "full",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 52,
+      "pivotPx": [
+        16,
+        39
+      ],
+      "pivotUnity": [
+        0.5,
+        0.25
+      ],
+      "metres": [
+        1,
+        1.625
+      ],
+      "guid": "432633050a3af9f82da933f95dc0ffd9",
+      "fileID": "-2443796189639291889",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 24.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        35.5681
+      ],
+      "loadTopPx": [
+        16,
+        13.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_SE",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_SE.png",
+      "state": "full",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "a6b8ff6f4b1ab05633d922e3e2acf207",
+      "fileID": "5548310607408144024",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 35.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_E",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_E.png",
+      "state": "full",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 46,
+      "pivotPx": [
+        20,
+        36
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2174
+      ],
+      "metres": [
+        1.25,
+        1.4375
+      ],
+      "guid": "ceeaeda23730215c3b913a7f714d8c90",
+      "fileID": "-3043506061305019677",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 39.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        32.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Full_NE",
+      "file": "Wharf/Pallets/PalletGmaPropane_Full_NE.png",
+      "state": "full",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "a4990391b4bb282242a6e3df725b3b47",
+      "fileID": "1574959329305007965",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 52.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_N",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_N.png",
+      "state": "half",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 52,
+      "pivotPx": [
+        16,
+        39
+      ],
+      "pivotUnity": [
+        0.5,
+        0.25
+      ],
+      "metres": [
+        1,
+        1.625
+      ],
+      "guid": "285997724a853f749a347cb36414885d",
+      "fileID": "-1743705962035737404",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 50.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        35.5681
+      ],
+      "loadTopPx": [
+        16,
+        13.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_NW",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_NW.png",
+      "state": "half",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "1d1864c0f3bc79fa293139c32604adef",
+      "fileID": "-1404068407607453820",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 45.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_W",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_W.png",
+      "state": "half",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 46,
+      "pivotPx": [
+        20,
+        36
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2174
+      ],
+      "metres": [
+        1.25,
+        1.4375
+      ],
+      "guid": "3eb7d867dbf843377a27e723e3f93c53",
+      "fileID": "-6412311015506768429",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 29.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        32.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_SW",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_SW.png",
+      "state": "half",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "155f2d01d5aa2a78e3b19ef51925e1dc",
+      "fileID": "5493517158059628913",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 28.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_S",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_S.png",
+      "state": "half",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 52,
+      "pivotPx": [
+        16,
+        39
+      ],
+      "pivotUnity": [
+        0.5,
+        0.25
+      ],
+      "metres": [
+        1,
+        1.625
+      ],
+      "guid": "269f14f35f26ee224e89c84d9405749b",
+      "fileID": "-1667727158352563687",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 50.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 24.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 24.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        35.5681
+      ],
+      "loadTopPx": [
+        16,
+        13.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_SE",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_SE.png",
+      "state": "half",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "f207701b29046ea918d457c05b1d4242",
+      "fileID": "8393464281241781565",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 52.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 35.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_E",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_E.png",
+      "state": "half",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 46,
+      "pivotPx": [
+        20,
+        36
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2174
+      ],
+      "metres": [
+        1.25,
+        1.4375
+      ],
+      "guid": "b49cc60ee6e1aa0dc29c8fa0d993daa1",
+      "fileID": "-989938302136159572",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 39.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 29.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 39.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        32.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.0158
+      ]
+    },
+    {
+      "name": "PalletGmaPropane_Half_NE",
+      "file": "Wharf/Pallets/PalletGmaPropane_Half_NE.png",
+      "state": "half",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 58,
+      "pivotPx": [
+        25,
+        42
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2759
+      ],
+      "metres": [
+        1.5625,
+        1.8125
+      ],
+      "guid": "2768b3e432d714498f75ab76fb8039e0",
+      "fileID": "5289939937420157629",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 28.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 35.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 45.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 52.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        38.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.0158
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1294 @@
+{
+  "schema": "hidden-harbours/pallet-load@1",
+  "generatedBy": "docs/art/rigs/pallet-loads-kit/bake.cjs",
+  "key": "palletGmaGroceries",
+  "id": "prop.pallet_gma_groceries",
+  "name": "Pallet of groceries",
+  "what": "a pallet.gma of grocery cartons under stretch film: full 36 cartons (four layers), half 18 (two layers)",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "view": "the true 40 degree view at all eight facings (the diagonals too), as main’s vehicle rigs and its wharf pallet draw it",
+  "anchor": "the ground under the middle of the pallet (on forks: the same point, raised by the lift)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "facings": "rig dir d heads the pallet (+y) d x 45 degrees counterclockwise from north: a Pallet at HeadingDegrees h shows rig dir round(h / 45) mod 8",
+  "pallet": {
+    "id": "pallet.gma",
+    "carrier": "carrier.pallet_gma",
+    "depthM": 1.219,
+    "widthM": 1.016,
+    "pocketBottomM": 0.016,
+    "pocketTopM": 0.105,
+    "deckHeightM": 0.14,
+    "fourWay": false,
+    "tareKg": 20,
+    "capacityKg": 1000,
+    "capacityLitres": 1486,
+    "depthIs": "along the stringers, the way the forks go in (the pallet’s own +y, its heading)",
+    "widthIs": "across, the entry face (+x)",
+    "pockets": {
+      "perEnd": 2,
+      "widthM": 0.451,
+      "heightM": 0.089,
+      "centresX": [
+        -0.2445,
+        0.2445
+      ],
+      "openFrom": "the two 40 inch ends (two-way)"
+    },
+    "built": {
+      "stringers": "3, 38 mm wide, the full depth",
+      "bottomBoards": "5, 16 mm thick",
+      "deckBoards": "7, 35 mm thick: two 140 mm lead boards, five of 89 mm",
+      "deckGapM": 0.0823,
+      "sideNotches": "not drawn: main records the pallet as two-way and has no notch data"
+    }
+  },
+  "pocketsClear": "every load stands on the deck inside the footprint; nothing hangs below the deck, so each end’s two pockets show as two dark openings wherever that end faces the camera",
+  "states": [
+    "full",
+    "half"
+  ],
+  "loads": {
+    "full": {
+      "state": "full",
+      "what": "36 cartons of groceries and dry goods under stretch film, 4 layers of nine",
+      "count": 36,
+      "unit": "carton",
+      "unitSize": [
+        0.3,
+        0.4,
+        0.22
+      ],
+      "unitKg": 11.88,
+      "sizeM": [
+        0.9,
+        1.2,
+        0.88
+      ],
+      "heightAboveDeckM": 0.88,
+      "overallHeightM": 1.02,
+      "goods": [
+        {
+          "good": "islandgood.groceries",
+          "units": 428,
+          "unit": "kg",
+          "kgPerUnit": 1,
+          "litresPerUnit": 2.2222
+        }
+      ],
+      "goodsKg": 428,
+      "goodsLitres": 951.1016,
+      "extraKg": 0,
+      "extraNote": null,
+      "tareKg": 20,
+      "grossKg": 448,
+      "forkCodeGrossKg": 448,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods: the same 448 kg",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        0,
+        0.5572
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 1.021,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    },
+    "half": {
+      "state": "half",
+      "what": "18 cartons of groceries and dry goods under stretch film, 2 layers of nine",
+      "count": 18,
+      "unit": "carton",
+      "unitSize": [
+        0.3,
+        0.4,
+        0.22
+      ],
+      "unitKg": 11.88,
+      "sizeM": [
+        0.9,
+        1.2,
+        0.44
+      ],
+      "heightAboveDeckM": 0.44,
+      "overallHeightM": 0.58,
+      "goods": [
+        {
+          "good": "islandgood.groceries",
+          "units": 214,
+          "unit": "kg",
+          "kgPerUnit": 1,
+          "litresPerUnit": 2.2222
+        }
+      ],
+      "goodsKg": 214,
+      "goodsLitres": 475.5508,
+      "extraKg": 0,
+      "extraNote": null,
+      "tareKg": 20,
+      "grossKg": 234,
+      "forkCodeGrossKg": 234,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods: the same 234 kg",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        0,
+        0.3352
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.2,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    }
+  },
+  "anchors": {
+    "full": {
+      "centreOfMass": [
+        0,
+        0,
+        0.5572
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        1.02
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    },
+    "half": {
+      "centreOfMass": [
+        0,
+        0,
+        0.3352
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        0.58
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    }
+  },
+  "anchorsAre": "metres from the pivot: pocket<End><Side> = the middle of a pocket’s mouth (front = the +y end, L = -x); deckTop, loadTop, centreOfMass",
+  "sortLine": "y-sort at the pivot (its ground point); on forks, the machine sorts the load",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk while it stands on the ground)",
+  "footprints": [
+    {
+      "dir": 0,
+      "heads": "N",
+      "points": [
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "heads": "NW",
+      "points": [
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "heads": "W",
+      "points": [
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "heads": "SW",
+      "points": [
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "heads": "S",
+      "points": [
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "heads": "SE",
+      "points": [
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "heads": "E",
+      "points": [
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "heads": "NE",
+      "points": [
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ]
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "name": "PalletGmaGroceries_Full_N",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_N.png",
+      "state": "full",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 50,
+      "pivotPx": [
+        16,
+        37
+      ],
+      "pivotUnity": [
+        0.5,
+        0.26
+      ],
+      "metres": [
+        1,
+        1.5625
+      ],
+      "guid": "18b35d51c6f7c9f2e6d331ebf4c5c1ea",
+      "fileID": "-1785419287258186448",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 22.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 22.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 48.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 48.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        33.5681
+      ],
+      "loadTopPx": [
+        16,
+        11.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_NW",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_NW.png",
+      "state": "full",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 56,
+      "pivotPx": [
+        25,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        1.5625,
+        1.75
+      ],
+      "guid": "1795086756c7894027970de4bb1857ab",
+      "fileID": "3925545113768589009",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 33.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 26.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 50.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 43.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        36.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_W",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_W.png",
+      "state": "full",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 44,
+      "pivotPx": [
+        20,
+        34
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2273
+      ],
+      "metres": [
+        1.25,
+        1.375
+      ],
+      "guid": "eda0aa0ae81beb04a0225e53caca16f5",
+      "fileID": "-2972798450107106447",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 37.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 27.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 37.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 27.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        30.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_SW",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_SW.png",
+      "state": "full",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 56,
+      "pivotPx": [
+        25,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        1.5625,
+        1.75
+      ],
+      "guid": "94f61ed5a918b238eab3a957b344525b",
+      "fileID": "-6480980216373111085",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 50.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 43.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 33.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 26.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        36.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_S",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_S.png",
+      "state": "full",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 50,
+      "pivotPx": [
+        16,
+        37
+      ],
+      "pivotUnity": [
+        0.5,
+        0.26
+      ],
+      "metres": [
+        1,
+        1.5625
+      ],
+      "guid": "2530c5c75bd8cfb3fdaddd2b9594f38f",
+      "fileID": "-6991661103853952665",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 48.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 48.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 22.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 22.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        33.5681
+      ],
+      "loadTopPx": [
+        16,
+        11.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_SE",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_SE.png",
+      "state": "full",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 56,
+      "pivotPx": [
+        25,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        1.5625,
+        1.75
+      ],
+      "guid": "ae96b5accf3417982e17a0339d07b7e9",
+      "fileID": "-5437318068335781234",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 43.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 50.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 26.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 33.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        36.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_E",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_E.png",
+      "state": "full",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 44,
+      "pivotPx": [
+        20,
+        34
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2273
+      ],
+      "metres": [
+        1.25,
+        1.375
+      ],
+      "guid": "b58bbb1f03c3acd0eddbd40b7e3a1e56",
+      "fileID": "-4834867846930679964",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 27.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 37.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 27.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 37.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        30.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Full_NE",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Full_NE.png",
+      "state": "full",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 56,
+      "pivotPx": [
+        25,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        1.5625,
+        1.75
+      ],
+      "guid": "cadbe992f771b9522d76d741f7c92871",
+      "fileID": "1029874131997990251",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 26.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 33.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 43.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 50.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        36.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.9963
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_N",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_N.png",
+      "state": "half",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 40,
+      "pivotPx": [
+        16,
+        27
+      ],
+      "pivotUnity": [
+        0.5,
+        0.325
+      ],
+      "metres": [
+        1,
+        1.25
+      ],
+      "guid": "19011a6303b2c5233cacbcb152049f37",
+      "fileID": "-5756596366441492457",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 12.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 12.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 38.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 38.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        23.5681
+      ],
+      "loadTopPx": [
+        16,
+        12.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_NW",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_NW.png",
+      "state": "half",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 45,
+      "pivotPx": [
+        25,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3556
+      ],
+      "metres": [
+        1.5625,
+        1.4063
+      ],
+      "guid": "5335e5519288389c5e33fecc245ebe75",
+      "fileID": "1613159353873246263",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 22.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 15.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 39.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 32.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        25.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_W",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_W.png",
+      "state": "half",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 33,
+      "pivotPx": [
+        20,
+        23
+      ],
+      "pivotUnity": [
+        0.5,
+        0.303
+      ],
+      "metres": [
+        1.25,
+        1.0313
+      ],
+      "guid": "39c6ba0bc6ca88725e19175390791525",
+      "fileID": "1319814385133989972",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 26.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 16.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 26.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 16.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        19.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_SW",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_SW.png",
+      "state": "half",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 45,
+      "pivotPx": [
+        25,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3556
+      ],
+      "metres": [
+        1.5625,
+        1.4063
+      ],
+      "guid": "086ea44123ea73d4f223f2565746f1bb",
+      "fileID": "-4722727236277176323",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 39.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 32.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 22.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 15.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        25.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_S",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_S.png",
+      "state": "half",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 40,
+      "pivotPx": [
+        16,
+        27
+      ],
+      "pivotUnity": [
+        0.5,
+        0.325
+      ],
+      "metres": [
+        1,
+        1.25
+      ],
+      "guid": "2f80125da6bd054e3bba5eb32f22c938",
+      "fileID": "-813760167344522574",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 38.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 38.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 12.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 12.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        23.5681
+      ],
+      "loadTopPx": [
+        16,
+        12.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_SE",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_SE.png",
+      "state": "half",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 45,
+      "pivotPx": [
+        25,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3556
+      ],
+      "metres": [
+        1.5625,
+        1.4063
+      ],
+      "guid": "041065fe705e5a7aec37aeaf71ce1fa6",
+      "fileID": "6089477801541473265",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 32.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 39.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 15.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 22.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        25.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_E",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_E.png",
+      "state": "half",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 33,
+      "pivotPx": [
+        20,
+        23
+      ],
+      "pivotUnity": [
+        0.5,
+        0.303
+      ],
+      "metres": [
+        1.25,
+        1.0313
+      ],
+      "guid": "dc7cb4083a3dc271c1ce94bc99c680c8",
+      "fileID": "-2438981217429949740",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 16.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 26.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 16.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 26.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        19.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.7822
+      ]
+    },
+    {
+      "name": "PalletGmaGroceries_Half_NE",
+      "file": "Wharf/Pallets/PalletGmaGroceries_Half_NE.png",
+      "state": "half",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 45,
+      "pivotPx": [
+        25,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3556
+      ],
+      "metres": [
+        1.5625,
+        1.4063
+      ],
+      "guid": "53e66c7a9ff70320c4b6d89603007688",
+      "fileID": "7137840358125939392",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 15.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 22.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 32.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 39.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        25.5681
+      ],
+      "loadTopPx": [
+        25,
+        14.7822
+      ]
+    }
+  ]
+}
