@@ -1,0 +1,1052 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_north_beach
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_north_beach
+  DisplayName: 'The north beach: the bank top, the stairs, the sand and the swimming line'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_beach_canteen
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: canteen
+    State: 
+    At: {x: 31, y: -240}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: -243
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[28, -242], [34, -242], [34, -238], [28, -238]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the beach canteen: a hatch, a counter, shutters"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 4]'
+    - Key: cmb.kitchen
+      Value: '"a fryer and a grill behind the hatch"'
+    - Key: cmb.bathroom
+      Value: '"none: the change huts’ toilet"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_canteen_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: signBoard
+    State: 
+    At: {x: 34.1, y: -240}
+    Z: 8.4
+    StandsOn: mount
+    MountHost: structure.cmb_beach_canteen
+    MountAnchor: over the hatch
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"CANTEEN"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: structure.cmb_change_hut_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: changeHut
+    State: 
+    At: {x: 32, y: -251}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: -252.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a change hut: two cubicles, and a toilet"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4, 3]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: structure.cmb_change_hut_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: changeHut
+    State: 
+    At: {x: 32, y: -256}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: -257.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a change hut: two cubicles, and a cold shower outside"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4, 3]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: structure.cmb_beach_stairs
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachStairs
+    State: 
+    At: {x: 45.5, y: -246}
+    Z: 5.16
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: stairs
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the stairs down the bank from the path’s end to the sand"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.4, 9]'
+    - Key: cmb.from
+      Value: '[41, -246, 6.0]'
+    - Key: cmb.to
+      Value: '[50, -246, 3.52]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_lifeguard_chair
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: lifeguardChair
+    State: 
+    At: {x: 51, y: -238}
+    Z: 3.8
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the lifeguard chair: a tall white frame, a seat, a ladder"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.4, 1.4, 2.8]'
+    - Key: cmb.states
+      Value: '"manned in summer by day"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_umbrella_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachUmbrella
+    State: 
+    At: {x: 51.5, y: -252}
+    Z: 2.37
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a beach umbrella, open"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 2, 2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_towel_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachTowel
+    State: 
+    At: {x: 52.1, y: -253.4}
+    Z: 2
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a towel on the sand"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_umbrella_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachUmbrella
+    State: 
+    At: {x: 52, y: -258}
+    Z: 1.65
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a beach umbrella, open"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 2, 2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_towel_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachTowel
+    State: 
+    At: {x: 52.6, y: -259.4}
+    Z: 1.29
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a towel on the sand"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_umbrella_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachUmbrella
+    State: 
+    At: {x: 51, y: -262}
+    Z: 1.76
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a beach umbrella, open"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 2, 2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_towel_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachTowel
+    State: 
+    At: {x: 51.6, y: -263.4}
+    Z: 1.39
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a towel on the sand"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_umbrella_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachUmbrella
+    State: 
+    At: {x: 51.5, y: -231}
+    Z: 4.22
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a beach umbrella, open"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 2, 2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_beach_towel_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: beachTowel
+    State: 
+    At: {x: 52.1, y: -232.4}
+    Z: 3.87
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    - summer_day
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a towel on the sand"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 43.45, y: -266.68}
+    Z: 4.53
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 42.34, y: -260.05}
+    Z: 5.29
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 41.71, y: -253.36}
+    Z: 5.74
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 42.57, y: -238.98}
+    Z: 5.99
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 43.7, y: -232.93}
+    Z: 5.99
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 44.83, y: -226.89}
+    Z: 5.98
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_7
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 46.27, y: -220.91}
+    Z: 5.96
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_8
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 47.76, y: -214.95}
+    Z: 5.93
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_dune_fence_9
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: duneFence
+    State: 
+    At: {x: 49.25, y: -208.98}
+    Z: 5.87
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a run of snow fence on the bank’s crest, slats and wire"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.1, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -266}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -258}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -250}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -242}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -234}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  - Id: prop.cmb_swim_buoy_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: swimBuoy
+    State: 
+    At: {x: 72, y: -226}
+    Z: 0
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: in the water'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a float of the swimming line, roped to the next"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.5, 0.5, 0.4]'
+    - Key: cmb.riding
+      Value: '"the tide; on the flat at a spring low"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_north_beach"'
+  Lights:
+  - PieceId: prop.cmb_canteen_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
