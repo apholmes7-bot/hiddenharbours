@@ -34,6 +34,18 @@ namespace HiddenHarbours.Tools.RigBaking
             "CharacterIso12.STOW.showClips.concat(CharacterIso12.STOW.clips,CharacterIso12.STOW.carryClips)",
             "CharacterIso12.STOW.carryClips");
 
+        /// <summary>Rig 12's tavern-life add-on (<c>character/rig12-tavern-clips/</c>, <c>CharacterIso12.TAVERN</c>
+        /// 1.2.0): door, drink, the keeper's bar work with its pick-ups and put-downs, the band, talk, the waltz and
+        /// the extras. The game takes every one of its 38 clips: the band and dance clips are baked now and placed
+        /// later, on the music's beat clock. Loaded after the stow copy; both wrap the pose library's registration
+        /// and neither touches the other's clips.</summary>
+        public static readonly CharacterClipAddOn Tavern12 = new CharacterClipAddOn(
+            "rig12-tavern",
+            "docs/art/rigs/character/rig12-tavern-clips/Art/characterIsoRig12.tavern.js",
+            "typeof CharacterIso12.TAVERN==='object'&&CharacterIso12.TAVERN!==null&&CharacterIso12.TAVERN.VERSION==='1.2.0'",
+            "CharacterIso12.TAVERN.clips",
+            "CharacterIso12.TAVERN.clips");
+
         /// <summary>A short name, for messages.</summary>
         public readonly string Name;
 

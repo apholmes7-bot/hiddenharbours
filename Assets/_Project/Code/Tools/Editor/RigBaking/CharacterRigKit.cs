@@ -45,13 +45,13 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Rig 12.4 (the character rig 12 intake, 2026-12-08): rig 10.3 with head size and stance as
         /// person data beside the twenty build fields (<c>PERSON_FIELDS</c>; the saved character is still
         /// the twenty), a child's proportions by rule, six new clips, and the two darkest skins lifted by ramp.
-        /// Same API and exports as rig 10, so the same reader reads it, with two additions: its copy of the
-        /// stow add-on, and the person row each preset bakes with (<see cref="PersonRowsFile"/>,
+        /// Same API and exports as rig 10, so the same reader reads it, with two additions: its clip add-ons
+        /// (the stow copy, then the tavern-life clips), and the person row each preset bakes with (<see cref="PersonRowsFile"/>,
         /// <see cref="CharacterPersonRows"/>). No one's live rig yet: <see cref="CharacterSkinAssetBaker.BakeVariant"/>
         /// bakes named presets from it beside the shipped skins.</summary>
         public static readonly CharacterRigKit Rig12 = new CharacterRigKit(
             "characterRig12", "characterIsoRig12", "12.4", 12, "v12", "CAST10", faceMarks: true,
-            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12 },
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12 },
             personRowsFile: "builds/presets.json");
 
         /// <summary>Every kit the reader knows, oldest first.</summary>
