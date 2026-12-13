@@ -118,6 +118,10 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Lens(1f);
             yield return Still(clock, output, "taproom-2100-game-lens", ground, evening, report);
             yield return Lens(CloseLens);
+            // The counter's sort, beside which the keeper's set-down pieces are read in the sidecar.
+            GameObject counter = GameObject.Find("bar counter");
+            var counterSr = counter != null ? counter.GetComponent<SpriteRenderer>() : null;
+            report.Append("bar counter sort ").Append(counterSr != null ? counterSr.sortingOrder.ToString(CultureInfo.InvariantCulture) : "-").Append('\n');
 
             // (a) a seated villager through a sip; (b) the keeper through a pick-up, his work, the put-down;
             // (c) a customer leaning on the bar.
@@ -163,7 +167,25 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 NpcFigureStand stand = StandOf(who);
                 if (stand == null) { report.Append(who).Append(": not in the scene\n"); continue; }
-                double start = FindStart(clock, stand, from, "leanOnBar");
+                // Only a lean begun once he is at the bar. The search seeks without frames, and his walk is only
+                // settled by a frame, so each found start is played once and kept only if he is leaning there
+                // (a lean found while he was still walking in showed the walk).
+                double start = double.NaN, look = from;
+                for (int tries = 0; tries < 12; tries++)
+                {
+                    double found = FindStart(clock, stand, look, "leanOnBar");
+                    if (double.IsNaN(found)) break;
+                    clock.SeekTo(found + SearchStep * 0.5);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    if (stand.TryGetFigureBeat(out string key, out _, out _, out _) && key == "leanOnBar")
+                    {
+                        start = found;
+                        break;
+                    }
+                    report.Append(who).Append(" leanOnBar at flow ").Append(found.ToString("R", CultureInfo.InvariantCulture))
+                          .Append(" was found mid-walk; searching on\n");
+                    look = found + 1.0;
+                }
                 report.Append(who).Append(" leanOnBar starts at flow ").Append(start.ToString("R", CultureInfo.InvariantCulture)).Append('\n');
                 if (double.IsNaN(start)) continue;
                 // 16 frames x 160 ms: every second frame, eight cells.
@@ -209,12 +231,19 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < 2; i++) yield return null;
                 bool beat = stand.TryGetFigureBeat(out string key, out _, out float scrub, out _);
                 var figure = stand.GetComponentInChildren<IsoCharacterFigureRenderer>();
+                // Cropped round where she is drawn (her step to the counter moves her off her stand's point).
+                if (figure != null && figure.FacetTransform != null) at = figure.FacetTransform.position;
                 var presenter = stand.GetComponentInChildren<CharacterFigurePresenter>();
                 int props = presenter != null && presenter.ClipProps != null ? presenter.ClipProps.DrawnCount : 0;
-                report.Append(string.Format(CultureInfo.InvariantCulture, "  cell {0}: flow {1:F3} hour {2:F3} stand {3} {4} scrub {5:F3} drawn {6} f{7} lift {8} step {9:F2} props {10}\n",
+                MeshRenderer setDown = presenter != null && presenter.ClipProps != null ? presenter.ClipProps.SetDownOverlay : null;
+                MeshRenderer hers = figure != null ? figure.AshoreOverlay : null;
+                stand.TryGetClipPropSurface(out ClipPropSurface surface);
+                report.Append(string.Format(CultureInfo.InvariantCulture, "  cell {0}: flow {1:F3} hour {2:F3} stand {3} {4} scrub {5:F3} drawn {6} f{7} lift {8} step {9:F2} props {10} surface {11} rungs {12} sort her {13} set-down {14}\n",
                     k, t, clock.HourOfDay, beat ? "beat" : "none", key, scrub,
                     figure != null ? figure.DrawnStateKey : "-", figure != null ? figure.DrawnFrame : -1, stand.FigureLiftPx,
-                    figure != null ? figure.AshoreStepMetres : 0f, props));
+                    figure != null ? figure.AshoreStepMetres : 0f, props, surface.SetDown, surface.SortRungs,
+                    hers != null ? hers.sortingOrder.ToString(CultureInfo.InvariantCulture) : "-",
+                    setDown != null ? setDown.sortingOrder.ToString(CultureInfo.InvariantCulture) : "-"));
                 crops.Add(CropAround(_stage.Capture(), at));
             }
             WriteSheet(Path.Combine(output, name + ".png"), crops);
