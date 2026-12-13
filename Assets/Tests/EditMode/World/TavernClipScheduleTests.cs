@@ -83,7 +83,9 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.AreEqual(0f, s0);
             Assert.IsTrue(TavernClipSchedule.TryTurnScrub(1.32d, 8f, 2.64f, false, out float half));
             Assert.AreEqual(0.5f, half, 1e-6f);
-            Assert.IsFalse(TavernClipSchedule.TryTurnScrub(2.64d, 8f, 2.64f, false, out _));
+            // The clip's own float length, widened: 2.64f is a hair over 2.64.
+            Assert.IsTrue(TavernClipSchedule.TryTurnScrub((double)2.64f - 0.01d, 8f, 2.64f, false, out _));
+            Assert.IsFalse(TavernClipSchedule.TryTurnScrub((double)2.64f, 8f, 2.64f, false, out _));
             Assert.IsFalse(TavernClipSchedule.TryTurnScrub(7.9d, 8f, 2.64f, false, out _));
         }
 

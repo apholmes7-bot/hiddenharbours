@@ -265,7 +265,11 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(routine, path);
                 int named = Regex.Matches(File.ReadAllText(path), @"(?m)^\s+Doing: \{fileID: [1-9-]").Count;
                 int resolved = 0;
-                foreach (RoutineEntry e in routine.Entries ?? Array.Empty<RoutineEntry>())
+                // The weekday variants' blocks count too: the text count above reads them as well.
+                var entries = new List<RoutineEntry>(routine.Entries ?? Array.Empty<RoutineEntry>());
+                foreach (RoutineWeeklyDay day in routine.WeeklyDays ?? Array.Empty<RoutineWeeklyDay>())
+                    if (day.Entries != null) entries.AddRange(day.Entries);
+                foreach (RoutineEntry e in entries)
                 {
                     if (e.Doing == null) continue;
                     resolved++;
