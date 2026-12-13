@@ -1,5 +1,6 @@
 {
   "id": "vehicle.family_van",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json",
   "rig": "family-van-kit/familyVanIsoRig.js",
   "body": "default",
@@ -390,12 +391,12 @@
       "seat_ref": [
         -0.41,
         0.4,
-        0.53958286
+        0.58
       ],
       "hip": [
         -0.41,
         0.38,
-        0.63958286
+        0.68
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -405,8 +406,6 @@
         0.4,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -416,7 +415,53 @@
         true,
         true,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "ginny"
     },
     {
       "id": "seat.crew_1",
@@ -430,12 +475,12 @@
       "seat_ref": [
         0.41,
         0.4,
-        0.53958286
+        0.58
       ],
       "hip": [
         0.41,
         0.4,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -445,8 +490,6 @@
         0.4,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -456,7 +499,53 @@
         true,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_2",
@@ -470,12 +559,12 @@
       "seat_ref": [
         -0.46,
         -0.6,
-        0.53958286
+        0.58
       ],
       "hip": [
         -0.46,
         -0.6,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -485,18 +574,62 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
         false,
         false,
         false,
+        false,
         true,
-        true,
-        true
-      ]
+        false
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_3",
@@ -510,12 +643,12 @@
       "seat_ref": [
         0,
         -0.6,
-        0.53958286
+        0.58
       ],
       "hip": [
         0,
         -0.6,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -525,8 +658,6 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -536,7 +667,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_4",
@@ -550,12 +727,12 @@
       "seat_ref": [
         0.46,
         -0.6,
-        0.53958286
+        0.58
       ],
       "hip": [
         0.46,
         -0.6,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -565,18 +742,62 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
+        false,
         true,
-        true,
-        true,
+        false,
         false,
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_5",
@@ -590,12 +811,12 @@
       "seat_ref": [
         -0.48,
         -1.66,
-        0.53958286
+        0.58
       ],
       "hip": [
         -0.48,
         -1.66,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -605,8 +826,6 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -616,7 +835,53 @@
         true,
         true,
         true
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_6",
@@ -630,12 +895,12 @@
       "seat_ref": [
         0,
         -1.66,
-        0.53958286
+        0.58
       ],
       "hip": [
         0,
         -1.66,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -645,8 +910,6 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -656,7 +919,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_7",
@@ -670,12 +979,12 @@
       "seat_ref": [
         0.48,
         -1.66,
-        0.53958286
+        0.58
       ],
       "hip": [
         0.48,
         -1.66,
-        0.63984029
+        0.68025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.22,
@@ -685,8 +994,6 @@
         -0.6,
         0
       ],
-      "lowerBy": 0.04041714,
-      "blocked": true,
       "visible": [
         false,
         true,
@@ -696,14 +1003,60 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.89942934,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     }
   ],
   "steering_wheel": {
     "centre": [
       -0.41,
       0.715,
-      0.79458286
+      0.835
     ],
     "radius": 0.17,
     "tiltDeg": 28,
@@ -711,12 +1064,12 @@
       [
         -0.54925585,
         0.66922277,
-        0.88067731
+        0.92109445
       ],
       [
         -0.27074415,
         0.66922277,
-        0.88067731
+        0.92109445
       ]
     ],
     "wheel_hub": [
@@ -831,6 +1184,15 @@
         129,
         0.05
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          323,
+          129,
+          0.05
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -945,6 +1307,15 @@
         190,
         0.125
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          312,
+          190,
+          0.125
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1056,7 +1427,11 @@
           0.84597005
         ]
       ],
-      "lamp": "lamp.dome"
+      "lamp": "lamp.dome",
+      "review": {
+        "kind": "clear",
+        "limit": 1
+      }
     },
     {
       "param": "dFR",
@@ -1167,8 +1542,36 @@
           0.84597005
         ]
       ],
-      "lamp": "lamp.dome"
+      "lamp": "lamp.dome",
+      "review": {
+        "kind": "clear",
+        "limit": 1
+      }
     }
   ],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "ginny",
+    "head": "regular",
+    "height": 1.6506706,
+    "drop": 0,
+    "fittings": [
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223
+    ],
+    "original": {},
+    "spread": 0,
+    "remaining": {},
+    "blocked": false
+  }
 }

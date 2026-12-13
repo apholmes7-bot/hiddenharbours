@@ -1,5 +1,6 @@
 {
   "id": "vehicle.utility_quad",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
   "rig": "atv-pack/atvIsoRig.js",
   "body": "quad",
@@ -480,7 +481,7 @@
       "hip": [
         0,
         -0.13,
-        1.015
+        0.975
       ],
       "faces": "+y",
       "height_above_floor_m": 0.9,
@@ -499,7 +500,53 @@
         true,
         true,
         true
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     }
   ],
   "steering_wheel": {
@@ -517,5 +564,65 @@
     ]
   },
   "doors": [],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0,
+    "fittings": [
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      354,
+      355,
+      356,
+      357,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364
+    ],
+    "original": {
+      "hand_L": 326,
+      "hand_R": 332
+    },
+    "spread": 0,
+    "remaining": {
+      "hand_L": 326,
+      "hand_R": 332
+    },
+    "blocked": false
+  }
 }

@@ -1,5 +1,6 @@
 {
   "id": "vehicle.ironbound_oil_split",
+  "policy": "../policy.json",
   "source": "road-fleet-kit-2/oil/split.gameplay.json",
   "rig": "road-fleet-kit-2/oil/oilIsoRig.js",
   "body": "default",
@@ -611,7 +612,53 @@
         true,
         true,
         true
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_1",
@@ -649,7 +696,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     }
   ],
   "steering_wheel": {
@@ -849,6 +942,15 @@
         1123,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          861,
+          1123,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1021,6 +1123,15 @@
         624,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1029,
+          624,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1151,6 +1262,15 @@
         1466,
         0.03571429
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1473,
+          1714,
+          0.03571429
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1281,8 +1401,112 @@
         1514,
         0.03571429
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1521,
+          1714,
+          0.03571429
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0,
+    "fittings": [
+      758,
+      759,
+      760,
+      761,
+      762,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853
+    ],
+    "original": {
+      "hand_L": 825,
+      "hand_R": 843
+    },
+    "spread": 0,
+    "remaining": {
+      "hand_L": 825,
+      "hand_R": 843
+    },
+    "blocked": false
+  }
 }

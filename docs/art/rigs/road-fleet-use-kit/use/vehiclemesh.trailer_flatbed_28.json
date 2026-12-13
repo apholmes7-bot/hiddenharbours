@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_flatbed_28",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/trailerIsoRig.trailers.gameplay.json",
   "rig": "road-fleet-kit/trailers/trailerIsoRig.js",
   "body": "flatbed28",

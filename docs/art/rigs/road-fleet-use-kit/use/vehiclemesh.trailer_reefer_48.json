@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_reefer_48",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/reefer/reefer.gameplay.json",
   "rig": "trailer-kit-2/reefer/reefer.rig.js",
   "body": "reefer_48",
@@ -469,6 +470,15 @@
         1975,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2321,
+          1976,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -643,6 +653,15 @@
         2095,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2395,
+          2098,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

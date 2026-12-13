@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_curtain_36",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/curtain/curtain.gameplay.json",
   "rig": "trailer-kit-2/curtain/curtain.rig.js",
   "body": "curtain_36",
@@ -469,6 +470,15 @@
         1903,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2855,
+          1904,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -643,6 +653,15 @@
         2335,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2929,
+          2338,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

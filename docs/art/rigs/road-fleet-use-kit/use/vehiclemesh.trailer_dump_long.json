@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_dump_long",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/dump/dump.gameplay.json",
   "rig": "trailer-kit-2/dump/dump.rig.js",
   "body": "dump_long",
@@ -423,7 +424,15 @@
         1352,
         0.92592593
       ],
-      "blocked": true
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1455,
+          1352,
+          0.92592593
+        ],
+        "limit": 0.88
+      }
     }
   ],
   "revisions": []

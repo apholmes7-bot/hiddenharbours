@@ -1,5 +1,6 @@
 {
   "id": "dwelling.camper_clipper",
+  "policy": "../policy.json",
   "source": "gameplay/dwellings/camperIsoRig.clipper.gameplay.json",
   "rig": "camper-iso-kit/camperIsoRig.js",
   "body": "default",
@@ -484,7 +485,8 @@
         0.44,
         0.7
       ],
-      "reason": "Retessellated handle on leaf. Step moves separately."
+      "reason": "Bind the handle tube to the same fixed vertex ring as the leaf and rotate both 104° about the forward jamb. Export the step separately with its own delayed cue beginning at 42%.",
+      "limit": 0
     }
   ]
 }

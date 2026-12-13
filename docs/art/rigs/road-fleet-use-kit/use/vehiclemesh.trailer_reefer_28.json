@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_reefer_28",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/trailerIsoRig.trailers.gameplay.json",
   "rig": "road-fleet-kit/trailers/trailerIsoRig.js",
   "body": "reefer28",
@@ -467,6 +468,15 @@
         423,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          300,
+          423,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -639,6 +649,15 @@
         429,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          228,
+          429,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

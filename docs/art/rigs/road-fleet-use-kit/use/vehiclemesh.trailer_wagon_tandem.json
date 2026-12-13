@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_wagon_tandem",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/wagon/wagon.gameplay.json",
   "rig": "trailer-kit-2/wagon/wagon.rig.js",
   "body": "wagon_tandem",
@@ -449,6 +450,15 @@
         1503,
         0.04166667
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1683,
+          1504,
+          0.04166667
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

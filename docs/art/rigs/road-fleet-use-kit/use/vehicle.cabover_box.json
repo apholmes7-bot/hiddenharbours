@@ -1,5 +1,6 @@
 {
   "id": "vehicle.cabover_box",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/boxIsoRig.caboverBox.gameplay.json",
   "rig": "road-fleet-kit/boxtruck-cabover/boxIsoRig.js",
   "body": "default",
@@ -503,12 +504,12 @@
       "seat_ref": [
         -0.51,
         2.39,
-        1.12958286
+        1.22
       ],
       "hip": [
         -0.51,
         2.37,
-        1.22958286
+        1.32
       ],
       "faces": "+y",
       "height_above_floor_m": 0.37,
@@ -518,8 +519,6 @@
         2.39,
         0
       ],
-      "lowerBy": 0.09041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -529,7 +528,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.86659417,
+        "allowed": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_1",
@@ -543,12 +588,12 @@
       "seat_ref": [
         0.33,
         2.39,
-        1.12958286
+        1.22
       ],
       "hip": [
         0.33,
         2.39,
-        1.22984029
+        1.32025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.37,
@@ -558,8 +603,6 @@
         2.39,
         0
       ],
-      "lowerBy": 0.09041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -569,7 +612,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.86659417,
+        "allowed": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     },
     {
       "id": "seat.crew_2",
@@ -583,12 +672,12 @@
       "seat_ref": [
         0.71,
         2.39,
-        1.12958286
+        1.22
       ],
       "hip": [
         0.71,
         2.39,
-        1.22984029
+        1.32025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.37,
@@ -598,25 +687,69 @@
         2.39,
         0
       ],
-      "lowerBy": 0.09041714,
-      "blocked": true,
       "visible": [
         false,
         false,
-        true,
+        false,
         false,
         false,
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.86659417,
+        "allowed": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     }
   ],
   "steering_wheel": {
     "centre": [
       -0.51,
       2.705,
-      1.38458286
+      1.475
     ],
     "radius": 0.17,
     "tiltDeg": 28,
@@ -624,12 +757,12 @@
       [
         -0.64925585,
         2.65922277,
-        1.47067731
+        1.56109445
       ],
       [
         -0.37074415,
         2.65922277,
-        1.47067731
+        1.56109445
       ]
     ],
     "wheel_hub": [
@@ -874,6 +1007,15 @@
         353,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          671,
+          353,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1111,6 +1253,15 @@
         534,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          808,
+          534,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],
@@ -1121,10 +1272,11 @@
       "axis": "x",
       "pivot": [
         0,
-        -3.3,
-        2.84
+        -3.03,
+        2.8
       ],
-      "reason": "Separate slats at horizontal track joints. Retain native roll path."
+      "reason": "Keep 12 rigid 0.16 m slats. Replace the discontinuous track corner with linked x joints into z 2.88. Keep the bottom rail and handle bound below the first slat across the 1.5 m cutoff. Leave both rails fixed.",
+      "limit": 0
     },
     {
       "param": "gate",
@@ -1132,10 +1284,41 @@
       "axis": "x",
       "pivot": [
         0,
-        -2.70787601,
-        0.7862722
+        -2.62,
+        0.56
       ],
-      "reason": "Multiple platform hinges and lift linkage"
+      "reason": "Separate the support arms, 0.62 m platform and 0.58 m flip leaf. Carry the fold axis on the platform edge. Deploy to y -3.1 at z 0.92 by 45%, unfold 180° by 70%, then lower to z 0.03.",
+      "limit": 0
     }
-  ]
+  ],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0,
+    "fittings": [
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649
+    ],
+    "original": {},
+    "spread": 0,
+    "remaining": {},
+    "blocked": false
+  }
 }

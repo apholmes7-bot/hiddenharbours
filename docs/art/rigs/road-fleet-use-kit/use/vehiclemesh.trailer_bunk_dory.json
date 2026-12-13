@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_bunk_dory",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/bunk/bunk.gameplay.json",
   "rig": "trailer-kit-2/bunk/bunk.rig.js",
   "body": "bunk_dory",

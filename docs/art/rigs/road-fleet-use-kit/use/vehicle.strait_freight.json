@@ -1,5 +1,6 @@
 {
   "id": "vehicle.strait_freight",
+  "policy": "../policy.json",
   "source": "road-fleet-kit-2/freight/dock.gameplay.json",
   "rig": "road-fleet-kit-2/freight/freightIsoRig.js",
   "body": "default",
@@ -548,7 +549,53 @@
         true,
         true,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "deckboss"
     },
     {
       "id": "seat.crew_1",
@@ -586,7 +633,53 @@
         true,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
     }
   ],
   "steering_wheel": {
@@ -786,6 +879,15 @@
         1011,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          749,
+          1011,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -958,6 +1060,15 @@
         512,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          917,
+          512,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1094,7 +1205,11 @@
           -5.94885714
         ]
       ],
-      "lamp": "lamp.dome"
+      "lamp": "lamp.dome",
+      "review": {
+        "kind": "clear",
+        "limit": 1
+      }
     },
     {
       "param": "lower",
@@ -1235,6 +1350,15 @@
         181,
         0.4375
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1642,
+          181,
+          0.4375
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],
@@ -1456,10 +1580,106 @@
       "axis": "x",
       "pivot": [
         0,
-        -5.3,
-        3.191
+        -4.962,
+        1.16664706
       ],
-      "reason": "Separate slats at horizontal track joints. Retain native roll path."
+      "reason": "Preserve the 17 separate slat groups (1432 through 1641). Export each local x pivot and path under rollup, with hardware on its own slat. No single leaf rotation.",
+      "limit": 0
     }
-  ]
+  ],
+  "regularDriver": {
+    "key": "deckboss",
+    "head": "regular",
+    "height": 1.86659417,
+    "drop": 0,
+    "fittings": [
+      646,
+      647,
+      648,
+      649,
+      650,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      694,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741
+    ],
+    "original": {
+      "hand_L": 713,
+      "hand_R": 731
+    },
+    "spread": 0,
+    "remaining": {
+      "hand_L": 713,
+      "hand_R": 731
+    },
+    "blocked": false
+  }
 }

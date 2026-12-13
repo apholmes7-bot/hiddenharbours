@@ -1,5 +1,6 @@
 {
   "id": "vehicle.forklift",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json",
   "rig": "forklift-kit/forkliftIsoRig.js",
   "body": "default",
@@ -413,12 +414,12 @@
       "seat_ref": [
         0,
         -0.28,
-        0.89958286
+        1.05
       ],
       "hip": [
         0,
         -0.3,
-        0.99958286
+        1.15
       ],
       "faces": "+y",
       "height_above_floor_m": 0.565,
@@ -428,8 +429,6 @@
         -0.28,
         0
       ],
-      "lowerBy": 0.15041714,
-      "blocked": true,
       "visible": [
         true,
         true,
@@ -439,14 +438,60 @@
         true,
         true,
         true
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.71429107,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "packer"
     }
   ],
   "steering_wheel": {
     "centre": [
       0,
       0.035,
-      1.15458286
+      1.305
     ],
     "radius": 0.17,
     "tiltDeg": 28,
@@ -454,12 +499,12 @@
       [
         -0.13925585,
         -0.01077723,
-        1.24067731
+        1.39109445
       ],
       [
         0.13925585,
         -0.01077723,
-        1.24067731
+        1.39109445
       ]
     ],
     "wheel_hub": [
@@ -469,5 +514,74 @@
     ]
   },
   "doors": [],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "packer",
+    "head": "regular",
+    "height": 1.62567982,
+    "drop": 0,
+    "fittings": [
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145
+    ],
+    "original": {},
+    "spread": 0,
+    "remaining": {},
+    "blocked": false
+  }
 }

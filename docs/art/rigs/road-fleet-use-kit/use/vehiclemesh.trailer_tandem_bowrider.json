@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_tandem_bowrider",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/tandem/tandem.gameplay.json",
   "rig": "trailer-kit-2/tandem/tandem.rig.js",
   "body": "tandem_bowrider",

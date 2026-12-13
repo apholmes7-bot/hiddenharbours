@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_enclosed_short",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/enclosed/enclosed.gameplay.json",
   "rig": "trailer-kit-2/enclosed/enclosed.rig.js",
   "body": "enclosed_short",
@@ -419,6 +420,15 @@
         1561,
         0.03571429
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1608,
+          1561,
+          0.03571429
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -597,6 +607,15 @@
         1297,
         0.82142857
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1627,
+          1299,
+          0.82142857
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

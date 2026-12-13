@@ -1,5 +1,6 @@
 {
   "id": "vehicle.compact_tractor",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
   "rig": "tractor-kit/tractorIsoRig.js",
   "body": "default",
@@ -562,7 +563,54 @@
         true,
         true,
         true
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher",
+      "spread": 0.2
     }
   ],
   "steering_wheel": {
@@ -592,5 +640,42 @@
     ]
   },
   "doors": [],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0,
+    "fittings": [
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122
+    ],
+    "original": {
+      "thigh_R": 119
+    },
+    "spread": 0.2,
+    "remaining": {},
+    "blocked": false
+  }
 }

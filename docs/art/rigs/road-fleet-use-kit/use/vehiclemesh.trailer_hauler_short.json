@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_hauler_short",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/hauler/hauler.gameplay.json",
   "rig": "trailer-kit-2/hauler/hauler.rig.js",
   "body": "hauler_short",
@@ -473,7 +474,15 @@
         1351,
         0.62068966
       ],
-      "blocked": true
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1507,
+          1351,
+          0.62068966
+        ],
+        "limit": 0.58
+      }
     },
     {
       "param": "rampR",
@@ -651,7 +660,15 @@
         1417,
         0.62068966
       ],
-      "blocked": true
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1639,
+          1417,
+          0.62068966
+        ],
+        "limit": 0.58
+      }
     }
   ],
   "revisions": []

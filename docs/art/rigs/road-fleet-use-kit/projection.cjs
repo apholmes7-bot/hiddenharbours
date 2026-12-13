@@ -1,6 +1,6 @@
 'use strict'
 const {cross,norm,sub}=require('./motion.cjs')
-const {driver,passenger,saddleActor}=require('./people.cjs')
+const {actor,saddleActor}=require('./people.cjs')
 const el=40*Math.PI/180,sn=Math.sin(el),cs=Math.cos(el)
 function camera(d){
  const t=d*Math.PI/4,c=Math.cos(t),s=Math.sin(t)
@@ -43,7 +43,7 @@ function raster(mesh,[l,r,t,b]){
 }
 function placed(s,seat){
  const a=s.b.SADDLE
- const fig=a?saddleActor(a):seat.role==='driver'?driver:passenger
+ const fig=a?saddleActor(a):actor(seat.preview||'fisher','regular',seat.role==='driver'?'drive':'sitIdle',{spread:seat.spread})
  const offset=a?[0,0,0]:sub(seat.hip,fig.hip)
  return {faces:fig.faces.map(f=>({...f,v:f.v.map(p=>p.map((x,i)=>x+offset[i]))})),mats:fig.mats}
 }

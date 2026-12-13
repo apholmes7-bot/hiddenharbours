@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_roller_oyster",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/roller/roller.gameplay.json",
   "rig": "trailer-kit-2/roller/roller.rig.js",
   "body": "roller_oyster",

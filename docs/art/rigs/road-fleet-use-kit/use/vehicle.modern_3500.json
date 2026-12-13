@@ -1,5 +1,6 @@
 {
   "id": "vehicle.modern_3500",
+  "policy": "../policy.json",
   "source": "gameplay/vehicles/modern3500.rig.gameplay.json",
   "rig": "modern3500-kit/modern3500.rig.js",
   "body": "default",
@@ -289,11 +290,11 @@
       {
         "id": "lamp.dash",
         "at": [
-          -0.51,
-          1.23,
-          1.25426225
+          -0.59,
+          1.233,
+          1.437
         ],
-        "face": 1087,
+        "face": 1115,
         "facing": [
           0,
           -1,
@@ -531,12 +532,12 @@
       "seat_ref": [
         -0.55,
         0.7,
-        0.97958286
+        1.2
       ],
       "hip": [
         -0.55,
         0.68,
-        1.07958286
+        1.3
       ],
       "faces": "+y",
       "height_above_floor_m": 0.35,
@@ -546,8 +547,6 @@
         0.7,
         0
       ],
-      "lowerBy": 0.22041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -555,9 +554,55 @@
         false,
         false,
         false,
-        true,
+        false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.52726267,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "preview": null
     },
     {
       "id": "seat.crew_1",
@@ -571,12 +616,12 @@
       "seat_ref": [
         0.55,
         0.7,
-        0.97958286
+        1.2
       ],
       "hip": [
         0.55,
         0.7,
-        1.07984029
+        1.30025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.35,
@@ -586,18 +631,62 @@
         0.7,
         0
       ],
-      "lowerBy": 0.22041714,
-      "blocked": true,
       "visible": [
         false,
         false,
-        true,
+        false,
         false,
         false,
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.56052145,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "preview": null
     },
     {
       "id": "seat.crew_2",
@@ -611,12 +700,12 @@
       "seat_ref": [
         -0.56,
         -0.72,
-        0.97958286
+        1.2
       ],
       "hip": [
         -0.56,
         -0.72,
-        1.07984029
+        1.30025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.35,
@@ -626,8 +715,6 @@
         -0.72,
         0
       ],
-      "lowerBy": 0.22041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -635,9 +722,55 @@
         false,
         false,
         false,
-        true,
+        false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.56052145,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "preview": null
     },
     {
       "id": "seat.crew_3",
@@ -651,12 +784,12 @@
       "seat_ref": [
         0,
         -0.72,
-        0.97958286
+        1.2
       ],
       "hip": [
         0,
         -0.72,
-        1.07984029
+        1.30025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.35,
@@ -666,8 +799,6 @@
         -0.72,
         0
       ],
-      "lowerBy": 0.22041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -677,7 +808,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.56052145,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "preview": null
     },
     {
       "id": "seat.crew_4",
@@ -691,12 +868,12 @@
       "seat_ref": [
         0.56,
         -0.72,
-        0.97958286
+        1.2
       ],
       "hip": [
         0.56,
         -0.72,
-        1.07984029
+        1.30025743
       ],
       "faces": "+y",
       "height_above_floor_m": 0.35,
@@ -706,25 +883,69 @@
         -0.72,
         0
       ],
-      "lowerBy": 0.22041714,
-      "blocked": true,
       "visible": [
         false,
         false,
-        true,
+        false,
         false,
         false,
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.56052145,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "preview": null
     }
   ],
   "steering_wheel": {
     "centre": [
       -0.55,
       1.015,
-      1.23458286
+      1.455
     ],
     "radius": 0.17,
     "tiltDeg": 28,
@@ -732,12 +953,12 @@
       [
         -0.68925585,
         0.96922277,
-        1.32067731
+        1.54109445
       ],
       [
         -0.41074415,
         0.96922277,
-        1.32067731
+        1.54109445
       ]
     ],
     "wheel_hub": [
@@ -887,6 +1108,15 @@
         918,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1148,
+          918,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1029,6 +1259,15 @@
         918,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1200,
+          918,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1147,6 +1386,15 @@
         918,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1251,
+          918,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1265,6 +1513,15 @@
         918,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1278,
+          918,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1389,8 +1646,131 @@
         1406,
         0.04347826
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1609,
+          1406,
+          0.04347826
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0.077,
+    "fittings": [
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050,
+      1051,
+      1052,
+      1053,
+      1054,
+      1055,
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066,
+      1067,
+      1068,
+      1069,
+      1070,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075,
+      1076,
+      1077,
+      1078,
+      1079,
+      1080,
+      1081,
+      1082,
+      1083,
+      1084,
+      1085,
+      1086,
+      1087,
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1097,
+      1098,
+      1099,
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105,
+      1106,
+      1107,
+      1108,
+      1109,
+      1110,
+      1111,
+      1112,
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121,
+      1122,
+      1123,
+      1124,
+      1125,
+      1126
+    ],
+    "original": {},
+    "spread": 0,
+    "remaining": {},
+    "blocked": true
+  }
 }

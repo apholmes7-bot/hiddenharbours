@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_atv_long",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/atv/atv.gameplay.json",
   "rig": "trailer-kit-2/atv/atv.rig.js",
   "body": "atv_long",
@@ -419,6 +420,15 @@
         850,
         0.03846154
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          957,
+          850,
+          0.03846154
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

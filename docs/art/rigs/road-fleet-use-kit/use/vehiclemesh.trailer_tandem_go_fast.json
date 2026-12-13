@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_tandem_go_fast",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/tandem/tandem.gameplay.json",
   "rig": "trailer-kit-2/tandem/tandem.rig.js",
   "body": "tandem_go_fast",

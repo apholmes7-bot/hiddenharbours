@@ -3,12 +3,25 @@ const vm=require('node:vm'),{read}=require('./sources.cjs')
 const box={}
 for(const suffix of ['','.poses'])vm.runInNewContext(read('character/rig12/Art/characterIsoRig12'+suffix+'.js'),box)
 const C=box.CharacterIso12
+const cache=new Map()
 function actor(key='fisher',headSize='regular',clip='drive',extra={}){
- const build=C.normBuild(key,{headSize})
- const r=C.render({build,clip,frame:0,dir:0,...extra})
+ const id=JSON.stringify([key,headSize,clip,extra])
+ if(cache.has(id))return cache.get(id)
+ const B=C.buildOf(C.normBuild(key,{headSize}))
+ const {I}=C.intentOf(clip,0,B,extra)
+ if(extra.spread)for(const side of ['L','R']){
+  const g=side==='L'?-1:1
+  I.legs[side].kn=[g*extra.spread,1,0]
+  I.legs[side].p[0]+=g*extra.spread*.055
+ }
+ const S=C.solve(I,B)
+ S.B=B
+ const r={S,faces:C.posed(S,B)}
  const bone=k=>r.S.W[r.S.B.sk.ix[k]].p
- return {faces:r.faces,mats:r.S.B.mats,hip:bone('pelvis'),hands:['tool_L','tool_R'].map(bone),
+ const result={faces:r.faces,mats:r.S.B.mats,hip:bone('pelvis'),hands:['tool_L','tool_R'].map(bone),
  crown:Math.max(...r.faces.filter(f=>f.part==='head').flatMap(f=>f.v.map(p=>p[2])))}
+ cache.set(id,result)
+ return result
 }
 const driver=actor(),passenger=actor('fisher','regular','sitIdle')
 function saddleActor(a){
@@ -47,12 +60,11 @@ function seats(s,doors,box){
   const [x,y,z]=pos,side=x>0?'R':'L',back=y<refs[0][1]-.25
   const door=(back&&doors.includes('slide'))?'slide':[(back?'dR':'dF')+side,'d'+side].find(k=>doors.includes(k))||null
   const sign=door==='slide'||side==='R'?1:-1
-  const delta=Math.max(0,z+tallest+.015-(roof??Infinity))
-  const seat_ref=[x,y,z-delta]
+  const seat_ref=pos
   return {id:'seat.'+(i?'crew_'+i:'helm'),type:'seated',role:i?'passenger':'driver',pos,seat_ref,
    hip:b.SADDLE?saddleActor(b.SADDLE).hip:add(seat_ref,i?[0,0,passenger.hip[2]-.44]:[0,-.02,.1]),faces:'+y',height_above_floor_m:z-floor,
    door,...(i>=2&&b.CARGO?.bench_seats?{present_when:{windows:true}}:{}),stand:[sign*(box[0][1]+.57),door==='slide'&&id.endsWith('family_van')?-.6:y,0],
-   ...(delta?{lowerBy:delta,blocked:true}:{}),visible:[]}
+   visible:[]}
  })
  const driverSeat=STATIONS[0].seat_ref
  const grips=b.SADDLE?.grips
@@ -62,4 +74,4 @@ function seats(s,doors,box){
   hands:driver.hands.map(p=>add(driverSeat,[p[0],p[1],p[2]-.4])),wheel_hub:hub}
  return {volume:[...volume,[floor,roof]],STATIONS,steering_wheel}
 }
-module.exports={seats,driver,tallest,passenger,saddleActor}
+module.exports={actor,C,seats,driver,tallest,passenger,saddleActor}

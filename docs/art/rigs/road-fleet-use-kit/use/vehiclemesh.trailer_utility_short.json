@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_utility_short",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/utility/utility.gameplay.json",
   "rig": "trailer-kit-2/utility/utility.rig.js",
   "body": "utility_short",
@@ -435,6 +436,15 @@
         993,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          920,
+          993,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -571,6 +581,15 @@
         993,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          956,
+          993,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -779,6 +798,15 @@
         758,
         0.03333333
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          1075,
+          799,
+          0.16666667
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

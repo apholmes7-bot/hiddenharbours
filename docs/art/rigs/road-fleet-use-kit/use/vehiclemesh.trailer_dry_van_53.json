@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_dry_van_53",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/dry_van/dry_van.gameplay.json",
   "rig": "trailer-kit-2/dry_van/dry_van.rig.js",
   "body": "dry_van_53",
@@ -469,6 +470,15 @@
         1999,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2369,
+          2000,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -643,6 +653,15 @@
         2125,
         0.015625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          2443,
+          2128,
+          0.015625
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],

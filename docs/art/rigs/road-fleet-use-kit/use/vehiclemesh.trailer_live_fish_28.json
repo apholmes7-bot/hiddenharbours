@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_live_fish_28",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/live_fish/live_fish.gameplay.json",
   "rig": "trailer-kit-2/live_fish/live_fish.rig.js",
   "body": "live_fish_28",

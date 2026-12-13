@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_tank_750",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/tank/tank.gameplay.json",
   "rig": "trailer-kit-2/tank/tank.rig.js",
   "body": "tank_750",

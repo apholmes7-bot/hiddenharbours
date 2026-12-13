@@ -1,5 +1,6 @@
 {
   "id": "vehicle.banks_pickup_deck",
+  "policy": "../policy.json",
   "source": "road-fleet-kit-2/pickup/deck.gameplay.json",
   "rig": "road-fleet-kit-2/pickup/pickupIsoRig.js",
   "body": "default",
@@ -271,10 +272,10 @@
         "id": "lamp.dash",
         "at": [
           -0.53795,
-          1.69,
-          1.09
+          1.53370831,
+          1.19968208
         ],
-        "face": 579,
+        "face": 575,
         "facing": [
           0,
           -1,
@@ -528,12 +529,12 @@
       "seat_ref": [
         -0.53795,
         1.09,
-        0.76958286
+        0.94
       ],
       "hip": [
         -0.53795,
         1.07,
-        0.86958286
+        1.04
       ],
       "faces": "+y",
       "height_above_floor_m": 0.39,
@@ -543,8 +544,6 @@
         1.09,
         0
       ],
-      "lowerBy": 0.17041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -554,7 +553,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.67919588,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "preview": "ginny"
     },
     {
       "id": "seat.crew_1",
@@ -568,12 +613,12 @@
       "seat_ref": [
         0.53795,
         1.09,
-        0.76958286
+        0.94
       ],
       "hip": [
         0.53795,
         1.09,
-        0.86984029
+        1.03424198
       ],
       "faces": "+y",
       "height_above_floor_m": 0.39,
@@ -583,8 +628,6 @@
         1.09,
         0
       ],
-      "lowerBy": 0.17041714,
-      "blocked": true,
       "visible": [
         false,
         false,
@@ -594,7 +637,53 @@
         false,
         false,
         false
-      ]
+      ],
+      "fit": {
+        "maxHeight": 1.67919588,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "ginny"
     },
     {
       "id": "seat.crew_2",
@@ -608,12 +697,12 @@
       "seat_ref": [
         -0.54,
         -0.502,
-        0.76958286
+        0.94
       ],
       "hip": [
         -0.54,
         -0.502,
-        0.86984029
+        1.03424198
       ],
       "faces": "+y",
       "height_above_floor_m": 0.39,
@@ -623,18 +712,62 @@
         -0.502,
         0
       ],
-      "lowerBy": 0.17041714,
-      "blocked": true,
       "visible": [
         true,
-        true,
         false,
         false,
         false,
         false,
-        true,
-        true
-      ]
+        false,
+        false,
+        false
+      ],
+      "fit": {
+        "maxHeight": 1.67919588,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "ginny"
     },
     {
       "id": "seat.crew_3",
@@ -648,12 +781,12 @@
       "seat_ref": [
         0,
         -0.502,
-        0.76958286
+        0.94
       ],
       "hip": [
         0,
         -0.502,
-        0.86984029
+        1.03424198
       ],
       "faces": "+y",
       "height_above_floor_m": 0.39,
@@ -663,18 +796,62 @@
         -0.502,
         0
       ],
-      "lowerBy": 0.17041714,
-      "blocked": true,
       "visible": [
         true,
-        true,
         false,
         false,
         false,
         false,
         false,
-        true
-      ]
+        false,
+        false
+      ],
+      "fit": {
+        "maxHeight": 1.67919588,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "ginny"
     },
     {
       "id": "seat.crew_4",
@@ -688,12 +865,12 @@
       "seat_ref": [
         0.54,
         -0.502,
-        0.76958286
+        0.94
       ],
       "hip": [
         0.54,
         -0.502,
-        0.86984029
+        1.03424198
       ],
       "faces": "+y",
       "height_above_floor_m": 0.39,
@@ -703,25 +880,69 @@
         -0.502,
         0
       ],
-      "lowerBy": 0.17041714,
-      "blocked": true,
       "visible": [
         true,
-        true,
-        true,
         false,
         false,
         false,
         false,
-        true
-      ]
+        false,
+        false,
+        false
+      ],
+      "fit": {
+        "maxHeight": 1.67919588,
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "ginny"
     }
   ],
   "steering_wheel": {
     "centre": [
       -0.53795,
       1.405,
-      1.02458286
+      1.195
     ],
     "radius": 0.17,
     "tiltDeg": 28,
@@ -729,12 +950,12 @@
       [
         -0.67720585,
         1.35922277,
-        1.11067731
+        1.28109445
       ],
       [
         -0.39869415,
         1.35922277,
-        1.11067731
+        1.28109445
       ]
     ],
     "wheel_hub": [
@@ -872,6 +1093,15 @@
         952,
         0.0625
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          523,
+          952,
+          0.0625
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1044,6 +1274,15 @@
         416,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          678,
+          416,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     },
     {
@@ -1168,7 +1407,11 @@
           0.30444279
         ]
       ],
-      "lamp": "lamp.dome"
+      "lamp": "lamp.dome",
+      "review": {
+        "kind": "clear",
+        "limit": 1
+      }
     },
     {
       "param": "dR",
@@ -1340,8 +1583,112 @@
         416,
         0.05882353
       ],
+      "review": {
+        "kind": "fault",
+        "hit": [
+          863,
+          416,
+          0.05882353
+        ],
+        "limit": 0
+      },
       "blocked": true
     }
   ],
-  "revisions": []
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0.027,
+    "fittings": [
+      574,
+      575,
+      576,
+      577,
+      578,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      592,
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669
+    ],
+    "original": {
+      "hand_L": 637,
+      "hand_R": 666
+    },
+    "spread": 0,
+    "remaining": {
+      "hand_L": 636,
+      "hand_R": 660
+    },
+    "blocked": true
+  }
 }

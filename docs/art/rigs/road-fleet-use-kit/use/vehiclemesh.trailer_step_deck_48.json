@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_step_deck_48",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/step_deck/step_deck.gameplay.json",
   "rig": "trailer-kit-2/step_deck/step_deck.rig.js",
   "body": "step_deck_48",

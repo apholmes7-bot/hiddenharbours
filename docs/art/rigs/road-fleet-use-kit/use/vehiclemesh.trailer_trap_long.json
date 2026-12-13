@@ -1,5 +1,6 @@
 {
   "id": "vehiclemesh.trailer_trap_long",
+  "policy": "../policy.json",
   "source": "trailer-kit-2/trap/trap.gameplay.json",
   "rig": "trailer-kit-2/trap/trap.rig.js",
   "body": "trap_long",
