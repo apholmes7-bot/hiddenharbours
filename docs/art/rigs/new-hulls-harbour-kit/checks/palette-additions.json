@@ -1,0 +1,59 @@
+[
+  {
+    "name": "rescue red",
+    "tones": [
+      "#640724",
+      "#7b2330",
+      "#8e3739",
+      "#a04a42",
+      "#b86658",
+      "#d98d7c"
+    ],
+    "from": "#c0392b through the mixer, six steps anchored at 0.70",
+    "where": "the raked bow band only: on the lifeboat's default scheme (rescue-red, over a dull fleet-red hull) and on harbour-white",
+    "why": "a marking, not a surface: the fleet has oxide and hull reds but no bright red; this one is kept to the band, as the review settled"
+  },
+  {
+    "name": "pilot yellow",
+    "tones": [
+      "#636007",
+      "#8b7c01",
+      "#ae9331",
+      "#cfaa50",
+      "#e6be6e",
+      "#f3d08a"
+    ],
+    "from": "#e8b23a through the mixer, six steps",
+    "where": "the band, mast and posts of the black pilot-boat scheme (lifeboat scheme pilot-black)",
+    "why": "the fleet's buff is a house colour and too pale to mark a black hull; this is the one yellow marking tone"
+  },
+  {
+    "name": "fog grey",
+    "tones": [
+      "#2f3b41",
+      "#3f4a50",
+      "#4c585e",
+      "#59656b",
+      "#657177",
+      "#7a868b",
+      "#9fabb0"
+    ],
+    "from": "#6e7a80 through the mixer, seven steps",
+    "where": "grey service topsides (lifeboat scheme fog-grey)",
+    "why": "a cool mid grey between the fleet's steel and its near-black: the plain government-boat hull"
+  },
+  {
+    "name": "signal orange",
+    "tones": [
+      "#802918",
+      "#9b472a",
+      "#b26039",
+      "#c67948",
+      "#da9360",
+      "#efaf81"
+    ],
+    "from": "#e07b27 through the mixer, six steps",
+    "where": "the raked band and rail cap on the grey hull only (lifeboat scheme fog-grey)",
+    "why": "a marking only; kept off every surface, as the brief asks"
+  }
+]
