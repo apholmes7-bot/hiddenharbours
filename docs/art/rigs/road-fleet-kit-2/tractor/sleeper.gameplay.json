@@ -1,0 +1,697 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.banks_tractor",
+  "rig": "road-fleet-kit-2/tractor/banksTractorIsoRig.js",
+  "sidecar": "road-fleet-kit-2/tractor/sleeper.gameplay.json",
+  "exportSymbol": "BanksTractorIso",
+  "pick": "sleeper",
+  "variant": "sleeper",
+  "kind": "road_vehicle",
+  "label": "Island road tractor",
+  "derivedFromRigSha256": "da8ade67634f5664d4225159164908e314cb532dc7bac366d4daeb031c9d6efe",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "axes": "+x curb side, +y nose, +z up",
+    "origin": "road at z=0"
+  },
+  "BODY": {
+    "loa_m": 7.85,
+    "width_over_fenders_m": 2.54,
+    "width_over_mirrors_m": 3.08,
+    "height_m": 3.59,
+    "wheelbase_m": 5.65,
+    "wheels": 10,
+    "mass_kg": 8420,
+    "payload_kg": 0,
+    "collider_bbox": {
+      "x": [
+        -1.27,
+        1.27
+      ],
+      "y": [
+        -3.35,
+        4.5
+      ],
+      "z": [
+        0,
+        3.59
+      ]
+    }
+  },
+  "CAB": {
+    "floor": {
+      "z": 1.06,
+      "headroom_m": 1.72
+    },
+    "helm": {
+      "side": "street",
+      "seat_ref": [
+        -0.6466,
+        1.955,
+        1.45
+      ]
+    }
+  },
+  "SEATS": [
+    {
+      "id": "driver",
+      "seat_ref": [
+        -0.6466,
+        1.955,
+        1.45
+      ]
+    }
+  ],
+  "INTERACT": [
+    {
+      "id": "drive",
+      "action": "enter_drive",
+      "at": "driver",
+      "reach_point": [
+        -1.84,
+        1.955,
+        0
+      ]
+    }
+  ],
+  "THRESHOLD": [
+    {
+      "id": "dL",
+      "side": "L",
+      "clear_width_m": 1.01,
+      "sill_z": 1.06,
+      "head_z": 2.78,
+      "clear_height_m": 1.72
+    },
+    {
+      "id": "dR",
+      "side": "R",
+      "clear_width_m": 1.01,
+      "sill_z": 1.06,
+      "head_z": 2.78,
+      "clear_height_m": 1.72
+    }
+  ],
+  "ARTICULATION": [
+    {
+      "param": "dL",
+      "parent": "body",
+      "faces": [
+        710,
+        781
+      ],
+      "axis": "z",
+      "pivot": [
+        -1.22,
+        2.71,
+        1.06
+      ],
+      "degrees": -67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "dR",
+      "parent": "body",
+      "faces": [
+        882,
+        953
+      ],
+      "axis": "z",
+      "pivot": [
+        1.22,
+        2.71,
+        1.06
+      ],
+      "degrees": 67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "wFL",
+      "parent": "body",
+      "faces": [
+        1346,
+        1479
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.84,
+        3.45,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFL",
+      "steers": true
+    },
+    {
+      "param": "wRL1",
+      "parent": "body",
+      "faces": [
+        1480,
+        1635
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.78,
+        -1.6,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRL",
+      "steers": false
+    },
+    {
+      "param": "wRL2",
+      "parent": "body",
+      "faces": [
+        1636,
+        1791
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.78,
+        -2.8,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRL",
+      "steers": false
+    },
+    {
+      "param": "wFR",
+      "parent": "body",
+      "faces": [
+        1792,
+        1925
+      ],
+      "axis": "x",
+      "pivot": [
+        0.84,
+        3.45,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFR",
+      "steers": true
+    },
+    {
+      "param": "wRR1",
+      "parent": "body",
+      "faces": [
+        1926,
+        2081
+      ],
+      "axis": "x",
+      "pivot": [
+        0.78,
+        -1.6,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRR",
+      "steers": false
+    },
+    {
+      "param": "wRR2",
+      "parent": "body",
+      "faces": [
+        2082,
+        2237
+      ],
+      "axis": "x",
+      "pivot": [
+        0.78,
+        -2.8,
+        0.5
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRR",
+      "steers": false
+    }
+  ],
+  "WHEELS": {
+    "radius_m": 0.5,
+    "tire_width_m": 0.3,
+    "axles": {
+      "front_y": 3.45,
+      "rear_y": -2.2,
+      "stations_y": [
+        3.45,
+        -1.6,
+        -2.8
+      ],
+      "wheelbase_m": 5.65
+    },
+    "list": [
+      {
+        "id": "FL",
+        "pos": [
+          -0.84,
+          3.45,
+          0.5
+        ],
+        "role": "steer",
+        "roll": "wFL"
+      },
+      {
+        "id": "RL1i",
+        "pos": [
+          -0.62,
+          -1.6,
+          0.5
+        ],
+        "role": "dual_inner",
+        "roll": "wRL1"
+      },
+      {
+        "id": "RL1o",
+        "pos": [
+          -0.94,
+          -1.6,
+          0.5
+        ],
+        "role": "dual_outer",
+        "roll": "wRL1"
+      },
+      {
+        "id": "RL2i",
+        "pos": [
+          -0.62,
+          -2.8,
+          0.5
+        ],
+        "role": "dual_inner",
+        "roll": "wRL2"
+      },
+      {
+        "id": "RL2o",
+        "pos": [
+          -0.94,
+          -2.8,
+          0.5
+        ],
+        "role": "dual_outer",
+        "roll": "wRL2"
+      },
+      {
+        "id": "FR",
+        "pos": [
+          0.84,
+          3.45,
+          0.5
+        ],
+        "role": "steer",
+        "roll": "wFR"
+      },
+      {
+        "id": "RR1i",
+        "pos": [
+          0.62,
+          -1.6,
+          0.5
+        ],
+        "role": "dual_inner",
+        "roll": "wRR1"
+      },
+      {
+        "id": "RR1o",
+        "pos": [
+          0.94,
+          -1.6,
+          0.5
+        ],
+        "role": "dual_outer",
+        "roll": "wRR1"
+      },
+      {
+        "id": "RR2i",
+        "pos": [
+          0.62,
+          -2.8,
+          0.5
+        ],
+        "role": "dual_inner",
+        "roll": "wRR2"
+      },
+      {
+        "id": "RR2o",
+        "pos": [
+          0.94,
+          -2.8,
+          0.5
+        ],
+        "role": "dual_outer",
+        "roll": "wRR2"
+      }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [
+      -1,
+      1
+    ],
+    "sense": "+1 left",
+    "track_m": 1.68,
+    "max_deg": {
+      "inner": 32,
+      "outer": 27.787406726001
+    },
+    "radius_rear_centre_m": 9.881890089082,
+    "radius_outer_tyre_centre_m": 12.119464801812
+  },
+  "SUSPENSION": {
+    "input_range": [
+      -1,
+      1
+    ],
+    "travel_m": {
+      "front": 0.09,
+      "rear": 0.11
+    },
+    "applies_to": "body only, positive compresses"
+  },
+  "TOW": {
+    "hitch": null,
+    "max_kg": 29500,
+    "front_hooks": [],
+    "fifth_wheel": {
+      "coupling_point": [
+        0,
+        -2.3,
+        1.18
+      ],
+      "plate": {
+        "y": [
+          -2.7,
+          -1.9
+        ],
+        "half_width": 0.45,
+        "top_z": 1.18
+      },
+      "slot": {
+        "opens": "aft",
+        "centre_x": 0,
+        "half_width": 0.06,
+        "reach_y": [
+          -2.7,
+          -2.3
+        ]
+      },
+      "ramps": {
+        "from_y": -2.7,
+        "to": [
+          -2.92,
+          1
+        ]
+      },
+      "release_handle": {
+        "pos": [
+          -0.78,
+          -2.3,
+          1.08
+        ],
+        "side": "street"
+      },
+      "offset_from_tandem_centre_m": -0.1,
+      "trailer_deck_z_when_coupled": 1.18
+    },
+    "swing_clearance": {
+      "kingpin_to_cabback_m": 1.52
+    }
+  },
+  "LIGHTS": {
+    "lenses": [
+      {
+        "lens": "tail",
+        "pos": [
+          -0.31,
+          -3.327,
+          0.622
+        ],
+        "size": [
+          0.147,
+          0.051,
+          0.117
+        ],
+        "parent": "body",
+        "face": 54
+      },
+      {
+        "lens": "tail",
+        "pos": [
+          0.31,
+          -3.327,
+          0.622
+        ],
+        "size": [
+          0.147,
+          0.051,
+          0.117
+        ],
+        "parent": "body",
+        "face": 60
+      },
+      {
+        "lens": "head",
+        "pos": [
+          -0.7555,
+          4.413,
+          1.627
+        ],
+        "size": [
+          0.265,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 398
+      },
+      {
+        "lens": "head",
+        "pos": [
+          -1.0545,
+          4.413,
+          1.627
+        ],
+        "size": [
+          0.265,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 404
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.905,
+          4.407,
+          1.513
+        ],
+        "size": [
+          0.534,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 410
+      },
+      {
+        "lens": "head",
+        "pos": [
+          0.7555,
+          4.413,
+          1.627
+        ],
+        "size": [
+          0.265,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 428
+      },
+      {
+        "lens": "head",
+        "pos": [
+          1.0545,
+          4.413,
+          1.627
+        ],
+        "size": [
+          0.265,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 434
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.905,
+          4.407,
+          1.513
+        ],
+        "size": [
+          0.534,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 440
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.8,
+          2.467,
+          2.893
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 512
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.27,
+          2.467,
+          2.893
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 518
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0,
+          2.467,
+          2.893
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 524
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.27,
+          2.467,
+          2.893
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 530
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.8,
+          2.467,
+          2.893
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 536
+      }
+    ],
+    "world_light_emitters": []
+  },
+  "LETTERING": {
+    "company": "Banks Island Supply",
+    "paint": "supply",
+    "quads": [
+      {
+        "face": 1338,
+        "side": "L",
+        "parent": "body"
+      },
+      {
+        "face": 1345,
+        "side": "R",
+        "parent": "body"
+      }
+    ]
+  },
+  "CARGO": null,
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed body rating in kg, including containers and tare",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          3.45
+        ]
+      },
+      {
+        "kind": "bogie",
+        "y": [
+          -1.6,
+          -2.8
+        ]
+      }
+    ],
+    "bays": []
+  },
+  "_excluded": {
+    "loads": "Separate shared artwork",
+    "physics": "No drive or tow simulation"
+  },
+  "_confirm": {
+    "ratings": "Author estimates for mass, payload and towing. Confirm before import."
+  }
+}
