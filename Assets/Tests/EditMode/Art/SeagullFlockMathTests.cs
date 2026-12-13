@@ -558,7 +558,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                             "GullRoster.cs" })
             {
                 string code = CodeOf(file);
-                Assert.IsFalse(Regex.IsMatch(code, @"\bTime\s*\."),
+                Assert.IsFalse(Regex.IsMatch(code, @"\bTime\s*\.|\bWallFrame\s*\."),
                                file + " reads UnityEngine.Time — the sim path takes its time as an " +
                                "argument, so that a replay and a frame agree");
                 Assert.IsFalse(Regex.IsMatch(code, @"\bRandom\b"),
@@ -581,7 +581,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void ThePresenterIsWhereTheOneClockReadLives()
         {
             string code = CodeOf("GullFlock.cs");
-            Assert.IsTrue(Regex.IsMatch(code, @"\bTime\s*\.\s*unscaledDeltaTime\b"),
+            // Wall time as the frame stands for it: the unscaled delta, or a fixed-rate capture's step
+            // (Core WallFrame), so a recording's birds fly at the video's pace.
+            Assert.IsTrue(Regex.IsMatch(code, @"\bWallFrame\s*\.\s*DeltaSeconds\b"),
                           "GullFlock no longer reads the clock — either the presenter moved, or the " +
                           "comment stripper the scan above depends on is eating live code");
             Assert.IsTrue(Regex.IsMatch(code, @"\bUnityEngine\b"),

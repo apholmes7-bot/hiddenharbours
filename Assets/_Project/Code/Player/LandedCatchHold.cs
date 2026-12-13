@@ -40,6 +40,19 @@ namespace HiddenHarbours.Player
             HandLocked = false;
         }
 
+        /// <summary>
+        /// How long (m) the resolved catch is drawn when she is held up: her held mesh's longest side at the
+        /// scale the hands draw her (<see cref="HeldCatchMesh.ReadableScale"/>). What the deep fight's shade is
+        /// sized from, so the shape under the water is the fish that comes out of it. 0 with no held mesh.
+        /// </summary>
+        public float HeldLengthM(GameConfig config)
+        {
+            if (_def == null || _def.Mesh == null) return 0f;
+            Vector3 size = _def.Mesh.bounds.size;
+            float minPx = config != null ? config.HeldFishMinLengthPx : 0f;
+            return Mathf.Max(size.x, Mathf.Max(size.y, size.z)) * HeldCatchMesh.ReadableScale(_def, _scale, minPx);
+        }
+
         /// <summary>While true the hand is kept as it is (no swap to the nearer one): the caller locks it for a
         /// landing once the hand has been chosen, so the fish never jumps hands while he turns to show it.
         /// <see cref="Resolve"/> unlocks it.</summary>

@@ -146,28 +146,12 @@ namespace HiddenHarbours.Player
         [Tooltip("Peak height (m) of the flying bobber's lob over the cast.")]
         [SerializeField, Min(0f)] private float _castArcHeightM = 0.8f;
 
-        [Header("The deep shadow — she is UNSEEN, so this is how you read which way she's running")]
-        [Tooltip("Idle drift (m) the shadow adds on top of her real position — a fish never holds " +
-                 "perfectly still. Keep SMALL: this is garnish, and anything comparable to her real " +
-                 "travel hides the very thing the player is trying to read.")]
-        [SerializeField, Min(0f)] private float _shadowRadiusM = 0.18f;
-        [SerializeField, Min(0.1f)] private float _shadowPeriodSeconds = 3.5f;
-        [SerializeField, Range(0f, 1f)] private float _shadowSquash = 0.55f;
-        [Tooltip("How firmly she must be RUNNING (0..1, eased) for the shadow to turn and face her run " +
-                 "instead of drifting idly. Low: the whole point is that the shape points the way she is " +
-                 "pulling the instant she starts pulling, because that is what you lean against.")]
+        [Header("The deep shape — she is UNSEEN, so this is how you read which way she's running")]
+        [Tooltip("How firmly she must be RUNNING (0..1, eased) for the shape to face her run; under it she " +
+                 "faces the fisher she is being drawn to. Low: the shape points the way she is pulling the " +
+                 "instant she starts pulling, because that is what you lean against. Her size, depth and tone " +
+                 "are GameConfig.FishFeel's (HookedShade*), her rings HookedRingPeriodSeconds.")]
         [SerializeField, Range(0f, 1f)] private float _shadowRunFacingThreshold01 = 0.25f;
-
-        [Header("Her boil — the surface swirl over an unseen fish (the WHICH-WAY-TO-LEAN read)")]
-        [Tooltip("Draw a swirl on the water directly over the deep fish, so her direction is legible " +
-                 "at a glance instead of having to spot a dark shape. Reuses the sink-ripple sprite.")]
-        [SerializeField] private bool _showDeepBoil = true;
-        [Tooltip("Boil size (m) when she is running her hardest. It breathes with her effort, so the " +
-                 "swirl SWELLING is itself the 'she's running now' tell.")]
-        [SerializeField, Min(0f)] private float _boilRadiusM = 0.85f;
-        [Tooltip("Boil size (m) in a slack window — she has stopped pulling and the water settles.")]
-        [SerializeField, Min(0f)] private float _boilCalmRadiusM = 0.3f;
-        [SerializeField, Range(0f, 1f)] private float _boilAlpha = 0.5f;
 
         // The rod, the line and the splash ride the fisher's own order (the rod ±1; the line behind him and
         // the splash in front, Core EffectSorting, ADR 0059). The water elements below are not yet
@@ -221,7 +205,8 @@ namespace HiddenHarbours.Player
         private float _bobberClock;       // the bobber flipbook / dip-loop clock
         private float _slackEdgeClock;    // seconds since SlackWindowOpen turned true (the pop)
         private bool _slackWasOpen;
-        private float _shadowTheta;       // the deep shadow's circling angle
+        private long _hookedRingBeat;     // the last deep-fight ring period rings were thrown for
+        private HookedFishShade _shade;   // her deep shape, on its own renderer
 
         // HOW BIG SHE FEELS (owner's ask 2026-11-13; GameConfig.FishFeel through FishFeelMath). All of
         // it is derived from the published fight state and this presenter's own fight clock — nothing
@@ -348,6 +333,7 @@ namespace HiddenHarbours.Player
             _heldSr = MakeChild("HeldCatch", 0);
             _splashSr = MakeChild("Splash", 0);   // ordered over the fisher as it plays (RenderSplash)
             _rippleSr = MakeChild("SinkRipple", _rippleSortingOrder);
+            _shade = new HookedFishShade(MakeChild("HookedFishShade", _shadowSortingOrder));
             _strand = new RodLineStrand(transform, _lineWidth, _lineSegments);
             _splash = new RodSplashFlourish(_splashSr);
             _fish = new SurfacedFishDrawer(_fishSr);
@@ -448,7 +434,7 @@ namespace HiddenHarbours.Player
                 _stateClock = 0f;
                 if (next.Phase == FishingPhase.Bite || next.Phase == FishingPhase.BiteNibble
                     || next.Phase == FishingPhase.Cast) _bobberClock = 0f;
-                if (next.Phase == FishingPhase.FightDeep) _shadowTheta = 0f;
+                if (next.Phase == FishingPhase.FightDeep) _hookedRingBeat = 0;
                 // A jump is scheduled from the moment she came UP, so the first one cannot land in the
                 // instant the surface phase opens (which would read as a glitch, not a fish).
                 if (next.Phase == FishingPhase.FightSurface && prev.Phase != FishingPhase.FightSurface)
@@ -520,8 +506,6 @@ namespace HiddenHarbours.Player
             _slackEdgeClock += dt;
             if (_splash.Active) _splashClock += dt;
             TickFishFeel(dt);
-            if (_s.Phase == FishingPhase.FightDeep)
-                _shadowTheta += dt * (2f * Mathf.PI) / Mathf.Max(0.1f, _shadowPeriodSeconds);
 
             RenderSplash();   // a flourish may outlive the interaction (the result beat) — always ticked
 
@@ -610,15 +594,16 @@ namespace HiddenHarbours.Player
             bool ripplesShown = (show & RodElements.SinkRipples) != 0;
             if (ripplesShown) RenderRipple(entry);
 
+            if ((show & RodElements.FishShadow) == 0) _shade.Hide();
             if ((show & RodElements.FishShadow) != 0)
             {
+                // The line goes into the water at her: her mouth is under this point, and the rings spread
+                // from it. Nothing circles her (the old swirl drawn over her, stretched and turned to her run,
+                // read as an ellipse spinning round the line).
                 entry = angler + new Vector2(_s.FishOffsetX, _s.FishOffsetY);
                 TrackDeepTravel(dt);
-                RenderShadow(entry);
-                // Her BOIL rides the same renderer the sink rings use — it is idle through a fight, and a
-                // swirl on the water over an unseen fish is the most legible "she's over THERE, running
-                // THAT way" the world can give without a single pixel of UI.
-                if (_showDeepBoil && !ripplesShown) { RenderBoil(entry); ripplesShown = true; }
+                RenderShadow(entry, angler);
+                ThrowHookedRings(entry);
                 far = entry;
             }
             else if ((show & RodElements.FishSurface) != 0)
@@ -629,11 +614,9 @@ namespace HiddenHarbours.Player
                 _landFrom = far;
                 _landWater = BreakOutWaterPoint(angler, in _s);
                 _landFromSet = true;
-                // She's visible now, but the READ must not change under the player halfway through the
-                // fight: the same swirl keeps marking the same run direction, so the lean is one
-                // continuous skill from the hookup to the net rather than two different games.
+                // She's visible now and draws her own read: her body faces her run and her churn throws the
+                // open rings (SurfacedFishDrawer). The run is still tracked so the deep read carries on.
                 TrackDeepTravel(dt);
-                if (_showDeepBoil && !ripplesShown) { RenderBoil(far); ripplesShown = true; }
             }
             else
             {
@@ -777,6 +760,7 @@ namespace HiddenHarbours.Player
             _landHold?.Dispose();
             _meshRod?.Dispose();
             _meshRod = null;
+            _shade?.Dispose();
         }
 
         // ---- the rod overlay ---------------------------------------------------------------------
@@ -1009,75 +993,48 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>
-        /// HER BOIL — the swirl of water an unseen fish pushes up as she works below (owner ask
-        /// 2026-07-24: make the fight readable, effects allowed, no UI). It rides her true position, so
-        /// watching it slide tells you which way to lean; and it BREATHES with her effort — swelling as
-        /// she runs, settling in a slack window — so the same swirl also says when to reel. Two of the
-        /// three reads the player needs, in one diegetic mark, on a renderer that was idle anyway.
+        /// HER RINGS while she fights deep: the open rings of the fisher's splash flipbook (from
+        /// <c>FishFeel.ThrashChurnFirstSplashFrame</c>, the same rings her surface churn throws) spread from where
+        /// the line goes into the water, one set every <c>FishFeel.HookedRingPeriodSeconds</c> of the deep fight,
+        /// counted on this phase's own clock, so a replay throws the same rings on the same frames. They spread
+        /// and fade as the flipbook plays; nothing circles her and nothing turns.
         /// </summary>
-        private void RenderBoil(Vector2 pos)
+        private void ThrowHookedRings(Vector2 lineEntry)
         {
-            if (_rippleSprite == null) { _rippleSr.enabled = false; return; }
-
-            // Effort read straight off the published rod load: 1 while she runs, ~0 when she gives.
-            float working = Mathf.Clamp01(_s.RodBend01);
-            float radius = Mathf.Lerp(_boilCalmRadiusM, _boilRadiusM, working);
-            if (radius <= 0f) { _rippleSr.enabled = false; return; }
-
-            // A slow churn so it never reads as a frozen decal, plus a swell on her effort.
-            float churn = 1f + 0.12f * Mathf.Sin(Time.time * 3.1f);
-            float scale = radius * churn;
-
-            _rippleSr.transform.position = new Vector3(pos.x, pos.y, 0f);
-
-            // THE SHAPE POINTS THE WAY. Round while she holds; DRAWN OUT along her run once she pulls —
-            // water shouldered aside by a fish going somewhere. So even a glance at the swirl answers
-            // "which way is she taking me", which is the whole question the lean asks.
-            float stretch = Mathf.Lerp(1f, 1.7f, _deepRunning01);
-            _rippleSr.transform.localScale = new Vector3(scale * stretch, scale * _shadowSquash / stretch, 1f);
-            _rippleSr.transform.rotation = _deepRunning01 > 0.05f
-                ? Quaternion.Euler(0f, 0f, Mathf.Atan2(_deepTravelDir.y, _deepTravelDir.x) * Mathf.Rad2Deg)
-                : Quaternion.identity;
-            _rippleSr.sprite = _rippleSprite;
-            _rippleSr.sortingOrder = _rippleSortingOrder;
-
-            Color c = _rippleSr.color;
-            c.a = _boilAlpha * Mathf.Lerp(0.55f, 1f, working);   // she is loudest when she is pulling
-            _rippleSr.color = c;
-            _rippleSr.enabled = true;
+            long beat = RodPresenterMath.ChurnBeat(_stateClock, _feel.HookedRingPeriodSeconds);
+            if (beat <= _hookedRingBeat) { if (beat < _hookedRingBeat) _hookedRingBeat = beat; return; }
+            _hookedRingBeat = beat;
+            if (_splash.Active) return;   // a break or a hook-set splash is still playing: it is her mark now
+            SplashAt(lineEntry, _feel.ThrashChurnFirstSplashFrame);
         }
 
-        private void RenderShadow(Vector2 entry)
+        /// <summary>
+        /// HER SHAPE while she fights deep (<see cref="HookedFishShade"/>): her head straight under the line's
+        /// water point at her drawn depth, as long as the fish the hands will hold up, facing her run while
+        /// she pulls and the fisher she is being drawn to while she gives.
+        /// </summary>
+        private void RenderShadow(Vector2 lineEntry, Vector2 angler)
         {
-            _fish.HideUnderwater();   // the deep shadow is drawn whole on her renderer
+            _fish.HideUnderwater();
+            _fishSr.enabled = false;   // the deep fight draws her shape, not her body
             FishRungVisual sp = _fish.Rung;
-            if (sp == null || sp.ShadowFrames == null || sp.ShadowFrames.Length == 0)
-            {
-                _fishSr.enabled = false;
-                return;
-            }
+            float ppu = sp != null && sp.ShadowFrames != null && sp.ShadowFrames.Length > 0 && sp.ShadowFrames[0] != null
+                ? sp.ShadowFrames[0].pixelsPerUnit
+                : (SplashFrames != null && SplashFrames.Length > 0 && SplashFrames[0] != null ? SplashFrames[0].pixelsPerUnit : 0f);
+            if (!(ppu > 0f)) { _shade.Hide(); return; }
 
-            Vector2 pos = entry + RodPresenterMath.ShadowOffset(_shadowTheta, _shadowRadiusM, _shadowSquash);
+            float lengthM = _landHold != null ? _landHold.HeldLengthM(GameServices.Config) : 0f;
+            if (!(lengthM > 0f)) lengthM = _feel.HookedShadeFallbackLengthM;
 
-            // SHE FACES WHERE SHE IS ACTUALLY GOING (owner ask 2026-07-24 — "more readable as to what to
-            // do"). This used to take its heading purely from the decorative circle above, so the shape
-            // pointed wherever a 3.5 s loop happened to point — the player watching the one thing that
-            // should say "lean the other way" was reading noise. Her real travel wins whenever she is
-            // meaningfully moving; only when she is holding station does the idle drift supply a facing.
-            float heading = _deepRunning01 > _shadowRunFacingThreshold01
-                ? RodPresenterMath.HeadingDegrees(_deepTravelDir.x, _deepTravelDir.y)
-                : RodPresenterMath.ShadowHeadingDegrees(_shadowTheta, _shadowSquash);
-            int row = IsoFacing.HeadingToFacingIndex(heading, Directions, 0f, false);
-            int frame = RodPresenterMath.FlipFrame(_stateClock, _fishSecondsPerFrame, sp.ShadowFramesPerDir);
-            int idx = RodPresenterMath.SheetIndex(row, frame, sp.ShadowFramesPerDir, sp.ShadowFrames.Length);
-            if (idx < 0 || sp.ShadowFrames[idx] == null) { _fishSr.enabled = false; return; }
+            // SHE FACES WHERE SHE IS ACTUALLY GOING (owner ask 2026-07-24): her published run while she pulls;
+            // while she gives, the line draws her head toward the fisher.
+            Vector2 toFisher = angler - lineEntry;
+            Vector2 facing = _deepRunning01 > _shadowRunFacingThreshold01 ? _deepTravelDir : toFisher;
 
-            _fishSr.transform.position = new Vector3(pos.x, pos.y, 0f);
-            _fishSr.sprite = sp.ShadowFrames[idx];
-            _fishSr.sortingOrder = _shadowSortingOrder;
-            _fishSr.enabled = true;
+            Vector2 head = HookedFishShade.HeadPoint(lineEntry, _feel.HookedShadeDepthM, IsoGround.HeightScale);
+            _shade.Draw(head, lengthM, lengthM * _feel.HookedShadeWidthOfLength, facing, _feel.HookedShadeColor,
+                        ppu, _shadowSortingOrder);
         }
-
         /// <summary>The surfaced fight: dart/thrash at the published offset, facing her travel, the
         /// line attached at the baked MOUTH anchor (<see cref="SurfacedFishDrawer"/>). Returns the line's
         /// far end. A hooked jumper's re-entry splash comes back to this presenter's own flourish, the
@@ -1295,6 +1252,7 @@ namespace HiddenHarbours.Player
             if (_bobberSr != null) _bobberSr.enabled = false;
             if (_fishSr != null) _fishSr.enabled = false;
             _fish?.HideUnderwater();
+            _shade?.Hide();
             if (_heldSr != null) _heldSr.enabled = false;
             HideLandMesh();
             if (_rippleSr != null) _rippleSr.enabled = false;
