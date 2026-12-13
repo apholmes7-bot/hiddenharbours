@@ -74,6 +74,9 @@ namespace HiddenHarbours.App
         // The live one-shot kick: amplitude (m) and how far through its decay it is.
         private float _kickAmp;
         private float _kickClock;
+        // The tremor's own phase, in wall seconds since this strain began (WallFrame: immune to the
+        // game's time scale, and stepped by the capture frame when a recording sets one).
+        private float _shakeClock;
         private Vector2 _kickDir = Vector2.up;
         private FishingPhase _lastPhase = FishingPhase.Idle;
 
@@ -142,7 +145,7 @@ namespace HiddenHarbours.App
 
         private void LateUpdate()
         {
-            float dt = Time.unscaledDeltaTime;
+            float dt = WallFrame.DeltaSeconds;
 
             // How close to parting are we? Nothing at all below the threshold — a fight that is going well
             // has a rock-steady camera, which is what makes the tremor mean something.
@@ -150,14 +153,15 @@ namespace HiddenHarbours.App
                 ? Mathf.Clamp01((_tension01 - _startsAt01) / Mathf.Max(1e-4f, 1f - _startsAt01))
                 : 0f;
             _strain01 = Mathf.Lerp(_strain01, target, 1f - Mathf.Exp(-_responsePerSec * dt));
-            if (_strain01 < 1e-3f) _strain01 = 0f;
+            if (_strain01 < 1e-3f) { _strain01 = 0f; _shakeClock = 0f; }
 
             Vector3 offset = Vector3.zero;
 
             // The continuous strain tremor: two detuned axes, so it trembles rather than sliding.
             if (_strain01 > 0f)
             {
-                float t = Time.unscaledTime * _shakeHz * (2f * Mathf.PI);
+                _shakeClock += dt;
+                float t = _shakeClock * _shakeHz * (2f * Mathf.PI);
                 float amp = _maxShakeMetres * _strain01;
                 offset += new Vector3(Mathf.Sin(t) * amp, Mathf.Sin(t * 1.37f + 1.1f) * amp * 0.75f, 0f);
             }

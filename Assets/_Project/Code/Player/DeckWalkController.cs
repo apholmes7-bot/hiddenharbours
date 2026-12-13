@@ -143,6 +143,13 @@ namespace HiddenHarbours.Player
         /// <see cref="DeckStance"/>.</summary>
         public Vector2 DeckLocalPosition => _deckLocal;
 
+        /// <summary>The key she held on the last tick, turned into the HULL frame (x abeam, y toward the
+        /// bow) exactly as her step was; zero when nothing was held, and on the rail. It is the way she is
+        /// TRYING to go, which is not always the way she went: a key held against the side of a narrow hull
+        /// moves her nowhere, and the rider still turns to it (<see cref="DeckRiderVisual"/>).</summary>
+        public Vector2 HeldDeckDirection => _heldDeck;
+        [System.NonSerialized] private Vector2 _heldDeck;
+
         /// <summary>
         /// How high above the KEEL the deck under the player is (metres) — the third component of
         /// where they stand, and the one the plan-view <see cref="DeckLocalPosition"/> cannot carry.
@@ -1202,6 +1209,7 @@ namespace HiddenHarbours.Player
             }
 
             transform.position = boatPos + relative;
+            _heldDeck = held;
 
             // ⭐ AND HER CABIN DOOR, if this hull has one standing open. The owner's 2026-08-28 ruling is
             // that "a player can walk through freely when opened", so the crossing is a step and not a
@@ -1604,7 +1612,11 @@ namespace HiddenHarbours.Player
         /// <summary>Deck-walking ended (helm taken / stepped ashore / teardown) — the player no longer
         /// stands on a deck, so the published stance goes with them (a dock cast must read NO stance:
         /// the deck-angle term's off-contract).</summary>
-        private void OnDisable() => DeckStance.Clear(this);
+        private void OnDisable()
+        {
+            DeckStance.Clear(this);
+            _heldDeck = Vector2.zero;   // a key held on the last deck tick is not held ashore
+        }
 
         private void LateUpdate()
         {

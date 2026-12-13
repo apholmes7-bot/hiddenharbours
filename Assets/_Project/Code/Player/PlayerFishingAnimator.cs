@@ -303,8 +303,8 @@ namespace HiddenHarbours.Player
 
         private void Update()
         {
-            AdvanceDig(Time.unscaledDeltaTime);
-            AdvancePick(Time.unscaledDeltaTime, Time.deltaTime);
+            AdvanceDig(WallFrame.DeltaSeconds);
+            AdvancePick(WallFrame.DeltaSeconds, Time.deltaTime);
             // Measured in the PARENT's frame: aboard he is parented to the boat (ControlSwitcher), so a
             // drifting or rocking dory carries him without "moving" him, and he keeps the hold pose with
             // the line out. Only his own steps across the deck yield it. Ashore the parent is null and

@@ -16,8 +16,8 @@ namespace HiddenHarbours.Tests.EditMode
         // This is a frozen inventory, not approval to expand any known fault or presentation exception.
         private static readonly SourceAllowance[] ReviewedSource =
         {
-            // PRESENTATION, base line(s) 709: Camera framing time only.
-            new SourceAllowance("App/CameraFollow.cs", "ce7d79846921bda0f372f516bd77ad3a318e1308ae092e9220f24b0f8cc8720a", 1),
+            // PRESENTATION, base line(s) 709: Camera framing time only (its frame delta is WallFrame.DeltaSeconds).
+            new SourceAllowance("App/CameraFollow.cs", "ff41c2e0a32af15b05cb5c1dd97498e857a8ea8ad64f068fc4984807d37fe44f", 1),
             // TRANSPORT, current line(s) 162: Connection-status or shutdown deadline only; no world-model clock or random draw.
             new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "ae121ec9b7727b563c90a55e40fec04239e01047fcb84eceddf976516f14fc74", 1),
             // TRANSPORT, current line(s) 174: Connection-status or shutdown deadline only; no world-model clock or random draw.
@@ -48,8 +48,6 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "654d80891682cf7cb8e4e086848bcaa515824c90deb73669310b009b95fc2767", 1),
             // TRANSPORT, current line(s) 102: Schedules publishing the host clock/seed snapshot; no new simulation seed or model draw.
             new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "d6373c397b944631d15ace0290dda7c3d817b4c9c1a79d0a06b75dc8805a39f9", 1),
-            // PRESENTATION, base line(s) 160: Camera shake phase only.
-            new SourceAllowance("App/FightStrainCamera.cs", "c8f91b4c3b6033e0a93570eb390a144a564eb0bbdfd8adea3e1f26f8aa0cba1f", 1),
             // PRESENTATION, base line(s) 14: Crane picture refresh only.
             new SourceAllowance("App/NmcWharfCraneVisual.cs", "16d87341f8e7fd843986d8ebdacb187306b966a38198242756034f7a9c88c583", 1),
             // PRESENTATION, base line(s) 17: Crane picture refresh only.

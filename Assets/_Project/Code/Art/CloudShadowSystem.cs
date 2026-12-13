@@ -126,7 +126,7 @@ namespace HiddenHarbours.Art
             if (_def == null) return;
             float target = Indoors ? 0 : 1;
             float fade = _def.IndoorFadeSeconds;
-            _outdoors = fade > 0 ? Mathf.MoveTowards(_outdoors, target, Time.unscaledDeltaTime / fade) : target;
+            _outdoors = fade > 0 ? Mathf.MoveTowards(_outdoors, target, WallFrame.DeltaSeconds / fade) : target;
         }
 
         void BeginCamera(ScriptableRenderContext context, Camera camera)
