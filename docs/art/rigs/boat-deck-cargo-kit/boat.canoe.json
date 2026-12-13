@@ -1,0 +1,188 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.canoe",
+  "rig": "paddleCraftIsoRig.js",
+  "sidecar": "gameplay/paddleCraftIsoRig.canoe.walk.json",
+  "pick": "canoe",
+  "derivedFromRigSha256": "617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [],
+    "extra": {
+      "area": "bottom",
+      "length": 4.9,
+      "beam": 0.9,
+      "storage": {
+        "holdUnits": 2,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.43,
+            -1.558,
+            0.09,
+            1.558
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            -1.95,
+            0.4,
+            -1.05
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            -1.5,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -1.71,
+            0.27,
+            -1.29
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            0.84,
+            0.27,
+            1.26
+          ]
+        }
+      ],
+      "lane": -0.17,
+      "helm": {
+        "x": 0,
+        "y": -1.5,
+        "z": 0.25
+      },
+      "eye": {
+        "x": 0,
+        "y": -1.5,
+        "z": 1.03
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "bottom"
+      ],
+      "gameplayPin": "617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608",
+      "clearM2": 0,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": -0.005,
+            "y": 0,
+            "z": 0.05
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": -1.304,
+            "z": 0.05
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0,
+            "y": 0.029,
+            "z": 0.05
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0,
+            "y": -1.424,
+            "z": 0.05
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0,
+            "y": 1.05,
+            "z": 0.05
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        }
+      },
+      "traps": 0,
+      "handling": {
+        "area": "bottom",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.05,
+      "sight": "none"
+    }
+  }
+}

@@ -1,0 +1,839 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.zodiac_frc",
+  "rig": "zodiacIsoRig.js",
+  "sidecar": "gameplay/zodiacFrcIso.gameplay.json",
+  "pick": "frc",
+  "derivedFromRigSha256": "66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e",
+  "cargo": {
+    "payloadKg": 320,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_zodiac_frc",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            0.955,
+            -3.2
+          ],
+          [
+            0.966,
+            -2.834
+          ],
+          [
+            0.977,
+            -2.469
+          ],
+          [
+            0.939,
+            -2.103
+          ],
+          [
+            0.895,
+            -1.737
+          ],
+          [
+            0.842,
+            -1.371
+          ],
+          [
+            0.789,
+            -1.006
+          ],
+          [
+            0.73,
+            -0.64
+          ],
+          [
+            0.663,
+            -0.274
+          ],
+          [
+            0.598,
+            0.091
+          ],
+          [
+            0.521,
+            0.457
+          ],
+          [
+            0.451,
+            0.823
+          ],
+          [
+            0.359,
+            1.189
+          ],
+          [
+            0.276,
+            1.554
+          ],
+          [
+            0.166,
+            1.92
+          ],
+          [
+            -0.166,
+            1.92
+          ],
+          [
+            -0.276,
+            1.554
+          ],
+          [
+            -0.359,
+            1.189
+          ],
+          [
+            -0.451,
+            0.823
+          ],
+          [
+            -0.521,
+            0.457
+          ],
+          [
+            -0.598,
+            0.091
+          ],
+          [
+            -0.663,
+            -0.274
+          ],
+          [
+            -0.73,
+            -0.64
+          ],
+          [
+            -0.789,
+            -1.006
+          ],
+          [
+            -0.842,
+            -1.371
+          ],
+          [
+            -0.895,
+            -1.737
+          ],
+          [
+            -0.939,
+            -2.103
+          ],
+          [
+            -0.977,
+            -2.469
+          ],
+          [
+            -0.966,
+            -2.834
+          ],
+          [
+            -0.955,
+            -3.2
+          ]
+        ],
+        "z": 0.403,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": 0.022,
+              "y": -1.422,
+              "z": 0.403
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c1",
+            "access": "access.deck_zodiac_frc_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_zodiac_frc_c3",
+              "slot.deck_zodiac_frc_c6",
+              "slot.deck_zodiac_frc_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.022,
+              "y": -2.575,
+              "z": 0.403
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c2",
+            "access": "access.deck_zodiac_frc_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_zodiac_frc_c4",
+              "slot.deck_zodiac_frc_c5",
+              "slot.deck_zodiac_frc_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.543,
+              "y": -1.689,
+              "z": 0.403
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c3",
+            "access": "access.deck_zodiac_frc_c3",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_frc_c1",
+              "slot.deck_zodiac_frc_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.543,
+              "y": -2.274,
+              "z": 0.403
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c4",
+            "access": "access.deck_zodiac_frc_c4",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_frc_c2",
+              "slot.deck_zodiac_frc_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.543,
+              "y": -2.859,
+              "z": 0.403
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c5",
+            "access": "access.deck_zodiac_frc_c5",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_frc_c2",
+              "slot.deck_zodiac_frc_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.148,
+              "y": -2.524,
+              "z": 0.403
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c6",
+            "access": "access.deck_zodiac_frc_c6",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_zodiac_frc_c1",
+              "slot.deck_zodiac_frc_c2",
+              "slot.deck_zodiac_frc_c3",
+              "slot.deck_zodiac_frc_c4",
+              "slot.deck_zodiac_frc_c5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.039,
+              "y": -1.23,
+              "z": 0.403
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_frc_c7",
+            "access": "access.deck_zodiac_frc_c7",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_zodiac_frc_c1"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_zodiac_frc_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.022,
+              "y": -1.422,
+              "z": 0.403
+            },
+            "reach": {
+              "x": 0.607,
+              "y": -1.422,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.022,
+              "y": -2.575,
+              "z": 0.403
+            },
+            "reach": {
+              "x": 0.607,
+              "y": -2.575,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.543,
+              "y": -1.689,
+              "z": 0.403
+            },
+            "reach": {
+              "x": -0.113,
+              "y": -1.689,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.543,
+              "y": -2.274,
+              "z": 0.403
+            },
+            "reach": {
+              "x": -0.113,
+              "y": -2.274,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.543,
+              "y": -2.859,
+              "z": 0.403
+            },
+            "reach": {
+              "x": -0.113,
+              "y": -2.859,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.148,
+              "y": -2.524,
+              "z": 0.403
+            },
+            "reach": {
+              "x": 0.607,
+              "y": -2.524,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_frc_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.039,
+              "y": -1.23,
+              "z": 0.403
+            },
+            "reach": {
+              "x": 0.567,
+              "y": -1.23,
+              "z": 0.403
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 6.66,
+      "beam": 2.8,
+      "storage": {
+        "holdUnits": 6,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            0.447,
+            -3.2,
+            0.967,
+            1.92
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            -0.514,
+            0.4,
+            0.386
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            -0.064,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -0.274,
+            0.27,
+            0.146
+          ]
+        },
+        {
+          "reason": "console",
+          "box": [
+            -0.44,
+            -0.139,
+            0.44,
+            1.111
+          ]
+        }
+      ],
+      "lane": 0.707,
+      "helm": {
+        "x": 0,
+        "y": -0.064,
+        "z": 0.918
+      },
+      "eye": {
+        "x": 0,
+        "y": -0.064,
+        "z": 1.698
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit"
+      ],
+      "gameplayPin": "66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e",
+      "clearM2": 3.175,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0.707,
+            "y": -0.64,
+            "z": 0.403
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": -0.064,
+            "z": 0.403
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0,
+            "y": 0.928,
+            "z": 0.403
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0,
+            "y": -0.064,
+            "z": 0.403
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "console",
+          "anchor": {
+            "x": 0,
+            "y": 0.486,
+            "z": 0.403
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_frc_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_zodiac_frc_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 320,
+          "centre": {
+            "x": 0.022,
+            "y": -1.9985,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_frc_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_zodiac_frc_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            }
+          ],
+          "kg": 109,
+          "centre": {
+            "x": 0.022,
+            "y": -2.099,
+            "z": 0.382
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_frc_c1",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_zodiac_frc_c2",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 29.53,
+          "centre": {
+            "x": 0.022,
+            "y": -1.5989,
+            "z": 0.1129
+          },
+          "warnings": [
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 10,
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.403,
+      "sight": "aft quarters"
+    }
+  }
+}

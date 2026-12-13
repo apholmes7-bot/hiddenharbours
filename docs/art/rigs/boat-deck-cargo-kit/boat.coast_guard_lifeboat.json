@@ -1,0 +1,710 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.coast_guard_lifeboat",
+  "rig": "lifeboatIsoRig.js",
+  "sidecar": "gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json",
+  "pick": "coast_guard_lifeboat",
+  "derivedFromRigSha256": "c2f87bc39547bdb5ede9e27abf3a12f7b84bd64693d6d46d932dd2234c110767",
+  "cargo": {
+    "payloadKg": 103,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_coast_guard_lifeboat",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.486,
+            -6.552
+          ],
+          [
+            1.497,
+            -6.418
+          ],
+          [
+            1.15,
+            -6.416
+          ],
+          [
+            1.15,
+            -5.251
+          ],
+          [
+            1.593,
+            -5.249
+          ],
+          [
+            1.633,
+            -3.71
+          ],
+          [
+            -1.633,
+            -3.71
+          ],
+          [
+            -1.593,
+            -5.251
+          ],
+          [
+            -1.486,
+            -6.552
+          ]
+        ],
+        "z": 2.35,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": 1.02,
+              "y": -4.281,
+              "z": 2.35
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coast_guard_lifeboat_c1",
+            "access": "access.deck_coast_guard_lifeboat_c1",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.62,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coast_guard_lifeboat_c2",
+            "access": "access.deck_coast_guard_lifeboat_c2",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coast_guard_lifeboat_c4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.62,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coast_guard_lifeboat_c3",
+            "access": "access.deck_coast_guard_lifeboat_c3",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.06,
+              "y": -6.331,
+              "z": 2.35
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coast_guard_lifeboat_c4",
+            "access": "access.deck_coast_guard_lifeboat_c4",
+            "accepts": [
+              "container.research_hand_pail",
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coast_guard_lifeboat_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.26,
+              "y": -5.006,
+              "z": 2.35
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coast_guard_lifeboat_c5",
+            "access": "access.deck_coast_guard_lifeboat_c5",
+            "accepts": [
+              "container.research_hand_pail",
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_coast_guard_lifeboat_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.02,
+              "y": -4.281,
+              "z": 2.35
+            },
+            "reach": {
+              "x": 0.5,
+              "y": -4.281,
+              "z": 2.35
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coast_guard_lifeboat_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.62,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coast_guard_lifeboat_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.62,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -6.301,
+              "z": 2.35
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coast_guard_lifeboat_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.06,
+              "y": -6.331,
+              "z": 2.35
+            },
+            "reach": {
+              "x": -0.66,
+              "y": -6.331,
+              "z": 2.35
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coast_guard_lifeboat_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.26,
+              "y": -5.006,
+              "z": 2.35
+            },
+            "reach": {
+              "x": 0.86,
+              "y": -5.006,
+              "z": 2.35
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "aft_deck",
+      "length": 14.6,
+      "beam": 4.3,
+      "storage": {
+        "holdUnits": 6,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.65,
+            -5.94,
+            0.65,
+            -4.48
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.95,
+            -5.68,
+            -0.93,
+            -4.32
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.84,
+            -6.04,
+            -1.04,
+            -5.24
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -6.552,
+            0.26,
+            -3.71
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.1,
+            -0.03,
+            0.7,
+            0.87
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.05,
+            0.42,
+            0.55,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.1,
+            -4.4,
+            0.3,
+            -2.4
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.77,
+            0.21,
+            -0.23,
+            0.63
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.08,
+            -0.19,
+            -0.54,
+            0.23
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.08,
+            0.32,
+            -0.54,
+            0.74
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.3,
+        "y": 0.42,
+        "z": 3.06
+      },
+      "eye": {
+        "x": 0.3,
+        "y": 0.42,
+        "z": 4.61
+      },
+      "gear": null,
+      "door": {
+        "id": "cabin_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": -3.4,
+        "x0": -0.8,
+        "x1": 0,
+        "z0": 2.4,
+        "z1": 4.27,
+        "sillZ": 2.35,
+        "hinge": {
+          "x": -0.8,
+          "y": -3.415,
+          "z0": 2.4,
+          "z1": 4.27,
+          "side": "port"
+        },
+        "maxDeg": 105,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.63,
+        "keepClear": [
+          [
+            -0.8,
+            -3.415
+          ],
+          [
+            0.04,
+            -3.415
+          ],
+          [
+            0.018,
+            -3.606
+          ],
+          [
+            -0.047,
+            -3.787
+          ],
+          [
+            -0.151,
+            -3.948
+          ],
+          [
+            -0.289,
+            -4.081
+          ],
+          [
+            -0.453,
+            -4.18
+          ],
+          [
+            -0.636,
+            -4.239
+          ],
+          [
+            -0.827,
+            -4.255
+          ],
+          [
+            -1.017,
+            -4.226
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 0.8,
+          "height": 1.92
+        },
+        "note": "the survivors’ cabin door, in its aft wall on the after deck, to port of the ladder: weather-tight aluminium, hinged on its port jamb, swinging aft. Shut until opened; E opens it. A 0.05 m coaming under it. keepClear is the swept arc: the leaf’s collider. The bridge is reached through the cabin, by the open archway in the bulkhead (no leaf)."
+      },
+      "walkAreas": [
+        "aft_deck",
+        "recovery_well",
+        "side_deck_star",
+        "side_deck_port",
+        "fore_steps_star",
+        "fore_steps_port",
+        "fore_deck_1c",
+        "cabin_doorway",
+        "cabin_sole",
+        "bridge_steps",
+        "bridge_sole",
+        "roof_ladder",
+        "cabin_top",
+        "upper_station"
+      ],
+      "gameplayPin": "c2f87bc39547bdb5ede9e27abf3a12f7b84bd64693d6d46d932dd2234c110767",
+      "clearM2": 3.07,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -5.21,
+            "z": 2.35
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.2815,
+            "y": -5,
+            "z": 2.35
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.3365,
+            "y": -5.64,
+            "z": 2.35
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -5.131,
+            "z": 2.35
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": -0.4,
+            "y": -4.055,
+            "z": 2.35
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c2",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 103,
+          "centre": {
+            "x": 0.4456,
+            "y": -5.4185,
+            "z": 0.1662
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c1",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c2",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_coast_guard_lifeboat_c3",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            }
+          ],
+          "kg": 17.53,
+          "centre": {
+            "x": 0.3697,
+            "y": -5.779,
+            "z": 0.1514
+          },
+          "warnings": [
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 0,
+      "handling": {
+        "area": "aft_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 2.35,
+      "sight": "none"
+    }
+  }
+}

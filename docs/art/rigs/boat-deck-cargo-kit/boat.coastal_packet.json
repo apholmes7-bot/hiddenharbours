@@ -1,0 +1,2517 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.coastal_packet",
+  "rig": "coastalPacketIsoRig.js",
+  "sidecar": "gameplay/coastalPacketIsoRig.gameplay.json",
+  "pick": "coastal_packet",
+  "derivedFromRigSha256": "0bcb68c4e26fbdc4a9e4f5b6fb3b5abb6c462436bf2c40cf2cb51b88ce1c11d9",
+  "cargo": {
+    "payloadKg": 2560,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_coastal_packet",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            4.598,
+            -17.8
+          ],
+          [
+            4.659,
+            -16.65
+          ],
+          [
+            4.719,
+            -15.5
+          ],
+          [
+            -4.719,
+            -15.5
+          ],
+          [
+            -4.659,
+            -16.65
+          ],
+          [
+            -4.598,
+            -17.8
+          ]
+        ],
+        "z": 5,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -3.4295,
+              "y": -16.19,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_p1",
+            "access": "access.deck_coastal_packet_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c1",
+              "slot.deck_coastal_packet_c2",
+              "slot.deck_coastal_packet_c4",
+              "slot.deck_coastal_packet_c17",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.4295,
+              "y": -17.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_p2",
+            "access": "access.deck_coastal_packet_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c2",
+              "slot.deck_coastal_packet_c3",
+              "slot.deck_coastal_packet_c4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.1895,
+              "y": -16.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_p3",
+            "access": "access.deck_coastal_packet_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c1",
+              "slot.deck_coastal_packet_c2",
+              "slot.deck_coastal_packet_c4",
+              "slot.deck_coastal_packet_c5",
+              "slot.deck_coastal_packet_c6",
+              "slot.deck_coastal_packet_c17",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.9495,
+              "y": -16.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_p4",
+            "access": "access.deck_coastal_packet_p4",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c5",
+              "slot.deck_coastal_packet_c6",
+              "slot.deck_coastal_packet_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.7095,
+              "y": -16.19,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p5",
+            "access": "access.deck_coastal_packet_p5",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c8",
+              "slot.deck_coastal_packet_c11",
+              "slot.deck_coastal_packet_c18",
+              "slot.deck_coastal_packet_c19"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.4695,
+              "y": -16.19,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p6",
+            "access": "access.deck_coastal_packet_p6",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c8",
+              "slot.deck_coastal_packet_c9",
+              "slot.deck_coastal_packet_c11",
+              "slot.deck_coastal_packet_c12"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.2295,
+              "y": -16.19,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p7",
+            "access": "access.deck_coastal_packet_p7",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c9",
+              "slot.deck_coastal_packet_c10",
+              "slot.deck_coastal_packet_c12",
+              "slot.deck_coastal_packet_c13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.7095,
+              "y": -17.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p8",
+            "access": "access.deck_coastal_packet_p8",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c11",
+              "slot.deck_coastal_packet_c14",
+              "slot.deck_coastal_packet_c19",
+              "slot.deck_coastal_packet_c20"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.4695,
+              "y": -17.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p9",
+            "access": "access.deck_coastal_packet_p9",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c11",
+              "slot.deck_coastal_packet_c12",
+              "slot.deck_coastal_packet_c14",
+              "slot.deck_coastal_packet_c15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.2295,
+              "y": -17.231,
+              "z": 5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_p10",
+            "access": "access.deck_coastal_packet_p10",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_c12",
+              "slot.deck_coastal_packet_c13",
+              "slot.deck_coastal_packet_c15",
+              "slot.deck_coastal_packet_c16"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -3.784,
+              "y": -15.964,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c1",
+            "access": "access.deck_coastal_packet_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.784,
+              "y": -16.679,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c2",
+            "access": "access.deck_coastal_packet_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p2",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.784,
+              "y": -17.394,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c3",
+            "access": "access.deck_coastal_packet_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.845,
+              "y": -17.175,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c4",
+            "access": "access.deck_coastal_packet_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p2",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.125,
+              "y": -16.175,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c5",
+            "access": "access.deck_coastal_packet_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_p4",
+              "slot.deck_coastal_packet_c17",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.405,
+              "y": -16.175,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c6",
+            "access": "access.deck_coastal_packet_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_p4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.685,
+              "y": -16.175,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c7",
+            "access": "access.deck_coastal_packet_c7",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.504,
+              "y": -15.964,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c8",
+            "access": "access.deck_coastal_packet_c8",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p5",
+              "slot.deck_coastal_packet_p6",
+              "slot.deck_coastal_packet_c18"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.344,
+              "y": -15.964,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c9",
+            "access": "access.deck_coastal_packet_c9",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p6",
+              "slot.deck_coastal_packet_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.184,
+              "y": -15.964,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c10",
+            "access": "access.deck_coastal_packet_c10",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.504,
+              "y": -16.679,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c11",
+            "access": "access.deck_coastal_packet_c11",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p5",
+              "slot.deck_coastal_packet_p6",
+              "slot.deck_coastal_packet_p8",
+              "slot.deck_coastal_packet_p9",
+              "slot.deck_coastal_packet_c18",
+              "slot.deck_coastal_packet_c19"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.344,
+              "y": -16.679,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c12",
+            "access": "access.deck_coastal_packet_c12",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p6",
+              "slot.deck_coastal_packet_p7",
+              "slot.deck_coastal_packet_p9",
+              "slot.deck_coastal_packet_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.184,
+              "y": -16.679,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c13",
+            "access": "access.deck_coastal_packet_c13",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p7",
+              "slot.deck_coastal_packet_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.504,
+              "y": -17.394,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c14",
+            "access": "access.deck_coastal_packet_c14",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p8",
+              "slot.deck_coastal_packet_p9",
+              "slot.deck_coastal_packet_c19",
+              "slot.deck_coastal_packet_c20"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.344,
+              "y": -17.394,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c15",
+            "access": "access.deck_coastal_packet_c15",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p9",
+              "slot.deck_coastal_packet_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.184,
+              "y": -17.394,
+              "z": 5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c16",
+            "access": "access.deck_coastal_packet_c16",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_coastal_packet_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.78,
+              "y": -16.229,
+              "z": 5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c17",
+            "access": "access.deck_coastal_packet_c17",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c5",
+              "slot.deck_coastal_packet_c21",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 4.29,
+              "y": -16.289,
+              "z": 5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c18",
+            "access": "access.deck_coastal_packet_c18",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_p5",
+              "slot.deck_coastal_packet_c8",
+              "slot.deck_coastal_packet_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 4.29,
+              "y": -16.874,
+              "z": 5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c19",
+            "access": "access.deck_coastal_packet_c19",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_p5",
+              "slot.deck_coastal_packet_p8",
+              "slot.deck_coastal_packet_c11",
+              "slot.deck_coastal_packet_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 4.29,
+              "y": -17.459,
+              "z": 5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_coastal_packet_c20",
+            "access": "access.deck_coastal_packet_c20",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_coastal_packet_p8",
+              "slot.deck_coastal_packet_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.515,
+              "y": -16.169,
+              "z": 5
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c21",
+            "access": "access.deck_coastal_packet_c21",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c1",
+              "slot.deck_coastal_packet_c2",
+              "slot.deck_coastal_packet_c4",
+              "slot.deck_coastal_packet_c5",
+              "slot.deck_coastal_packet_c17",
+              "slot.deck_coastal_packet_c22"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.528,
+              "y": -16.249,
+              "z": 5
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_coastal_packet_c22",
+            "access": "access.deck_coastal_packet_c22",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_coastal_packet_p1",
+              "slot.deck_coastal_packet_p3",
+              "slot.deck_coastal_packet_c1",
+              "slot.deck_coastal_packet_c2",
+              "slot.deck_coastal_packet_c5",
+              "slot.deck_coastal_packet_c17",
+              "slot.deck_coastal_packet_c21"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_coastal_packet_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.784,
+              "y": -15.964,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.98,
+              "y": -15.964,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.784,
+              "y": -16.679,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.98,
+              "y": -16.679,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.784,
+              "y": -17.394,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.98,
+              "y": -17.394,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.845,
+              "y": -17.175,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.26,
+              "y": -17.175,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.125,
+              "y": -16.175,
+              "z": 5
+            },
+            "reach": {
+              "x": -1.54,
+              "y": -16.175,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.405,
+              "y": -16.175,
+              "z": 5
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -16.175,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.685,
+              "y": -16.175,
+              "z": 5
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -16.175,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.504,
+              "y": -15.964,
+              "z": 5
+            },
+            "reach": {
+              "x": 2.7,
+              "y": -15.964,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.344,
+              "y": -15.964,
+              "z": 5
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -15.964,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.184,
+              "y": -15.964,
+              "z": 5
+            },
+            "reach": {
+              "x": 0.38,
+              "y": -15.964,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.504,
+              "y": -16.679,
+              "z": 5
+            },
+            "reach": {
+              "x": 2.7,
+              "y": -16.679,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.344,
+              "y": -16.679,
+              "z": 5
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -16.679,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.184,
+              "y": -16.679,
+              "z": 5
+            },
+            "reach": {
+              "x": 0.38,
+              "y": -16.679,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.504,
+              "y": -17.394,
+              "z": 5
+            },
+            "reach": {
+              "x": 2.7,
+              "y": -17.394,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c15",
+            "action": "storage",
+            "label": "Deck 15",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.344,
+              "y": -17.394,
+              "z": 5
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -17.394,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c16",
+            "action": "storage",
+            "label": "Deck 16",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.184,
+              "y": -17.394,
+              "z": 5
+            },
+            "reach": {
+              "x": 0.38,
+              "y": -17.394,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c17",
+            "action": "storage",
+            "label": "Deck 17",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.78,
+              "y": -16.229,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.26,
+              "y": -16.229,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c18",
+            "action": "storage",
+            "label": "Deck 18",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 4.29,
+              "y": -16.289,
+              "z": 5
+            },
+            "reach": {
+              "x": 3.86,
+              "y": -16.289,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c19",
+            "action": "storage",
+            "label": "Deck 19",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 4.29,
+              "y": -16.874,
+              "z": 5
+            },
+            "reach": {
+              "x": 3.86,
+              "y": -16.874,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c20",
+            "action": "storage",
+            "label": "Deck 20",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 4.29,
+              "y": -17.459,
+              "z": 5
+            },
+            "reach": {
+              "x": 3.86,
+              "y": -17.459,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c21",
+            "action": "storage",
+            "label": "Deck 21",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.515,
+              "y": -16.169,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.66,
+              "y": -16.169,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_c22",
+            "action": "storage",
+            "label": "Deck 22",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.528,
+              "y": -16.249,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.66,
+              "y": -16.249,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.4295,
+              "y": -16.19,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.58,
+              "y": -16.19,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.4295,
+              "y": -17.231,
+              "z": 5
+            },
+            "reach": {
+              "x": -2.58,
+              "y": -17.231,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.1895,
+              "y": -16.231,
+              "z": 5
+            },
+            "reach": {
+              "x": -1.34,
+              "y": -16.231,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.9495,
+              "y": -16.231,
+              "z": 5
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -16.231,
+              "z": 5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.7095,
+              "y": -16.19,
+              "z": 5
+            },
+            "reach": {
+              "x": 2.86,
+              "y": -16.19,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.4695,
+              "y": -16.19,
+              "z": 5
+            },
+            "reach": {
+              "x": 1.62,
+              "y": -16.19,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.2295,
+              "y": -16.19,
+              "z": 5
+            },
+            "reach": {
+              "x": 0.38,
+              "y": -16.19,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.7095,
+              "y": -17.231,
+              "z": 5
+            },
+            "reach": {
+              "x": 2.86,
+              "y": -17.231,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.4695,
+              "y": -17.231,
+              "z": 5
+            },
+            "reach": {
+              "x": 1.62,
+              "y": -17.231,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_coastal_packet_p10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.2295,
+              "y": -17.231,
+              "z": 5
+            },
+            "reach": {
+              "x": 0.38,
+              "y": -17.231,
+              "z": 5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "midship_gap",
+      "length": 60,
+      "beam": 10.4,
+      "storage": {
+        "holdUnits": 5500,
+        "deckContainer": false,
+        "potStowage": null,
+        "tubs": 5,
+        "hold": {
+          "x": 0,
+          "y": 1.5,
+          "z": 6.4
+        }
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -17.8,
+            0.26,
+            -15.5
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.1,
+            -20.85,
+            0.7,
+            -19.95
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.05,
+            -20.4,
+            0.55,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.95,
+            -18.8,
+            -0.55,
+            -16.8
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.3,
+        "y": -20.4,
+        "z": 10.6
+      },
+      "eye": {
+        "x": 0.3,
+        "y": -20.4,
+        "z": 12.15
+      },
+      "gear": null,
+      "door": {
+        "kind": "hinge",
+        "face": "fwd",
+        "y": -17.8,
+        "x0": -1.65,
+        "x1": -0.85,
+        "z0": 5.05,
+        "z1": 6.95,
+        "hinge": "port",
+        "swingDeg": 110,
+        "clearAt": 0.6,
+        "sillZ": 5
+      },
+      "walkAreas": [
+        "aft_deck",
+        "house_alley_port",
+        "house_alley_star",
+        "midship_gap",
+        "hold_walkway_port",
+        "hold_walkway_star",
+        "fore_gap",
+        "focsle_deck"
+      ],
+      "gameplayPin": "285f756c863cbbbf0bcaf627561fa440ba683e078f0ba26362229ac968308e99",
+      "clearM2": 16.58,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -16.65,
+            "z": 5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0.3,
+            "y": -16.65,
+            "z": 5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": -1.25,
+            "y": -17.3,
+            "z": 5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_coastal_packet_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c6",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c7",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c8",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c9",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c10",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c11",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c12",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c13",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c14",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c15",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c16",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 2560,
+          "centre": {
+            "x": 0.1678,
+            "y": -16.6155,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_coastal_packet_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 196,
+          "centre": {
+            "x": -3.3996,
+            "y": -16.6194,
+            "z": 0.2746
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_coastal_packet_p1",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c3",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c5",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c6",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c7",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_coastal_packet_c8",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 519.53,
+          "centre": {
+            "x": -2.9864,
+            "y": -16.2348,
+            "z": 0.4575
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 80,
+      "handling": {
+        "area": "midship_gap",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 5,
+      "sight": "near deck"
+    }
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.express_cruiser",
+  "rig": "cruiserIsoRig.js",
+  "sidecar": "gameplay/cruiserIsoRig.express_cruiser.walk.json",
+  "pick": "express_cruiser",
+  "derivedFromRigSha256": "e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5",
+  "cargo": {
+    "payloadKg": 74,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_express_cruiser",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.051,
+            -3.92
+          ],
+          [
+            1.069,
+            -3.556
+          ],
+          [
+            1.083,
+            -2.95
+          ],
+          [
+            -1.083,
+            -2.95
+          ],
+          [
+            -1.069,
+            -3.556
+          ],
+          [
+            -1.051,
+            -3.92
+          ]
+        ],
+        "z": 0.95,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.62,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_express_cruiser_c1",
+            "access": "access.deck_express_cruiser_c1",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.62,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_express_cruiser_c2",
+            "access": "access.deck_express_cruiser_c2",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_express_cruiser_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.62,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_express_cruiser_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.62,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -3.499,
+              "z": 0.95
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "aft_cockpit",
+      "length": 10.2,
+      "beam": 3.05,
+      "storage": {
+        "holdUnits": 8,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -3.92,
+            0.26,
+            -2.95
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.12,
+            -2.01,
+            0.92,
+            -1.11
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.27,
+            -1.56,
+            0.77,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.92,
+            -1.51,
+            0.32,
+            0.49
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.25,
+            -1.77,
+            0.79,
+            -1.35
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.67,
+            -1.77,
+            1.21,
+            -1.35
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.79,
+            -1.77,
+            -0.25,
+            -1.35
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.21,
+            -1.77,
+            -0.67,
+            -1.35
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.09,
+            -4.55,
+            -0.55,
+            -4.13
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.49,
+            -4.55,
+            0.05,
+            -4.13
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.07,
+            -4.55,
+            0.61,
+            -4.13
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.52,
+        "y": -1.56,
+        "z": 1.68
+      },
+      "eye": {
+        "x": 0.52,
+        "y": -1.56,
+        "z": 3.23
+      },
+      "gear": null,
+      "door": {
+        "id": "companionway",
+        "kind": "hinge",
+        "face": "aft",
+        "y": -0.51,
+        "x0": -0.62,
+        "x1": 0.02,
+        "z0": 1.17,
+        "z1": 1.93,
+        "sillZ": 1.17,
+        "hinge": {
+          "x": -0.62,
+          "y": -0.565,
+          "z0": 1.18,
+          "z1": 1.91
+        },
+        "maxDeg": 95,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.773,
+        "keepClear": [
+          [
+            -0.62,
+            -0.565
+          ],
+          [
+            0.01,
+            -0.565
+          ],
+          [
+            -0.003,
+            -0.695
+          ],
+          [
+            -0.043,
+            -0.819
+          ],
+          [
+            -0.108,
+            -0.932
+          ],
+          [
+            -0.194,
+            -1.03
+          ],
+          [
+            -0.299,
+            -1.108
+          ],
+          [
+            -0.417,
+            -1.162
+          ],
+          [
+            -0.545,
+            -1.191
+          ],
+          [
+            -0.675,
+            -1.193
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 0.64,
+          "height": 0.76
+        },
+        "note": "shut until opened; E opens it; t 0..1 swings the leaf aft over the helm deck about its port jamb (95°). keepClear is the swept quarter: the leaf’s collider is that arc. The doorway is 0.64 x 0.76 m: going below is down the stair (walk area companionway), ducking under the soffit (waits on duck, stairDown, stairUp)."
+      },
+      "walkAreas": [
+        "aft_cockpit",
+        "aft_cockpit_roof",
+        "transom_channel",
+        "swim_platform",
+        "helm_aft",
+        "helm_fwd",
+        "companionway",
+        "cabin_sole",
+        "foredeck_1c",
+        "foredeck_1s1",
+        "foredeck_1p1",
+        "foredeck_1s2",
+        "foredeck_1p2",
+        "foredeck_2c",
+        "foredeck_2s1",
+        "foredeck_2p1",
+        "foredeck_2s2",
+        "foredeck_2p2",
+        "foredeck_3c",
+        "foredeck_3s1",
+        "foredeck_3p1",
+        "foredeck_4c",
+        "foredeck_4s1",
+        "foredeck_4p1",
+        "foredeck_hatch"
+      ],
+      "gameplayPin": "e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5",
+      "clearM2": 1.17,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -3.435,
+            "z": 0.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_express_cruiser_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_express_cruiser_c2",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 74,
+          "centre": {
+            "x": -0.1341,
+            "y": -3.499,
+            "z": 0.1765
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_express_cruiser_c1",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_express_cruiser_c2",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            }
+          ],
+          "kg": 9.53,
+          "centre": {
+            "x": 0.0306,
+            "y": -3.499,
+            "z": 0.1189
+          },
+          "warnings": [
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 0,
+      "handling": {
+        "area": "aft_cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.95,
+      "sight": "none"
+    }
+  }
+}

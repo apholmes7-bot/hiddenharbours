@@ -1,0 +1,1279 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.lobster_standard_hardtop_northumberland",
+  "rig": "lobsterBoatVariantsIsoRig.js",
+  "sidecar": "gameplay/lobsterStandardHardtopNorthumberlandIso.gameplay.json",
+  "pick": "standard|hardtop|northumberland|gelcoat",
+  "derivedFromRigSha256": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
+  "cargo": {
+    "payloadKg": 800,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_lobster_standard_hardtop_northumberland",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -0.557,
+            4.26
+          ],
+          [
+            -0.87,
+            3.327
+          ],
+          [
+            -1.138,
+            2.395
+          ],
+          [
+            -1.376,
+            1.462
+          ],
+          [
+            -1.534,
+            0.529
+          ],
+          [
+            -1.652,
+            -0.404
+          ],
+          [
+            -1.717,
+            -1.336
+          ],
+          [
+            -1.743,
+            -2.269
+          ],
+          [
+            -1.747,
+            -3.202
+          ],
+          [
+            -1.706,
+            -4.135
+          ],
+          [
+            -1.615,
+            -5.067
+          ],
+          [
+            -1.494,
+            -6
+          ],
+          [
+            1.494,
+            -6
+          ],
+          [
+            1.615,
+            -5.067
+          ],
+          [
+            1.706,
+            -4.135
+          ],
+          [
+            1.747,
+            -3.202
+          ],
+          [
+            1.743,
+            -2.269
+          ],
+          [
+            1.717,
+            -1.336
+          ],
+          [
+            1.652,
+            -0.404
+          ],
+          [
+            1.534,
+            0.529
+          ],
+          [
+            1.376,
+            1.462
+          ],
+          [
+            1.138,
+            2.395
+          ],
+          [
+            0.87,
+            3.327
+          ],
+          [
+            0.557,
+            4.26
+          ]
+        ],
+        "z": 0.5,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.241,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_p1",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c2",
+              "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "slot.deck_lobster_standard_hardtop_northumberland_c9",
+              "slot.deck_lobster_standard_hardtop_northumberland_c10"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.998,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c1",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_p1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c9",
+              "slot.deck_lobster_standard_hardtop_northumberland_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.078,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c2",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_p1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.998,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c3",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_p1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c9",
+              "slot.deck_lobster_standard_hardtop_northumberland_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.998,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c4",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.998,
+              "y": -1.041,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c5",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.877,
+              "y": -4.759,
+              "z": 0.5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c6",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c6",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.877,
+              "y": -4.174,
+              "z": 0.5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c7",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c7",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.877,
+              "y": -3.589,
+              "z": 0.5
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c8",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c8",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.248,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c9",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c9",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_p1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c2",
+              "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "slot.deck_lobster_standard_hardtop_northumberland_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.221,
+              "y": -4.711,
+              "z": 0.5
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_northumberland_c10",
+            "access": "access.deck_lobster_standard_hardtop_northumberland_c10",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_northumberland_p1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "slot.deck_lobster_standard_hardtop_northumberland_c9"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.998,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.413,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.078,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.507,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.998,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.413,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.998,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.413,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.998,
+              "y": -1.041,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.413,
+              "y": -1.041,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.877,
+              "y": -4.759,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 1.307,
+              "y": -4.759,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.877,
+              "y": -4.174,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 1.307,
+              "y": -4.174,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.877,
+              "y": -3.589,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 1.307,
+              "y": -3.589,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.248,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.507,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.221,
+              "y": -4.711,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.693,
+              "y": -4.711,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_northumberland_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.241,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.507,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 12,
+      "beam": 4.4,
+      "storage": {
+        "holdUnits": 70,
+        "deckContainer": false,
+        "potStowage": "potstowage.lobster_standard_hardtop_northumberland",
+        "tubs": 5
+      },
+      "keep": [
+        {
+          "reason": "house",
+          "box": [
+            -9,
+            0.24,
+            9,
+            99
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -9,
+            -0.36,
+            9,
+            0.24
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            1.147,
+            -99,
+            9,
+            0.24
+          ]
+        },
+        {
+          "reason": "hauler",
+          "box": [
+            0.429,
+            -2.613,
+            9,
+            -0.813
+          ]
+        },
+        {
+          "reason": "bait",
+          "box": [
+            0.347,
+            -99,
+            9,
+            -5.1
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            0.433,
+            0.4,
+            1.333
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            0.883,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.56,
+            -1.8224,
+            0.56,
+            -0.9424
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.56,
+            -3.1328,
+            0.56,
+            -2.2528
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.4984,
+            -4.4836,
+            0.4984,
+            -3.6476
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -1.3,
+            -2.3264,
+            -0.7,
+            -1.6864
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            0.7,
+            -2.3264,
+            1.3,
+            -1.6864
+          ]
+        }
+      ],
+      "lane": 1.447,
+      "helm": {
+        "x": 0,
+        "y": 0.883,
+        "z": 0.52
+      },
+      "eye": {
+        "x": 0,
+        "y": 0.883,
+        "z": 2.07
+      },
+      "gear": {
+        "x": 1.329,
+        "y": -1.713,
+        "z": 1.424
+      },
+      "door": null,
+      "walkAreas": [
+        "cockpit",
+        "foredeck"
+      ],
+      "gameplayPin": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
+      "clearM2": 9.375,
+      "rejected": [
+        {
+          "reason": "house",
+          "anchor": {
+            "x": 0,
+            "y": 2.25,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -0.06,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 1.447,
+            "y": -2.88,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hauler",
+          "anchor": {
+            "x": 1.088,
+            "y": -1.713,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "bait",
+          "anchor": {
+            "x": 1.047,
+            "y": -5.55,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": 0.883,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0,
+            "y": 2.5715,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -1.3824,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -2.6928,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -4.0656,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": -1,
+            "y": -2.0064,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 1,
+            "y": -2.0064,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 800,
+          "centre": {
+            "x": -0.814,
+            "y": -3.8164,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail.",
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 196,
+          "centre": {
+            "x": -0.6976,
+            "y": -4.222,
+            "z": 0.2746
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c1",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c2",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c3",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c4",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_northumberland_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 71.53,
+          "centre": {
+            "x": -0.9397,
+            "y": -3.2794,
+            "z": 0.1288
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 25,
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.5,
+      "sight": "aft quarters"
+    }
+  }
+}

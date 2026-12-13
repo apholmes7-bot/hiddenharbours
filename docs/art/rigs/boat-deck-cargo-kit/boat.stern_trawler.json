@@ -1,0 +1,3041 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.stern_trawler",
+  "rig": "sternTrawlerIsoRig.js",
+  "sidecar": "gameplay/sternTrawlerIsoRig.stern_trawler.walk.json",
+  "pick": "stern_trawler",
+  "derivedFromRigSha256": "afb6d70457268f55fcde43859bb5072c1710a7f8fe701aa5629c1711ef5701d2",
+  "cargo": {
+    "payloadKg": 3200,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_stern_trawler",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            3.511,
+            -10.12
+          ],
+          [
+            3.546,
+            -9.647
+          ],
+          [
+            3.564,
+            -9.173
+          ],
+          [
+            3.67,
+            -4.913
+          ],
+          [
+            3.674,
+            -4.44
+          ],
+          [
+            3.67,
+            -0.18
+          ],
+          [
+            3.662,
+            0.293
+          ],
+          [
+            3.636,
+            1.24
+          ],
+          [
+            -3.636,
+            1.24
+          ],
+          [
+            -3.662,
+            0.293
+          ],
+          [
+            -3.67,
+            -0.18
+          ],
+          [
+            -3.674,
+            -4.44
+          ],
+          [
+            -3.67,
+            -4.913
+          ],
+          [
+            -3.564,
+            -9.173
+          ],
+          [
+            -3.546,
+            -9.647
+          ],
+          [
+            -3.511,
+            -10.12
+          ]
+        ],
+        "z": 3.5,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -2.9095,
+              "y": -2.737,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p1",
+            "access": "access.deck_stern_trawler_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c1",
+              "slot.deck_stern_trawler_c2",
+              "slot.deck_stern_trawler_c3",
+              "slot.deck_stern_trawler_c5",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.768,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p2",
+            "access": "access.deck_stern_trawler_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c1",
+              "slot.deck_stern_trawler_c2",
+              "slot.deck_stern_trawler_c4",
+              "slot.deck_stern_trawler_c5",
+              "slot.deck_stern_trawler_c21",
+              "slot.deck_stern_trawler_c24",
+              "slot.deck_stern_trawler_c25"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.9095,
+              "y": -3.778,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p3",
+            "access": "access.deck_stern_trawler_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c3",
+              "slot.deck_stern_trawler_c5",
+              "slot.deck_stern_trawler_c6",
+              "slot.deck_stern_trawler_c10",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.768,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p4",
+            "access": "access.deck_stern_trawler_p4",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c3",
+              "slot.deck_stern_trawler_c4",
+              "slot.deck_stern_trawler_c5",
+              "slot.deck_stern_trawler_c9",
+              "slot.deck_stern_trawler_c10",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.9095,
+              "y": -4.819,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p5",
+            "access": "access.deck_stern_trawler_p5",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c6",
+              "slot.deck_stern_trawler_c10",
+              "slot.deck_stern_trawler_c11",
+              "slot.deck_stern_trawler_c15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.9095,
+              "y": -5.86,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p6",
+            "access": "access.deck_stern_trawler_p6",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c11",
+              "slot.deck_stern_trawler_c14",
+              "slot.deck_stern_trawler_c15",
+              "slot.deck_stern_trawler_c18"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.808,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_p7",
+            "access": "access.deck_stern_trawler_p7",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c7",
+              "slot.deck_stern_trawler_c8",
+              "slot.deck_stern_trawler_c12",
+              "slot.deck_stern_trawler_c13",
+              "slot.deck_stern_trawler_c16",
+              "slot.deck_stern_trawler_c17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.768,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_p8",
+            "access": "access.deck_stern_trawler_p8",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c7",
+              "slot.deck_stern_trawler_c8",
+              "slot.deck_stern_trawler_c12",
+              "slot.deck_stern_trawler_c13",
+              "slot.deck_stern_trawler_c16",
+              "slot.deck_stern_trawler_c17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.9095,
+              "y": -6.901,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_p9",
+            "access": "access.deck_stern_trawler_p9",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c14",
+              "slot.deck_stern_trawler_c18"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.808,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_p10",
+            "access": "access.deck_stern_trawler_p10",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c16",
+              "slot.deck_stern_trawler_c17",
+              "slot.deck_stern_trawler_c19",
+              "slot.deck_stern_trawler_c20"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.768,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_p11",
+            "access": "access.deck_stern_trawler_p11",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_stern_trawler_c16",
+              "slot.deck_stern_trawler_c17",
+              "slot.deck_stern_trawler_c19",
+              "slot.deck_stern_trawler_c20"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -3.045,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c1",
+            "access": "access.deck_stern_trawler_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p1",
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_c24",
+              "slot.deck_stern_trawler_c25"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.325,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c2",
+            "access": "access.deck_stern_trawler_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p1",
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_c24",
+              "slot.deck_stern_trawler_c25"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.045,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c3",
+            "access": "access.deck_stern_trawler_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p1",
+              "slot.deck_stern_trawler_p3",
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.605,
+              "y": -2.517,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c4",
+            "access": "access.deck_stern_trawler_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.325,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c5",
+            "access": "access.deck_stern_trawler_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p1",
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_p3",
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.045,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c6",
+            "access": "access.deck_stern_trawler_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p3",
+              "slot.deck_stern_trawler_p5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.984,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c7",
+            "access": "access.deck_stern_trawler_c7",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.824,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c8",
+            "access": "access.deck_stern_trawler_c8",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.605,
+              "y": -3.67,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c9",
+            "access": "access.deck_stern_trawler_c9",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.325,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c10",
+            "access": "access.deck_stern_trawler_c10",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p3",
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_p5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.045,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c11",
+            "access": "access.deck_stern_trawler_c11",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p5",
+              "slot.deck_stern_trawler_p6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.984,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c12",
+            "access": "access.deck_stern_trawler_c12",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.824,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c13",
+            "access": "access.deck_stern_trawler_c13",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -3.045,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c14",
+            "access": "access.deck_stern_trawler_c14",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p6",
+              "slot.deck_stern_trawler_p9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.325,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c15",
+            "access": "access.deck_stern_trawler_c15",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p5",
+              "slot.deck_stern_trawler_p6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.984,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c16",
+            "access": "access.deck_stern_trawler_c16",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8",
+              "slot.deck_stern_trawler_p10",
+              "slot.deck_stern_trawler_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.824,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c17",
+            "access": "access.deck_stern_trawler_c17",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p7",
+              "slot.deck_stern_trawler_p8",
+              "slot.deck_stern_trawler_p10",
+              "slot.deck_stern_trawler_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.325,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c18",
+            "access": "access.deck_stern_trawler_c18",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p6",
+              "slot.deck_stern_trawler_p9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.984,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c19",
+            "access": "access.deck_stern_trawler_c19",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p10",
+              "slot.deck_stern_trawler_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.824,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c20",
+            "access": "access.deck_stern_trawler_c20",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_stern_trawler_p10",
+              "slot.deck_stern_trawler_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.3,
+              "y": -1.579,
+              "z": 3.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c21",
+            "access": "access.deck_stern_trawler_c21",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_stern_trawler_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.62,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c22",
+            "access": "access.deck_stern_trawler_c22",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.62,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_stern_trawler_c23",
+            "access": "access.deck_stern_trawler_c23",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.855,
+              "y": -3.029,
+              "z": 3.5
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c24",
+            "access": "access.deck_stern_trawler_c24",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_stern_trawler_p1",
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_p3",
+              "slot.deck_stern_trawler_p4",
+              "slot.deck_stern_trawler_c1",
+              "slot.deck_stern_trawler_c2",
+              "slot.deck_stern_trawler_c3",
+              "slot.deck_stern_trawler_c4",
+              "slot.deck_stern_trawler_c5",
+              "slot.deck_stern_trawler_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.848,
+              "y": -1.712,
+              "z": 3.5
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_stern_trawler_c25",
+            "access": "access.deck_stern_trawler_c25",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_stern_trawler_p2",
+              "slot.deck_stern_trawler_c1",
+              "slot.deck_stern_trawler_c2"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_stern_trawler_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.045,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.46,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.325,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.74,
+              "y": -2.233,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.045,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.46,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.605,
+              "y": -2.517,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.02,
+              "y": -2.517,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.325,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.74,
+              "y": -3.386,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.045,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.46,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.984,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.824,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -1.744,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.605,
+              "y": -3.67,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.02,
+              "y": -3.67,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.325,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.74,
+              "y": -4.539,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.045,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.46,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.984,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.824,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -2.459,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -3.045,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.46,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c15",
+            "action": "storage",
+            "label": "Deck 15",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.325,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.74,
+              "y": -5.692,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c16",
+            "action": "storage",
+            "label": "Deck 16",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.984,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c17",
+            "action": "storage",
+            "label": "Deck 17",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.824,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -3.174,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c18",
+            "action": "storage",
+            "label": "Deck 18",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.325,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.74,
+              "y": -6.845,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c19",
+            "action": "storage",
+            "label": "Deck 19",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.984,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c20",
+            "action": "storage",
+            "label": "Deck 20",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.824,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -3.889,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c21",
+            "action": "storage",
+            "label": "Deck 21",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.3,
+              "y": -1.579,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -0.7,
+              "y": -1.579,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c22",
+            "action": "storage",
+            "label": "Deck 22",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.62,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c23",
+            "action": "storage",
+            "label": "Deck 23",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.62,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -3.874,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c24",
+            "action": "storage",
+            "label": "Deck 24",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.855,
+              "y": -3.029,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.1,
+              "y": -3.029,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_c25",
+            "action": "storage",
+            "label": "Deck 25",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.848,
+              "y": -1.712,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.98,
+              "y": -1.712,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.9095,
+              "y": -2.737,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.06,
+              "y": -2.737,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.768,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.02,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.9095,
+              "y": -3.778,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.06,
+              "y": -3.778,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.768,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -1.02,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.9095,
+              "y": -4.819,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.06,
+              "y": -4.819,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.9095,
+              "y": -5.86,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.06,
+              "y": -5.86,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.808,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.06,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.768,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -2.3805,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.9095,
+              "y": -6.901,
+              "z": 3.5
+            },
+            "reach": {
+              "x": -2.06,
+              "y": -6.901,
+              "z": 3.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.808,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 2.06,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_stern_trawler_p11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.768,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "reach": {
+              "x": 1.02,
+              "y": -3.6245,
+              "z": 3.5
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "trawl_deck",
+      "length": 38,
+      "beam": 9,
+      "storage": {
+        "holdUnits": 1400,
+        "deckContainer": false,
+        "potStowage": null,
+        "holdHatch": 1,
+        "tubs": 5
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            0.42,
+            -9.93,
+            3.29,
+            -7.47
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -3.29,
+            -9.93,
+            -0.42,
+            -7.47
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.54,
+            -6.89,
+            2.98,
+            -4.31
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.83,
+            -3.43,
+            0.83,
+            -1.77
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.52,
+            -1.23,
+            3.16,
+            1.23
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -3.16,
+            -1.23,
+            -0.52,
+            1.23
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -10.12,
+            0.26,
+            1.24
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.1,
+            7.15,
+            0.7,
+            8.05
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.05,
+            7.6,
+            0.55,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.85,
+            0.5,
+            0.75,
+            2.5
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -1.25,
+            -6.6,
+            1.25,
+            -4.6
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.3,
+        "y": 7.6,
+        "z": 7.09
+      },
+      "eye": {
+        "x": 0.3,
+        "y": 7.6,
+        "z": 8.64
+      },
+      "gear": null,
+      "door": {
+        "id": "house_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": 1.5,
+        "x0": -0.55,
+        "x1": 0.45,
+        "z0": 3.55,
+        "z1": 5.5,
+        "sillZ": 3.5,
+        "hinge": {
+          "x": -0.55,
+          "y": 1.485,
+          "z0": 3.55,
+          "z1": 5.5,
+          "side": "port"
+        },
+        "maxDeg": 110,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.534,
+        "keepClear": [
+          [
+            -0.55,
+            1.485
+          ],
+          [
+            0.49,
+            1.485
+          ],
+          [
+            0.46,
+            1.238
+          ],
+          [
+            0.372,
+            1.005
+          ],
+          [
+            0.232,
+            0.799
+          ],
+          [
+            0.047,
+            0.633
+          ],
+          [
+            -0.173,
+            0.516
+          ],
+          [
+            -0.414,
+            0.454
+          ],
+          [
+            -0.663,
+            0.451
+          ],
+          [
+            -0.906,
+            0.508
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 1,
+          "height": 2
+        },
+        "note": "the deckhouse door, in its aft wall on the working deck: weather-tight steel, hinged on its port jamb, swinging aft over the deck between the winches. Shut until opened; E opens it. A 0.05 m coaming under it. keepClear is the swept arc: the leaf’s collider. doorFaces(t) swings both of the ship’s leaves."
+      },
+      "walkAreas": [
+        "ramp_strip_star",
+        "ramp_strip_port",
+        "trawl_deck",
+        "house_alley_star",
+        "house_alley_port",
+        "fore_stair_star",
+        "fore_stair_port",
+        "focsle_deck_1c",
+        "focsle_deck_2c",
+        "house_doorway",
+        "house_sole",
+        "stair_bridge",
+        "stair_below",
+        "wheelhouse",
+        "wheelhouse_doorway",
+        "boat_deck",
+        "below_sole"
+      ],
+      "gameplayPin": "afb6d70457268f55fcde43859bb5072c1710a7f8fe701aa5629c1711ef5701d2",
+      "clearM2": 31.72,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.855,
+            "y": -8.7,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.855,
+            "y": -8.7,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0.72,
+            "y": -5.6,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -2.6,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.84,
+            "y": 0,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.84,
+            "y": 0,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -4.44,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": -0.05,
+            "y": 0.87,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -5.6,
+            "z": 3.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_stern_trawler_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c6",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c7",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c8",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c9",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c10",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c11",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c12",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c13",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c14",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c15",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c16",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c17",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c18",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c19",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c20",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 3200,
+          "centre": {
+            "x": -0.5414,
+            "y": -3.7054,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_stern_trawler_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 196,
+          "centre": {
+            "x": -2.4903,
+            "y": -2.6162,
+            "z": 0.2746
+          },
+          "warnings": [
+            "Off centre, check list."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_stern_trawler_p1",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c4",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c6",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c7",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c8",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_stern_trawler_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 519.53,
+          "centre": {
+            "x": -2.6455,
+            "y": -2.7694,
+            "z": 0.4575
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 100,
+      "handling": {
+        "area": "trawl_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 3.5,
+      "sight": "aft quarters"
+    }
+  }
+}

@@ -1,0 +1,1373 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "hull.banks_schooner",
+  "rig": "bankSchoonerIsoRig.js",
+  "sidecar": "gameplay/bankSchoonerIsoRig.banks_schooner.walk.json",
+  "pick": "banks_schooner",
+  "derivedFromRigSha256": "53a58af4cb956a8ee6b40703c65a3ae5afc5a4a1679499009ed81701f97f94bf",
+  "cargo": {
+    "payloadKg": 640,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_banks_schooner",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            0.513,
+            -18.2
+          ],
+          [
+            1.039,
+            -17.237
+          ],
+          [
+            1.491,
+            -16.275
+          ],
+          [
+            1.832,
+            -15.312
+          ],
+          [
+            2.208,
+            -14.35
+          ],
+          [
+            2.54,
+            -13.387
+          ],
+          [
+            2.801,
+            -12.425
+          ],
+          [
+            2.959,
+            -11.462
+          ],
+          [
+            3.096,
+            -10.5
+          ],
+          [
+            3.216,
+            -9.537
+          ],
+          [
+            3.289,
+            -8.575
+          ],
+          [
+            3.361,
+            -7.612
+          ],
+          [
+            3.387,
+            -6.65
+          ],
+          [
+            3.388,
+            -5.687
+          ],
+          [
+            3.387,
+            -4.725
+          ],
+          [
+            3.384,
+            -3.762
+          ],
+          [
+            3.381,
+            -2.8
+          ],
+          [
+            3.373,
+            -1.837
+          ],
+          [
+            3.364,
+            -0.875
+          ],
+          [
+            3.346,
+            0.087
+          ],
+          [
+            3.307,
+            1.05
+          ],
+          [
+            3.268,
+            2.012
+          ],
+          [
+            3.196,
+            2.975
+          ],
+          [
+            3.111,
+            3.938
+          ],
+          [
+            3.018,
+            4.9
+          ],
+          [
+            2.881,
+            5.863
+          ],
+          [
+            2.744,
+            6.825
+          ],
+          [
+            2.574,
+            7.788
+          ],
+          [
+            2.377,
+            8.75
+          ],
+          [
+            -2.377,
+            8.75
+          ],
+          [
+            -2.574,
+            7.788
+          ],
+          [
+            -2.744,
+            6.825
+          ],
+          [
+            -2.881,
+            5.863
+          ],
+          [
+            -3.018,
+            4.9
+          ],
+          [
+            -3.111,
+            3.938
+          ],
+          [
+            -3.196,
+            2.975
+          ],
+          [
+            -3.268,
+            2.012
+          ],
+          [
+            -3.307,
+            1.05
+          ],
+          [
+            -3.346,
+            0.087
+          ],
+          [
+            -3.364,
+            -0.875
+          ],
+          [
+            -3.373,
+            -1.837
+          ],
+          [
+            -3.381,
+            -2.8
+          ],
+          [
+            -3.384,
+            -3.762
+          ],
+          [
+            -3.387,
+            -4.725
+          ],
+          [
+            -3.388,
+            -5.687
+          ],
+          [
+            -3.387,
+            -6.65
+          ],
+          [
+            -3.361,
+            -7.612
+          ],
+          [
+            -3.289,
+            -8.575
+          ],
+          [
+            -3.216,
+            -9.537
+          ],
+          [
+            -3.096,
+            -10.5
+          ],
+          [
+            -2.959,
+            -11.462
+          ],
+          [
+            -2.801,
+            -12.425
+          ],
+          [
+            -2.54,
+            -13.387
+          ],
+          [
+            -2.208,
+            -14.35
+          ],
+          [
+            -1.832,
+            -15.312
+          ],
+          [
+            -1.491,
+            -16.275
+          ],
+          [
+            -1.039,
+            -17.237
+          ],
+          [
+            -0.513,
+            -18.2
+          ]
+        ],
+        "z": 5.95,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.848,
+              "y": -14.3795,
+              "z": 5.95
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_p1",
+            "access": "access.deck_banks_schooner_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_banks_schooner_c1",
+              "slot.deck_banks_schooner_c2",
+              "slot.deck_banks_schooner_c3",
+              "slot.deck_banks_schooner_c8"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -1.405,
+              "y": -13.597,
+              "z": 5.95
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c1",
+            "access": "access.deck_banks_schooner_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_banks_schooner_p1",
+              "slot.deck_banks_schooner_c5",
+              "slot.deck_banks_schooner_c8",
+              "slot.deck_banks_schooner_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.405,
+              "y": -14.75,
+              "z": 5.95
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c2",
+            "access": "access.deck_banks_schooner_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_banks_schooner_p1",
+              "slot.deck_banks_schooner_c8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.685,
+              "y": -14.425,
+              "z": 5.95
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c3",
+            "access": "access.deck_banks_schooner_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_banks_schooner_p1",
+              "slot.deck_banks_schooner_c8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.525,
+              "y": -14.225,
+              "z": 5.95
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_banks_schooner_c4",
+            "access": "access.deck_banks_schooner_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.06,
+              "y": -13.354,
+              "z": 5.95
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c5",
+            "access": "access.deck_banks_schooner_c5",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_banks_schooner_c1",
+              "slot.deck_banks_schooner_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.62,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c6",
+            "access": "access.deck_banks_schooner_c6",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.62,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_banks_schooner_c7",
+            "access": "access.deck_banks_schooner_c7",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.975,
+              "y": -14.374,
+              "z": 5.95
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c8",
+            "access": "access.deck_banks_schooner_c8",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_banks_schooner_p1",
+              "slot.deck_banks_schooner_c1",
+              "slot.deck_banks_schooner_c2",
+              "slot.deck_banks_schooner_c3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.948,
+              "y": -13.386,
+              "z": 5.95
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_banks_schooner_c9",
+            "access": "access.deck_banks_schooner_c9",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_banks_schooner_c1",
+              "slot.deck_banks_schooner_c5"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_banks_schooner_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.405,
+              "y": -13.597,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -13.597,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.405,
+              "y": -14.75,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -14.75,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.685,
+              "y": -14.425,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -14.425,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.525,
+              "y": -14.225,
+              "z": 5.95
+            },
+            "reach": {
+              "x": 0.94,
+              "y": -14.225,
+              "z": 5.95
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.06,
+              "y": -13.354,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -1.54,
+              "y": -13.354,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.62,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.62,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -16.954,
+              "z": 5.95
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.975,
+              "y": -14.374,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.22,
+              "y": -14.374,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.948,
+              "y": -13.386,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -1.42,
+              "y": -13.386,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_banks_schooner_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.848,
+              "y": -14.3795,
+              "z": 5.95
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -14.3795,
+              "z": 5.95
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "main_deck",
+      "length": 40,
+      "beam": 8,
+      "storage": {
+        "holdUnits": null,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.73,
+            -16.53,
+            0.73,
+            -15.07
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.4,
+            -13.7,
+            0.4,
+            -12.9
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.98,
+            -12.63,
+            1.98,
+            -3.67
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.37,
+            -2.33,
+            2.43,
+            2.63
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.43,
+            -2.33,
+            -0.37,
+            2.63
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.13,
+            2.77,
+            1.13,
+            6.43
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.83,
+            6.97,
+            0.83,
+            8.63
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -18.2,
+            0.26,
+            8.75
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.45,
+            -15.75,
+            1.25,
+            -14.85
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.6,
+            -15.3,
+            1.1,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            0.15,
+            -13.4,
+            1.45,
+            -11.4
+          ]
+        },
+        {
+          "reason": "forward rigging",
+          "box": [
+            -3.388,
+            -12,
+            3.388,
+            8.75
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.85,
+        "y": -15.3,
+        "z": 5.95
+      },
+      "eye": {
+        "x": 0.85,
+        "y": -15.3,
+        "z": 7.5
+      },
+      "gear": null,
+      "door": {
+        "id": "cabin_companion",
+        "kind": "slide",
+        "face": "aft",
+        "y": -12.4,
+        "x0": 0.45,
+        "x1": 1.15,
+        "z0": 6.05,
+        "z1": 8.05,
+        "sillZ": 6.05,
+        "travel": 0.8,
+        "slides": "forward",
+        "clearAt": 0.8,
+        "openAbove": true,
+        "wallTopZ": 6.95,
+        "slot": {
+          "x0": 0.45,
+          "x1": 1.15,
+          "y0": -12.4,
+          "y1": -11.55
+        },
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "roof",
+        "clear": {
+          "width": 0.7,
+          "height": 2
+        },
+        "note": "the cabin companion, to starboard of the binnacle: an opening in the trunk’s aft wall from a 0.1 m sill to the trunk’s top, with NO lintel, and over it a slot 0.85 m long in the trunk’s top, shut by a slide. The slide runs forward and the drop boards come out: a figure then walks in upright, its head in the open slot, and goes down the ladder; it is under the trunk’s top only once the ladder has taken it below it. z1 is not a lintel: it is the sill plus the 2 m published clear (wallTopZ is where the wall stops, 0.9 m over the sill). doorFaces(t) moves both of the ship’s slides."
+      },
+      "walkAreas": [
+        "main_deck",
+        "break_steps_star",
+        "break_steps_port",
+        "focsle_head",
+        "cabin_companion",
+        "cabin_ladder",
+        "cabin_sole",
+        "focsle_scuttle",
+        "focsle_ladder",
+        "focsle_sole"
+      ],
+      "gameplayPin": "53a58af4cb956a8ee6b40703c65a3ae5afc5a4a1679499009ed81701f97f94bf",
+      "clearM2": 11.635,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -15.8,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -13.3,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -8.15,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.4,
+            "y": 0.15,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.4,
+            "y": 0.15,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": 4.6,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": 7.8,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -4.725,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0.85,
+            "y": -15.3,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0.85,
+            "y": -3.275,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0.8,
+            "y": -12.4,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward rigging",
+          "anchor": {
+            "x": 0,
+            "y": -1.625,
+            "z": 5.95
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_banks_schooner_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 640,
+          "centre": {
+            "x": -0.4925,
+            "y": -14.2492,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_banks_schooner_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 167,
+          "centre": {
+            "x": -0.7712,
+            "y": -14.2917,
+            "z": 0.298
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_banks_schooner_p1",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c4",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c5",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c6",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_banks_schooner_c7",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            }
+          ],
+          "kg": 490.53,
+          "centre": {
+            "x": -0.712,
+            "y": -14.4304,
+            "z": 0.4763
+          },
+          "warnings": [
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 20,
+      "handling": {
+        "area": "main_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 5.95,
+      "sight": "forward quarters"
+    }
+  }
+}

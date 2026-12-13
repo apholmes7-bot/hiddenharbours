@@ -1,0 +1,1491 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.lobster_standard_hardtop_newfoundland",
+  "rig": "lobsterBoatVariantsIsoRig.js",
+  "sidecar": "gameplay/lobsterStandardHardtopNewfoundlandIso.gameplay.json",
+  "pick": "standard|hardtop|newfoundland|gelcoat",
+  "derivedFromRigSha256": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
+  "cargo": {
+    "payloadKg": 960,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_lobster_standard_hardtop_newfoundland",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -0.729,
+            4.08
+          ],
+          [
+            -1.057,
+            3.164
+          ],
+          [
+            -1.29,
+            2.247
+          ],
+          [
+            -1.487,
+            1.331
+          ],
+          [
+            -1.622,
+            0.415
+          ],
+          [
+            -1.719,
+            -0.502
+          ],
+          [
+            -1.785,
+            -1.418
+          ],
+          [
+            -1.813,
+            -2.335
+          ],
+          [
+            -1.826,
+            -3.251
+          ],
+          [
+            -1.809,
+            -4.167
+          ],
+          [
+            -1.758,
+            -5.084
+          ],
+          [
+            -1.689,
+            -6
+          ],
+          [
+            1.689,
+            -6
+          ],
+          [
+            1.758,
+            -5.084
+          ],
+          [
+            1.809,
+            -4.167
+          ],
+          [
+            1.826,
+            -3.251
+          ],
+          [
+            1.813,
+            -2.335
+          ],
+          [
+            1.785,
+            -1.418
+          ],
+          [
+            1.719,
+            -0.502
+          ],
+          [
+            1.622,
+            0.415
+          ],
+          [
+            1.487,
+            1.331
+          ],
+          [
+            1.29,
+            2.247
+          ],
+          [
+            1.057,
+            3.164
+          ],
+          [
+            0.729,
+            4.08
+          ]
+        ],
+        "z": 0.5,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.162,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.202,
+              "y": -4.1795,
+              "z": 0.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c5",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.202,
+              "y": -2.9355,
+              "z": 0.5
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_p3",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_c5"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -1.159,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.218,
+              "y": -5.594,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.218,
+              "y": -4.879,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.159,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.159,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c5",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_p3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.159,
+              "y": -0.716,
+              "z": 0.5
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c6",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.866,
+              "y": -4.679,
+              "z": 0.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c7",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c7",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.866,
+              "y": -3.934,
+              "z": 0.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c8",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c8",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.026,
+              "y": -0.184,
+              "z": 0.5
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c9",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c9",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.089,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c10",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c10",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.222,
+              "y": -5.311,
+              "z": 0.5
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_standard_hardtop_newfoundland_c11",
+            "access": "access.deck_lobster_standard_hardtop_newfoundland_c11",
+            "accepts": [
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "fuelstore.gas_jerry_s5",
+              "fuelstore.gas_jerry_s20",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_standard_hardtop_newfoundland_p1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_p2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "slot.deck_lobster_standard_hardtop_newfoundland_c10"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.159,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.574,
+              "y": -5.375,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.218,
+              "y": -5.594,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.586,
+              "y": -5.594,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.218,
+              "y": -4.879,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.586,
+              "y": -4.879,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.159,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.574,
+              "y": -4.222,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.159,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.574,
+              "y": -3.069,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.159,
+              "y": -0.716,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.574,
+              "y": -0.716,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.866,
+              "y": -4.679,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 1.386,
+              "y": -4.679,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.866,
+              "y": -3.934,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 1.386,
+              "y": -3.934,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.026,
+              "y": -0.184,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.626,
+              "y": -0.184,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.089,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.334,
+              "y": -5.324,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.222,
+              "y": -5.311,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.694,
+              "y": -5.311,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.162,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "reach": {
+              "x": 0.586,
+              "y": -5.3295,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.202,
+              "y": -4.1795,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.454,
+              "y": -4.1795,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_standard_hardtop_newfoundland_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.202,
+              "y": -2.9355,
+              "z": 0.5
+            },
+            "reach": {
+              "x": -0.454,
+              "y": -2.9355,
+              "z": 0.5
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 12,
+      "beam": 4.48,
+      "storage": {
+        "holdUnits": 70,
+        "deckContainer": false,
+        "potStowage": "potstowage.lobster_standard_hardtop_newfoundland",
+        "tubs": 5
+      },
+      "keep": [
+        {
+          "reason": "house",
+          "box": [
+            -9,
+            0.78,
+            9,
+            99
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -9,
+            0.18,
+            9,
+            0.78
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            1.226,
+            -99,
+            9,
+            0.78
+          ]
+        },
+        {
+          "reason": "hauler",
+          "box": [
+            0.455,
+            -2.242,
+            9,
+            -0.442
+          ]
+        },
+        {
+          "reason": "bait",
+          "box": [
+            0.426,
+            -99,
+            9,
+            -5.1
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            0.858,
+            0.4,
+            1.758
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            1.308,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.56,
+            -1.4228,
+            0.56,
+            -0.5428
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.56,
+            -2.8466,
+            0.56,
+            -1.9666
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -0.4984,
+            -4.3162,
+            0.4984,
+            -3.4802
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            -1.3,
+            -1.9808,
+            -0.7,
+            -1.3408
+          ]
+        },
+        {
+          "reason": "hatch",
+          "box": [
+            0.7,
+            -1.9808,
+            1.3,
+            -1.3408
+          ]
+        }
+      ],
+      "lane": 1.526,
+      "helm": {
+        "x": 0,
+        "y": 1.308,
+        "z": 0.52
+      },
+      "eye": {
+        "x": 0,
+        "y": 1.308,
+        "z": 2.07
+      },
+      "gear": {
+        "x": 1.355,
+        "y": -1.342,
+        "z": 1.531
+      },
+      "door": null,
+      "walkAreas": [
+        "cockpit",
+        "foredeck"
+      ],
+      "gameplayPin": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
+      "clearM2": 11.3625,
+      "rejected": [
+        {
+          "reason": "house",
+          "anchor": {
+            "x": 0,
+            "y": 2.43,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": 0.48,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 1.526,
+            "y": -2.61,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hauler",
+          "anchor": {
+            "x": 1.1405,
+            "y": -1.342,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "bait",
+          "anchor": {
+            "x": 1.126,
+            "y": -5.55,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": 1.308,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0,
+            "y": 2.694,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -0.9828,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -2.4066,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 0,
+            "y": -3.8982,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": -1,
+            "y": -1.6608,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hatch",
+          "anchor": {
+            "x": 1,
+            "y": -1.6608,
+            "z": 0.5
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c6",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 960,
+          "centre": {
+            "x": -0.8453,
+            "y": -3.9758,
+            "z": 1.275
+          },
+          "warnings": [
+            "High unsecured tiers, windage and roll. Do not sail.",
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "key": "load.deck_wood_pot",
+              "n": 2,
+              "grossKg": 64
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 196,
+          "centre": {
+            "x": -0.7125,
+            "y": -4.8613,
+            "z": 0.2746
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c1",
+              "key": "container.fish_tray",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c2",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c3",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c4",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_lobster_standard_hardtop_newfoundland_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 71.53,
+          "centre": {
+            "x": -1.0336,
+            "y": -4.2903,
+            "z": 0.1288
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim.",
+            "Separate fuel from food and ignition."
+          ]
+        }
+      },
+      "traps": 30,
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.5,
+      "sight": "aft quarters"
+    }
+  }
+}

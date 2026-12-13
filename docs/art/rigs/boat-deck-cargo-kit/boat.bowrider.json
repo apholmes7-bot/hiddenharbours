@@ -1,0 +1,263 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.bowrider",
+  "rig": "bowriderIsoRig.js",
+  "sidecar": "gameplay/bowriderIsoRig.bowrider.walk.json",
+  "pick": "bowrider",
+  "derivedFromRigSha256": "3ff3aa5fd49ef3609714e1713dd96b0078ddf4fecdbc07a817c9c83ce074f2b1",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [],
+    "extra": {
+      "area": "cockpit",
+      "length": 5.98,
+      "beam": 2.29,
+      "storage": {
+        "holdUnits": 8,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.955,
+            -0.96,
+            -0.045,
+            0.065
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.045,
+            -0.96,
+            0.955,
+            0.065
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            0.148,
+            -1.19,
+            0.668,
+            0.95
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.1,
+            -0.83,
+            0.9,
+            0.07
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.25,
+            -0.38,
+            0.75,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.23,
+            -0.59,
+            0.77,
+            -0.17
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.77,
+            -0.59,
+            -0.23,
+            -0.17
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.83,
+            -1.85,
+            -0.29,
+            -1.43
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -1.85,
+            0.27,
+            -1.43
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.29,
+            -1.85,
+            0.83,
+            -1.43
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.687,
+            1.29,
+            -0.147,
+            1.71
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.147,
+            1.29,
+            0.687,
+            1.71
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            1.831,
+            0.27,
+            2.251
+          ]
+        }
+      ],
+      "lane": 0.40800000000000003,
+      "helm": {
+        "x": 0.5,
+        "y": -0.38,
+        "z": 0.7
+      },
+      "eye": {
+        "x": 0.5,
+        "y": -0.38,
+        "z": 1.48
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit",
+        "bow",
+        "sun_pad",
+        "transom_steps"
+      ],
+      "gameplayPin": "3ff3aa5fd49ef3609714e1713dd96b0078ddf4fecdbc07a817c9c83ce074f2b1",
+      "clearM2": 0.065,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -0.3615,
+            "y": -0.4475,
+            "z": 0.34
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0.3615,
+            "y": -0.4475,
+            "z": 0.34
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0.389,
+            "y": -0.38,
+            "z": 0.34
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0.454,
+            "y": -0.38,
+            "z": 0.34
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": -0.454,
+            "y": -0.38,
+            "z": 0.34
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "loads": {
+        "setting_day": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        }
+      },
+      "traps": 0,
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "stack": {
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "tiers": 5,
+        "step": 0.51,
+        "nestedStep": 0.44
+      },
+      "deckZ": 0.34,
+      "sight": "none"
+    }
+  }
+}
