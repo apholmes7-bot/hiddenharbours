@@ -639,6 +639,8 @@ namespace HiddenHarbours.Art
             heading = FigureHeadingDial.Heading(heading, FigureHeadingDial.LiveSteps);   // the pixel look's dial; 0: as is
             float yaw = skin.AzimuthCounterClockwise ? -heading : heading;
             _ashoreFigure.SetAshoreYaw(yaw);
+            // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
+            _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.

@@ -1276,6 +1276,19 @@ namespace HiddenHarbours.Art
             _meshChild.localRotation = Quaternion.AngleAxis(degrees, Vector3.forward);
         }
 
+        /// <summary>Ashore, her lift: <paramref name="px"/> screen pixels up from her ground point, as a rise along
+        /// the rig's up inside the ashore frame (one pixel up the screen is <c>1 / (PxPerMetre x cos elevation)</c>
+        /// metres of rise). 0 puts her back on the ground. No-op aboard.</summary>
+        public void SetAshoreLiftPx(float px)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            float z = 0f;
+            float perMetre = _def.PxPerMetre * Mathf.Cos(_def.ElevationDeg * Mathf.Deg2Rad);
+            if (px > 0f && perMetre > 0f) z = px / perMetre;
+            Vector3 p = _meshChild.localPosition;
+            if (p.z != z || p.x != 0f || p.y != 0f) _meshChild.localPosition = new Vector3(0f, 0f, z);
+        }
+
         /// <summary>
         /// The frame a hull's posed mesh child would be: <c>HullRotation</c> at heading 0 and the
         /// def's bake elevation, and the <c>HullScale</c> mirror. Her facet child moves under it, so
