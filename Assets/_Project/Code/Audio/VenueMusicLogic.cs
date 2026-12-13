@@ -1,0 +1,75 @@
+using UnityEngine;
+
+namespace HiddenHarbours.Audio
+{
+    /// <summary>
+    /// The venue music's decisions, pure so they are tested headless: how present it is from where the
+    /// listener stands, how far the walls muffle it, how the fades move, and how far the song bus yields.
+    /// <see cref="VenueMusicPlayer"/> only plays what this decides.
+    /// </summary>
+    public static class VenueMusicLogic
+    {
+        /// <summary>1 out to <paramref name="fullMetres"/>, 0 from <paramref name="audibleMetres"/>, smooth
+        /// between. With the two equal (or crossed) it is a hard edge at <paramref name="fullMetres"/>.</summary>
+        public static float DistanceFalloff(float distance, float fullMetres, float audibleMetres)
+        {
+            if (distance <= fullMetres) return 1f;
+            if (distance >= audibleMetres) return 0f;
+            float t = (distance - fullMetres) / (audibleMetres - fullMetres);
+            return 1f - Mathf.SmoothStep(0f, 1f, t);
+        }
+
+        /// <summary>How present the loop is where the listener stands, 0..1 of its level inside:
+        /// <paramref name="inside01"/> 1 is in the room (full), 0 is outside (the def's outside gain over
+        /// distance), blended between as the player crosses the threshold.</summary>
+        public static float Placement(float inside01, float distance, VenueMusicDef def)
+        {
+            if (def == null) return 0f;
+            float outside = def.OutsideGain * DistanceFalloff(distance, def.OutsideFullMetres, def.AudibleRadiusMetres);
+            return Mathf.Lerp(outside, 1f, Mathf.Clamp01(inside01));
+        }
+
+        /// <summary>The low-pass cutoff for <paramref name="inside01"/>, blended in log frequency so the
+        /// walls open evenly to the ear (a straight blend in Hz sounds like a jump at the end).</summary>
+        public static float CutoffHz(float inside01, float outsideHz, float insideHz)
+        {
+            float lo = Mathf.Log(Mathf.Max(10f, outsideHz));
+            float hi = Mathf.Log(Mathf.Max(10f, insideHz));
+            return Mathf.Exp(Mathf.Lerp(lo, hi, Mathf.Clamp01(inside01)));
+        }
+
+        /// <summary>One step of the start/stop fade: up toward 1 over <paramref name="fadeInSeconds"/> while
+        /// the music is wanted, down toward 0 over <paramref name="fadeOutSeconds"/> while it is not.</summary>
+        public static float StepFade(float level, bool wanted, float deltaSeconds, float fadeInSeconds, float fadeOutSeconds)
+        {
+            float seconds = wanted ? fadeInSeconds : fadeOutSeconds;
+            float rate = seconds > 0f ? deltaSeconds / seconds : 1f;
+            return Mathf.MoveTowards(level, wanted ? 1f : 0f, Mathf.Max(0f, rate));
+        }
+
+        /// <summary>One step of the inside blend toward 1 (in the room) or 0 (outside).</summary>
+        public static float StepInside(float inside01, bool inside, float deltaSeconds, float blendSeconds)
+        {
+            float rate = blendSeconds > 0f ? deltaSeconds / blendSeconds : 1f;
+            return Mathf.MoveTowards(inside01, inside ? 1f : 0f, Mathf.Max(0f, rate));
+        }
+
+        /// <summary>The venue's presence: its start/stop fade times where the listener stands, 0..1.</summary>
+        public static float Presence(float fade01, float placement01) => Mathf.Clamp01(fade01) * Mathf.Clamp01(placement01);
+
+        /// <summary>The source's volume: the music bus, its cue duck, the def's level and the presence.</summary>
+        public static float SourceVolume(float musicBus, float presence01, float defVolume)
+            => Mathf.Clamp01(musicBus) * Mathf.Clamp01(defVolume) * Mathf.Clamp01(presence01);
+
+        /// <summary>What the song bus is multiplied by while the venue is heard: it yields by
+        /// <paramref name="yield"/> at full presence, less as the venue fades.</summary>
+        public static float SongBusGain(float presence01, float yield)
+            => 1f - Mathf.Clamp01(presence01) * Mathf.Clamp01(yield);
+
+        /// <summary>True when the loop should be started now: wanted and not yet playing.</summary>
+        public static bool ShouldStart(bool wanted, bool playing) => wanted && !playing;
+
+        /// <summary>True when the loop should be stopped now: not wanted and faded all the way out.</summary>
+        public static bool ShouldStop(bool wanted, bool playing, float fade01) => !wanted && playing && fade01 <= 0f;
+    }
+}

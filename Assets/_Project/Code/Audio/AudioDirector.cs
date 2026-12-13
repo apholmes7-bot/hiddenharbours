@@ -28,6 +28,9 @@ namespace HiddenHarbours.Audio
     ///   the bed thins and a cue rises, audible BEFORE the sea turns dangerous (Pillar 1),</item>
     ///   <item>the MUSIC bus playing the clip set's songs one after another, a gap apart
     ///   (<see cref="MusicCycle"/>); a set without songs leaves it silent.</item>
+    ///   <item>a VENUE'S OWN MUSIC (<see cref="VenueMusicPlayer"/>, one per <see cref="VenueMusicDef"/>): the St Peters
+    ///   tavern's waltz while it is open and lit, full in the barroom and low-passed through its walls, its beat
+    ///   published on <see cref="MusicClocks.Current"/>; the song bus yields to it while it is heard.</item>
     /// </list>
     /// Independent ambience/SFX/music volumes; cues duck the beds; nothing allocates per frame. Real
     /// owner SFX slot into the serialized clip refs later — placeholders are generated procedurally
@@ -133,6 +136,8 @@ namespace HiddenHarbours.Audio
         private float _catchStingGain = 1f;     // the set's CatchStingGain (1 without a set: the old behaviour)
         private float _catchStingMinGap;        // the set's CatchStingMinGapSeconds (0 without a set)
         private double _lastCatchSting = double.NegativeInfinity;   // unscaled time the sting last played
+        private VenueMusicPlayer[] _venueMusic = new VenueMusicPlayer[0];   // one per VenueMusicDef (the tavern's waltz)
+        private float _songBusYield;    // 0..1, how far the song bus gives way to the most present venue's music
 
         // ---- lifecycle ----------------------------------------------------------------------
 
@@ -148,6 +153,7 @@ namespace HiddenHarbours.Audio
 
             ApplyClipSet();
             BuildSources();
+            BuildVenueMusic();
             ApplyMix();
         }
 
@@ -203,6 +209,8 @@ namespace HiddenHarbours.Audio
         {
             Unsubscribe();
             if (ReferenceEquals(GameServices.AudioMix, this)) GameServices.AudioMix = null;
+            foreach (var player in _venueMusic)
+                if (ReferenceEquals(MusicClocks.Current, player.Clock)) MusicClocks.Current = null;
             if (_instance == this) _instance = null;
         }
 
@@ -242,6 +250,9 @@ namespace HiddenHarbours.Audio
 
             // The music bus: one song through, the set's gap, then the next.
             TickMusic(dt);
+
+            // A venue's own music (the tavern's waltz): on while the venue wants it, muffled through its walls.
+            TickVenueMusic();
 
             // Fade the engine bed toward the active layer (smooth swap, no pop). A rowed hull has no bed:
             // its oars are heard on the stroke (OnOarBladeWater).
@@ -343,8 +354,55 @@ namespace HiddenHarbours.Audio
 
             if (_tell  != null) _tell.volume  = amb * _tell01;                       // the warning itself rises
             if (_cue   != null) _cue.volume   = _sfxVolume * _masterVolume;          // one-shots at sfx volume
-            if (_music != null) _music.volume = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck); // bus is live; ducks under cues
+            // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
+            if (_music != null)
+                _music.volume = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck) * SongBusYieldGain();
         }
+
+        // ---- venue music (the tavern's waltz) -----------------------------------------------
+
+        /// <summary>One player per <see cref="VenueMusicDef"/> under Resources/VenueMusic: a streamed looping
+        /// source with a low-pass filter for the walls. The first one's clock is published for presentation.</summary>
+        private void BuildVenueMusic()
+        {
+            var defs = Resources.LoadAll<VenueMusicDef>(VenueMusicFolder);
+            System.Array.Sort(defs, (a, b) => string.CompareOrdinal(a.Id, b.Id));   // a stable order
+            _venueMusic = new VenueMusicPlayer[defs.Length];
+            for (int i = 0; i < defs.Length; i++)
+            {
+                var src = MakeSource("VenueMusic " + defs[i].Id, null, loop: true, play: false);
+                var filter = src.gameObject.AddComponent<AudioLowPassFilter>();
+                _venueMusic[i] = new VenueMusicPlayer(defs[i], src, filter);
+            }
+            if (_venueMusic.Length > 0) MusicClocks.Current = _venueMusic[0].Clock;
+        }
+
+        /// <summary>The Resources folder every <see cref="VenueMusicDef"/> lives in.</summary>
+        public const string VenueMusicFolder = "VenueMusic";
+
+        private void TickVenueMusic()
+        {
+            _songBusYield = 0f;
+            if (_venueMusic.Length == 0) return;
+            float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck);
+            float wall = WallFrame.DeltaSeconds;
+            float capture = Time.captureDeltaTime;
+            for (int i = 0; i < _venueMusic.Length; i++)
+            {
+                var player = _venueMusic[i];
+                IMusicVenue venue = MusicVenues.Find(player.Def.VenueId);
+                Vector2 listener = ListenerPosition(venue != null ? venue.Position : Vector2.zero);
+                player.Tick(venue, listener, wall, capture, bus);
+                float yieldBy = player.Presence * player.Def.SongBusYield;
+                if (yieldBy > _songBusYield) _songBusYield = yieldBy;
+                // The published clock follows the venue that is playing, when there are several.
+                if (player.Started && !ReferenceEquals(MusicClocks.Current, player.Clock)
+                    && (MusicClocks.Current == null || !MusicClocks.Current.Playing))
+                    MusicClocks.Current = player.Clock;
+            }
+        }
+
+        private float SongBusYieldGain() => 1f - Mathf.Clamp01(_songBusYield);
 
         // ---- events -------------------------------------------------------------------------
 
