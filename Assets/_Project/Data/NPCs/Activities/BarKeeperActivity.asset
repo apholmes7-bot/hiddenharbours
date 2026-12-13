@@ -39,3 +39,4 @@ MonoBehaviour:
     Loop: barServe
     LoopCycles: 1
     PutDown:
+  CounterStepMetres: 0.62

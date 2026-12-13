@@ -34,3 +34,5 @@ MonoBehaviour:
     - StateKey: 
       Weight: 1
       HeldProp: {fileID: 0}
+  TurnDegrees: 45
+  StepMetres: 0.4

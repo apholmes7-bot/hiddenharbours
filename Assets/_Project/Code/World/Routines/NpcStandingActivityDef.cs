@@ -13,5 +13,20 @@ namespace HiddenHarbours.World
     {
         [Tooltip("The clips she plays while she stands here, a turn at a time.")]
         public NpcClipRotation Rotation = new NpcClipRotation();
+
+        [Tooltip("Degrees she is turned off her station's heading while she stands here, so the camera sees a lean " +
+                 "side-on rather than from behind. Which way is her key's (half the villagers turn left, half right), " +
+                 "so two neighbours at a bar turn their own ways. 0 = she faces as her station says.")]
+        [Range(0f, 90f)] public float TurnDegrees;
+
+        [Tooltip("Ground metres her figure is drawn forward of her station along the way she faces while she stands " +
+                 "here, so a clip made for a counter close ahead (leanOnBar: the near edge 0.27 m ahead of her feet) " +
+                 "meets it. Her sprite, sort and save do not move. 0 = drawn on her station.")]
+        public float StepMetres;
+
+        /// <summary>The heading she is drawn at: her station's, turned by <see cref="TurnDegrees"/> to the side her
+        /// key picks. Pure; allocation-free.</summary>
+        public float FacingDegrees(float stationHeadingDegrees, uint keyHash) =>
+            Mathf.Repeat(stationHeadingDegrees + ((keyHash & 1u) == 0u ? TurnDegrees : -TurnDegrees), 360f);
     }
 }

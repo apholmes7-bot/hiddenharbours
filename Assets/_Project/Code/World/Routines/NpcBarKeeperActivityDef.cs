@@ -35,5 +35,11 @@ namespace HiddenHarbours.World
 
         [Tooltip("His work, in order.")]
         public NpcBarTask[] Tasks = Array.Empty<NpcBarTask>();
+
+        [Tooltip("Ground metres his figure is drawn forward of his station while he is at it, so his bar clips land on " +
+                 "the counter they were made for (the kit's keeper stands with the counter's near edge 0.24 m ahead of " +
+                 "his feet). His station stays where the walk can reach it, clear of the counter; his sprite, sort and " +
+                 "save do not move. 0 = drawn on his station.")]
+        public float CounterStepMetres;
     }
 }

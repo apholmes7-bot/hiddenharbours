@@ -42,7 +42,8 @@ namespace HiddenHarbours.World
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         ICharacterFigureLiftStand, IAnglerStand, IAnglerApproach, IAnglerShowCatch
+                                         ICharacterFigureLiftStand, ICharacterFigureStepStand, IAnglerStand,
+                                         IAnglerApproach, IAnglerShowCatch
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -210,12 +211,61 @@ namespace HiddenHarbours.World
             if (service != null) _anglerAttached = service.Attach(gameObject, this) != null;
         }
 
-        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's.</summary>
+        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's. Standing
+        /// about at a station whose activity turns her (<see cref="NpcStandingActivityDef.TurnDegrees"/>), her facing
+        /// is the station's turned by it while she is free.</summary>
         private void LateUpdate()
         {
-            if (!_anglerAttached || _character == null) return;
-            if (Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            if (_character == null) return;
+            if (_anglerAttached && Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            {
                 _character.HoldHeading(Mathf.Repeat(_beat.FacingDegrees, 360f));
+                return;
+            }
+            if (TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) && free
+                && doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
+                _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>At his station behind the bar, the keeper's <see cref="NpcBarKeeperActivityDef.CounterStepMetres"/>;
+        /// standing about free at a station, its <see cref="NpcStandingActivityDef.StepMetres"/>; 0 otherwise.</remarks>
+        public float FigureStepMetres
+        {
+            get
+            {
+                if (!TryAtStation(out NpcActivityDef doing, out _, out bool free)) return 0f;
+                return doing switch
+                {
+                    NpcBarKeeperActivityDef keeper => keeper.CounterStepMetres,
+                    NpcStandingActivityDef standing when free => standing.StepMetres,
+                    _ => 0f,
+                };
+            }
+        }
+
+        /// <summary>The activity of the block she is at, once she has got there and is in sight: the block's walk is
+        /// over and she is not on her way anywhere. Her station's heading, and whether she is free (not away, not
+        /// talking). Read off her routine's pose; allocation-free.</summary>
+        private bool TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free)
+        {
+            doing = null;
+            stationHeading = 0f;
+            free = false;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            doing = plan.DoingAt(pose.BlockIndex);
+            if (doing == null) return false;
+            stationHeading = pose.BlockIndex >= 0 && plan.StandHeadingDegrees != null
+                             && pose.BlockIndex < plan.StandHeadingDegrees.Length
+                ? plan.StandHeadingDegrees[pose.BlockIndex] : pose.HeadingDegrees;
+            free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            return true;
         }
 
         private void OnDisable()
