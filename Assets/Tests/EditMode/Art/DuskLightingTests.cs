@@ -69,7 +69,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             Color at20 = Tint(20f, _shipped);
             Assert.Greater(Lum(at20), 0.7f, "20:00 must read as evening light, not dusk dark (was ~0.43)");
-            Assert.Greater(Lum(at20), Lum(Tint(20f, _legacy)) + 0.2f, "brighter than the old long blend at 20:00");
+            // The old long blend into the old navy dusk: the curve this pass replaced.
+            var oldLong = PreviousLook();
+            typeof(DayNightProfile).GetField("_nightBlendHours", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(oldLong, 100f);
+            try { Assert.Greater(Lum(at20), Lum(Tint(20f, oldLong)) + 0.2f, "brighter than the old long blend at 20:00"); }
+            finally { Object.DestroyImmediate(oldLong); }
             Assert.Less(at20.r / at20.b, 2.2f, "the red-to-blue cast stays modest (was ~1.7 at 20:00 on a dark frame)");
             Assert.Greater(at20.r, at20.b, "…but still warm");
         }
@@ -106,18 +110,21 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     Assert.AreEqual(Tint(h, _legacy), Tint(h, _shipped), $"{h}h tint must be bit-identical to the long-blend curve");
                     Assert.AreEqual(Tint(h, before), Tint(h, _shipped), $"{h}h daytime tint must be bit-identical to the previous look");
                 }
-                // The night is the slate night key at the unchanged 0.18 floor (the ruled dark night), whatever the blend.
-                Color nightKey = _shipped.SkyTint.Evaluate(0.80f);
+                // The night: the slate-blue dusk key at NightHour (22:00) easing to the slate night key by midnight,
+                // all at the unchanged 0.18 floor (the ruled dark night), whatever the evening blend.
+                Color duskKey = _shipped.SkyTint.Evaluate(0.80f), nightKey = _shipped.SkyTint.Evaluate(0f);
+                Assert.AreEqual(0.36f, duskKey.r, 1e-4f); Assert.AreEqual(0.40f, duskKey.g, 1e-4f); Assert.AreEqual(0.52f, duskKey.b, 1e-4f);
                 Assert.AreEqual(0.15f, nightKey.r, 1e-4f); Assert.AreEqual(0.18f, nightKey.g, 1e-4f); Assert.AreEqual(0.27f, nightKey.b, 1e-4f);
                 foreach (float h in new[] { 22f, 22.5f, 23.5f, 0f, 2f, 4f })
                     Assert.AreEqual(Tint(h, _legacy), Tint(h, _shipped), $"{h}h night tint does not depend on the evening blend");
-                foreach (float h in new[] { 22f, 23.5f, 0f })
+                foreach (float h in new[] { 22f, 22.5f, 23.5f, 0f })
                 {
-                    Color c = Tint(h, _shipped);
-                    Assert.AreEqual(0.15f * 0.18f, c.r, 1e-4f, $"{h}h r"); Assert.AreEqual(0.18f * 0.18f, c.g, 1e-4f, $"{h}h g");
-                    Assert.AreEqual(0.27f * 0.18f, c.b, 1e-4f, $"{h}h b");
-                    Assert.LessOrEqual(Lum(c), Lum(Tint(h, before)) + 0.005f, $"{h}h night is no brighter than the old navy night");
+                    Color c = Tint(h, _shipped), key = _shipped.SkyTint.Evaluate(DayNightMath.TintPhase(h, _shipped));
+                    Assert.AreEqual(key.r * 0.18f, c.r, 1e-4f, $"{h}h r"); Assert.AreEqual(key.g * 0.18f, c.g, 1e-4f, $"{h}h g");
+                    Assert.AreEqual(key.b * 0.18f, c.b, 1e-4f, $"{h}h b");
+                    Assert.Greater(c.b, c.r, $"{h}h the night stays blue, not grey or warm");
                 }
+                Assert.LessOrEqual(Lum(Tint(0f, _shipped)), Lum(Tint(0f, before)) + 0.005f, "midnight is no brighter than the old navy night");
                 for (float h = 0f; h < 24f; h += 0.25f)
                     Assert.AreEqual(DayNightMath.IntensityPhase(h, _legacy), DayNightMath.IntensityPhase(h, _shipped), 0f,
                         $"{h}h brightness timing does not move");
