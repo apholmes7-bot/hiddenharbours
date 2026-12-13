@@ -259,6 +259,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// project is LINEAR, so a raw float read-back saves far too dark.</summary>
         public byte[] Capture()
         {
+            AssertTheLensKeepsTheFigureGrid(Camera);
             Camera.Render();
 
             RenderTexture prev = RenderTexture.active;
@@ -282,6 +283,29 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Object.DestroyImmediate(tex);
             return bytes;
+        }
+
+        /// <summary>
+        /// The figure pixel look draws figures on the art-pixel grid only through a camera whose pixel perfect
+        /// lens neither crops nor upscales through a texture (<c>IsoFacetFigureTarget</c>'s gate); the game ships
+        /// that lens with no crop. A plate taken through a cropping lens shows the figures at full screen
+        /// resolution, smooth next to blocky furniture, which is not how the game looks. Only checked where a
+        /// frame is actually drawn and a figure is live.
+        /// </summary>
+        public static void AssertTheLensKeepsTheFigureGrid(Camera camera)
+        {
+            if (camera == null || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
+            if (!GameServices.FigurePixelTarget || !HiddenHarbours.Art.IsoFacetFigureTarget.FiguresLive) return;
+            foreach (Behaviour lens in camera.GetComponents<Behaviour>())
+            {
+                if (lens == null || !lens.enabled || lens.GetType().Name != "PixelPerfectCamera") continue;
+                string crop = lens.GetType().GetProperty("cropFrame")?.GetValue(lens)?.ToString();
+                bool upscales = lens.GetType().GetProperty("upscaleRT")?.GetValue(lens) is bool on && on;
+                Assert.IsTrue((crop == null || crop == "None") && !upscales,
+                    $"the plate camera's pixel perfect lens has crop '{crop}' and upscales through a texture: {upscales}. The " +
+                    "figure pixel look refuses that lens, so the figures in this plate would not be on the pixel " +
+                    "grid the game draws them on. Leave the crop at None and do not upscale through a texture.");
+            }
         }
 
         public void SavePlate(string name, byte[] rgbaBottomLeft)

@@ -21,7 +21,6 @@ namespace HiddenHarbours.Tests.PlayMode
         CameraFollow _pinnedFollow;
         Behaviour _pinnedLens;
         int _previousRefX, _previousRefY;
-        object _previousCrop;
         bool _previousLensEnabled;
 
         sealed class PlateSave : ISaveService
@@ -84,12 +83,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsNotNull(_pinnedLens);
                 _previousRefX = ReadLens<int>("refResolutionX");
                 _previousRefY = ReadLens<int>("refResolutionY");
-                _previousCrop = ReadLens<object>("cropFrame");
                 _previousLensEnabled = _pinnedLens.enabled;
                 int referenceHeight = Mathf.RoundToInt(7.03125f * 2f * ReadLens<int>("assetsPPU"));
                 WriteLens("refResolutionY", referenceHeight);
                 WriteLens("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
-                WriteLens("cropFrame", System.Enum.Parse(_previousCrop.GetType(), "Letterbox"));
                 _pinnedLens.enabled = true;
                 yield return null;
                 yield return null;
@@ -147,7 +144,6 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_pinnedLens == null) return;
             WriteLens("refResolutionX", _previousRefX);
             WriteLens("refResolutionY", _previousRefY);
-            WriteLens("cropFrame", _previousCrop);
             _pinnedLens.enabled = _previousLensEnabled;
             _pinnedLens = null;
         }

@@ -303,6 +303,73 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        // ---- the tavern's band waltz ------------------------------------------------------------------
+        // Pinned to the delivered band recording (its readme's numbers): 2,094,545 frames of 48 kHz stereo,
+        // 66 bpm, 3/4, 16 bars, frame 0 the first downbeat, loop bar 9 (the B section) at frame 1,047,273.
+
+        private const string TavernMusicId = "music.tavern_waltz";
+        private const string BandLoopPath = "Assets/_Project/Audio/Music/TavernWaltz/tavern_waltz_band_loop.wav";
+        private const string StandInLoopPath = "Assets/_Project/Audio/Music/TavernWaltz/tavern_waltz_loop.wav";
+        private const int BandLoopFrames = 2094545;
+        private const int BandLoopRate = 48000;
+        private const int BandLoopChannels = 2;
+        private const int BandLoopBars = 16;
+        private const long BandSectionBFrame = 1047273;
+        private const int BandSectionBBar = 8;   // 0-based: loop bar 9
+
+        private static VenueMusicDef TavernDef()
+        {
+            var def = Defs().FirstOrDefault(d => d.Id == TavernMusicId);
+            Assert.That(def, Is.Not.Null, "no VenueMusicDef with id " + TavernMusicId);
+            return def;
+        }
+
+        [Test]
+        public void TavernWaltz_PlaysTheBandRecording_AndTheStandInStaysInTheProject()
+        {
+            var def = TavernDef();
+            Assert.That(def.Loop, Is.Not.Null);
+            Assert.That(AssetDatabase.GetAssetPath(def.Loop), Is.EqualTo(BandLoopPath), "the tavern plays the band version");
+            Assert.That(AssetDatabase.LoadAssetAtPath<AudioClip>(StandInLoopPath), Is.Not.Null,
+                "the stand-in recording stays in the project for the recorded video");
+        }
+
+        [Test]
+        public void TavernWaltz_BandLoop_IsTheDeliveredFrameCount_At48kStereo()
+        {
+            var clip = TavernDef().Loop;
+            Assert.That(clip.frequency, Is.EqualTo(BandLoopRate));
+            Assert.That(clip.channels, Is.EqualTo(BandLoopChannels));
+            Assert.That(clip.samples, Is.EqualTo(BandLoopFrames), "the import neither padded nor trimmed the loop");
+        }
+
+        [Test]
+        public void TavernWaltz_TempoData_Is66Bpm_ThreeFour_SixteenBars()
+        {
+            var def = TavernDef();
+            Assert.That(def.Bpm, Is.EqualTo(66f));
+            Assert.That(def.BeatsPerBar, Is.EqualTo(3));
+            Assert.That(def.LoopBeats, Is.EqualTo(BandLoopBars * def.BeatsPerBar));
+        }
+
+        [Test]
+        public void TavernWaltz_ClockReadsFrameZeroAsTheFirstDownbeat_AndTheBSectionOnItsBar()
+        {
+            var def = TavernDef();
+            var clock = LoopClock.For(def);
+            clock.Restart(def.Loop.samples, def.Loop.frequency);
+            clock.Read(0);
+            Assert.That(clock.Beat, Is.EqualTo(0.0));
+            Assert.That(clock.Bar, Is.EqualTo(0));
+            Assert.That(clock.BeatInBar, Is.EqualTo(0), "frame zero is a downbeat");
+            Assert.That(clock.PhaseOver(6.0), Is.EqualTo(0.0), "and the start of a two-bar animation cycle");
+
+            clock.Read(BandSectionBFrame);
+            Assert.That(clock.Bar, Is.EqualTo(BandSectionBBar));
+            Assert.That(clock.BeatInBar, Is.EqualTo(0));
+            Assert.That(clock.Beat, Is.EqualTo(BandSectionBBar * def.BeatsPerBar).Within(1e-3));
+        }
+
         [Test]
         public void VenueMusicLoops_AreLfsTrackedAndHaveALicenceRow()
         {
