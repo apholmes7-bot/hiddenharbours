@@ -354,7 +354,7 @@ namespace HiddenHarbours.Art
             _workInBeat = false;
             PoseStand(stand, aboard);
             SettleHeldProp();
-            SettleClipProps();
+            SettleClipProps(stand);
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
             _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null
                                      : _ashoreFigure != null && _ashoreFigure.Visible ? _ashoreFigure : _figure);
@@ -795,9 +795,10 @@ namespace HiddenHarbours.Art
         /// The props the clip drawn this frame puts in view of its own (<see cref="CharacterSkinDef.ClipProps"/>: the
         /// tavern's mugs, cloth, jug), on her ashore figure where the clip's frame puts them; hidden on every other
         /// frame. Runs after the pose, so the frame drawn is the one read. A clip with no track costs one lookup per
-        /// clip change.
+        /// clip change. Her station says where a piece the clip sets down rests and how it sorts against the surface
+        /// it rests on (<see cref="ICharacterFigureClipPropStand"/>); with none, where the clip puts it, sorted with her.
         /// </summary>
-        private void SettleClipProps()
+        private void SettleClipProps(ICharacterFigureStand stand)
         {
             bool showing = DrawsInsteadOfSprite && _ashoreFigure != null && _ashoreFigure.Visible
                            && _ashoreFigure.SkinDef != null && _ashoreFigure.SkinDef.ClipProps != null
@@ -809,7 +810,10 @@ namespace HiddenHarbours.Art
             }
             GameConfig config = GameServices.Config;
             _clipProps ??= new FigureClipPropMeshes(transform, ClipPropObjectName);
-            _clipProps.TryDraw(config != null && config.MeshHandToolInHand, _ashoreFigure);
+            ClipPropSurface surface = default;
+            if (stand is ICharacterFigureClipPropStand props && props.TryGetClipPropSurface(out ClipPropSurface at))
+                surface = at;
+            _clipProps.TryDraw(config != null && config.MeshHandToolInHand, _ashoreFigure, in surface);
         }
 
         /// <summary>The name of the objects a clip's own props are drawn on.</summary>

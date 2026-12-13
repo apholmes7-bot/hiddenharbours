@@ -46,3 +46,6 @@ MonoBehaviour:
     - StateKey: 
       Weight: 2
       HeldProp: {fileID: 0}
+  Table: 1
+  SetDownAt: {x: 0.13, y: 0.34}
+  TableRiseMetres: -0.0408

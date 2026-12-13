@@ -41,6 +41,32 @@ namespace HiddenHarbours.World
                  "and end on the seated pose's first frame.")]
         public NpcClipRotation Rotation = new NpcClipRotation();
 
+        [Header("Her table")]
+        [Tooltip("Where a piece her clips set down rests (the mug between sips). ClipsOwn: where the clip puts it, " +
+                 "for a table where the clips were made for one (0.56 m ahead of the seat). AtSetDownPoint: on this " +
+                 "seat's own table, at SetDownAt. NoSurfaceInReach: no table in reach, so a set-down piece is not " +
+                 "drawn (the clips have no pose that keeps it in the hand).")]
+        public ClipPropSetDown Table = ClipPropSetDown.ClipsOwn;
+
+        [Tooltip("The set-down piece's grip point on this seat's table, in her own frame: metres to her right (x) and " +
+                 "ahead of her ground point (y). Measured off the furniture: the point must leave the whole piece on " +
+                 "the table top (TavernSetDownTests).")]
+        public Vector2 SetDownAt;
+
+        [Tooltip("Metres this seat's table top stands above the table the clips set the piece down on (the kit's " +
+                 "0.76 m), less her seat lift (SeatLiftPx, as a rise): so the piece's foot lands on the top as she is " +
+                 "drawn.")]
+        public float TableRiseMetres;
+
+        /// <summary>Where a piece her clips set down rests, as the figure's presenter reads it.</summary>
+        public ClipPropSurface Surface => new ClipPropSurface
+        {
+            SortRungs = 0,   // she is drawn over her table already (a booth ranks its sitters over it)
+            SetDown = Table,
+            SetDownAt = SetDownAt,
+            RiseMetres = TableRiseMetres,
+        };
+
         /// <summary>True when <paramref name="skin"/> draws <see cref="PoseState"/> as a mesh with a clip of its own:
         /// the only skins the seated pose is shown on.</summary>
         public bool DrawsOn(CharacterSkinDef skin) =>

@@ -40,3 +40,4 @@ MonoBehaviour:
     LoopCycles: 1
     PutDown:
   CounterStepMetres: 0.62
+  SetDownSortRungs: 4

@@ -1,4 +1,5 @@
 using System;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -41,5 +42,19 @@ namespace HiddenHarbours.World
                  "his feet). His station stays where the walk can reach it, clear of the counter; his sprite, sort and " +
                  "save do not move. 0 = drawn on his station.")]
         public float CounterStepMetres;
+
+        [Tooltip("Sorting rungs a piece he has set down on the counter (the cloth, the jug, a glass) is drawn over him. " +
+                 "He sorts at his station, behind the counter, so a piece resting on its top sorts with the counter's " +
+                 "rung plus one: more than the counter is ahead of him, fewer than a customer at the bar is " +
+                 "(TavernSetDownTests reads both off the barroom). A piece in his hand keeps sorting with him. " +
+                 "0 = with him.")]
+        [Min(0)] public int SetDownSortRungs;
+
+        /// <summary>Where a piece he sets down rests: where his clip puts it, on the counter, sorted over it.</summary>
+        public ClipPropSurface Surface => new ClipPropSurface
+        {
+            SortRungs = SetDownSortRungs,
+            SetDown = ClipPropSetDown.ClipsOwn,
+        };
     }
 }

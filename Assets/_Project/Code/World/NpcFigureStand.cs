@@ -42,7 +42,8 @@ namespace HiddenHarbours.World
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         ICharacterFigureLiftStand, ICharacterFigureStepStand, IAnglerStand,
+                                         ICharacterFigureLiftStand, ICharacterFigureStepStand,
+                                         ICharacterFigureClipPropStand, IAnglerStand,
                                          IAnglerApproach, IAnglerShowCatch
     {
         private IsoCharacterSprite _character;
@@ -241,6 +242,21 @@ namespace HiddenHarbours.World
                     NpcStandingActivityDef standing when free => standing.StepMetres,
                     _ => 0f,
                 };
+            }
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>At her station: a seat's table (<see cref="NpcSeatedActivityDef.Surface"/>) or the keeper's counter
+        /// (<see cref="NpcBarKeeperActivityDef.Surface"/>); false anywhere else, and on her way.</remarks>
+        public bool TryGetClipPropSurface(out ClipPropSurface surface)
+        {
+            surface = default;
+            if (!TryAtStation(out NpcActivityDef doing, out _, out _)) return false;
+            switch (doing)
+            {
+                case NpcSeatedActivityDef seated: surface = seated.Surface; return true;
+                case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
+                default: return false;
             }
         }
 

@@ -81,6 +81,22 @@ namespace HiddenHarbours.Art
             /// <summary>Added to every vertex's depth bias, in metres toward the camera: a held fish drawn
             /// in front of the body that would hide it, as the held sheet always is. 0 = none (a rod).</summary>
             public float DepthBiasMeters;
+
+            /// <summary>True to shade the prop by the light of the figure holding it (<see cref="FigureKeyScreen"/>,
+            /// <see cref="FigureForm"/>, <see cref="FigureFormMid"/>: a v9-rule skin's key and form term, folded as
+            /// her own material folds them, <see cref="IsoFacetFigureTone"/>), in place of the def's own light. A
+            /// piece the figure's own painter paints (the tavern's hand props) then takes exactly the light of the
+            /// hand that holds it. False = the def's light, as a rod has.</summary>
+            public bool FigureLight;
+
+            /// <summary>For <see cref="FigureLight"/>: the figure's key light, screen basis (<c>KeyScreen</c>).</summary>
+            public Vector3 FigureKeyScreen;
+
+            /// <summary>For <see cref="FigureLight"/>: the figure's form term (<c>Form</c>).</summary>
+            public float FigureForm;
+
+            /// <summary>For <see cref="FigureLight"/>: the form term's mid point (<c>FormMid</c>).</summary>
+            public float FigureFormMid;
         }
 
         /// <summary>
@@ -482,9 +498,10 @@ namespace HiddenHarbours.Art
             _facetMaterial = new Material(shader) { name = "HHHeldPropFacet", hideFlags = HideFlags.HideAndDontSave };
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _darkRampTex);
-            _facetMaterial.SetVector(IsoFacetShaderIds.LightN, IsoFacetMath.ShaderLightVector(def.LightN));
-            _facetMaterial.SetFloat(IsoFacetShaderIds.Gain, options.Tone && options.ToneGain > 0f ? def.Gain * options.ToneGain : def.Gain);
-            _facetMaterial.SetFloat(IsoFacetShaderIds.Bias, options.Tone ? def.Bias + options.ToneLift : def.Bias);
+            ShadeOf(def, options, out Vector3 light, out float gain, out float bias);
+            _facetMaterial.SetVector(IsoFacetShaderIds.LightN, IsoFacetMath.ShaderLightVector(light));
+            _facetMaterial.SetFloat(IsoFacetShaderIds.Gain, gain);
+            _facetMaterial.SetFloat(IsoFacetShaderIds.Bias, bias);
             _facetMaterial.SetColor(IsoFacetShaderIds.KeyColor, ((Color)def.Keyline).linear);
             _facetMaterial.SetVector(IsoFacetShaderIds.PivotPx, ditherPivotPx);
             _facetMaterial.SetFloat(IsoFacetShaderIds.PixelsPerMetre, ditherPxPerMetre);
@@ -500,6 +517,39 @@ namespace HiddenHarbours.Art
                                       def.Bayer16[x * 4 + 2], def.Bayer16[x * 4 + 3]);
             _facetMaterial.SetVectorArray(IsoFacetShaderIds.Bayer, rows);
         }
+
+        /// <summary>
+        /// The light, gain and bias the prop's material shades by: the def's own, with the build's tone (a held
+        /// fish's lift); or, for <see cref="IsoFacetHeldPropMesh.Options.FigureLight"/>, the holding figure's key and
+        /// form folded exactly as her own v9 material folds them (<see cref="IsoFacetFigureTone.FoldLight"/>,
+        /// <see cref="IsoFacetFigureTone.FoldBias"/>), so <c>sh·gain + bias</c> is her painter's <c>s·gain + bias</c>
+        /// with <c>s = n·key + form·(n·toward − formMid)</c>. Pure.
+        /// </summary>
+        public static void ShadeOf(HeldPropMeshDef def, in IsoFacetHeldPropMesh.Options options,
+                                   out Vector3 light, out float gain, out float bias)
+        {
+            gain = options.Tone && options.ToneGain > 0f ? def.Gain * options.ToneGain : def.Gain;
+            bias = options.Tone ? def.Bias + options.ToneLift : def.Bias;
+            light = def.LightN;
+            if (!options.FigureLight) return;
+            light = IsoFacetFigureTone.FoldLight(options.FigureKeyScreen, options.FigureForm);
+            bias = IsoFacetFigureTone.FoldBias(gain, bias, options.FigureForm, options.FigureFormMid);
+        }
+
+        /// <summary>
+        /// Composite the prop this frame under <paramref name="id"/> rather than the id of the figure it is mounted
+        /// on, so an overlay of its own (sorted apart from her) draws it and hers drops it. Call after
+        /// <see cref="Mount"/>, which hands it her id again every frame.
+        /// </summary>
+        public void SetCompositeId(int id)
+        {
+            if (_meshRenderer == null || _props == null) return;
+            _props.SetFloat(IsoFacetShaderIds.HullId, id / 255f);
+            _meshRenderer.SetPropertyBlock(_props);
+        }
+
+        /// <summary>The world bounds the prop is drawn in this frame (empty when hidden).</summary>
+        public Bounds DrawnBounds => _meshRenderer != null && _meshRenderer.enabled ? _meshRenderer.bounds : default;
 
         private void BuildRenderer()
         {
