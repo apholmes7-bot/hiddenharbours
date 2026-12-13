@@ -120,6 +120,33 @@ namespace HiddenHarbours.App.Editor
 
         public static Vector2 Dooryard => Site + DooryardOffset;
 
+        /// <summary>
+        /// The bend the walk in from the green takes, from the door yard (promo clip 2: walkers came straight off the
+        /// green through the two kegs and the crate by the delivery door, and grazed the bench). Due east of the
+        /// door yard, past the kegs and crate (<see cref="YardKegOffset"/> .. <see cref="YardCrateOffset"/>, local x
+        /// 3.3 to 3.95) and the downspout's rain barrel at the east corner (local x ~5.6): the last stretch to the door
+        /// then runs along the door yard's own line, 0.75 m in front of the yard pieces and 1 m in front of the bench.
+        /// </summary>
+        public static readonly Vector2 ApproachBendOffset = new Vector2(6.4f, 0f);
+
+        /// <summary>The approach bend in world metres.</summary>
+        public static Vector2 ApproachBend => Dooryard + ApproachBendOffset;
+
+        /// <summary>
+        /// The barroom's aisle, as a y offset from the ground centre: the clear strip between the round tables'
+        /// tops (y -1.35 + 0.62) and the bar stools (y 0.8 - 0.2). A seat is walked to from the door straight up to
+        /// the aisle, along it, then straight to the seat, so nobody walks through a table (promo clip 2).
+        /// </summary>
+        public const float AisleY = -0.05f;
+
+        /// <summary>The way across the barroom from the door to a ground-floor seat, door end first, as offsets
+        /// from the ground centre: up the middle (the door is on the centre line) to the aisle, then along it to
+        /// under the seat. Null for the keeper's places, which are walked to from behind the bar and the stair.</summary>
+        public static Vector2[] InsideWayOffsets(Seat s) =>
+            s.Level != 0 || !Seats.Any(seat => seat.Id == s.Id)
+                ? null
+                : new[] { new Vector2(0f, AisleY), new Vector2(s.Offset.x, AisleY) };
+
         /// <summary>One seat: an offset from the ground centre and the way the sitter faces (0 = north,
         /// clockwise).</summary>
         public readonly struct Seat
@@ -146,9 +173,13 @@ namespace HiddenHarbours.App.Editor
         /// (its <c>seatW</c> and <c>seatE</c> points), the sitters facing each other across its table.</summary>
         public static readonly Seat[] Seats =
         {
-            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 0.8f), 0f, "a stool at the bar, the west end"),
-            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 0.8f), 0f, "a stool at the bar, the middle"),
-            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 0.8f), 0f, "a stool at the bar, the east end"),
+            // The bar's three places are where a drinker STANDS at the counter, beside the stools rather than in
+            // them (promo clip 2: stood on a stool's spot he was drawn between the stool and the counter): in the
+            // two gaps between the stools and at the row's west end, facing the keeper. Nobody can sit yet (no skin
+            // carries a seated clip); when one does, a stool seat is a station of its own.
+            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(BarStandWestGapX, 0.8f), 0f, "standing at the bar between the west and middle stools"),
+            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(BarStandEastGapX, 0.8f), 0f, "standing at the bar between the middle and east stools"),
+            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(BarStandWestEndX, 0.8f), 0f, "standing at the bar's west end, beside the west stool"),
             new Seat(StPetersRoutines.StationTavernTableA, new Vector2(StPetersTavernKit.WestBoothX - StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 90f, "the west booth, its west bench"),
             new Seat(StPetersRoutines.StationTavernTableB, new Vector2(StPetersTavernKit.WestBoothX + StPetersTavernKit.BoothSeatAcross, StPetersTavernKit.BoothY), 270f, "the west booth, its east bench"),
             new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
@@ -397,6 +428,13 @@ namespace HiddenHarbours.App.Editor
         /// the gap is 0.90 m; the stools and the bar seats come south with it.</summary>
         public const float BarCounterY = 1.3f;
 
+        /// <summary>The bar stools' columns, and the places a drinker stands at the counter beside them: midway in
+        /// each gap, and half a gap west of the west stool.</summary>
+        public const float BarStoolWestX = 1.07f, BarStoolMiddleX = 1.77f, BarStoolEastX = 2.47f;
+        public const float BarStandWestGapX = (BarStoolWestX + BarStoolMiddleX) * 0.5f;
+        public const float BarStandEastGapX = (BarStoolMiddleX + BarStoolEastX) * 0.5f;
+        public const float BarStandWestEndX = BarStoolWestX - (BarStoolMiddleX - BarStoolWestX) * 0.5f;
+
         /// <summary>
         /// <b>The furniture, three rooms</b> (round 5). Offsets from the storey's ground centre, world metres.
         ///
@@ -426,9 +464,9 @@ namespace HiddenHarbours.App.Editor
             // The back shelf behind the counter and the two round tables along the back wall (by the stove and at
             // the back) with their four stools are gone: the kit's back bar and two booths stand there instead
             // (StPetersTavernKit.Retired, which takes them out of a stood prefab).
-            new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 0.8f), false),
-            new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 0.8f), false),
-            new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 0.8f), false),
+            new Piece("bar stool west", Stool, 0, new Vector2(BarStoolWestX, 0.8f), false),
+            new Piece("bar stool middle", Stool, 0, new Vector2(BarStoolMiddleX, 0.8f), false),
+            new Piece("bar stool east", Stool, 0, new Vector2(BarStoolEastX, 0.8f), false),
             new Piece("round table by the door", RoundTable, 0, new Vector2(-3.6f, -1.35f), true),
             new Piece("door table stool west", Stool, 0, new Vector2(-4.45f, -1.35f), false),
             new Piece("door table stool east", Stool, 0, new Vector2(-2.75f, -1.35f), false),
@@ -565,7 +603,11 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The seats' rows at <paramref name="site"/>, the flat's stood where the flat is drawn and walked
         /// to by <paramref name="stair"/>.</summary>
         public static List<TavernStationRow> Rows(Vector2 site, StairFacts stair) => AllStations.Select(s => s.Level == 0
-            ? new TavernStationRow { Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why }
+            ? new TavernStationRow
+            {
+                Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why,
+                InsideWay = InsideWayOffsets(s)?.Select(p => site + p).ToArray(),
+            }
             : new TavernStationRow
             {
                 Id = s.Id, Position = site + s.Offset + stair.Lift, Heading = s.Heading, Why = s.Why,
@@ -581,6 +623,7 @@ namespace HiddenHarbours.App.Editor
             {
                 Id = s.Id, Position = (Vector2)tavern.transform.position + s.Offset, StandHeadingDegrees = s.Heading,
                 Interior = tavern, LaneNodeName = StPetersRoutines.LaneTavern, Why = s.Why,
+                InsideWay = InsideWayOffsets(s)?.Select(p => (Vector2)tavern.transform.position + p).ToArray(),
             });
 
         static string SpriteName(string stem, int facing) => $"{stem}_d{facing}";

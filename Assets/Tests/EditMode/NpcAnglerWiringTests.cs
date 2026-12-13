@@ -565,7 +565,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             int fishing = -1;
             for (int i = 0; i < routine.Entries.Length; i++)
-                if (routine.Entries[i].Doing != null) { Assert.AreEqual(-1, fishing, "two blocks name a doing"); fishing = i; }
+                if (routine.Entries[i].Doing is NpcAnglingActivityDef) { Assert.AreEqual(-1, fishing, "two blocks name a rod"); fishing = i; }
             Assert.GreaterOrEqual(fishing, 0, $"{routine.Id} has no angling slot");
             Assert.AreSame(wharfRod, routine.Entries[fishing].Doing, "his doing is not the wharf rod");
             Assert.IsTrue(wharfRod.IsPlayable(out string why), why);

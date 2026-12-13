@@ -110,7 +110,14 @@ namespace HiddenHarbours.World
             scrub01 = float.NaN;
             heldProp = null;
             AnglerStatus status = Sample();
-            if (status == AnglerStatus.None) return false;
+            if (status == AnglerStatus.None)
+            {
+                // Sat down at a seat her block names, once she has got there: one held frame.
+                if (!TrySeated(out NpcSeatedActivityDef seated)) return false;
+                stateKey = seated.PoseState;
+                scrub01 = seated.PoseScrub01;
+                return true;
+            }
             heldProp = _angling.Rod;
             if (status == AnglerStatus.InSession && !string.IsNullOrEmpty(_beat.StateKey))
             {
@@ -230,6 +237,27 @@ namespace HiddenHarbours.World
             if (_routineLooked) return;
             _routineLooked = true;
             TryGetComponent(out _routine);
+        }
+
+        /// <summary>
+        /// The seat this frame's block names (<see cref="NpcSeatedActivityDef"/>), when she is at it: the block's
+        /// walk is over (not walking, in the block's own place), and she is not on her way anywhere. False, and
+        /// she stands, the moment the next block sets her walking. Read off her routine's pose; allocation-free.
+        /// </summary>
+        public bool TrySeated(out NpcSeatedActivityDef seated)
+        {
+            seated = null;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            seated = plan.DoingAt(pose.BlockIndex) as NpcSeatedActivityDef;
+            // Only on a skin with the seated clip itself: anywhere else she stands at the seat.
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            return seated != null && seated.DrawsOn(visual != null ? visual.Skin : null);
         }
 
         /// <summary>This frame's angler answer, worked out once per frame and clock reading.</summary>

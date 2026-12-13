@@ -48,5 +48,12 @@ namespace HiddenHarbours.World
         /// strand are walked straight between; any other pair goes by the lanes.
         /// </summary>
         public string Strand;
+
+        /// <summary>
+        /// <see cref="DepartureHour"/> is when they should ARRIVE (at the door, for an indoor station), not when
+        /// they set off (<see cref="RoutineEntry.ArriveByStartHour"/>). <see cref="RoutinePlanner.BuildFromStops"/>
+        /// moves the departure earlier by the walk it lays, never before the stop before has been reached.
+        /// </summary>
+        public bool ArriveBy;
     }
 }

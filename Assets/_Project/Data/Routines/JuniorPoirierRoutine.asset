@@ -40,7 +40,9 @@ MonoBehaviour:
   - StartHour: 20.25
     StationId: station.st_peters.tavern_bar_b
     Activity: 3
-    Why: off the green and into the tavern, the middle stool
+    Why: off the green and into the tavern, stood at the bar by the middle stool, talking
+      to the keeper
+    ArriveByStartHour: 1
   - StartHour: 23.25
     StationId: station.st_peters.home_sage_a
     Activity: 0

@@ -32,13 +32,32 @@ namespace HiddenHarbours.World
         /// </summary>
         public static RoutinePlan Build(RoutineDef routine, RoutineStations stations, RoutineLanes lanes,
                                         int worldSeed, out BuildingInterior[] blockInteriors,
-                                        out string problem)
+                                        out string problem, float secondsPerGameHour = 0f)
         {
             blockInteriors = System.Array.Empty<BuildingInterior>();
             RoutineStop[] stops = ResolveStops(routine, stations, lanes, worldSeed, out problem);
             if (stops == null) return null;
             return BuildFromStops(routine.Id, stops, lanes, routine.WalkSpeedMetresPerSecond,
-                                  routine.CatchUpSpeedMetresPerSecond, out blockInteriors, out problem);
+                                  routine.CatchUpSpeedMetresPerSecond, out blockInteriors, out problem,
+                                  secondsPerGameHour);
+        }
+
+        /// <summary>The game hour's length in real seconds that an arrive-by block is timed with: the caller's,
+        /// or the pinned day's (<see cref="GameConfig.DefaultSecondsPerDay"/>) when it passes none.</summary>
+        public static float SecondsPerGameHourOrDefault(float secondsPerGameHour) =>
+            secondsPerGameHour > 0f ? secondsPerGameHour : GameConfig.DefaultSecondsPerDay / RoutineSchedule.HoursPerDay;
+
+        /// <summary>
+        /// The departure an arrive-by block needs: <paramref name="arriveHour"/> less the walk to its door
+        /// (<paramref name="toDoorMetres"/>), but never before the block before has got where it was going
+        /// (<paramref name="previousArrivalHour"/>) and never later than the hour itself. Pure.
+        /// </summary>
+        public static float ArriveByDeparture(float arriveHour, float toDoorMetres, float walkSpeedMetresPerSecond,
+                                              float secondsPerGameHour, float previousArrivalHour)
+        {
+            float leave = arriveHour - RoutineSchedule.TravelHours(toDoorMetres, walkSpeedMetresPerSecond,
+                                                                   SecondsPerGameHourOrDefault(secondsPerGameHour));
+            return Mathf.Min(arriveHour, Mathf.Max(leave, previousArrivalHour));
         }
 
         /// <summary>
@@ -98,6 +117,7 @@ namespace HiddenHarbours.World
                 stops[i].Activity = routine.Entries[i].Activity;
                 stops[i].Interruptible = routine.Entries[i].Interruptible;
                 stops[i].Doing = routine.Entries[i].Doing;
+                stops[i].ArriveBy = routine.Entries[i].ArriveByStartHour;
                 // A doing that brings its own stand (an angler's plank at the deck edge) puts him there,
                 // facing out; the station still names the lane node he walks in from.
                 if (stops[i].Doing != null && stops[i].Doing.TryGetStand(out ShoreStand stand))
@@ -131,7 +151,8 @@ namespace HiddenHarbours.World
         public static RoutinePlan BuildFromStops(string routineId, RoutineStop[] stops, RoutineLanes lanes,
                                                  float walkSpeedMetresPerSecond,
                                                  float catchUpSpeedMetresPerSecond,
-                                                 out BuildingInterior[] blockInteriors, out string problem)
+                                                 out BuildingInterior[] blockInteriors, out string problem,
+                                                 float secondsPerGameHour = 0f)
         {
             blockInteriors = System.Array.Empty<BuildingInterior>();
             problem = string.Empty;
@@ -290,14 +311,17 @@ namespace HiddenHarbours.World
                 else if (station[from].Indoors)
                 {
                     Append(waypoints, slice, station[from].Position);
+                    Vector2[] outWay = fromUp ? null : station[from].InsideWay;
                     if (fromUp)
                     {
                         leaveStorey[i] = station[from].Storey;
                         WalkDown(waypoints, slice, station[from], out leaveStairFrom[i], out leaveStairTo[i]);
                     }
+                    else if (outWay != null)
+                        for (int k = outWay.Length - 1; k >= 0; k--) Append(waypoints, slice, outWay[k]);
                     Vector2 door = station[from].Interior.DoorWorld;
                     Append(waypoints, slice, door);
-                    exitDistance = fromUp
+                    exitDistance = fromUp || (outWay != null && outWay.Length > 0)
                         ? SliceLength(waypoints, slice)
                         : Vector2.Distance(station[from].Position, door);
                 }
@@ -323,11 +347,18 @@ namespace HiddenHarbours.World
                 if (station[i].Indoors && !station[i].OutOfSight)
                 {
                     Append(waypoints, slice, station[i].Interior.DoorWorld);
+                    Vector2[] inWay = station[i].InsideWay;
                     if (toUp)
                     {
                         enterOverride[i] = SliceLength(waypoints, slice);   // the door
                         arriveStorey[i] = station[i].Storey;
                         WalkUp(waypoints, slice, station[i], out arriveStairFrom[i], out arriveStairTo[i]);
+                    }
+                    else if (inWay != null && inWay.Length > 0)
+                    {
+                        // Across the room by its aisle, not straight through the tables.
+                        enterOverride[i] = SliceLength(waypoints, slice);   // the door
+                        for (int k = 0; k < inWay.Length; k++) Append(waypoints, slice, inWay[k]);
                     }
                     Append(waypoints, slice, station[i].Position);
                 }
@@ -376,6 +407,21 @@ namespace HiddenHarbours.World
                 // A door that collapsed onto the room point (a mis-measured anchor) would make the exit
                 // threshold zero-width; clamp it inside the route so it can never exceed the walk.
                 exitAt[i] = Mathf.Clamp(exitAt[i], 0f, routeLength[i]);
+            }
+
+            // ---- arrive-by blocks: the authored hour is when they reach the door (or the station, outdoors), so
+            //      they set off early by the walk just laid — never before the block before has been reached.
+            //      In day order, so a run of them each waits on the one before as it now stands. A block whose
+            //      hour wraps past midnight from the one before keeps its hour (no tavern does that).
+            for (int i = 1; i < n; i++)
+            {
+                if (!stops[i].ArriveBy || departures[i - 1] > departures[i]) continue;
+                float toDoor = float.IsInfinity(enterAt[i]) ? routeLength[i] : enterAt[i];
+                float perHour = SecondsPerGameHourOrDefault(secondsPerGameHour);
+                float previousArrival = departures[i - 1] + RoutineSchedule.TravelHours(
+                    routeLength[i - 1], walkSpeedMetresPerSecond, perHour);
+                departures[i] = ArriveByDeparture(departures[i], toDoor, walkSpeedMetresPerSecond, perHour,
+                                                  Mathf.Min(previousArrival, departures[i]));
             }
 
             blockInteriors = interiors;

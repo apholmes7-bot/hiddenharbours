@@ -64,6 +64,11 @@ namespace HiddenHarbours.World
                  "storey, as the player's own climb cuts from one floor to the other. DERIVED by the builder.")]
         public Vector2 StairHead;
 
+        [Tooltip("Ground-floor indoor stations only: the way across the room from the door to the station, door " +
+                 "end first (the aisle between the furniture). Walked in order on the way in and backwards on the " +
+                 "way out. Empty: the straight line from the door, which is what every station before this is.")]
+        public Vector2[] InsideWay;
+
         /// <summary>True when standing here means being inside a building.</summary>
         public bool Indoors => Interior != null;
 

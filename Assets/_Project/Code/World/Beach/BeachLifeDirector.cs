@@ -169,7 +169,8 @@ namespace HiddenHarbours.World
             RoutinePlan plan = RoutinePlanner.BuildFromStops(routine.Id, stops, villager.Lanes,
                                                              routine.WalkSpeedMetresPerSecond,
                                                              routine.CatchUpSpeedMetresPerSecond,
-                                                             out blockInteriors, out string _);
+                                                             out blockInteriors, out string _,
+                                                             secondsPerGameHour);
             if (plan != null) _outings[villager] = new DayOuting { Plan = plan, Outing = outing };
             return plan;
         }

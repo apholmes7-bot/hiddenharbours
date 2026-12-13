@@ -66,6 +66,13 @@ namespace HiddenHarbours.World
                  "block authored before activities existed.")]
         public NpcActivityDef Doing;
 
+        [Tooltip("Tick this and StartHour is when they ARRIVE (at the door, for an indoor station) rather than " +
+                 "when they set off: they leave early by however long the walk from wherever they are takes, " +
+                 "never before they have got to the block before. LEAVE IT OFF for a block that is 'he sets off " +
+                 "at': that is what every block authored before this existed means. Reach for it where the hour " +
+                 "is an appointment — the tavern at seven — and the walk there is long or varies by day.")]
+        public bool ArriveByStartHour;
+
         /// <summary>True when a conversation may stop this block — the default, because the field
         /// records the EXCEPTION. A routine authored before this existed deserializes to false here and
         /// is therefore interruptible, which is what it always was.</summary>
