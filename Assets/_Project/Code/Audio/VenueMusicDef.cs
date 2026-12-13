@@ -1,0 +1,80 @@
+using UnityEngine;
+
+namespace HiddenHarbours.Audio
+{
+    /// <summary>
+    /// <b>A venue's own music, as data</b> (rule 2): one looping recording that plays in one place while that
+    /// place wants it (the St Peters tavern's evening waltz, heard in the barroom and muffled through its
+    /// walls). One asset per piece, keyed by a stable, append-only <see cref="Id"/> (<c>music.snake_case</c>),
+    /// living under <c>Assets/_Project/Audio/Resources/VenueMusic/</c>, where the audio director finds every
+    /// one at boot.
+    ///
+    /// <para><b>The clip is replaceable.</b> Everything the beat clock needs (tempo, beats per bar, beats in
+    /// the loop) is here beside the clip, never in code, so a new recording of the same piece is one
+    /// inspector edit: drop the new loop on <see cref="Loop"/> and, only if its tempo or length differs,
+    /// change the three numbers. A content test holds the clip's length to
+    /// <see cref="LoopBeats"/> at <see cref="Bpm"/>.</para>
+    ///
+    /// <para><b>The whole clip loops</b>, gaplessly, from its first sample: the recording must already carry
+    /// its own wrapped tails. No crossfade is applied.</para>
+    /// </summary>
+    [CreateAssetMenu(fileName = "VenueMusic", menuName = "Hidden Harbours/Audio/Venue Music")]
+    public sealed class VenueMusicDef : ScriptableObject
+    {
+        [Tooltip("Stable, append-only id, music.snake_case.")]
+        public string Id = "music.example";
+
+        [Tooltip("The id of the venue this plays in (its own Def's id, for example tavern.st_peters). The venue " +
+                 "says when the music is wanted and whether the player is inside.")]
+        public string VenueId = "";
+
+        [Header("The loop")]
+        [Tooltip("The seamless loop, played whole and repeated with no gap. Import it Streaming, Vorbis, " +
+                 "preserving its sample rate.")]
+        public AudioClip Loop;
+
+        [Tooltip("Beats per minute of the loop.")]
+        [Min(1f)] public float Bpm = 66f;
+
+        [Tooltip("Beats in one bar (3 for a waltz).")]
+        [Min(1)] public int BeatsPerBar = 3;
+
+        [Tooltip("Beats in one pass of the loop. The clip's length must equal this many beats at Bpm.")]
+        [Min(1)] public int LoopBeats = 48;
+
+        [Header("Level")]
+        [Tooltip("The loop's level inside the room, as a fraction of the music bus (the player's music fader).")]
+        [Range(0f, 1f)] public float Volume = 0.8f;
+
+        [Tooltip("The loop's level just outside the walls, as a fraction of its level inside.")]
+        [Range(0f, 1f)] public float OutsideGain = 0.45f;
+
+        [Tooltip("Outside, the loop holds OutsideGain out to this many metres from the venue's centre...")]
+        [Min(0f)] public float OutsideFullMetres = 7f;
+
+        [Tooltip("...and falls to silence at this many metres. Inside the room the distance does not matter.")]
+        [Min(0f)] public float AudibleRadiusMetres = 26f;
+
+        [Header("Through the walls")]
+        [Tooltip("Low-pass cutoff heard from outside (or from upstairs), Hz: the walls take the top off.")]
+        [Range(10f, 22000f)] public float OutsideCutoffHz = 900f;
+
+        [Tooltip("Low-pass cutoff heard inside the room, Hz. At the top of the range the filter is open.")]
+        [Range(10f, 22000f)] public float InsideCutoffHz = 22000f;
+
+        [Tooltip("Seconds for the walls to open up as the player steps in (and close as he steps out).")]
+        [Min(0.01f)] public float InsideBlendSeconds = 0.6f;
+
+        [Header("Start and stop")]
+        [Tooltip("Seconds to fade in from silence when the venue starts wanting music. Never a hard start.")]
+        [Min(0.01f)] public float FadeInSeconds = 4f;
+
+        [Tooltip("Seconds to fade out to silence when the venue stops wanting music; the loop stops after.")]
+        [Min(0.01f)] public float FadeOutSeconds = 5f;
+
+        [Header("The song bus")]
+        [Tooltip("How far the music bus's song cycle yields while this is heard: 1 = the songs fall silent at the " +
+                 "venue's full presence, 0 = they play on under it. Scales with how present the venue is.")]
+        [Range(0f, 1f)] public float SongBusYield = 1f;
+    }
+}

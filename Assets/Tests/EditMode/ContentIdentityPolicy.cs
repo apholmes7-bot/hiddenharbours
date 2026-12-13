@@ -51,6 +51,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.WaterPlumeDef", new[] { "water_plume" } },
             { "HiddenHarbours.Art.WaterTypeDef", new[] { "water" } },
             { "HiddenHarbours.Audio.AudioClipSetDef", new[] { "audio" } },
+            { "HiddenHarbours.Audio.VenueMusicDef", new[] { "music" } },
             { "HiddenHarbours.Boats.AmbientFleetDef", new[] { "fleet" } },
             { "HiddenHarbours.Boats.BoatDeckDef", new[] { "deck" } },
             { "HiddenHarbours.Boats.BoatDeckGearDef", new[] { "deckgear" } },

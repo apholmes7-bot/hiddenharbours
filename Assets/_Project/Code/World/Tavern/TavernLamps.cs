@@ -20,7 +20,7 @@ namespace HiddenHarbours.World
     /// the building shows only while someone is inside. Looks at the clock every
     /// <see cref="TavernDef.CheckRealSeconds"/>; nothing is saved (rule 5).</para>
     /// </summary>
-    public sealed class TavernLamps : MonoBehaviour
+    public sealed class TavernLamps : MonoBehaviour, IMusicVenue
     {
         [SerializeField] private TavernDef _def;
         [Tooltip("What is switched on while the lamps are lit: each lamp's lit picture and its glow.")]
@@ -52,6 +52,23 @@ namespace HiddenHarbours.World
 
         /// <summary>The shell whose windows these lamps light.</summary>
         public SpriteRenderer Shell => _shell;
+
+        // ---- IMusicVenue: the barroom's evening music is on while the lamps are lit ----------------
+        // The Audio module plays it (a music Def names this tavern's id) and never names this class.
+
+        private BuildingInterior _interior;
+
+        /// <inheritdoc/>
+        public string VenueId => _def != null ? _def.Id : "";
+
+        /// <inheritdoc/>
+        public bool MusicWanted => Lit;
+
+        /// <inheritdoc/>
+        public bool ListenerInside => _interior != null && _interior.IsInside && _interior.Level == 0;
+
+        /// <inheritdoc/>
+        public Vector2 Position => transform.position;
 
         /// <summary>For the prefab builder and tests.</summary>
         public void Configure(TavernDef def, GameObject[] lit, GameObject[] flatLit = null, SpriteRenderer shell = null)
@@ -105,7 +122,11 @@ namespace HiddenHarbours.World
         {
             _sinceCheck = 0f;
             Check();
+            if (_interior == null) TryGetComponent(out _interior);
+            MusicVenues.Register(this);
         }
+
+        private void OnDisable() => MusicVenues.Unregister(this);
 
         private void Update()
         {
