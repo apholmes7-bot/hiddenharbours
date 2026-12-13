@@ -113,6 +113,18 @@ that plays, and the −12 / −3 dBFS peaks survive import. Repo cost is 2.862 M
 the 24 clips total about 9.98 MiB of audio data. Moving the beds to Vorbis or streaming later is an
 **importer setting**, not a re-export.
 
+## Venue music (not a clip-set slot)
+
+A venue's own loop lives on a `VenueMusicDef` under `Resources/VenueMusic/`, not in the clip set, so the
+clip-set byte ceiling above does not count it. It is listed here because it is redistributed all the same.
+
+| # | File | Def | Source | Original file | Author | Licence | Received | Changed |
+|---|---|---|---|---|---|---|---|---|
+| M1 | `Music/TavernWaltz/tavern_waltz_loop.wav` | `music.tavern_waltz` (`Resources/VenueMusic/TavernWaltz.asset`) | **Original, made for the project**: the tavern waltz, music pack 01, final delivery. D major, 66 bpm, 3/4, a 16-bar game loop (48 beats) with its instrument releases and room already wrapped into the head. Rendered from Ableton Live stock library instruments and samples only (all 63 samples are stock library sounds; no third-party packs), stated 2026-12-13. **Stand-in**: a band arrangement with the same notes and the same length replaces it later (swap the clip on the Def). | `Game-loop.wav` (stereo, 48 kHz, 24-bit PCM, 2,094,545 frames = 43.636354 s, peak about −2.9 dBFS) | the project | Original composition made for this project. Rendered mixes of stock library content may be distributed as part of a musical work. | 2026-12-12 | **None.** Byte-for-byte the delivered file (12,567,314 bytes, 11.99 MiB). Imported Streaming, Vorbis quality 0.7, sample rate preserved; the whole clip loops with no crossfade. |
+
+**Size.** The loop is 11.99 MiB of 24-bit stereo PCM, about twice the clip set's per-PR 6 MiB ceiling on
+its own. It is committed as delivered so its frame count is exact; Unity ships it Vorbis-compressed and
+streamed, so the build carries far less than the repository does.
 ## Slots deliberately left empty
 
 An empty slot is honest; a wrong licence is not. The first two keep the procedural placeholder from
