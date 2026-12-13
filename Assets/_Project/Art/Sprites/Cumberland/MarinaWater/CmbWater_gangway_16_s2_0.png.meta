@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 8f42e5085ac6f7b24cf4c77760c03dfa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -648031740651632733
+    second: CmbWater_gangway_16_s2_0_f0
+  - first:
+      213: 4857828348369751070
+    second: CmbWater_gangway_16_s2_0_f1
+  - first:
+      213: -2459788973797812135
+    second: CmbWater_gangway_16_s2_0_f2
+  - first:
+      213: -7748603199275387972
+    second: CmbWater_gangway_16_s2_0_f3
+  - first:
+      213: -6568200074410813775
+    second: CmbWater_gangway_16_s2_0_f4
+  - first:
+      213: -5807264591821068583
+    second: CmbWater_gangway_16_s2_0_f5
+  - first:
+      213: -6860193185076438304
+    second: CmbWater_gangway_16_s2_0_f6
+  - first:
+      213: 6115101645291781889
+    second: CmbWater_gangway_16_s2_0_f7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.013, y: 0.908867}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdb205bd3ba1b819c085e74429893235
+      internalID: -648031740651632733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f1
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.036, y: 0.916256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ae3fc4da334a6bfd1a273921b6120e2
+      internalID: 4857828348369751070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f2
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.038, y: 0.938424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8a4d6eff4ed5d77685e498f242fb67
+      internalID: -2459788973797812135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f3
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.723, y: 0.916256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d2f62f2ac60a59898227358447fe32
+      internalID: -7748603199275387972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f4
+      rect:
+        serializedVersion: 2
+        x: 2120
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.987, y: 0.908867}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fec6a8c4bae09e5886550439f2b7b93
+      internalID: -6568200074410813775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f5
+      rect:
+        serializedVersion: 2
+        x: 2650
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.721, y: 0.455665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4da8719551f83cb2aa244c80147f5490
+      internalID: -5807264591821068583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f6
+      rect:
+        serializedVersion: 2
+        x: 3180
+        y: 406
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.038, y: 0.241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c03be0b7e51b0eda3186911133a0886a
+      internalID: -6860193185076438304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_gangway_16_s2_0_f7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 530
+        height: 406
+      alignment: 9
+      pivot: {x: 0.036, y: 0.455665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a48536da1492c26788689678715c193a
+      internalID: 6115101645291781889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6419f3915369431f3f4671cc0cbaf380
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CmbWater_gangway_16_s2_0_f0: -648031740651632733
+      CmbWater_gangway_16_s2_0_f1: 4857828348369751070
+      CmbWater_gangway_16_s2_0_f2: -2459788973797812135
+      CmbWater_gangway_16_s2_0_f3: -7748603199275387972
+      CmbWater_gangway_16_s2_0_f4: -6568200074410813775
+      CmbWater_gangway_16_s2_0_f5: -5807264591821068583
+      CmbWater_gangway_16_s2_0_f6: -6860193185076438304
+      CmbWater_gangway_16_s2_0_f7: 6115101645291781889
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

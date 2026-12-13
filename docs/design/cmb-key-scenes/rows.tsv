@@ -1,0 +1,336 @@
+id	scene	kind	artGroup	status	kit	x	y	z	standsOn	dir	size	reuse	question
+structure.cmb_bulkhead_00	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	186.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_01	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	194.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_02	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	202.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_03	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	210.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_04	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	218.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_05	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	226.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_06	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	234.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_07	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	242.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_08	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	250.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_09	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	258.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_10	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	266.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_11	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	274.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_12	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	282.0	-126.0	3.4	ground	4	[8, 0.6, 9.4]		
+structure.cmb_bulkhead_return_w	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	182	-124	3.4	ground	2	[0.6, 4, 9.4]		Q6
+structure.cmb_bulkhead_return_e	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	286	-124	3.4	ground	6	[0.6, 4, 9.4]		Q6
+dock.cmb_main_pier	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	225	-133.75	3.4	ground	4	[3, 15.5]		Q3
+structure.cmb_main_gangway	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	225	-149.5	0.5	water	4	[1.2, 16]	MarinaGeo gangway (nmc-marina-kit/marinaRig.js, marinaGangway.js), baked in tide steps as NineMileCreek/WaterSide *_gangway_s0..s8	Q3
+dock.cmb_t_head	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	227	-158	0.5	water	4	[50, 3]	MarinaGeo float (composite hull) in 10 m modules	
+dock.cmb_east_pier	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	252	-137	0.5	water	4	[2.4, 22]	MarinaGeo float (composite hull)	Q3
+structure.cmb_east_gangway	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	252	-134	0.5	water	4	[1.2, 16]	MarinaGeo gangway, tide steps	Q3
+dock.cmb_main_finger_1	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	217.5	-128.5	0.5	water	2	[12.0, 1]	MarinaGeo finger	Q3
+dock.cmb_main_finger_2	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	217.5	-135	0.5	water	2	[12.0, 1]	MarinaGeo finger	Q3
+dock.cmb_main_finger_3	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	217.5	-141.5	0.5	water	2	[12.0, 1]	MarinaGeo finger	Q3
+dock.cmb_main_finger_4	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	217.5	-148	0.5	water	2	[12.0, 1]	MarinaGeo finger	Q3
+dock.cmb_main_finger_5	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	217.5	-154.5	0.5	water	2	[12.0, 1]	MarinaGeo finger	Q3
+dock.cmb_east_finger_1	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	246.8	-128.5	0.5	water	2	[8.0, 1]	MarinaGeo finger	
+dock.cmb_east_finger_2	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	246.8	-133	0.5	water	2	[8.0, 1]	MarinaGeo finger	
+dock.cmb_east_finger_3	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	246.8	-137.5	0.5	water	2	[8.0, 1]	MarinaGeo finger	
+dock.cmb_east_finger_4	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	246.8	-142	0.5	water	2	[8.0, 1]	MarinaGeo finger	
+dock.cmb_east_finger_5	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	246.8	-146.5	0.5	water	2	[8.0, 1]	MarinaGeo finger	
+dock.cmb_bar_float	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	258.4	-137	0.6	water	4	[10, 18]	MarinaGeo venue family (marinaRig.js): bar, stage, festoons	Q9
+structure.cmb_float_bar	keyscene.cmb_marina	building	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	258.4	-130.5	0.6	water	4	[8.0, 4.0]	MarinaGeo venue family	Q9
+structure.cmb_float_stage	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	258.4	-143.25	0.6	water	0	[7.0, 4.5]	MarinaGeo venue family	Q9
+prop.cmb_fuel_pump_gas	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	238	-156.9	0.5	water	0	[0.7, 0.5, 1.6]	candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)	Q4
+prop.cmb_fuel_pump_diesel	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	242	-156.9	0.5	water	0	[0.7, 0.5, 1.6]	candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)	Q4
+prop.cmb_pump_out	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	246.5	-156.9	0.5	water	0	[0.7, 0.5, 1.6]	MarinaGeo pump-out (marinaRig.js)	Q4
+structure.cmb_fuel_locker	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	241	-157.9	0.5	water	4	[2.2, 1.2, 2.1]		Q4
+prop.cmb_fuel_sign	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	241	-158.55	2.4	mount	4	""		
+prop.cmb_pedestal_01	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	223.9	-128.5	3.4	ground	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_02	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	223.9	-135	3.4	ground	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_03	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	223.9	-141.5	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_04	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	223.9	-148	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_05	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	223.9	-154.5	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_06	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	251.1	-128.5	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_07	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	251.1	-133	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_08	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	251.1	-137.5	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_09	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	251.1	-142	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_10	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	251.1	-146.5	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_11	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	210	-159.2	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_12	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	220	-159.2	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_13	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	230	-159.2	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_14	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	240	-159.2	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_15	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	226.2	-132	3.4	ground	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_16	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	226.2	-140	3.4	ground	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_pedestal_17	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	263	-137	0.5	water	4	[0.35, 0.35, 1.1]	MarinaGeo utility pedestal (marinaRig.js)	
+prop.cmb_dock_box_1	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	224	-131.75	3.4	ground	6	[1.5, 0.7, 0.8]		
+prop.cmb_dock_box_2	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	224	-138.25	3.4	ground	6	[1.5, 0.7, 0.8]		
+prop.cmb_dock_box_3	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	251.2	-130.75	0.5	water	2	[1.5, 0.7, 0.8]		
+prop.cmb_dock_box_4	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	251.2	-139.75	0.5	water	2	[1.5, 0.7, 0.8]		
+prop.cmb_dock_box_5	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	215	-157.5	0.5	water	6	[1.5, 0.7, 0.8]		
+prop.cmb_dock_box_6	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	232	-157.5	0.5	water	6	[1.5, 0.7, 0.8]		
+prop.cmb_dock_cart_1	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	221	-124.4	3.4	ground	4	[0.8, 1.4, 0.9]	candidate: Wharf/Decor dockCart (look-rule check owed)	
+prop.cmb_dock_cart_2	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	230	-124.4	3.4	ground	4	[0.8, 1.4, 0.9]	candidate: Wharf/Decor dockCart (look-rule check owed)	
+prop.cmb_dock_cart_3	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	248	-124.4	3.4	ground	4	[0.8, 1.4, 0.9]	candidate: Wharf/Decor dockCart (look-rule check owed)	
+prop.cmb_life_ring_1	keyscene.cmb_marina	setPiece	A	reuse	NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost	203	-159.2	0.5	water	4	""	Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png	
+prop.cmb_life_ring_2	keyscene.cmb_marina	setPiece	A	reuse	NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost	251	-159.2	0.5	water	4	""	Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png	
+prop.cmb_life_ring_3	keyscene.cmb_marina	setPiece	A	reuse	NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost	253.4	-147.6	0.5	water	4	""	Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png	
+prop.cmb_life_ring_4	keyscene.cmb_marina	setPiece	A	reuse	NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost	205	-125	3.4	ground	4	""	Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png	
+prop.cmb_life_ring_5	keyscene.cmb_marina	setPiece	A	reuse	NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost	270	-125	3.4	ground	4	""	Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png	
+prop.cmb_dock_lamp_01	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	226.4	-134	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_02	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	206	-156.9	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_03	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	218	-156.9	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_04	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	232	-156.9	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_05	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	251.5	-156.9	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_06	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	253.4	-131	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_07	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	253.4	-144	0.5	water	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_08	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	190	-125	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_09	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	213	-125	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_10	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	238	-125	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_11	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	262	-125	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_dock_lamp_12	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	282	-125	3.4	ground	4	[0.3, 0.3, 3.5]		
+prop.cmb_gate_main	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	225	-141.2	3.4	ground	4	[1.4, 0.2, 2.1]	MarinaGeo security gate (marinaRig.js)	Q3
+prop.cmb_gate_east	keyscene.cmb_marina	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	252	-126.4	3.4	ground	4	[1.4, 0.2, 2.1]	MarinaGeo security gate (marinaRig.js)	Q3
+structure.cmb_breakwater_00	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	292.63	-172.02	3.6	ground	5	[7.85, 34.8]		
+structure.cmb_breakwater_01	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	285.9	-176.06	3.6	ground	5	[7.85, 34.8]		
+structure.cmb_breakwater_02	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	279.17	-180.1	3.6	ground	5	[7.85, 34.8]		
+structure.cmb_breakwater_03	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	271.97	-183.01	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_04	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	264.35	-184.91	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_05	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	256.73	-186.82	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_06	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	249.03	-188.13	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_07	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	241.19	-188.49	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_08	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	233.35	-188.85	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_09	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	225.58	-188.17	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_10	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	217.86	-186.72	3.6	ground	4	[7.85, 34.8]		
+structure.cmb_breakwater_head	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	214	-186	3.6	ground	2	[8, 8]		
+navmark.cmb_breakwater_light	keyscene.cmb_marina	navMark	other	reuse	nav marks (Art/Sprites/Utility/beacon.png)	215	-186	3.6	ground	4	""	Art/Sprites/Utility/beacon.png (look-rule check owed)	Q10
+structure.cmb_jetty_rubble_0	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	180.33	-126.0	3.33	ground	6	[8.03, 25.5]		
+structure.cmb_jetty_deck_0	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	180.33	-126.0	3.33	ground	4	[2.4, 8.03]		
+structure.cmb_jetty_rubble_1	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	181.0	-134.0	3.2	ground	6	[8.03, 25.5]		
+structure.cmb_jetty_deck_1	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	181.0	-134.0	3.2	ground	4	[2.4, 8.03]		
+structure.cmb_jetty_rubble_2	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	181.67	-142.0	3.07	ground	6	[8.03, 25.5]		
+structure.cmb_jetty_deck_2	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	181.67	-142.0	3.07	ground	4	[2.4, 8.03]		
+prop.cmb_no_wake_sign	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	182.4	-145	3.0	ground	4	[1.4, 0.2, 2.2]		
+structure.cmb_launch_ramp	keyscene.cmb_marina	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	166	-136	0.4	ground	4	[5, 44]		
+rock.cmb_point_ledge_1	keyscene.cmb_marina	rock	D	reuse	shore rock kit (docs/art/rigs/rock-px-kit), sandstone	293.74	-133.87	2.28	ground	4	""	rock-px-kit sandstone ledges (look-rule check owed)	
+rock.cmb_point_ledge_2	keyscene.cmb_marina	rock	D	reuse	shore rock kit (docs/art/rigs/rock-px-kit), sandstone	305.7	-138.27	4.64	ground	4	""	rock-px-kit sandstone ledges (look-rule check owed)	
+rock.cmb_point_ledge_3	keyscene.cmb_marina	rock	D	reuse	shore rock kit (docs/art/rigs/rock-px-kit), sandstone	318.23	-141.0	5.21	ground	4	""	rock-px-kit sandstone ledges (look-rule check owed)	
+rock.cmb_point_ledge_4	keyscene.cmb_marina	rock	D	reuse	shore rock kit (docs/art/rigs/rock-px-kit), sandstone	331.07	-141.0	4.61	ground	4	""	rock-px-kit sandstone ledges (look-rule check owed)	
+rock.cmb_point_ledge_5	keyscene.cmb_marina	rock	D	reuse	shore rock kit (docs/art/rigs/rock-px-kit), sandstone	343.73	-139.34	0.83	ground	4	""	rock-px-kit sandstone ledges (look-rule check owed)	
+structure.cmb_point_bank_1	keyscene.cmb_marina	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	300	-131	4.1	ground	4	[20, 1, 3]		Q6
+structure.cmb_point_bank_2	keyscene.cmb_marina	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	322	-134	5.27	ground	4	[20, 1, 3]		Q6
+structure.cmb_point_bank_3	keyscene.cmb_marina	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	344	-131	1.7	ground	4	[20, 1, 3]		Q6
+structure.cmb_marina_office	keyscene.cmb_marina_ashore	building	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	196	-112	3.4	ground	4	[14, 9]		
+prop.cmb_marina_name_board	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	196	-116.7	6.6	mount	4	""		
+prop.cmb_office_sign	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	192	-116.7	5.7	mount	4	""		
+prop.cmb_chandlery_sign	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	200.5	-116.7	5.7	mount	4	""		
+structure.cmb_marina_washrooms	keyscene.cmb_marina_ashore	building	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	185.8	-120.5	3.4	ground	4	[6, 5]		Q5
+prop.cmb_washrooms_sign	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	185.8	-123.1	5.6	mount	4	""		
+structure.cmb_marina_shed	keyscene.cmb_marina_ashore	building	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	248	-112	3.4	ground	4	[24, 14]		
+prop.cmb_shed_sign	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	248	-119.1	9.6	mount	4	""		
+prop.cmb_boat_cradle_1	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	266	-114	3.4	ground	4	[2.6, 7, 1.6]	candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)	
+prop.cmb_boat_cradle_2	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	272	-114	3.4	ground	4	[2.6, 7, 1.6]	candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)	
+prop.cmb_boat_cradle_3	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	278	-114	3.4	ground	4	[2.6, 7, 1.6]	candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)	
+prop.cmb_jack_stands_1	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	282.5	-109	3.4	ground	4	[2.2, 5, 1.2]		
+prop.cmb_jack_stands_2	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	282.5	-118	3.4	ground	4	[2.2, 5, 1.2]		
+prop.cmb_travel_lift	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	273	-121	3.4	ground	4	[7, 9, 9]		Q7
+boat.cmb_hauled_1	keyscene.cmb_marina_ashore	boat	other	reuse	NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)	266	-114	5.0	ground	4	""	Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC	Q7
+boat.cmb_hauled_2	keyscene.cmb_marina_ashore	boat	other	reuse	NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)	272	-114	5.0	ground	4	""	Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC	Q7
+boat.cmb_hauled_3	keyscene.cmb_marina_ashore	boat	other	reuse	NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)	278	-114	5.0	ground	4	""	Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC	Q7
+prop.cmb_car_park_lamp_1	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	206.5	-114	3.4	ground	4	[0.3, 0.3, 4.5]		
+prop.cmb_car_park_lamp_2	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	232.5	-114	3.4	ground	4	[0.3, 0.3, 4.5]		
+vehicle.cmb_marina_car_1	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	210	-110	3.4	ground	0	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
+vehicle.cmb_marina_car_2	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	216	-110	3.4	ground	0	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
+vehicle.cmb_marina_car_3	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	222	-118	3.4	ground	4	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
+vehicle.cmb_marina_car_4	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	228	-118	3.4	ground	4	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
+prop.cmb_picnic_table_1	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	240	-123	3.4	ground	4	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable	
+prop.cmb_picnic_table_2	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	256	-123	3.4	ground	4	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable	
+prop.cmb_bench_1	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	195	-124.2	3.4	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_bench_2	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	213	-124.2	3.4	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_flagpole	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	204	-118	3.4	ground	4	""		
+prop.cmb_bin_screen	keyscene.cmb_marina_ashore	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	204.5	-106	3.4	ground	4	""	MarinaGeo waste station (marinaRig.js)	
+prop.cmb_waste_oil_tank	keyscene.cmb_marina_ashore	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	285	-107.5	3.4	ground	4	""	MarinaGeo waste station (marinaRig.js)	
+structure.cmb_resort_lodge	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-58	6	ground	4	[64, 22]		
+structure.cmb_resort_dining_front	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	201	-69.3	6	mount	4	[16, 0.6, 4]		Q8
+prop.cmb_lodge_name_board	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-69.4	10.2	mount	4	""		
+prop.cmb_dining_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	201	-69.6	9.0	mount	4	""		
+structure.cmb_resort_cottage_1	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	298	-98	5.1	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_2	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	318	-84	5.95	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_3	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	300	-68	6	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_4	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	326	-54	6	ground	4	[9, 7]		Q8
+prop.cmb_terrace_table_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	200	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	200	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	220	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	220	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	230	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	230	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	250	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	250	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_lounger_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	204	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	214	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	236	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	246	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_planter_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	196	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	254	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_lawn_bench_1	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	206	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_lawn_bench_2	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_lawn_bench_3	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	244	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_croquet_set	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	160	-55	6.0	ground	4	[14, 8, 0.4]		
+structure.cmb_boardwalk_00	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	189.12	-63.04	5.95	ground	2	[1.8, 8.04]		
+structure.cmb_boardwalk_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	181.35	-65.11	5.93	ground	2	[1.8, 8.04]		
+structure.cmb_boardwalk_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	174.4	-68.8	5.88	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	168.05	-73.74	5.77	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	161.71	-78.67	5.67	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	155.85	-84.15	5.53	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	150.17	-89.83	5.35	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	144.48	-95.52	5.15	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	139.29	-101.62	4.91	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	134.46	-108.05	4.6	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	129.81	-114.56	4.12	ground	4	[1.8, 8.04]		
+structure.cmb_boardwalk_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	127.27	-122.19	3.13	ground	4	[1.8, 8.04]		
+structure.cmb_marina_steps	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	223	-93	5.01	ground	4	[1.8, 24]		
+prop.cmb_resort_path_lamp_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	184.09	-66.03	5.93	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	168.4	-75.49	5.73	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	154.14	-88.12	5.39	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	141.05	-101.94	4.85	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	130.57	-117.36	3.67	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	267.22	-74.15	5.8	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	286.69	-75.55	5.81	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	305.68	-71.14	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	321.46	-59.68	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	329.92	-76.1	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	319.91	-92.95	5.87	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_12	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	306.46	-103.2	5.13	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_gate_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	238.5	1.5	6.0	ground	0	[2.4, 0.4, 2.4]		Q1
+prop.cmb_resort_flagpole	keyscene.cmb_resort	setPiece	B	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	190	-74	6	ground	4	""		
+structure.cmb_clubhouse	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	240	62	6	ground	4	[34, 18]		
+prop.cmb_club_name_board	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	240	52.8	9.4	mount	4	""		
+prop.cmb_pro_shop_sign	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	230	52.8	8.4	mount	4	""		
+prop.cmb_club_gate_sign	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	226	16	6.0	ground	4	[2.4, 0.4, 2.4]		Q1
+structure.cmb_cart_shed	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	203	60	6.0	ground	6	[12, 6]		Q11
+vehicle.cmb_golf_cart_1	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	211.5	55.5	6.0	ground	6	[1.2, 2.4, 1.8]		
+vehicle.cmb_golf_cart_2	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	211.5	58.5	6.0	ground	6	[1.2, 2.4, 1.8]		
+vehicle.cmb_golf_cart_3	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	211.5	61.5	6.0	ground	2	[1.2, 2.4, 1.8]		
+vehicle.cmb_golf_cart_4	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	211.5	64.5	6.0	ground	4	[1.2, 2.4, 1.8]		
+vehicle.cmb_golf_cart_5	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	236	49	6.0	ground	4	[1.2, 2.4, 1.8]		
+vehicle.cmb_golf_cart_6	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	244	49	6.0	ground	4	[1.2, 2.4, 1.8]		
+prop.cmb_bag_rack	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	250	50.5	6.0	ground	4	[2.4, 0.6, 1.0]		
+prop.cmb_tee_markers_1	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	205	96	6.0	ground	2	[3, 0.3, 0.3]		
+prop.cmb_ball_washer_1	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	204.36	90.54	6.0	ground	2	[0.6, 0.4, 1.1]		
+prop.cmb_tee_bench_1	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	206.84	90.25	6.0	ground	2	[1.6, 0.6, 0.8]		
+prop.cmb_hole_sign_1	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	205.64	101.46	6.0	ground	2	[0.8, 0.2, 1.2]		
+prop.cmb_green_flag_18	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	290	95	6.0	ground	4	[0.6, 0.1, 2.3]		
+prop.cmb_bunker_edge_8	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	278	84	6.0	ground	4	[12, 12]		Q11
+prop.cmb_bunker_edge_9	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	300	106	6.0	ground	4	[10, 10]		Q11
+prop.cmb_club_drive_lamp_1	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	236	30	6.0	ground	4	[0.25, 0.25, 3.2]		
+prop.cmb_club_drive_lamp_2	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	236	44	6.0	ground	4	[0.25, 0.25, 3.2]		
+prop.cmb_tee_markers_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-125	118	6.0	ground	0	[3, 0.3, 0.3]		
+prop.cmb_ball_washer_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-130.48	118.49	6.0	ground	0	[0.6, 0.4, 1.1]		
+prop.cmb_tee_bench_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-130.7	116.0	6.0	ground	0	[1.6, 0.6, 0.8]		
+prop.cmb_hole_sign_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-119.52	117.51	6.0	ground	0	[0.8, 0.2, 1.2]		
+prop.cmb_green_flag_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-112	262	6.0	ground	4	[0.6, 0.1, 2.3]		
+prop.cmb_tee_markers_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-85	262	6.0	ground	6	[3, 0.3, 0.3]		
+prop.cmb_ball_washer_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-84.47	267.47	6.0	ground	6	[0.6, 0.4, 1.1]		
+prop.cmb_tee_bench_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-86.96	267.71	6.0	ground	6	[1.6, 0.6, 0.8]		
+prop.cmb_hole_sign_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-85.53	256.53	6.0	ground	6	[0.8, 0.2, 1.2]		
+prop.cmb_green_flag_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	330	252	6.0	ground	4	[0.6, 0.1, 2.3]		
+prop.cmb_tee_markers_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	352	236	6.0	ground	4	[3, 0.3, 0.3]		
+prop.cmb_ball_washer_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	357.45	235.27	6.0	ground	4	[0.6, 0.4, 1.1]		
+prop.cmb_tee_bench_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	357.78	237.74	6.0	ground	4	[1.6, 0.6, 0.8]		
+prop.cmb_hole_sign_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	346.55	236.73	6.0	ground	4	[0.8, 0.2, 1.2]		
+prop.cmb_green_flag_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	338	132	6.0	ground	4	[0.6, 0.1, 2.3]		
+prop.cmb_tee_markers_5	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	362	106	6.0	ground	6	[3, 0.3, 0.3]		
+prop.cmb_ball_washer_5	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	361.62	111.49	6.0	ground	6	[0.6, 0.4, 1.1]		
+prop.cmb_tee_bench_5	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	359.13	111.31	6.0	ground	6	[1.6, 0.6, 0.8]		
+prop.cmb_hole_sign_5	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	362.38	100.51	6.0	ground	6	[0.8, 0.2, 1.2]		
+prop.cmb_green_flag_1	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-95	102	6.0	ground	4	[0.6, 0.1, 2.3]		
+prop.cmb_bunker_edge_1	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-80	92	6.0	ground	4	[12, 12]		Q11
+prop.cmb_bunker_edge_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-104	114	6.0	ground	4	[10, 10]		Q11
+prop.cmb_bunker_edge_3	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	60	114	6.0	ground	4	[14, 14]		Q11
+prop.cmb_bunker_edge_4	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-96	270	6.0	ground	4	[10, 10]		Q11
+prop.cmb_bunker_edge_5	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	318	262	6.0	ground	4	[12, 12]		Q11
+prop.cmb_bunker_edge_6	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	346	248	6.0	ground	4	[10, 10]		Q11
+prop.cmb_bunker_edge_7	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	326	118	6.0	ground	4	[10, 10]		Q11
+structure.cmb_cart_bridge	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	45.42	133.49	4.26	ground	2	[2.6, 7]		
+structure.cmb_fairway_footbridge	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	44.0	106.0	4.07	ground	2	[1.6, 7]		
+prop.cmb_pond_bench_1	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	-96	228	4.44	ground	0	[1.6, 0.6, 0.8]		
+prop.cmb_pond_bench_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	340	158	5.58	ground	2	[1.6, 0.6, 0.8]		
+structure.cmb_beach_canteen	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	31	-240	6	ground	6	[6, 4]		
+prop.cmb_canteen_sign	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	34.1	-240	8.4	mount	6	""		
+structure.cmb_change_hut_1	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	32	-251	6	ground	6	[4, 3]		
+structure.cmb_change_hut_2	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	32	-256	6	ground	6	[4, 3]		
+structure.cmb_beach_stairs	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	45.5	-246	5.16	ground	6	[1.4, 9]		
+prop.cmb_lifeguard_chair	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	51	-238	3.8	ground	6	[1.4, 1.4, 2.8]		
+prop.cmb_beach_umbrella_1	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	51.5	-252	2.37	ground	4	[2, 2, 2]		
+prop.cmb_beach_towel_1	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	52.1	-253.4	2.0	ground	4	[0.8, 1.8]		
+prop.cmb_beach_umbrella_2	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	52	-258	1.65	ground	4	[2, 2, 2]		
+prop.cmb_beach_towel_2	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	52.6	-259.4	1.29	ground	4	[0.8, 1.8]		
+prop.cmb_beach_umbrella_3	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	51	-262	1.76	ground	4	[2, 2, 2]		
+prop.cmb_beach_towel_3	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	51.6	-263.4	1.39	ground	4	[0.8, 1.8]		
+prop.cmb_beach_umbrella_4	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	51.5	-231	4.22	ground	4	[2, 2, 2]		
+prop.cmb_beach_towel_4	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	52.1	-232.4	3.87	ground	4	[0.8, 1.8]		
+prop.cmb_dune_fence_1	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	43.45	-266.68	4.53	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_2	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	42.34	-260.05	5.29	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_3	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	41.71	-253.36	5.74	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_4	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	42.57	-238.98	5.99	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_5	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	43.7	-232.93	5.99	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_6	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	44.83	-226.89	5.98	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_7	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	46.27	-220.91	5.96	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_8	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	47.76	-214.95	5.93	ground	2	[6, 0.1, 1.2]		
+prop.cmb_dune_fence_9	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	49.25	-208.98	5.87	ground	2	[6, 0.1, 1.2]		
+prop.cmb_swim_buoy_1	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-266	0	water	4	[0.5, 0.5, 0.4]		
+prop.cmb_swim_buoy_2	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-258	0	water	4	[0.5, 0.5, 0.4]		
+prop.cmb_swim_buoy_3	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-250	0	water	4	[0.5, 0.5, 0.4]		
+prop.cmb_swim_buoy_4	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-242	0	water	4	[0.5, 0.5, 0.4]		
+prop.cmb_swim_buoy_5	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-234	0	water	4	[0.5, 0.5, 0.4]		
+prop.cmb_swim_buoy_6	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)	72	-226	0	water	4	[0.5, 0.5, 0.4]		
+structure.cmb_house_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-120	-80	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-110.5	-80	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_1	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-117.8	-56	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
+prop.cmb_front_fence_1	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-124	-73.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_1	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-120	-71	6.0	ground	0	""		Q12
+structure.cmb_house_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-70	-64	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-60.5	-64	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_2	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-67.8	-43	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
+prop.cmb_front_fence_2	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-74	-57.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_2	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-70	-55	6.0	ground	0	""		Q12
+structure.cmb_house_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-40	-16	6	ground	4	[10, 8]		Q2
+structure.cmb_garage_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-30.5	-16	6	ground	4	[5, 7]		Q2
+prop.cmb_mailbox_3	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-37.8	-38	6.0	ground	0	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
+prop.cmb_front_fence_3	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-44	-22.5	6.0	ground	4	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_3	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-40	-25	6.0	ground	4	""		Q12
+structure.cmb_house_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-10	-58	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-0.5	-58	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_4	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-7.8	-34.5	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
+prop.cmb_front_fence_4	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-14	-51.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_4	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-10	-49	6.0	ground	0	""		Q12
+structure.cmb_house_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	20	-12	6	ground	4	[10, 8]		Q2
+structure.cmb_garage_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	29.5	-12	6	ground	4	[5, 7]		Q2
+prop.cmb_mailbox_5	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	22.2	-32	6.0	ground	0	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
+prop.cmb_front_fence_5	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	16	-18.5	6.0	ground	4	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_5	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	20	-21	6.0	ground	4	""		Q12
+structure.cmb_hall	keyscene.cmb_village	building	none	missing	none	-150	-50	6	ground	4	[22, 12]		Q13
+structure.cmb_church	keyscene.cmb_village	building	none	missing	none	-98	-30	6	ground	4	[10, 18]		Q13
+prop.cmb_street_lamp_01	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-174.79	-80.21	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_street_lamp_02	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-132.31	-55.0	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_street_lamp_03	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-85.42	-40.48	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_street_lamp_04	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-37.65	-32.14	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_street_lamp_05	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	10.61	-27.11	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+road.cmb_rocky_point_road	keyscene.cmb_village	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-80	-46	6	ground	6	[5.8, 600]		
+road.cmb_fork_y	keyscene.cmb_fork	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-200.3	-110	6	ground	0	[24, 24]		
+structure.cmb_store	keyscene.cmb_fork	building	none	missing	none	-180	-122	6	ground	2	[16, 10]		Q13
+prop.cmb_store_pump_1	keyscene.cmb_fork	setPiece	other	reuse	GasStation iso (docs/art/rigs/gas-station-rig)	-193	-119	6	ground	2	""	Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)	
+prop.cmb_store_pump_2	keyscene.cmb_fork	setPiece	other	reuse	GasStation iso (docs/art/rigs/gas-station-rig)	-193	-125	6	ground	2	""	Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)	
+prop.cmb_fork_sign	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-195	-101	6	ground	4	[1.8, 0.2, 2.2]		Q1
+prop.cmb_fork_stop_sign	keyscene.cmb_fork	setPiece	other	reuse	NineMileCreek FuelStop stopSign	-196	-104	6	ground	3	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_stopSign.png	
+prop.cmb_fork_lamp_1	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-205.5	-112	6	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_fork_lamp_2	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-193	-129	6	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_south_farm_mailbox	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-203	-147.5	6	ground	6	""	candidate: NineMileCreek/Shore mailbox	
+prop.cmb_south_farm_gate	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-212	-150	6	ground	6	[3.5, 0.2, 1.3]		
+road.cmb_south_farm_lane	keyscene.cmb_fork	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-228	-150	6	ground	2	[3.5, 58]		
+structure.cmb_route_house_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-172	-232	6	ground	2	[10, 8]		Q2
+structure.cmb_route_garage_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-172	-241.5	6	ground	2	[7, 5]		Q2
+prop.cmb_route_mailbox_1	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-189.54	-230	6.0	ground	2	""	candidate: NineMileCreek/Shore mailbox	
+structure.cmb_route_house_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-222	-198	6	ground	6	[10, 8]		Q2
+structure.cmb_route_garage_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-222	-207.5	6	ground	6	[7, 5]		Q2
+prop.cmb_route_mailbox_2	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-198.48	-196	6.0	ground	6	""	candidate: NineMileCreek/Shore mailbox	
+plant.cmb_route_west_1	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-200.92	-241.24	6.0	ground	6	[2, 69.5]		
+plant.cmb_route_west_2	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-208.88	-160.55	6.0	ground	6	[2, 35.1]		
+road.cmb_route_91	keyscene.cmb_route_91	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-193	-220	6	ground	0	[5.8, 170]		
