@@ -35,7 +35,6 @@ namespace HiddenHarbours.Tests.PlayMode
         bool _capturing;
         Behaviour _lens;
         int _refX, _refY;
-        object _crop;
         bool _lensEnabled;
         IRelationshipService _previousRelationships;
         bool _swappedRelationships;
@@ -94,7 +93,6 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_lens);
             _refX = Read<int>("refResolutionX");
             _refY = Read<int>("refResolutionY");
-            _crop = Read<object>("cropFrame");
             _lensEnabled = _lens.enabled;
 
             if (survey != null)
@@ -363,8 +361,13 @@ namespace HiddenHarbours.Tests.PlayMode
             int referenceHeight = Mathf.RoundToInt(GameLensHalfHeight * 2f * widen * Read<int>("assetsPPU"));
             Write("refResolutionY", referenceHeight);
             Write("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
-            Write("cropFrame", System.Enum.Parse(_crop.GetType(), "Letterbox"));
-            _lens.enabled = true;
+            // No crop: the lens stays as the game ships it, so the figures keep their pixel grid. A survey view
+            // taller than the plate holds at one pixel a texel would be narrowed by that lens, so for those the
+            // lens steps aside and the camera takes the asked-for height directly.
+            bool tallerThanPlate = referenceHeight > _stage.Height;
+            _lens.enabled = !tallerThanPlate;
+            if (tallerThanPlate)
+                _stage.Camera.orthographicSize = referenceHeight * 0.5f / Read<int>("assetsPPU");
             Time.timeScale = 1f;
             yield return null;
             yield return null;
@@ -430,7 +433,6 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 Write("refResolutionX", _refX);
                 Write("refResolutionY", _refY);
-                Write("cropFrame", _crop);
                 _lens.enabled = _lensEnabled;
                 _lens = null;
             }
