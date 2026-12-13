@@ -1,0 +1,65 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
+  "kind": "haulout",
+  "label": "ways lobster standard open northumberland",
+  "body": "ways_lobster_standard_open_northumberland",
+  "sidecar": "ways_lobster_standard_open_northumberland.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "ways_lobster_standard_open_northumberland": {
+        "W": 1074,
+        "H": 764,
+        "pivot": {
+          "x": 537,
+          "y": 382
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {
+    "travel": {
+      "delta": [
+        0,
+        -12.783748416156685,
+        0
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=travel"
+    }
+  }
+}

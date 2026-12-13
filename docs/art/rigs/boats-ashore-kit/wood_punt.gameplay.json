@@ -1,7 +1,7 @@
 {
   "rig": "ashore.rig.js",
   "exportSymbol": "BoatsAshoreIso",
-  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
   "kind": "haulout",
   "label": "wood punt",
   "id": "yard.wood_punt",

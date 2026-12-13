@@ -1,0 +1,78 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
+  "kind": "towed_bodies",
+  "label": "hydraulic lobster offshore hardtop fundy",
+  "body": "hydraulic_lobster_offshore_hardtop_fundy",
+  "sidecar": "hydraulic_lobster_offshore_hardtop_fundy.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "hydraulic_lobster_offshore_hardtop_fundy": {
+        "W": 492,
+        "H": 392,
+        "pivot": {
+          "x": 246,
+          "y": 196
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {
+    "port": {
+      "delta": [
+        -0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=port"
+    },
+    "starboard": {
+      "delta": [
+        0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=starboard"
+    }
+  }
+}

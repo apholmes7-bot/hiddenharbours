@@ -31,13 +31,18 @@ module.exports=function audit(V,records){
       assert(p.gap>=0&&p.gap<=.01)
     }
     if(r.release){
-      const a=r.release
-      assert(a.depth>=r.states.bunks_awash.depth)
-      assert(near(a.effectiveArea*a.draft*1025,a.kg))
-      for(const state of Object.values(r.states)){
-        assert.equal(state.stop,state.depth>=r.driverLimit)
-        assert(near(state.fromCrestAtHigh*.15-.4,state.depth))
+      for(const p of [...Object.values(r.profiles),r.stockLaunch]){
+        const a=p.release,q=p.slip
+        assert(a.depth>=p.states.bunks_awash.depth)
+        assert(near(a.effectiveArea*a.draft*1025,a.kg))
+        for(const state of [...Object.values(p.states),a]){
+          assert.equal(state.stop,state.depth>=p.driverLimit)
+          assert(near(state.fromCrestAtHigh*q.grade+q.high-q.crest,state.depth))
+        }
       }
+      const v=r.profiles.village.release,l=r.profiles.launch.release
+      assert(v.rear>0&&!v.possibleAtHigh)
+      assert(l.rear<0&&l.exhaust<0&&l.possibleAtHigh&&l.possibleAtLow)
     }
     if(body==='washer'||body==='jack_dolly'||body.startsWith('hydraulic_')){
       for(const f of F.filter(f=>f.mat==='rubber'&&f.v.length>=12))assert(near(bounds([f]).lo[2],0))

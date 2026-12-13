@@ -1,0 +1,62 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
+  "kind": "towed_bodies",
+  "label": "extension tandem bowrider",
+  "id": "yard.extension_tandem_bowrider",
+  "kg": 32,
+  "hulls": [
+    "boat.bowrider"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      0.7,
+      0,
+      0
+    ],
+    "socket": [
+      0,
+      0,
+      0.55
+    ],
+    "ball": [
+      0,
+      2.25,
+      0.55
+    ]
+  },
+  "axes": {},
+  "parent": "vehiclemesh.trailer_tandem_bowrider",
+  "enabled": false,
+  "reach": 2.25,
+  "size": [
+    0.21,
+    2.25,
+    0.14000000000000007
+  ],
+  "fresh": [
+    "galv",
+    "teal",
+    "iron"
+  ],
+  "aged": [
+    "galv",
+    "rust",
+    "iron"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 158,
+      "H": 138,
+      "pivot": {
+        "x": 79,
+        "y": 69
+      },
+      "defaultElev": 40
+    }
+  }
+}

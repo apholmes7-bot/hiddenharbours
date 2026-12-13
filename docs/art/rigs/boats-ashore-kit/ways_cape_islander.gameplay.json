@@ -1,7 +1,7 @@
 {
   "rig": "ashore.rig.js",
   "exportSymbol": "BoatsAshoreIso",
-  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
   "kind": "haulout",
   "label": "ways cape islander",
   "id": "yard.ways_cape_islander",
@@ -142,7 +142,7 @@
     "travel": {
       "delta": [
         0,
-        -12.225748416156684,
+        -12.692335908341363,
         0
       ],
       "rest": 0,
@@ -165,9 +165,9 @@
   "margin": 0.9530000000000002,
   "rail": {
     "gauge": 3.024,
-    "run": 20.223748416156685,
-    "grade": 0.15,
-    "travel": 12.225748416156684,
+    "run": 20.690335908341364,
+    "grade": 0.265,
+    "travel": 12.692335908341363,
     "head": 6.966000000000001,
     "topFromCrest": 3.999
   },
@@ -182,7 +182,7 @@
       3.999,
       0.47
     ],
-    "paidOutPerUnit": 12.225748416156684
+    "paidOutPerUnit": 12.692335908341363
   },
   "size": [
     3.2640000000000002,
@@ -207,11 +207,11 @@
     "units": "m",
     "axes": "+x starboard +y bow/uphill +z up",
     "cell": {
-      "W": 1056,
-      "H": 740,
+      "W": 1086,
+      "H": 760,
       "pivot": {
-        "x": 528,
-        "y": 370
+        "x": 543,
+        "y": 380
       },
       "defaultElev": 40
     }

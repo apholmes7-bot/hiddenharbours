@@ -93,6 +93,7 @@ function band(g,h){
   }
   return {faces,mats:{...g.mats,water:{ramp:[teal.ramp.at(-1)]}}}
 }
+const {profiles,launchAt,assign,auditFleet}=require('./routes.cjs')
 const defs={}
 for(const file of fs.readdirSync(project+'/Data/Boats').filter(k=>k.endsWith('.asset'))){
   const raw=read(project+'/Data/Boats/'+file),field=k=>raw.match(new RegExp('  '+k+': (\\S+)'))?.[1]
@@ -108,7 +109,7 @@ function launch(){
     const trailer={faces:V.mesh({body,tow:'dually'}),mats:V.makeMats(V.resolve({body}))}
     const shift=[0,dy,0],origin=[0,0,Z]
     begin('launch_'+body,2,[B.kind],'towed_bodies')
-    rec.slip={grade:.15,run:20,crest:2.2,toe:-.8,low:0,high:1.8};rec.parent=T.id;rec.tow={key:'dually',offset:shift,enabled:false,hitch:truck.pos,source:truck.sidePath}
+    rec.parent=T.id;rec.tow={key:'dually',offset:shift,enabled:false,hitch:truck.pos,source:truck.sidePath}
     rec.trailerKg=T.tare;rec.boatOrigin=origin
     const Y=T.l/2+.29,H=Z+.46
     const bow=B.faces.flatMap(f=>f.v).filter(([x,y,z])=>Math.abs(x)<.12&&z<.72&&z>.22).sort((a,b)=>b[1]-a[1])[0]
@@ -129,31 +130,48 @@ function launch(){
       const wheel=trailer.faces.filter(f=>f.axis==='wheel'+side+(i+1))
       assert(Math.abs(bounds(wheel).lo[2])<1e-6)
     })
-    const depth=(y,z)=>(y-A)*sin+z*cos
-    const highest=Math.max(...rec.contacts.map(p=>depth(p.y+p.l/2,p.z+(p.roller?.07:0))))
-    const area=D.kg/(1025*D.draft)
-    rec.release={kg:D.kg,draft:D.draft,effectiveArea:area,depth:depth(0,Z)+D.draft}
-    assert(Math.abs((rec.release.depth-depth(0,Z))*area*1025-D.kg)<.001)
-    rec.states={}
     const gear=check()
-    const rig=[move(trailer,[0,0,0],incline),move(B,origin,incline),move(gear,[0,0,0],incline)]
-    const rows=headings(rig),vehicle=move(truck,shift,incline)
-    rec.driverLimit=Math.min(depth(dy-2.12,0),depth(dy-3.30,.222))
-    rec.release.fromCrestAtHigh=(.4+rec.release.depth)/.15
-    rec.release.withinRunAtHigh=rec.release.fromCrestAtHigh<=20
-    rec.release.stop=rec.release.depth>=rec.driverLimit
-    for(const [state,d] of Object.entries({dry:0,hubs_wet:T.radius*cos-.045,axle_under:T.radius*cos+.065,bunks_awash:highest})){
-      const water=d+A*sin,rear=d-depth(dy-2.12,0),exhaust=d-depth(dy-3.30,.222)
-      rec.states[state]={fromCrestAtLow:(2.2+d)/.15,fromCrestAtHigh:(.4+d)/.15,depth:d,water,atCentre:water/cos,aboveKeel:water/cos-Z,rear,exhaust,stop:rear>=0||exhaust>=0,axles:T.axles.map(y=>d-depth(y,T.radius))}
-      rows.push([tile(state.replaceAll('_',' ')+' / '+d.toFixed(2)+' M',[...rig.map(g=>band(g,water)),vehicle],2),tile('BOW / '+(rear>=0?'STOP':'DRY TYRES'),rig.map(g=>band(g,water)),7)])
+    const village=launchAt(profiles.village,T,D,dy)
+    const stock=launchAt(profiles.launch,T,D,dy)
+    const reach=body==='tandem_bowrider'?2.25:body==='tandem_go_fast'?1.25:0
+    const improved=launchAt(profiles.launch,T,D,dy,reach)
+    Object.assign(rec,village,{profiles:{village,launch:improved},stockLaunch:stock,unlock:'later'})
+    const rows=headings([move(trailer,undefined,incline),move(B,origin,incline),move(gear,undefined,incline)])
+    const addition=rec
+    if(reach){
+      begin('extension_'+body,Math.round(14*reach),[B.kind],'towed_bodies')
+      rec.parent=T.id;rec.enabled=false;rec.reach=reach
+      addition.extensionBody=key
+      s.points={work:[.7,0,0],socket:[0,0,.55],ball:[0,reach,.55]}
+      rec.points=s.points
+      box(0,reach/2,.55,.11,reach,.105,'galv')
+      for(const y of [.10,reach-.10]){
+        box(0,y,.55,.14,.19,.14,'teal')
+        bar([-.105,y,.56],[.105,y,.56],.024,'iron')
+      }
+      const ext=check()
+      sheet(key,headings(ext))
+      key='launch_'+body
     }
-    sheet(key,rows)
+    for(const [name,p] of Object.entries(addition.profiles)){
+      const c=1/Math.hypot(1,p.slip.grade),u=c*p.slip.grade
+      const tilt=([x,y,z])=>[x,y*c-z*u,y*u+z*c]
+      const rig=[move(trailer,undefined,tilt),move(B,origin,tilt),move(gear,undefined,tilt)]
+      if(p.extension)rig.push(move(built(addition.extensionBody),[0,T.pin,0],tilt))
+      const vehicle=move(truck,[0,dy+p.extension,0],tilt)
+      for(const [state,v] of Object.entries({...p.states,release:p.release})){
+        const marked=rig.map(g=>band(g,v.water))
+        const label=name+' / '+state.replaceAll('_',' ')+' / '+v.depth.toFixed(2)+' M'
+        rows.push([tile(label,[...marked,vehicle],2),tile(v.stop?'STOP':p.extension?'DRY / EXTENSION':'DRY TYRES',marked,7)])
+      }
+    }
+    sheet('launch_'+body,rows)
   }
  }
 }
 launch()
 const {load,extras}=require('./fleet.cjs')
-for(const [id,kg] of Object.entries(extras))defs['boat.'+id]={id:'boat.'+id,kg,study:true}
+for(const [id,kg] of Object.entries(extras))defs['hull.'+id]={id:'hull.'+id,kg,study:true}
 function supportPlan(D,g){
   // Swap horizontal axes so the same triangle clip can measure a transverse slope.
   const F=g.faces.map(f=>({v:f.v.map(([x,y,z])=>[y,x,z])}))
@@ -228,6 +246,7 @@ function set(D,g,P,mode){
 const fleet=new Map()
 for(const D of Object.values(defs)){
  const g=load(D),P=supportPlan(D,g)
+ D.ashore=assign(D,P)
  fleet.set(D.id.slice(5),{D,g,P})
  {
    console.log(D.id)
@@ -238,11 +257,13 @@ for(const D of Object.values(defs)){
 emit('fleet.json',json(defs))
 // The rail plane is the local horizontal. Rotate the complete group once.
 function carriage({D,g,P}){
+  const {grade}=profiles[D.ashore.profile],cos=1/Math.hypot(1,grade),sin=cos*grade
+  const incline=([x,y,z])=>[x,y*cos-z*sin,y*sin+z*cos]
   const gauge=Math.max(1.5,Math.min(D.beam*.72,9)),L=D.L,run=20/cos
   const y=L*.31,travel=run-2*y,head=L*.54
   begin('ways_'+D.id.slice(5),Math.round(115*L),[D.id])
   verify(D,g,P)
-  rec.rail={gauge,run,grade:.15,travel,head,topFromCrest:y}
+  rec.rail={gauge,run,grade,travel,head,topFromCrest:y}
   s.cable=rec.cable={from:[0,head,.47],to:[0,y,.47],paidOutPerUnit:travel}
   s.points.work=[.8,head,0]
   box(0,head,.11,1,1,.22,'iron')
@@ -289,12 +310,13 @@ function carriage({D,g,P}){
   }
   sheet(key,rows)
 }
-for(const id of ['lobster_boat','cape_islander','lobster_inshore_open_fundy'])carriage(fleet.get(id))
+const service=[...fleet.values()].filter(item=>item.D.ashore.method==='village_service')
+for(const item of service)carriage(item)
 function hydraulic({D,g,P}){
   const L=D.L,B=D.beam,X=B*.42,Y=L*.41
   begin('hydraulic_'+D.id.slice(5),Math.round(175*L),[D.id],'towed_bodies')
   verify(D,g,P)
-  rec.coupling={type:'drawbar_pin',pos:[0,Y+1.4,.53],enabled:false}
+  rec.coupling={type:'drawbar_pin',pos:[0,Y+1.4,.4],vehicle:'tractor',enabled:false}
   s.points.pin=rec.coupling.pos
   s.points.work=[X+.7,Y,0]
   for(const side of sides){
@@ -324,7 +346,7 @@ function hydraulic({D,g,P}){
     box(0,p.y,.34,2*X,.16,.14)
     blocks(p,.41)
   }
-  bar([0,Y+1.35,.53],[0,Y+1.5,.53],.085,'iron')
+  bar([0,Y+1.35,.4],[0,Y+1.5,.4],.085,'iron')
   box(X,Y-.24,.62,.38,.57,.34,'red')
   for(const y of [Y-.36,Y-.23])bar([X,y,.79],[X+.055,y,.92],.024,'iron')
   for(const p of P.rests.filter(p=>p.x)){
@@ -337,9 +359,13 @@ function hydraulic({D,g,P}){
   }
   const gear=check()
   assert(Math.abs(bounds(gear.faces).lo[2])<1e-8)
-  sheet(key,[...headings(gear),[tile('OPEN',[model({port:1,starboard:1})]),tile('CLOSED',[gear,move(g,rec.origin)],2)]])
+  const tractor=tow('tractor'),delta=s.points.pin.map((x,i)=>x-tractor.pos[i])
+  assert(tractor.type==='drawbar_pin'&&delta[2]===0)
+  rec.coupling.source=tractor.sidePath;rec.coupling.offset=delta
+  const row=[tile('PAID SERVICE / YARD MOVE',[gear,move(g,rec.origin),move(tractor,delta)],2)]
+  sheet(key,[...headings(gear),row,[tile('OPEN',[model({port:1,starboard:1})]),tile('CLOSED',[gear,move(g,rec.origin)],2)]])
 }
-for(const id of ['lobster_boat','cape_islander','lobster_inshore_open_fundy'])hydraulic(fleet.get(id))
+for(const item of service)hydraulic(item)
 function built(name,o={}){
   return {faces:yard({[name]:bodies[name]},mats,raster).build(o),mats}
 }
@@ -456,4 +482,5 @@ function scene(){
   pieces()
   scene()
 }
+auditFleet(defs,records)
 require('./publish.cjs')({bodies,records,emit,json,mats,yard,raster})
