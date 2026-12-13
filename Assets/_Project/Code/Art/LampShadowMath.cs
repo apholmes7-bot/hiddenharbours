@@ -75,6 +75,23 @@ namespace HiddenHarbours.Art
                                          lengthAtNoon, lengthAtHorizon, maxLength);
 
         /// <summary>
+        /// The length cap for one lamp: <paramref name="indoorMaxLength"/> for a lamp inside a room, else
+        /// the outdoor <paramref name="maxLength"/> (the smaller of the two wins indoors, so the indoor cap
+        /// can only shorten).
+        ///
+        /// <para><b>Why indoors is capped apart</b> (recording, 2026-12-13: thin dark diagonal streaks
+        /// across the barroom at night). A room's lamps hang at about 2 m on the walls, at about the height
+        /// of the people near them, and a sconce lights figures a couple of metres ALONG its wall, nearly
+        /// abeam. The ground-shear model then lays a seated figure's silhouette over sideways by up to two
+        /// of its own heights while keeping its full height on screen: a body-wide sliver running up the
+        /// back wall and across the booths, which reads as a scratch, not a shadow. The outdoor cap is
+        /// there for a searchlight raking a distant piling; a room needs the short shadow at the feet that
+        /// a low lamp in a small room actually gives.</para>
+        /// </summary>
+        public static float MaxLengthFor(bool indoor, float maxLength, float indoorMaxLength)
+            => indoor ? Mathf.Min(Mathf.Max(maxLength, 0f), Mathf.Max(indoorMaxLength, 0f)) : Mathf.Max(maxLength, 0f);
+
+        /// <summary>
         /// Bound the shear length so the shear stays INVERTIBLE. The map's vertical scale is
         /// <c>1 + dir.y × L</c>; a shadow thrown down the screen (<c>dir.y &lt; 0</c>) compresses the
         /// silhouette, and past zero it folds inside out. The length is capped so that scale never

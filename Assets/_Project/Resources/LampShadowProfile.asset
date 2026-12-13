@@ -42,6 +42,7 @@ MonoBehaviour:
   _lengthAtNoon: 0.35
   _lengthAtHorizon: 5
   _maxLength: 7
+  _indoorMaxLength: 0.6
   _minLampHeightMeters: 0.5
   _minShearDenominator: 0.2
   _pixelSnap: 1

@@ -178,6 +178,11 @@ namespace HiddenHarbours.Art
                  "whole harbour.")]
         [Min(0f)] [SerializeField] private float _maxLength = 7f;
 
+        [Tooltip("The cap for a lamp INSIDE a room (× the caster's height). Wall sconces hang at about the " +
+                 "height of the people beside them, so the outdoor cap lays a seated figure over into a " +
+                 "thin streak across the walls and booths; indoors the shadow stays short at the feet.")]
+        [Min(0f)] [SerializeField] private float _indoorMaxLength = 0.6f;
+
         [Tooltip("The lowest a lamp is ever treated as sitting above the ground its casters stand on " +
                  "(metres). A lamp that declares no height, or one declared at ground level, is floored " +
                  "here so its rake stays bounded.")]
@@ -254,6 +259,8 @@ namespace HiddenHarbours.Art
         public float LengthAtNoon { get => _lengthAtNoon; set => _lengthAtNoon = Mathf.Max(0f, value); }
         public float LengthAtHorizon { get => _lengthAtHorizon; set => _lengthAtHorizon = Mathf.Max(0f, value); }
         public float MaxLength { get => _maxLength; set => _maxLength = Mathf.Max(0f, value); }
+        /// <summary>The length cap for a lamp inside a room (× height); see <see cref="LampShadowMath.MaxLengthFor"/>.</summary>
+        public float IndoorMaxLength { get => _indoorMaxLength; set => _indoorMaxLength = Mathf.Max(0f, value); }
         public float MinLampHeightMeters { get => _minLampHeightMeters; set => _minLampHeightMeters = Mathf.Max(0.05f, value); }
         public float MinShearDenominator { get => _minShearDenominator; set => _minShearDenominator = Mathf.Clamp(value, 0.05f, 1f); }
         public bool PixelSnap { get => _pixelSnap; set => _pixelSnap = value; }
