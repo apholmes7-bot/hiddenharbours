@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.2
+      value: 0.18
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.8
-      value: 0.2
+      value: 0.18
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0.2
+      value: 0.18
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
   _warmKeyBeforeSunsetHours: 3.4285715
   _nightBlendHours: 2
   _sunsetGlowTint: {r: 1, g: 0.62, b: 0.52, a: 1}
-  _sunsetGlowStrength: 0.4
+  _sunsetGlowStrength: 0.6
   _sunsetGlowLeadHours: 2
   _shadowSouthBias: 0.2
   _shadowNoonLift: 0.9
