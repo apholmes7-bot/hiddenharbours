@@ -38,9 +38,10 @@ namespace HiddenHarbours.Art
                  "Moves colour timing without moving the sun's sunrise or sunset.")]
         [SerializeField, Min(0f)] private float _warmKeyBeforeSunsetHours = DefaultWarmKeyBeforeSunsetHours;
 
-        // The warm key holds through the summer evening and only sinks into night blue over the last hour
-        // before NightHour; a blend spanning the whole warm-to-night stretch made 19:00-21:00 a dark red.
-        public const float DefaultNightBlendHours = 1f;
+        // The warm key holds through the summer evening and only sinks toward the slate dusk key over the last
+        // two hours before NightHour; a blend spanning the whole warm-to-night stretch made 19:00-21:00 a dark
+        // red, and a one-hour blend left 21:00 a maroon over grass and road.
+        public const float DefaultNightBlendHours = 2f;
 
         [Tooltip("Hours before NightHour over which the day tint sinks from the warm sunset key into the " +
                  "night blue. Before that the warm key holds. A value at or above the gap between the warm " +
@@ -49,9 +50,10 @@ namespace HiddenHarbours.Art
 
         // The sunset glow (owner, 2026-11-21: a clear evening must read as a SUNSET). The golden hold above keeps
         // 18:00-20:00 a golden evening; the glow then warms the light toward red-rose as the sun meets the sea and
-        // lets it go again by NightHour, so the last hour before dark is the sunset and not a khaki haze.
-        public static readonly Color DefaultSunsetGlowTint = new Color(1.00f, 0.50f, 0.45f, 1f);
-        public const float DefaultSunsetGlowStrength = 1f;
+        // lets it go again by NightHour, so the last hour before dark is the sunset and not a khaki haze. A soft
+        // rose (not the old full-strength red) so 21:00 keeps its green and does not turn the grass maroon.
+        public static readonly Color DefaultSunsetGlowTint = new Color(1.00f, 0.62f, 0.52f, 1f);
+        public const float DefaultSunsetGlowStrength = 0.6f;
         public const float DefaultSunsetGlowLeadHours = 2f;
 
         [Header("Sunset glow (the light reddens as the sun meets the sea)")]
@@ -166,14 +168,14 @@ namespace HiddenHarbours.Art
                 // NOTE: Unity Gradient allows a MAXIMUM of 8 colour keys. Keep this at <= 8.
                 colorKeys = new[]
                 {
-                    new GradientColorKey(new Color(0.12f, 0.16f, 0.34f), 0.00f), // deep night blue
+                    new GradientColorKey(new Color(0.15f, 0.18f, 0.27f), 0.00f), // deep slate night
                     new GradientColorKey(new Color(0.18f, 0.22f, 0.40f), 0.20f), // pre-dawn
                     new GradientColorKey(new Color(0.95f, 0.66f, 0.45f), 0.25f), // warm low sunrise
                     new GradientColorKey(new Color(1.00f, 0.98f, 0.95f), 0.32f), // bright neutral morning
                     new GradientColorKey(new Color(0.98f, 1.00f, 1.00f), 0.70f), // cool bright noon
                     new GradientColorKey(new Color(1.00f, 0.75f, 0.56f), 0.75f), // golden-rose sunset
-                    new GradientColorKey(new Color(0.12f, 0.16f, 0.34f), 0.80f), // dusk purple
-                    new GradientColorKey(new Color(0.12f, 0.16f, 0.34f), 1.00f), // back to night blue
+                    new GradientColorKey(new Color(0.36f, 0.40f, 0.52f), 0.80f), // slate-blue dusk
+                    new GradientColorKey(new Color(0.15f, 0.18f, 0.27f), 1.00f), // back to slate night
                 },
                 alphaKeys = new[]
                 {
@@ -189,7 +191,7 @@ namespace HiddenHarbours.Art
                 new Keyframe(0.25f, 0.65f),
                 new Keyframe(0.32f, 1.00f),
                 new Keyframe(0.70f, 1.00f),
-                new Keyframe(0.75f, 0.55f),
+                new Keyframe(0.75f, 0.60f),
                 new Keyframe(0.80f, 0.18f),
                 new Keyframe(1.00f, 0.18f));
 
