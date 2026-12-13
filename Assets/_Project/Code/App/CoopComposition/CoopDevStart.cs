@@ -31,6 +31,7 @@ namespace HiddenHarbours.CoopSpike
         private CoopLaunchOptions _options;
         private Vector2 _berth;
         private bool _placed;
+        private bool _placing;
         private bool _closing;
         private float _joinDeadline;
         public bool Ready { get; private set; }
@@ -283,7 +284,7 @@ namespace HiddenHarbours.CoopSpike
                 replica.BindLocal(_boat.transform, _player.transform,
                     () => _boat.Hull != null ? _boat.Hull.Id : string.Empty,
                     () => string.Empty); // the player's own look is not sent in this trial
-                if (!_placed) { _placed = true; StartCoroutine(TakePlace(replica)); }
+                if (!_placed && !_placing) { _placing = true; StartCoroutine(TakePlace(replica)); }
             }
         }
 
@@ -291,18 +292,26 @@ namespace HiddenHarbours.CoopSpike
         // move this participant's own boat there once.
         private IEnumerator TakePlace(CoopBoatReplica replica)
         {
-            float end = Time.realtimeSinceStartup + _settings.JoinTimeoutSeconds;
-            while (replica != null && replica.Slot.Value == CoopSlots.None && Time.realtimeSinceStartup < end)
-                yield return null;
-            if (replica == null || replica.Slot.Value == CoopSlots.None)
+            var place = new CoopStartingPlace();
+            try
             {
-                Debug.LogWarning("[Coop] The host gave no starting place; staying at the berth.");
-                yield break;
+                while (!place.Finished)
+                {
+                    bool available = _manager != null && _manager.IsConnectedClient &&
+                        replica != null && replica.IsSpawned && replica.IsOwner && _boat != null;
+                    int assigned = replica != null ? replica.Slot.Value : CoopSlots.None;
+                    if (place.TryTake(available, assigned, _settings.Capacity))
+                    {
+                        PlaceBoat(_boat, _berth + _settings.OffsetFor(place.Slot));
+                        LocalSlot = place.Slot;
+                        _placed = true;
+                        replica.Jump(_boat.transform.position, _boat.transform.rotation);
+                        Debug.Log($"[Coop] Participant {replica.OwnerClientId} takes starting place {LocalSlot}.");
+                    }
+                    if (!place.Finished) yield return null;
+                }
             }
-            LocalSlot = replica.Slot.Value;
-            PlaceBoat(_boat, _berth + _settings.OffsetFor(LocalSlot));
-            replica.Jump(_boat.transform.position, _boat.transform.rotation);
-            Debug.Log($"[Coop] Participant {replica.OwnerClientId} takes starting place {LocalSlot}.");
+            finally { _placing = false; }
         }
 
         // Closing the window with a live session crashed the earlier trial. Stop the session
