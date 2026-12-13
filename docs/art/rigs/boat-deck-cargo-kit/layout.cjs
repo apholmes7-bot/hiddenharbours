@@ -45,7 +45,7 @@ function deck({d,id,length,def='',rig},b,faces){
  const gear=a.hauler||a.davit?.post||b.HAULER
  const [xmin,ymin,xmax,ymax]=bounds(poly)
  const keep=[],reserve=(reason,box)=>keep.push({reason,box:box.map(round)})
- const rule=rules.find(s=>s.includes('/'+d.file+'\n'))
+ const rule=rules.find(s=>s.includes('/'+d.file+'\n')||s.includes('SourceSidecar: docs/art/rigs/'+rig+' '))
  for(const m of rule?.matchAll(/Kind: (\d)\s+Min: \{x: (.*?), y: (.*?)\}\s+Max: \{x: (.*?), y: (.*?)\}/g)||[])
   reserve(['house','passage','hauler','bait'][m[1]],m.slice(2).map(Number))
  for(const h of area.holes||[])reserve('walk hole',bounds(h))
@@ -82,8 +82,10 @@ function deck({d,id,length,def='',rig},b,faces){
  for(const [k,v] of Object.entries({...a,tubs:a.tubs||b.TUBS}))if(v&&/tubs|crates|cargo|holdHatch|hatches|stow/i.test(k))storage[k]=v.stacks?.length??v.length??1
  if(!def)storage.holdUnits=null
  if(b.HOLD)storage.hold=b.HOLD
+ const extra={area:area.id,length,beam,storage,keep,lane,helm,gear:gear||null,door:door||null,walkAreas:all.map(a=>a.id)}
+ const support=require('./small.cjs')(id,extra,poly,z)
  const seated=length<8||/go_fast|bowrider/.test(id)
  const eye=point(helm.x,helm.y,helm.z+(seated? .78:1.55))
- return {poly,z,extra:{area:area.id,length,beam,storage,keep,lane,helm,eye,gear:gear||null,door:door||null,walkAreas:all.map(a=>a.id)}}
+ return {...support,z,extra:{...extra,eye}}
 }
 module.exports={rows,loads,pot,crate,tote,bait,fuel,bucket,pallet,coil,inside,box,overlap,fits,bounds,deck,round,point,rect}

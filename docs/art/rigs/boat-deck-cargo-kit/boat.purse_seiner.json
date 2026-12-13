@@ -6,7 +6,7 @@
   "pick": "purse_seiner",
   "derivedFromRigSha256": "8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5",
   "cargo": {
-    "payloadKg": 640,
+    "payloadKg": 512,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -103,19 +103,20 @@
             "access": "access.deck_purse_seiner_c1",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_purse_seiner_c10"
             ],
@@ -135,19 +136,20 @@
             "access": "access.deck_purse_seiner_c2",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [],
             "draw": "deck"
           },
@@ -165,19 +167,20 @@
             "access": "access.deck_purse_seiner_c3",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_purse_seiner_c10"
             ],
@@ -197,19 +200,20 @@
             "access": "access.deck_purse_seiner_c4",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [],
             "draw": "deck"
           },
@@ -226,12 +230,11 @@
             "id": "slot.deck_purse_seiner_c5",
             "access": "access.deck_purse_seiner_c5",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -251,12 +254,11 @@
             "id": "slot.deck_purse_seiner_c6",
             "access": "access.deck_purse_seiner_c6",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -278,9 +280,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -302,8 +302,7 @@
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.deck_fuel_locker"
             ],
             "stack": 1,
             "excludes": [],
@@ -324,9 +323,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -345,13 +342,13 @@
             "id": "slot.deck_purse_seiner_c10",
             "access": "access.deck_purse_seiner_c10",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "load.fleet_wire",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
@@ -908,11 +905,6 @@
         "y": 5.2,
         "z": 5.49
       },
-      "eye": {
-        "x": 0.3,
-        "y": 5.2,
-        "z": 7.04
-      },
       "gear": null,
       "door": {
         "id": "house_door",
@@ -1005,6 +997,11 @@
         "below_sole",
         "head_sole"
       ],
+      "eye": {
+        "x": 0.3,
+        "y": 5.2,
+        "z": 7.04
+      },
       "gameplayPin": "8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5",
       "clearM2": 19.1375,
       "rejected": [
@@ -1141,42 +1138,80 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "work_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 2.45,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": false,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 16,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_purse_seiner_c8",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.82,
+          "y": -12.395,
+          "z": 2.45
+        }
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [
             {
               "slot": "slot.deck_purse_seiner_c1",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_purse_seiner_c2",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_purse_seiner_c3",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_purse_seiner_c4",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             }
           ],
-          "kg": 640,
+          "kg": 512,
           "centre": {
             "x": -1.6378,
             "y": -2.0048,
-            "z": 1.275
+            "z": 1.02
           },
           "warnings": [
-            "High unsecured tiers, windage and roll. Do not sail.",
             "Off centre, check list."
           ]
         },
@@ -1185,14 +1220,14 @@
             {
               "slot": "slot.deck_purse_seiner_c1",
               "key": "load.deck_slatted_crate",
-              "n": 1,
-              "grossKg": 45
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_purse_seiner_c2",
-              "key": "load.deck_wood_pot",
-              "n": 2,
-              "grossKg": 64
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
             },
             {
               "slot": "slot.deck_purse_seiner_c3",
@@ -1202,85 +1237,109 @@
             },
             {
               "slot": "slot.deck_purse_seiner_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c6",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
             },
             {
-              "slot": "slot.deck_purse_seiner_c5",
+              "slot": "slot.deck_purse_seiner_c7",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c8",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c9",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
             }
           ],
-          "kg": 196,
+          "kg": 416,
           "centre": {
-            "x": -0.5263,
-            "y": -1.6195,
-            "z": 0.2746
+            "x": -1.1124,
+            "y": -4.2008,
+            "z": 0.3137
           },
           "warnings": []
         },
         "supply_run": {
           "items": [
             {
-              "slot": "slot.deck_purse_seiner_c1",
-              "key": "container.fish_tray",
+              "slot": "slot.deck_purse_seiner_c2",
+              "key": "load.deck_bait_box",
               "n": 1,
               "grossKg": 25
             },
             {
-              "slot": "slot.deck_purse_seiner_c2",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
-            },
-            {
-              "slot": "slot.deck_purse_seiner_c3",
-              "key": "load.fleet_coil",
-              "n": 1,
-              "grossKg": 5
-            },
-            {
               "slot": "slot.deck_purse_seiner_c4",
-              "key": "container.research_hand_pail",
+              "key": "load.deck_water_drum",
               "n": 1,
-              "grossKg": 8
+              "grossKg": 68
             },
             {
               "slot": "slot.deck_purse_seiner_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c6",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c7",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c8",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c10",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
             }
           ],
-          "kg": 71.53,
+          "kg": 366.53,
           "centre": {
-            "x": -0.2527,
-            "y": -1.9636,
-            "z": 0.1288
+            "x": -0.9388,
+            "y": -4.5182,
+            "z": 0.2896
           },
-          "warnings": [
-            "Separate fuel from food and ignition."
-          ]
+          "warnings": []
         }
       },
-      "traps": 20,
-      "handling": {
-        "area": "work_deck",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 2.45,
       "sight": "aft quarters"
     }
   }

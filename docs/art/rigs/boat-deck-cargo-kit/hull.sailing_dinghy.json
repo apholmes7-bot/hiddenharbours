@@ -99,16 +99,16 @@
         "y": -0.95,
         "z": 0.504
       },
-      "eye": {
-        "x": 0.572,
-        "y": -0.95,
-        "z": 1.284
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "cockpit"
       ],
+      "eye": {
+        "x": 0.572,
+        "y": -0.95,
+        "z": 1.284
+      },
       "gameplayPin": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
       "clearM2": 0,
       "rejected": [
@@ -149,8 +149,42 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.11,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom.",
+      "noTrapReason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom.",
+      "fuel": {
+        "mode": "none",
+        "reason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom."
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [],
           "kg": 0,
           "centre": null,
@@ -169,22 +203,6 @@
           "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.11,
       "sight": "none"
     }
   }

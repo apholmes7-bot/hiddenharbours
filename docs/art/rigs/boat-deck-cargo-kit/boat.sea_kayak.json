@@ -64,16 +64,16 @@
         "y": -0.23,
         "z": 0.1
       },
-      "eye": {
-        "x": 0,
-        "y": -0.23,
-        "z": 0.88
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "cockpit"
       ],
+      "eye": {
+        "x": 0,
+        "y": -0.23,
+        "z": 0.88
+      },
       "gameplayPin": "617935e7e34ec1956583861c1ce18d9484bc47478eaa29a9e67bfb4988f3a608",
       "clearM2": 0,
       "rejected": [
@@ -114,8 +114,42 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.04,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "Footwell and seat occupy the cockpit. Preserve the hatch sockets.",
+      "noTrapReason": "Footwell and seat occupy the cockpit. Preserve the hatch sockets.",
+      "fuel": {
+        "mode": "none",
+        "reason": "Footwell and seat occupy the cockpit. Preserve the hatch sockets."
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [],
           "kg": 0,
           "centre": null,
@@ -134,22 +168,6 @@
           "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.04,
       "sight": "none"
     }
   }

@@ -6,7 +6,7 @@
   "pick": "upgraded",
   "derivedFromRigSha256": "f668badd568cb61dcf2af872a8823deb963426695ab0b1de365c18986eb3783d",
   "cargo": {
-    "payloadKg": 12.53,
+    "payloadKg": 74.53,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -16,92 +16,44 @@
         "cover": "open",
         "poly": [
           [
-            -0.181,
-            2.08
+            -0.47,
+            -1.4
           ],
           [
-            -0.291,
-            1.664
+            0.47,
+            -1.4
           ],
           [
-            -0.382,
-            1.248
+            0.49,
+            -0.25
           ],
           [
-            -0.436,
-            0.832
+            0.71,
+            0.02
           ],
           [
-            -0.473,
-            0.416
+            0.65,
+            0.95
           ],
           [
-            -0.497,
-            0
+            0.58,
+            1.5
           ],
           [
-            -0.503,
-            -0.416
+            -0.58,
+            1.5
           ],
           [
-            -0.504,
-            -0.832
+            -0.65,
+            0.95
           ],
           [
-            -0.498,
-            -1.248
+            -0.71,
+            0.02
           ],
           [
-            -0.481,
-            -1.664
-          ],
-          [
-            -0.458,
-            -2.08
-          ],
-          [
-            0.458,
-            -2.08
-          ],
-          [
-            0.481,
-            -1.664
-          ],
-          [
-            0.498,
-            -1.248
-          ],
-          [
-            0.504,
-            -0.832
-          ],
-          [
-            0.503,
-            -0.416
-          ],
-          [
-            0.497,
-            0
-          ],
-          [
-            0.473,
-            0.416
-          ],
-          [
-            0.436,
-            0.832
-          ],
-          [
-            0.382,
-            1.248
-          ],
-          [
-            0.291,
-            1.664
-          ],
-          [
-            0.181,
-            2.08
+            -0.49,
+            -0.25
           ]
         ],
         "z": 0.06,
@@ -115,19 +67,30 @@
         "containerSlots": [
           {
             "anchor": {
-              "x": -0.266,
-              "y": -0.789,
-              "z": 0.06
+              "x": 0,
+              "y": 1.11,
+              "z": 0.395
             },
-            "width": 0.32,
-            "depth": 0.32,
             "heading": 0,
-            "side": "right",
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "rear",
             "id": "slot.deck_punt_upgraded_c1",
             "access": "access.deck_punt_upgraded_c1",
             "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
               "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
             ],
             "stack": 1,
             "excludes": [],
@@ -135,19 +98,30 @@
           },
           {
             "anchor": {
-              "x": -0.266,
-              "y": -1.134,
-              "z": 0.06
+              "x": 0,
+              "y": 0.4,
+              "z": 0.395
             },
-            "width": 0.32,
-            "depth": 0.32,
             "heading": 0,
-            "side": "right",
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "rear",
             "id": "slot.deck_punt_upgraded_c2",
             "access": "access.deck_punt_upgraded_c2",
             "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
               "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
             ],
             "stack": 1,
             "excludes": [],
@@ -156,7 +130,7 @@
           {
             "anchor": {
               "x": -0.244,
-              "y": -0.546,
+              "y": -0.628,
               "z": 0.06
             },
             "width": 0.276,
@@ -169,7 +143,74 @@
               "fuelstore.gas_jerry_s5"
             ],
             "stack": 1,
-            "excludes": [],
+            "excludes": [
+              "slot.deck_punt_upgraded_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.244,
+              "y": -0.799,
+              "z": 0.06
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_punt_upgraded_c4",
+            "access": "access.deck_punt_upgraded_c4",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_punt_upgraded_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.244,
+              "y": -0.97,
+              "z": 0.06
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_punt_upgraded_c5",
+            "access": "access.deck_punt_upgraded_c5",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_punt_upgraded_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.255,
+              "y": -1.147,
+              "z": 0.06
+            },
+            "heading": 0,
+            "width": 0.276,
+            "depth": 0.146,
+            "side": "right",
+            "id": "slot.deck_punt_upgraded_c6",
+            "access": "access.deck_punt_upgraded_c6",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_punt_upgraded_c3",
+              "slot.deck_punt_upgraded_c4",
+              "slot.deck_punt_upgraded_c5"
+            ],
             "draw": "deck"
           }
         ],
@@ -181,18 +222,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.266,
-              "y": -0.789,
-              "z": 0.06
+              "x": 0,
+              "y": 1.11,
+              "z": 0.395
             },
             "reach": {
-              "x": 0.134,
-              "y": -0.789,
+              "x": 0,
+              "y": 0.49,
               "z": 0.06
             },
-            "side": "right",
+            "side": "rear",
             "kind": "open",
-            "width": 0.32,
+            "width": 0.69,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -215,18 +256,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.266,
-              "y": -1.134,
-              "z": 0.06
+              "x": 0,
+              "y": 0.4,
+              "z": 0.395
             },
             "reach": {
-              "x": 0.134,
-              "y": -1.134,
+              "x": 0,
+              "y": -0.1,
               "z": 0.06
             },
-            "side": "right",
+            "side": "rear",
             "kind": "open",
-            "width": 0.32,
+            "width": 0.69,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -250,12 +291,114 @@
             "area": "road",
             "at": {
               "x": -0.244,
-              "y": -0.546,
+              "y": -0.628,
               "z": 0.06
             },
             "reach": {
               "x": 0.134,
-              "y": -0.546,
+              "y": -0.628,
+              "z": 0.06
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_punt_upgraded_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.244,
+              "y": -0.799,
+              "z": 0.06
+            },
+            "reach": {
+              "x": 0.134,
+              "y": -0.799,
+              "z": 0.06
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_punt_upgraded_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.244,
+              "y": -0.97,
+              "z": 0.06
+            },
+            "reach": {
+              "x": 0.134,
+              "y": -0.97,
+              "z": 0.06
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_punt_upgraded_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.255,
+              "y": -1.147,
+              "z": 0.06
+            },
+            "reach": {
+              "x": 0.08,
+              "y": -0.88,
               "z": 0.06
             },
             "side": "right",
@@ -292,57 +435,30 @@
       },
       "keep": [
         {
+          "reason": "mid rowing station",
+          "box": [
+            -0.79,
+            -0.38,
+            0.79,
+            0.025
+          ]
+        },
+        {
+          "reason": "tiller",
+          "box": [
+            -0.79,
+            -2.1,
+            0.79,
+            -1.35
+          ]
+        },
+        {
           "reason": "passage",
           "box": [
-            -0.026,
-            -2.08,
-            0.494,
-            2.08
-          ]
-        },
-        {
-          "reason": "helm",
-          "box": [
-            -0.4,
-            -2.27,
-            0.4,
-            -1.37
-          ]
-        },
-        {
-          "reason": "forward sight",
-          "box": [
-            -0.04,
-            -1.82,
-            0.04,
-            120
-          ]
-        },
-        {
-          "reason": "seat",
-          "box": [
-            -0.27,
-            -0.314,
-            0.27,
-            0.106
-          ]
-        },
-        {
-          "reason": "seat",
-          "box": [
-            -0.27,
-            -2.03,
-            0.27,
-            -1.61
-          ]
-        },
-        {
-          "reason": "rising boards",
-          "box": [
-            -0.504,
-            0.35,
-            0.504,
-            2.08
+            -0.02,
+            -1.35,
+            0.49,
+            -0.38
           ]
         }
       ],
@@ -352,24 +468,50 @@
         "y": -1.82,
         "z": 0.316
       },
-      "eye": {
-        "x": 0,
-        "y": -1.82,
-        "z": 1.096
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "floor"
       ],
+      "support": "Fore thwart bearers ahead of the mid rowing position. Stern bench, rowlocks and starboard footwell remain clear.",
+      "edgeMargin": 0.01,
+      "eye": {
+        "x": 0,
+        "y": -1.82,
+        "z": 1.096
+      },
       "gameplayPin": "f668badd568cb61dcf2af872a8823deb963426695ab0b1de365c18986eb3783d",
-      "clearM2": 0.4125,
+      "clearM2": 2.2975,
       "rejected": [
+        {
+          "reason": "mid rowing station",
+          "anchor": {
+            "x": 0,
+            "y": -0.1775,
+            "z": 0.06
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "tiller",
+          "anchor": {
+            "x": 0,
+            "y": -1.375,
+            "z": 0.06
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
         {
           "reason": "passage",
           "anchor": {
-            "x": 0.234,
-            "y": 0,
+            "x": 0.235,
+            "y": -0.865,
             "z": 0.06
           },
           "blocked": true,
@@ -378,120 +520,36 @@
           "depth": 0.69
         },
         {
-          "reason": "helm",
+          "slot": "slot.deck_punt_upgraded_c3",
           "anchor": {
-            "x": 0,
-            "y": -1.725,
+            "x": -0.244,
+            "y": -0.628,
             "z": 0.06
           },
           "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
+          "reason": "Fuel restricted to the assigned station"
         },
         {
-          "reason": "forward sight",
+          "slot": "slot.deck_punt_upgraded_c4",
           "anchor": {
-            "x": 0,
-            "y": 0.13,
+            "x": -0.244,
+            "y": -0.799,
             "z": 0.06
           },
           "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
+          "reason": "Fuel restricted to the assigned station"
         },
         {
-          "reason": "seat",
+          "slot": "slot.deck_punt_upgraded_c5",
           "anchor": {
-            "x": 0,
-            "y": -0.104,
+            "x": -0.244,
+            "y": -0.97,
             "z": 0.06
           },
           "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "seat",
-          "anchor": {
-            "x": 0,
-            "y": -1.82,
-            "z": 0.06
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "rising boards",
-          "anchor": {
-            "x": 0,
-            "y": 1.215,
-            "z": 0.06
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
+          "reason": "Fuel restricted to the assigned station"
         }
       ],
-      "loads": {
-        "setting_day": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
-        },
-        "coming_home": {
-          "items": [
-            {
-              "slot": "slot.deck_punt_upgraded_c1",
-              "key": "container.research_hand_pail",
-              "n": 1,
-              "grossKg": 8
-            }
-          ],
-          "kg": 8,
-          "centre": {
-            "x": -0.266,
-            "y": -0.789,
-            "z": 0.19
-          },
-          "warnings": [
-            "Off centre, check list."
-          ]
-        },
-        "supply_run": {
-          "items": [
-            {
-              "slot": "slot.deck_punt_upgraded_c1",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
-            },
-            {
-              "slot": "slot.deck_punt_upgraded_c2",
-              "key": "container.research_hand_pail",
-              "n": 1,
-              "grossKg": 8
-            }
-          ],
-          "kg": 12.53,
-          "centre": {
-            "x": -0.266,
-            "y": -1.0093,
-            "z": 0.1878
-          },
-          "warnings": [
-            "Off centre, check list.",
-            "Separate fuel from food and ignition."
-          ]
-        }
-      },
-      "traps": 0,
       "handling": {
         "area": "floor",
         "order": "pallets first, then hand slots, reverse to discharge",
@@ -499,15 +557,128 @@
         "restraint": "unrated, lash before sailing",
         "hold": "separate, no booking"
       },
+      "deckZ": 0.06,
       "stack": {
+        "look": "load.deck_wood_pot",
         "source": "potstack.lobster_wood",
         "trap": "trap.lobster",
-        "tiers": 5,
+        "workingTiers": 1,
+        "settingDayTiers": null,
         "step": 0.51,
-        "nestedStep": 0.44
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": true,
+          "sight": false,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
       },
-      "deckZ": 0.06,
-      "sight": "none"
+      "defaultLoad": "working",
+      "traps": 2,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "strapped_sole",
+        "slot": "slot.deck_punt_upgraded_c6",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Two short straps over the can, secured to sole eyes.",
+        "position": {
+          "x": -0.255,
+          "y": -1.147,
+          "z": 0.06
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_punt_upgraded_c1",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c2",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c6",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 68.53,
+          "centre": {
+            "x": -0.0169,
+            "y": 0.6293,
+            "z": 0.5632
+          },
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_punt_upgraded_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c6",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 74.53,
+          "centre": {
+            "x": -0.0155,
+            "y": 0.7347,
+            "z": 0.5267
+          },
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_punt_upgraded_c1",
+              "key": "load.fleet_sacks",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c2",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_punt_upgraded_c6",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 74.53,
+          "centre": {
+            "x": -0.0155,
+            "y": 0.5441,
+            "z": 0.4835
+          },
+          "warnings": []
+        }
+      },
+      "sight": "near deck"
     }
   }
 }

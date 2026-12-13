@@ -573,14 +573,15 @@
             "access": "access.deck_island_landing_craft_c1",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -608,14 +609,15 @@
             "access": "access.deck_island_landing_craft_c2",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -642,14 +644,15 @@
             "access": "access.deck_island_landing_craft_c3",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -675,14 +678,15 @@
             "access": "access.deck_island_landing_craft_c4",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -708,14 +712,15 @@
             "access": "access.deck_island_landing_craft_c5",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -741,14 +746,15 @@
             "access": "access.deck_island_landing_craft_c6",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -775,14 +781,15 @@
             "access": "access.deck_island_landing_craft_c7",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -807,14 +814,15 @@
             "access": "access.deck_island_landing_craft_c8",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -840,14 +848,15 @@
             "access": "access.deck_island_landing_craft_c9",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -873,14 +882,15 @@
             "access": "access.deck_island_landing_craft_c10",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -906,14 +916,15 @@
             "access": "access.deck_island_landing_craft_c11",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -938,14 +949,15 @@
             "access": "access.deck_island_landing_craft_c12",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -971,14 +983,15 @@
             "access": "access.deck_island_landing_craft_c13",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1004,14 +1017,15 @@
             "access": "access.deck_island_landing_craft_c14",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1037,14 +1051,15 @@
             "access": "access.deck_island_landing_craft_c15",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1070,14 +1085,15 @@
             "access": "access.deck_island_landing_craft_c16",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1103,14 +1119,15 @@
             "access": "access.deck_island_landing_craft_c17",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1136,14 +1153,15 @@
             "access": "access.deck_island_landing_craft_c18",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1168,14 +1186,15 @@
             "access": "access.deck_island_landing_craft_c19",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1201,14 +1220,15 @@
             "access": "access.deck_island_landing_craft_c20",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1234,14 +1254,15 @@
             "access": "access.deck_island_landing_craft_c21",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1267,14 +1288,15 @@
             "access": "access.deck_island_landing_craft_c22",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1299,14 +1321,15 @@
             "access": "access.deck_island_landing_craft_c23",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1332,14 +1355,15 @@
             "access": "access.deck_island_landing_craft_c24",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1365,14 +1389,15 @@
             "access": "access.deck_island_landing_craft_c25",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1398,14 +1423,15 @@
             "access": "access.deck_island_landing_craft_c26",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1430,14 +1456,15 @@
             "access": "access.deck_island_landing_craft_c27",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1463,14 +1490,15 @@
             "access": "access.deck_island_landing_craft_c28",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1496,14 +1524,15 @@
             "access": "access.deck_island_landing_craft_c29",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1529,14 +1558,15 @@
             "access": "access.deck_island_landing_craft_c30",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1562,14 +1592,15 @@
             "access": "access.deck_island_landing_craft_c31",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1595,14 +1626,15 @@
             "access": "access.deck_island_landing_craft_c32",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -1627,12 +1659,11 @@
             "id": "slot.deck_island_landing_craft_c33",
             "access": "access.deck_island_landing_craft_c33",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -1655,12 +1686,11 @@
             "id": "slot.deck_island_landing_craft_c34",
             "access": "access.deck_island_landing_craft_c34",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -1686,9 +1716,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -1712,9 +1740,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -1738,9 +1764,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -1759,19 +1783,21 @@
             "id": "slot.deck_island_landing_craft_c38",
             "access": "access.deck_island_landing_craft_c38",
             "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan",
               "container.research_fish_tub_460",
-              "container.research_fish_tub_660"
+              "container.research_fish_tub_660",
+              "load.deck_fuel_locker"
             ],
             "stack": 3,
             "excludes": [
@@ -1795,13 +1821,13 @@
             "id": "slot.deck_island_landing_craft_c39",
             "access": "access.deck_island_landing_craft_c39",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "load.fleet_wire",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
@@ -3813,11 +3839,6 @@
         "y": -5.65,
         "z": 3.13
       },
-      "eye": {
-        "x": -0.3,
-        "y": -5.65,
-        "z": 4.68
-      },
       "gear": null,
       "door": {
         "id": "wheelhouse_door",
@@ -3902,6 +3923,11 @@
         "stair_below",
         "below_sole"
       ],
+      "eye": {
+        "x": -0.3,
+        "y": -5.65,
+        "z": 4.68
+      },
       "gameplayPin": "222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71",
       "clearM2": 30.3125,
       "rejected": [
@@ -3930,7 +3956,249 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "well_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.4,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": 5,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 128,
+      "settingDayTraps": 160,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_island_landing_craft_c38",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.135,
+          "y": 6.656,
+          "z": 1.4
+        }
+      },
       "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c6",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c14",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c17",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 4096,
+          "centre": {
+            "x": 0.1282,
+            "y": 2.6974,
+            "z": 1.02
+          },
+          "warnings": []
+        },
         "setting_day": {
           "items": [
             {
@@ -4133,7 +4401,7 @@
             "z": 1.275
           },
           "warnings": [
-            "High unsecured tiers, windage and roll. Do not sail."
+            "Setting day only. Confirm lashings, windage and stability before departure."
           ]
         },
         "coming_home": {
@@ -4141,111 +4409,420 @@
             {
               "slot": "slot.deck_island_landing_craft_c1",
               "key": "load.deck_slatted_crate",
-              "n": 1,
-              "grossKg": 45
-            },
-            {
-              "slot": "slot.deck_island_landing_craft_c2",
-              "key": "load.deck_wood_pot",
               "n": 2,
-              "grossKg": 64
-            },
-            {
-              "slot": "slot.deck_island_landing_craft_c3",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            },
-            {
-              "slot": "slot.deck_island_landing_craft_c4",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            },
-            {
-              "slot": "slot.deck_island_landing_craft_c5",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            }
-          ],
-          "kg": 196,
-          "centre": {
-            "x": -0.0953,
-            "y": 7.2076,
-            "z": 0.2746
-          },
-          "warnings": [
-            "End loading, check trim."
-          ]
-        },
-        "supply_run": {
-          "items": [
-            {
-              "slot": "slot.deck_island_landing_craft_p1",
-              "key": "palletload.groceries",
-              "n": 1,
-              "grossKg": 448
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_island_landing_craft_c2",
-              "key": "container.fish_tray",
+              "key": "load.deck_bait_box",
               "n": 1,
               "grossKg": 25
             },
             {
               "slot": "slot.deck_island_landing_craft_c3",
-              "key": "fuelstore.gas_jerry_s5",
+              "key": "container.clam_tote",
               "n": 1,
-              "grossKg": 4.53
+              "grossKg": 29
             },
             {
               "slot": "slot.deck_island_landing_craft_c4",
-              "key": "load.fleet_coil",
-              "n": 1,
-              "grossKg": 5
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_island_landing_craft_c5",
-              "key": "container.research_hand_pail",
-              "n": 1,
-              "grossKg": 8
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_island_landing_craft_c6",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c17",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c35",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c37",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
             }
           ],
-          "kg": 519.53,
+          "kg": 2239,
           "centre": {
-            "x": 0.7095,
-            "y": 7.6704,
-            "z": 0.4575
+            "x": 0.1625,
+            "y": 2.6216,
+            "z": 0.3604
           },
-          "warnings": [
-            "End loading, check trim.",
-            "Separate fuel from food and ignition."
-          ]
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_p9",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c34",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c36",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c37",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c38",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c39",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 2410.53,
+          "centre": {
+            "x": 0.1238,
+            "y": 2.5893,
+            "z": 0.3578
+          },
+          "warnings": []
         }
       },
-      "traps": 160,
-      "handling": {
-        "area": "well_deck",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 1.4,
       "sight": "near deck"
     }
   }

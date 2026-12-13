@@ -6,7 +6,7 @@
   "pick": "console_skiff",
   "derivedFromRigSha256": "4224a59981894f536278729fca13e62680239f9660fdd5c22801d0a9ab02ff9d",
   "cargo": {
-    "payloadKg": 74,
+    "payloadKg": 112.53,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -115,7 +115,66 @@
         "containerSlots": [
           {
             "anchor": {
-              "x": 0.045,
+              "x": 0,
+              "y": 0.78,
+              "z": 0.28
+            },
+            "heading": 0,
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "front",
+            "id": "slot.deck_console_skiff_c1",
+            "access": "access.deck_console_skiff_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_console_skiff_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.075,
+              "y": 1.491,
+              "z": 0.28
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_console_skiff_c2",
+            "access": "access.deck_console_skiff_c2",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_console_skiff_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.075,
               "y": -2.729,
               "z": 0.28
             },
@@ -123,88 +182,39 @@
             "depth": 0.56,
             "heading": 90,
             "side": "right",
-            "id": "slot.deck_console_skiff_c1",
-            "access": "access.deck_console_skiff_c1",
+            "id": "slot.deck_console_skiff_c3",
+            "access": "access.deck_console_skiff_c3",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
             "excludes": [
-              "slot.deck_console_skiff_c3",
-              "slot.deck_console_skiff_c6"
+              "slot.deck_console_skiff_c5",
+              "slot.deck_console_skiff_c7"
             ],
             "draw": "deck"
           },
           {
             "anchor": {
-              "x": -0.505,
-              "y": 0.676,
+              "x": -0.585,
+              "y": -1.774,
               "z": 0.28
             },
             "width": 0.56,
             "depth": 0.38,
             "heading": 90,
-            "side": "right",
-            "id": "slot.deck_console_skiff_c2",
-            "access": "access.deck_console_skiff_c2",
-            "accepts": [
-              "container.clam_tote",
-              "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
-            ],
-            "stack": 1,
-            "excludes": [],
-            "draw": "deck"
-          },
-          {
-            "anchor": {
-              "x": -0.505,
-              "y": -2.809,
-              "z": 0.28
-            },
-            "width": 0.56,
-            "depth": 0.38,
-            "heading": 90,
-            "side": "right",
-            "id": "slot.deck_console_skiff_c3",
-            "access": "access.deck_console_skiff_c3",
-            "accepts": [
-              "container.clam_tote",
-              "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
-            ],
-            "stack": 1,
-            "excludes": [
-              "slot.deck_console_skiff_c1",
-              "slot.deck_console_skiff_c6"
-            ],
-            "draw": "deck"
-          },
-          {
-            "anchor": {
-              "x": -0.555,
-              "y": -1.664,
-              "z": 0.28
-            },
-            "width": 0.32,
-            "depth": 0.32,
-            "heading": 0,
             "side": "right",
             "id": "slot.deck_console_skiff_c4",
             "access": "access.deck_console_skiff_c4",
             "accepts": [
+              "container.clam_tote",
               "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -212,43 +222,76 @@
           },
           {
             "anchor": {
-              "x": -0.555,
-              "y": -2.009,
+              "x": -0.585,
+              "y": -2.359,
               "z": 0.28
             },
-            "width": 0.32,
-            "depth": 0.32,
-            "heading": 0,
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
             "side": "right",
             "id": "slot.deck_console_skiff_c5",
             "access": "access.deck_console_skiff_c5",
             "accepts": [
+              "container.clam_tote",
               "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "load.fleet_coil"
             ],
             "stack": 1,
-            "excludes": [],
+            "excludes": [
+              "slot.deck_console_skiff_c3"
+            ],
             "draw": "deck"
           },
           {
             "anchor": {
-              "x": -0.555,
-              "y": -2.354,
+              "x": -0.003,
+              "y": 1.014,
               "z": 0.28
             },
-            "width": 0.32,
-            "depth": 0.32,
-            "heading": 0,
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
             "side": "right",
             "id": "slot.deck_console_skiff_c6",
             "access": "access.deck_console_skiff_c6",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
               "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_console_skiff_c1",
+              "slot.deck_console_skiff_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.51,
+              "y": -2.86,
+              "z": 0.28
+            },
+            "heading": 0,
+            "width": 0.276,
+            "depth": 0.146,
+            "side": "right",
+            "id": "slot.deck_console_skiff_c7",
+            "access": "access.deck_console_skiff_c7",
+            "accepts": [
               "fuelstore.gas_jerry_s5"
             ],
             "stack": 1,
             "excludes": [
-              "slot.deck_console_skiff_c1",
               "slot.deck_console_skiff_c3"
             ],
             "draw": "deck"
@@ -262,18 +305,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": 0.045,
-              "y": -2.729,
+              "x": 0,
+              "y": 0.78,
               "z": 0.28
             },
             "reach": {
-              "x": 0.565,
-              "y": -2.729,
+              "x": 0,
+              "y": 1.4,
               "z": 0.28
             },
-            "side": "right",
+            "side": "front",
             "kind": "open",
-            "width": 0.56,
+            "width": 0.69,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -296,18 +339,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.505,
-              "y": 0.676,
+              "x": -0.075,
+              "y": 1.491,
               "z": 0.28
             },
             "reach": {
-              "x": -0.075,
-              "y": 0.676,
+              "x": 0.445,
+              "y": 1.491,
               "z": 0.28
             },
             "side": "right",
             "kind": "open",
-            "width": 0.38,
+            "width": 0.56,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -330,18 +373,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.505,
-              "y": -2.809,
+              "x": -0.075,
+              "y": -2.729,
               "z": 0.28
             },
             "reach": {
-              "x": -0.075,
-              "y": -2.809,
+              "x": 0.445,
+              "y": -2.729,
               "z": 0.28
             },
             "side": "right",
             "kind": "open",
-            "width": 0.38,
+            "width": 0.56,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -364,18 +407,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.555,
-              "y": -1.664,
+              "x": -0.585,
+              "y": -1.774,
               "z": 0.28
             },
             "reach": {
               "x": -0.155,
-              "y": -1.664,
+              "y": -1.774,
               "z": 0.28
             },
             "side": "right",
             "kind": "open",
-            "width": 0.32,
+            "width": 0.38,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -398,18 +441,18 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.555,
-              "y": -2.009,
+              "x": -0.585,
+              "y": -2.359,
               "z": 0.28
             },
             "reach": {
               "x": -0.155,
-              "y": -2.009,
+              "y": -2.359,
               "z": 0.28
             },
             "side": "right",
             "kind": "open",
-            "width": 0.32,
+            "width": 0.38,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -432,18 +475,52 @@
             "prompt": "Move cargo",
             "area": "road",
             "at": {
-              "x": -0.555,
-              "y": -2.354,
+              "x": -0.003,
+              "y": 1.014,
               "z": 0.28
             },
             "reach": {
-              "x": -0.155,
-              "y": -2.354,
+              "x": 0.525,
+              "y": 1.014,
               "z": 0.28
             },
             "side": "right",
             "kind": "open",
-            "width": 0.32,
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_console_skiff_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.51,
+              "y": -2.86,
+              "z": 0.28
+            },
+            "reach": {
+              "x": 0.2,
+              "y": -2.86,
+              "z": 0.28
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
             "height": 2.55,
             "visible_facings": [
               "N",
@@ -480,7 +557,7 @@
             0.405,
             -3.15,
             0.925,
-            2.1
+            0.255
           ]
         },
         {
@@ -490,15 +567,6 @@
             -1.31,
             0.4,
             -0.41
-          ]
-        },
-        {
-          "reason": "forward sight",
-          "box": [
-            -0.25,
-            -0.86,
-            0.25,
-            120
           ]
         },
         {
@@ -526,24 +594,26 @@
         "y": -0.86,
         "z": 0.68
       },
-      "eye": {
-        "x": 0,
-        "y": -0.86,
-        "z": 1.46
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "cockpit"
       ],
+      "support": "Single transverse pot forward of console. Access from the bow before departure. Keep the aft sole lids free.",
+      "edgeMargin": 0.01,
+      "eye": {
+        "x": 0,
+        "y": -0.86,
+        "z": 1.46
+      },
       "gameplayPin": "4224a59981894f536278729fca13e62680239f9660fdd5c22801d0a9ab02ff9d",
-      "clearM2": 2.885,
+      "clearM2": 5.29,
       "rejected": [
         {
           "reason": "passage",
           "anchor": {
             "x": 0.665,
-            "y": -0.525,
+            "y": -1.4475,
             "z": 0.28
           },
           "blocked": true,
@@ -556,18 +626,6 @@
           "anchor": {
             "x": 0,
             "y": -0.86,
-            "z": 0.28
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "forward sight",
-          "anchor": {
-            "x": 0,
-            "y": 0.62,
             "z": 0.28
           },
           "blocked": true,
@@ -600,11 +658,67 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.28,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 1,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": true,
+          "sight": false,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 1,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "strapped_sole",
+        "slot": "slot.deck_console_skiff_c7",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Two short straps over the can, secured to sole eyes.",
+        "position": {
+          "x": -0.51,
+          "y": -2.86,
+          "z": 0.28
+        }
+      },
       "loads": {
-        "setting_day": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_console_skiff_c1",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_console_skiff_c7",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 36.53,
+          "centre": {
+            "x": -0.0632,
+            "y": 0.3286,
+            "z": 0.2462
+          },
           "warnings": []
         },
         "coming_home": {
@@ -620,66 +734,71 @@
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_console_skiff_c4",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_console_skiff_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_console_skiff_c7",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
             }
           ],
-          "kg": 74,
+          "kg": 112.53,
           "centre": {
-            "x": -0.1705,
-            "y": -1.3946,
-            "z": 0.1765
+            "x": -0.2166,
+            "y": -0.1057,
+            "z": 0.1622
           },
           "warnings": []
         },
         "supply_run": {
           "items": [
             {
-              "slot": "slot.deck_console_skiff_c1",
+              "slot": "slot.deck_console_skiff_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_console_skiff_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_console_skiff_c6",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_console_skiff_c7",
               "key": "fuelstore.gas_jerry_s5",
               "n": 1,
               "grossKg": 4.53
-            },
-            {
-              "slot": "slot.deck_console_skiff_c2",
-              "key": "load.fleet_coil",
-              "n": 1,
-              "grossKg": 5
-            },
-            {
-              "slot": "slot.deck_console_skiff_c4",
-              "key": "container.research_hand_pail",
-              "n": 1,
-              "grossKg": 8
             }
           ],
-          "kg": 17.53,
+          "kg": 112.53,
           "centre": {
-            "x": -0.3857,
-            "y": -1.2718,
-            "z": 0.1514
+            "x": -0.3234,
+            "y": -0.7297,
+            "z": 0.1773
           },
-          "warnings": [
-            "Off centre, check list.",
-            "Separate fuel from food and ignition."
-          ]
+          "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.28,
-      "sight": "none"
+      "sight": "near deck"
     }
   }
 }

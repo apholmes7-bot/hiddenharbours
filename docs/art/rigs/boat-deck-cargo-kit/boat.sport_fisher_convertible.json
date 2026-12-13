@@ -6,7 +6,7 @@
   "pick": "convertible",
   "derivedFromRigSha256": "69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6",
   "cargo": {
-    "payloadKg": 132,
+    "payloadKg": 262.53,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -110,12 +110,11 @@
             "id": "slot.deck_sport_fisher_convertible_c1",
             "access": "access.deck_sport_fisher_convertible_c1",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -135,12 +134,11 @@
             "id": "slot.deck_sport_fisher_convertible_c2",
             "access": "access.deck_sport_fisher_convertible_c2",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -162,12 +160,11 @@
             "id": "slot.deck_sport_fisher_convertible_c3",
             "access": "access.deck_sport_fisher_convertible_c3",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -189,9 +186,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -215,8 +210,7 @@
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.deck_fuel_locker"
             ],
             "stack": 1,
             "excludes": [],
@@ -237,9 +231,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -554,11 +546,6 @@
         "y": -2.86,
         "z": 4.4
       },
-      "eye": {
-        "x": 0,
-        "y": -2.86,
-        "z": 5.95
-      },
       "gear": null,
       "door": {
         "id": "salon",
@@ -598,6 +585,11 @@
         "belowstep",
         "vip"
       ],
+      "eye": {
+        "x": 0,
+        "y": -2.86,
+        "z": 5.95
+      },
       "gameplayPin": "69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6",
       "clearM2": 4.0375,
       "rejected": [
@@ -686,26 +678,79 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.3,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noTrapReason": "No full pot footprint plus handoff fits outside the fixed equipment and access reserves.",
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_sport_fisher_convertible_c5",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": 1.02,
+          "y": -5.924,
+          "z": 1.3
+        }
+      },
       "loads": {
-        "setting_day": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
-        },
-        "coming_home": {
+        "working": {
           "items": [
             {
               "slot": "slot.deck_sport_fisher_convertible_c1",
-              "key": "load.deck_slatted_crate",
+              "key": "load.fleet_coil",
               "n": 1,
-              "grossKg": 45
+              "grossKg": 5
             },
             {
               "slot": "slot.deck_sport_fisher_convertible_c2",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
+            }
+          ],
+          "kg": 34,
+          "centre": {
+            "x": -0.7259,
+            "y": -5.8547,
+            "z": 0.1282
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_sport_fisher_convertible_c3",
@@ -714,17 +759,29 @@
               "grossKg": 29
             },
             {
+              "slot": "slot.deck_sport_fisher_convertible_c4",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
               "slot": "slot.deck_sport_fisher_convertible_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c6",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
             }
           ],
-          "kg": 132,
+          "kg": 182,
           "centre": {
-            "x": -0.0745,
-            "y": -6.327,
-            "z": 0.1605
+            "x": -0.2365,
+            "y": -6.4324,
+            "z": 0.2664
           },
           "warnings": [
             "End loading, check trim."
@@ -734,57 +791,46 @@
           "items": [
             {
               "slot": "slot.deck_sport_fisher_convertible_c1",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_sport_fisher_convertible_c2",
-              "key": "load.fleet_coil",
+              "key": "load.deck_water_drum",
               "n": 1,
-              "grossKg": 5
+              "grossKg": 68
             },
             {
               "slot": "slot.deck_sport_fisher_convertible_c3",
-              "key": "container.research_hand_pail",
+              "key": "load.deck_water_drum",
               "n": 1,
-              "grossKg": 8
+              "grossKg": 68
             },
             {
               "slot": "slot.deck_sport_fisher_convertible_c5",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c6",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
             }
           ],
-          "kg": 46.53,
+          "kg": 262.53,
           "centre": {
-            "x": 0.669,
-            "y": -6.1171,
-            "z": 0.1443
+            "x": -0.1851,
+            "y": -6.336,
+            "z": 0.3242
           },
           "warnings": [
-            "End loading, check trim.",
-            "Separate fuel from food and ignition."
+            "End loading, check trim."
           ]
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 1.3,
       "sight": "none"
     }
   }

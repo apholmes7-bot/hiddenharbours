@@ -1,4 +1,50 @@
 {
-  "load.deck_wood_pot": {"width":1.128,"depth":0.69,"height":0.51,"kg":32,"stack":5,"source":"trap.lobster via potstack.lobster_wood, deck only, round depth up 1 mm. Use full height for fleet-cargo/1."},
-  "load.deck_slatted_crate": {"width":0.72,"depth":0.56,"height":0.4,"kg":45,"stack":2,"source":"DeckCrate.DIMS, proposed gross ceiling and tiers from container.lobster_crate"}
+  "load.deck_wood_pot": {
+    "width": 1.128,
+    "depth": 0.69,
+    "height": 0.51,
+    "kg": 32,
+    "stack": 5,
+    "source": "trap.lobster via potstack.lobster_wood, deck only, round depth up 1 mm. Use full height for fleet-cargo/1."
+  },
+  "load.deck_slatted_crate": {
+    "width": 0.72,
+    "depth": 0.56,
+    "height": 0.4,
+    "kg": 45,
+    "stack": 2,
+    "source": "DeckCrate.DIMS, proposed gross ceiling and tiers from container.lobster_crate"
+  },
+  "load.deck_bait_box": {
+    "width": 0.81,
+    "depth": 0.59,
+    "height": 0.478,
+    "kg": 25,
+    "stack": 1,
+    "source": "DeckGear baitbox outer faces including lid. Proposed gross from the bait tray."
+  },
+  "load.deck_water_drum": {
+    "width": 0.44,
+    "depth": 0.552,
+    "height": 0.638,
+    "kg": 68,
+    "stack": 1,
+    "source": "FuelIso s60 steel shell and hoops, 8 kg tare plus 60 L of fresh water."
+  },
+  "load.deck_fuel_locker": {
+    "width": 0.32,
+    "depth": 0.24,
+    "height": 0.44,
+    "kg": 7.53,
+    "stack": 1,
+    "source": "Dedicated ventilated locker for fuelstore.gas_jerry_s5. Proposed enclosure 3 kg plus full can 4.53 kg."
+  },
+  "load.deck_mixed_pallet": {
+    "width": 1.016,
+    "depth": 1.219,
+    "height": 0.94,
+    "kg": 228,
+    "stack": 1,
+    "source": "GMA 20 kg, two 45 kg slatted crates, two 25 kg sacks and one 68 kg water drum."
+  }
 }

@@ -6,7 +6,7 @@
   "pick": "mussel_boat",
   "derivedFromRigSha256": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
   "cargo": {
-    "payloadKg": 161,
+    "payloadKg": 272,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -302,12 +302,11 @@
             "id": "slot.deck_mussel_boat_c1",
             "access": "access.deck_mussel_boat_c1",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -329,12 +328,11 @@
             "id": "slot.deck_mussel_boat_c2",
             "access": "access.deck_mussel_boat_c2",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -356,12 +354,11 @@
             "id": "slot.deck_mussel_boat_c3",
             "access": "access.deck_mussel_boat_c3",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -384,8 +381,7 @@
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.deck_fuel_locker"
             ],
             "stack": 1,
             "excludes": [],
@@ -406,9 +402,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -429,9 +423,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [],
@@ -450,13 +442,13 @@
             "id": "slot.deck_mussel_boat_c7",
             "access": "access.deck_mussel_boat_c7",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "load.fleet_wire",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
@@ -830,11 +822,6 @@
         "y": 1.62,
         "z": 1.31
       },
-      "eye": {
-        "x": 0.55,
-        "y": 1.62,
-        "z": 2.86
-      },
       "gear": {
         "x": 2.1942,
         "y": 0.55,
@@ -920,6 +907,11 @@
         "doorway",
         "house"
       ],
+      "eye": {
+        "x": 0.55,
+        "y": 1.62,
+        "z": 2.86
+      },
       "gameplayPin": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
       "clearM2": 6.8375,
       "rejected": [
@@ -1008,20 +1000,73 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.8,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 1,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": false,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 1,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_mussel_boat_c4",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.42,
+          "y": -3.634,
+          "z": 0.8
+        }
+      },
       "loads": {
-        "setting_day": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_mussel_boat_c7",
+              "key": "load.fleet_wire",
+              "n": 1,
+              "grossKg": 32
+            }
+          ],
+          "kg": 32,
+          "centre": {
+            "x": 1.428,
+            "y": -3.196,
+            "z": 0.2315
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
         },
         "coming_home": {
           "items": [
             {
               "slot": "slot.deck_mussel_boat_c1",
               "key": "load.deck_slatted_crate",
-              "n": 1,
-              "grossKg": 45
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_mussel_boat_c2",
@@ -1031,41 +1076,9 @@
             },
             {
               "slot": "slot.deck_mussel_boat_c3",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            },
-            {
-              "slot": "slot.deck_mussel_boat_c4",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            },
-            {
-              "slot": "slot.deck_mussel_boat_c5",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
-            }
-          ],
-          "kg": 161,
-          "centre": {
-            "x": 0.9084,
-            "y": -2.7219,
-            "z": 0.1568
-          },
-          "warnings": [
-            "Off centre, check list.",
-            "End loading, check trim."
-          ]
-        },
-        "supply_run": {
-          "items": [
-            {
-              "slot": "slot.deck_mussel_boat_c3",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_mussel_boat_c4",
@@ -1075,9 +1088,46 @@
             },
             {
               "slot": "slot.deck_mussel_boat_c5",
-              "key": "container.research_hand_pail",
+              "key": "container.clam_tote",
               "n": 1,
-              "grossKg": 8
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 272,
+          "centre": {
+            "x": 1.3038,
+            "y": -2.3072,
+            "z": 0.3106
+          },
+          "warnings": [
+            "Off centre, check list."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_mussel_boat_c3",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c4",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
             },
             {
               "slot": "slot.deck_mussel_boat_c6",
@@ -1087,40 +1137,23 @@
             },
             {
               "slot": "slot.deck_mussel_boat_c7",
-              "key": "container.fish_tray",
-              "n": 1,
-              "grossKg": 25
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
             }
           ],
-          "kg": 71.53,
+          "kg": 205.53,
           "centre": {
-            "x": 0.981,
-            "y": -1.6573,
-            "z": 0.1288
+            "x": 1.2332,
+            "y": -1.9751,
+            "z": 0.2762
           },
           "warnings": [
-            "Off centre, check list.",
-            "Separate fuel from food and ignition."
+            "Off centre, check list."
           ]
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "deck",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.8,
-      "sight": "none"
+      "sight": "aft quarters"
     }
   }
 }

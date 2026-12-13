@@ -6,7 +6,7 @@
   "pick": "expedition_yacht_120",
   "derivedFromRigSha256": "f63655fae986f419e4859354a8c23dd7d203a01dc7afc731757f71199b722ffb",
   "cargo": {
-    "payloadKg": 2400,
+    "payloadKg": 1920,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
     "bays": [
@@ -499,19 +499,20 @@
             "access": "access.deck_expedition_yacht_120_c1",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p1",
               "slot.deck_expedition_yacht_120_p2",
@@ -534,19 +535,20 @@
             "access": "access.deck_expedition_yacht_120_c2",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_c17"
             ],
@@ -566,19 +568,20 @@
             "access": "access.deck_expedition_yacht_120_c3",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p2"
             ],
@@ -598,19 +601,20 @@
             "access": "access.deck_expedition_yacht_120_c4",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p1",
               "slot.deck_expedition_yacht_120_p2",
@@ -633,19 +637,20 @@
             "access": "access.deck_expedition_yacht_120_c5",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p2"
             ],
@@ -665,19 +670,20 @@
             "access": "access.deck_expedition_yacht_120_c6",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p3",
               "slot.deck_expedition_yacht_120_p4",
@@ -699,19 +705,20 @@
             "access": "access.deck_expedition_yacht_120_c7",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p3",
               "slot.deck_expedition_yacht_120_p4",
@@ -734,19 +741,20 @@
             "access": "access.deck_expedition_yacht_120_c8",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p3",
               "slot.deck_expedition_yacht_120_p4",
@@ -769,19 +777,20 @@
             "access": "access.deck_expedition_yacht_120_c9",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p4",
               "slot.deck_expedition_yacht_120_p5",
@@ -803,19 +812,20 @@
             "access": "access.deck_expedition_yacht_120_c10",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p5",
               "slot.deck_expedition_yacht_120_p8"
@@ -836,19 +846,20 @@
             "access": "access.deck_expedition_yacht_120_c11",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p6",
               "slot.deck_expedition_yacht_120_p7"
@@ -869,19 +880,20 @@
             "access": "access.deck_expedition_yacht_120_c12",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p6",
               "slot.deck_expedition_yacht_120_p7",
@@ -903,19 +915,20 @@
             "access": "access.deck_expedition_yacht_120_c13",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p4",
               "slot.deck_expedition_yacht_120_p7",
@@ -937,19 +950,20 @@
             "access": "access.deck_expedition_yacht_120_c14",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p8"
             ],
@@ -969,19 +983,20 @@
             "access": "access.deck_expedition_yacht_120_c15",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
             ],
-            "stack": 5,
+            "stack": 4,
             "excludes": [
               "slot.deck_expedition_yacht_120_p6",
               "slot.deck_expedition_yacht_120_p7"
@@ -1001,12 +1016,11 @@
             "id": "slot.deck_expedition_yacht_120_c16",
             "access": "access.deck_expedition_yacht_120_c16",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -1034,8 +1048,7 @@
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.deck_fuel_locker"
             ],
             "stack": 1,
             "excludes": [
@@ -1058,9 +1071,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -1083,9 +1094,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -1108,14 +1117,15 @@
             "id": "slot.deck_expedition_yacht_120_c20",
             "access": "access.deck_expedition_yacht_120_c20",
             "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan",
@@ -1144,13 +1154,13 @@
             "id": "slot.deck_expedition_yacht_120_c21",
             "access": "access.deck_expedition_yacht_120_c21",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "load.fleet_wire",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
@@ -2264,11 +2274,6 @@
         "y": 1.675,
         "z": 7.62
       },
-      "eye": {
-        "x": 0,
-        "y": 1.675,
-        "z": 9.17
-      },
       "gear": null,
       "door": {
         "id": "salon_aft",
@@ -2365,6 +2370,11 @@
         "main_01",
         "01_fly"
       ],
+      "eye": {
+        "x": 0,
+        "y": 1.675,
+        "z": 9.17
+      },
       "gameplayPin": "f63655fae986f419e4859354a8c23dd7d203a01dc7afc731757f71199b722ffb",
       "clearM2": 19.395,
       "rejected": [
@@ -2417,108 +2427,146 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "aft_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 4.31,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": false
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 60,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_expedition_yacht_120_c17",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -2.78,
+          "y": -15.079,
+          "z": 4.31
+        }
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [
             {
               "slot": "slot.deck_expedition_yacht_120_c1",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c2",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c3",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c4",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c5",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c6",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c7",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c8",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c9",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c10",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c11",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c12",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c13",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c14",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c15",
               "key": "load.deck_wood_pot",
-              "n": 5,
-              "grossKg": 160
+              "n": 4,
+              "grossKg": 128
             }
           ],
-          "kg": 2400,
+          "kg": 1920,
           "centre": {
             "x": 0.8043,
             "y": -13.6578,
-            "z": 1.275
+            "z": 1.02
           },
           "warnings": [
-            "High unsecured tiers, windage and roll. Do not sail.",
             "End loading, check trim."
           ]
         },
@@ -2527,14 +2575,14 @@
             {
               "slot": "slot.deck_expedition_yacht_120_c1",
               "key": "load.deck_slatted_crate",
-              "n": 1,
-              "grossKg": 45
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c2",
-              "key": "load.deck_wood_pot",
-              "n": 2,
-              "grossKg": 64
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c3",
@@ -2544,95 +2592,180 @@
             },
             {
               "slot": "slot.deck_expedition_yacht_120_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c6",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
             },
             {
-              "slot": "slot.deck_expedition_yacht_120_c5",
+              "slot": "slot.deck_expedition_yacht_120_c7",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c8",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c9",
               "key": "container.clam_tote",
               "n": 1,
               "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c10",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c11",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c12",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c13",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c15",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c18",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
             }
           ],
-          "kg": 196,
+          "kg": 985,
           "centre": {
-            "x": -1.427,
-            "y": -14.0176,
-            "z": 0.2746
+            "x": 0.8205,
+            "y": -13.4702,
+            "z": 0.3559
           },
           "warnings": [
-            "Off centre, check list.",
             "End loading, check trim."
           ]
         },
         "supply_run": {
           "items": [
             {
-              "slot": "slot.deck_expedition_yacht_120_p1",
+              "slot": "slot.deck_expedition_yacht_120_p6",
               "key": "palletload.groceries",
               "n": 1,
               "grossKg": 448
             },
             {
-              "slot": "slot.deck_expedition_yacht_120_c2",
-              "key": "container.fish_tray",
+              "slot": "slot.deck_expedition_yacht_120_c3",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c5",
+              "key": "load.deck_bait_box",
               "n": 1,
               "grossKg": 25
             },
             {
-              "slot": "slot.deck_expedition_yacht_120_c3",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
-            },
-            {
-              "slot": "slot.deck_expedition_yacht_120_c5",
-              "key": "load.fleet_coil",
-              "n": 1,
-              "grossKg": 5
-            },
-            {
               "slot": "slot.deck_expedition_yacht_120_c6",
-              "key": "container.research_hand_pail",
+              "key": "load.deck_water_drum",
               "n": 1,
-              "grossKg": 8
+              "grossKg": 68
             },
             {
-              "slot": "slot.deck_expedition_yacht_120_c7",
-              "key": "container.clam_tote",
+              "slot": "slot.deck_expedition_yacht_120_c8",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c9",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c10",
+              "key": "load.deck_water_drum",
               "n": 1,
-              "grossKg": 29
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c13",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c17",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c21",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
             }
           ],
-          "kg": 519.53,
+          "kg": 1104.53,
           "centre": {
-            "x": -0.6899,
-            "y": -12.7884,
-            "z": 0.4575
+            "x": 1.785,
+            "y": -13.724,
+            "z": 0.4003
           },
           "warnings": [
-            "End loading, check trim.",
-            "Separate fuel from food and ignition."
+            "Off centre, check list.",
+            "End loading, check trim."
           ]
         }
       },
-      "traps": 75,
-      "handling": {
-        "area": "aft_deck",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 4.31,
       "sight": "aft quarters"
     }
   }

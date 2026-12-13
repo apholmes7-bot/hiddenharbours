@@ -144,11 +144,6 @@
         "y": -0.38,
         "z": 0.7
       },
-      "eye": {
-        "x": 0.5,
-        "y": -0.38,
-        "z": 1.48
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
@@ -157,6 +152,11 @@
         "sun_pad",
         "transom_steps"
       ],
+      "eye": {
+        "x": 0.5,
+        "y": -0.38,
+        "z": 1.48
+      },
       "gameplayPin": "3ff3aa5fd49ef3609714e1713dd96b0078ddf4fecdbc07a817c9c83ce074f2b1",
       "clearM2": 0.065,
       "rejected": [
@@ -221,8 +221,42 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.34,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "Bucket seats and their access holes divide the cockpit. Keep the bow passage open.",
+      "noTrapReason": "Bucket seats and their access holes divide the cockpit. Keep the bow passage open.",
+      "fuel": {
+        "mode": "none",
+        "reason": "Bucket seats and their access holes divide the cockpit. Keep the bow passage open."
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [],
           "kg": 0,
           "centre": null,
@@ -241,22 +275,6 @@
           "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.34,
       "sight": "none"
     }
   }

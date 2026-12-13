@@ -6,10 +6,262 @@
   "pick": "motor",
   "derivedFromRigSha256": "624dad4d9473a6b74ee06358ccc49df67318751af1e6e08a1b282a00ba38ad24",
   "cargo": {
-    "payloadKg": 0,
+    "payloadKg": 74.53,
     "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
     "axles": [],
-    "bays": [],
+    "bays": [
+      {
+        "id": "bay.deck_dory_outboard",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -0.3,
+            -1.59
+          ],
+          [
+            0.3,
+            -1.59
+          ],
+          [
+            0.43,
+            -0.72
+          ],
+          [
+            0.675,
+            -0.4
+          ],
+          [
+            0.69,
+            0
+          ],
+          [
+            0.66,
+            0.56
+          ],
+          [
+            0.59,
+            1.08
+          ],
+          [
+            -0.59,
+            1.08
+          ],
+          [
+            -0.66,
+            0.56
+          ],
+          [
+            -0.69,
+            0
+          ],
+          [
+            -0.675,
+            -0.4
+          ],
+          [
+            -0.43,
+            -0.72
+          ]
+        ],
+        "z": 0.09,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": 0,
+              "y": 0.71,
+              "z": 0.41
+            },
+            "heading": 0,
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "rear",
+            "id": "slot.deck_dory_outboard_c1",
+            "access": "access.deck_dory_outboard_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0.41
+            },
+            "heading": 0,
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "rear",
+            "id": "slot.deck_dory_outboard_c2",
+            "access": "access.deck_dory_outboard_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.17,
+              "y": -1.394,
+              "z": 0.094
+            },
+            "heading": 90,
+            "width": 0.276,
+            "depth": 0.146,
+            "side": "front",
+            "id": "slot.deck_dory_outboard_c3",
+            "access": "access.deck_dory_outboard_c3",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_dory_outboard_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": 0.71,
+              "z": 0.41
+            },
+            "reach": {
+              "x": 0,
+              "y": 0.09,
+              "z": 0.09
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_dory_outboard_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": 0,
+              "z": 0.41
+            },
+            "reach": {
+              "x": 0,
+              "y": -0.63,
+              "z": 0.09
+            },
+            "side": "rear",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_dory_outboard_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.17,
+              "y": -1.394,
+              "z": 0.094
+            },
+            "reach": {
+              "x": 0,
+              "y": -0.75,
+              "z": 0.09
+            },
+            "side": "front",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
     "extra": {
       "area": "floor",
       "length": 4.5,
@@ -23,57 +275,21 @@
       },
       "keep": [
         {
-          "reason": "passage",
-          "box": [
-            -0.305,
-            -1.864,
-            0.215,
-            1.614
-          ]
-        },
-        {
-          "reason": "helm",
-          "box": [
-            -0.4,
-            -1.17,
-            0.4,
-            -0.27
-          ]
-        },
-        {
-          "reason": "forward sight",
-          "box": [
-            -0.25,
-            -0.72,
-            0.25,
-            120
-          ]
-        },
-        {
-          "reason": "seat",
+          "reason": "aft rowing station",
           "box": [
             -0.75,
-            -0.93,
+            -1.22,
             0.75,
-            -0.51
+            -0.365
           ]
         },
         {
-          "reason": "seat",
+          "reason": "footwell and tiller",
           "box": [
-            -0.75,
-            0.24,
-            0.75,
-            0.66
-          ]
-        },
-        {
-          "reason": "seat",
-          "box": [
-            -0.75,
-            1.14,
-            0.75,
-            1.56
+            -0.05,
+            -1.59,
+            0.3,
+            -1.22
           ]
         }
       ],
@@ -83,24 +299,26 @@
         "y": -0.72,
         "z": 0.3056
       },
-      "eye": {
-        "x": 0,
-        "y": -0.72,
-        "z": 1.0856
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "floor"
       ],
+      "support": "Removable bearers at the forward thwart. Use the aft rowing station only. Keep the tiller and footwell to starboard of the strapped can.",
+      "edgeMargin": 0.01,
+      "eye": {
+        "x": 0,
+        "y": -0.72,
+        "z": 1.0856
+      },
       "gameplayPin": "624dad4d9473a6b74ee06358ccc49df67318751af1e6e08a1b282a00ba38ad24",
-      "clearM2": 0,
+      "clearM2": 1.9125,
       "rejected": [
         {
-          "reason": "passage",
+          "reason": "aft rowing station",
           "anchor": {
-            "x": -0.005,
-            "y": -0.125,
+            "x": 0,
+            "y": -0.7925,
             "z": 0.09
           },
           "blocked": true,
@@ -109,58 +327,10 @@
           "depth": 0.69
         },
         {
-          "reason": "helm",
+          "reason": "footwell and tiller",
           "anchor": {
-            "x": 0,
-            "y": -0.72,
-            "z": 0.09
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "forward sight",
-          "anchor": {
-            "x": 0,
-            "y": 0.447,
-            "z": 0.09
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "seat",
-          "anchor": {
-            "x": 0,
-            "y": -0.72,
-            "z": 0.09
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "seat",
-          "anchor": {
-            "x": 0,
-            "y": 0.45,
-            "z": 0.09
-          },
-          "blocked": true,
-          "key": "load.deck_wood_pot",
-          "width": 1.128,
-          "depth": 0.69
-        },
-        {
-          "reason": "seat",
-          "anchor": {
-            "x": 0,
-            "y": 1.35,
+            "x": 0.125,
+            "y": -1.405,
             "z": 0.09
           },
           "blocked": true,
@@ -169,27 +339,6 @@
           "depth": 0.69
         }
       ],
-      "loads": {
-        "setting_day": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
-        },
-        "coming_home": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
-        },
-        "supply_run": {
-          "items": [],
-          "kg": 0,
-          "centre": null,
-          "warnings": []
-        }
-      },
-      "traps": 0,
       "handling": {
         "area": "floor",
         "order": "pallets first, then hand slots, reverse to discharge",
@@ -197,15 +346,128 @@
         "restraint": "unrated, lash before sailing",
         "hold": "separate, no booking"
       },
+      "deckZ": 0.09,
       "stack": {
+        "look": "load.deck_wood_pot",
         "source": "potstack.lobster_wood",
         "trap": "trap.lobster",
-        "tiers": 5,
+        "workingTiers": 1,
+        "settingDayTiers": null,
         "step": 0.51,
-        "nestedStep": 0.44
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": true,
+          "sight": false,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
       },
-      "deckZ": 0.09,
-      "sight": "none"
+      "defaultLoad": "working",
+      "traps": 2,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "strapped_sole",
+        "slot": "slot.deck_dory_outboard_c3",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Two short straps over the can, secured to sole eyes.",
+        "position": {
+          "x": -0.17,
+          "y": -1.394,
+          "z": 0.094
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_dory_outboard_c1",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c2",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 68.53,
+          "centre": {
+            "x": -0.0112,
+            "y": 0.2394,
+            "z": 0.5494
+          },
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_dory_outboard_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 74.53,
+          "centre": {
+            "x": -0.0103,
+            "y": 0.344,
+            "z": 0.5129
+          },
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_dory_outboard_c1",
+              "key": "load.fleet_sacks",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c2",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_dory_outboard_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 74.53,
+          "centre": {
+            "x": -0.0103,
+            "y": 0.1534,
+            "z": 0.4696
+          },
+          "warnings": []
+        }
+      },
+      "sight": "near deck"
     }
   }
 }

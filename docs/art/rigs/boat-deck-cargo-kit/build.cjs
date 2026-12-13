@@ -1,16 +1,17 @@
 const fs=require('fs'),hull=require('./hull.cjs')
 const {rows,loads,pot,crate,tote,bait,fuel,bucket,pallet,coil,inside,box,overlap,fits,bounds,deck,round,point,rect}=require('./layout.cjs')
+const {service,goods}=require('./service.cjs')
 const facings='N NE E SE S SW W NW'.split(' ')
 function build(row){
  const {d,id,rig,length,def}=row,{b,hash,faces}=hull(row)
- const {poly,z,extra:e}=deck(row,b,faces)
+ const {poly,z,extra:e,flats,can}=deck(row,b,faces)
  const [x0,y0,x1,y1]=bounds(poly),{keep,lane,gear}=e
  const root=(def?'boat.':'hull.')+id
  const doc={schema:'fleet-cargo/1',id:root,rig,sidecar:d.file,pick:d.hull?.key||d.variant?.hull||({dory_outboard:'motor',sport_skiff_twin:'twin',punt_upgraded:'upgraded'})[id]||d.walk&&d.hull||id,derivedFromRigSha256:hash,
  cargo:{payloadKg:0,basis:'Proposed review ceiling at heaviest illustrated booking. No sailing rating.',axles:[],bays:[],extra:e}}
  e.gameplayPin=d.derivedFromRigSha256
  e.clearM2=0
- for(let x=x0+.025;x<x1;x+=.05)for(let y=y0+.025;y<y1;y+=.05)if(fits([x,y,x,y],poly,keep))e.clearM2++
+ for(let x=x0+.025;x<x1;x+=.05)for(let y=y0+.025;y<y1;y+=.05)if(fits([x,y,x,y],poly,keep,e.edgeMargin))e.clearM2++
  e.clearM2=round(e.clearM2*.0025)
  const bay={id:'bay.deck_'+id,floorType:'flat',cover:'open',poly,z,clearHeight:2.55,tieDowns:[],loose:{litres:0,kg:0},palletSlots:[],containerSlots:[],interact:[],cutaway:null}
  const {containerSlots:C,palletSlots:P,interact:I}=bay
@@ -65,8 +66,11 @@ function build(row){
   list.push(slot)
   I.push({id:slot.access,action:'storage',label:'Deck '+(list.length),prompt:'Move cargo',area:'road',at:s.anchor,reach,side:s.side,kind:'open',width:s.depth,height:2.55,visible_facings:facings,state:[],clearAt:0,fork:null})
  }
- const keys=[pot,crate,'container.lobster_crate',bait,tote,bucket,coil,fuel,'fuelstore.gas_jerry_s20','load.fleet_wire',...Object.keys(loads).filter(k=>k.includes('research_')&&!k.includes('hand'))]
- const pots=pack(pot)
+ const keys=[pot,...goods,crate,'container.lobster_crate',bait,tote,bucket,coil,fuel,'fuelstore.gas_jerry_s20','load.fleet_wire',...Object.keys(loads).filter(k=>k.includes('research_')&&!k.includes('hand'))]
+ const custom=([x,y,heading,height,rx,ry],k)=>({
+  anchor:point(x,y,height),heading,width:loads[k].width,depth:loads[k].depth,
+  side:Math.abs(rx-x)>Math.abs(ry-y)?(rx>x?'right':'left'):(ry>y?'front':'rear'),reach:point(rx,ry,z)})
+ const pots=flats?.length?flats.map(q=>custom(q,pot)):pack(pot)
  for(const s of pots)add(s,C,keys)
  for(const key of [crate,tote,bucket,fuel]){
   if(C.length>=Math.max(pots.length+3,5))break
@@ -76,6 +80,11 @@ function build(row){
   for(const s of pack(key).slice(0,1))add(s,C,keys.filter(k=>k!==pot))
  }
  if(length>=12||id==='lease_scow')for(const s of pack(pallet))add(s,P,Object.keys(loads).filter(k=>k.startsWith('pallet')))
+ let canSlot
+ if(can){
+  add(custom(can,fuel),C,[fuel])
+  canSlot=C.at(-1)
+ }
  const all=[...P,...C]
  for(const s of all)for(const t of all)if(s!==t){
   const first=all.indexOf(s)<all.indexOf(t)?s:t,last=first===s?t:s
@@ -84,47 +93,14 @@ function build(row){
  }
  if(I.length)doc.cargo.bays.push(bay)
  e.rejected=keep.map(({reason,box:[a,b,c,d]})=>({reason,anchor:point((Math.max(a,x0)+Math.min(c,x1))/2,(Math.max(b,y0)+Math.min(d,y1))/2,z)})).filter(s=>inside(s.anchor.x,s.anchor.y,poly))
- const load=()=>({items:[],kg:0,centre:null})
- const setting=load(),home=load(),supply=load()
- function put(l,s,key,n=1){
-  if(!s||!s.accepts.includes(key)||l.items.some(i=>i.slot===s.id||s.excludes.includes(i.slot)))return false
-  l.items.push({slot:s.id,key,n,grossKg:round(n*(key===bucket?8:loads[key].kg))})
-  return true
- }
- function find(l,key,slots=C,n=1){return slots.some(s=>put(l,s,key,n))}
- for(const s of C)put(setting,s,pot,5)
- find(home,crate)||find(home,tote)||find(home,bait)||find(home,bucket)
- find(home,pot,C,2)
- for(const s of C.slice(0,5))put(home,s,tote)
- if(length>=14)find(supply,pallet,P)
- for(const key of [bait,fuel,coil,bucket,tote])find(supply,key)
- e.loads={setting_day:setting,coming_home:home,supply_run:supply}
- for(const l of Object.values(e.loads)){
-  let x=0,y=0,h=0
-  l.items.sort((a,b)=>all.findIndex(s=>s.id===a.slot)-all.findIndex(s=>s.id===b.slot))
-  for(const {slot,key,n,grossKg} of l.items){
-   const s=all.find(s=>s.id===slot),m=grossKg
-   x+=s.anchor.x*m;y+=s.anchor.y*m;h+=n*loads[key].height/2*m;l.kg+=m
-  }
-  if(l.kg)l.centre=point(x/l.kg,y/l.kg,h/l.kg)
-  l.kg=round(l.kg)
-  l.warnings=[]
-  if(l===setting&&l.kg)l.warnings.push('High unsecured tiers, windage and roll. Do not sail.')
-  if(l.centre&&Math.abs(l.centre.x)>.15*e.beam)l.warnings.push('Off centre, check list.')
-  if(l.centre&&Math.abs(l.centre.y)>.25*length)l.warnings.push('End loading, check trim.')
-  if(l.items.some(i=>i.key===fuel))l.warnings.push('Separate fuel from food and ignition.')
-  doc.cargo.payloadKg=Math.max(doc.cargo.payloadKg,l.kg)
- }
- e.traps=pots.length*5
  e.rejected=e.rejected.map(s=>({...s,blocked:true,key:pot,width:loads[pot].width,depth:loads[pot].depth}))
  e.handling={area:e.area,order:'pallets first, then hand slots, reverse to discharge',transfer:'sling pallet or high tier, hand off at reach',restraint:'unrated, lash before sailing',hold:'separate, no booking'}
- e.stack={source:'potstack.lobster_wood',trap:'trap.lobster',tiers:5,step:.51,nestedStep:.44}
  e.deckZ=z
- e.sight=!e.traps?'none':pots.every(s=>box(s)[3]<e.eye.y)?'aft quarters':pots.some(s=>box(s)[3]>e.eye.y&&z+2.55>=e.eye.z)?'forward quarters':'near deck'
+ service(doc,row,faces,all,canSlot)
  return doc
 }
 module.exports=build
-if(require.main===module)for(const row of rows){
+if(require.main===module)for(const row of rows.filter(r=>!process.argv[2]||new RegExp(process.argv[2]).test(r.id))){
  const doc=build(row),e=doc.cargo.extra
  require('../fleet-cargo-kit/schema.cjs').validate(doc)
  fs.writeFileSync(doc.id+'.json',JSON.stringify(doc,null,2)+'\n')

@@ -117,11 +117,6 @@
         "y": -2.2,
         "z": 1.18
       },
-      "eye": {
-        "x": 0.42,
-        "y": -2.2,
-        "z": 1.96
-      },
       "gear": null,
       "door": {
         "id": "cuddy_door",
@@ -168,6 +163,11 @@
         "engine_hatch_3s1",
         "engine_hatch_3p1"
       ],
+      "eye": {
+        "x": 0.42,
+        "y": -2.2,
+        "z": 1.96
+      },
       "gameplayPin": "77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef",
       "clearM2": 0,
       "rejected": [
@@ -220,8 +220,42 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "foredeck_1c",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.584,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "All supplied walking surfaces are sloped foredeck or engine hatch panels.",
+      "noTrapReason": "All supplied walking surfaces are sloped foredeck or engine hatch panels.",
+      "fuel": {
+        "mode": "none",
+        "reason": "All supplied walking surfaces are sloped foredeck or engine hatch panels."
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [],
           "kg": 0,
           "centre": null,
@@ -240,22 +274,6 @@
           "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "foredeck_1c",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 1.584,
       "sight": "none"
     }
   }

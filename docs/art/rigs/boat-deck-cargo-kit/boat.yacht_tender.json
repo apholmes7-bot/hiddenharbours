@@ -72,16 +72,16 @@
         "y": -0.54,
         "z": 1.05
       },
-      "eye": {
-        "x": 0,
-        "y": -0.54,
-        "z": 1.83
-      },
       "gear": null,
       "door": null,
       "walkAreas": [
         "cockpit"
       ],
+      "eye": {
+        "x": 0,
+        "y": -0.54,
+        "z": 1.83
+      },
       "gameplayPin": "5bb3e86b14bf682d01006f666bb7f90069454984a4d39ec3932f25b67f4cc3c6",
       "clearM2": 0,
       "rejected": [
@@ -98,8 +98,42 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.42,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "The only walkable strip is the 0.66 m boarding route behind the leaning post.",
+      "noTrapReason": "The only walkable strip is the 0.66 m boarding route behind the leaning post.",
+      "fuel": {
+        "mode": "none",
+        "reason": "The only walkable strip is the 0.66 m boarding route behind the leaning post."
+      },
       "loads": {
-        "setting_day": {
+        "working": {
           "items": [],
           "kg": 0,
           "centre": null,
@@ -118,22 +152,6 @@
           "warnings": []
         }
       },
-      "traps": 0,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.42,
       "sight": "none"
     }
   }

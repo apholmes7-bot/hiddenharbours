@@ -135,14 +135,15 @@
             "access": "access.deck_lobster_inshore_open_northumberland_c1",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -167,14 +168,15 @@
             "access": "access.deck_lobster_inshore_open_northumberland_c2",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -199,14 +201,15 @@
             "access": "access.deck_lobster_inshore_open_northumberland_c3",
             "accepts": [
               "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan"
@@ -232,12 +235,11 @@
             "id": "slot.deck_lobster_inshore_open_northumberland_c4",
             "access": "access.deck_lobster_inshore_open_northumberland_c4",
             "accepts": [
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_low_pan"
             ],
             "stack": 3,
@@ -261,9 +263,7 @@
             "accepts": [
               "container.clam_tote",
               "container.research_hand_pail",
-              "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20"
+              "load.fleet_coil"
             ],
             "stack": 1,
             "excludes": [
@@ -285,8 +285,7 @@
             "id": "slot.deck_lobster_inshore_open_northumberland_c6",
             "access": "access.deck_lobster_inshore_open_northumberland_c6",
             "accepts": [
-              "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "container.research_hand_pail"
             ],
             "stack": 1,
             "excludes": [
@@ -309,7 +308,7 @@
             "access": "access.deck_lobster_inshore_open_northumberland_c7",
             "accepts": [
               "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "load.deck_fuel_locker"
             ],
             "stack": 1,
             "excludes": [
@@ -330,8 +329,7 @@
             "id": "slot.deck_lobster_inshore_open_northumberland_c8",
             "access": "access.deck_lobster_inshore_open_northumberland_c8",
             "accepts": [
-              "container.research_hand_pail",
-              "fuelstore.gas_jerry_s5"
+              "container.research_hand_pail"
             ],
             "stack": 1,
             "excludes": [
@@ -353,14 +351,15 @@
             "id": "slot.deck_lobster_inshore_open_northumberland_c9",
             "access": "access.deck_lobster_inshore_open_northumberland_c9",
             "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.lobster_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
               "container.research_low_pan",
@@ -387,13 +386,13 @@
             "id": "slot.deck_lobster_inshore_open_northumberland_c10",
             "access": "access.deck_lobster_inshore_open_northumberland_c10",
             "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
               "load.deck_slatted_crate",
               "container.fish_tray",
               "container.clam_tote",
               "container.research_hand_pail",
               "load.fleet_coil",
-              "fuelstore.gas_jerry_s5",
-              "fuelstore.gas_jerry_s20",
               "load.fleet_wire",
               "container.research_portable_tote_65",
               "container.research_portable_tote_70",
@@ -854,11 +853,6 @@
         "y": 0.633,
         "z": 0.46
       },
-      "eye": {
-        "x": 0,
-        "y": 0.633,
-        "z": 2.01
-      },
       "gear": {
         "x": 1.063,
         "y": -1.228,
@@ -869,6 +863,11 @@
         "cockpit",
         "foredeck"
       ],
+      "eye": {
+        "x": 0,
+        "y": 0.633,
+        "z": 2.01
+      },
       "gameplayPin": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
       "clearM2": 4.7875,
       "rejected": [
@@ -981,7 +980,78 @@
           "depth": 0.69
         }
       ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.44,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": 5,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 12,
+      "settingDayTraps": 15,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_lobster_inshore_open_northumberland_c7",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.092,
+          "y": -0.759,
+          "z": 0.44
+        }
+      },
       "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_inshore_open_northumberland_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_lobster_inshore_open_northumberland_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_lobster_inshore_open_northumberland_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 384,
+          "centre": {
+            "x": -0.5367,
+            "y": -2.6137,
+            "z": 1.02
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
         "setting_day": {
           "items": [
             {
@@ -1010,7 +1080,7 @@
             "z": 1.275
           },
           "warnings": [
-            "High unsecured tiers, windage and roll. Do not sail.",
+            "Setting day only. Confirm lashings, windage and stability before departure.",
             "Off centre, check list.",
             "End loading, check trim."
           ]
@@ -1020,14 +1090,14 @@
             {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c1",
               "key": "load.deck_slatted_crate",
-              "n": 1,
-              "grossKg": 45
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c2",
-              "key": "load.deck_wood_pot",
-              "n": 2,
-              "grossKg": 64
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
             },
             {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c3",
@@ -1037,22 +1107,22 @@
             },
             {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c4",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c5",
-              "key": "container.clam_tote",
+              "key": "load.fleet_coil",
               "n": 1,
-              "grossKg": 29
+              "grossKg": 5
             }
           ],
-          "kg": 196,
+          "kg": 239,
           "centre": {
-            "x": -0.6401,
-            "y": -2.4662,
-            "z": 0.2746
+            "x": -0.5898,
+            "y": -3.1976,
+            "z": 0.3445
           },
           "warnings": [
             "Off centre, check list.",
@@ -1062,65 +1132,36 @@
         "supply_run": {
           "items": [
             {
-              "slot": "slot.deck_lobster_inshore_open_northumberland_c1",
-              "key": "container.fish_tray",
-              "n": 1,
-              "grossKg": 25
-            },
-            {
               "slot": "slot.deck_lobster_inshore_open_northumberland_c2",
-              "key": "fuelstore.gas_jerry_s5",
-              "n": 1,
-              "grossKg": 4.53
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
             },
             {
-              "slot": "slot.deck_lobster_inshore_open_northumberland_c3",
-              "key": "load.fleet_coil",
+              "slot": "slot.deck_lobster_inshore_open_northumberland_c7",
+              "key": "load.deck_fuel_locker",
               "n": 1,
-              "grossKg": 5
+              "grossKg": 7.53
             },
             {
-              "slot": "slot.deck_lobster_inshore_open_northumberland_c4",
-              "key": "container.research_hand_pail",
-              "n": 1,
-              "grossKg": 8
-            },
-            {
-              "slot": "slot.deck_lobster_inshore_open_northumberland_c5",
-              "key": "container.clam_tote",
-              "n": 1,
-              "grossKg": 29
+              "slot": "slot.deck_lobster_inshore_open_northumberland_c10",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
             }
           ],
-          "kg": 71.53,
+          "kg": 147.53,
           "centre": {
-            "x": -0.6953,
-            "y": -2.2165,
-            "z": 0.1288
+            "x": -0.8822,
+            "y": -2.33,
+            "z": 0.3298
           },
           "warnings": [
             "Off centre, check list.",
-            "End loading, check trim.",
-            "Separate fuel from food and ignition."
+            "End loading, check trim."
           ]
         }
       },
-      "traps": 15,
-      "handling": {
-        "area": "cockpit",
-        "order": "pallets first, then hand slots, reverse to discharge",
-        "transfer": "sling pallet or high tier, hand off at reach",
-        "restraint": "unrated, lash before sailing",
-        "hold": "separate, no booking"
-      },
-      "stack": {
-        "source": "potstack.lobster_wood",
-        "trap": "trap.lobster",
-        "tiers": 5,
-        "step": 0.51,
-        "nestedStep": 0.44
-      },
-      "deckZ": 0.44,
       "sight": "aft quarters"
     }
   }

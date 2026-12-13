@@ -7,7 +7,8 @@ function hull({d,id,rig}){
  // Expose private rest faces on the isolated copy only.
  const code=bytes.toString().replace(/root\.(PuntIso|ConsoleIso|SportSkiffMk2Iso|ZodiacIso)\s*=\s*\{/,(_,k)=>
   'root.'+k+' = {staticFaces:'+(k==='ZodiacIso'?'facesOf(buildOf({build:"'+d.variant.hull+'"})).F':'F')+',')
- vm.runInNewContext(code,g,{filename:rig})
+ const source=id==='oyster_skiff'?code.replace('for (const c of CRATES){ const zf=', 'for (const c of []){ const zf=').replace("SEC='bucket';","SEC='bucket'; if(false)"):code
+ vm.runInNewContext(source,g,{filename:rig})
  const api=g[d.exportSymbol]||Object.values(g)[1],b=d.walk?api.byId(d.hull):api
  const faces=b.staticFaces||b.faceList?.({motor:id==='dory_outboard'})||b.faces(d.variant)
  return {b,hash,faces}
