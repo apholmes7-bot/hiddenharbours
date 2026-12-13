@@ -1,0 +1,713 @@
+{
+  "rig": "atv.rig.js",
+  "exportSymbol": "AtvTrailerIso",
+  "kind": "towed_bodies",
+  "label": "Quad tub",
+  "derivedFromRigSha256": "6d6e9a2b4fc6d50c4092dbb958789a8eecc353138e02a76ecc091b36bc31a8d9",
+  "kit": "trailer-kit-2/atv",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45,
+      "projection": "orthographic, clockwise from north, 1 pixel samples"
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "atv_short": {
+        "W": 288,
+        "H": 368,
+        "pivot": {
+          "x": 144,
+          "y": 255
+        },
+        "defaultElev": 40
+      },
+      "atv_long": {
+        "W": 288,
+        "H": 368,
+        "pivot": {
+          "x": 144,
+          "y": 255
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "paints": [
+    "white",
+    "blue",
+    "greyShingle",
+    "red",
+    "fish",
+    "chandler",
+    "fuel",
+    "supply",
+    "movers"
+  ],
+  "exports": [
+    "W",
+    "H",
+    "pivot",
+    "defaultElev",
+    "PX",
+    "DIRS",
+    "order",
+    "KEY",
+    "KEYLINE_DEFAULT",
+    "GAIN",
+    "BIAS",
+    "LN",
+    "BAYER",
+    "F",
+    "MATS",
+    "BODY",
+    "BODIES",
+    "cellOf",
+    "cellFor",
+    "pivotFor",
+    "list",
+    "resolve",
+    "assembly",
+    "build",
+    "mesh",
+    "anchors",
+    "project",
+    "render",
+    "makeMats"
+  ],
+  "bodies": {
+    "atv_short": {
+      "id": "vehiclemesh.trailer_atv_short",
+      "viewOptions": {
+        "body": "atv_short"
+      },
+      "dims": {
+        "loa_m": 2.616818674,
+        "width_m": 1.6992,
+        "height_m": 0.9985,
+        "deck_z": 0.52,
+        "axles_y": [
+          -0.20875
+        ],
+        "wheels": 2,
+        "tare_kg": 93,
+        "payload_kg": 225,
+        "collider_bbox": {
+          "x": [
+            -0.8496,
+            0.8496
+          ],
+          "y": [
+            -0.885,
+            1.731818674
+          ],
+          "z": [
+            0,
+            0.9985
+          ]
+        }
+      },
+      "proofs": [
+        "atv_short-1x.png",
+        "atv_short-4x.png"
+      ],
+      "required": [
+        "F",
+        "BAYER",
+        "BIAS",
+        "GAIN",
+        "LN",
+        "MATS",
+        "KEY",
+        "PX",
+        "W",
+        "H",
+        "pivot",
+        "defaultElev",
+        "build",
+        "resolve",
+        "mesh",
+        "anchors",
+        "render",
+        "cellOf"
+      ],
+      "faces": 1005,
+      "axes": {
+        "gear": {
+          "translation": [
+            0,
+            0,
+            -0.215
+          ],
+          "range": [
+            0,
+            1
+          ],
+          "first": 108,
+          "count": 12
+        },
+        "wheelL1": {
+          "pivot": [
+            -0.7348,
+            -0.20875,
+            0.216
+          ],
+          "degrees": 360,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "units": "revolutions",
+          "side": "L",
+          "axle": 1,
+          "first": 130,
+          "count": 289
+        },
+        "wheelR1": {
+          "pivot": [
+            0.7348,
+            -0.20875,
+            0.216
+          ],
+          "degrees": 360,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "units": "revolutions",
+          "side": "R",
+          "axle": 1,
+          "first": 443,
+          "count": 289
+        },
+        "tailgate": {
+          "pivot": [
+            0,
+            -0.79,
+            0.52
+          ],
+          "degrees": 103,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "first": 957,
+          "count": 24
+        }
+      },
+      "worst_m": 2.3551386880256624e-16,
+      "used": 8,
+      "full": 8,
+      "counts": {
+        "body/white/0/0": [
+          8,
+          8
+        ],
+        "body/white/0/1": [
+          8,
+          8
+        ],
+        "body/white/1/0": [
+          8,
+          8
+        ],
+        "body/white/1/1": [
+          8,
+          8
+        ],
+        "body/blue/0/0": [
+          8,
+          8
+        ],
+        "body/blue/0/1": [
+          8,
+          8
+        ],
+        "body/blue/1/0": [
+          8,
+          8
+        ],
+        "body/blue/1/1": [
+          8,
+          8
+        ],
+        "body/greyShingle/0/0": [
+          8,
+          8
+        ],
+        "body/greyShingle/0/1": [
+          8,
+          8
+        ],
+        "body/greyShingle/1/0": [
+          8,
+          8
+        ],
+        "body/greyShingle/1/1": [
+          8,
+          8
+        ],
+        "body/red/0/0": [
+          8,
+          8
+        ],
+        "body/red/0/1": [
+          8,
+          8
+        ],
+        "body/red/1/0": [
+          8,
+          8
+        ],
+        "body/red/1/1": [
+          8,
+          8
+        ],
+        "body/fish/0/0": [
+          8,
+          8
+        ],
+        "body/fish/0/1": [
+          8,
+          8
+        ],
+        "body/fish/1/0": [
+          8,
+          8
+        ],
+        "body/fish/1/1": [
+          8,
+          8
+        ],
+        "body/chandler/0/0": [
+          8,
+          8
+        ],
+        "body/chandler/0/1": [
+          8,
+          8
+        ],
+        "body/chandler/1/0": [
+          8,
+          8
+        ],
+        "body/chandler/1/1": [
+          8,
+          8
+        ],
+        "body/fuel/0/0": [
+          8,
+          8
+        ],
+        "body/fuel/0/1": [
+          8,
+          8
+        ],
+        "body/fuel/1/0": [
+          8,
+          8
+        ],
+        "body/fuel/1/1": [
+          8,
+          8
+        ],
+        "body/supply/0/0": [
+          8,
+          8
+        ],
+        "body/supply/0/1": [
+          8,
+          8
+        ],
+        "body/supply/1/0": [
+          8,
+          8
+        ],
+        "body/supply/1/1": [
+          8,
+          8
+        ],
+        "body/movers/0/0": [
+          8,
+          8
+        ],
+        "body/movers/0/1": [
+          8,
+          8
+        ],
+        "body/movers/1/0": [
+          8,
+          8
+        ],
+        "body/movers/1/1": [
+          8,
+          8
+        ]
+      },
+      "contactResiduals_m": [],
+      "loads": [
+        {
+          "name": "empty",
+          "kg": 0,
+          "gross": 93,
+          "hitchKg": 10.333333333333334,
+          "perAxleKg": 82.66666666666667,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "full pallet grid",
+          "kg": 225,
+          "gross": 318,
+          "hitchKg": 35.333333333333336,
+          "perAxleKg": 282.6666666666667,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "lobster crates",
+          "kg": 90,
+          "gross": 183,
+          "hitchKg": 20.333333333333336,
+          "perAxleKg": 162.66666666666666,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "rated loose",
+          "kg": 225,
+          "gross": 318,
+          "hitchKg": 35.333333333333336,
+          "perAxleKg": 282.6666666666667,
+          "flag": "no published tow or vertical rating"
+        }
+      ]
+    },
+    "atv_long": {
+      "id": "vehiclemesh.trailer_atv_long",
+      "viewOptions": {
+        "body": "atv_long"
+      },
+      "dims": {
+        "loa_m": 2.956818674,
+        "width_m": 1.782,
+        "height_m": 1.1235,
+        "deck_z": 0.57,
+        "axles_y": [
+          -0.23
+        ],
+        "wheels": 2,
+        "tare_kg": 118,
+        "payload_kg": 340,
+        "collider_bbox": {
+          "x": [
+            -0.891,
+            0.891
+          ],
+          "y": [
+            -1.055,
+            1.901818674
+          ],
+          "z": [
+            0,
+            1.1235
+          ]
+        }
+      },
+      "proofs": [
+        "atv_long-1x.png",
+        "atv_long-4x.png"
+      ],
+      "required": [
+        "F",
+        "BAYER",
+        "BIAS",
+        "GAIN",
+        "LN",
+        "MATS",
+        "KEY",
+        "PX",
+        "W",
+        "H",
+        "pivot",
+        "defaultElev",
+        "build",
+        "resolve",
+        "mesh",
+        "anchors",
+        "render",
+        "cellOf"
+      ],
+      "faces": 1005,
+      "axes": {
+        "gear": {
+          "translation": [
+            0,
+            0,
+            -0.215
+          ],
+          "range": [
+            0,
+            1
+          ],
+          "first": 108,
+          "count": 12
+        },
+        "wheelL1": {
+          "pivot": [
+            -0.7705,
+            -0.23,
+            0.235
+          ],
+          "degrees": 360,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "units": "revolutions",
+          "side": "L",
+          "axle": 1,
+          "first": 130,
+          "count": 289
+        },
+        "wheelR1": {
+          "pivot": [
+            0.7705,
+            -0.23,
+            0.235
+          ],
+          "degrees": 360,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "units": "revolutions",
+          "side": "R",
+          "axle": 1,
+          "first": 443,
+          "count": 289
+        },
+        "tailgate": {
+          "pivot": [
+            0,
+            -0.96,
+            0.57
+          ],
+          "degrees": 103,
+          "axis": "x",
+          "range": [
+            0,
+            1
+          ],
+          "first": 957,
+          "count": 24
+        }
+      },
+      "worst_m": 2.2887833992611187e-16,
+      "used": 8,
+      "full": 8,
+      "counts": {
+        "body/white/0/0": [
+          8,
+          8
+        ],
+        "body/white/0/1": [
+          8,
+          8
+        ],
+        "body/white/1/0": [
+          8,
+          8
+        ],
+        "body/white/1/1": [
+          8,
+          8
+        ],
+        "body/blue/0/0": [
+          8,
+          8
+        ],
+        "body/blue/0/1": [
+          8,
+          8
+        ],
+        "body/blue/1/0": [
+          8,
+          8
+        ],
+        "body/blue/1/1": [
+          8,
+          8
+        ],
+        "body/greyShingle/0/0": [
+          8,
+          8
+        ],
+        "body/greyShingle/0/1": [
+          8,
+          8
+        ],
+        "body/greyShingle/1/0": [
+          8,
+          8
+        ],
+        "body/greyShingle/1/1": [
+          8,
+          8
+        ],
+        "body/red/0/0": [
+          8,
+          8
+        ],
+        "body/red/0/1": [
+          8,
+          8
+        ],
+        "body/red/1/0": [
+          8,
+          8
+        ],
+        "body/red/1/1": [
+          8,
+          8
+        ],
+        "body/fish/0/0": [
+          8,
+          8
+        ],
+        "body/fish/0/1": [
+          8,
+          8
+        ],
+        "body/fish/1/0": [
+          8,
+          8
+        ],
+        "body/fish/1/1": [
+          8,
+          8
+        ],
+        "body/chandler/0/0": [
+          8,
+          8
+        ],
+        "body/chandler/0/1": [
+          8,
+          8
+        ],
+        "body/chandler/1/0": [
+          8,
+          8
+        ],
+        "body/chandler/1/1": [
+          8,
+          8
+        ],
+        "body/fuel/0/0": [
+          8,
+          8
+        ],
+        "body/fuel/0/1": [
+          8,
+          8
+        ],
+        "body/fuel/1/0": [
+          8,
+          8
+        ],
+        "body/fuel/1/1": [
+          8,
+          8
+        ],
+        "body/supply/0/0": [
+          8,
+          8
+        ],
+        "body/supply/0/1": [
+          8,
+          8
+        ],
+        "body/supply/1/0": [
+          8,
+          8
+        ],
+        "body/supply/1/1": [
+          8,
+          8
+        ],
+        "body/movers/0/0": [
+          8,
+          8
+        ],
+        "body/movers/0/1": [
+          8,
+          8
+        ],
+        "body/movers/1/0": [
+          8,
+          8
+        ],
+        "body/movers/1/1": [
+          8,
+          8
+        ]
+      },
+      "contactResiduals_m": [],
+      "loads": [
+        {
+          "name": "empty",
+          "kg": 0,
+          "gross": 118,
+          "hitchKg": 13.111111111111109,
+          "perAxleKg": 104.88888888888889,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "full pallet grid",
+          "kg": 340,
+          "gross": 458,
+          "hitchKg": 50.88888888888888,
+          "perAxleKg": 407.11111111111114,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "lobster crates",
+          "kg": 90,
+          "gross": 208,
+          "hitchKg": 23.111111111111107,
+          "perAxleKg": 184.88888888888889,
+          "flag": "no published tow or vertical rating"
+        },
+        {
+          "name": "rated loose",
+          "kg": 340,
+          "gross": 458,
+          "hitchKg": 50.88888888888888,
+          "perAxleKg": 407.11111111111114,
+          "flag": "no published tow or vertical rating"
+        }
+      ]
+    }
+  }
+}

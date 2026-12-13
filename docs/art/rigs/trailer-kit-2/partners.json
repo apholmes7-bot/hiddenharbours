@@ -1,0 +1,6809 @@
+{
+  "cargoRev": "ac4efd4835f2b91b930a0f517d03518d92cb0d54",
+  "truckRev": "ac210b23b7c01125810f90b4b779b9d98b276b20",
+  "vehicles": [
+    {
+      "id": "vehicle.banks_boom_bolsters",
+      "file": "crane/bolsters.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.393,
+        0.55
+      ],
+      "towKg": 2400
+    },
+    {
+      "id": "vehicle.banks_boom",
+      "file": "crane/boom.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.393,
+        0.55
+      ],
+      "towKg": 2400
+    },
+    {
+      "id": "vehicle.strait_cube",
+      "file": "cube/moving.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.137,
+        0.52
+      ],
+      "towKg": 1800
+    },
+    {
+      "id": "vehicle.strait_cube_parcel",
+      "file": "cube/parcel.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.137,
+        0.52
+      ],
+      "towKg": 1800
+    },
+    {
+      "id": "vehicle.landings_reefer",
+      "file": "fish/coastal.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.landings_reefer_overnight",
+      "file": "fish/overnight.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.strait_freight_barn",
+      "file": "freight/barn.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.strait_freight_curtain",
+      "file": "freight/curtain.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.strait_freight",
+      "file": "freight/dock.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.strait_freight_long",
+      "file": "freight/long.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.strait_freight_short",
+      "file": "freight/short.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.creek_highroof_cold",
+      "file": "highroof/cold.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.987,
+        0.52
+      ],
+      "towKg": 2200
+    },
+    {
+      "id": "vehicle.creek_highroof",
+      "file": "highroof/crew.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.987,
+        0.52
+      ],
+      "towKg": 2200
+    },
+    {
+      "id": "vehicle.creek_highroof_ladder",
+      "file": "highroof/ladder.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.987,
+        0.52
+      ],
+      "towKg": 2200
+    },
+    {
+      "id": "vehicle.ironbound_oil",
+      "file": "oil/oil.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.ironbound_oil_split",
+      "file": "oil/split.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.creek_panel",
+      "file": "panel/blind.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.727,
+        0.52
+      ],
+      "towKg": 1900
+    },
+    {
+      "id": "vehicle.creek_panel_glazed",
+      "file": "panel/glazed.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.727,
+        0.52
+      ],
+      "towKg": 1900
+    },
+    {
+      "id": "vehicle.banks_pickup",
+      "file": "pickup/crew_long.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.327,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_crew_short",
+      "file": "pickup/crew_short.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.807,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_deck",
+      "file": "pickup/deck.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.327,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_extended_long",
+      "file": "pickup/extended_long.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.613,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_extended_short",
+      "file": "pickup/extended_short.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -2.093,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_plate",
+      "file": "pickup/plate.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.327,
+        0.55
+      ],
+      "towKg": 5650
+    },
+    {
+      "id": "vehicle.banks_pickup_plate",
+      "file": "pickup/plate.gameplay.json",
+      "blocked": true,
+      "type": "kingpin",
+      "target": [
+        0,
+        -2.4,
+        1.18
+      ],
+      "towKg": null
+    },
+    {
+      "id": "vehicle.banks_pickup_regular_long",
+      "file": "pickup/regular_long.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -1.995,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_regular_short",
+      "file": "pickup/regular_short.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -1.475,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.banks_pickup_topper",
+      "file": "pickup/topper.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.327,
+        0.55
+      ],
+      "towKg": 3280
+    },
+    {
+      "id": "vehicle.wharf_service_pipe",
+      "file": "service/pipe.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.267,
+        0.55
+      ],
+      "towKg": 2800
+    },
+    {
+      "id": "vehicle.wharf_service",
+      "file": "service/rack.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -3.267,
+        0.55
+      ],
+      "towKg": 2800
+    },
+    {
+      "id": "vehicle.wharf_stake_flat",
+      "file": "stake/flat.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.137,
+        0.55
+      ],
+      "towKg": 3000
+    },
+    {
+      "id": "vehicle.wharf_stake",
+      "file": "stake/stake.gameplay.json",
+      "blocked": false,
+      "type": "ball",
+      "target": [
+        0,
+        -4.137,
+        0.55
+      ],
+      "towKg": 3000
+    },
+    {
+      "id": "vehicle.quarry_tipper",
+      "file": "tipper/gravel.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.quarry_tipper_high",
+      "file": "tipper/high.gameplay.json",
+      "blocked": false,
+      "type": null,
+      "target": null,
+      "towKg": 0
+    },
+    {
+      "id": "vehicle.banks_tractor_day",
+      "file": "tractor/day.gameplay.json",
+      "blocked": false,
+      "type": "kingpin",
+      "target": [
+        0,
+        -2.3,
+        1.18
+      ],
+      "towKg": 29500
+    },
+    {
+      "id": "vehicle.banks_tractor",
+      "file": "tractor/sleeper.gameplay.json",
+      "blocked": false,
+      "type": "kingpin",
+      "target": [
+        0,
+        -2.3,
+        1.18
+      ],
+      "towKg": 29500
+    }
+  ],
+  "bodies": {
+    "atv_short": {
+      "id": "vehiclemesh.trailer_atv_short",
+      "mates": [],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 1,
+        "grossKg": 225,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "atv_long": {
+      "id": "vehiclemesh.trailer_atv_long",
+      "mates": [],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 1,
+        "grossKg": 340,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "bunk_dory": {
+      "id": "vehiclemesh.trailer_bunk_dory",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 650
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 3,
+        "grossKg": 648,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "bunk_punt": {
+      "id": "vehiclemesh.trailer_bunk_punt",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 4,
+        "grossKg": 900,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "curtain_36": {
+      "id": "vehiclemesh.trailer_curtain_36",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 17100
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 17100
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 16,
+        "grossKg": 7168,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "curtain_48": {
+      "id": "vehiclemesh.trailer_curtain_48",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 21200
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 21200
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 22,
+        "grossKg": 9856,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "dry_van_28": {
+      "id": "vehiclemesh.trailer_dry_van_28",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 9500
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 9500
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 12,
+        "grossKg": 5376,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "dry_van_53": {
+      "id": "vehiclemesh.trailer_dry_van_53",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 20800
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 20800
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 24,
+        "grossKg": 10752,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "dump_short": {
+      "id": "vehiclemesh.trailer_dump_short",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1080
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1080
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1480
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1480
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1480
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1180
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1180
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1580
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 896,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "dump_long": {
+      "id": "vehiclemesh.trailer_dump_long",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1370
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1370
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 770
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 770
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1170
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1170
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1170
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 870
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 870
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 3130
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2250
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1770
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1770
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1970
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1970
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 896,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "enclosed_short": {
+      "id": "vehiclemesh.trailer_enclosed_short",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1520
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1520
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 920
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 920
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1320
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1320
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1320
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1020
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1020
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1920
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1920
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1980
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 3,
+        "grossKg": 1344,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "enclosed_long": {
+      "id": "vehiclemesh.trailer_enclosed_long",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1270
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1270
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 670
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 670
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1070
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1070
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1070
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 770
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 770
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2520
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2150
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1670
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1670
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1870
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1870
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 8,
+        "grossKg": 2520,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "flatbed_36": {
+      "id": "vehiclemesh.trailer_flatbed_36",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 19000
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 19000
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 16,
+        "grossKg": 7168,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "flatbed_48": {
+      "id": "vehiclemesh.trailer_flatbed_48",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 22800
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 22800
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 22,
+        "grossKg": 9856,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "hauler_short": {
+      "id": "vehiclemesh.trailer_hauler_short",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1780
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1780
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2140
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 3,
+        "grossKg": 1344,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "hauler_long": {
+      "id": "vehiclemesh.trailer_hauler_long",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1620
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1620
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2950
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2500
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2020
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2020
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2220
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2220
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 4,
+        "grossKg": 1792,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "live_fish_28": {
+      "id": "vehiclemesh.trailer_live_fish_28",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 9750
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 9750
+        }
+      ],
+      "load": {
+        "kind": "palletload.fish_totes",
+        "count": 12,
+        "grossKg": 3840,
+        "materials": 14
+      },
+      "palletMaterials": {
+        "pallet.gma": 11,
+        "palletload.groceries": 11,
+        "palletload.wrapped_cartons": 11,
+        "palletload.fish_totes": 14,
+        "palletload.propane": 11
+      }
+    },
+    "live_fish_40": {
+      "id": "vehiclemesh.trailer_live_fish_40",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 18900
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 18900
+        }
+      ],
+      "load": {
+        "kind": "palletload.fish_totes",
+        "count": 18,
+        "grossKg": 5760,
+        "materials": 14
+      },
+      "palletMaterials": {
+        "pallet.gma": 11,
+        "palletload.groceries": 11,
+        "palletload.wrapped_cartons": 11,
+        "palletload.fish_totes": 14,
+        "palletload.propane": 11
+      }
+    },
+    "reefer_36": {
+      "id": "vehiclemesh.trailer_reefer_36",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 16000
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 16000
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 16,
+        "grossKg": 7168,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "reefer_48": {
+      "id": "vehiclemesh.trailer_reefer_48",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 20900
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 20900
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 22,
+        "grossKg": 9856,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "roller_oyster": {
+      "id": "vehiclemesh.trailer_roller_oyster",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 900
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 4,
+        "grossKg": 900,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "roller_sport": {
+      "id": "vehiclemesh.trailer_roller_sport",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1275
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1275
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1375
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1375
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1600
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 10,
+        "grossKg": 1600,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "step_deck_40": {
+      "id": "vehiclemesh.trailer_step_deck_40",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 19600
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 19600
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 12,
+        "grossKg": 5376,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "step_deck_48": {
+      "id": "vehiclemesh.trailer_step_deck_48",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 21800
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 21800
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 16,
+        "grossKg": 7168,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tandem_bowrider": {
+      "id": "vehiclemesh.trailer_tandem_bowrider",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1800
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 8,
+        "grossKg": 1800,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tandem_go_fast": {
+      "id": "vehiclemesh.trailer_tandem_go_fast",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1190
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1190
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 4440
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2070
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1590
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1590
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1790
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "specialist drawing pending tow and route approval"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1790
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 18,
+        "grossKg": 5094,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tank_750": {
+      "id": "vehiclemesh.trailer_tank_750",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 975
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 896,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tank_1800": {
+      "id": "vehiclemesh.trailer_tank_1800",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1640
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1640
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1040
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1040
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1440
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1440
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1440
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1140
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1140
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2040
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2040
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2120
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 896,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tanker_16000": {
+      "id": "vehiclemesh.trailer_tanker_16000",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 17000
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 17000
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 14,
+        "grossKg": 6272,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "tanker_22000": {
+      "id": "vehiclemesh.trailer_tanker_22000",
+      "mates": [
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 4.440892098500626e-16,
+          "status": "rails foul",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating",
+            "display-only plate and rail conflict"
+          ],
+          "towKg": null,
+          "verticalRatingKg": null,
+          "maxCargoKg": null
+        },
+        {
+          "truck": "vehicle.banks_tractor_day",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 22480
+        },
+        {
+          "truck": "vehicle.banks_tractor",
+          "type": "kingpin",
+          "tongue": "aero",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 29500,
+          "verticalRatingKg": null,
+          "maxCargoKg": 22480
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 18,
+        "grossKg": 8064,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "trap_short": {
+      "id": "vehiclemesh.trailer_trap_short",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1210
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 8.881784197001252e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1210
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1310
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1310
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 8.881784197001252e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1420
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 4,
+        "grossKg": 1420,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "trap_long": {
+      "id": "vehiclemesh.trailer_trap_long",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1555
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1555
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 955
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 955
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1355
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1355
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1355
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1055
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1055
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2240
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1955
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1955
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2155
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "over gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 2155
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 8,
+        "grossKg": 2240,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "utility_short": {
+      "id": "vehiclemesh.trailer_utility_short",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 750
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 750,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "utility_long": {
+      "id": "vehiclemesh.trailer_utility_long",
+      "mates": [
+        {
+          "truck": "vehicle.banks_boom_bolsters",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_boom",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2400,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.strait_cube",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.strait_cube_parcel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.creek_highroof_cold",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.creek_highroof",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.creek_highroof_ladder",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2200,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.creek_panel",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.creek_panel_glazed",
+          "type": "ball",
+          "tongue": "high",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 1900,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_crew_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_deck",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_extended_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_plate",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 5650,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_long",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_regular_short",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.banks_pickup_topper",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3280,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.wharf_service_pipe",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.wharf_service",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 4.440892098500626e-16,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 2800,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.wharf_stake_flat",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        },
+        {
+          "truck": "vehicle.wharf_stake",
+          "type": "ball",
+          "tongue": "dually",
+          "error_m": 0,
+          "status": "within gross",
+          "enabled": false,
+          "reasons": [
+            "missing vertical rating"
+          ],
+          "towKg": 3000,
+          "verticalRatingKg": null,
+          "maxCargoKg": 1220
+        }
+      ],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 3,
+        "grossKg": 1218,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "wagon_single": {
+      "id": "vehiclemesh.trailer_wagon_single",
+      "mates": [],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 2,
+        "grossKg": 896,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    },
+    "wagon_tandem": {
+      "id": "vehiclemesh.trailer_wagon_tandem",
+      "mates": [],
+      "load": {
+        "kind": "palletload.groceries",
+        "count": 6,
+        "grossKg": 2688,
+        "materials": 10
+      },
+      "palletMaterials": {
+        "pallet.gma": 10,
+        "palletload.groceries": 10,
+        "palletload.wrapped_cartons": 10,
+        "palletload.fish_totes": 13,
+        "palletload.propane": 11
+      }
+    }
+  }
+}
