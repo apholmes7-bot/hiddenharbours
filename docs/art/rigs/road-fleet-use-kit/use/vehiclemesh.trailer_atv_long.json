@@ -1,0 +1,426 @@
+{
+  "id": "vehiclemesh.trailer_atv_long",
+  "source": "trailer-kit-2/atv/atv.gameplay.json",
+  "rig": "trailer-kit-2/atv/atv.rig.js",
+  "body": "atv_long",
+  "options": {},
+  "light": {
+    "lights": [
+      {
+        "id": "lamp.tail_l",
+        "at": [
+          -0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 788,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1.5,
+        "intensity": 0.45,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.tail_r",
+        "at": [
+          0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 830,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1.5,
+        "intensity": 0.45,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.brake_l",
+        "at": [
+          -0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 788,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 3,
+        "intensity": 1.3,
+        "when": "braking",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.brake_r",
+        "at": [
+          0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 830,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 3,
+        "intensity": 1.3,
+        "when": "braking",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.reverse",
+        "at": [
+          0,
+          -0.96,
+          0.514
+        ],
+        "face": 843,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 3,
+        "intensity": 1,
+        "when": "reversing",
+        "castsShadows": false,
+        "fallback": "No dedicated reverse lens. Share paint surface."
+      },
+      {
+        "id": "lamp.rear_indicator_l",
+        "at": [
+          -0.619,
+          -0.96,
+          0.509
+        ],
+        "face": 758,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_l",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share paint surface."
+      },
+      {
+        "id": "lamp.rear_indicator_r",
+        "at": [
+          0.619,
+          -0.96,
+          0.509
+        ],
+        "face": 800,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_r",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share paint surface."
+      },
+      {
+        "id": "lamp.marker_l",
+        "at": [
+          -0.54,
+          0.996,
+          0.5
+        ],
+        "face": 796,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.marker_r",
+        "at": [
+          0.54,
+          0.996,
+          0.5
+        ],
+        "face": 838,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.clearance_l",
+        "at": [
+          -0.54,
+          0.996,
+          0.5
+        ],
+        "face": 796,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.clearance_r",
+        "at": [
+          0.54,
+          0.996,
+          0.5
+        ],
+        "face": 838,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.rear_clearance_l",
+        "at": [
+          -0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 788,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.rear_clearance_r",
+        "at": [
+          0.53,
+          -1.005,
+          0.485
+        ],
+        "face": 830,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1,
+        "intensity": 1,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.cargo",
+        "at": [
+          0,
+          -1.017,
+          0.954
+        ],
+        "face": 964,
+        "facing": [
+          0,
+          0,
+          -1
+        ],
+        "lampType": "incandescent",
+        "colour": "#ffbd6b",
+        "reachM": 2,
+        "intensity": 1,
+        "when": "door_open",
+        "castsShadows": false,
+        "fallback": "Rear loading edge"
+      }
+    ]
+  },
+  "windows": {},
+  "tones": {},
+  "pools": [],
+  "STATIONS": [],
+  "doors": [
+    {
+      "param": "tailgate",
+      "faces": [
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963,
+        964,
+        965,
+        966,
+        967,
+        968,
+        969,
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.585,
+        -0.96,
+        0.57
+      ],
+      "degrees": 103,
+      "closed": 0,
+      "sweep": [
+        [
+          -0.585,
+          0.585
+        ],
+        [
+          -1.38686937,
+          -0.9275
+        ]
+      ],
+      "arc": [
+        [
+          0,
+          -1.00125
+        ],
+        [
+          0,
+          -1.0285152
+        ],
+        [
+          0,
+          -1.0549164
+        ],
+        [
+          0,
+          -1.08012065
+        ],
+        [
+          0,
+          -1.10381011
+        ],
+        [
+          0,
+          -1.12568606
+        ],
+        [
+          0,
+          -1.14547263
+        ],
+        [
+          0,
+          -1.16292029
+        ],
+        [
+          0,
+          -1.17780903
+        ],
+        [
+          0,
+          -1.18995109
+        ],
+        [
+          0,
+          -1.19919335
+        ],
+        [
+          0,
+          -1.20541926
+        ],
+        [
+          0,
+          -1.20855031
+        ],
+        [
+          0,
+          -1.20854702
+        ],
+        [
+          0,
+          -1.20540942
+        ],
+        [
+          0,
+          -1.19917709
+        ],
+        [
+          0,
+          -1.18992862
+        ]
+      ],
+      "lamp": "lamp.cargo",
+      "contact": [
+        957,
+        850,
+        0.03846154
+      ],
+      "blocked": true
+    }
+  ],
+  "revisions": []
+}

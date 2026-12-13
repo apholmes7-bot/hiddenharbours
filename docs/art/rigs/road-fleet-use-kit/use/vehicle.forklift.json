@@ -1,0 +1,473 @@
+{
+  "id": "vehicle.forklift",
+  "source": "gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json",
+  "rig": "forklift-kit/forkliftIsoRig.js",
+  "body": "default",
+  "options": {},
+  "light": {
+    "lights": [
+      {
+        "id": "lamp.tail_l",
+        "at": [
+          -0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 168,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1.5,
+        "intensity": 0.45,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.tail_r",
+        "at": [
+          0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 173,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1.5,
+        "intensity": 0.45,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.brake_l",
+        "at": [
+          -0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 168,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 3,
+        "intensity": 1.3,
+        "when": "braking",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.brake_r",
+        "at": [
+          0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 173,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 3,
+        "intensity": 1.3,
+        "when": "braking",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.reverse",
+        "at": [
+          0,
+          -1.12,
+          0.96
+        ],
+        "face": 156,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 3,
+        "intensity": 1,
+        "when": "reversing",
+        "castsShadows": false,
+        "fallback": "No dedicated reverse lens. Share paint surface."
+      },
+      {
+        "id": "lamp.rear_indicator_l",
+        "at": [
+          -0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 168,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_l",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share lensR surface."
+      },
+      {
+        "id": "lamp.rear_indicator_r",
+        "at": [
+          0.45,
+          -1.168,
+          0.88
+        ],
+        "face": 173,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_r",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share lensR surface."
+      },
+      {
+        "id": "lamp.low_l",
+        "at": [
+          -0.465,
+          0.804,
+          1.905
+        ],
+        "face": 356,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 5,
+        "intensity": 1,
+        "when": "low",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.low_r",
+        "at": [
+          0.465,
+          0.804,
+          1.905
+        ],
+        "face": 362,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 5,
+        "intensity": 1,
+        "when": "low",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.high_l",
+        "at": [
+          -0.465,
+          0.804,
+          1.905
+        ],
+        "face": 356,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "metalHalide",
+        "colour": "#bddbff",
+        "reachM": 9,
+        "intensity": 1,
+        "when": "high",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.high_r",
+        "at": [
+          0.465,
+          0.804,
+          1.905
+        ],
+        "face": 362,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "metalHalide",
+        "colour": "#bddbff",
+        "reachM": 9,
+        "intensity": 1,
+        "when": "high",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.front_indicator_l",
+        "at": [
+          -0.465,
+          0.804,
+          1.905
+        ],
+        "face": 356,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_l",
+        "castsShadows": false,
+        "fallback": "No dedicated front_indicator lens. Share head surface."
+      },
+      {
+        "id": "lamp.front_indicator_r",
+        "at": [
+          0.465,
+          0.804,
+          1.905
+        ],
+        "face": 362,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_r",
+        "castsShadows": false,
+        "fallback": "No dedicated front_indicator lens. Share head surface."
+      },
+      {
+        "id": "lamp.work_l",
+        "at": [
+          -0.505,
+          -0.86,
+          1.525
+        ],
+        "face": 289,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "metalHalide",
+        "colour": "#bddbff",
+        "reachM": 7,
+        "intensity": 1,
+        "when": "working",
+        "castsShadows": false,
+        "fallback": "No dedicated work lens. Share iron surface."
+      },
+      {
+        "id": "lamp.work_r",
+        "at": [
+          0.505,
+          -0.86,
+          1.525
+        ],
+        "face": 302,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "metalHalide",
+        "colour": "#bddbff",
+        "reachM": 7,
+        "intensity": 1,
+        "when": "working",
+        "castsShadows": false,
+        "fallback": "No dedicated work lens. Share iron surface."
+      },
+      {
+        "id": "lamp.beacon",
+        "at": [
+          0.42,
+          -0.86,
+          2.2
+        ],
+        "face": 373,
+        "facing": [
+          0,
+          0,
+          1
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 4,
+        "intensity": 1,
+        "when": "working",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.dash",
+        "at": [
+          0,
+          0.2874098,
+          1.14055735
+        ],
+        "face": 108,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "fluorescent",
+        "colour": "#c2d1ba",
+        "reachM": 0.55,
+        "intensity": 1,
+        "when": "ignition",
+        "castsShadows": false,
+        "fallback": "Instrument surface"
+      }
+    ]
+  },
+  "windows": {},
+  "tones": {},
+  "pools": [
+    {
+      "when": "low",
+      "length": 5,
+      "width": 3.6,
+      "offset": [
+        0,
+        0.964
+      ],
+      "tones": [
+        "#3d545c",
+        "#5d7b82"
+      ]
+    },
+    {
+      "when": "high",
+      "length": 9,
+      "width": 4.5,
+      "offset": [
+        0,
+        0.964
+      ],
+      "tones": [
+        "#3d545c",
+        "#5d7b82"
+      ]
+    }
+  ],
+  "volume": [
+    [
+      -0.576,
+      0.576
+    ],
+    [
+      -1.172,
+      2.3
+    ],
+    [
+      0.485,
+      1.99
+    ]
+  ],
+  "STATIONS": [
+    {
+      "id": "seat.helm",
+      "type": "seated",
+      "role": "driver",
+      "pos": [
+        0,
+        -0.28,
+        1.05
+      ],
+      "seat_ref": [
+        0,
+        -0.28,
+        0.89958286
+      ],
+      "hip": [
+        0,
+        -0.3,
+        0.99958286
+      ],
+      "faces": "+y",
+      "height_above_floor_m": 0.565,
+      "door": null,
+      "stand": [
+        -1.146,
+        -0.28,
+        0
+      ],
+      "lowerBy": 0.15041714,
+      "blocked": true,
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "steering_wheel": {
+    "centre": [
+      0,
+      0.035,
+      1.15458286
+    ],
+    "radius": 0.17,
+    "tiltDeg": 28,
+    "hands": [
+      [
+        -0.13925585,
+        -0.01077723,
+        1.24067731
+      ],
+      [
+        0.13925585,
+        -0.01077723,
+        1.24067731
+      ]
+    ],
+    "wheel_hub": [
+      0,
+      0.42,
+      1.24
+    ]
+  },
+  "doors": [],
+  "revisions": []
+}
