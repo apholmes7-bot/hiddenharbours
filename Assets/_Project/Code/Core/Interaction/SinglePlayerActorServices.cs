@@ -17,5 +17,17 @@ namespace HiddenHarbours.Core
             services = new ActorServices(GameServices.Hands, GameServices.BagHands, GameServices.Wallet);
             return true;
         }
+
+        public bool TryResolveState(in InteractActor actor, out ActorStateServices services)
+        {
+            services = default;
+            if (!string.Equals(actor.PlayerKey, InteractActor.LocalPlayerKey, StringComparison.Ordinal))
+                return false;
+
+            services = new ActorStateServices(GameServices.CatchHands, GameServices.PlayerHold,
+                GameServices.Needs, GameServices.Body, GameServices.Cleanliness,
+                GameServices.PlayerStrength, GameServices.Whereabouts);
+            return true;
+        }
     }
 }

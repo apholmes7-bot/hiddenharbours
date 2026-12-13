@@ -7,6 +7,17 @@ namespace HiddenHarbours.Core
     public interface IActorServices
     {
         bool TryResolve(in InteractActor actor, out ActorServices services);
+
+        /// <summary>
+        /// Resolve the first-week personal state for this actor. Kept separate from the original
+        /// hands/bag lookup so existing solo interactions do not initialize needs or body services.
+        /// Older providers refuse this capability; a refusal must never fall back to the local player.
+        /// </summary>
+        bool TryResolveState(in InteractActor actor, out ActorStateServices services)
+        {
+            services = default;
+            return false;
+        }
     }
 
     /// <summary>
