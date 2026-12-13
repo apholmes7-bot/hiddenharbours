@@ -42,6 +42,7 @@ MonoBehaviour:
     Activity: 3
     Why: off the green and into the tavern, stood at the bar by the middle stool, talking
       to the keeper
+    Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23.25
     StationId: station.st_peters.home_sage_a
@@ -138,6 +139,7 @@ MonoBehaviour:
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
     - StartHour: 23.25
       StationId: station.st_peters.home_sage_a
       Activity: 0

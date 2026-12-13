@@ -40,6 +40,9 @@ namespace HiddenHarbours.App.Editor
 
         // The seats in the tavern, by what is done there (Data/NPCs/Activities).
         const string Booth = "BoothSeatActivity";
+        // Stood at the bar (the tavern-life clips: lean, drink, talk, listen, laugh), and the keeper's round behind it.
+        const string BarCustomer = "BarCustomerActivity";
+        const string BarKeeper = "BarKeeperActivity";
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false) =>
@@ -103,7 +106,7 @@ namespace HiddenHarbours.App.Editor
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
                            "off the green and into the tavern for the last of the evening, a place at the bar",
-                           arriveBy: true),
+                           BarCustomer, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
@@ -177,7 +180,7 @@ namespace HiddenHarbours.App.Editor
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
                            "off the green and into the tavern, stood at the bar by the middle stool, talking " +
-                           "to the keeper", arriveBy: true),
+                           "to the keeper", BarCustomer, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
@@ -203,7 +206,7 @@ namespace HiddenHarbours.App.Editor
                         // leaves the rod at about half past two to be at the bar at half past five.
                         At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
                            "the whole island again in the dusk, and into the tavern at the end of it",
-                           arriveBy: true),
+                           BarCustomer, arriveBy: true),
                         At(22.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
                            "across the green and in"),
                     }),
@@ -263,7 +266,7 @@ namespace HiddenHarbours.App.Editor
                         At(9.75f, StPetersRoutines.StationTavernFlatKitchen, RoutineActivity.Home,
                            "home through the back and up to his own stove for a bite before he opens"),
                         At(12.00f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
-                           "behind the bar at noon when the door opens, and there until it shuts at midnight"),
+                           "behind the bar at noon when the door opens, and there until it shuts at midnight", BarKeeper),
                     }),
         };
 
