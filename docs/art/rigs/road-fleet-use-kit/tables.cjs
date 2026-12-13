@@ -21,7 +21,7 @@ for(const [i,head] of heads.entries()){
  }
  text+='\n'
 }
-fs.writeFileSync('fit.md',text)
+fs.writeFileSync('fit.md',text.trimEnd()+'\n')
 let drivers=`# Regular driver studies
 
 Assignments are size estimates for the likely work, with regular heads. They are not named route assignments. The heavy freight and long-haul reference is deckboss. Packer represents yard and service staff, ginny local family travel, and fisher general island work. The 42 unpowered bodies have no regular driver. See [all seats](fit.md) for eligibility at the actual cushion.

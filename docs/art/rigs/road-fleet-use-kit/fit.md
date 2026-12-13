@@ -705,4 +705,3 @@ vehicle.banks_tractor_day | seat.helm | 1.9651 | yes | yes | yes | yes | yes | y
 vehicle.banks_tractor_day | seat.crew_1 | 1.9651 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes
 vehicle.banks_tractor | seat.helm | 1.9651 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes
 vehicle.banks_tractor | seat.crew_1 | 1.9651 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes
-
