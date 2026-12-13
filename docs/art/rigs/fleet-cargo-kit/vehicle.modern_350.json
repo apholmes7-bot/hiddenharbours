@@ -1,0 +1,174 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.modern_350",
+  "rig": "modern350-kit/modern350.rig.js",
+  "sidecar": "gameplay/vehicles/modern350.rig.gameplay.json",
+  "pick": "modern350",
+  "derivedFromRigSha256": "9457a399d041e2b2590fb702305fdccf658ee7f1291bfe48664ee48ca361a8fb",
+  "cargo": {
+    "payloadKg": 1400,
+    "basis": "Proposed payload 1400 kg for balance review. Proposed loose volume 1400 L per bay. Proposed loose mass 910 kg per bay. Proposed open height cap 1.6 m. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.52
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -2
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_modern_350_main",
+        "floorType": "pickup",
+        "cover": "open",
+        "poly": [
+          [
+            -0.87,
+            -3.16
+          ],
+          [
+            0.87,
+            -3.16
+          ],
+          [
+            0.87,
+            -2.56
+          ],
+          [
+            0.62,
+            -2.56
+          ],
+          [
+            0.62,
+            -1.44
+          ],
+          [
+            0.87,
+            -1.44
+          ],
+          [
+            0.87,
+            -0.92
+          ],
+          [
+            -0.87,
+            -0.92
+          ],
+          [
+            -0.87,
+            -1.44
+          ],
+          [
+            -0.62,
+            -1.44
+          ],
+          [
+            -0.62,
+            -2.56
+          ],
+          [
+            -0.87,
+            -2.56
+          ]
+        ],
+        "z": 0.96,
+        "clearHeight": 1.6,
+        "tieDowns": [
+          {
+            "x": -0.84,
+            "y": -3.12,
+            "z": 0.96
+          },
+          {
+            "x": 0.84,
+            "y": -3.12,
+            "z": 0.96
+          },
+          {
+            "x": -0.84,
+            "y": -0.96,
+            "z": 0.96
+          },
+          {
+            "x": 0.84,
+            "y": -0.96,
+            "z": 0.96
+          }
+        ],
+        "loose": {
+          "litres": 1400,
+          "kg": 910
+        },
+        "palletSlots": [
+          {"id":"slot.fleet_modern_350_main_p1","anchor":{"x":0,"y":-2.015,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":1.016,"depth":1.219,"accepts":["pallet.gma","palletload.fish_totes","palletload.groceries","palletload.propane","palletload.wrapped_cartons"],"stack":1,"excludes":["slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_l1","slot.fleet_modern_350_main_l2","slot.fleet_modern_350_main_c1","slot.fleet_modern_350_main_c2","slot.fleet_modern_350_main_c3"],"draw":"deck"}
+        ],
+        "containerSlots": [
+          {"id":"slot.fleet_modern_350_main_h1","anchor":{"x":0,"y":-2.015,"z":0.96},"heading":90,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":1.256,"depth":1.03,"accepts":["container.research_fish_tub_460","container.research_fish_tub_660","trap.lobster","load.fleet_wire"],"stack":1,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_l1","slot.fleet_modern_350_main_l2","slot.fleet_modern_350_main_c1","slot.fleet_modern_350_main_c2","slot.fleet_modern_350_main_c3"],"draw":"deck"},
+          {"id":"slot.fleet_modern_350_main_l1","anchor":{"x":-0.249,"y":-2.015,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_c1","slot.fleet_modern_350_main_c2","slot.fleet_modern_350_main_c3"],"draw":"deck"},
+          {"id":"slot.fleet_modern_350_main_l2","anchor":{"x":0.249,"y":-2.015,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":0.48,"depth":1.2,"accepts":["load.fleet_lumber"],"stack":1,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_c1","slot.fleet_modern_350_main_c2","slot.fleet_modern_350_main_c3"],"draw":"deck"},
+          {"id":"slot.fleet_modern_350_main_c1","anchor":{"x":0,"y":-1.403,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_l1","slot.fleet_modern_350_main_l2"],"draw":"deck"},
+          {"id":"slot.fleet_modern_350_main_c2","anchor":{"x":0,"y":-2.015,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_l1","slot.fleet_modern_350_main_l2"],"draw":"deck"},
+          {"id":"slot.fleet_modern_350_main_c3","anchor":{"x":0,"y":-2.627,"z":0.96},"heading":0,"access":"access.fleet_modern_350_main_tailgate_rear","side":"rear","width":0.9,"depth":0.6,"accepts":["container.lobster_crate","container.fish_tray","container.clam_tote","container.research_portable_tote_65","container.research_portable_tote_70","container.research_low_pan","container.research_hand_pail","fuelstore.gas_jerry_s5","fuelstore.gas_jerry_s20","load.fleet_coil","load.fleet_sacks"],"stack":2,"excludes":["slot.fleet_modern_350_main_p1","slot.fleet_modern_350_main_h1","slot.fleet_modern_350_main_l1","slot.fleet_modern_350_main_l2"],"draw":"deck"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_modern_350_main_tailgate_rear",
+            "action": "storage",
+            "label": "tailgate",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -3.16,
+              "z": 0.96
+            },
+            "reach": {
+              "x": 0,
+              "y": -3.98,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "tailgate",
+            "width": 1.74,
+            "height": 1.6,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "gate"
+            ],
+            "clearAt": 1,
+            "fork": {
+              "slot": "slot.fleet_modern_350_main_p1",
+              "from": {
+                "x": 0,
+                "y": -5.389,
+                "z": 0
+              },
+              "to": {
+                "x": 0,
+                "y": -2.71,
+                "z": 1.04
+              },
+              "visible_facings": [
+                "N",
+                "NE",
+                "NW"
+              ],
+              "transfer": "relay"
+            }
+          }
+        ],
+        "cutaway": null
+      }
+    ]
+  }
+}

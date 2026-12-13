@@ -1,0 +1,134 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.sedan_4door",
+  "rig": "sedan-kit/sedanIsoRig.js",
+  "sidecar": "gameplay/vehicles/sedanIsoRig.sedan4door.gameplay.json",
+  "pick": "sedan4door",
+  "derivedFromRigSha256": "d7b03b1ea5ac9d106608f0099cad34877636f68beaf1188795620fae6a903663",
+  "cargo": {
+    "payloadKg": 110,
+    "basis": "Proposed payload 110 kg for balance review. Proposed loose volume 180 L per bay. Proposed loose mass 110 kg per bay. Proposed boot envelope within the measured body. Passenger fuel restricted pending a ruling. Empty cans only. Proposed liner at z 0.46 m. Check actual gross mass across all four positions. Proposed slot layouts and stack limits, restraint points, hand offsets without a source and relay positions where applicable. Real ratings require sign-off before release.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          1.33
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.27
+        ]
+      }
+    ],
+    "bays": [
+      {
+        "id": "bay.fleet_sedan_4door_main",
+        "floorType": "boot",
+        "cover": "enclosed",
+        "poly": [
+          [
+            -0.6,
+            -2.04
+          ],
+          [
+            0.6,
+            -2.04
+          ],
+          [
+            0.6,
+            -1.16
+          ],
+          [
+            -0.6,
+            -1.16
+          ]
+        ],
+        "z": 0.46,
+        "clearHeight": 0.44,
+        "tieDowns": [
+          {
+            "x": -0.57,
+            "y": -2,
+            "z": 0.46
+          },
+          {
+            "x": 0.57,
+            "y": -2,
+            "z": 0.46
+          },
+          {
+            "x": -0.57,
+            "y": -1.2,
+            "z": 0.46
+          },
+          {
+            "x": 0.57,
+            "y": -1.2,
+            "z": 0.46
+          }
+        ],
+        "loose": {
+          "litres": 180,
+          "kg": 110
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {"id":"slot.fleet_sedan_4door_main_c1","anchor":{"x":-0.289,"y":-1.399,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c2","anchor":{"x":0.289,"y":-1.399,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c3","anchor":{"x":-0.289,"y":-1.791,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"},
+          {"id":"slot.fleet_sedan_4door_main_c4","anchor":{"x":0.289,"y":-1.791,"z":0.46},"heading":0,"access":"access.fleet_sedan_4door_main_lid_rear","side":"rear","width":0.56,"depth":0.38,"accepts":["container.clam_tote","container.research_hand_pail","fuelstore.gas_jerry_s5","load.fleet_coil"],"stack":1,"excludes":[],"draw":"inside"}
+        ],
+        "interact": [
+          {
+            "id": "access.fleet_sedan_4door_main_lid_rear",
+            "action": "storage",
+            "label": "lid",
+            "prompt": "Load or retrieve",
+            "area": "road",
+            "at": {
+              "x": 0,
+              "y": -2.04,
+              "z": 0.46
+            },
+            "reach": {
+              "x": 0,
+              "y": -2.87,
+              "z": 0
+            },
+            "side": "rear",
+            "kind": "lid",
+            "width": 1.2,
+            "height": 0.43,
+            "visible_facings": [
+              "N",
+              "NE",
+              "NW"
+            ],
+            "state": [
+              "lid"
+            ],
+            "clearAt": 1,
+            "fork": null
+          }
+        ],
+        "cutaway": {
+          "ghost": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "gate": {
+            "loading": [
+              "shell"
+            ]
+          },
+          "shows": {
+            "loading": "hold"
+          }
+        }
+      }
+    ]
+  }
+}

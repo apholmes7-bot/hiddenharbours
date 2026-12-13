@@ -1,0 +1,27 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.forklift",
+  "rig": "forklift-kit/forkliftIsoRig.js",
+  "sidecar": "gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json",
+  "pick": "forklift",
+  "derivedFromRigSha256": "a0af4dcc1e4f561ab59d268f3d7e11219978438be5c425e60861a757964cc654",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "No stowage surface. Coupling, saddle and lifting implements are separate.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          0.8
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.8
+        ]
+      }
+    ],
+    "bays": []
+  }
+}
