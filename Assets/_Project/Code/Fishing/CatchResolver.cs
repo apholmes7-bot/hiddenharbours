@@ -170,9 +170,10 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>Pick a species by weighted chance among those that match, or null if none bite.
-        /// Depth-neutral (the legacy roll): even a context CARRYING a depth rolls flat here — use the
+        /// Uses the default depth settings and preserves the context: a depth-less context rolls flat,
+        /// while a context carrying depth applies the default depth affinity. Use the
         /// <see cref="Resolve(IReadOnlyList{FishSpeciesDef}, in CatchContext, in DepthDropSettings, System.Random)"/>
-        /// overload to let the held depth weight the pick.</summary>
+        /// overload to supply explicit depth settings.</summary>
         public static FishSpeciesDef Resolve(IReadOnlyList<FishSpeciesDef> pool, in CatchContext ctx, System.Random rng)
             => Resolve(pool, in ctx, DepthDropSettings.Default, rng);
 
