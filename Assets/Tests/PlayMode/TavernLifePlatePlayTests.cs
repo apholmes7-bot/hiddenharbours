@@ -244,7 +244,9 @@ namespace HiddenHarbours.Tests.PlayMode
                     figure != null ? figure.AshoreStepMetres : 0f, props, surface.SetDown, surface.SortRungs,
                     hers != null ? hers.sortingOrder.ToString(CultureInfo.InvariantCulture) : "-",
                     setDown != null ? setDown.sortingOrder.ToString(CultureInfo.InvariantCulture) : "-"));
-                crops.Add(CropAround(_stage.Capture(), at));
+                byte[] frame = _stage.Capture();
+                AssertFigurePixelTargetApplied(name + " cell " + k.ToString(CultureInfo.InvariantCulture));
+                crops.Add(CropAround(frame, at));
             }
             WriteSheet(Path.Combine(output, name + ".png"), crops);
             foreach (Texture2D c in crops) Object.DestroyImmediate(c);
@@ -262,6 +264,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 4; i++) yield return null;
             var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
             texture.LoadRawTextureData(_stage.Capture());
+            AssertFigurePixelTargetApplied(name);
             texture.Apply();
             File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
@@ -312,12 +315,25 @@ namespace HiddenHarbours.Tests.PlayMode
             Object.DestroyImmediate(sheet);
         }
 
+        /// <summary>The figures must be drawn on the art-pixel grid, as in play. The figure pixel target
+        /// publishes its map only for a camera it recorded for (it refuses a pixel perfect camera with any
+        /// crop), so a zero map after a render with figures live means they fell back to screen resolution.</summary>
+        static void AssertFigurePixelTargetApplied(string what)
+        {
+            if (!GameServices.FigurePixelTarget || !IsoFacetFigureTarget.FiguresLive) return;
+            Assert.AreNotEqual(Vector4.zero, Shader.GetGlobalVector(IsoFacetFigureTarget.PixelMapId),
+                what + ": figures are live but the figure pixel target did not apply to this render, so they " +
+                "are drawn at screen resolution instead of on the art-pixel grid");
+        }
+
         IEnumerator Lens(float widen)
         {
+            // Only the reference resolution: the crop stays None, as the game camera ships. Any other crop makes
+            // the figure pixel target refuse the camera and the figures draw at screen resolution.
             int referenceHeight = Mathf.RoundToInt(GameLensHalfHeight * 2f * widen * Read<int>("assetsPPU"));
             Write("refResolutionY", referenceHeight);
             Write("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
-            Write("cropFrame", Enum.Parse(_crop.GetType(), "Letterbox"));
+            Write("cropFrame", Enum.Parse(_crop.GetType(), "None"));
             _lens.enabled = true;
             Time.timeScale = 1f;
             yield return null;
