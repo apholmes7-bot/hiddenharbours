@@ -1,0 +1,187 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "towed_bodies",
+  "label": "hydraulic lobster inshore open fundy",
+  "id": "yard.hydraulic_lobster_inshore_open_fundy",
+  "kg": 1505,
+  "hulls": [
+    "boat.lobster_inshore_open_fundy"
+  ],
+  "contacts": [
+    {
+      "x": -0.9169,
+      "y": -2.064,
+      "z": 0.619,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.9169,
+      "y": -2.064,
+      "z": 0.619,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": -0.9169,
+      "y": 2.064,
+      "z": 0.9362033304896545,
+      "width": 0.32,
+      "length": 0.32,
+      "m": -1.2,
+      "angle": -50.19442890773481,
+      "gap": 0.0009999999999999593
+    },
+    {
+      "x": 0.9169,
+      "y": 2.064,
+      "z": 0.9362033304896545,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 1.2,
+      "angle": 50.19442890773481,
+      "gap": 0.0009999999999999593
+    },
+    {
+      "x": 0,
+      "y": -2.5799999999999996,
+      "z": 0.6239116279069767,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000182
+    },
+    {
+      "x": 0,
+      "y": -0.86,
+      "z": 0.619,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 0.8599999999999998,
+      "z": 0.6249762570238778,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000675
+    },
+    {
+      "x": 0,
+      "y": 2.5799999999999996,
+      "z": 0.7130705454632922,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000148
+    }
+  ],
+  "points": {
+    "work": [
+      2.1532,
+      3.526,
+      0
+    ],
+    "pin": [
+      0,
+      4.926,
+      0.53
+    ]
+  },
+  "axes": {
+    "port": {
+      "delta": [
+        -0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=port"
+    },
+    "starboard": {
+      "delta": [
+        0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=starboard"
+    }
+  },
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "cg": [
+    0,
+    0
+  ],
+  "margin": 0.7569,
+  "coupling": {
+    "type": "drawbar_pin",
+    "pos": [
+      0,
+      4.926,
+      0.53
+    ],
+    "enabled": false
+  },
+  "size": [
+    3.7763999999999993,
+    8.552,
+    1.1282033304896546
+  ],
+  "fresh": [
+    "teal",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "wood"
+  ],
+  "aged": [
+    "rust",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "grey"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 334,
+      "H": 278,
+      "pivot": {
+        "x": 167,
+        "y": 139
+      },
+      "defaultElev": 40
+    }
+  }
+}

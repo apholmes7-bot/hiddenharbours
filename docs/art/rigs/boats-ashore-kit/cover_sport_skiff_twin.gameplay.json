@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover sport skiff twin",
+  "id": "yard.cover_sport_skiff_twin",
+  "kg": 29,
+  "hulls": [
+    "boat.sport_skiff_twin"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.8679999999999999,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    2.786,
+    7.313000000000001,
+    3.028039402880129
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 264,
+      "H": 350,
+      "pivot": {
+        "x": 132,
+        "y": 175
+      },
+      "defaultElev": 40
+    }
+  }
+}

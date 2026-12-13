@@ -1,0 +1,46 @@
+// Audit the public entry points after serialization, separately from the builder.
+const assert=require('node:assert/strict')
+const {bounds,source,tow}=require('../trailer-kit-2/sources.cjs')
+const near=(a,b)=>Math.abs(a-b)<1e-7
+module.exports=function audit(V,records){
+  const kinds=new Set(Object.values(source('shipyard-iso-kit/shipyardIsoRig.js').ShipyardIso.PARTS).map(p=>p.kind))
+  kinds.add('towed_bodies')
+  const truck=source('dually-iso-kit/vehicleIsoRig.js','G').inspect.G
+  assert(near(truck.axR,-2.12)&&near(truck.wheelR,.42))
+  assert(Math.abs(bounds(tow('dually').faces).lo[2])<.011)
+  for(const body of V.list()){
+    const r=records[body],F=V.mesh({body})
+    assert(kinds.has(r.kind)&&r.kg>0&&F.length)
+    assert(V.anchors(0,{body}).work.m.every(Number.isFinite))
+    const {W,H}=V.cellFor(body)
+    assert.equal(V.render(1,{body}).length,4*W*H)
+    for(const [name,law] of Object.entries(r.axes)){
+      assert(F.some(f=>f.axis===name))
+      const moved=V.mesh({body,[name]:1})
+      F.forEach((f,i)=>{
+        if(f.part==='payout')return
+        f.v.forEach((p,j)=>p.forEach((x,k)=>assert(near(moved[i].v[j][k],x+(f.axis===name?law.delta[k]:0)),body+' '+name)))
+      })
+    }
+    // Each declared contact plane must exist as a whole top face in the exported mesh.
+    if(r.origin)for(const p of r.contacts){
+      const {x,y,z,width:w,length:l,m}=p
+      const match=F.find(f=>f.v.length===4&&f.v.every(([X,Y,Z])=>
+        near(Math.abs(X-x),w/2)&&near(Math.abs(Y-y),l/2)&&near(Z,z+(X-x)*m)))
+      assert(match,body+' missing pad')
+      assert(p.gap>=0&&p.gap<=.01)
+    }
+    if(r.release){
+      const a=r.release
+      assert(a.depth>=r.states.bunks_awash.depth)
+      assert(near(a.effectiveArea*a.draft*1025,a.kg))
+      for(const state of Object.values(r.states)){
+        assert.equal(state.stop,state.depth>=r.driverLimit)
+        assert(near(state.fromCrestAtHigh*.15-.4,state.depth))
+      }
+    }
+    if(body==='washer'||body==='jack_dolly'||body.startsWith('hydraulic_')){
+      for(const f of F.filter(f=>f.mat==='rubber'&&f.v.length>=12))assert(near(bounds([f]).lo[2],0))
+    }
+  }
+}

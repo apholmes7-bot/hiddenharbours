@@ -1,0 +1,51 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "towed_bodies",
+  "label": "launch tandem bowrider",
+  "body": "launch_tandem_bowrider",
+  "sidecar": "launch_tandem_bowrider.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "launch_tandem_bowrider": {
+        "W": 216,
+        "H": 228,
+        "pivot": {
+          "x": 108,
+          "y": 114
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {}
+}

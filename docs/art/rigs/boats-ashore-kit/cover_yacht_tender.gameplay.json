@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover yacht tender",
+  "id": "yard.cover_yacht_tender",
+  "kg": 21,
+  "hulls": [
+    "boat.yacht_tender"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.7000000000000002,
+      0,
+      -0.9199999999999999
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.9199999999999999
+  ],
+  "size": [
+    2.45,
+    6.126911296050778,
+    2.267372475992087
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 232,
+      "H": 286,
+      "pivot": {
+        "x": 116,
+        "y": 143
+      },
+      "defaultElev": 40
+    }
+  }
+}

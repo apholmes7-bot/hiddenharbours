@@ -1,0 +1,51 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover lease scow",
+  "body": "cover_lease_scow",
+  "sidecar": "cover_lease_scow.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "cover_lease_scow": {
+        "W": 320,
+        "H": 380,
+        "pivot": {
+          "x": 160,
+          "y": 190
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {}
+}

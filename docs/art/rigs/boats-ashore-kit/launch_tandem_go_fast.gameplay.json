@@ -1,0 +1,234 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "towed_bodies",
+  "label": "launch tandem go fast",
+  "id": "yard.launch_tandem_go_fast",
+  "kg": 2,
+  "hulls": [
+    "boat.go_fast"
+  ],
+  "contacts": [
+    {
+      "x": -0.48,
+      "y": -4.193,
+      "z": 1.179064671,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": -0.48,
+      "y": -1.6772,
+      "z": 1.179253717,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": -0.48,
+      "y": 0.8386,
+      "z": 1.196139949,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": -0.48,
+      "y": 2.9351,
+      "z": 1.285973769,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": 0.48,
+      "y": -4.193,
+      "z": 1.179064671,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": 0.48,
+      "y": -1.6772,
+      "z": 1.179253717,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": 0.48,
+      "y": 0.8386,
+      "z": 1.196139949,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    },
+    {
+      "x": 0.48,
+      "y": 2.9351,
+      "z": 1.285973769,
+      "w": 0.14,
+      "l": 2.0366,
+      "roller": false
+    }
+  ],
+  "points": {
+    "work": [
+      0.78,
+      6.28,
+      0
+    ],
+    "spool": [
+      0,
+      6.28,
+      1.47
+    ],
+    "eye": [
+      -0.015,
+      4.95,
+      1.67
+    ],
+    "stop": [
+      0,
+      6.175,
+      1.53
+    ]
+  },
+  "axes": {},
+  "slip": {
+    "grade": 0.15,
+    "run": 20,
+    "crest": 2.2,
+    "toe": -0.8,
+    "low": 0,
+    "high": 1.8
+  },
+  "parent": "vehiclemesh.trailer_tandem_go_fast",
+  "tow": {
+    "key": "dually",
+    "offset": [
+      0,
+      11.07,
+      0
+    ],
+    "enabled": false,
+    "hitch": [
+      0,
+      -3.36,
+      0.55
+    ],
+    "source": "gameplay/vehicles/vehicleIsoRig.dually3500.gameplay.json"
+  },
+  "trailerKg": 1210,
+  "boatOrigin": [
+    0,
+    0,
+    1.01
+  ],
+  "cg": [
+    0,
+    0
+  ],
+  "margin": 0.41,
+  "release": {
+    "kg": 4500,
+    "draft": 1.45,
+    "effectiveArea": 3.027754415475189,
+    "depth": 2.665217352108975,
+    "fromCrestAtHigh": 20.434782347393167,
+    "withinRunAtHigh": false,
+    "stop": true
+  },
+  "states": {
+    "dry": {
+      "fromCrestAtLow": 14.666666666666668,
+      "fromCrestAtHigh": 2.666666666666667,
+      "depth": 0,
+      "water": -0.21639163571199432,
+      "atCentre": -0.21881249999999997,
+      "aboveKeel": -1.2288125,
+      "rear": -1.5440386894376836,
+      "exhaust": -1.588540825316757,
+      "stop": false,
+      "axles": [
+        -0.5424315895482612,
+        -0.39557454114731905
+      ]
+    },
+    "hubs_wet": {
+      "fromCrestAtLow": 17.00383027431546,
+      "fromCrestAtHigh": 5.003830274315461,
+      "depth": 0.35057454114731906,
+      "water": 0.13418290543532474,
+      "atCentre": 0.13568406606364755,
+      "aboveKeel": -0.8743159339363524,
+      "rear": -1.1934641482903645,
+      "exhaust": -1.2379662841694379,
+      "stop": false,
+      "axles": [
+        -0.19185704840094214,
+        -0.044999999999999984
+      ]
+    },
+    "axle_under": {
+      "fromCrestAtLow": 17.737163607648796,
+      "fromCrestAtHigh": 5.737163607648794,
+      "depth": 0.46057454114731905,
+      "water": 0.24418290543532473,
+      "atCentre": 0.2469146823525093,
+      "aboveKeel": -0.7630853176474908,
+      "rear": -1.0834641482903646,
+      "exhaust": -1.127966284169438,
+      "stop": false,
+      "axles": [
+        -0.08185704840094216,
+        0.065
+      ]
+    },
+    "bunks_awash": {
+      "fromCrestAtLow": 28.497246608837212,
+      "fromCrestAtHigh": 16.497246608837212,
+      "depth": 2.0745869913255817,
+      "water": 1.8581953556135873,
+      "atCentre": 1.8789837689999997,
+      "aboveKeel": 0.8689837689999997,
+      "rear": 0.530548301887898,
+      "exhaust": 0.48604616600882466,
+      "stop": true,
+      "axles": [
+        1.5321554017773205,
+        1.6790124501782626
+      ]
+    }
+  },
+  "size": [
+    0.11499198942602955,
+    1.3386237485076098,
+    0.2783323298167395
+  ],
+  "fresh": [
+    "red",
+    "rubber"
+  ],
+  "aged": [
+    "red",
+    "rubber"
+  ],
+  "driverLimit": 1.5440386894376836,
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 416,
+      "H": 360,
+      "pivot": {
+        "x": 208,
+        "y": 180
+      },
+      "defaultElev": 40
+    }
+  }
+}

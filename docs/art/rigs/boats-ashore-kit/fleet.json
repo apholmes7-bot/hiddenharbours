@@ -1,0 +1,1309 @@
+{
+  "boat.bowrider": {
+    "id": "boat.bowrider",
+    "L": 5.98,
+    "draft": 0.95,
+    "kg": 800,
+    "file": "bowriderIsoRig.js",
+    "beam": 2.29,
+    "dwl": 0.34,
+    "keel": "skeg",
+    "tandem": "fit",
+    "lo": [
+      -1.143846153846154,
+      -3.33,
+      -0.41
+    ],
+    "hi": [
+      1.143846153846154,
+      2.82,
+      1.4919809541871611
+    ]
+  },
+  "boat.canoe": {
+    "id": "boat.canoe",
+    "L": 4.9,
+    "draft": 0.35,
+    "kg": 130,
+    "file": "paddleCraftIsoRig.js",
+    "beam": 0.9,
+    "dwl": 0.13,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.465,
+      -2.45,
+      0
+    ],
+    "hi": [
+      0.465,
+      2.45,
+      0.6120000000000001
+    ]
+  },
+  "boat.cape_islander": {
+    "id": "boat.cape_islander",
+    "L": 12.9,
+    "draft": 1.4,
+    "kg": 6000,
+    "file": "capeIslanderIsoRig.js",
+    "beam": 4.2,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.1,
+      -6.4,
+      0
+    ],
+    "hi": [
+      2.1,
+      6.4,
+      4.53
+    ]
+  },
+  "boat.coast_guard_lifeboat": {
+    "id": "boat.coast_guard_lifeboat",
+    "L": 14.6,
+    "draft": 3.7,
+    "kg": 20000,
+    "file": "lifeboatIsoRig.js",
+    "beam": 4.3,
+    "dwl": 1.4,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -2.269063829787234,
+      -7.08,
+      0
+    ],
+    "hi": [
+      2.269063829787234,
+      7.6,
+      8.202757507726512
+    ]
+  },
+  "boat.coastal_packet": {
+    "id": "boat.coastal_packet",
+    "L": 60,
+    "draft": 5,
+    "kg": 1244000,
+    "file": "coastalPacketIsoRig.js",
+    "beam": 10.4,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -5.2,
+      -30,
+      0
+    ],
+    "hi": [
+      5.2,
+      31.6,
+      19.13
+    ]
+  },
+  "boat.console_skiff": {
+    "id": "boat.console_skiff",
+    "L": 7,
+    "draft": 0.55,
+    "kg": 1200,
+    "file": "consoleIsoRig.js",
+    "beam": 2.32816,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.16408,
+      -3.53,
+      0
+    ],
+    "hi": [
+      1.16408,
+      3.5,
+      2.035
+    ]
+  },
+  "boat.dory": {
+    "id": "boat.dory",
+    "L": 4.5,
+    "draft": 0.3,
+    "kg": 400,
+    "file": "doryIsoRig.js",
+    "beam": 1.5,
+    "dwl": 0.11,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.772,
+      -2.264,
+      0
+    ],
+    "hi": [
+      0.772,
+      2.255,
+      0.9650000000000001
+    ]
+  },
+  "boat.dory_outboard": {
+    "id": "boat.dory_outboard",
+    "L": 4.5,
+    "draft": 0.3,
+    "kg": 400,
+    "file": "doryIsoRig.js",
+    "beam": 1.5,
+    "dwl": 0.11,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.772,
+      -2.264,
+      0
+    ],
+    "hi": [
+      0.772,
+      2.255,
+      0.9650000000000001
+    ]
+  },
+  "boat.expedition_yacht_120": {
+    "id": "boat.expedition_yacht_120",
+    "L": 36.75,
+    "draft": 2.75,
+    "kg": 316000,
+    "file": "expeditionYacht120IsoRig.js",
+    "beam": 8.51,
+    "dwl": 2.74,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -4.274002051542968,
+      -18.375,
+      0
+    ],
+    "hi": [
+      4.274002051542968,
+      18.435,
+      16.901030176855205
+    ]
+  },
+  "boat.express_cruiser": {
+    "id": "boat.express_cruiser",
+    "L": 10.2,
+    "draft": 1.6,
+    "kg": 5000,
+    "file": "cruiserIsoRig.js",
+    "beam": 3.05,
+    "dwl": 0.58,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.5238888888888888,
+      -5.475,
+      -0.4175
+    ],
+    "hi": [
+      1.5238888888888888,
+      5.1,
+      4.548813879771146
+    ]
+  },
+  "boat.go_fast": {
+    "id": "boat.go_fast",
+    "L": 12.36,
+    "draft": 1.45,
+    "kg": 4500,
+    "file": "goFastIsoRig.js",
+    "beam": 2.2,
+    "dwl": 0.52,
+    "keel": "skeg",
+    "tandem": "specialist",
+    "lo": [
+      -1.0999999325126877,
+      -6.5315922427730655,
+      -0.4142226260035812
+    ],
+    "hi": [
+      1.0999999325126877,
+      5.95,
+      1.8715747586723703
+    ]
+  },
+  "boat.harbour_tug": {
+    "id": "boat.harbour_tug",
+    "L": 22,
+    "draft": 4.2,
+    "kg": 150000,
+    "file": "harbourTugIsoRig.js",
+    "beam": 8,
+    "dwl": 1.6,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -4.1588059701492535,
+      -10.71,
+      0
+    ],
+    "hi": [
+      4.1588059701492535,
+      11.82,
+      11.18
+    ]
+  },
+  "boat.jet_ski": {
+    "id": "boat.jet_ski",
+    "L": 3.3,
+    "draft": 0.8,
+    "kg": 350,
+    "file": "jetSkiIsoRig.js",
+    "beam": 1.2,
+    "dwl": 0.3,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.5987692307692307,
+      -1.7000000000000002,
+      0
+    ],
+    "hi": [
+      0.5987692307692307,
+      1.6,
+      1.0645619742722525
+    ]
+  },
+  "boat.lease_scow": {
+    "id": "boat.lease_scow",
+    "L": 8,
+    "draft": 0.8,
+    "kg": 1800,
+    "file": "leaseScowIsoRig.js",
+    "beam": 3,
+    "dwl": 0.3,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -1.5178124999999998,
+      -4.404999999999999,
+      -0.118
+    ],
+    "hi": [
+      1.5178124999999998,
+      4.109201416303224,
+      2.53
+    ]
+  },
+  "boat.lobster_boat": {
+    "id": "boat.lobster_boat",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6800,
+    "file": "lobsterBoatIsoRig.js",
+    "beam": 4.44,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.22,
+      -6,
+      0
+    ],
+    "hi": [
+      2.22,
+      6.5,
+      5.9583252801370925
+    ]
+  },
+  "boat.lobster_inshore_hardtop_fundy": {
+    "id": "boat.lobster_inshore_hardtop_fundy",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2460,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "hardtop",
+      "region": "fundy"
+    },
+    "beam": 3.46,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.7280000000000002,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.7280000000000002,
+      4.343,
+      5.592903530042406
+    ]
+  },
+  "boat.lobster_inshore_hardtop_newfoundland": {
+    "id": "boat.lobster_inshore_hardtop_newfoundland",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2550,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "hardtop",
+      "region": "newfoundland"
+    },
+    "beam": 3.58,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.8079999999999998,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.8079999999999998,
+      4.314333333333333,
+      5.438140863375739
+    ]
+  },
+  "boat.lobster_inshore_hardtop_northumberland": {
+    "id": "boat.lobster_inshore_hardtop_northumberland",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2500,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "hardtop",
+      "region": "northumberland"
+    },
+    "beam": 3.52,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.7760000000000002,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.7760000000000002,
+      4.389583333333333,
+      5.5239115300424055
+    ]
+  },
+  "boat.lobster_inshore_open_fundy": {
+    "id": "boat.lobster_inshore_open_fundy",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2460,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "open",
+      "region": "fundy"
+    },
+    "beam": 3.46,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.7280000000000002,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.7280000000000002,
+      4.343,
+      5.078144
+    ]
+  },
+  "boat.lobster_inshore_open_newfoundland": {
+    "id": "boat.lobster_inshore_open_newfoundland",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2550,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "open",
+      "region": "newfoundland"
+    },
+    "beam": 3.58,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.8079999999999998,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.8079999999999998,
+      4.314333333333333,
+      3.597381333333333
+    ]
+  },
+  "boat.lobster_inshore_open_northumberland": {
+    "id": "boat.lobster_inshore_open_northumberland",
+    "L": 8.6,
+    "draft": 1.15,
+    "kg": 2500,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "inshore",
+      "style": "open",
+      "region": "northumberland"
+    },
+    "beam": 3.52,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.7760000000000002,
+      -4.3,
+      0
+    ],
+    "hi": [
+      1.7760000000000002,
+      4.389583333333333,
+      4.429830510071563
+    ]
+  },
+  "boat.lobster_offshore_hardtop_fundy": {
+    "id": "boat.lobster_offshore_hardtop_fundy",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12000,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "hardtop",
+      "region": "fundy"
+    },
+    "beam": 4.92,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.4624,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.4624,
+      7.373,
+      6.974904349309131
+    ]
+  },
+  "boat.lobster_offshore_hardtop_newfoundland": {
+    "id": "boat.lobster_offshore_hardtop_newfoundland",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12470,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "hardtop",
+      "region": "newfoundland"
+    },
+    "beam": 5.11,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.5763999999999996,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.5763999999999996,
+      7.324333333333334,
+      7.077424349309133
+    ]
+  },
+  "boat.lobster_offshore_hardtop_northumberland": {
+    "id": "boat.lobster_offshore_hardtop_northumberland",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12250,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "hardtop",
+      "region": "northumberland"
+    },
+    "beam": 5.02,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.5308,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.5308,
+      7.452083333333333,
+      6.888664349309133
+    ]
+  },
+  "boat.lobster_offshore_open_fundy": {
+    "id": "boat.lobster_offshore_open_fundy",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12000,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "open",
+      "region": "fundy"
+    },
+    "beam": 4.92,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.4624,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.4624,
+      7.373,
+      6.3076799999999995
+    ]
+  },
+  "boat.lobster_offshore_open_newfoundland": {
+    "id": "boat.lobster_offshore_open_newfoundland",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12470,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "open",
+      "region": "newfoundland"
+    },
+    "beam": 5.11,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.5763999999999996,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.5763999999999996,
+      7.324333333333334,
+      4.977200000000001
+    ]
+  },
+  "boat.lobster_offshore_open_northumberland": {
+    "id": "boat.lobster_offshore_open_northumberland",
+    "L": 14.6,
+    "draft": 1.45,
+    "kg": 12250,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "offshore",
+      "style": "open",
+      "region": "northumberland"
+    },
+    "beam": 5.02,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.5308,
+      -7.3,
+      0
+    ],
+    "hi": [
+      2.5308,
+      7.452083333333333,
+      5.521571036027403
+    ]
+  },
+  "boat.lobster_standard_hardtop_fundy": {
+    "id": "boat.lobster_standard_hardtop_fundy",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6680,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "hardtop",
+      "region": "fundy"
+    },
+    "beam": 4.32,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.16,
+      -6,
+      0
+    ],
+    "hi": [
+      2.16,
+      6.06,
+      6.347125280137091
+    ]
+  },
+  "boat.lobster_standard_hardtop_newfoundland": {
+    "id": "boat.lobster_standard_hardtop_newfoundland",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6920,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "hardtop",
+      "region": "newfoundland"
+    },
+    "beam": 4.48,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.26,
+      -6,
+      0
+    ],
+    "hi": [
+      2.26,
+      6.02,
+      6.215658613470425
+    ]
+  },
+  "boat.lobster_standard_hardtop_northumberland": {
+    "id": "boat.lobster_standard_hardtop_northumberland",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6800,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "hardtop",
+      "region": "northumberland"
+    },
+    "beam": 4.4,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.22,
+      -6,
+      0
+    ],
+    "hi": [
+      2.22,
+      6.125,
+      6.268725280137091
+    ]
+  },
+  "boat.lobster_standard_open_fundy": {
+    "id": "boat.lobster_standard_open_fundy",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6680,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "open",
+      "region": "fundy"
+    },
+    "beam": 4.32,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.16,
+      -6,
+      0
+    ],
+    "hi": [
+      2.16,
+      6.06,
+      5.748799999999999
+    ]
+  },
+  "boat.lobster_standard_open_newfoundland": {
+    "id": "boat.lobster_standard_open_newfoundland",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6920,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "open",
+      "region": "newfoundland"
+    },
+    "beam": 4.48,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.26,
+      -6,
+      0
+    ],
+    "hi": [
+      2.26,
+      6.02,
+      4.319333333333334
+    ]
+  },
+  "boat.lobster_standard_open_northumberland": {
+    "id": "boat.lobster_standard_open_northumberland",
+    "L": 12,
+    "draft": 1.3,
+    "kg": 6800,
+    "file": "lobsterBoatVariantsIsoRig.js",
+    "variant": {
+      "size": "standard",
+      "style": "open",
+      "region": "northumberland"
+    },
+    "beam": 4.4,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.22,
+      -6,
+      0
+    ],
+    "hi": [
+      2.22,
+      6.125,
+      5.0253830236698365
+    ]
+  },
+  "boat.motor_yacht_84": {
+    "id": "boat.motor_yacht_84",
+    "L": 25.5,
+    "draft": 1.8,
+    "kg": 72000,
+    "file": "motorYacht84IsoRig.js",
+    "beam": 6.139,
+    "dwl": 1.8,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -3.101494397998295,
+      -12.75,
+      0
+    ],
+    "hi": [
+      3.101494397998295,
+      12.75,
+      8.64065324545173
+    ]
+  },
+  "boat.oyster_skiff": {
+    "id": "boat.oyster_skiff",
+    "L": 5.5,
+    "draft": 0.4,
+    "kg": 600,
+    "file": "oysterSkiffIsoRig.js",
+    "beam": 2,
+    "dwl": 0.15,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.035900809135988,
+      -3.0949999999999998,
+      -0.29799999999999993
+    ],
+    "hi": [
+      1.035900809135988,
+      2.75,
+      0.8812846592311658
+    ]
+  },
+  "boat.punt": {
+    "id": "boat.punt",
+    "L": 5.2,
+    "draft": 0.5,
+    "kg": 700,
+    "file": "puntIsoRig.js",
+    "beam": 1.5908,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.7954,
+      -3.1577251202584073,
+      0
+    ],
+    "hi": [
+      0.7954,
+      2.6,
+      1.0217389592125372
+    ]
+  },
+  "boat.punt_upgraded": {
+    "id": "boat.punt_upgraded",
+    "L": 5.2,
+    "draft": 0.55,
+    "kg": 725,
+    "file": "puntIsoRig.js",
+    "beam": 1.5908,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.7954,
+      -3.1577251202584073,
+      0
+    ],
+    "hi": [
+      0.7954,
+      2.6,
+      1.0217389592125372
+    ]
+  },
+  "boat.purse_seiner": {
+    "id": "boat.purse_seiner",
+    "L": 27,
+    "draft": 3.05,
+    "kg": 120000,
+    "file": "purseSeinerIsoRig.js",
+    "beam": 8,
+    "dwl": 1.15,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -4.18,
+      -13.5,
+      0
+    ],
+    "hi": [
+      4.632272413359521,
+      14.5,
+      14.002495131446206
+    ]
+  },
+  "boat.scallop_dragger": {
+    "id": "boat.scallop_dragger",
+    "L": 22,
+    "draft": 2.5,
+    "kg": 75000,
+    "file": "scallopDraggerIsoRig.js",
+    "beam": 7,
+    "dwl": 0.95,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -3.6978571428571425,
+      -11.46,
+      0
+    ],
+    "hi": [
+      3.5,
+      12,
+      11.852495131446206
+    ]
+  },
+  "boat.sea_kayak": {
+    "id": "boat.sea_kayak",
+    "L": 5.2,
+    "draft": 0.33,
+    "kg": 100,
+    "file": "paddleCraftIsoRig.js",
+    "beam": 0.55,
+    "dwl": 0.125,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -0.2744571428571429,
+      -2.687230145130852,
+      -0.08889666522979515
+    ],
+    "hi": [
+      0.2744571428571429,
+      2.6007876525611917,
+      0.48298275850482486
+    ]
+  },
+  "boat.side_dragger": {
+    "id": "boat.side_dragger",
+    "L": 25,
+    "draft": 2.9,
+    "kg": 90000,
+    "file": "sideDraggerIsoRig.js",
+    "beam": 7,
+    "dwl": 1.1,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -3.5,
+      -12.5,
+      0
+    ],
+    "hi": [
+      3.858450400004537,
+      13.4,
+      11.26
+    ]
+  },
+  "boat.sloop_30": {
+    "id": "boat.sloop_30",
+    "L": 9.4,
+    "draft": 1.9,
+    "kg": 4875,
+    "file": "sail-rig-kit/sloop-30/sloopIsoRig.js",
+    "beam": 2.978181818181818,
+    "dwl": 0.55,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -1.489090909090909,
+      -5.04,
+      -1.416
+    ],
+    "hi": [
+      1.489090909090909,
+      4.7,
+      13.059999999999999
+    ]
+  },
+  "boat.sloop_88": {
+    "id": "boat.sloop_88",
+    "L": 27,
+    "draft": 4.6,
+    "kg": 89190,
+    "file": "sail-rig-kit/sloop-88/sloop88IsoRig.js",
+    "beam": 6.696,
+    "dwl": 1.35,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -3.348,
+      -13.5,
+      -3.17
+    ],
+    "hi": [
+      3.348,
+      14.07,
+      37.120000000000005
+    ]
+  },
+  "boat.sport_fisher_convertible": {
+    "id": "boat.sport_fisher_convertible",
+    "L": 16.2,
+    "draft": 1.75,
+    "kg": 15000,
+    "file": "sportFisherIsoRig2.js",
+    "beam": 5.22,
+    "dwl": 0.67,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -2.625,
+      -8.402234363913642,
+      0.0005634572345205316
+    ],
+    "hi": [
+      2.625,
+      8.2,
+      11.190048059107152
+    ]
+  },
+  "boat.sport_fisher_skybridge": {
+    "id": "boat.sport_fisher_skybridge",
+    "L": 27.4,
+    "draft": 2.95,
+    "kg": 72000,
+    "file": "sportFisherIsoRig2.js",
+    "beam": 7.04,
+    "dwl": 1.13,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -3.583983123372706,
+      -14.346594362271679,
+      0.00019669895754012096
+    ],
+    "hi": [
+      3.583983123372706,
+      13.799999999999999,
+      16.930366325713038
+    ]
+  },
+  "boat.sport_skiff": {
+    "id": "boat.sport_skiff",
+    "L": 7,
+    "draft": 0.5,
+    "kg": 950,
+    "file": "sportSkiffIsoRig.js",
+    "beam": 2.3,
+    "dwl": 0.19,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.146,
+      -4.240264401086021,
+      0
+    ],
+    "hi": [
+      1.146,
+      3.68,
+      1.99
+    ]
+  },
+  "boat.sport_skiff_mk2": {
+    "id": "boat.sport_skiff_mk2",
+    "L": 7,
+    "draft": 0.95,
+    "kg": 1150,
+    "file": "sportSkiffMk2IsoRig.js",
+    "beam": 2.536,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.268,
+      -3.59,
+      0
+    ],
+    "hi": [
+      1.268,
+      3.5,
+      2.758419559195804
+    ]
+  },
+  "boat.sport_skiff_twin": {
+    "id": "boat.sport_skiff_twin",
+    "L": 7,
+    "draft": 0.55,
+    "kg": 1000,
+    "file": "sportSkiffMk2IsoRig.js",
+    "beam": 2.536,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.268,
+      -3.59,
+      0
+    ],
+    "hi": [
+      1.268,
+      3.5,
+      2.758419559195804
+    ]
+  },
+  "boat.stern_trawler": {
+    "id": "boat.stern_trawler",
+    "L": 38,
+    "draft": 4.2,
+    "kg": 316000,
+    "file": "sternTrawlerIsoRig.js",
+    "beam": 9,
+    "dwl": 1.6,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -4.5,
+      -19,
+      0
+    ],
+    "hi": [
+      4.5,
+      20.3,
+      12.6
+    ]
+  },
+  "boat.stern_trawler_mk2": {
+    "id": "boat.stern_trawler_mk2",
+    "L": 38,
+    "draft": 4.3,
+    "kg": 330000,
+    "file": "sternTrawlerMk2IsoRig.js",
+    "beam": 9,
+    "dwl": 1.63,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -4.513021763564935,
+      -19,
+      0
+    ],
+    "hi": [
+      4.513021763564935,
+      20.3,
+      12.6
+    ]
+  },
+  "boat.tanker": {
+    "id": "boat.tanker",
+    "L": 110,
+    "draft": 6.5,
+    "kg": 7668000,
+    "file": "tankerIsoRig.js",
+    "beam": 17.44,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -8.72,
+      -55,
+      0
+    ],
+    "hi": [
+      8.72,
+      57.3,
+      30.77
+    ]
+  },
+  "boat.yacht_tender": {
+    "id": "boat.yacht_tender",
+    "L": 5.82,
+    "draft": 0.8,
+    "kg": 1100,
+    "file": "yachtTenderIsoRig.js",
+    "beam": 2.2,
+    "dwl": 0.3,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.1,
+      -3.08,
+      -0.3
+    ],
+    "hi": [
+      1.1,
+      2.816911296050778,
+      1.99
+    ]
+  },
+  "boat.zodiac_frc": {
+    "id": "boat.zodiac_frc",
+    "L": 6.66,
+    "draft": 0.8,
+    "kg": 800,
+    "file": "zodiacIsoRig.js",
+    "variant": "frc",
+    "beam": 2.8097070287715407,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.4048535143857703,
+      -3.3688117005390104,
+      0
+    ],
+    "hi": [
+      1.4048535143857703,
+      3.2595661682304597,
+      3.220635070417542
+    ]
+  },
+  "boat.zodiac_hurricane": {
+    "id": "boat.zodiac_hurricane",
+    "L": 7.28,
+    "draft": 0.85,
+    "kg": 1050,
+    "file": "zodiacIsoRig.js",
+    "variant": "hurricane",
+    "beam": 2.9719852555571586,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -1.4859926277785793,
+      -3.684205196885856,
+      0
+    ],
+    "hi": [
+      1.4859926277785793,
+      3.5620086765631633,
+      3.5006350704175424
+    ]
+  },
+  "boat.banks_schooner": {
+    "id": "boat.banks_schooner",
+    "kg": 358000,
+    "study": true,
+    "L": 40,
+    "draft": 4.5,
+    "file": "bankSchoonerIsoRig.js",
+    "beam": 8,
+    "dwl": 4.5,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -4.26,
+      -21.45075689961822,
+      0
+    ],
+    "hi": [
+      4.26,
+      29.022255876496885,
+      36.5
+    ]
+  },
+  "boat.sailing_dinghy": {
+    "id": "boat.sailing_dinghy",
+    "kg": 250,
+    "study": true,
+    "L": 4.2,
+    "draft": 0.14,
+    "file": "dinghyIsoRig.js",
+    "beam": 1.4,
+    "dwl": 0.14,
+    "keel": "skeg",
+    "tandem": "no",
+    "lo": [
+      -0.714,
+      -2.3750000000000004,
+      0
+    ],
+    "hi": [
+      0.714,
+      2.1,
+      6.15
+    ]
+  },
+  "boat.mussel_boat": {
+    "id": "boat.mussel_boat",
+    "kg": null,
+    "study": true,
+    "L": 10.5,
+    "draft": 0.45,
+    "file": "musselBoatIsoRig.js",
+    "beam": 4.5,
+    "dwl": 0.45,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -2.4740807354059196,
+      -5.300000000000001,
+      0
+    ],
+    "hi": [
+      2.4005409249508745,
+      5.25,
+      4.54
+    ]
+  },
+  "boat.lobster_carrier": {
+    "id": "boat.lobster_carrier",
+    "kg": null,
+    "study": true,
+    "L": 14,
+    "draft": 0.8,
+    "file": "lobsterCarrierIsoRig.js",
+    "beam": 5,
+    "dwl": 0.8,
+    "keel": "full",
+    "tandem": "no",
+    "lo": [
+      -2.6302554744525546,
+      -6.869999999999999,
+      0
+    ],
+    "hi": [
+      2.596043795620438,
+      7.1499999999999995,
+      6.2700000000000005
+    ]
+  },
+  "boat.island_landing_craft": {
+    "id": "boat.island_landing_craft",
+    "kg": null,
+    "study": true,
+    "L": 18,
+    "draft": 0.95,
+    "file": "landingCraftIsoRig.js",
+    "beam": 6.2,
+    "dwl": 0.95,
+    "keel": "flat",
+    "tandem": "no",
+    "lo": [
+      -3.176923076923077,
+      -8.889999999999999,
+      0
+    ],
+    "hi": [
+      3.176923076923077,
+      9.796020164578026,
+      7.220000000000001
+    ]
+  }
+}

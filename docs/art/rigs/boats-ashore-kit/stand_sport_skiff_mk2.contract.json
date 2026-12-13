@@ -1,0 +1,104 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "haulout",
+  "label": "stand sport skiff mk2",
+  "body": "stand_sport_skiff_mk2",
+  "sidecar": "stand_sport_skiff_mk2.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "stand_sport_skiff_mk2": {
+        "W": 160,
+        "H": 170,
+        "pivot": {
+          "x": 80,
+          "y": 85
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {
+    "screw_0": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_0"
+    },
+    "screw_1": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_1"
+    },
+    "screw_2": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_2"
+    },
+    "screw_3": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_3"
+    }
+  }
+}

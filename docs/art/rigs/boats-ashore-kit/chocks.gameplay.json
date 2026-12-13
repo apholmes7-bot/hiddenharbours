@@ -1,0 +1,45 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "chocks",
+  "id": "yard.chocks",
+  "kg": 5,
+  "hulls": [],
+  "contacts": [],
+  "points": {
+    "work": [
+      1,
+      0,
+      0
+    ]
+  },
+  "axes": {},
+  "size": [
+    0.52,
+    0.33,
+    0.18
+  ],
+  "fresh": [
+    "wood",
+    "red"
+  ],
+  "aged": [
+    "grey",
+    "red"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 40,
+      "H": 40,
+      "pivot": {
+        "x": 20,
+        "y": 20
+      },
+      "defaultElev": 40
+    }
+  }
+}

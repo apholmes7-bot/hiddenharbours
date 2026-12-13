@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover zodiac frc",
+  "id": "yard.cover_zodiac_frc",
+  "kg": 30,
+  "hulls": [
+    "boat.zodiac_frc"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      2.00485351438577,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    3.0597070287715407,
+    6.85137786876947,
+    3.5056247284243547
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 254,
+      "H": 368,
+      "pivot": {
+        "x": 127,
+        "y": 184
+      },
+      "defaultElev": 40
+    }
+  }
+}

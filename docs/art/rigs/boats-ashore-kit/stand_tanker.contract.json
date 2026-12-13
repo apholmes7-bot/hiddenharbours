@@ -1,0 +1,624 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "haulout",
+  "label": "stand tanker",
+  "body": "stand_tanker",
+  "sidecar": "stand_tanker.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "stand_tanker": {
+        "W": 2138,
+        "H": 1426,
+        "pivot": {
+          "x": 1069,
+          "y": 713
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {
+    "screw_0": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_0"
+    },
+    "screw_1": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_1"
+    },
+    "screw_2": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_2"
+    },
+    "screw_3": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_3"
+    },
+    "screw_4": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_4"
+    },
+    "screw_5": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_5"
+    },
+    "screw_6": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_6"
+    },
+    "screw_7": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_7"
+    },
+    "screw_8": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_8"
+    },
+    "screw_9": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_9"
+    },
+    "screw_10": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_10"
+    },
+    "screw_11": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_11"
+    },
+    "screw_12": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_12"
+    },
+    "screw_13": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_13"
+    },
+    "screw_14": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_14"
+    },
+    "screw_15": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_15"
+    },
+    "screw_16": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_16"
+    },
+    "screw_17": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_17"
+    },
+    "screw_18": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_18"
+    },
+    "screw_19": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_19"
+    },
+    "screw_20": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_20"
+    },
+    "screw_21": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_21"
+    },
+    "screw_22": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_22"
+    },
+    "screw_23": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_23"
+    },
+    "screw_24": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_24"
+    },
+    "screw_25": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_25"
+    },
+    "screw_26": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_26"
+    },
+    "screw_27": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_27"
+    },
+    "screw_28": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_28"
+    },
+    "screw_29": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_29"
+    },
+    "screw_30": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_30"
+    },
+    "screw_31": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_31"
+    },
+    "screw_32": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_32"
+    },
+    "screw_33": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_33"
+    },
+    "screw_34": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_34"
+    },
+    "screw_35": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_35"
+    },
+    "screw_36": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_36"
+    },
+    "screw_37": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_37"
+    },
+    "screw_38": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_38"
+    },
+    "screw_39": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_39"
+    },
+    "screw_40": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_40"
+    },
+    "screw_41": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_41"
+    },
+    "screw_42": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_42"
+    },
+    "screw_43": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_43"
+    }
+  }
+}

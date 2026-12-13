@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover sport skiff",
+  "id": "yard.cover_sport_skiff",
+  "kg": 26,
+  "hulls": [
+    "boat.sport_skiff"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.75,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    2.542,
+    8.143264401086022,
+    2.2072553325875868
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 300,
+      "H": 332,
+      "pivot": {
+        "x": 150,
+        "y": 166
+      },
+      "defaultElev": 40
+    }
+  }
+}

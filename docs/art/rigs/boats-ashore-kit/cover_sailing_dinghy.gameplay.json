@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "2ca91a9f1a47dfd6380475e6580afd8e7bcaf101eb27f563fe52c484b4bc3302",
+  "kind": "yard",
+  "label": "cover sailing dinghy",
+  "id": "yard.cover_sailing_dinghy",
+  "kg": 10,
+  "hulls": [
+    "boat.sailing_dinghy"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.2999999999999998,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    1.678,
+    4.705000000000001,
+    6.339074719575311
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 180,
+      "H": 448,
+      "pivot": {
+        "x": 90,
+        "y": 224
+      },
+      "defaultElev": 40
+    }
+  }
+}
