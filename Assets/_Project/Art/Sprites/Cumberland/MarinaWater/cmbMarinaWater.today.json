@@ -1,0 +1,9662 @@
+{
+ "schema": "hidden-harbours/cmb-marina-water@1",
+ "defType": "SetPieceDef",
+ "facings": 8,
+ "pixelsPerMetre": 32,
+ "importSizeCap": 4096,
+ "note": "Cumberland marina’s water side, re-baked from the wharf rig pass 2 and the marina kit (the scripts Nine Mile Creek’s water side was baked from) at Cumberland’s sizes. Written by bakeWater.cjs; do not edit by hand.",
+ "sources": [
+  {
+   "file": "nmc-set-pieces-kit/lib/weatherSky.js",
+   "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+  },
+  {
+   "file": "nmc-set-pieces-kit/lib/coastalPass.js",
+   "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.geo.js",
+   "sha256Lf": "988b98753567de584306bdf365fbe03697b61f3801415c82dc28e9f76d74502d"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.fam.js",
+   "sha256Lf": "d6933679ddca834c92043f595ad13958c3e512445ba46065e63bbbf1332c299c"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.verbs.js",
+   "sha256Lf": "e4f6cb4cc3277aa222b7e09ed9379464eb022646c8507fb4600f4ad91e6b4709"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.js",
+   "sha256Lf": "5be726967a5ee645cad6b155935b85c86f44b11b24f7c58de87e20e94044862a"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.kit.js",
+   "sha256Lf": "e896eeeb84567c0790a6fdf5d64ff27d2e5f9fbeb2e0d5bdc17c0e4a7185fbc1"
+  },
+  {
+   "file": "nmc-marina-kit/marinaRig.js",
+   "sha256Lf": "7c4733acd839b831d36cc18040b9f02de4b8236f2e96647e040a8133cde48602"
+  },
+  {
+   "file": "nmc-marina-kit/marinaBoats.js",
+   "sha256Lf": "888ed44486475890354e41502a6685cbc87f193392c0554838382435beb08229"
+  },
+  {
+   "file": "nmc-marina-kit/marinaKit.js",
+   "sha256Lf": "8a261b943dd697eac31ba2d34828afa9b3b4c39ecfdfc01a25b7895906856211"
+  },
+  {
+   "file": "nmc-marina-kit/marinaGangway.js",
+   "sha256Lf": "0b9b15b436f2be540d324798122355a5804a3cbdb3310dbfbaba92dccb74d6e1"
+  },
+  {
+   "file": "cmb-marina-kit/bakeWater.cjs",
+   "sha256Lf": "3cce3b66257b205d04fc477652e6789bf24631da045d44d9b8cc5737ffdfe5c0"
+  }
+ ],
+ "world": {
+  "tideRange": 4.4,
+  "apronZ": 3.4,
+  "bedZ": -6,
+  "freeboard": 0.5,
+  "breakwaterCrest": 3.6,
+  "gangway": {
+   "length": 16,
+   "width": 1.24,
+   "steps": 9,
+   "order": "0 high water to 8 low water"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "outline": false,
+  "glow": "window glass only (MarinaGeo.EMI win) as lit at night, the same cells; lamps and bulbs are lit by the game, not painted",
+  "frameToDir": "dir = (8 - frame) % 8"
+ },
+ "parts": [
+  {
+   "key": "float_walk",
+   "label": "a walkway float, a 10 m tile of the T-head and the east pier (composite hull, 3.0 m wide)",
+   "pieces": [
+    "walkwayFloat"
+   ],
+   "module": {
+    "family": "float",
+    "preset": "float",
+    "options": {
+     "hull": "composite",
+     "freeboard": 0.5,
+     "tideRange": 4.4,
+     "bed": -6,
+     "fixtures": [],
+     "bays": 3,
+     "bayLen": 3.34,
+     "width": 3,
+     "faces": [
+      "water",
+      "shore"
+     ],
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "marina": {
+      "conduits": [
+       "shore"
+      ],
+      "items": []
+     }
+    }
+   },
+   "floating": true,
+   "elevation": 0,
+   "freeboard": 0.5,
+   "bedZ": -6,
+   "lengthM": 10.02,
+   "widthM": 3,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -5.01,
+     -1.5
+    ],
+    [
+     5.01,
+     -1.5
+    ],
+    [
+     5.01,
+     1.5
+    ],
+    [
+     -5.01,
+     1.5
+    ]
+   ],
+   "pivot": "the module origin on the mean waterline (z 0); its deck is freeboard above it",
+   "cellSize": [
+    361,
+    518
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f0",
+     "rect": [
+      0,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      370,
+      404
+     ],
+     "nativePivot": [
+      204,
+      192
+     ],
+     "crop": [
+      4,
+      78
+     ],
+     "pivot": [
+      200,
+      114
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f1",
+     "rect": [
+      361,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      365,
+      494
+     ],
+     "nativePivot": [
+      212,
+      248
+     ],
+     "crop": [
+      5,
+      59
+     ],
+     "pivot": [
+      207,
+      189
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f2",
+     "rect": [
+      722,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      156,
+      496
+     ],
+     "nativePivot": [
+      97,
+      250
+     ],
+     "crop": [
+      4,
+      8
+     ],
+     "pivot": [
+      93,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f3",
+     "rect": [
+      1083,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      308,
+      440
+     ],
+     "nativePivot": [
+      155,
+      247
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      150,
+      243
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f4",
+     "rect": [
+      1444,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      370,
+      312
+     ],
+     "nativePivot": [
+      165,
+      194
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      161,
+      190
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f5",
+     "rect": [
+      1805,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      365,
+      457
+     ],
+     "nativePivot": [
+      153,
+      247
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      149,
+      243
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f6",
+     "rect": [
+      2166,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      156,
+      528
+     ],
+     "nativePivot": [
+      59,
+      247
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      54,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_float_walk_0.png",
+     "sprite": "CmbWater_float_walk_0_f7",
+     "rect": [
+      2527,
+      0,
+      361,
+      518
+     ],
+     "native": [
+      308,
+      513
+     ],
+     "nativePivot": [
+      153,
+      228
+     ],
+     "crop": [
+      4,
+      39
+     ],
+     "pivot": [
+      149,
+      189
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_float_walk_0.png",
+     "width": 2888,
+     "height": 518,
+     "sha256": "69eba4cc4d8240f72eb7b42e94206861e223b4fb3b5812559011cda18ef89655",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "float_walk_end",
+   "label": "a walkway float’s end tile, 10 m, its outer end closed",
+   "pieces": [
+    "walkwayFloat"
+   ],
+   "module": {
+    "family": "float",
+    "preset": "float",
+    "options": {
+     "hull": "composite",
+     "freeboard": 0.5,
+     "tideRange": 4.4,
+     "bed": -6,
+     "fixtures": [],
+     "bays": 3,
+     "bayLen": 3.34,
+     "width": 3,
+     "faces": [
+      "water",
+      "shore"
+     ],
+     "ends": {
+      "nx": "join",
+      "px": "free"
+     },
+     "marina": {
+      "conduits": [
+       "shore"
+      ],
+      "items": []
+     }
+    }
+   },
+   "floating": true,
+   "elevation": 0,
+   "freeboard": 0.5,
+   "bedZ": -6,
+   "lengthM": 10.02,
+   "widthM": 3,
+   "ends": {
+    "nx": "join",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -5.01,
+     -1.5
+    ],
+    [
+     5.01,
+     -1.5
+    ],
+    [
+     5.01,
+     1.5
+    ],
+    [
+     -5.01,
+     1.5
+    ]
+   ],
+   "pivot": "the module origin on the mean waterline (z 0); its deck is freeboard above it",
+   "cellSize": [
+    362,
+    518
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f0",
+     "rect": [
+      0,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      371,
+      404
+     ],
+     "nativePivot": [
+      204,
+      192
+     ],
+     "crop": [
+      4,
+      78
+     ],
+     "pivot": [
+      200,
+      114
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f1",
+     "rect": [
+      362,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      365,
+      474
+     ],
+     "nativePivot": [
+      212,
+      228
+     ],
+     "crop": [
+      5,
+      39
+     ],
+     "pivot": [
+      207,
+      189
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f2",
+     "rect": [
+      724,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      156,
+      493
+     ],
+     "nativePivot": [
+      97,
+      247
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      93,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f3",
+     "rect": [
+      1086,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      308,
+      440
+     ],
+     "nativePivot": [
+      155,
+      247
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      150,
+      243
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f4",
+     "rect": [
+      1448,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      371,
+      312
+     ],
+     "nativePivot": [
+      166,
+      194
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      162,
+      190
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f5",
+     "rect": [
+      1810,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      365,
+      457
+     ],
+     "nativePivot": [
+      153,
+      247
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      149,
+      243
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f6",
+     "rect": [
+      2172,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      156,
+      531
+     ],
+     "nativePivot": [
+      59,
+      250
+     ],
+     "crop": [
+      5,
+      8
+     ],
+     "pivot": [
+      54,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_float_walk_end_0.png",
+     "sprite": "CmbWater_float_walk_end_0_f7",
+     "rect": [
+      2534,
+      0,
+      362,
+      518
+     ],
+     "native": [
+      308,
+      533
+     ],
+     "nativePivot": [
+      153,
+      248
+     ],
+     "crop": [
+      4,
+      59
+     ],
+     "pivot": [
+      149,
+      189
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_float_walk_end_0.png",
+     "width": 2896,
+     "height": 518,
+     "sha256": "6371943cede52395c4f78e664c3418be201d73a9614cca362d80c841ed34ad1f",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "finger_12",
+   "label": "a finger float, 12 m by 1.0 m, its root joined to the walkway, a pile at its tip",
+   "pieces": [
+    "fingerFloat"
+   ],
+   "module": {
+    "family": "finger",
+    "preset": "finger",
+    "options": {
+     "hull": "composite",
+     "freeboard": 0.45,
+     "tideRange": 4.4,
+     "bed": -6,
+     "fixtures": [],
+     "bays": 4,
+     "bayLen": 3,
+     "width": 1,
+     "ends": {
+      "nx": "join",
+      "px": "free"
+     }
+    }
+   },
+   "floating": true,
+   "elevation": 0,
+   "freeboard": 0.45,
+   "bedZ": -6,
+   "lengthM": 12,
+   "widthM": 1,
+   "ends": {
+    "nx": "join",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -6,
+     -0.5
+    ],
+    [
+     6,
+     -0.5
+    ],
+    [
+     6,
+     0.5
+    ],
+    [
+     -6,
+     0.5
+    ]
+   ],
+   "pivot": "the module origin on the mean waterline (z 0); its deck is freeboard above it",
+   "cellSize": [
+    404,
+    416
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f0",
+     "rect": [
+      0,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      413,
+      312
+     ],
+     "nativePivot": [
+      196,
+      156
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      192,
+      152
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f1",
+     "rect": [
+      404,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      310,
+      474
+     ],
+     "nativePivot": [
+      153,
+      227
+     ],
+     "crop": [
+      5,
+      121
+     ],
+     "pivot": [
+      148,
+      106
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f2",
+     "rect": [
+      808,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      45,
+      541
+     ],
+     "nativePivot": [
+      22,
+      255
+     ],
+     "crop": [
+      4,
+      120
+     ],
+     "pivot": [
+      18,
+      135
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f3",
+     "rect": [
+      1212,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      310,
+      474
+     ],
+     "nativePivot": [
+      157,
+      227
+     ],
+     "crop": [
+      5,
+      121
+     ],
+     "pivot": [
+      152,
+      106
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f4",
+     "rect": [
+      1616,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      413,
+      312
+     ],
+     "nativePivot": [
+      216,
+      156
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      212,
+      152
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f5",
+     "rect": [
+      2020,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      310,
+      358
+     ],
+     "nativePivot": [
+      157,
+      249
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      152,
+      244
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f6",
+     "rect": [
+      2424,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      45,
+      427
+     ],
+     "nativePivot": [
+      22,
+      287
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      18,
+      282
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_finger_12_0.png",
+     "sprite": "CmbWater_finger_12_0_f7",
+     "rect": [
+      2828,
+      0,
+      404,
+      416
+     ],
+     "native": [
+      310,
+      358
+     ],
+     "nativePivot": [
+      153,
+      249
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      148,
+      244
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_finger_12_0.png",
+     "width": 3232,
+     "height": 416,
+     "sha256": "d9893dd4e9b4fadd11328a1a7622b019dd55f1036046283fc8ea576251374dfa",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "finger_8",
+   "label": "a finger float, 8 m by 1.0 m (the east pier’s)",
+   "pieces": [
+    "fingerFloat"
+   ],
+   "module": {
+    "family": "finger",
+    "preset": "finger",
+    "options": {
+     "hull": "composite",
+     "freeboard": 0.45,
+     "tideRange": 4.4,
+     "bed": -6,
+     "fixtures": [],
+     "bays": 3,
+     "bayLen": 2.67,
+     "width": 1,
+     "ends": {
+      "nx": "join",
+      "px": "free"
+     }
+    }
+   },
+   "floating": true,
+   "elevation": 0,
+   "freeboard": 0.45,
+   "bedZ": -6,
+   "lengthM": 8.01,
+   "widthM": 1,
+   "ends": {
+    "nx": "join",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -4.005,
+     -0.5
+    ],
+    [
+     4.005,
+     -0.5
+    ],
+    [
+     4.005,
+     0.5
+    ],
+    [
+     -4.005,
+     0.5
+    ]
+   ],
+   "pivot": "the module origin on the mean waterline (z 0); its deck is freeboard above it",
+   "cellSize": [
+    276,
+    334
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f0",
+     "rect": [
+      0,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      286,
+      312
+     ],
+     "nativePivot": [
+      133,
+      156
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      128,
+      152
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f1",
+     "rect": [
+      276,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      220,
+      416
+     ],
+     "nativePivot": [
+      108,
+      197
+     ],
+     "crop": [
+      5,
+      108
+     ],
+     "pivot": [
+      103,
+      89
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f2",
+     "rect": [
+      552,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      45,
+      459
+     ],
+     "nativePivot": [
+      22,
+      214
+     ],
+     "crop": [
+      4,
+      120
+     ],
+     "pivot": [
+      18,
+      94
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f3",
+     "rect": [
+      828,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      220,
+      416
+     ],
+     "nativePivot": [
+      111,
+      197
+     ],
+     "crop": [
+      4,
+      108
+     ],
+     "pivot": [
+      107,
+      89
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f4",
+     "rect": [
+      1104,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      286,
+      312
+     ],
+     "nativePivot": [
+      152,
+      156
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      148,
+      152
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f5",
+     "rect": [
+      1380,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      220,
+      312
+     ],
+     "nativePivot": [
+      111,
+      219
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      107,
+      215
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f6",
+     "rect": [
+      1656,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      45,
+      344
+     ],
+     "nativePivot": [
+      22,
+      246
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      18,
+      241
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_finger_8_0.png",
+     "sprite": "CmbWater_finger_8_0_f7",
+     "rect": [
+      1932,
+      0,
+      276,
+      334
+     ],
+     "native": [
+      220,
+      312
+     ],
+     "nativePivot": [
+      108,
+      219
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      103,
+      215
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_finger_8_0.png",
+     "width": 2208,
+     "height": 334,
+     "sha256": "090092e05b246fdb77213252f16ab6cb5a642f3440093b45c68c71ebfa9976e6",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "pier_fixed",
+   "label": "the main pier’s fixed run, 15.5 m by 3 m, timber on cross-braced timber piles to the basin bed",
+   "pieces": [
+    "fixedPier"
+   ],
+   "module": {
+    "family": "pier",
+    "preset": "pier",
+    "options": {
+     "bays": 5,
+     "bayLen": 3.1,
+     "width": 3,
+     "curb": "wood",
+     "rail": "none",
+     "tideRange": 4.4,
+     "ends": {
+      "nx": "join",
+      "px": "free"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.4,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 15.5,
+   "widthM": 3,
+   "ends": {
+    "nx": "join",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -7.75,
+     -1.5
+    ],
+    [
+     7.75,
+     -1.5
+    ],
+    [
+     7.75,
+     1.5
+    ],
+    [
+     -7.75,
+     1.5
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    503,
+    560
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f0",
+     "rect": [
+      0,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      513,
+      325
+     ],
+     "nativePivot": [
+      252,
+      147
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      248,
+      143
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f1",
+     "rect": [
+      503,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      428,
+      513
+     ],
+     "nativePivot": [
+      214,
+      229
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      210,
+      225
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f2",
+     "rect": [
+      1006,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      124,
+      569
+     ],
+     "nativePivot": [
+      62,
+      255
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      57,
+      250
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f3",
+     "rect": [
+      1509,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      428,
+      513
+     ],
+     "nativePivot": [
+      214,
+      229
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      210,
+      225
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f4",
+     "rect": [
+      2012,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      513,
+      325
+     ],
+     "nativePivot": [
+      260,
+      147
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      255,
+      143
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f5",
+     "rect": [
+      2515,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      428,
+      467
+     ],
+     "nativePivot": [
+      214,
+      229
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      210,
+      224
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f6",
+     "rect": [
+      3018,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      124,
+      504
+     ],
+     "nativePivot": [
+      62,
+      254
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      57,
+      249
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_pier_fixed_0.png",
+     "sprite": "CmbWater_pier_fixed_0_f7",
+     "rect": [
+      3521,
+      0,
+      503,
+      560
+     ],
+     "native": [
+      428,
+      467
+     ],
+     "nativePivot": [
+      214,
+      229
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      210,
+      224
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_pier_fixed_0.png",
+     "width": 4024,
+     "height": 560,
+     "sha256": "3c5cc9580acc48d6d727ce6af5ef19d3e4cddd0107686c0dc0e96aaef7bcfae1",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "bulkhead_8",
+   "label": "the bulkhead, an 8 m run: driven steel sheet piling from the bed at -6.0 to a timber curb at +3.4",
+   "pieces": [
+    "bulkheadFace"
+   ],
+   "module": {
+    "family": "quay",
+    "preset": "quay",
+    "options": {
+     "face": "steelSheet",
+     "bays": 2,
+     "bayLen": 4,
+     "width": 4,
+     "curb": "wood",
+     "tideRange": 4.4,
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.4,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 8,
+   "widthM": 4,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -4,
+     -2
+    ],
+    [
+     4,
+     -2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     -4,
+     2
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    274,
+    412
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f0",
+     "rect": [
+      0,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      265,
+      329
+     ],
+     "nativePivot": [
+      132,
+      136
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      128,
+      131
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f1",
+     "rect": [
+      274,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      284,
+      422
+     ],
+     "nativePivot": [
+      142,
+      182
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      137,
+      178
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f2",
+     "rect": [
+      548,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      152,
+      412
+     ],
+     "nativePivot": [
+      70,
+      177
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      66,
+      173
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f3",
+     "rect": [
+      822,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      284,
+      415
+     ],
+     "nativePivot": [
+      142,
+      176
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      137,
+      171
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f4",
+     "rect": [
+      1096,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      265,
+      323
+     ],
+     "nativePivot": [
+      132,
+      130
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      128,
+      126
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f5",
+     "rect": [
+      1370,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      284,
+      415
+     ],
+     "nativePivot": [
+      142,
+      176
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      137,
+      171
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f6",
+     "rect": [
+      1644,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      152,
+      412
+     ],
+     "nativePivot": [
+      81,
+      177
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      76,
+      173
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_bulkhead_8_0.png",
+     "sprite": "CmbWater_bulkhead_8_0_f7",
+     "rect": [
+      1918,
+      0,
+      274,
+      412
+     ],
+     "native": [
+      284,
+      422
+     ],
+     "nativePivot": [
+      142,
+      182
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      137,
+      178
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_bulkhead_8_0.png",
+     "width": 2192,
+     "height": 412,
+     "sha256": "ec4e5c17e0ec73965abbc441fc9d3ac4472eb8b50b29db6090363f4f3c35a5ee",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "bulkhead_4",
+   "label": "the bulkhead’s return, a 4 m run of the same, drawn at its facing",
+   "pieces": [
+    "bulkheadReturn"
+   ],
+   "module": {
+    "family": "quay",
+    "preset": "quay",
+    "options": {
+     "face": "steelSheet",
+     "bays": 1,
+     "bayLen": 4,
+     "width": 4,
+     "curb": "wood",
+     "tideRange": 4.4,
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.4,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 4,
+   "widthM": 4,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -2,
+     -2
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     -2,
+     2
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    184,
+    354
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f0",
+     "rect": [
+      0,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      137,
+      329
+     ],
+     "nativePivot": [
+      68,
+      136
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      64,
+      131
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f1",
+     "rect": [
+      184,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      193,
+      363
+     ],
+     "nativePivot": [
+      96,
+      153
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      92,
+      149
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f2",
+     "rect": [
+      368,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      141,
+      330
+     ],
+     "nativePivot": [
+      70,
+      136
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      66,
+      132
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f3",
+     "rect": [
+      552,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      193,
+      357
+     ],
+     "nativePivot": [
+      96,
+      147
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      92,
+      142
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f4",
+     "rect": [
+      736,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      138,
+      323
+     ],
+     "nativePivot": [
+      69,
+      130
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      64,
+      126
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f5",
+     "rect": [
+      920,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      193,
+      357
+     ],
+     "nativePivot": [
+      96,
+      147
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      92,
+      142
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f6",
+     "rect": [
+      1104,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      141,
+      330
+     ],
+     "nativePivot": [
+      70,
+      136
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      66,
+      132
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_bulkhead_4_0.png",
+     "sprite": "CmbWater_bulkhead_4_0_f7",
+     "rect": [
+      1288,
+      0,
+      184,
+      354
+     ],
+     "native": [
+      193,
+      363
+     ],
+     "nativePivot": [
+      96,
+      153
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      92,
+      149
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_bulkhead_4_0.png",
+     "width": 1472,
+     "height": 354,
+     "sha256": "024279f57ea416b1a4e0836cbc600a8df052f2015fcc8ae3f756d7a1a3eacb5a",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "breakwater_8",
+   "label": "the breakwater, an 8 m run of granite armour stone, crest +3.6, its toe on the bed",
+   "pieces": [
+    "rubbleMound"
+   ],
+   "module": {
+    "family": "riprap",
+    "preset": "breakwater",
+    "options": {
+     "bays": 2,
+     "bayLen": 4,
+     "width": 8,
+     "tideRange": 4.4,
+     "variant": 1,
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.6,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 8,
+   "widthM": 8,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -4,
+     -4
+    ],
+    [
+     4,
+     -4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     -4,
+     4
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    382,
+    401
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f0",
+     "rect": [
+      0,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      291,
+      328
+     ],
+     "nativePivot": [
+      145,
+      108
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      141,
+      103
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f1",
+     "rect": [
+      382,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      391,
+      404
+     ],
+     "nativePivot": [
+      194,
+      161
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      189,
+      156
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f2",
+     "rect": [
+      764,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      288,
+      402
+     ],
+     "nativePivot": [
+      144,
+      183
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      139,
+      179
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f3",
+     "rect": [
+      1146,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      366,
+      411
+     ],
+     "nativePivot": [
+      182,
+      158
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      177,
+      154
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f4",
+     "rect": [
+      1528,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      291,
+      326
+     ],
+     "nativePivot": [
+      145,
+      107
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      141,
+      103
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f5",
+     "rect": [
+      1910,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      391,
+      406
+     ],
+     "nativePivot": [
+      197,
+      160
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      193,
+      155
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f6",
+     "rect": [
+      2292,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      288,
+      395
+     ],
+     "nativePivot": [
+      144,
+      183
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      139,
+      178
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_breakwater_8_0.png",
+     "sprite": "CmbWater_breakwater_8_0_f7",
+     "rect": [
+      2674,
+      0,
+      382,
+      401
+     ],
+     "native": [
+      366,
+      404
+     ],
+     "nativePivot": [
+      183,
+      158
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      178,
+      154
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_breakwater_8_0.png",
+     "width": 3056,
+     "height": 401,
+     "sha256": "e12ffc48f607236a4b4f82655cad688d9046e6b9733ef4fff6cf69402dbaecc7",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "breakwater_head",
+   "label": "the breakwater’s head, an 8 m closed end of the same stone",
+   "pieces": [
+    "rubbleHead"
+   ],
+   "module": {
+    "family": "riprap",
+    "preset": "breakwater",
+    "options": {
+     "bays": 2,
+     "bayLen": 4,
+     "width": 8,
+     "tideRange": 4.4,
+     "variant": 2,
+     "ends": {
+      "nx": "join",
+      "px": "free"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.6,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 8,
+   "widthM": 8,
+   "ends": {
+    "nx": "join",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -4,
+     -4
+    ],
+    [
+     4,
+     -4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     -4,
+     4
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    364,
+    396
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f0",
+     "rect": [
+      0,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      290,
+      332
+     ],
+     "nativePivot": [
+      144,
+      113
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      139,
+      108
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f1",
+     "rect": [
+      364,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      373,
+      400
+     ],
+     "nativePivot": [
+      183,
+      157
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      179,
+      152
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f2",
+     "rect": [
+      728,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      287,
+      393
+     ],
+     "nativePivot": [
+      146,
+      176
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      141,
+      172
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f3",
+     "rect": [
+      1092,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      369,
+      405
+     ],
+     "nativePivot": [
+      186,
+      155
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      182,
+      151
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f4",
+     "rect": [
+      1456,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      290,
+      328
+     ],
+     "nativePivot": [
+      146,
+      108
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      141,
+      104
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f5",
+     "rect": [
+      1820,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      373,
+      399
+     ],
+     "nativePivot": [
+      190,
+      156
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      185,
+      151
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f6",
+     "rect": [
+      2184,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      287,
+      388
+     ],
+     "nativePivot": [
+      141,
+      177
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      136,
+      172
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_breakwater_head_0.png",
+     "sprite": "CmbWater_breakwater_head_0_f7",
+     "rect": [
+      2548,
+      0,
+      364,
+      396
+     ],
+     "native": [
+      369,
+      400
+     ],
+     "nativePivot": [
+      183,
+      155
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      178,
+      151
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_breakwater_head_0.png",
+     "width": 2912,
+     "height": 396,
+     "sha256": "32d72a0fea2ff064d244276cf1cae98b32d31097acae2d357671b72071b9d2de",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "jetty_rubble_8",
+   "label": "the jetty’s rubble, an 8 m run of the same stone, 6 m wide at its foot, crest +3.2",
+   "pieces": [
+    "rubbleMound"
+   ],
+   "module": {
+    "family": "riprap",
+    "preset": "breakwater",
+    "options": {
+     "bays": 2,
+     "bayLen": 4,
+     "width": 6,
+     "tideRange": 4.4,
+     "variant": 3,
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.2,
+   "freeboard": 0,
+   "bedZ": -6,
+   "lengthM": 8,
+   "widthM": 6,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -4,
+     -3
+    ],
+    [
+     4,
+     -3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     -4,
+     3
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    317,
+    368
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f0",
+     "rect": [
+      0,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      293,
+      293
+     ],
+     "nativePivot": [
+      144,
+      93
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      139,
+      88
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f1",
+     "rect": [
+      317,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      327,
+      366
+     ],
+     "nativePivot": [
+      163,
+      139
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      158,
+      134
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f2",
+     "rect": [
+      634,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      216,
+      374
+     ],
+     "nativePivot": [
+      106,
+      159
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      102,
+      154
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f3",
+     "rect": [
+      951,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      321,
+      369
+     ],
+     "nativePivot": [
+      161,
+      135
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      156,
+      131
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f4",
+     "rect": [
+      1268,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      293,
+      291
+     ],
+     "nativePivot": [
+      148,
+      95
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      144,
+      90
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f5",
+     "rect": [
+      1585,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      327,
+      365
+     ],
+     "nativePivot": [
+      164,
+      136
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      159,
+      131
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f6",
+     "rect": [
+      1902,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      216,
+      375
+     ],
+     "nativePivot": [
+      110,
+      161
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      105,
+      156
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "sprite": "CmbWater_jetty_rubble_8_0_f7",
+     "rect": [
+      2219,
+      0,
+      317,
+      368
+     ],
+     "native": [
+      321,
+      377
+     ],
+     "nativePivot": [
+      159,
+      140
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      155,
+      136
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_jetty_rubble_8_0.png",
+     "width": 2536,
+     "height": 368,
+     "sha256": "b483c9849a7fd12a441776a09666123c9a40335af25fa079107c2a51f3eafdfc",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "jetty_deck_8",
+   "label": "the jetty’s deck, an 8 m by 2.4 m timber run on short piles in the stone, a pipe rail on its basin side",
+   "pieces": [
+    "jettyDeck"
+   ],
+   "module": {
+    "family": "pier",
+    "preset": "lowPier",
+    "options": {
+     "bays": 2,
+     "bayLen": 4,
+     "width": 2.4,
+     "rail": "pipe",
+     "railSides": [
+      "water"
+     ],
+     "tideRange": 4.4,
+     "ends": {
+      "nx": "join",
+      "px": "join"
+     },
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.3,
+   "freeboard": 0,
+   "bedZ": 2.4,
+   "lengthM": 7.2,
+   "widthM": 2.4,
+   "ends": {
+    "nx": "join",
+    "px": "join"
+   },
+   "walkPolygon": [
+    [
+     -3.6,
+     -1.2
+    ],
+    [
+     3.6,
+     -1.2
+    ],
+    [
+     3.6,
+     1.2
+    ],
+    [
+     -3.6,
+     1.2
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    235,
+    207
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f0",
+     "rect": [
+      0,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      245,
+      197
+     ],
+     "nativePivot": [
+      120,
+      138
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      115,
+      134
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f1",
+     "rect": [
+      235,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      227,
+      216
+     ],
+     "nativePivot": [
+      113,
+      162
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      109,
+      158
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f2",
+     "rect": [
+      470,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      120,
+      202
+     ],
+     "nativePivot": [
+      60,
+      167
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      55,
+      162
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f3",
+     "rect": [
+      705,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      227,
+      216
+     ],
+     "nativePivot": [
+      113,
+      162
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      109,
+      158
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f4",
+     "rect": [
+      940,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      245,
+      197
+     ],
+     "nativePivot": [
+      125,
+      138
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      120,
+      134
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f5",
+     "rect": [
+      1175,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      227,
+      216
+     ],
+     "nativePivot": [
+      113,
+      162
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      109,
+      158
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f6",
+     "rect": [
+      1410,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      120,
+      202
+     ],
+     "nativePivot": [
+      60,
+      167
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      55,
+      162
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "sprite": "CmbWater_jetty_deck_8_0_f7",
+     "rect": [
+      1645,
+      0,
+      235,
+      207
+     ],
+     "native": [
+      227,
+      216
+     ],
+     "nativePivot": [
+      113,
+      162
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      109,
+      158
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_jetty_deck_8_0.png",
+     "width": 1880,
+     "height": 207,
+     "sha256": "d66214036517ef332bd73c76879422cf385b189135a27bdba7bc7d9013fcafff",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "ramp_run",
+   "label": "the launch ramp, a 14.7 m tile of ribbed concrete 5 m wide falling 1.87 m (1 in 7.9); three make the 44 m ramp",
+   "pieces": [
+    "launchRamp"
+   ],
+   "module": {
+    "family": "slipway",
+    "preset": "slipway",
+    "options": {
+     "run": 14.67,
+     "width": 5,
+     "toeZ": 1.33,
+     "tideRange": 4.4,
+     "slipRails": false,
+     "fixtures": []
+    }
+   },
+   "floating": false,
+   "elevation": 3.2,
+   "freeboard": 0,
+   "bedZ": -2.6,
+   "lengthM": 14.67,
+   "widthM": 5,
+   "ends": {
+    "nx": "free",
+    "px": "free"
+   },
+   "walkPolygon": [
+    [
+     -7.335,
+     -2.5
+    ],
+    [
+     7.335,
+     -2.5
+    ],
+    [
+     7.335,
+     2.5
+    ],
+    [
+     -7.335,
+     2.5
+    ]
+   ],
+   "pivot": "the module origin on its deck (world z = elevation)",
+   "cellSize": [
+    479,
+    356
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f0",
+     "rect": [
+      0,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      488,
+      175
+     ],
+     "nativePivot": [
+      248,
+      140
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      244,
+      135
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f1",
+     "rect": [
+      479,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      461,
+      359
+     ],
+     "nativePivot": [
+      233,
+      233
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      229,
+      228
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f2",
+     "rect": [
+      958,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      170,
+      377
+     ],
+     "nativePivot": [
+      85,
+      242
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      80,
+      238
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f3",
+     "rect": [
+      1437,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      461,
+      359
+     ],
+     "nativePivot": [
+      227,
+      233
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      223,
+      228
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f4",
+     "rect": [
+      1916,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      488,
+      175
+     ],
+     "nativePivot": [
+      239,
+      140
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      235,
+      135
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f5",
+     "rect": [
+      2395,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      461,
+      294
+     ],
+     "nativePivot": [
+      227,
+      186
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      223,
+      181
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f6",
+     "rect": [
+      2874,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      170,
+      311
+     ],
+     "nativePivot": [
+      85,
+      193
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      80,
+      189
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_ramp_run_0.png",
+     "sprite": "CmbWater_ramp_run_0_f7",
+     "rect": [
+      3353,
+      0,
+      479,
+      356
+     ],
+     "native": [
+      461,
+      294
+     ],
+     "nativePivot": [
+      233,
+      186
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      229,
+      181
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_ramp_run_0.png",
+     "width": 3832,
+     "height": 356,
+     "sha256": "52d272102a9c09d876c936151b2b56f2a2c70e330a293d1e56ebc4872b9a8e76",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "pedestal",
+   "label": "a power and water pedestal: two 32 A outlets, two taps, a light dome",
+   "pieces": [
+    "utilityPedestal"
+   ],
+   "fixture": "pedestal2",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the light dome on its head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false,
+    "era": "contemporary"
+   },
+   "cellSize": [
+    23,
+    45
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f0",
+     "rect": [
+      0,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      201,
+      234
+     ],
+     "nativePivot": [
+      100,
+      176
+     ],
+     "crop": [
+      97,
+      121
+     ],
+     "pivot": [
+      3,
+      42.743
+     ],
+     "glow": true
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f1",
+     "rect": [
+      23,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      119,
+      154
+     ],
+     "pivot": [
+      0,
+      39.743
+     ],
+     "glow": true
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f2",
+     "rect": [
+      46,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      70,
+      151
+     ],
+     "pivot": [
+      0,
+      31.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f3",
+     "rect": [
+      69,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      117,
+      167
+     ],
+     "pivot": [
+      2,
+      26.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f4",
+     "rect": [
+      92,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      90,
+      137
+     ],
+     "pivot": [
+      11,
+      24.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f5",
+     "rect": [
+      115,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      97,
+      163
+     ],
+     "pivot": [
+      22,
+      30.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f6",
+     "rect": [
+      138,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      50,
+      145
+     ],
+     "pivot": [
+      20,
+      37.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_pedestal_0.png",
+     "sprite": "CmbWater_pedestal_0_f7",
+     "rect": [
+      161,
+      0,
+      23,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      103,
+      150
+     ],
+     "pivot": [
+      16,
+      43.743
+     ],
+     "glow": true
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_pedestal_0.png",
+     "width": 184,
+     "height": 45,
+     "sha256": "1369990549f403b71c31415a11a81023b74551bf34acdde953c9123d14049b4d",
+     "glow": "CmbWater_pedestal_0_glow.png",
+     "glowSha256": "15efad87be5a13b839182369c24ccac0a4b517c7111f4e9f5795e20b7638b995"
+    }
+   ]
+  },
+  {
+   "key": "dock_light",
+   "label": "a bollard light on the float’s edge",
+   "pieces": [],
+   "fixture": "dockLight",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lens under its cap",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false,
+    "era": "contemporary"
+   },
+   "cellSize": [
+    7,
+    28
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f0",
+     "rect": [
+      0,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      201,
+      232
+     ],
+     "nativePivot": [
+      100,
+      174
+     ],
+     "crop": [
+      97,
+      135
+     ],
+     "pivot": [
+      3,
+      26.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f1",
+     "rect": [
+      7,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      118,
+      168
+     ],
+     "pivot": [
+      1,
+      25.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f2",
+     "rect": [
+      14,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      70,
+      158
+     ],
+     "pivot": [
+      0,
+      24.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f3",
+     "rect": [
+      21,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      118,
+      171
+     ],
+     "pivot": [
+      1,
+      22.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f4",
+     "rect": [
+      28,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      98,
+      139
+     ],
+     "pivot": [
+      3,
+      22.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f5",
+     "rect": [
+      35,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      114,
+      171
+     ],
+     "pivot": [
+      5,
+      22.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f6",
+     "rect": [
+      42,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      64,
+      158
+     ],
+     "pivot": [
+      6,
+      24.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_dock_light_0.png",
+     "sprite": "CmbWater_dock_light_0_f7",
+     "rect": [
+      49,
+      0,
+      7,
+      28
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      114,
+      168
+     ],
+     "pivot": [
+      5,
+      25.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_dock_light_0.png",
+     "width": 56,
+     "height": 28,
+     "sha256": "4e51d746c5e5185782632b1fa022a602c9752c62ae6c140f4cd6c3443a1d2d9e",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "lamp_post",
+   "label": "a marina lamp: a 4 m post, its lantern lit dusk to dawn (the records ask 3.5 m; the kit’s post is 4 m)",
+   "pieces": [
+    "marinaLamp"
+   ],
+   "fixture": "lampPost",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lantern at the post’s head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false,
+    "era": "contemporary"
+   },
+   "cellSize": [
+    15,
+    109
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f0",
+     "rect": [
+      0,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      201,
+      299
+     ],
+     "nativePivot": [
+      100,
+      241
+     ],
+     "crop": [
+      95,
+      121
+     ],
+     "pivot": [
+      5,
+      107.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f1",
+     "rect": [
+      15,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      238,
+      329
+     ],
+     "nativePivot": [
+      119,
+      241
+     ],
+     "crop": [
+      116,
+      121
+     ],
+     "pivot": [
+      3,
+      107.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f2",
+     "rect": [
+      30,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      141,
+      316
+     ],
+     "nativePivot": [
+      70,
+      238
+     ],
+     "crop": [
+      70,
+      121
+     ],
+     "pivot": [
+      0,
+      104.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f3",
+     "rect": [
+      45,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      238,
+      325
+     ],
+     "nativePivot": [
+      119,
+      236
+     ],
+     "crop": [
+      115,
+      121
+     ],
+     "pivot": [
+      4,
+      102.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f4",
+     "rect": [
+      60,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      202,
+      292
+     ],
+     "nativePivot": [
+      101,
+      235
+     ],
+     "crop": [
+      96,
+      121
+     ],
+     "pivot": [
+      5,
+      101.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f5",
+     "rect": [
+      75,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      238,
+      325
+     ],
+     "nativePivot": [
+      119,
+      236
+     ],
+     "crop": [
+      108,
+      121
+     ],
+     "pivot": [
+      11,
+      102.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f6",
+     "rect": [
+      90,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      141,
+      316
+     ],
+     "nativePivot": [
+      70,
+      238
+     ],
+     "crop": [
+      60,
+      121
+     ],
+     "pivot": [
+      10,
+      104.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_lamp_post_0.png",
+     "sprite": "CmbWater_lamp_post_0_f7",
+     "rect": [
+      105,
+      0,
+      15,
+      109
+     ],
+     "native": [
+      238,
+      329
+     ],
+     "nativePivot": [
+      119,
+      241
+     ],
+     "crop": [
+      109,
+      121
+     ],
+     "pivot": [
+      10,
+      107.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_lamp_post_0.png",
+     "width": 120,
+     "height": 109,
+     "sha256": "a0860b72fd5801bc7522ef3a06fcc2200d8068c2b12860c8bc54bd9ef70a4029",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "dock_box",
+   "label": "a dock box: a white locker with a lid",
+   "pieces": [
+    "dockBox"
+   ],
+   "fixture": "dockBox",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "cellSize": [
+    38,
+    45
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f0",
+     "rect": [
+      0,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      201,
+      232
+     ],
+     "nativePivot": [
+      100,
+      174
+     ],
+     "crop": [
+      83,
+      123
+     ],
+     "pivot": [
+      17,
+      38.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f1",
+     "rect": [
+      38,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      112,
+      153
+     ],
+     "pivot": [
+      7,
+      40.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f2",
+     "rect": [
+      76,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      70,
+      151
+     ],
+     "pivot": [
+      0,
+      31.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f3",
+     "rect": [
+      114,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      112,
+      168
+     ],
+     "pivot": [
+      7,
+      25.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f4",
+     "rect": [
+      152,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      84,
+      145
+     ],
+     "pivot": [
+      17,
+      16.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f5",
+     "rect": [
+      190,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      88,
+      168
+     ],
+     "pivot": [
+      31,
+      25.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f6",
+     "rect": [
+      228,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      43,
+      151
+     ],
+     "pivot": [
+      27,
+      31.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_dock_box_0.png",
+     "sprite": "CmbWater_dock_box_0_f7",
+     "rect": [
+      266,
+      0,
+      38,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      88,
+      153
+     ],
+     "pivot": [
+      31,
+      40.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_dock_box_0.png",
+     "width": 304,
+     "height": 45,
+     "sha256": "0fdc6655dd5aea5d89f6cb10b5a149d2233b836b2f25ec46b31a8ee41aac36c6",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gate",
+   "label": "the security gate at a gangway’s head: card reader, self-closing leaf, fence panels, wings",
+   "pieces": [
+    "gangwayGate"
+   ],
+   "fixture": "gate",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lamp on the gate post’s head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false,
+    "era": "contemporary"
+   },
+   "cellSize": [
+    108,
+    127
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f0",
+     "rect": [
+      0,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      201,
+      285
+     ],
+     "nativePivot": [
+      100,
+      227
+     ],
+     "crop": [
+      48,
+      121
+     ],
+     "pivot": [
+      52,
+      93.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f1",
+     "rect": [
+      108,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      238,
+      328
+     ],
+     "nativePivot": [
+      119,
+      240
+     ],
+     "crop": [
+      88,
+      122
+     ],
+     "pivot": [
+      31,
+      105.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f2",
+     "rect": [
+      216,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      141,
+      305
+     ],
+     "nativePivot": [
+      70,
+      227
+     ],
+     "crop": [
+      70,
+      121
+     ],
+     "pivot": [
+      0,
+      93.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f3",
+     "rect": [
+      324,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      88,
+      122
+     ],
+     "pivot": [
+      31,
+      71.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f4",
+     "rect": [
+      432,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      202,
+      243
+     ],
+     "nativePivot": [
+      101,
+      185
+     ],
+     "crop": [
+      49,
+      120
+     ],
+     "pivot": [
+      52,
+      52.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f5",
+     "rect": [
+      540,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      42,
+      122
+     ],
+     "pivot": [
+      77,
+      71.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f6",
+     "rect": [
+      648,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      141,
+      305
+     ],
+     "nativePivot": [
+      70,
+      227
+     ],
+     "crop": [
+      10,
+      121
+     ],
+     "pivot": [
+      60,
+      93.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gate_0.png",
+     "sprite": "CmbWater_gate_0_f7",
+     "rect": [
+      756,
+      0,
+      108,
+      127
+     ],
+     "native": [
+      238,
+      328
+     ],
+     "nativePivot": [
+      119,
+      240
+     ],
+     "crop": [
+      44,
+      122
+     ],
+     "pivot": [
+      75,
+      105.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gate_0.png",
+     "width": 864,
+     "height": 127,
+     "sha256": "46aa4e9c1eb3105652b12d05c5c7c9792b5e45628f8bfa8a5479683080ce1489",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "pump_out",
+   "label": "the sewage pump-out",
+   "pieces": [
+    "pumpOut"
+   ],
+   "fixture": "pumpOut",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "cellSize": [
+    30,
+    45
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f0",
+     "rect": [
+      0,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      201,
+      235
+     ],
+     "nativePivot": [
+      100,
+      177
+     ],
+     "crop": [
+      89,
+      121
+     ],
+     "pivot": [
+      11,
+      43.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f1",
+     "rect": [
+      30,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      117,
+      150
+     ],
+     "pivot": [
+      2,
+      43.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f2",
+     "rect": [
+      60,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      70,
+      148
+     ],
+     "pivot": [
+      0,
+      34.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f3",
+     "rect": [
+      90,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      115,
+      165
+     ],
+     "pivot": [
+      4,
+      28.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f4",
+     "rect": [
+      120,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      87,
+      140
+     ],
+     "pivot": [
+      14,
+      21.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f5",
+     "rect": [
+      150,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      91,
+      165
+     ],
+     "pivot": [
+      28,
+      28.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f6",
+     "rect": [
+      180,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      45,
+      148
+     ],
+     "pivot": [
+      25,
+      34.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_pump_out_0.png",
+     "sprite": "CmbWater_pump_out_0_f7",
+     "rect": [
+      210,
+      0,
+      30,
+      45
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      93,
+      150
+     ],
+     "pivot": [
+      26,
+      43.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_pump_out_0.png",
+     "width": 240,
+     "height": 45,
+     "sha256": "89bac3571de558aabc270df0dc2b042c41e60b0b1265ef2c1d107499e8b9fa2c",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "waste",
+   "label": "the waste station: a bin screen, general and recycling bins, a bottle bank",
+   "pieces": [
+    "binScreen"
+   ],
+   "fixture": [
+    "binScreen",
+    "binGeneral",
+    "binGeneral",
+    "binRecycle",
+    "bottleBank"
+   ],
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "cellSize": [
+    156,
+    133
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f0",
+     "rect": [
+      0,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      201,
+      242
+     ],
+     "nativePivot": [
+      100,
+      185
+     ],
+     "crop": [
+      22,
+      121
+     ],
+     "pivot": [
+      78,
+      51.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f1",
+     "rect": [
+      156,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      238,
+      303
+     ],
+     "nativePivot": [
+      119,
+      215
+     ],
+     "crop": [
+      71,
+      122
+     ],
+     "pivot": [
+      48,
+      80.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f2",
+     "rect": [
+      312,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      141,
+      294
+     ],
+     "nativePivot": [
+      70,
+      215
+     ],
+     "crop": [
+      70,
+      120
+     ],
+     "pivot": [
+      0,
+      82.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f3",
+     "rect": [
+      468,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      83,
+      139
+     ],
+     "pivot": [
+      36,
+      54.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f4",
+     "rect": [
+      624,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      23,
+      135
+     ],
+     "pivot": [
+      78,
+      26.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f5",
+     "rect": [
+      780,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      42,
+      139
+     ],
+     "pivot": [
+      77,
+      54.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f6",
+     "rect": [
+      936,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      141,
+      294
+     ],
+     "nativePivot": [
+      70,
+      215
+     ],
+     "crop": [
+      40,
+      120
+     ],
+     "pivot": [
+      30,
+      82.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_waste_0.png",
+     "sprite": "CmbWater_waste_0_f7",
+     "rect": [
+      1092,
+      0,
+      156,
+      133
+     ],
+     "native": [
+      238,
+      303
+     ],
+     "nativePivot": [
+      119,
+      215
+     ],
+     "crop": [
+      42,
+      122
+     ],
+     "pivot": [
+      77,
+      80.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_waste_0.png",
+     "width": 1248,
+     "height": 133,
+     "sha256": "3a216508d0e898d2a7d2cf2b55b3dce8dc1a31247968a1caca7fadbd195e20f9",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "oil_tank",
+   "label": "the bunded waste-oil tank",
+   "pieces": [
+    "oilTank"
+   ],
+   "fixture": "oilTank",
+   "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
+   "standsOn": "a deck or the apron (its pivot is its foot)",
+   "pivot": "the fixture’s foot on the deck it stands on",
+   "cellSize": [
+    41,
+    49
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f0",
+     "rect": [
+      0,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      201,
+      238
+     ],
+     "nativePivot": [
+      100,
+      180
+     ],
+     "crop": [
+      84,
+      121
+     ],
+     "pivot": [
+      16,
+      46.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f1",
+     "rect": [
+      41,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      114,
+      147
+     ],
+     "pivot": [
+      5,
+      46.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f2",
+     "rect": [
+      82,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      70,
+      148
+     ],
+     "pivot": [
+      0,
+      34.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f3",
+     "rect": [
+      123,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      114,
+      168
+     ],
+     "pivot": [
+      5,
+      25.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f4",
+     "rect": [
+      164,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      202,
+      232
+     ],
+     "nativePivot": [
+      101,
+      174
+     ],
+     "crop": [
+      85,
+      143
+     ],
+     "pivot": [
+      16,
+      18.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f5",
+     "rect": [
+      205,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      83,
+      168
+     ],
+     "pivot": [
+      36,
+      25.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f6",
+     "rect": [
+      246,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      141,
+      273
+     ],
+     "nativePivot": [
+      70,
+      195
+     ],
+     "crop": [
+      35,
+      148
+     ],
+     "pivot": [
+      35,
+      34.743
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_oil_tank_0.png",
+     "sprite": "CmbWater_oil_tank_0_f7",
+     "rect": [
+      287,
+      0,
+      41,
+      49
+     ],
+     "native": [
+      238,
+      294
+     ],
+     "nativePivot": [
+      119,
+      206
+     ],
+     "crop": [
+      83,
+      147
+     ],
+     "pivot": [
+      36,
+      46.743
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_oil_tank_0.png",
+     "width": 328,
+     "height": 49,
+     "sha256": "5265dedcad451766a3f27bc69a992771c0f7fff7237175b2755f53ee9f2c0069",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s0",
+   "label": "the 16 m gangway, tide step 0 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 0,
+    "drop": 0.7,
+    "tide": 2.2,
+    "landZ": 2.7
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    533,
+    380
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f0",
+     "rect": [
+      0,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      542,
+      86
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f1",
+     "rect": [
+      533,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      413,
+      311
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f2",
+     "rect": [
+      1066,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      50,
+      390
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f3",
+     "rect": [
+      1599,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      413,
+      311
+     ],
+     "nativePivot": [
+      389,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      384,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f4",
+     "rect": [
+      2132,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      542,
+      86
+     ],
+     "nativePivot": [
+      530,
+      42
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      526,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f5",
+     "rect": [
+      2665,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      413,
+      277
+     ],
+     "nativePivot": [
+      389,
+      254
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      384,
+      249
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f6",
+     "rect": [
+      3198,
+      380,
+      533,
+      380
+     ],
+     "native": [
+      50,
+      355
+     ],
+     "nativePivot": [
+      24,
+      341
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      20,
+      337
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "sprite": "CmbWater_gangway_16_s0_0_f7",
+     "rect": [
+      0,
+      0,
+      533,
+      380
+     ],
+     "native": [
+      413,
+      277
+     ],
+     "nativePivot": [
+      24,
+      254
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      249
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s0_0.png",
+     "width": 3731,
+     "height": 760,
+     "sha256": "94dbee06f8d55da35eef041468fd0a7750eafecaa8303e5333e56d7efc494c70",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s1",
+   "label": "the 16 m gangway, tide step 1 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 1,
+    "drop": 1.25,
+    "tide": 1.65,
+    "landZ": 2.15
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    532,
+    393
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f0",
+     "rect": [
+      0,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      541,
+      99
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f1",
+     "rect": [
+      532,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      412,
+      324
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f2",
+     "rect": [
+      1064,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      50,
+      402
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f3",
+     "rect": [
+      1596,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      412,
+      324
+     ],
+     "nativePivot": [
+      388,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      383,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f4",
+     "rect": [
+      2128,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      541,
+      99
+     ],
+     "nativePivot": [
+      529,
+      42
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      525,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f5",
+     "rect": [
+      2660,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      412,
+      263
+     ],
+     "nativePivot": [
+      388,
+      240
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      383,
+      235
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f6",
+     "rect": [
+      3192,
+      393,
+      532,
+      393
+     ],
+     "native": [
+      50,
+      341
+     ],
+     "nativePivot": [
+      24,
+      327
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      20,
+      323
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "sprite": "CmbWater_gangway_16_s1_0_f7",
+     "rect": [
+      0,
+      0,
+      532,
+      393
+     ],
+     "native": [
+      412,
+      263
+     ],
+     "nativePivot": [
+      24,
+      240
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      235
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s1_0.png",
+     "width": 3724,
+     "height": 786,
+     "sha256": "4d9f0f744c361ee644f4d7f9c975a8a33cab4748f51afe27746a103d7363aa6e",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s2",
+   "label": "the 16 m gangway, tide step 2 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 2,
+    "drop": 1.8,
+    "tide": 1.1,
+    "landZ": 1.6
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    530,
+    406
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f0",
+     "rect": [
+      0,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      540,
+      113
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f1",
+     "rect": [
+      530,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      411,
+      336
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f2",
+     "rect": [
+      1060,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      50,
+      415
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f3",
+     "rect": [
+      1590,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      411,
+      336
+     ],
+     "nativePivot": [
+      387,
+      38
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      383,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f4",
+     "rect": [
+      2120,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      540,
+      113
+     ],
+     "nativePivot": [
+      528,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      523,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f5",
+     "rect": [
+      2650,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      411,
+      248
+     ],
+     "nativePivot": [
+      387,
+      225
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      382,
+      221
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f6",
+     "rect": [
+      3180,
+      406,
+      530,
+      406
+     ],
+     "native": [
+      50,
+      327
+     ],
+     "nativePivot": [
+      24,
+      313
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      20,
+      308
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "sprite": "CmbWater_gangway_16_s2_0_f7",
+     "rect": [
+      0,
+      0,
+      530,
+      406
+     ],
+     "native": [
+      411,
+      248
+     ],
+     "nativePivot": [
+      24,
+      225
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      221
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s2_0.png",
+     "width": 3710,
+     "height": 812,
+     "sha256": "f30699ad4ac35b5faf3c07609af71951810672beced6d0217ca2c95ff4c716d4",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s3",
+   "label": "the 16 m gangway, tide step 3 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 3,
+    "drop": 2.35,
+    "tide": 0.55,
+    "landZ": 1.05
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    528,
+    418
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f0",
+     "rect": [
+      0,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      537,
+      126
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f1",
+     "rect": [
+      528,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      409,
+      349
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f2",
+     "rect": [
+      1056,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      50,
+      427
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f3",
+     "rect": [
+      1584,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      409,
+      349
+     ],
+     "nativePivot": [
+      385,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      380,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f4",
+     "rect": [
+      2112,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      537,
+      126
+     ],
+     "nativePivot": [
+      525,
+      42
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      521,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f5",
+     "rect": [
+      2640,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      409,
+      234
+     ],
+     "nativePivot": [
+      385,
+      211
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      381,
+      206
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f6",
+     "rect": [
+      3168,
+      418,
+      528,
+      418
+     ],
+     "native": [
+      50,
+      312
+     ],
+     "nativePivot": [
+      24,
+      298
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      20,
+      293
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "sprite": "CmbWater_gangway_16_s3_0_f7",
+     "rect": [
+      0,
+      0,
+      528,
+      418
+     ],
+     "native": [
+      409,
+      234
+     ],
+     "nativePivot": [
+      24,
+      211
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      206
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s3_0.png",
+     "width": 3696,
+     "height": 836,
+     "sha256": "a566061693528855952c1b1adbbed990f260df51d4bf98c343f0eee03b317553",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s4",
+   "label": "the 16 m gangway, tide step 4 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 4,
+    "drop": 2.9,
+    "tide": 0,
+    "landZ": 0.5
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    525,
+    429
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f0",
+     "rect": [
+      0,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      534,
+      140
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f1",
+     "rect": [
+      525,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      407,
+      361
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f2",
+     "rect": [
+      1050,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      50,
+      438
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f3",
+     "rect": [
+      1575,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      407,
+      361
+     ],
+     "nativePivot": [
+      383,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      378,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f4",
+     "rect": [
+      2100,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      534,
+      140
+     ],
+     "nativePivot": [
+      522,
+      42
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      518,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f5",
+     "rect": [
+      2625,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      407,
+      219
+     ],
+     "nativePivot": [
+      383,
+      196
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      379,
+      192
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f6",
+     "rect": [
+      3150,
+      429,
+      525,
+      429
+     ],
+     "native": [
+      50,
+      296
+     ],
+     "nativePivot": [
+      24,
+      282
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      20,
+      278
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "sprite": "CmbWater_gangway_16_s4_0_f7",
+     "rect": [
+      0,
+      0,
+      525,
+      429
+     ],
+     "native": [
+      407,
+      219
+     ],
+     "nativePivot": [
+      24,
+      196
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      192
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s4_0.png",
+     "width": 3675,
+     "height": 858,
+     "sha256": "75dad9cfda3142dca8a84462e0b53304343aa52bf6f5a9cef032d51c71d794dd",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s5",
+   "label": "the 16 m gangway, tide step 5 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 5,
+    "drop": 3.45,
+    "tide": -0.55,
+    "landZ": -0.05
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    521,
+    440
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f0",
+     "rect": [
+      0,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      531,
+      153
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f1",
+     "rect": [
+      521,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      405,
+      373
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f2",
+     "rect": [
+      1042,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      50,
+      449
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f3",
+     "rect": [
+      1563,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      405,
+      373
+     ],
+     "nativePivot": [
+      381,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      376,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f4",
+     "rect": [
+      2084,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      531,
+      153
+     ],
+     "nativePivot": [
+      519,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      514,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f5",
+     "rect": [
+      2605,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      405,
+      204
+     ],
+     "nativePivot": [
+      381,
+      181
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      376,
+      177
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f6",
+     "rect": [
+      3126,
+      440,
+      521,
+      440
+     ],
+     "native": [
+      50,
+      281
+     ],
+     "nativePivot": [
+      24,
+      266
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      20,
+      262
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "sprite": "CmbWater_gangway_16_s5_0_f7",
+     "rect": [
+      0,
+      0,
+      521,
+      440
+     ],
+     "native": [
+      405,
+      204
+     ],
+     "nativePivot": [
+      24,
+      181
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      177
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s5_0.png",
+     "width": 3647,
+     "height": 880,
+     "sha256": "9399c941b128549282b5142dffd9aa99989dc446ee6e104f109ac151c6e42541",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s6",
+   "label": "the 16 m gangway, tide step 6 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 6,
+    "drop": 4,
+    "tide": -1.1,
+    "landZ": -0.6
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    517,
+    451
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f0",
+     "rect": [
+      0,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      527,
+      167
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f1",
+     "rect": [
+      517,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      402,
+      384
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f2",
+     "rect": [
+      1034,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      50,
+      460
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f3",
+     "rect": [
+      1551,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      402,
+      384
+     ],
+     "nativePivot": [
+      378,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      373,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f4",
+     "rect": [
+      2068,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      527,
+      167
+     ],
+     "nativePivot": [
+      515,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      510,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f5",
+     "rect": [
+      2585,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      402,
+      189
+     ],
+     "nativePivot": [
+      378,
+      166
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      373,
+      161
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f6",
+     "rect": [
+      3102,
+      451,
+      517,
+      451
+     ],
+     "native": [
+      50,
+      265
+     ],
+     "nativePivot": [
+      24,
+      250
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      20,
+      246
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "sprite": "CmbWater_gangway_16_s6_0_f7",
+     "rect": [
+      0,
+      0,
+      517,
+      451
+     ],
+     "native": [
+      402,
+      189
+     ],
+     "nativePivot": [
+      24,
+      166
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      161
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s6_0.png",
+     "width": 3619,
+     "height": 902,
+     "sha256": "415bf494fd5acf87ab7ff9074cf5ffc8b845f49c6a23a6a4a6fa6a033fcda384",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s7",
+   "label": "the 16 m gangway, tide step 7 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 7,
+    "drop": 4.55,
+    "tide": -1.65,
+    "landZ": -1.15
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    512,
+    461
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f0",
+     "rect": [
+      0,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      522,
+      180
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f1",
+     "rect": [
+      512,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      398,
+      396
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f2",
+     "rect": [
+      1024,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      50,
+      471
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f3",
+     "rect": [
+      1536,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      398,
+      396
+     ],
+     "nativePivot": [
+      374,
+      38
+     ],
+     "crop": [
+      4,
+      4
+     ],
+     "pivot": [
+      370,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f4",
+     "rect": [
+      2048,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      522,
+      180
+     ],
+     "nativePivot": [
+      510,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      505,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f5",
+     "rect": [
+      2560,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      398,
+      173
+     ],
+     "nativePivot": [
+      374,
+      150
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      370,
+      145
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f6",
+     "rect": [
+      3072,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      50,
+      248
+     ],
+     "nativePivot": [
+      24,
+      234
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      20,
+      229
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "sprite": "CmbWater_gangway_16_s7_0_f7",
+     "rect": [
+      3584,
+      0,
+      512,
+      461
+     ],
+     "native": [
+      398,
+      173
+     ],
+     "nativePivot": [
+      24,
+      150
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      145
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s7_0.png",
+     "width": 4096,
+     "height": 461,
+     "sha256": "442dfe32bf2c9885ae921a22f6d52c3edc0dfa5be1a2f90d9e97853b01b53bb5",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  },
+  {
+   "key": "gangway_16_s8",
+   "label": "the 16 m gangway, tide step 8 of 0 (high water) to 8 (low water)",
+   "pieces": [
+    "gangway"
+   ],
+   "gangway": {
+    "length": 16,
+    "width": 1.24,
+    "hinge": 3.4,
+    "step": 8,
+    "drop": 5.1,
+    "tide": -2.2,
+    "landZ": -1.7
+   },
+   "elevation": 3.4,
+   "pivot": "the hinge at the gangway’s top, on the apron edge (world z +3.4)",
+   "cellSize": [
+    507,
+    471
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f0",
+     "rect": [
+      0,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      516,
+      193
+     ],
+     "nativePivot": [
+      12,
+      42
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      7,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f1",
+     "rect": [
+      507,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      395,
+      406
+     ],
+     "nativePivot": [
+      24,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      19,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f2",
+     "rect": [
+      1014,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      50,
+      481
+     ],
+     "nativePivot": [
+      25,
+      30
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      20,
+      25
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f3",
+     "rect": [
+      1521,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      395,
+      406
+     ],
+     "nativePivot": [
+      371,
+      38
+     ],
+     "crop": [
+      5,
+      4
+     ],
+     "pivot": [
+      366,
+      34
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f4",
+     "rect": [
+      2028,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      516,
+      193
+     ],
+     "nativePivot": [
+      504,
+      42
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      500,
+      37
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f5",
+     "rect": [
+      2535,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      395,
+      157
+     ],
+     "nativePivot": [
+      371,
+      134
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      366,
+      129
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f6",
+     "rect": [
+      3042,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      50,
+      231
+     ],
+     "nativePivot": [
+      24,
+      217
+     ],
+     "crop": [
+      4,
+      5
+     ],
+     "pivot": [
+      20,
+      212
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "sprite": "CmbWater_gangway_16_s8_0_f7",
+     "rect": [
+      3549,
+      0,
+      507,
+      471
+     ],
+     "native": [
+      395,
+      157
+     ],
+     "nativePivot": [
+      24,
+      134
+     ],
+     "crop": [
+      5,
+      5
+     ],
+     "pivot": [
+      19,
+      129
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_gangway_16_s8_0.png",
+     "width": 4056,
+     "height": 471,
+     "sha256": "44d545f7c7e969ae82549b99c385ceee68bc00afd8788540895b74e9c9f7aff9",
+     "glow": null,
+     "glowSha256": null
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.cmb_bulkhead_00",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    186,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    194,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    202,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    210,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    218,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    226,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    234,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    242,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    250,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    258,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    266,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    274,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "parts": [
+    "bulkhead_8"
+   ],
+   "at": [
+    282,
+    -126
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_bulkhead_return_w",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadReturn",
+   "parts": [
+    "bulkhead_4"
+   ],
+   "at": [
+    182,
+    -124
+   ],
+   "z": 3.4,
+   "dir": 2
+  },
+  {
+   "id": "structure.cmb_bulkhead_return_e",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadReturn",
+   "parts": [
+    "bulkhead_4"
+   ],
+   "at": [
+    286,
+    -124
+   ],
+   "z": 3.4,
+   "dir": 6
+  },
+  {
+   "id": "dock.cmb_main_pier",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fixedPier",
+   "parts": [
+    "pier_fixed"
+   ],
+   "at": [
+    225,
+    -133.75
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_main_gangway",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangway",
+   "parts": [
+    "gangway_16_s0..s8"
+   ],
+   "at": [
+    225,
+    -149.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "dock.cmb_t_head",
+   "scene": "keyscene.cmb_marina",
+   "piece": "walkwayFloat",
+   "parts": [
+    "float_walk",
+    "float_walk_end"
+   ],
+   "at": [
+    227,
+    -158
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "dock.cmb_east_pier",
+   "scene": "keyscene.cmb_marina",
+   "piece": "walkwayFloat",
+   "parts": [
+    "float_walk",
+    "float_walk_end"
+   ],
+   "at": [
+    252,
+    -137
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_east_gangway",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangway",
+   "parts": [
+    "gangway_16_s0..s8"
+   ],
+   "at": [
+    252,
+    -134
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "dock.cmb_main_finger_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_12"
+   ],
+   "at": [
+    217.5,
+    -128.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_main_finger_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_12"
+   ],
+   "at": [
+    217.5,
+    -135
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_main_finger_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_12"
+   ],
+   "at": [
+    217.5,
+    -141.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_main_finger_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_12"
+   ],
+   "at": [
+    217.5,
+    -148
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_main_finger_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_12"
+   ],
+   "at": [
+    217.5,
+    -154.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_east_finger_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_8"
+   ],
+   "at": [
+    246.8,
+    -128.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_east_finger_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_8"
+   ],
+   "at": [
+    246.8,
+    -133
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_east_finger_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_8"
+   ],
+   "at": [
+    246.8,
+    -137.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_east_finger_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_8"
+   ],
+   "at": [
+    246.8,
+    -142
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "dock.cmb_east_finger_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "parts": [
+    "finger_8"
+   ],
+   "at": [
+    246.8,
+    -146.5
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "prop.cmb_pump_out",
+   "scene": "keyscene.cmb_marina",
+   "piece": "pumpOut",
+   "parts": [
+    "pump_out"
+   ],
+   "at": [
+    246.5,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 0
+  },
+  {
+   "id": "prop.cmb_pedestal_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    223.9,
+    -128.5
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    223.9,
+    -135
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    223.9,
+    -141.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    223.9,
+    -148
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    223.9,
+    -154.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    251.1,
+    -128.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    251.1,
+    -133
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    251.1,
+    -137.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    251.1,
+    -142
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    251.1,
+    -146.5
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    210,
+    -159.2
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    220,
+    -159.2
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_13",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    230,
+    -159.2
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_14",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    240,
+    -159.2
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_15",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    226.2,
+    -132
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_16",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    226.2,
+    -140
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_pedestal_17",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "parts": [
+    "pedestal"
+   ],
+   "at": [
+    263,
+    -137
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_box_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    224,
+    -131.75
+   ],
+   "z": 3.4,
+   "dir": 6
+  },
+  {
+   "id": "prop.cmb_dock_box_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    224,
+    -138.25
+   ],
+   "z": 3.4,
+   "dir": 6
+  },
+  {
+   "id": "prop.cmb_dock_box_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    251.2,
+    -130.75
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "prop.cmb_dock_box_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    251.2,
+    -139.75
+   ],
+   "z": 0.5,
+   "dir": 2
+  },
+  {
+   "id": "prop.cmb_dock_box_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    215,
+    -157.5
+   ],
+   "z": 0.5,
+   "dir": 6
+  },
+  {
+   "id": "prop.cmb_dock_box_6",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "parts": [
+    "dock_box"
+   ],
+   "at": [
+    232,
+    -157.5
+   ],
+   "z": 0.5,
+   "dir": 6
+  },
+  {
+   "id": "prop.cmb_dock_lamp_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    226.4,
+    -134
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    206,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    218,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    232,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    251.5,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    253.4,
+    -131
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    253.4,
+    -144
+   ],
+   "z": 0.5,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    190,
+    -125
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    213,
+    -125
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    238,
+    -125
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    262,
+    -125
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_dock_lamp_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    282,
+    -125
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_gate_main",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangwayGate",
+   "parts": [
+    "gate"
+   ],
+   "at": [
+    225,
+    -141.2
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_gate_east",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangwayGate",
+   "parts": [
+    "gate"
+   ],
+   "at": [
+    252,
+    -126.4
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_00",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    292.63,
+    -172.02
+   ],
+   "z": 3.6,
+   "dir": 5
+  },
+  {
+   "id": "structure.cmb_breakwater_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    285.9,
+    -176.06
+   ],
+   "z": 3.6,
+   "dir": 5
+  },
+  {
+   "id": "structure.cmb_breakwater_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    279.17,
+    -180.1
+   ],
+   "z": 3.6,
+   "dir": 5
+  },
+  {
+   "id": "structure.cmb_breakwater_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    271.97,
+    -183.01
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    264.35,
+    -184.91
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    256.73,
+    -186.82
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    249.03,
+    -188.13
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    241.19,
+    -188.49
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    233.35,
+    -188.85
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    225.58,
+    -188.17
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "breakwater_8"
+   ],
+   "at": [
+    217.86,
+    -186.72
+   ],
+   "z": 3.6,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_breakwater_head",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleHead",
+   "parts": [
+    "breakwater_head"
+   ],
+   "at": [
+    214,
+    -186
+   ],
+   "z": 3.6,
+   "dir": 2
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_0",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "jetty_rubble_8"
+   ],
+   "at": [
+    180.33,
+    -126
+   ],
+   "z": 3.33,
+   "dir": 6
+  },
+  {
+   "id": "structure.cmb_jetty_deck_0",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "parts": [
+    "jetty_deck_8"
+   ],
+   "at": [
+    180.33,
+    -126
+   ],
+   "z": 3.33,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "jetty_rubble_8"
+   ],
+   "at": [
+    181,
+    -134
+   ],
+   "z": 3.2,
+   "dir": 6
+  },
+  {
+   "id": "structure.cmb_jetty_deck_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "parts": [
+    "jetty_deck_8"
+   ],
+   "at": [
+    181,
+    -134
+   ],
+   "z": 3.2,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "parts": [
+    "jetty_rubble_8"
+   ],
+   "at": [
+    181.67,
+    -142
+   ],
+   "z": 3.07,
+   "dir": 6
+  },
+  {
+   "id": "structure.cmb_jetty_deck_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "parts": [
+    "jetty_deck_8"
+   ],
+   "at": [
+    181.67,
+    -142
+   ],
+   "z": 3.07,
+   "dir": 4
+  },
+  {
+   "id": "structure.cmb_launch_ramp",
+   "scene": "keyscene.cmb_marina",
+   "piece": "launchRamp",
+   "parts": [
+    "ramp_run"
+   ],
+   "at": [
+    166,
+    -136
+   ],
+   "z": 0.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_car_park_lamp_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    206.5,
+    -114
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_car_park_lamp_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "marinaLamp",
+   "parts": [
+    "lamp_post"
+   ],
+   "at": [
+    232.5,
+    -114
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_bin_screen",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "binScreen",
+   "parts": [
+    "waste"
+   ],
+   "at": [
+    204.5,
+    -106
+   ],
+   "z": 3.4,
+   "dir": 4
+  },
+  {
+   "id": "prop.cmb_waste_oil_tank",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "oilTank",
+   "parts": [
+    "oil_tank"
+   ],
+   "at": [
+    285,
+    -107.5
+   ],
+   "z": 3.4,
+   "dir": 4
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "dock.cmb_bar_float",
+   "piece": "barFloat",
+   "why": "waits for Q9 (the bar float)"
+  },
+  {
+   "id": "structure.cmb_float_bar",
+   "piece": "venueBar",
+   "why": "waits for Q9 (the bar float)"
+  },
+  {
+   "id": "structure.cmb_float_stage",
+   "piece": "venueStage",
+   "why": "waits for Q9 (the bar float)"
+  }
+ ],
+ "files": {
+  "CmbWater_float_walk_0.png": {
+   "w": 2888,
+   "h": 518,
+   "sha256": "69eba4cc4d8240f72eb7b42e94206861e223b4fb3b5812559011cda18ef89655"
+  },
+  "CmbWater_float_walk_end_0.png": {
+   "w": 2896,
+   "h": 518,
+   "sha256": "6371943cede52395c4f78e664c3418be201d73a9614cca362d80c841ed34ad1f"
+  },
+  "CmbWater_finger_12_0.png": {
+   "w": 3232,
+   "h": 416,
+   "sha256": "d9893dd4e9b4fadd11328a1a7622b019dd55f1036046283fc8ea576251374dfa"
+  },
+  "CmbWater_finger_8_0.png": {
+   "w": 2208,
+   "h": 334,
+   "sha256": "090092e05b246fdb77213252f16ab6cb5a642f3440093b45c68c71ebfa9976e6"
+  },
+  "CmbWater_pier_fixed_0.png": {
+   "w": 4024,
+   "h": 560,
+   "sha256": "3c5cc9580acc48d6d727ce6af5ef19d3e4cddd0107686c0dc0e96aaef7bcfae1"
+  },
+  "CmbWater_bulkhead_8_0.png": {
+   "w": 2192,
+   "h": 412,
+   "sha256": "ec4e5c17e0ec73965abbc441fc9d3ac4472eb8b50b29db6090363f4f3c35a5ee"
+  },
+  "CmbWater_bulkhead_4_0.png": {
+   "w": 1472,
+   "h": 354,
+   "sha256": "024279f57ea416b1a4e0836cbc600a8df052f2015fcc8ae3f756d7a1a3eacb5a"
+  },
+  "CmbWater_breakwater_8_0.png": {
+   "w": 3056,
+   "h": 401,
+   "sha256": "e12ffc48f607236a4b4f82655cad688d9046e6b9733ef4fff6cf69402dbaecc7"
+  },
+  "CmbWater_breakwater_head_0.png": {
+   "w": 2912,
+   "h": 396,
+   "sha256": "32d72a0fea2ff064d244276cf1cae98b32d31097acae2d357671b72071b9d2de"
+  },
+  "CmbWater_jetty_rubble_8_0.png": {
+   "w": 2536,
+   "h": 368,
+   "sha256": "b483c9849a7fd12a441776a09666123c9a40335af25fa079107c2a51f3eafdfc"
+  },
+  "CmbWater_jetty_deck_8_0.png": {
+   "w": 1880,
+   "h": 207,
+   "sha256": "d66214036517ef332bd73c76879422cf385b189135a27bdba7bc7d9013fcafff"
+  },
+  "CmbWater_ramp_run_0.png": {
+   "w": 3832,
+   "h": 356,
+   "sha256": "52d272102a9c09d876c936151b2b56f2a2c70e330a293d1e56ebc4872b9a8e76"
+  },
+  "CmbWater_pedestal_0.png": {
+   "w": 184,
+   "h": 45,
+   "sha256": "1369990549f403b71c31415a11a81023b74551bf34acdde953c9123d14049b4d"
+  },
+  "CmbWater_pedestal_0_glow.png": {
+   "w": 184,
+   "h": 45,
+   "sha256": "15efad87be5a13b839182369c24ccac0a4b517c7111f4e9f5795e20b7638b995"
+  },
+  "CmbWater_dock_light_0.png": {
+   "w": 56,
+   "h": 28,
+   "sha256": "4e51d746c5e5185782632b1fa022a602c9752c62ae6c140f4cd6c3443a1d2d9e"
+  },
+  "CmbWater_lamp_post_0.png": {
+   "w": 120,
+   "h": 109,
+   "sha256": "a0860b72fd5801bc7522ef3a06fcc2200d8068c2b12860c8bc54bd9ef70a4029"
+  },
+  "CmbWater_dock_box_0.png": {
+   "w": 304,
+   "h": 45,
+   "sha256": "0fdc6655dd5aea5d89f6cb10b5a149d2233b836b2f25ec46b31a8ee41aac36c6"
+  },
+  "CmbWater_gate_0.png": {
+   "w": 864,
+   "h": 127,
+   "sha256": "46aa4e9c1eb3105652b12d05c5c7c9792b5e45628f8bfa8a5479683080ce1489"
+  },
+  "CmbWater_pump_out_0.png": {
+   "w": 240,
+   "h": 45,
+   "sha256": "89bac3571de558aabc270df0dc2b042c41e60b0b1265ef2c1d107499e8b9fa2c"
+  },
+  "CmbWater_waste_0.png": {
+   "w": 1248,
+   "h": 133,
+   "sha256": "3a216508d0e898d2a7d2cf2b55b3dce8dc1a31247968a1caca7fadbd195e20f9"
+  },
+  "CmbWater_oil_tank_0.png": {
+   "w": 328,
+   "h": 49,
+   "sha256": "5265dedcad451766a3f27bc69a992771c0f7fff7237175b2755f53ee9f2c0069"
+  },
+  "CmbWater_gangway_16_s0_0.png": {
+   "w": 3731,
+   "h": 760,
+   "sha256": "94dbee06f8d55da35eef041468fd0a7750eafecaa8303e5333e56d7efc494c70"
+  },
+  "CmbWater_gangway_16_s1_0.png": {
+   "w": 3724,
+   "h": 786,
+   "sha256": "4d9f0f744c361ee644f4d7f9c975a8a33cab4748f51afe27746a103d7363aa6e"
+  },
+  "CmbWater_gangway_16_s2_0.png": {
+   "w": 3710,
+   "h": 812,
+   "sha256": "f30699ad4ac35b5faf3c07609af71951810672beced6d0217ca2c95ff4c716d4"
+  },
+  "CmbWater_gangway_16_s3_0.png": {
+   "w": 3696,
+   "h": 836,
+   "sha256": "a566061693528855952c1b1adbbed990f260df51d4bf98c343f0eee03b317553"
+  },
+  "CmbWater_gangway_16_s4_0.png": {
+   "w": 3675,
+   "h": 858,
+   "sha256": "75dad9cfda3142dca8a84462e0b53304343aa52bf6f5a9cef032d51c71d794dd"
+  },
+  "CmbWater_gangway_16_s5_0.png": {
+   "w": 3647,
+   "h": 880,
+   "sha256": "9399c941b128549282b5142dffd9aa99989dc446ee6e104f109ac151c6e42541"
+  },
+  "CmbWater_gangway_16_s6_0.png": {
+   "w": 3619,
+   "h": 902,
+   "sha256": "415bf494fd5acf87ab7ff9074cf5ffc8b845f49c6a23a6a4a6fa6a033fcda384"
+  },
+  "CmbWater_gangway_16_s7_0.png": {
+   "w": 4096,
+   "h": 461,
+   "sha256": "442dfe32bf2c9885ae921a22f6d52c3edc0dfa5be1a2f90d9e97853b01b53bb5"
+  },
+  "CmbWater_gangway_16_s8_0.png": {
+   "w": 4056,
+   "h": 471,
+   "sha256": "44d545f7c7e969ae82549b99c385ceee68bc00afd8788540895b74e9c9f7aff9"
+  }
+ }
+}

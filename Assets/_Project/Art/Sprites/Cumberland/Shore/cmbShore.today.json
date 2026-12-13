@@ -1,0 +1,1002 @@
+{
+ "schema": "hidden-harbours/cmb-shore-today@1",
+ "note": "The new pieces of keyscene.cmb_north_beach and of keyscene.cmb_marina’s point as baked: one sprite per distinct picture, each row pointing at its sprite; the CANTEEN board at the canteen. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-shore-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+   },
+   {
+    "path": "cmb-resort-kit/cmbResortPieces.js",
+    "sha256Lf": "60b1f7a443655dc5c61e7f0de9f87bccdbd31bec19a359113ec377cdb4f84c1d"
+   },
+   {
+    "path": "cmb-course-kit/cmbCoursePieces.js",
+    "sha256Lf": "0412d4c6c3303bcddf18b2f248abb699cd4240ffe24919c8905984ed5c153c0a"
+   },
+   {
+    "path": "cmb-shore-kit/cmbShorePieces.js",
+    "sha256Lf": "3764df5e0a23a356b07f7b0d3affe9314b6c0f0d3e4f94a690d1681459e92c51"
+   }
+  ],
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "CmbMarinaPieces": "1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+   "CmbResortPieces": "1.0 (2026-12-05: Group B)",
+   "CmbCoursePieces": "1.0 (2026-12-05: Group C)",
+   "CmbShorePieces": "1.0 (2026-12-05: Group D)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "sunRes": 64,
+  "skyShare": "one flat value a face (flatSky)",
+  "dashFaces": "/^(roof|stair\\.(rail|post|stringer)|fence\\.|chair\\.(leg|brace|rung|arm|backPost))/",
+  "ppu": 32,
+  "facing": "each row’s own Dir (but see sprites[].drawnAt)",
+  "night": "_glow",
+  "importSizeCap": 4096
+ },
+ "scenes": [
+  {
+   "id": "keyscene.cmb_north_beach",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_north_beach.asset",
+   "sha256Lf": "2cba2b8eaceab0311c1cee6f23e2f93fdd9ae354a88409796e46b47e6b4f2f45",
+   "placed": false,
+   "rows": 29
+  },
+  {
+   "id": "keyscene.cmb_marina",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset",
+   "sha256Lf": "4c9c9399f83af43590bb4a42205826987cc963bfad7253a0efd2dc004894ada6",
+   "placed": false,
+   "rows": 112
+  }
+ ],
+ "sprites": [
+  {
+   "name": "CmbShore_BankFace_1",
+   "piece": "bankFace",
+   "kind": "cmbBankFace",
+   "dir": 4,
+   "file": "CmbShore_BankFace_1.png",
+   "w": 632,
+   "h": 101,
+   "pivotPx": [
+    316,
+    95
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BankFace_1.gameplay.json",
+   "rows": 1,
+   "opaque": 56750
+  },
+  {
+   "name": "CmbShore_BankFace_2",
+   "piece": "bankFace",
+   "kind": "cmbBankFace",
+   "dir": 4,
+   "file": "CmbShore_BankFace_2.png",
+   "w": 636,
+   "h": 106,
+   "pivotPx": [
+    318,
+    95
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BankFace_2.gameplay.json",
+   "rows": 1,
+   "opaque": 60483
+  },
+  {
+   "name": "CmbShore_BankFace_3",
+   "piece": "bankFace",
+   "kind": "cmbBankFace",
+   "dir": 4,
+   "file": "CmbShore_BankFace_3.png",
+   "w": 638,
+   "h": 101,
+   "pivotPx": [
+    319,
+    95
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BankFace_3.gameplay.json",
+   "rows": 1,
+   "opaque": 56290
+  },
+  {
+   "name": "CmbShore_BeachStairs",
+   "piece": "beachStairs",
+   "kind": "cmbBeachStairs",
+   "dir": 6,
+   "file": "CmbShore_BeachStairs.png",
+   "w": 295,
+   "h": 125,
+   "pivotPx": [
+    147,
+    63
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BeachStairs.gameplay.json",
+   "rows": 1,
+   "opaque": 11318
+  },
+  {
+   "name": "CmbShore_BeachTowel_A",
+   "piece": "beachTowel",
+   "kind": "cmbBeachTowel",
+   "dir": 4,
+   "file": "CmbShore_BeachTowel_A.png",
+   "w": 28,
+   "h": 39,
+   "pivotPx": [
+    14,
+    20
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BeachTowel_A.gameplay.json",
+   "rows": 2,
+   "opaque": 962
+  },
+  {
+   "name": "CmbShore_BeachTowel_B",
+   "piece": "beachTowel",
+   "kind": "cmbBeachTowel",
+   "dir": 4,
+   "file": "CmbShore_BeachTowel_B.png",
+   "w": 28,
+   "h": 39,
+   "pivotPx": [
+    14,
+    20
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BeachTowel_B.gameplay.json",
+   "rows": 2,
+   "opaque": 962
+  },
+  {
+   "name": "CmbShore_BeachUmbrella_A",
+   "piece": "beachUmbrella",
+   "kind": "cmbBeachUmbrella",
+   "dir": 4,
+   "file": "CmbShore_BeachUmbrella_A.png",
+   "w": 62,
+   "h": 62,
+   "pivotPx": [
+    31,
+    60
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BeachUmbrella_A.gameplay.json",
+   "rows": 2,
+   "opaque": 2320
+  },
+  {
+   "name": "CmbShore_BeachUmbrella_B",
+   "piece": "beachUmbrella",
+   "kind": "cmbBeachUmbrella",
+   "dir": 4,
+   "file": "CmbShore_BeachUmbrella_B.png",
+   "w": 62,
+   "h": 62,
+   "pivotPx": [
+    31,
+    60
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_BeachUmbrella_B.gameplay.json",
+   "rows": 2,
+   "opaque": 2320
+  },
+  {
+   "name": "CmbShore_Canteen",
+   "piece": "canteen",
+   "kind": "cmbCanteen",
+   "dir": 4,
+   "file": "CmbShore_Canteen.png",
+   "w": 214,
+   "h": 195,
+   "pivotPx": [
+    107,
+    133
+   ],
+   "glow": "CmbShore_Canteen_glow.png",
+   "sidecar": "gameplay/CmbShore_Canteen.gameplay.json",
+   "rows": 1,
+   "opaque": 37750
+  },
+  {
+   "name": "CmbShore_ChangeHut_1",
+   "piece": "changeHut",
+   "kind": "cmbChangeHut",
+   "dir": 4,
+   "file": "CmbShore_ChangeHut_1.png",
+   "w": 146,
+   "h": 134,
+   "pivotPx": [
+    73,
+    101
+   ],
+   "glow": "CmbShore_ChangeHut_1_glow.png",
+   "sidecar": "gameplay/CmbShore_ChangeHut_1.gameplay.json",
+   "rows": 1,
+   "opaque": 18367
+  },
+  {
+   "name": "CmbShore_ChangeHut_2",
+   "piece": "changeHut",
+   "kind": "cmbChangeHut",
+   "dir": 4,
+   "file": "CmbShore_ChangeHut_2.png",
+   "w": 146,
+   "h": 152,
+   "pivotPx": [
+    73,
+    101
+   ],
+   "glow": "CmbShore_ChangeHut_2_glow.png",
+   "sidecar": "gameplay/CmbShore_ChangeHut_2.gameplay.json",
+   "rows": 1,
+   "opaque": 18774
+  },
+  {
+   "name": "CmbShore_DuneFence",
+   "piece": "duneFence",
+   "kind": "cmbDuneFence",
+   "dir": 2,
+   "file": "CmbShore_DuneFence.png",
+   "w": 6,
+   "h": 157,
+   "pivotPx": [
+    2,
+    94
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_DuneFence.gameplay.json",
+   "rows": 9,
+   "opaque": 566
+  },
+  {
+   "name": "CmbShore_Ledge_0",
+   "piece": "ledge",
+   "kind": "cmbLedge",
+   "dir": 4,
+   "file": "CmbShore_Ledge_0.png",
+   "w": 123,
+   "h": 73,
+   "pivotPx": [
+    58,
+    44
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_Ledge_0.gameplay.json",
+   "rows": 2,
+   "opaque": 6700
+  },
+  {
+   "name": "CmbShore_Ledge_1",
+   "piece": "ledge",
+   "kind": "cmbLedge",
+   "dir": 4,
+   "file": "CmbShore_Ledge_1.png",
+   "w": 159,
+   "h": 57,
+   "pivotPx": [
+    78,
+    34
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_Ledge_1.gameplay.json",
+   "rows": 2,
+   "opaque": 6421
+  },
+  {
+   "name": "CmbShore_Ledge_2",
+   "piece": "ledge",
+   "kind": "cmbLedge",
+   "dir": 4,
+   "file": "CmbShore_Ledge_2.png",
+   "w": 130,
+   "h": 62,
+   "pivotPx": [
+    65,
+    39
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_Ledge_2.gameplay.json",
+   "rows": 1,
+   "opaque": 5396
+  },
+  {
+   "name": "CmbShore_LifeguardChair",
+   "piece": "lifeguardChair",
+   "kind": "cmbLifeguardChair",
+   "dir": 6,
+   "file": "CmbShore_LifeguardChair.png",
+   "w": 48,
+   "h": 96,
+   "pivotPx": [
+    24,
+    80
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_LifeguardChair.gameplay.json",
+   "rows": 1,
+   "opaque": 1801
+  },
+  {
+   "name": "CmbShore_SwimBuoy",
+   "piece": "swimBuoy",
+   "kind": "cmbSwimBuoy",
+   "dir": 4,
+   "file": "CmbShore_SwimBuoy.png",
+   "w": 18,
+   "h": 168,
+   "pivotPx": [
+    9,
+    162
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_SwimBuoy.gameplay.json",
+   "rows": 5,
+   "opaque": 572
+  },
+  {
+   "name": "CmbShore_SwimBuoy_end",
+   "piece": "swimBuoy",
+   "kind": "cmbSwimBuoy",
+   "dir": 4,
+   "file": "CmbShore_SwimBuoy_end.png",
+   "w": 18,
+   "h": 19,
+   "pivotPx": [
+    9,
+    13
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbShore_SwimBuoy_end.gameplay.json",
+   "rows": 1,
+   "opaque": 218
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.cmb_beach_canteen",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_Canteen",
+   "drawnAt": 4,
+   "at": [
+    31,
+    -240
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": -243
+  },
+  {
+   "id": "structure.cmb_change_hut_1",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_ChangeHut_1",
+   "drawnAt": 4,
+   "at": [
+    32,
+    -251
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": -252.5
+  },
+  {
+   "id": "structure.cmb_change_hut_2",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_ChangeHut_2",
+   "drawnAt": 4,
+   "at": [
+    32,
+    -256
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": -257.5
+  },
+  {
+   "id": "structure.cmb_beach_stairs",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachStairs",
+   "at": [
+    45.5,
+    -246
+   ],
+   "z": 5.16,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_lifeguard_chair",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_LifeguardChair",
+   "at": [
+    51,
+    -238
+   ],
+   "z": 3.8,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_umbrella_1",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachUmbrella_A",
+   "at": [
+    51.5,
+    -252
+   ],
+   "z": 2.37,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_towel_1",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachTowel_A",
+   "at": [
+    52.1,
+    -253.4
+   ],
+   "z": 2,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_umbrella_2",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachUmbrella_B",
+   "at": [
+    52,
+    -258
+   ],
+   "z": 1.65,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_towel_2",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachTowel_B",
+   "at": [
+    52.6,
+    -259.4
+   ],
+   "z": 1.29,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_umbrella_3",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachUmbrella_A",
+   "at": [
+    51,
+    -262
+   ],
+   "z": 1.76,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_towel_3",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachTowel_A",
+   "at": [
+    51.6,
+    -263.4
+   ],
+   "z": 1.39,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_umbrella_4",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachUmbrella_B",
+   "at": [
+    51.5,
+    -231
+   ],
+   "z": 4.22,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_beach_towel_4",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_BeachTowel_B",
+   "at": [
+    52.1,
+    -232.4
+   ],
+   "z": 3.87,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_1",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    43.45,
+    -266.68
+   ],
+   "z": 4.53,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_2",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    42.34,
+    -260.05
+   ],
+   "z": 5.29,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_3",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    41.71,
+    -253.36
+   ],
+   "z": 5.74,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_4",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    42.57,
+    -238.98
+   ],
+   "z": 5.99,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_5",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    43.7,
+    -232.93
+   ],
+   "z": 5.99,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_6",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    44.83,
+    -226.89
+   ],
+   "z": 5.98,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_7",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    46.27,
+    -220.91
+   ],
+   "z": 5.96,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_8",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    47.76,
+    -214.95
+   ],
+   "z": 5.93,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dune_fence_9",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_DuneFence",
+   "at": [
+    49.25,
+    -208.98
+   ],
+   "z": 5.87,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_1",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy",
+   "at": [
+    72,
+    -266
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_2",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy",
+   "at": [
+    72,
+    -258
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_3",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy",
+   "at": [
+    72,
+    -250
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_4",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy",
+   "at": [
+    72,
+    -242
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_5",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy",
+   "at": [
+    72,
+    -234
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_swim_buoy_6",
+   "scene": "keyscene.cmb_north_beach",
+   "sprite": "CmbShore_SwimBuoy_end",
+   "at": [
+    72,
+    -226
+   ],
+   "z": 0,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "rock.cmb_point_ledge_1",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_Ledge_0",
+   "at": [
+    293.74,
+    -133.87
+   ],
+   "z": 2.28,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "rock.cmb_point_ledge_2",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_Ledge_1",
+   "at": [
+    305.7,
+    -138.27
+   ],
+   "z": 4.64,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "rock.cmb_point_ledge_3",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_Ledge_2",
+   "at": [
+    318.23,
+    -141
+   ],
+   "z": 5.21,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "rock.cmb_point_ledge_4",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_Ledge_0",
+   "at": [
+    331.07,
+    -141
+   ],
+   "z": 4.61,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "rock.cmb_point_ledge_5",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_Ledge_1",
+   "at": [
+    343.73,
+    -139.34
+   ],
+   "z": 0.83,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_point_bank_1",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_BankFace_1",
+   "at": [
+    300,
+    -131
+   ],
+   "z": 4.1,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_point_bank_2",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_BankFace_2",
+   "at": [
+    322,
+    -134
+   ],
+   "z": 5.27,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_point_bank_3",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbShore_BankFace_3",
+   "at": [
+    344,
+    -131
+   ],
+   "z": 1.7,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  }
+ ],
+ "onCanteen": [
+  {
+   "id": "prop.cmb_canteen_sign",
+   "scene": "keyscene.cmb_north_beach",
+   "drawnOn": "structure.cmb_beach_canteen",
+   "sprite": "CmbShore_Canteen",
+   "what": "board",
+   "part": "canteen",
+   "words": "CANTEEN",
+   "waitingFor": null
+  }
+ ],
+ "notBakedHere": [],
+ "files": {
+  "CmbShore_BankFace_1.png": {
+   "w": 632,
+   "h": 101,
+   "sha256": "d64635ca613fe427546cce7a11e55272226f7c8a7e19b04c5b0cab37f8bdf821"
+  },
+  "CmbShore_BankFace_2.png": {
+   "w": 636,
+   "h": 106,
+   "sha256": "ffc7622ed1269989e871279cee54154a020076b6b21e2b217154b22a4cb31062"
+  },
+  "CmbShore_BankFace_3.png": {
+   "w": 638,
+   "h": 101,
+   "sha256": "d975b8c8ce69eafb6229bfc53233adcd97f62a57af7a641153279c2c40607f78"
+  },
+  "CmbShore_BeachStairs.png": {
+   "w": 295,
+   "h": 125,
+   "sha256": "2830815e80896a8838d1e5ab4e24475408775dabf36e8a994739215aaff4dc3b"
+  },
+  "CmbShore_BeachTowel_A.png": {
+   "w": 28,
+   "h": 39,
+   "sha256": "c9ccfe133d9c43ced163524e03b867138add42d632dbf013813bf86a309c658c"
+  },
+  "CmbShore_BeachTowel_B.png": {
+   "w": 28,
+   "h": 39,
+   "sha256": "32f4d08afcf9703189166afc47d4bb143355ccca27d1ae40a54072fa53dd87ec"
+  },
+  "CmbShore_BeachUmbrella_A.png": {
+   "w": 62,
+   "h": 62,
+   "sha256": "5f2f6544adf242097da6b63650c057ad46d81c7f35a14048c78c9c20634d2448"
+  },
+  "CmbShore_BeachUmbrella_B.png": {
+   "w": 62,
+   "h": 62,
+   "sha256": "a5bc7477d344a6de87b57788bee43a1d50e35d550bd9e5e7de13c8d7ba39e1d1"
+  },
+  "CmbShore_Canteen.png": {
+   "w": 214,
+   "h": 195,
+   "sha256": "a8769f70d131fdb86e26dc369ae734f9918c4f4006285767a87b33a21de72f34"
+  },
+  "CmbShore_Canteen_glow.png": {
+   "w": 214,
+   "h": 195,
+   "sha256": "50961f26b559a7f7b5a5147cfaa54ca4849f020494b34f56353cfe507314102a"
+  },
+  "CmbShore_ChangeHut_1.png": {
+   "w": 146,
+   "h": 134,
+   "sha256": "b451d07e614c9eaf0d9e972d14a94258cd47306d309ead09995d02753a3418d4"
+  },
+  "CmbShore_ChangeHut_1_glow.png": {
+   "w": 146,
+   "h": 134,
+   "sha256": "c01da16f5ee3b7e15a9c66eed94619599b5b58a10421accca6c9ace6e781c601"
+  },
+  "CmbShore_ChangeHut_2.png": {
+   "w": 146,
+   "h": 152,
+   "sha256": "866a7d14aaa6adcfc2408bfda8f6ac2d63b69080a10fd0e2662f6b9e3c89eeb5"
+  },
+  "CmbShore_ChangeHut_2_glow.png": {
+   "w": 146,
+   "h": 152,
+   "sha256": "86d5af298c86c288b3f58cb7d7b9ffc588905db572914d59264e0790286b5268"
+  },
+  "CmbShore_DuneFence.png": {
+   "w": 6,
+   "h": 157,
+   "sha256": "d562a0425c7d0d3cb4ce95190cec19dc9666c1279e93dec3f06a2d268a07d1b0"
+  },
+  "CmbShore_Ledge_0.png": {
+   "w": 123,
+   "h": 73,
+   "sha256": "d0b407dfd942db17f749736fa337761b3a3d596c5cf76412e2608889a35de585"
+  },
+  "CmbShore_Ledge_1.png": {
+   "w": 159,
+   "h": 57,
+   "sha256": "348319350ffc73687bb870c0515128516654c0356ab1ae1d751eb082ade30dc8"
+  },
+  "CmbShore_Ledge_2.png": {
+   "w": 130,
+   "h": 62,
+   "sha256": "7a5aa3f47183bbf5986c7e4738d9e4f4ed5aa8c8fcea93fcd28553247b536a23"
+  },
+  "CmbShore_LifeguardChair.png": {
+   "w": 48,
+   "h": 96,
+   "sha256": "29aa70dd62f281ea9f4da0c3ffc911644c2d8aaf76b54380c1718c20759b8c28"
+  },
+  "CmbShore_SwimBuoy.png": {
+   "w": 18,
+   "h": 168,
+   "sha256": "12ad6cb3c4299781cc082f03d0d1abc2ecb02e37b20e3b46e69da85fb6389ef7"
+  },
+  "CmbShore_SwimBuoy_end.png": {
+   "w": 18,
+   "h": 19,
+   "sha256": "4677defc96e52d761d727ea6431135f5a89926039e71c53faa9b61dab95ef099"
+  }
+ },
+ "sidecars": {
+  "CmbShore_BankFace_1.gameplay.json": "f33aee7d5fd5f63d361c33084f86c7b13b87caae0a7a8d42794cc09863d38a5c",
+  "CmbShore_BankFace_2.gameplay.json": "82b98a3257116965454223a1660a5c397803702ce0854cdebe905bd95fa739fc",
+  "CmbShore_BankFace_3.gameplay.json": "1e291a8d5391a225b02e6d1287674ad9ba030f94a95ce62447ec66e8df89f415",
+  "CmbShore_BeachStairs.gameplay.json": "1acebbd8cb204a4da518fde6c548e76c427670eaf914a3488d3a7504de91dd0e",
+  "CmbShore_BeachTowel_A.gameplay.json": "b7bf4581d31b4b74acd6deb73b3a9c1f7f032fdf7aa181a12a9d77bc2e46b010",
+  "CmbShore_BeachTowel_B.gameplay.json": "3a3879ea3deb01353ab9fcc499dc3f63bb2e3fbd91dde407a5946c9166120221",
+  "CmbShore_BeachUmbrella_A.gameplay.json": "41305c0d2676fe5f23c3c37e7590837493b15ef6a7cf262d0f608a9457834b14",
+  "CmbShore_BeachUmbrella_B.gameplay.json": "6401d85481a90f888524ace0f914421c52a7b63ae6ed7cbed92a1b5e58adc621",
+  "CmbShore_Canteen.gameplay.json": "d10fb505bcf592b82f2440da14b9325edd81c4c9e99cca50cb668bd7f981c508",
+  "CmbShore_ChangeHut_1.gameplay.json": "2dcf4baa47bef3dc2fe59d63bb14a7cd1d700e424a250bd4a8599d038819a66f",
+  "CmbShore_ChangeHut_2.gameplay.json": "63f8f377f3148b49ec5028dc174a3b1297fa53c397963d0c8993facc390dbbdd",
+  "CmbShore_DuneFence.gameplay.json": "53c47ef005a7d0478594b73ae81a3c1636bd6c934e44c2d1f621177be0fc3d6a",
+  "CmbShore_Ledge_0.gameplay.json": "7dddf9164c596c35bcbfe71ff3e498533113bba72aaa6e8815cf63a21eb8ae09",
+  "CmbShore_Ledge_1.gameplay.json": "90a814768e1670239043444a1336ee49ea716c4e1deefe039508d1c87a9a9b7b",
+  "CmbShore_Ledge_2.gameplay.json": "5208f5106b23adcf0c4a0147987ceef7ab380e515d18e25574fc4c84656bc977",
+  "CmbShore_LifeguardChair.gameplay.json": "879a15fdc742f79fe5afe05e94df1f52d30e5143be725e5301eb594e598ab50a",
+  "CmbShore_SwimBuoy.gameplay.json": "e3d685e565eca17b29000b0cd1f71d8ce3da4a6675285978eb21278724c5cc2b",
+  "CmbShore_SwimBuoy_end.gameplay.json": "5eb0f5fa4334f7079344905dc62950c83ef6c05134309835a46fa0b399751cad"
+ }
+}

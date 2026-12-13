@@ -1,0 +1,247 @@
+{
+ "schema": "hidden-harbours/cmb-course-piece@1",
+ "generatedBy": "cmb-course-kit/bake.cjs, CmbCoursePieces 1.0 (2026-12-05: Group C)",
+ "key": "CmbCourse_CartShed",
+ "piece": "cartShed",
+ "kind": "cmbCartShed",
+ "name": "The cart shed",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_clubhouse"
+ ],
+ "ids": [
+  "structure.cmb_cart_shed"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbCourse_CartShed.png",
+  "w": 216,
+  "h": 353,
+  "pivotPx": [
+   108,
+   229
+  ],
+  "pivotUnity": [
+   0.5,
+   0.351275
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": null,
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 12,
+  "d": 6,
+  "h": 3.95,
+  "floor": 0.1
+ },
+ "bounds": {
+  "e": [
+   -6.35,
+   6.35
+  ],
+  "n": [
+   -3.35,
+   3.35
+  ],
+  "z": [
+   0,
+   3.95
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -6.1,
+  6.1,
+  -3.1,
+  3.1
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the shed’s back",
+   "pts": [
+    [
+     -6.1,
+     2.9
+    ],
+    [
+     6.1,
+     2.9
+    ],
+    [
+     6.1,
+     3.1
+    ],
+    [
+     -6.1,
+     3.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the shed’s west end",
+   "pts": [
+    [
+     -6.1,
+     -3.1
+    ],
+    [
+     -5.9,
+     -3.1
+    ],
+    [
+     -5.9,
+     3.1
+    ],
+    [
+     -6.1,
+     3.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the shed’s east end",
+   "pts": [
+    [
+     5.9,
+     -3.1
+    ],
+    [
+     6.1,
+     -3.1
+    ],
+    [
+     6.1,
+     3.1
+    ],
+    [
+     5.9,
+     3.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     -3.08,
+     -3
+    ],
+    [
+     -2.92,
+     -3
+    ],
+    [
+     -2.92,
+     -2.84
+    ],
+    [
+     -3.08,
+     -2.84
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     -0.08,
+     -3
+    ],
+    [
+     0.08,
+     -3
+    ],
+    [
+     0.08,
+     -2.84
+    ],
+    [
+     -0.08,
+     -2.84
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     2.92,
+     -3
+    ],
+    [
+     3.08,
+     -3
+    ],
+    [
+     3.08,
+     -2.84
+    ],
+    [
+     2.92,
+     -2.84
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "floor",
+   "floor": 0.1,
+   "pts": [
+    [
+     -6,
+     -3
+    ],
+    [
+     6,
+     -3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     -6,
+     3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3.1,
+  "pivotYOffsetUnits": -1.993,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {},
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
