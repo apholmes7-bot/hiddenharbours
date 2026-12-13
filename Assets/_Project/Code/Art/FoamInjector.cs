@@ -363,7 +363,7 @@ namespace HiddenHarbours.Art
 
             double now = clock.FlowSeconds;
             // A clock seek changes the sampled wave phase instantly; it is not a physical slap.
-            double expectedStep = Time.unscaledDeltaTime * Mathf.Max(0f, clock.TimeScale);
+            double expectedStep = WallFrame.DeltaSeconds * Mathf.Max(0f, clock.TimeScale);
             bool clockSeek = _primed && (now < _previousGameSeconds ||
                 now - _previousGameSeconds > expectedStep + 1.0);
             _previousGameSeconds = now;

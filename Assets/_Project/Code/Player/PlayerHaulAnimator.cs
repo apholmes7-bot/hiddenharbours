@@ -413,7 +413,7 @@ namespace HiddenHarbours.Player
         private void Update()
         {
             if (!_tailing) return;   // the idle cost: one compare
-            TickTail(Time.unscaledDeltaTime);
+            TickTail(WallFrame.DeltaSeconds);
         }
 
         /// <summary>One frame of the follow-through hold on the caller's UNSCALED delta. Public for tests.</summary>

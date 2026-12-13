@@ -14,7 +14,7 @@ namespace HiddenHarbours.App
     /// world clock pauses for the stop — the charter's ruling is that a ~0.1 s pause is fine. Every sim
     /// step that reads <c>Time.deltaTime</c> pauses with it (reported in the PR, not changed). Feel
     /// timers — this host, the bursts, the notebook's count-ups, the lift toast — run on
-    /// <c>Time.unscaledDeltaTime</c> and keep moving, which is the whole trick.</para>
+    /// the wall frame (<c>WallFrame.DeltaSeconds</c>, the unscaled delta) and keep moving, which is the whole trick.</para>
     ///
     /// <para><b>The restore is the found value, not 1.</b> <c>ShellPause</c> does not use the time scale,
     /// but nothing forbids a future owner of it; a stop that ends by writing 1 would silently unpause.
@@ -78,7 +78,7 @@ namespace HiddenHarbours.App
         private void Update()
         {
             if (!_holding) return;   // the idle cost: one compare
-            TickFrame(Time.unscaledDeltaTime);
+            TickFrame(WallFrame.DeltaSeconds);
         }
 
         /// <summary>One frame of the stop on the caller's UNSCALED delta. Public for tests.</summary>

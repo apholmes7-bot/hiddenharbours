@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lobster pot carrier</title>
+<style>
+body{background:#27343c;color:#e7e9e0;font:16px system-ui;margin:24px}
+canvas,img{image-rendering:pixelated;display:block;margin:14px 0;background:#bfc2b9}
+select,button{font:inherit;padding:5px} label{margin-right:16px}a{color:#e9d59d}
+</style>
+<h1>Lobster pot carrier</h1>
+<label>Body <select id="body"></select></label><label>Facing <select id="dir"></select></label>
+<label>Finish <select id="paint"></select></label><label>Fit study (towing disabled) <select id="tow"></select></label>
+<label>Weathered <input type="checkbox" id="weather"></label><label>Night <input type="checkbox" id="night"></label>
+<label>4× <input type="checkbox" id="zoom"></label><div id="sliders"></div>
+<canvas></canvas><output></output><p><a id="one">Proof 1×</a> · <a id="four">Proof 4×</a> · <a href="fleet-1x.png">Fleet 1×</a> · <a href="fleet-4x.png">Fleet 4×</a></p>
+<img id="proof" alt="Parked, coupled, cargo, plan and night studies">
+<script src="trap.rig.js"></script>
+<script>
+const V=globalThis.TrapTrailerIso,field=id=>document.getElementById(id),canvas=document.querySelector('canvas')
+function fill(id,list){field(id).replaceChildren(...list.map(v=>new Option(v,v)))}
+fill('body',V.list()); fill('dir',V.order); fill('paint',Object.keys(V.BODY))
+function build(){
+  const body=field('body').value
+  fill('tow',V.BODIES[body].mates.map(m=>m.key))
+  field('sliders').replaceChildren()
+  for(const name of Object.keys(V.assembly(V.resolve({body})).axes)){
+    const l=document.createElement('label')
+    l.innerHTML=name+' <input data-key="'+name+'" type="range" min="0" max="1" step=".01" value="'+(name==='gear'?1:0)+'">'
+    field('sliders').append(l)
+  }
+  field('proof').src=field('one').href=body+'-1x.png'
+  field('four').href=body+'-4x.png'
+}
+function update(){
+  const o={body:field('body').value,paint:field('paint').value,tow:field('tow').value,night:field('night').checked,weather:field('weather').checked}
+  for(const i of document.querySelectorAll('input[type=range]'))o[i.dataset.key]=+i.value
+  const {W,H}=V.cellOf(o.body), d=field('dir').selectedIndex
+  canvas.width=W; canvas.height=H; canvas.style.width=W*(field('zoom').checked?4:1)+'px'
+  canvas.getContext('2d').putImageData(new ImageData(V.render(d,o),W,H),0,0)
+  const faces=V.mesh(o),used=new Set(faces.map(f=>f.mat))
+  if(used.size>14||faces.some(f=>!V.MATS[f.mat]||f.tex))throw Error('Palette')
+  document.querySelector('output').value=faces.length+' faces · '+used.size+' materials · '+V.resolve(o).mate.z+' m hitch'
+}
+document.oninput=e=>{if(e.target.id==='body')build();update()}
+build();update()
+</script>

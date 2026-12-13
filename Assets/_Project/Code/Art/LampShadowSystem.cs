@@ -628,7 +628,8 @@ namespace HiddenHarbours.Art
                 Vector2 dir = LampShadowMath.ShadowDirection(lamp, foot, fallbackDir);
                 float dist = (foot - lamp).magnitude;
                 float elevation = LampShadowMath.LampElevation(light.LampHeightMeters, dist, p.MinLampHeightMeters);
-                float len = LampShadowMath.ShadowLengthMultiple(elevation, p.LengthAtNoon, p.LengthAtHorizon, p.MaxLength);
+                float len = LampShadowMath.ShadowLengthMultiple(elevation, p.LengthAtNoon, p.LengthAtHorizon,
+                                                                LampShadowMath.MaxLengthFor(light.Indoor, p.MaxLength, p.IndoorMaxLength));
                 len = LampShadowMath.ClampShearFold(dir, len, p.MinShearDenominator);
 
                 LampShadowMath.ShearedBounds(s.RectMin, s.RectMax, foot, dir, len, out Vector2 bmin, out Vector2 bmax);

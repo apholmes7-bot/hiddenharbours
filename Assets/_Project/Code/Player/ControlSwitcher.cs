@@ -651,7 +651,34 @@ namespace HiddenHarbours.Player
         /// <see cref="BeginInteract"/>'s ladder and the popup — must agree on it, for the reason they
         /// agree on <see cref="StepAshoreOnThisPress"/>.</para>
         /// </summary>
-        public bool TakesTheHelmOnThisPress() => WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm();
+        public bool TakesTheHelmOnThisPress()
+            => WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm() && !LooksAtALadderAshore();
+
+        /// <summary>
+        /// ⭐ <b>Is she on deck LOOKING at a wharf ladder she could climb?</b> Then the press is the climb,
+        /// even inside the helm radius (recording fix, 2026-12-13).
+        ///
+        /// <para><b>Why.</b> On a dory the helm is the rowing thwart and the whole hull is not much wider
+        /// than its radius: a fisher who stands up from the oars beside a ladder is still "at the helm",
+        /// so E sat her straight back down however plainly she was looking at the rungs. "E answers the way
+        /// you are facing" is the deck's rule everywhere else; this extends it to the one step-off that is
+        /// unmistakable, a ladder at the landing.</para>
+        ///
+        /// <para><b>Narrow on purpose.</b> Only on deck, only with a READABLE facing (an unknown facing
+        /// keeps the old helm ranking, so every rig without a drawn figure is unchanged), only where
+        /// stepping ashore is possible at all, only when a ladder stands within
+        /// <see cref="LadderBoardingSettings.LadderReachMetres"/> of the landing, and only inside the
+        /// step-ashore arc. A wheel faces the bow; looking abeam at a ladder is not taking the wheel.</para>
+        /// </summary>
+        public bool LooksAtALadderAshore()
+        {
+            if (Mode != ControlMode.OnDeck || Player == null) return false;
+            if (DeckFacingWorld().sqrMagnitude <= 1e-8f) return false;          // unknown facing ⇒ unchanged
+            if (!CanStepAshore() || !TryShoreLanding(out Vector3 ashore)) return false;
+            LadderBoardingSettings cfg = GameServices.LadderBoarding;
+            if (!BoardingLadders.TryFindNearestNow((Vector2)ashore, cfg.LadderReachMetres, out _)) return false;
+            return FacesTheStepAshore();
+        }
 
         /// <summary>
         /// <b>Is the player standing at a cabin door rather than at the helm?</b> True when a registered
@@ -1077,7 +1104,11 @@ namespace HiddenHarbours.Player
             // the two branches below run exactly as they always did. "Away from the helm" means THIS
             // press does not take it, which includes a cabin door inside the helm radius (2026-09-17).
             bool onDeckAwayFromTheHelm = Mode == ControlMode.OnDeck && !TakesTheHelmOnThisPress();
-            if (onDeckAwayFromTheHelm && TryInteractCandidate()) return true;
+            // …except when she is LOOKING at a wharf ladder (LooksAtALadderAshore). Deck fixtures are
+            // proximity-only (ActorNow reports no deck facing), and in a dory the ice box and the fuel
+            // filler are always within reach of the thwart, so the climb could never be reached there.
+            // The fixtures still answer every press that is not looking at a ladder.
+            if (onDeckAwayFromTheHelm && !LooksAtALadderAshore() && TryInteractCandidate()) return true;
 
             // ⚠ The consult above covers BOTH routes off the deck: this move branch, and the fall-through
             // to TryInteract below when the move is switched off. Both are gated on the same two
@@ -3319,8 +3350,13 @@ namespace HiddenHarbours.Player
             // switcher before the verb is consulted, so a candidate resolved here could never be acted on
             // — and a highlight burning on something the player cannot reach teaches them a lie, which is
             // the one thing this signal must never do.
+            // Looking at a wharf ladder from the deck, the press is the climb (BeginInteract), so no
+            // fixture is highlighted and the popup offers the step ashore.
             if (_interactVerb && Mode != ControlMode.Driving)
-                InteractVerb.PublishCandidate(ActorNow(), _interactArcDegrees);
+            {
+                if (LooksAtALadderAshore()) InteractVerb.ClearCandidate();
+                else InteractVerb.PublishCandidate(ActorNow(), _interactArcDegrees);
+            }
             else if (Mode == ControlMode.Driving) InteractVerb.ClearCandidate();
 
             UpdateOffer();

@@ -1,0 +1,27 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.enduro_250",
+  "rig": "atv-pack/atvIsoRig.js",
+  "sidecar": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
+  "pick": "dirtbike",
+  "derivedFromRigSha256": "7793bff92534e4482443cd2fef4f8f5fe658dce4325679abe1a8e47b6bfad54b",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "No stowage surface. Coupling, saddle and lifting implements are separate.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          0.74
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.74
+        ]
+      }
+    ],
+    "bays": []
+  }
+}

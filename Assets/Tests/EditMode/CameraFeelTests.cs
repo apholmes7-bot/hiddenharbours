@@ -765,8 +765,10 @@ namespace HiddenHarbours.Tests.EditMode
             // grounding. And the memory law — two CameraFollows fight — as a count.
             string appDir = Path.Combine(Application.dataPath, "_Project", "Code", "App");
             string follow = File.ReadAllText(Path.Combine(appDir, "CameraFollow.cs"));
-            StringAssert.Contains("TickFrame(Time.timeAsDouble, Time.unscaledDeltaTime", follow,
-                "LateUpdate must hand the feel Time.unscaledDeltaTime, never Time.deltaTime");
+            // WallFrame.DeltaSeconds is the unscaled frame (Time.unscaledDeltaTime), stepped by the
+            // capture frame only when a recording sets one: still immune to the time scale.
+            StringAssert.Contains("TickFrame(Time.timeAsDouble, WallFrame.DeltaSeconds", follow,
+                "LateUpdate must hand the feel the wall frame (WallFrame.DeltaSeconds), never Time.deltaTime");
 
             int followers = 0;
             foreach (string f in Directory.GetFiles(appDir, "*.cs", SearchOption.AllDirectories))

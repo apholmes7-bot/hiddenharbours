@@ -1,0 +1,750 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.ironbound_oil_split",
+  "rig": "road-fleet-kit-2/oil/oilIsoRig.js",
+  "sidecar": "road-fleet-kit-2/oil/split.gameplay.json",
+  "exportSymbol": "OilIso",
+  "pick": "split",
+  "variant": "split",
+  "kind": "road_vehicle",
+  "label": "Island oil delivery",
+  "derivedFromRigSha256": "c149350fcdc55d2e9e7d2571376ae066af4624771575909f3dac823afea670b1",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "axes": "+x curb side, +y nose, +z up",
+    "origin": "road at z=0"
+  },
+  "BODY": {
+    "loa_m": 7.31,
+    "width_over_fenders_m": 2.42,
+    "width_over_mirrors_m": 2.68,
+    "height_m": 3.07,
+    "wheelbase_m": 4.25,
+    "wheels": 6,
+    "mass_kg": 5420,
+    "payload_kg": 4960,
+    "collider_bbox": {
+      "x": [
+        -1.21,
+        1.21
+      ],
+      "y": [
+        -3.95,
+        3.36
+      ],
+      "z": [
+        0,
+        3.07
+      ]
+    }
+  },
+  "CAB": {
+    "floor": {
+      "z": 0.78,
+      "headroom_m": 1.74
+    },
+    "helm": {
+      "side": "street",
+      "seat_ref": [
+        -0.5406,
+        0.894,
+        1.17
+      ]
+    }
+  },
+  "SEATS": [
+    {
+      "id": "driver",
+      "seat_ref": [
+        -0.5406,
+        0.894,
+        1.17
+      ]
+    }
+  ],
+  "INTERACT": [
+    {
+      "id": "drive",
+      "action": "enter_drive",
+      "at": "driver",
+      "reach_point": [
+        -1.64,
+        0.894,
+        0
+      ]
+    }
+  ],
+  "THRESHOLD": [
+    {
+      "id": "dL",
+      "side": "L",
+      "clear_width_m": 1.01,
+      "sill_z": 0.78,
+      "head_z": 2.52,
+      "clear_height_m": 1.74
+    },
+    {
+      "id": "dR",
+      "side": "R",
+      "clear_width_m": 1.01,
+      "sill_z": 0.78,
+      "head_z": 2.52,
+      "clear_height_m": 1.74
+    }
+  ],
+  "ARTICULATION": [
+    {
+      "param": "dL",
+      "parent": "body",
+      "faces": [
+        854,
+        925
+      ],
+      "axis": "z",
+      "pivot": [
+        -1.02,
+        1.649,
+        0.78
+      ],
+      "degrees": -67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "dR",
+      "parent": "body",
+      "faces": [
+        1020,
+        1091
+      ],
+      "axis": "z",
+      "pivot": [
+        1.02,
+        1.649,
+        0.78
+      ],
+      "degrees": 67,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "lockerL",
+      "parent": "body",
+      "faces": [
+        1472,
+        1501
+      ],
+      "axis": "z",
+      "pivot": [
+        -0.845,
+        -3.88,
+        1.2
+      ],
+      "degrees": -111,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "lockerR",
+      "parent": "body",
+      "faces": [
+        1520,
+        1549
+      ],
+      "axis": "z",
+      "pivot": [
+        0.845,
+        -3.88,
+        1.2
+      ],
+      "degrees": 111,
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "param": "wFL",
+      "parent": "body",
+      "faces": [
+        1734,
+        1867
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.875,
+        2.31,
+        0.421
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFL",
+      "steers": true
+    },
+    {
+      "param": "wRL",
+      "parent": "body",
+      "faces": [
+        1868,
+        2023
+      ],
+      "axis": "x",
+      "pivot": [
+        -0.78,
+        -1.94,
+        0.421
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRL",
+      "steers": false
+    },
+    {
+      "param": "wFR",
+      "parent": "body",
+      "faces": [
+        2024,
+        2157
+      ],
+      "axis": "x",
+      "pivot": [
+        0.875,
+        2.31,
+        0.421
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wFR",
+      "steers": true
+    },
+    {
+      "param": "wRR",
+      "parent": "body",
+      "faces": [
+        2158,
+        2313
+      ],
+      "axis": "x",
+      "pivot": [
+        0.78,
+        -1.94,
+        0.421
+      ],
+      "degrees": -360,
+      "range": [
+        0,
+        1
+      ],
+      "probe": "wRR",
+      "steers": false
+    }
+  ],
+  "WHEELS": {
+    "radius_m": 0.421,
+    "tire_width_m": 0.25,
+    "axles": {
+      "front_y": 2.31,
+      "rear_y": -1.94,
+      "stations_y": [
+        2.31,
+        -1.94
+      ],
+      "wheelbase_m": 4.25
+    },
+    "list": [
+      {
+        "id": "FL",
+        "pos": [
+          -0.875,
+          2.31,
+          0.421
+        ],
+        "role": "steer",
+        "roll": "wFL"
+      },
+      {
+        "id": "RLi",
+        "pos": [
+          -0.64,
+          -1.94,
+          0.421
+        ],
+        "role": "dual_inner",
+        "roll": "wRL"
+      },
+      {
+        "id": "RLo",
+        "pos": [
+          -0.92,
+          -1.94,
+          0.421
+        ],
+        "role": "dual_outer",
+        "roll": "wRL"
+      },
+      {
+        "id": "FR",
+        "pos": [
+          0.875,
+          2.31,
+          0.421
+        ],
+        "role": "steer",
+        "roll": "wFR"
+      },
+      {
+        "id": "RRi",
+        "pos": [
+          0.64,
+          -1.94,
+          0.421
+        ],
+        "role": "dual_inner",
+        "roll": "wRR"
+      },
+      {
+        "id": "RRo",
+        "pos": [
+          0.92,
+          -1.94,
+          0.421
+        ],
+        "role": "dual_outer",
+        "roll": "wRR"
+      }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [
+      -1,
+      1
+    ],
+    "sense": "+1 left",
+    "track_m": 1.75,
+    "max_deg": {
+      "inner": 32,
+      "outer": 26.427072201824
+    },
+    "radius_rear_centre_m": 7.676421748424,
+    "radius_outer_tyre_centre_m": 9.549309604334
+  },
+  "SUSPENSION": {
+    "input_range": [
+      -1,
+      1
+    ],
+    "travel_m": {
+      "front": 0.09,
+      "rear": 0.11
+    },
+    "applies_to": "body only, positive compresses"
+  },
+  "TOW": {
+    "hitch": null,
+    "max_kg": 0,
+    "front_hooks": []
+  },
+  "LIGHTS": {
+    "lenses": [
+      {
+        "lens": "tail",
+        "pos": [
+          -0.75,
+          -3.855,
+          0.596
+        ],
+        "size": [
+          0.19,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 192
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.59,
+          -3.855,
+          0.596
+        ],
+        "size": [
+          0.09,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 198
+      },
+      {
+        "lens": "tail",
+        "pos": [
+          0.75,
+          -3.855,
+          0.596
+        ],
+        "size": [
+          0.19,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 204
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.59,
+          -3.855,
+          0.596
+        ],
+        "size": [
+          0.09,
+          0.05,
+          0.11
+        ],
+        "parent": "body",
+        "face": 210
+      },
+      {
+        "lens": "head",
+        "pos": [
+          -0.77515,
+          3.273,
+          1.347
+        ],
+        "size": [
+          0.2119,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 548
+      },
+      {
+        "lens": "head",
+        "pos": [
+          -1.02105,
+          3.273,
+          1.347
+        ],
+        "size": [
+          0.2119,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 554
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.8981,
+          3.267,
+          1.233
+        ],
+        "size": [
+          0.4278,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 560
+      },
+      {
+        "lens": "head",
+        "pos": [
+          0.77515,
+          3.273,
+          1.347
+        ],
+        "size": [
+          0.2119,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 578
+      },
+      {
+        "lens": "head",
+        "pos": [
+          1.02105,
+          3.273,
+          1.347
+        ],
+        "size": [
+          0.2119,
+          0.045,
+          0.149
+        ],
+        "parent": "body",
+        "face": 584
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.8981,
+          3.267,
+          1.233
+        ],
+        "size": [
+          0.4278,
+          0.042,
+          0.052
+        ],
+        "parent": "body",
+        "face": 590
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.8,
+          1.406,
+          2.633
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 662
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -0.27,
+          1.406,
+          2.633
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 668
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0,
+          1.406,
+          2.633
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 674
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.27,
+          1.406,
+          2.633
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 680
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          0.8,
+          1.406,
+          2.633
+        ],
+        "size": [
+          0.1,
+          0.117,
+          0.054
+        ],
+        "parent": "body",
+        "face": 686
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -1.13,
+          -3.28,
+          1.06
+        ],
+        "size": [
+          0.065,
+          0.128,
+          0.086
+        ],
+        "parent": "body",
+        "face": 1334
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          -1.13,
+          0.03,
+          1.06
+        ],
+        "size": [
+          0.065,
+          0.128,
+          0.086
+        ],
+        "parent": "body",
+        "face": 1340
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          1.13,
+          -3.28,
+          1.06
+        ],
+        "size": [
+          0.065,
+          0.128,
+          0.086
+        ],
+        "parent": "body",
+        "face": 1372
+      },
+      {
+        "lens": "amber",
+        "pos": [
+          1.13,
+          0.03,
+          1.06
+        ],
+        "size": [
+          0.065,
+          0.128,
+          0.086
+        ],
+        "parent": "body",
+        "face": 1378
+      },
+      {
+        "lens": "tail",
+        "pos": [
+          -0.87,
+          -3.876,
+          1.54
+        ],
+        "size": [
+          0.094,
+          0.045,
+          0.121
+        ],
+        "parent": "body",
+        "face": 1466
+      },
+      {
+        "lens": "tail",
+        "pos": [
+          0.87,
+          -3.876,
+          1.54
+        ],
+        "size": [
+          0.094,
+          0.045,
+          0.121
+        ],
+        "parent": "body",
+        "face": 1514
+      }
+    ],
+    "world_light_emitters": []
+  },
+  "LETTERING": {
+    "company": "Ironbound Oils",
+    "paint": "fuel",
+    "quads": [
+      {
+        "face": 1726,
+        "side": "L",
+        "parent": "body"
+      },
+      {
+        "face": 1733,
+        "side": "R",
+        "parent": "body"
+      }
+    ]
+  },
+  "CARGO": null,
+  "cargo": {
+    "payloadKg": 4960,
+    "basis": "Proposed body rating in kg, including containers and tare",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.31
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.94
+        ]
+      }
+    ],
+    "bays": [],
+    "extra": {
+      "tank": {
+        "capacityLitres": 5700,
+        "compartmentsLitres": [
+          2850,
+          2850
+        ],
+        "centre": [
+          0,
+          -1.56,
+          1.96
+        ],
+        "outlet": [
+          0.36,
+          -3.73,
+          1.28
+        ],
+        "access": [
+          "lockerL",
+          "lockerR"
+        ]
+      }
+    }
+  },
+  "_excluded": {
+    "loads": "Separate shared artwork",
+    "physics": "No drive or tow simulation"
+  },
+  "_confirm": {
+    "ratings": "Author estimates for mass, payload and towing. Confirm before import."
+  }
+}

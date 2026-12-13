@@ -1,0 +1,28 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.aero_semi",
+  "rig": "road-fleet-kit/semi-aero/aeroSemiIsoRig.js",
+  "sidecar": "gameplay/vehicles/aeroSemiIsoRig.aeroSemi.gameplay.json",
+  "pick": "aeroSemi",
+  "derivedFromRigSha256": "0ef2a0db0892f9efe12e750b51ce1e16867e01c79088442b77cfb7e8d1ac5226",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "No stowage surface. Coupling, saddle and lifting implements are separate.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          2.95
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -1.7,
+          -2.9
+        ]
+      }
+    ],
+    "bays": []
+  }
+}
