@@ -1,7 +1,7 @@
 {
   "rig": "ashore.rig.js",
   "exportSymbol": "BoatsAshoreIso",
-  "derivedFromRigSha256": "6f7fd8aedd7d485ba89d1924ad4ab25f44aade421269eadd38a874feca6a1d29",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
   "kind": "towed_bodies",
   "label": "launch bunk dory",
   "body": "launch_bunk_dory",

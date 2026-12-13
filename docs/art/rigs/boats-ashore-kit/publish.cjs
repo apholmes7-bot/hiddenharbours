@@ -1,6 +1,6 @@
 module.exports=function publish({bodies,records,emit,json,mats,yard,raster}){
   const assert=require('node:assert/strict'),crypto=require('node:crypto')
-  const ids=Object.values(records).map(r=>r.id)
+  const ids=['yard.village_service',...Object.values(records).map(r=>r.id)]
   assert.equal(new Set(ids).size,ids.length)
   ids.forEach(id=>assert.match(id,/^[a-z]+\.[a-z][a-z0-9_]*$/))
   const grep=require('node:child_process').spawnSync('git',['grep','-I','-l','-w','-F',...ids.flatMap(id=>['-e',id]),'origin/main','--',':/'],{encoding:'utf8'})
@@ -39,5 +39,5 @@ c.getContext('2d').putImageData(new ImageData(V.render(+turn.value,o),W,H),0,0)
 form.oninput=draw;draw()
 </script>\n`)
   }
-  emit('harness.html','<!doctype html><meta charset=utf-8><title>Boats ashore</title><style>body{font:16px/1.7 system-ui;margin:3em;background:#e7e9e0}ul{columns:3}a{color:#27343c}</style><h1>Boats ashore</h1><ul>'+links+'</ul>\n')
+  emit('harness.html','<!doctype html><meta charset=utf-8><title>Boats ashore</title><style>body{font:16px/1.7 system-ui;margin:3em;background:#e7e9e0}ul{columns:3}a{color:#27343c}</style><h1>Boats ashore</h1><a href="hand_slip.html">Default hand launch</a> · <a href="village_service-1x.png">Paid service</a> · <a href="village_service-4x.png">4×</a> · <a href="winter_yard-1x.png">Winter yard</a><ul>'+links+'</ul>\n')
 }

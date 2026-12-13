@@ -67,7 +67,8 @@ function tile(name,groups,dir=1){
   return {name,im:{w:W,h:H,rgba}}
 }
 function sheet(name,rows){
-  const image=layout(name.replaceAll('_',' '),rows)
+  const study=records[name]?.hulls.find(id=>id.startsWith('hull.'))
+  const image=layout(study?name.split('_')[0]+' / '+study:name.replaceAll('_',' '),rows)
   for(const scale of [1,4])emit(name+'-'+scale+'x.png',png(image,scale))
 }
 function headings(g){
@@ -104,12 +105,12 @@ function launch(){
  for(const k of ['bunk','roller','tandem']){
   const V=trailers(k)
   for(const [body,T] of Object.entries(V.BODIES)){
-    const B=boat(T.boat),D=defs[B.kind],A=Math.min(...T.axles),Z=T.cradle.origin[2]
+    const B=boat(T.boat),D=defs[B.kind],Z=T.cradle.origin[2]
     const truck=tow('dually'),dy=T.pin-truck.pos[1]
     const trailer={faces:V.mesh({body,tow:'dually'}),mats:V.makeMats(V.resolve({body}))}
-    const shift=[0,dy,0],origin=[0,0,Z]
+    const origin=[0,0,Z]
     begin('launch_'+body,2,[B.kind],'towed_bodies')
-    rec.parent=T.id;rec.tow={key:'dually',offset:shift,enabled:false,hitch:truck.pos,source:truck.sidePath}
+    rec.parent=T.id;rec.tow={key:'dually',offset:[0,dy,0],enabled:false,hitch:truck.pos,source:truck.sidePath}
     rec.trailerKg=T.tare;rec.boatOrigin=origin
     const Y=T.l/2+.29,H=Z+.46
     const bow=B.faces.flatMap(f=>f.v).filter(([x,y,z])=>Math.abs(x)<.12&&z<.72&&z>.22).sort((a,b)=>b[1]-a[1])[0]
@@ -350,9 +351,9 @@ function hydraulic({D,g,P}){
   box(X,Y-.24,.62,.38,.57,.34,'red')
   for(const y of [Y-.36,Y-.23])bar([X,y,.79],[X+.055,y,.92],.024,'iron')
   for(const p of P.rests.filter(p=>p.x)){
+    const F=g.faces.map(f=>({v:f.v.map(([u,v,z])=>[v,u,z+P.h])}))
     for(let j=0;j<=20;j++){
       const t=j/20,x=p.x+Math.sign(p.x)*.24*t
-      const F=g.faces.map(f=>({v:f.v.map(([u,v,z])=>[v,u,z+P.h])}))
       const gap=minimum(F,p.y-p.length/2,p.y+p.length/2,x-p.width/2,x+p.width/2,p.m,p.z-.14*t-x*p.m)
       assert(gap>=0,D.id+' ram')
     }
@@ -467,19 +468,67 @@ function pieces(){
   bar([.18,0,.81],[.18,0,.92],.026,'rubber')
   sheet(key,headings(check()))
 }
+// Two timber runners pass under a removable roller bed. Carry the existing
+// dory cradle as one piece and lead the hand line uphill from its crossbeam.
+function handLaunch(){
+  const {g,P}=fleet.get('dory')
+  begin('hand_slip',42,['boat.dory','boat.dory_outboard'])
+  const z=.16
+  rec.profile='village';rec.default=true;rec.cradle='wood_dory'
+  rec.cradleOffset=[0,0,z];rec.hullOffset=[0,0,P.h+z]
+  rec.points.work=[.55,8.4,0]
+  for(const side of sides)box(side*.64,0,.06,.09,3.45,.12,'wood')
+  for(let i=-3;i<=3;i++){
+    const y=i*.48
+    bar([-.59,y,.09],[.59,y,.09],.07,'wood',12)
+    bar([-.7,y,.09],[.7,y,.09],.027,'galv')
+  }
+  for(const side of sides)bar([side*.36,1.51,z+.09],[0,2.12,.28],.023,'cream')
+  bar([0,2.12,.28],[0,8.45,.78],.024,'cream')
+  bar([-.22,8.45,.78],[.22,8.45,.78],.036,'wood')
+  const gear=check(),rows=headings(gear)
+  const {inspect,ShipyardIso}=source('shipyard-iso-kit/shipyardIsoRig.js','slipway,makeMats')
+  const faces=[],opts=ShipyardIso.resolve('slipway',{growth:{}})
+  inspect.slipway(faces,{width:3.6,run:20/cos,crestZ:0,toeZ:0,rails:false,deck:'conc'},opts,{})
+  const way=move({faces,mats:inspect.makeMats(opts)},[0,-10/cos,0],([x,y,h])=>incline([-x,-y,h]))
+  const cradle=move(built(rec.cradle),rec.cradleOffset)
+  for(const [name,y] of [['HEAD',1.5],['LINE OUT',-2],['FLOAT',-6]]){
+    const offset=[0,y,0],boatOrigin=add(offset,rec.hullOffset)
+    const water=.95-2.2+1.5
+    const hull=name==='FLOAT'?move(g,[0,y*cos-1,water-defs['boat.dory'].draft]):move(g,boatOrigin,incline)
+    rows.push([tile('DEFAULT / '+name,[way,move(gear,offset,incline),move(cradle,offset,incline),band(hull,water)],2)])
+  }
+  rows.push([tile('REPAIR / OPEN',[built('stand_dory'),move(g,[0,0,P.h]),move(built('washer'),[1.4,0,0]),move(built('spares'),[-2.3,0,0])])])
+  sheet(key,rows)
+}
+function serviceSet(){
+  const tractor=tow('tractor'),id='lobster_boat'
+  const {D,g,P}=fleet.get(id),route=D.ashore
+  const sets=Object.fromEntries(service.map(({D})=>[D.id,D.ashore]))
+  emit('service.json',json({id:'yard.village_service',kind:'haulout',paid:true,operator:'village',
+    hauler:{key:'tractor',sidecar:tractor.sidePath,hitch:tractor.pos,enabled:false},
+    winch:'fixed capstan and payout line on each carriage',sets}))
+  const rows=headings(tractor)
+  rows.push([tile('RAIL CRADLE AND CAPSTAN',[built(route.carriage)],2)])
+  rows.push([tile('HANDOVER / YARD TRACTOR',[built(route.carrier),move(tractor,records[route.carrier].coupling.offset)],2)])
+  rows.push([tile('WINTER / FITTED WRAP',[built('stand_'+id),move(g,[0,0,P.h]),move(built('wrap_'+id),[0,0,P.h])],2)])
+  sheet('village_service',rows)
+}
 function scene(){
   const groups=[]
-  for(const [id,x,y,base,cover] of [['dory',-6,-3,'wood',true],['punt',-3,-3,'wood'],['sport_skiff',.6,-3,'steel',true],['lobster_boat',6,0,'stand'],['oyster_skiff',-5,5,'stand'],['lobster_inshore_open_fundy',0,7,'hydraulic']]){
+  for(const [id,x,y,base,cover] of [['dory',-6,-3,'wood',true],['punt',-3,-3,'wood',true],['sport_skiff',.6,-3,'steel',true],['lobster_boat',6,0,'stand'],['oyster_skiff',-5,5,'stand'],['lobster_inshore_open_fundy',0,7,'hydraulic']]){
     const {g,P}=fleet.get(id),origin=[x,y,P.h]
     groups.push(move(built(base+'_'+id,{weather:x<0}),[x,y,0]),move(g,origin))
     if(cover)groups.push(move(built('cover_'+id),origin))
   }
-  for(const [name,x,y] of [['ladder',6,0],['washer',9,-2],['spares',-8,1],['chocks',2,5],['jack_dolly',-2,1]])groups.push(move(built(name),[x,y,0]))
+  for(const [name,x,y] of [['ladder',6,0],['washer',9,-2],['washer',-6.7,4],['spares',-8,1],['chocks',2,5],['jack_dolly',-2,1]])groups.push(move(built(name),[x,y,0]))
   sheet('winter_yard',[[tile('SIX BERTHS / WORKING AISLE',groups,1)]])
 }
 {
   for(const [id,item] of fleet)if(item.D.L<=8||id==='go_fast'||id==='lobster_boat')cover(item,id==='lobster_boat')
   pieces()
+  handLaunch()
+  serviceSet()
   scene()
 }
 auditFleet(defs,records)

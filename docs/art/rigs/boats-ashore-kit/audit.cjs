@@ -41,6 +41,25 @@ module.exports=function audit(V,records){
         }
       }
       const v=r.profiles.village.release,l=r.profiles.launch.release
+      const {grade}=r.profiles.launch.slip
+      const length=r.profiles.launch.extension
+      const stock=r.stockLaunch.release
+      assert.equal(stock.possibleAtHigh,!length)
+      if(length){
+        const ext=records[r.extensionBody]
+        assert.equal(ext.parent,r.parent)
+        assert(near(ext.points.ball[1]-ext.points.socket[1],length))
+      }
+      assert(near(stock.rear-l.rear,length*grade/Math.hypot(1,grade)))
+      assert(near(stock.exhaust-l.exhaust,length*grade/Math.hypot(1,grade)))
+      assert(near(stock.depth,l.depth))
+      for(const p of Object.values(r.profiles)){
+        const {grade:g}=p.slip,cos=1/Math.hypot(1,g)
+        const water=p.release.water
+        assert(near(p.release.buoyancy-p.release.depth+water,r.boatOrigin[2]*cos+p.release.draft))
+        assert(near(p.release.rear,water-(r.tow.offset[1]+p.extension+truck.axR)*g*cos))
+        assert(near(p.release.exhaust,water-((r.tow.offset[1]+p.extension-3.30)*g+.222)*cos))
+      }
       assert(v.rear>0&&!v.possibleAtHigh)
       assert(l.rear<0&&l.exhaust<0&&l.possibleAtHigh&&l.possibleAtLow)
     }
