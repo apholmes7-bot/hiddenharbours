@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.VenueMusicDef
   Id: music.tavern_waltz
   VenueId: tavern.st_peters
-  Loop: {fileID: 8300000, guid: 77a3ac7fea4644a583bef863f985bd8e, type: 3}
+  Loop: {fileID: 8300000, guid: 243d0fab80b3491da21bbf3cca82805e, type: 3}
   Bpm: 66
   BeatsPerBar: 3
   LoopBeats: 48
