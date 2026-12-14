@@ -171,13 +171,13 @@ normalised: Streaming for the loops, compressed in memory and preloaded for the 
 | S8 | `Music/Score/Stingers/sting_home.wav` | as S6, home | As S6, D major. | 144,000 | `d7ced6c2…ed6fd5cd` |
 | S9 | `Music/Score/Stingers/sting_big_catch.wav` | as S6, big catch | As S6, D major. | 144,000 | `313fa04b…9b187fbe` |
 | S10 | `Music/Score/Stingers/sting_weather_turns.wav` | as S6, weather turns | As S6, B minor. | 184,320 | `27704d73…87ce2e1e` |
-| S11 | `Music/Score/Stingers/sting_done.wav` | as S6, done (no Core event yet: not played) | As S6, D major. | 88,320 | `c9b2790f…5fa39913` |
+| S11 | `Music/Score/Stingers/sting_done.wav` | as S6, done (`QuestStepCompleted`: a task in the notebook done) | As S6, D major. | 88,320 | `c9b2790f…5fa39913` |
 | S12 | `Music/Score/Home/home_evening.wav` | `music.home` (`Resources/ScoreMusic/Home.asset`), evening | E The Other Cup, 4/4 at 76, 16 bars. Evening: bed + piano + guitar. | 2,425,263 | `cc2639f1…4285715e` |
 | S13 | `Music/Score/Home/home_night.wav` | as S12, night | As S12. Night: bed + piano. | 2,425,263 | `07e4e6cb…8b3f4412` |
 | S14 | `Music/Score/LightStation/light_station_day.wav` | `music.light_station` (`Resources/ScoreMusic/LightStation.asset`), day | F Twelve Turns, 4/4 at 76, 24 bars. Day: bed + lamp + melody + light. | 3,637,895 | `f5dbc448…f725eb7a` |
 | S15 | `Music/Score/LightStation/light_station_night.wav` | as S14, night | As S14. Night: no melody. | 3,637,895 | `8ab4aad5…ef1415d9` |
 | S16 | `Music/Score/Store/store_open.wav` | `music.general_store` (`Resources/ScoreMusic/GeneralStore.asset`) | G Penny Change, 4/4 at 76, 16 bars. Open: rhythm + melody + answer. | 2,425,263 | `e1562c83…4cdfae7f` |
-| S17 | `Music/Score/Store/store_quiet.wav` | none yet (waits for a Core "conversation open" signal) | As S16. Quiet: rhythm + half melody. | 2,425,263 | `fafbaf5f…7830a182` |
+| S17 | `Music/Score/Store/store_quiet.wav` | as S16, quiet (while a conversation is up: `DialogueOpened` / `DialogueClosed`) | As S16. Quiet: rhythm + half melody. | 2,425,263 | `fafbaf5f…7830a182` |
 
 Each piece's folder also holds the delivery's `Cue-points.json`, unchanged, renamed `<piece>.cue-points.json`:
 the defs' bar-line frames come from it (`Hidden Harbours/Audio/Rebuild score defs`).
