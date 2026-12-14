@@ -29,7 +29,9 @@ namespace HiddenHarbours.Tests.EditMode
             return def;
         }
 
-        static readonly HashSet<string> Seats = new HashSet<string>(StPetersRoutines.TavernSeatIds, System.StringComparer.Ordinal);
+        /// <summary>The customers' seats and the stage: the places the hours rule holds a villager to.</summary>
+        static readonly HashSet<string> Seats = new HashSet<string>(
+            StPetersRoutines.TavernSeatIds.Concat(StPetersRoutines.TavernMusicStationIds), System.StringComparer.Ordinal);
 
         /// <summary>Every day a St Peters villager can live: the base day and each weekly variant.</summary>
         static IEnumerable<(RoutineDef routine, string day, RoutineEntry[] entries, float jitterHours)> Days()
@@ -245,8 +247,8 @@ namespace HiddenHarbours.Tests.EditMode
                     // from its station, and the walk up to the stage is the same crossing.
                     if (i + 1 < e.Length && Seats.Contains(e[i + 1].StationId))
                     {
-                        StPetersTavern.Seat from = StPetersTavern.Seats.Single(s => s.Id == e[i].StationId);
-                        StPetersTavern.Seat to = StPetersTavern.Seats.Single(s => s.Id == e[i + 1].StationId);
+                        StPetersTavern.Seat from = StPetersTavern.AllStations.Single(s => s.Id == e[i].StationId);
+                        StPetersTavern.Seat to = StPetersTavern.AllStations.Single(s => s.Id == e[i + 1].StationId);
                         Assert.That(StPetersTavern.InsideWayOffsets(from) != null && StPetersTavern.InsideWayOffsets(to) != null, Is.True,
                                     $"{d.routine.Id} ({d.day}) goes from one seat to another with no way across the room between them");
                     }
@@ -652,12 +654,9 @@ namespace HiddenHarbours.Tests.EditMode
             // Round 5: the front tables' people sit on the tables' stools; the door-end lamps hang a little north
             // of the stools' row so their pools stay indoors (the evening-indoors fix), still in front of the back
             // tables' people, whose faces the back-wall lamps behind them cannot light.
-            // The back row: the round tables, and the furniture kit's booths along the back wall that replaced
-            // the two back tables.
-            float backTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem)
-                                             .Select(p => p.Offset.y)
-                                             .Concat(StPetersTavernKit.Furniture.Where(p => p.Key == "booth").Select(p => p.Offset.y))
-                                             .Max();
+            // The back row: the band on the stage, where the booths stood along the back wall (the stage's front
+            // edge; its players stand and sit behind it).
+            float backTables = StPetersTavern.StageStationOffset.y;
             foreach (StPetersTavern.Piece p in doorEnd)
             {
                 Assert.That(p.Offset.y, Is.LessThan(backTables), p.Name);
@@ -748,7 +747,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(bi.Footprint.Contains(StPetersTavern.Site + p.Offset, 0f), Is.True, p.Name);
                 // Each storey's pieces on that storey's floor and each room's on its side of the partition.
                 Assert.DoesNotThrow(() => StPetersTavern.CheckAgainstTheRoom());
-                // Each table seat is a stool, or a bench of one of the furniture kit's booths (which holds it by id).
+                // Each table seat is a stool (a booth's bench was one too, until the stage took the booths' wall).
                 // The bar's three places are where a drinker stands at the counter BESIDE the stools: on the stools'
                 // row, clear of every stool's foot, within the counter's length, facing the keeper.
                 var bar = new HashSet<string>(new[]
@@ -773,9 +772,8 @@ namespace HiddenHarbours.Tests.EditMode
                         continue;
                     }
                     Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
-                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f) ||
-                                StPetersTavernKit.Furniture.Any(p => p.Seats.Contains(s.Id)), Is.True,
-                                s.Id + " sits on a stool or a booth's bench");
+                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
+                                s.Id + " sits on a stool");
                 }
                 Transform furniture = go.transform.Find("Furniture");
                 Assert.That(furniture, Is.Not.Null);

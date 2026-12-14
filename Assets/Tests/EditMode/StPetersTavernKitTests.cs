@@ -78,12 +78,16 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheBackBarAndBoothsReplaceTheShelfAndBackTables_ThePubTableAndStoolAreNotStood()
+        public void TheBackBarReplacesTheShelf_TheBoothsGaveWayToTheStage_ThePubTableAndStoolAreNotStood()
         {
             string[] doubles = { "pubTable", "pubStool" };
             Assert.That(Kit.Furniture.Where(p => doubles.Contains(p.Key)), Is.Empty);
             Assert.That(Kit.Furniture.Count(p => p.Key == "backBar"), Is.EqualTo(1));
-            Assert.That(Kit.Furniture.Count(p => p.Key == "booth"), Is.EqualTo(2));
+            // The two booths stood on the back wall until the stage took it (TavernStage): retired, never stood again.
+            Assert.That(Kit.Furniture.Count(p => p.Key == "booth"), Is.Zero);
+            Assert.That(Kit.RetiredKit, Is.EquivalentTo(new[] { "booth west", "booth east" }));
+            foreach (string name in Kit.RetiredKit)
+                Assert.That(Kit.Furniture.Any(p => p.Name == name), Is.False, name + " is retired");
             foreach (string name in Kit.Retired)
                 Assert.That(StPetersTavern.Furniture.Any(p => p.Name == name), Is.False, name + " is retired");
             Assert.That(StPetersTavern.Furniture.Count(p => p.Sheet.Stem == StPetersTavern.BackShelf.Stem), Is.Zero,
@@ -102,30 +106,26 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(change, Is.EqualTo(Kit.OwnChange.Unchanged), name);
                 foreach (string name in Kit.Retired)
                     Assert.That(ground.Cast<Transform>().Concat(upper.Cast<Transform>()).Any(t => t.name == name), Is.False, name);
+                foreach (string name in Kit.RetiredKit)
+                    Assert.That(Kit.RetiredKitChildren(ground, name).Concat(Kit.RetiredKitChildren(upper, name)), Is.Empty,
+                                "the kit's " + name + " is still stood");
             }
             finally { Object.DestroyImmediate(go); }
         }
 
-        /// <summary>The west booth's two benches are the table seats A and B: each seat is one of the booth's
-        /// <c>seatW</c> and <c>seatE</c> points, turned by its facing, the sitters facing each other.</summary>
+        /// <summary>The table seats A and B are the door table's two stools (the west booth's two benches, until the
+        /// stage took its wall), the sitters facing each other across the table.</summary>
         [Test]
-        public void TheWestBoothsBenches_AreTheTwoTableSeats()
+        public void TheDoorTablesStools_AreTheTwoTableSeats_FacingAcrossIt()
         {
-            Kit.KitPiece booth = Kit.Furniture.Single(p => p.Name == "booth west");
-            var def = AssetDatabase.LoadAssetAtPath<SetPieceDef>(booth.DefPath);
-            var benches = new System.Collections.Generic.List<Vector2>();
-            foreach (string anchor in new[] { "seatW", "seatE" })
-            {
-                Assert.That(def.TryGetAnchor(anchor, out Vector3 at), Is.True, anchor);
-                Vector2 across = SetPieceDef.ToWorld(new Vector2(at.x, at.y), booth.RigDir);
-                benches.Add(booth.Offset + new Vector2(across.x, across.y * SpriteLightMath.GroundDepthScale));
-            }
-            Assert.That(booth.Seats, Is.EquivalentTo(new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB }));
-            foreach (string id in booth.Seats)
+            StPetersTavern.Piece table = StPetersTavern.Furniture.Single(p => p.Name == "round table by the door");
+            foreach (string id in new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB })
             {
                 StPetersTavern.Seat seat = StPetersTavern.Seats.Single(s => s.Id == id);
-                Assert.That(benches.Min(b => Vector2.Distance(b, seat.Offset)), Is.LessThan(0.01f), id + " is on a bench");
-                bool west = seat.Offset.x < booth.Offset.x;
+                Assert.That(StPetersTavern.Furniture.Any(p => p.Name.StartsWith("door table stool") &&
+                                                               Vector2.Distance(p.Offset, seat.Offset) < 0.01f), Is.True,
+                            id + " is on one of the door table's stools");
+                bool west = seat.Offset.x < table.Offset.x;
                 Assert.That(seat.Heading, Is.EqualTo(west ? 90f : 270f), id + " faces across the table");
             }
         }
@@ -156,10 +156,9 @@ namespace HiddenHarbours.Tests.EditMode
             finally { Object.DestroyImmediate(go); }
         }
 
-        /// <summary>The back bar is ranked at its front edge, so the keeper behind the counter draws over it; a
-        /// booth just inside its back edge, so the people on its benches draw over it.</summary>
+        /// <summary>The back bar is ranked at its front edge, so the keeper behind the counter draws over it.</summary>
         [Test]
-        public void TheBackBarRanksAtItsFront_TheBoothsInsideTheirBack()
+        public void TheBackBarRanksAtItsFront()
         {
             var go = Object.Instantiate(Prefab());
             try
@@ -175,15 +174,6 @@ namespace HiddenHarbours.Tests.EditMode
                 int Order(float y) => Mathf.RoundToInt(-y * HiddenHarbours.Core.SortingBands.OrdersPerMetre);
                 Assert.That(Order(board.Local.y + board.SortPivotYOffset), Is.GreaterThan(Order(bar.FootMin.y)), "the board draws over the back bar");
                 Assert.That(Order(keeper.y), Is.GreaterThan(Order(board.Local.y + board.SortPivotYOffset)), "the keeper draws over the board");
-                foreach (Kit.Stood booth in plan.Where(s => s.Piece.Key == "booth"))
-                {
-                    float rank = booth.Local.y + booth.SortPivotYOffset;
-                    Assert.That(rank, Is.EqualTo(booth.FootMax.y - Kit.BackRankInsetMetres).Within(1e-4f), booth.Piece.Name);
-                    foreach (string id in booth.Piece.Seats)
-                        Assert.That(StPetersTavern.Seats.Single(s => s.Id == id).Offset.y, Is.LessThan(rank), id + " draws over the booth");
-                    // its back on the wall's foot, within the centimetre the foot was measured to off the plates
-                    Assert.That(booth.FootMax.y, Is.EqualTo(Kit.BackWallFootY).Within(0.01f), booth.Piece.Name + " backs onto the wall");
-                }
             }
             finally { Object.DestroyImmediate(go); }
         }

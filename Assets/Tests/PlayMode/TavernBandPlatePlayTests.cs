@@ -17,16 +17,18 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// <b>The tavern's band and its dance floor, on a music evening.</b> An evidence run only, asked for on the
+    /// <b>The tavern's stage, its band and its dance floor, through a day.</b> An evidence run only, asked for on the
     /// command line with <c>-tavernBandPlates &lt;dir&gt;</c> and skipped everywhere else (CI has no graphics device;
-    /// the pictures are for a person to look at). The player stands in the taproom at 22:00 with the lamps lit; the
-    /// game's own camera, uncropped, takes the whole taproom at the game lens, then the band close at half the lens
-    /// on a downbeat and again half a bar later.
+    /// the pictures are for a person to look at). The player stands inside by the street door, out of the floor's
+    /// way; the game's own camera, uncropped, takes the room at the game lens by day (the stage bare), at 13:00 (the
+    /// keeper at his stove), in lamp light before the music, and at 22:00 with the four-piece playing; then the band
+    /// close at half the lens on a downbeat, and the floor close on a downbeat and one beat on.
     ///
-    /// <para><b>The dancers are borrowed.</b> No routine sends anyone to the floor yet (every free grown villager in
-    /// St Peters is in the band), so for the floor's pictures four of the players are lent the four dance spots:
-    /// their routines are COPIED in memory, the band block's part swapped for a dance spot, and the copies handed to
-    /// their villagers. Nothing on disk changes.</para>
+    /// <para><b>The dancers are borrowed.</b> No routine sends anyone to the floor yet (no free grown villager in
+    /// St Peters but Eileen draws the dance clips, and nobody from Nine Mile Creek is drawn in St Peters), so for the
+    /// floor's pictures four rig-12 villagers at the tavern are lent the four dance spots: their routines are COPIED
+    /// in memory, the block they are in at 22:00 swapped for a dance spot at the stage, and the copies handed to their
+    /// villagers. Nothing on disk changes.</para>
     ///
     /// <para>The music's own clock is set aside for the run (the venue loop's phase follows the speaker, which a
     /// batch run cannot hold still), so the band keeps the waltz's tempo on the paused game clock and every picture is
@@ -46,14 +48,19 @@ namespace HiddenHarbours.Tests.PlayMode
         const float CloseLookLift = 0.55f;
         /// <summary>The kit's beat-locked clips: 24 frames over the band's cycle.</summary>
         const int LoopFrames = 24;
-        /// <summary>Where the player stands, from the tavern's ground point: inside by the stove, out of the band's
-        /// and the floor's way, so the shell comes away as in play.</summary>
-        static readonly Vector2 PlayerStands = new Vector2(-4.8f, 0.9f);
-        /// <summary>Which players lend themselves to the floor's two couples: (lead, follow) by routine id.</summary>
+        /// <summary>Where the player stands, from the tavern's ground point: inside by the street door, east of the
+        /// aisle and south of the east table, out of the band's and the floor's way, so the shell comes away as in
+        /// play.</summary>
+        static readonly Vector2 PlayerStands = new Vector2(2.2f, -2.3f);
+        /// <summary>The empty room by day, and the keeper's first turn at his stove (authored 13:00, a little after
+        /// for his walk and the day's jitter), and an evening in lamp light before the band starts.</summary>
+        const float DayHour = 10.5f, StoveHour = 13.25f, BeforeTheMusicHour = 20.75f;
+        /// <summary>Who is lent the floor's two couples: (lead, follow) by routine id. Every one draws on the rig 12
+        /// skin that carries the dance clips; Eileen sits in the audience, the other three are in the band.</summary>
         static readonly (string lead, string follow)[] BorrowedCouples =
         {
-            ("routine.junior_poirier", "routine.rose_macisaac"),
-            ("routine.basil_samson", "routine.eileen_doiron"),
+            ("routine.junior_poirier", "routine.eileen_doiron"),
+            ("routine.basil_samson", "routine.rose_macisaac"),
         };
 
         WharfNightStage _stage;
@@ -164,7 +171,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         band = part.Band;
                     }
             }
-            Assert.That(players.Count, Is.EqualTo(6), "six players in the scene's villagers");
+            Assert.That(players.Count, Is.EqualTo(4), "four players in the scene's villagers");
             Assert.IsNotNull(band);
             double secondsPerBeat = 60d / band.FallbackBpm;
 
@@ -182,6 +189,12 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
                   .Append(" bpm on the game clock\n");
             yield return Lens(1f);
+            double perDay = clock.Config.SecondsPerDay;
+            yield return Still(clock, output, "00-taproom-by-day-game-lens", ground + TaproomLook, (1.0 + DayHour / 24.0) * perDay, report);
+            yield return Still(clock, output, "05-taproom-1300-keeper-at-the-stove-game-lens", ground + TaproomLook,
+                               (1.0 + StoveHour / 24.0) * perDay, report);
+            yield return Still(clock, output, "06-taproom-evening-before-the-music-game-lens", ground + TaproomLook,
+                               (1.0 + BeforeTheMusicHour / 24.0) * perDay, report);
             yield return Still(clock, output, "01-taproom-music-evening-game-lens", ground + TaproomLook, downbeat, report);
             Report(report, "the band", players, clock, band);
 
@@ -190,7 +203,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Still(clock, output, "02-band-close-downbeat", bandAt + Vector2.up * CloseLookLift, downbeat, report);
             Report(report, "the band on the downbeat", players, clock, band);
             double halfBar = downbeat + 1.5 * secondsPerBeat;
-            yield return Still(clock, output, "04-band-close-half-a-bar-later", bandAt + Vector2.up * CloseLookLift, halfBar, report);
+            yield return Still(clock, output, "02-band-close-half-a-bar-later", bandAt + Vector2.up * CloseLookLift, halfBar, report);
             Report(report, "the band half a bar later", players, clock, band);
 
             // The floor: four players lent the dance spots, in memory.
@@ -198,30 +211,30 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach ((string lead, string follow2) in BorrowedCouples)
             {
                 int couple = dancers.Count / 2;
-                Lend(players, lead, band.Dancers, couple, DanceRole.Lead, dancers);
-                Lend(players, follow2, band.Dancers, couple, DanceRole.Follow, dancers);
+                Lend(lead, band.Dancers, couple, DanceRole.Lead, band.AnchorStationId, dancers);
+                Lend(follow2, band.Dancers, couple, DanceRole.Follow, band.AnchorStationId, dancers);
             }
             clock.SeekTo(downbeat);
             Time.timeScale = 1f;
             for (int i = 0; i < 10; i++) yield return null;
             Vector2 floorAt = Centre(dancers);
-            yield return Still(clock, output, "03-dancers-close-downbeat", floorAt + Vector2.up * CloseLookLift, downbeat, report);
+            yield return Still(clock, output, "04-dancers-close-downbeat", floorAt + Vector2.up * CloseLookLift, downbeat, report);
             Report(report, "the dancers on the downbeat (borrowed)", dancers, clock, band);
-            yield return Still(clock, output, "05-dancers-close-next-beat", floorAt + Vector2.up * CloseLookLift,
+            yield return Still(clock, output, "04-dancers-close-next-beat", floorAt + Vector2.up * CloseLookLift,
                                downbeat + secondsPerBeat, report);
             Report(report, "the dancers one beat on (borrowed)", dancers, clock, band);
             yield return Lens(1f);
-            yield return Still(clock, output, "06-taproom-with-the-borrowed-floor-game-lens", ground + TaproomLook, downbeat, report);
+            yield return Still(clock, output, "03-taproom-with-the-borrowed-floor-game-lens", ground + TaproomLook, downbeat, report);
 
             File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
         }
 
-        void Lend(List<(VillagerRoutine villager, NpcBandActivityDef part)> players, string routineId,
-                  NpcDanceActivityDef[] spots, int couple, DanceRole role,
+        void Lend(string routineId, NpcDanceActivityDef[] spots, int couple, DanceRole role, string stageStation,
                   List<(VillagerRoutine villager, NpcBandActivityDef part)> lent)
         {
-            VillagerRoutine v = players.Find(p => p.villager.Routine.Id == routineId).villager;
-            Assert.IsNotNull(v, routineId + " is not in the band");
+            VillagerRoutine v = Array.Find(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                                           x => x.Routine != null && x.Routine.Id == routineId);
+            Assert.IsNotNull(v, routineId + " is not in the scene");
             var coupleIds = new List<string>();
             foreach (NpcDanceActivityDef s in spots)
                 if (!coupleIds.Contains(s.CoupleId)) coupleIds.Add(s.CoupleId);
@@ -232,8 +245,13 @@ namespace HiddenHarbours.Tests.PlayMode
             RoutineDef original = v.Routine;
             RoutineDef copy = Object.Instantiate(original);
             copy.name = original.name + " (dancing, plate only)";
-            for (int i = 0; i < copy.Entries.Length; i++)
-                if (copy.Entries[i].Doing is NpcBandActivityDef) copy.Entries[i].Doing = spot;
+            // The block he or she is in at the music evening's hour becomes the dance spot, at the stage.
+            float[] hours = new float[copy.Entries.Length];
+            for (int i = 0; i < hours.Length; i++) hours[i] = copy.Entries[i].StartHour;
+            int at = RoutineSchedule.BlockIndexAt(MusicEveningHour, hours);
+            Assert.That(at, Is.GreaterThanOrEqualTo(0), routineId + " has no block at the music evening's hour");
+            copy.Entries[at].Doing = spot;
+            copy.Entries[at].StationId = stageStation;
             copy.WeeklyDays = Array.Empty<RoutineWeeklyDay>();
             var stations = typeof(VillagerRoutine).GetField("_stations", BindingFlags.NonPublic | BindingFlags.Instance)
                                                   ?.GetValue(v) as RoutineStations;

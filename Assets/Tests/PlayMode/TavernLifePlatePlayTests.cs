@@ -99,11 +99,17 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>His first turn at the stove is authored at 13:00; the search starts a little before, for the
         /// day's jitter, and runs past its end.</summary>
         const double StoveFromHour = 12.9, StoveToHour = 13.9;
-        /// <summary>The customer who changes seats in the evening (the bar to the west booth, authored at 22:36), and
-        /// the window his walk across the room is looked for in.</summary>
-        const string SeatChanger = "JuniorPoirier";
-        const string SeatChangerTo = "station.st_peters.tavern_table_b";
-        const double SeatChangeFromHour = 22.3, SeatChangeToHour = 22.8;
+        /// <summary>The fiddler on her way in to the stage (from the green, due at 21:30: she sets off early by her
+        /// walk, so she is on the aisle a little before), and the window her walk across the room is looked for in.
+        /// The customer who changed seats at 22:36 plays the guitar on the stage from 21:30 now, so nobody changes
+        /// seats; the walk across the room is hers.</summary>
+        const string SeatChanger = "RoseMacIsaac";
+        const string SeatChangerTo = "station.st_peters.tavern_stage";
+        const double SeatChangeFromHour = 21.1, SeatChangeToHour = 21.6;
+        /// <summary>Half a metre inside the street door, from the room's ground centre (the front wall stands at
+        /// -2.84; the editor-side StPetersTavern is out of this assembly's reach): south of it she is still in the
+        /// doorway.</summary>
+        const float InsideTheDoorY = -2.3f;
         /// <summary>The step the stove and the bar are looked for at, seconds of game flow (each step is played one
         /// frame, so the routine's pose is the clock's), and how close to a station counts as there.</summary>
         const double ArrivalStep = 0.5d;
@@ -114,7 +120,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <c>-tavernStovePlates &lt;dir&gt;</c>. In his first turn at the stove after noon: the frame centred on
         /// him while he works the cloth, the whole taproom at the same moment, a sheet of his work at the stove (each
         /// cell cut from a whole game-lens frame after it is taken), the taproom again once he is back behind the
-        /// bar; then, in the evening, a customer half way across the room as he changes seats. The lens is the
+        /// bar; then, in the evening, the fiddler half way across the room on her way to the stage. The lens is the
         /// game's own, uncropped.
         /// </summary>
         [UnityTest, Timeout(900000)]
@@ -190,7 +196,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Still(clock, output, "stove-d-taproom-keeper-back-at-the-bar-game-lens", ground, back + 3.0, report);
             Beat(keeper, figure, report, "stove-d");
 
-            // (e) a customer changing seats: the first moment he is walking on the aisle, part way across the room.
+            // (e) the fiddler on her way to the stage: the first moment she is walking on the aisle, part way across the room.
             NpcFigureStand changer = StandOf(SeatChanger);
             Assert.IsNotNull(changer, SeatChanger + " is not in the scene");
             var changerRoutine = changer.GetComponent<VillagerRoutine>();
@@ -202,8 +208,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 clock.SeekTo(t);
                 yield return null;
                 RoutinePose pose = changerRoutine.Pose;
-                // On the aisle, and nearer the middle of the room than either seat.
-                if (pose.Walking && pose.Position.y < ground.y + 0.3f && Mathf.Abs(pose.Position.x - ground.x) < 1.2f)
+                // On the aisle, inside the street door (not yet on the dooryard), near the middle of the room.
+                if (pose.Walking && pose.Position.y < ground.y + 0.3f && pose.Position.y > ground.y + InsideTheDoorY &&
+                    Mathf.Abs(pose.Position.x - ground.x) < 1.2f)
                 {
                     across = t;
                     crossAt = pose.Position;
@@ -215,7 +222,7 @@ namespace HiddenHarbours.Tests.PlayMode
                   .Append(crossAt.ToString("F3")).Append(", to ").Append(to.ToString("F3")).Append('\n');
             Assert.IsFalse(double.IsNaN(across), SeatChanger + " was never seen crossing the room between " + SeatChangeFromHour +
                            " and " + SeatChangeToHour);
-            yield return Still(clock, output, "stove-e-taproom-customer-changing-seats-game-lens", ground, across, report);
+            yield return Still(clock, output, "stove-e-taproom-fiddler-on-her-way-to-the-stage-game-lens", ground, across, report);
             Beat(changer, changer.GetComponentInChildren<IsoCharacterFigureRenderer>(), report, "stove-e");
             File.WriteAllText(Path.Combine(output, "tavern-stove.txt"), report.ToString());
         }

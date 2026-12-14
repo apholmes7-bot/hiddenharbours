@@ -13,7 +13,7 @@ using HiddenHarbours.World;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// The Dory &amp; Lantern's band and its dance floor: the line-up as data (six players, six instruments, every one
+    /// The Dory &amp; Lantern's band and its dance floor: the line-up as data (four players, four instruments, every one
     /// grown and free at that hour), the beat lock (the pose is a pure function of the music's phase), and the
     /// couples' side-by-side spacing.
     /// </summary>
@@ -53,15 +53,18 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the line-up -------------------------------------------------------------------------------------
 
         [Test]
-        public void TheBandIsSixPlayers_SixInstruments_OneIdEach()
+        public void TheBandIsFourPlayers_FourInstruments_OneIdEach()
         {
             TavernBandDef band = Band();
             Assert.That(band.Id, Does.StartWith(TavernBandDef.IdPrefix));
-            Assert.That(band.Players.Length, Is.EqualTo(6));
+            // A four-piece: fiddle, accordion, guitar and bodhran (the tin whistle and the upright bass were dropped).
+            Assert.That(band.Players.Length, Is.EqualTo(4));
             Assert.That(band.Players.All(p => p != null), Is.True);
-            Assert.That(band.Players.Select(p => p.Instrument).Distinct().Count(), Is.EqualTo(6), "six different instruments");
-            Assert.That(System.Enum.GetValues(typeof(BandInstrument)).Length, Is.EqualTo(6));
-            Assert.That(band.Players.Select(p => p.Id).Distinct().Count(), Is.EqualTo(6));
+            Assert.That(band.Players.Select(p => p.Instrument), Is.EquivalentTo(new[]
+                { BandInstrument.Fiddle, BandInstrument.Accordion, BandInstrument.Guitar, BandInstrument.Bodhran }), "four different instruments");
+            Assert.That(System.Enum.GetValues(typeof(BandInstrument)).Length, Is.EqualTo(4));
+            Assert.That(band.Players.Select(p => p.Id).Distinct().Count(), Is.EqualTo(4));
+            Assert.That(band.Players.Where(p => p.StandIn), Is.Empty, "every part plays its own instrument's clip");
             foreach (NpcBandActivityDef p in band.Players)
             {
                 Assert.That(p.Band, Is.SameAs(band), p.Id + " names its band");
@@ -111,7 +114,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(players.ContainsKey(p), Is.True, p.Id + " has a player");
                 Assert.That(players[p].Count, Is.EqualTo(1), p.Id + " is one villager's part");
             }
-            Assert.That(players.Values.SelectMany(s => s).Distinct().Count(), Is.EqualTo(6), "six different players");
+            Assert.That(players.Values.SelectMany(s => s).Distinct().Count(), Is.EqualTo(4), "four different players");
         }
 
         [Test]
@@ -240,7 +243,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void EverySpotIsInsideTheTaproom_AndPlacedFromTheStation()
         {
             TavernBandDef band = Band();
-            StPetersTavern.Seat anchor = StPetersTavern.Seats.Single(s => s.Id == band.AnchorStationId);
+            StPetersTavern.Seat anchor = StPetersTavern.AllStations.Single(s => s.Id == band.AnchorStationId);
             var spots = band.Players.Cast<NpcBeatLoopActivityDef>().Concat(band.Dancers).ToArray();
             foreach (NpcBeatLoopActivityDef p in spots)
             {
