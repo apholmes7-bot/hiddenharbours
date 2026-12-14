@@ -21,7 +21,7 @@ namespace HiddenHarbours.Audio
     /// relative loudness (night quieter) is kept; nothing is normalised.</para>
     /// </summary>
     [CreateAssetMenu(fileName = "RegionTheme", menuName = "Hidden Harbours/Audio/Region Theme")]
-    public sealed class RegionThemeDef : ScriptableObject
+    public sealed class RegionThemeDef : ScriptableObject, IThemeMusic
     {
         [Tooltip("Stable, append-only id, music.snake_case.")]
         public string Id = "music.example";
@@ -109,5 +109,16 @@ namespace HiddenHarbours.Audio
             ThemeState.Dusk => Dusk,
             _ => Night,
         };
+
+        // ---- IThemeMusic: the same fields, read by the shared player ----------------------------------
+        string IThemeMusic.Id => Id;
+        int IThemeMusic.SampleRate => SampleRate;
+        int IThemeMusic.LoopFrames => LoopFrames;
+        int[] IThemeMusic.BarStartFrames => BarStartFrames;
+        float IThemeMusic.FadeInSeconds => FadeInSeconds;
+        float IThemeMusic.FadeOutSeconds => FadeOutSeconds;
+        float IThemeMusic.CrossfadeSeconds => CrossfadeSeconds;
+        float IThemeMusic.ScheduleLeadSeconds => ScheduleLeadSeconds;
+        AudioClip IThemeMusic.ClipFor(int state) => state >= 0 && state <= (int)ThemeState.Night ? ClipFor((ThemeState)state) : null;
     }
 }

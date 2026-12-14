@@ -42,6 +42,20 @@ namespace HiddenHarbours.Audio
         [Tooltip("Beats in one pass of the loop. The clip's length must equal this many beats at Bpm.")]
         [Min(1)] public int LoopBeats = 48;
 
+        [Header("When it plays")]
+        [Tooltip("On: the loop plays only between PlaysFromHour and PlaysUntilHour (while the venue also wants " +
+                 "music), for a recording of musicians who are only there for part of the evening. Off: whenever " +
+                 "the venue wants music.")]
+        public bool PlaysOnlyInHours;
+
+        [Tooltip("The clock hour the loop starts (0..24): the tavern band strikes up at 21:30 (the band's routine " +
+                 "blocks; a content test holds the two equal).")]
+        [Range(0f, 24f)] public float PlaysFromHour = 21.5f;
+
+        [Tooltip("The clock hour the loop stops (0..24; earlier than PlaysFromHour runs over midnight): the band " +
+                 "stops at 23:00.")]
+        [Range(0f, 24f)] public float PlaysUntilHour = 23f;
+
         [Header("Level")]
         [Tooltip("The loop's level inside the room, as a fraction of the music bus (the player's music fader).")]
         [Range(0f, 1f)] public float Volume = 0.8f;

@@ -1,0 +1,62 @@
+{
+  "title": "Penny Change",
+  "verse": "G",
+  "tempo_quarter": 76,
+  "pulse": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 16,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368,
+    1818947,
+    1970526,
+    2122105,
+    2273684
+  ],
+  "loop_end_exclusive": 2425263,
+  "files": {
+    "open": {
+      "stems": [
+        "rhythm",
+        "melody",
+        "answer"
+      ],
+      "join_step": 0.0003376007080078125,
+      "nearby_step": 0.005022406578063965,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -21.99,
+      "peak_dBFS": -7.181,
+      "true_peak_dBTP": -7.18
+    },
+    "quiet": {
+      "stems": [
+        "rhythm",
+        "melody"
+      ],
+      "join_step": 0.0003376007080078125,
+      "nearby_step": 0.005022406578063965,
+      "melody_trim_db": -6.020599913279624,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -25.13,
+      "peak_dBFS": -9.007,
+      "true_peak_dBTP": -9.01
+    }
+  },
+  "local_samples": 90
+}

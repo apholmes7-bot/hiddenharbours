@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f27f406d143b2418d3842a5be5c310, type: 3}
+  m_Name: Sea
+  m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.ScoreThemeDef
+  Id: music.sea
+  Role: 2
+  Mixes:
+  - {fileID: 8300000, guid: ff9451e071ac25e498c6b03d04219cd3, type: 3}
+  - {fileID: 8300000, guid: c5670d7016449ce458ff8e6285bc509d, type: 3}
+  - {fileID: 8300000, guid: 3fa7d9c8814138c4cad1b371633f3bf8, type: 3}
+  SampleRate: 48000
+  LoopFrames: 2425263
+  Bpm: 76
+  BeatsPerBar: 6
+  BarStartFrames: 000000000d2801001b5002002878030036a0040043c8050051f006005e1808006c40090079680a0087900b0094b80c00a2e00d00af080f00bd301000ca581100d8801200e5a81300f3d0140000f915000d2117001b4918002871190036991a0043c11b0051e91c005e111e006c391f00796120008789210094b12200a2d92300
+  Volume: 0.7
+  FadeInSeconds: 4
+  FadeOutSeconds: 5
+  CrossfadeSeconds: 0.04
+  ScheduleLeadSeconds: 0.25
+  HandOverReleaseSeconds: 0.15
+  RegionId: 
+  Areas: []
+  IndoorsOnly: 1
+  MixRule: 0
+  AlternateFromSunsetMinutes: 30
+  AlternateUntilSunriseMinutes: 0
+  OpenWaterRegionIds:
+  - region.east_water
+  - region.south_water
+  - region.west_water
+  UnderWayMetres: 40
+  BreezeFromSeaState: 0.3
+  CalmBelowSeaState: 0.22
+  RoughFromSeaState: 0.62
+  BreezeBelowSeaState: 0.52
+  BlendSeconds: 3

@@ -168,6 +168,10 @@ namespace HiddenHarbours.Audio
         public static bool ShouldStop(bool wanted, bool playing, float fade01, float venueYield)
             => playing && ((!wanted && fade01 <= 0f) || venueYield >= 1f);
 
+        /// <summary>True while an unwanted theme is still held at its level because the tune taking over has
+        /// not reached its bar line yet (<paramref name="holdUntilDsp"/>, the audio-clock time it does).</summary>
+        public static bool Held(bool wanted, double dspNow, double holdUntilDsp) => !wanted && dspNow < holdUntilDsp;
+
         /// <summary>A voice's volume: the music bus, the def's level, how much is heard, and its crossfade gain.</summary>
         public static float VoiceVolume(float musicBus, float defVolume, float audible01, float crossfadeGain)
             => Mathf.Clamp01(musicBus) * Mathf.Clamp01(defVolume) * Mathf.Clamp01(audible01) * Mathf.Clamp01(crossfadeGain);
