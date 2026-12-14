@@ -101,6 +101,11 @@ namespace HiddenHarbours.World
         private bool _away;
         private bool _onCrossing;
         private bool _legReported;
+        // Stepping ashore from an off-stage passage (RegionPassageDef.ArriveOutOfSight): the passage the resolver
+        // had them on last frame, and whether they are being kept out of sight until out of the view.
+        private RegionPassageDef _transitOver;
+        private bool _ashoreUnseen;
+        private float _ashoreMargin;
         private readonly System.Collections.Generic.List<RoutineSegment> _dayWindow =
             new System.Collections.Generic.List<RoutineSegment>(16);
 
@@ -428,6 +433,8 @@ namespace HiddenHarbours.World
             _away = false;
             _onCrossing = false;
             _legReported = false;
+            _transitOver = null;
+            _ashoreUnseen = false;
         }
 
         /// <summary>A visitor on a day that does not bring them here: hidden and untalkable, written only when it
@@ -596,11 +603,18 @@ namespace HiddenHarbours.World
             double now = clock.DayIndex * (double)RoutineSchedule.HoursPerDay + clock.HourOfDay;
             RoutineWhereabouts w = _itinerary.Resolve(now, ctx);
             Whereabouts = w;
+            RegionPassageDef cameOver = _transitOver;
+            _transitOver = w.InTransit ? w.Passage : null;
 
             bool away = !IsPresentIn(w, RegionHere);
             bool onCrossing = !away && w.HasPosition;
             if (away != _away || onCrossing != _onCrossing)
             {
+                // Stepping ashore here from a passage seen in transit last frame: kept out of sight while the
+                // camera is looking at them (ApplyShelter), so nobody is drawn out of nothing at a landing. A
+                // region that switches on with them already ashore shows them as they are, as it shows everyone.
+                _ashoreUnseen = _away && !away && !onCrossing && cameOver != null && cameOver.ArriveOutOfSight;
+                _ashoreMargin = _ashoreUnseen ? cameOver.OutOfSightMarginMetres : 0f;
                 _away = away;
                 _onCrossing = onCrossing;
                 _nextShelterCheck = 0f;          // show or hide on THIS frame, not a quarter second late
@@ -714,6 +728,18 @@ namespace HiddenHarbours.World
             bool visible = interior == null
                 ? RoutinePlan.IsVisible(shelter, true)
                 : RoutinePlan.IsVisible(shelter, interior.IsInside, storey, interior.Level);
+
+            // ⭐ STEPPED ASHORE UNSEEN (RegionPassageDef.ArriveOutOfSight). Just off an off-stage passage and still
+            // where the camera is looking: not drawn yet. Drawn from the first read their walk has taken them out
+            // of the view, or in through a door (whose own reveal rule then decides, as for anybody indoors).
+            // Where they are is the clock's answer throughout; only the drawing waits.
+            if (_ashoreUnseen)
+            {
+                if (shelter != RoutineShelter.Outdoors || !ArrivalSight.SeenNow(transform.position, _ashoreMargin))
+                    _ashoreUnseen = false;
+                else
+                    visible = false;
+            }
 
             if (_renderer != null && _renderer.enabled != visible) _renderer.enabled = visible;
             if (_talkable != null && _talkable.enabled != visible) _talkable.enabled = visible;

@@ -1,0 +1,95 @@
+{
+  "title": "Small Hours",
+  "verse": "D",
+  "tempo_quarter": 76,
+  "pulse": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 12,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368
+  ],
+  "loop_end_exclusive": null,
+  "files": {
+    "sting_new_day": {
+      "frames": 224640,
+      "seconds": 4.68,
+      "LUFS_I": -16.31,
+      "peak_dBFS": -6.0,
+      "true_peak_dBTP": -6.0,
+      "start_bar": 1,
+      "trimmed_frames": 2,
+      "musical_key": "D major",
+      "first_frame_nonzero": true
+    },
+    "sting_sleep": {
+      "frames": 236160,
+      "seconds": 4.92,
+      "LUFS_I": -18.57,
+      "peak_dBFS": -6.0,
+      "true_peak_dBTP": -6.0,
+      "start_bar": 3,
+      "trimmed_frames": 1,
+      "musical_key": "D major",
+      "first_frame_nonzero": true
+    },
+    "sting_home": {
+      "frames": 144000,
+      "seconds": 3.0,
+      "LUFS_I": -16.52,
+      "peak_dBFS": -6.0,
+      "true_peak_dBTP": -5.99,
+      "start_bar": 5,
+      "trimmed_frames": 7,
+      "musical_key": "D major",
+      "first_frame_nonzero": true
+    },
+    "sting_big_catch": {
+      "frames": 144000,
+      "seconds": 3.0,
+      "LUFS_I": -16.42,
+      "peak_dBFS": -6.0,
+      "true_peak_dBTP": -6.0,
+      "start_bar": 7,
+      "trimmed_frames": 3,
+      "musical_key": "D major",
+      "first_frame_nonzero": true
+    },
+    "sting_weather_turns": {
+      "frames": 184320,
+      "seconds": 3.84,
+      "LUFS_I": -18.88,
+      "peak_dBFS": -6.6,
+      "true_peak_dBTP": -6.59,
+      "start_bar": 9,
+      "trimmed_frames": 1,
+      "musical_key": "B minor",
+      "first_frame_nonzero": true
+    },
+    "sting_done": {
+      "frames": 88320,
+      "seconds": 1.84,
+      "LUFS_I": -16.2,
+      "peak_dBFS": -6.4,
+      "true_peak_dBTP": -6.4,
+      "start_bar": 11,
+      "trimmed_frames": 2,
+      "musical_key": "D major",
+      "first_frame_nonzero": true
+    }
+  },
+  "local_samples": 51
+}

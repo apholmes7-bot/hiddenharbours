@@ -9,6 +9,21 @@ namespace HiddenHarbours.Audio
     /// </summary>
     public static class VenueMusicLogic
     {
+        /// <summary>True when <paramref name="hour"/> lies in [from, until), over midnight when until is
+        /// earlier. Equal ends are an empty window.</summary>
+        public static bool InHours(float hour, float fromHour, float untilHour)
+        {
+            float h = RegionThemeLogic.WrapHour(hour);
+            float from = RegionThemeLogic.WrapHour(fromHour), until = RegionThemeLogic.WrapHour(untilHour);
+            return from <= until ? h >= from && h < until : h >= from || h < until;
+        }
+
+        /// <summary>True when the def lets its loop play at <paramref name="hour"/>: always for a def with no
+        /// hours, and always when the hour is unknown (NaN: no clock), as before the hours existed.</summary>
+        public static bool PlaysAt(VenueMusicDef def, float hour)
+            => def != null && (!def.PlaysOnlyInHours || float.IsNaN(hour)
+                               || InHours(hour, def.PlaysFromHour, def.PlaysUntilHour));
+
         /// <summary>1 out to <paramref name="fullMetres"/>, 0 from <paramref name="audibleMetres"/>, smooth
         /// between. With the two equal (or crossed) it is a hard edge at <paramref name="fullMetres"/>.</summary>
         public static float DistanceFalloff(float distance, float fullMetres, float audibleMetres)

@@ -145,6 +145,27 @@ namespace HiddenHarbours.Audio
         private RegionThemePlayer[] _regionThemes = new RegionThemePlayer[0];   // one per RegionThemeDef (St Peters village)
         private Vector2 _boardedAt;     // where the listener was when the player last stepped aboard (the theme's under-way distance)
 
+        // ---- the rest of the score (title, places, sea, stingers) --------------------------------
+        private RegionThemePlayer _title;                                  // the title screen's loop
+        private RegionThemePlayer[] _places = new RegionThemePlayer[0];   // one per place tune (home, light station, store)
+        private ScoreThemeDef[] _placeDefs = new ScoreThemeDef[0];
+        private SeaThemePlayer _sea;                                       // calm, breeze and rough on one clock
+        private StingerSetDef _stingers;
+        private AudioSource _stinger;                                      // the stingers' one-shot voice (music bus)
+        private MusicLead _lead;                                           // the one tune that leads now
+        private int _leadIndex;                                            // which place or region theme leads
+        private ThemeHandOver _enter;                                      // how the incoming tune starts (one frame)
+        private bool _handOverPending;                                     // the outgoing tune waits for the incoming one's bar line
+        private double _holdUntilDsp;                                      // ...which is this audio-clock time
+        private float _releaseSeconds;                                     // ...and then releases over this (0 = its own fade)
+        private string _regionId;                                          // the region read this frame (the stingers reuse it)
+        private double _lastStinger = double.NegativeInfinity;            // unscaled time the last stinger played
+        private double _tripStartGameSeconds;                              // the game clock when the player last stepped aboard
+        private bool _tripWentOut;                                         // this trip went the home stinger's distance out
+        private int _weatherBand = -1;                                     // the sea's band at the last sample (-1: none yet)
+        private double _lastWeatherSting = double.NegativeInfinity;       // unscaled time the weather stinger last played
+        private SleepPhase _sleepPhase;                                    // the last sleep phase heard
+
         // ---- lifecycle ----------------------------------------------------------------------
 
         private void Awake()
@@ -161,6 +182,7 @@ namespace HiddenHarbours.Audio
             BuildSources();
             BuildVenueMusic();
             BuildRegionThemes();
+            BuildScore();
             ApplyMix();
         }
 
@@ -230,6 +252,8 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<ActiveBoatChanged>(OnActiveBoatChanged);
             EventBus.Subscribe<JuiceMomentCue>(OnMoment);
             EventBus.Subscribe<OarBladeWater>(OnOarBladeWater);
+            EventBus.Subscribe<SleepFlowChanged>(OnSleepFlowChanged);
+            EventBus.Subscribe<SleepReachedMorning>(OnSleepReachedMorning);
             _subscribed = true;
         }
 
@@ -242,6 +266,8 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<ActiveBoatChanged>(OnActiveBoatChanged);
             EventBus.Unsubscribe<JuiceMomentCue>(OnMoment);
             EventBus.Unsubscribe<OarBladeWater>(OnOarBladeWater);
+            EventBus.Unsubscribe<SleepFlowChanged>(OnSleepFlowChanged);
+            EventBus.Unsubscribe<SleepReachedMorning>(OnSleepReachedMorning);
             _subscribed = false;
         }
 
@@ -294,6 +320,7 @@ namespace HiddenHarbours.Audio
                 _tellActive = false;
                 _seaState01 = 0f;
                 _hasFogClockSample = false;
+                _weatherBand = -1;
                 return;
             }
 
@@ -302,6 +329,7 @@ namespace HiddenHarbours.Audio
             _tellActive = AudioDirectorLogic.TellActive(wind, _tellActive);
             _tell01 = _tellActive ? AudioDirectorLogic.WindTell01(wind) : 0f;
             _seaState01 = sample.SeaState01;
+            HearTheWeather();
 
             var clock = GameServices.Clock;
             if (clock != null)
@@ -364,6 +392,7 @@ namespace HiddenHarbours.Audio
 
             if (_tell  != null) _tell.volume  = amb * _tell01;                       // the warning itself rises
             if (_cue   != null) _cue.volume   = _sfxVolume * _masterVolume;          // one-shots at sfx volume
+            if (_stinger != null) _stinger.volume = _musicVolume * _masterVolume;   // the score's stingers ride the music fader
             // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
             if (_music != null)
                 _music.volume = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck) * SongBusYieldGain();
@@ -397,12 +426,14 @@ namespace HiddenHarbours.Audio
             float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck);
             float wall = WallFrame.DeltaSeconds;
             float capture = Time.captureDeltaTime;
+            var clock = GameServices.Clock;
+            float hour = clock != null ? clock.HourOfDay : float.NaN;   // a venue with hours plays only inside them
             for (int i = 0; i < _venueMusic.Length; i++)
             {
                 var player = _venueMusic[i];
                 IMusicVenue venue = MusicVenues.Find(player.Def.VenueId);
                 Vector2 listener = ListenerPosition(venue != null ? venue.Position : Vector2.zero);
-                player.Tick(venue, listener, wall, capture, bus);
+                player.Tick(venue, listener, wall, capture, bus, hour);
                 float yieldBy = player.Presence * player.Def.SongBusYield;
                 if (yieldBy > _songBusYield) _songBusYield = yieldBy;
                 // The published clock follows the venue that is playing, when there are several.
@@ -434,40 +465,270 @@ namespace HiddenHarbours.Audio
             }
         }
 
+        /// <summary>The Resources folder every <see cref="ScoreThemeDef"/> and the <see cref="StingerSetDef"/> live in.</summary>
+        public const string ScoreMusicFolder = "ScoreMusic";
+
+        /// <summary>The rest of the score from Resources/ScoreMusic: the title loop and each place tune on two
+        /// voices (one carries the mix, the other takes the next at a bar line), the sea on one voice per mix,
+        /// and one voice for the stingers.</summary>
+        private void BuildScore()
+        {
+            var defs = Resources.LoadAll<ScoreThemeDef>(ScoreMusicFolder);
+            System.Array.Sort(defs, (a, b) => string.CompareOrdinal(a.Id, b.Id));   // a stable order (first place wins)
+            int places = 0;
+            foreach (var d in defs) if (d.Role == ScoreRole.Place) places++;
+            _places = new RegionThemePlayer[places];
+            _placeDefs = new ScoreThemeDef[places];
+            int p = 0;
+            foreach (var d in defs)
+            {
+                switch (d.Role)
+                {
+                    case ScoreRole.Title when _title == null:
+                        _title = new RegionThemePlayer(d, Voice(d.Id + " A"), Voice(d.Id + " B"));
+                        break;
+                    case ScoreRole.Place:
+                        _placeDefs[p] = d;
+                        _places[p++] = new RegionThemePlayer(d, Voice(d.Id + " A"), Voice(d.Id + " B"));
+                        break;
+                    case ScoreRole.Sea when _sea == null:
+                        int n = d.Mixes != null ? d.Mixes.Length : 0;
+                        var voices = new IThemeVoice[n];
+                        for (int i = 0; i < n; i++) voices[i] = Voice(d.Id + " " + i);
+                        _sea = new SeaThemePlayer(d, voices);
+                        break;
+                }
+            }
+            var sets = Resources.LoadAll<StingerSetDef>(ScoreMusicFolder);
+            System.Array.Sort(sets, (a, b) => string.CompareOrdinal(a.Id, b.Id));
+            _stingers = sets.Length > 0 ? sets[0] : null;
+            if (_stingers != null) _stinger = MakeSource("Stinger", null, loop: false, play: false);
+        }
+
+        private IThemeVoice Voice(string name) => new AudioSourceThemeVoice(MakeSource("Score " + name, null, loop: true, play: false));
+
+        /// <summary>
+        /// Every theme, once a frame, ONE tune at a time: the title on the title screen; else the place the
+        /// player is in (home, light station, store); else the sea on the water; else the region's outdoor theme
+        /// (the village, under a roof at its indoor level, giving way to the tavern's band as before). When the
+        /// lead moves between two playing tunes the incoming one starts on its own next bar line and the
+        /// outgoing one holds to that bar line, then releases: over the place's short release at a doorway,
+        /// over its own fade between the village and the sea.
+        /// </summary>
         private void TickRegionThemes()
         {
-            if (_regionThemes.Length == 0) return;
+            if (_regionThemes.Length == 0 && _title == null && _places.Length == 0 && _sea == null) return;
             var clock = GameServices.Clock;
             DaylightHours hours = DaylightHours.Shared;   // the same sunrise and sunset the lighting reads
             bool onBoat = AudioDirectorLogic.IsOnBoat(_mode);
             float fromBoarding = onBoat ? Vector2.Distance(ListenerPosition(_boardedAt), _boardedAt) : 0f;
+            if (onBoat && _stingers != null && fromBoarding >= _stingers.HomeMinDistanceMetres) _tripWentOut = true;
             float venueYield = _songBusYield;   // the venues' take-over, before the themes add their own yield
+            _regionId = GameServices.CurrentRegionId;
+            bool indoors = PlayerStorey.Indoors;
+            bool atTitle = ShellFlow.AtTitle;
+            float hour = clock != null ? clock.HourOfDay : 0f;
+            float sunrise = hours != null ? hours.SunriseHour : DaylightHours.DefaultSunriseHour;
+            float sunset = hours != null ? hours.SunsetHour : DaylightHours.DefaultSunsetHour;
+            double dsp = AudioSettings.dspTime;
+            float dt = WallFrame.DeltaSeconds;
+            float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck);
 
-            var frame = new RegionThemeFrame
+            // Who leads.
+            int place = -1;
+            if (!atTitle && clock != null && _places.Length > 0)
             {
-                Indoors = PlayerStorey.Indoors,
-                VenueYield = venueYield,
-                Hour = clock != null ? clock.HourOfDay : 0f,
-                SunriseHour = hours != null ? hours.SunriseHour : DaylightHours.DefaultSunriseHour,
-                SunsetHour = hours != null ? hours.SunsetHour : DaylightHours.DefaultSunsetHour,
-                DspNow = AudioSettings.dspTime,
-                DeltaSeconds = WallFrame.DeltaSeconds,
-                MusicBus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck),
-            };
+                Vector2 feet = PlayerFeet();
+                for (int i = 0; i < _placeDefs.Length && place < 0; i++)
+                {
+                    var d = _placeDefs[i];
+                    if (ScoreThemeLogic.PlaceWanted(_regionId, d.RegionId, d.Areas, d.IndoorsOnly, onBoat, indoors, feet)) place = i;
+                }
+            }
+            bool atSea = !atTitle && clock != null && _sea != null
+                         && ScoreThemeLogic.AtSea(onBoat, fromBoarding, _sea.Def.UnderWayMetres, _regionId, _sea.Def.OpenWaterRegionIds);
+            int village = -1;
+            for (int i = 0; i < _regionThemes.Length && village < 0 && clock != null; i++)
+            {
+                var d = _regionThemes[i].Def;
+                if (RegionThemeLogic.Wanted(_regionId, d.RegionId, onBoat, fromBoarding, d.UnderWayMetres)) village = i;
+            }
+            MusicLead lead = ScoreThemeLogic.PickLead(atTitle, _title != null, place >= 0, atSea, village >= 0);
+            int leadIndex = lead == MusicLead.Place ? place : lead == MusicLead.Village ? village : 0;
+            if (lead != _lead || leadIndex != _leadIndex)
+            {
+                bool onBar = ScoreThemeLogic.OnBar(_lead, lead);
+                bool atFull = ScoreThemeLogic.AtFull(_lead, lead);
+                _enter = new ThemeHandOver { EnterAtBar = onBar, EnterAtFull = atFull };
+                _handOverPending = onBar;
+                _holdUntilDsp = 0d;
+                _releaseSeconds = atFull ? PlaceRelease(_lead, _leadIndex, lead, leadIndex) : 0f;
+                _lead = lead;
+                _leadIndex = leadIndex;
+            }
+
+            // The incoming tune first, so the ones giving way know its bar line.
+            TickTheme(lead, leadIndex, true, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+            _enter = default;
+            _handOverPending = false;   // a lead that was still sounding (coming back) needs no hold
+            if (_title != null && !(lead == MusicLead.Title))
+                TickTheme(MusicLead.Title, 0, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+            for (int i = 0; i < _places.Length; i++)
+                if (!(lead == MusicLead.Place && leadIndex == i))
+                    TickTheme(MusicLead.Place, i, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+            if (_sea != null && lead != MusicLead.Sea)
+                TickTheme(MusicLead.Sea, 0, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
             for (int i = 0; i < _regionThemes.Length; i++)
+                if (!(lead == MusicLead.Village && leadIndex == i))
+                    TickTheme(MusicLead.Village, i, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+        }
+
+        /// <summary>One theme's frame. <paramref name="leads"/> is whether it is the one tune wanted now.</summary>
+        private void TickTheme(MusicLead which, int index, bool leads, double dsp, float dt, float bus, float hour,
+                               float sunrise, float sunset, bool indoors, float venueYield)
+        {
+            ThemeHandOver handOver = leads
+                ? _enter
+                : new ThemeHandOver { HoldUntilDsp = _holdUntilDsp, ReleaseSeconds = _releaseSeconds };
+            bool wasPlaying = false, nowPlaying = false;
+            double entry = 0d;
+            switch (which)
             {
-                var player = _regionThemes[i];
-                frame.Wanted = clock != null && RegionThemeLogic.Wanted(GameServices.CurrentRegionId, player.Def.RegionId,
-                                                                        onBoat, fromBoarding, player.Def.UnderWayMetres);
-                player.Tick(in frame);
-                float yieldBy = player.Audible * player.Def.SongBusYield;
-                if (yieldBy > _songBusYield) _songBusYield = yieldBy;
+                case MusicLead.Title:
+                    if (_title == null) return;
+                    wasPlaying = _title.Playing;
+                    var title = (ScoreThemeDef)_title.Music;
+                    _title.Tick(new ThemeFrame { Wanted = leads, State = 0, DspNow = dsp, DeltaSeconds = dt, MusicBus = bus,
+                                                 Volume = title.Volume, HandOver = handOver });
+                    nowPlaying = _title.Playing; entry = _title.EntryDsp;
+                    YieldSongBus(_title.Audible);
+                    break;
+                case MusicLead.Place:
+                    var place = _places[index];
+                    var def = _placeDefs[index];
+                    wasPlaying = place.Playing;
+                    place.Tick(new ThemeFrame { Wanted = leads, State = ScoreThemeLogic.PlaceState(def, hour, sunrise, sunset),
+                                                DspNow = dsp, DeltaSeconds = dt, MusicBus = bus, Volume = def.Volume,
+                                                HandOver = handOver });
+                    nowPlaying = place.Playing; entry = place.EntryDsp;
+                    YieldSongBus(place.Audible);
+                    break;
+                case MusicLead.Sea:
+                    if (_sea == null) return;
+                    wasPlaying = _sea.Playing;
+                    _sea.Tick(new SeaThemeFrame { Wanted = leads, SeaState01 = _seaState01, DspNow = dsp, DeltaSeconds = dt,
+                                                  MusicBus = bus, HandOver = handOver });
+                    nowPlaying = _sea.Playing; entry = _sea.EntryDsp;
+                    YieldSongBus(_sea.Audible);
+                    break;
+                case MusicLead.Village:
+                    var theme = _regionThemes[index];
+                    wasPlaying = theme.Playing;
+                    theme.Tick(new RegionThemeFrame
+                    {
+                        Wanted = leads, Indoors = indoors, VenueYield = venueYield, Hour = hour, SunriseHour = sunrise,
+                        SunsetHour = sunset, DspNow = dsp, DeltaSeconds = dt, MusicBus = bus, HandOver = handOver,
+                    });
+                    nowPlaying = theme.Playing; entry = theme.EntryDsp;
+                    YieldSongBus(theme.Audible * theme.Def.SongBusYield);
+                    break;
+                default:
+                    return;
+            }
+            // The incoming tune has just been scheduled on its bar line: the outgoing ones hold to it.
+            if (leads && _handOverPending && !wasPlaying && nowPlaying)
+            {
+                _holdUntilDsp = entry;
+                _handOverPending = false;
             }
         }
 
+        /// <summary>The release at a doorway: the place tune's own (the incoming one's when both are places).</summary>
+        private float PlaceRelease(MusicLead from, int fromIndex, MusicLead to, int toIndex)
+        {
+            if (to == MusicLead.Place && toIndex >= 0 && toIndex < _placeDefs.Length) return _placeDefs[toIndex].HandOverReleaseSeconds;
+            if (from == MusicLead.Place && fromIndex >= 0 && fromIndex < _placeDefs.Length) return _placeDefs[fromIndex].HandOverReleaseSeconds;
+            return 0f;
+        }
+
+        private void YieldSongBus(float yieldBy)
+        {
+            if (yieldBy > _songBusYield) _songBusYield = yieldBy;
+        }
+
+        /// <summary>Where the player stands (his feet), for the place areas; the listener without a player.</summary>
+        private Vector2 PlayerFeet()
+        {
+            Transform player = GameServices.PlayerTransform;
+            return player != null ? (Vector2)player.position : ListenerPosition(Vector2.zero);
+        }
+
+        /// <summary>The game clock's reading, or 0 with no clock.</summary>
+        private static double GameClockSeconds()
+        {
+            var clock = GameServices.Clock;
+            return clock != null ? clock.TotalSeconds : 0d;
+        }
+
+        // ---- stingers ----------------------------------------------------------------------------
+
+        /// <summary>Plays a stinger once, from its first frame, over the music (never two at once, never at the title).</summary>
+        private void PlayStinger(StingerMoment moment)
+        {
+            if (_stingers == null || _stinger == null || ShellFlow.AtTitle) return;
+            AudioClip clip = _stingers.ClipFor(moment);
+            if (clip == null) return;
+            double now = Time.unscaledTimeAsDouble;
+            if (!ScoreThemeLogic.StingerDue(now, _lastStinger, _stingers.MinGapSeconds)) return;
+            _lastStinger = now;
+            _stinger.PlayOneShot(clip, Mathf.Clamp01(_stingers.Volume));
+        }
+
+        /// <summary>The sea worsening a band (with the sea theme's thresholds) is the weather turning: once per
+        /// turn, then a cool-down. Not while asleep (the night runs fast) and not on the first reading.</summary>
+        private void HearTheWeather()
+        {
+            if (_sea == null) return;
+            int band = ScoreThemeLogic.SeaBand(_seaState01, _weatherBand, _sea.Def);
+            if (ScoreThemeLogic.WeatherTurned(_weatherBand, band) && _stingers != null && !SleepFlow.InProgress)
+            {
+                double now = Time.unscaledTimeAsDouble;
+                if (ScoreThemeLogic.StingerDue(now, _lastWeatherSting, _stingers.WeatherCooldownSeconds))
+                {
+                    _lastWeatherSting = now;
+                    PlayStinger(StingerMoment.WeatherTurns);
+                }
+            }
+            _weatherBand = band;
+        }
+
+        private void OnSleepFlowChanged(SleepFlowChanged e)
+        {
+            if (e.Phase == SleepPhase.Asleep && _sleepPhase != SleepPhase.Asleep) PlayStinger(StingerMoment.Sleep);
+            _sleepPhase = e.Phase;
+        }
+
+        private void OnSleepReachedMorning(SleepReachedMorning e) => PlayStinger(StingerMoment.NewDay);
+
         // ---- events -------------------------------------------------------------------------
 
-        private void OnFishCaught(FishCaught e) => PlayCue(AudioDirectorLogic.CueFor(AudioMoment.FishLanded));
+        private void OnFishCaught(FishCaught e)
+        {
+            // A big fish (near the top of its species' weight range) gets the score's stinger INSTEAD of the
+            // ordinary catch sting, and that haul's other animals stay quiet for the sting's own gap.
+            if (_stingers != null && _stingers.BigCatch != null && !ShellFlow.AtTitle)
+            {
+                IFishSizeFacts sizes = GameServices.FishSizes;
+                if (sizes != null && sizes.TryWeightRangeKg(e.Item.SpeciesId, out float minKg, out float maxKg)
+                    && ScoreThemeLogic.BigCatch(e.Item.WeightKg, minKg, maxKg, _stingers.BigCatchFromWeightFraction))
+                {
+                    PlayStinger(StingerMoment.BigCatch);
+                    _lastCatchSting = Time.unscaledTimeAsDouble;
+                    return;
+                }
+            }
+            PlayCue(AudioDirectorLogic.CueFor(AudioMoment.FishLanded));
+        }
         private void OnCatchSold(CatchSold e)   => PlayCue(AudioDirectorLogic.CueFor(AudioMoment.CatchSold));
         /// <summary>The three moments' slots (juice charter §4.5): landing, dig strike, cast entry. The sale's
         /// cue is NOT keyed here — <c>CatchSold</c> above already plays it.</summary>
@@ -488,12 +749,24 @@ namespace HiddenHarbours.Audio
                 if (!wasOnBoat) _peakTellThisTrip = 0f;
                 // ...and marks the wharf the region theme measures "under way" from.
                 if (!wasOnBoat) _boardedAt = ListenerPosition(_boardedAt);
+                // ...and starts the trip the home stinger is earned by.
+                if (!wasOnBoat)
+                {
+                    _tripStartGameSeconds = GameClockSeconds();
+                    _tripWentOut = false;
+                }
             }
             else if (wasOnBoat)
             {
+                // Back ashore at home after a real trip: the score's home stinger, once per trip, in place of
+                // the warmth below. The region is the one the themes read this frame.
+                bool home = _stingers != null && ScoreThemeLogic.HomeDue(_regionId, _stingers.HomeRegionId,
+                    GameClockSeconds() - _tripStartGameSeconds, _stingers.HomeMinTripGameMinutes, _tripWentOut);
+                _tripWentOut = false;
+                if (home) PlayStinger(StingerMoment.Home);
                 // Coming ashore = "made it home" — but only EARNED if the sea had become a worry this
                 // trip (a flat-calm hop ends quietly; charter guardrail "warmth is earned, not constant").
-                if (AudioDirectorLogic.HomeWarmthOnAshore(_peakTellThisTrip))
+                else if (AudioDirectorLogic.HomeWarmthOnAshore(_peakTellThisTrip))
                     PlayCue(AudioDirectorLogic.CueFor(AudioMoment.CameAshore));
                 _peakTellThisTrip = 0f;
             }

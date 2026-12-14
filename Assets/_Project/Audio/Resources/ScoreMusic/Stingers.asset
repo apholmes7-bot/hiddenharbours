@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ae4663d6b6e640a36952d9d5b97dd, type: 3}
+  m_Name: Stingers
+  m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.StingerSetDef
+  Id: music.stingers
+  NewDay: {fileID: 8300000, guid: 0f6f29d5a29a00b4a9d07282b0a5aa0d, type: 3}
+  Sleep: {fileID: 8300000, guid: 2fe8878668f9dab42856848d97c5eb80, type: 3}
+  Home: {fileID: 8300000, guid: 28fbaad1dc97b9242a8b83fb9e822489, type: 3}
+  BigCatch: {fileID: 8300000, guid: 94355fbc6fb3e3b479475846fbafca2a, type: 3}
+  WeatherTurns: {fileID: 8300000, guid: 664198765a15c344fbd8a5908374d381, type: 3}
+  Done: {fileID: 8300000, guid: 514f77c1f2b4fa34dbe569e6673bddf0, type: 3}
+  Volume: 0.7
+  MinGapSeconds: 3
+  HomeRegionId: region.st_peters
+  HomeMinTripGameMinutes: 30
+  HomeMinDistanceMetres: 40
+  BigCatchFromWeightFraction: 0.85
+  WeatherCooldownSeconds: 300

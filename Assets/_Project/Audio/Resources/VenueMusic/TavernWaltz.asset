@@ -15,6 +15,9 @@ MonoBehaviour:
   Id: music.tavern_waltz
   VenueId: tavern.st_peters
   Loop: {fileID: 8300000, guid: 243d0fab80b3491da21bbf3cca82805e, type: 3}
+  PlaysOnlyInHours: 1
+  PlaysFromHour: 21.5
+  PlaysUntilHour: 23
   Bpm: 66
   BeatsPerBar: 3
   LoopBeats: 48

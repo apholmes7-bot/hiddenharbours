@@ -1,0 +1,61 @@
+{
+  "title": "First Light",
+  "verse": "C",
+  "tempo_quarter": 76,
+  "pulse": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 26,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368,
+    1818947,
+    1970526,
+    2122105,
+    2273684,
+    2425263,
+    2576842,
+    2728421,
+    2880000,
+    3031579,
+    3183158,
+    3334737,
+    3486316,
+    3637895,
+    3789474
+  ],
+  "loop_end_exclusive": null,
+  "files": {
+    "title_full": {
+      "frames": 3873095,
+      "seconds": 80.68947916666667,
+      "LUFS_I": -20.0,
+      "peak_dBFS": -7.255,
+      "true_peak_dBTP": -7.25,
+      "bars": 26,
+      "loop_end_exclusive": null
+    },
+    "title_loop": {
+      "frames": 3637895,
+      "seconds": 75.78947916666667,
+      "LUFS_I": -20.05,
+      "peak_dBFS": -7.255,
+      "true_peak_dBTP": -7.25,
+      "bars": 24,
+      "loop_end_exclusive": 3637895
+    }
+  },
+  "local_samples": 88
+}

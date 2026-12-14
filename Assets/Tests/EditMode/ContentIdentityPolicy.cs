@@ -52,6 +52,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.WaterTypeDef", new[] { "water" } },
             { "HiddenHarbours.Audio.AudioClipSetDef", new[] { "audio" } },
             { "HiddenHarbours.Audio.RegionThemeDef", new[] { "music" } },
+            { "HiddenHarbours.Audio.ScoreThemeDef", new[] { "music" } },
+            { "HiddenHarbours.Audio.StingerSetDef", new[] { "music" } },
             { "HiddenHarbours.Audio.VenueMusicDef", new[] { "music" } },
             { "HiddenHarbours.Boats.AmbientFleetDef", new[] { "fleet" } },
             { "HiddenHarbours.Boats.BoatDeckDef", new[] { "deck" } },

@@ -30,32 +30,46 @@ namespace HiddenHarbours.Audio.Editor
         // Vorbis quality (0..1): the tavern waltz's setting, transparent for this music.
         private const float Quality = 0.7f;
 
+        /// <summary>Where the rest of the score lives (sea, title, stingers and the place tunes, one folder per
+        /// piece). The same import as the region themes, except the stingers (see <see cref="StingersFolder"/>).</summary>
+        public const string ScoreFolder = "Assets/_Project/Audio/Music/Score";
+
+        /// <summary>The stingers: a few seconds each, played on a moment, so they are held compressed in memory
+        /// and preloaded (a stream would open late), never streamed.</summary>
+        public const string StingersFolder = ScoreFolder + "/Stingers";
+
         private void OnPreprocessAudio()
         {
-            if (!assetPath.StartsWith(ThemesFolder + "/", StringComparison.Ordinal)) return;
-            Apply((AudioImporter)assetImporter);
+            if (assetPath.StartsWith(StingersFolder + "/", StringComparison.Ordinal))
+                Apply((AudioImporter)assetImporter, stream: false);
+            else if (assetPath.StartsWith(ThemesFolder + "/", StringComparison.Ordinal)
+                     || assetPath.StartsWith(ScoreFolder + "/", StringComparison.Ordinal))
+                Apply((AudioImporter)assetImporter, stream: true);
         }
 
         /// <summary>Sets the theme import on <paramref name="importer"/>; true if anything changed. Not forced
-        /// to mono, so no normalisation runs (Unity normalises only a downmix): the masters' levels are kept.</summary>
-        private static bool Apply(AudioImporter importer)
+        /// to mono, so no normalisation runs (Unity normalises only a downmix): the masters' levels are kept.
+        /// <paramref name="stream"/> false is a short cue: compressed in memory and preloaded.</summary>
+        internal static bool Apply(AudioImporter importer, bool stream = true)
         {
             var before = importer.defaultSampleSettings;
-            bool changed = importer.forceToMono || importer.ambisonic || !importer.loadInBackground
-                || before.loadType != AudioClipLoadType.Streaming
+            var load = stream ? AudioClipLoadType.Streaming : AudioClipLoadType.CompressedInMemory;
+            bool preload = !stream;
+            bool changed = importer.forceToMono || importer.ambisonic || importer.loadInBackground != stream
+                || before.loadType != load
                 || before.compressionFormat != AudioCompressionFormat.Vorbis
                 || !Mathf.Approximately(before.quality, Quality)
                 || before.sampleRateSetting != AudioSampleRateSetting.PreserveSampleRate
-                || before.preloadAudioData;
+                || before.preloadAudioData != preload;
             importer.forceToMono = false;
             importer.ambisonic = false;
-            importer.loadInBackground = true;
+            importer.loadInBackground = stream;
             var s = before;
-            s.loadType = AudioClipLoadType.Streaming;
+            s.loadType = load;
             s.compressionFormat = AudioCompressionFormat.Vorbis;
             s.quality = Quality;
             s.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
-            s.preloadAudioData = false;
+            s.preloadAudioData = preload;
             importer.defaultSampleSettings = s;
             // The serialized normalise and 3D flags have no public setter: cleared here so the meta says what
             // the clip is (stereo, never normalised, played 2D), like the tavern waltz's.
