@@ -264,6 +264,30 @@ namespace HiddenHarbours.World
                     continue;
                 }
 
+                // INSIDE ONE HOUSE, BOTH ON THE GROUND FLOOR, AND A WAY ACROSS THE ROOM IS GIVEN: walked across
+                // the room by that way, never out of the front door and back in (the tavern keeper, from behind the
+                // bar to the hearth and back). Out of the first place by its own way, backwards, then in to the
+                // second by its way. Two places in one house with no way given keep the walk they always had.
+                if (!fromUp && !toUp && station[from].Indoors && station[i].Indoors &&
+                    !station[from].OutOfSight && !station[i].OutOfSight &&
+                    ReferenceEquals(station[from].Interior, station[i].Interior) &&
+                    (HasInsideWay(station[from]) || HasInsideWay(station[i])))
+                {
+                    int roomSlice = waypoints.Count;
+                    routeStart[i] = roomSlice;
+                    Append(waypoints, roomSlice, station[from].Position);
+                    Vector2[] outOf = station[from].InsideWay;
+                    if (outOf != null)
+                        for (int k = outOf.Length - 1; k >= 0; k--) Append(waypoints, roomSlice, outOf[k]);
+                    Vector2[] into = station[i].InsideWay;
+                    if (into != null)
+                        for (int k = 0; k < into.Length; k++) Append(waypoints, roomSlice, into[k]);
+                    Append(waypoints, roomSlice, station[i].Position);
+                    routeCount[i] = waypoints.Count - roomSlice;
+                    enterOverride[i] = 0f;   // inside the house the whole way
+                    continue;
+                }
+
                 // ALONG ONE STRAND: two places on the same stretch of beach are walked straight between.
                 // Going back up to the lane and down again to move ten metres along the sand would be the
                 // lane tree answering a question nobody asked it.
@@ -462,6 +486,9 @@ namespace HiddenHarbours.World
             Append(waypoints, slice, s.StairHead);
             stairTo = SliceLength(waypoints, slice);
         }
+
+        /// <summary>True when a ground-floor station names a way across its room.</summary>
+        static bool HasInsideWay(in RoutineStationEntry s) => s.InsideWay != null && s.InsideWay.Length > 0;
 
         /// <summary>The walked length of this route so far (from <paramref name="slice"/> to the last point
         /// appended). Build time only.</summary>

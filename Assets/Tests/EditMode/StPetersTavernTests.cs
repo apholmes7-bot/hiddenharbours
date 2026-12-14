@@ -133,9 +133,13 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheKeeperGoesBehindTheBarAtOpening_AndNotBefore()
         {
-            RoutineEntry bar = Hubert().Entries.Single(e => e.StationId == StPetersRoutines.StationTavernKeeper);
+            // His first block at work (he comes back to the bar after each turn at the hearth).
+            RoutineEntry bar = Hubert().Entries.Where(e => e.StationId == StPetersRoutines.StationTavernKeeper)
+                                       .OrderBy(e => e.StartHour).First();
             Assert.That(bar.StartHour, Is.EqualTo(Def().OpensHour), "behind the bar when the door opens");
             Assert.That(bar.Activity, Is.EqualTo(RoutineActivity.Work));
+            Assert.That(Hubert().Entries.Where(e => System.Array.IndexOf(StPetersRoutines.TavernKeeperWorkStationIds, e.StationId) >= 0)
+                                .All(e => e.StartHour >= Def().OpensHour), Is.True, "none of his work begins before he opens");
         }
 
         [TestCase(1f)] [TestCase(4f)] [TestCase(8.5f)]

@@ -88,7 +88,8 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (RoutineEntry e in r.Entries)
                 {
                     if (System.Array.IndexOf(StPetersRoutines.TavernStationIds, e.StationId) < 0) continue;
-                    if (e.StationId == StPetersRoutines.StationTavernKeeper || e.StartHour < 17f) continue;
+                    // The keeper's work (behind the bar, and his turns at the hearth) is not an appointment.
+                    if (System.Array.IndexOf(StPetersRoutines.TavernKeeperWorkStationIds, e.StationId) >= 0 || e.StartHour < 17f) continue;
                     evening++;
                     Assert.That(e.ArriveByStartHour, Is.True, $"{r.Id} at {e.StartHour} is not an appointment");
                     if (e.Doing is NpcSeatedActivityDef) sat++;

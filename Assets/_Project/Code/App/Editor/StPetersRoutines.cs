@@ -958,19 +958,27 @@ namespace HiddenHarbours.App.Editor
         public const string StationTavernFlatKitchen = P + "tavern_flat_kitchen";
         public const string StationTavernFlatArmchair = P + "tavern_flat_armchair";
 
+        // The keeper's other place of work while the bar is open: the barroom's hearth, on its west wall, where he
+        // goes now and then to tend the fire and comes back to the bar.
+        public const string StationTavernHearth = P + "tavern_hearth";
+
         /// <summary>The keeper's three places upstairs in the flat (storey 1).</summary>
         public static readonly string[] TavernFlatStationIds =
             { StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair };
 
         /// <summary>The tavern's stations, in the order <see cref="StPetersTavern.AllStations"/> lays them: the
-        /// seats, then the keeper's places (behind the bar, the stair foot, then his three upstairs).</summary>
+        /// seats, then the keeper's places (behind the bar, the stair foot, his three upstairs, then the hearth).</summary>
         public static readonly string[] TavernStationIds =
         {
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
+            StationTavernHearth,
         };
+
+        /// <summary>The keeper's places of work while the bar is open: behind the bar, and the hearth he tends.</summary>
+        public static readonly string[] TavernKeeperWorkStationIds = { StationTavernKeeper, StationTavernHearth };
 
         /// <summary>The six places a villager sits as a customer: the tavern's stations less the keeper's. The
         /// hours rule (nobody sent in while it is shut, one block one seat) is about these; the keeper's day
@@ -1010,6 +1018,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
+            StationTavernHearth,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>

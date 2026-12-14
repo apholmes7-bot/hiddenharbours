@@ -142,10 +142,48 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The way across the barroom from the door to a ground-floor seat, door end first, as offsets
         /// from the ground centre: up the middle (the door is on the centre line) to the aisle, then along it to
         /// under the seat. Null for the keeper's places, which are walked to from behind the bar and the stair.</summary>
-        public static Vector2[] InsideWayOffsets(Seat s) =>
-            s.Level != 0 || !Seats.Any(seat => seat.Id == s.Id)
-                ? null
-                : new[] { new Vector2(0f, AisleY), new Vector2(s.Offset.x, AisleY) };
+        public static Vector2[] InsideWayOffsets(Seat s)
+        {
+            if (s.Level != 0) return null;
+            // A seat, and the hearth: up the middle to the aisle, then along it to under the place.
+            if (Seats.Any(seat => seat.Id == s.Id) || s.Id == StPetersRoutines.StationTavernHearth)
+                return new[] { new Vector2(0f, AisleY), new Vector2(s.Offset.x, AisleY) };
+            // Behind the bar: up to the aisle west of the counter, then north past the counter's west end (between
+            // it and the east booth) to the line he stands on. Walked backwards, it is his way out from behind the
+            // bar into the room (to the hearth); the walk up to his flat goes by the staff door and never uses it.
+            if (s.Id == StPetersRoutines.StationTavernKeeper)
+                return new[] { new Vector2(BehindBarWayX, AisleY), new Vector2(BehindBarWayX, s.Offset.y) };
+            return null;
+        }
+
+        /// <summary>The line the way behind the bar runs north on: half a walker's pass west of the counter's west
+        /// end, so his feet clear it (the east booth stands further west still).</summary>
+        public static float BehindBarWayX =>
+            BarCounterX - BarCounter.FootW * 0.5f - StPetersTavernKit.WalkerPassMetres * 0.5f;
+
+        /// <summary>The counter's column (its row is <see cref="BarCounterY"/>), the keeper's post's column too.</summary>
+        public const float BarCounterX = 1.77f;
+
+        /// <summary>
+        /// <b>The barroom's hearth</b>: the room kit's chimney breast (<c>hearth:true</c> in the barroom's options,
+        /// Interiors.json), drawn in the room picture on the west wall, centred on the room's middle line, with the
+        /// furniture kit's wood box at its foot. The room rig builds it on the model's -Y gable at x 0, 1.7 m wide
+        /// and 0.7 m deep from the wall's inside face (interiorIsoRig.js, the HEARTH block); the tavern's room is
+        /// turned a quarter, so that gable is the west wall and its 1.7 m runs north and south. No prop stands
+        /// there: the fire is the room's own.
+        /// </summary>
+        public const float HearthBreastDepthMetres = 0.7f, HearthBreastWidthMetres = 1.7f;
+
+        /// <summary>The hearth's face, as an x offset from the ground centre: the west wall's inside face plus the
+        /// breast's depth.</summary>
+        public static float HearthFaceX => -(Rooms.OuterHalfWidth - Rooms.WallThickness) + HearthBreastDepthMetres;
+
+        /// <summary>Where the keeper stands to tend the hearth: in front of its face by half a walker's pass (his
+        /// feet clear the stone), on its middle line, facing it (west).</summary>
+        public static Vector2 HearthStandOffset => new Vector2(HearthFaceX + StPetersTavernKit.WalkerPassMetres * 0.5f, 0f);
+
+        /// <summary>Facing the hearth: west (0 north, clockwise).</summary>
+        public const float HearthStandHeading = 270f;
 
         /// <summary>One seat: an offset from the ground centre and the way the sitter faces (0 = north,
         /// clockwise).</summary>
@@ -190,7 +228,7 @@ namespace HiddenHarbours.App.Editor
         /// storey 1: by his bed, at his stove, and in his armchair. Nobody else is sent up there.</summary>
         public static readonly Seat[] Posts =
         {
-            new Seat(StPetersRoutines.StationTavernKeeper, new Vector2(1.77f, 2.05f), 180f,
+            new Seat(StPetersRoutines.StationTavernKeeper, new Vector2(BarCounterX, 2.05f), 180f,
                      "behind the bar, between the counter and the back bar, facing the room"),
             new Seat(StPetersRoutines.StationHomeTavern, new Vector2(5.3f, -1.2f), 0f,
                      "the foot of the stair in the backroom, up to the flat over the barroom"),
@@ -200,6 +238,9 @@ namespace HiddenHarbours.App.Editor
                      "upstairs in the flat, at his own stove on the north wall", level: 1),
             new Seat(StPetersRoutines.StationTavernFlatArmchair, new Vector2(1.9f, -1.55f), 90f,
                      "upstairs in the flat, in the west armchair by the front window", level: 1),
+            // While the bar is open he goes across now and then to tend the barroom's fire, and back.
+            new Seat(StPetersRoutines.StationTavernHearth, HearthStandOffset, HearthStandHeading,
+                     "in front of the barroom's hearth on the west wall, tending the fire"),
         };
 
         /// <summary>The ground floor's way to the stair, from the barroom: the partition's doorway behind the bar
@@ -262,6 +303,9 @@ namespace HiddenHarbours.App.Editor
         {
             /// <summary>The outer walls: 12.04 m along the street, 8.88 m deep.</summary>
             public const float OuterHalfWidth = 6.02f, OuterHalfDepth = 2.8416f;
+            /// <summary>The room kit's outer walls' thickness: the barroom's floor runs from x -5.72 (the west
+            /// wall's inside face).</summary>
+            public const float WallThickness = 0.3f;
             /// <summary>The wall between the barroom (west) and the backroom (east), on the facade's middle
             /// east window's mullion so neither room loses half a window.</summary>
             public const float PartitionX0 = 2.87f, PartitionX1 = 3.17f;
@@ -460,7 +504,7 @@ namespace HiddenHarbours.App.Editor
         {
             // The counter's row is BarCounterY (round 9): far enough from the back shelf to walk behind.
             // ---- the barroom
-            new Piece("bar counter", BarCounter, 4, new Vector2(1.77f, BarCounterY), true),
+            new Piece("bar counter", BarCounter, 4, new Vector2(BarCounterX, BarCounterY), true),
             // The back shelf behind the counter and the two round tables along the back wall (by the stove and at
             // the back) with their four stools are gone: the kit's back bar and two booths stand there instead
             // (StPetersTavernKit.Retired, which takes them out of a stood prefab).

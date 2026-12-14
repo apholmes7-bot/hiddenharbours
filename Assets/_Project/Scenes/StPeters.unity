@@ -89361,6 +89361,9 @@ MonoBehaviour:
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: behind the bar, between the counter and the back bar, facing the room
+    InsideWay:
+    - {x: -6.98, y: 8.6375}
+    - {x: -6.98, y: 10.7375}
   - Id: station.st_peters.home_tavern
     Position: {x: -1.9499998, y: 7.4875}
     StandHeadingDegrees: 0
@@ -89400,6 +89403,15 @@ MonoBehaviour:
     - {x: -4.23, y: 10.9733}
     - {x: -1.9499998, y: 7.723318}
     StairHead: {x: -2.8000002, y: 12.889689}
+  - Id: station.st_peters.tavern_hearth
+    Position: {x: -11.87, y: 8.6875}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: in front of the barroom's hearth on the west wall, tending the fire
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -11.87, y: 8.6375}
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0

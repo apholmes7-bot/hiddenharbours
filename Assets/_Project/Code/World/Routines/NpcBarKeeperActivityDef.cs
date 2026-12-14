@@ -50,11 +50,18 @@ namespace HiddenHarbours.World
                  "0 = with him.")]
         [Min(0)] public int SetDownSortRungs;
 
-        /// <summary>Where a piece he sets down rests: where his clip puts it, on the counter, sorted over it.</summary>
+        [Tooltip("Where a piece he sets down rests. ClipsOwn: where his clip puts it, which is the counter the bar " +
+                 "clips were made for. NoSurfaceInReach: there is no counter in front of him (the hearth's stone " +
+                 "face stands where the clip's counter would), so a piece at rest is not drawn and only the piece " +
+                 "in his hand is.")]
+        public ClipPropSetDown SetDown = ClipPropSetDown.ClipsOwn;
+
+        /// <summary>Where a piece he sets down rests: by default where his clip puts it, on the counter, sorted
+        /// over it; at a station with no counter, nowhere (<see cref="SetDown"/>).</summary>
         public ClipPropSurface Surface => new ClipPropSurface
         {
             SortRungs = SetDownSortRungs,
-            SetDown = ClipPropSetDown.ClipsOwn,
+            SetDown = SetDown,
         };
     }
 }
