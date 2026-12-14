@@ -155,3 +155,15 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
   - Still on rig 10 at St Peters: Marguerite LeBlanc and Alban Doucet (painted over at run time). The skippers
     who keep a boat (Leo Arsenault, Marie Gallant, Yvette Doiron, Ross MacDonald, Alma Boudreau) wait for the
     seated helm and oars states.
+- **Batch 3 (2026-12-14).** Bernadette Pitre, the Nine Mile Creek keeper who visits the St Peters tavern in the
+  evening. Same route, then `BakeAndEnableRig12TavernCli` (since the tavern clips, a new rig 12 villager needs its
+  tavern states switched on, or she stands where she should sit). Plate:
+  `Tests/PlayMode/VillagersRig12Batch3PlatePlayTests.cs` (asked for with `-rig12Batch3Plates <dir>`: Marguerite,
+  Bernadette and Lionel each on their own figure at 21:00 at the game lens and a 3x close, Marguerite on the green
+  at 19:00, and the floor at 22:00; file names carry the rig revision drawn, so a run before and after pairs up).
+  - Asked for with her and still on rig 10, each failing `EveryVillagerMovedToRig12_KeepsItsColours`: Marguerite
+    LeBlanc (her head shows one skin face more on rig 12, 29 against 28, all at the same tone) and Lionel Cormier
+    (rig 12 draws the fisher's stubble, `stub`, in one flat colour where rig 10 shades it over six). Both are also
+    painted over at run time (Marguerite's white apron, Lionel's brown hair).
+  - No villager dances yet: each of the floor's couples needs two rig 12 villagers free at the band's hour, and
+    with only Bernadette moved the three asked for cannot make them.

@@ -157,9 +157,13 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(r.Npc, Is.Not.Null, r.Id + ": nobody to draw");
         }
 
+        /// <summary>The creek's two visitors are audience: neither has a block on the floor. Since rig 12 villager
+        /// batch 3 Bernadette draws the dance clips; Lionel is still on rig 10 and does not, so they cannot make a couple.
+        /// The day both can, this fails: give the couple a block on the floor.</summary>
         [Test]
-        public void BernadetteAndLionel_AreTheCreeksVisitors_AudienceAtTheTavern_AndNeitherCanDance()
+        public void BernadetteAndLionel_AreTheCreeksVisitors_AudienceAtTheTavern_AndNotBothCanDance()
         {
+            var canDance = new List<string>();
             string[] tavern = StPetersRoutines.TavernStationIds;
             var expected = new Dictionary<string, System.Type>
             {
@@ -179,8 +183,7 @@ namespace HiddenHarbours.Tests.EditMode
                             $"{r.Id} uses {visit[0].Doing.GetType().Name}");
                 CharacterSkinDef skin = r.Npc?.Build?.Visual?.Skin;
                 Assert.That(skin, Is.Not.Null, r.Id);
-                Assert.That(spots.Any(s => s.DrawsOn(skin)), Is.False,
-                            $"{r.Id} can draw the dance clips now: give the couple a block on the floor");
+                if (spots.Any(s => s.DrawsOn(skin))) canDance.Add(r.Id);
                 // Through the music, and away with the audience when the band stops: the tavern block is the one
                 // running when the band starts, and the next block leaves the room at the band's own stopping hour,
                 // down to the landing the passage home leaves from.
@@ -195,6 +198,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(passage, Is.Not.Null, r.Id);
                 Assert.That(leave.StationId, Is.EqualTo(passage.LandingIn(StPeters)), r.Id + " does not go down to the boat");
             }
+            Assert.That(canDance.Count, Is.LessThan(expected.Count),
+                        string.Join(" and ", canDance) + " can draw the dance clips now: give the couple a block on the floor");
         }
 
         /// <summary>
