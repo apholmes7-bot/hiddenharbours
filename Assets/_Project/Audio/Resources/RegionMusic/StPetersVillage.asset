@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8296154a42a4bfb45bdb0d81317dfbfc, type: 3}
+  m_Name: StPetersVillage
+  m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.RegionThemeDef
+  Id: music.st_peters_village
+  RegionId: region.st_peters
+  Dawn: {fileID: 8300000, guid: cb3182ca1a23fe14e8b81dd6656779f9, type: 3}
+  Day: {fileID: 8300000, guid: 8c21a0637ec13da4ba6e186fa9f1c57b, type: 3}
+  Dusk: {fileID: 8300000, guid: 4075681126e814443807fcfbc1ff83d6, type: 3}
+  Night: {fileID: 8300000, guid: 3a9b80ad5057c0940ba583314a384689, type: 3}
+  SampleRate: 48000
+  LoopFrames: 6063158
+  Bpm: 76
+  BeatsPerBar: 4
+  BarStartFrames: 000000001b50020036a0040051f006006c40090087900b00a2e00d00bd301000d8801200f3d014000d2117002871190043c11b005e111e007961200094b12200af012500ca512700e5a1290000f22b001b422e003692300051e232006c32350087823700a2d23900bd223c00d8723e00f3c240000d1343002863450043b347005e034a0079534c0094a34e00aff35000ca435300e593550000e457001b345a00
+  DawnFromSunriseMinutes: 0
+  DayFromSunriseMinutes: 120
+  DuskFromSunsetMinutes: -90
+  NightFromSunsetMinutes: 30
+  Volume: 0.7
+  IndoorsGain: 0.35
+  IndoorsBlendSeconds: 1
+  FadeInSeconds: 4
+  FadeOutSeconds: 5
+  CrossfadeSeconds: 0.04
+  ScheduleLeadSeconds: 0.25
+  UnderWayMetres: 40
+  SongBusYield: 1

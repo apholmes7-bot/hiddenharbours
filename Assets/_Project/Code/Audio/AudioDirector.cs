@@ -31,6 +31,10 @@ namespace HiddenHarbours.Audio
     ///   <item>a VENUE'S OWN MUSIC (<see cref="VenueMusicPlayer"/>, one per <see cref="VenueMusicDef"/>): the St Peters
     ///   tavern's waltz while it is open and lit, full in the barroom and low-passed through its walls, its beat
     ///   published on <see cref="MusicClocks.Current"/>; the song bus yields to it while it is heard.</item>
+    ///   <item>a REGION'S OUTDOOR THEME (<see cref="RegionThemePlayer"/>, one per <see cref="RegionThemeDef"/>):
+    ///   St Peters village's theme in the mix that fits the hour (dawn, day, dusk, night), one playhead across
+    ///   the four, the change landing on a bar line; quieter under a roof, giving way to a venue's music as the
+    ///   song bus does, and fading out once under way on the water.</item>
     /// </list>
     /// Independent ambience/SFX/music volumes; cues duck the beds; nothing allocates per frame. Real
     /// owner SFX slot into the serialized clip refs later — placeholders are generated procedurally
@@ -138,6 +142,8 @@ namespace HiddenHarbours.Audio
         private double _lastCatchSting = double.NegativeInfinity;   // unscaled time the sting last played
         private VenueMusicPlayer[] _venueMusic = new VenueMusicPlayer[0];   // one per VenueMusicDef (the tavern's waltz)
         private float _songBusYield;    // 0..1, how far the song bus gives way to the most present venue's music
+        private RegionThemePlayer[] _regionThemes = new RegionThemePlayer[0];   // one per RegionThemeDef (St Peters village)
+        private Vector2 _boardedAt;     // where the listener was when the player last stepped aboard (the theme's under-way distance)
 
         // ---- lifecycle ----------------------------------------------------------------------
 
@@ -154,6 +160,7 @@ namespace HiddenHarbours.Audio
             ApplyClipSet();
             BuildSources();
             BuildVenueMusic();
+            BuildRegionThemes();
             ApplyMix();
         }
 
@@ -253,6 +260,9 @@ namespace HiddenHarbours.Audio
 
             // A venue's own music (the tavern's waltz): on while the venue wants it, muffled through its walls.
             TickVenueMusic();
+
+            // The region's outdoor theme (St Peters village): the hour's mix, giving way to the venue above.
+            TickRegionThemes();
 
             // Fade the engine bed toward the active layer (smooth swap, no pop). A rowed hull has no bed:
             // its oars are heard on the stroke (OnOarBladeWater).
@@ -404,6 +414,57 @@ namespace HiddenHarbours.Audio
 
         private float SongBusYieldGain() => 1f - Mathf.Clamp01(_songBusYield);
 
+        // ---- region themes (St Peters village) ----------------------------------------------
+
+        /// <summary>The Resources folder every <see cref="RegionThemeDef"/> lives in.</summary>
+        public const string RegionMusicFolder = "RegionMusic";
+
+        /// <summary>Two streamed looping voices per <see cref="RegionThemeDef"/> under Resources/RegionMusic:
+        /// one carries the hour's mix, the other takes the next mix at a bar line.</summary>
+        private void BuildRegionThemes()
+        {
+            var defs = Resources.LoadAll<RegionThemeDef>(RegionMusicFolder);
+            System.Array.Sort(defs, (a, b) => string.CompareOrdinal(a.Id, b.Id));   // a stable order
+            _regionThemes = new RegionThemePlayer[defs.Length];
+            for (int i = 0; i < defs.Length; i++)
+            {
+                var a = MakeSource("RegionTheme " + defs[i].Id + " A", null, loop: true, play: false);
+                var b = MakeSource("RegionTheme " + defs[i].Id + " B", null, loop: true, play: false);
+                _regionThemes[i] = new RegionThemePlayer(defs[i], new AudioSourceThemeVoice(a), new AudioSourceThemeVoice(b));
+            }
+        }
+
+        private void TickRegionThemes()
+        {
+            if (_regionThemes.Length == 0) return;
+            var clock = GameServices.Clock;
+            DaylightHours hours = DaylightHours.Shared;   // the same sunrise and sunset the lighting reads
+            bool onBoat = AudioDirectorLogic.IsOnBoat(_mode);
+            float fromBoarding = onBoat ? Vector2.Distance(ListenerPosition(_boardedAt), _boardedAt) : 0f;
+            float venueYield = _songBusYield;   // the venues' take-over, before the themes add their own yield
+
+            var frame = new RegionThemeFrame
+            {
+                Indoors = PlayerStorey.Indoors,
+                VenueYield = venueYield,
+                Hour = clock != null ? clock.HourOfDay : 0f,
+                SunriseHour = hours != null ? hours.SunriseHour : DaylightHours.DefaultSunriseHour,
+                SunsetHour = hours != null ? hours.SunsetHour : DaylightHours.DefaultSunsetHour,
+                DspNow = AudioSettings.dspTime,
+                DeltaSeconds = WallFrame.DeltaSeconds,
+                MusicBus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck),
+            };
+            for (int i = 0; i < _regionThemes.Length; i++)
+            {
+                var player = _regionThemes[i];
+                frame.Wanted = clock != null && RegionThemeLogic.Wanted(GameServices.CurrentRegionId, player.Def.RegionId,
+                                                                        onBoat, fromBoarding, player.Def.UnderWayMetres);
+                player.Tick(in frame);
+                float yieldBy = player.Audible * player.Def.SongBusYield;
+                if (yieldBy > _songBusYield) _songBusYield = yieldBy;
+            }
+        }
+
         // ---- events -------------------------------------------------------------------------
 
         private void OnFishCaught(FishCaught e) => PlayCue(AudioDirectorLogic.CueFor(AudioMoment.FishLanded));
@@ -425,6 +486,8 @@ namespace HiddenHarbours.Audio
             {
                 // Boarding starts a fresh trip — the home-exhale is judged on THIS trip's worst sea.
                 if (!wasOnBoat) _peakTellThisTrip = 0f;
+                // ...and marks the wharf the region theme measures "under way" from.
+                if (!wasOnBoat) _boardedAt = ListenerPosition(_boardedAt);
             }
             else if (wasOnBoat)
             {
