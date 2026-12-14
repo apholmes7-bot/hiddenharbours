@@ -39,9 +39,7 @@ namespace HiddenHarbours.World
         private RegionVisitorCatalog _catalog;
         private readonly List<string> _regions = new List<string>(2);
         private readonly List<string> _needed = new List<string>(8);
-
-        /// <summary>The installed director, or null.</summary>
-        public static RegionVisitorsDirector Instance => _instance;
+        private readonly List<RoutineStations> _tables = new List<RoutineStations>(4);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -65,17 +63,29 @@ namespace HiddenHarbours.World
             if (_instance == this) _instance = null;
         }
 
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => SeatAll();
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => SeatIn(scene);
 
         /// <summary>Stand up every visitor the loaded scenes can draw. Idempotent. Returns how many figures were
-        /// made or found. Public so a test or a probe can run it.</summary>
+        /// made or found.</summary>
         public int SeatAll()
         {
+            int seated = 0;
+            for (int i = 0; i < SceneManager.sceneCount; i++) seated += SeatIn(SceneManager.GetSceneAt(i));
+            return seated;
+        }
+
+        /// <summary>Stand up every visitor <paramref name="scene"/> can draw, over that scene's own station tables
+        /// (the scene is the explicit input; nothing is looked up world-wide). Idempotent.</summary>
+        public int SeatIn(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return 0;
             if (_catalog == null) _catalog = Resources.Load<RegionVisitorCatalog>(RegionVisitorCatalog.ResourcePath);
             if (_catalog == null || _catalog.Routines == null || _catalog.Routines.Length == 0) return 0;
 
-            RoutineStations[] tables =
-                Object.FindObjectsByType<RoutineStations>(FindObjectsInactive.Include);
+            _tables.Clear();
+            foreach (GameObject r in scene.GetRootGameObjects())
+                _tables.AddRange(r.GetComponentsInChildren<RoutineStations>(true));
+            if (_tables.Count == 0) return 0;
             int seated = 0;
             foreach (RoutineDef routine in _catalog.Routines)
             {
@@ -85,7 +95,7 @@ namespace HiddenHarbours.World
                 {
                     RoutineVisits.StationsIn(routine, region, _needed);
                     if (_needed.Count == 0) continue;
-                    foreach (RoutineStations table in tables)
+                    foreach (RoutineStations table in _tables)
                     {
                         if (table == null || !Declares(table, _needed)) continue;
                         if (Seat(routine, region, table) != null) seated++;
@@ -147,9 +157,10 @@ namespace HiddenHarbours.World
             var villager = go.AddComponent<VillagerRoutine>();
             villager.ConfigureVisitor(routine, table, lanes, sprite, regionId);
 
-            foreach (WorldInteractor interactor in
-                     Object.FindObjectsByType<WorldInteractor>(FindObjectsInactive.Include))
-                if (interactor != null && interactor.gameObject.scene == scene) interactor.AddVisitor(talk);
+            // Every interactor in the visited scene can talk to them (one per player there; none is singled out).
+            foreach (GameObject r in scene.GetRootGameObjects())
+                foreach (WorldInteractor interactor in r.GetComponentsInChildren<WorldInteractor>(true))
+                    interactor.AddVisitor(talk);
 
             go.SetActive(true);
             return villager;

@@ -665,6 +665,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|World/Beach/BeachLifeDirector.cs|BeachLifeDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|World/Routines/RegionVisitorsDirector.cs|RegionVisitorsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
 - `static|World/Shops/SoldOutSignsDirector.cs|SoldOutSignsDirector._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Shops/StoreFrontsDirector.cs|StoreFrontsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
 
