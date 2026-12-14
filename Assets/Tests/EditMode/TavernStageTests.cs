@@ -332,8 +332,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Every routine in the game (every region's) whose block names a dance spot or a St Peters tavern
         /// place from another region: grown, not taken off a job, never alone on the floor, and home at the end of
-        /// the day. Today no routine names a dance spot and nobody visits from another region (see the hand-back),
-        /// so this holds the rule for when they do.</summary>
+        /// the day. Since rig 12 villager batch 3 both of the floor's couples are danced: Lionel and Bernadette
+        /// (visitors from Nine Mile Creek) and Eileen and Marguerite.</summary>
         [Test]
         public void EveryDancerAndVisitor_IsGrown_FreeAtThatHour_NeverDancesAlone_AndGoesHome()
         {
@@ -375,22 +375,36 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine($"{checkedBlocks} dancing or visiting block(s) checked");
         }
 
+        /// <summary>Eileen and Marguerite sit at the door table off work until the band strikes up, then dance the floor's
+        /// second couple (Eileen leads) at the stage's station until it stops, in place when it starts (arrive-by), on
+        /// skins that draw the dance clips.</summary>
         [Test]
-        public void EileenAndMarguerite_SitAtTheDoorTable_ThroughTheMusic_OffWork()
+        public void EileenAndMarguerite_SitAtTheDoorTable_ThenDanceThroughTheMusic_OffWork()
         {
-            foreach (string id in new[] { "routine.eileen_doiron", "routine.marguerite_leblanc" })
+            TavernBandDef band = Band();
+            foreach ((string id, DanceRole role) in new[] { ("routine.eileen_doiron", DanceRole.Lead),
+                                                            ("routine.marguerite_leblanc", DanceRole.Follow) })
             {
                 RoutineDef r = StPetersRoutines.LoadRoutines().Single(x => x.Id == id);
                 float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
+                RoutineEntry before = r.Entries[RoutineSchedule.BlockIndexAt(21.0f, hours)];
+                Assert.That(before.StationId, Is.EqualTo(StPetersRoutines.StationTavernTableA).Or.EqualTo(StPetersRoutines.StationTavernTableB),
+                            $"{id} before the band");
+                Assert.That(before.Doing, Is.InstanceOf<NpcSeatedActivityDef>(), $"{id} sits before the band");
                 foreach (float h in new[] { 21.6f, 22.0f, 22.75f })
                 {
                     RoutineEntry e = r.Entries[RoutineSchedule.BlockIndexAt(h, hours)];
-                    Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationTavernTableA).Or.EqualTo(StPetersRoutines.StationTavernTableB),
-                                $"{id} at {h}");
-                    Assert.That(e.Doing, Is.InstanceOf<NpcSeatedActivityDef>(), $"{id} at {h} sits");
+                    Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationTavernStage), $"{id} at {h}");
+                    Assert.That(e.StartHour, Is.EqualTo(RoutineDefsBuilder.BandHour), $"{id} at {h}");
+                    Assert.That(e.ArriveByStartHour, Is.True, $"{id} is on the floor when the band strikes up");
+                    Assert.That(e.Doing, Is.InstanceOf<NpcDanceActivityDef>(), $"{id} at {h} dances");
+                    var spot = (NpcDanceActivityDef)e.Doing;
+                    Assert.That(spot.Role, Is.EqualTo(role), $"{id} at {h}");
+                    Assert.That(band.Dancers, Does.Contain(spot), $"{id} at {h}: a spot of the band's floor");
+                    Assert.That(spot.DrawsOn(r.Npc?.Build?.Visual?.Skin), Is.True, $"{id} cannot draw {spot.StateKey}");
                     Assert.That(e.Activity, Is.EqualTo(RoutineActivity.Recreation));
                 }
-                Assert.That(r.Entries.Any(e => e.Doing is NpcBeatLoopActivityDef), Is.False, id + " no longer plays");
+                Assert.That(r.Entries.Any(e => e.Doing is NpcBandActivityDef), Is.False, id + " no longer plays");
             }
         }
 

@@ -58,6 +58,8 @@ namespace HiddenHarbours.App.Editor
         const string BandStage = StPetersRoutines.StationTavernStage;
         const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
                      BandBodhran = "BandBodhran";
+        // The floor's second couple (tavern_band.st_peters' dance spots): Eileen leads Marguerite, at the stage's station.
+        const string DanceCoupleBLead = "DanceCoupleBLead", DanceCoupleBFollow = "DanceCoupleBFollow";
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false) =>
@@ -142,9 +144,12 @@ namespace HiddenHarbours.App.Editor
                            "back behind the counter"),
                         At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
-                        At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
-                           "her talk on the green done, across the road to the tavern, the round table by the door, and she " +
-                           "stays on there for the band", RoundTable, arriveBy: true),
+                        At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
+                           "her talk on the green done, across the road to the tavern, and she sits at the round table by " +
+                           "the door until the band strikes up", RoundTable, arriveBy: true),
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "up from the door table when the band strikes up, and out onto the floor in front of the stage, " +
+                           "Eileen leading, until it stops", DanceCoupleBFollow, arriveBy: true),
                         At(BandStopsHour, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
@@ -169,8 +174,11 @@ namespace HiddenHarbours.App.Editor
                            "out the painted dirt path west to the head of the flats: the sun goes down " +
                            "over the bar, and this is the only place on the island you can watch it"),
                         At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
-                           "back up the island in the dusk and into the tavern on the way home, and she stays on at the " +
-                           "round table by the door for the band", RoundTable, arriveBy: true),
+                           "back up the island in the dusk and into the tavern on the way home, and she sits at the round " +
+                           "table by the door until the band strikes up", RoundTable, arriveBy: true),
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "up from the door table when the band strikes up, and out onto the floor in front of the stage " +
+                           "to lead Marguerite in the waltz until it stops", DanceCoupleBLead, arriveBy: true),
                         At(BandStopsHour, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),

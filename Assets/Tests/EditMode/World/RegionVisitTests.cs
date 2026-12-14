@@ -63,6 +63,12 @@ namespace HiddenHarbours.Tests.World.EditMode
         /// <summary>How many of the day's blocks are in <paramref name="region"/>.</summary>
         static int BlocksIn(RoutineDef r, string region) => r.Entries.Count(e => r.RegionOf(e) == region);
 
+        /// <summary>A St Peters station table for <paramref name="r"/>'s visit: the landing and every St Peters station its
+        /// day names (the seat, and the stage when they dance), each at its own place.</summary>
+        static string[] StPetersStationsOf(RoutineDef r) =>
+            new[] { BarHead }.Concat(r.Entries.Where(e => r.RegionOf(e) == StPeters).Select(e => e.StationId))
+                             .Distinct().ToArray();
+
         static float[] Departures(RoutineDef r, int day, int seed)
         {
             RoutineEntry[] e = RoutineLegs.EntriesFor(r, day, DaysPerWeek, out int weekly);
@@ -249,7 +255,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                 foreach (RoutineDef r in Visitors())
                 {
                     (int visit, int back) = VisitBlocks(r);
-                    RoutineStations stPeters = Table(go, BarHead, r.Entries[visit].StationId);
+                    RoutineStations stPeters = Table(go, StPetersStationsOf(r));
                     for (int day = 0; day < DaysPerWeek; day++)
                     {
                         var window = new List<RoutineSegment>();
@@ -330,7 +336,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                 (int visit, int back) = VisitBlocks(bern);
                 routine.WeeklyDays = new[] { new RoutineWeeklyDay { Weekday = Weekday.Monday, Entries = bern.Entries } };
                 routine.Entries = bern.Entries.Where((e, i) => bern.RegionOf(e) == bern.RegionId && i != back).ToArray();
-                RoutineStations stPeters = Table(go, BarHead, bern.Entries[visit].StationId);
+                RoutineStations stPeters = Table(go, StPetersStationsOf(bern));
                 for (int day = 0; day < DaysPerWeek; day++)
                 {
                     var window = new List<RoutineSegment>();
@@ -339,7 +345,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                                                                 out string problem);
                     Assert.That(problem, Is.Null);
                     bool monday = RoutineLegs.WeekdayIndex(day, DaysPerWeek) == (int)Weekday.Monday;
-                    Assert.That(stops.Length, Is.EqualTo(monday ? 2 : 0), $"day {day}");
+                    Assert.That(stops.Length, Is.EqualTo(monday ? BlocksIn(bern, StPeters) : 0), $"day {day}");
                 }
             }
             finally

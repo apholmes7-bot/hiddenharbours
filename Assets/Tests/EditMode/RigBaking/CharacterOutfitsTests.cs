@@ -70,6 +70,8 @@ namespace HiddenHarbours.Tests.RigBaking
         /// is in the new one, and every skin face keeps its rig 10 tone offset, part by part. No allowance: 12.4's
         /// skin fix (<c>LONE_SKIN</c>) leaves skin facets as rig 10 lights them, and before it a one-tone-down on
         /// the hands, neck, nose and ears read as a darker person on bronze skin.
+        /// <para>The only allowances are the named ones in <see cref="Rig12ColourExceptions"/>, each accepted on review
+        /// with its reason and allowing exactly its stated difference; one that is no longer needed fails here.</para>
         /// </summary>
         [Test]
         public void EveryVillagerMovedToRig12_KeepsItsColours()
@@ -79,8 +81,13 @@ namespace HiddenHarbours.Tests.RigBaking
             CharacterSkinExtractor.Load9(host10, CharacterRigKit.Rig10);
             CharacterSkinExtractor.Load9(host12, CharacterRigKit.Rig12);
             var problems = new List<string>();
+            var used = new HashSet<Rig12ColourException>();
+            foreach (Rig12ColourException x in Rig12ColourExceptions)
+                if (Array.IndexOf(CharacterOutfits.Rig12VillagerKeys, x.Key) < 0)
+                    problems.Add($"{x.Key}: a colour exception is listed for a villager not moved to rig 12");
             foreach (string key in CharacterOutfits.Rig12VillagerKeys)
             {
+                Rig12ColourException allow = Array.Find(Rig12ColourExceptions, x => x.Key == key);
                 var old = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
                     $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset");
                 var now = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
@@ -104,7 +111,16 @@ namespace HiddenHarbours.Tests.RigBaking
                     for (int i = 0; same && i < m.Colors.Length; i++)
                         same = m.Colors[i].r == n.Colors[i].r && m.Colors[i].g == n.Colors[i].g &&
                                m.Colors[i].b == n.Colors[i].b && m.Colors[i].a == n.Colors[i].a;
-                    if (!same) problems.Add($"{key}: '{m.Name}' resolves to other colours on rig 12");
+                    if (same) continue;
+                    // A named exception: this material is drawn in one flat colour on rig 12, and in exactly that colour.
+                    if (allow != null && allow.FlatMaterial == m.Name && n.Colors.Length == m.Colors.Length &&
+                        Array.TrueForAll(n.Colors, c => c.r == allow.FlatColour.r && c.g == allow.FlatColour.g &&
+                                                        c.b == allow.FlatColour.b && c.a == allow.FlatColour.a))
+                    {
+                        used.Add(allow);
+                        continue;
+                    }
+                    problems.Add($"{key}: '{m.Name}' resolves to other colours on rig 12");
                 }
 
                 // Every skin face's tone offset by body part on each rig, as "part:material:offset" -> faces.
@@ -124,12 +140,108 @@ namespace HiddenHarbours.Tests.RigBaking
                     var keys = new List<string>(d.Keys); keys.Sort(StringComparer.Ordinal);
                     return string.Join(" ", keys.ConvertAll(k => k + "=" + d[k]));
                 }
-                string t10 = Show(Tones(host10, CharacterRigKit.Rig10.GlobalName));
-                string t12 = Show(Tones(host12, CharacterRigKit.Rig12.GlobalName));
-                if (t10 != t12)
-                    problems.Add($"{key}: its skin faces do not keep their rig 10 tones: rig 10 [{t10}], rig 12 [{t12}]");
+                Dictionary<string, int> d10 = Tones(host10, CharacterRigKit.Rig10.GlobalName);
+                Dictionary<string, int> d12 = Tones(host12, CharacterRigKit.Rig12.GlobalName);
+                string t10 = Show(d10), t12 = Show(d12);
+                if (t10 == t12) continue;
+                // A named exception: exactly ExtraFaces more faces of one part:material:tone on rig 12, all else equal.
+                if (allow != null && allow.ExtraFacesAt != null && d10.TryGetValue(allow.ExtraFacesAt, out int was) &&
+                    d12.TryGetValue(allow.ExtraFacesAt, out int now12) && now12 == was + allow.ExtraFaces)
+                {
+                    var expected = new Dictionary<string, int>(d10, StringComparer.Ordinal) { [allow.ExtraFacesAt] = was + allow.ExtraFaces };
+                    if (Show(expected) == t12) { used.Add(allow); continue; }
+                }
+                problems.Add($"{key}: its skin faces do not keep their rig 10 tones: rig 10 [{t10}], rig 12 [{t12}]");
+            }
+            foreach (Rig12ColourException x in Rig12ColourExceptions)
+                if (Array.IndexOf(CharacterOutfits.Rig12VillagerKeys, x.Key) >= 0 && !used.Contains(x))
+                    problems.Add($"{x.Key}: its colour exception is no longer needed (rig 12 matches rig 10 there); remove it");
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        /// <summary>One accepted colour difference between a villager's rig 10 and rig 12 skins: either one material
+        /// drawn in a single flat colour on rig 12 (<see cref="FlatMaterial"/>, <see cref="FlatColour"/>), or a stated
+        /// number of extra skin faces at one part, material and tone (<see cref="ExtraFacesAt"/>, <see cref="ExtraFaces"/>).
+        /// Nothing else about the villager may differ.</summary>
+        public sealed class Rig12ColourException
+        {
+            public string Key, Reason, FlatMaterial, ExtraFacesAt;
+            public UnityEngine.Color32 FlatColour;
+            public int ExtraFaces;
+        }
+
+        /// <summary>
+        /// <b>The accepted colour differences of villagers moved to rig 12</b> (2026-12-14, accepted on review for
+        /// batch 3). Each allows exactly what it states; <see cref="EveryVillagerMovedToRig12_KeepsItsColours"/> fails
+        /// on any other difference, and on an exception the villager no longer needs.
+        /// </summary>
+        public static readonly Rig12ColourException[] Rig12ColourExceptions =
+        {
+            new Rig12ColourException
+            {
+                Key = "marguerite_leblanc", ExtraFacesAt = "head:skin:0", ExtraFaces = 1,
+                Reason = "under her kerchief rig 12's head shows one skin face more (29 against 28), at the same tone",
+            },
+            new Rig12ColourException
+            {
+                Key = "lionel_cormier", FlatMaterial = "stub", FlatColour = new UnityEngine.Color32(138, 86, 54, 255),
+                Reason = "rig 12 draws the fisher body's stubble in one flat colour where rig 10 shades it over six",
+            },
+        };
+
+        /// <summary>
+        /// <b>The run-time paint lands the same on rig 12.</b> A villager whose build carries its own hair or trim colour
+        /// (Marguerite's white apron, Lionel's brown hair) is painted over at run time (<c>CastFigureColours</c>) from
+        /// the builder contract, which is still rig 10's. For every villager moved to rig 12 with such a build, the paint
+        /// must succeed on the rig 12 skin and give, material by material, the colours it gives on the rig 10 skin.
+        /// </summary>
+        [Test]
+        public void RunTimePaint_GivesTheSameColours_OnRig12AsOnRig10()
+        {
+            var builder = HiddenHarbours.Core.CharacterBuilderDef.LoadShipped();
+            Assert.IsNotNull(builder, "the shipped builder def");
+            var problems = new List<string>();
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                CharacterOutfits.Outfit o = CharacterOutfits.Find(CharacterRigKit.Rig10, key);
+                var build = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterBuildDef>(
+                    $"Assets/_Project/Data/Characters/VillagerBuilds/{o.Stem}Build.asset");
+                if (build == null || build.ColourOverrides().Length == 0) continue;
+                var old = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset");
+                var now = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
+                Assert.IsNotNull(old, key + " rig 10 skin");
+                Assert.IsNotNull(now, key + " rig 12 skin");
+                Assert.IsTrue(HiddenHarbours.Core.CharacterBuilder.TryRepaint(builder, old, o.BasePreset, build,
+                    out UnityEngine.Color32[][] c10, out string why10), $"{key} on rig 10: {why10}");
+                if (!HiddenHarbours.Core.CharacterBuilder.TryRepaint(builder, now, o.BasePreset, build,
+                        out UnityEngine.Color32[][] c12, out string why12))
+                {
+                    problems.Add($"{key}: the run-time paint refuses its rig 12 skin: {why12}");
+                    continue;
+                }
+                Rig12ColourException allow = Array.Find(Rig12ColourExceptions, x => x.Key == key);
+                for (int m = 0; m < now.Materials.Length; m++)
+                {
+                    string name = now.Materials[m].Name;
+                    int om = Array.FindIndex(old.Materials, x => x.Name == name);
+                    if (om < 0) continue;
+                    // The one accepted difference (Lionel's flat stubble) is the baked colour, which paint leaves alone.
+                    if (allow != null && allow.FlatMaterial == name && SameColours(c12[m], now.Materials[m].Colors)) continue;
+                    if (!SameColours(c10[om], c12[m]))
+                        problems.Add($"{key}: '{name}' is painted other colours on rig 12 than on rig 10");
+                }
             }
             Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        static bool SameColours(UnityEngine.Color32[] a, UnityEngine.Color32[] b)
+        {
+            if (a == null || b == null || a.Length != b.Length) return a == b;
+            for (int i = 0; i < a.Length; i++)
+                if (a[i].r != b[i].r || a[i].g != b[i].g || a[i].b != b[i].b || a[i].a != b[i].a) return false;
+            return true;
         }
 
         [Test]

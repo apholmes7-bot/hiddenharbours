@@ -481,9 +481,18 @@ namespace HiddenHarbours.Tests.World.EditMode
                 var landings = new HashSet<string>(v.Passages.Where(p => p != null).Select(p => p.LandingIn(StPeters)));
                 foreach (string place in StationsIn(v, StPeters).Where(s => !landings.Contains(s)))
                 {
-                    string[] others = all.Where(r => r != v && Days(r).Any(e => e.StationId == place))
+                    // On the stage's station everybody stands at the spot of their own beat-loop activity (a band part,
+                    // a dancer's place on the floor), measured from the station: there the place is that spot, and no
+                    // other routine may name the same spot. Anywhere else the place is the station itself.
+                    NpcBeatLoopActivityDef[] spots = Days(v)
+                        .Where(e => e.StationId == place && v.RegionOf(e) == StPeters)
+                        .Select(e => e.Doing as NpcBeatLoopActivityDef).ToArray();
+                    bool bySpot = spots.Length > 0 && spots.All(s => s != null);
+                    string[] others = all.Where(r => r != v && Days(r).Any(e => e.StationId == place &&
+                                                         (!bySpot || spots.Contains(e.Doing as NpcBeatLoopActivityDef))))
                                          .Select(r => r.Id).ToArray();
-                    Assert.That(others, Is.Empty, $"{v.Id}'s place {place} is also named by {string.Join(", ", others)}");
+                    Assert.That(others, Is.Empty, $"{v.Id}'s place {place}{(bySpot ? " (" + string.Join(", ", spots.Select(s => s.Id)) + ")" : "")} " +
+                                                  $"is also named by {string.Join(", ", others)}");
                 }
             }
         }
