@@ -368,10 +368,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // additive light content (beam / moon / stars) is pre-compensated by dividing by max(tint, minChannel)
         // so the multiply cancels. These pins guard the shader's post-grade divide via its headless twin.
 
-        // The shipped deepest-night tint: skyTint(0.12, 0.16, 0.34) × the intensity floor 0.18. Every channel
+        // The shipped deepest-night tint: skyTint(0.15, 0.18, 0.27) × the intensity floor 0.18. Every channel
         // exceeds the 0.02 divide floor, so cancellation at deepest night must be EXACT (no hue shift).
         private static readonly Color DeepestNightTint =
-            new Color(0.12f * 0.18f, 0.16f * 0.18f, 0.34f * 0.18f, 1f);
+            new Color(0.15f * 0.18f, 0.18f * 0.18f, 0.27f * 0.18f, 1f);
 
         // A representative authored beam colour (warm lamp) the compensation must preserve on screen.
         private static readonly Color WarmBeam = new Color(1.0f, 0.86f, 0.6f, 1f);
@@ -382,7 +382,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void Compensate_ExactCancellationAtTheDeepestNightDefaultTint()
         {
-            // At the shipped deepest night, every tint channel (~0.022, 0.029, 0.061) exceeds the 0.02 floor,
+            // At the shipped deepest night, every tint channel (~0.027, 0.032, 0.049) exceeds the 0.02 floor,
             // so compensated × tint == the authored term exactly — the beam/moon read at authored brightness
             // and hue in complete dark (the headline fix).
             Color comp = LightMath.CompensateForDayNightTint(
