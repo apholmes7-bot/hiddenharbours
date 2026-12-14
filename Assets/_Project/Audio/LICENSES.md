@@ -126,6 +126,25 @@ clip-set byte ceiling above does not count it. It is listed here because it is r
 **Size.** Each loop is 11.99 MiB of 24-bit stereo PCM, about twice the clip set's per-PR 6 MiB ceiling on
 its own. Each is committed as delivered so its frame count is exact; Unity ships it Vorbis-compressed and
 streamed, so the build carries far less than the repository does.
+
+## Region themes (not a clip-set slot)
+
+A region's outdoor theme lives on a `RegionThemeDef` under `Resources/RegionMusic/`: four mixes of one piece
+on one timeline, played in the mix that fits the hour. Like the venue music, the clip-set byte ceiling does not
+count them.
+
+| # | File | Def | Source | Original file | Author | Licence | Received | Changed |
+|---|---|---|---|---|---|---|---|---|
+| R1 | `Music/RegionThemes/StPetersVillage/st_peters_village_dawn.wav` | `music.st_peters_village` (`Resources/RegionMusic/StPetersVillage.asset`), dawn | **Original, made for the project**: the St Peters village theme, music pack 02, village master. D major, 76 bpm, 4/4, a 40-bar loop; frame 0 is the first downbeat. Dawn mix: bed + melody. Rendered from Ableton Live 12 Core Library instruments and samples only; no third-party samples or loops (stated in the delivery's readme). | `Mixes/dawn.wav` (stereo, 48 kHz, 24-bit PCM, 6,063,158 frames = 126.315792 s, −21.38 LUFS, −9.83 dBTP) | the project | Original composition made for this project. | 2026-12-13 | **None.** Byte-for-byte the delivered file (36,378,992 bytes, SHA-256 `22dfe366…88e45fc6` as listed in the delivery's SHA256SUMS). Imported Streaming, Vorbis quality 0.7, sample rate preserved, not forced to mono, not normalised; the whole clip loops with no crossfade. |
+| R2 | `Music/RegionThemes/StPetersVillage/st_peters_village_day.wav` | as R1, day | As R1. Day mix: bed + harmony + melody + pulse + light (the only mix with the upright bass and hand drum). | `Mixes/day.wav` (as R1, −19.83 LUFS, −5.98 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `39722424…95230143`). Imported as R1. |
+| R3 | `Music/RegionThemes/StPetersVillage/st_peters_village_dusk.wav` | as R1, dusk | As R1. Dusk mix: bed + harmony + melody. | `Mixes/dusk.wav` (as R1, −20.01 LUFS, −6.43 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `0317686c…bf17d9a14`). Imported as R1. |
+| R4 | `Music/RegionThemes/StPetersVillage/st_peters_village_night.wav` | as R1, night | As R1. Night mix: bed + the sparse night guitar. | `Mixes/night.wav` (as R1, −23.83 LUFS, −11.47 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `704ddbc3…793e2f56`). Imported as R1. |
+
+`st_peters_village.cue-points.json` beside the mixes is the delivery's `Cue-points.json`, unchanged: the bar-line
+frames on the def come from it (`Hidden Harbours/Audio/Rebuild St Peters village theme def`).
+
+**Size.** Each mix is 34.69 MiB of 24-bit stereo PCM (138.8 MiB for the four), committed as delivered so the
+frame count is exact. The game streams one mix at a time (two for a moment at a bar-line change).
 ## Slots deliberately left empty
 
 An empty slot is honest; a wrong licence is not. The first two keep the procedural placeholder from

@@ -1,0 +1,179 @@
+{
+  "title": "St Peters",
+  "key": "D major",
+  "bpm": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "channels": 2,
+  "bits": 24,
+  "bars": 40,
+  "loop_start_frame": 0,
+  "end_frame_exclusive": 6063158,
+  "duration_seconds": 126.31579166666667,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368,
+    1818947,
+    1970526,
+    2122105,
+    2273684,
+    2425263,
+    2576842,
+    2728421,
+    2880000,
+    3031579,
+    3183158,
+    3334737,
+    3486316,
+    3637895,
+    3789474,
+    3941053,
+    4092632,
+    4244211,
+    4395789,
+    4547368,
+    4698947,
+    4850526,
+    5002105,
+    5153684,
+    5305263,
+    5456842,
+    5608421,
+    5760000,
+    5911579
+  ],
+  "sections": [
+    {
+      "name": "A",
+      "first_bar": 1,
+      "frame": 0
+    },
+    {
+      "name": "A'",
+      "first_bar": 9,
+      "frame": 1212632
+    },
+    {
+      "name": "B",
+      "first_bar": 17,
+      "frame": 2425263
+    },
+    {
+      "name": "A''",
+      "first_bar": 25,
+      "frame": 3637895
+    },
+    {
+      "name": "Breathing room",
+      "first_bar": 33,
+      "frame": 4850526
+    }
+  ],
+  "mixes": {
+    "dawn": {
+      "path": "Mixes/dawn.wav",
+      "stems": [
+        "bed",
+        "melody"
+      ],
+      "integrated_lufs": -21.38,
+      "peak_dbfs": -9.8261,
+      "true_peak_dbtp": -9.83
+    },
+    "day": {
+      "path": "Mixes/day.wav",
+      "stems": [
+        "bed",
+        "harmony",
+        "melody",
+        "pulse",
+        "light"
+      ],
+      "integrated_lufs": -19.83,
+      "peak_dbfs": -5.9801,
+      "true_peak_dbtp": -5.98
+    },
+    "dusk": {
+      "path": "Mixes/dusk.wav",
+      "stems": [
+        "bed",
+        "harmony",
+        "melody"
+      ],
+      "integrated_lufs": -20.01,
+      "peak_dbfs": -6.4272,
+      "true_peak_dbtp": -6.43
+    },
+    "night": {
+      "path": "Mixes/night.wav",
+      "stems": [
+        "bed",
+        "harmony_night"
+      ],
+      "integrated_lufs": -23.83,
+      "peak_dbfs": -11.4736,
+      "true_peak_dbtp": -11.47
+    }
+  },
+  "version": "St Peters | Village master | Twin reeds C and Muted palm B",
+  "reply": {
+    "instrument": "Concert harp",
+    "first_note_frames": [
+      1497000,
+      2102724
+    ],
+    "track": "07 Harp reply"
+  },
+  "lead": {
+    "track": "Flute B  Warm wood",
+    "notes": 60,
+    "source": "Indian Flute C4.aif"
+  },
+  "guitar": {
+    "dawn": null,
+    "day": "B",
+    "dusk": "B",
+    "night": "D thumb"
+  },
+  "bed": {
+    "file": "Stems/bed.wav",
+    "lufs": -25.42,
+    "tracks": [
+      "Bed B Strings",
+      "Bed B Reeds"
+    ]
+  },
+  "accordion": {
+    "take": "C",
+    "instrument": "Twin reeds",
+    "track": "Accordion C Twin reeds",
+    "start_frame": 2425263,
+    "end_frame_exclusive": 3637895,
+    "midi_notes": 24,
+    "bars": [
+      17,
+      24
+    ],
+    "status": "selected"
+  },
+  "drum": {
+    "take": "B",
+    "instrument": "Muted palm",
+    "status": "selected",
+    "states": [
+      "day"
+    ],
+    "track": "Drum B  Muted palm",
+    "midi_notes": 51
+  }
+}
