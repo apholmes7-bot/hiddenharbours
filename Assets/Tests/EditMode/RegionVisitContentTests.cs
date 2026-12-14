@@ -157,37 +157,45 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(r.Npc, Is.Not.Null, r.Id + ": nobody to draw");
         }
 
-        /// <summary>The creek's two visitors are audience: neither has a block on the floor. Since rig 12 villager
-        /// batch 3 Bernadette draws the dance clips; Lionel is still on rig 10 and does not, so they cannot make a couple.
-        /// The day both can, this fails: give the couple a block on the floor.</summary>
+        /// <summary>Bernadette and Lionel come over before the band (she sits at the east table, he stands at the bar),
+        /// dance the floor's first couple (Lionel leads) from the band's hour, in place when it strikes up (arrive-by),
+        /// on skins that draw the dance clips, and leave the floor at the band's stopping hour for the landing the
+        /// passage home leaves from.</summary>
         [Test]
-        public void BernadetteAndLionel_AreTheCreeksVisitors_AudienceAtTheTavern_AndNotBothCanDance()
+        public void BernadetteAndLionel_AreTheCreeksVisitors_InBeforeTheBand_AndDanceThroughIt()
         {
-            var canDance = new List<string>();
             string[] tavern = StPetersRoutines.TavernStationIds;
-            var expected = new Dictionary<string, System.Type>
+            var expected = new Dictionary<string, (System.Type before, DanceRole role)>
             {
-                { "routine.bernadette_pitre", typeof(NpcSeatedActivityDef) },
-                { "routine.lionel_cormier", typeof(NpcStandingActivityDef) },
+                { "routine.bernadette_pitre", (typeof(NpcSeatedActivityDef), DanceRole.Follow) },
+                { "routine.lionel_cormier", (typeof(NpcStandingActivityDef), DanceRole.Lead) },
             };
             // The creek's only routines are theirs.
             CollectionAssert.AreEquivalent(expected.Keys, Load<RoutineDef>().Where(r => r.RegionId == Nmc).Select(r => r.Id));
-            NpcDanceActivityDef[] spots = Load<NpcDanceActivityDef>();
-            Assert.That(spots, Is.Not.Empty);
+            var couples = new HashSet<string>();
             foreach (RoutineDef r in Load<RoutineDef>().Where(r => expected.ContainsKey(r.Id)))
             {
                 RoutineEntry[] visit = r.Entries.Where(e => r.RegionOf(e) == StPeters && tavern.Contains(e.StationId)).ToArray();
-                Assert.That(visit.Length, Is.EqualTo(1), r.Id);
+                Assert.That(visit.Length, Is.EqualTo(2), r.Id + ": in before the band, then on the floor");
                 Assert.That(visit[0].Doing, Is.Not.Null.And.Not.InstanceOf<NpcDanceActivityDef>(), r.Id);
-                Assert.That(expected[r.Id].IsInstanceOfType(visit[0].Doing), Is.True,
+                Assert.That(expected[r.Id].before.IsInstanceOfType(visit[0].Doing), Is.True,
                             $"{r.Id} uses {visit[0].Doing.GetType().Name}");
+                Assert.That(visit[0].StartHour, Is.LessThan(RoutineDefsBuilder.BandHour), r.Id);
+                // The floor: from the band's hour, in place as it strikes up, a dance spot at the stage's station.
+                Assert.That(visit[1].StartHour, Is.EqualTo(RoutineDefsBuilder.BandHour), r.Id + " is on the floor at another hour than the band");
+                Assert.That(visit[1].ArriveByStartHour, Is.True, r.Id + " is on the floor when the band strikes up");
+                Assert.That(visit[1].StationId, Is.EqualTo(StPetersRoutines.StationTavernStage), r.Id);
+                Assert.That(visit[1].Doing, Is.InstanceOf<NpcDanceActivityDef>(), r.Id + " dances");
+                var spot = (NpcDanceActivityDef)visit[1].Doing;
+                Assert.That(spot.Role, Is.EqualTo(expected[r.Id].role), r.Id);
+                couples.Add(spot.CoupleId);
                 CharacterSkinDef skin = r.Npc?.Build?.Visual?.Skin;
                 Assert.That(skin, Is.Not.Null, r.Id);
-                if (spots.Any(s => s.DrawsOn(skin))) canDance.Add(r.Id);
-                // Through the music, and away with the audience when the band stops: the tavern block is the one
-                // running when the band starts, and the next block leaves the room at the band's own stopping hour,
-                // down to the landing the passage home leaves from.
-                int at = System.Array.IndexOf(r.Entries, visit[0]);
+                Assert.That(spot.DrawsOn(skin), Is.True, $"{r.Id} cannot draw {spot.StateKey}");
+                // Away with the audience when the band stops: the dance block is the one running when the band starts,
+                // and the next block leaves the room at the band's own stopping hour, down to the landing the passage
+                // home leaves from.
+                int at = System.Array.IndexOf(r.Entries, visit[1]);
                 float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
                 Assert.That(RoutineSchedule.BlockIndexAt(RoutineDefsBuilder.BandHour, hours), Is.EqualTo(at), r.Id);
                 Assert.That(at + 1, Is.LessThan(r.Entries.Length), r.Id);
@@ -198,8 +206,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(passage, Is.Not.Null, r.Id);
                 Assert.That(leave.StationId, Is.EqualTo(passage.LandingIn(StPeters)), r.Id + " does not go down to the boat");
             }
-            Assert.That(canDance.Count, Is.LessThan(expected.Count),
-                        string.Join(" and ", canDance) + " can draw the dance clips now: give the couple a block on the floor");
+            Assert.That(couples.Count, Is.EqualTo(1), "Bernadette and Lionel dance together, one couple");
         }
 
         /// <summary>
@@ -268,6 +275,17 @@ namespace HiddenHarbours.Tests.EditMode
                         latestHome = Mathf.Max(latestHome, landed);
                         string who = $"'{r.Id}' seed {seed} day {day}";
                         if (seated > RoutineDefsBuilder.BandHour) misses.Add($"{who}: seated at {seated:0.000} h");
+                        // Off the seat for the floor (the stop after it) when the band strikes up, within the routine's
+                        // own schedule jitter (an arrive-by inside one room has no door to walk to first), and on it
+                        // well before the band stops.
+                        if (stops.Length > 2)
+                        {
+                            float setsOff = plan.DepartureHours[1], onFloor = setsOff + Walk(1);
+                            if (setsOff > RoutineDefsBuilder.BandHour + r.ScheduleJitterMinutes / 60f + 1e-3f)
+                                misses.Add($"{who}: sets off for the floor at {setsOff:0.000} h");
+                            if (onFloor > (RoutineDefsBuilder.BandHour + RoutineDefsBuilder.BandStopsHour) * 0.5f)
+                                misses.Add($"{who}: on the floor at {onFloor:0.000} h");
+                        }
                         if (atLanding > boat)
                             misses.Add($"{who}: reaches the bar head at {atLanding:0.000} h, after the boat left at {boat:0.000} h");
                         if (landed >= RoutineSchedule.HoursPerDay) misses.Add($"{who}: home at {landed:0.000} h");
