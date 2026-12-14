@@ -25,5 +25,29 @@ MonoBehaviour:
     StationId: station.nine_mile_creek.boat_gear_keeper_home
     Activity: 0
     Why: locks up and walks home along the street
+  - StartHour: 20.25
+    StationId: station.st_peters.tavern_bar_c
+    Activity: 3
+    Why: over to the island for the music, stood at the west end of the bar; up the
+      lane from the bar head and in at the street door before the band starts
+    Uninterruptible: 0
+    RegionId: region.st_peters
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+    ArriveByStartHour: 0
+  - StartHour: 23.6
+    StationId: station.nine_mile_creek.boat_gear_keeper_home
+    Activity: 0
+    Why: away from the bar as the band packs up, down to the bar head for the boat, and
+      home before midnight
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   WalkSpeedMetresPerSecond: 1.1
   ScheduleJitterMinutes: 6
+  Passages:
+  - {fileID: 11400000, guid: 7acc8249abf345e38936aac3f9a3871b, type: 2}

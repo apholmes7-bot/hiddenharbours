@@ -24,5 +24,30 @@ MonoBehaviour:
     StationId: station.nine_mile_creek.fishing_gear_keeper_home
     Activity: 0
     Why: shuts the warehouse and goes home round by the lumber yard
+  - StartHour: 20.25
+    StationId: station.st_peters.tavern_table_c
+    Activity: 3
+    Why: over to the island for the music, a stool at the round table by the east
+      window; up the lane from the bar head and in at the street door before the band
+      starts
+    Uninterruptible: 0
+    RegionId: region.st_peters
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
+    ArriveByStartHour: 0
+  - StartHour: 23.6
+    StationId: station.nine_mile_creek.fishing_gear_keeper_home
+    Activity: 0
+    Why: away from the tavern as the band packs up, down to the bar head for the boat,
+      and home before midnight
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   WalkSpeedMetresPerSecond: 1.1
   ScheduleJitterMinutes: 6
+  Passages:
+  - {fileID: 11400000, guid: 7acc8249abf345e38936aac3f9a3871b, type: 2}
