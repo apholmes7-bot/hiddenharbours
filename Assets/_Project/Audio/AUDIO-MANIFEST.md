@@ -45,6 +45,22 @@ The public set ships **no songs**, so a fresh clone, CI and every lane box hear 
 before it was wired. Songs arrive with the private sound pack, which imports them as **streaming Vorbis**
 (rule 7): minutes of stereo never sit decoded in memory.
 
+### The score: one tune at a time
+`AudioDirector.TickRegionThemes` picks ONE lead each frame: the **title** loop on the title screen, else a
+**place** tune (Ginny's cottage, the light station, the general store: areas in metres on each
+`ScoreThemeDef` under `Resources/ScoreMusic/`), else the **sea** (aboard past the 40 m under-way rule, or
+in an open-water region), else the **village** theme. Everything runs on the one 76-to-the-minute playhead
+(`dspTime × 48000 mod loop`). A change of lead starts the incoming tune on its own next bar line; through a
+doorway it enters at full and the outgoing one holds to that bar and releases over 0.15 s, so the village's
+indoor 0.35 level never sounds under a place tune. The sea's three mixes cross over `BlendSeconds` with
+gains that sum to 1, the band chosen with hysteresis from `EnvironmentSample.SeaState01` (thresholds on the
+def). The tavern's band loop now plays only in the band's hours (21:30 to 23:00, on `TavernWaltz.asset`).
+Stingers (`Resources/ScoreMusic/Stingers.asset`) play once on their own source on the music fader: sleep
+(`SleepFlowChanged` → Asleep), new day (`SleepReachedMorning`), home (stepping ashore in St Peters after a
+trip long and far enough, once per trip, in place of the warmth below), big catch (`FishCaught` near the top
+of the species' weight range, in place of the catch sting) and the weather turning (the sea worsening a band,
+with a cool-down). The "done" stinger has no Core event yet (see below).
+
 ### "Made it home" warmth is **earned** (P5)
 The ashore exhale (`_homeWarmth` on coming ashore) fires **only when the sea had become a worry that
 trip** — the rising-wind tell must have peaked past `AudioDirectorLogic.HomeWarmthTellThreshold` (a small
@@ -175,6 +191,14 @@ the owning lanes rather than reached across:
   key to clash with the score's, and a sting does. The home-warmth stays the rarer, earned arrival cue.
   `_landingHit` and `_digStrike` are filled too (rows 18 and 20). `_castEntry` stays null on purpose:
   `_splashDown` already voices that exact frame, so the fix there is a level, not a file.
+
+- **A "conversation open" signal** (Core). The general store's quiet mix (`store_quiet.wav`, imported)
+  wants to play while the shopkeeper is talking; nothing on the EventBus says a conversation is open, so the
+  store ships its open mix only.
+- **A "task done" signal** (quests / Notebook + Core). `sting_done.wav` is on the stinger set but nothing
+  publishes a task or Notebook entry completing, so it is not played.
+- **A building or home identity** (Core). Places are matched by area and `PlayerStorey.Indoors`; a bought
+  home or the camper gets no home tune until Core can say "the player's home".
 
 ## Wishlist (future, not wired this round)
 - A light **music** stem for the harbour / title that the public set could ship (the Music bus plays the

@@ -39,7 +39,7 @@ namespace HiddenHarbours.Audio
         public void Stop() => _source.Stop();
     }
 
-    /// <summary>What the director hands the theme each frame.</summary>
+    /// <summary>What the director hands the village theme each frame.</summary>
     public struct RegionThemeFrame
     {
         /// <summary>The player is in the theme's region and not under way on the water.</summary>
@@ -56,56 +56,113 @@ namespace HiddenHarbours.Audio
         public float DeltaSeconds;
         /// <summary>The music bus (fader times master, after the cue duck).</summary>
         public float MusicBus;
+        /// <summary>The hand-over from or to another tune (all default: none). See <see cref="ThemeHandOver"/>.</summary>
+        public ThemeHandOver HandOver;
+    }
+
+    /// <summary>What the director hands any other theme (the title, a place tune) each frame: the state is
+    /// decided by the caller.</summary>
+    public struct ThemeFrame
+    {
+        /// <summary>The theme should be playing.</summary>
+        public bool Wanted;
+        /// <summary>Which mix (0-based, <see cref="IThemeMusic.ClipFor"/>).</summary>
+        public int State;
+        /// <summary>The audio clock now (<c>AudioSettings.dspTime</c>).</summary>
+        public double DspNow;
+        /// <summary>The frame's wall step, seconds.</summary>
+        public float DeltaSeconds;
+        /// <summary>The music bus (fader times master, after the cue duck).</summary>
+        public float MusicBus;
+        /// <summary>The def's level, a fraction of the music bus.</summary>
+        public float Volume;
+        /// <summary>The hand-over from or to another tune (all default: none).</summary>
+        public ThemeHandOver HandOver;
     }
 
     /// <summary>
-    /// <b>Plays one region theme</b> (<see cref="RegionThemeDef"/>) through two voices, driven once a frame by
-    /// <see cref="AudioDirector"/>. The decisions are <see cref="RegionThemeLogic"/>'s.
+    /// <b>How one tune hands over to another</b> (one tune at a time). All default is no hand-over: a theme
+    /// starts at its running position a lead ahead and fades in, and stops by fading out over its own time.
+    /// </summary>
+    public struct ThemeHandOver
+    {
+        /// <summary>Taking over: start on the next bar line of the theme's own cue list (at least the lead
+        /// ahead) rather than a lead ahead.</summary>
+        public bool EnterAtBar;
+        /// <summary>Taking over: heard at full level from that first sample (no fade in).</summary>
+        public bool EnterAtFull;
+        /// <summary>Giving way: hold the level until this audio-clock time (the incoming tune's bar line),
+        /// then release.</summary>
+        public double HoldUntilDsp;
+        /// <summary>Giving way: release over this many seconds (0 = the theme's own fade-out).</summary>
+        public float ReleaseSeconds;
+    }
+
+    /// <summary>
+    /// <b>Plays one theme</b> (<see cref="IThemeMusic"/>: the village theme, the title, a place tune) through
+    /// two voices, driven once a frame by <see cref="AudioDirector"/>. The decisions are
+    /// <see cref="RegionThemeLogic"/>'s.
     ///
     /// <list type="bullet">
     ///   <item>Starting: the voice is scheduled a moment ahead (the def's lead) at the playhead's frame for that
-    ///   moment, so it enters at the running position, and fades in. Never a start from the top.</item>
-    ///   <item>A change of hour: the other voice is loaded with the new mix, seeked to the next bar line's
+    ///   moment, so it enters at the running position, and fades in. Never a start from the top. Taking over
+    ///   from another tune (<see cref="ThemeHandOver.EnterAtBar"/>) it starts on its own next bar line instead.</item>
+    ///   <item>A change of state: the other voice is loaded with the new mix, seeked to the next bar line's
     ///   frame and scheduled to start exactly when the playhead reaches that bar line. Both voices then play
     ///   the same position; an equal-power crossfade of the def's length moves from one to the other (or, with
     ///   no crossfade, the old voice is scheduled to end on the same sample). Then the old voice stops.</item>
     ///   <item>Stopping: once faded out (or wholly given way to a venue) both voices stop. The playhead runs on
-    ///   with the audio clock, so a restart lands where the music would have been.</item>
+    ///   with the audio clock, so a restart lands where the music would have been. Giving way to another tune
+    ///   (<see cref="ThemeHandOver.HoldUntilDsp"/>) it holds to the incoming tune's bar line, then releases.</item>
     /// </list>
     /// At most two streams decode at once, and both only for the lead and crossfade around a bar line.
     /// </summary>
     public sealed class RegionThemePlayer
     {
+        private readonly IThemeMusic _music;
         private readonly RegionThemeDef _def;
         private readonly IThemeVoice[] _voices;
 
         private int _active;
         private bool _playing;
-        private ThemeState _state;
+        private int _state;
         private bool _switching;
-        private ThemeState _pending;
+        private int _pending;
         private double _switchDsp;
+        private double _entryDsp;
         private float _fade01;
         private float _indoors01;
         private float _audible01;
 
-        public RegionThemePlayer(RegionThemeDef def, IThemeVoice a, IThemeVoice b)
+        public RegionThemePlayer(RegionThemeDef def, IThemeVoice a, IThemeVoice b) : this((IThemeMusic)def, a, b) { }
+
+        public RegionThemePlayer(IThemeMusic music, IThemeVoice a, IThemeVoice b)
         {
-            _def = def;
+            _music = music;
+            _def = music as RegionThemeDef;
             _voices = new[] { a, b };
         }
 
+        /// <summary>The village theme's def (null for any other theme).</summary>
         public RegionThemeDef Def => _def;
+        /// <summary>The theme this plays.</summary>
+        public IThemeMusic Music => _music;
         /// <summary>True from the frame the voices are started until they are stopped.</summary>
         public bool Playing => _playing;
         /// <summary>The mix being heard (the outgoing one during a change).</summary>
-        public ThemeState State => _state;
+        public ThemeState State => (ThemeState)_state;
+        /// <summary>The mix being heard, as a 0-based state.</summary>
+        public int StateIndex => _state;
         /// <summary>True between scheduling a change and finishing its crossfade.</summary>
         public bool Switching => _switching;
         /// <summary>The mix a change is moving to.</summary>
-        public ThemeState PendingState => _pending;
+        public ThemeState PendingState => (ThemeState)_pending;
+        /// <summary>The mix a change is moving to, as a 0-based state.</summary>
+        public int PendingIndex => _pending;
         /// <summary>The audio-clock time the scheduled change lands (a bar line).</summary>
         public double SwitchDsp => _switchDsp;
+        /// <summary>The audio-clock time the last start was scheduled to sound from.</summary>
+        public double EntryDsp => _entryDsp;
         /// <summary>The voice that carries the current mix (0 or 1).</summary>
         public int ActiveVoice => _active;
         /// <summary>The start/stop fade, 0..1.</summary>
@@ -113,76 +170,100 @@ namespace HiddenHarbours.Audio
         /// <summary>How much of the theme is heard now, 0..1 (before the bus and the def's level).</summary>
         public float Audible => _audible01;
 
-        /// <summary>One frame.</summary>
+        /// <summary>One frame of the village theme: the state follows the hour, the level the roof.</summary>
         public void Tick(in RegionThemeFrame frame)
         {
-            if (_def == null || _voices[0] == null || _voices[1] == null) return;
-            ThemeState wantedState = RegionThemeLogic.StateAt(frame.Hour, frame.SunriseHour, frame.SunsetHour, _def);
-
-            if (RegionThemeLogic.ShouldStart(frame.Wanted, _playing, frame.VenueYield) && _def.ClipFor(wantedState) != null)
-                Start(wantedState, frame.DspNow);
-
-            if (_playing && !_switching && wantedState != _state && _def.ClipFor(wantedState) != null)
-                ScheduleSwitch(wantedState, frame.DspNow);
-
-            _fade01 = VenueMusicLogic.StepFade(_fade01, frame.Wanted, frame.DeltaSeconds, _def.FadeInSeconds, _def.FadeOutSeconds);
+            if (_def == null) return;
+            int wantedState = (int)RegionThemeLogic.StateAt(frame.Hour, frame.SunriseHour, frame.SunsetHour, _def);
             _indoors01 = VenueMusicLogic.StepInside(_indoors01, frame.Indoors, frame.DeltaSeconds, _def.IndoorsBlendSeconds);
             float placement = RegionThemeLogic.Placement(_indoors01, _def.IndoorsGain);
-            _audible01 = _playing ? RegionThemeLogic.Audible(_fade01, placement, frame.VenueYield) : 0f;
+            Step(frame.Wanted, wantedState, placement, frame.VenueYield, frame.DspNow, frame.DeltaSeconds,
+                 frame.MusicBus, _def.Volume, frame.HandOver);
+        }
 
-            ApplyVolumes(frame);
+        /// <summary>One frame of any other theme: the caller picks the state and the level.</summary>
+        public void Tick(in ThemeFrame frame)
+        {
+            if (_music == null) return;
+            Step(frame.Wanted, frame.State, 1f, 0f, frame.DspNow, frame.DeltaSeconds, frame.MusicBus, frame.Volume,
+                 frame.HandOver);
+        }
 
-            if (RegionThemeLogic.ShouldStop(frame.Wanted, _playing, _fade01, frame.VenueYield))
+        private void Step(bool wanted, int state, float placement, float venueYield, double dspNow, float dt,
+                          float musicBus, float volume, in ThemeHandOver handOver)
+        {
+            if (_music == null || _voices[0] == null || _voices[1] == null) return;
+
+            if (RegionThemeLogic.ShouldStart(wanted, _playing, venueYield) && _music.ClipFor(state) != null)
+                Start(state, dspNow, handOver);
+
+            if (_playing && !_switching && state != _state && _music.ClipFor(state) != null)
+                ScheduleSwitch(state, dspNow);
+
+            // Giving way to another tune: held at its level until that tune's bar line, then released.
+            bool held = RegionThemeLogic.Held(wanted, dspNow, handOver.HoldUntilDsp);
+            float fadeOut = handOver.ReleaseSeconds > 0f ? handOver.ReleaseSeconds : _music.FadeOutSeconds;
+            _fade01 = VenueMusicLogic.StepFade(_fade01, wanted || held, dt, _music.FadeInSeconds, fadeOut);
+            _audible01 = _playing ? RegionThemeLogic.Audible(_fade01, placement, venueYield) : 0f;
+
+            ApplyVolumes(dspNow, musicBus, volume);
+
+            if (RegionThemeLogic.ShouldStop(wanted || held, _playing, _fade01, venueYield))
                 StopAll();
         }
 
-        private void Start(ThemeState state, double dspNow)
+        private void Start(int state, double dspNow, in ThemeHandOver handOver)
         {
-            long startAbs = RegionThemeLogic.AbsoluteFrame(dspNow + _def.ScheduleLeadSeconds, _def.SampleRate);
+            long leadFrames = RegionThemeLogic.AbsoluteFrame(_music.ScheduleLeadSeconds, _music.SampleRate);
+            long startAbs = handOver.EnterAtBar
+                ? RegionThemeLogic.NextBarAbsolute(RegionThemeLogic.AbsoluteFrame(dspNow, _music.SampleRate),
+                                                   _music.BarStartFrames, _music.LoopFrames, leadFrames, out _)
+                : RegionThemeLogic.AbsoluteFrame(dspNow + _music.ScheduleLeadSeconds, _music.SampleRate);
             var voice = _voices[_active];
             voice.Stop();
-            voice.Clip = _def.ClipFor(state);
-            voice.TimeSamples = (int)RegionThemeLogic.LoopFrame(startAbs, _def.LoopFrames);
+            voice.Clip = _music.ClipFor(state);
+            voice.TimeSamples = (int)RegionThemeLogic.LoopFrame(startAbs, _music.LoopFrames);
             voice.Volume = 0f;
-            voice.PlayScheduled(RegionThemeLogic.DspAtFrame(startAbs, _def.SampleRate));
+            _entryDsp = RegionThemeLogic.DspAtFrame(startAbs, _music.SampleRate);
+            voice.PlayScheduled(_entryDsp);
             _state = state;
             _playing = true;
             _switching = false;
-            _fade01 = 0f;   // every start fades in
+            _fade01 = handOver.EnterAtFull ? 1f : 0f;   // an ordinary start fades in; a hand-over enters at full
         }
 
-        private void ScheduleSwitch(ThemeState next, double dspNow)
+        private void ScheduleSwitch(int next, double dspNow)
         {
-            long nowAbs = RegionThemeLogic.AbsoluteFrame(dspNow, _def.SampleRate);
-            long leadFrames = RegionThemeLogic.AbsoluteFrame(_def.ScheduleLeadSeconds, _def.SampleRate);
-            long barAbs = RegionThemeLogic.NextBarAbsolute(nowAbs, _def.BarStartFrames, _def.LoopFrames, leadFrames, out _);
-            double at = RegionThemeLogic.DspAtFrame(barAbs, _def.SampleRate);
+            long nowAbs = RegionThemeLogic.AbsoluteFrame(dspNow, _music.SampleRate);
+            long leadFrames = RegionThemeLogic.AbsoluteFrame(_music.ScheduleLeadSeconds, _music.SampleRate);
+            long barAbs = RegionThemeLogic.NextBarAbsolute(nowAbs, _music.BarStartFrames, _music.LoopFrames, leadFrames, out _);
+            double at = RegionThemeLogic.DspAtFrame(barAbs, _music.SampleRate);
 
             var incoming = _voices[1 - _active];
             incoming.Stop();
-            incoming.Clip = _def.ClipFor(next);
-            incoming.TimeSamples = (int)RegionThemeLogic.LoopFrame(barAbs, _def.LoopFrames);
+            incoming.Clip = _music.ClipFor(next);
+            incoming.TimeSamples = (int)RegionThemeLogic.LoopFrame(barAbs, _music.LoopFrames);
             incoming.Volume = 0f;
             incoming.PlayScheduled(at);
             // A cut: the old voice ends on the very sample the new one starts.
-            if (_def.CrossfadeSeconds <= 0f) _voices[_active].SetScheduledEndTime(at);
+            if (_music.CrossfadeSeconds <= 0f) _voices[_active].SetScheduledEndTime(at);
 
             _pending = next;
             _switchDsp = at;
             _switching = true;
         }
 
-        private void ApplyVolumes(in RegionThemeFrame frame)
+        private void ApplyVolumes(double dspNow, float musicBus, float volume)
         {
-            float level = RegionThemeLogic.VoiceVolume(frame.MusicBus, _def.Volume, _audible01, 1f);
+            float level = RegionThemeLogic.VoiceVolume(musicBus, volume, _audible01, 1f);
             if (!_switching)
             {
                 _voices[_active].Volume = level;
                 _voices[1 - _active].Volume = 0f;
                 return;
             }
-            float x = RegionThemeLogic.SwitchProgress(frame.DspNow, _switchDsp, _def.CrossfadeSeconds);
-            bool cut = _def.CrossfadeSeconds <= 0f;
+            float x = RegionThemeLogic.SwitchProgress(dspNow, _switchDsp, _music.CrossfadeSeconds);
+            bool cut = _music.CrossfadeSeconds <= 0f;
             // Before its bar line the incoming voice is scheduled but silent; a cut sets its level ahead so it
             // is heard from its first sample.
             _voices[1 - _active].Volume = cut ? level : level * RegionThemeLogic.EqualPowerIn(x);

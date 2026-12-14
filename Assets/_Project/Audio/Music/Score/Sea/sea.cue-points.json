@@ -1,0 +1,95 @@
+{
+  "title": "Soundings",
+  "verse": "B",
+  "tempo_quarter": 114,
+  "pulse": 76,
+  "meter": "6/8",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 32,
+  "bar_start_frames": [
+    0,
+    75789,
+    151579,
+    227368,
+    303158,
+    378947,
+    454737,
+    530526,
+    606316,
+    682105,
+    757895,
+    833684,
+    909474,
+    985263,
+    1061053,
+    1136842,
+    1212632,
+    1288421,
+    1364211,
+    1440000,
+    1515789,
+    1591579,
+    1667368,
+    1743158,
+    1818947,
+    1894737,
+    1970526,
+    2046316,
+    2122105,
+    2197895,
+    2273684,
+    2349474
+  ],
+  "loop_end_exclusive": 2425263,
+  "files": {
+    "calm": {
+      "stems": [
+        "calm_bed",
+        "calm_melody"
+      ],
+      "join_step": 0.0005099773406982422,
+      "nearby_step": 0.0056781768798828125,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -23.2,
+      "peak_dBFS": -11.618,
+      "true_peak_dBTP": -11.62
+    },
+    "breeze": {
+      "stems": [
+        "calm_bed",
+        "calm_melody",
+        "breeze_motion",
+        "breeze_melody"
+      ],
+      "join_step": 0.0005931854248046875,
+      "nearby_step": 0.008277177810668945,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -20.0,
+      "peak_dBFS": -8.476,
+      "true_peak_dBTP": -8.47
+    },
+    "rough": {
+      "stems": [
+        "calm_bed",
+        "breeze_motion",
+        "rough_low",
+        "rough_edge"
+      ],
+      "join_step": 0.001162409782409668,
+      "nearby_step": 0.012830376625061035,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -19.28,
+      "peak_dBFS": -7.318,
+      "true_peak_dBTP": -7.32
+    }
+  },
+  "local_samples": 109
+}

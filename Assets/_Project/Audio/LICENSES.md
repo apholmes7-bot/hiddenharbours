@@ -145,6 +145,46 @@ frames on the def come from it (`Hidden Harbours/Audio/Rebuild St Peters village
 
 **Size.** Each mix is 34.69 MiB of 24-bit stereo PCM (138.8 MiB for the four), committed as delivered so the
 frame count is exact. The game streams one mix at a time (two for a moment at a bar-line change).
+
+## The rest of the score (not a clip-set slot)
+
+Music pack 02, briefs B to G: the sea theme, the title theme, six stingers and three place tunes. Each piece's
+mixes live on a `ScoreThemeDef` (the stingers on the `StingerSetDef`) under `Resources/ScoreMusic/`. Like the
+region themes, the clip-set byte ceiling does not count them. All rows: **original, made for the project**,
+rendered from Ableton Live 12 Core Library instruments and samples and the approved St Peters village master
+only; no third-party samples or loops (stated in each piece's delivery readme). Author: the project. Licence:
+original composition made for this project. Received 2026-12-14. Every file is **byte-for-byte the delivered
+mix** (`<piece>/Delivery/Final/Mixes/<name>.wav`; the SHA-256 below was checked against the delivered file after the copy),
+stereo, 48 kHz, 24-bit PCM, renamed only to carry the piece in the name. Loops start at frame 0 and repeat
+whole with no crossfade. Imported Vorbis quality 0.7, sample rate preserved, not forced to mono, not
+normalised: Streaming for the loops, compressed in memory and preloaded for the stingers.
+
+| # | File | Def | Piece and mix | Frames | SHA-256 |
+|---|---|---|---|---|---|
+| S1 | `Music/Score/Sea/sea_calm.wav` | `music.sea` (`Resources/ScoreMusic/Sea.asset`), calm | B Soundings, 6/8 at dotted quarter 76, 32 bars. Calm: bed + flute call. | 2,425,263 | `360dd24e…42fb328f` |
+| S2 | `Music/Score/Sea/sea_breeze.wav` | as S1, breeze | As S1. Breeze: calm + motion + second melody. | 2,425,263 | `76bd7027…7cd72da2` |
+| S3 | `Music/Score/Sea/sea_rough.wav` | as S1, rough | As S1. Rough: bed + motion + low + edge, no tune lines. | 2,425,263 | `a0e7e960…018ecbef` |
+| S4 | `Music/Score/Title/title_loop.wav` | `music.title` (`Resources/ScoreMusic/Title.asset`) | C First Light, 4/4 at 76, the 24-bar loop. | 3,637,895 | `607b7195…d1bc0d2a` |
+| S5 | `Music/Score/Title/title_full.wav` | none (for video; not played) | C First Light, the full piece with its ending. | 3,873,095 | `0b8b0967…5ba366b7` |
+| S6 | `Music/Score/Stingers/sting_new_day.wav` | `music.stingers` (`Resources/ScoreMusic/Stingers.asset`), new day | D Small Hours, D major. | 224,640 | `efa4bff7…83343bd8` |
+| S7 | `Music/Score/Stingers/sting_sleep.wav` | as S6, sleep | As S6, D major. | 236,160 | `316ce788…9e388980` |
+| S8 | `Music/Score/Stingers/sting_home.wav` | as S6, home | As S6, D major. | 144,000 | `d7ced6c2…ed6fd5cd` |
+| S9 | `Music/Score/Stingers/sting_big_catch.wav` | as S6, big catch | As S6, D major. | 144,000 | `313fa04b…9b187fbe` |
+| S10 | `Music/Score/Stingers/sting_weather_turns.wav` | as S6, weather turns | As S6, B minor. | 184,320 | `27704d73…87ce2e1e` |
+| S11 | `Music/Score/Stingers/sting_done.wav` | as S6, done (no Core event yet: not played) | As S6, D major. | 88,320 | `c9b2790f…5fa39913` |
+| S12 | `Music/Score/Home/home_evening.wav` | `music.home` (`Resources/ScoreMusic/Home.asset`), evening | E The Other Cup, 4/4 at 76, 16 bars. Evening: bed + piano + guitar. | 2,425,263 | `cc2639f1…4285715e` |
+| S13 | `Music/Score/Home/home_night.wav` | as S12, night | As S12. Night: bed + piano. | 2,425,263 | `07e4e6cb…8b3f4412` |
+| S14 | `Music/Score/LightStation/light_station_day.wav` | `music.light_station` (`Resources/ScoreMusic/LightStation.asset`), day | F Twelve Turns, 4/4 at 76, 24 bars. Day: bed + lamp + melody + light. | 3,637,895 | `f5dbc448…f725eb7a` |
+| S15 | `Music/Score/LightStation/light_station_night.wav` | as S14, night | As S14. Night: no melody. | 3,637,895 | `8ab4aad5…ef1415d9` |
+| S16 | `Music/Score/Store/store_open.wav` | `music.general_store` (`Resources/ScoreMusic/GeneralStore.asset`) | G Penny Change, 4/4 at 76, 16 bars. Open: rhythm + melody + answer. | 2,425,263 | `e1562c83…4cdfae7f` |
+| S17 | `Music/Score/Store/store_quiet.wav` | none yet (waits for a Core "conversation open" signal) | As S16. Quiet: rhythm + half melody. | 2,425,263 | `fafbaf5f…7830a182` |
+
+Each piece's folder also holds the delivery's `Cue-points.json`, unchanged, renamed `<piece>.cue-points.json`:
+the defs' bar-line frames come from it (`Hidden Harbours/Audio/Rebuild score defs`).
+
+**Size.** 196,711,114 bytes (187.6 MiB) of PCM for the seventeen files. The game streams one loop at a time
+(two around a bar-line change or a hand-over, up to two of the sea's three while its mixes cross), and holds the
+six stingers compressed in memory.
 ## Slots deliberately left empty
 
 An empty slot is honest; a wrong licence is not. The first two keep the procedural placeholder from

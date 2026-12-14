@@ -79,9 +79,15 @@ namespace HiddenHarbours.Audio
         /// <paramref name="musicBus"/> is the music fader times master, after the cue duck.
         /// </summary>
         public void Tick(IMusicVenue venue, Vector2 listener, float deltaSeconds, float captureSeconds, float musicBus)
+            => Tick(venue, listener, deltaSeconds, captureSeconds, musicBus, float.NaN);
+
+        /// <summary>One frame, at clock hour <paramref name="hour"/> (NaN: no clock), which a def with hours
+        /// (<see cref="VenueMusicDef.PlaysOnlyInHours"/>) plays only inside.</summary>
+        public void Tick(IMusicVenue venue, Vector2 listener, float deltaSeconds, float captureSeconds, float musicBus,
+                         float hour)
         {
             if (_def == null || _source == null) return;
-            bool wanted = venue != null && venue.MusicWanted && _def.Loop != null;
+            bool wanted = venue != null && venue.MusicWanted && _def.Loop != null && VenueMusicLogic.PlaysAt(_def, hour);
             bool inside = venue != null && venue.ListenerInside;
             float distance = venue != null ? Vector2.Distance(listener, venue.Position) : float.PositiveInfinity;
 

@@ -7,6 +7,8 @@ namespace HiddenHarbours.Tests.EditMode
         // 1,660 runtime sources; 186 exact fingerprints / 191 occurrences.
         // Since d46bde303e: 30 new/changed fingerprints, two stale render fingerprints removed.
         // Since bd571ba5c7: one new presentation fingerprint (catch sting minimum gap, AudioDirector).
+        // Score stingers: the catch-gap line is now used 3 times, plus one new presentation fingerprint
+        // (big catch stamping the catch gap), all AudioDirector cue gating.
         // Known faults include photo shutter eligibility and trial starting-place timeout;
         // this test records them explicitly and does not fix or approve their behaviour.
         // Unchanged entries retain their original source line references.
@@ -162,8 +164,14 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Audio/AudioDirector.cs", "a9ea392624dac2b363639399cdde53b475c8c4bc4f069cb7092ea4126c62ef90", 1),
             // PRESENTATION, base line(s) 397: Oar sound scheduling and listener discovery only.
             new SourceAllowance("Audio/AudioDirector.cs", "2939803ff16b63385ab07893e2298bb607b1956209bba6c7efb3e7dae5b3294a", 1),
-            // PRESENTATION, current line(s) 428: Catch sting minimum gap (one sting per haul) only.
-            new SourceAllowance("Audio/AudioDirector.cs", "e71a21c8e5753e2da3995557c90ea9b90d51bc832358ce8be5b3fd928a6ae4cf", 1),
+            // PRESENTATION, current line(s) 681, 695, 822: wall-clock gaps between one-shot music cues only:
+            // the score stingers' minimum gap (PlayStinger), the weather stinger's cool-down (HearTheWeather)
+            // and the catch sting's one-per-haul gap. Each gates whether a sound plays; none is saved or
+            // read by any game or simulation state.
+            new SourceAllowance("Audio/AudioDirector.cs", "e71a21c8e5753e2da3995557c90ea9b90d51bc832358ce8be5b3fd928a6ae4cf", 3),
+            // PRESENTATION, current line(s) 726: a big-catch stinger also stamps the catch sting's gap, so the
+            // haul's other fish stay quiet under it. Sound gating only.
+            new SourceAllowance("Audio/AudioDirector.cs", "4e0c76ab39dd274445d74aa3cd179df998e805f3ebc5297a09d383ac97bbc160", 1),
             // PRESENTATION, base line(s) 157: Fishing sound cooldown only.
             new SourceAllowance("Audio/FishingAudio.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
