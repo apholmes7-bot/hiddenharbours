@@ -125,6 +125,14 @@ namespace HiddenHarbours.World
                     stops[i].Station.Position = stand.Position;
                     stops[i].Station.StandHeadingDegrees = stand.HeadingDegrees;
                 }
+                // A doing with a place of its own in the room (a band stool, a spot on the floor) is measured
+                // from the station the block names, so the place moves with the room.
+                else if (stops[i].Doing != null
+                         && stops[i].Doing.TryPlaceAt(in stops[i].Station, out Vector2 placed, out float placedHeading))
+                {
+                    stops[i].Station.Position = placed;
+                    stops[i].Station.StandHeadingDegrees = placedHeading;
+                }
             }
 
             // ---- the day's departure hours (authored, then jittered by this person's own seed).

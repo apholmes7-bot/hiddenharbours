@@ -235,7 +235,10 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"{d.routine.Id} ({d.day}) is sent in at {start} less {d.jitterHours:0.00} h of jitter, before it opens");
                     Assert.That(end + d.jitterHours, Is.LessThanOrEqualTo(def.ClosesHour),
                                 $"{d.routine.Id} ({d.day}) leaves at {end} plus jitter, after it shuts");
-                    Assert.That(i + 1 < e.Length && Seats.Contains(e[i + 1].StationId), Is.False,
+                    // One block is one seat. The one move from seat to seat is up to the band when it strikes up:
+                    // the next block names a band part, whose own spot is measured from the station.
+                    Assert.That(i + 1 < e.Length && Seats.Contains(e[i + 1].StationId)
+                                && !(e[i + 1].Doing is NpcBandActivityDef), Is.False,
                                 $"{d.routine.Id} ({d.day}) goes from one seat to another; one block is one seat");
                 }
             }
@@ -249,7 +252,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var d in Days().Where(x => x.entries.Any(e => Seats.Contains(e.StationId))))
             {
                 RoutineEntry last = d.entries[d.entries.Length - 1];
-                Assert.That(last.StationId.StartsWith("station.st_peters.home_"), Is.True,
+                // Aunt Ginny's bed is her own cottage on her plot, whose night station is its step (it has no home_
+                // station of its own); she plays in the band and walks home to it.
+                Assert.That(last.StationId.StartsWith("station.st_peters.home_")
+                            || last.StationId == StPetersRoutines.StationCottageStep, Is.True,
                             $"{d.routine.Id} ({d.day}) ends the day at {last.StationId}, not at home");
                 Assert.That(last.Activity, Is.EqualTo(RoutineActivity.Home));
                 checkedDays++;

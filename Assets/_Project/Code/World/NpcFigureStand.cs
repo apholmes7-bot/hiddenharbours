@@ -223,9 +223,11 @@ namespace HiddenHarbours.World
                 _character.HoldHeading(Mathf.Repeat(_beat.FacingDegrees, 360f));
                 return;
             }
-            if (TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) && free
-                && doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
+            if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
+            if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcBeatLoopActivityDef part)
+                _character.HoldHeading(Mathf.Repeat(part.FacingDegrees, 360f)); // the band and the floor face the room
         }
 
         /// <inheritdoc/>
@@ -322,7 +324,30 @@ namespace HiddenHarbours.World
 
         /// <inheritdoc/>
         /// <remarks>Her seat's lift while she sits (<see cref="NpcSeatedActivityDef.SeatLiftPx"/>); 0 otherwise.</remarks>
-        public float FigureLiftPx => TrySeated(out NpcSeatedActivityDef seated) ? seated.SeatLiftPx : 0f;
+        public float FigureLiftPx
+        {
+            get
+            {
+                if (TrySeated(out NpcSeatedActivityDef seated)) return seated.SeatLiftPx;
+                // A seated band part, while she plays it (talking, she stands at her stool).
+                return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
+            }
+        }
+
+        /// <summary>
+        /// The band part or dance spot her block names, when she is at it, free, and her skin draws its clip; and the
+        /// skin. Read off her routine's pose; allocation-free.
+        /// </summary>
+        public bool TryBeatLoop(out NpcBeatLoopActivityDef part, out CharacterSkinDef skin)
+        {
+            part = null;
+            skin = null;
+            if (!TryAtStation(out NpcActivityDef doing, out _, out bool free) || !free) return false;
+            part = doing as NpcBeatLoopActivityDef;
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            skin = visual != null ? visual.Skin : null;
+            return part != null && part.DrawsOn(skin);
+        }
 
         /// <summary>
         /// What she does at the station her block names, once she has got there and is not on her way anywhere:
@@ -368,6 +393,9 @@ namespace HiddenHarbours.World
                 case NpcBarKeeperActivityDef keeper:
                     return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
                                                                     in lengths, out stateKey, out scrub01);
+                case NpcBeatLoopActivityDef part:
+                    // The band and the floor: the frame is the music's, the same for every player and dancer.
+                    return free && part.TryPoseAt(skin, part.LoopPhase(MusicClocks.Current, flow), out stateKey, out scrub01);
                 default:
                     return false;
             }

@@ -349,7 +349,13 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     float from = hours[i];
                     float to = from + RoutineSchedule.GapHours(hours, i);
-                    occupancy.Add((r.Entries[i].StationId, r.Id, from, to));
+                    // A block whose activity places her at her own spot measured from the station (a band part)
+                    // stands there, not on the station: that spot is its own place (the band's tests keep the
+                    // spots apart).
+                    RoutineEntry e = r.Entries[i];
+                    string place = e.Doing != null && e.Doing.TryPlaceAt(default, out _, out _)
+                        ? e.StationId + " @ " + e.Doing.name : e.StationId;
+                    occupancy.Add((place, r.Id, from, to));
                 }
             }
 

@@ -45,7 +45,13 @@ MonoBehaviour:
     Why: back up the island in the dusk and into the tavern on the way home
     Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 22.25
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_bar_a
+    Activity: 3
+    Why: up from the booth with her tin whistle when the band strikes up
+    Doing: {fileID: 11400000, guid: 3cad15c23e84471b861f812da9a27b9c, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 23.25
     StationId: station.st_peters.home_farmhouse
     Activity: 0
     Why: up the lane and in
