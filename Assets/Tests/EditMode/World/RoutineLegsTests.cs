@@ -62,6 +62,9 @@ namespace HiddenHarbours.Tests.World.EditMode
             foreach (RoutineDef r in AllRoutines())
             {
                 if (!r.IsWalkable) continue;
+                // An ordinary day that itself visits another region (over a passage) is not "the old engine's
+                // day"; RegionVisitTests holds those.
+                if (r.SpansRegionsIn(r.Entries)) continue;
                 checkedRoutines++;
                 float[] authored = r.Entries.Select(e => RoutineSchedule.Wrap24(e.StartHour)).ToArray();
                 uint seed = RoutineSchedule.RoutineSeed(Seed, r.Id);

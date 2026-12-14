@@ -139,7 +139,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(k.HomeStationId, night.StationId, $"{r.Id}: at two in the morning");
                 Assert.AreEqual(RoutineActivity.Home, night.Activity, $"{r.Id}: at two in the morning");
 
-                CollectionAssert.IsSubsetOf(r.Entries.Select(e => e.StationId).ToList(),
+                // Blocks in their own region only: an evening visit elsewhere is that region's station.
+                CollectionAssert.IsSubsetOf(r.Entries.Where(e => r.RegionOf(e) == r.RegionId).Select(e => e.StationId).Distinct().ToList(),
                                             new[] { k.CounterStationId, k.HomeStationId },
                                             $"{r.Id} names a station the step does not place");
             }

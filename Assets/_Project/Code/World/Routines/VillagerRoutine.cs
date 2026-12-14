@@ -61,6 +61,11 @@ namespace HiddenHarbours.World
                  "Left empty it is taken from this object, which is where a placed islander's is.")]
         [SerializeField] private SpriteRenderer _renderer;
 
+        [Tooltip("The region this figure stands in. EMPTY for a villager placed in their own region (every " +
+                 "builder-placed islander). Set only on a VISITOR: the same person drawn in a region their day " +
+                 "visits, shown exactly while the cross-region resolver puts them here (RegionVisitorsDirector).")]
+        [SerializeField] private string _regionHere = "";
+
         private RoutinePlan _plan;
         private RoutineStop[] _stops = System.Array.Empty<RoutineStop>();
 
@@ -96,6 +101,8 @@ namespace HiddenHarbours.World
         private bool _away;
         private bool _onCrossing;
         private bool _legReported;
+        private readonly System.Collections.Generic.List<RoutineSegment> _dayWindow =
+            new System.Collections.Generic.List<RoutineSegment>(16);
 
         /// <summary>The routine this villager keeps. For tests and tooling.</summary>
         public RoutineDef Routine => _routine;
@@ -136,7 +143,18 @@ namespace HiddenHarbours.World
         /// says, so one person can never be shown in two regions or vanish from all of them.
         /// </summary>
         public static bool IsPresentIn(in RoutineWhereabouts w, string regionId) =>
-            !string.IsNullOrEmpty(regionId) && w.RegionId == regionId;
+            !string.IsNullOrEmpty(regionId) && w.RegionId == regionId && !w.InTransit;
+
+        /// <summary>The region this figure stands in: its own region, or, for a visitor, the region it was
+        /// placed in by <see cref="ConfigureVisitor"/>.</summary>
+        public string RegionHere => !string.IsNullOrEmpty(_regionHere) ? _regionHere
+                                  : _routine != null ? _routine.RegionId : string.Empty;
+
+        /// <summary>True for a visitor: this person drawn in a region that is not their own. A visitor has no
+        /// ordinary plan; on a day they come here their plan is the day's stops HERE, and on any other day they
+        /// are simply not drawn.</summary>
+        public bool IsVisitor => _routine != null && !string.IsNullOrEmpty(_regionHere) &&
+                                 _regionHere != _routine.RegionId;
 
         /// <summary>True on a day the day source changed.</summary>
         public bool IsVariedToday => _dayPlan != null;
@@ -153,7 +171,7 @@ namespace HiddenHarbours.World
 
         /// <summary>True while this villager is actually keeping a routine (as opposed to standing where
         /// the builder left them because something did not resolve).</summary>
-        public bool IsLiving => _plan != null;
+        public bool IsLiving => _plan != null || (IsVisitor && _itinerary != null);
 
         /// <summary>
         /// What the conversation overlay is doing to her right now. <b>Exposed deliberately</b>, in the
@@ -178,7 +196,7 @@ namespace HiddenHarbours.World
         /// </summary>
         public bool TryHoldForConversation(Transform player)
         {
-            if (_plan == null) return false;
+            if (Today == null) return false;
             // Away, or out on a crossing: there is nobody here to stop, or they keep going over the bar.
             if (_away || _onCrossing) return false;
 
@@ -209,8 +227,21 @@ namespace HiddenHarbours.World
             _stations = stations;
             _lanes = lanes;
             _renderer = renderer;
+            _regionHere = "";
             _planned = false;
             _reported = false;
+        }
+
+        /// <summary>
+        /// Wire a VISITOR in one call: <paramref name="routine"/>'s person, drawn in <paramref name="regionHere"/>
+        /// (not their own region) over that region's <paramref name="stations"/> and <paramref name="lanes"/>. The
+        /// same component and the same pure resolver as the person at home, so the two can never both be drawn.
+        /// </summary>
+        public void ConfigureVisitor(RoutineDef routine, RoutineStations stations, RoutineLanes lanes,
+                                     SpriteRenderer renderer, string regionHere)
+        {
+            Configure(routine, stations, lanes, renderer);
+            _regionHere = regionHere ?? "";
         }
 
         void Awake()
@@ -257,15 +288,19 @@ namespace HiddenHarbours.World
             if (clock == null) return;
 
             if (!_planned) TryPlan();
-            if (_plan == null) return;
+            bool visitor = IsVisitor;
+            if (_plan == null && !visitor) return;
 
             float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
 
             // A day that leaves this region is planned from its blocks HERE; the day source (the beach on
             // a fine evening) is not asked on it, because the day is already a different day.
-            _legsToday = _itinerary != null && RefreshLegDay(clock.DayIndex);
+            _legsToday = _itinerary != null && RefreshLegDay(clock.DayIndex, secondsPerGameHour);
             if (_legsToday) { _dayPlan = null; _dayInteriors = System.Array.Empty<BuildingInterior>(); _dayAsked = false; }
             else RefreshDay(clock.DayIndex, secondsPerGameHour);
+
+            // A visitor on a day that does not bring them here: nobody to draw (one compare a frame).
+            if (visitor && _legPlan == null) { StandAway(); return; }
 
             RoutinePlan today = Today;
             RoutinePose pose = today.SampleAt(clock.HourOfDay, secondsPerGameHour);
@@ -329,6 +364,24 @@ namespace HiddenHarbours.World
             _plan = null;
             _blockInteriors = System.Array.Empty<BuildingInterior>();
 
+            if (IsVisitor)
+            {
+                // A visitor has no ordinary day here: only the days that bring them, each planned from the
+                // resolver's window (RefreshLegDay). Nothing to report when there is none today.
+                _stops = System.Array.Empty<RoutineStop>();
+                _itinerary = _stations != null && _lanes != null ? new RoutineItinerary(_routine) : null;
+                ResetLegs();
+                if (_iso == null) _iso = GetComponent<IsoCharacterSprite>();
+                if (_talkable == null) _talkable = GetComponent<Interactable>();
+                if (_itinerary == null && !_reported)
+                {
+                    _reported = true;
+                    Debug.LogWarning($"[VillagerRoutine] visitor {name} has no station table or lanes in " +
+                                     $"{_regionHere}; they are never drawn here.", this);
+                }
+                return;
+            }
+
             // Resolve, then build — the two halves of RoutinePlanner.Build, kept apart here so the
             // resolved stops are on hand for a day source to vary (the hours in them are already this
             // person's own, so a varied day keeps every untouched block exactly where it was).
@@ -346,14 +399,7 @@ namespace HiddenHarbours.World
             // A routine that ever leaves this region gets the cross-region resolver; one that never does
             // gets nothing new at all.
             _itinerary = _plan != null && _routine.SpansRegions ? new RoutineItinerary(_routine) : null;
-            _legPlan = null;
-            _legInteriors = System.Array.Empty<BuildingInterior>();
-            _legPlanFor = int.MinValue;
-            _legDayLeaves = false;
-            _legsToday = false;
-            _away = false;
-            _onCrossing = false;
-            _legReported = false;
+            ResetLegs();
 
             // The skin and the talk point are looked up HERE rather than in Awake: a builder (or a test) may
             // add either after this component, and Awake would have cached the null forever. This is the
@@ -370,6 +416,31 @@ namespace HiddenHarbours.World
                     "builder placed them on, which is what an islander without a routine already does — " +
                     "fix the content rather than the placement.", this);
             }
+        }
+
+        void ResetLegs()
+        {
+            _legPlan = null;
+            _legInteriors = System.Array.Empty<BuildingInterior>();
+            _legPlanFor = int.MinValue;
+            _legDayLeaves = false;
+            _legsToday = false;
+            _away = false;
+            _onCrossing = false;
+            _legReported = false;
+        }
+
+        /// <summary>A visitor on a day that does not bring them here: hidden and untalkable, written only when it
+        /// changes (no per-frame work beyond the compare).</summary>
+        void StandAway()
+        {
+            if (_away && (_renderer == null || !_renderer.enabled)) return;
+            _away = true;
+            _onCrossing = false;
+            ReleaseFromConversation();
+            if (_hold.IsActive) _hold.Cancel();
+            if (_renderer != null) _renderer.enabled = false;
+            if (_talkable != null) _talkable.enabled = false;
         }
 
         /// <summary>
@@ -417,7 +488,7 @@ namespace HiddenHarbours.World
         /// she is not drawn, and while she is on a crossing the resolver places her. Because a crossing
         /// leaves from and arrives at a station of this region, the plan without them still reads straight.
         /// </summary>
-        bool RefreshLegDay(int dayIndex)
+        bool RefreshLegDay(int dayIndex, float secondsPerGameHour)
         {
             if (dayIndex == _legPlanFor) return _legDayLeaves;
             _legPlanFor = dayIndex;
@@ -425,8 +496,17 @@ namespace HiddenHarbours.World
             _legInteriors = System.Array.Empty<BuildingInterior>();
 
             RoutineEntry[] entries = RoutineLegs.EntriesFor(_routine, dayIndex, DaysPerWeek(), out int weekly);
-            _legDayLeaves = _routine.SpansRegionsIn(entries);
+            bool visitor = IsVisitor;
+            _legDayLeaves = visitor || _routine.SpansRegionsIn(entries);
             if (!_legDayLeaves) return false;
+
+            // A day over an off-stage passage (or any day of a visitor's) is planned from the resolver's own
+            // window, landings included (RoutineVisits). A crossing day keeps the code below, unchanged.
+            if (visitor || RoutineVisits.DayUsesPassage(_routine, entries))
+            {
+                PlanRegionDay(dayIndex, secondsPerGameHour);
+                return true;
+            }
 
             var deps = new float[entries.Length];
             RoutineLegs.DepartureHours(_routine, entries, weekly, dayIndex, _plannedSeed, deps);
@@ -468,6 +548,38 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>
+        /// Plan <paramref name="dayIndex"/> as lived in <see cref="RegionHere"/>, from the resolver's window, so
+        /// every departure here is the resolver's own. Leaves <see cref="_legPlan"/> null on a day that does not
+        /// touch this region (a visitor's ordinary day) and reports once when the day here cannot be walked.
+        /// </summary>
+        void PlanRegionDay(int dayIndex, float secondsPerGameHour)
+        {
+            var ctx = new RoutineLegContext
+            {
+                WorldSeed = _plannedSeed,
+                SecondsPerGameHour = secondsPerGameHour,
+                DaysPerWeek = DaysPerWeek(),
+                Gate = GameServices.CrossingGate,
+            };
+            RoutineLegs.BuildWindow(_routine, dayIndex, ctx, _dayWindow);
+            RoutineStop[] stops = RoutineVisits.StopsIn(_routine, RegionHere, dayIndex, ctx.DaysPerWeek, _dayWindow,
+                                                       _stations, out string problem);
+            if (stops != null && stops.Length >= 2)
+                _legPlan = RoutinePlanner.BuildFromStops(_routine.Id, stops, _lanes,
+                                                         _routine.WalkSpeedMetresPerSecond,
+                                                         _routine.CatchUpSpeedMetresPerSecond,
+                                                         out _legInteriors, out problem, secondsPerGameHour);
+
+            if (_legPlan == null && !string.IsNullOrEmpty(problem) && !_legReported)
+            {
+                _legReported = true;
+                Debug.LogWarning($"[VillagerRoutine] {name}: day {dayIndex} in {RegionHere} cannot be walked " +
+                                 $"({problem}). {(IsVisitor ? "The visitor is not drawn here." : "She keeps her ordinary day's plan here and is still hidden while the resolver puts her elsewhere.")}",
+                                 this);
+            }
+        }
+
+        /// <summary>
         /// The cross-region half of a frame. Asks the resolver where she is; hides her while that is another
         /// region, and places her itself while she is on a crossing (or waiting at its near end). Returns
         /// true when it has handled the whole frame, false to let the region plan draw her as always.
@@ -485,7 +597,7 @@ namespace HiddenHarbours.World
             RoutineWhereabouts w = _itinerary.Resolve(now, ctx);
             Whereabouts = w;
 
-            bool away = !IsPresentIn(w, _routine.RegionId);
+            bool away = !IsPresentIn(w, RegionHere);
             bool onCrossing = !away && w.HasPosition;
             if (away != _away || onCrossing != _onCrossing)
             {

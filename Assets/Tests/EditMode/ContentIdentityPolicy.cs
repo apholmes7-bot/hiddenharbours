@@ -252,6 +252,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.QuestDef", new[] { "quest" } },
             { "HiddenHarbours.World.RegionCrossingDef", new[] { "crossing" } },
             { "HiddenHarbours.World.RegionDef", new[] { "region" } },
+            { "HiddenHarbours.World.RegionPassageDef", new[] { "passage" } },
             { "HiddenHarbours.World.RegionTerrainPlanDef", new[] { "terrain_plan" } },
             { "HiddenHarbours.World.RockScatterDef", new[] { "scatter" } },
             { "HiddenHarbours.World.RouteDef", new[] { "route" } },
