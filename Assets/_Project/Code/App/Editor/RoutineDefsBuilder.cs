@@ -50,10 +50,11 @@ namespace HiddenHarbours.App.Editor
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
         // wall, the station every band block names. The band strikes up at half past nine and plays until a quarter
         // past eleven. A four-piece: the tin whistle and the upright bass were dropped.
-        const float BandHour = 21.5f;
+        public const float BandHour = 21.5f;
         /// <summary>When the band stops and the players and the door table's two go home: early enough that the
-        /// longest walk home (Basil's, to the Sage house) is done before midnight.</summary>
-        const float BandStopsHour = 23f;
+        /// longest walk home (Basil's, to the Sage house) is done before midnight. Public: visitors from another
+        /// region leave with the audience, and their content test reads this hour.</summary>
+        public const float BandStopsHour = 23f;
         const string BandStage = StPetersRoutines.StationTavernStage;
         const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
                      BandBodhran = "BandBodhran";

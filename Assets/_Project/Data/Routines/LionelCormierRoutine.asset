@@ -36,11 +36,21 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
     ArriveByStartHour: 0
-  - StartHour: 23.6
+  - StartHour: 23
+    StationId: station.st_peters.flats_head
+    Activity: 2
+    Why: away from the bar with the rest when the band stops, and down the lane to the bar
+      head for the boat
+    Uninterruptible: 0
+    RegionId: region.st_peters
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 23.8
     StationId: station.nine_mile_creek.boat_gear_keeper_home
     Activity: 0
-    Why: away from the bar as the band packs up, down to the bar head for the boat, and
-      home before midnight
+    Why: the skiff home from the bar head, and in the door before midnight
     Uninterruptible: 0
     RegionId:
     CrossingCarrierId:
@@ -48,6 +58,6 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   WalkSpeedMetresPerSecond: 1.1
-  ScheduleJitterMinutes: 6
+  ScheduleJitterMinutes: 3
   Passages:
   - {fileID: 11400000, guid: 7acc8249abf345e38936aac3f9a3871b, type: 2}

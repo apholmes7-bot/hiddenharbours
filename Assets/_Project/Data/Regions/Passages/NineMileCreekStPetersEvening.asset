@@ -20,4 +20,4 @@ MonoBehaviour:
   StationA:
   RegionB: region.st_peters
   StationB: station.st_peters.flats_head
-  TravelMinutes: 15
+  TravelMinutes: 5
