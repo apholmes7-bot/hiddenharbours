@@ -1,0 +1,64 @@
+using HiddenHarbours.Core;
+using UnityEngine;
+
+namespace HiddenHarbours.World
+{
+    /// <summary>
+    /// <b>A tavern's band and its dance floor, as data</b> (ADR 0003): one asset per band, keyed by a stable,
+    /// append-only <see cref="Id"/> (<c>tavern_band.snake_case</c>). It holds what every part shares: the cycle the
+    /// clips are made over (two bars of the waltz, six beats), the tempo the band keeps when no music clock is heard,
+    /// the station every spot is measured from, and the line-up (<see cref="Players"/>, one part per instrument) and
+    /// the floor's spots (<see cref="Dancers"/>).
+    ///
+    /// <para><b>Who plays is the routines'.</b> A villager plays a part on the evenings her routine has a block that
+    /// names it; nothing here picks people. Content tests hold the two together (six parts, six instruments, every
+    /// player free at that hour and grown).</para>
+    ///
+    /// <para>Presentation only: nothing is saved, nothing ticks (rule 5). The band's phase is the venue loop's own
+    /// while it plays (<see cref="MusicClocks.Current"/>), and otherwise a pure function of the figure clock.</para>
+    /// </summary>
+    [CreateAssetMenu(menuName = "Hidden Harbours/World/Tavern Band", fileName = "TavernBand")]
+    public sealed class TavernBandDef : ScriptableObject
+    {
+        /// <summary>The id prefix every band id carries.</summary>
+        public const string IdPrefix = "tavern_band.";
+
+        [Tooltip("Stable id, append-only (tavern_band.snake_case).")]
+        public string Id = "tavern_band.example";
+
+        [Tooltip("The tavern the band plays in. Its id is the venue the music clock must be playing in.")]
+        public TavernDef Tavern;
+
+        [Tooltip("The venue loop the band plays to (music.snake_case). Its tempo and FallbackBpm are held equal by a " +
+                 "content test.")]
+        public string MusicId = "";
+
+        [Tooltip("Beats in one cycle of the band's and dancers' clips: two bars of 3/4 is six. The kit's clips are " +
+                 "24 frames over these beats.")]
+        [Min(1)] public int BeatsPerLoop = 6;
+
+        [Tooltip("The tempo kept when no music clock is heard in the tavern (no audio device, the loop not started): " +
+                 "the music's own beats a minute.")]
+        [Min(1f)] public float FallbackBpm = 66f;
+
+        [Tooltip("The station every part's and spot's offset is measured from, and that the routine blocks naming " +
+                 "them send the villager to (an existing tavern station: the way in is its own).")]
+        public string AnchorStationId = "";
+
+        [Tooltip("The line-up: one part per instrument.")]
+        public NpcBandActivityDef[] Players = System.Array.Empty<NpcBandActivityDef>();
+
+        [Tooltip("The dance floor's spots, a lead and a follow per couple.")]
+        public NpcDanceActivityDef[] Dancers = System.Array.Empty<NpcDanceActivityDef>();
+
+        [Tooltip("One line on the band, for the owner reading the table. Authoring note only.")]
+        [TextArea] public string Why = "";
+
+        /// <summary>The venue the band's music clock must be playing in: the tavern's id, or empty.</summary>
+        public string VenueId => Tavern != null ? Tavern.Id : string.Empty;
+
+        /// <summary>The band's phase over its cycle, 0..1, now (<see cref="TavernClipSchedule.BeatLoopPhase"/>).</summary>
+        public double LoopPhase(IMusicClock music, double flowSeconds) =>
+            TavernClipSchedule.BeatLoopPhase(music, VenueId, BeatsPerLoop, FallbackBpm, flowSeconds);
+    }
+}

@@ -40,6 +40,13 @@ MonoBehaviour:
     Why: her talk on the green done, across the road to the tavern, the round table by the stove
     Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
     ArriveByStartHour: 1
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_bar_a
+    Activity: 3
+    Why: out of the booth to the stool by the east window, on the bass, when the band
+      strikes up
+    Doing: {fileID: 11400000, guid: 24cdb4d3681f48fbaee49a14720e8cc0, type: 2}
+    ArriveByStartHour: 1
   - StartHour: 23.25
     StationId: station.st_peters.home_store
     Activity: 0

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec1ca8e7766a4f368f1f659287a5b5dc, type: 3}
+  m_Name: DanceCoupleAFollow
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcDanceActivityDef
+  Id: npc_activity.dance_couple_a_follow
+  Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
+  StateKey: danceFollow
+  Seated: 0
+  SeatLiftPx: 0
+  OffsetFromStation: {x: -3.48, y: -0.9}
+  FacingDegrees: 180
+  Role: 1
+  CoupleId: couple.st_peters_tavern_a

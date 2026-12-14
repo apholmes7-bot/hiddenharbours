@@ -241,7 +241,8 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"{d.routine.Id} ({d.day}) leaves at {end} plus jitter, after it shuts");
                     // One block is one seat. A villager may move on to another seat in the same room only because the
                     // walk between two ground-floor seats now crosses the room by their ways (RoutinePlanner), and never
-                    // goes out of the door and back in: both seats must have one.
+                    // goes out of the door and back in: both seats must have one. A band part's own spot is measured
+                    // from its station, and the walk up to the stage is the same crossing.
                     if (i + 1 < e.Length && Seats.Contains(e[i + 1].StationId))
                     {
                         StPetersTavern.Seat from = StPetersTavern.Seats.Single(s => s.Id == e[i].StationId);
@@ -261,7 +262,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var d in Days().Where(x => x.entries.Any(e => Seats.Contains(e.StationId))))
             {
                 RoutineEntry last = d.entries[d.entries.Length - 1];
-                Assert.That(last.StationId.StartsWith("station.st_peters.home_"), Is.True,
+                // Aunt Ginny's bed is her own cottage on her plot, whose night station is its step (it has no home_
+                // station of its own); she plays in the band and walks home to it.
+                Assert.That(last.StationId.StartsWith("station.st_peters.home_")
+                            || last.StationId == StPetersRoutines.StationCottageStep, Is.True,
                             $"{d.routine.Id} ({d.day}) ends the day at {last.StationId}, not at home");
                 Assert.That(last.Activity, Is.EqualTo(RoutineActivity.Home));
                 checkedDays++;

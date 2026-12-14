@@ -230,5 +230,32 @@ namespace HiddenHarbours.World
         /// <c>floor(scrub x frames)</c>): the middle of the frame, so float steps never cross into a neighbour.</summary>
         public static float ScrubForFrame(int frame, int loopFrames) =>
             loopFrames <= 0 ? 0f : (frame + 0.5f) / loopFrames;
+
+        /// <summary>
+        /// <b>Where the band is in its two-bar cycle</b>, 0..1: the venue loop's own phase over
+        /// <paramref name="beatsPerLoop"/> beats (<see cref="IMusicClock.PhaseOver"/>) while that loop is playing in
+        /// <paramref name="venueId"/>, so the bow turns on the beat that is heard. With no such loop playing (no
+        /// audio device, the loop not yet started, a test) the phase is counted on the figure clock at
+        /// <paramref name="fallbackBpm"/> instead, so the band still keeps one time between them and the answer is a
+        /// pure function of the game clock. Allocation-free.
+        /// </summary>
+        public static double BeatLoopPhase(IMusicClock music, string venueId, int beatsPerLoop, float fallbackBpm,
+                                           double flowSeconds)
+        {
+            if (beatsPerLoop <= 0) return 0d;
+            if (music != null && music.Playing && string.Equals(music.VenueId, venueId, StringComparison.Ordinal))
+            {
+                double p = music.PhaseOver(beatsPerLoop);
+                return double.IsNaN(p) || double.IsInfinity(p) ? 0d : p - Math.Floor(p);
+            }
+            if (!(fallbackBpm > 0f) || double.IsNaN(flowSeconds) || double.IsInfinity(flowSeconds)) return 0d;
+            return LoopPhaseFromBeats(flowSeconds * fallbackBpm / 60d, beatsPerLoop);
+        }
+
+        /// <summary>The scrub that shows a beat-locked loop of <paramref name="loopFrames"/> frames at
+        /// <paramref name="phase01"/>: the middle of the kit's frame for that phase. The pose is a pure function of
+        /// the phase.</summary>
+        public static float BeatLoopScrub(double phase01, int loopFrames) =>
+            ScrubForFrame(FrameFromLoopPhase(phase01, loopFrames), loopFrames);
     }
 }

@@ -44,12 +44,11 @@ MonoBehaviour:
       to the keeper
     Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 22.6
-    StationId: station.st_peters.tavern_table_b
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_bar_a
     Activity: 3
-    Why: across the room to the west booth once Eileen has gone, for his last one sat down
-      across from Marguerite
-    Doing: {fileID: 11400000, guid: d87e0634feb84f33b1afaa86f35d9883, type: 2}
+    Why: off the bar onto the east stool with the guitar when the band strikes up
+    Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23.25
     StationId: station.st_peters.home_sage_a
@@ -147,6 +146,16 @@ MonoBehaviour:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
       Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+    - StartHour: 21.5
+      StationId: station.st_peters.tavern_bar_a
+      Activity: 3
+      Why: off the bar onto the east stool with the guitar when the band strikes up
+      Uninterruptible: 0
+      RegionId:
+      CrossingCarrierId:
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
+      ArriveByStartHour: 1
     - StartHour: 23.25
       StationId: station.st_peters.home_sage_a
       Activity: 0
