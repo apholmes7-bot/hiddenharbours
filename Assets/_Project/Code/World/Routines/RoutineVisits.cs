@@ -144,6 +144,9 @@ namespace HiddenHarbours.World
                         problem = $"'{s.Passage.Id}' lands at '{landing}', which {regionId}'s table does not declare";
                         return null;
                     }
+                    // A day whose last block here already takes them to the landing (down to the bar head when the
+                    // music stops) leaves from there: they wait where they stand.
+                    if (stops.Count > 0 && stops[stops.Count - 1].Station.Id == landing) continue;
                     stops.Add(new RoutineStop
                     {
                         DepartureHour = Hour(s.Start, dayStart),
