@@ -159,12 +159,23 @@ namespace HiddenHarbours.Tests.PlayMode
             return v.isActiveAndEnabled && sr != null && sr.enabled && talk != null && talk.enabled;
         }
 
-        static Vector2 StationPosition(string stationId)
+        static Vector2 StationPosition(string stationId, NpcActivityDef doing = null)
         {
             foreach (RoutineStations t in Object.FindObjectsByType<RoutineStations>())
-                if (t.TryFind(stationId, out RoutineStationEntry s)) return s.Position;
+                if (t.TryFind(stationId, out RoutineStationEntry s))
+                    // A spot measured from the station (a dance spot on the floor) is the place she stands.
+                    return doing != null && doing.TryPlaceAt(in s, out Vector2 spot, out _) ? spot : s.Position;
             Assert.Fail("no loaded table declares " + stationId);
             return default;
+        }
+
+        /// <summary>What the villager's routine has her doing at <paramref name="hour"/> (its base day).</summary>
+        static NpcActivityDef DoingAt(VillagerRoutine v, float hour)
+        {
+            RoutineEntry[] e = v.Routine.Entries;
+            var hours = new float[e.Length];
+            for (int i = 0; i < e.Length; i++) hours[i] = e[i].StartHour;
+            return e[RoutineSchedule.BlockIndexAt(hour, hours)].Doing;
         }
 
         // ---- the presence test (no graphics needed) --------------------------------------------------------
@@ -199,7 +210,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(v.Whereabouts.RegionId, Is.EqualTo("region.st_peters"), routine + " at 22:00");
                 Assert.That(v.Whereabouts.InTransit, Is.False);
                 Assert.That(Drawn(v), Is.True, routine + " is not drawn in the tavern at 22:00");
-                Vector2 place = StationPosition(v.Whereabouts.StationId);
+                Vector2 place = StationPosition(v.Whereabouts.StationId, DoingAt(v, MusicHour));
                 float off = Vector2.Distance(v.transform.position, place);
                 Assert.That(off, Is.LessThan(AtTheirPlace),
                             $"{routine} stands {off:0.00} m from {v.Whereabouts.StationId}");

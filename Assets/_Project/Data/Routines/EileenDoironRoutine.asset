@@ -42,8 +42,14 @@ MonoBehaviour:
   - StartHour: 19.75
     StationId: station.st_peters.tavern_table_b
     Activity: 3
-    Why: back up the island in the dusk and into the tavern on the way home, and she stays on at the round table by the door for the band
+    Why: back up the island in the dusk and into the tavern on the way home, and she sits at the round table by the door until the band strikes up
     Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_stage
+    Activity: 3
+    Why: up from the door table when the band strikes up, and out onto the floor in front of the stage to lead Marguerite in the waltz until it stops
+    Doing: {fileID: 11400000, guid: 83fce11164c642a5bb86b7ff1c5cc2cd, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23
     StationId: station.st_peters.home_farmhouse

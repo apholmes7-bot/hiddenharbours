@@ -36,6 +36,17 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
     ArriveByStartHour: 0
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_stage
+    Activity: 3
+    Why: up from the table when the band strikes up, out onto the floor in front of the
+      stage with Lionel, and she waltzes until it stops
+    Uninterruptible: 0
+    RegionId: region.st_peters
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: bddc54548eb549ba81fe103e163b6984, type: 2}
+    ArriveByStartHour: 1
   - StartHour: 23
     StationId: station.st_peters.flats_head
     Activity: 2
