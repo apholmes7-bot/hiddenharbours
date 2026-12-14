@@ -17,22 +17,34 @@ MonoBehaviour:
   MusicId: music.tavern_waltz
   BeatsPerLoop: 6
   FallbackBpm: 66
-  AnchorStationId: station.st_peters.tavern_bar_a
+  AnchorStationId: station.st_peters.tavern_stage
+  StageArea:
+    serializedVersion: 2
+    x: -2.65
+    y: 0
+    width: 5.3
+    height: 1.28
+  DanceFloor:
+    serializedVersion: 2
+    x: -1.95
+    y: -2.56
+    width: 3.9
+    height: 2.56
   Players:
   - {fileID: 11400000, guid: d967cb7587cf46738b106d1bfed86ec9, type: 2}
-  - {fileID: 11400000, guid: 3cad15c23e84471b861f812da9a27b9c, type: 2}
   - {fileID: 11400000, guid: ea9d249e4bee47fd955f6bb77c1f3237, type: 2}
   - {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
   - {fileID: 11400000, guid: 7a14666e4f804e2ead87cbe2443eef54, type: 2}
-  - {fileID: 11400000, guid: 24cdb4d3681f48fbaee49a14720e8cc0, type: 2}
   Dancers:
   - {fileID: 11400000, guid: 5540a551218743de8ea4e4a3276c2cfe, type: 2}
   - {fileID: 11400000, guid: bddc54548eb549ba81fe103e163b6984, type: 2}
   - {fileID: 11400000, guid: 83fce11164c642a5bb86b7ff1c5cc2cd, type: 2}
   - {fileID: 11400000, guid: f52df60981374ba2a742c2ff8c8b7a0c, type: 2}
   Why: 'The Dory & Lantern''s band on a music evening (the lamps lit, the waltz playing):
-    fiddle, tin whistle, accordion, guitar, bodhran and upright bass, from 21:30 until
-    a quarter past eleven. The three bar stools are the seated row, the fiddle and
-    whistle stand west of it, a step out into the room, the bass sits at the east window table. Every spot is
-    measured from the bar''s west standing place. The floor has two couples'' spots
-    between the booths and the round tables; no routine sends anyone to them yet.'
+    fiddle, accordion, guitar and bodhran, from 21:30 until a quarter past eleven, on
+    the stage against the north wall where the booths stood (5.3 m along the wall, 2.0
+    m deep). The fiddle stands in the middle; the accordion, guitar and bodhran sit on
+    three of the room''s stools. All face the room. The dance floor in front of the
+    stage (3.9 m by 4.0 m) is kept clear and holds two couples'' spots; no routine sends
+    anyone to them yet, because the only grown villagers free in the evening who draw
+    the dance clips are in the band.'

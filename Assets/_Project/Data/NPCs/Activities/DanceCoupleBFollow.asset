@@ -17,7 +17,7 @@ MonoBehaviour:
   StateKey: danceFollow
   Seated: 0
   SeatLiftPx: 0
-  OffsetFromStation: {x: -4.88, y: -1.1}
+  OffsetFromStation: {x: -1.14, y: -1.87}
   FacingDegrees: 180
   Role: 1
   CoupleId: couple.st_peters_tavern_b

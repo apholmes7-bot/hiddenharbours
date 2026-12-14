@@ -8,10 +8,11 @@ namespace HiddenHarbours.World
     /// append-only <see cref="Id"/> (<c>tavern_band.snake_case</c>). It holds what every part shares: the cycle the
     /// clips are made over (two bars of the waltz, six beats), the tempo the band keeps when no music clock is heard,
     /// the station every spot is measured from, and the line-up (<see cref="Players"/>, one part per instrument) and
-    /// the floor's spots (<see cref="Dancers"/>).
+    /// the floor's spots (<see cref="Dancers"/>), and the two places they are in: the stage on the room's back wall
+    /// (<see cref="StageArea"/>) and the dance floor in front of it (<see cref="DanceFloor"/>).
     ///
     /// <para><b>Who plays is the routines'.</b> A villager plays a part on the evenings her routine has a block that
-    /// names it; nothing here picks people. Content tests hold the two together (six parts, six instruments, every
+    /// names it; nothing here picks people. Content tests hold the two together (one part per instrument, every
     /// player free at that hour and grown).</para>
     ///
     /// <para>Presentation only: nothing is saved, nothing ticks (rule 5). The band's phase is the venue loop's own
@@ -44,6 +45,15 @@ namespace HiddenHarbours.World
         [Tooltip("The station every part's and spot's offset is measured from, and that the routine blocks naming " +
                  "them send the villager to (an existing tavern station: the way in is its own).")]
         public string AnchorStationId = "";
+
+        [Tooltip("The stage: the rectangle the players stand and sit on, in metres from the anchor station (x east, y " +
+                 "north, the room's own axes as OffsetFromStation; y at the ground's depth scale). Every part's spot is " +
+                 "inside it; nothing but the players' own stools stands on it.")]
+        public Rect StageArea;
+
+        [Tooltip("The dance floor: kept clear of furniture, in front of the stage, in metres from the anchor station " +
+                 "(as StageArea). Every dance spot is inside it.")]
+        public Rect DanceFloor;
 
         [Tooltip("The line-up: one part per instrument.")]
         public NpcBandActivityDef[] Players = System.Array.Empty<NpcBandActivityDef>();

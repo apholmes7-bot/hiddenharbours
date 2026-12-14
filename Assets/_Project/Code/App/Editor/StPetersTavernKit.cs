@@ -27,9 +27,9 @@ namespace HiddenHarbours.App.Editor
     /// stands the same pieces, so a rebuilt prefab keeps them.</para>
     ///
     /// <para><b>Replacing, not doubling.</b> The kit's back bar stands where the tavern's plain back shelf stood,
-    /// and its two booths where the two round tables along the back wall stood with their stools: those pieces
-    /// are out of <see cref="StPetersTavern.Furniture"/>, and the step takes them out of a prefab that still has
-    /// them (<see cref="Retired"/>). The kit's pub table and pub stool double the bar's own and are not placed.
+    /// and its two booths stood where the two round tables along the back wall stood with their stools: those
+    /// pieces are out of <see cref="StPetersTavern.Furniture"/>, and the step takes them out of a prefab that still
+    /// has them (<see cref="Retired"/>). The booths themselves gave way to the stage (<see cref="RetiredKit"/>). The kit's pub table and pub stool double the bar's own and are not placed.
     /// Three of the tavern's own pieces stand somewhere new to make room (<see cref="Moved"/>); the step moves
     /// them in the prefab to where <see cref="StPetersTavern.Furniture"/> now says.</para>
     /// </summary>
@@ -59,17 +59,6 @@ namespace HiddenHarbours.App.Editor
         /// centre (measured off the barroom and flat plates, 2026-12-11): a piece backed onto the back wall
         /// stands with its back on it.</summary>
         public const float BackWallFootY = 2.80f;
-
-        /// <summary>The booths: along the back wall, each centred under a window so its table end sits below the
-        /// sill and its two high bench backs stand on the piers either side (the west one under the second
-        /// window from the west, the east one under the third), backs on the wall.</summary>
-        public const float WestBoothX = -3.06f, EastBoothX = -1.04f;
-        /// <summary>The booth's centre line: its back (half its depth, 1.3 m at the ground's depth scale, from its
-        /// centre) on the wall's foot.</summary>
-        public const float BoothY = 2.384f;
-        /// <summary>How far each bench's seat is from the booth's centre, east and west (its sidecar's
-        /// <c>seatW</c> and <c>seatE</c> points).</summary>
-        public const float BoothSeatAcross = 0.635f;
 
         /// <summary>How the piece stands: on the floor, on the floor and walked over, hung on the back wall, or
         /// stood on another piece's top.</summary>
@@ -126,10 +115,8 @@ namespace HiddenHarbours.App.Editor
         /// <para><b>The bar.</b> Its back wall is six windows (sills 0.87 m, heads 2.22 m) with piers about 0.9 m
         /// wide between them and a lamp on most piers. The back bar stands behind the counter where the plain shelf
         /// stood, its east end as far east as leaves him room to turn into the staff door and short of the fifth
-        /// window, so it stands in front of the fourth window (the shelf had covered most of it). Two booths stand
-        /// along the back wall west of it, where the round tables by the stove and at the back stood, each centred
-        /// under a window: the table end below the sill, the bench backs on the piers. The west booth's benches
-        /// are the table seats A and B (<see cref="StPetersTavern.Seats"/>). The clock keeps its pier; the east
+        /// window, so it stands in front of the fourth window (the shelf had covered most of it). The back wall
+        /// west of it is the stage (the two booths that stood there are retired, <see cref="RetiredKit"/>). The clock keeps its pier; the east
         /// lamp moved into the west half of its pier, clear of the back bar. Above the back bar the wall is clear
         /// of windows to its top (3.4 m): the chalkboard stands on the back bar's top against the wall, drawn over
         /// its cornice, and the harbour picture hangs beside it, above the bar's top. The open dartboard (1.25 m)
@@ -150,9 +137,6 @@ namespace HiddenHarbours.App.Editor
             // ---- the bar
             new KitPiece("wall clock", "wallClock", FacingCamera, new Vector2(-1.95f, BackWallY), Bar, Mount.Wall),
             new KitPiece("back bar", "backBar", FacingCamera, new Vector2(1.15f, BackWallFootY - 0.16f), Bar, rank: Rank.Front),
-            new KitPiece("booth west", "booth", FacingCamera, new Vector2(WestBoothX, BoothY), Bar, rank: Rank.Back,
-                         seats: new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB }),
-            new KitPiece("booth east", "booth", FacingCamera, new Vector2(EastBoothX, BoothY), Bar, rank: Rank.Back),
             new KitPiece("picture harbour", "pictureHarbour", FacingCamera, new Vector2(0.23f, BackWallY), Bar, Mount.Wall,
                          hookZ: 2.95f),
             new KitPiece("chalkboard", "chalkboard", FacingCamera, new Vector2(1.48f, BackWallY), Bar, Mount.Wall,
@@ -189,6 +173,14 @@ namespace HiddenHarbours.App.Editor
             "round table by the stove", "stove table stool west", "stove table stool east",
             "round table at the back", "back table stool west", "back table stool east",
         };
+
+        /// <summary>The kit's own pieces taken out again: the two booths on the barroom's back wall, whose place is the
+        /// stage now (TavernStage). Found by their placement ids (<see cref="KitPiece.PlacementId"/> of these names)
+        /// and taken out of a prefab that still has them; never placed again under these names.</summary>
+        public static readonly string[] RetiredKit = { "booth west", "booth east" };
+
+        /// <summary>The placement id a retired kit piece was stood under.</summary>
+        public static string RetiredPlacementId(string name) => PlacementPrefix + name.Replace(' ', '_');
 
         /// <summary>The tavern's own pieces stood somewhere new to make room for the kit's: the bar's east back
         /// lamp (clear of the back bar), the flat's dresser and its back lamp (clear of the wardrobe and
@@ -372,6 +364,13 @@ namespace HiddenHarbours.App.Editor
                 result.Add((name, found.Count == 0 ? OwnChange.Unchanged : OwnChange.Removed));
                 if (apply) foreach (Transform t in found) Object.DestroyImmediate(t.gameObject);
             }
+            foreach (string name in RetiredKit)
+            {
+                if (Furniture.Any(p => p.Name == name)) throw new Refusal($"the kit's '{name}' is retired but still in its list.");
+                List<Transform> found = RetiredKitChildren(ground, name).Concat(RetiredKitChildren(upper, name)).ToList();
+                result.Add(("kit " + name, found.Count == 0 ? OwnChange.Unchanged : OwnChange.Removed));
+                if (apply) foreach (Transform t in found) Object.DestroyImmediate(t.gameObject);
+            }
             foreach (string name in Moved)
             {
                 StPetersTavern.Piece own = StPetersTavern.Furniture.FirstOrDefault(p => p.Name == name);
@@ -385,6 +384,17 @@ namespace HiddenHarbours.App.Editor
                 if (apply && !same) t.localPosition = new Vector3(want.x, want.y, t.localPosition.z);
             }
             return result;
+        }
+
+        /// <summary>A retired kit piece under <paramref name="root"/>, by its placement id.</summary>
+        public static IEnumerable<Transform> RetiredKitChildren(Transform root, string name)
+        {
+            string id = RetiredPlacementId(name);
+            foreach (Transform t in root)
+            {
+                var placement = t.GetComponent<SetPiecePlacement>();
+                if (placement != null && placement.PlacementId == id) yield return t;
+            }
         }
 
         static IEnumerable<Transform> OwnChildren(Transform root, string name)

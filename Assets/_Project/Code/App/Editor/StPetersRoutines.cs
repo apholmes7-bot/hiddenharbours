@@ -962,12 +962,17 @@ namespace HiddenHarbours.App.Editor
         // door behind the bar, where he goes now and then to see to the pot and comes back to the bar.
         public const string StationTavernStove = P + "tavern_stove";
 
+        // The stage against the barroom's north wall, where the booths stood: the band's place on a music evening.
+        // Its station is the stage's front middle; every part's own spot is measured from it (tavern_band.st_peters).
+        public const string StationTavernStage = P + "tavern_stage";
+
         /// <summary>The keeper's three places upstairs in the flat (storey 1).</summary>
         public static readonly string[] TavernFlatStationIds =
             { StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair };
 
         /// <summary>The tavern's stations, in the order <see cref="StPetersTavern.AllStations"/> lays them: the
-        /// seats, then the keeper's places (behind the bar, the stair foot, his three upstairs, then the stove).</summary>
+        /// seats, then the keeper's places (behind the bar, the stair foot, his three upstairs, then the stove), then
+        /// the stage.</summary>
         public static readonly string[] TavernStationIds =
         {
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
@@ -975,7 +980,12 @@ namespace HiddenHarbours.App.Editor
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
             StationTavernStove,
+            StationTavernStage,
         };
+
+        /// <summary>The places of the tavern's music: the stage. Not a customer's seat and not the keeper's; its
+        /// blocks keep the tavern's hours as a seat's do.</summary>
+        public static readonly string[] TavernMusicStationIds = { StationTavernStage };
 
         /// <summary>The keeper's places of work while the bar is open: behind the bar, and the stove he tends.</summary>
         public static readonly string[] TavernKeeperWorkStationIds = { StationTavernKeeper, StationTavernStove };
@@ -1018,7 +1028,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
-            StationTavernStove,
+            StationTavernStove, StationTavernStage,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>

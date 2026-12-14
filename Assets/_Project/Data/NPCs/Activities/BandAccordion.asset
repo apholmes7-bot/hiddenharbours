@@ -17,7 +17,7 @@ MonoBehaviour:
   StateKey: playAccordion
   Seated: 1
   SeatLiftPx: 1
-  OffsetFromStation: {x: -0.35, y: 0}
+  OffsetFromStation: {x: -0.625, y: 0.63}
   FacingDegrees: 180
   Instrument: 2
   StandIn: 0

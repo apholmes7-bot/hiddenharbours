@@ -40,16 +40,20 @@ namespace HiddenHarbours.App.Editor
 
         // The seats in the tavern, by what is done there (Data/NPCs/Activities).
         const string Booth = "BoothSeatActivity";
+        // The stools at the two round tables (since the stage took the booths' wall).
+        const string RoundTable = "RoundTableSeatActivity";
         // Stood at the bar (the tavern-life clips: lean, drink, talk, listen, laugh), and the keeper's round behind it.
         const string BarCustomer = "BarCustomerActivity";
         const string BarKeeper = "BarKeeperActivity";
         // The keeper's turns at the kitchen stove.
         const string StoveKeeper = "StoveKeeperActivity";
-        // The band's parts (tavern_band.st_peters): each spot is measured from the bar's west standing place, the
-        // station every band block names. The band strikes up at half past nine and plays until a quarter past eleven.
+        // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
+        // wall, the station every band block names. The band strikes up at half past nine and plays until a quarter
+        // past eleven. A four-piece: the tin whistle and the upright bass were dropped.
         const float BandHour = 21.5f;
-        const string BandFiddle = "BandFiddle", BandTinWhistle = "BandTinWhistle", BandAccordion = "BandAccordion",
-                     BandGuitar = "BandGuitar", BandBodhran = "BandBodhran", BandUprightBass = "BandUprightBass";
+        const string BandStage = StPetersRoutines.StationTavernStage;
+        const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
+                     BandBodhran = "BandBodhran";
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false) =>
@@ -111,8 +115,8 @@ namespace HiddenHarbours.App.Editor
                            "back behind the counter for the afternoon"),
                         At(18.00f, StPetersRoutines.StationGreenA, RoutineActivity.Recreation,
                            "the green in the evening — the half of the day the village is a place to be IN"),
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "off the green and into the tavern for the last of the evening, with her fiddle for the band",
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the green and into the tavern for the last of the evening, up onto the stage with her fiddle for the band",
                            BandFiddle, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
@@ -135,11 +139,8 @@ namespace HiddenHarbours.App.Editor
                         At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
                         At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
-                           "her talk on the green done, across the road to the tavern, the round table by the stove",
-                           Booth, arriveBy: true),
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "out of the booth to the stool by the east window, on the bass, when the band strikes up",
-                           BandUprightBass, arriveBy: true),
+                           "her talk on the green done, across the road to the tavern, the round table by the door, and she " +
+                           "stays on there for the band", RoundTable, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
@@ -157,18 +158,15 @@ namespace HiddenHarbours.App.Editor
                            "down the lane and in — the schoolhouse door faces the green, so you see it open"),
                         At(12.25f, StPetersRoutines.StationTavernTableB, RoutineActivity.Errand,
                            "her dinner hour in the tavern, the one place open at noon with a table to sit at",
-                           Booth),
+                           RoundTable),
                         At(13.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "afternoon lessons"),
                         At(17.50f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Recreation,
                            "out the painted dirt path west to the head of the flats: the sun goes down " +
                            "over the bar, and this is the only place on the island you can watch it"),
                         At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
-                           "back up the island in the dusk and into the tavern on the way home",
-                           Booth, arriveBy: true),
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "up from the booth with her tin whistle when the band strikes up",
-                           BandTinWhistle, arriveBy: true),
+                           "back up the island in the dusk and into the tavern on the way home, and she stays on at the " +
+                           "round table by the door for the band", RoundTable, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),
@@ -194,8 +192,8 @@ namespace HiddenHarbours.App.Editor
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
                            "off the green and into the tavern, stood at the bar by the middle stool, talking " +
                            "to the keeper", BarCustomer, arriveBy: true),
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "off the bar onto the east stool with the guitar when the band strikes up",
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the bar and up onto the stage with the guitar when the band strikes up",
                            BandGuitar, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
@@ -223,8 +221,8 @@ namespace HiddenHarbours.App.Editor
                         At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
                            "the whole island again in the dusk, and into the tavern at the end of it",
                            BarCustomer, arriveBy: true),
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "onto the west stool with the accordion when the band strikes up",
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the bar and up onto the stage with the accordion when the band strikes up",
                            BandAccordion, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
                            "across the green and in"),
@@ -268,8 +266,8 @@ namespace HiddenHarbours.App.Editor
                            "in off the garden onto her own step, on her own ground, for the evening"),
                         // The band (2026-12-13): she is free from eight, and the bodhran is hers. The walk in and
                         // back is the same 85 m each way as the morning's, so two crossings more a day.
-                        At(BandHour, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "the length of the island again with the bodhran, into the tavern for the band",
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
                            BandBodhran, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
                            "home along the island to her own step, on her own ground, for the night"),

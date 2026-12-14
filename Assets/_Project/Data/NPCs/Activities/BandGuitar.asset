@@ -17,7 +17,7 @@ MonoBehaviour:
   StateKey: playGuitar
   Seated: 1
   SeatLiftPx: 1
-  OffsetFromStation: {x: 1.05, y: 0}
+  OffsetFromStation: {x: 1.875, y: 0.63}
   FacingDegrees: 180
   Instrument: 3
   StandIn: 0

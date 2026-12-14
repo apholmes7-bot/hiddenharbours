@@ -2,15 +2,14 @@ using UnityEngine;
 
 namespace HiddenHarbours.World
 {
-    /// <summary>The six parts of the tavern's band.</summary>
+    /// <summary>The parts of the tavern's band. The tin whistle (1) and the upright bass (5) were dropped when the band
+    /// became a four-piece; their numbers are not given to anything else.</summary>
     public enum BandInstrument
     {
         Fiddle = 0,
-        TinWhistle = 1,
         Accordion = 2,
         Guitar = 3,
         Bodhran = 4,
-        UprightBass = 5,
     }
 
     /// <summary>
