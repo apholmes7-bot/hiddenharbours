@@ -347,6 +347,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Art/InteractAffordancePresenter.cs|InteractAffordancePresenter.ResolveTarget|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Art/MoodGradeDirector.cs|MoodGradeDirector.Tick|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Art/WalkerLights.cs|WalkerLights.FindWalker|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Audio/AudioDirector.cs|AudioDirector.TickRegionThemes|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Boats/DeckIceBox.cs|DeckIceBox.IsAvailable|GameServices.PlayerTransform` (2) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Core/Cleanliness/CleanlinessResponder.cs|CleanlinessResponder.SayNoSoap|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
