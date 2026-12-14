@@ -45,7 +45,7 @@ MonoBehaviour:
     Why: back up the island in the dusk and into the tavern on the way home, and she stays on at the round table by the door for the band
     Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 23.25
+  - StartHour: 23
     StationId: station.st_peters.home_farmhouse
     Activity: 0
     Why: up the lane and in

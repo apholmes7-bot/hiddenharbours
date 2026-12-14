@@ -43,7 +43,7 @@ MonoBehaviour:
     Why: off the bar and up onto the stage with the accordion when the band strikes up
     Doing: {fileID: 11400000, guid: ea9d249e4bee47fd955f6bb77c1f3237, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 23.25
+  - StartHour: 23
     StationId: station.st_peters.home_sage_b
     Activity: 0
     Why: across the green and in

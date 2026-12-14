@@ -37,7 +37,7 @@ MonoBehaviour:
       band
     Doing: {fileID: 11400000, guid: 7a14666e4f804e2ead87cbe2443eef54, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 23.25
+  - StartHour: 23
     StationId: station.st_peters.cottage_step
     Activity: 0
     Why: home along the island to her own step, on her own ground, for the night
