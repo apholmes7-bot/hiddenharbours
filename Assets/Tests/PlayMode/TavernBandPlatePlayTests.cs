@@ -1,0 +1,392 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Text;
+using HiddenHarbours.App;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// <b>The tavern's stage, its band and its dance floor, through a day.</b> An evidence run only, asked for on the
+    /// command line with <c>-tavernBandPlates &lt;dir&gt;</c> and skipped everywhere else (CI has no graphics device;
+    /// the pictures are for a person to look at). The player stands inside by the street door, out of the floor's
+    /// way; the game's own camera, uncropped, takes the room at the game lens by day (the stage bare), at 13:00 (the
+    /// keeper at his stove), in lamp light before the music, and at 22:00 with the four-piece playing; then the band
+    /// close at half the lens on a downbeat, and the floor close on a downbeat and one beat on.
+    ///
+    /// <para><b>The dancers are borrowed.</b> No routine sends anyone to the floor yet (no free grown villager in
+    /// St Peters but Eileen draws the dance clips, and nobody from Nine Mile Creek is drawn in St Peters), so for the
+    /// floor's pictures four rig-12 villagers at the tavern are lent the four dance spots: their routines are COPIED
+    /// in memory, the block they are in at 22:00 swapped for a dance spot at the stage, and the copies handed to their
+    /// villagers. Nothing on disk changes.</para>
+    ///
+    /// <para>The music's own clock is set aside for the run (the venue loop's phase follows the speaker, which a
+    /// batch run cannot hold still), so the band keeps the waltz's tempo on the paused game clock and every picture is
+    /// a pure function of the time it names.</para>
+    /// </summary>
+    public class TavernBandPlatePlayTests
+    {
+        const string Region = "StPeters";
+        const string BuildingName = "tavern";
+        const float GameLensHalfHeight = 7.03125f;
+        const float CloseLens = 0.5f;
+        const float MusicEveningHour = 22f;
+        /// <summary>Where the camera looks in the taproom for the whole-room picture, from the tavern's ground point
+        /// (metres): the middle of the taproom, west of the partition.</summary>
+        static readonly Vector2 TaproomLook = new Vector2(-1.4f, 0.1f);
+        /// <summary>The camera's lift over a group's feet for a close picture, metres.</summary>
+        const float CloseLookLift = 0.55f;
+        /// <summary>The kit's beat-locked clips: 24 frames over the band's cycle.</summary>
+        const int LoopFrames = 24;
+        /// <summary>Where the player stands, from the tavern's ground point: inside by the street door, east of the
+        /// aisle and south of the east table, out of the band's and the floor's way, so the shell comes away as in
+        /// play.</summary>
+        static readonly Vector2 PlayerStands = new Vector2(2.2f, -2.3f);
+        /// <summary>The empty room by day, and the keeper's first turn at his stove (authored 13:00, a little after
+        /// for his walk and the day's jitter), and an evening in lamp light before the band starts.</summary>
+        const float DayHour = 10.5f, StoveHour = 13.25f, BeforeTheMusicHour = 20.75f;
+        /// <summary>Who is lent the floor's two couples: (lead, follow) by routine id. Every one draws on the rig 12
+        /// skin that carries the dance clips; Eileen sits in the audience, the other three are in the band.</summary>
+        static readonly (string lead, string follow)[] BorrowedCouples =
+        {
+            ("routine.junior_poirier", "routine.eileen_doiron"),
+            ("routine.basil_samson", "routine.rose_macisaac"),
+        };
+
+        WharfNightStage _stage;
+        ISaveService _previousSave;
+        IMusicClock _previousMusic;
+        bool _capturing;
+        Behaviour _lens;
+        int _refX, _refY;
+        bool _lensEnabled;
+        readonly List<(VillagerRoutine villager, RoutineDef original, RoutineDef copy)> _lent =
+            new List<(VillagerRoutine, RoutineDef, RoutineDef)>();
+
+        /// <summary>A loop "playing" in no venue: the audio takes up the tavern's loop only while the published clock is
+        /// absent or stopped, so this holds the tavern's loop off the band for the run and the band keeps the waltz's
+        /// tempo on the paused game clock.</summary>
+        static readonly IMusicClock Elsewhere = new ElsewhereClock();
+
+        sealed class ElsewhereClock : IMusicClock
+        {
+            public string MusicId => "music.plate_elsewhere";
+            public string VenueId => "venue.plate_elsewhere";
+            public bool Playing => true;
+            public float Bpm => 0f;
+            public int BeatsPerBar => 0;
+            public int LoopBeats => 0;
+            public double Beat => 0d;
+            public double BeatsSinceStart => 0d;
+            public int BeatInBar => 0;
+            public int Bar => 0;
+            public long Passes => 0;
+            public bool Captured => false;
+            public double PhaseOver(double cycleBeats) => 0d;
+        }
+
+        sealed class PlateSave : ISaveService
+        {
+            public SaveData Current { get; } = new SaveData();
+            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey;
+            public void SetFlag(string key, bool value) { }
+            public void Save() { }
+        }
+
+        static string Arg(string name)
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, name);
+            return at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
+        }
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator TheBandAndTheFloor_AtTwoBeats()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            string output = Arg("-tavernBandPlates");
+            if (output == null) Assert.Ignore("Tavern band plates are an explicitly requested GPU evidence run.");
+            Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "the run must not touch the player's save");
+            Directory.CreateDirectory(output);
+            _capturing = true;
+            _previousSave = GameServices.Save;
+            GameServices.Save = new PlateSave();
+
+            _stage = new WharfNightStage(Region, "TavernBandPlates");
+            yield return _stage.Load();
+            ShellFlow.ContinueGame();
+            foreach (var opening in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None))
+                opening.enabled = false;
+            var clock = GameServices.Clock as HiddenHarbours.Environment.GameClock;
+            if (clock == null) clock = Object.FindFirstObjectByType<HiddenHarbours.Environment.GameClock>();
+            Assert.IsNotNull(clock);
+            GameServices.Clock = clock;
+            GameServices.Config = clock.Config;
+            clock.IsPaused = true;
+            clock.IsHeld = false;
+            _previousMusic = MusicClocks.Current;
+            MusicClocks.Current = Elsewhere;
+
+            GameObject tavern = GameObject.Find(BuildingName);
+            Assert.IsNotNull(tavern, "the tavern is not standing in the scene");
+            Vector2 ground = tavern.transform.position;
+            Time.timeScale = 1f;
+            yield return _stage.FrameOn(ground);
+            var follow = Object.FindAnyObjectByType<CameraFollow>();
+            Assert.IsNotNull(follow);
+            follow.enabled = false;
+            _lens = _stage.Camera.GetComponent("PixelPerfectCamera") as Behaviour;
+            Assert.IsNotNull(_lens);
+            _refX = Read<int>("refResolutionX");
+            _refY = Read<int>("refResolutionY");
+            _lensEnabled = _lens.enabled;
+
+            Transform player = GameServices.PlayerTransform;
+            Assert.IsNotNull(player, "no player to stand inside");
+            var body = player.GetComponent<Rigidbody2D>();
+            Vector2 inside = ground + PlayerStands;
+            if (body != null) body.position = inside;
+            player.transform.position = inside;
+
+            // The band, from the players' own routines.
+            var players = new List<(VillagerRoutine villager, NpcBandActivityDef part)>();
+            TavernBandDef band = null;
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+            {
+                if (v.Routine == null || v.Routine.Entries == null) continue;
+                foreach (RoutineEntry e in v.Routine.Entries)
+                    if (e.Doing is NpcBandActivityDef part)
+                    {
+                        players.Add((v, part));
+                        band = part.Band;
+                    }
+            }
+            Assert.That(players.Count, Is.EqualTo(4), "four players in the scene's villagers");
+            Assert.IsNotNull(band);
+            double secondsPerBeat = 60d / band.FallbackBpm;
+
+            // A downbeat at 22:00 on the first evening, nudged to the middle of its first frame.
+            double evening = (1.0 + MusicEveningHour / 24.0) * clock.Config.SecondsPerDay;
+            double cycle = band.BeatsPerLoop * secondsPerBeat;
+            double downbeat = Math.Ceiling(evening / cycle) * cycle + secondsPerBeat * 0.125;
+            Assert.That(band.LoopPhase(null, downbeat) * band.BeatsPerLoop, Is.LessThan(0.25d));
+            clock.SeekTo(downbeat);
+            Time.timeScale = 1f;
+            for (int i = 0; i < 20; i++) yield return null;
+            yield return new WaitForSecondsRealtime(2f); // the lamps look at the clock once a real second
+
+            var report = new StringBuilder();
+            report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
+                  .Append(" bpm on the game clock\n");
+            yield return Lens(1f);
+            double perDay = clock.Config.SecondsPerDay;
+            yield return Still(clock, output, "00-taproom-by-day-game-lens", ground + TaproomLook, (1.0 + DayHour / 24.0) * perDay, report);
+            yield return Still(clock, output, "05-taproom-1300-keeper-at-the-stove-game-lens", ground + TaproomLook,
+                               (1.0 + StoveHour / 24.0) * perDay, report);
+            yield return Still(clock, output, "06-taproom-evening-before-the-music-game-lens", ground + TaproomLook,
+                               (1.0 + BeforeTheMusicHour / 24.0) * perDay, report);
+            yield return Still(clock, output, "01-taproom-music-evening-game-lens", ground + TaproomLook, downbeat, report);
+            Report(report, "the band", players, clock, band);
+
+            yield return Lens(CloseLens);
+            Vector2 bandAt = Centre(players);
+            yield return Still(clock, output, "02-band-close-downbeat", bandAt + Vector2.up * CloseLookLift, downbeat, report);
+            Report(report, "the band on the downbeat", players, clock, band);
+            double halfBar = downbeat + 1.5 * secondsPerBeat;
+            yield return Still(clock, output, "02-band-close-half-a-bar-later", bandAt + Vector2.up * CloseLookLift, halfBar, report);
+            Report(report, "the band half a bar later", players, clock, band);
+
+            // The floor: four players lent the dance spots, in memory.
+            var dancers = new List<(VillagerRoutine villager, NpcBandActivityDef part)>();
+            foreach ((string lead, string follow2) in BorrowedCouples)
+            {
+                int couple = dancers.Count / 2;
+                Lend(lead, band.Dancers, couple, DanceRole.Lead, band.AnchorStationId, dancers);
+                Lend(follow2, band.Dancers, couple, DanceRole.Follow, band.AnchorStationId, dancers);
+            }
+            clock.SeekTo(downbeat);
+            Time.timeScale = 1f;
+            for (int i = 0; i < 10; i++) yield return null;
+            Vector2 floorAt = Centre(dancers);
+            yield return Still(clock, output, "04-dancers-close-downbeat", floorAt + Vector2.up * CloseLookLift, downbeat, report);
+            Report(report, "the dancers on the downbeat (borrowed)", dancers, clock, band);
+            yield return Still(clock, output, "04-dancers-close-next-beat", floorAt + Vector2.up * CloseLookLift,
+                               downbeat + secondsPerBeat, report);
+            Report(report, "the dancers one beat on (borrowed)", dancers, clock, band);
+            yield return Lens(1f);
+            yield return Still(clock, output, "03-taproom-with-the-borrowed-floor-game-lens", ground + TaproomLook, downbeat, report);
+
+            File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+        }
+
+        void Lend(string routineId, NpcDanceActivityDef[] spots, int couple, DanceRole role, string stageStation,
+                  List<(VillagerRoutine villager, NpcBandActivityDef part)> lent)
+        {
+            VillagerRoutine v = Array.Find(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                                           x => x.Routine != null && x.Routine.Id == routineId);
+            Assert.IsNotNull(v, routineId + " is not in the scene");
+            var coupleIds = new List<string>();
+            foreach (NpcDanceActivityDef s in spots)
+                if (!coupleIds.Contains(s.CoupleId)) coupleIds.Add(s.CoupleId);
+            Assert.That(couple, Is.LessThan(coupleIds.Count), "a couple's spots for every borrowed pair");
+            NpcDanceActivityDef spot = Array.Find(spots, s => s.CoupleId == coupleIds[couple] && s.Role == role);
+            Assert.IsNotNull(spot);
+
+            RoutineDef original = v.Routine;
+            RoutineDef copy = Object.Instantiate(original);
+            copy.name = original.name + " (dancing, plate only)";
+            // The block he or she is in at the music evening's hour becomes the dance spot, at the stage.
+            float[] hours = new float[copy.Entries.Length];
+            for (int i = 0; i < hours.Length; i++) hours[i] = copy.Entries[i].StartHour;
+            int at = RoutineSchedule.BlockIndexAt(MusicEveningHour, hours);
+            Assert.That(at, Is.GreaterThanOrEqualTo(0), routineId + " has no block at the music evening's hour");
+            copy.Entries[at].Doing = spot;
+            copy.Entries[at].StationId = stageStation;
+            copy.WeeklyDays = Array.Empty<RoutineWeeklyDay>();
+            var stations = typeof(VillagerRoutine).GetField("_stations", BindingFlags.NonPublic | BindingFlags.Instance)
+                                                  ?.GetValue(v) as RoutineStations;
+            Assert.IsNotNull(stations, "the villager's stations");
+            v.Configure(copy, stations, v.Lanes, v.GetComponent<SpriteRenderer>());
+            _lent.Add((v, original, copy));
+            lent.Add((v, null));
+        }
+
+        static Vector2 Centre(List<(VillagerRoutine villager, NpcBandActivityDef part)> group)
+        {
+            Vector2 sum = Vector2.zero;
+            foreach ((VillagerRoutine v, _) in group) sum += (Vector2)v.transform.position;
+            return group.Count > 0 ? sum / group.Count : sum;
+        }
+
+        static void Report(StringBuilder report, string what, List<(VillagerRoutine villager, NpcBandActivityDef part)> group,
+                           HiddenHarbours.Environment.GameClock clock, TavernBandDef band)
+        {
+            double phase = band.LoopPhase(null, clock.FlowSeconds);
+            report.Append(string.Format(CultureInfo.InvariantCulture, "{0}: flow {1:F3} hour {2:F3} phase {3:F4} (beat {4:F2})\n",
+                what, clock.FlowSeconds, clock.HourOfDay, phase, phase * band.BeatsPerLoop));
+            foreach ((VillagerRoutine v, NpcBandActivityDef part) in group)
+            {
+                var stand = v.GetComponent<NpcFigureStand>();
+                var figure = v.GetComponentInChildren<IsoCharacterFigureRenderer>();
+                var presenter = v.GetComponentInChildren<CharacterFigurePresenter>();
+                string key = null;
+                float scrub = float.NaN;
+                bool beat = stand != null && stand.TryGetFigureBeat(out key, out _, out scrub, out _);
+                if (beat && figure != null && figure.DrawnStateKey == key)
+                    Assert.That(figure.DrawnFrame, Is.EqualTo(TavernClipSchedule.FrameFromLoopPhase(phase, LoopFrames)),
+                                v.Routine.Id + " is drawn on the band's beat");
+                report.Append(string.Format(CultureInfo.InvariantCulture,
+                    "  {0} [{1}] at ({2:F2}, {3:F2}) stand {4} {5} scrub {6:F3} drawn {7} f{8} lift {9} props {10} skin {11}\n",
+                    v.Routine.Id, part != null ? part.Instrument.ToString() : "dancing",
+                    v.transform.position.x, v.transform.position.y, beat ? "beat" : "none", key, scrub,
+                    figure != null ? figure.DrawnStateKey : "-", figure != null ? figure.DrawnFrame : -1,
+                    stand != null ? stand.FigureLiftPx : 0f,
+                    presenter != null && presenter.ClipProps != null ? presenter.ClipProps.DrawnCount : 0,
+                    presenter != null && presenter.Skin != null ? presenter.Skin.name : "-"));
+            }
+        }
+
+        IEnumerator Still(HiddenHarbours.Environment.GameClock clock, string output, string name, Vector2 at, double flow,
+                          StringBuilder report)
+        {
+            clock.SeekTo(flow);
+            Time.timeScale = 1f;
+            _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
+            yield return new WaitForSecondsRealtime(2f);
+            // The venue loop's clock is published again whenever the audio takes up the venue: note it, then set it
+            // aside so the picture is the time it names.
+            IMusicClock music = MusicClocks.Current;
+            if (music != null && !ReferenceEquals(music, Elsewhere))
+                report.Append(string.Format(CultureInfo.InvariantCulture,
+                    "{0}: music clock seen ({1} in {2}, playing {3}, beat {4:F2}); set aside\n",
+                    name, music.MusicId, music.VenueId, music.Playing, music.Beat));
+            MusicClocks.Current = Elsewhere;
+            Time.timeScale = 0f;
+            TickLight();
+            for (int i = 0; i < 4; i++) yield return null;
+            var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+            texture.LoadRawTextureData(_stage.Capture());
+            AssertFigurePixelTargetApplied(name);
+            texture.Apply();
+            File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+            report.Append(name).Append(": hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
+        }
+
+        static void TickLight()
+        {
+            foreach (var cycle in Object.FindObjectsByType<DayNightController>(FindObjectsSortMode.None))
+                typeof(DayNightController).GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Instance)?.Invoke(cycle, null);
+            if (MoodGradeDirector.Instance != null) MoodGradeDirector.Instance.Tick();
+        }
+
+        /// <summary>The figures must be drawn on the art-pixel grid, as in play (see the tavern-life plates).</summary>
+        static void AssertFigurePixelTargetApplied(string what)
+        {
+            if (!GameServices.FigurePixelTarget || !IsoFacetFigureTarget.FiguresLive) return;
+            Assert.AreNotEqual(Vector4.zero, Shader.GetGlobalVector(IsoFacetFigureTarget.PixelMapId),
+                what + ": figures are live but the figure pixel target did not apply to this render, so they " +
+                "are drawn at screen resolution instead of on the art-pixel grid");
+        }
+
+        IEnumerator Lens(float widen)
+        {
+            // Only the reference resolution: the crop stays None, as the game camera ships.
+            int referenceHeight = Mathf.RoundToInt(GameLensHalfHeight * 2f * widen * Read<int>("assetsPPU"));
+            Write("refResolutionY", referenceHeight);
+            Write("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
+            _lens.enabled = true;
+            Time.timeScale = 1f;
+            yield return null;
+            yield return null;
+        }
+
+        T Read<T>(string property) => (T)_lens.GetType().GetProperty(property).GetValue(_lens);
+        void Write(string property, object value) => _lens.GetType().GetProperty(property).SetValue(_lens, value);
+
+        [UnityTearDown]
+        public IEnumerator Cleanup()
+        {
+            if (!_capturing) yield break;
+            foreach ((VillagerRoutine v, RoutineDef original, RoutineDef copy) in _lent)
+            {
+                if (v != null)
+                {
+                    var stations = typeof(VillagerRoutine).GetField("_stations", BindingFlags.NonPublic | BindingFlags.Instance)
+                                                          ?.GetValue(v) as RoutineStations;
+                    v.Configure(original, stations, v.Lanes, v.GetComponent<SpriteRenderer>());
+                }
+                if (copy != null) Object.Destroy(copy);
+            }
+            _lent.Clear();
+            MusicClocks.Current = _previousMusic;
+            _previousMusic = null;
+            if (_lens != null)
+            {
+                Write("refResolutionX", _refX);
+                Write("refResolutionY", _refY);
+                _lens.enabled = _lensEnabled;
+                _lens = null;
+            }
+            if (_stage != null) yield return _stage.TearDown();
+            _stage = null;
+            Time.timeScale = 1f;
+            LogAssert.ignoreFailingMessages = false;
+            ShellRestart.DestroyPersistentCore();
+            ShellFlow.Reset();
+            GameServices.Save = _previousSave;
+            _capturing = false;
+            yield return null;
+        }
+    }
+}

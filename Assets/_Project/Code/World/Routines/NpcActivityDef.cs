@@ -40,5 +40,17 @@ namespace HiddenHarbours.World
             stand = default;
             return false;
         }
+
+        /// <summary>
+        /// Where this activity puts her RELATIVE TO the station her block names, when it has a place of its own in
+        /// the room (a stool in the band, a spot on the dance floor): the position and the way she faces. The base
+        /// answer is "none": she stands on the station. The station still names the lane node and the way in.
+        /// </summary>
+        public virtual bool TryPlaceAt(in RoutineStationEntry station, out Vector2 position, out float headingDegrees)
+        {
+            position = default;
+            headingDegrees = 0f;
+            return false;
+        }
     }
 }

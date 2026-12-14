@@ -49,13 +49,35 @@ namespace HiddenHarbours.Tests
         {
             public readonly Rect Plan;
             public readonly float Z;
-            public TableTop(Rect plan, float z) { Plan = plan; Z = z; }
+            /// <summary>For a round top: its centre and radius (plan metres); a zero radius is the rectangle.</summary>
+            public readonly Vector2 Centre;
+            public readonly float Radius;
+            public TableTop(Rect plan, float z, Vector2 centre = default, float radius = 0f)
+            {
+                Plan = plan; Z = z; Centre = centre; Radius = radius;
+            }
+            public bool Contains(Vector2 p) => Radius > 0f ? Vector2.Distance(p, Centre) <= Radius : Plan.Contains(p);
         }
 
-        /// <summary>The table of the kit piece whose benches the seat is (the booths), measured off the kit.</summary>
+        /// <summary>The tavern drop's round table's top: its height and its diameter
+        /// (docs/art/st-peters-tavern/out/InteriorProps_tavern.json, the roundTable entry).</summary>
+        const float RoundTableHeight = 0.73f;
+
+        /// <summary>The table a seat sets its drink down on: the round table whose stool the seat is (the tavern's
+        /// own), or the table of the kit piece whose benches the seat is, measured off the kit.</summary>
         static bool TryTableOf(string stationId, out TableTop table)
         {
             table = default;
+            StPetersTavern.Seat seat = StPetersTavern.Seats.Single(s => s.Id == stationId);
+            float k0 = SpriteLightMath.GroundDepthScale;
+            foreach (StPetersTavern.Piece round in StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem && p.Level == 0))
+            {
+                if (Mathf.Abs(Vector2.Distance(round.Offset, seat.Offset) - StPetersTavern.TableStoolAcross) > 0.01f) continue;
+                var centre = new Vector2(round.Offset.x, round.Offset.y / k0);   // plan metres
+                float r = StPetersTavern.RoundTable.FootW * 0.5f;
+                table = new TableTop(Rect.MinMaxRect(centre.x - r, centre.y - r, centre.x + r, centre.y + r), RoundTableHeight, centre, r);
+                return true;
+            }
             foreach (StPetersTavernKit.KitPiece piece in StPetersTavernKit.Furniture)
             {
                 if (!piece.Seats.Contains(stationId)) continue;
@@ -148,7 +170,7 @@ namespace HiddenHarbours.Tests
                             Vector3 rig = rest + key.Rotation * v;
                             rig.z += liftMetres;
                             Vector3 plan = ToPlan(rig, seatPlan, seat.Heading);
-                            Assert.IsTrue(table.Plan.Contains(new Vector2(plan.x, plan.y)),
+                            Assert.IsTrue(table.Contains(new Vector2(plan.x, plan.y)),
                                 $"{station} {skin.name} '{clip}' f{f}: {piece.Id} reaches ({plan.x:F3}, {plan.y:F3}), off the " +
                                 $"table top {table.Plan} (plan metres)");
                             low = Mathf.Min(low, plan.z);

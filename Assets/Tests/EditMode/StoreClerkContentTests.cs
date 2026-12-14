@@ -370,8 +370,9 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreEqual("station.st_peters.store_counter", StationAt(9f),
                             "mid-morning she is behind the counter");
-            // The evening she spends at the tavern's round table: the counter is still empty ground.
-            foreach (float hour in new[] { 21.5f, 23f })
+            // The evening she spends at the tavern's round table, until the band stops at 23:00: the counter is
+            // still empty ground.
+            foreach (float hour in new[] { 21.5f, 22.75f })
                 Assert.AreEqual("station.st_peters.tavern_table_a", StationAt(hour),
                                 $"at {hour:0.0} she is out at the tavern, and the counter is empty");
             foreach (float hour in new[] { 23.75f, 2f, 5f })

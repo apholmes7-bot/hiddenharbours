@@ -125,6 +125,14 @@ namespace HiddenHarbours.World
                     stops[i].Station.Position = stand.Position;
                     stops[i].Station.StandHeadingDegrees = stand.HeadingDegrees;
                 }
+                // A doing with a place of its own in the room (a band stool, a spot on the floor) is measured
+                // from the station the block names, so the place moves with the room.
+                else if (stops[i].Doing != null
+                         && stops[i].Doing.TryPlaceAt(in stops[i].Station, out Vector2 placed, out float placedHeading))
+                {
+                    stops[i].Station.Position = placed;
+                    stops[i].Station.StandHeadingDegrees = placedHeading;
+                }
             }
 
             // ---- the day's departure hours (authored, then jittered by this person's own seed).
@@ -260,6 +268,37 @@ namespace HiddenHarbours.World
                     }
                     Append(waypoints, houseSlice, station[i].Position);
                     routeCount[i] = waypoints.Count - houseSlice;
+                    enterOverride[i] = 0f;   // inside the house the whole way
+                    continue;
+                }
+
+                // INSIDE ONE HOUSE, BOTH ON THE GROUND FLOOR, AND A WAY ACROSS THE ROOM IS GIVEN: walked across
+                // the room by that way, never out of the front door and back in (a customer moving seats, the tavern
+                // keeper from behind the bar to his stove and back). Out of the first place by its own way,
+                // backwards, then in to the second by its way. Where the two ways begin alike they are walked only
+                // as far back as they part: back to the last point they share and on, or, where one way is the
+                // whole start of the other (a place reached THROUGH the first one), straight on from it without
+                // turning back at all. Two places in one house with no way given keep the walk they always had.
+                if (!fromUp && !toUp && station[from].Indoors && station[i].Indoors &&
+                    !station[from].OutOfSight && !station[i].OutOfSight &&
+                    ReferenceEquals(station[from].Interior, station[i].Interior) &&
+                    (HasInsideWay(station[from]) || HasInsideWay(station[i])))
+                {
+                    int roomSlice = waypoints.Count;
+                    routeStart[i] = roomSlice;
+                    Append(waypoints, roomSlice, station[from].Position);
+                    Vector2[] outOf = station[from].InsideWay ?? System.Array.Empty<Vector2>();
+                    Vector2[] into = station[i].InsideWay ?? System.Array.Empty<Vector2>();
+                    int shared = SharedStart(outOf, into);
+                    for (int k = outOf.Length - 1; k >= shared; k--) Append(waypoints, roomSlice, outOf[k]);
+                    // The point they part at is walked through, unless it lies on the line between the two ways'
+                    // next points (two seats off the one aisle: along the aisle, not back to its middle and out again).
+                    if (shared > 0 && shared < outOf.Length && shared < into.Length &&
+                        !OnOneLine(outOf[shared], into[shared - 1], into[shared]))
+                        Append(waypoints, roomSlice, into[shared - 1]);
+                    for (int k = shared; k < into.Length; k++) Append(waypoints, roomSlice, into[k]);
+                    Append(waypoints, roomSlice, station[i].Position);
+                    routeCount[i] = waypoints.Count - roomSlice;
                     enterOverride[i] = 0f;   // inside the house the whole way
                     continue;
                 }
@@ -461,6 +500,27 @@ namespace HiddenHarbours.World
             stairFrom = SliceLength(waypoints, slice);
             Append(waypoints, slice, s.StairHead);
             stairTo = SliceLength(waypoints, slice);
+        }
+
+        /// <summary>True when a ground-floor station names a way across its room.</summary>
+        static bool HasInsideWay(in RoutineStationEntry s) => s.InsideWay != null && s.InsideWay.Length > 0;
+
+        /// <summary>How many points two ways across a room begin with alike (to a millimetre).</summary>
+        public static int SharedStart(Vector2[] a, Vector2[] b)
+        {
+            const float SameSq = 1e-6f;
+            int n = 0;
+            while (n < a.Length && n < b.Length && (a[n] - b[n]).sqrMagnitude <= SameSq) n++;
+            return n;
+        }
+
+        /// <summary>True when three points lie on one straight line (to a millimetre off it).</summary>
+        static bool OnOneLine(Vector2 a, Vector2 b, Vector2 c)
+        {
+            Vector2 ab = b - a, ac = c - a;
+            float len = Mathf.Max(ab.magnitude, ac.magnitude);
+            if (len < 1e-6f) return true;
+            return Mathf.Abs(ab.x * ac.y - ab.y * ac.x) / len <= 1e-3f;
         }
 
         /// <summary>The walked length of this route so far (from <paramref name="slice"/> to the last point

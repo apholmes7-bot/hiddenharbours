@@ -66,7 +66,7 @@ namespace HiddenHarbours.Tests.EditMode
                         "from the flats to the tavern by way of the green is the overshoot");
         }
 
-        static NpcSeatedActivityDef[] Seats() => new[] { "BarStoolSeatActivity", "BoothSeatActivity" }
+        static NpcSeatedActivityDef[] Seats() => new[] { "BarStoolSeatActivity", "BoothSeatActivity", "RoundTableSeatActivity" }
             .Select(n => AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>($"{ActivitiesFolder}/{n}.asset")).ToArray();
 
         /// <summary>Every tavern block of an evening is an appointment (arrive-by), and the seats name a seated
@@ -88,14 +88,16 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (RoutineEntry e in r.Entries)
                 {
                     if (System.Array.IndexOf(StPetersRoutines.TavernStationIds, e.StationId) < 0) continue;
-                    if (e.StationId == StPetersRoutines.StationTavernKeeper || e.StartHour < 17f) continue;
+                    // The keeper's work (behind the bar, and his turns at the hearth) is not an appointment.
+                    if (System.Array.IndexOf(StPetersRoutines.TavernKeeperWorkStationIds, e.StationId) >= 0 || e.StartHour < 17f) continue;
                     evening++;
                     Assert.That(e.ArriveByStartHour, Is.True, $"{r.Id} at {e.StartHour} is not an appointment");
                     if (e.Doing is NpcSeatedActivityDef) sat++;
                 }
             Assert.That(evening, Is.GreaterThanOrEqualTo(5));
-            // The booth's two sit; the bar's drinkers stand at the counter (its places are standing places).
-            Assert.That(sat, Is.GreaterThanOrEqualTo(2), "the booth's drinkers have their seat named");
+            // The door table's two sit (the booth's two, before the stage took its wall); the bar's drinkers stand at
+            // the counter (its places are standing places).
+            Assert.That(sat, Is.GreaterThanOrEqualTo(2), "the door table's drinkers have their seat named");
         }
 
         /// <summary>The seated pose is shown only on a skin that draws the seat's own clip: a skin without it (every

@@ -89329,38 +89329,41 @@ MonoBehaviour:
     - {x: -7.25, y: 8.6375}
     - {x: -6.5299997, y: 8.6375}
   - Id: station.st_peters.tavern_table_a
-    Position: {x: -10.945, y: 11.0715}
-    StandHeadingDegrees: 90
-    Interior: {fileID: 434402464}
-    LaneNodeName: lane_tavern
-    Why: the west booth, its west bench
-    InsideWay:
-    - {x: -7.25, y: 8.6375}
-    - {x: -10.945, y: 8.6375}
-  - Id: station.st_peters.tavern_table_b
-    Position: {x: -9.675, y: 11.0715}
-    StandHeadingDegrees: 270
-    Interior: {fileID: 434402464}
-    LaneNodeName: lane_tavern
-    Why: the west booth, its east bench
-    InsideWay:
-    - {x: -7.25, y: 8.6375}
-    - {x: -9.675, y: 8.6375}
-  - Id: station.st_peters.tavern_table_c
-    Position: {x: -11.7, y: 7.3375}
+    Position: {x: -11.1, y: 6.9375}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: the round table by the door, its west stool
     InsideWay:
     - {x: -7.25, y: 8.6375}
-    - {x: -11.7, y: 8.6375}
+    - {x: -11.1, y: 8.6375}
+  - Id: station.st_peters.tavern_table_b
+    Position: {x: -9.4, y: 6.9375}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the round table by the door, its east stool
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -9.4, y: 8.6375}
+  - Id: station.st_peters.tavern_table_c
+    Position: {x: -6.4, y: 7.3375}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the round table by the east window, its west stool
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -6.4, y: 8.6375}
   - Id: station.st_peters.tavern_keeper
     Position: {x: -5.48, y: 10.7375}
     StandHeadingDegrees: 180
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: behind the bar, between the counter and the back bar, facing the room
+    InsideWay:
+    - {x: -6.98, y: 8.6375}
+    - {x: -6.98, y: 10.7375}
   - Id: station.st_peters.home_tavern
     Position: {x: -1.9499998, y: 7.4875}
     StandHeadingDegrees: 0
@@ -89400,6 +89403,25 @@ MonoBehaviour:
     - {x: -4.23, y: 10.9733}
     - {x: -1.9499998, y: 7.723318}
     StairHead: {x: -2.8000002, y: 12.889689}
+  - Id: station.st_peters.tavern_stove
+    Position: {x: -3.25, y: 10.701827}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: at the kitchen stove just through the staff door behind the bar, seeing to the pot
+    InsideWay:
+    - {x: -6.98, y: 8.6375}
+    - {x: -6.98, y: 10.7375}
+    - {x: -5.48, y: 10.7375}
+  - Id: station.st_peters.tavern_stage
+    Position: {x: -10.22, y: 10.2075}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the front of the stage on the north wall, where the band takes its places
+    InsideWay:
+    - {x: -7.25, y: 8.6375}
+    - {x: -10.22, y: 8.6375}
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0
