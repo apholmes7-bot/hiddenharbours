@@ -172,9 +172,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(spots, Is.Not.Empty);
             foreach (RoutineDef r in Load<RoutineDef>().Where(r => expected.ContainsKey(r.Id)))
             {
-                RoutineEntry[] visit = r.Entries.Where(e => r.RegionOf(e) == StPeters).ToArray();
+                RoutineEntry[] visit = r.Entries.Where(e => r.RegionOf(e) == StPeters && tavern.Contains(e.StationId)).ToArray();
                 Assert.That(visit.Length, Is.EqualTo(1), r.Id);
-                Assert.That(tavern, Contains.Item(visit[0].StationId), r.Id);
                 Assert.That(visit[0].Doing, Is.Not.Null.And.Not.InstanceOf<NpcDanceActivityDef>(), r.Id);
                 Assert.That(expected[r.Id].IsInstanceOfType(visit[0].Doing), Is.True,
                             $"{r.Id} uses {visit[0].Doing.GetType().Name}");
@@ -182,10 +181,103 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(skin, Is.Not.Null, r.Id);
                 Assert.That(spots.Any(s => s.DrawsOn(skin)), Is.False,
                             $"{r.Id} can draw the dance clips now: give the couple a block on the floor");
-                // Through the music: in the room by 21:30 on the authored day, and not away before 23:15.
+                // Through the music, and away with the audience when the band stops: the tavern block is the one
+                // running when the band starts, and the next block leaves the room at the band's own stopping hour,
+                // down to the landing the passage home leaves from.
+                int at = System.Array.IndexOf(r.Entries, visit[0]);
                 float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
-                Assert.That(RoutineSchedule.BlockIndexAt(21.5f, hours), Is.EqualTo(System.Array.IndexOf(r.Entries, visit[0])), r.Id);
-                Assert.That(RoutineSchedule.BlockIndexAt(23.25f, hours), Is.EqualTo(System.Array.IndexOf(r.Entries, visit[0])), r.Id);
+                Assert.That(RoutineSchedule.BlockIndexAt(RoutineDefsBuilder.BandHour, hours), Is.EqualTo(at), r.Id);
+                Assert.That(at + 1, Is.LessThan(r.Entries.Length), r.Id);
+                RoutineEntry leave = r.Entries[at + 1];
+                Assert.That(leave.StartHour, Is.EqualTo(RoutineDefsBuilder.BandStopsHour), r.Id + " leaves at another hour than the band");
+                Assert.That(r.RegionOf(leave), Is.EqualTo(StPeters), r.Id);
+                RegionPassageDef passage = RoutineLegs.FindPassage(r, StPeters, r.RegionId, out _);
+                Assert.That(passage, Is.Not.Null, r.Id);
+                Assert.That(leave.StationId, Is.EqualTo(passage.LandingIn(StPeters)), r.Id + " does not go down to the boat");
+            }
+        }
+
+        /// <summary>
+        /// The evening as walked, on St Peters' own station table and lanes: up from the bar head and seated before
+        /// the band starts; out of the room when it stops and at the bar head before the boat goes; home before
+        /// midnight. Every seed of 40 and every day of the week, at the routine's own walking pace.
+        /// </summary>
+        [Test]
+        public void TheVisitorsEvening_AsWalkedOnStPetersLanes_FitsTheMusicAndTheBoat()
+        {
+            const string ScenePath = "Assets/_Project/Scenes/StPeters.unity";
+            byte[] before = System.IO.File.ReadAllBytes(ScenePath);
+            UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(ScenePath);
+            bool openedHere = !scene.isLoaded;
+            if (openedHere)
+                scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                    ScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                RoutineStations stations = null;
+                RoutineLanes lanes = null;
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    if (stations == null) stations = root.GetComponentInChildren<RoutineStations>(true);
+                    if (lanes == null) lanes = root.GetComponentInChildren<RoutineLanes>(true);
+                }
+                Assert.That(stations, Is.Not.Null);
+                Assert.That(lanes, Is.Not.Null);
+
+                float perHour = GameConfig.DefaultSecondsPerDay / RoutineSchedule.HoursPerDay;
+                RoutineDef[] visitors = PassageVisitors();
+                Assert.That(visitors, Is.Not.Empty);
+                var report = new System.Text.StringBuilder();
+                var misses = new List<string>();
+                foreach (RoutineDef r in visitors)
+                {
+                    float latestSeated = 0f, latestAtLanding = 0f, earliestBoat = 24f, latestHome = 0f, walkOut = 0f;
+                    for (int seed = 0; seed < 40; seed++)
+                    for (int day = 0; day < DaysPerWeek; day++)
+                    {
+                        var ctx = new RoutineLegContext
+                        {
+                            WorldSeed = seed * 7919, SecondsPerGameHour = perHour, DaysPerWeek = DaysPerWeek,
+                        };
+                        var window = new List<RoutineSegment>();
+                        RoutineLegs.BuildWindow(r, day, ctx, window);
+                        RoutineStop[] stops = RoutineVisits.StopsIn(r, StPeters, day, DaysPerWeek, window, stations,
+                                                                    out string problem);
+                        Assert.That(problem, Is.Null, r.Id);
+                        if (stops.Length == 0) continue;
+                        RoutinePlan plan = RoutinePlanner.BuildFromStops(r.Id, stops, lanes, r.WalkSpeedMetresPerSecond,
+                                                                         r.CatchUpSpeedMetresPerSecond, out _, out problem);
+                        Assert.That(plan, Is.Not.Null, problem);
+                        float Walk(int i) => plan.RouteLengthMetres[i] / r.WalkSpeedMetresPerSecond / perHour;
+                        int last = stops.Length - 1;
+                        float seated = plan.DepartureHours[0] + Walk(0);
+                        float atLanding = plan.DepartureHours[last] + Walk(last);
+                        walkOut = Mathf.Max(walkOut, Walk(last));
+                        double dayStart = day * (double)RoutineSchedule.HoursPerDay;
+                        RoutineSegment home = window.First(s => s.Day == day && s.Kind == RoutineLegKind.Passage
+                                                                && s.FromRegionId == StPeters);
+                        float boat = (float)(home.Start - dayStart), landed = (float)(home.End - dayStart);
+                        latestSeated = Mathf.Max(latestSeated, seated);
+                        latestAtLanding = Mathf.Max(latestAtLanding, atLanding);
+                        earliestBoat = Mathf.Min(earliestBoat, boat);
+                        latestHome = Mathf.Max(latestHome, landed);
+                        string who = $"'{r.Id}' seed {seed} day {day}";
+                        if (seated > RoutineDefsBuilder.BandHour) misses.Add($"{who}: seated at {seated:0.000} h");
+                        if (atLanding > boat)
+                            misses.Add($"{who}: reaches the bar head at {atLanding:0.000} h, after the boat left at {boat:0.000} h");
+                        if (landed >= RoutineSchedule.HoursPerDay) misses.Add($"{who}: home at {landed:0.000} h");
+                    }
+                    report.Append($"{r.Id}: seated by {latestSeated:0.000} h, walk out {walkOut:0.000} h, at the bar head by " +
+                                  $"{latestAtLanding:0.000} h, earliest boat {earliestBoat:0.000} h, home by {latestHome:0.000} h\n");
+                }
+                Debug.Log("[RegionVisitContentTests] the visitors' evening as walked:\n" + report);
+                Assert.That(misses, Is.Empty, report + string.Join("\n", misses.Take(8)) + $"\n({misses.Count} misses)");
+            }
+            finally
+            {
+                if (openedHere && scene.IsValid())
+                    UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+                CollectionAssert.AreEqual(before, System.IO.File.ReadAllBytes(ScenePath), "reading the village must never write the scene");
             }
         }
     }

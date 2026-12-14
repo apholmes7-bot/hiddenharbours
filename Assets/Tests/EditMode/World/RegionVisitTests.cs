@@ -49,14 +49,19 @@ namespace HiddenHarbours.Tests.World.EditMode
 
         static IEnumerable<RoutineDef> Visitors() => new[] { Load<RoutineDef>(BernadettePath), Load<RoutineDef>(LionelPath) };
 
-        /// <summary>The visit block (the first block in another region) and the return block (the one after it).</summary>
+        /// <summary>The visit block (the first block in another region) and the return block (the first one after it
+        /// back in their own region: the passage home leaves at its departure).</summary>
         static (int visit, int back) VisitBlocks(RoutineDef r)
         {
             int visit = System.Array.FindIndex(r.Entries, e => r.RegionOf(e) != r.RegionId);
             Assert.That(visit, Is.GreaterThan(0), r.Id + " has no visit block");
-            Assert.That(visit + 1, Is.LessThan(r.Entries.Length), r.Id + " never comes back");
-            return (visit, visit + 1);
+            int back = System.Array.FindIndex(r.Entries, visit + 1, e => r.RegionOf(e) == r.RegionId);
+            Assert.That(back, Is.GreaterThan(visit), r.Id + " never comes back");
+            return (visit, back);
         }
+
+        /// <summary>How many of the day's blocks are in <paramref name="region"/>.</summary>
+        static int BlocksIn(RoutineDef r, string region) => r.Entries.Count(e => r.RegionOf(e) == region);
 
         static float[] Departures(RoutineDef r, int day, int seed)
         {
@@ -96,6 +101,7 @@ namespace HiddenHarbours.Tests.World.EditMode
         public void EveryGameMinuteOfAWeek_InExactlyOneRegion_DrawnInAtMostOne_NoneInTransit()
         {
             string[] regions = { StPeters, Nmc };
+            int travel = Mathf.RoundToInt(Load<RegionPassageDef>(PassagePath).TravelMinutes);
             foreach (RoutineDef r in Visitors())
             {
                 var it = new RoutineItinerary(r);
@@ -120,8 +126,8 @@ namespace HiddenHarbours.Tests.World.EditMode
                         if (w.RegionId == StPeters) away++;
                     }
                 }
-                // Two passages a day (out and back), fifteen minutes each.
-                Assert.That(transit, Is.EqualTo(DaysPerWeek * 2 * 15).Within(DaysPerWeek * 2), r.Id + " transit minutes");
+                // Two passages a day (out and back), the passage's minutes each.
+                Assert.That(transit, Is.EqualTo(DaysPerWeek * 2 * travel).Within(DaysPerWeek * 2), r.Id + " transit minutes");
                 Assert.That(away, Is.GreaterThan(DaysPerWeek * 2 * 60), r.Id + " is hardly ever at the tavern");
             }
         }
@@ -193,6 +199,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             {
                 routine.Id = "routine.test_visitor";
                 routine.RegionId = StPeters;
+                routine.ScheduleJitterMinutes = 0;   // so the sample below falls inside the passage exactly
                 routine.Crossings = new[] { Load<RegionCrossingDef>(BarPath) };
                 routine.Passages = new[] { Load<RegionPassageDef>(PassagePath) };
                 Assert.That(RoutineLegs.FindCrossing(routine, StPeters, Nmc, out _), Is.Not.Null);
@@ -212,7 +219,7 @@ namespace HiddenHarbours.Tests.World.EditMode
 
                 routine.Crossings = new RegionCrossingDef[0];
                 Assert.That(RoutineVisits.DayUsesPassage(routine, routine.Entries), Is.True);
-                w = RoutineLegs.Resolve(routine, 8.1d, Ctx());
+                w = RoutineLegs.Resolve(routine, 8d + routine.Passages[0].TravelHours * 0.5d, Ctx());
                 Assert.That(w.Kind, Is.EqualTo(RoutineLegKind.Passage));
                 Assert.That(w.RegionId, Is.EqualTo(Nmc));
                 Assert.That(w.FromRegionId, Is.EqualTo(StPeters));
@@ -250,16 +257,19 @@ namespace HiddenHarbours.Tests.World.EditMode
                         RoutineStop[] stops = RoutineVisits.StopsIn(r, StPeters, day, DaysPerWeek, window, stPeters,
                                                                     out string problem);
                         Assert.That(problem, Is.Null, r.Id);
-                        Assert.That(stops.Length, Is.EqualTo(2), r.Id + ": the tavern and the landing");
+                        Assert.That(stops.Length, Is.EqualTo(BlocksIn(r, StPeters)),
+                                    r.Id + ": the tavern, then down to the landing (no second landing stop)");
                         float[] deps = Departures(r, day, Seed);
                         Assert.That(stops[0].Station.Id, Is.EqualTo(r.Entries[visit].StationId));
                         Assert.That(stops[0].DepartureHour, Is.EqualTo(deps[visit] + passage.TravelHours).Within(1e-3),
                                     r.Id + ": sets out from the landing the moment they land");
                         Assert.That(stops[0].ArriveBy, Is.False);
                         Assert.That(stops[0].Doing, Is.SameAs(r.Entries[visit].Doing));
-                        Assert.That(stops[1].Station.Id, Is.EqualTo(BarHead));
-                        Assert.That(stops[1].ArriveBy, Is.True, r.Id + ": at the landing when the boat goes");
-                        Assert.That(stops[1].DepartureHour, Is.EqualTo(deps[back]).Within(1e-3));
+                        RoutineStop last = stops[stops.Length - 1];
+                        Assert.That(last.Station.Id, Is.EqualTo(BarHead), r.Id + ": the day here ends at the landing");
+                        Assert.That(last.DepartureHour, Is.EqualTo(deps[back - 1]).Within(1e-3),
+                                    r.Id + ": leaves the tavern at its own block's hour, not pulled earlier");
+                        Assert.That(last.DepartureHour, Is.LessThan(deps[back]), r.Id + ": before the boat goes");
                     }
                     Object.DestroyImmediate(stPeters);
                 }
@@ -283,7 +293,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                     RoutineLegs.BuildWindow(r, 2, Ctx(), window);
                     RoutineStop[] stops = RoutineVisits.StopsIn(r, Nmc, 2, DaysPerWeek, window, nmc, out string problem);
                     Assert.That(problem, Is.Null, r.Id);
-                    Assert.That(stops.Length, Is.EqualTo(r.Entries.Length - 1), r.Id + ": every block but the visit");
+                    Assert.That(stops.Length, Is.EqualTo(BlocksIn(r, Nmc)), r.Id + ": every block at home, none of the visit");
                     Assert.That(stops.Any(s => s.Station.Id == r.Entries[visit].StationId), Is.False);
                     float[] deps = Departures(r, 2, Seed);
                     Assert.That(stops[stops.Length - 1].DepartureHour,
@@ -301,7 +311,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                     RoutineStop[] resolved = RoutinePlanner.ResolveStops(r, table, lanes, Seed, out string why);
                     Assert.That(resolved, Is.Not.Null, why);
                     Assert.That(why, Is.Null.Or.Empty);
-                    Assert.That(resolved.Length, Is.EqualTo(r.Entries.Length - 1), r.Id);
+                    Assert.That(resolved.Length, Is.EqualTo(BlocksIn(r, Nmc)), r.Id);
                     Object.DestroyImmediate(table);
                 }
             }
@@ -319,7 +329,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                 // Monday is the visit; every other day is the old day at home.
                 (int visit, int back) = VisitBlocks(bern);
                 routine.WeeklyDays = new[] { new RoutineWeeklyDay { Weekday = Weekday.Monday, Entries = bern.Entries } };
-                routine.Entries = bern.Entries.Where((_, i) => i != visit && i != back).ToArray();
+                routine.Entries = bern.Entries.Where((e, i) => bern.RegionOf(e) == bern.RegionId && i != back).ToArray();
                 RoutineStations stPeters = Table(go, BarHead, bern.Entries[visit].StationId);
                 for (int day = 0; day < DaysPerWeek; day++)
                 {
