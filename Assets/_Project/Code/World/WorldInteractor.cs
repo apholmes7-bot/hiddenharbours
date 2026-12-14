@@ -55,6 +55,24 @@ namespace HiddenHarbours.World
         [Tooltip("Everything the player can walk up to and interact with.")]
         [SerializeField] private Interactable[] _interactables;
 
+        // People drawn here from ANOTHER region (RegionVisitorsDirector), joined at runtime because they are not
+        // in the scene the list above was saved with. Never serialized; a handful at most.
+        private readonly System.Collections.Generic.List<Interactable> _visitors =
+            new System.Collections.Generic.List<Interactable>(4);
+
+        /// <summary>Offer a visitor from another region exactly as a placed islander is offered: nearest, faced,
+        /// and only while their <see cref="Interactable"/> is switched on. Idempotent.</summary>
+        public void AddVisitor(Interactable visitor)
+        {
+            if (visitor != null && !_visitors.Contains(visitor)) _visitors.Add(visitor);
+        }
+
+        /// <summary>Stop offering a visitor (their figure is going away).</summary>
+        public void RemoveVisitor(Interactable visitor) => _visitors.Remove(visitor);
+
+        /// <summary>How many visitors are joined. For tests and tooling.</summary>
+        public int VisitorCount => _visitors.Count;
+
         [Header("Tuning")]
         [Tooltip("How close (m) the player must be to an interactable for it to be offered.")]
         [SerializeField] private float _radius = 1.8f;
@@ -372,15 +390,16 @@ namespace HiddenHarbours.World
         private Interactable FindNearest()
         {
             Transform player = ResolvePlayer();
-            if (player == null || _interactables == null) return null;
+            if (player == null || (_interactables == null && _visitors.Count == 0)) return null;
             Vector2 p = player.position;
             Vector2 facing = InteractActorProbe.Has ? InteractActorProbe.Current.Facing : Vector2.zero;
             float cosHalfArc = InteractArc.CosHalfArc(_facingArcDegrees);
             Interactable best = null;
             float bestSq = _radius * _radius;
-            for (int i = 0; i < _interactables.Length; i++)
+            int placed = _interactables != null ? _interactables.Length : 0;
+            for (int i = 0; i < placed + _visitors.Count; i++)
             {
-                var it = _interactables[i];
+                var it = i < placed ? _interactables[i] : _visitors[i - placed];
                 // ⭐ SWITCHED OFF MEANS NOT THERE. You cannot talk to somebody you cannot see, and since
                 // routines landed there are people who genuinely are not there: a villager inside a house
                 // the player is not in is hidden, and her spot is a metre past a door the player can stand

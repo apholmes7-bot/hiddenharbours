@@ -169,8 +169,6 @@ namespace HiddenHarbours.World
                  "walking away at their own speed.")]
         [Min(1f)] public float CatchUpSpeedMultiplier = 1.6f;
 
-        /// <summary>Metres per second this person moves while catching up after a conversation — their
-        /// walk, hurried. Not a stored field: one number times another, so the two can never drift.</summary>
         [Header("Other days and other regions (owner ask 2026-11-15)")]
         [Tooltip("Days of the week that differ from the one above, e.g. a weekly errand to Nine Mile " +
                  "Creek. Empty: every day is the day above, exactly as before.")]
@@ -180,6 +178,13 @@ namespace HiddenHarbours.World
                  "any of their days must be joined by one of these (RoutineCrossRegionContentTests).")]
         public RegionCrossingDef[] Crossings = System.Array.Empty<RegionCrossingDef>();
 
+        [Tooltip("The off-stage passages this person uses when a block names another region and no crossing " +
+                 "above joins the two: they travel out of sight for the passage's minutes and step ashore at its " +
+                 "landing (RegionPassageDef). A crossing, when one joins the regions, is always preferred.")]
+        public RegionPassageDef[] Passages = System.Array.Empty<RegionPassageDef>();
+
+        /// <summary>Metres per second this person moves while catching up after a conversation — their
+        /// walk, hurried. Not a stored field: one number times another, so the two can never drift.</summary>
         public float CatchUpSpeedMetresPerSecond =>
             WalkSpeedMetresPerSecond * Mathf.Max(1f, CatchUpSpeedMultiplier);
 
