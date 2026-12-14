@@ -179,17 +179,18 @@ namespace HiddenHarbours.Tools.RigBaking
         /// rule changes a skin facet's tone) every skin face keeps rig 10's tone, which Junior Poirier's bronze needed.
         /// Batch 2 (2026-12-11), the same rules: the St Peters people met in the first week who were still on rig 10
         /// and who stay ashore (Hubert behind the tavern bar, Basil on the wharf, Aunt Ginny, Odile Marchand).
-        /// Batch 3 (2026-12-14): Bernadette Pitre, the Nine Mile Creek keeper who comes over for the tavern music. Asked
-        /// for with Marguerite LeBlanc and Lionel Cormier, who stay on rig 10: each fails the colour check (Marguerite's
-        /// head shows one skin face more on rig 12; rig 12 draws the fisher's stubble, which Lionel wears, in one flat
-        /// colour where rig 10 shades it).
+        /// Batch 3 (2026-12-14): Bernadette Pitre, the Nine Mile Creek keeper who comes over for the tavern music; then
+        /// Marguerite LeBlanc and Lionel Cormier, so the tavern floor has two couples. Each of those two differs in one
+        /// accepted way (Marguerite's head shows one skin face more on rig 12; rig 12 draws the fisher's stubble, which
+        /// Lionel wears, in one flat colour), named in CharacterOutfitsTests.Rig12ColourExceptions. Both are still
+        /// painted over at run time (CastFigureColours: her white apron, his brown hair) from the rig 10 builder contract.
         /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
         public static readonly string[] Rig12VillagerKeys =
         {
             "eileen_doiron", "junior_poirier", "rose_macisaac",
             "hubert", "basil", "aunt_ginny", "odile_marchand",
-            "bernadette_pitre",
+            "bernadette_pitre", "marguerite_leblanc", "lionel_cormier",
         };
 
         static Outfit[] _rig12Villagers;
