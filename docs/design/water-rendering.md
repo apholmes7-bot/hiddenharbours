@@ -1088,7 +1088,8 @@ horizon, peak through the low-sun band, gone by high sun, monotonic dawn rise / 
 The owner reported two night-visual bugs with the same root cause: at **complete dark** the boat spotlight's
 water beam and the reflected moon/glitter/stars all but vanish. The day/night system (ADR 0013) draws a
 whole-frame **MULTIPLY** overlay after the water renders; at deepest night the tint is
-`skyTint(0.12, 0.16, 0.34) × intensity floor 0.18 ≈ (0.022, 0.029, 0.061)`, so any light the water added to
+`skyTint(0.12, 0.16, 0.34) × intensity floor 0.18 ≈ (0.022, 0.029, 0.061)` (since 2026-12-13 the slate night
+`(0.15, 0.18, 0.27) × 0.18 ≈ (0.027, 0.032, 0.049)`, still above the 0.02 divide floor), so any light the water added to
 itself survived on screen at **~3–6%, blue-shifted**. A secondary crusher: at deep night the §13 palette
 grade's day/night value floor saturates (`floorPre = 1`) and pulls **all** pre-overlay water toward luma 1 at
 `_PaletteGradeStrength`, flattening lit-vs-unlit contrast.
