@@ -184,6 +184,8 @@ results for this snapshot.
 | `Audio/AudioDirector.cs` | 386 | Audio | `Time.unscaledTimeAsDouble` | PRESENTATION | Oar sound scheduling and listener discovery only. |
 | `Audio/AudioDirector.cs` | 395 | Audio | `Time.unscaledTime` | PRESENTATION | Oar sound scheduling and listener discovery only. |
 | `Audio/AudioDirector.cs` | 397 | Audio | `Time.unscaledTime` | PRESENTATION | Oar sound scheduling and listener discovery only. |
+| `Audio/AudioDirector.cs` | 681, 695 | Audio | `Time.unscaledTimeAsDouble` | PRESENTATION | Score stingers: the minimum gap between stingers and the weather stinger's cool-down. Gates a sound only. |
+| `Audio/AudioDirector.cs` | 726 | Audio | `Time.unscaledTimeAsDouble` | PRESENTATION | A big-catch stinger stamps the catch sting's gap so the haul's other fish stay quiet. Gates a sound only. |
 | `Audio/FishingAudio.cs` | 157 | Audio | `Time.unscaledTime` | PRESENTATION | Fishing sound cooldown only. |
 | `Boats/AmbientFleetPlan.cs` | 26 | Boats | `UnityEngine.Random` | SIM | Comment or literal only; no executed read, RNG construction or divergence at this hit. |
 | `Boats/AmbientFleetPresenter.cs` | 202 | Boats | `Time.unscaledTime` | PRESENTATION | Decor-only activation and steering probes; no placed gear, catch or economy mutation. |
