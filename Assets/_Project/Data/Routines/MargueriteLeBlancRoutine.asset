@@ -40,7 +40,7 @@ MonoBehaviour:
     Why: her talk on the green done, across the road to the tavern, the round table by the door, and she stays on there for the band
     Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 23.25
+  - StartHour: 23
     StationId: station.st_peters.home_store
     Activity: 0
     Why: in, upstairs, and the storefront goes dark

@@ -51,6 +51,9 @@ namespace HiddenHarbours.App.Editor
         // wall, the station every band block names. The band strikes up at half past nine and plays until a quarter
         // past eleven. A four-piece: the tin whistle and the upright bass were dropped.
         const float BandHour = 21.5f;
+        /// <summary>When the band stops and the players and the door table's two go home: early enough that the
+        /// longest walk home (Basil's, to the Sage house) is done before midnight.</summary>
+        const float BandStopsHour = 23f;
         const string BandStage = StPetersRoutines.StationTavernStage;
         const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
                      BandBodhran = "BandBodhran";
@@ -118,7 +121,7 @@ namespace HiddenHarbours.App.Editor
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the green and into the tavern for the last of the evening, up onto the stage with her fiddle for the band",
                            BandFiddle, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
 
@@ -141,7 +144,7 @@ namespace HiddenHarbours.App.Editor
                         At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
                            "her talk on the green done, across the road to the tavern, the round table by the door, and she " +
                            "stays on there for the band", RoundTable, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
 
@@ -167,7 +170,7 @@ namespace HiddenHarbours.App.Editor
                         At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
                            "back up the island in the dusk and into the tavern on the way home, and she stays on at the " +
                            "round table by the door for the band", RoundTable, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),
 
@@ -195,7 +198,7 @@ namespace HiddenHarbours.App.Editor
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the bar and up onto the stage with the guitar when the band strikes up",
                            BandGuitar, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
 
@@ -224,7 +227,7 @@ namespace HiddenHarbours.App.Editor
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the bar and up onto the stage with the accordion when the band strikes up",
                            BandAccordion, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
                            "across the green and in"),
                     }),
 
@@ -269,7 +272,7 @@ namespace HiddenHarbours.App.Editor
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
                            BandBodhran, arriveBy: true),
-                        At(23.25f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
+                        At(BandStopsHour, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
                            "home along the island to her own step, on her own ground, for the night"),
                     }),
 

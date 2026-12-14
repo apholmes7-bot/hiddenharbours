@@ -50,7 +50,7 @@ MonoBehaviour:
     Why: off the bar and up onto the stage with the guitar when the band strikes up
     Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
     ArriveByStartHour: 1
-  - StartHour: 23.25
+  - StartHour: 23
     StationId: station.st_peters.home_sage_a
     Activity: 0
     Why: in, one side of the doorway lane
@@ -156,7 +156,7 @@ MonoBehaviour:
       CrossingSpeedMetresPerSecond: 0
       Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
       ArriveByStartHour: 1
-    - StartHour: 23.25
+    - StartHour: 23
       StationId: station.st_peters.home_sage_a
       Activity: 0
       Why: in, one side of the doorway lane

@@ -522,13 +522,20 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void OnlyPeopleWhoseDayCanReachTheSand_TakeAPlaceOnTheLines()
         {
-            // The tavern keeper's day is bed, errands, his kitchen and the bar, and Aunt Ginny's has no
-            // free block either: neither can be given an outing, so neither may push the villagers after
-            // them (by id) onto other lines.
-            string[] neverOnTheSand = { "routine.aunt_ginny", "routine.hubert_gaudet" };
+            // The tavern keeper's day is bed, errands, his kitchen and the bar: he can never be given an
+            // outing, so he may not push the villagers after him (by id) onto other lines.
+            string[] neverOnTheSand = { "routine.hubert_gaudet" };
+            // Aunt Ginny's only free block is the band's, on the tavern's stage. CouldEverGo reads the blocks'
+            // activities, not their stations, so it counts her; the outing itself never takes an indoor block,
+            // so she takes a place on the lines but is never sent to the sand.
+            const string onlyFreeIndoors = "routine.aunt_ginny";
             foreach (RoutineDef routine in _routines)
                 Assert.That(BeachPlanning.CouldEverGo(routine, _library.Activities, Region),
                             Is.EqualTo(!neverOnTheSand.Contains(routine.Id)), routine.Id);
+            RoutineDef ginny = _routines.Single(r => r.Id == onlyFreeIndoors);
+            Assert.That(ginny.Entries.Where(e => e.Activity == RoutineActivity.Recreation).Select(e => e.StationId),
+                        Is.All.EqualTo(StPetersRoutines.StationTavernStage), "her one free block is the band's");
+            Assert.That(_year.Where(e => e.Routine == ginny).Any(e => e.Went), Is.False, "she is never on the sand");
             Assert.That(_routines.Count(r => BeachPlanning.CouldEverGo(r, _library.Activities, Region)),
                         Is.GreaterThanOrEqualTo(4), "the beach regulars");
         }

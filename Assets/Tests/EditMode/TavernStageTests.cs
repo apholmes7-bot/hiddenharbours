@@ -207,7 +207,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>The bar, the keeper's post, the east table and the staff doorway are reached from the street door
         /// with the stage and the floor counted solid. The door table's two seats are reached across the floor (the
         /// aisle runs over it): their sitters are in by 19:45 and 20:39, before the band strikes up at 21:30, and
-        /// leave at 23:15 as it stops, so nobody crosses the floor while it is danced on.</summary>
+        /// leave at 23:00 as it stops, so nobody crosses the floor while it is danced on.</summary>
         [Test]
         public void TheWayFromTheStreetDoorToTheBar_StaysClear_WithTheStageAndTheFloorFull()
         {
@@ -219,7 +219,7 @@ namespace HiddenHarbours.Tests.EditMode
                             id + " is reached from the street door without crossing the stage or the dance floor");
             Assert.That(Reaches(reach, StPetersTavern.PartitionDoorwayOffset, Near), Is.True, "the staff doorway");
 
-            const float MusicFrom = 21.5f, MusicTo = 23.25f;
+            const float MusicFrom = 21.5f, MusicTo = 23f;
             foreach (RoutineDef r in StPetersRoutines.LoadRoutines())
             {
                 RoutineEntry[] e = r.Entries;
@@ -382,7 +382,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 RoutineDef r = StPetersRoutines.LoadRoutines().Single(x => x.Id == id);
                 float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
-                foreach (float h in new[] { 21.6f, 22.0f, 23.0f })
+                foreach (float h in new[] { 21.6f, 22.0f, 22.75f })
                 {
                     RoutineEntry e = r.Entries[RoutineSchedule.BlockIndexAt(h, hours)];
                     Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationTavernTableA).Or.EqualTo(StPetersRoutines.StationTavernTableB),
