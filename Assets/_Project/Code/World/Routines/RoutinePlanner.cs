@@ -94,14 +94,31 @@ namespace HiddenHarbours.World
                 return null;
             }
 
-            int n = routine.Entries.Length;
+            // ---- the blocks lived HERE. A block in another region (a visit over a passage) is that region's
+            //      to resolve; this region's plan is the day without it. A routine that never leaves its
+            //      region keeps every block, exactly as before.
+            RoutineEntry[] entries = routine.Entries;
+            if (routine.SpansRegionsIn(entries))
+            {
+                var here = new System.Collections.Generic.List<RoutineEntry>(entries.Length);
+                for (int i = 0; i < entries.Length; i++)
+                    if (routine.RegionOf(entries[i]) == routine.RegionId) here.Add(entries[i]);
+                entries = here.ToArray();
+                if (entries.Length < 2)
+                {
+                    problem = $"'{routine.Id}' has {entries.Length} block(s) in its own region; a day there needs " +
+                              "at least two";
+                    return null;
+                }
+            }
+            int n = entries.Length;
 
             // ---- resolve every block's station and lane node up front, so a bad id fails before any
             //      geometry is built and the message names the block that is wrong.
             var stops = new RoutineStop[n];
             for (int i = 0; i < n; i++)
             {
-                string id = routine.Entries[i].StationId;
+                string id = entries[i].StationId;
                 if (!stations.TryFind(id, out stops[i].Station))
                 {
                     problem = $"'{routine.Id}' block {i} sends them to station '{id}', which this region " +
@@ -114,36 +131,43 @@ namespace HiddenHarbours.World
                               $"'{stops[i].Station.LaneNodeName}', which the lane network does not have";
                     return null;
                 }
-                stops[i].Activity = routine.Entries[i].Activity;
-                stops[i].Interruptible = routine.Entries[i].Interruptible;
-                stops[i].Doing = routine.Entries[i].Doing;
-                stops[i].ArriveBy = routine.Entries[i].ArriveByStartHour;
-                // A doing that brings its own stand (an angler's plank at the deck edge) puts him there,
-                // facing out; the station still names the lane node he walks in from.
-                if (stops[i].Doing != null && stops[i].Doing.TryGetStand(out ShoreStand stand))
-                {
-                    stops[i].Station.Position = stand.Position;
-                    stops[i].Station.StandHeadingDegrees = stand.HeadingDegrees;
-                }
-                // A doing with a place of its own in the room (a band stool, a spot on the floor) is measured
-                // from the station the block names, so the place moves with the room.
-                else if (stops[i].Doing != null
-                         && stops[i].Doing.TryPlaceAt(in stops[i].Station, out Vector2 placed, out float placedHeading))
-                {
-                    stops[i].Station.Position = placed;
-                    stops[i].Station.StandHeadingDegrees = placedHeading;
-                }
+                stops[i].Activity = entries[i].Activity;
+                stops[i].Interruptible = entries[i].Interruptible;
+                stops[i].Doing = entries[i].Doing;
+                stops[i].ArriveBy = entries[i].ArriveByStartHour;
+                PlaceDoing(ref stops[i]);
             }
 
             // ---- the day's departure hours (authored, then jittered by this person's own seed).
             var authored = new float[n];
-            for (int i = 0; i < n; i++) authored[i] = RoutineSchedule.Wrap24(routine.Entries[i].StartHour);
+            for (int i = 0; i < n; i++) authored[i] = RoutineSchedule.Wrap24(entries[i].StartHour);
 
             uint seed = RoutineSchedule.RoutineSeed(worldSeed, routine.Id);
             for (int i = 0; i < n; i++)
                 stops[i].DepartureHour = RoutineSchedule.DepartureHour(authored, i, seed,
                                                                        routine.ScheduleJitterMinutes);
             return stops;
+        }
+
+        /// <summary>
+        /// Where a stop's doing puts the person, when it has a place of its own: an angler's stand (his plank at
+        /// the deck edge, facing out), or a place measured from the station the block names (a band stool, a spot
+        /// on the floor, a stool at a table), so the place moves with the room. A stop whose doing has neither keeps
+        /// its station's own position. The station still names the lane node they walk in from.
+        /// </summary>
+        public static void PlaceDoing(ref RoutineStop stop)
+        {
+            if (stop.Doing == null) return;
+            if (stop.Doing.TryGetStand(out ShoreStand stand))
+            {
+                stop.Station.Position = stand.Position;
+                stop.Station.StandHeadingDegrees = stand.HeadingDegrees;
+            }
+            else if (stop.Doing.TryPlaceAt(in stop.Station, out Vector2 placed, out float placedHeading))
+            {
+                stop.Station.Position = placed;
+                stop.Station.StandHeadingDegrees = placedHeading;
+            }
         }
 
         /// <summary>
