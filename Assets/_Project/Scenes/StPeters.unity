@@ -89403,15 +89403,16 @@ MonoBehaviour:
     - {x: -4.23, y: 10.9733}
     - {x: -1.9499998, y: 7.723318}
     StairHead: {x: -2.8000002, y: 12.889689}
-  - Id: station.st_peters.tavern_hearth
-    Position: {x: -11.87, y: 8.6875}
-    StandHeadingDegrees: 270
+  - Id: station.st_peters.tavern_stove
+    Position: {x: -3.25, y: 10.701827}
+    StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: in front of the barroom's hearth on the west wall, tending the fire
+    Why: at the kitchen stove just through the staff door behind the bar, seeing to the pot
     InsideWay:
-    - {x: -7.25, y: 8.6375}
-    - {x: -11.87, y: 8.6375}
+    - {x: -6.98, y: 8.6375}
+    - {x: -6.98, y: 10.7375}
+    - {x: -5.48, y: 10.7375}
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0

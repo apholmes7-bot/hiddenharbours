@@ -8445,6 +8445,7 @@ Transform:
   - {fileID: 7501437924561289332}
   - {fileID: 5095555278562421561}
   - {fileID: 7615937831072365304}
+  - {fileID: 7860957233287727279}
   m_Father: {fileID: 8776924595832778948}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6833700258981681834
@@ -9750,7 +9751,7 @@ Transform:
   m_GameObject: {fileID: 7988702707927434948}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 2.55, z: 0}
+  m_LocalPosition: {x: 4.95, y: 2.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12279,6 +12280,76 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2012394428601004863, guid: 069317a148180ae4f894cf79cb417d39, type: 3}
   m_PrefabInstance: {fileID: 5978069395046008757}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7858281118688580269
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1568372676141785667}
+    m_Modifications:
+    - target: {fileID: 7182004520000001, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_Name
+      value: Stove
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.6071637
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7182004520000003, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: _id
+      value: fixture.st_peters.tavern_kitchen.stove
+      objectReference: {fileID: 0}
+    - target: {fileID: 121953926539357967, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+      propertyPath: _wallOffset
+      value: 4
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+--- !u!4 &7860957233287727279 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7182004520000002, guid: 842d1ae7c83b4ec884779914eca0a351, type: 3}
+  m_PrefabInstance: {fileID: 7858281118688580269}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8390298725003868762
 PrefabInstance:

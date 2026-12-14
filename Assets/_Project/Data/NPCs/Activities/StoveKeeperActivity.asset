@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85a22b31dfc349de93ea154828f6906b, type: 3}
-  m_Name: HearthKeeperActivity
+  m_Name: StoveKeeperActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcBarKeeperActivityDef
-  Id: npc_activity.tavern_keeper_hearth
+  Id: npc_activity.tavern_keeper_stove
   RestSeconds: 3
   Tasks:
   - PickUp: barPickUpCloth

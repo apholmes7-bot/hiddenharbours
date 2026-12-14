@@ -239,8 +239,16 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"{d.routine.Id} ({d.day}) is sent in at {start} less {d.jitterHours:0.00} h of jitter, before it opens");
                     Assert.That(end + d.jitterHours, Is.LessThanOrEqualTo(def.ClosesHour),
                                 $"{d.routine.Id} ({d.day}) leaves at {end} plus jitter, after it shuts");
-                    Assert.That(i + 1 < e.Length && Seats.Contains(e[i + 1].StationId), Is.False,
-                                $"{d.routine.Id} ({d.day}) goes from one seat to another; one block is one seat");
+                    // One block is one seat. A villager may move on to another seat in the same room only because the
+                    // walk between two ground-floor seats now crosses the room by their ways (RoutinePlanner), and never
+                    // goes out of the door and back in: both seats must have one.
+                    if (i + 1 < e.Length && Seats.Contains(e[i + 1].StationId))
+                    {
+                        StPetersTavern.Seat from = StPetersTavern.Seats.Single(s => s.Id == e[i].StationId);
+                        StPetersTavern.Seat to = StPetersTavern.Seats.Single(s => s.Id == e[i + 1].StationId);
+                        Assert.That(StPetersTavern.InsideWayOffsets(from) != null && StPetersTavern.InsideWayOffsets(to) != null, Is.True,
+                                    $"{d.routine.Id} ({d.day}) goes from one seat to another with no way across the room between them");
+                    }
                 }
             }
             Assert.That(blocks, Is.GreaterThanOrEqualTo(5), "the tavern is visited at all");

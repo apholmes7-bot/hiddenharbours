@@ -43,8 +43,8 @@ namespace HiddenHarbours.App.Editor
         // Stood at the bar (the tavern-life clips: lean, drink, talk, listen, laugh), and the keeper's round behind it.
         const string BarCustomer = "BarCustomerActivity";
         const string BarKeeper = "BarKeeperActivity";
-        // The keeper's turns at the barroom's hearth.
-        const string HearthKeeper = "HearthKeeperActivity";
+        // The keeper's turns at the kitchen stove.
+        const string StoveKeeper = "StoveKeeperActivity";
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false) =>
@@ -183,6 +183,10 @@ namespace HiddenHarbours.App.Editor
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
                            "off the green and into the tavern, stood at the bar by the middle stool, talking " +
                            "to the keeper", BarCustomer, arriveBy: true),
+                        // He changes seats: across the room to the west booth once Eileen has gone home (22.25).
+                        At(22.60f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
+                           "across the room to the west booth once Eileen has gone, for his last one sat down across " +
+                           "from Marguerite", Booth, arriveBy: true),
                         At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
@@ -269,19 +273,19 @@ namespace HiddenHarbours.App.Editor
                            "home through the back and up to his own stove for a bite before he opens"),
                         At(12.00f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
                            "behind the bar at noon when the door opens; he keeps it until it shuts at midnight, but " +
-                           "for his turns at the fire", BarKeeper),
-                        // Three turns at the barroom's hearth while it is open, each walked across the room and back
-                        // (the dinner pot, the evening fire, banking it before last orders).
-                        At(13.00f, StPetersRoutines.StationTavernHearth, RoutineActivity.Work,
-                           "across the barroom to the hearth to see to the fire and the dinner pot while the booth eats",
-                           HearthKeeper),
+                           "for his turns at the stove", BarKeeper),
+                        // Three turns at the kitchen stove just through the staff door while it is open, each walked
+                        // along behind the counter and back (the dinner pot, the supper pot, the stove wiped down).
+                        At(13.00f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "through the staff door to the stove to see to the dinner pot while the booth eats",
+                           StoveKeeper),
                         At(13.40f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work, "back behind the bar", BarKeeper),
-                        At(18.25f, StPetersRoutines.StationTavernHearth, RoutineActivity.Work,
-                           "the evening fire built up and the supper pot seen to before the room fills", HearthKeeper),
+                        At(18.25f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "the supper pot seen to at the stove before the room fills", StoveKeeper),
                         At(18.65f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
                            "back behind the bar for the evening", BarKeeper),
-                        At(22.50f, StPetersRoutines.StationTavernHearth, RoutineActivity.Work,
-                           "the fire banked for the night before last orders", HearthKeeper),
+                        At(22.50f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "the stove wiped down and the pot off for the night before last orders", StoveKeeper),
                         At(22.90f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
                            "back behind the bar until it shuts at midnight", BarKeeper),
                     }),

@@ -65,16 +65,16 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_keeper
     Activity: 1
     Why: behind the bar at noon when the door opens; he keeps it until it shuts at
-      midnight, but for his turns at the fire
+      midnight, but for his turns at the stove
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
   - StartHour: 13
-    StationId: station.st_peters.tavern_hearth
+    StationId: station.st_peters.tavern_stove
     Activity: 1
-    Why: across the barroom to the hearth to see to the fire and the dinner pot while the booth eats
+    Why: through the staff door to the stove to see to the dinner pot while the booth eats
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -90,9 +90,9 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
   - StartHour: 18.25
-    StationId: station.st_peters.tavern_hearth
+    StationId: station.st_peters.tavern_stove
     Activity: 1
-    Why: the evening fire built up and the supper pot seen to before the room fills
+    Why: the supper pot seen to at the stove before the room fills
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -108,9 +108,9 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
   - StartHour: 22.5
-    StationId: station.st_peters.tavern_hearth
+    StationId: station.st_peters.tavern_stove
     Activity: 1
-    Why: the fire banked for the night before last orders
+    Why: the stove wiped down and the pot off for the night before last orders
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 

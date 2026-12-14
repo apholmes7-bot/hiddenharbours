@@ -92,31 +92,37 @@ namespace HiddenHarbours.Tests.PlayMode
             File.WriteAllText(Path.Combine(output, "tavern-life.txt"), report.ToString());
         }
 
-        /// <summary>The station the keeper tends the barroom's fire from (the scene's routine table).</summary>
-        const string HearthStationId = "station.st_peters.tavern_hearth";
+        /// <summary>The station the keeper tends the kitchen stove from (the scene's routine table).</summary>
+        const string StoveStationId = "station.st_peters.tavern_stove";
         /// <summary>The keeper's post behind the bar.</summary>
         const string BarStationId = "station.st_peters.tavern_keeper";
-        /// <summary>His first turn at the hearth is authored at 13:00; the search starts a little before, for the
+        /// <summary>His first turn at the stove is authored at 13:00; the search starts a little before, for the
         /// day's jitter, and runs past its end.</summary>
-        const double HearthFromHour = 12.9, HearthToHour = 13.9;
-        /// <summary>The step the hearth and the bar are looked for at, seconds of game flow (each step is played one
+        const double StoveFromHour = 12.9, StoveToHour = 13.9;
+        /// <summary>The customer who changes seats in the evening (the bar to the west booth, authored at 22:36), and
+        /// the window his walk across the room is looked for in.</summary>
+        const string SeatChanger = "JuniorPoirier";
+        const string SeatChangerTo = "station.st_peters.tavern_table_b";
+        const double SeatChangeFromHour = 22.3, SeatChangeToHour = 22.8;
+        /// <summary>The step the stove and the bar are looked for at, seconds of game flow (each step is played one
         /// frame, so the routine's pose is the clock's), and how close to a station counts as there.</summary>
         const double ArrivalStep = 0.5d;
         const float AtStationMetres = 0.05f;
 
         /// <summary>
-        /// <b>The keeper at the barroom's hearth, at the game lens.</b> An evidence run only, asked for with
-        /// <c>-tavernHearthPlates &lt;dir&gt;</c>. In his first turn at the fire after noon: the frame centred on
-        /// him while he works the cloth, the whole taproom at the same moment, a sheet of his work at the fire (each
-        /// cell cut from a whole game-lens frame after it is taken), and the taproom again once he is back behind the
-        /// bar. The lens is the game's own, uncropped.
+        /// <b>The keeper at the kitchen stove, at the game lens.</b> An evidence run only, asked for with
+        /// <c>-tavernStovePlates &lt;dir&gt;</c>. In his first turn at the stove after noon: the frame centred on
+        /// him while he works the cloth, the whole taproom at the same moment, a sheet of his work at the stove (each
+        /// cell cut from a whole game-lens frame after it is taken), the taproom again once he is back behind the
+        /// bar; then, in the evening, a customer half way across the room as he changes seats. The lens is the
+        /// game's own, uncropped.
         /// </summary>
         [UnityTest, Timeout(900000)]
-        public IEnumerator TheKeeperTendsTheHearth_AndComesBackToTheBar()
+        public IEnumerator TheKeeperTendsTheStove_AndComesBackToTheBar()
         {
             WharfNightStage.RequireAGraphicsDevice();
-            string output = Arg("-tavernHearthPlates");
-            if (output == null) Assert.Ignore("Tavern hearth plates are an explicitly requested GPU evidence run.");
+            string output = Arg("-tavernStovePlates");
+            if (output == null) Assert.Ignore("Tavern stove plates are an explicitly requested GPU evidence run.");
             yield return Open(output);
             HiddenHarbours.Environment.GameClock clock = _clock;
             Vector2 ground = _ground;
@@ -127,47 +133,47 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(keeper, "the keeper is not in the scene");
             var routine = keeper.GetComponent<VillagerRoutine>();
             Assert.IsNotNull(routine, "the keeper has no routine");
-            Vector2 hearth = StationAt(HearthStationId), bar = StationAt(BarStationId);
-            report.Append("hearth station ").Append(hearth.ToString("F3")).Append(", bar station ").Append(bar.ToString("F3")).Append('\n');
+            Vector2 stove = StationAt(StoveStationId), bar = StationAt(BarStationId);
+            report.Append("stove station ").Append(stove.ToString("F3")).Append(", bar station ").Append(bar.ToString("F3")).Append('\n');
 
-            clock.SeekTo((1.0 + HearthFromHour / 24.0) * perDay);
+            clock.SeekTo((1.0 + StoveFromHour / 24.0) * perDay);
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
             yield return new WaitForSecondsRealtime(2f);
             yield return Lens(1f);
 
-            // Arrival at the fire, read off his routine's pose one frame per step.
+            // Arrival at the stove, read off his routine's pose one frame per step.
             double arrive = double.NaN;
-            double end = (1.0 + HearthToHour / 24.0) * perDay;
-            for (double t = (1.0 + HearthFromHour / 24.0) * perDay; t < end; t += ArrivalStep)
+            double end = (1.0 + StoveToHour / 24.0) * perDay;
+            for (double t = (1.0 + StoveFromHour / 24.0) * perDay; t < end; t += ArrivalStep)
             {
                 clock.SeekTo(t);
                 yield return null;
                 RoutinePose pose = routine.Pose;
-                if (!pose.Walking && Vector2.Distance(pose.Position, hearth) < AtStationMetres) { arrive = t; break; }
+                if (!pose.Walking && Vector2.Distance(pose.Position, stove) < AtStationMetres) { arrive = t; break; }
             }
-            report.Append("at the hearth from flow ").Append(arrive.ToString("R", CultureInfo.InvariantCulture))
+            report.Append("at the stove from flow ").Append(arrive.ToString("R", CultureInfo.InvariantCulture))
                   .Append(" hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
-            Assert.IsFalse(double.IsNaN(arrive), "the keeper never stood at the hearth between " + HearthFromHour + " and " + HearthToHour);
+            Assert.IsFalse(double.IsNaN(arrive), "the keeper never stood at the stove between " + StoveFromHour + " and " + StoveToHour);
 
             double wipe = FindStart(clock, keeper, arrive, "barWipe");
-            report.Append("barWipe at the hearth starts at flow ").Append(wipe.ToString("R", CultureInfo.InvariantCulture)).Append('\n');
-            Assert.IsFalse(double.IsNaN(wipe), "no wipe at the hearth");
+            report.Append("barWipe at the stove starts at flow ").Append(wipe.ToString("R", CultureInfo.InvariantCulture)).Append('\n');
+            Assert.IsFalse(double.IsNaN(wipe), "no wipe at the stove");
             double working = wipe + 0.5;
 
-            // (a) him at the fire, the frame centred on him; (b) the whole taproom at the same moment.
+            // (a) him at the stove, the frame centred on him; (b) the whole taproom at the same moment.
             clock.SeekTo(working);
             for (int i = 0; i < 3; i++) yield return null;
-            Assert.Less(Vector2.Distance(routine.Pose.Position, hearth), AtStationMetres, "still at the hearth while he wipes");
+            Assert.Less(Vector2.Distance(routine.Pose.Position, stove), AtStationMetres, "still at the stove while he wipes");
             var figure = keeper.GetComponentInChildren<IsoCharacterFigureRenderer>();
             Vector2 drawn = figure != null && figure.FacetTransform != null ? (Vector2)figure.FacetTransform.position : (Vector2)keeper.transform.position;
-            yield return Still(clock, output, "hearth-a-keeper-at-the-hearth-game-lens", drawn + new Vector2(0f, 0.5f), working, report);
-            Beat(keeper, figure, report, "hearth-a");
-            yield return Still(clock, output, "hearth-b-taproom-keeper-at-the-hearth-game-lens", ground, working, report);
-            Beat(keeper, figure, report, "hearth-b");
+            yield return Still(clock, output, "stove-a-keeper-at-the-stove-game-lens", drawn + new Vector2(0f, 0.5f), working, report);
+            Beat(keeper, figure, report, "stove-a");
+            yield return Still(clock, output, "stove-b-taproom-keeper-at-the-stove-game-lens", ground, working, report);
+            Beat(keeper, figure, report, "stove-b");
 
-            // (c) his work at the fire: the pick-up is behind him by now, so the wipe's cycles, every second frame.
-            yield return Sequence(clock, output, "hearth-c-wipe-at-the-hearth-sheet", keeper, wipe, 0.110 * 2, 12, report);
+            // (c) his work at the stove: the pick-up is behind him by now, so the wipe's cycles, every second frame.
+            yield return Sequence(clock, output, "stove-c-wipe-at-the-stove-sheet", keeper, wipe, 0.110 * 2, 12, report);
 
             // (d) back behind the bar after his turn, the same frame as (b).
             double back = double.NaN;
@@ -181,9 +187,37 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("back behind the bar from flow ").Append(back.ToString("R", CultureInfo.InvariantCulture))
                   .Append(" hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
             Assert.IsFalse(double.IsNaN(back), "the keeper never came back to the bar");
-            yield return Still(clock, output, "hearth-d-taproom-keeper-back-at-the-bar-game-lens", ground, back + 3.0, report);
-            Beat(keeper, figure, report, "hearth-d");
-            File.WriteAllText(Path.Combine(output, "tavern-hearth.txt"), report.ToString());
+            yield return Still(clock, output, "stove-d-taproom-keeper-back-at-the-bar-game-lens", ground, back + 3.0, report);
+            Beat(keeper, figure, report, "stove-d");
+
+            // (e) a customer changing seats: the first moment he is walking on the aisle, part way across the room.
+            NpcFigureStand changer = StandOf(SeatChanger);
+            Assert.IsNotNull(changer, SeatChanger + " is not in the scene");
+            var changerRoutine = changer.GetComponent<VillagerRoutine>();
+            Vector2 to = StationAt(SeatChangerTo);
+            double across = double.NaN, crossEnd = (1.0 + SeatChangeToHour / 24.0) * perDay;
+            Vector2 crossAt = default;
+            for (double t = (1.0 + SeatChangeFromHour / 24.0) * perDay; t < crossEnd; t += ArrivalStep * 0.5)
+            {
+                clock.SeekTo(t);
+                yield return null;
+                RoutinePose pose = changerRoutine.Pose;
+                // On the aisle, and nearer the middle of the room than either seat.
+                if (pose.Walking && pose.Position.y < ground.y + 0.3f && Mathf.Abs(pose.Position.x - ground.x) < 1.2f)
+                {
+                    across = t;
+                    crossAt = pose.Position;
+                    break;
+                }
+            }
+            report.Append(SeatChanger).Append(" crossing the room at flow ").Append(across.ToString("R", CultureInfo.InvariantCulture))
+                  .Append(" hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append(" at ")
+                  .Append(crossAt.ToString("F3")).Append(", to ").Append(to.ToString("F3")).Append('\n');
+            Assert.IsFalse(double.IsNaN(across), SeatChanger + " was never seen crossing the room between " + SeatChangeFromHour +
+                           " and " + SeatChangeToHour);
+            yield return Still(clock, output, "stove-e-taproom-customer-changing-seats-game-lens", ground, across, report);
+            Beat(changer, changer.GetComponentInChildren<IsoCharacterFigureRenderer>(), report, "stove-e");
+            File.WriteAllText(Path.Combine(output, "tavern-stove.txt"), report.ToString());
         }
 
         static Vector2 StationAt(string id)
