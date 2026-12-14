@@ -1276,6 +1276,45 @@ namespace HiddenHarbours.Art
             _meshChild.localRotation = Quaternion.AngleAxis(degrees, Vector3.forward);
         }
 
+        /// <summary>Ashore, her lift: <paramref name="px"/> screen pixels up from her ground point, as a rise along
+        /// the rig's up inside the ashore frame (one pixel up the screen is <c>1 / (PxPerMetre x cos elevation)</c>
+        /// metres of rise). 0 puts her back on the ground. No-op aboard.</summary>
+        public void SetAshoreLiftPx(float px)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            float z = 0f;
+            float perMetre = _def.PxPerMetre * Mathf.Cos(_def.ElevationDeg * Mathf.Deg2Rad);
+            if (px > 0f && perMetre > 0f) z = px / perMetre;
+            _ashoreLiftMetres = z;
+            ApplyAshoreGroundOffset();
+        }
+
+        /// <summary>Ashore, her step: <paramref name="metres"/> along the way she faces (her yaw, so call it after
+        /// <see cref="SetAshoreYaw"/>), on the ground of the ashore frame: drawn at a counter her walk cannot reach.
+        /// Her sprite, her sort and her shadow's foot stay where she stands. 0 puts her back. No-op aboard.</summary>
+        public void SetAshoreStepMetres(float metres)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            _ashoreStepMetres = metres;
+            ApplyAshoreGroundOffset();
+        }
+
+        /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
+        public float AshoreStepMetres => _ashoreStepMetres;
+
+        private float _ashoreLiftMetres, _ashoreStepMetres;
+
+        private void ApplyAshoreGroundOffset()
+        {
+            Vector3 step = Mathf.Approximately(_ashoreStepMetres, 0f)
+                ? Vector3.zero
+                : _meshChild.localRotation * new Vector3(0f, _ashoreStepMetres, 0f);
+            var p = new Vector3(step.x, step.y, _ashoreLiftMetres);
+            if (_meshChild.localPosition != p) _meshChild.localPosition = p;
+            // The overlay is the window she is composited through: a step out of her cell is padded for.
+            SetHeldReachMetres(HeldReachStep, Mathf.Abs(_ashoreStepMetres));
+        }
+
         /// <summary>
         /// The frame a hull's posed mesh child would be: <c>HullRotation</c> at heading 0 and the
         /// def's bake elevation, and the <c>HullScale</c> mirror. Her facet child moves under it, so
@@ -1363,7 +1402,7 @@ namespace HiddenHarbours.Art
         public void SetHeldReachMetres(float metres) => SetHeldReachMetres(HeldReachTool, metres);
 
         /// <summary>How many holders may claim room in the overlay at once.</summary>
-        public const int HeldReachClaimants = 4;
+        public const int HeldReachClaimants = 6;
 
         /// <summary>The claim of the tool in his hand (the rod).</summary>
         public const int HeldReachTool = 0;
@@ -1376,6 +1415,12 @@ namespace HiddenHarbours.Art
 
         /// <summary>The claim of a container hung from his hand (the pail).</summary>
         public const int HeldReachCarry = 3;
+
+        /// <summary>The claim of the props a clip draws of its own (a mug, the cloth, a jug: <see cref="ClipPropTrack"/>).</summary>
+        public const int HeldReachClipProps = 4;
+
+        /// <summary>The claim of her drawn step ahead of her ground point (<see cref="SetAshoreStepMetres"/>).</summary>
+        public const int HeldReachStep = 5;
 
         /// <summary>
         /// <see cref="SetHeldReachMetres(float)"/> for one holder (<see cref="HeldReachTool"/>,

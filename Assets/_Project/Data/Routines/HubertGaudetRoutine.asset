@@ -70,7 +70,7 @@ MonoBehaviour:
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 0}
+    Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
   WalkSpeedMetresPerSecond: 1.1
   ScheduleJitterMinutes: 3
   CatchUpSpeedMultiplier: 1.6

@@ -11,12 +11,17 @@ namespace HiddenHarbours.World
     ///
     /// <para><b>Only with a real seated clip.</b> The pose is one frame of the clip <see cref="PoseState"/> names, and
     /// it is shown only on a skin that draws that clip (<see cref="DrawsOn"/>); on any other skin the villager stands
-    /// at the seat as before. No skin carries a seated clip yet (the borrowed seated-helm poses read as somebody
-    /// gripping a wheel, so they are not used), so today everybody stands; when the seated clips are drawn and added
-    /// to the skins, they sit, with no change here.</para>
+    /// at the seat as before.</para>
+    ///
+    /// <para><b>Life in the seat.</b> Between the held frames she plays a turn of seated clips
+    /// (<see cref="Rotation"/>: a sip, a toast, talk, a laugh, cards), each starting and ending on the seated pose.
+    /// A clip her skin does not draw is never picked.</para>
+    ///
+    /// <para><b>The seat lift.</b> The seated clips sit on a 0.44 m seat and the furniture's are a little higher,
+    /// so a seated figure is drawn <see cref="SeatLiftPx"/> screen pixels up (the tavern kit's 1 px).</para>
     ///
     /// <para>Presentation only: nothing is saved or ticked (rule 5); what is drawn is a pure function of the
-    /// routine's pose for the hour.</para>
+    /// routine's pose for the hour and the clock.</para>
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/World/NPC Seated Activity", fileName = "SeatedActivity")]
     public sealed class NpcSeatedActivityDef : NpcActivityDef
@@ -27,6 +32,40 @@ namespace HiddenHarbours.World
 
         [Tooltip("Where in that clip the held pose is, 0 = its first frame, 1 = its last.")]
         [Range(0f, 1f)] public float PoseScrub01;
+
+        [Tooltip("Screen pixels the seated figure is drawn up from the ground point: the furniture's seat height " +
+                 "less the seated clips' own (the tavern kit: 0.46 to 0.48 m against 0.44 m, one pixel).")]
+        [Min(0f)] public float SeatLiftPx;
+
+        [Tooltip("The seated clips she plays between the held frames, a turn at a time. Every clip should start " +
+                 "and end on the seated pose's first frame.")]
+        public NpcClipRotation Rotation = new NpcClipRotation();
+
+        [Header("Her table")]
+        [Tooltip("Where a piece her clips set down rests (the mug between sips). ClipsOwn: where the clip puts it, " +
+                 "for a table where the clips were made for one (0.56 m ahead of the seat). AtSetDownPoint: on this " +
+                 "seat's own table, at SetDownAt. NoSurfaceInReach: no table in reach, so a set-down piece is not " +
+                 "drawn (the clips have no pose that keeps it in the hand).")]
+        public ClipPropSetDown Table = ClipPropSetDown.ClipsOwn;
+
+        [Tooltip("The set-down piece's grip point on this seat's table, in her own frame: metres to her right (x) and " +
+                 "ahead of her ground point (y). Measured off the furniture: the point must leave the whole piece on " +
+                 "the table top (TavernSetDownTests).")]
+        public Vector2 SetDownAt;
+
+        [Tooltip("Metres this seat's table top stands above the table the clips set the piece down on (the kit's " +
+                 "0.76 m), less her seat lift (SeatLiftPx, as a rise): so the piece's foot lands on the top as she is " +
+                 "drawn.")]
+        public float TableRiseMetres;
+
+        /// <summary>Where a piece her clips set down rests, as the figure's presenter reads it.</summary>
+        public ClipPropSurface Surface => new ClipPropSurface
+        {
+            SortRungs = 0,   // she is drawn over her table already (a booth ranks its sitters over it)
+            SetDown = Table,
+            SetDownAt = SetDownAt,
+            RiseMetres = TableRiseMetres,
+        };
 
         /// <summary>True when <paramref name="skin"/> draws <see cref="PoseState"/> as a mesh with a clip of its own:
         /// the only skins the seated pose is shown on.</summary>

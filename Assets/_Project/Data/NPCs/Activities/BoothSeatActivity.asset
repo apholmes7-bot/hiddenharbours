@@ -13,5 +13,39 @@ MonoBehaviour:
   m_Name: BoothSeatActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcSeatedActivityDef
   Id: npc_activity.sit_booth
-  PoseState: sit_bench
+  PoseState: sitIdle
   PoseScrub01: 0
+  SeatLiftPx: 1
+  Rotation:
+    TurnSeconds: 8
+    Clips:
+    - StateKey: drinkSeated
+      Weight: 3
+      HeldProp: {fileID: 0}
+    - StateKey: toast
+      Weight: 1
+      HeldProp: {fileID: 0}
+    - StateKey: talkSeated
+      Weight: 2
+      HeldProp: {fileID: 0}
+    - StateKey: listenNodSeated
+      Weight: 2
+      HeldProp: {fileID: 0}
+    - StateKey: laughSeated
+      Weight: 1
+      HeldProp: {fileID: 0}
+    - StateKey: cardsSeated
+      Weight: 1
+      HeldProp: {fileID: 0}
+    - StateKey: footTap
+      Weight: 0
+      HeldProp: {fileID: 0}
+    - StateKey: clapAlongSeated
+      Weight: 0
+      HeldProp: {fileID: 0}
+    - StateKey: 
+      Weight: 2
+      HeldProp: {fileID: 0}
+  Table: 1
+  SetDownAt: {x: 0.13, y: 0.34}
+  TableRiseMetres: -0.0408

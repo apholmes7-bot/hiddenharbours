@@ -157,6 +157,29 @@ namespace HiddenHarbours.Tests.EditMode
                 resolved.Add(mesh);
             }
 
+            // A clip's own props (the tavern's mugs, cloth, jug) are owned by the skins whose clip tracks draw them;
+            // a tavern piece no clip draws (the kit's spares: the small glass, the bottle, a single card) is baked
+            // with its family and owned by none yet.
+            foreach (string guid in AssetDatabase.FindAssets("t:CharacterSkinDef", new[] { data }))
+            {
+                var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (skin == null || skin.ClipProps == null) continue;
+                foreach (ClipPropTrack track in skin.ClipProps)
+                {
+                    Assert.IsTrue(skin.TryGetClipProps(track.StateKey, out _), $"{skin.Id} {track.StateKey}");
+                    foreach (HeldPropMeshDef mesh in track.Pieces)
+                    {
+                        Assert.IsTrue(mesh.IsUsable(), mesh.Id);
+                        resolved.Add(mesh);
+                    }
+                }
+            }
+            foreach (string guid in AssetDatabase.FindAssets("t:HeldPropMeshDef", new[] { data }))
+            {
+                var mesh = AssetDatabase.LoadAssetAtPath<HeldPropMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (mesh.Family == HeldPropMeshDef.TavernFamily) resolved.Add(mesh);
+            }
+
             var committed = new HashSet<HeldPropMeshDef>();
             foreach (string guid in AssetDatabase.FindAssets("t:HeldPropMeshDef", new[] { data }))
             {

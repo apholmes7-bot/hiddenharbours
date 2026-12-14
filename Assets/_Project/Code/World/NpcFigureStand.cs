@@ -42,7 +42,9 @@ namespace HiddenHarbours.World
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         IAnglerStand, IAnglerApproach, IAnglerShowCatch
+                                         ICharacterFigureLiftStand, ICharacterFigureStepStand,
+                                         ICharacterFigureClipPropStand, IAnglerStand,
+                                         IAnglerApproach, IAnglerShowCatch
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -111,13 +113,7 @@ namespace HiddenHarbours.World
             heldProp = null;
             AnglerStatus status = Sample();
             if (status == AnglerStatus.None)
-            {
-                // Sat down at a seat her block names, once she has got there: one held frame.
-                if (!TrySeated(out NpcSeatedActivityDef seated)) return false;
-                stateKey = seated.PoseState;
-                scrub01 = seated.PoseScrub01;
-                return true;
-            }
+                return TryStationClip(out stateKey, out scrub01, out heldProp);
             heldProp = _angling.Rod;
             if (status == AnglerStatus.InSession && !string.IsNullOrEmpty(_beat.StateKey))
             {
@@ -216,12 +212,76 @@ namespace HiddenHarbours.World
             if (service != null) _anglerAttached = service.Attach(gameObject, this) != null;
         }
 
-        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's.</summary>
+        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's. Standing
+        /// about at a station whose activity turns her (<see cref="NpcStandingActivityDef.TurnDegrees"/>), her facing
+        /// is the station's turned by it while she is free.</summary>
         private void LateUpdate()
         {
-            if (!_anglerAttached || _character == null) return;
-            if (Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            if (_character == null) return;
+            if (_anglerAttached && Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            {
                 _character.HoldHeading(Mathf.Repeat(_beat.FacingDegrees, 360f));
+                return;
+            }
+            if (TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) && free
+                && doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
+                _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>At his station behind the bar, the keeper's <see cref="NpcBarKeeperActivityDef.CounterStepMetres"/>;
+        /// standing about free at a station, its <see cref="NpcStandingActivityDef.StepMetres"/>; 0 otherwise.</remarks>
+        public float FigureStepMetres
+        {
+            get
+            {
+                if (!TryAtStation(out NpcActivityDef doing, out _, out bool free)) return 0f;
+                return doing switch
+                {
+                    NpcBarKeeperActivityDef keeper => keeper.CounterStepMetres,
+                    NpcStandingActivityDef standing when free => standing.StepMetres,
+                    _ => 0f,
+                };
+            }
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>At her station: a seat's table (<see cref="NpcSeatedActivityDef.Surface"/>) or the keeper's counter
+        /// (<see cref="NpcBarKeeperActivityDef.Surface"/>); false anywhere else, and on her way.</remarks>
+        public bool TryGetClipPropSurface(out ClipPropSurface surface)
+        {
+            surface = default;
+            if (!TryAtStation(out NpcActivityDef doing, out _, out _)) return false;
+            switch (doing)
+            {
+                case NpcSeatedActivityDef seated: surface = seated.Surface; return true;
+                case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
+                default: return false;
+            }
+        }
+
+        /// <summary>The activity of the block she is at, once she has got there and is in sight: the block's walk is
+        /// over and she is not on her way anywhere. Her station's heading, and whether she is free (not away, not
+        /// talking). Read off her routine's pose; allocation-free.</summary>
+        private bool TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free)
+        {
+            doing = null;
+            stationHeading = 0f;
+            free = false;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            doing = plan.DoingAt(pose.BlockIndex);
+            if (doing == null) return false;
+            stationHeading = pose.BlockIndex >= 0 && plan.StandHeadingDegrees != null
+                             && pose.BlockIndex < plan.StandHeadingDegrees.Length
+                ? plan.StandHeadingDegrees[pose.BlockIndex] : pose.HeadingDegrees;
+            free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            return true;
         }
 
         private void OnDisable()
@@ -258,6 +318,59 @@ namespace HiddenHarbours.World
             // Only on a skin with the seated clip itself: anywhere else she stands at the seat.
             CharacterVisualDef visual = _character != null ? _character.Visual : null;
             return seated != null && seated.DrawsOn(visual != null ? visual.Skin : null);
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>Her seat's lift while she sits (<see cref="NpcSeatedActivityDef.SeatLiftPx"/>); 0 otherwise.</remarks>
+        public float FigureLiftPx => TrySeated(out NpcSeatedActivityDef seated) ? seated.SeatLiftPx : 0f;
+
+        /// <summary>
+        /// What she does at the station her block names, once she has got there and is not on her way anywhere:
+        /// seated, the seat's turn of clips between held frames of the seated pose; standing, the station's turn of
+        /// clips between plain idles (false: she stands); the keeper, his round behind the bar. While she talks to
+        /// the player a seated villager holds the seated pose and anyone else stands. Pure function of her routine's
+        /// pose, the clock and her key; allocation-free.
+        /// </summary>
+        private bool TryStationClip(out string stateKey, out float scrub01, out HeldPropMeshDef heldProp)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            heldProp = null;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            CharacterSkinDef skin = visual != null ? visual.Skin : null;
+            if (skin == null) return false;
+            NpcActivityDef doing = plan.DoingAt(pose.BlockIndex);
+            bool free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            IGameClock clock = GameServices.Clock;
+            double flow = clock != null ? clock.FlowSeconds : double.NaN;
+            var lengths = new TavernClipSchedule.SkinClipLengths(skin);
+
+            switch (doing)
+            {
+                case NpcSeatedActivityDef seated when seated.DrawsOn(skin):
+                    if (free && seated.Rotation != null
+                        && seated.Rotation.TryAt(flow, _keyHash, in lengths, out stateKey, out scrub01, out heldProp))
+                        return true;
+                    stateKey = seated.PoseState;
+                    scrub01 = seated.PoseScrub01;
+                    heldProp = null;
+                    return true;
+                case NpcStandingActivityDef standing:
+                    return free && standing.Rotation != null
+                           && standing.Rotation.TryAt(flow, _keyHash, in lengths, out stateKey, out scrub01, out heldProp);
+                case NpcBarKeeperActivityDef keeper:
+                    return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
+                                                                    in lengths, out stateKey, out scrub01);
+                default:
+                    return false;
+            }
         }
 
         /// <summary>This frame's angler answer, worked out once per frame and clock reading.</summary>

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a22b31dfc349de93ea154828f6906b, type: 3}
+  m_Name: BarKeeperActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcBarKeeperActivityDef
+  Id: npc_activity.tavern_keeper
+  RestSeconds: 4
+  Tasks:
+  - PickUp: barPickUpCloth
+    Loop: barWipe
+    LoopCycles: 3
+    PutDown: barPutDownCloth
+  - PickUp: barPickUpJug
+    Loop: barPour
+    LoopCycles: 2
+    PutDown: barPutDownJug
+  - PickUp: 
+    Loop: barServe
+    LoopCycles: 1
+    PutDown: 
+  - PickUp: barPickUpGlass
+    Loop: barPullPint
+    LoopCycles: 2
+    PutDown: barPutDownGlass
+  - PickUp: barPickUpGlassAndCloth
+    Loop: barPolishGlass
+    LoopCycles: 3
+    PutDown: barPutDownGlassAndCloth
+  - PickUp: 
+    Loop: barServe
+    LoopCycles: 1
+    PutDown:
+  CounterStepMetres: 0.62
+  SetDownSortRungs: 4
