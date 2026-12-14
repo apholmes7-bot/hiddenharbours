@@ -47,6 +47,16 @@ namespace HiddenHarbours.World
         [Tooltip("Game minutes in transit, each way: the time they are in neither region.")]
         [Min(0f)] public float TravelMinutes = 20f;
 
+        [Header("Stepping ashore (presentation only)")]
+        [Tooltip("ON: a traveller who steps ashore at a landing the player's camera is looking at is not drawn " +
+                 "there out of nothing. They are kept out of sight until their walk takes them out of the view, or " +
+                 "through a door, and are drawn from then on. Where they ARE is unchanged; only the drawing waits.")]
+        public bool ArriveOutOfSight = true;
+
+        [Tooltip("How far outside the camera's view, in metres, a traveller's feet must be before they are " +
+                 "drawn, so a head or a shoulder is not drawn at the screen's edge.")]
+        [Min(0f)] public float OutOfSightMarginMetres = 2f;
+
         /// <summary>The time in transit, in game hours.</summary>
         public double TravelHours => Mathf.Max(0f, TravelMinutes) / 60d;
 

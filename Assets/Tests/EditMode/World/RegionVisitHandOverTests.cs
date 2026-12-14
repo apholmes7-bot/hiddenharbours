@@ -72,6 +72,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             typeof(VillagerRoutine).GetField("_nextShelterCheck", BindingFlags.Instance | BindingFlags.NonPublic);
 
         readonly List<Object> _made = new List<Object>();
+        readonly List<Camera> _quietCameras = new List<Camera>();
         DrivenClock _clock;
         FakeEnvironment _env;
 
@@ -87,6 +88,11 @@ namespace HiddenHarbours.Tests.World.EditMode
             _env = new FakeEnvironment { WorldSeed = Seeds[0] };
             GameServices.Clock = _clock;
             GameServices.Environment = _env;
+            // A main camera some other suite left in the edit scene would decide who is "in view" here: these
+            // tests set their own or none. Switched back on in TearDown.
+            _quietCameras.Clear();
+            foreach (Camera c in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+                if (c.enabled && c.CompareTag("MainCamera")) { c.enabled = false; _quietCameras.Add(c); }
         }
 
         [TearDown]
@@ -97,6 +103,8 @@ namespace HiddenHarbours.Tests.World.EditMode
             Scene scene = SceneManager.GetActiveScene();
             foreach (GameObject r in scene.GetRootGameObjects())
                 if (r.name == RegionVisitorsDirector.RootName) Object.DestroyImmediate(r);
+            foreach (Camera c in _quietCameras) if (c != null) c.enabled = true;
+            _quietCameras.Clear();
             GameServices.Reset();
         }
 
@@ -349,6 +357,115 @@ namespace HiddenHarbours.Tests.World.EditMode
                 Assert.That(v.RegionHere, Is.EqualTo(StPeters));
             }
             Assert.That(interactor.VisitorCount, Is.EqualTo(visitors.Length), "each joins the interactor once");
+        }
+
+        // ---- stepping ashore where the camera is looking ---------------------------------------------------
+
+        Camera MainCameraAt(Vector2 at, float halfHeight)
+        {
+            GameObject go = Make("main camera");
+            go.tag = "MainCamera";
+            go.transform.position = new Vector3(at.x, at.y, -10f);
+            var cam = go.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = halfHeight;
+            cam.aspect = 1f;
+            Assert.That(Camera.main, Is.SameAs(cam), "the test's camera is not the main one");
+            return cam;
+        }
+
+        /// <summary>Walk the visitor from a minute before landing to half an hour after, two game seconds a frame.
+        /// Returns where they were first drawn (NaN when never) and whether they were ever drawn while
+        /// <paramref name="seen"/> said the camera could see them.</summary>
+        (Vector2 firstDrawn, double firstDrawnAt, bool drawnInView) WalkAshore(RoutineDef r, VillagerRoutine visitor,
+            SpriteRenderer sprite, int day, System.Func<Vector2, bool> seen)
+        {
+            var window = new List<RoutineSegment>();
+            RoutineLegs.BuildWindow(r, day, Ctx(_env.WorldSeed), window);
+            double lands = window.First(s => s.Day == day && s.Kind == RoutineLegKind.Passage && s.RegionId == StPeters).End;
+            var first = new Vector2(float.NaN, float.NaN);
+            double firstAt = double.NaN;
+            bool inView = false;
+            for (double h = lands - 1d / 60d; h < lands + 0.5d; h += 2d / 3600d)
+            {
+                _clock.Hours = h;
+                Tick(visitor);
+                if (!Drawn(sprite)) continue;
+                Vector2 p = visitor.transform.position;
+                if (seen(p)) inView = true;
+                if (double.IsNaN(firstAt)) { first = p; firstAt = h - lands; }
+            }
+            return (first, firstAt, inView);
+        }
+
+        [Test]
+        public void SteppingAshoreInView_IsNotDrawnUntilTheWalkLeavesTheView()
+        {
+            RoutineDef r = Load<RoutineDef>(BernadettePath);
+            RegionPassageDef passage = r.Passages[0];
+            Assert.That(passage.ArriveOutOfSight, Is.True, "the evening passage steps ashore out of sight");
+            var f = Figures(r);
+            Vector2 landing = Landing(passage);
+            const float half = 3f;
+            Camera cam = MainCameraAt(landing, half);
+            float margin = passage.OutOfSightMarginMetres;
+            Rect view = new Rect(landing.x - half, landing.y - half, 2f * half, 2f * half);
+
+            var walk = WalkAshore(r, f.visitor, f.visitorSprite, 2, p => ArrivalSight.Sees(view, p, margin));
+            Assert.That(double.IsNaN(walk.firstDrawnAt), Is.False, "never drawn after stepping ashore");
+            Assert.That(walk.drawnInView, Is.False,
+                        $"drawn in view (first at {walk.firstDrawn} {walk.firstDrawnAt * 3600d:0} s after landing)");
+            Assert.That(walk.firstDrawnAt, Is.GreaterThan(0d), "drawn before landing");
+            Assert.That(ArrivalSight.Sees(view, walk.firstDrawn, margin), Is.False);
+            Assert.That(Vector2.Distance(walk.firstDrawn, landing), Is.GreaterThan(half + margin - 0.5f),
+                        "first drawn out of the view, not at the landing");
+
+            // The same landing with the camera looking elsewhere: drawn the moment they land, as before.
+            cam.transform.position = new Vector3(landing.x + 500f, landing.y + 500f, -10f);
+            var away = WalkAshore(r, f.visitor, f.visitorSprite, 3, p => false);
+            Assert.That(away.firstDrawnAt, Is.InRange(-1e-6, 4d / 3600d), "not drawn on landing out of view");
+            Assert.That(Vector2.Distance(away.firstDrawn, landing), Is.LessThan(0.5f), "out of view, drawn at the landing");
+        }
+
+        [Test]
+        public void APassageThatDoesNotAskForIt_StepsAshoreInView_AsBefore()
+        {
+            RoutineDef copy = Object.Instantiate(Load<RoutineDef>(BernadettePath));
+            RegionPassageDef passage = Object.Instantiate(copy.Passages[0]);
+            _made.Add(copy);
+            _made.Add(passage);
+            passage.ArriveOutOfSight = false;
+            copy.Passages = new[] { passage };
+            var f = Figures(copy);
+            Vector2 landing = Landing(passage);
+            MainCameraAt(landing, 3f);
+            var walk = WalkAshore(copy, f.visitor, f.visitorSprite, 2, p => true);
+            Assert.That(walk.firstDrawnAt, Is.InRange(-1e-6, 4d / 3600d));
+            Assert.That(Vector2.Distance(walk.firstDrawn, landing), Is.LessThan(0.5f));
+        }
+
+        [Test]
+        public void ArrivalSight_SeesInsideTheViewAndItsMargin_AndNothingWithoutACamera()
+        {
+            var view = new Rect(-5f, -3f, 10f, 6f);
+            Assert.That(ArrivalSight.Sees(view, Vector2.zero, 0f), Is.True);
+            Assert.That(ArrivalSight.Sees(view, new Vector2(5f, 3f), 0f), Is.True, "the edge is in view");
+            Assert.That(ArrivalSight.Sees(view, new Vector2(6.5f, 0f), 0f), Is.False);
+            Assert.That(ArrivalSight.Sees(view, new Vector2(6.5f, 0f), 2f), Is.True, "inside the margin");
+            Assert.That(ArrivalSight.Sees(view, new Vector2(0f, -5.5f), 2f), Is.False);
+            Assert.That(ArrivalSight.Sees(view, new Vector2(0f, -5.5f), -4f), Is.False, "a negative margin is none");
+            Assert.That(ArrivalSight.TryViewOf(null, out _), Is.False);
+            if (Camera.main == null) Assert.That(ArrivalSight.SeenNow(Vector2.zero, 100f), Is.False);
+        }
+
+        static Vector2 Landing(RegionPassageDef passage)
+        {
+            RoutineStations table = null;
+            foreach (RoutineStations t in Object.FindObjectsByType<RoutineStations>(FindObjectsSortMode.None))
+                if (t.TryFind(passage.LandingIn(StPeters), out _)) { table = t; break; }
+            Assert.IsNotNull(table, "no table holds the landing");
+            table.TryFind(passage.LandingIn(StPeters), out RoutineStationEntry s);
+            return s.Position;
         }
 
         // ---- nobody else's place --------------------------------------------------------------------------

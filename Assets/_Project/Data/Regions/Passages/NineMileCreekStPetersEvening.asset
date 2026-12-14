@@ -21,3 +21,5 @@ MonoBehaviour:
   RegionB: region.st_peters
   StationB: station.st_peters.flats_head
   TravelMinutes: 5
+  ArriveOutOfSight: 1
+  OutOfSightMarginMetres: 2

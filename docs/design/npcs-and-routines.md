@@ -234,6 +234,7 @@ record**, and where it differs from the sketch above the sketch is the *target*,
 | `RoutineSchedule` | `World/Routines` | the pure time maths: which block, how long it has run, how long a walk takes, the seeded jitter |
 | `RoutinePlanner` → `RoutinePlan` | `World/Routines` | resolves a def + a region into flat arrays; then `SampleAt(hour)` is pure and allocation-free |
 | `VillagerRoutine` | `World/Routines` | the presenter: reads the pose, writes the transform, reveals/hides at a threshold |
+| `RegionPassageDef` + `RegionVisitorsDirector` | `World` | an off-stage way between two regions (travel minutes, a landing each side); the visited region gets one visitor figure per person, drawn only while the resolver puts them there. Someone stepping ashore where the camera is looking is drawn only once their walk leaves the view or goes in at a door (`ArriveOutOfSight`, `ArrivalSight`; presentation only, where they are is unchanged) |
 | `StPetersRoutines` | `App/Editor` | the island's stations and lanes, all DERIVED; validates both against the terrain |
 | `RoutineDefsBuilder` | `App/Editor` | authors the six shipped routine assets from a reviewable table |
 
