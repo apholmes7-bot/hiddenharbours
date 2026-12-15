@@ -125,8 +125,7 @@ namespace HiddenHarbours.Art
                 SceneLight light = lights[i];
                 if (light == null || !light.Indoor || !light.isActiveAndEnabled || light.Intensity <= 0f) continue;
                 if (!Contains2D(bounds, light.WorldOrigin)) continue;
-                float gate = LightMath.NightGateWithFallback(tintLuminance, light.GateThreshold, light.GateSoftness,
-                                                             cycleActive, light.GateFallback);
+                float gate = light.NightGateNow(tintLuminance, cycleActive);
                 if (gate > lit) lit = gate;
             }
             return Mathf.Clamp01(lit);

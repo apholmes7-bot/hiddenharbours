@@ -333,6 +333,33 @@ float SpriteLightNightGate(float3 tint, float threshold, float softness, float f
     return SpriteLightSmoothStep01(lo, hi, darkness);
 }
 
+// THE DUSK STAGGER (LightMath.StaggeredNightGate): a fixed lamp or a lit window takes its OWN turn inside
+// the band above, so a village lights up piece by piece. _HHLampStagger = (share, fade, the world seed's
+// turn, 1 when published), from DayNightController. keyPhase is the light's own 0..1 (LightMath.StaggerKeyPhase,
+// computed in C# and handed over per renderer); the seed's turn is added here. Unpublished (0s) or a share
+// of 0 = SpriteLightNightGate exactly.
+#ifndef HH_LAMP_STAGGER_DECLARED
+#define HH_LAMP_STAGGER_DECLARED
+float4 _HHLampStagger;
+#endif
+
+float SpriteLightStaggeredGate(float3 tint, float threshold, float softness, float fallbackWhenNoCycle, float keyPhase)
+{
+    if (tint.r + tint.g + tint.b <= 1e-3) return saturate(fallbackWhenNoCycle);
+    float lum = max(0.0, 0.299 * tint.r + 0.587 * tint.g + 0.114 * tint.b);
+    float darkness = saturate(1.0 - lum);
+    float lo = max(saturate(threshold), saturate(_HHLampGate.x));
+    float hi = max(saturate(threshold + max(softness, 1e-4)), saturate(_HHLampGate.y));
+    hi = max(hi, lo + 1e-4);
+    // LightMath.StaggeredBandEnd: a ramp that runs past the band's end is brought in to end there.
+    if (lo < saturate(_HHLampGate.y)) hi = lerp(hi, min(hi, saturate(_HHLampGate.y)), saturate(_HHLampStagger.x));
+    float phase = frac(keyPhase + _HHLampStagger.z);
+    float w = max(hi - lo, 0.0);
+    float fw = lerp(w, min(max(_HHLampStagger.y, 1e-4), w), saturate(_HHLampStagger.x));
+    float start = lo + saturate(phase) * (w - fw);
+    return SpriteLightSmoothStep01(start, start + max(fw, 1e-4), darkness);
+}
+
 // =================================================================================================
 // day/night integration (ADR 0013) — decide per term, deliberately
 // =================================================================================================

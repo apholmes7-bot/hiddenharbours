@@ -72,7 +72,9 @@ namespace HiddenHarbours.Tests
             float k0 = SpriteLightMath.GroundDepthScale;
             foreach (StPetersTavern.Piece round in StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem && p.Level == 0))
             {
-                if (Mathf.Abs(Vector2.Distance(round.Offset, seat.Offset) - StPetersTavern.TableStoolAcross) > 0.01f) continue;
+                // The seat is her feet; her stool is behind them (StPetersTavern.SeatBehindFeetMetres).
+                Vector2 stool = StPetersTavern.StoolOf(seat) ?? seat.Offset;
+                if (Mathf.Abs(Vector2.Distance(round.Offset, stool) - StPetersTavern.TableStoolAcross) > 0.01f) continue;
                 var centre = new Vector2(round.Offset.x, round.Offset.y / k0);   // plan metres
                 float r = StPetersTavern.RoundTable.FootW * 0.5f;
                 table = new TableTop(Rect.MinMaxRect(centre.x - r, centre.y - r, centre.x + r, centre.y + r), RoundTableHeight, centre, r);

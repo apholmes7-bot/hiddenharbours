@@ -141,6 +141,10 @@ namespace HiddenHarbours.Art
             // The rules apply in play only (as SceneLight's own enable does): an edit-mode re-stamp (OnValidate on
             // load) must not write a rule's colour into the scene. A type this placement names applies always.
             LampPalette.Current.ApplyTo(_light, _lampType, Application.isPlaying);
+            // A fixed fitting takes its own turn at dusk (the village lights up piece by piece), unless it belongs
+            // to a building that keeps its own lamp hours (the tavern): those hours already say when it comes on.
+            // Looked up on wake/enable only, never per frame.
+            _light.Staggers = GetComponentInParent<HiddenHarbours.Core.IKeepsOwnLampHours>(true) == null;
         }
 
 #if UNITY_EDITOR

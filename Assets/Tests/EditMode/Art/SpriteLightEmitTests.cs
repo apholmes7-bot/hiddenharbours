@@ -80,9 +80,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             AssertBody(File.ReadAllText(DecorPath),
                        "float3 SpriteLitDecorEmit(float2 uv, SpriteLitDecorEmitParams e)",
                        "float texel = SAMPLE_TEXTURE2D(_LightEmit, sampler_LightEmit, uv).r; " +
-                       "float gate = SpriteLightNightGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle); " +
+                       "float gate = SpriteLitDecorEmitGate(texel, e); " +
                        "float3 glow = e.color * (max(0.0, e.strength) * SpriteLightEmit(texel, gate)); " +
                        "return SpriteLightCompensateForDayNight(glow, _DayNightTint.rgb);");
+            // The gate: unstaggered it is the boat lamp's exactly (the twin above); staggered (the dusk stagger,
+            // twinned by LightMath.StaggeredNightGate and pinned in LampStaggerTests) each room takes its own turn.
+            StringAssert.Contains(
+                "if (e.staggered < 0.5)\n        return SpriteLightNightGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle);",
+                File.ReadAllText(DecorPath).Replace("\r\n", "\n"));
         }
 
         /// <summary>

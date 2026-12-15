@@ -184,6 +184,15 @@ namespace HiddenHarbours.Tools.RigBaking
         /// accepted way (Marguerite's head shows one skin face more on rig 12; rig 12 draws the fisher's stubble, which
         /// Lionel wears, in one flat colour), named in CharacterOutfitsTests.Rig12ColourExceptions. Both are still
         /// painted over at run time (CastFigureColours: her white apron, his brown hair) from the rig 10 builder contract.
+        /// Batch 4 (2026-12-14): the skippers the player sees at their boats, all passing the colour check with no
+        /// exception: Monique Landry at the St Peters wharf, and at Nine Mile Creek Leo Arsenault, Yvette Doiron, Marie
+        /// Gallant and Ross MacDonald. Every state their rig 10 skins draw is on the rig 12 skin except five; the seated pleasure-boat
+        /// helms and the rowing stroke are not baked from rig 12 and take their fallbacks (PlayerMeshRule), which none of
+        /// their boats asks for. Then Alban Doucet, the St Peters light keeper, with one accepted difference named in
+        /// CharacterOutfitsTests.Rig12ColourExceptions (rig 12 draws the fisher body's stubble, which he wears, in one flat
+        /// colour, as for Lionel); he is painted over at run time (red trim, salt hair). Wendell Arsenault (the deck boss
+        /// body's skin and hair ramps) fails the check and stays on rig 10; Hector Bernard wears the cast-only drab, which rig 12's
+        /// host does not install.
         /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
         public static readonly string[] Rig12VillagerKeys =
@@ -191,6 +200,8 @@ namespace HiddenHarbours.Tools.RigBaking
             "eileen_doiron", "junior_poirier", "rose_macisaac",
             "hubert", "basil", "aunt_ginny", "odile_marchand",
             "bernadette_pitre", "marguerite_leblanc", "lionel_cormier",
+            "monique_landry", "leo_arsenault", "yvette_doiron", "marie_gallant", "ross_macdonald",
+            "alban_doucet",
         };
 
         static Outfit[] _rig12Villagers;
