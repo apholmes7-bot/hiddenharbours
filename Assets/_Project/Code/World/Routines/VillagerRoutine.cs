@@ -518,28 +518,9 @@ namespace HiddenHarbours.World
             var deps = new float[entries.Length];
             RoutineLegs.DepartureHours(_routine, entries, weekly, dayIndex, _plannedSeed, deps);
 
-            var stops = new System.Collections.Generic.List<RoutineStop>(entries.Length);
-            string problem = null;
-            for (int k = 0; k < entries.Length && problem == null; k++)
-            {
-                if (_routine.RegionOf(entries[k]) != _routine.RegionId) continue;
-                if (!_stations.TryFind(entries[k].StationId, out RoutineStationEntry station))
-                {
-                    problem = $"block {k} names station '{entries[k].StationId}', which this region does not declare";
-                    break;
-                }
-                stops.Add(new RoutineStop
-                {
-                    DepartureHour = RoutineSchedule.Wrap24(deps[k]),
-                    Station = station,
-                    Activity = entries[k].Activity,
-                    Interruptible = entries[k].Interruptible,
-                    Doing = entries[k].Doing,
-                });
-            }
-
-            if (problem == null)
-                _legPlan = RoutinePlanner.BuildFromStops(_routine.Id, stops.ToArray(), _lanes,
+            RoutineStop[] stops = RoutinePlanner.OwnRegionStops(_routine, entries, deps, _stations, out string problem);
+            if (stops != null)
+                _legPlan = RoutinePlanner.BuildFromStops(_routine.Id, stops, _lanes,
                                                          _routine.WalkSpeedMetresPerSecond,
                                                          _routine.CatchUpSpeedMetresPerSecond,
                                                          out _legInteriors, out problem);
