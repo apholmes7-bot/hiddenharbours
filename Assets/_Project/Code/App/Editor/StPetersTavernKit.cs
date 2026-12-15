@@ -563,6 +563,10 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The walker's foot circle (the player's, PersistentCoreBuilder) and its contact skin: the
         /// narrowest gap a person passes.</summary>
         public const float WalkerFootRadiusMetres = 0.35f, WalkerSkinMetres = 0.1f;
+
+        /// <summary>How far below the player's pivot his foot circle is (PersistentCoreBuilder's foot collider, and
+        /// StairLandingTests'): a piece must clear his FEET where a stair sets him down, not only his pivot.</summary>
+        public const float WalkerFootBelowPivotMetres = 0.7f;
         public const float WalkerPassMetres = 2f * WalkerFootRadiusMetres + WalkerSkinMetres;
 
         /// <summary>Every place a person is sent to or stands at in the tavern, by storey: the seats and posts,

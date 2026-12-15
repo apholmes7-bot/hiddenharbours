@@ -195,8 +195,10 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheWalkGrid_EveryPlaceIsReached_AndEverySpotOnTheStageAndTheFloor()
         {
             HashSet<Vector2Int> reach = Reach(false);
+            // A table seat's station is the sitter's feet, half a stride in under the table's edge: what is walked to
+            // is her stool beside it (the way's last point), and she steps in as she sits.
             foreach (StPetersTavern.Seat s in StPetersTavern.AllStations.Where(s => s.Level == 0))
-                Assert.That(Reaches(reach, s.Offset, Near), Is.True, s.Id + " is reached on foot");
+                Assert.That(Reaches(reach, WalkedTo(s), Near), Is.True, s.Id + " is reached on foot");
             Assert.That(Reaches(reach, StPetersTavern.PartitionDoorwayOffset, Near), Is.True, "the staff doorway");
             TavernBandDef band = Band();
             foreach (NpcBeatLoopActivityDef spot in band.Players.Cast<NpcBeatLoopActivityDef>().Concat(band.Dancers))
@@ -215,7 +217,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string id in new[] { StPetersRoutines.StationTavernBarA, StPetersRoutines.StationTavernBarB,
                                           StPetersRoutines.StationTavernBarC, StPetersRoutines.StationTavernKeeper,
                                           StPetersRoutines.StationTavernTableC })
-                Assert.That(Reaches(reach, StPetersTavern.AllStations.Single(s => s.Id == id).Offset, Near), Is.True,
+                Assert.That(Reaches(reach, WalkedTo(StPetersTavern.AllStations.Single(s => s.Id == id)), Near), Is.True,
                             id + " is reached from the street door without crossing the stage or the dance floor");
             Assert.That(Reaches(reach, StPetersTavern.PartitionDoorwayOffset, Near), Is.True, "the staff doorway");
 
@@ -406,6 +408,114 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 Assert.That(r.Entries.Any(e => e.Doing is NpcBandActivityDef), Is.False, id + " no longer plays");
             }
+        }
+
+        // ---- the placement pass -----------------------------------------------------------------------------
+
+        /// <summary>The point a seat's walker arrives at on foot: a table seat's stool (her feet then step in under the
+        /// table's edge as she sits), any other place itself.</summary>
+        static Vector2 WalkedTo(StPetersTavern.Seat s) => StPetersTavern.StoolOf(s) ?? s.Offset;
+
+        [Test]
+        public void TheWestPlayer_ClearsTheHearth_AndTheBandIsEvenlySpaced_OnItsStools()
+        {
+            TavernBandDef band = Band();
+            float inside = StPetersTavern.Rooms.OuterHalfWidth - StPetersTavern.Rooms.WallThickness;
+            float hearthFace = -inside + 0.7f;   // the hearth's breast's room face, as Solids() stands it
+            float[] xs = band.Players.Select(p => StPetersTavern.StageStationOffset.x + p.OffsetFromStation.x).OrderBy(x => x).ToArray();
+            Assert.That(xs.Length, Is.EqualTo(4));
+            Assert.That(xs[0], Is.EqualTo(-4.845f + 0.3f).Within(1e-3f), "the west player 0.3 m east of where she was squeezed");
+            // It stood 0.025 m into the hearth's breast; now a quarter metre clear of it.
+            Assert.That(xs[0] - StPetersTavern.Stool.FootW * 0.5f - hearthFace, Is.GreaterThan(0.25f),
+                        "the west stool stands clear of the hearth's chimney");
+            for (int i = 1; i < xs.Length; i++)
+                Assert.That(xs[i] - xs[i - 1], Is.EqualTo(xs[1] - xs[0]).Within(1e-3f), "evenly spaced: player " + i);
+            for (int i = 0; i < xs.Length; i++)
+                Assert.That(xs[i], Is.EqualTo(StPetersTavern.StagePlayerX(i)).Within(1e-3f), "on the tavern's own column " + i);
+            Assert.DoesNotThrow(() => StPetersTavern.CheckTheStage(band), "every seated part still has its stool under it");
+        }
+
+        [Test]
+        public void TheToolShelf_StandsInTheSouthEastCorner_ClearOfTheStairsFootAndEveryPlace_AndThePrefabHasItSo()
+        {
+            Assert.DoesNotThrow(() => StPetersTavern.CheckTheShelf());
+            (Vector2 min, Vector2 max) = StPetersTavern.ToolShelfBox;
+            Assert.That(max.y, Is.LessThan(StPetersTavern.Rooms.StairY0), "south of the stair's foot, not over its run or its top");
+            Assert.That(min.y, Is.EqualTo(-(StPetersTavern.Rooms.OuterHalfDepth - StPetersTavern.Rooms.WallThickness)).Within(1e-3f),
+                        "its back on the front wall's inside face");
+            // His feet where the stair sets him down: a walker's foot and skin clear of the shelf, both ways.
+            foreach (var (what, at) in StPetersTavern.GroundStairPoints())
+            {
+                Vector2 feet = at - new Vector2(0f, StPetersTavernKit.WalkerFootBelowPivotMetres);
+                Assert.That(StPetersTavernKit.GapToBox(feet, min, max),
+                            Is.GreaterThanOrEqualTo(StPetersTavernKit.WalkerFootRadiusMetres + StPetersTavernKit.WalkerSkinMetres),
+                            "his feet at " + what + " are clear of the shelf");
+            }
+            // Off every walk: the backroom's places are still reached with it standing.
+            HashSet<Vector2Int> reach = Reach(false);
+            foreach (StPetersTavern.Seat s in StPetersTavern.Posts.Where(s => s.Level == 0))
+                Assert.That(Reaches(reach, s.Offset, Near), Is.True, s.Id + " is reached with the shelf standing");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            Transform ground = prefab.transform.Find(BuildingInteriorStander.PropsChildName);
+            Transform shelf = ground.Cast<Transform>().Single(t => t.name == "tool shelf");
+            Assert.That(Vector2.Distance(shelf.localPosition, StPetersTavern.ToolShelfOffset), Is.LessThan(1e-4f));
+            Assert.That(shelf.GetComponent<SpriteRenderer>().sprite.name, Does.EndWith("_d" + StPetersTavern.ToolShelfFacing),
+                        "drawn with its back to the camera, its shelves open to the room");
+            Vector2[] path = shelf.GetComponent<PolygonCollider2D>().GetPath(0);
+            Assert.That(path.Max(p => p.x) - path.Min(p => p.x), Is.EqualTo(StPetersTavern.ToolShelf.FootW).Within(0.02f),
+                        "its collider turned with it: its width along the front wall");
+        }
+
+        [Test]
+        public void EveryTableSeat_PutsTheSittersSeatOnItsStool()
+        {
+            foreach (string id in StPetersTavern.TableSeatIds)
+            {
+                StPetersTavern.Seat s = StPetersTavern.Seats.Single(x => x.Id == id);
+                Vector2? stool = StPetersTavern.StoolOf(s);
+                Assert.That(stool.HasValue, Is.True, id);
+                Assert.That(StPetersTavern.Furniture.Count(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
+                                                                Vector2.Distance(p.Offset, stool.Value) < 0.01f), Is.EqualTo(1),
+                            id + ": one stool under her seat");
+                Vector2 seat = s.Offset - StPetersTavern.Ahead(s.Heading) * StPetersTavern.SeatBehindFeetMetres;
+                Assert.That(Vector2.Distance(seat, stool.Value), Is.LessThan(1e-4f), id + ": her seat over the stool's middle");
+                Vector2[] way = StPetersTavern.InsideWayOffsets(s);
+                Assert.That(way[way.Length - 1], Is.EqualTo(stool.Value), id + ": walked to her stool, not across the table");
+            }
+        }
+
+        /// <summary>The seat behind the feet is the rig's own: every grown build's seat pin in the tavern clips' gameplay
+        /// sidecars lands within 0.05 m of <see cref="StPetersTavern.SeatBehindFeetMetres"/>, inside the stool's top.</summary>
+        [Test]
+        public void SeatBehindFeet_IsTheRigsOwnSeatPin_ForEveryGrownBuild()
+        {
+            string dir = Path.Combine(Directory.GetCurrentDirectory(), "docs/art/rigs/character/rig12-tavern-clips/gameplay");
+            Assert.That(Directory.Exists(dir), Is.True, dir);
+            var pin = new System.Text.RegularExpressions.Regex("\"seat\":\\{\"z\":[0-9.]+,\"at\":\\[0,(-?[0-9.]+),");
+            int grown = 0;
+            foreach (string file in Directory.GetFiles(dir, "*.tavern.gameplay.json"))
+            {
+                string build = Path.GetFileName(file).Split('.')[1];
+                if (build == "boy" || build == "girl") continue;   // children are never sent to the tavern's seats
+                var m = pin.Match(File.ReadAllText(file));
+                Assert.That(m.Success, Is.True, build + " has a seat pin");
+                float behind = -float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                Assert.That(Mathf.Abs(behind - StPetersTavern.SeatBehindFeetMetres), Is.LessThanOrEqualTo(0.05f),
+                            build + "'s seat is " + behind + " m behind its feet");
+                Assert.That(Mathf.Abs(behind - StPetersTavern.SeatBehindFeetMetres), Is.LessThan(StPetersTavern.Stool.FootW * 0.5f));
+                grown++;
+            }
+            Assert.That(grown, Is.GreaterThanOrEqualTo(6), "the grown builds were read");
+        }
+
+        [Test]
+        public void TheStep_PlansThePlacementPass_FromTheFurnitureList()
+        {
+            Assert.That(TavernStagePlacedPieces, Is.EquivalentTo(new[] { "tool shelf" }));
+            foreach (string id in StPetersTavern.TableSeatIds)
+                Assert.That(TavernStageRowIds, Contains.Item(id), id + "'s row is the step's to move");
+            Assert.That(StPetersTavern.Furniture.Single(p => p.Name == "stage stool west").Offset.x,
+                        Is.EqualTo(StPetersTavern.StageWestPlayerX).Within(1e-4f));
         }
 
         // ---- helpers ---------------------------------------------------------------------------------------
