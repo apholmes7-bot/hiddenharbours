@@ -36,8 +36,15 @@
      materials  the body's material slots plus the prop materials one frame draws stay within the 32 tone slots.
      rigChecks  rig 12's characterIsoRig12.checks.js, run with the add-on loaded: every gated check passes but 'timing', which
                 compares ANIMS with the frozen string and so must see the extra names ('tables' checks rig 12's own entries).
+     pair       the closed hold, as the game draws it (two sprites, each on its own spot): on every frame of every hold loop and of every
+                step-in and step-out frame with the hands in hold, the lead's and the follow's joined palms are one place (within a pixel,
+                PX_M) for every pair of bodies the clips are made for; the follow's spot is whole pixels from the lead's at the facing each
+                hold is made for (TUNABLES.dance.hold.place); and for the couples the game dances (PAIRS: the core bodies under them) the
+                southern sprite drawn over the other is the better order on every frame, measured against one picture of both in one depth
+                buffer (the wrong pixels are reported).
      sidecar    gameplay/*.json are what the rig prints now.
-     sheet      previews/*.png and previews/*.gif are what the rig draws now (not with --quick).
+     sheet      previews/*.png and previews/*.gif are what the rig draws now (not with --quick); the pair strips (the step-in, the loop and
+                the step-out, the two sprites on their spots, 1x and 3x) and a pair GIF for each of PAIRS.
      sums       SHA256SUMS.txt is the kit's files as they are. */
 'use strict';
 const vm = require('vm'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
@@ -51,6 +58,8 @@ const WRITE = process.argv.includes('--write'), QUICK = process.argv.includes('-
 // the checker's own tolerances and the sheets' layout (the clips' numbers live in the add-on's TUNABLES)
 const FOOT_SLIDE_M = 0.002, IK_SLACK_M = 0.002, SLOTS = 32, GROUND_M = 0.0005, SHEET_BG = [128, 128, 128];
 const SHEET_BUILDS = ['fisher', 'nan'], SHEET_DIRS = [1, 3, 5, 7], GIF_BUILD = 'fisher', GIF_DIR = 3, GIF_SCALE = 2, BIG = 4;
+/* the couples the game dances in hold, as the core bodies under them (Lionel leads Bernadette, Eileen leads Marguerite), and the hold each is shown in */
+const PAIRS = [{ lead: 'fisher', follow: 'cutter', side: 'normal' }, { lead: 'nan', follow: 'packer', side: 'mirrored' }], PAIR_SCALE = 3;
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -197,17 +206,54 @@ ok('materials', !G.materials.over, 'tone slots, body + the props one frame draws
   /* rig 12's 'contacts' reports (does not gate) its seat clips (sitDown, sitIdle, standUp) on a small body: their seat is sized for
      the Fisher, and a child's foot does not reach the floor from it. The seated tavern clips sit on that same seat, so the same rule
      holds for them, and only them: on a small body a 'contacts' row that fails only on seated tavern clips, with no skate and no sole
-     below the ground, passes here, and 'reach' above still holds each of those clips to its sitIdle base within IK_SLACK_M. */
+     below the ground, passes here, and 'reach' above still holds each of those clips to its sitIdle base within IK_SLACK_M. Rig 12's
+     checks also pose every tavern clip on every body, the ones the add-on leaves off that body by age (TUNABLES.notFor: the hold on a
+     child) included; a row failing on those is not that body's either. */
   const small = (b) => { const k = C.kOf(C.buildOf(b).D); return Math.min(k.a, k.l) < 0.97; };
   const bad = [], seatRule = []; let n = 0;
   for (const b of BUILDS) { const rows = C.runChecks(b); n += rows.length;
     for (const r of rows) { if (!r.gate || r.pass || r.id === 'timing') continue;
-      if (r.id === 'contacts' && small(b)) { const offs = (r.rows || []).filter((x) => !x.ok), seated = offs.length > 0 && offs.every((x) => T.CLIPS[x.label] && T.CLIPS[x.label].base === 'seat');
+      if (r.id === 'contacts' && small(b)) { const offs = (r.rows || []).filter((x) => !x.ok), seated = offs.length > 0 && offs.every((x) => T.CLIPS[x.label] && (T.CLIPS[x.label].base === 'seat' || !T.fits(x.label, b)));
         const sk8 = /clip speed: ([\d.]+) mm/.exec(r.detail || ''), low = /below z = 0 on grounded clips: ([\d.]+) mm/.exec(r.detail || '');
         if (seated && sk8 && +sk8[1] <= 2 && low && +low[1] <= 3) { seatRule.push(b + ': ' + offs.map((x) => x.label + ' ' + x.value).join(', ')); continue; } }
       bad.push(b + ':' + r.id + ' ' + r.value); } }
   ok('rigChecks', bad.length === 0, BUILDS.length + ' builds, ' + n + ' rows, every gated check but timing' + (bad.length ? '; failing: ' + bad.join(', ') : ' passes'));
-  if (seatRule.length) note('contacts on small bodies, seated tavern clips on sitIdle\'s seat (reported, as rig 12 reports sitIdle there): ' + seatRule.join(' | '));
+  if (seatRule.length) note('contacts on small bodies, seated tavern clips on sitIdle\'s seat (reported, as rig 12 reports sitIdle there) and clips not made for the body: ' + seatRule.join(' | '));
+}
+
+// ---- the closed hold as a pair ---------------------------------------------------------------------------------------
+/* one picture of both dancers in one depth buffer, the lead's camera: which dancer owns each pixel (0 none, 1 lead, 2 follow), and each one's own
+   pixels alone (the sprite the game draws), in a cell wide enough for both */
+const PW = 200, PH = 150, PCX = 100, PCY = 115;
+function pairOwners(lc, fc, bl, bf, k, dir, off) { const cam = Object.assign({}, C.camOf({ dir }), { W: PW, H: PH, cx: PCX, cy: PCY }), mats = {}, sets = [];
+  for (const [clip, b, f] of [[lc, bl, false], [fc, bf, true]]) { const B = C.buildOf(b), S = C.evalClip(clip, C.uOf(clip, k), B), tag = f ? 'F:' : 'L:';
+    for (const m of Object.keys(B.mats)) mats[tag + m] = B.mats[m];
+    sets.push(C.posed(S, B).map((x) => Object.assign({}, x, { mat: tag + x.mat, v: f ? x.v.map((p) => [off[0] - p[0], off[1] - p[1], p[2]]) : x.v }))); }
+  const one = (fs) => C.paint(fs, cam, mats, {}).face, a = one(sets[0]), b = one(sets[1]), j = one(sets[0].concat(sets[1])), n0 = sets[0].length;
+  let lFront = 0, fFront = 0; for (let i = 0; i < PW * PH; i++) if (a[i] >= 0 && b[i] >= 0) { const w = j[i] < n0 ? 1 : 2; if (w !== 1) lFront++; if (w !== 2) fFront++; }
+  return { lFront, fFront }; }
+const HOLD = T.hold;
+{
+  const off = { normal: HOLD.offset_m, mirrored: HOLD.mirroredOffset_m }, bad = [], rows = [];
+  let worst = 0, worstAt = '', n = 0;
+  for (const side of ['normal', 'mirrored']) { const cl = HOLD.clips[side], J = HOLD.joined[side], o = off[side];
+    for (let i = 0; i < cl.length; i += 2) { const lc = cl[i], fc = cl[i + 1];
+      for (const bl of BUILDS) for (const bf of BUILDS) { const A = sidecars[bl].clips[lc], B = sidecars[bf].clips[fc]; if (!A || !B) continue;
+        A.frames.forEach((fa, k) => { const fb = B.frames[k]; if (!fa.contact || !fa.contact[J.lead] || !fb.contact || !fb.contact[J.follow]) return; n++;
+          const p = fa['hand' + J.lead], q = fb['hand' + J.follow], d = Math.hypot(p[0] - (o[0] - q[0]), p[1] - (o[1] - q[1]), p[2] - q[2]);
+          if (d > worst) { worst = d; worstAt = bl + ' ' + lc + ' with ' + bf + ' f' + k; } if (d > PX_M) bad.push(bl + '+' + bf + ' ' + lc + ' f' + k); }); } } }
+  const whole = ['normal', 'mirrored'].map((side) => { const m = HOLD.made[side]; return m.px.every((v) => Math.abs(v - Math.round(v)) < 0.01); });
+  /* the couples, as the game draws them: the southern sprite over the other, against one picture of both */
+  let orderBad = 0;
+  for (const pr of PAIRS) { if (BUILDS.indexOf(pr.lead) < 0 || BUILDS.indexOf(pr.follow) < 0) continue; const m = HOLD.made[pr.side], dir = Math.round(m.leadFacing_deg / 45) % 8;
+    for (const [lc, fc] of [[0, 1], [2, 3], [4, 5]].map(([x, y]) => [HOLD.clips[pr.side][x], HOLD.clips[pr.side][y]])) { let sum = 0, top = 0; const nf = C.ANIMS[lc].frames;
+      for (let k = 0; k < nf; k++) { const w = pairOwners(lc, fc, pr.lead, pr.follow, k, dir, off[pr.side]), mine = m.front === 'follow' ? w.fFront : w.lFront, other = m.front === 'follow' ? w.lFront : w.fFront;
+        if (mine > other) orderBad++; sum += mine; top = Math.max(top, mine); }
+      rows.push(pr.lead + ' leads ' + pr.follow + ', ' + lc + ' at ' + C.order[dir] + ' (' + m.front + ' in front): wrong pixels a frame ' + (sum / nf).toFixed(1) + ' mean, ' + top + ' worst'); } }
+  ok('pair', !bad.length && whole.every(Boolean) && !orderBad, n + ' frame pairs of joined hands, worst ' + (worst * 1000).toFixed(1) + ' mm apart (' + worstAt + '), gate one pixel; the follow\'s spot from the lead\'s: ' +
+    ['normal', 'mirrored'].map((s) => s + ' ' + C.order[Math.round(HOLD.made[s].leadFacing_deg / 45) % 8] + ' ' + JSON.stringify(HOLD.made[s].px) + ' px').join(', ') + (whole.every(Boolean) ? ' (whole pixels)' : ' (NOT whole pixels)') +
+    '; frames where the southern sprite on top is the worse order: ' + orderBad + (bad.length ? '; apart: ' + bad.slice(0, 4).join(', ') : ''));
+  rows.forEach((r) => note(r));
 }
 
 // ---- sidecars ------------------------------------------------------------------------------------------------------
@@ -227,6 +273,10 @@ const SIDE = (b) => path.join(GAME, 'characterIsoRig12.' + b + '.tavern.gameplay
     tempo: Object.assign({}, T.TUNABLES.tempo, { beatsPerLoop: T.BEAT_FRAMES / T.TUNABLES.tempo.framesPerBeat, frameMs: T.BEAT_MS, loopFrames: T.BEAT_FRAMES,
       clock: 'Drive the band, dance and clap loops from the music: frame = floor((beatsSinceDownbeat mod beatsPerLoop) x framesPerBeat). frameMs (' + T.BEAT_MS + ') is the nearest whole millisecond to the beat\'s quarter (' + (60000 / T.TUNABLES.tempo.bpm / T.TUNABLES.tempo.framesPerBeat).toFixed(3) + ' ms); played by ms alone the loop drifts ' + ((60000 / T.TUNABLES.tempo.bpm * 6 - T.BEAT_MS * T.BEAT_FRAMES)).toFixed(1) + ' ms a loop.' }),
     room: T.TUNABLES.room, door: T.TUNABLES.door, bar: { customer: T.TUNABLES.barSide, keeper: T.TUNABLES.keeper }, seat: { sitIdleSeatZ: T.TUNABLES.room.sitSeat, liftFor: T.TUNABLES.room.seats.map((z) => ({ seatZ: z, lift_m: +(z - T.TUNABLES.room.sitSeat).toFixed(3), lift_px: Math.round((z - T.TUNABLES.room.sitSeat) * C.PX) })) },
+    hold: { offset_m: HOLD.offset_m, mirroredOffset_m: HOLD.mirroredOffset_m, frame: 'the follow\'s pivot from the lead\'s in the lead\'s own frame (x right, y ahead), metres; the follow faces the other way',
+      made: HOLD.made, clips: HOLD.clips, joinedHands: HOLD.joined,
+      place: 'the lead on his spot facing leadFacing_deg, the follow on hers facing followFacing_deg; her spot is the lead\'s plus world (x east, y north at the ground\'s depth scale, the units OffsetFromStation is in), which is px on the screen (x right, y down) and ground_m on the floor (east, north). front: the dancer whose sprite draws over the other\'s on every frame (the southern one: a sort by spot does it)',
+      timing: 'danceHoldIn*: one bar (' + HOLD.barFrames + ' frames at frameMs); start it on loop frame ' + HOLD.barFrames + ' (the second bar\'s downbeat) so its frame k plays on loop frame ' + HOLD.barFrames + ' + k and the loop takes over on its frame 0 at the next downbeat (the step-in\'s last frame is the loop\'s frame 0). danceHoldOut*: one bar, started on loop frame 0 in place of the loop; it ends on idle f0. Both partners start together.' },
     bodies: { core: CORE, exclusions }, props: { file: rel(PROPS), version: TP.VERSION, pieces: TP.ORDER, dims: TP.DIMS, anchors: Object.fromEntries(TP.ORDER.map((v) => [v, TP.held.anchors(v)])) },
     clips })) + '\n';
   let off = 0;
@@ -241,9 +291,11 @@ const mk = (W, H) => { const o = new Uint8Array(W * H * 4); for (let i = 0; i < 
 const scale = (img, s) => { const o = mk(img.W * s, img.H * s); for (let y = 0; y < o.H; y++) for (let x = 0; x < o.W; x++) { const a = ((y / s | 0) * img.W + (x / s | 0)) * 4, d = (y * o.W + x) * 4; o.rgba[d] = img.rgba[a]; o.rgba[d + 1] = img.rgba[a + 1]; o.rgba[d + 2] = img.rgba[a + 2]; } return o; };
 function cellOf(n, k, b, d) { const B = C.buildOf(b), S = C.evalClip(n, C.uOf(n, k), B), P = C.pinsOf(S); return paintWithProps(S, B, P, d); }
 /* a sheet: cells, cropped to the box every cell's pixels share (so the sheets stay small), on the grey ground */
-function sheetOf(rows) { let x0 = C.W, x1 = -1, y0 = C.H, y1 = -1;
+function boxOf(rows) { let W = 0, H = 0; for (const row of rows) for (const R of row) if (R) { W = Math.max(W, R.W); H = Math.max(H, R.H); }
+  let x0 = W, x1 = -1, y0 = H, y1 = -1;
   for (const row of rows) for (const R of row) if (R) for (let y = 0; y < R.H; y++) for (let x = 0; x < R.W; x++) if (R.rgba[(y * R.W + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(C.W - 1, x1 + 2); y1 = Math.min(C.H - 1, y1 + 2);
+  return { x0: Math.max(0, x0 - 2), y0: Math.max(0, y0 - 2), x1: Math.min(W - 1, x1 + 2), y1: Math.min(H - 1, y1 + 2) }; }
+function sheetOf(rows, box) { const { x0, y0, x1, y1 } = box || boxOf(rows);
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1, cols = Math.max(...rows.map((r) => r.length)), img = mk(cw * cols, ch * rows.length);
   rows.forEach((row, ri) => row.forEach((R, ci) => { if (!R) return; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const a = ((y + y0) * R.W + x + x0) * 4; if (!R.rgba[a + 3]) continue;
     const o = ((ri * ch + y) * img.W + ci * cw + x) * 4; img.rgba[o] = R.rgba[a]; img.rgba[o + 1] = R.rgba[a + 1]; img.rgba[o + 2] = R.rgba[a + 2]; } }));
@@ -276,11 +328,24 @@ if (!QUICK) {
     const cell = (n, k) => cache[n + k] || (cache[n + k] = cellOf(n, k, GIF_BUILD, GIF_DIR));
     const frames = ts.map((t) => scale(sheetOf([names.map((n) => cell(n, kOf(n, t)))]), GIF_SCALE)), delays = ts.map((t, i) => Math.round((i + 1 < ts.length ? ts[i + 1] : dur) / 10) - Math.round(t / 10));
     SHEETS[path.join(PREV, 'characterIsoRig12.tavern.' + g + '.gif')] = gifBytes(frames, delays); }
+  /* the closed hold's couples as the game draws them: the two sprites on their spots (the follow's whole pixels from the lead's), the southern one
+     over the other; rows the step-in, the loop and the step-out, 1x and PAIR_SCALE x; and a GIF (the step-in, the loop twice, the step-out) */
+  for (const pr of PAIRS) { const m = HOLD.made[pr.side], dir = Math.round(m.leadFacing_deg / 45) % 8, fdir = (dir + 4) % 8, dx = Math.round(m.px[0]), dy = Math.round(m.px[1]), cl = HOLD.clips[pr.side];
+    const W2 = C.W + Math.abs(dx), H2 = C.H + Math.abs(dy), lx = Math.max(0, -dx), ly = Math.max(0, -dy);
+    const two = (lc, fc, k) => { const a = cellOf(lc, k, pr.lead, dir), b = cellOf(fc, k, pr.follow, fdir), img = { W: W2, H: H2, rgba: new Uint8Array(W2 * H2 * 4) };
+      const put = (R, x0, y0) => { for (let y = 0; y < R.H; y++) for (let x = 0; x < R.W; x++) { const q = (y * R.W + x) * 4; if (!R.rgba[q + 3]) continue; const d = ((y + y0) * W2 + x + x0) * 4;
+        img.rgba[d] = R.rgba[q]; img.rgba[d + 1] = R.rgba[q + 1]; img.rgba[d + 2] = R.rgba[q + 2]; img.rgba[d + 3] = 255; } };
+      if (m.front === 'follow') { put(a, lx, ly); put(b, lx + dx, ly + dy); } else { put(b, lx + dx, ly + dy); put(a, lx, ly); } return img; };
+    const strip = (i) => [...Array(C.ANIMS[cl[i]].frames).keys()].map((k) => two(cl[i], cl[i + 1], k)), rows = [strip(2), strip(0), strip(4)], box = boxOf(rows);
+    const name = 'characterIsoRig12.tavern.pair.' + (pr.side === 'normal' ? 'danceHold' : 'danceHoldMirrored') + '.' + pr.lead + '-' + pr.follow + '.' + C.order[dir], img = sheetOf(rows, box);
+    SHEETS[path.join(PREV, name + '.1x.png')] = pngBytes(img); SHEETS[path.join(PREV, name + '.' + PAIR_SCALE + 'x.png')] = pngBytes(scale(img, PAIR_SCALE));
+    const seq = rows[0].concat(rows[1], rows[1], rows[2]), ms = C.ANIMS[cl[0]].ms;
+    SHEETS[path.join(PREV, name + '.gif')] = gifBytes(seq.map((R) => scale(sheetOf([[R]], box), PAIR_SCALE)), seq.map((_, i) => Math.round((i + 1) * ms / 10) - Math.round(i * ms / 10))); }
   let off = 0;
   for (const [f, bytes] of Object.entries(SHEETS)) { if (WRITE) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, bytes); } if (!fs.existsSync(f) || Buffer.compare(fs.readFileSync(f), bytes) !== 0) off++; }
   const mb = Object.values(SHEETS).reduce((s, b) => s + b.length, 0) / 1048576;
   ok('sheet', off === 0, Object.keys(SHEETS).length + ' files in ' + rel(PREV) + ' (' + mb.toFixed(1) + ' MB): per clip rows ' + SHEET_BUILDS.join(', ') + ' x ' + SHEET_DIRS.map((d) => C.order[d]).join(' ') +
-    ', one column per frame, 1x and ' + BIG + 'x; per group a GIF (' + GIF_BUILD + ' at ' + C.order[GIF_DIR] + ', ' + GIF_SCALE + 'x); off: ' + off);
+    ', one column per frame, 1x and ' + BIG + 'x; per group a GIF (' + GIF_BUILD + ' at ' + C.order[GIF_DIR] + ', ' + GIF_SCALE + 'x); per couple in hold a pair strip, 1x and ' + PAIR_SCALE + 'x, and a GIF; off: ' + off);
 }
 
 // ---- the kit's own checksums ---------------------------------------------------------------------------------------
