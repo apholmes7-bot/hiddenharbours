@@ -43,7 +43,7 @@ namespace HiddenHarbours.Art
         [Tooltip("The searchlight's drum: the roof around it (its beam is drawn by the beam, not here).")]
         [SerializeField] private Glow _searchlight = new Glow(1.0f, 0.6f);
         [Tooltip("The deck light under the roof's after edge: a warm pool on the working deck, its crew and gear.")]
-        [SerializeField] private Glow _deckLight = new Glow(2.4f, 0.7f);
+        [SerializeField] private Glow _deckLight = new Glow(3.2f, 1.2f);
         [Tooltip("The deck light's colour (a warm work flood).")]
         [SerializeField] private Color _deckLightColor = new Color(1f, 0.86f, 0.62f, 1f);
 

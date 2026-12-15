@@ -29,8 +29,8 @@ MonoBehaviour:
     ReachMetres: 1
     Strength: 0.6
   _deckLight:
-    ReachMetres: 2.4
-    Strength: 0.7
+    ReachMetres: 3.2
+    Strength: 1.2
   _deckLightColor: {r: 1, g: 0.86, b: 0.62, a: 1}
   _lantern:
     ReachMetres: 1.6
