@@ -24,8 +24,8 @@ namespace HiddenHarbours.Tests.EditMode
         private const string WalkId = "route.stpeters.general_store_walk";
         private const string ChalkSign = "prop.stp_vl_general_store_chalk_sign";
         private const string Scene = "Assets/_Project/Scenes/StPeters.unity";
-        private const string OpenCard = "front.placard_open";
-        private const string ClosedCard = "front.placard_closed";
+        private const string OpenBoard = "front.aframe_open";
+        private const string ClosedBoard = "front.aframe_closed";
 
         private readonly List<Object> _made = new List<Object>();
 
@@ -358,15 +358,16 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(front.ClosesHour, Is.EqualTo(shelves.ClosesHour), "the displays come in when it closes");
             Assert.That(front.Pieces.Count(p => !p.OnlyWhileOpen && !p.OnlyWhileClosed && !p.Glows), Is.EqualTo(1),
                         "one name board, always out");
-            Assert.That(front.Pieces.Where(p => !p.OnlyWhileOpen).All(p => p.HideWhileInside), Is.True,
+            Assert.That(front.Pieces.Where(p => !p.OnlyWhileOpen && !p.OnlyWhileClosed).All(p => p.HideWhileInside), Is.True,
                         "the board and its lamps are fixed to the store's face");
             Assert.That(front.Pieces.Count(p => p.Glows), Is.InRange(2, 3), "two or three lamps over the board");
             Assert.That(front.Pieces.Where(p => p.Glows).All(p => !p.OnlyWhileOpen), Is.True, "the lamps stay up when it closes");
-            // The one open-only piece on the wall is the door card's OPEN face; every other open-only piece is a
-            // display, and the displays stand on the ground.
-            Assert.That(front.Pieces.Where(p => p.OnlyWhileOpen && p.HideWhileInside).Select(p => p.Id),
-                        Is.EqualTo(new[] { OpenCard }), "only the door card's open face is on the wall");
-            int displays = front.Pieces.Count(p => p.OnlyWhileOpen && !p.HideWhileInside);
+            // Nothing open-only is on the wall. The open-only pieces on the ground are the displays and the
+            // sandwich board's OPEN side; the board's CLOSED side is the one closed-only piece.
+            Assert.That(front.Pieces.Any(p => p.OnlyWhileOpen && p.HideWhileInside), Is.False, "nothing open-only on the wall");
+            Assert.That(front.Pieces.Where(p => p.OnlyWhileClosed).Select(p => p.Id), Is.EqualTo(new[] { ClosedBoard }),
+                        "only the sandwich board's CLOSED side is out while shut");
+            int displays = front.Pieces.Count(p => p.OnlyWhileOpen && !p.HideWhileInside && p.Id != OpenBoard);
             Assert.That(displays, Is.InRange(2, 3), "two or three displays");
             Assert.That(front.Pieces.Select(p => p.Id).Distinct().Count(), Is.EqualTo(front.Pieces.Count), "unique piece ids");
             Assert.That(front.Pieces.All(p => p.Id.StartsWith("front.")), Is.True, "piece ids are front.snake_case");
@@ -470,7 +471,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(plan.Pieces.Any(p => p.Id == ChalkSign), Is.False, "village plan " + plan.Id);
         }
 
-        // ---- the card on the door: OPEN while open, CLOSED while shut (owner 2026-12-15) ----------------------
+        // ---- the OPEN / CLOSED faces: OPEN while open, CLOSED while shut (owner 2026-12-15) -------------------
 
         private StoreFront BuildCardFront(float opens, float closes, out GameObject open, out GameObject shut,
                                           out GameObject display)
@@ -571,50 +572,69 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(piece.OnlyWhileOpen && piece.OnlyWhileClosed, Is.False, def.Id + " " + piece.Id + " would never show");
         }
 
-        /// <summary>The shipped card: two faces of one card, on the door's glass, the same size, place and draw order,
-        /// turning at the store's own hours (the front's, which a test above holds to the shelves').</summary>
+        /// <summary>The shipped sandwich board (owner 2026-12-15: "should it be one of them folding A frame signs on
+        /// the ground?"): one board turned to one of two sides, the same size, place and draw order, standing on the
+        /// ground at the porch edge beside the door, clear of the walk and the displays, sized like a real board,
+        /// drawn by the village's Y sort, out all the time (CLOSED once it shuts, not carried in), and turning at the
+        /// store's own hours (the front's, which a test above holds to the shelves').</summary>
         [Test]
-        public void TheShippedCard_HasTwoFacesInOnePlace_OnTheDoor_AndTurnsAtTheStoresHours()
+        public void TheShippedSandwichBoard_HasTwoSidesInOnePlace_OnTheGroundByTheDoor_AndTurnsAtTheStoresHours()
         {
             StoreFrontDef shipped = Shipped();
-            StoreFrontPiece open = shipped.Pieces.Single(p => p.Id == OpenCard);
-            StoreFrontPiece shut = shipped.Pieces.Single(p => p.Id == ClosedCard);
+            StoreFrontPiece open = shipped.Pieces.Single(p => p.Id == OpenBoard);
+            StoreFrontPiece shut = shipped.Pieces.Single(p => p.Id == ClosedBoard);
             Assert.That(open.OnlyWhileOpen && !open.OnlyWhileClosed, Is.True);
             Assert.That(shut.OnlyWhileClosed && !shut.OnlyWhileOpen, Is.True);
-            Assert.That(open.HideWhileInside && shut.HideWhileInside, Is.True, "fixed to the door: away with the wall");
+            Assert.That(open.HideWhileInside || shut.HideWhileInside, Is.False, "on the ground, not on the wall");
             Assert.That(shut.Offset, Is.EqualTo(open.Offset).Using(Vector2EqualityComparer.Instance), "the same place");
             Assert.That(shut.SortingOrder, Is.EqualTo(open.SortingOrder));
-            Assert.That(shut.Sprite.rect.size, Is.EqualTo(open.Sprite.rect.size), "the same size: the flip does not move it");
+            Assert.That(shut.Sprite.rect.size, Is.EqualTo(open.Sprite.rect.size), "the same size: the turn does not move it");
             Assert.That(shut.Sprite, Is.Not.EqualTo(open.Sprite));
             Assert.That(open.Glows || shut.Glows || open.NightSprite != null || shut.NightSprite != null, Is.False,
-                        "a painted card, not a lamp");
+                        "a painted board, not a lamp");
+            Vector2 size = open.Sprite.bounds.size;
+            Assert.That(size.x, Is.InRange(0.5f, 0.9f), "about as wide as a real sandwich board");
+            Assert.That(size.y, Is.InRange(0.8f, 1.05f), "about as tall as one");
 
-            // On the door: over the walk's line, above the threshold and below the name board.
+            // At the porch edge beside the door: off the walk (NoShippedPiece_StandsOnTheWalkToTheDoor holds the
+            // gap), within a stride of it so whoever stands at the foot of the door can turn it, below the door's
+            // threshold and within two metres of it.
             RouteDef walk = AssetDatabase.FindAssets("t:" + nameof(RouteDef))
                 .Select(g => AssetDatabase.LoadAssetAtPath<RouteDef>(AssetDatabase.GUIDToAssetPath(g)))
                 .Single(r => r != null && r.Id == WalkId);
             Vector2 ground = BuildingGroundPoint(shipped.BuildingName);
             Vector2 at = ground + open.Offset;
             float door = walk.Points.Max(p => p.y);
-            StoreFrontPiece board = shipped.Pieces.Single(p => p.Id == "front.sign");
-            Assert.That(Mathf.Abs(at.x - walk.Points[0].x), Is.LessThan(0.25f), "over the door");
-            Assert.That(at.y, Is.GreaterThan(door + 0.5f), "up on the door, not on the step");
-            Assert.That(at.y + open.Sprite.bounds.size.y, Is.LessThan(ground.y + board.Offset.y), "under the name board");
+            float sideGap = Mathf.Abs(at.x - walk.Points[0].x) - size.x * 0.5f - walk.WidthMetres * 0.5f;
+            Assert.That(sideGap, Is.InRange(0f, 0.5f), "beside the walk, within reach of it");
+            Assert.That(at.y, Is.InRange(door - 2f, door), "at the porch edge, below the threshold");
 
-            // Built from the shipped hours: OPEN a minute before closing, CLOSED at it, and OPEN again at opening.
+            // Clear of every display, and drawn by the village's Y sort like them.
+            foreach (StoreFrontPiece display in shipped.Pieces.Where(p => !p.HideWhileInside && p != open && p != shut))
+            {
+                Vector2 d = ground + display.Offset;
+                float apart = Mathf.Abs(d.x - at.x) - display.Sprite.bounds.extents.x - size.x * 0.5f;
+                Assert.That(apart > 0f || Mathf.Abs(d.y - at.y) > 0.5f, Is.True, open.Id + " stands in " + display.Id);
+            }
+            int ySort = Mathf.RoundToInt(HiddenHarbours.Core.SortingBands.DecorBase -
+                                         HiddenHarbours.Core.SortingBands.OrdersPerMetre * at.y);
+            Assert.That(open.SortingOrder, Is.EqualTo(ySort).Within(1), "the village's Y sort at its foot");
+
+            // Built from the shipped hours: OPEN a minute before closing, CLOSED at it and through the night, and
+            // OPEN again at opening.
             var copy = Object.Instantiate(shipped);
             _made.Add(copy);
             var building = new GameObject(copy.BuildingName);
             _made.Add(building);
             StoreFront front = StoreFront.Build(copy, building.transform);
-            GameObject openGo = front.transform.Find(OpenCard).gameObject;
-            GameObject shutGo = front.transform.Find(ClosedCard).gameObject;
+            GameObject openGo = front.transform.Find(OpenBoard).gameObject;
+            GameObject shutGo = front.transform.Find(ClosedBoard).gameObject;
             front.ApplyHour(copy.ClosesHour - 1f / 60f);
             Assert.That(openGo.activeSelf && !shutGo.activeSelf, Is.True, "a minute before closing: OPEN");
             front.ApplyHour(copy.ClosesHour);
             Assert.That(!openGo.activeSelf && shutGo.activeSelf, Is.True, "at the closing hour: CLOSED");
             front.ApplyHour(0f);
-            Assert.That(!openGo.activeSelf && shutGo.activeSelf, Is.True, "midnight: CLOSED");
+            Assert.That(!openGo.activeSelf && shutGo.activeSelf, Is.True, "midnight: CLOSED, still out");
             front.ApplyHour(copy.OpensHour);
             Assert.That(openGo.activeSelf && !shutGo.activeSelf, Is.True, "at the opening hour: OPEN");
         }

@@ -194,7 +194,7 @@ namespace HiddenHarbours.World
 
         /// <summary>A piece is shown when every rule allows it: a display only while open, a closed-only piece
         /// only once the hour says shut, a wall piece only while the player is outside. A piece that is both (the
-        /// tavern's lit windows, the card on the door) answers to both, so the hour turning never brings back a
+        /// tavern's lit windows) answers to both, so the hour turning never brings back a
         /// piece the wall took away, nor stepping out one the hour put away.</summary>
         private void ShowAsDecided(GameObject piece)
         {

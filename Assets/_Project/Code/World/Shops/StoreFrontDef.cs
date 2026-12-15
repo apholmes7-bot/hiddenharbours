@@ -77,8 +77,8 @@ namespace HiddenHarbours.World
         /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
         public Sprite NightSpriteWhileOpen;
 
-        /// <summary>Out only while the store is shut, from the closing hour to the opening hour (the CLOSED card
-        /// on the door): the other half of <see cref="OnlyWhileOpen"/>, at the same hours. Not both on one piece.
+        /// <summary>Out only while the store is shut, from the closing hour to the opening hour (the sandwich board
+        /// turned to its CLOSED side): the other half of <see cref="OnlyWhileOpen"/>, at the same hours. Not both on one piece.
         /// Off for every piece authored before it. Append-only.</summary>
         public bool OnlyWhileClosed;
     }
