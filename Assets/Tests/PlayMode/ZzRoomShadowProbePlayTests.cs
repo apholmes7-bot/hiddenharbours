@@ -133,7 +133,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
             }
 
-            Note($"=== {name}: hour {Hm(_clock.HourOfDay)} building {building.name} inside {building.IsInside} storeyIndoors {PlayerStorey.Indoors} player {(Vector2)_player.transform.position}");
+            Note($"=== {name}: hour {Hm(_clock.HourOfDay)} building {building.name} inside {building.IsInside} storeyIndoors {PlayerStorey.Indoors} shownRooms {ShownRoofedRooms.Count} player {(Vector2)_player.transform.position}");
             Note(string.Format(CultureInfo.InvariantCulture, "  globals: tint {0} lum {1:0.000}; sunElev {2:0.000}; shadowStrength {3:0.000}; sunDir {4}",
                 Shader.GetGlobalColor("_DayNightTint"), LightMath.Luminance(Shader.GetGlobalColor("_DayNightTint")),
                 Shader.GetGlobalFloat("_SunElevation"), Shader.GetGlobalFloat("_ShadowStrength"), Shader.GetGlobalVector("_SunDir")));
