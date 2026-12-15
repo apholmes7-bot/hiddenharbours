@@ -125,7 +125,9 @@ namespace HiddenHarbours.Tests.EditMode
             TavernBandDef band = Band();
             NpcBandActivityDef guitar = Guitar(band);
             var misses = new List<string>();
-            double latestHomeFromCreek = 0d, latestOnStage = 0d, earliestLeave = 24d;
+            double latestHomeFromCreek = 0d;
+            var latestOnStage = new double[2];
+            var earliestLeave = new[] { 24d, 24d };
             for (int s = 0; s < Seeds; s++)
             for (int day = 0; day < DaysPerWeek; day++)
             {
@@ -148,8 +150,9 @@ namespace HiddenHarbours.Tests.EditMode
                     misses.Add($"{who}: on the stage from {stage.Start - dayStart:0.000} h");
                 if (leave - dayStart < RoutineDefsBuilder.BandStopsHour - jitter - Tolerance)
                     misses.Add($"{who}: leaves the stage at {leave - dayStart:0.000} h");
-                latestOnStage = System.Math.Max(latestOnStage, stage.Start - dayStart);
-                earliestLeave = System.Math.Min(earliestLeave, leave - dayStart);
+                int kind = r.SpansRegionsIn(entries) ? 1 : 0;   // 0 an ordinary night, 1 a creek night
+                latestOnStage[kind] = System.Math.Max(latestOnStage[kind], stage.Start - dayStart);
+                earliestLeave[kind] = System.Math.Min(earliestLeave[kind], leave - dayStart);
 
                 foreach (RoutineSegment x in window.Where(x => x.Day == day && x.Kind != RoutineLegKind.InRegion))
                 {
@@ -169,8 +172,9 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                 }
             }
-            string report = $"on the stage by {latestOnStage:0.000} h at the latest, leaves at {earliestLeave:0.000} h at " +
-                            $"the earliest, back over the bar by {latestHomeFromCreek:0.000} h at the latest";
+            string report = $"ordinary nights: on the stage by {latestOnStage[0]:0.000} h, leaves at {earliestLeave[0]:0.000} h at the " +
+                            $"earliest; creek nights: on the stage by {latestOnStage[1]:0.000} h, leaves at {earliestLeave[1]:0.000} h at the " +
+                            $"earliest, back over the bar by {latestHomeFromCreek:0.000} h at the latest";
             Debug.Log("[JuniorCreekDaysTests] " + report);
             Assert.That(misses, Is.Empty, report + "\n" + string.Join("\n", misses.Take(8)) + $"\n({misses.Count} misses)");
         }

@@ -175,8 +175,10 @@ namespace HiddenHarbours.World
         /// that region: every block of <paramref name="entries"/> whose region is the routine's own, leaving at its hour
         /// in <paramref name="departures"/> (<see cref="RoutineLegs.DepartureHours"/>, the very hours the cross-region
         /// resolver uses, so the two agree on when every walk here begins). Blocks elsewhere are left out: there the
-        /// person is in another region, and on the crossing the resolver places them. Returns null and a sentence when
-        /// a block names a station this region does not declare. Pure.
+        /// person is in another region, and on the crossing the resolver places them. Each stop is made as
+        /// <see cref="ResolveStops"/> makes it (its doing placed, its arrive-by kept), so a block lived on a crossing
+        /// day stands where and when it does on any other. Returns null and a sentence when a block names a station
+        /// this region does not declare. Pure.
         /// </summary>
         public static RoutineStop[] OwnRegionStops(RoutineDef routine, RoutineEntry[] entries, float[] departures,
                                                    RoutineStations stations, out string problem)
@@ -193,14 +195,19 @@ namespace HiddenHarbours.World
                     problem = $"block {k} names station '{entries[k].StationId}', which this region does not declare";
                     return null;
                 }
-                stops.Add(new RoutineStop
+                var stop = new RoutineStop
                 {
                     DepartureHour = RoutineSchedule.Wrap24(departures[k]),
                     Station = station,
                     Activity = entries[k].Activity,
                     Interruptible = entries[k].Interruptible,
                     Doing = entries[k].Doing,
-                });
+                    ArriveBy = entries[k].ArriveByStartHour,
+                };
+                // As on an ordinary day (ResolveStops): a doing with a place of its own (a band part's spot, a stool)
+                // puts them there, and an arrive-by block is reached by its hour.
+                PlaceDoing(ref stop);
+                stops.Add(stop);
             }
             return stops.ToArray();
         }

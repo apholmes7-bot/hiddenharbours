@@ -523,7 +523,7 @@ namespace HiddenHarbours.World
                 _legPlan = RoutinePlanner.BuildFromStops(_routine.Id, stops, _lanes,
                                                          _routine.WalkSpeedMetresPerSecond,
                                                          _routine.CatchUpSpeedMetresPerSecond,
-                                                         out _legInteriors, out problem);
+                                                         out _legInteriors, out problem, secondsPerGameHour);
 
             if (_legPlan == null && !_legReported)
             {
