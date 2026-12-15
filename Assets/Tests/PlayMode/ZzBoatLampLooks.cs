@@ -50,6 +50,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const float HelmMargin = 1.2f;
         const int CostFrames = 90;
         const int HarbourBoats = 20;
+        const float SkipperTowardStern = 0.5f;
+        const string SkipperHullMesh = MeshFolder + "/LobsterStandardHardtopNorthumberlandIsoHullMesh.asset";
 
         readonly List<Object> _spawned = new List<Object>();
         Camera _cam;
@@ -91,7 +93,28 @@ namespace HiddenHarbours.Tests.PlayMode
         // a tree that predates them (the "before" pictures).
         partial void Restore();
         partial void SetGlow(bool on);
-        partial void UseIslandMount(string mount);
+        partial void UseMount(HullMeshDef def, string mount);
+        partial void Diag(string label, GameObject boat);
+        partial void GlowOnly(string field);
+
+        // The sidelights that stand on a rack or arch leg, 2 to 7 m aft of their nav points: each is shot at
+        // the game lens from both sides, on its rack and on the other mounts the boat has.
+        static readonly string[] RackHulls =
+        {
+            "hullmesh.lobster_inshore_hardtop_newfoundland_iso", "hullmesh.lobster_inshore_open_northumberland_iso",
+            "hullmesh.lobster_offshore_hardtop_newfoundland_iso", "hullmesh.lobster_offshore_hardtop_northumberland_iso",
+            "hullmesh.lobster_offshore_open_northumberland_iso", "hullmesh.lobster_standard_hardtop_newfoundland_iso",
+            "hullmesh.lobster_standard_hardtop_northumberland_iso", "hullmesh.lobster_standard_open_northumberland_iso",
+        };
+
+        // -boatLampLooksOnly island,mounts,skipper,ships,rack,harbour,day (default: all).
+        static bool Want(string section)
+        {
+            string only = Arg("-boatLampLooksOnly");
+            if (string.IsNullOrEmpty(only)) return true;
+            foreach (string s in only.Split(',')) if (s.Trim() == section) return true;
+            return false;
+        }
         partial void Notes(StringBuilder report);
 
         [UnityTest]
@@ -139,21 +162,26 @@ namespace HiddenHarbours.Tests.PlayMode
                                                                island.ElevationDeg, (float)W / H);
 
             // ---- the island lobster boat: the owner's two views, her bow from each side, heel, cutaway ----
-            yield return IslandSet(water, "");
-            foreach (string mount in new[] { "Hull", "Rack" })
-            {
-                UseIslandMount(mount);
-                yield return IslandSet(water, "-mount-" + mount.ToLowerInvariant());
-            }
-            Restore();
+            if (Want("island")) yield return IslandSet(water, "");
+            if (Want("mounts"))
+                foreach (string mount in new[] { "Hull", "Rack" })
+                {
+                    UseMount(island, mount);
+                    yield return IslandSet(water, "-mount-" + mount.ToLowerInvariant());
+                    Restore();
+                }
 
             // ---- the stern and working deck, with a skipper standing on it --------------------------------
-            yield return SternWithSkipper(water);
+            if (Want("skipper")) yield return SternWithSkipper(water);
+
+            // ---- the rack-mounted sidelights, at the game lens ----------------------------------------------
+            if (Want("rack")) yield return RackSet(water);
 
             // ---- a large ship, a skiff, the dory ---------------------------------------------------------
             foreach (var (path, name) in new[] { (LargeShipMesh, "large-ship-stern-trawler"), (SkiffMesh, "small-open-lobster"),
                                                  (DoryMesh, "dory") })
             {
+                if (!Want("ships")) break;
                 var def = AssetDatabase.LoadAssetAtPath<HullMeshDef>(path);
                 if (def == null) continue;
                 float lens = CameraZoomPolicy.HelmWorldHeightMeters(authored, def.Mesh.bounds.size.y, HelmMargin, def.ElevationDeg, (float)W / H);
@@ -170,11 +198,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             // ---- the harbour at night at the game lens, and the cost of one boat and of a full harbour ----
-            yield return Harbour(water, report);
+            if (Want("harbour")) yield return Harbour(water, report);
 
             // ---- one by day ----------------------------------------------------------------------------
-            yield return SetHour(13f + 24f);
+            if (Want("day"))
             {
+                yield return SetHour(13f + 24f);
                 GameObject root = Spawn(island, water, 90f, false, out _, out IsoFacetHullRenderer hull);
                 for (int i = 0; i < 8; i++) yield return null;
                 yield return Frame((Vector2)root.transform.position + new Vector2(-0.6f, 1.2f), TightWorldHeight);
@@ -200,6 +229,19 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 c = (Vector2)root.transform.position + new Vector2(-0.6f, 1.2f);
             yield return Frame(c, TightWorldHeight);
             Save($"island-lobster-owner-view-night{variant}");
+            if (variant == "")
+            {
+                Diag("island lobster h90", root);
+                foreach (string only in new[] { "_deckLight", "_sternLight", "_masthead", "_sidelight" })
+                {
+                    GlowOnly(only);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    yield return Frame(c, TightWorldHeight);
+                    Save($"island-lobster-owner-view-night-only{only}");
+                }
+                Restore();
+                for (int i = 0; i < 3; i++) yield return null;
+            }
             Vector2 spot = Point(island, hull, HullLampKind.Spotlight);
             yield return Frame(spot + new Vector2(-0.2f, -0.3f), CloseWorldHeight);
             Save($"island-lobster-roof-close-night{variant}");
@@ -245,7 +287,7 @@ namespace HiddenHarbours.Tests.PlayMode
             owner.name = committed.name;
             owner.Skipper = visual;
             _spawned.Add(owner);
-            foreach (float heading in new[] { 90f, 225f })
+            foreach (float heading in new[] { 90f, 270f })
             {
                 var go = new GameObject("LooksMoored");
                 go.SetActive(false);
@@ -260,13 +302,58 @@ namespace HiddenHarbours.Tests.PlayMode
 
                 // Moored with her skipper on deck: the deck light is on by the occupancy rule.
                 for (int i = 0; i < 6; i++) yield return null;
+                Diag($"stern-deck-skipper-h{heading:0} moored", go);
+                // Stand him out on the working deck, halfway from her own stand point (the middle of her measured
+                // deck, up against the house on this hull) to her stern light, on the centreline.
+                Vector3 standRig = moored.OccupantStandRigMeters;
+                var leoHull = AssetDatabase.LoadAssetAtPath<HullMeshDef>(SkipperHullMesh);
+                if (leoHull != null)
+                    foreach (HullLamp l in leoHull.Lamps)
+                        if (l.Kind == HullLampKind.SternLight)
+                            standRig = new Vector3(0f, Mathf.Lerp(standRig.y, l.RigLocalMetres.y, SkipperTowardStern), standRig.z);
+                moored.StandTheSkipperAt(standRig);
+                for (int i = 0; i < 4; i++) yield return null;
                 Vector2 stern = hull != null && hull.PosedMesh != null
-                    ? (Vector2)hull.PosedMesh.TransformPoint(moored.OccupantStandRigMeters) : (Vector2)go.transform.position;
-                yield return Frame(stern + new Vector2(0f, 0.4f), TightWorldHeight * 0.8f);
-                Save($"stern-deck-skipper-h{heading:0}-night");
+                    ? (Vector2)hull.PosedMesh.TransformPoint(standRig) : (Vector2)go.transform.position;
                 yield return Frame(stern, _gameLens);
                 Save($"stern-deck-skipper-h{heading:0}-game-night");
+                yield return Frame(stern + new Vector2(0f, 0.4f), TightWorldHeight * 0.8f);
+                Save($"stern-deck-skipper-h{heading:0}-night");
+                // The same skipper with her under way (working the gear): every running light burns too.
+                moored.SetWay(VesselWay.UnderWay);
+                for (int i = 0; i < 6; i++) yield return null;
+                Diag($"stern-deck-skipper-h{heading:0} under way", go);
+                yield return Frame(stern, _gameLens);
+                Save($"stern-deck-skipper-h{heading:0}-underway-game-night");
+                yield return Frame(stern + new Vector2(0f, 0.4f), TightWorldHeight * 0.8f);
+                Save($"stern-deck-skipper-h{heading:0}-underway-night");
                 Kill(go);
+            }
+        }
+
+        IEnumerator RackSet(Vector2 water)
+        {
+            var authoredFollow = Object.FindFirstObjectByType<CameraFollow>();
+            float authored = authoredFollow != null ? authoredFollow.WorldHeightFor(CameraFraming.Boat) : 14f;
+            foreach (string guid in AssetDatabase.FindAssets("t:HullMeshDef", new[] { MeshFolder }))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<HullMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (def == null || System.Array.IndexOf(RackHulls, def.Id) < 0) continue;
+                string name = def.Id.Replace("hullmesh.", "").Replace("_iso", "").Replace('_', '-');
+                float lens = CameraZoomPolicy.HelmWorldHeightMeters(authored, def.Mesh.bounds.size.y, HelmMargin, def.ElevationDeg, (float)W / H);
+                foreach (string mount in new[] { "", "Hull", "House" })
+                {
+                    if (mount != "") UseMount(def, mount);
+                    foreach (float heading in new[] { 90f, 270f })
+                    {
+                        GameObject root = Spawn(def, water, heading, false, out _, out IsoFacetHullRenderer hull);
+                        for (int i = 0; i < 8; i++) yield return null;
+                        yield return Frame(root.transform.position, lens);
+                        Save($"rack-{name}-h{heading:0}{(mount == "" ? "" : "-as-" + mount.ToLowerInvariant())}-game-night");
+                        Kill(root);
+                    }
+                    if (mount != "") Restore();
+                }
             }
         }
 
