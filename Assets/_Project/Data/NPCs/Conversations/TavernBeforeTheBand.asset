@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: TavernBeforeTheBand
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.tavern_before_the_band
+  Participants:
+  - {fileID: 11400000, guid: 2f8985f554ea4c9c84e248e9b8be1859, type: 2}
+  - {fileID: 11400000, guid: 5b26b6a8c5154f86b2ea4b17e2511e1f, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: "Rose has the fiddle out of the case already."
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: "Then my feet have a quarter of an hour to make up their minds."
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.tavern_table_b
+  RadiusMetres: 1.5
+  EarliestHour: 21.1
+  LatestHour: 21.25
+  Repeatable: 0
+  GapSeconds: 3600
