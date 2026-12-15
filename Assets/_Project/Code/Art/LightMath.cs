@@ -125,6 +125,134 @@ namespace HiddenHarbours.Art
             LampOnDarkness = Mathf.Clamp01(onDarkness);
         }
 
+        // ---- the dusk stagger: each fixed lamp and lit window takes its own turn inside the band ----------
+
+        /// <summary>How much of a light's gate band its own onset is spread across (0 = every light shares the
+        /// one ramp, the old gate exactly; 1 = onsets spread over the whole band). The day/night profile's
+        /// <see cref="DayNightProfile.LampStaggerShare"/>, pushed by <see cref="DayNightController"/>.</summary>
+        public static float StaggerShare { get; private set; }
+
+        /// <summary>The frame-darkness width over which ONE staggered light fades in (its own short ramp).</summary>
+        public static float StaggerFade { get; private set; }
+
+        /// <summary>The world seed's turn of every staggered light's phase, 0..1 (a pure function of the seed).</summary>
+        public static float StaggerSeedOffset { get; private set; }
+
+        /// <summary>Set the dusk stagger the C# gate applies (the controller's push; tests reset it with zeros).</summary>
+        public static void SetLampStagger(float share, float fade, float seedOffset)
+        {
+            StaggerShare = Mathf.Clamp01(share);
+            StaggerFade = Mathf.Clamp01(fade);
+            StaggerSeedOffset = Frac01(seedOffset);
+        }
+
+        /// <summary>
+        /// <b>A light's own place in the dusk</b>, 0..1, from a stable integer key (a fitting's hierarchy
+        /// names, a lit window's stand position and room). An integer finaliser (MurmurHash3's fmix32), so the
+        /// same key gives the same phase on every run and every machine; no random generator, no
+        /// saved state. The world seed is NOT folded in here: it turns every phase together
+        /// (<see cref="StaggerPhase"/>), so a phase can be baked into a renderer before the world is known.
+        /// </summary>
+        public static float StaggerKeyPhase(int key)
+        {
+            unchecked
+            {
+                uint h = (uint)key;
+                h ^= h >> 16; h *= 0x85EBCA6Bu;
+                h ^= h >> 13; h *= 0xC2B2AE35u;
+                h ^= h >> 16;
+                return (h >> 8) * (1f / 16777216f);   // the top 24 bits: exact in a float, always < 1
+            }
+        }
+
+        /// <summary>The world seed's turn of every phase, 0..1: <see cref="StaggerKeyPhase"/> of the seed.</summary>
+        public static float StaggerSeedPhase(int worldSeed) => StaggerKeyPhase(worldSeed ^ unchecked((int)0x5BD1E995));
+
+        /// <summary>A key phase turned by the world seed's offset: <c>frac(keyPhase + seedOffset)</c>. Every
+        /// shader copy applies the same sum.</summary>
+        public static float StaggerPhase(float keyPhase, float seedOffset) => Frac01(keyPhase + seedOffset);
+
+        /// <summary>The key of one lit window: its building's stand position (to a sixteenth of a metre) and the
+        /// emitter SOURCE (the room) the texel belongs to, so the rooms of one house take their own turns.</summary>
+        public static int WindowStaggerKey(Vector2 root, int source)
+        {
+            unchecked
+            {
+                int x = Mathf.RoundToInt(root.x * 16f), y = Mathf.RoundToInt(root.y * 16f);
+                uint h = 2166136261u;
+                h = (h ^ (uint)x) * 16777619u;
+                h = (h ^ (uint)y) * 16777619u;
+                h = (h ^ (uint)source) * 16777619u;
+                return (int)h;
+            }
+        }
+
+        /// <summary>
+        /// <b>Where a staggered light's band ends.</b> The dusk is ONE window, the shared band's
+        /// <paramref name="onDarkness"/>: a light whose own ramp starts inside it but runs past it (a house glow's
+        /// material ramp, 0.35 + 0.3) is brought in to end there as the stagger takes over, so every staggered light
+        /// is full by the end of the window. A light whose own ramp starts at or past that point keeps it, and a share
+        /// of 0 leaves <paramref name="hi"/> untouched (the old gate). Mirrored in both HLSL copies.
+        /// </summary>
+        public static float StaggeredBandEnd(float lo, float hi, float onDarkness, float share)
+        {
+            float on = Mathf.Clamp01(onDarkness);
+            if (lo >= on) return hi;
+            return Mathf.Lerp(hi, Mathf.Min(hi, on), Mathf.Clamp01(share));
+        }
+
+        /// <summary>
+        /// <b>One light's own ramp inside its band.</b> Given the band <paramref name="lo"/>..<paramref name="hi"/>
+        /// (frame darkness), the light fades in across a ramp of width
+        /// <c>fw = lerp(hi - lo, min(fade, hi - lo), share)</c> that starts <paramref name="phase"/> of the way
+        /// along the room left over: <c>start = lo + phase · (hi - lo - fw)</c>. So every light is off at or below
+        /// <c>lo</c> and full by <c>hi</c> whatever its phase, and a share of 0 is the band itself (the old gate).
+        /// Returns (start, end).
+        /// </summary>
+        public static Vector2 StaggeredRamp(float lo, float hi, float phase, float share, float fade)
+        {
+            float w = Mathf.Max(hi - lo, 0f);
+            float fw = Mathf.Lerp(w, Mathf.Min(Mathf.Max(fade, 1e-4f), w), Mathf.Clamp01(share));
+            float start = lo + Mathf.Clamp01(phase) * (w - fw);
+            return new Vector2(start, start + Mathf.Max(fw, 1e-4f));
+        }
+
+        /// <summary>
+        /// <see cref="NightGate(float, float, float)"/> for a light that takes its OWN turn in the dusk: the same
+        /// banded ramp, narrowed to this light's place in it by <see cref="StaggeredRamp"/> under the published
+        /// stagger. <paramref name="keyPhase"/> is the light's <see cref="StaggerKeyPhase"/>; the seed's turn is
+        /// added here. With no stagger published (share 0) it is the plain gate exactly. Mirrors
+        /// <c>SpriteLightStaggeredGate</c> and the additive shader's gate.
+        /// </summary>
+        public static float StaggeredNightGate(float tintLuminance, float threshold, float softness, float keyPhase)
+            => StaggeredNightGate(tintLuminance, threshold, softness, LampOffDarkness, LampOnDarkness,
+                                  StaggerPhase(keyPhase, StaggerSeedOffset), StaggerShare, StaggerFade);
+
+        /// <summary>The staggered gate with every input explicit (the pure form the tests drive). <paramref name="phase"/>
+        /// is the light's final phase (seed's turn already added).</summary>
+        public static float StaggeredNightGate(float tintLuminance, float threshold, float softness,
+                                               float offDarkness, float onDarkness,
+                                               float phase, float share, float fade)
+        {
+            float darkness = Mathf.Clamp01(1f - Mathf.Max(0f, tintLuminance));
+            float lo = Mathf.Max(Mathf.Clamp01(threshold), Mathf.Clamp01(offDarkness));
+            float hi = Mathf.Max(Mathf.Clamp01(threshold + Mathf.Max(softness, 1e-4f)), Mathf.Clamp01(onDarkness));
+            hi = Mathf.Max(hi, lo + 1e-4f);
+            hi = StaggeredBandEnd(lo, hi, onDarkness, share);
+            Vector2 ramp = StaggeredRamp(lo, hi, phase, share, fade);
+            return SmoothStep01(ramp.x, ramp.y, darkness);
+        }
+
+        /// <summary>The staggered gate with the cycle-off fallback (as <see cref="NightGateWithFallback"/>).</summary>
+        public static float StaggeredNightGateWithFallback(float tintLuminance, float threshold, float softness,
+                                                           bool cycleActive, float fallbackWhenNoCycle, float keyPhase)
+        {
+            if (!cycleActive) return Mathf.Clamp01(fallbackWhenNoCycle);
+            return StaggeredNightGate(tintLuminance, threshold, softness, keyPhase);
+        }
+
+        private static float Frac01(float x) => x - Mathf.Floor(x);
+
         /// <summary>
         /// A light's gate ramp with the published lamp band folded in, as the (threshold, softness) pair a shader
         /// that does NOT read <c>_HHLampGate</c> itself is handed: the water's cone gate (HiddenHarboursWater is

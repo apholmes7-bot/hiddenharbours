@@ -140,3 +140,5 @@ MonoBehaviour:
   _moonlightLiftMax: 0.45
   _lampsOffDarkness: 0.4
   _lampsOnDarkness: 0.6
+  _lampStaggerShare: 1
+  _lampStaggerFade: 0.05

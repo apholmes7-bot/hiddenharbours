@@ -577,8 +577,7 @@ namespace HiddenHarbours.Art
             gate = 0f;
             if (light == null || !light.isActiveAndEnabled || !light.CastsShadows) return false;
             if (light.Intensity <= 0f) return false;
-            gate = LightMath.NightGateWithFallback(tintLuminance, light.GateThreshold, light.GateSoftness,
-                                                  cycleActive, light.GateFallback);
+            gate = light.NightGateNow(tintLuminance, cycleActive);
             return gate > 0f;
         }
 

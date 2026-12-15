@@ -91,6 +91,14 @@ namespace HiddenHarbours.Art
         /// which is what keeps every sprite without an emitter sheet drawing exactly as it did.</summary>
         public const string EmitChannelsProperty = "_LightEmitChannels";
 
+        /// <summary>Each emitter SOURCE's own dusk phase (0..3 in Lo, 4..7 in Hi), and the flag that turns the
+        /// stagger on, written with an emitter sheet: the windows of a street light one by one at dusk
+        /// (<see cref="LightMath.StaggeredNightGate"/>). The phase is a pure hash of where the building stands and
+        /// the room, so it is the same every run; the world seed turns it in the shader.</summary>
+        public const string EmitStaggerLoProperty = "_EmitStaggerLo";
+        public const string EmitStaggerHiProperty = "_EmitStaggerHi";
+        public const string EmitStaggerOnProperty = "_EmitStaggerOn";
+
         internal static readonly int MaskId = Shader.PropertyToID(MaskProperty);
         internal static readonly int NormalId = Shader.PropertyToID(NormalProperty);
         internal static readonly int RimGateId = Shader.PropertyToID(RimGateProperty);
@@ -99,6 +107,9 @@ namespace HiddenHarbours.Art
         internal static readonly int RootId = Shader.PropertyToID(RootProperty);
         internal static readonly int EmitId = Shader.PropertyToID(EmitProperty);
         internal static readonly int EmitChannelsId = Shader.PropertyToID(EmitChannelsProperty);
+        internal static readonly int EmitStaggerLoId = Shader.PropertyToID(EmitStaggerLoProperty);
+        internal static readonly int EmitStaggerHiId = Shader.PropertyToID(EmitStaggerHiProperty);
+        internal static readonly int EmitStaggerOnId = Shader.PropertyToID(EmitStaggerOnProperty);
 
         /// <summary>No gate bound: every pixel may rim. This is the tree, and it is the default.</summary>
         public static readonly Vector4 RimGateNone = Vector4.zero;
@@ -192,6 +203,38 @@ namespace HiddenHarbours.Art
             // The glow runs on its OWN flag, written every time: 1 only with an emitter sheet bound. A
             // renderer with none publishes 0 and the shader never computes a glow for it.
             block.SetFloat(EmitChannelsId, emit != null ? 1f : 0f);
+
+            // Each room's own turn at dusk, from where this building stands. Written with the sheet, cleared
+            // without it (a renderer with no glow has nothing to stagger).
+            if (emit != null)
+            {
+                EmitStaggerPhases(root, out Vector4 lo, out Vector4 hi);
+                block.SetVector(EmitStaggerLoId, lo);
+                block.SetVector(EmitStaggerHiId, hi);
+            }
+            block.SetFloat(EmitStaggerOnId, emit != null ? 1f : 0f);
+        }
+
+        /// <summary>The eight emitter sources' own dusk phases for a building standing at <paramref name="root"/>
+        /// (sources 0..3 in <paramref name="lo"/>, 4..7 in <paramref name="hi"/>). Pure: the same root gives the
+        /// same phases on every run and every machine.</summary>
+        public static void EmitStaggerPhases(Vector3 root, out Vector4 lo, out Vector4 hi)
+        {
+            Vector2 at = new Vector2(root.x, root.y);
+            lo = new Vector4(Phase(at, 0), Phase(at, 1), Phase(at, 2), Phase(at, 3));
+            hi = new Vector4(Phase(at, 4), Phase(at, 5), Phase(at, 6), Phase(at, 7));
+        }
+
+        private static float Phase(Vector2 root, int source) =>
+            LightMath.StaggerKeyPhase(LightMath.WindowStaggerKey(root, source));
+
+        /// <summary>The <see cref="EmitStaggerOnProperty"/> flag this renderer will hand the shader, or
+        /// <paramref name="fallback"/> when nothing published one.</summary>
+        public static float EmitStaggerOn(SpriteRenderer renderer, float fallback = -1f)
+        {
+            var block = BlockOn(renderer);
+            if (block == null) return fallback;
+            return block.HasFloat(EmitStaggerOnId) ? block.GetFloat(EmitStaggerOnId) : fallback;
         }
 
         /// <summary>

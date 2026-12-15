@@ -26,6 +26,11 @@ namespace HiddenHarbours.Core
         /// <summary>The shader property holding the gains of sources 4..7 (hall, porch, two unused).</summary>
         public const string HighProperty = "_EmitSourceGainHi";
 
+        /// <summary>Set to 1 on a building that keeps hours of its own: its windows keep the one shared dusk ramp
+        /// and do not take a staggered turn of their own (the village's dusk stagger, LightMath in Art). Written by
+        /// <see cref="Apply"/>, because only such a building writes gains at all.</summary>
+        public const string OwnHoursProperty = "_EmitOwnHours";
+
         /// <summary>The emitter byte's sources, as the village rigs bake them.</summary>
         public const int None = 0, Kitchen = 1, Parlour = 2, Upper = 3, Hall = 4, Porch = 5;
 
@@ -34,6 +39,7 @@ namespace HiddenHarbours.Core
 
         private static readonly int LowId = Shader.PropertyToID(LowProperty);
         private static readonly int HighId = Shader.PropertyToID(HighProperty);
+        private static readonly int OwnHoursId = Shader.PropertyToID(OwnHoursProperty);
 
         /// <summary>The gains for a building whose ground-floor rooms (kitchen, parlour, hall, porch) are lit
         /// at <paramref name="ground"/> and whose upper storey is lit at <paramref name="upper"/>, each 0..1.
@@ -61,6 +67,7 @@ namespace HiddenHarbours.Core
             renderer.GetPropertyBlock(block);
             block.SetVector(LowId, low);
             block.SetVector(HighId, high);
+            block.SetFloat(OwnHoursId, 1f);   // its hours are its own: no staggered dusk turn on top of them
             renderer.SetPropertyBlock(block);
         }
 
