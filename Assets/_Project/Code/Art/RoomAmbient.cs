@@ -189,31 +189,9 @@ namespace HiddenHarbours.Art
             if (sprite != _boundsSprite)
             {
                 _boundsSprite = sprite;
-                float ppu = Mathf.Max(sprite.pixelsPerUnit, 1e-4f);
-                Rect r = sprite.rect;
-                Vector2 pivot = sprite.pivot;
-                _localLo = -pivot / ppu;
-                _localHi = (r.size - pivot) / ppu;
-                Texture2D tex = sprite.texture;
-                // A tightly packed atlas sprite has no rectangle to map: the pools then fall back to the box.
-                bool mappable = tex != null && !(sprite.packed && sprite.packingMode == SpritePackingMode.Tight);
-                _sheetTexture = mappable ? tex : null;
-                if (mappable)
-                {
-                    Rect t = sprite.packed ? sprite.textureRect : r;
-                    _sheetUv = new Vector4(t.xMin / tex.width, t.yMin / tex.height, t.xMax / tex.width, t.yMax / tex.height);
-                }
+                RoomSheetMap.Local(sprite, out _localLo, out _localHi, out _sheetTexture, out _sheetUv);
             }
-            Vector2 lo = _localLo, hi = _localHi;
-            Vector4 uv = _sheetUv;
-            if (_room.flipX) { float t = lo.x; lo.x = -hi.x; hi.x = -t; uv = new Vector4(uv.z, uv.y, uv.x, uv.w); }
-            if (_room.flipY) { float t = lo.y; lo.y = -hi.y; hi.y = -t; uv = new Vector4(uv.x, uv.w, uv.z, uv.y); }
-            _sheetUvNow = uv;
-            Transform t0 = _room.transform;
-            Vector3 a = t0.TransformPoint(lo), b = t0.TransformPoint(hi);
-            var bounds = new Bounds(a, Vector3.zero);
-            bounds.Encapsulate(b);
-            return bounds;
+            return RoomSheetMap.World(_room, _localLo, _localHi, _sheetUv, out _sheetUvNow);
         }
 
         private void Show(LampShadowProfile p)

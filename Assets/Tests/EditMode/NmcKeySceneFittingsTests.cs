@@ -33,12 +33,12 @@ namespace HiddenHarbours.Tests.EditMode
         public void Clusters_FarBlobsAreTwo_NearBlobsJoin_GlintsDrop_AndTheCapMerges()
         {
             bool[] m = Mask(100, 40, new RectInt(5, 5, 6, 6), new RectInt(13, 5, 6, 6), new RectInt(80, 20, 6, 6), new RectInt(50, 35, 1, 1));
-            List<Step.GlowCluster> c = Step.Clusters(m, 100, 40, cellPixels: 4, minPixels: 4, maxClusters: 5);
+            List<WindowSpillSites.GlowCluster> c = WindowSpillSites.Clusters(m, 100, 40, cellPixels: 4, minPixels: 4, maxClusters: 5);
             Assert.That(c.Count, Is.EqualTo(2), "the two near panes are one window, the far one another, the glint nothing");
             Assert.That(c[0].Pixels, Is.EqualTo(72));
             Assert.That(c[0].X, Is.EqualTo(11.5f).Within(0.01f));
             Assert.That(c[1].X, Is.EqualTo(82.5f).Within(0.01f));
-            List<Step.GlowCluster> one = Step.Clusters(m, 100, 40, cellPixels: 4, minPixels: 4, maxClusters: 1);
+            List<WindowSpillSites.GlowCluster> one = WindowSpillSites.Clusters(m, 100, 40, cellPixels: 4, minPixels: 4, maxClusters: 1);
             Assert.That(one.Count, Is.EqualTo(1));
             Assert.That(one[0].Pixels, Is.EqualTo(108));
         }
@@ -47,8 +47,8 @@ namespace HiddenHarbours.Tests.EditMode
         public void FootRow_IsTheLowestDrawnPixelBelowTheGlass()
         {
             bool[] m = Mask(10, 10, new RectInt(2, 3, 4, 6));
-            Assert.That(Step.FootRow(m, 10, 3, 8), Is.EqualTo(3));
-            Assert.That(Step.FootRow(m, 10, 8, 8), Is.EqualTo(-1));
+            Assert.That(WindowSpillSites.FootRow(m, 10, 3, 8), Is.EqualTo(3));
+            Assert.That(WindowSpillSites.FootRow(m, 10, 8, 8), Is.EqualTo(-1));
         }
 
         [Test]
@@ -60,27 +60,27 @@ namespace HiddenHarbours.Tests.EditMode
                 new[] { new Vector2(-7f, -4.5f), new Vector2(7f, -4.5f), new Vector2(7f, 4.5f), new Vector2(-7f, 4.5f) },
                 new[] { new Vector2(-2.8f, -5.8f), new Vector2(2.8f, -5.8f), new Vector2(2.8f, -1.5f), new Vector2(-2.8f, -1.5f) },
             };
-            Assert.That(Step.WallFootMetres(walls, -5f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "a main-floor window: the body's front");
-            Assert.That(Step.WallFootMetres(walls, 0f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "the nearer front under the doors");
-            Assert.That(Step.WallFootMetres(walls, 0f, -5f), Is.EqualTo(-5.8f).Within(1e-4f), "a walkout window: the terrace's front");
-            Assert.That(Step.WallFootMetres(walls, -5f, -5f), Is.Null, "no wall under a window below the body's front");
-            Assert.That(Step.WallFootMetres(walls, 9f, 2f), Is.Null, "no block under it");
-            Assert.That(Step.WallFootMetres(null, 0f, 2f), Is.Null);
+            Assert.That(WindowSpillSites.WallFootMetres(walls, -5f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "a main-floor window: the body's front");
+            Assert.That(WindowSpillSites.WallFootMetres(walls, 0f, 2f), Is.EqualTo(-4.5f).Within(1e-4f), "the nearer front under the doors");
+            Assert.That(WindowSpillSites.WallFootMetres(walls, 0f, -5f), Is.EqualTo(-5.8f).Within(1e-4f), "a walkout window: the terrace's front");
+            Assert.That(WindowSpillSites.WallFootMetres(walls, -5f, -5f), Is.Null, "no wall under a window below the body's front");
+            Assert.That(WindowSpillSites.WallFootMetres(walls, 9f, 2f), Is.Null, "no block under it");
+            Assert.That(WindowSpillSites.WallFootMetres(null, 0f, 2f), Is.Null);
         }
 
         [Test]
         public void ClearOfLamps_DropsASpillOnALampsGround_AndZeroKeepsThemAll()
         {
-            var sites = new List<Step.GlowSite>
+            var sites = new List<WindowSpillSites.GlowSite>
             {
-                new Step.GlowSite { Foot = new Vector2(0f, -2.3f) }, new Step.GlowSite { Foot = new Vector2(-6f, -2f) },
+                new WindowSpillSites.GlowSite { Foot = new Vector2(0f, -2.3f) }, new WindowSpillSites.GlowSite { Foot = new Vector2(-6f, -2f) },
             };
             var lamps = new List<Vector2> { new Vector2(-2f, -3.4f), new Vector2(2f, -3.4f) };
-            List<Step.GlowSite> kept = Step.ClearOfLamps(sites, lamps, 2.5f);
+            List<WindowSpillSites.GlowSite> kept = WindowSpillSites.ClearOfLamps(sites, lamps, 2.5f);
             Assert.That(kept.Count, Is.EqualTo(1));
             Assert.That(kept[0].Foot.x, Is.EqualTo(-6f));
-            Assert.That(Step.ClearOfLamps(sites, lamps, 0f).Count, Is.EqualTo(2));
-            Assert.That(Step.ClearOfLamps(sites, new List<Vector2>(), 2.5f).Count, Is.EqualTo(2));
+            Assert.That(WindowSpillSites.ClearOfLamps(sites, lamps, 0f).Count, Is.EqualTo(2));
+            Assert.That(WindowSpillSites.ClearOfLamps(sites, new List<Vector2>(), 2.5f).Count, Is.EqualTo(2));
         }
 
         [Test]
@@ -176,9 +176,9 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     if (art.GlowPath == null) continue;
                     overlays++;
-                    List<Step.GlowSite> sites = Step.GlowSites(art.GlowPath, art.Sprite, f, row.Id);
+                    List<WindowSpillSites.GlowSite> sites = Step.GlowSites(art.GlowPath, art.Sprite, f, row.Id);
                     Assert.That(sites.Count, Is.InRange(1, f.MaxGlowsPerPiece), row.Id + " " + art.GlowPath);
-                    foreach (Step.GlowSite s in sites) Assert.That(s.Rise, Is.GreaterThanOrEqualTo(0f), row.Id);
+                    foreach (WindowSpillSites.GlowSite s in sites) Assert.That(s.Rise, Is.GreaterThanOrEqualTo(0f), row.Id);
                 }
             Assert.That(overlays, Is.GreaterThan(0), "no placed row has a lit-window overlay");
         }

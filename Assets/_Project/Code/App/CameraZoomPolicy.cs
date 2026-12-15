@@ -342,6 +342,27 @@ namespace HiddenHarbours.App
         public static int StepPlayerZoom(int currentStep, int notches, int closestStep, int farthestStep)
             => ClampPlayerStep(StepClosestBy(currentStep, notches), closestStep, farthestStep);
 
+        /// <summary>
+        /// THE WALKER'S RUNG INDOORS (the evening light, item 5): a shown roofed room frames one whole stop
+        /// closer than the outdoor default, on the same ladder, so a room fills the screen without a blurry
+        /// size. The player's hand always wins, and is remembered apart for indoors and outdoors:
+        /// <list type="number">
+        /// <item>She has turned the wheel indoors: her indoor rung, every time she comes in.</item>
+        /// <item>She has turned it outdoors but never in: her outdoor rung. She chose a view, and walking
+        /// through a door does not take it from her.</item>
+        /// <item>Neither: the outdoor default <paramref name="stopsCloser"/> stops closer (0 = no step).</item>
+        /// </list>
+        /// Clamped to her range like every rung. Outdoors her rung is the outdoor one (or the default), untouched.
+        /// </summary>
+        public static int IndoorStep(int outdoorDefaultStep, int outdoorStep, bool outdoorByHand,
+                                     int indoorStep, bool indoorByHand, int stopsCloser, int closestStep, int farthestStep)
+        {
+            if (indoorByHand) return ClampPlayerStep(indoorStep, closestStep, farthestStep);
+            if (outdoorByHand) return ClampPlayerStep(outdoorStep, closestStep, farthestStep);
+            return StepPlayerZoom(ClampPlayerStep(outdoorDefaultStep, closestStep, farthestStep),
+                                  Mathf.Max(0, stopsCloser), closestStep, farthestStep);
+        }
+
         // ================= THE ABOARD BAND: the wheel at the helm (owner ruling 2026-08-22) =========
         //
         // The design doc left this open in as many words — *"Should the wheel work at the helm at all —
