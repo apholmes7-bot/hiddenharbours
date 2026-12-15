@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Core;   // IsoCharacterMath — the measured-step twin of a stated leg heading
@@ -318,6 +319,34 @@ namespace HiddenHarbours.Tests.World.EditMode
                         Is.EqualTo(IsoCharacterMath.GroundHeadingFor(new Vector2(10f, 10f), 0.01f, 999f))
                           .Within(1e-3f),
                         "one plane, one answer — the stated leg and the measured step");
+        }
+
+        /// <summary>Two edges that share their foot below a junction (a door yard up off the road): a walk that only
+        /// passes the junction does not step up to it and back down, and a walk that ends there still does.</summary>
+        [Test]
+        public void WritePolyline_PassingAJunctionUpASpur_DoesNotStepUpToIt()
+        {
+            // 0 root at (10, 0); 1 the junction at (0, 2), its edge to the root bending at the foot (0, 0);
+            // 2 a far end at (-10, 0), its edge to the junction bending at the same foot.
+            var p = new[] { RoutineLaneTree.NoParent, 0, 1 };
+            var pos = new[] { new Vector2(10f, 0f), new Vector2(0f, 2f), new Vector2(-10f, 0f) };
+            var viaStart = new[] { 0, 0, 1 };
+            var viaCount = new[] { 0, 1, 1 };
+            var via = new[] { Vector2.zero, Vector2.zero };
+            var nodePath = new int[8];
+            var poly = new Vector2[16];
+
+            int count = RoutineLaneTree.WriteNodePath(p, 0, 2, nodePath);
+            int n = RoutineLaneTree.WritePolyline(p, pos, viaStart, viaCount, via, nodePath, count, poly);
+            Assert.That(poly.Take(n).ToArray(), Is.EqualTo(new[] { pos[0], Vector2.zero, pos[2] }));
+
+            count = RoutineLaneTree.WriteNodePath(p, 2, 0, nodePath);
+            n = RoutineLaneTree.WritePolyline(p, pos, viaStart, viaCount, via, nodePath, count, poly);
+            Assert.That(poly.Take(n).ToArray(), Is.EqualTo(new[] { pos[2], Vector2.zero, pos[0] }));
+
+            count = RoutineLaneTree.WriteNodePath(p, 0, 1, nodePath);
+            n = RoutineLaneTree.WritePolyline(p, pos, viaStart, viaCount, via, nodePath, count, poly);
+            Assert.That(poly.Take(n).ToArray(), Is.EqualTo(new[] { pos[0], Vector2.zero, pos[1] }), "the junction as a destination is walked to");
         }
 
         [Test]

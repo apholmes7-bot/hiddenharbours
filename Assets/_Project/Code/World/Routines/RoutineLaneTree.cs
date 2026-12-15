@@ -163,6 +163,18 @@ namespace HiddenHarbours.World
 
                 int start = viaStart != null && child < viaStart.Length ? viaStart[child] : 0;
                 int count = viaCount != null && child < viaCount.Length ? viaCount[child] : 0;
+
+                // PASSING THROUGH A JUNCTION THAT IS UP A SPUR: when the walk came in to node a along the same
+                // last stretch it leaves by (two edges sharing their foot, as the St Peters tavern's door yard
+                // above the road), the step up to the node and back is no part of the way. Drop the node; the
+                // repeated foot is then deduplicated by Push. Never at the walk's own ends.
+                if (i > 0 && n >= 2 && (into[n - 1] - nodePos[a]).sqrMagnitude <= SpurSameSq)
+                {
+                    Vector2 next = count > 0 && via != null
+                        ? via[aIsChild ? start : start + count - 1]
+                        : nodePos[b];
+                    if ((into[n - 2] - next).sqrMagnitude <= SpurSameSq) n--;
+                }
                 if (count > 0 && via != null)
                 {
                     for (int k = 0; k < count; k++)
@@ -182,6 +194,8 @@ namespace HiddenHarbours.World
         /// <summary>Append unless it repeats the last point — two stations on one node, or a dooryard that
         /// IS its lane node, would otherwise leave a zero-length hop in the middle of a walk, and a
         /// zero-length segment is a division waiting to happen in <see cref="PointAlong"/>.</summary>
+        const float SpurSameSq = 1e-6f;
+
         static bool Push(Vector2[] into, ref int n, Vector2 p)
         {
             const float SameSq = 1e-6f;   // 1 mm², i.e. the same spot

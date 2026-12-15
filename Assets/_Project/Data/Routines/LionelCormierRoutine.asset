@@ -58,7 +58,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 23.8
+  - StartHour: 23.85
     StationId: station.nine_mile_creek.boat_gear_keeper_home
     Activity: 0
     Why: the skiff home from the bar head, and in the door before midnight
