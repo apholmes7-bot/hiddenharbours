@@ -59,7 +59,10 @@ Stingers (`Resources/ScoreMusic/Stingers.asset`) play once on their own source o
 (`SleepFlowChanged` → Asleep), new day (`SleepReachedMorning`), home (stepping ashore in St Peters after a
 trip long and far enough, once per trip, in place of the warmth below), big catch (`FishCaught` near the top
 of the species' weight range, in place of the catch sting) and the weather turning (the sea worsening a band,
-with a cool-down). The "done" stinger has no Core event yet (see below).
+with a cool-down), and done (`QuestStepCompleted`: a task in the notebook ticked, under the same gap). The
+general store turns to its quiet mix (`store_quiet.wav`) on its next bar line while a conversation is up
+(`DialogueOpened` / `DialogueClosed`; `MixRule` `AlternateWhileTalking` on `GeneralStore.asset`) and back
+when it closes, with the def's bar-line crossfade.
 
 ### "Made it home" warmth is **earned** (P5)
 The ashore exhale (`_homeWarmth` on coming ashore) fires **only when the sea had become a worry that
@@ -192,11 +195,11 @@ the owning lanes rather than reached across:
   `_landingHit` and `_digStrike` are filled too (rows 18 and 20). `_castEntry` stays null on purpose:
   `_splashDown` already voices that exact frame, so the fix there is a level, not a file.
 
-- **A "conversation open" signal** (Core). The general store's quiet mix (`store_quiet.wav`, imported)
-  wants to play while the shopkeeper is talking; nothing on the EventBus says a conversation is open, so the
-  store ships its open mix only.
-- **A "task done" signal** (quests / Notebook + Core). `sting_done.wav` is on the stinger set but nothing
-  publishes a task or Notebook entry completing, so it is not played.
+- **RESOLVED — a "conversation open" signal.** Core's `DialogueOpened` / `DialogueClosed`, published by the
+  dialogue presenter (World) on the edges; the general store's quiet mix follows them.
+- **RESOLVED — a "task done" signal.** Core's `QuestStepCompleted`, published by the notebook (World) when a
+  quest step in the book goes from not done to done (never on a load or a new game); the "done" stinger
+  plays on it. The player's own ticked lines in her notebook do not raise it.
 - **A building or home identity** (Core). Places are matched by area and `PlayerStorey.Indoors`; a bought
   home or the camper gets no home tune until Core can say "the player's home".
 

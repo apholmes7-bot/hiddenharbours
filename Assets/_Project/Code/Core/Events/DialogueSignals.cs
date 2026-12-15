@@ -75,4 +75,36 @@ namespace HiddenHarbours.Core
             SpeakerId = speakerId;
         }
     }
+
+    /// <summary>
+    /// <b>A conversation has come up on screen</b> — the modal bubble the player reads and answers.
+    /// Published by the dialogue presenter on the transition from no conversation to one, never on a
+    /// re-assert (a second conversation chained onto the first, or a re-show while one is up, says
+    /// nothing). Always followed by exactly one <see cref="DialogueClosed"/> from the same presenter.
+    ///
+    /// <para><b>Why it exists.</b> The score quietens a place's tune while somebody is talking to the
+    /// player (the general store's quiet mix). Audio may not reach into World (rule 4), so the open and
+    /// close cross through Core, the same way <see cref="DialogueTypewriterTick"/> does. It is a picture
+    /// of the bubble, not a gameplay fact: nothing may decide game state off it.</para>
+    /// </summary>
+    public readonly struct DialogueOpened
+    {
+        /// <summary>Who is talking: the speaker's <c>NpcDef.Id</c>, or null (a sign, a device, the legacy
+        /// string-driven path).</summary>
+        public readonly string SpeakerId;
+
+        public DialogueOpened(string speakerId) { SpeakerId = speakerId; }
+    }
+
+    /// <summary>
+    /// <b>The conversation is gone from the screen</b>: heard to its end, walked away from, or its
+    /// presenter disabled. The bookend to <see cref="DialogueOpened"/>, published once per opening.
+    /// </summary>
+    public readonly struct DialogueClosed
+    {
+        /// <summary>Who was talking (as on <see cref="DialogueOpened"/>).</summary>
+        public readonly string SpeakerId;
+
+        public DialogueClosed(string speakerId) { SpeakerId = speakerId; }
+    }
 }

@@ -165,6 +165,7 @@ namespace HiddenHarbours.Audio
         private int _weatherBand = -1;                                     // the sea's band at the last sample (-1: none yet)
         private double _lastWeatherSting = double.NegativeInfinity;       // unscaled time the weather stinger last played
         private SleepPhase _sleepPhase;                                    // the last sleep phase heard
+        private int _conversationsUp;                                      // conversations opened and not yet closed (Core signals)
 
         // ---- lifecycle ----------------------------------------------------------------------
 
@@ -254,6 +255,9 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<OarBladeWater>(OnOarBladeWater);
             EventBus.Subscribe<SleepFlowChanged>(OnSleepFlowChanged);
             EventBus.Subscribe<SleepReachedMorning>(OnSleepReachedMorning);
+            EventBus.Subscribe<DialogueOpened>(OnDialogueOpened);
+            EventBus.Subscribe<DialogueClosed>(OnDialogueClosed);
+            EventBus.Subscribe<QuestStepCompleted>(OnQuestStepCompleted);
             _subscribed = true;
         }
 
@@ -268,6 +272,9 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<OarBladeWater>(OnOarBladeWater);
             EventBus.Unsubscribe<SleepFlowChanged>(OnSleepFlowChanged);
             EventBus.Unsubscribe<SleepReachedMorning>(OnSleepReachedMorning);
+            EventBus.Unsubscribe<DialogueOpened>(OnDialogueOpened);
+            EventBus.Unsubscribe<DialogueClosed>(OnDialogueClosed);
+            EventBus.Unsubscribe<QuestStepCompleted>(OnQuestStepCompleted);
             _subscribed = false;
         }
 
@@ -607,7 +614,8 @@ namespace HiddenHarbours.Audio
                     var place = _places[index];
                     var def = _placeDefs[index];
                     wasPlaying = place.Playing;
-                    place.Tick(new ThemeFrame { Wanted = leads, State = ScoreThemeLogic.PlaceState(def, hour, sunrise, sunset),
+                    place.Tick(new ThemeFrame { Wanted = leads, State = ScoreThemeLogic.PlaceState(def, hour, sunrise, sunset,
+                                                                                                    _conversationsUp > 0),
                                                 DspNow = dsp, DeltaSeconds = dt, MusicBus = bus, Volume = def.Volume,
                                                 HandOver = handOver });
                     nowPlaying = place.Playing; entry = place.EntryDsp;
@@ -709,6 +717,13 @@ namespace HiddenHarbours.Audio
         }
 
         private void OnSleepReachedMorning(SleepReachedMorning e) => PlayStinger(StingerMoment.NewDay);
+
+        /// <summary>A task in the notebook done: the "done" stinger, under the stingers' own gap.</summary>
+        private void OnQuestStepCompleted(QuestStepCompleted e) => PlayStinger(StingerMoment.Done);
+
+        // A conversation up on screen: a place tune whose rule says so turns to its quiet mix on its next bar.
+        private void OnDialogueOpened(DialogueOpened e) => _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: true);
+        private void OnDialogueClosed(DialogueClosed e) => _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: false);
 
         // ---- events -------------------------------------------------------------------------
 
