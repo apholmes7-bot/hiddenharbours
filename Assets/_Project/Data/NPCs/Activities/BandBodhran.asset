@@ -17,7 +17,7 @@ MonoBehaviour:
   StateKey: playBodhran
   Seated: 1
   SeatLiftPx: 1
-  OffsetFromStation: {x: -1.875, y: 0.63}
+  OffsetFromStation: {x: -1.575, y: 0.63}
   FacingDegrees: 180
   Instrument: 4
   StandIn: 0

@@ -89329,7 +89329,7 @@ MonoBehaviour:
     - {x: -7.25, y: 8.6375}
     - {x: -6.5299997, y: 8.6375}
   - Id: station.st_peters.tavern_table_a
-    Position: {x: -11.1, y: 6.9375}
+    Position: {x: -10.745, y: 6.9375}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
@@ -89337,8 +89337,9 @@ MonoBehaviour:
     InsideWay:
     - {x: -7.25, y: 8.6375}
     - {x: -11.1, y: 8.6375}
+    - {x: -11.1, y: 6.9375}
   - Id: station.st_peters.tavern_table_b
-    Position: {x: -9.4, y: 6.9375}
+    Position: {x: -9.755, y: 6.9375}
     StandHeadingDegrees: 270
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
@@ -89346,8 +89347,9 @@ MonoBehaviour:
     InsideWay:
     - {x: -7.25, y: 8.6375}
     - {x: -9.4, y: 8.6375}
+    - {x: -9.4, y: 6.9375}
   - Id: station.st_peters.tavern_table_c
-    Position: {x: -6.4, y: 7.3375}
+    Position: {x: -6.045, y: 7.3375}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
@@ -89355,6 +89357,7 @@ MonoBehaviour:
     InsideWay:
     - {x: -7.25, y: 8.6375}
     - {x: -6.4, y: 8.6375}
+    - {x: -6.4, y: 7.3375}
   - Id: station.st_peters.tavern_keeper
     Position: {x: -5.48, y: 10.7375}
     StandHeadingDegrees: 180

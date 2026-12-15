@@ -145,6 +145,11 @@ namespace HiddenHarbours.App.Editor
         public static Vector2[] InsideWayOffsets(Seat s)
         {
             if (s.Level != 0) return null;
+            // A table seat: up the middle to the aisle, along it to over her stool, down beside the table to the stool,
+            // then the station (her feet, half a stride in toward the table) is the last step, as she sits back onto
+            // it. Straight down to the station would cut across the table's top.
+            if (StoolOf(s) is Vector2 stool)
+                return new[] { new Vector2(0f, AisleY), new Vector2(stool.x, AisleY), stool };
             // A seat: up the middle to the aisle, then along it to under the place.
             // The stage the same way: up to the aisle and along it to under the stage's front; each player's own
             // spot on it is the band part's to say (TavernBandDef), and the dance floor between is clear.
@@ -197,8 +202,70 @@ namespace HiddenHarbours.App.Editor
         /// moved tool shelf.</summary>
         public const float StoveCentreX = 4.0f;
 
-        /// <summary>The backroom's tool shelf's column: east of the stove, clear of it by half a centimetre.</summary>
-        public const float ToolShelfX = 4.95f;
+        /// <summary>
+        /// <b>The backroom's tool shelf</b> (the placement pass): on the EAST wall, end-on to the room (facing west,
+        /// <see cref="ToolShelfFacing"/>), south of the stair's foot. On the back wall east of the stove (x 4.95) its
+        /// east half stood over the stair's run, drawn across the stair's top, and the back wall has no other run of
+        /// 1.14 m free (the staff doorway, the stove and the stair take it all). Here its back is on the east wall's
+        /// inside face, its north end a walker's half pass and more from the keeper's place at the stair's foot, and the
+        /// corner it fills is walked to by nobody (CheckTheShelf).
+        /// </summary>
+        public const int ToolShelfFacing = EastWallLampFacing;
+
+        /// <summary>The tool shelf's middle row: in the corner south of the stair's foot, its south end clear of the
+        /// front wall's foot.</summary>
+        public const float ToolShelfY = -2.2f;
+
+        /// <summary>Where the tool shelf stands: its back on the east wall's inside face.</summary>
+        public static Vector2 ToolShelfOffset =>
+            new Vector2(Rooms.OuterHalfWidth - Rooms.WallThickness - ToolShelf.FootD * 0.5f, ToolShelfY);
+
+        /// <summary>The tool shelf's floor box (min, max), offsets from the ground centre, as it stands end-on.</summary>
+        public static (Vector2 min, Vector2 max) ToolShelfBox
+        {
+            get
+            {
+                Vector2 half = new Vector2(ToolShelf.FootD, ToolShelf.FootW * SpriteLightMath.GroundDepthScale) * 0.5f;
+                return (ToolShelfOffset - half, ToolShelfOffset + half);
+            }
+        }
+
+        /// <summary>
+        /// Refuses a tool shelf that would overlap the stair's run, the stove, any other solid piece of the tavern's
+        /// own or the kit's, or stand less than half a walker's pass from any ground-floor place (seats, posts, the
+        /// street door, the staff doorway), or not inside the backroom with its back on a wall. Returns a summary.
+        /// </summary>
+        public static string CheckTheShelf()
+        {
+            (Vector2 min, Vector2 max) = ToolShelfBox;
+            static bool Overlap(Vector2 a0, Vector2 a1, Vector2 b0, Vector2 b1) => a0.x < b1.x && a1.x > b0.x && a0.y < b1.y && a1.y > b0.y;
+            float eastInside = Rooms.OuterHalfWidth - Rooms.WallThickness;
+            if (min.x < Rooms.PartitionX1 || max.x > eastInside + 1e-4f || min.y < -Rooms.OuterHalfDepth || max.y > StPetersTavernKit.BackWallFootY)
+                throw new Refusal($"the tool shelf ({min}..{max}) is not inside the backroom.");
+            if (Mathf.Abs(max.x - eastInside) > 1e-3f) throw new Refusal("the tool shelf's back is not on the east wall.");
+            if (Overlap(min, max, new Vector2(Rooms.StairX0, Rooms.StairY0), new Vector2(Rooms.StairX1, Rooms.StairY1)))
+                throw new Refusal("the tool shelf overlaps the stair's run.");
+            if (Overlap(min, max, StoveBox.min, StoveBox.max)) throw new Refusal("the tool shelf overlaps the stove.");
+            float k = SpriteLightMath.GroundDepthScale;
+            foreach (Piece own in Furniture)
+            {
+                if (!own.Solid || own.Level != 0 || own.Name == "tool shelf") continue;
+                bool across = own.Facing % 4 == 0;
+                Vector2 half = new Vector2(across ? own.Sheet.FootW : own.Sheet.FootD, (across ? own.Sheet.FootD : own.Sheet.FootW) * k) * 0.5f;
+                if (Overlap(min, max, own.Offset - half, own.Offset + half)) throw new Refusal($"the tool shelf overlaps the tavern's {own.Name}.");
+            }
+            foreach (StPetersTavernKit.Stood kit in StPetersTavernKit.Plan(new StPetersTavernKit.EditorKitAssets(), Vector2.zero))
+                if (kit.Piece.Level == 0 && kit.Walls.Count > 0 && Overlap(min, max, kit.FootMin, kit.FootMax))
+                    throw new Refusal($"the tool shelf overlaps the kit's {kit.Piece.Name}.");
+            foreach (var (what, at, level) in StPetersTavernKit.StandingPoints())
+            {
+                if (level != 0) continue;
+                float gap = StPetersTavernKit.GapToBox(at, min, max);
+                if (gap < StPetersTavernKit.WalkerPassMetres * 0.5f)
+                    throw new Refusal($"the tool shelf stands {gap:0.00} m from {what}: a person there would be in it.");
+            }
+            return $"the tool shelf at ({ToolShelfOffset.x:0.###}, {ToolShelfOffset.y:0.###}) on the east wall, clear of the stair, every piece and place";
+        }
 
         /// <summary>The stove's footprint as it stands on the back wall: across the wall, and out from it in floor
         /// metres (the plan's depth at the ground's depth scale).</summary>
@@ -385,10 +452,51 @@ namespace HiddenHarbours.App.Editor
             new Seat(StPetersRoutines.StationTavernBarA, new Vector2(BarStandWestGapX, 0.8f), 0f, "standing at the bar between the west and middle stools"),
             new Seat(StPetersRoutines.StationTavernBarB, new Vector2(BarStandEastGapX, 0.8f), 0f, "standing at the bar between the middle and east stools"),
             new Seat(StPetersRoutines.StationTavernBarC, new Vector2(BarStandWestEndX, 0.8f), 0f, "standing at the bar's west end, beside the west stool"),
-            new Seat(StPetersRoutines.StationTavernTableA, new Vector2(DoorTableX - TableStoolAcross, DoorTableY), 90f, "the round table by the door, its west stool"),
-            new Seat(StPetersRoutines.StationTavernTableB, new Vector2(DoorTableX + TableStoolAcross, DoorTableY), 270f, "the round table by the door, its east stool"),
-            new Seat(StPetersRoutines.StationTavernTableC, new Vector2(EastTableX - TableStoolAcross, EastTableY), 90f, "the round table by the east window, its west stool"),
+            // A table seat's station is where the sitter's FEET are: her stool's seat is behind them (the placement
+            // pass, SeatBehindFeetMetres), so the station stands that far ahead of its stool, toward the table.
+            new Seat(StPetersRoutines.StationTavernTableA, FeetFor(new Vector2(DoorTableX - TableStoolAcross, DoorTableY), 90f), 90f, "the round table by the door, its west stool"),
+            new Seat(StPetersRoutines.StationTavernTableB, FeetFor(new Vector2(DoorTableX + TableStoolAcross, DoorTableY), 270f), 270f, "the round table by the door, its east stool"),
+            new Seat(StPetersRoutines.StationTavernTableC, FeetFor(new Vector2(EastTableX - TableStoolAcross, EastTableY), 90f), 90f, "the round table by the east window, its west stool"),
         };
+
+        /// <summary>The seats a villager sits down on, each at a round table's stool: their stations are her feet,
+        /// <see cref="SeatBehindFeetMetres"/> ahead of the stool.</summary>
+        public static readonly string[] TableSeatIds =
+            { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB, StPetersRoutines.StationTavernTableC };
+
+        /// <summary>
+        /// How far behind a seated figure's feet (its ground point) its seat is, metres. The rig 12 seated clips put
+        /// the pelvis on a seat behind the feet, the feet staying where idle has them (rig12 poses.js seatPose); the
+        /// tavern clips' gameplay sidecars give that seat as <c>surface.seat.at</c>, from 0.315 m (cutter, nan) to
+        /// 0.394 m (deckboss) behind for the grown builds (docs/art/rigs/character/rig12-tavern-clips/gameplay). A
+        /// station on the stool itself drew every sitter that far back off it (Bernadette west of her stool top at the
+        /// east table, Eileen east of hers at the door table). The middle of the grown range lands every grown sitter's
+        /// seat within 0.04 m of the stool's middle, well inside its 0.2 m top (a test reads the sidecars).
+        /// </summary>
+        public const float SeatBehindFeetMetres = 0.355f;
+
+        /// <summary>The way a heading faces on the floor (0 north, clockwise), as a unit vector. The tavern's seats face
+        /// along the compass only, so it is exact.</summary>
+        public static Vector2 Ahead(float heading)
+        {
+            switch (Mathf.RoundToInt(Mathf.Repeat(heading, 360f)))
+            {
+                case 0: return Vector2.up;
+                case 90: return Vector2.right;
+                case 180: return Vector2.down;
+                case 270: return Vector2.left;
+                default:
+                    float r = heading * Mathf.Deg2Rad;
+                    return new Vector2(Mathf.Sin(r), Mathf.Cos(r));
+            }
+        }
+
+        /// <summary>Where a sitter's feet are for the stool at <paramref name="stool"/>, facing <paramref name="heading"/>.</summary>
+        public static Vector2 FeetFor(Vector2 stool, float heading) => stool + Ahead(heading) * SeatBehindFeetMetres;
+
+        /// <summary>The stool under a table seat's sitter (null for any other station).</summary>
+        public static Vector2? StoolOf(Seat s) =>
+            TableSeatIds.Contains(s.Id) ? s.Offset - Ahead(s.Heading) * SeatBehindFeetMetres : (Vector2?)null;
 
         /// <summary>The round table by the door, moved south-east out of the dance floor (it stood at -3.6, -1.35, whose
         /// top reached into the floor), and the one by the east window; each has a stool either side.</summary>
@@ -420,6 +528,17 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The stage stools' row: far enough off the wall's foot that a seated player's back clears it.</summary>
         public const float StageStoolY = 2.15f;
+
+        /// <summary>The stage's west player's column (the bodhran) and its east one's (the guitar), offsets from the
+        /// ground centre. The west one stood at -4.845, its stool against the hearth's chimney on the west wall, the
+        /// player squeezed into the corner (the placement pass): 0.3 m east of that she clears the stone.</summary>
+        public const float StageWestPlayerX = -4.545f, StageEastPlayerX = -1.095f;
+
+        /// <summary>The four players' columns, west to east (bodhran, accordion, fiddle, guitar), evenly spaced between
+        /// <see cref="StageWestPlayerX"/> and <see cref="StageEastPlayerX"/>. The band's parts' spots
+        /// (tavern_band.st_peters) are these, measured from the stage's station.</summary>
+        public static float StagePlayerX(int i) =>
+            StageWestPlayerX + (StageEastPlayerX - StageWestPlayerX) * i / 3f;
 
         /// <summary>The keeper's places: behind the bar, facing the room, and the foot of his stair in the backroom
         /// (round 5, when the routine engine had no storeys); and since round 8 his rooms upstairs in the flat, on
@@ -720,9 +839,9 @@ namespace HiddenHarbours.App.Editor
             new Piece("east table stool east", Stool, 0, new Vector2(EastTableX + TableStoolAcross, EastTableY), false),
             // The stage (TavernStage): three of the room's own stools for the seated players, against the north wall
             // where the booths stood, each under its part's spot (tavern_band.st_peters). The fiddle stands.
-            new Piece("stage stool west", Stool, 0, new Vector2(-4.845f, StageStoolY), false),
-            new Piece("stage stool middle", Stool, 0, new Vector2(-3.595f, StageStoolY), false),
-            new Piece("stage stool east", Stool, 0, new Vector2(-1.095f, StageStoolY), false),
+            new Piece("stage stool west", Stool, 0, new Vector2(StagePlayerX(0), StageStoolY), false),
+            new Piece("stage stool middle", Stool, 0, new Vector2(StagePlayerX(1), StageStoolY), false),
+            new Piece("stage stool east", Stool, 0, new Vector2(StagePlayerX(3), StageStoolY), false),
             new Piece("wall lamp far west", WallLamp, 0, new Vector2(-3.9f, 2.62f), false, lamp: true),
             new Piece("wall lamp west", WallLamp, 0, new Vector2(-1.4f, 2.62f), false, lamp: true),
             // In the west half of the pier between the third and fourth windows: the kit's back bar stands from
@@ -740,7 +859,8 @@ namespace HiddenHarbours.App.Editor
             // Round 9: east of the staff door, not against it. At x 3.8 its west end stood 0.1 m past the
             // partition, and the gap between the two corners (0.71 m) was narrower than his feet.
             // Moved east (from 4.5) so the kitchen stove (BarStove) stands between it and the staff door.
-            new Piece("tool shelf", ToolShelf, 0, new Vector2(ToolShelfX, 2.55f), true, room: TavernRoom.Backroom),
+            // The placement pass: off the back wall (where it stood over the stair's top) to the east wall, end-on.
+            new Piece("tool shelf", ToolShelf, ToolShelfFacing, ToolShelfOffset, true, room: TavernRoom.Backroom),
             // Round 9: end-on against the stair run's west face, not across the middle of the floor. Square to the
             // room it spanned the backroom from the partition almost to the run (0.37 m and 0.09 m either side),
             // so nobody could get from the staff door to the stair.
@@ -1431,6 +1551,53 @@ namespace HiddenHarbours.App.Editor
             Transform t = found[0];
             if (((Vector2)t.localPosition - want).sqrMagnitude <= 1e-8f) return false;
             if (apply) t.localPosition = new Vector3(want.x, want.y, t.localPosition.z);
+            return true;
+        }
+
+        /// <summary>Stand one of the tavern's own pieces where and as <see cref="Furniture"/> says, its facing too: its
+        /// place, its picture for that facing and its collider turned with it (as <see cref="Furnish"/> stands it).
+        /// With <paramref name="apply"/>, writes exactly that. Returns true when anything differs.</summary>
+        public static bool PlaceOwnPiece(Transform root, string name, bool apply)
+        {
+            Piece own = Furniture.FirstOrDefault(p => p.Name == name);
+            if (own.Name != name) throw new Refusal($"'{name}' is not in the tavern's furniture list.");
+            if (own.Level != 0) throw new Refusal($"'{name}' is upstairs; only ground-floor pieces are placed here.");
+            List<Transform> found = root.Cast<Transform>().Where(t => t.name == name && t.GetComponent<SetPiecePlacement>() == null).ToList();
+            if (found.Count != 1) throw new Refusal($"the prefab has {found.Count} '{name}' under {root.name}; expected one.");
+            Transform t = found[0];
+            var sr = t.GetComponent<SpriteRenderer>() ?? throw new Refusal($"'{name}' has no picture.");
+            PieceDefRow row = PieceDefRows.FirstOrDefault(r => r.Sheet.Stem == own.Sheet.Stem);
+            PropPieceDef def = row.Id != null ? AssetDatabase.LoadAssetAtPath<PropPieceDef>(row.AssetPath) : null;
+            Sprite sprite = def != null && def.Sprites.Length > own.Facing && def.Sprites[own.Facing] != null
+                ? def.Sprites[own.Facing]
+                : LoadSprite(own.Sheet.Path, SpriteName(own.Sheet.Stem, own.Facing));
+            if (sprite == null) throw new Refusal($"no picture for '{name}' facing {own.Facing}.");
+            Vector2[] path = null;
+            if (own.Solid)
+                path = def != null && def.Colliders.Length > 0 ? Turned(def.Colliders[0].Points, own.Facing) : Box(own.Sheet, own.Facing);
+            var col = t.GetComponent<PolygonCollider2D>();
+            if (own.Solid && col == null) throw new Refusal($"'{name}' is solid but has no collider.");
+
+            bool moved = ((Vector2)t.localPosition - own.Offset).sqrMagnitude > 1e-8f;
+            bool redrawn = sr.sprite != sprite;
+            bool reshaped = false;
+            if (path != null)
+            {
+                Vector2[] now = col.pathCount == 1 ? col.GetPath(0) : null;
+                reshaped = now == null || now.Length != path.Length ||
+                           now.Where((p, i) => (p - path[i]).sqrMagnitude > 1e-8f).Any();
+            }
+            if (!(moved || redrawn || reshaped)) return false;
+            if (apply)
+            {
+                t.localPosition = new Vector3(own.Offset.x, own.Offset.y, t.localPosition.z);
+                sr.sprite = sprite;
+                if (path != null)
+                {
+                    col.pathCount = 1;
+                    col.SetPath(0, path);
+                }
+            }
             return true;
         }
 

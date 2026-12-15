@@ -771,8 +771,11 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That(s.Heading, Is.EqualTo(0f), s.Id + " faces the keeper");
                         continue;
                     }
+                    // A table seat's station is the sitter's feet; her stool is behind them (SeatBehindFeetMetres).
+                    Vector2? under = StPetersTavern.StoolOf(s);
+                    Assert.That(under.HasValue, Is.True, s.Id + " is a table seat with a stool behind the sitter's feet");
                     Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
-                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
+                                                               Vector2.Distance(p.Offset, under.Value) < 0.01f), Is.True,
                                 s.Id + " sits on a stool");
                 }
                 Transform furniture = go.transform.Find("Furniture");

@@ -122,8 +122,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string id in new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB })
             {
                 StPetersTavern.Seat seat = StPetersTavern.Seats.Single(s => s.Id == id);
+                // The station is her feet; the stool under her seat is behind them.
+                Vector2 stool = StPetersTavern.StoolOf(seat) ?? seat.Offset;
                 Assert.That(StPetersTavern.Furniture.Any(p => p.Name.StartsWith("door table stool") &&
-                                                               Vector2.Distance(p.Offset, seat.Offset) < 0.01f), Is.True,
+                                                               Vector2.Distance(p.Offset, stool) < 0.01f), Is.True,
                             id + " is on one of the door table's stools");
                 bool west = seat.Offset.x < table.Offset.x;
                 Assert.That(seat.Heading, Is.EqualTo(west ? 90f : 270f), id + " faces across the table");
