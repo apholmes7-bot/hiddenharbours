@@ -162,8 +162,9 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (string field in List(Host10, G10 + ".FIELDS"))
             {
                 if (!Host10.EvaluateBool($"Array.isArray({G10}.OPTIONS[{Js(field)}])")) continue;
-                // The rig 10 host also holds the cast's own ramps (CharacterOutfits.CastRamps, e.g. 'drab'),
-                // installed into that host's OPTIONS only and never offered by the rig: they are not rig 10's ids.
+                // Both hosts also hold the cast's own ramps (CharacterOutfits.CastRamps, e.g. 'drab'), installed
+                // into each host's OPTIONS only (after the rig's own ids) and never offered by the rig: they are
+                // not rig 10's ids, and on rig 12 they come after every id compared here.
                 var castOnly = new HashSet<string>(StringComparer.Ordinal);
                 foreach (CharacterOutfits.CastRamp r in CharacterOutfits.CastRamps)
                     if (r.Axis == field) castOnly.Add(r.Key);

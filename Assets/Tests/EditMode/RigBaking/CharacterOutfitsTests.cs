@@ -282,26 +282,31 @@ namespace HiddenHarbours.Tests.RigBaking
                 CollectionAssert.DoesNotContain(cast, o.Key);
         }
 
+        /// <summary>The cast's own ramps (Hector's drab) are installed into the rig 10 and the rig 12 host alike, with the
+        /// same steps from the one definition, and never written into either rig's file.</summary>
         [Test]
         public void CastRamps_PaintInTheHost_AndTheRigFileIsUntouched()
         {
-            using var host = RigScriptHostFactory.Create();
-            CharacterSkinExtractor.Load9(host, CharacterRigKit.Rig10);
-            CharacterSkinExtractor.Load9(host, CharacterRigKit.Rig10); // idempotent
-            string g = CharacterRigKit.Rig10.GlobalName;
-            foreach (CharacterOutfits.CastRamp r in CharacterOutfits.CastRamps)
+            foreach (CharacterRigKit kit in new[] { CharacterRigKit.Rig10, CharacterRigKit.Rig12 })
             {
-                Assert.AreEqual(1, (int)host.EvaluateNumber(
-                    $"{g}.OPTIONS['{r.Axis}'].filter(function(k){{return k==='{r.Key}';}}).length"),
-                    $"{r.Axis} '{r.Key}' is offered once by the host");
-                Assert.AreEqual(string.Join(",", r.Ramp),
-                    host.EvaluateString($"{g}.palettes['{r.Table}']['{r.Key}'].join(',')"), r.Key);
-                CollectionAssert.Contains(CharacterBuilderContractBaker.CastOnly, (r.Axis, r.Key),
-                    $"{r.Axis} '{r.Key}' is the cast's alone; the creator must refuse it");
+                using var host = RigScriptHostFactory.Create();
+                CharacterSkinExtractor.Load9(host, kit);
+                CharacterSkinExtractor.Load9(host, kit); // idempotent
+                string g = kit.GlobalName;
+                foreach (CharacterOutfits.CastRamp r in CharacterOutfits.CastRamps)
+                {
+                    Assert.AreEqual(1, (int)host.EvaluateNumber(
+                        $"{g}.OPTIONS['{r.Axis}'].filter(function(k){{return k==='{r.Key}';}}).length"),
+                        $"{kit}: {r.Axis} '{r.Key}' is offered once by the host");
+                    Assert.AreEqual(string.Join(",", r.Ramp),
+                        host.EvaluateString($"{g}.palettes['{r.Table}']['{r.Key}'].join(',')"), $"{kit}: {r.Key}");
+                    CollectionAssert.Contains(CharacterBuilderContractBaker.CastOnly, (r.Axis, r.Key),
+                        $"{r.Axis} '{r.Key}' is the cast's alone; the creator must refuse it");
+                }
+                StringAssert.DoesNotContain("drab", System.IO.File.ReadAllText(
+                    System.IO.Path.Combine(RigCatalog.RepoRoot, kit.ScriptPath)),
+                    $"{kit}: the cast ramp lives in the host, never in the pinned rig");
             }
-            StringAssert.DoesNotContain("drab", System.IO.File.ReadAllText(
-                System.IO.Path.Combine(RigCatalog.RepoRoot, CharacterRigKit.Rig10.ScriptPath)),
-                "the cast ramp lives in the host, never in the pinned rig");
         }
 
         [Test]

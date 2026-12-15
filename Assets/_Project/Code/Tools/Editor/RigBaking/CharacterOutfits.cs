@@ -191,8 +191,9 @@ namespace HiddenHarbours.Tools.RigBaking
         /// their boats asks for. Then Alban Doucet, the St Peters light keeper, with one accepted difference named in
         /// CharacterOutfitsTests.Rig12ColourExceptions (rig 12 draws the fisher body's stubble, which he wears, in one flat
         /// colour, as for Lionel); he is painted over at run time (red trim, salt hair). Wendell Arsenault (the deck boss
-        /// body's skin and hair ramps) fails the check and stays on rig 10; Hector Bernard wears the cast-only drab, which rig 12's
-        /// host does not install.
+        /// body's skin and hair ramps) fails the check and stays on rig 10.
+        /// Hector Bernard (2026-12-15), the fish buyer at Nine Mile Creek, once the rig 12 host installs the cast's own
+        /// ramps (<see cref="CastRamps"/>: his drab) as the rig 10 host does.
         /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
         public static readonly string[] Rig12VillagerKeys =
@@ -202,6 +203,7 @@ namespace HiddenHarbours.Tools.RigBaking
             "bernadette_pitre", "marguerite_leblanc", "lionel_cormier",
             "monique_landry", "leo_arsenault", "yvette_doiron", "marie_gallant", "ross_macdonald",
             "alban_doucet",
+            "hector_bernard",
         };
 
         static Outfit[] _rig12Villagers;
@@ -280,7 +282,9 @@ namespace HiddenHarbours.Tools.RigBaking
             if (host == null) throw new ArgumentNullException(nameof(host));
             if (kit == null) throw new ArgumentNullException(nameof(kit));
             string g = kit.GlobalName;
-            if (kit == CharacterRigKit.Rig10) InstallCastRamps(host, g);
+            // The cast's own ramps go into every kit the cast is baked from: rig 10, and rig 12 since Hector Bernard
+            // moved there (2026-12-15) in his drab. One definition (CastRamps), the same steps on both rigs.
+            if (kit == CharacterRigKit.Rig10 || kit == CharacterRigKit.Rig12) InstallCastRamps(host, g);
             Outfit[] outfits = kit == CharacterRigKit.Rig12 ? Rig12Villagers : All;
             foreach (Outfit o in outfits)
             {

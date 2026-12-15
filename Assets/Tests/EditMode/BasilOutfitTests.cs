@@ -68,7 +68,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("char_build.hector_bernard", hector.Build.Id);
             Assert.AreEqual("hector_bernard", hector.Build.Preset);
             Assert.IsNotNull(hector.Build.Visual?.Skin, "Hector's visual def links no skin");
-            Assert.AreEqual("charskin.hector_bernard", hector.Build.Visual.Skin.Id);
+            // Hector moved to rig 12 (2026-12-15): his visual names his own outfit's rig 12 skin, and the rig 10 skin
+            // he wore until then stays in place.
+            Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, "hector_bernard"), hector.Build.Visual.Skin.Id);
+            Assert.AreEqual("hector_bernard", hector.Build.Visual.Skin.Preset);
+            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CharacterSkinDef>("Assets/_Project/Data/Characters/Skin/hector_bernard.asset"),
+                "Hector's rig 10 skin is gone");
             Assert.AreNotEqual("charskin.skipper", hector.Build.Visual.Skin.Id);
             Assert.AreNotEqual("charskin.basil", hector.Build.Visual.Skin.Id);
         }
