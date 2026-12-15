@@ -1,19 +1,21 @@
 #!/usr/bin/env node
-/* The tavern add-on's checker. Loads rig 12 the way the bake does (plain scripts, in order: characterIsoRig12.js, then
-   Art/characterIsoRig12.tavern.js, then characterIsoRig12.poses.js), plus Art/tavernProps.js for the hand props, runs the add-on's
-   gates and rig 12's own checks with the add-on loaded, compares the gameplay sidecars and the proof sheets with what the rig makes
-   now, and (with --write) writes them.
+/* The tavern add-ons' checker. Loads rig 12 the way the bake does (plain scripts, in order: characterIsoRig12.js, then
+   Art/characterIsoRig12.tavern.js, then Art/characterIsoRig12.tavernHold.js (the closed hold, built on the tavern add-on), then
+   characterIsoRig12.poses.js), plus Art/tavernProps.js for the hand props, runs the add-ons' gates and rig 12's own checks with both
+   loaded, compares the gameplay sidecars and the proof sheets with what the rig makes now, and (with --write) writes them.
 
      node docs/art/rigs/character/rig12-tavern-clips/tools/check.cjs           every gate, the ten core bodies (a few minutes)
      node docs/art/rigs/character/rig12-tavern-clips/tools/check.cjs --quick   the same gates on the Fisher alone, no sheets
      node docs/art/rigs/character/rig12-tavern-clips/tools/check.cjs --write   also rewrite the sidecars, the sheets and SHA256SUMS.txt
 
    Gates:
-     order      loaded after the pose library, the add-on refuses (throws) instead of half-installing.
-     tables     every tavern clip is in clipNames() with its CLIPS frames, ms and one-shot flag, mount 'free'; rig 12's own table
-                entries are exactly its frozen ANIMS_SHIPPED string; the only additions are the tavern clips.
-     untouched  every one of rig 12's own clips exports byte for byte the same with and without the add-on (clip() JSON), and
-                idle f0 renders the same pixels at every dir.
+     order      loaded after the pose library, either add-on refuses (throws) instead of half-installing; the hold refuses without
+                the tavern add-on.
+     tables     every tavern and hold clip is in clipNames() with its CLIPS frames, ms and one-shot flag, mount 'free'; rig 12's own
+                table entries are exactly its frozen ANIMS_SHIPPED string; the only additions are the two add-ons' clips.
+     untouched  every one of rig 12's own clips exports byte for byte the same with and without the add-ons (clip() JSON), and
+                idle f0 renders the same pixels at every dir; every tavern clip exports, and pins every frame, the same with and
+                without the hold add-on (the game takes the tavern add-on alone).
      props      TUNABLES.props (the sizes the poses use) agree with tavernProps.js; every piece a clip names exists there; every
                 piece a frame draws is one its clip names; no prop is keylined.
      bodies     every clip poses on every core body it is made for; a clip is left off a body only by TUNABLES.notFor (by age).
@@ -39,10 +41,10 @@
      pair       the closed hold, as the game draws it (two sprites, each on its own spot): on every frame of every hold loop and of every
                 step-in and step-out frame with the hands in hold, the lead's and the follow's joined palms are one place (within a pixel,
                 PX_M) for every pair of bodies the clips are made for; the follow's spot is whole pixels from the lead's at the facing each
-                hold is made for (TUNABLES.dance.hold.place); and for the couples the game dances (PAIRS: the core bodies under them) the
+                hold is made for (the hold add-on's TUNABLES.hold.place); and for the couples the game dances (PAIRS: the core bodies under them) the
                 southern sprite drawn over the other is the better order on every frame, measured against one picture of both in one depth
                 buffer (the wrong pixels are reported).
-     sidecar    gameplay/*.json are what the rig prints now.
+     sidecar    gameplay/*.json are what the rig prints now: the tavern add-on's (*.tavern.*) and the hold's (*.tavernHold.*) apart.
      sheet      previews/*.png and previews/*.gif are what the rig draws now (not with --quick); the pair strips (the step-in, the loop and
                 the step-out, the two sprites on their spots, 1x and 3x) and a pair GIF for each of PAIRS.
      sums       SHA256SUMS.txt is the kit's files as they are. */
@@ -51,7 +53,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path'), zlib = req
 const KIT = path.resolve(__dirname, '..'), CHAR = path.resolve(KIT, '..'), REPO = path.resolve(CHAR, '../../../..');
 const R12 = path.join(CHAR, 'rig12', 'Art');
 const RIG = path.join(R12, 'characterIsoRig12.js'), POSES = path.join(R12, 'characterIsoRig12.poses.js'), CHECKS = path.join(R12, 'characterIsoRig12.checks.js');
-const TAV = path.join(KIT, 'Art', 'characterIsoRig12.tavern.js'), PROPS = path.join(KIT, 'Art', 'tavernProps.js');
+const TAV = path.join(KIT, 'Art', 'characterIsoRig12.tavern.js'), HOLDJS = path.join(KIT, 'Art', 'characterIsoRig12.tavernHold.js'), PROPS = path.join(KIT, 'Art', 'tavernProps.js');
 const KITJS = require(path.join(CHAR, 'rig12', 'tools', 'kit.js'));
 const GAME = path.join(KIT, 'gameplay'), PREV = path.join(KIT, 'previews');
 const WRITE = process.argv.includes('--write'), QUICK = process.argv.includes('--quick');
@@ -68,27 +70,30 @@ function load(files) { const ctx = vm.createContext({ console }); for (const f o
 let fails = 0; const ok = (name, cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + name.padEnd(10) + (msg ? ' ' + msg : '')); if (!cond) fails++; };
 const note = (msg) => console.log('     ' + msg);
 
-const A = load([RIG, TAV, POSES, CHECKS, PROPS]), C = A.CharacterIso12, T = C.TAVERN, TP = A.TavernProps;
-const BARE = load([RIG, POSES]), C0 = BARE.CharacterIso12;
+const A = load([RIG, TAV, HOLDJS, POSES, CHECKS, PROPS]), C = A.CharacterIso12, T = C.TAVERN, TH = C.TAVERN_HOLD, TP = A.TavernProps;
+const BARE = load([RIG, POSES]), C0 = BARE.CharacterIso12, C1 = load([RIG, TAV, POSES]).CharacterIso12;
+/* a clip's row, its fit to a body and its reason for leaving one out, from whichever add-on it is in */
+const ownerOf = (n) => (T.CLIPS[n] ? T : TH), row = (n) => ownerOf(n).CLIPS[n], fitsOf = (n, b) => ownerOf(n).fits(n, b), notForOf = (n) => ownerOf(n).TUNABLES.notFor[row(n).notFor];
 const CORE = ['fisher', 'skipper', 'hand', 'deckboss', 'cutter', 'packer', 'nan', 'ginny', 'boy', 'girl'];
 const BUILDS = QUICK ? ['fisher'] : CORE;
 const GATE = C.TOL ? C.TOL.gate_m : 1e-6, sk = C.checkHelpers.skin, maxDelta = C.checkHelpers.maxDelta, PX_M = 1 / C.PX;
-const CLIPS = T.clips, r4 = (v) => v.map((x) => +x.toFixed(4)), round = (o) => JSON.parse(JSON.stringify(o, (k, v) => typeof v === 'number' ? +v.toFixed(5) : v));
+const CLIPS = T.clips.concat(TH.clips), r4 = (v) => v.map((x) => +x.toFixed(4)), round = (o) => JSON.parse(JSON.stringify(o, (k, v) => typeof v === 'number' ? +v.toFixed(5) : v));
 const fkp = (W, p) => { const R = W.R; return [W.p[0] + R[0] * p[0] + R[1] * p[1] + R[2] * p[2], W.p[1] + R[3] * p[0] + R[4] * p[1] + R[5] * p[2], W.p[2] + R[6] * p[0] + R[7] * p[1] + R[8] * p[2]]; };
 
 // ---- order --------------------------------------------------------------------------------------------------------
-{ let threw = false; try { load([RIG, POSES, TAV]); } catch (e) { threw = /BEFORE/.test(String(e && e.message)); }
-  ok('order', threw, 'rig, tavern, poses; tavern after poses throws'); }
+{ const throws = (files, re) => { try { load(files); } catch (e) { return re.test(String(e && e.message)); } return false; };
+  const late = throws([RIG, POSES, TAV], /BEFORE/), lateHold = throws([RIG, TAV, POSES, HOLDJS], /BEFORE/), alone = throws([RIG, HOLDJS, POSES], /tavern\.js/);
+  ok('order', late && lateHold && alone, 'rig, tavern, hold, poses; tavern after poses throws: ' + late + '; hold after poses throws: ' + lateHold + '; hold without the tavern throws: ' + alone); }
 
 // ---- tables -------------------------------------------------------------------------------------------------------
 {
   const names = C.clipNames(), bad = [];
-  for (const n of CLIPS) { const a = C.ANIMS[n], c = T.CLIPS[n]; if (names.indexOf(n) < 0 || !a || a.frames !== c.frames || a.ms !== c.ms || !!a.oneShot !== !!c.oneShot || a.settle || C.ANIM_MOUNT[n] !== 'free') bad.push(n); }
+  for (const n of CLIPS) { const a = C.ANIMS[n], c = row(n); if (names.indexOf(n) < 0 || !a || a.frames !== c.frames || a.ms !== c.ms || !!a.oneShot !== !!c.oneShot || a.settle || C.ANIM_MOUNT[n] !== 'free') bad.push(n); }
   const shipped = C.ANIMS_SHIPPED.split(' '), mine = new Set(CLIPS); let drift = 0;
   for (let i = 0; i < shipped.length; i += 2) { const n = shipped[i], m = /^(\d+)\/(\d+)(!?)(s?)$/.exec(shipped[i + 1]), a = C.ANIMS[n];
     if (!m || !a || a.frames !== +m[1] || a.ms !== +m[2] || !!a.oneShot !== !!m[3] || !!a.settle !== !!m[4]) drift++; }
   const extra = Object.keys(C.ANIMS).filter((n) => shipped.indexOf(n) < 0 || shipped.indexOf(n) % 2), onlyMine = extra.every((n) => mine.has(n)) && extra.length === mine.size;
-  ok('tables', bad.length === 0 && drift === 0 && onlyMine, CLIPS.length + ' clips, mount free; rig 12 entries off the shipped string: ' + drift + '; additions: ' + extra.length + (bad.length ? '; bad: ' + bad.join(' ') : ''));
+  ok('tables', bad.length === 0 && drift === 0 && onlyMine, T.clips.length + ' tavern + ' + TH.clips.length + ' hold clips, mount free; rig 12 entries off the shipped string: ' + drift + '; additions: ' + extra.length + (bad.length ? '; bad: ' + bad.join(' ') : ''));
 }
 
 // ---- untouched ----------------------------------------------------------------------------------------------------
@@ -97,7 +102,11 @@ const fkp = (W, p) => { const R = W.R; return [W.p[0] + R[0] * p[0] + R[1] * p[1
   for (const b of BUILDS) for (const name of C0.clipNames()) { n++; if (JSON.stringify(C.clip(name, b)) !== JSON.stringify(C0.clip(name, b))) { diff++; where.push(b + ':' + name); } }
   let px = 0; for (let d = 0; d < 8; d++) { const a = C.render({ build: 'fisher', clip: 'idle', frame: 0, dir: d }).rgba, b = C0.render({ build: 'fisher', clip: 'idle', frame: 0, dir: d }).rgba;
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { px++; break; } }
-  ok('untouched', diff === 0 && px === 0, n + ' clip exports compared (' + BUILDS.length + ' builds), ' + diff + ' differ; idle f0 renders differing: ' + px + (where.length ? ' (' + where.slice(0, 4).join(', ') + ')' : ''));
+  let tdiff = 0, tn = 0; const pinsOf = (CC, name, b) => { const B = CC.buildOf(b); return JSON.stringify([...Array(CC.ANIMS[name].frames).keys()].map((k) => CC.pinsOf(CC.evalClip(name, CC.uOf(name, k), B)))); };
+  for (const b of BUILDS) for (const name of C1.TAVERN.clips) { tn++; if (JSON.stringify(C.clip(name, b)) !== JSON.stringify(C1.clip(name, b)) || pinsOf(C, name, b) !== pinsOf(C1, name, b)) { tdiff++; where.push(b + ':' + name + ' (hold)'); } }
+  const sameTables = JSON.stringify(C1.TAVERN.clips) === JSON.stringify(T.clips) && C1.clipNames().every((x) => C.clipNames().indexOf(x) >= 0);
+  ok('untouched', diff === 0 && px === 0 && tdiff === 0 && sameTables, n + ' clip exports compared (' + BUILDS.length + ' builds), ' + diff + ' differ; idle f0 renders differing: ' + px +
+    '; tavern clips with and without the hold add-on: ' + tn + ' compared, ' + tdiff + ' differ' + (where.length ? ' (' + where.slice(0, 4).join(', ') + ')' : ''));
 }
 
 // ---- props --------------------------------------------------------------------------------------------------------
@@ -106,7 +115,7 @@ const fkp = (W, p) => { const R = W.R; return [W.p[0] + R[0] * p[0] + R[1] * p[1
   const want = (piece, key) => { if (piece === 'guitar' && key === 'top') return D.guitar.deep[1]; if (piece === 'whistle' && key === 'gripL') return TP.held.anchors('whistle').gripL[1];
     if (piece === 'glass' || piece === 'pint') return D[piece][key]; return D[piece] ? D[piece][key] : undefined; };
   for (const piece of Object.keys(P)) for (const key of Object.keys(P[piece])) if (JSON.stringify(P[piece][key]) !== JSON.stringify(want(piece, key))) off.push(piece + '.' + key);
-  const missing = []; for (const n of CLIPS) for (const v of T.CLIPS[n].props) if (!TP.has(v)) missing.push(n + ':' + v);
+  const missing = []; for (const n of CLIPS) for (const v of row(n).props) if (!TP.has(v)) missing.push(n + ':' + v);
   const keyed = TP.ORDER.filter((v) => TP.held.keyline(v) !== false), mats = TP.ORDER.filter((v) => TP.held.faces(v).some((f) => !TP.MATS[f.mat]));
   ok('props', !off.length && !missing.length && !keyed.length && !mats.length, TP.ORDER.length + ' pieces (tavernProps.js ' + TP.VERSION + '); sizes off: ' + (off.join(' ') || 'none') +
     '; unknown pieces: ' + (missing.join(' ') || 'none') + '; keylined: ' + (keyed.join(' ') || 'none') + '; faces without a material: ' + (mats.join(' ') || 'none'));
@@ -123,18 +132,18 @@ function paintWithProps(S, B, P, dir) { const cam = C.camOf({ dir }), faces = C.
 const G = { bodies: [], loops: { worst: 0, at: '', faces: 0, props: 0, beat: 0 }, ends: { worst: 0, at: '', faces: 0, props: 0, propsAt: [] }, planted: { worst: 0, at: '', over: 0 },
   reach: { worst: 0, at: '', over: 0, ik: 0, ikAt: '', ikOver: 0 }, travel: { over: 0, rows: [] }, cell: { spare: 99, at: '', out: 0, propOut: [] }, materials: { over: 0, rows: [] },
   surface: 0, drawn: [] };
-const sidecars = {};
+const sidecars = {}, holdSidecars = {};
 const BASE_ERR = {};
 const errOf = (S) => S.err || {};
 for (const b of BUILDS) {
   const B = C.buildOf(b), kk = C.kOf(B.D), travelGate = 0.35 * Math.max(1, kk.a, kk.l, kk.x), parts = partsOf(B), age = B.b.age;
   const bodySlots = KITJS.materialsOf(C, b, SLOTS).slots;
   for (const base of ['idle', 'sitIdle']) BASE_ERR[b + ':' + base] = errOf(C.evalClip(base, 0, B));
-  const side = { build: b, age, bodySlots, clips: {} };
+  const side = { build: b, age, bodySlots, clips: {} }, hside = { build: b, age, bodySlots, clips: {} };
   let worstMove = 0, moveAt = '', worstSlots = bodySlots;
   for (const n of CLIPS) {
-    const c = T.CLIPS[n], a = C.ANIMS[n];
-    if (!T.fits(n, b)) { const why = T.TUNABLES.notFor[c.notFor]; G.bodies.push({ b, n, ok: why.ages.indexOf(age) >= 0, why: c.notFor }); continue; }
+    const c = row(n), a = C.ANIMS[n];
+    if (!fitsOf(n, b)) { const why = notForOf(n); G.bodies.push({ b, n, ok: why.ages.indexOf(age) >= 0, why: c.notFor }); continue; }
     const fr = [], frames = [];
     for (let k = 0; k < a.frames; k++) { const u = C.uOf(n, k), S = C.evalClip(n, u, B), P = C.pinsOf(S); fr.push({ S, P, V: sk(B, S.W) }); }
     // planted, reach, travel, drawn pieces
@@ -163,7 +172,7 @@ for (const b of BUILDS) {
       if (JSON.stringify(fr[0].S.I.face) !== JSON.stringify(e0.face) || JSON.stringify(last.S.I.face) !== JSON.stringify(e1.face)) G.ends.faces++;
       /* the pieces across a seam with a tavern clip: the same pieces in the same hands, places and attitudes; nothing in hand at the idle end */
       const seam = (P) => JSON.stringify(P.tavern.props.map((x) => ({ piece: x.piece, hand: x.hand, held: x.held, p: r4(x.p), R: x.R.map((v) => +v.toFixed(4)) })));
-      const clipOf = (e) => /^(\w+) f0/.exec(e)[1], tav = c.ends.map((e) => !!T.CLIPS[clipOf(e)]);
+      const clipOf = (e) => /^(\w+) f0/.exec(e)[1], tav = c.ends.map((e) => !!row(clipOf(e)));
       c.ends.forEach((e, i) => { const f = i ? last : fr[0];
         if (tav[i] ? seam(C.pinsOf(C.evalClip(clipOf(e), 0, B))) !== seam(f.P) : tav[1 - i] && f.P.tavern.props.some((x) => x.hand)) { G.ends.props++; G.ends.propsAt.push(b + ' ' + n + ' ' + (i ? 'last' : 'f0')); } }); }
     // cell and materials
@@ -179,16 +188,16 @@ for (const b of BUILDS) {
     const tav = fr.map((f, k) => { const t = Object.assign({}, f.P.tavern); delete t.surface;
       return round(Object.assign({ frame: k, u: +C.uOf(n, k).toFixed(6) }, t, { handL: r4(f.P.handL), handR: r4(f.P.handR) })); });
     const contactFrames = { L: [], R: [] }; tav.forEach((f) => { for (const s of ['L', 'R']) if (f.contact && f.contact[s]) contactFrames[s].push(f.frame); });
-    side.clips[n] = { anim: n, group: c.group, base: c.base, loop: !c.oneShot, frames: a.frames, ms: a.ms, seconds: +(a.frames * a.ms / 1000).toFixed(3), beatsPerLoop: c.beats || null,
+    (T.CLIPS[n] ? side : hside).clips[n] = { anim: n, group: c.group, base: c.base, loop: !c.oneShot, frames: a.frames, ms: a.ms, seconds: +(a.frames * a.ms / 1000).toFixed(3), beatsPerLoop: c.beats || null,
       props: c.props, ends: c.ends || null, handoff: fr[0].S.I.meta.handoff || null, surface: round(fr[0].P.tavern.surface || null), contactFrames, frames: tav };
   }
   if (worstMove > travelGate) G.travel.over++; G.travel.rows.push(b.padEnd(9) + worstMove.toFixed(3) + ' m (gate ' + travelGate.toFixed(3) + ', ' + moveAt + ')');
   if (worstSlots > SLOTS) G.materials.over++; G.materials.rows.push(b + ' ' + bodySlots + ' body + props = ' + worstSlots);
-  sidecars[b] = side;
+  sidecars[b] = side; holdSidecars[b] = hside;
 }
 { const ex = G.bodies.filter((x) => !x.ok), left = G.bodies.filter((x) => x.ok), per = {}; for (const x of left) (per[x.n] = per[x.n] || []).push(x.b);
   ok('bodies', ex.length === 0, BUILDS.length + ' bodies x ' + CLIPS.length + ' clips; left off by age: ' + (Object.keys(per).map((n) => n + ' (' + per[n].join(', ') + ')').join('; ') || 'none'));
-  for (const k of Object.keys(T.TUNABLES.notFor)) note('notFor ' + k + ': ' + T.TUNABLES.notFor[k].why); }
+  for (const X of [T, TH]) for (const k of Object.keys(X.TUNABLES.notFor)) note('notFor ' + k + ': ' + X.TUNABLES.notFor[k].why); }
 ok('loops', G.loops.worst < GATE && !G.loops.faces && !G.loops.props && !G.loops.beat, 'worst wrap ' + G.loops.worst.toFixed(7) + ' m' + (G.loops.at ? ' (' + G.loops.at + ')' : '') + ', gate ' + GATE + '; faces off: ' + G.loops.faces + '; props off: ' + G.loops.props + '; beat pins off: ' + G.loops.beat);
 ok('ends', G.ends.worst < GATE && !G.ends.faces && !G.ends.props, 'worst skinned vertex ' + G.ends.worst.toFixed(7) + ' m' + (G.ends.at ? ' (' + G.ends.at + ')' : '') + ', gate ' + GATE + '; faces off: ' + G.ends.faces +
   '; pieces off at a seam with a tavern clip: ' + G.ends.props + (G.ends.propsAt.length ? ' (' + G.ends.propsAt.slice(0, 4).join(', ') + ')' : ''));
@@ -207,13 +216,13 @@ ok('materials', !G.materials.over, 'tone slots, body + the props one frame draws
      the Fisher, and a child's foot does not reach the floor from it. The seated tavern clips sit on that same seat, so the same rule
      holds for them, and only them: on a small body a 'contacts' row that fails only on seated tavern clips, with no skate and no sole
      below the ground, passes here, and 'reach' above still holds each of those clips to its sitIdle base within IK_SLACK_M. Rig 12's
-     checks also pose every tavern clip on every body, the ones the add-on leaves off that body by age (TUNABLES.notFor: the hold on a
+     checks also pose every added clip on every body, the ones an add-on leaves off that body by age (TUNABLES.notFor: the hold on a
      child) included; a row failing on those is not that body's either. */
   const small = (b) => { const k = C.kOf(C.buildOf(b).D); return Math.min(k.a, k.l) < 0.97; };
   const bad = [], seatRule = []; let n = 0;
   for (const b of BUILDS) { const rows = C.runChecks(b); n += rows.length;
     for (const r of rows) { if (!r.gate || r.pass || r.id === 'timing') continue;
-      if (r.id === 'contacts' && small(b)) { const offs = (r.rows || []).filter((x) => !x.ok), seated = offs.length > 0 && offs.every((x) => T.CLIPS[x.label] && (T.CLIPS[x.label].base === 'seat' || !T.fits(x.label, b)));
+      if (r.id === 'contacts' && small(b)) { const offs = (r.rows || []).filter((x) => !x.ok), seated = offs.length > 0 && offs.every((x) => row(x.label) && (row(x.label).base === 'seat' || !fitsOf(x.label, b)));
         const sk8 = /clip speed: ([\d.]+) mm/.exec(r.detail || ''), low = /below z = 0 on grounded clips: ([\d.]+) mm/.exec(r.detail || '');
         if (seated && sk8 && +sk8[1] <= 2 && low && +low[1] <= 3) { seatRule.push(b + ': ' + offs.map((x) => x.label + ' ' + x.value).join(', ')); continue; } }
       bad.push(b + ':' + r.id + ' ' + r.value); } }
@@ -232,13 +241,13 @@ function pairOwners(lc, fc, bl, bf, k, dir, off) { const cam = Object.assign({},
   const one = (fs) => C.paint(fs, cam, mats, {}).face, a = one(sets[0]), b = one(sets[1]), j = one(sets[0].concat(sets[1])), n0 = sets[0].length;
   let lFront = 0, fFront = 0; for (let i = 0; i < PW * PH; i++) if (a[i] >= 0 && b[i] >= 0) { const w = j[i] < n0 ? 1 : 2; if (w !== 1) lFront++; if (w !== 2) fFront++; }
   return { lFront, fFront }; }
-const HOLD = T.hold;
+const HOLD = TH;
 {
   const off = { normal: HOLD.offset_m, mirrored: HOLD.mirroredOffset_m }, bad = [], rows = [];
   let worst = 0, worstAt = '', n = 0;
-  for (const side of ['normal', 'mirrored']) { const cl = HOLD.clips[side], J = HOLD.joined[side], o = off[side];
+  for (const side of ['normal', 'mirrored']) { const cl = HOLD.sides[side], J = HOLD.joined[side], o = off[side];
     for (let i = 0; i < cl.length; i += 2) { const lc = cl[i], fc = cl[i + 1];
-      for (const bl of BUILDS) for (const bf of BUILDS) { const A = sidecars[bl].clips[lc], B = sidecars[bf].clips[fc]; if (!A || !B) continue;
+      for (const bl of BUILDS) for (const bf of BUILDS) { const A = holdSidecars[bl].clips[lc], B = holdSidecars[bf].clips[fc]; if (!A || !B) continue;
         A.frames.forEach((fa, k) => { const fb = B.frames[k]; if (!fa.contact || !fa.contact[J.lead] || !fb.contact || !fb.contact[J.follow]) return; n++;
           const p = fa['hand' + J.lead], q = fb['hand' + J.follow], d = Math.hypot(p[0] - (o[0] - q[0]), p[1] - (o[1] - q[1]), p[2] - q[2]);
           if (d > worst) { worst = d; worstAt = bl + ' ' + lc + ' with ' + bf + ' f' + k; } if (d > PX_M) bad.push(bl + '+' + bf + ' ' + lc + ' f' + k); }); } } }
@@ -246,7 +255,7 @@ const HOLD = T.hold;
   /* the couples, as the game draws them: the southern sprite over the other, against one picture of both */
   let orderBad = 0;
   for (const pr of PAIRS) { if (BUILDS.indexOf(pr.lead) < 0 || BUILDS.indexOf(pr.follow) < 0) continue; const m = HOLD.made[pr.side], dir = Math.round(m.leadFacing_deg / 45) % 8;
-    for (const [lc, fc] of [[0, 1], [2, 3], [4, 5]].map(([x, y]) => [HOLD.clips[pr.side][x], HOLD.clips[pr.side][y]])) { let sum = 0, top = 0; const nf = C.ANIMS[lc].frames;
+    for (const [lc, fc] of [[0, 1], [2, 3], [4, 5]].map(([x, y]) => [HOLD.sides[pr.side][x], HOLD.sides[pr.side][y]])) { let sum = 0, top = 0; const nf = C.ANIMS[lc].frames;
       for (let k = 0; k < nf; k++) { const w = pairOwners(lc, fc, pr.lead, pr.follow, k, dir, off[pr.side]), mine = m.front === 'follow' ? w.fFront : w.lFront, other = m.front === 'follow' ? w.lFront : w.fFront;
         if (mine > other) orderBad++; sum += mine; top = Math.max(top, mine); }
       rows.push(pr.lead + ' leads ' + pr.follow + ', ' + lc + ' at ' + C.order[dir] + ' (' + m.front + ' in front): wrong pixels a frame ' + (sum / nf).toFixed(1) + ' mean, ' + top + ' worst'); } }
@@ -258,27 +267,44 @@ const HOLD = T.hold;
 
 // ---- sidecars ------------------------------------------------------------------------------------------------------
 const SIDE = (b) => path.join(GAME, 'characterIsoRig12.' + b + '.tavern.gameplay.json'), INDEX = path.join(GAME, 'characterIsoRig12.tavern.clips.json');
+const HSIDE = (b) => path.join(GAME, 'characterIsoRig12.' + b + '.tavernHold.gameplay.json'), HINDEX = path.join(GAME, 'characterIsoRig12.tavernHold.clips.json');
 {
   const head = { schema: 'character-gameplay-addon@1', rig: 'characterIsoRig12.js', revision: C.revision, addOn: 'characterIsoRig12.tavern.js', exportSymbol: 'CharacterIso12.TAVERN', version: T.VERSION,
     derivedFromRigSha256: sha(TAV), propsSha256: sha(PROPS), baseRigSha256: { [rel(RIG)]: sha(RIG), [rel(POSES)]: sha(POSES) }, loadOrder: [rel(RIG), rel(TAV), rel(POSES)], units: 'metres',
     frame: { origin: 'the cell pivot on the ground under the figure', axes: '+x right, +y forward (facing), +z up', scale_px_per_m: C.PX, cell: [C.W, C.H], pivot: [C.pivot.x, C.pivot.y], elev_deg: C.ELEV, dirs: 8, order: C.order, dir0: 'facing +y (N); 45 deg steps clockwise' },
     authoring: 'Written by ' + rel(path.join(KIT, 'tools', 'check.cjs')) + ' --write from the add-on and rig 12 as loaded by the bake. Do not hand-edit: re-generate.' };
+  /* the hold's: its own add-on, built on the tavern's (loaded after it) */
+  const hhead = Object.assign({}, head, { addOn: 'characterIsoRig12.tavernHold.js', exportSymbol: 'CharacterIso12.TAVERN_HOLD', version: TH.VERSION, derivedFromRigSha256: sha(HOLDJS),
+    loadOrder: [rel(RIG), rel(TAV), rel(HOLDJS), rel(POSES)], authoring: 'Written by ' + rel(path.join(KIT, 'tools', 'check.cjs')) + ' --write from the add-ons and rig 12 as loaded by the bake. Do not hand-edit: re-generate.',
+    builtOn: { addOn: 'characterIsoRig12.tavern.js', exportSymbol: 'CharacterIso12.TAVERN', version: T.VERSION, sha256: sha(TAV) } });
+  delete hhead.propsSha256;
   const texts = {};
   for (const b of BUILDS) texts[SIDE(b)] = JSON.stringify(Object.assign({}, head, { build: b, age: sidecars[b].age, bodySlots: sidecars[b].bodySlots,
     perFrame: 'frames[k]: pins.tavern on frame k (props: the pieces drawn, { piece, hand, held, p, R } with p the grip point and R its attitude, 3 x 3 row-major, figure frame; contact: the hands on something; door, beat, bellows, tap, feet, partner as the clip has them; miss_m: each targeted palm\'s distance from its target), and handL / handR, the solved palms',
     clips: sidecars[b].clips })) + '\n';
-  const exclusions = {}; for (const n of CLIPS) { const c = T.CLIPS[n]; if (c.notFor) exclusions[n] = { ages: T.TUNABLES.notFor[c.notFor].ages, builds: CORE.filter((b) => !T.fits(n, b)), why: T.TUNABLES.notFor[c.notFor].why }; }
-  const clips = {}; for (const n of CLIPS) { const c = T.CLIPS[n]; clips[n] = Object.assign({ loop: !c.oneShot, seconds: +(c.frames * c.ms / 1000).toFixed(3) }, c, { notFor: c.notFor ? exclusions[n] : null }); }
+  for (const b of BUILDS) texts[HSIDE(b)] = JSON.stringify(Object.assign({}, hhead, { build: b, age: holdSidecars[b].age, bodySlots: holdSidecars[b].bodySlots,
+    perFrame: 'frames[k]: pins.tavern on frame k (contact: the hands on the partner; beat, feet, turn_deg and partner as the clip has them; miss_m: each targeted palm\'s distance from its target), and handL / handR, the solved palms. A body the hold is not made for has no clips.',
+    clips: holdSidecars[b].clips })) + '\n';
+  const table = (X) => { const exclusions = {}, clips = {};
+    for (const n of X.clips) { const c = X.CLIPS[n]; if (c.notFor) exclusions[n] = { ages: X.TUNABLES.notFor[c.notFor].ages, builds: CORE.filter((b) => !X.fits(n, b)), why: X.TUNABLES.notFor[c.notFor].why }; }
+    for (const n of X.clips) { const c = X.CLIPS[n]; clips[n] = Object.assign({ loop: !c.oneShot, seconds: +(c.frames * c.ms / 1000).toFixed(3) }, c, { notFor: c.notFor ? exclusions[n] : null }); }
+    return { exclusions, clips }; };
+  const tempo = Object.assign({}, T.TUNABLES.tempo, { beatsPerLoop: T.BEAT_FRAMES / T.TUNABLES.tempo.framesPerBeat, frameMs: T.BEAT_MS, loopFrames: T.BEAT_FRAMES,
+      clock: 'Drive the band, dance and clap loops from the music: frame = floor((beatsSinceDownbeat mod beatsPerLoop) x framesPerBeat). frameMs (' + T.BEAT_MS + ') is the nearest whole millisecond to the beat\'s quarter (' + (60000 / T.TUNABLES.tempo.bpm / T.TUNABLES.tempo.framesPerBeat).toFixed(3) + ' ms); played by ms alone the loop drifts ' + ((60000 / T.TUNABLES.tempo.bpm * 6 - T.BEAT_MS * T.BEAT_FRAMES)).toFixed(1) + ' ms a loop.' });
+  const tav = table(T), hold = table(TH);
   texts[INDEX] = JSON.stringify(Object.assign({}, head, {
-    tempo: Object.assign({}, T.TUNABLES.tempo, { beatsPerLoop: T.BEAT_FRAMES / T.TUNABLES.tempo.framesPerBeat, frameMs: T.BEAT_MS, loopFrames: T.BEAT_FRAMES,
-      clock: 'Drive the band, dance and clap loops from the music: frame = floor((beatsSinceDownbeat mod beatsPerLoop) x framesPerBeat). frameMs (' + T.BEAT_MS + ') is the nearest whole millisecond to the beat\'s quarter (' + (60000 / T.TUNABLES.tempo.bpm / T.TUNABLES.tempo.framesPerBeat).toFixed(3) + ' ms); played by ms alone the loop drifts ' + ((60000 / T.TUNABLES.tempo.bpm * 6 - T.BEAT_MS * T.BEAT_FRAMES)).toFixed(1) + ' ms a loop.' }),
+    tempo,
     room: T.TUNABLES.room, door: T.TUNABLES.door, bar: { customer: T.TUNABLES.barSide, keeper: T.TUNABLES.keeper }, seat: { sitIdleSeatZ: T.TUNABLES.room.sitSeat, liftFor: T.TUNABLES.room.seats.map((z) => ({ seatZ: z, lift_m: +(z - T.TUNABLES.room.sitSeat).toFixed(3), lift_px: Math.round((z - T.TUNABLES.room.sitSeat) * C.PX) })) },
+    bodies: { core: CORE, exclusions: tav.exclusions }, props: { file: rel(PROPS), version: TP.VERSION, pieces: TP.ORDER, dims: TP.DIMS, anchors: Object.fromEntries(TP.ORDER.map((v) => [v, TP.held.anchors(v)])) },
+    clips: tav.clips })) + '\n';
+  texts[HINDEX] = JSON.stringify(Object.assign({}, hhead, {
+    tempo,
     hold: { offset_m: HOLD.offset_m, mirroredOffset_m: HOLD.mirroredOffset_m, frame: 'the follow\'s pivot from the lead\'s in the lead\'s own frame (x right, y ahead), metres; the follow faces the other way',
-      made: HOLD.made, clips: HOLD.clips, joinedHands: HOLD.joined,
+      made: HOLD.made, sides: HOLD.sides, joinedHands: HOLD.joined,
       place: 'the lead on his spot facing leadFacing_deg, the follow on hers facing followFacing_deg; her spot is the lead\'s plus world (x east, y north at the ground\'s depth scale, the units OffsetFromStation is in), which is px on the screen (x right, y down) and ground_m on the floor (east, north). front: the dancer whose sprite draws over the other\'s on every frame (the southern one: a sort by spot does it)',
-      timing: 'danceHoldIn*: one bar (' + HOLD.barFrames + ' frames at frameMs); start it on loop frame ' + HOLD.barFrames + ' (the second bar\'s downbeat) so its frame k plays on loop frame ' + HOLD.barFrames + ' + k and the loop takes over on its frame 0 at the next downbeat (the step-in\'s last frame is the loop\'s frame 0). danceHoldOut*: one bar, started on loop frame 0 in place of the loop; it ends on idle f0. Both partners start together.' },
-    bodies: { core: CORE, exclusions }, props: { file: rel(PROPS), version: TP.VERSION, pieces: TP.ORDER, dims: TP.DIMS, anchors: Object.fromEntries(TP.ORDER.map((v) => [v, TP.held.anchors(v)])) },
-    clips })) + '\n';
+      timing: 'danceHoldIn*: one bar (' + HOLD.BAR_FRAMES + ' frames at frameMs); start it on loop frame ' + HOLD.BAR_FRAMES + ' (the second bar\'s downbeat) so its frame k plays on loop frame ' + HOLD.BAR_FRAMES + ' + k and the loop takes over on its frame 0 at the next downbeat (the step-in\'s last frame is the loop\'s frame 0). danceHoldOut*: one bar, started on loop frame 0 in place of the loop; it ends on idle f0. Both partners start together.' },
+    bodies: { core: CORE, exclusions: hold.exclusions },
+    clips: hold.clips })) + '\n';
   let off = 0;
   for (const [f, t] of Object.entries(texts)) { if (WRITE) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); } if (!fs.existsSync(f) || read(f) !== t) off++; }
   const kb = Object.values(texts).reduce((s, t) => s + t.length, 0) / 1024;
@@ -318,7 +344,7 @@ function gifBytes(frames, delaysCs) { const W = frames[0].W, H = frames[0].H; le
 const SHEETS = {};
 if (!QUICK) {
   for (const n of CLIPS) { const a = C.ANIMS[n], rows = [];
-    for (const b of SHEET_BUILDS) for (const d of SHEET_DIRS) rows.push(T.fits(n, b) ? [...Array(a.frames).keys()].map((k) => cellOf(n, k, b, d)) : []);
+    for (const b of SHEET_BUILDS) for (const d of SHEET_DIRS) rows.push(fitsOf(n, b) ? [...Array(a.frames).keys()].map((k) => cellOf(n, k, b, d)) : []);
     const img = sheetOf(rows); SHEETS[path.join(PREV, 'characterIsoRig12.tavern.' + n + '.1x.png')] = pngBytes(img); SHEETS[path.join(PREV, 'characterIsoRig12.tavern.' + n + '.4x.png')] = pngBytes(scale(img, BIG)); }
   for (const [g, names] of Object.entries(T.groups)) {
     /* every clip of the group side by side at its own frame time; a one-shot plays once and holds its last frame; one GIF frame per change */
@@ -330,7 +356,7 @@ if (!QUICK) {
     SHEETS[path.join(PREV, 'characterIsoRig12.tavern.' + g + '.gif')] = gifBytes(frames, delays); }
   /* the closed hold's couples as the game draws them: the two sprites on their spots (the follow's whole pixels from the lead's), the southern one
      over the other; rows the step-in, the loop and the step-out, 1x and PAIR_SCALE x; and a GIF (the step-in, the loop twice, the step-out) */
-  for (const pr of PAIRS) { const m = HOLD.made[pr.side], dir = Math.round(m.leadFacing_deg / 45) % 8, fdir = (dir + 4) % 8, dx = Math.round(m.px[0]), dy = Math.round(m.px[1]), cl = HOLD.clips[pr.side];
+  for (const pr of PAIRS) { const m = HOLD.made[pr.side], dir = Math.round(m.leadFacing_deg / 45) % 8, fdir = (dir + 4) % 8, dx = Math.round(m.px[0]), dy = Math.round(m.px[1]), cl = HOLD.sides[pr.side];
     const W2 = C.W + Math.abs(dx), H2 = C.H + Math.abs(dy), lx = Math.max(0, -dx), ly = Math.max(0, -dy);
     const two = (lc, fc, k) => { const a = cellOf(lc, k, pr.lead, dir), b = cellOf(fc, k, pr.follow, fdir), img = { W: W2, H: H2, rgba: new Uint8Array(W2 * H2 * 4) };
       const put = (R, x0, y0) => { for (let y = 0; y < R.H; y++) for (let x = 0; x < R.W; x++) { const q = (y * R.W + x) * 4; if (!R.rgba[q + 3]) continue; const d = ((y + y0) * W2 + x + x0) * 4;

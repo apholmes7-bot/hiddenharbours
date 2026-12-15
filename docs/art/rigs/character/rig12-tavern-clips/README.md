@@ -2,13 +2,16 @@
 
 Fifty clips for an evening in the tavern: opening a door, drinking, the keeper at work behind the bar, a small band,
 talk and laughter, a waltz (solo, side by side, and in closed hold), and a few extras. They come with the hand props they need (mugs, glasses, cloth, bottle,
-jug, five instruments, cards). This is an **add-on** to rig 12 in the same form as the stow add-on (`rig12/stow`):
+jug, five instruments, cards). Thirty-eight of them are the **tavern add-on**. The twelve closed-hold clips are a second add-on
+built on it, the **hold add-on** (`Art/characterIsoRig12.tavernHold.js`). Both are in the same form as the stow add-on (`rig12/stow`):
 
 - rig 12's skeleton, proportions, skins, shading and existing clips are untouched (the `untouched` gate below compares every
-  rig 12 clip export with and without the add-on, byte for byte);
-- the add-on adds clip names to rig 12's tables and poses to its pose library, and nothing else.
+  rig 12 clip export with and without the add-ons, byte for byte);
+- the add-ons add clip names to rig 12's tables and poses to its pose library, and nothing else.
 
-Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no Def, no scene. The save format is untouched.
+The game takes the tavern add-on (version 1.2.0 and its 38 clips) and has baked those clips into the rig 12 villagers' skins. It
+does not take the hold add-on yet. The closed hold is in a file of its own so that what the game took stays exactly as it was
+(see "What the game must add"). The save format is untouched.
 
 **No game-engine build or test was run for this kit.** The checks below are the kit's own and run in Node
 (`tools/check.cjs`). They pass on the ten core bodies (see "Checks").
@@ -17,9 +20,12 @@ Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no
 
 | File | What it is |
 |------|------------|
-| `Art/characterIsoRig12.tavern.js` | The add-on. Load order: `characterIsoRig12.js`, then this file, then `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN`. Every number is in its `TUNABLES`. |
+| `Art/characterIsoRig12.tavern.js` | The tavern add-on. Load order: `characterIsoRig12.js`, then this file, then `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN` (version 1.2.0, the 38 clips the game takes; `TAVERN.lib` is its posing helpers, for the hold add-on). Every number is in its `TUNABLES`. |
+| `Art/characterIsoRig12.tavernHold.js` | The hold add-on: the twelve closed-hold clips. Load it after the tavern add-on and before `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN_HOLD` (version 1.0.0). Its numbers are in its own `TUNABLES`; the tempo and the waltz step are the tavern add-on's. |
 | `Art/tavernProps.js` | The hand props (`globalThis.TavernProps`): 21 pieces in the held-prop contract (`held.variants`, `faces`, `mats`, `grip`, `keyline` false, `pose`, `lines`, `edge`), plus `anchors(v)` for the second hand and the contact points. Not needed to pose or bake a clip. |
-| `gameplay/characterIsoRig12.tavern.clips.json` | The index: every clip (frames, ms, seconds, loop or one-shot, base, props, ends, beats), the tempo and the clock rule, the room heights, the door, the bar, the seat lift, the exclusions, the props' sizes and anchors. |
+| `gameplay/characterIsoRig12.tavern.clips.json` | The tavern add-on's index: every clip (frames, ms, seconds, loop or one-shot, base, props, ends, beats), the tempo and the clock rule, the room heights, the door, the bar, the seat lift, the exclusions, the props' sizes and anchors. |
+| `gameplay/characterIsoRig12.tavernHold.clips.json` | The hold add-on's index: its 12 clips, the tempo, the children left out, and under `hold` the two spots, the facings, the joined hands and the timing. |
+| `gameplay/characterIsoRig12.<body>.tavernHold.gameplay.json` | The hold's sidecar, one per core body, as the tavern's below: per frame, the contacts, the beat, the feet, the turn, the partner and the palms. A child's has no clips (the hold is not made for children). |
 | `gameplay/characterIsoRig12.<body>.tavern.gameplay.json` | One per core body. For every clip made for that body, per frame: the props drawn (piece, hand, grip point, attitude), the hands' contacts, the door leaf, the beat, the bellows, the palms, and how far each targeted palm is from its target. |
 | `previews/characterIsoRig12.tavern.<clip>.1x.png`, `.4x.png` | One proof sheet per clip: rows are the Fisher then Nan, each at NE, SE, SW and NW; one column per frame; props drawn in; mid-grey ground. A row is empty where a clip is not made for that body. |
 | `previews/characterIsoRig12.tavern.pair.<hold>.<lead>-<follow>.<facing>.1x.png`, `.3x.png`, `.gif` | The closed hold as the game draws it: the two dancers as two sprites on their own spots, the follow's whole pixels from the lead's, the southern one over the other. Rows: the step-in, the loop, the step-out. The GIF plays the step-in, the loop twice and the step-out at the waltz's frame time, 3x. One for each couple the game dances (the core bodies under them): `danceHold.fisher-cutter.SW` (Lionel leads Bernadette) and `danceHoldMirrored.nan-packer.SE` (Eileen leads Marguerite). |
@@ -169,8 +175,8 @@ to his left. These five-place numbers make the screen offset whole pixels at the
 | `danceHold*Mirrored` | SE (135°) | NW (315°) | 10 px right, 3 px down | (0.3125, -0.09375) | 0.3125 m east, 0.1459 m south | the follow, on every frame |
 
 The follow's spot is the southern one, so a plain sort by spot draws her over him, and that is the right order on every frame
-(the `pair` gate). `CharacterIso12.TAVERN.hold.place(facing, mirrored)` gives the offset for any other facing, and the index
-file carries all of the above under `hold`.
+(the `pair` gate). `CharacterIso12.TAVERN_HOLD.place(facing, mirrored)` gives the offset for any other facing, and the hold's
+index file (`gameplay/characterIsoRig12.tavernHold.clips.json`) carries all of the above under `hold`.
 
 **Why these facings.** Two whole sprites cannot be in front of each other at once: his hand on her back is behind her or in
 front of her, depending on the side seen from. For each of the eight facings, the two sprites (the southern one over) were
@@ -200,7 +206,7 @@ hold) are up to three times worse.
 - **Eileen (the Nan) is short and stooped.** As the lead (in the mirrored hold), her upper arm is lower than the hold allows
   for: Marguerite's (the Packer's) palm is 5 to 7 cm (about 2 px) off it, and Eileen's palm is 3 to 5 cm off Marguerite's back. For the
   Fisher and the Cutter both are 1 to 3 cm, touching.
-- **Not for children.** The hold is at grown-up heights (`TUNABLES.notFor.hold`).
+- **Not for children.** The hold is at grown-up heights (the hold add-on's `TUNABLES.notFor.hold`).
 
 ## Heights and places assumed
 
@@ -236,7 +242,11 @@ claps and dance steps land on the beat (frame 0 of each beat).
 None of this is in this pull request. Each item needs a game-side change by its owner.
 
 1. **An add-on entry** (`CharacterClipAddOn`, as for the stow add-on): load `Art/characterIsoRig12.tavern.js` between the rig and
-   the poses; take the 50 clip names.
+   the poses; take the 38 clip names. The game has this one.
+   **For the closed hold, a second entry:** load `Art/characterIsoRig12.tavernHold.js` after the tavern add-on and before the
+   poses (`CharacterIso12.TAVERN_HOLD`, version 1.0.0), take its 12 clip names (`TAVERN_HOLD.clips`), and re-bake the rig 12
+   villagers' skins. Its index is `gameplay/characterIsoRig12.tavernHold.clips.json`. The tavern add-on's entry, its index and
+   the skins baked from it are unchanged without it.
 2. **A held-prop family for the tavern props** (`HeldPropFleet` / the held-prop bake, ADR 0053). Register the `TavernProps.held`
    pieces with ids under a new family, for example `heldprop.tavern_<piece>`. That is C#.
 3. **Draw the props per frame** from the sidecar.
@@ -252,7 +262,7 @@ None of this is in this pull request. Each item needs a game-side change by its 
    lead's, lead facing SW, follow NE; or the mirrored hold, (0.3125, -0.09375), lead SE, follow NW), sort the two by spot, play
    `danceHoldLead` and `danceHoldFollow` on the same frame, and use the step-in and step-out on the bars given under "Timing".
 8. **Routines.** Hook the clips into the tavern's NPC routines and the player's door. This is world content.
-9. **Bodies.** Do not play the bar clips, `drinkStanding`, `leanOnBar`, `playFiddle` or the hold clips on a child (`fits(clip, build)`).
+9. **Bodies.** Do not play the bar clips, `drinkStanding`, `leanOnBar`, `playFiddle` or the hold clips on a child (`TAVERN.fits(clip, build)`, `TAVERN_HOLD.fits(clip, build)`).
 
 ## What reads weakly at 1x
 
@@ -300,9 +310,9 @@ cutter, packer, nan, ginny, boy, girl). Every gate passes:
 
 | Gate | What it checks |
 |------|----------------|
-| `order` | Loaded after the poses, the add-on refuses to install. |
-| `tables` | The 50 clips are in the tables, mount `free`; rig 12's own entries are its frozen string. |
-| `untouched` | Every rig 12 clip exports byte for byte the same with and without the add-on, on every body; idle renders the same pixels. |
+| `order` | Loaded after the poses, either add-on refuses to install. The hold add-on refuses without the tavern add-on. |
+| `tables` | The 50 clips (38 tavern, 12 hold) are in the tables, mount `free`; rig 12's own entries are its frozen string. |
+| `untouched` | Every rig 12 clip exports byte for byte the same with and without the add-ons, on every body; idle renders the same pixels. Every tavern clip exports, and writes the same pins on every frame, with and without the hold add-on (the game loads the tavern add-on alone). |
 | `props` | The sizes the poses use agree with `tavernProps.js`. No prop has a keyline. Every piece drawn is one its clip names. |
 | `bodies` | Every clip poses on every body it is made for. A clip is left off only by age, for the reasons given. |
 | `loops` | **Loop first and last agree**: frame u = 1 is frame 0 (skinned vertices within rig 12's 1 µm gate, the face, every prop). The beat pins are right on every frame. |
@@ -312,7 +322,7 @@ cutter, packer, nan, ginny, boy, girl). Every gate passes:
 | `travel` | The largest single-frame move is within rig 12's travel gate on every body. |
 | `cell` | The figure stays in the 80 x 104 cell at every direction on every frame (2 px smallest margin). |
 | `materials` | **Material count with a prop in hand**: the body's slots plus the props one frame draws stay within the 32 tone slots. The highest is 26 (Hand and Packer: 23 + 3). |
-| `rigChecks` | Rig 12's own checks pass with the add-on loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 50 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. Rig 12's checks also pose the hold clips on the children, which they are not made for (the follow's leg is 6 to 9 mm short there); a clip left off a body by age does not count against that body. |
+| `rigChecks` | Rig 12's own checks pass with the add-ons loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 50 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. Rig 12's checks also pose the hold clips on the children, which they are not made for (the follow's leg is 6 to 9 mm short there); a clip left off a body by age does not count against that body. |
 | `pair` | **The closed hold as two sprites.** The lead's and the follow's joined palms are one place, within a pixel, on every frame in hold, for every pair of grown-up bodies (worst 0.8 mm apart). The follow's spot is whole pixels from the lead's at the facing each hold is made for. For the two couples the game dances, the southern sprite over the other is the better order on every frame, against one picture of both in one depth buffer; the wrong pixels are reported. |
 | `sidecar`, `sheet`, `sums` | The files are what the rig makes now. |
 
