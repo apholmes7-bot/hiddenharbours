@@ -1,0 +1,94 @@
+{
+  "schema": "hidden-harbours/st-peters-work-prop@1",
+  "generatedBy": "StPetersWorkProps 1.0.0",
+  "piece": "nedsLetter",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "dir": 4,
+  "layer": "raised",
+  "sprite": {
+    "file": "nedsLetter.png",
+    "w": 10,
+    "h": 8,
+    "pivotPx": [
+      3,
+      4
+    ],
+    "pivotUnity": [
+      0.3,
+      0.5
+    ],
+    "sha256": "64fa3bdf6a2ba8be5ea2c1164d9c332e8bd05e46e14ee96b02979530f4e9f301"
+  },
+  "importHints": {
+    "spriteMode": 2,
+    "rect": [
+      0,
+      0,
+      10,
+      8
+    ],
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "units": "Cell corners in px from top left, +x right +y down. Unity localXY in projected world units, +y up.",
+  "mount": "mailbox door",
+  "anchors": {
+    "host": {
+      "def": "proppiece.yard_mailbox_east_black",
+      "file": "YardLane_mailboxEastBlack.png",
+      "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_mailboxEastBlack.asset",
+      "spritePath": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastBlack.png",
+      "w": 16,
+      "h": 39,
+      "pivotPx": [
+        8,
+        38
+      ],
+      "socketPx": [
+        16,
+        14
+      ],
+      "sha256": "fed752fd2665e4d4cd1a4cabe366ebae32270bc195d264d5fe2958cf98913d75"
+    },
+    "insertPx": [
+      3,
+      4
+    ],
+    "topLeftInHostPx": [
+      13,
+      10
+    ],
+    "fromHostPivotPxRightDown": [
+      8,
+      -24
+    ],
+    "localXY": [
+      0.25,
+      0.75
+    ]
+  },
+  "sizeMetres": {
+    "width": 0.3125,
+    "paperHeight": 0.28555784454143596
+  },
+  "sortLine": "host ground centre, overlay in front of box",
+  "lights": [],
+  "castsShadow": false,
+  "colliders": [],
+  "binding": {
+    "object": "NedsLetter",
+    "npc": "npc.ned_letter",
+    "quest": "quest.the_letter",
+    "completionFlag": "read_logbook"
+  },
+  "derivedFromRigSha256": "aed5fc7b8d7ef0a2c36ebab6ca90fc676370c27d0cde1daebb43b6c38d71b3fb"
+}
