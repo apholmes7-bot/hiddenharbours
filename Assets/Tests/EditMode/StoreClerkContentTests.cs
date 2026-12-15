@@ -372,13 +372,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("station.st_peters.store_counter", StationAt(9f),
                             "mid-morning she is behind the counter");
             // The evening she spends at the tavern, until the band stops at 23:00: at the round table by the door
-            // until the band strikes up, then dancing on the floor in front of the stage. The counter is still
+            // before the band strikes up, and listening from the same table while it plays. The counter is still
             // empty ground.
-            Assert.AreEqual("station.st_peters.tavern_table_a", StationAt(21f),
-                            "at 21.0 she is out at the tavern's door table, and the counter is empty");
-            foreach (float hour in new[] { 21.5f, 22.75f })
-                Assert.AreEqual("station.st_peters.tavern_stage", StationAt(hour),
-                                $"at {hour:0.0} she is out at the tavern, dancing, and the counter is empty");
+            foreach (float hour in new[] { 21f, 21.5f, 22.75f })
+                Assert.AreEqual("station.st_peters.tavern_table_a", StationAt(hour),
+                                $"at {hour:0.0} she is out at the tavern's door table, and the counter is empty");
             foreach (float hour in new[] { 21f, 21.5f, 22.75f })
                 Assert.That(StPetersRoutines.TavernStationIds, Does.Contain(StationAt(hour)),
                             $"at {hour:0.0} she is in the tavern, not behind her counter");
