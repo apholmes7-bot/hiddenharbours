@@ -113,7 +113,7 @@ namespace HiddenHarbours.App
         /// <summary>Draws the landing at <paramref name="now"/>.</summary>
         public void Tick(NpcPotLanding landing, double now)
         {
-            bool landingNow = landing != null && landing.HasLanding && now >= landing.StartSeconds && now < landing.EndSeconds;
+            bool landingNow = landing != null && landing.HasLanding && landing.IsLandingAt(now);
             NpcLandingMoment moment = landingNow ? landing.MomentAt(now) : default;
             Step = moment.Step;
             bool ashore = landingNow && moment.Ashore;

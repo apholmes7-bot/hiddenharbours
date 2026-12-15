@@ -28,8 +28,10 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>The Northumberland inshore hardtop's watertight half-beam (its hull mesh asset), for the berth clearance.</summary>
         private const float HullHalfBeamMeters = 2f;
-        /// <summary>She is home and fast by then: a working day ends before the evening.</summary>
+        /// <summary>Her morning trip is home and fast by then.</summary>
         private const float HomeByHour = 18f;
+        /// <summary>Her afternoon trip comes home in this window, at dusk (owner 12-15: a lobster boat coming home).</summary>
+        private const float DuskHomeFromHour = 19.25f, DuskHomeByHour = 20f;
 
         private NpcPotDayDef _def;
         private BoatOwnerDef _owner;
@@ -126,7 +128,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void SheGoesOut_AfterHerHour_AndIsHomeBeforeTheEvening()
+        public void SheGoesOut_AfterHerHour_HomeBeforeTheEvening_AndOutAgainHomeAtDusk()
         {
             int day = FirstHaulingDay();
             float jitterHours = _def.DepartJitterMinutes / 60f;
@@ -136,7 +138,7 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     NpcPotDay today = Build(seed, d);
                     Assert.That(today.Fishing, Is.True, $"day {d} is in season");
-                    float outHour = HourOf(today, today.DepartSeconds), homeHour = HourOf(today, today.ReturnSeconds);
+                    float outHour = HourOf(today, today.DepartSeconds), homeHour = HourOf(today, today.TripReturnSeconds[0]);
                     Assert.That(outHour, Is.InRange(_def.DepartHour - jitterHours - 1e-3f, _def.DepartHour + jitterHours + 1e-3f),
                                 $"seed {seed} day {d}: she casts off at {outHour:0.00} h");
                     Assert.That(homeHour, Is.GreaterThan(outHour));
@@ -144,7 +146,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(today.FitsTheDay(_day), Is.True);
 
                     NpcPotBoatPose dawn = today.PoseAt(today.DayStartSeconds + 1.0);
-                    NpcPotBoatPose noonish = today.PoseAt((today.DepartSeconds + today.ReturnSeconds) * 0.5);
+                    NpcPotBoatPose noonish = today.PoseAt((today.DepartSeconds + today.TripReturnSeconds[0]) * 0.5);
                     NpcPotBoatPose night = today.PoseAt(today.DayStartSeconds + _day - 1.0);
                     Vector2 rest = NpcPotDay.RestPosition(_def);
                     Assert.That(dawn.Stage, Is.EqualTo(NpcPotBoatStage.AtMooring));
@@ -153,7 +155,9 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That((noonish.Position - _def.BerthPosition).magnitude, Is.GreaterThan(20f), "well off the wharf mid-trip");
                     Assert.That(night.Stage, Is.EqualTo(NpcPotBoatStage.AtMooring));
                     Assert.That((night.Position - rest).magnitude, Is.LessThan(0.01f), "back on her mooring for the night");
-                    Assert.That(HourOf(today, today.ActiveUntilSeconds), Is.LessThan(HomeByHour), $"seed {seed} day {d}: on her mooring by the evening");
+                    Assert.That(today.TripReturnSeconds.Length, Is.EqualTo(2), $"seed {seed} day {d}: a morning and an afternoon trip");
+                    float duskHome = HourOf(today, today.ReturnSeconds);
+                    Assert.That(duskHome, Is.InRange(DuskHomeFromHour, DuskHomeByHour), $"seed {seed} day {d}: home at dusk at {duskHome:0.00} h");
                 }
             }
         }
@@ -180,7 +184,7 @@ namespace HiddenHarbours.Tests.EditMode
                     if (landing.TripCount == 0) continue;
                     landed++;
                     Assert.That(deck.Contains(landing.CounterPosition), Is.True, $"seed {seed} day {d}: crates set down off the deck");
-                    Assert.That(landing.StartSeconds, Is.GreaterThanOrEqualTo(today.ReturnSeconds), "she lands once she is fast");
+                    Assert.That(landing.StartSeconds, Is.GreaterThanOrEqualTo(today.TripReturnSeconds[0]), "she lands once she is fast");
                     Assert.That(landing.EndSeconds, Is.LessThan(today.DayStartSeconds + _day), "the landing is done the same day");
                     NpcLandingMoment atDeck = landing.MomentAt(landing.SoldAtSeconds - 0.5);
                     Assert.That(atDeck.Ashore, Is.True, $"seed {seed} day {d}: she is on the wharf when she hands the catch over");
