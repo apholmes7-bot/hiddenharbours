@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
+using HiddenHarbours.Economy;
 using HiddenHarbours.Environment;
 using HiddenHarbours.World;
 using NUnit.Framework;
@@ -357,6 +358,51 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.That(checkedBlocks, Is.Not.Empty, "no weekly tavern block was checked");
+        }
+
+        /// <summary>Owner 2026-12-15: Marguerite shuts the store at 18:00 (it was 18:30), so she has an evening before
+        /// the tavern. Her day, the store's front (its displays come in) and its shelves (the islanders' buying ends)
+        /// all say the same hour.</summary>
+        [Test]
+        public void TheStoreShutsAtSix_InHerDay_ItsFront_AndItsShelves()
+        {
+            const float Shuts = 18f;
+            RoutineDef marguerite = _routines.Single(r => r.Id == "routine.marguerite_leblanc");
+            int last = System.Array.FindLastIndex(marguerite.Entries,
+                                                  e => e.StationId == StPetersRoutines.StationStoreCounter);
+            Assert.That(last, Is.GreaterThanOrEqualTo(0).And.LessThan(marguerite.Entries.Length - 1),
+                        "her day has a last block behind the counter, and a block after it");
+            Assert.That(marguerite.Entries[last + 1].StartHour, Is.EqualTo(Shuts), "she leaves the counter at 18:00");
+
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(
+                "Assets/_Project/Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset");
+            var shelves = AssetDatabase.LoadAssetAtPath<IslandStoreShelvesDef>(
+                "Assets/_Project/Data/Resources/IslandSupply/Shelves/StPetersStoreShelves.asset");
+            Assert.That(front, Is.Not.Null);
+            Assert.That(shelves, Is.Not.Null);
+            Assert.That(front.ClosesHour, Is.EqualTo(Shuts), "the displays come in when she shuts up");
+            Assert.That(shelves.ClosesHour, Is.EqualTo(Shuts), "the islanders' buying ends when she shuts up");
+        }
+
+        /// <summary>Owner 2026-12-15: the store shuts earlier and Eileen's evening starts earlier so that the tavern's
+        /// people can have a fire on the sand AND be at the tavern door on their hour. Eileen, whose evening this
+        /// moved, is at a fire some evening of the sample, and on every fire evening each tavern person at the fire
+        /// is at the tavern door on their hour.</summary>
+        [Test]
+        public void OnAFireEvening_TheTavernPeopleAreAtTheFire_AndInOnTheirHour()
+        {
+            var fires = _gathered.GroupBy(x => (x.seed, x.day)).Where(g => g.Any(x => x.tavern)).ToArray();
+            Assert.That(fires.Any(g => g.Any(x => x.who == "routine.eileen_doiron")), Is.True,
+                        "Eileen is never at a fire in the sample:\n" + Summary());
+            int checkedWalks = 0;
+            foreach (var fire in fires)
+                foreach (var x in fire.Where(x => x.tavern))
+                    foreach (Walk w in _walks.Where(w => w.Seed == fire.Key.seed && w.Day == fire.Key.day && w.Who == x.who))
+                    {
+                        checkedWalks++;
+                        Assert.That((w.AtDoor - w.Hour) * 60f, Is.LessThanOrEqualTo(LateMinutes), Line(w));
+                    }
+            Assert.That(checkedWalks, Is.GreaterThan(0), "no walk in from a fire was measured");
         }
 
         [Test]

@@ -161,7 +161,7 @@ the store's hours, and at closing it equals the ledger's level at dusk. A tide-b
 shelves day by day to empty; the next run refills them. The player's purchases (`TryTakeOne`) come off the
 shelf and feed the ledger's `ExtraDraw`; they are saved with the game (save v26, below) and
 the next full top-up clears their effect. Data: `Data/Resources/IslandSupply/Shelves/StPetersStoreShelves.asset`
-(`islandshelves.st_peters_general`: groceries, ice, bait and gas lines, store hours 07:00 to 19:00); the
+(`islandshelves.st_peters_general`: groceries, ice, bait and gas lines, store hours 07:00 to 18:00, when Marguerite shuts up); the
 Core read contract is `IIslandShelvesView` / `IIslandShelves`. Tests: `Tests/EditMode/Economy/IslandStoreShelvesTests.cs`
 and `Tests/EditMode/IslandSupply/IslandShelvesShippedTests.cs`.
 
