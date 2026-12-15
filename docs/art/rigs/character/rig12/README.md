@@ -52,12 +52,11 @@ The bake has no shading rule to add.
    weight first steps out 0.045 m and back); same 12 frames x 200 ms.
 6. **The two darkest skins, by ramp.** 12.1 and 12.2 drew `deep` and `ebony` one tone up by a rule in the renderer
    (`FACE_VALUE`). The game swaps whole ramps at fixed steps and cannot do that, so the rule is gone (`FACE_VALUE`
-   is kept as an empty, retired table) and the lift is in the ramps: `deep` is `#45291a` to `#c89a69` and `ebony`
-   `#3d251a` to `#d0825a`, each its old ladder moved one step up with a new top tone. These are the tones the 12.2
-   sheets showed; drawn with fixed steps they are one step lighter than 10.3's ramps, and `ebony` is still the warm
-   ramp. Near-black hair is kept apart from such a face by the hair ramp: `jet` (appended to the hair colours, black
-   one step down). The five presets with black hair on these skins use it (deck boss, wharf girl; ferry, diver,
-   swimmer). The eye is 10.3's ink eye on every skin.
+   is kept as an empty, retired table). **12.4: `deep` and `ebony` are 10.3's ramps again, colour for colour**, and
+   the six presets on them (old salt, deck boss, wharf girl, ferry, diver, swimmer) wear 10.3's `black` hair again, so
+   every material of every preset has rig 10.3's ramp (`rampParity` in `renders/proof/report.json`; stubble aside).
+   The ramps 12.3 drew under those names, each one step up its ladder, are kept as appended skins `deep_light` and
+   `ebony_light`, and `jet` stays an appended hair colour; nobody wears them unless a person row says so. The eye is 10.3's ink eye on every skin.
 7. **Lone lit pixels (12.4).** The pixel clean-up is deleted; `render({ countSpecks:true })` only counts what is left
    and changes no pixel.
    * **In the mesh** (`LONE`, applied in `meshOf`): the facets that caught the light alone get numbers the bake
@@ -226,7 +225,8 @@ C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK
   carrying something.
 * The eye is one ink pixel on every face.
 * The game's skin ramps come from `docs/art/rigs/character/options.json` (the rig 6 file), untouched here. Adopting
-  rig 12 means taking the `deep` and `ebony` ramps and the `jet` hair ramp from `data/options.v12.json`.
+  rig 12 needs no change to `deep` or `ebony`; `deep_light`, `ebony_light` and `jet` are new, optional ramps in
+  `data/options.v12.json`.
 * `lookAt()` assumes a level chest (see "Why the aim bar is wide").
 * The packer at `huge`; Basil's and Orrin's neck at the head's turn limit (above).
 * Tone slots: counted the baker's way (every material name on the mesh, every face state), under the 32 slots of
@@ -235,9 +235,8 @@ C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK
   larger facet of which one to three pixels show past another part at one heading; a per-face number cannot settle
   that for every heading at once.
 * The sun hat's and the bowler's brim hide most of the darker band; the hood has none.
-* Black hair: rig 12's deck boss, wharf girl, ferry captain, diver and swimmer presets wear `jet` where 10.3's wore
-  `black`. The `black` ramp is unchanged from 10.3, so `hair: "black"` on the person row reproduces 10.3's black
-  exactly; `renders/villagers/report.json` `blackHair` lists the villagers whose build takes `jet` from its base.
+* The faces on `deep` and `ebony` are as dark as on 10.3 again (the ink eye on a dark face). The lighter ramps that
+  were drawn to help that are `deep_light` and `ebony_light`.
 * Orrin Vale is drawn with a teal cap (owner decision); main's outfits row still says `oat`.
   `renders/villagers/report.json` `importList` holds that and the rows whose hair colour should move to the person
   row. This kit does not edit the outfits table.

@@ -14,12 +14,12 @@
  },
  "gate": {
   "sameplaceAtOrAbove": 0.62,
-  "why": "Before the changes the five pairs named as the same person or the same kind of person on the same or a like body are the top five of the whole table, from 0.781 down to 0.636, and the highest same-place pair nobody named is 0.619. The gate sits between the two. It is a narrow gap: a pair just under it is still worth a look.",
+  "why": "Before the changes the five pairs named as the same person or the same kind of person on the same or a like body are the top five of the whole table, from 0.762 down to 0.636, and the highest same-place pair nobody named is 0.619. The gate sits between the two. It is a narrow gap: a pair just under it is still worth a look.",
   "before": [
    {
     "a": "Wendell Arsenault",
     "b": "Lionel Cormier",
-    "score": 0.781
+    "score": 0.762
    },
    {
     "a": "Monique Landry",
@@ -49,15 +49,15 @@
    "a": "Wendell Arsenault",
    "b": "Lionel Cormier",
    "samePlace": true,
-   "before": 0.781,
-   "after": 0.595
+   "before": 0.762,
+   "after": 0.591
   },
   {
    "a": "Wendell Arsenault",
    "b": "Leo Arsenault",
    "samePlace": true,
-   "before": 0.574,
-   "after": 0.574
+   "before": 0.571,
+   "after": 0.571
   },
   {
    "a": "Lionel Cormier",
@@ -170,9 +170,9 @@
   {
    "a": "Wendell Arsenault",
    "b": "Lionel Cormier",
-   "score": 0.781,
+   "score": 0.762,
    "samePlace": true,
-   "rank": 1.562
+   "rank": 1.524
   },
   {
    "a": "Monique Landry",
@@ -217,6 +217,13 @@
    "rank": 1.226
   },
   {
+   "a": "Basil Samson",
+   "b": "Lucie Landry",
+   "score": 0.608,
+   "samePlace": true,
+   "rank": 1.216
+  },
+  {
    "a": "Eileen Doiron",
    "b": "Hubert Gaudet",
    "score": 0.606,
@@ -253,21 +260,28 @@
   },
   {
    "a": "Rene Chiasson",
-   "b": "Armand Chiasson",
-   "score": 0.575,
+   "b": "Alban Doucet",
+   "score": 0.578,
    "samePlace": true,
-   "rank": 1.15
+   "rank": 1.156
   },
   {
    "a": "Wendell Arsenault",
    "b": "Leo Arsenault",
-   "score": 0.574,
+   "score": 0.571,
    "samePlace": true,
-   "rank": 1.148
+   "rank": 1.142
   },
   {
    "a": "Basil Samson",
    "b": "Hubert Gaudet",
+   "score": 0.568,
+   "samePlace": true,
+   "rank": 1.136
+  },
+  {
+   "a": "Rene Chiasson",
+   "b": "Armand Chiasson",
    "score": 0.568,
    "samePlace": true,
    "rank": 1.136
@@ -294,25 +308,18 @@
    "rank": 1.12
   },
   {
-   "a": "Rene Chiasson",
-   "b": "Alban Doucet",
-   "score": 0.558,
-   "samePlace": true,
-   "rank": 1.116
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Lucie Landry",
-   "score": 0.553,
-   "samePlace": true,
-   "rank": 1.106
-  },
-  {
    "a": "Hubert Gaudet",
    "b": "Armand Chiasson",
    "score": 0.551,
    "samePlace": true,
    "rank": 1.102
+  },
+  {
+   "a": "Lucie Landry",
+   "b": "Armand Chiasson",
+   "score": 0.546,
+   "samePlace": true,
+   "rank": 1.092
   },
   {
    "a": "Elsi Brindle",
@@ -322,11 +329,25 @@
    "rank": 1.078
   },
   {
+   "a": "Lucie Landry",
+   "b": "Eileen Doiron",
+   "score": 0.53,
+   "samePlace": true,
+   "rank": 1.06
+  },
+  {
+   "a": "Lucie Landry",
+   "b": "Hubert Gaudet",
+   "score": 0.521,
+   "samePlace": true,
+   "rank": 1.042
+  },
+  {
    "a": "Wendell Arsenault",
    "b": "Ross MacDonald",
-   "score": 0.527,
+   "score": 0.521,
    "samePlace": true,
-   "rank": 1.054
+   "rank": 1.042
   },
   {
    "a": "Bernadette Pitre",
@@ -334,13 +355,6 @@
    "score": 0.52,
    "samePlace": true,
    "rank": 1.04
-  },
-  {
-   "a": "Lucie Landry",
-   "b": "Armand Chiasson",
-   "score": 0.516,
-   "samePlace": true,
-   "rank": 1.032
   },
   {
    "a": "Claudette Boudreau",
@@ -366,9 +380,9 @@
   {
    "a": "Angus Gillis",
    "b": "Rene Chiasson",
-   "score": 0.512,
+   "score": 0.511,
    "samePlace": true,
-   "rank": 1.024
+   "rank": 1.022
   },
   {
    "a": "Eileen Doiron",
@@ -429,23 +443,9 @@
   {
    "a": "Basil Samson",
    "b": "Rene Chiasson",
-   "score": 0.486,
+   "score": 0.483,
    "samePlace": true,
-   "rank": 0.972
-  },
-  {
-   "a": "Orrin Vale",
-   "b": "Nella Tarn",
-   "score": 0.476,
-   "samePlace": true,
-   "rank": 0.952
-  },
-  {
-   "a": "Theresa Gillis",
-   "b": "Paul Landry",
-   "score": 0.474,
-   "samePlace": true,
-   "rank": 0.948
+   "rank": 0.966
   }
  ],
  "rankedAfter": [
@@ -455,6 +455,13 @@
    "score": 0.613,
    "samePlace": true,
    "rank": 1.226
+  },
+  {
+   "a": "Basil Samson",
+   "b": "Lucie Landry",
+   "score": 0.608,
+   "samePlace": true,
+   "rank": 1.216
   },
   {
    "a": "Eileen Doiron",
@@ -471,11 +478,18 @@
    "rank": 1.206
   },
   {
-   "a": "Wendell Arsenault",
-   "b": "Lionel Cormier",
+   "a": "Lucie Landry",
+   "b": "Armand Chiasson",
    "score": 0.595,
    "samePlace": true,
    "rank": 1.19
+  },
+  {
+   "a": "Wendell Arsenault",
+   "b": "Lionel Cormier",
+   "score": 0.591,
+   "samePlace": true,
+   "rank": 1.182
   },
   {
    "a": "Basil Samson",
@@ -485,18 +499,18 @@
    "rank": 1.164
   },
   {
-   "a": "Wendell Arsenault",
-   "b": "Leo Arsenault",
-   "score": 0.574,
+   "a": "Rene Chiasson",
+   "b": "Alban Doucet",
+   "score": 0.578,
    "samePlace": true,
-   "rank": 1.148
+   "rank": 1.156
   },
   {
-   "a": "Lucie Landry",
-   "b": "Armand Chiasson",
-   "score": 0.572,
+   "a": "Wendell Arsenault",
+   "b": "Leo Arsenault",
+   "score": 0.571,
    "samePlace": true,
-   "rank": 1.144
+   "rank": 1.142
   },
   {
    "a": "Basil Samson",
@@ -534,20 +548,6 @@
    "rank": 1.12
   },
   {
-   "a": "Rene Chiasson",
-   "b": "Alban Doucet",
-   "score": 0.558,
-   "samePlace": true,
-   "rank": 1.116
-  },
-  {
-   "a": "Basil Samson",
-   "b": "Lucie Landry",
-   "score": 0.553,
-   "samePlace": true,
-   "rank": 1.106
-  },
-  {
    "a": "Elsi Brindle",
    "b": "Vey Corren",
    "score": 0.551,
@@ -562,15 +562,15 @@
    "rank": 1.078
   },
   {
-   "a": "Junior Poirier",
-   "b": "Armand Chiasson",
-   "score": 0.527,
+   "a": "Lucie Landry",
+   "b": "Eileen Doiron",
+   "score": 0.53,
    "samePlace": true,
-   "rank": 1.054
+   "rank": 1.06
   },
   {
-   "a": "Wendell Arsenault",
-   "b": "Ross MacDonald",
+   "a": "Junior Poirier",
+   "b": "Armand Chiasson",
    "score": 0.527,
    "samePlace": true,
    "rank": 1.054
@@ -583,8 +583,22 @@
    "rank": 1.048
   },
   {
+   "a": "Lucie Landry",
+   "b": "Hubert Gaudet",
+   "score": 0.521,
+   "samePlace": true,
+   "rank": 1.042
+  },
+  {
    "a": "Hubert Gaudet",
    "b": "Armand Chiasson",
+   "score": 0.521,
+   "samePlace": true,
+   "rank": 1.042
+  },
+  {
+   "a": "Wendell Arsenault",
+   "b": "Ross MacDonald",
    "score": 0.521,
    "samePlace": true,
    "rank": 1.042
@@ -606,9 +620,9 @@
   {
    "a": "Angus Gillis",
    "b": "Rene Chiasson",
-   "score": 0.512,
+   "score": 0.511,
    "samePlace": true,
-   "rank": 1.024
+   "rank": 1.022
   },
   {
    "a": "Eileen Doiron",
@@ -676,9 +690,9 @@
   {
    "a": "Basil Samson",
    "b": "Rene Chiasson",
-   "score": 0.486,
+   "score": 0.483,
    "samePlace": true,
-   "rank": 0.972
+   "rank": 0.966
   },
   {
    "a": "Orrin Vale",
@@ -697,27 +711,6 @@
   {
    "a": "Rene Chiasson",
    "b": "Armand Chiasson",
-   "score": 0.474,
-   "samePlace": true,
-   "rank": 0.948
-  },
-  {
-   "a": "Lucie Landry",
-   "b": "Eileen Doiron",
-   "score": 0.47,
-   "samePlace": true,
-   "rank": 0.94
-  },
-  {
-   "a": "Marguerite LeBlanc",
-   "b": "Rene Chiasson",
-   "score": 0.469,
-   "samePlace": true,
-   "rank": 0.938
-  },
-  {
-   "a": "Lucie Landry",
-   "b": "Hubert Gaudet",
    "score": 0.466,
    "samePlace": true,
    "rank": 0.932
@@ -728,6 +721,13 @@
    "score": 0.466,
    "samePlace": true,
    "rank": 0.932
+  },
+  {
+   "a": "Junior Poirier",
+   "b": "Rene Chiasson",
+   "score": 0.463,
+   "samePlace": true,
+   "rank": 0.926
   }
  ],
  "sheets": {

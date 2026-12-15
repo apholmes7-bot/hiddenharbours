@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig12.js",
  "exportSymbol": "CharacterIso12",
- "derivedFromRigSha256": "2a18b16b3c3931bc7abc1adcb3b0e3ae04645219c5a9ad9dac32640fd065d0ba",
+ "derivedFromRigSha256": "27fcdece23b15cee8a499059025010c958eba8df595d300d68a61d76e6cbf74a",
  "posesDerivedFromRigSha256": "4ca8524b21b943cf4187eb14050f4cf24adb1b0e7d953dc3c3d860b061d44ff1",
  "revision": "12.4",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
@@ -52,7 +52,9 @@
    "bronze",
    "umber",
    "deep",
-   "ebony"
+   "ebony",
+   "deep_light",
+   "ebony_light"
   ],
   "hair": [
    "blond",
@@ -796,6 +798,11 @@
  },
  "added_12_4": {
   "note": "appended values of existing fields, in the order given; no new field and no new body. All are offered to the creator; none is for villagers only. Every hair colour is a five-tone ramp in palettes.",
+  "skin": [
+   "deep_light",
+   "ebony_light"
+  ],
+  "skinNote": "deep and ebony are rig 10.3 ramps colour for colour; deep_light and ebony_light are the ramps 12.3 drew under those names, each one step up its ladder. jet (hair) stays appended; no preset wears it",
   "hair": [
    "chestnut",
    "strawberry",
@@ -1682,6 +1689,22 @@
     "#b98c60"
    ],
    "deep": [
+    "#301c12",
+    "#45291a",
+    "#5e3a24",
+    "#7a4f31",
+    "#966843",
+    "#b08055"
+   ],
+   "ebony": [
+    "#221a1a",
+    "#332727",
+    "#473838",
+    "#5d4b48",
+    "#75625c",
+    "#8e7a70"
+   ],
+   "deep_light": [
     "#45291a",
     "#5e3a24",
     "#7a4f31",
@@ -1689,7 +1712,7 @@
     "#b08055",
     "#c89a69"
    ],
-   "ebony": [
+   "ebony_light": [
     "#3d251a",
     "#573424",
     "#724530",

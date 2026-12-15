@@ -605,11 +605,12 @@
    "gif": "lineup.after.4x.gif: 14 s at 100 ms a step; each person loops idle and plays the fidget above once, at a start of their own"
   },
   "proof/children.before-after": "rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)",
-  "proof/faces.dark-skin.before-after": "rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (the deep and ebony ramps, and jet hair; no tone shift)",
+  "proof/faces.dark-skin.before-after": "rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (12.4: 10.3 own deep and ebony ramps and black hair again, colour for colour)",
   "proof/faces.cap-beard.before-after": "rows oldsalt, diver, monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.4 as proposed (BRIM_BEARD). Orrin Vale, like for like in his outfit, is renders/villagers/faces.cap-beard.before-after",
   "proof/hoods.back.before-after": "rows ginny, nan, packer, mender, baker (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.4 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)",
   "proof/headSize.children-test": "rows boy, girl, paperboy; left 8 headings as proposed (big, x1.28), right 8 one step beyond (huge, x1.42). A test only: no preset or villager uses huge",
   "proof/skins.rig10-rig12": "rows porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony; for each of hand, skipper, nan: rig 10.3 at SE, S then rig 12.4 at SE, S; the same build on both, regular head, plain stance",
+  "proof/deckboss.rig10-before-after": "the deck boss at E, SE, S, SW, W. Row 1 rig 10.3; row 2 rig 12 as it was (skin deep_light, hair jet); row 3 rig 12 now (skin deep, hair black: 10.3 own ramps)",
   "proof/faces.nine-skins.fisher.before-after": "rows porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.4 at the big head",
   "proof/hats.headSize.<size>": "one sheet per head size (regular, large, big, huge); rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings",
   "proof/garments.<headSize>.<stance>": "one sheet per head size (regular, large, big) and stance (plain, easy, stooped, folded, hips): fifteen sheets; rows every garment (tee, longsleeve, workshirt, sweater, vest, apron, breton, hoodie, cardigan, peacoat, lifevest, singlet, overalls, oilskins, skirt, suit, tux, dress, gown, waders, coveralls, greatcoat, wetsuit, sundress, pinafore, trunks, briefs, swimsuit, bikini), on the fisher, or on ginny where the garment is marked fem; bareheaded; 8 headings",
@@ -618,7 +619,7 @@
   "proof/creator.colours": "rows: the new colours chestnut, strawberry, ash; columns: fisher, skipper, deckboss, hand at SE, S, SW, N",
   "proof/creator.hats.<option>": "one sheet per new hair style and beard; rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings; big head",
   "proof/creator.hair-vs-hats.before": "the same sheet without the darker band where the hat meets the hair (HAT_BAND off): what it was",
-  "proof/creator.stubble": "rows: every skin (porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony); columns: the hand then the skipper in stubble at the 8 headings, bareheaded, big head",
+  "proof/creator.stubble": "rows: every skin (porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony, deep_light, ebony_light); columns: the hand then the skipper in stubble at the 8 headings, bareheaded, big head",
   "proof/creator.hair-vs-hats": "rows: every 12.4 hair colour (chestnut, strawberry, ash, blond_g1, sand_g1, black_g1, brown_g1, auburn_g1, ginger_g1, jet_g1, chestnut_g1, strawberry_g1, ash_g1, blond_g2, sand_g2, black_g2, brown_g2, auburn_g2, ginger_g2, jet_g2, chestnut_g2, strawberry_g2, ash_g2); columns: a ball cap in each hat colour (oil, navy, rust, teal, char, oat, black, white, straw); the fisher in a crop, facing SE, big head",
   "proof/proposed.idle8.N": "rig 12.4 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
  },
@@ -1686,7 +1687,7 @@
   }
  },
  "skinTones": {
-  "note": "skin pixels on each tone of the skin ramp (darkest first), idle frame 0 over 8 headings, the same build on rig 10.3 and rig 12.4. No LONE rule changes a skin facet (LONE_SKIN). deep and ebony are new ramps in rig 12 (sameRamp false), by an earlier decision.",
+  "note": "skin pixels on each tone of the skin ramp (darkest first), idle frame 0 over 8 headings, the same build on rig 10.3 and rig 12.4. No LONE rule changes a skin facet (LONE_SKIN). deep and ebony are 10.3 ramps again (sameRamp true on every row).",
   "blackHairRampSameAsRig10": true,
   "per": {
    "hand": {
@@ -1840,7 +1841,7 @@
       46,
       11
      ],
-     "sameRamp": false
+     "sameRamp": true
     },
     "ebony": {
      "rig10": [
@@ -1859,7 +1860,7 @@
       46,
       11
      ],
-     "sameRamp": false
+     "sameRamp": true
     }
    },
    "skipper": {
@@ -2013,7 +2014,7 @@
       23,
       12
      ],
-     "sameRamp": false
+     "sameRamp": true
     },
     "ebony": {
      "rig10": [
@@ -2032,7 +2033,7 @@
       23,
       12
      ],
-     "sameRamp": false
+     "sameRamp": true
     }
    },
    "nan": {
@@ -2186,7 +2187,7 @@
       2,
       6
      ],
-     "sameRamp": false
+     "sameRamp": true
     },
     "ebony": {
      "rig10": [
@@ -2205,10 +2206,15 @@
       2,
       6
      ],
-     "sameRamp": false
+     "sameRamp": true
     }
    }
   }
+ },
+ "rampParity": {
+  "note": "every material of every preset has the same ramp and the same tone offset on rig 12.4 as on rig 10.3; `stub` is left out (one flat skin tone on rig 12, by decision)",
+  "presets": 30,
+  "presetsThatDiffer": {}
  },
  "specks": {
   "cleanUp": "DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) only. The view rule LONE_TONE is OFF here and in every sheet (the game does not take it), so the sheets show what the game will show. render({ countSpecks: true }) only counts what is left; it changes no pixel",

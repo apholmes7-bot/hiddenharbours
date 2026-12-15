@@ -2626,20 +2626,7 @@
  ],
  "blackHair": {
   "note": "villagers whose rig 12 build has hair \"jet\" from their base preset. To keep rig 10.3's black exactly, set hair \"black\" on the person row: the black ramp is the same five colours as in rig 10.3.",
-  "jetFromBase": [
-   {
-    "key": "lucie_landry",
-    "base": "girl"
-   },
-   {
-    "key": "rene_chiasson",
-    "base": "deckboss"
-   },
-   {
-    "key": "wendell_arsenault",
-    "base": "deckboss"
-   }
-  ]
+  "jetFromBase": []
  },
  "specks": {
   "cleanUp": "DELETED in 12.4; these are the lone lit pixels still in the picture after the mesh fixes (LONE); the view rule LONE_TONE is off, as in the game",
