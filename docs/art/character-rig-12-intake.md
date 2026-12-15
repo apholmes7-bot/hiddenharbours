@@ -174,3 +174,16 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
     gathering, and the green talk with Rose (`GreenDory`) now ends at 20:24 (20.4). Those three margins are narrow:
     `StPetersBeachLifeTests` and `ConversationContentValidationTests` are the ones to rerun after touching her
     evening.
+- **Batch 4 (2026-12-14).** The skippers the player sees at their boats, each passing
+  `EveryVillagerMovedToRig12_KeepsItsColours` with no exception: Monique Landry (her lobster boat at the St Peters
+  mooring) and, at Nine Mile Creek, Leo Arsenault, Yvette Doiron, Marie Gallant and Ross MacDonald. Same route
+  (`BakeAndEnableRig12TavernCli`). Plate: `Tests/PlayMode/VillagersRig12Batch4PlatePlayTests.cs` (asked for with
+  `-rig12Batch4Plates <dir>`; one case per region, each villager framed at the first of a few game hours its figure is
+  drawn, game lens and 3x close, and the St Peters taproom at 22:00).
+  - Aboard: every state their rig 10 skins draw is on the rig 12 skin except the three seated pleasure-boat helms,
+    the jet ski seat and the rowing stroke, which take their `PlayerMeshRule` fallbacks; none of their boats asks for
+    them (lobster boats and a Cape Islander under power).
+  - Not moved: Alban Doucet (fisher body: rig 12 draws `stub` in one flat colour, as for Lionel) and Wendell Arsenault
+    (deck boss body: the skin, beard and hair ramps resolve one step off) fail the check; Hector Bernard wears the
+    cast-only `drab`, which only the rig 10 host installs, so his rig 12 bake would refuse; Armand Chiasson passes but
+    is drawn only in the arrival opening, which the plate cannot frame.
