@@ -57,10 +57,15 @@ namespace HiddenHarbours.Audio
         [Range(0f, 24f)] public float PlaysUntilHour = 23f;
 
         [Header("Level")]
-        [Tooltip("The loop's level inside the room, as a fraction of the music bus (the player's music fader).")]
+        [Tooltip("The loop's level, as a fraction of the music bus (the player's music fader). Inside the room it " +
+                 "is trimmed by InsideTrimDb; outside it is scaled by OutsideGain.")]
         [Range(0f, 1f)] public float Volume = 0.8f;
 
-        [Tooltip("The loop's level just outside the walls, as a fraction of its level inside.")]
+        [Tooltip("Decibels added to Volume inside the room (0 = Volume itself; negative is quieter), so the room " +
+                 "can be turned down to leave space for its own sounds without moving the level heard outside.")]
+        [Range(-24f, 0f)] public float InsideTrimDb = 0f;
+
+        [Tooltip("The loop's level just outside the walls, as a fraction of Volume (not of the trimmed room level).")]
         [Range(0f, 1f)] public float OutsideGain = 0.45f;
 
         [Tooltip("Outside, the loop holds OutsideGain out to this many metres from the venue's centre...")]
@@ -76,8 +81,28 @@ namespace HiddenHarbours.Audio
         [Tooltip("Low-pass cutoff heard inside the room, Hz. At the top of the range the filter is open.")]
         [Range(10f, 22000f)] public float InsideCutoffHz = 22000f;
 
-        [Tooltip("Seconds for the walls to open up as the player steps in (and close as he steps out).")]
+        [Tooltip("Seconds for the walls to open up as the player steps in (and close as he steps out). The " +
+                 "playback itself never restarts: only its level and filter move.")]
         [Min(0.01f)] public float InsideBlendSeconds = 0.6f;
+
+        [Header("Placed at the building (outside)")]
+        [Tooltip("How far the loop is panned toward the venue when heard from outside, 0 (centred) .. 1 (fully to " +
+                 "one side when the venue is straight left or right of the listener). In the room the pan is 0.")]
+        [Range(0f, 1f)] public float OutsidePanWidth = 0.6f;
+
+        [Tooltip("Closer than this many metres to the venue's centre the pan narrows toward centre, so walking past " +
+                 "the door does not swing the band from ear to ear.")]
+        [Min(0.01f)] public float PanNearMetres = 4f;
+
+        [Header("Under a conversation")]
+        [Tooltip("Decibels the loop dips while a conversation is open on screen (0 = no dip).")]
+        [Range(-24f, 0f)] public float TalkDuckDb = -6f;
+
+        [Tooltip("Seconds for the loop to dip when a conversation opens.")]
+        [Min(0.01f)] public float TalkDuckAttackSeconds = 0.3f;
+
+        [Tooltip("Seconds for the loop to come back when the conversation closes.")]
+        [Min(0.01f)] public float TalkDuckReleaseSeconds = 1f;
 
         [Header("Start and stop")]
         [Tooltip("Seconds to fade in from silence when the venue starts wanting music. Never a hard start.")]

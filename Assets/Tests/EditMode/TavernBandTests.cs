@@ -13,7 +13,7 @@ using HiddenHarbours.World;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// The Dory &amp; Lantern's band and its dance floor: the line-up as data (four players, four instruments, every one
+    /// The Dory &amp; Lantern's band and its dance floor: the line-up as data (five players, five instruments, every one
     /// grown and free at that hour), the beat lock (the pose is a pure function of the music's phase), and the
     /// couples' side-by-side spacing.
     /// </summary>
@@ -53,17 +53,19 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the line-up -------------------------------------------------------------------------------------
 
         [Test]
-        public void TheBandIsFourPlayers_FourInstruments_OneIdEach()
+        public void TheBandIsFivePlayers_FiveInstruments_OneIdEach()
         {
             TavernBandDef band = Band();
             Assert.That(band.Id, Does.StartWith(TavernBandDef.IdPrefix));
-            // A four-piece: fiddle, accordion, guitar and bodhran (the tin whistle and the upright bass were dropped).
-            Assert.That(band.Players.Length, Is.EqualTo(4));
+            // Five players: fiddle, tin whistle, accordion, guitar and bodhran (the upright bass is heard, never seen).
+            Assert.That(band.Players.Length, Is.EqualTo(5));
             Assert.That(band.Players.All(p => p != null), Is.True);
             Assert.That(band.Players.Select(p => p.Instrument), Is.EquivalentTo(new[]
-                { BandInstrument.Fiddle, BandInstrument.Accordion, BandInstrument.Guitar, BandInstrument.Bodhran }), "four different instruments");
-            Assert.That(System.Enum.GetValues(typeof(BandInstrument)).Length, Is.EqualTo(4));
-            Assert.That(band.Players.Select(p => p.Id).Distinct().Count(), Is.EqualTo(4));
+                { BandInstrument.Fiddle, BandInstrument.TinWhistle, BandInstrument.Accordion, BandInstrument.Guitar,
+                  BandInstrument.Bodhran }), "five different instruments");
+            Assert.That(System.Enum.GetValues(typeof(BandInstrument)).Length, Is.EqualTo(5));
+            Assert.That((int)BandInstrument.TinWhistle, Is.EqualTo(1), "the whistle keeps the number it had");
+            Assert.That(band.Players.Select(p => p.Id).Distinct().Count(), Is.EqualTo(5));
             Assert.That(band.Players.Where(p => p.StandIn), Is.Empty, "every part plays its own instrument's clip");
             foreach (NpcBandActivityDef p in band.Players)
             {
@@ -114,7 +116,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(players.ContainsKey(p), Is.True, p.Id + " has a player");
                 Assert.That(players[p].Count, Is.EqualTo(1), p.Id + " is one villager's part");
             }
-            Assert.That(players.Values.SelectMany(s => s).Distinct().Count(), Is.EqualTo(4), "four different players");
+            Assert.That(players.Values.SelectMany(s => s).Distinct().Count(), Is.EqualTo(5), "five different players");
         }
 
         [Test]
@@ -145,6 +147,30 @@ namespace HiddenHarbours.Tests.EditMode
             int perBar = int.Parse(Regex.Match(waltz, @"\n  BeatsPerBar: (\S+)").Groups[1].Value);
             Assert.That(band.FallbackBpm, Is.EqualTo(bpm), "the band keeps the waltz's own tempo with no clock heard");
             Assert.That(band.BeatsPerLoop, Is.EqualTo(2 * perBar), "two bars of the waltz");
+        }
+
+        /// <summary>The band's evening (the hours its listeners keep the beat in) is the venue loop's own hours and the
+        /// routines' band hours: three tables that must agree.</summary>
+        [Test]
+        public void TheBandsHours_AreTheWaltzsHours_AndTheRoutinesBandHours()
+        {
+            TavernBandDef band = Band();
+            string waltz = File.ReadAllText(WaltzPath);
+            float Hour(string field) => float.Parse(Regex.Match(waltz, @"\n  " + field + @": (\S+)").Groups[1].Value,
+                                                    System.Globalization.CultureInfo.InvariantCulture);
+            Assert.That(Regex.Match(waltz, @"\n  PlaysOnlyInHours: (\S+)").Groups[1].Value, Is.EqualTo("1"));
+            Assert.That(band.PlaysFromHour, Is.EqualTo(Hour("PlaysFromHour")), "the band strikes up when the waltz starts");
+            Assert.That(band.PlaysUntilHour, Is.EqualTo(Hour("PlaysUntilHour")), "the band stops when the waltz stops");
+            Assert.That(band.PlaysFromHour, Is.EqualTo(RoutineDefsBuilder.BandHour));
+            Assert.That(band.PlaysUntilHour, Is.EqualTo(RoutineDefsBuilder.BandStopsHour));
+            foreach ((RoutineDef r, string day, RoutineEntry[] e, int i) in BandBlocks())
+                if (e[i].Doing is NpcBandActivityDef)
+                    Assert.That(e[i].StartHour, Is.EqualTo(band.PlaysFromHour), r.Id + " (" + day + ") plays from the band's hour");
+            Assert.That(band.PlaysAt(21.49f), Is.False);
+            Assert.That(band.PlaysAt(21.5f), Is.True);
+            Assert.That(band.PlaysAt(22.99f), Is.True);
+            Assert.That(band.PlaysAt(23f), Is.False);
+            Assert.That(band.LoopSeconds, Is.EqualTo(band.BeatsPerLoop * 60d / band.FallbackBpm).Within(1e-12));
         }
 
         // ---- the beat lock -----------------------------------------------------------------------------------

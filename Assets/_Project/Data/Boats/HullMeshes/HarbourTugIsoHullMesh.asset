@@ -894,7 +894,7 @@ MonoBehaviour:
     RigLocalMetres: {x: 5.0476255e-16, y: 1.7, z: 11.1}
     IntensityScale: 1
   - Kind: 5
-    RigLocalMetres: {x: 0, y: 4.0740004, z: 7.94}
+    RigLocalMetres: {x: 0, y: 4.0740004, z: 8}
     IntensityScale: 1
   Panes:
   - Wall: 2

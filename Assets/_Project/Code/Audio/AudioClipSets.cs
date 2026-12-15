@@ -68,6 +68,8 @@ namespace HiddenHarbours.Audio
                 merged.OarStrokes = publicSet.OarStrokes;
                 merged.CatchStingGain = publicSet.CatchStingGain;
                 merged.CatchStingMinGapSeconds = publicSet.CatchStingMinGapSeconds;
+                merged.IndoorsAmbienceGain = publicSet.IndoorsAmbienceGain;
+                merged.IndoorsAmbienceBlendSeconds = publicSet.IndoorsAmbienceBlendSeconds;
                 merged.Songs = SongsOf(publicSet);
                 CopyNonNullSlots(publicSet, merged);
             }

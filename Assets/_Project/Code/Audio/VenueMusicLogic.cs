@@ -34,15 +34,27 @@ namespace HiddenHarbours.Audio
             return 1f - Mathf.SmoothStep(0f, 1f, t);
         }
 
-        /// <summary>How present the loop is where the listener stands, 0..1 of its level inside:
-        /// <paramref name="inside01"/> 1 is in the room (full), 0 is outside (the def's outside gain over
-        /// distance), blended between as the player crosses the threshold.</summary>
+        /// <summary>A level in decibels as a linear gain (0 dB is 1).</summary>
+        public static float DbToGain(float db) => Mathf.Pow(10f, db / 20f);
+
+        /// <summary>The loop's gain in the room, as a fraction of the def's <see cref="VenueMusicDef.Volume"/>:
+        /// its <see cref="VenueMusicDef.InsideTrimDb"/>, never above 1.</summary>
+        public static float RoomGain(VenueMusicDef def) => def == null ? 0f : Mathf.Min(1f, DbToGain(def.InsideTrimDb));
+
+        /// <summary>How present the loop is where the listener stands, 0..1: <paramref name="inside01"/> 1 is in
+        /// the room (full), 0 is outside (the def's outside gain over distance), blended between as the player
+        /// crosses the threshold. The song bus yields by this; the room's own trim is <see cref="RoomTrim"/>.</summary>
         public static float Placement(float inside01, float distance, VenueMusicDef def)
         {
             if (def == null) return 0f;
             float outside = def.OutsideGain * DistanceFalloff(distance, def.OutsideFullMetres, def.AudibleRadiusMetres);
             return Mathf.Lerp(outside, 1f, Mathf.Clamp01(inside01));
         }
+
+        /// <summary>The room's trim on the source's level: 1 outside, <see cref="RoomGain"/> in the room, blended
+        /// by <paramref name="inside01"/>. Outside the level is the def's OutsideGain of its Volume, untouched.</summary>
+        public static float RoomTrim(float inside01, VenueMusicDef def)
+            => def == null ? 1f : Mathf.Lerp(1f, RoomGain(def), Mathf.Clamp01(inside01));
 
         /// <summary>The low-pass cutoff for <paramref name="inside01"/>, blended in log frequency so the
         /// walls open evenly to the ear (a straight blend in Hz sounds like a jump at the end).</summary>
@@ -53,6 +65,27 @@ namespace HiddenHarbours.Audio
             return Mathf.Exp(Mathf.Lerp(lo, hi, Mathf.Clamp01(inside01)));
         }
 
+        /// <summary>The stereo pan that places the loop at the venue when heard from outside, -1 (left) .. 1
+        /// (right): the venue's side of the listener (<paramref name="venue"/> minus <paramref name="listener"/>
+        /// across the screen) over the distance, never nearer than <paramref name="nearMetres"/> so it narrows to
+        /// centre close by; scaled by <paramref name="width"/>, and centred as <paramref name="inside01"/> reaches 1.</summary>
+        public static float Pan(Vector2 listener, Vector2 venue, float inside01, float width, float nearMetres)
+        {
+            float dx = venue.x - listener.x;
+            float dist = Vector2.Distance(listener, venue);
+            if (float.IsNaN(dx) || float.IsInfinity(dist)) return 0f;
+            float side = dx / Mathf.Max(dist, Mathf.Max(nearMetres, 1e-3f));
+            return Mathf.Clamp(side * Mathf.Clamp01(width) * (1f - Mathf.Clamp01(inside01)), -1f, 1f);
+        }
+
+        /// <summary>One step of the conversation dip toward 1 (a conversation is open) over
+        /// <paramref name="attackSeconds"/>, or back toward 0 over <paramref name="releaseSeconds"/>.</summary>
+        public static float StepTalk(float talk01, bool talking, float deltaSeconds, float attackSeconds, float releaseSeconds)
+            => StepFade(talk01, talking, deltaSeconds, attackSeconds, releaseSeconds);
+
+        /// <summary>The level multiplier of the conversation dip: 1 with none, the def's dip at full.</summary>
+        public static float TalkGain(float talk01, float duckDb) => Mathf.Lerp(1f, Mathf.Min(1f, DbToGain(duckDb)), Mathf.Clamp01(talk01));
+
         /// <summary>One step of the start/stop fade: up toward 1 over <paramref name="fadeInSeconds"/> while
         /// the music is wanted, down toward 0 over <paramref name="fadeOutSeconds"/> while it is not.</summary>
         public static float StepFade(float level, bool wanted, float deltaSeconds, float fadeInSeconds, float fadeOutSeconds)
@@ -62,7 +95,8 @@ namespace HiddenHarbours.Audio
             return Mathf.MoveTowards(level, wanted ? 1f : 0f, Mathf.Max(0f, rate));
         }
 
-        /// <summary>One step of the inside blend toward 1 (in the room) or 0 (outside).</summary>
+        /// <summary>One step of the inside blend toward 1 (in the room) or 0 (outside). Also the blend the
+        /// exterior ambience ducks by under a roof.</summary>
         public static float StepInside(float inside01, bool inside, float deltaSeconds, float blendSeconds)
         {
             float rate = blendSeconds > 0f ? deltaSeconds / blendSeconds : 1f;

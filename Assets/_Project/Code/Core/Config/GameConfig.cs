@@ -3542,6 +3542,12 @@ namespace HiddenHarbours.Core
                  "deck, out to see the water you are crossing.")]
         [Min(0)] public int AboardStopsWider;
 
+        [Tooltip("How many crisp stops CLOSER than the walking default the view frames while a roofed room is " +
+                 "shown (inside the tavern, a shop, a house). 0 = indoors frames like outdoors. The player's own " +
+                 "wheel always wins and is remembered apart for indoors and outdoors; a player who has zoomed by " +
+                 "hand outdoors and never indoors keeps that view through the door.")]
+        [Min(0)] public int IndoorStopsCloser;
+
         /// <summary>
         /// The shipping range: 16.875 m out (one stop wider than the 11.25 m walking default) to 5.625 m in (the
         /// live-haul step, the closest framing already in the game), one input unit per tier,
@@ -3563,6 +3569,7 @@ namespace HiddenHarbours.Core
             StepSeconds = 0.18f,
             AboardStopsCloser = 2,               // two stops in from the hull's ruled framing…
             AboardStopsWider = 2,                // …and two out (owner ruling 2026-08-22)
+            IndoorStopsCloser = 1,               // a room one stop closer: 8.4375 m at 1080p
         };
 
         /// <summary>
@@ -3585,7 +3592,7 @@ namespace HiddenHarbours.Core
         public bool IsUnauthored =>
             DefaultWorldHeightMeters <= 0f && !WheelEnabled && ClosestWorldHeightMeters <= 0f && FarthestWorldHeightMeters <= 0f
             && WheelUnitsPerNotch <= 0f && StepSeconds <= 0f
-            && AboardStopsCloser == 0 && AboardStopsWider == 0;
+            && AboardStopsCloser == 0 && AboardStopsWider == 0 && IndoorStopsCloser == 0;
 
         /// <summary>
         /// These settings with any UNSET value replaced by the shipped default — the read every

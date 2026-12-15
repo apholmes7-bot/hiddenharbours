@@ -53,6 +53,17 @@ namespace HiddenHarbours.Art
                  "rule names a type for this light's place.")]
         [SerializeField] private LampType _lampType = LampType.Unset;
 
+        [Tooltip("Light the ground only: no glow is drawn at the light itself. For a light with no fitting in the art " +
+                 "(the tavern's hearth, a window's spill on the ground outside), whose picture is the patch of ground it lights.")]
+        [SerializeField] private bool _poolOnly;
+
+        /// <summary>Does this placement light the ground only, drawing no glow at the light itself?</summary>
+        public bool PoolOnly
+        {
+            get => _poolOnly;
+            set { _poolOnly = value; if (_light == null) _light = GetComponent<SceneLight>(); ConfigureLight(); }
+        }
+
         /// <summary>The lamp type this placement names (Unset = the palette's rules, else the preset's colour).</summary>
         public LampType LampType
         {
@@ -145,6 +156,9 @@ namespace HiddenHarbours.Art
             // to a building that keeps its own lamp hours (the tavern): those hours already say when it comes on.
             // Looked up on wake/enable only, never per frame.
             _light.Staggers = GetComponentInParent<HiddenHarbours.Core.IKeepsOwnLampHours>(true) == null;
+            // A light with no fitting to glow (PoolOnly) shows only the ground it lights. After the stamp, which
+            // turns every glow back on.
+            if (_poolOnly) _light.DrawsBloom = false;
         }
 
 #if UNITY_EDITOR

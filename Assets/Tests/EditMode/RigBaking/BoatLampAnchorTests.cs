@@ -304,7 +304,10 @@ namespace HiddenHarbours.Tests.RigBaking
             AssertLampIs(def, HullLampKind.SternLight,         new Vector3(0f, -6.35f, 1.49f));
             AssertLampIs(def, HullLampKind.Masthead,           new Vector3(0f, 2.36f, 4.46f));
             AssertLampIs(def, HullLampKind.CabinGlow,          new Vector3(0f, 1.52f, 2.21f));
-            AssertLampIs(def, HullLampKind.Spotlight,          new Vector3(0f, 2.4f, 3.1f));
+            // The one deliberate change since: her searchlight was seated 0.106 m INSIDE her built roof
+            // (z 3.1 against a top of 3.126), so its body could never be seen. It now stands on that top,
+            // 0.08 m up as before (BoatLampAnchorProbe.SeatOnHerTop, 2026-12-15).
+            AssertLampIs(def, HullLampKind.Spotlight,          new Vector3(0f, 2.4f, 3.205982f));
         }
 
         static void AssertLampIs(HullMeshDef def, HullLampKind kind, Vector3 expected)

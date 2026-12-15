@@ -128,6 +128,23 @@ namespace HiddenHarbours.Art
                  "halo past the walls.")]
         [Min(0f)] [SerializeField] private float _roomLightPoolMinGain = 1f;
 
+        [Header("The village recedes while a room is shown")]
+        [Tooltip("How far everything outside a shown roofed room steps back while the player is in it: the frame " +
+                 "outside the room's sheet is dimmed and greyed by this share of the two amounts below. 0 = no " +
+                 "recede at all, today's frame (the pass is not even recorded). The room itself and the HUD are " +
+                 "never touched. Flat tones: a multiply and a pull toward grey per pixel, no dither, no blur.")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeStrength = 0.5f;
+
+        [Tooltip("At strength 1, the share of its brightness the village outside the room loses (0.5 = half as bright).")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeDimAtFull = 0.5f;
+
+        [Tooltip("At strength 1, the share of the way the village outside the room is pulled toward its own grey " +
+                 "(0 = colours kept, 1 = grey).")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeGreyAtFull = 0.5f;
+
+        [Tooltip("Seconds the recede takes to come in when a room is shown, and to go when none is. 0 = a cut.")]
+        [Min(0f)] [SerializeField] private float _roomRecedeEaseSeconds = 0.35f;
+
         [Header("Darkness")]
         [Tooltip("THE dial. The fraction of the light at a pixel a lamp's shadow removes, at the caster's " +
                  "feet, at the cone's core: 1 = a fully shadowed pixel keeps none of the lamp's light, 0 = " +
@@ -252,6 +269,14 @@ namespace HiddenHarbours.Art
         public float RoomLightMaskCutoff { get => _roomLightMaskCutoff; set => _roomLightMaskCutoff = Mathf.Clamp(value, 0.01f, 1f); }
         /// <summary>The least gain a lamp's pool keeps over a lit room's light (LightMath.RoomPoolGain).</summary>
         public float RoomLightPoolMinGain { get => _roomLightPoolMinGain; set => _roomLightPoolMinGain = Mathf.Max(0f, value); }
+        /// <summary>How far the village outside a shown room recedes (0 = not at all, today's frame).</summary>
+        public float RoomRecedeStrength { get => _roomRecedeStrength; set => _roomRecedeStrength = Mathf.Clamp01(value); }
+        /// <summary>At strength 1, the share of brightness the village outside the room loses.</summary>
+        public float RoomRecedeDimAtFull { get => _roomRecedeDimAtFull; set => _roomRecedeDimAtFull = Mathf.Clamp01(value); }
+        /// <summary>At strength 1, the share of the way the village outside the room is pulled toward grey.</summary>
+        public float RoomRecedeGreyAtFull { get => _roomRecedeGreyAtFull; set => _roomRecedeGreyAtFull = Mathf.Clamp01(value); }
+        /// <summary>Seconds the recede takes to come and to go (0 = a cut).</summary>
+        public float RoomRecedeEaseSeconds { get => _roomRecedeEaseSeconds; set => _roomRecedeEaseSeconds = Mathf.Max(0f, value); }
 
         public float Strength { get => _strength; set => _strength = Mathf.Clamp01(value); }
         public Color ShadowColor { get => _shadowColor; set => _shadowColor = value; }

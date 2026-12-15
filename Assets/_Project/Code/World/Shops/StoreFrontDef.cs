@@ -76,6 +76,11 @@ namespace HiddenHarbours.World
         /// open after dark (its windows lit as well as its board). Same size and pivot. Empty = the one night
         /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
         public Sprite NightSpriteWhileOpen;
+
+        /// <summary>Out only while the store is shut, from the closing hour to the opening hour (the sandwich board
+        /// turned to its CLOSED side): the other half of <see cref="OnlyWhileOpen"/>, at the same hours. Not both on one piece.
+        /// Off for every piece authored before it. Append-only.</summary>
+        public bool OnlyWhileClosed;
     }
 
     /// <summary>
@@ -129,7 +134,8 @@ namespace HiddenHarbours.World
         /// <summary>The name board, its lamps and the displays.</summary>
         public List<StoreFrontPiece> Pieces = new List<StoreFrontPiece>();
 
-        /// <summary>True from the opening hour up to, not including, the closing hour.</summary>
+        /// <summary>True from the opening hour up to, not including, the closing hour. Every hour outside that is
+        /// shut, the small hours after midnight included.</summary>
         public static bool IsOpenAt(float hourOfDay, float opensHour, float closesHour)
             => hourOfDay >= opensHour && hourOfDay < closesHour;
 

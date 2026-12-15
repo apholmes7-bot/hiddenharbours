@@ -51,8 +51,9 @@ namespace HiddenHarbours.App.Editor
         // HeldProp), turn after turn while he stands at the flats head.
         const string FlatsDig = "FlatsDigActivity";
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
-        // wall, the station every band block names. The band strikes up at half past nine and plays until a quarter
-        // past eleven. A four-piece: the tin whistle and the upright bass were dropped.
+        // wall, the station every band block names. The band strikes up at half past nine and plays until eleven
+        // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
+        // 2026-12-15); the upright bass is heard in the music, never seen.
         public const float BandHour = 21.5f;
         /// <summary>When the band stops and the players and the door table's two go home: early enough that the
         /// longest walk home (Basil's, to the Sage house) is done before midnight. Public: visitors from another
@@ -60,9 +61,9 @@ namespace HiddenHarbours.App.Editor
         public const float BandStopsHour = 23f;
         const string BandStage = StPetersRoutines.StationTavernStage;
         const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
-                     BandBodhran = "BandBodhran";
-        // The floor's second couple (tavern_band.st_peters' dance spots): Eileen leads Marguerite, at the stage's station.
-        const string DanceCoupleBLead = "DanceCoupleBLead", DanceCoupleBFollow = "DanceCoupleBFollow";
+                     BandBodhran = "BandBodhran", BandWhistle = "BandWhistle";
+        // The floor's second couple (tavern_band.st_peters' dance spots, DanceCoupleBLead and DanceCoupleBFollow) is
+        // not danced: Eileen, its lead, plays the whistle, and Marguerite stays at the door table and listens.
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false) =>
@@ -150,9 +151,9 @@ namespace HiddenHarbours.App.Editor
                         At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
                            "her talk on the green done, across the road to the tavern, and she sits at the round table by " +
                            "the door until the band strikes up", RoundTable, arriveBy: true),
-                        At(BandHour, BandStage, RoutineActivity.Recreation,
-                           "up from the door table when the band strikes up, and out onto the floor in front of the stage, " +
-                           "Eileen leading, until it stops", DanceCoupleBFollow, arriveBy: true),
+                        At(BandHour, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
+                           "she stays at the door table when the band strikes up, Eileen gone up to the stage with her " +
+                           "whistle, and listens, tapping along, until it stops", RoundTable, arriveBy: true),
                         At(BandStopsHour, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
@@ -180,8 +181,8 @@ namespace HiddenHarbours.App.Editor
                            "back up the island in the dusk and into the tavern on the way home, and she sits at the round " +
                            "table by the door until the band strikes up", RoundTable, arriveBy: true),
                         At(BandHour, BandStage, RoutineActivity.Recreation,
-                           "up from the door table when the band strikes up, and out onto the floor in front of the stage " +
-                           "to lead Marguerite in the waltz until it stops", DanceCoupleBLead, arriveBy: true),
+                           "up from the door table when the band strikes up, and onto the stage beside Rose with her tin " +
+                           "whistle until it stops", BandWhistle, arriveBy: true),
                         At(BandStopsHour, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),

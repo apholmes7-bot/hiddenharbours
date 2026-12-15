@@ -19,20 +19,31 @@ MonoBehaviour:
     - StateKey: leanOnBar
       Weight: 4
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: drinkStanding
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: talkStanding
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: listenNod
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: laughStanding
       Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: 
       Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: clapAlong
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
   TurnDegrees: 45
   StepMetres: 0.4

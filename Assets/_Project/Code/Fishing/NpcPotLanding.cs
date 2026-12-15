@@ -73,21 +73,34 @@ namespace HiddenHarbours.Fishing
         }
 
         private readonly List<Key> _keys = new List<Key>();
-        private int[] _crateCount = Array.Empty<int>();
-        private double[] _liftedAt = Array.Empty<double>();
-        private double[] _downAt = Array.Empty<double>();
+        // One row per landing (a trip home with keepers aboard), one column per grade.
+        private readonly List<int[]> _crateCount = new List<int[]>();
+        private readonly List<double[]> _liftedAt = new List<double[]>();
+        private readonly List<double[]> _downAt = new List<double[]>();
+        private readonly List<double> _visitStart = new List<double>();
+        private readonly List<double> _visitEnd = new List<double>();
+        private readonly List<double> _visitSold = new List<double>();
+        private int _grades;
 
         /// <summary>True when the day has at least one keeper to land.</summary>
         public bool HasLanding => _keys.Count > 0;
+        /// <summary>Clock second her first landing of the day starts.</summary>
         public double StartSeconds { get; private set; }
-        /// <summary>Clock second the buyer has weighed the lot.</summary>
+        /// <summary>Clock second the buyer has weighed the day's last lot.</summary>
         public double SoldAtSeconds { get; private set; }
-        /// <summary>Clock second she is back aboard.</summary>
+        /// <summary>Clock second she is back aboard after her last landing.</summary>
         public double EndSeconds { get; private set; }
+        /// <summary>Crates carried up to the counter over the whole day.</summary>
         public int TripCount { get; private set; }
-        public int GradeCount => _crateCount.Length;
+        public int GradeCount => _grades;
         public int SoldCount { get; private set; }
         public float SoldKg { get; private set; }
+        /// <summary>Landings in the day: one per trip home with keepers aboard (two on a split day).</summary>
+        public int VisitCount => _visitStart.Count;
+        /// <summary>Clock second landing <paramref name="visit"/> starts.</summary>
+        public double VisitStartSeconds(int visit) => _visitStart[visit];
+        /// <summary>Clock second she is back aboard after landing <paramref name="visit"/>.</summary>
+        public double VisitEndSeconds(int visit) => _visitEnd[visit];
         /// <summary>Where the crates are put down, world metres.</summary>
         public Vector2 CounterPosition { get; private set; }
 
@@ -114,9 +127,24 @@ namespace HiddenHarbours.Fishing
         public static NpcPotLanding Build(NpcPotDayDef def, NpcPotDay today, NpcPotDayCatch caught)
         {
             if (def == null || today == null || caught == null || Problem(def) != null) return new NpcPotLanding();
-            int[] counts = new int[GradesOf(def)];
-            for (int g = 0; g < counts.Length; g++) counts[g] = caught.StowedAt(today.ReturnSeconds, g);
-            NpcPotLanding plan = Lay(def, today.ReturnSeconds, counts);
+            // A landing for each trip home, of what that trip stowed: one on most days, two on a split day.
+            double[] homes = today.TripReturnSeconds != null && today.TripReturnSeconds.Length > 0
+                ? today.TripReturnSeconds : new[] { today.ReturnSeconds };
+            var plan = new NpcPotLanding { _grades = GradesOf(def) };
+            plan.CounterPosition = def.LandingRoute[def.LandingRoute.Length - 1];
+            plan.StartSeconds = plan.SoldAtSeconds = plan.EndSeconds = homes[0] + def.LandingStartDelaySeconds;
+            int[] before = new int[plan._grades];
+            for (int v = 0; v < homes.Length; v++)
+            {
+                int[] counts = new int[plan._grades];
+                for (int g = 0; g < counts.Length; g++)
+                {
+                    int stowed = caught.StowedAt(homes[v], g);
+                    counts[g] = Mathf.Max(0, stowed - before[g]);
+                    before[g] = Mathf.Max(before[g], stowed);
+                }
+                plan.LayVisit(def, homes[v], counts);
+            }
             if (plan.TripCount > 0)
             {
                 plan.SoldCount = caught.KeptCount;
@@ -135,71 +163,100 @@ namespace HiddenHarbours.Fishing
             if (def == null || Problem(def) != null) return 0d;
             int[] counts = new int[GradesOf(def)];
             for (int g = 0; g < counts.Length; g++) counts[g] = 1;
-            return Lay(def, 0d, counts).EndSeconds;
+            var plan = new NpcPotLanding { _grades = counts.Length };
+            double start = def.LandingStartDelaySeconds;
+            plan.LayVisit(def, 0d, counts);
+            return plan.EndSeconds > start ? plan.EndSeconds : start;
         }
 
         private static int GradesOf(NpcPotDayDef def) => (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
 
-        private static NpcPotLanding Lay(NpcPotDayDef def, double returnSeconds, int[] counts)
+        /// <summary>Lays one landing: she is fast at <paramref name="returnSeconds"/> with
+        /// <paramref name="counts"/> keepers in each grade's crate. A trip home with nothing to land lays nothing.</summary>
+        private void LayVisit(NpcPotDayDef def, double returnSeconds, int[] counts)
         {
-            var plan = new NpcPotLanding();
             int grades = counts.Length;
-            plan._crateCount = new int[grades];
-            plan._liftedAt = new double[grades];
-            plan._downAt = new double[grades];
             int last = -1;
-            for (int g = 0; g < grades; g++)
-            {
-                plan._crateCount[g] = counts[g];
-                plan._liftedAt[g] = double.MaxValue;
-                plan._downAt[g] = double.MaxValue;
-                if (plan._crateCount[g] > 0) last = g;
-            }
+            for (int g = 0; g < grades; g++) if (counts[g] > 0) last = g;
+            if (last < 0) return;
+
+            var crateCount = (int[])counts.Clone();
+            var liftedAt = new double[grades];
+            var downAt = new double[grades];
+            for (int g = 0; g < grades; g++) liftedAt[g] = downAt[g] = double.MaxValue;
             Vector2[] route = def.LandingRoute;
-            plan.CounterPosition = route[route.Length - 1];
-            plan.StartSeconds = returnSeconds + def.LandingStartDelaySeconds;
-            plan.SoldAtSeconds = plan.EndSeconds = plan.StartSeconds;
-            if (last < 0) return plan;
+            CounterPosition = route[route.Length - 1];
+            double start = returnSeconds + def.LandingStartDelaySeconds;
+            double sold = start;
+            if (_visitStart.Count == 0) StartSeconds = start;
 
             Vector2 helm = ToWorld(def, def.LandingHelmLocalMeters);
             Vector2 rail = ToWorld(def, def.StepAshoreLocalMeters);
-            double t = plan.StartSeconds;
+            double t = start;
             Vector2 at = helm;
 
             for (int g = 0; g < grades; g++)
             {
-                if (plan._crateCount[g] <= 0) continue;
+                if (crateCount[g] <= 0) continue;
                 Vector2 crate = CrateWorld(def, g);
-                plan.Walk(ref t, ref at, crate, def.DeckWalkSeconds, NpcLandingStep.WalkingBack, -1, false);
-                plan.Dwell(ref t, at, def.CrateLiftSeconds, NpcLandingStep.Lifting, g, false);
-                plan._liftedAt[g] = t;
+                Walk(ref t, ref at, crate, def.DeckWalkSeconds, NpcLandingStep.WalkingBack, -1, false);
+                Dwell(ref t, at, def.CrateLiftSeconds, NpcLandingStep.Lifting, g, false);
+                liftedAt[g] = t;
 
-                plan.Walk(ref t, ref at, rail, def.DeckWalkSeconds, NpcLandingStep.Carrying, g, false);
-                plan.Walk(ref t, ref at, route[0], def.LadderSeconds, NpcLandingStep.Carrying, g, true, ladder: true);
+                Walk(ref t, ref at, rail, def.DeckWalkSeconds, NpcLandingStep.Carrying, g, false);
+                Walk(ref t, ref at, route[0], def.LadderSeconds, NpcLandingStep.Carrying, g, true, ladder: true);
                 for (int i = 1; i < route.Length; i++)
-                    plan.Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.Carrying, g, true);
-                plan.Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingDown, g, true);
-                plan._downAt[g] = t;
-                plan.TripCount++;
+                    Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.Carrying, g, true);
+                Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingDown, g, true);
+                downAt[g] = t;
+                TripCount++;
 
                 if (g == last)
                 {
-                    plan.Dwell(ref t, at, def.SaleSeconds, NpcLandingStep.Selling, -1, true);
-                    plan.SoldAtSeconds = t;
+                    Dwell(ref t, at, def.SaleSeconds, NpcLandingStep.Selling, -1, true);
+                    sold = t;
                 }
                 for (int i = route.Length - 2; i >= 0; i--)
-                    plan.Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.WalkingBack, -1, true);
-                plan.Walk(ref t, ref at, rail, def.LadderSeconds, NpcLandingStep.WalkingBack, -1, true, ladder: true);
+                    Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.WalkingBack, -1, true);
+                Walk(ref t, ref at, rail, def.LadderSeconds, NpcLandingStep.WalkingBack, -1, true, ladder: true);
             }
-            plan.Walk(ref t, ref at, helm, def.DeckWalkSeconds, NpcLandingStep.WalkingBack, -1, false);
-            plan.EndSeconds = t;
-            return plan;
+            Walk(ref t, ref at, helm, def.DeckWalkSeconds, NpcLandingStep.WalkingBack, -1, false);
+
+            _crateCount.Add(crateCount);
+            _liftedAt.Add(liftedAt);
+            _downAt.Add(downAt);
+            _visitStart.Add(start);
+            _visitEnd.Add(t);
+            _visitSold.Add(sold);
+            SoldAtSeconds = sold;
+            EndSeconds = t;
+        }
+
+        /// <summary>The landing under way at <paramref name="totalSeconds"/>, or -1 between landings.</summary>
+        private int VisitAt(double totalSeconds)
+        {
+            for (int v = 0; v < _visitStart.Count; v++)
+                if (totalSeconds >= _visitStart[v] && totalSeconds < _visitEnd[v]) return v;
+            return -1;
+        }
+
+        /// <summary>True while she is landing a catch: from fast alongside to back aboard, on any trip home.</summary>
+        public bool IsLandingAt(double totalSeconds) => VisitAt(totalSeconds) >= 0;
+
+        /// <summary>Keepers of <paramref name="grade"/> already carried off her deck by <paramref name="totalSeconds"/>,
+        /// over every landing of the day so far.</summary>
+        public int LandedAt(double totalSeconds, int grade)
+        {
+            int count = 0;
+            for (int v = 0; v < _crateCount.Count; v++)
+                if (grade >= 0 && grade < _grades && totalSeconds >= _liftedAt[v][grade]) count += _crateCount[v][grade];
+            return count;
         }
 
         /// <summary>Where she is and what she holds at <paramref name="totalSeconds"/>.</summary>
         public NpcLandingMoment MomentAt(double totalSeconds)
         {
-            if (_keys.Count == 0 || totalSeconds < StartSeconds || totalSeconds >= EndSeconds)
+            if (_keys.Count == 0 || !IsLandingAt(totalSeconds))
             {
                 Vector2 rest = _keys.Count > 0 ? _keys[0].A : default;
                 float head = _keys.Count > 0 ? _keys[0].Heading : 0f;
@@ -219,17 +276,26 @@ namespace HiddenHarbours.Fishing
             return new NpcLandingMoment(k.Step, Vector2.LerpUnclamped(k.A, k.B, u), k.Heading, k.Crate, k.Ashore, u, k.Ladder, velocity);
         }
 
-        /// <summary>Animals still in the boat's crate for <paramref name="grade"/> at <paramref name="totalSeconds"/>.</summary>
+        /// <summary>Animals still in the boat's crate for <paramref name="grade"/> at <paramref name="totalSeconds"/>,
+        /// counted for the landing under way then (or the next one, or the last once all are done).</summary>
         public int AboardAt(double totalSeconds, int grade)
-            => grade >= 0 && grade < _crateCount.Length && totalSeconds < _liftedAt[grade] ? _crateCount[grade] : 0;
+        {
+            if (grade < 0 || grade >= _grades || _crateCount.Count == 0) return 0;
+            int v = 0;
+            while (v < _visitEnd.Count - 1 && totalSeconds >= _visitEnd[v]) v++;
+            return totalSeconds < _liftedAt[v][grade] ? _crateCount[v][grade] : 0;
+        }
 
         /// <summary>Animals standing at the counter; <paramref name="grade"/> -1 counts every crate. None once sold.</summary>
         public int AtCounterAt(double totalSeconds, int grade = -1)
         {
-            if (!HasLanding || totalSeconds >= SoldAtSeconds) return 0;
             int count = 0;
-            for (int g = 0; g < _crateCount.Length; g++)
-                if ((grade < 0 || grade == g) && totalSeconds >= _downAt[g]) count += _crateCount[g];
+            for (int v = 0; v < _crateCount.Count; v++)
+            {
+                if (totalSeconds >= _visitSold[v]) continue;
+                for (int g = 0; g < _grades; g++)
+                    if ((grade < 0 || grade == g) && totalSeconds >= _downAt[v][g]) count += _crateCount[v][g];
+            }
             return count;
         }
 
