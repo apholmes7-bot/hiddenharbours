@@ -456,9 +456,9 @@ namespace HiddenHarbours.Art
             int k = Mathf.Clamp(p.MaxShadowsPerCaster, 1, MaxShadowsPerCasterCap);
             bool snap = p.PixelSnap;
             float ppu = p.PixelsPerUnit;
-            // The roofed room the player stands in, if any (Core's seam; the building is World's). A caster on its
+            // The roofed rooms the cutaway shows now (Core's list; the buildings are World's). A caster on a shown
             // floor is thrown only by the room's own lamps: see LampShadowMath.ReachesThroughWalls.
-            IRoofedRoom room = PlayerStorey.Room;
+            bool anyRoom = ShownRoofedRooms.Count > 0;
             int count = 0;
             for (int ci = 0; ci < casterCount; ci++)
             {
@@ -466,7 +466,7 @@ namespace HiddenHarbours.Art
                 if (!s.IsValid) continue;
                 Vector2 foot = snap ? LampShadowMath.SnapToPixels(s.Foot, ppu) : s.Foot;
                 Transform ct = _casterCarrier[ci];
-                int inRoom = room == null ? 0 : -1;   // -1 = not asked yet: only a lamp in reach pays for the test
+                int inRoom = anyRoom ? -1 : 0;   // -1 = not asked yet: only a lamp in reach pays for the test
                 int top = 0;
                 for (int li = 0; li < live; li++)
                 {
@@ -481,7 +481,7 @@ namespace HiddenHarbours.Art
                     SceneLight light = _liveLight[li];
                     if (!light.Indoor)
                     {
-                        if (inRoom < 0) inRoom = room.Covers(s.Foot) ? 1 : 0;
+                        if (inRoom < 0) inRoom = ShownRoofedRooms.AnyCovers(s.Foot) ? 1 : 0;
                         if (!LampShadowMath.ReachesThroughWalls(false, inRoom == 1)) continue;
                     }
                     float score = LampShadowMath.PairScore(light.Intensity, ShapeAtFoot(light, lamp, foot), _liveGate[li]);

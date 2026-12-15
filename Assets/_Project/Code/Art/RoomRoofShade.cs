@@ -1,17 +1,19 @@
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Art
 {
     /// <summary>
-    /// <b>The roof keeps the sun off the room the player is in.</b> The cutaway hides a building's roof so the
+    /// <b>The roof keeps the sun off a room the cutaway shows.</b> The cutaway hides a building's roof so the
     /// room can be seen, but the sun's shade is a screen-space multiply over the whole frame
     /// (<see cref="SpriteShadowProfile.ScreenSpaceShade"/>), so with the roof gone every outdoor caster's shadow
     /// ran straight across the floor: at 17:30 the trees west of the tavern laid long diagonal bands over the
-    /// barroom, and at noon a lamp post's stripe and the player's own sun shadow lay on the planks
-    /// (recording 2026-12-14). Under a roof there is no sun shadow at all.
+    /// barroom, and at noon a lamp post's stripe and a sun shadow lay on the planks (recording 2026-12-14).
+    /// Under a roof there is no sun shadow at all.
     ///
-    /// <para><b>How.</b> While <see cref="PlayerStorey.Room"/> shows a room sheet, this draws that sheet once more
+    /// <para><b>How.</b> For every room in <see cref="ShownRoofedRooms"/> (the rooms the cutaway is showing on
+    /// this screen, announced by whoever opened it) that shows a room sheet, this draws that sheet once more
     /// with the <c>HiddenHarbours/RoomAmbient</c> material at factor 1 (a multiply by one: the colour is
     /// untouched), in the <see cref="RoomAmbient.SortingOrder"/> rung under the sun shade. The material's
     /// stencil claims every pixel of the sheet for the sun shade's one-shade-per-pixel test, so every sun-shade
@@ -19,8 +21,9 @@ namespace HiddenHarbours.Art
     /// the walls keeps its shadows, the floor and far walls get none. The lamps' own shadows are drawn by
     /// another pass and are untouched.</para>
     ///
-    /// <para>One pooled renderer, one shared material, one property block; nothing allocated per frame, nothing
-    /// saved. Outdoors (or the switch off) it is disabled and costs one check. Visual only.</para>
+    /// <para>A grow-only pool of renderers (one per shown room, usually one), one shared material, one property
+    /// block; nothing allocated per frame once the pool fits, nothing saved. With no room shown (or the switch
+    /// off) every mask is disabled. Visual only.</para>
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(RoomAmbient.ExecutionOrder)]
@@ -29,18 +32,18 @@ namespace HiddenHarbours.Art
         private static readonly int IdRoomFactor = Shader.PropertyToID("_RoomFactor");
         private static readonly int IdCutoff = Shader.PropertyToID("_Cutoff");
 
-        private static RoomRoofShade s_Instance;
-        private SpriteRenderer _mask;
+        private readonly List<SpriteRenderer> _masks = new List<SpriteRenderer>(2);
+        private readonly List<SpriteRenderer> _covering = new List<SpriteRenderer>(2);
         private MaterialPropertyBlock _mpb;
 
-        /// <summary>The live system (null before install).</summary>
-        public static RoomRoofShade Instance => s_Instance;
+        /// <summary>How many sheets it is keeping the sun off now.</summary>
+        public int CoveredCount => _covering.Count;
 
-        /// <summary>The sheet it is keeping the sun off now (null when it draws nothing).</summary>
-        public SpriteRenderer Covering { get; private set; }
+        /// <summary>The i-th sheet it is keeping the sun off now.</summary>
+        public SpriteRenderer CoveringAt(int i) => _covering[i];
 
-        /// <summary>The pooled mask renderer (null until first needed). Tests.</summary>
-        public SpriteRenderer Mask => _mask;
+        /// <summary>The i-th pooled mask renderer (tests).</summary>
+        public SpriteRenderer MaskAt(int i) => _masks[i];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -50,16 +53,9 @@ namespace HiddenHarbours.Art
             host.AddComponent<RoomRoofShade>();
         }
 
-        private void Awake() => s_Instance = this;
+        private void OnDisable() => HideFrom(0);
 
-        private void OnDisable() => Hide();
-
-        private void OnDestroy()
-        {
-            if (s_Instance == this) s_Instance = null;
-        }
-
-        private void LateUpdate() => Publish(PlayerStorey.Room, SpriteShadow.SharedProfile);
+        private void LateUpdate() => Publish(SpriteShadow.SharedProfile);
 
         /// <summary>
         /// The sheet the roof should keep the sun off, or null: the shown room's sheet while it is drawn, the
@@ -74,49 +70,63 @@ namespace HiddenHarbours.Art
             return sheet;
         }
 
-        /// <summary>One frame: cover the shown room's sheet, or stand down. Public so a fixture can drive it.</summary>
-        public void Publish(IRoofedRoom room, SpriteShadowProfile profile)
+        /// <summary>One frame: cover every shown room's sheet, and stand the rest of the pool down. Public so a
+        /// fixture can drive it.</summary>
+        public void Publish(SpriteShadowProfile profile)
         {
-            SpriteRenderer sheet = SheetToCover(room, profile);
-            if (sheet == null || !EnsureMask())
+            _covering.Clear();
+            int rooms = ShownRoofedRooms.Count;
+            for (int i = 0; i < rooms; i++)
             {
-                Hide();
-                return;
+                SpriteRenderer sheet = SheetToCover(ShownRoofedRooms.Get(i), profile);
+                if (sheet == null || _covering.Contains(sheet)) continue;
+                if (!Cover(_covering.Count, sheet)) break;
+                _covering.Add(sheet);
             }
-            Transform from = sheet.transform, to = _mask.transform;
+            HideFrom(_covering.Count);
+        }
+
+        private bool Cover(int slot, SpriteRenderer sheet)
+        {
+            SpriteRenderer mask = EnsureMask(slot);
+            if (mask == null) return false;
+            Transform from = sheet.transform, to = mask.transform;
             to.SetPositionAndRotation(from.position, from.rotation);
             to.localScale = from.lossyScale;
-            if (_mask.sprite != sheet.sprite) _mask.sprite = sheet.sprite;
-            _mask.flipX = sheet.flipX;
-            _mask.flipY = sheet.flipY;
-            _mask.GetPropertyBlock(_mpb);
+            if (mask.sprite != sheet.sprite) mask.sprite = sheet.sprite;
+            mask.flipX = sheet.flipX;
+            mask.flipY = sheet.flipY;
+            mask.GetPropertyBlock(_mpb);
             _mpb.SetVector(IdRoomFactor, Vector4.one);   // a multiply by one: only the stencil claim is wanted
             _mpb.SetFloat(IdCutoff, RoomAmbient.Profile().RoomLightMaskCutoff);
-            _mask.SetPropertyBlock(_mpb);
-            if (!_mask.enabled) _mask.enabled = true;
-            Covering = sheet;
+            mask.SetPropertyBlock(_mpb);
+            if (!mask.enabled) mask.enabled = true;
+            return true;
         }
 
-        private void Hide()
+        private void HideFrom(int first)
         {
-            Covering = null;
-            if (_mask != null && _mask.enabled) _mask.enabled = false;
+            if (first == 0) _covering.Clear();
+            for (int i = first; i < _masks.Count; i++)
+                if (_masks[i] != null && _masks[i].enabled) _masks[i].enabled = false;
         }
 
-        private bool EnsureMask()
+        private SpriteRenderer EnsureMask(int slot)
         {
-            if (_mask != null) return true;
+            if (slot < _masks.Count && _masks[slot] != null) return _masks[slot];
             Material mat = RoomAmbient.SharedMaterial();
-            if (mat == null) return false;
+            if (mat == null) return null;
             var go = new GameObject("RoomRoofShadeMask") { hideFlags = HideFlags.HideAndDontSave };
             go.transform.SetParent(transform, false);
-            _mask = go.AddComponent<SpriteRenderer>();
-            _mask.sharedMaterial = mat;
-            _mask.sortingLayerID = 0;   // the day/night overlay's layer, as RoomAmbient
-            _mask.sortingOrder = RoomAmbient.SortingOrder;
-            _mask.enabled = false;
+            var mask = go.AddComponent<SpriteRenderer>();
+            mask.sharedMaterial = mat;
+            mask.sortingLayerID = 0;   // the day/night overlay's layer, as RoomAmbient
+            mask.sortingOrder = RoomAmbient.SortingOrder;
+            mask.enabled = false;
             _mpb ??= new MaterialPropertyBlock();
-            return true;
+            if (slot < _masks.Count) _masks[slot] = mask;
+            else _masks.Add(mask);
+            return mask;
         }
     }
 }

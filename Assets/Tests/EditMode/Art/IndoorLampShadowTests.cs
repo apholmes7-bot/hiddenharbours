@@ -35,6 +35,12 @@ namespace HiddenHarbours.Tests.Art.EditMode
             public SpriteRenderer ShownRoomSheet => Sheet;
         }
 
+        private sealed class DeadRoomProbe : MonoBehaviour, IRoofedRoom
+        {
+            public bool Covers(Vector2 world) => true;
+            public SpriteRenderer ShownRoomSheet => null;
+        }
+
         private sealed class FakeCaster : ILampShadowCaster
         {
             public LampShadowCasterState State;
@@ -45,7 +51,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void SetUp()
         {
             LampShadowSystem.ClearRegistries();
-            PlayerStorey.Clear();
+            ShownRoofedRooms.Clear();
             _tintBefore = Shader.GetGlobalColor(IdDayNightTint);
             Shader.SetGlobalColor(IdDayNightTint, Night);
         }
@@ -56,7 +62,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (Object o in _spawned) if (o != null) Object.DestroyImmediate(o);
             _spawned.Clear();
             LampShadowSystem.ClearRegistries();
-            PlayerStorey.Clear();
+            ShownRoofedRooms.Clear();
             Shader.SetGlobalColor(IdDayNightTint, _tintBefore);
         }
 
@@ -227,7 +233,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void WithThePlayerInside_AnOutdoorLamp_PairsOnlyWithCastersOutsideTheRoom()
+        public void WithTheRoomShown_AnOutdoorLamp_PairsOnlyWithCastersOutsideTheRoom()
         {
             LampShadowSystem sys = MakeSystem(out Camera cam);
             var room = new FakeRoom { Floor = new Rect(0f, 0f, 6f, 5f) };
@@ -236,20 +242,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
             FakeCaster outside = Caster(new Vector2(4.5f, -2f));
 
             sys.PublishFrame(cam);
-            Assert.AreEqual(2, sys.ActiveShadowCount, "outdoors (the player not in the room) both are thrown");
+            Assert.AreEqual(2, sys.ActiveShadowCount, "with no room shown both are thrown");
 
-            PlayerStorey.Report(room, true, 0);
+            ShownRoofedRooms.Set(room, true);
             sys.PublishFrame(cam);
-            Assert.AreEqual(1, sys.ActiveShadowCount, "inside, the lantern throws only the one outside the walls");
+            Assert.AreEqual(1, sys.ActiveShadowCount, "with the room shown, the lantern throws only the one outside the walls");
             Assert.AreSame(outside, sys.SlotCaster(0));
             Assert.AreNotSame(inside, sys.SlotCaster(0));
         }
 
         [Test]
-        public void WithThePlayerInside_TheRoomsOwnLamp_StillThrowsTheCasterOnItsFloor()
+        public void WithTheRoomShown_TheRoomsOwnLamp_StillThrowsTheCasterOnItsFloor()
         {
             LampShadowSystem sys = MakeSystem(out Camera cam);
-            PlayerStorey.Report(new FakeRoom { Floor = new Rect(0f, 0f, 6f, 5f) }, true, 0);
+            ShownRoofedRooms.Set(new FakeRoom { Floor = new Rect(0f, 0f, 6f, 5f) }, true);
             Lamp(new Vector2(1f, 4.5f), indoor: true);
             FakeCaster figure = Caster(new Vector2(2f, 2f));
             sys.PublishFrame(cam);
@@ -326,17 +332,39 @@ namespace HiddenHarbours.Tests.Art.EditMode
             SpriteShadowProfile p = SpriteShadowProfile.CreateDefault();
             _spawned.Add(p);
 
-            roof.Publish(new FakeRoom { Sheet = sheet }, p);
-            Assert.AreSame(sheet, roof.Covering);
-            Assert.IsTrue(roof.Mask.enabled);
-            Assert.AreSame(sheet.sprite, roof.Mask.sprite);
-            Assert.AreEqual((Vector2)sheet.transform.position, (Vector2)roof.Mask.transform.position);
-            Assert.Less(roof.Mask.sortingOrder, SortingBands.SunShadePool, "before every sun shade draw");
-            Assert.AreEqual("HiddenHarbours/RoomAmbient", roof.Mask.sharedMaterial.shader.name);
+            var room = new FakeRoom { Sheet = sheet };
+            ShownRoofedRooms.Set(room, true);
+            roof.Publish(p);
+            Assert.AreEqual(1, roof.CoveredCount);
+            Assert.AreSame(sheet, roof.CoveringAt(0));
+            SpriteRenderer mask = roof.MaskAt(0);
+            Assert.IsTrue(mask.enabled);
+            Assert.AreSame(sheet.sprite, mask.sprite);
+            Assert.AreEqual((Vector2)sheet.transform.position, (Vector2)mask.transform.position);
+            Assert.Less(mask.sortingOrder, SortingBands.SunShadePool, "before every sun shade draw");
+            Assert.AreEqual("HiddenHarbours/RoomAmbient", mask.sharedMaterial.shader.name);
 
-            roof.Publish(null, p);
-            Assert.IsNull(roof.Covering);
-            Assert.IsFalse(roof.Mask.enabled, "outdoors it draws nothing");
+            ShownRoofedRooms.Set(room, false);
+            roof.Publish(p);
+            Assert.AreEqual(0, roof.CoveredCount);
+            Assert.IsFalse(mask.enabled, "with no room shown it draws nothing");
+        }
+
+        [Test]
+        public void TheRoof_CoversEveryShownRoom_OneMaskEach()
+        {
+            SpriteRenderer a = RoomSheet(), b = RoomSheet();
+            b.transform.position = new Vector3(20f, 3f, 0f);
+            var host = new GameObject("RoomRoofShadeHost") { hideFlags = HideFlags.HideAndDontSave };
+            _spawned.Add(host);
+            RoomRoofShade roof = host.AddComponent<RoomRoofShade>();
+            SpriteShadowProfile p = SpriteShadowProfile.CreateDefault();
+            _spawned.Add(p);
+            ShownRoofedRooms.Set(new FakeRoom { Sheet = a }, true);
+            ShownRoofedRooms.Set(new FakeRoom { Sheet = b }, true);
+            roof.Publish(p);
+            Assert.AreEqual(2, roof.CoveredCount, "two cutaways open on one screen: both roofs keep the sun off");
+            Assert.AreEqual((Vector2)b.transform.position, (Vector2)roof.MaskAt(1).transform.position);
         }
 
         [Test]
@@ -357,16 +385,46 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void PlayerStorey_HandsOutTheRoofedRoom_WhileItHoldsHim()
+        public void ShownRoofedRooms_IsKeyedByTheRoom_AndAsksNoPlayer()
         {
-            var room = new FakeRoom();
-            Assert.IsNull(PlayerStorey.Room);
-            PlayerStorey.Report(room, true, 0);
-            Assert.AreSame(room, PlayerStorey.Room);
-            PlayerStorey.Report(room, false, 0);
-            Assert.IsNull(PlayerStorey.Room);
-            PlayerStorey.Report(new object(), true, 0);
-            Assert.IsNull(PlayerStorey.Room, "a building that cannot say where its roof is");
+            var a = new FakeRoom { Floor = new Rect(0f, 0f, 2f, 2f) };
+            var b = new FakeRoom { Floor = new Rect(10f, 0f, 2f, 2f) };
+            Assert.AreEqual(0, ShownRoofedRooms.Count);
+            ShownRoofedRooms.Set(a, true);
+            ShownRoofedRooms.Set(a, true);
+            Assert.AreEqual(1, ShownRoofedRooms.Count, "shown twice is shown once");
+            ShownRoofedRooms.Set(b, true);
+            Assert.IsTrue(ShownRoofedRooms.AnyCovers(new Vector2(1f, 1f)));
+            Assert.IsTrue(ShownRoofedRooms.AnyCovers(new Vector2(11f, 1f)));
+            Assert.IsFalse(ShownRoofedRooms.AnyCovers(new Vector2(5f, 1f)), "between the two rooms: outdoors");
+            ShownRoofedRooms.Set(a, false);
+            ShownRoofedRooms.Set(a, false);
+            Assert.AreEqual(1, ShownRoofedRooms.Count);
+            Assert.AreSame(b, ShownRoofedRooms.Get(0));
+            Assert.IsFalse(ShownRoofedRooms.AnyCovers(new Vector2(1f, 1f)), "a shut cutaway covers nothing");
+        }
+
+        [Test]
+        public void ARoomDestroyedWithoutShuttingItsCutaway_DropsOut()
+        {
+            var go = new GameObject("DeadRoom");
+            var room = go.AddComponent<DeadRoomProbe>();
+            ShownRoofedRooms.Set(room, true);
+            Assert.AreEqual(1, ShownRoofedRooms.Count);
+            Object.DestroyImmediate(go);
+            Assert.AreEqual(0, ShownRoofedRooms.Count);
+            Assert.IsFalse(ShownRoofedRooms.AnyCovers(Vector2.zero));
+        }
+
+        [Test]
+        public void TheLightingCode_ReadsTheShownRooms_NotAPlayer()
+        {
+            foreach (string path in new[]
+            {
+                "Assets/_Project/Code/Art/LampShadowSystem.cs", "Assets/_Project/Code/Art/RoomRoofShade.cs",
+                "Assets/_Project/Code/Core/World/ShownRoofedRooms.cs", "Assets/_Project/Code/Core/World/IRoofedRoom.cs",
+            })
+                StringAssert.DoesNotContain("PlayerStorey", System.IO.File.ReadAllText(path), path);
         }
     }
 }
