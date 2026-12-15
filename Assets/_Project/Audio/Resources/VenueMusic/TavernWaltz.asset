@@ -22,12 +22,18 @@ MonoBehaviour:
   BeatsPerBar: 3
   LoopBeats: 48
   Volume: 0.8
+  InsideTrimDb: 0
   OutsideGain: 0.45
   OutsideFullMetres: 7
   AudibleRadiusMetres: 26
   OutsideCutoffHz: 900
   InsideCutoffHz: 22000
   InsideBlendSeconds: 0.6
+  OutsidePanWidth: 0.6
+  PanNearMetres: 4
+  TalkDuckDb: -6
+  TalkDuckAttackSeconds: 0.3
+  TalkDuckReleaseSeconds: 1
   FadeInSeconds: 4
   FadeOutSeconds: 5
   SongBusYield: 1

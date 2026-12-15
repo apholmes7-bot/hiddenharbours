@@ -157,5 +157,17 @@ namespace HiddenHarbours.Audio
                  "are cut from the oar-stroke clip. The public set's values are the ones played, with or " +
                  "without the private pack.")]
         public OarStrokeAudioTuning OarStrokes = new OarStrokeAudioTuning();
+
+        // ---- AudioDirector: the outdoor beds under a roof (tunables, not a slot) ---------------
+
+        [Header("Director — under a roof (the outdoor beds duck indoors)")]
+        [Tooltip("The outdoor beds' level (calm sea, moderate and rough sea, gulls) while the player is inside a " +
+                 "building (Core's PlayerStorey.Indoors), as a fraction of their level outdoors. 1 = no duck. The " +
+                 "rising-wind tell, the foghorn, the oars and the engine are not ducked. The public set's value is " +
+                 "the one played, with or without the private pack.")]
+        [Range(0f, 1f)] public float IndoorsAmbienceGain = 0.35f;
+
+        [Tooltip("Seconds for the outdoor beds to duck as the player steps in, and to come back as he steps out.")]
+        [Min(0.01f)] public float IndoorsAmbienceBlendSeconds = 0.35f;
     }
 }

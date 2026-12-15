@@ -9,7 +9,8 @@ namespace HiddenHarbours.Audio
     /// persistent GameObject before the first scene's gameplay, builds its mix buses, subscribes to the
     /// EXISTING Core signals, and adapts the soundscape:
     /// <list type="bullet">
-    ///   <item>a calm-sea AMBIENT BED (always),</item>
+    ///   <item>a calm-sea AMBIENT BED (always; it, the sea beds and the gulls duck under a roof, by the clip
+    ///   set's <see cref="AudioClipSetDef.IndoorsAmbienceGain"/>, whenever <see cref="PlayerStorey.Indoors"/>),</item>
     ///   <item>GULL CALLS that follow the gulls: single calls from the birds near the view (read through
     ///   <see cref="IBirdPresence"/>), each panned to its bird, and silence when none is near,</item>
     ///   <item>moderate and rough water beds following continuous sea state,</item>
@@ -166,6 +167,9 @@ namespace HiddenHarbours.Audio
         private double _lastWeatherSting = double.NegativeInfinity;       // unscaled time the weather stinger last played
         private SleepPhase _sleepPhase;                                    // the last sleep phase heard
         private int _conversationsUp;                                      // conversations opened and not yet closed (Core signals)
+        private float _indoorsAmbienceGain = 1f;                           // the set's IndoorsAmbienceGain (1 without a set: no duck)
+        private float _indoorsAmbienceBlendSeconds;                        // the set's IndoorsAmbienceBlendSeconds (0 without a set: instant)
+        private float _indoors01;                                          // 0 outdoors .. 1 under a roof (PlayerStorey.Indoors), stepped
 
         // ---- lifecycle ----------------------------------------------------------------------
 
@@ -214,7 +218,9 @@ namespace HiddenHarbours.Audio
             if (set.CatchSting     != null) _catchSting     = set.CatchSting;
             _catchStingGain = set.CatchStingGain;
             _catchStingMinGap = set.CatchStingMinGapSeconds;
-            if (set.HomeWarmth     != null) _homeWarmth     = set.HomeWarmth;
+            _indoorsAmbienceGain = set.IndoorsAmbienceGain;
+            _indoorsAmbienceBlendSeconds = set.IndoorsAmbienceBlendSeconds;
+            if (set.HomeWarmth    != null) _homeWarmth     = set.HomeWarmth;
 
             // The three moments (juice charter §4.5): a null slot stays null — silent, no placeholder;
             // the sale chime falls back to _homeWarmth in PlayCue while its slot is empty.
@@ -293,6 +299,10 @@ namespace HiddenHarbours.Audio
 
             // A venue's own music (the tavern's waltz): on while the venue wants it, muffled through its walls.
             TickVenueMusic();
+
+            // Under a roof (a building has reported the player inside it) the outdoor beds duck.
+            _indoors01 = VenueMusicLogic.StepInside(_indoors01, PlayerStorey.Indoors, WallFrame.DeltaSeconds,
+                                                    _indoorsAmbienceBlendSeconds);
 
             // The region's outdoor theme (St Peters village): the hour's mix, giving way to the venue above.
             TickRegionThemes();
@@ -380,12 +390,14 @@ namespace HiddenHarbours.Audio
             float amb = _ambienceVolume * _masterVolume;
             float ambDucked = AudioDirectorLogic.DuckedGain(amb, _duck);
             float bedGain = AudioDirectorLogic.CalmBedGain(_tell01);
+            // The outdoor beds (sea and gulls) duck under a roof; the tell, the horn, the oars and the engine do not.
+            float outdoorBeds = ambDucked * AudioDirectorLogic.UnderRoofGain(_indoors01, _indoorsAmbienceGain);
 
-            if (_bed  != null) _bed.volume  = ambDucked * bedGain;
+            if (_bed  != null) _bed.volume  = outdoorBeds * bedGain;
             // The gulls ride the ducked bus, but not the calm bed's thinning: in wind their own numbers fall.
-            if (_gullPlayer != null) _gullPlayer.BusGain = ambDucked;
-            if (_moderateSea != null) _moderateSea.volume = ambDucked * AudioDirectorLogic.ModerateSeaGain(_seaState01);
-            if (_roughSea != null) _roughSea.volume = ambDucked * AudioDirectorLogic.RoughSeaGain(_seaState01);
+            if (_gullPlayer != null) _gullPlayer.BusGain = outdoorBeds;
+            if (_moderateSea != null) _moderateSea.volume = outdoorBeds * AudioDirectorLogic.ModerateSeaGain(_seaState01);
+            if (_roughSea != null) _roughSea.volume = outdoorBeds * AudioDirectorLogic.RoughSeaGain(_seaState01);
             if (_fogHorn != null) _fogHorn.volume = amb * AudioDirectorLogic.FoghornAmbienceGain;
 
             // The oars and the engine ride the ambience bus and are NOT ducked (you're on the water); the
@@ -440,7 +452,7 @@ namespace HiddenHarbours.Audio
                 var player = _venueMusic[i];
                 IMusicVenue venue = MusicVenues.Find(player.Def.VenueId);
                 Vector2 listener = ListenerPosition(venue != null ? venue.Position : Vector2.zero);
-                player.Tick(venue, listener, wall, capture, bus, hour);
+                player.Tick(venue, listener, wall, capture, bus, hour, _conversationsUp > 0);
                 float yieldBy = player.Presence * player.Def.SongBusYield;
                 if (yieldBy > _songBusYield) _songBusYield = yieldBy;
                 // The published clock follows the venue that is playing, when there are several.

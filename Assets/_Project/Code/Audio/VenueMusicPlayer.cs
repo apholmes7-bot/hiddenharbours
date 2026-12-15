@@ -11,9 +11,12 @@ namespace HiddenHarbours.Audio
     /// <list type="bullet">
     ///   <item>While the venue wants music (<see cref="IMusicVenue.MusicWanted"/>) the loop runs from its top
     ///   and fades in; when it stops wanting it, the loop fades out and stops. Never a hard start or stop.</item>
-    ///   <item>Inside the room it is at full presence with the filter open; outside (or upstairs) it is at the
+    ///   <item>Inside the room it is at full presence with the filter open, at the def's level less its room
+    ///   trim (<see cref="VenueMusicDef.InsideTrimDb"/>); outside (or upstairs) it is at the
     ///   def's outside level, falling with distance, and low-passed. The walls open and close over the def's
     ///   blend time as the player crosses the threshold.</item>
+    ///   <item>Outside it is panned toward the building (<see cref="VenueMusicDef.OutsidePanWidth"/>), centred in
+    ///   the room; it dips under an open conversation (<see cref="VenueMusicDef.TalkDuckDb"/>).</item>
     ///   <item>While the loop is wanted it keeps playing out of earshot, silent, so the band does not start
     ///   over every time the player walks back into range.</item>
     /// </list>
@@ -37,6 +40,10 @@ namespace HiddenHarbours.Audio
         private float _fade01;
         private float _inside01;
         private float _presence01;
+        private float _talk01;
+
+        /// <summary>The conversation dip, 0 (none) .. 1 (fully dipped).</summary>
+        public float Talk => _talk01;
 
         public VenueMusicPlayer(VenueMusicDef def, AudioSource source, AudioLowPassFilter filter)
         {
@@ -85,6 +92,12 @@ namespace HiddenHarbours.Audio
         /// (<see cref="VenueMusicDef.PlaysOnlyInHours"/>) plays only inside.</summary>
         public void Tick(IMusicVenue venue, Vector2 listener, float deltaSeconds, float captureSeconds, float musicBus,
                          float hour)
+            => Tick(venue, listener, deltaSeconds, captureSeconds, musicBus, hour, false);
+
+        /// <summary>One frame, with <paramref name="talking"/> true while a conversation is open on screen: the
+        /// loop dips by the def's <see cref="VenueMusicDef.TalkDuckDb"/> under it.</summary>
+        public void Tick(IMusicVenue venue, Vector2 listener, float deltaSeconds, float captureSeconds, float musicBus,
+                         float hour, bool talking)
         {
             if (_def == null || _source == null) return;
             bool wanted = venue != null && venue.MusicWanted && _def.Loop != null && VenueMusicLogic.PlaysAt(_def, hour);
@@ -103,7 +116,14 @@ namespace HiddenHarbours.Audio
             _inside01 = VenueMusicLogic.StepInside(_inside01, inside, deltaSeconds, _def.InsideBlendSeconds);
             float placement = VenueMusicLogic.Placement(_inside01, distance, _def);
             _presence01 = _started ? VenueMusicLogic.Presence(_fade01, placement) : 0f;
-            _source.volume = VenueMusicLogic.SourceVolume(musicBus, _presence01, _def.Volume);
+            _talk01 = VenueMusicLogic.StepTalk(_talk01, talking, deltaSeconds, _def.TalkDuckAttackSeconds, _def.TalkDuckReleaseSeconds);
+            _source.volume = VenueMusicLogic.SourceVolume(musicBus, _presence01, _def.Volume)
+                             * VenueMusicLogic.RoomTrim(_inside01, _def)
+                             * VenueMusicLogic.TalkGain(_talk01, _def.TalkDuckDb);
+            // Outside, the band is placed at the building; in the room it is all around (centred).
+            _source.panStereo = venue != null
+                ? VenueMusicLogic.Pan(listener, venue.Position, _inside01, _def.OutsidePanWidth, _def.PanNearMetres)
+                : 0f;
 
             if (_filter != null)
             {
