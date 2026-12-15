@@ -308,6 +308,15 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>How much of lamp <paramref name="i"/> is shown from the camera's side: 1 for an all-round lamp, a
+        /// flush sidelight's share as its side turns away (0 once the hull stands between). Its glow on her follows it.</summary>
+        public float ShownShare(int i)
+        {
+            if (_lights == null || i < 0 || i >= _lights.Length || _lights[i] == null) return 1f;
+            if (_baseIntensity == null || i >= _baseIntensity.Length || _baseIntensity[i] <= 0f) return 1f;
+            return Mathf.Clamp01(_lights[i].Intensity / _baseIntensity[i]);
+        }
+
         /// <summary>
         /// Whether her work light of this kind burns now. The DECK LIGHT is on while she is worked: under way,
         /// or lying moored with someone on her deck. The darkness rule is the glow's, as for every lamp; the

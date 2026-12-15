@@ -43,5 +43,42 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsTrue(m.Success, "the overlay shader no longer declares HH_BOAT_GLOW_MAX");
             Assert.AreEqual(BoatLampGlowSystem.MaxLamps, int.Parse(m.Groups[1].Value));
         }
+
+        [Test]
+        public void TheWhiteLamps_ThrowAWarmSpill_TheSidelightsTheirOwnColour()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            Assert.IsNotNull(look);
+            Color spill = look.SpillColor;
+            Assert.Greater(spill.r, spill.g, "a warm spill: more red than green");
+            Assert.Greater(spill.g, spill.b, "a warm spill: more green than blue");
+            foreach (HullLampKind k in new[] { HullLampKind.SternLight, HullLampKind.Masthead,
+                                               HullLampKind.AnchorLight, HullLampKind.Spotlight })
+                Assert.AreEqual(spill, look.SpillFor(k, Color.white), $"{k} throws the warm spill");
+            Assert.AreEqual(Color.red, look.SpillFor(HullLampKind.PortSidelight, Color.red));
+            Assert.AreEqual(Color.green, look.SpillFor(HullLampKind.StarboardSidelight, Color.green));
+        }
+
+        [Test]
+        public void TheOutermostBand_IsBarelyAboveTheDark()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            Assert.IsNotNull(look);
+            Assert.That(look.Bands, Is.InRange(3, 4), "three or four flat bands");
+            float outermost = Mathf.Pow(1f / look.Bands, look.BandCurve);
+            Assert.LessOrEqual(outermost, 0.15f, "the faintest band must sit just above the dark, so no disc edge shows");
+            Assert.Greater(look.DeckLightAftStretch, 1f, "a deck light's pool is longer aft than wide");
+            Assert.Less(look.SearchlightConeDegrees, 180f, "the searchlight lights only ahead of its lens");
+        }
+
+        [Test]
+        public void TheOverlay_AddsTheLight_ItDoesNotMultiplyIt()
+        {
+            string path = Path.Combine(Application.dataPath, "_Project/Art/Shaders/HiddenHarboursIsoFacetOverlay.shader");
+            string text = File.ReadAllText(path);
+            StringAssert.Contains("c.rgb += HHBoatGlowAdd(", text, "the lamps' light is added in the lamp's colour");
+            StringAssert.DoesNotContain("HHBoatGlowFactor", text, "the old multiply came out olive on a blue-grey deck");
+            StringAssert.Contains("_HHBoatGlowAim[HH_BOAT_GLOW_MAX]", text);
+        }
     }
 }
