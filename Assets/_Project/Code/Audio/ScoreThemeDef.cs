@@ -23,6 +23,10 @@ namespace HiddenHarbours.Audio
         /// <summary>The alternate mix late at night (from the sunset offset to the sunrise offset), the main
         /// mix the rest of the day.</summary>
         AlternateAtNight = 1,
+        /// <summary>The alternate (quiet) mix while a conversation is up on screen, the main mix otherwise. It
+        /// changes on the next bar line with the def's <see cref="ScoreThemeDef.CrossfadeSeconds"/>, the same
+        /// as a night change.</summary>
+        AlternateWhileTalking = 2,
     }
 
     /// <summary>

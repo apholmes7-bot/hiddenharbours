@@ -182,6 +182,11 @@ namespace HiddenHarbours.World
         private bool _artResolved;
         private bool _contentWired;
 
+        // Says on the bus when a task in the book is done (QuestStepCompleted), open or shut. Built on the
+        // first frame from the same quests and flags the book draws.
+        private QuestCompletionWatch _questWatch;
+        private IFlagStore _questFlags;
+
         private static NotebookPresenter _instance;
 
         // ---- installation ---------------------------------------------------------------------------
@@ -634,6 +639,8 @@ namespace HiddenHarbours.World
         /// </summary>
         private void Update()
         {
+            WatchTheTasks();
+
             Keyboard kb = Keyboard.current;
 
             if (!IsOpen)
@@ -660,6 +667,18 @@ namespace HiddenHarbours.World
             if (CancelPressed(kb, pad) || InteractPressed(kb, pad) || OpenKeyPressed(kb)) { Close(); return; }
 
             DriveAxis(ReadAxis(kb, pad));
+        }
+
+        /// <summary>
+        /// The book is where the tasks are written, and it is always installed, so it is what notices one
+        /// being done (<see cref="QuestCompletionWatch"/>, on its own slow tick). The save's root object is the
+        /// watch's notion of "the same game": a load or a new game is a fresh first look, which never sounds.
+        /// </summary>
+        private void WatchTheTasks()
+        {
+            _questWatch ??= new QuestCompletionWatch(NotebookContentSource.Quests());
+            _questFlags ??= NotebookContentSource.Flags();
+            _questWatch.Tick(Time.unscaledDeltaTime, _questFlags, GameServices.Save?.Current);
         }
 
         /// <summary>The book's own key shuts it too — press N, put it away. See <see cref="OpenKey"/>.</summary>

@@ -46,8 +46,9 @@ namespace HiddenHarbours.World
     /// exercisable. <c>DialogueBubbleArtTests</c> is the tripwire that fires when the kit lands and names
     /// the flip.</para>
     ///
-    /// <para><b>Cross-module clean (rule 4).</b> It publishes <see cref="DialogueTypewriterTick"/> and
-    /// <see cref="DialogueOptionPicked"/> through Core and subscribes to nothing. The audio of the tick is
+    /// <para><b>Cross-module clean (rule 4).</b> It publishes <see cref="DialogueTypewriterTick"/>,
+    /// <see cref="DialogueOptionPicked"/> and the <see cref="DialogueOpened"/> / <see cref="DialogueClosed"/>
+    /// pair through Core, and subscribes only to <see cref="CatalogClosed"/>. The audio of the tick is
     /// the audio lane's own PR; no sound is synthesised here.</para>
     /// </summary>
     [DefaultExecutionOrder(-40)]
@@ -297,6 +298,11 @@ namespace HiddenHarbours.World
         private IReadOnlyList<DialogueOption> _options;
         private string _dialogueId;
         private string _speakerId;
+
+        // Whether DialogueOpened has gone out without its DialogueClosed yet, and for whom. Kept apart from
+        // IsShowing so the pair is published exactly once each, whichever way the conversation ends.
+        private bool _announcedOpen;
+        private string _announcedSpeakerId;
         private CanvasGroup _rootGroup;
         private bool _awaitingCatalog;
 
@@ -369,7 +375,11 @@ namespace HiddenHarbours.World
             HideRoot();
         }
 
-        private void OnEnable() => EventBus.Subscribe<CatalogClosed>(OnCatalogClosed);
+        private void OnEnable()
+        {
+            EventBus.Subscribe<CatalogClosed>(OnCatalogClosed);
+            if (IsShowing) AnnounceOpen();   // re-enabled mid-conversation: it is up again
+        }
 
         private void OnDisable()
         {
@@ -377,6 +387,28 @@ namespace HiddenHarbours.World
 
             // A bubble destroyed/disabled mid-line must never leave interaction wedged off.
             if (IsShowing) InteractionGate.Reset();
+
+            // ...nor leave a listener believing a conversation is still up.
+            AnnounceClosed();
+        }
+
+        /// <summary>Publishes <see cref="DialogueOpened"/> on the edge into a conversation (once).</summary>
+        private void AnnounceOpen()
+        {
+            if (_announcedOpen) return;
+            _announcedOpen = true;
+            _announcedSpeakerId = _speakerId;
+            EventBus.Publish(new DialogueOpened(_speakerId));
+        }
+
+        /// <summary>Publishes <see cref="DialogueClosed"/> for the conversation announced open (once).</summary>
+        private void AnnounceClosed()
+        {
+            if (!_announcedOpen) return;
+            _announcedOpen = false;
+            string speaker = _announcedSpeakerId;
+            _announcedSpeakerId = null;
+            EventBus.Publish(new DialogueClosed(speaker));
         }
 
         /// <summary>
@@ -444,6 +476,7 @@ namespace HiddenHarbours.World
                 if (!TryOpenOptions()) { Finish(); return; }
                 IsShowing = true;
                 InteractionGate.IsBlocked = true;
+                AnnounceOpen();
                 ShowRoot();
                 Track();
                 return;
@@ -451,6 +484,7 @@ namespace HiddenHarbours.World
 
             IsShowing = true;
             InteractionGate.IsBlocked = true;
+            AnnounceOpen();
             ShowRoot();
             Render(_runner.Current);
             Track();
@@ -524,6 +558,7 @@ namespace HiddenHarbours.World
             if (_cursor != null) _cursor.enabled = false;
             InteractionGate.IsBlocked = false;
             HideRoot();
+            AnnounceClosed();   // before the callback, which may chain the next conversation straight on
             var cb = _onComplete;
             _onComplete = null;
             cb?.Invoke();

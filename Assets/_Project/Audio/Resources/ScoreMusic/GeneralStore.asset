@@ -16,6 +16,7 @@ MonoBehaviour:
   Role: 1
   Mixes:
   - {fileID: 8300000, guid: 2f0875e73a9b44040b4a30af549ca778, type: 3}
+  - {fileID: 8300000, guid: 5a0088057d3c98e45935653748cd9457, type: 3}
   SampleRate: 48000
   LoopFrames: 2425263
   Bpm: 76
@@ -35,7 +36,7 @@ MonoBehaviour:
     width: 9
     height: 7.5
   IndoorsOnly: 1
-  MixRule: 0
+  MixRule: 2
   AlternateFromSunsetMinutes: 30
   AlternateUntilSunriseMinutes: 0
   OpenWaterRegionIds: []
