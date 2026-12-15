@@ -17,7 +17,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>The Dory &amp; Lantern's stage and dance floor.</b> The barroom rearranged for the band: the stage on the north
     /// wall where the booths stood (5.3 m by 2.0 m), the dance floor in front of it (3.9 m by 4.0 m) clear of furniture
-    /// and reached on foot, the way from the street door to the bar clear even while the floor is full, the four
+    /// and reached on foot, the way from the street door to the bar clear even while the floor is full, the five
     /// players on the stage facing the room, the couples side by side on one phase, and nobody on the floor or in the
     /// audience taken off a job, a child, or left without a way home.
     /// </summary>
@@ -228,6 +228,8 @@ namespace HiddenHarbours.Tests.EditMode
                 for (int i = 0; i < e.Length; i++)
                 {
                     if (e[i].StationId != StPetersRoutines.StationTavernTableA && e[i].StationId != StPetersRoutines.StationTavernTableB) continue;
+                    // Staying in the seat she already has (the block before is the same seat) is no walk at all.
+                    if (i > 0 && e[i - 1].StationId == e[i].StationId) continue;
                     float end = i + 1 < e.Length ? e[i + 1].StartHour : e[0].StartHour + 24f;
                     bool spans = e[i].StartHour < MusicTo && end > MusicFrom;
                     if (!spans) continue;
@@ -254,44 +256,66 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- the band --------------------------------------------------------------------------------------
 
+        /// <summary>The fiddle and the whistle stand side by side in the middle of the stage, this far apart: more than
+        /// a dancing couple's 0.56 m, so the two figures never overlap.</summary>
+        const float StandingPairMetres = 0.7f;
+
+        static bool Stands(BandInstrument i) => i == BandInstrument.Fiddle || i == BandInstrument.TinWhistle;
+
         [Test]
-        public void FourPlayers_FourInstruments_OnTheStage_FacingTheRoom_SpreadOut()
+        public void FivePlayers_FiveInstruments_OnTheStage_FacingTheRoom_SpreadOut()
         {
             TavernBandDef band = Band();
             Assert.That(band.AnchorStationId, Is.EqualTo(StPetersRoutines.StationTavernStage));
-            Assert.That(band.Players.Length, Is.EqualTo(4));
+            Assert.That(band.Players.Length, Is.EqualTo(5));
             (Vector2 s0, Vector2 s1) = StPetersTavern.StageBox(band);
             var spots = new List<Vector2>();
+            var seated = new List<Vector2>();
             foreach (NpcBandActivityDef p in band.Players)
             {
                 Vector2 at = StPetersTavern.StageStationOffset + p.OffsetFromStation;
                 Assert.That(at.x, Is.InRange(s0.x, s1.x), p.Id + " on the stage");
                 Assert.That(at.y, Is.InRange(s0.y, s1.y), p.Id + " on the stage");
                 Assert.That(p.FacingDegrees, Is.EqualTo(180f), p.Id + " faces the room (south)");
-                Assert.That(p.Seated, Is.EqualTo(p.Instrument != BandInstrument.Fiddle), p.Id + ": the fiddle stands, the rest sit");
+                Assert.That(p.Seated, Is.EqualTo(!Stands(p.Instrument)), p.Id + ": the fiddle and the whistle stand, the rest sit");
                 if (p.Seated)
+                {
                     Assert.That(StPetersTavern.Furniture.Count(f => StPetersTavern.StageStoolNames.Contains(f.Name) &&
                                                                      Vector2.Distance(f.Offset, at) < 0.01f), Is.EqualTo(1),
                                 p.Id + " sits on a stage stool");
+                    seated.Add(at);
+                }
                 spots.Add(at);
             }
-            // Spread so each reads: no two players closer than a metre, and none of them on the bar's stools.
+            // The whistle beside the fiddle: side by side (one depth), a standing pair's width apart.
+            NpcBandActivityDef fiddle = band.Players.Single(p => p.Instrument == BandInstrument.Fiddle);
+            NpcBandActivityDef whistle = band.Players.Single(p => p.Instrument == BandInstrument.TinWhistle);
+            Assert.That(whistle.OffsetFromStation.y, Is.EqualTo(fiddle.OffsetFromStation.y).Within(1e-4f), "side by side");
+            Assert.That(Vector2.Distance(whistle.OffsetFromStation, fiddle.OffsetFromStation),
+                        Is.EqualTo(StandingPairMetres).Within(1e-3f), "the whistle beside the fiddle");
+            // Spread so each reads: no two players closer than the standing pair (no two figures overlap), no two seated
+            // players closer than a metre, and none of them on the bar's stools.
             for (int i = 0; i < spots.Count; i++)
             for (int j = i + 1; j < spots.Count; j++)
-                Assert.That(Vector2.Distance(spots[i], spots[j]), Is.GreaterThanOrEqualTo(1.0f), "players " + i + " and " + j);
+                Assert.That(Vector2.Distance(spots[i], spots[j]), Is.GreaterThanOrEqualTo(StandingPairMetres - 1e-3f),
+                            "players " + i + " and " + j);
+            for (int i = 0; i < seated.Count; i++)
+            for (int j = i + 1; j < seated.Count; j++)
+                Assert.That(Vector2.Distance(seated[i], seated[j]), Is.GreaterThanOrEqualTo(1.0f), "seated players " + i + " and " + j);
             foreach (StPetersTavern.Piece barStool in StPetersTavern.Furniture.Where(f => f.Name.StartsWith("bar stool")))
                 Assert.That(spots.Min(s => Vector2.Distance(s, barStool.Offset)), Is.GreaterThan(1f), "nobody plays on " + barStool.Name);
             Assert.That(StPetersTavern.StageStoolNames.Length, Is.EqualTo(band.Players.Count(p => p.Seated)), "one stool per seated player");
         }
 
         [Test]
-        public void ThePlayersAreRoseBasilJuniorAndGinny()
+        public void ThePlayersAreRoseEileenBasilJuniorAndGinny()
         {
             var byPart = new Dictionary<BandInstrument, string>();
             foreach (RoutineDef r in StPetersRoutines.LoadRoutines())
                 foreach (RoutineEntry e in r.Entries.Concat((r.WeeklyDays ?? new RoutineWeeklyDay[0]).SelectMany(w => w.Entries)))
                     if (e.Doing is NpcBandActivityDef part) byPart[part.Instrument] = r.Npc.Id;
             Assert.That(byPart[BandInstrument.Fiddle], Is.EqualTo("npc.rose_macisaac"));
+            Assert.That(byPart[BandInstrument.TinWhistle], Is.EqualTo("npc.eileen_doiron"));
             Assert.That(byPart[BandInstrument.Accordion], Is.EqualTo("npc.basil_samson"));
             Assert.That(byPart[BandInstrument.Guitar], Is.EqualTo("npc.junior_poirier"));
             Assert.That(byPart[BandInstrument.Bodhran], Is.EqualTo("npc.aunt_ginny"));
@@ -334,8 +358,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Every routine in the game (every region's) whose block names a dance spot or a St Peters tavern
         /// place from another region: grown, not taken off a job, never alone on the floor, and home at the end of
-        /// the day. Since rig 12 villager batch 3 both of the floor's couples are danced: Lionel and Bernadette
-        /// (visitors from Nine Mile Creek) and Eileen and Marguerite.</summary>
+        /// the day. Since the whistle came back (Eileen plays it) only the floor's first couple is danced: Lionel and
+        /// Bernadette (visitors from Nine Mile Creek); Marguerite sits and listens.</summary>
         [Test]
         public void EveryDancerAndVisitor_IsGrown_FreeAtThatHour_NeverDancesAlone_AndGoesHome()
         {
@@ -377,15 +401,15 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine($"{checkedBlocks} dancing or visiting block(s) checked");
         }
 
-        /// <summary>Eileen and Marguerite sit at the door table off work until the band strikes up, then dance the floor's
-        /// second couple (Eileen leads) at the stage's station until it stops, in place when it starts (arrive-by), on
-        /// skins that draw the dance clips.</summary>
+        /// <summary>Eileen and Marguerite sit at the door table off work until the band strikes up. Then Eileen goes up to
+        /// the stage with her tin whistle (arrive-by, at the band's hour, on a skin that draws it) and no longer dances;
+        /// Marguerite, whose lead she was, stays in her seat and listens until the band stops. Nobody dances the floor's
+        /// second couple.</summary>
         [Test]
-        public void EileenAndMarguerite_SitAtTheDoorTable_ThenDanceThroughTheMusic_OffWork()
+        public void EileenPlaysTheWhistle_AndMargueriteSitsAndListens()
         {
             TavernBandDef band = Band();
-            foreach ((string id, DanceRole role) in new[] { ("routine.eileen_doiron", DanceRole.Lead),
-                                                            ("routine.marguerite_leblanc", DanceRole.Follow) })
+            foreach (string id in new[] { "routine.eileen_doiron", "routine.marguerite_leblanc" })
             {
                 RoutineDef r = StPetersRoutines.LoadRoutines().Single(x => x.Id == id);
                 float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
@@ -393,20 +417,28 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(before.StationId, Is.EqualTo(StPetersRoutines.StationTavernTableA).Or.EqualTo(StPetersRoutines.StationTavernTableB),
                             $"{id} before the band");
                 Assert.That(before.Doing, Is.InstanceOf<NpcSeatedActivityDef>(), $"{id} sits before the band");
+                Assert.That(r.Entries.Any(e => e.Doing is NpcDanceActivityDef), Is.False, id + " no longer dances");
                 foreach (float h in new[] { 21.6f, 22.0f, 22.75f })
                 {
                     RoutineEntry e = r.Entries[RoutineSchedule.BlockIndexAt(h, hours)];
-                    Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationTavernStage), $"{id} at {h}");
                     Assert.That(e.StartHour, Is.EqualTo(RoutineDefsBuilder.BandHour), $"{id} at {h}");
-                    Assert.That(e.ArriveByStartHour, Is.True, $"{id} is on the floor when the band strikes up");
-                    Assert.That(e.Doing, Is.InstanceOf<NpcDanceActivityDef>(), $"{id} at {h} dances");
-                    var spot = (NpcDanceActivityDef)e.Doing;
-                    Assert.That(spot.Role, Is.EqualTo(role), $"{id} at {h}");
-                    Assert.That(band.Dancers, Does.Contain(spot), $"{id} at {h}: a spot of the band's floor");
-                    Assert.That(spot.DrawsOn(r.Npc?.Build?.Visual?.Skin), Is.True, $"{id} cannot draw {spot.StateKey}");
                     Assert.That(e.Activity, Is.EqualTo(RoutineActivity.Recreation));
+                    if (id == "routine.eileen_doiron")
+                    {
+                        Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationTavernStage), $"{id} at {h}");
+                        Assert.That(e.ArriveByStartHour, Is.True, $"{id} is on the stage when the band strikes up");
+                        var part = e.Doing as NpcBandActivityDef;
+                        Assert.That(part, Is.Not.Null, $"{id} at {h} plays");
+                        Assert.That(part.Instrument, Is.EqualTo(BandInstrument.TinWhistle), $"{id} at {h}");
+                        Assert.That(band.Players, Does.Contain(part));
+                        Assert.That(part.DrawsOn(r.Npc?.Build?.Visual?.Skin), Is.True, $"{id} cannot draw {part.StateKey}");
+                    }
+                    else
+                    {
+                        Assert.That(e.StationId, Is.EqualTo(before.StationId), $"{id} at {h} keeps her seat");
+                        Assert.That(e.Doing, Is.SameAs(before.Doing), $"{id} at {h} sits as she did");
+                    }
                 }
-                Assert.That(r.Entries.Any(e => e.Doing is NpcBandActivityDef), Is.False, id + " no longer plays");
             }
         }
 
@@ -422,7 +454,11 @@ namespace HiddenHarbours.Tests.EditMode
             TavernBandDef band = Band();
             float inside = StPetersTavern.Rooms.OuterHalfWidth - StPetersTavern.Rooms.WallThickness;
             float hearthFace = -inside + 0.7f;   // the hearth's breast's room face, as Solids() stands it
-            float[] xs = band.Players.Select(p => StPetersTavern.StageStationOffset.x + p.OffsetFromStation.x).OrderBy(x => x).ToArray();
+            // The four columns: each seated player's, and the standing pair's middle (the fiddle and the whistle stand
+            // either side of the column the fiddle had alone).
+            float StageX(NpcBandActivityDef p) => StPetersTavern.StageStationOffset.x + p.OffsetFromStation.x;
+            float standingMiddle = band.Players.Where(p => !p.Seated).Average(StageX);
+            float[] xs = band.Players.Where(p => p.Seated).Select(StageX).Append(standingMiddle).OrderBy(x => x).ToArray();
             Assert.That(xs.Length, Is.EqualTo(4));
             Assert.That(xs[0], Is.EqualTo(-4.845f + 0.3f).Within(1e-3f), "the west player 0.3 m east of where she was squeezed");
             // It stood 0.025 m into the hearth's breast; now a quarter metre clear of it.

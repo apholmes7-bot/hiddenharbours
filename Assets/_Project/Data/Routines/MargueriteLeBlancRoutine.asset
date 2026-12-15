@@ -41,10 +41,10 @@ MonoBehaviour:
     Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
     ArriveByStartHour: 1
   - StartHour: 21.5
-    StationId: station.st_peters.tavern_stage
+    StationId: station.st_peters.tavern_table_a
     Activity: 3
-    Why: up from the door table when the band strikes up, and out onto the floor in front of the stage, Eileen leading, until it stops
-    Doing: {fileID: 11400000, guid: f52df60981374ba2a742c2ff8c8b7a0c, type: 2}
+    Why: she stays at the door table when the band strikes up, Eileen gone up to the stage with her whistle, and listens, tapping along, until it stops
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23
     StationId: station.st_peters.home_store
