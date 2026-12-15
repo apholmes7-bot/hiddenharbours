@@ -372,8 +372,13 @@ namespace HiddenHarbours.App.Editor
             // Its parent is the tavern's door yard (set below, once that node exists), not the green: the
             // painted dirt's last stretch to the green runs past the tavern's front, so a walker off the flats
             // for the tavern used to walk 9.75 m on past its door to the green and back again (promo clip 2).
-            int nFlats = Add(LaneFlatsHead, JuniorSpot, nGreen,
-                             InteriorBends(StPetersStarterSplat.VillageToBarHeadPath()));
+            // Its bends are the DRAWN road's (the terrain plan's bar-head road, read from its asset, so the lane
+            // follows the road wherever the plan moves it): off the road at its nearest point to the digger's
+            // spot, along it, and up off it where it passes straight in front of the tavern's door (clip 3: the
+            // lane used to keep only the painter's two interior bends and walked the grass north of the road).
+            Vector2[] road = BarHeadRoadWalk(LoadBarHeadRoad());
+            float doorAlong = TavernDoorAlong(road);
+            int nFlats = Add(LaneFlatsHead, JuniorSpot, nGreen, FlatsBends(road, JuniorSpot, doorAlong));
 
             // --- EAST, on the painted dirt: down the island to the slip, then out along the planks. The
             //     slip end lands ON the wharf deck (BerthTo is inside StPetersWharf.DeckFootprint), which
@@ -385,14 +390,137 @@ namespace HiddenHarbours.App.Editor
 
             // --- WEST, on the road past the green: the tavern's door yard (owner, 2026-12-03). Last, so the
             //     committed scene's table gained it as one appended node and every older index stands.
-            //     Its one bend comes in along the door yard's line, clear of the kegs, crate and bench in front of
-            //     the house (StPetersTavern.ApproachBend); and the flats hang off it (above).
-            int nTavern = Add(LaneTavern, StPetersTavern.Dooryard, nGreen, new[] { StPetersTavern.ApproachBend });
+            //     The walk in from the green keeps to the drawn road, on its sea side past the front, clear of the
+            //     post lantern, the kegs, the crate and the rain barrel the road runs past (StPetersTavern
+            //     .FrontPass*), and comes up to the door from the road straight in front of it; the flats hang off
+            //     it (above).
+            int nTavern = Add(LaneTavern, StPetersTavern.Dooryard, nGreen, TavernBends(road, doorAlong));
             parents[nFlats] = nTavern;
 
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
+
+        // ---- the bar-head road, as the terrain plan draws it --------------------------------------
+
+        /// <summary>The terrain plan's bar-head road: the drawn dirt the flats lane and the tavern's walk in keep to.</summary>
+        public const string BarHeadRoadAsset = "Assets/_Project/Data/Terrain/StPetersPlan/Path_BarHeadRoad.asset";
+
+        /// <summary>The bar-head road's Def. Refuses (throws) when it is missing: the flats lane follows it.</summary>
+        public static PathDef LoadBarHeadRoad()
+        {
+            var road = AssetDatabase.LoadAssetAtPath<PathDef>(BarHeadRoadAsset);
+            if (road == null)
+                throw new System.InvalidOperationException(
+                    $"[StPetersRoutines] no road at {BarHeadRoadAsset}: the flats lane and the tavern's walk in follow it.");
+            return road;
+        }
+
+        /// <summary>The road's centre line, green end first, as <see cref="TerrainPlanDerivation.PathLineOf"/> lays it
+        /// for the whole plan: the builder's line it names (<see cref="PathDef.LineSource"/>) run on into its join
+        /// points (<see cref="TerrainPlanDerivation.JoinedLine"/>).</summary>
+        public static Vector2[] BarHeadRoadCentre(PathDef road)
+        {
+            Vector2[] source = StPetersTerrainPlan.Line(road.LineSource);
+            PlanPoint[] joined = TerrainPlanDerivation.JoinedLine(road, TerrainPlanMath.Num(source));
+            return joined.Select(p => new Vector2((float)p.X, (float)p.Y)).ToArray();
+        }
+
+        /// <summary>The line walked along the road: its centre, with two neighbouring points nearer each other than
+        /// the road is wide walked as one, at their middle. The joined line's 0.92 m sideways jog at x -40 (where the
+        /// builder's line meets the plan's join points) is a step across the road's own width, not a turn in it; a
+        /// walker who took it would sidestep in the middle of the road.</summary>
+        public static Vector2[] BarHeadRoadWalk(PathDef road)
+        {
+            Vector2[] centre = BarHeadRoadCentre(road);
+            var walk = new List<Vector2>();
+            for (int i = 0; i < centre.Length; i++)
+            {
+                bool merge = i + 1 < centre.Length && i > 0 && i + 1 < centre.Length - 1 &&
+                             Vector2.Distance(centre[i], centre[i + 1]) < road.Width;
+                if (merge) { walk.Add((centre[i] + centre[i + 1]) * 0.5f); i++; }
+                else walk.Add(centre[i]);
+            }
+            return walk.ToArray();
+        }
+
+        /// <summary>How far along <paramref name="road"/> (from its green end) it passes straight in front of the
+        /// tavern's door: where the line from the door yard out the way the door faces
+        /// (<see cref="StPetersTavern.DooryardOffset"/>) first meets it. Throws when it never does.</summary>
+        public static float TavernDoorAlong(Vector2[] road)
+        {
+            Vector2 from = StPetersTavern.Dooryard, dir = StPetersTavern.DooryardOffset.normalized;
+            float travelled = 0f, best = float.MaxValue, along = -1f;
+            for (int i = 0; i + 1 < road.Length; i++)
+            {
+                Vector2 a = road[i], leg = road[i + 1] - a;
+                float len = leg.magnitude;
+                float den = dir.x * leg.y - dir.y * leg.x;
+                if (len > 0f && Mathf.Abs(den) > 1e-6f)
+                {
+                    Vector2 w = a - from;
+                    float t = (w.x * leg.y - w.y * leg.x) / den;     // along the door's line
+                    float u = (w.x * dir.y - w.y * dir.x) / den;     // along this leg, 0..1
+                    if (t >= 0f && u >= 0f && u <= 1f && t < best) { best = t; along = travelled + u * len; }
+                }
+                travelled += len;
+            }
+            if (along < 0f)
+                throw new System.InvalidOperationException(
+                    "[StPetersRoutines] the bar-head road never passes in front of the tavern's door, so the walk in has no way up to it.");
+            return along;
+        }
+
+        /// <summary>The flats edge's bends, child→parent: off the road at its nearest point to <paramref name="flats"/>,
+        /// every road point between there and the door, then the road's point in front of the door.</summary>
+        public static Vector2[] FlatsBends(Vector2[] road, Vector2 flats, float doorAlong)
+        {
+            Polyline.NearestPoint(road, 0, road.Length, flats, out float flatsAlong);
+            var bends = new List<Vector2> { Polyline.PointAlong(road, 0, road.Length, flatsAlong) };
+            float[] at = Alongs(road);
+            for (int k = road.Length - 1; k >= 0; k--)
+                if (at[k] < flatsAlong - SameBendMetres && at[k] > doorAlong + SameBendMetres) bends.Add(road[k]);
+            bends.Add(Polyline.PointAlong(road, 0, road.Length, doorAlong));
+            return bends.ToArray();
+        }
+
+        /// <summary>The tavern edge's bends, child (the door yard) → parent (the green): down to the road in front of
+        /// the door, out to the road's sea side (<see cref="StPetersTavern.FrontPassOffsetMetres"/>) past the post
+        /// lantern, along it past the yard pieces and the rain barrel, then back to the road's own line at the green.</summary>
+        public static Vector2[] TavernBends(Vector2[] road, float doorAlong)
+        {
+            var bends = new List<Vector2> { Polyline.PointAlong(road, 0, road.Length, doorAlong) };
+            float from = doorAlong - StPetersTavern.FrontPassFromMetres, to = doorAlong - StPetersTavern.FrontPassToMetres;
+            if (to <= SameBendMetres)
+                throw new System.InvalidOperationException("[StPetersRoutines] the tavern's front pass runs past the green end of the road.");
+            bends.Add(SeaSide(road, from));
+            float[] at = Alongs(road);
+            for (int k = road.Length - 1; k >= 0; k--)
+                if (at[k] < from - SameBendMetres && at[k] > to + SameBendMetres) bends.Add(SeaSide(road, at[k]));
+            bends.Add(SeaSide(road, to));
+            return bends.ToArray();
+        }
+
+        /// <summary>The point <paramref name="along"/> the road, moved off its centre to the side away from the tavern by
+        /// <see cref="StPetersTavern.FrontPassOffsetMetres"/>.</summary>
+        static Vector2 SeaSide(Vector2[] road, float along)
+        {
+            Vector2 p = Polyline.PointAlong(road, 0, road.Length, along);
+            Vector2 t = Polyline.TangentAlong(road, 0, road.Length, along).normalized;
+            Vector2 n = new Vector2(-t.y, t.x);
+            if (Vector2.Dot(n, StPetersTavern.Site - p) > 0f) n = -n;      // away from the house
+            return p + n * StPetersTavern.FrontPassOffsetMetres;
+        }
+
+        static float[] Alongs(Vector2[] line)
+        {
+            var at = new float[line.Length];
+            for (int i = 1; i < line.Length; i++) at[i] = at[i - 1] + Vector2.Distance(line[i - 1], line[i]);
+            return at;
+        }
+
+        /// <summary>Two bends nearer than this along a road are one (a road point on top of a foot).</summary>
+        const float SameBendMetres = 0.05f;
 
         /// <summary>The bend points of a painted path — everything but its two ends — REVERSED, because
         /// <see cref="RoutineLaneTree"/> stores an edge's via list in child→parent order and the painter

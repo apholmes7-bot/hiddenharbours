@@ -226,10 +226,13 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         /// <summary>
-        /// ⭐ THE TWO PAINTED LANES ARE THE PAINTED DIRT. The bend points on the flats and slip edges have to
-        /// be the terrain painter's own path points, in child→parent order — the same points
-        /// <c>StPetersStarterSplat</c> dabs the dirt along. If these ever come apart, a villager walks
-        /// beside the path the ground draws, and both halves look correct on their own.
+        /// ⭐ THE PAINTED LANES ARE THE PAINTED DIRT. The bend points on the slip edge have to be the terrain
+        /// painter's own path points, in child→parent order — the same points <c>StPetersStarterSplat</c> dabs the
+        /// dirt along. The flats edge follows the bar-head road as the terrain plan draws it, out to the bar head
+        /// (<see cref="StPetersLanesFollowTheRoadTests"/>): it must still carry the painter's two interior bends, in
+        /// child→parent order, and run on past the painter's outer end into the plan's join points. If these ever come
+        /// apart, a villager walks beside the path the ground draws, and both halves look correct on their own (clip 3:
+        /// the flats edge kept only the two interior bends and walked the grass north of the road west of x -29).
         /// </summary>
         [Test]
         public void ThePaintedLanesCarryTheTerrainPaintersOwnBendPoints_Reversed()
@@ -240,8 +243,20 @@ namespace HiddenHarbours.Tests.EditMode
                               StPetersStarterSplat.VillageToSlipPath().Take(4).Concat(new[] {
                                   new Vector2(181, 3), new Vector2(182, 4), new Vector2(183, 4.4f),
                                   new Vector2(183.5f, 4.39282715f) }).ToArray());
-            AssertPaintedEdge(t, StPetersRoutines.LaneFlatsHead,
-                              StPetersStarterSplat.VillageToBarHeadPath());
+
+            int f = t.IndexOf(StPetersRoutines.LaneFlatsHead);
+            Vector2[] bends = Enumerable.Range(t.ViaStart[f], t.ViaCount[f]).Select(k => t.Via[k]).ToArray();
+            Vector2[] painter = StPetersStarterSplat.VillageToBarHeadPath();
+            int outer = System.Array.FindIndex(bends, b => Vector2.Distance(b, painter[2]) < 1e-3f);
+            int inner = System.Array.FindIndex(bends, b => Vector2.Distance(b, painter[1]) < 1e-3f);
+            Assert.That(outer, Is.GreaterThanOrEqualTo(0), $"the flats edge lost the painter's outer bend {painter[2]}");
+            Assert.That(inner, Is.EqualTo(outer + 1), "the painter's two bends, child→parent: outer then inner");
+            PathDef road = StPetersRoutines.LoadBarHeadRoad();
+            foreach (Vector2 j in road.JoinPoints.Where(j => j.x > t.Positions[f].x))
+                Assert.That(bends.Take(outer).Any(b => Vector2.Distance(b, j) < 1e-3f) ||
+                            System.Array.IndexOf(road.JoinPoints, j) == 0,
+                            $"the flats edge does not run on through the road's join point {j} west of the painter's line");
+            Assert.That(bends[0].x, Is.LessThan(painter[3].x), "the walk out runs on past the painter's end at the bar head");
         }
 
         static void AssertPaintedEdge(StPetersRoutines.LaneTable t, string nodeName, Vector2[] painted)
