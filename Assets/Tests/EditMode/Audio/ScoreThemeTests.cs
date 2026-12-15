@@ -76,6 +76,103 @@ namespace HiddenHarbours.Tests.Audio
             finally { Destroy(def); }
         }
 
+        [TestCase(12f)]
+        [TestCase(23.5f)]
+        [TestCase(3f)]
+        public void PlaceState_WhileTalking_IsTheQuietMix_AtAnyHour(float hour)
+        {
+            Assert.That(ScoreThemeLogic.PlaceState(PlaceMixRule.AlternateWhileTalking, hour, Sunrise, Sunset, 30f, 0f, talking: true),
+                        Is.EqualTo(1));
+            Assert.That(ScoreThemeLogic.PlaceState(PlaceMixRule.AlternateWhileTalking, hour, Sunrise, Sunset, 30f, 0f, talking: false),
+                        Is.EqualTo(0));
+            Assert.That(ScoreThemeLogic.PlaceState(PlaceMixRule.AlternateWhileTalking, hour, Sunrise, Sunset, 30f, 0f),
+                        Is.EqualTo(0), "by the clock alone: no conversation");
+            Assert.That(ScoreThemeLogic.PlaceState(PlaceMixRule.MainOnly, hour, Sunrise, Sunset, 30f, 0f, talking: true),
+                        Is.EqualTo(0), "a talk never turns a one-mix place");
+            Assert.That(ScoreThemeLogic.PlaceState(PlaceMixRule.AlternateAtNight, hour, Sunrise, Sunset, 30f, 0f, talking: true),
+                        Is.EqualTo(ScoreThemeLogic.PlaceState(PlaceMixRule.AlternateAtNight, hour, Sunrise, Sunset, 30f, 0f)),
+                        "a night place ignores talk");
+        }
+
+        [Test]
+        public void PlaceState_WhileTalking_WithNoQuietMix_KeepsTheMainOne()
+        {
+            var quiet = PlaceDef(PlaceMixRule.AlternateWhileTalking);
+            var lone = PlaceDef(PlaceMixRule.AlternateWhileTalking, withAlternate: false);
+            try
+            {
+                Assert.That(ScoreThemeLogic.PlaceState(quiet, 12f, Sunrise, Sunset, talking: true), Is.EqualTo(1));
+                Assert.That(ScoreThemeLogic.PlaceState(quiet, 12f, Sunrise, Sunset, talking: false), Is.EqualTo(0));
+                Assert.That(ScoreThemeLogic.PlaceState(lone, 12f, Sunrise, Sunset, talking: true), Is.EqualTo(0));
+            }
+            finally { Destroy(quiet); Destroy(lone); }
+        }
+
+        [Test]
+        public void ConversationCount_CountsOpenings_AndNeverGoesBelowZero()
+        {
+            int n = ScoreThemeLogic.ConversationCount(0, opened: false);
+            Assert.That(n, Is.EqualTo(0), "a close with no open is ignored");
+            n = ScoreThemeLogic.ConversationCount(n, opened: true);
+            n = ScoreThemeLogic.ConversationCount(n, opened: true);
+            Assert.That(n, Is.EqualTo(2));
+            n = ScoreThemeLogic.ConversationCount(n, opened: false);
+            Assert.That(n, Is.EqualTo(1), "one still up: still talking");
+            n = ScoreThemeLogic.ConversationCount(n, opened: false);
+            n = ScoreThemeLogic.ConversationCount(n, opened: false);
+            Assert.That(n, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TheStore_TurnsToItsQuietMixOnTheNextBar_AndBackWhenTheTalkCloses()
+        {
+            var def = PlaceDef(PlaceMixRule.AlternateWhileTalking);
+            var a = new FakeVoice(); var b = new FakeVoice();
+            try
+            {
+                var p = new RegionThemePlayer(def, a, b);
+                double t = 100.0;
+                int State(bool talking) => ScoreThemeLogic.PlaceState(def, 12f, Sunrise, Sunset, talking);
+                for (; t < 110.0; t += 1.0 / 60.0) p.Tick(Frame(def, t, true, State(false)));
+                Assert.That(p.StateIndex, Is.EqualTo(0), "the open mix");
+
+                p.Tick(Frame(def, t, true, State(true)));   // a conversation comes up
+                Assert.That(p.Switching, Is.True);
+                Assert.That(b.Clip, Is.SameAs(def.Mixes[1]), "the quiet mix is loaded");
+                Assert.That(FourFour16, Does.Contain(b.TimeSamples), "on a bar line");
+                double end = b.StartDsp + def.CrossfadeSeconds + 0.1;
+                for (t += 1.0 / 60.0; t < end; t += 1.0 / 60.0) p.Tick(Frame(def, t, true, State(true)));
+                Assert.That(p.StateIndex, Is.EqualTo(1), "quiet while talking");
+
+                p.Tick(Frame(def, t, true, State(false)));   // the talk closes
+                Assert.That(p.Switching, Is.True);
+                Assert.That(a.Clip, Is.SameAs(def.Mixes[0]), "the open mix is loaded back");
+                end = a.StartDsp + def.CrossfadeSeconds + 0.1;
+                for (t += 1.0 / 60.0; t < end; t += 1.0 / 60.0) p.Tick(Frame(def, t, true, State(false)));
+                Assert.That(p.StateIndex, Is.EqualTo(0), "open again");
+                Assert.That(p.Playing, Is.True, "the tune never stopped");
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void TheGeneralStore_CarriesItsQuietMix_ForTalk()
+        {
+            var store = Def("music.general_store");
+            Assert.That(store.MixRule, Is.EqualTo(PlaceMixRule.AlternateWhileTalking));
+            Assert.That(store.Mixes.Length, Is.EqualTo(2), "open, quiet");
+            Assert.That(AssetDatabase.GetAssetPath(store.Mixes[0]), Does.EndWith("Store/store_open.wav"));
+            Assert.That(AssetDatabase.GetAssetPath(store.Mixes[1]), Does.EndWith("Store/store_quiet.wav"));
+        }
+
+        [Test]
+        public void TheDoneStinger_IsOnTheSet()
+        {
+            var set = Resources.LoadAll<StingerSetDef>(AudioDirector.ScoreMusicFolder).FirstOrDefault();
+            Assert.That(set, Is.Not.Null);
+            Assert.That(set.ClipFor(StingerMoment.Done), Is.Not.Null, "QuestStepCompleted plays it");
+        }
+
         [Test]
         public void PlaceWanted_AshoreInsideTheAreas_AndUnderARoofWhenIndoorsOnly()
         {

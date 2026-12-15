@@ -46,7 +46,18 @@ namespace HiddenHarbours.Audio
 
         /// <summary>The place tune's mix: 0 the main mix, 1 the alternate. With
         /// <see cref="PlaceMixRule.AlternateAtNight"/> the alternate runs from the sunset offset to the sunrise
-        /// offset, over midnight.</summary>
+        /// offset, over midnight; with <see cref="PlaceMixRule.AlternateWhileTalking"/> it runs while
+        /// <paramref name="talking"/> (a conversation is up on screen).</summary>
+        public static int PlaceState(PlaceMixRule rule, float hour, float sunriseHour, float sunsetHour,
+                                     float alternateFromSunsetMinutes, float alternateUntilSunriseMinutes,
+                                     bool talking)
+        {
+            if (rule == PlaceMixRule.AlternateWhileTalking) return talking ? 1 : 0;
+            return PlaceState(rule, hour, sunriseHour, sunsetHour, alternateFromSunsetMinutes,
+                              alternateUntilSunriseMinutes);
+        }
+
+        /// <summary>The place tune's mix by the clock alone (no conversation up).</summary>
         public static int PlaceState(PlaceMixRule rule, float hour, float sunriseHour, float sunsetHour,
                                      float alternateFromSunsetMinutes, float alternateUntilSunriseMinutes)
         {
@@ -58,14 +69,23 @@ namespace HiddenHarbours.Audio
             return night ? 1 : 0;
         }
 
-        /// <summary><see cref="PlaceState(PlaceMixRule,float,float,float,float,float)"/> from a def.</summary>
-        public static int PlaceState(ScoreThemeDef def, float hour, float sunriseHour, float sunsetHour)
+        /// <summary><see cref="PlaceState(PlaceMixRule,float,float,float,float,float,bool)"/> from a def.</summary>
+        public static int PlaceState(ScoreThemeDef def, float hour, float sunriseHour, float sunsetHour, bool talking)
         {
             if (def == null) return 0;
             int s = PlaceState(def.MixRule, hour, sunriseHour, sunsetHour, def.AlternateFromSunsetMinutes,
-                               def.AlternateUntilSunriseMinutes);
+                               def.AlternateUntilSunriseMinutes, talking);
             return def.ClipFor(s) != null ? s : 0;   // no alternate mix: the main one throughout
         }
+
+        /// <summary><see cref="PlaceState(ScoreThemeDef,float,float,float,bool)"/> with no conversation up.</summary>
+        public static int PlaceState(ScoreThemeDef def, float hour, float sunriseHour, float sunsetHour)
+            => PlaceState(def, hour, sunriseHour, sunsetHour, talking: false);
+
+        /// <summary>How many conversations are up after one opens or closes; one or more is "talking". Never
+        /// below zero: a close with no open is ignored.</summary>
+        public static int ConversationCount(int count, bool opened)
+            => opened ? count + 1 : (count > 0 ? count - 1 : 0);
 
         // ---- the sea --------------------------------------------------------------------------------------
 

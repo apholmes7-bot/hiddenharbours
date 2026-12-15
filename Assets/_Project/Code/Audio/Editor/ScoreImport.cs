@@ -57,13 +57,13 @@ namespace HiddenHarbours.Audio.Editor
                 d.IndoorsOnly = false;
                 d.MixRule = PlaceMixRule.AlternateAtNight;
             });
-            // The general store's quiet mix waits for a Core "conversation open" signal: until then the def
-            // carries the open mix only.
-            BuildPlace("music.general_store", "GeneralStore", "store", "Store", new[] { "open" }, created: d =>
+            // The general store: the open mix, and the quiet mix while a conversation is up (Core's
+            // DialogueOpened / DialogueClosed).
+            BuildPlace("music.general_store", "GeneralStore", "store", "Store", new[] { "open", "quiet" }, created: d =>
             {
                 d.Areas = new[] { Rect.MinMaxRect(-2.0f, 31.7f, 7.0f, 39.2f) };
                 d.IndoorsOnly = true;
-                d.MixRule = PlaceMixRule.MainOnly;
+                d.MixRule = PlaceMixRule.AlternateWhileTalking;
             });
             BuildSea();
             BuildStingers();
