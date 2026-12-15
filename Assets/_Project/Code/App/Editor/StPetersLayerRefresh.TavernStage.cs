@@ -33,7 +33,8 @@ namespace HiddenHarbours.App.Editor
     ///
     /// <para><b>The placement pass</b> (the same step): the stage's west player 0.3 m east, clear of the hearth's
     /// chimney, the band evenly spaced (<see cref="StPetersTavern.StagePlayerX"/>; the stage stools move with it); the
-    /// tool shelf off the stair's top onto the backroom's east wall, turned end-on
+    /// tool shelf off the stair's top and clear of its foot landing, into the backroom's south-east corner, its back
+    /// on the front wall
     /// (<see cref="TavernStagePlacedPieces"/>, refused unless <see cref="StPetersTavern.CheckTheShelf"/> passes); and
     /// the three table seats' rows moved to where the sitters' feet are, ahead of their stools
     /// (<see cref="StPetersTavern.SeatBehindFeetMetres"/>), with ways that come down beside the table to the stool.</para>
@@ -56,7 +57,7 @@ namespace HiddenHarbours.App.Editor
             { "round table by the door", "door table stool west", "door table stool east" };
 
         /// <summary>The tavern's own pieces the step stands where AND as <see cref="StPetersTavern.Furniture"/> says,
-        /// turned to its facing (the placement pass: the tool shelf off the stair's top, onto the east wall).</summary>
+        /// turned to its facing (the placement pass: the tool shelf off the stair's top and its foot, into the south-east corner).</summary>
         public static readonly string[] TavernStagePlacedPieces = { "tool shelf" };
 
         /// <summary>The room's own stool every stage stool is a copy of.</summary>

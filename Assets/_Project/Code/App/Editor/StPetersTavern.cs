@@ -198,51 +198,111 @@ namespace HiddenHarbours.App.Editor
         public const string StoveBuildingKey = "tavern_kitchen";
 
         /// <summary>The stove's column, an x offset from the ground centre: its west corner a walker's whole pass from the
-        /// partition's end at the staff doorway (so a man coming through turns south past it), its east end against the
-        /// moved tool shelf.</summary>
+        /// partition's end at the staff doorway (so a man coming through turns south past it), its east end short of
+        /// the stair.</summary>
         public const float StoveCentreX = 4.0f;
 
         /// <summary>
-        /// <b>The backroom's tool shelf</b> (the placement pass): on the EAST wall, end-on to the room (facing west,
-        /// <see cref="ToolShelfFacing"/>), south of the stair's foot. On the back wall east of the stove (x 4.95) its
-        /// east half stood over the stair's run, drawn across the stair's top, and the back wall has no other run of
-        /// 1.14 m free (the staff doorway, the stove and the stair take it all). Here its back is on the east wall's
-        /// inside face, its north end a walker's half pass and more from the keeper's place at the stair's foot, and the
-        /// corner it fills is walked to by nobody (CheckTheShelf).
+        /// <b>The backroom's tool shelf</b> (the placement pass): in the south-east corner, its back on the FRONT
+        /// wall's inside face and its east end on the east wall, its shelves open to the room (facing north,
+        /// <see cref="ToolShelfFacing"/>, so the camera sees its back), clear of the stair's foot landing.
+        ///
+        /// <para>Where it could not go. Face-on against a back wall: the backroom's back wall has no free run of
+        /// 1.14 m (the staff doorway's pass, the stove and the stair take all but 0.45 m and 0.6 m), and the barroom's
+        /// back wall is the stage, the bar and the back bar. End-on against the east wall south of the stair (the
+        /// last place): a man the stair sets down at its foot has his feet 0.7 m below his pivot, in the corner it
+        /// filled, and its collider pushed him off the landing; the corner south of his feet is 0.52 m, the shelf
+        /// end-on 0.73 m. Along the front wall it is 0.19 m deep, so it fits south of his feet with room over.
+        /// <see cref="CheckTheShelf"/> holds every one of these.</para>
         /// </summary>
-        public const int ToolShelfFacing = EastWallLampFacing;
+        public const int ToolShelfFacing = 4;
 
-        /// <summary>The tool shelf's middle row: in the corner south of the stair's foot, its south end clear of the
-        /// front wall's foot.</summary>
-        public const float ToolShelfY = -2.2f;
+        /// <summary>Where the tool shelf stands: its back on the front wall's inside face, its east end on the east
+        /// wall's.</summary>
+        public static Vector2 ToolShelfOffset
+        {
+            get
+            {
+                (Vector2 half, _) = ToolShelfHalfAndWall;
+                return new Vector2(Rooms.OuterHalfWidth - Rooms.WallThickness - half.x,
+                                   -(Rooms.OuterHalfDepth - Rooms.WallThickness) + half.y);
+            }
+        }
 
-        /// <summary>Where the tool shelf stands: its back on the east wall's inside face.</summary>
-        public static Vector2 ToolShelfOffset =>
-            new Vector2(Rooms.OuterHalfWidth - Rooms.WallThickness - ToolShelf.FootD * 0.5f, ToolShelfY);
+        /// <summary>The tool shelf's floor half extents as it faces, and which inside wall face its back is on
+        /// (0 back, 2 east, 4 front, 6 the partition's east face): a piece's facing names the wall its back is to
+        /// (facing 0 shows the camera its front from the back wall; the east-wall lamps are facing 2).</summary>
+        static (Vector2 half, int wall) ToolShelfHalfAndWall
+        {
+            get
+            {
+                bool across = ToolShelfFacing % 4 == 0;
+                var half = new Vector2(across ? ToolShelf.FootW : ToolShelf.FootD,
+                                       (across ? ToolShelf.FootD : ToolShelf.FootW) * SpriteLightMath.GroundDepthScale) * 0.5f;
+                return (half, ToolShelfFacing);
+            }
+        }
 
-        /// <summary>The tool shelf's floor box (min, max), offsets from the ground centre, as it stands end-on.</summary>
+        /// <summary>The tool shelf's floor box (min, max), offsets from the ground centre, as it faces.</summary>
         public static (Vector2 min, Vector2 max) ToolShelfBox
         {
             get
             {
-                Vector2 half = new Vector2(ToolShelf.FootD, ToolShelf.FootW * SpriteLightMath.GroundDepthScale) * 0.5f;
+                (Vector2 half, _) = ToolShelfHalfAndWall;
                 return (ToolShelfOffset - half, ToolShelfOffset + half);
             }
         }
 
+        /// <summary>Where a stair sets a man down, or where he stands to climb it, on the ground floor: offsets from
+        /// the ground centre, read off the prefab stood at <see cref="Site"/> (each up-stair, and each landing on the
+        /// ground floor). These are his PIVOT; his feet are <see cref="StPetersTavernKit.WalkerFootBelowPivotMetres"/>
+        /// below it.</summary>
+        public static List<(string what, Vector2 at)> GroundStairPoints()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)
+                         ?? throw new Refusal($"no prefab at {PrefabPath}.");
+            var go = (GameObject)Object.Instantiate(prefab);
+            try
+            {
+                go.transform.position = new Vector3(Site.x, Site.y, 0f);
+                var points = new List<(string, Vector2)>();
+                foreach (InteriorStair s in go.GetComponentsInChildren<InteriorStair>(true))
+                {
+                    if (s.FromLevel == 0) points.Add(($"the foot of '{s.name}'", (Vector2)s.transform.position - Site));
+                    if (s.ToLevel == 0 && s.Landing != null)
+                        points.Add(($"the landing of '{s.name}'", (Vector2)s.Landing.position - Site));
+                }
+                if (points.Count == 0) throw new Refusal("the tavern has no stair on the ground floor to check the shelf against.");
+                return points;
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
         /// <summary>
-        /// Refuses a tool shelf that would overlap the stair's run, the stove, any other solid piece of the tavern's
-        /// own or the kit's, or stand less than half a walker's pass from any ground-floor place (seats, posts, the
-        /// street door, the staff doorway), or not inside the backroom with its back on a wall. Returns a summary.
+        /// Refuses a tool shelf that is not inside the backroom with its back on a wall face, or that overlaps the
+        /// stair's run, the stove, any other solid piece of the tavern's own or the kit's, or stands less than half a
+        /// walker's pass from any ground-floor place (seats, posts, the street door, the staff doorway), or that
+        /// comes within a walker's foot and skin of his FEET at any stair's foot or landing, or on the way from the
+        /// staff doorway to the stair's foot. Returns a summary.
         /// </summary>
         public static string CheckTheShelf()
         {
             (Vector2 min, Vector2 max) = ToolShelfBox;
             static bool Overlap(Vector2 a0, Vector2 a1, Vector2 b0, Vector2 b1) => a0.x < b1.x && a1.x > b0.x && a0.y < b1.y && a1.y > b0.y;
             float eastInside = Rooms.OuterHalfWidth - Rooms.WallThickness;
-            if (min.x < Rooms.PartitionX1 || max.x > eastInside + 1e-4f || min.y < -Rooms.OuterHalfDepth || max.y > StPetersTavernKit.BackWallFootY)
+            float frontInside = -(Rooms.OuterHalfDepth - Rooms.WallThickness);
+            if (min.x < Rooms.PartitionX1 - 1e-4f || max.x > eastInside + 1e-4f || min.y < frontInside - 1e-4f || max.y > StPetersTavernKit.BackWallFootY + 1e-4f)
                 throw new Refusal($"the tool shelf ({min}..{max}) is not inside the backroom.");
-            if (Mathf.Abs(max.x - eastInside) > 1e-3f) throw new Refusal("the tool shelf's back is not on the east wall.");
+            (_, int wall) = ToolShelfHalfAndWall;
+            float off = wall switch
+            {
+                0 => max.y - StPetersTavernKit.BackWallFootY,
+                2 => max.x - eastInside,
+                4 => min.y - frontInside,
+                6 => min.x - Rooms.PartitionX1,
+                _ => float.PositiveInfinity,
+            };
+            if (Mathf.Abs(off) > 1e-3f) throw new Refusal($"the tool shelf's back is not on a wall (facing {ToolShelfFacing}).");
             if (Overlap(min, max, new Vector2(Rooms.StairX0, Rooms.StairY0), new Vector2(Rooms.StairX1, Rooms.StairY1)))
                 throw new Refusal("the tool shelf overlaps the stair's run.");
             if (Overlap(min, max, StoveBox.min, StoveBox.max)) throw new Refusal("the tool shelf overlaps the stove.");
@@ -264,7 +324,28 @@ namespace HiddenHarbours.App.Editor
                 if (gap < StPetersTavernKit.WalkerPassMetres * 0.5f)
                     throw new Refusal($"the tool shelf stands {gap:0.00} m from {what}: a person there would be in it.");
             }
-            return $"the tool shelf at ({ToolShelfOffset.x:0.###}, {ToolShelfOffset.y:0.###}) on the east wall, clear of the stair, every piece and place";
+            // His feet, where every stair sets him down or he stands to climb, and all along his way from the staff
+            // doorway to the stair's foot: the foot circle and its skin must not touch the shelf, or the physics
+            // pushes him off the landing.
+            var feetDown = new Vector2(0f, StPetersTavernKit.WalkerFootBelowPivotMetres);
+            float feetClear = StPetersTavernKit.WalkerFootRadiusMetres + StPetersTavernKit.WalkerSkinMetres;
+            float nearest = float.PositiveInfinity;
+            foreach (var (what, at) in GroundStairPoints())
+            {
+                float gap = StPetersTavernKit.GapToBox(at - feetDown, min, max);
+                if (gap < feetClear)
+                    throw new Refusal($"the tool shelf comes {gap:0.00} m from his feet at {what} (needs {feetClear:0.00}): it would push him off it.");
+                Vector2 from = PartitionDoorwayOffset - feetDown, to = at - feetDown;
+                const int steps = 64;
+                for (int i = 0; i <= steps; i++)
+                {
+                    float onWay = StPetersTavernKit.GapToBox(Vector2.Lerp(from, to, i / (float)steps), min, max);
+                    if (onWay < feetClear)
+                        throw new Refusal($"the tool shelf comes {onWay:0.00} m from his feet on the way from the staff doorway to {what}.");
+                    nearest = Mathf.Min(nearest, onWay);
+                }
+            }
+            return $"the tool shelf at ({ToolShelfOffset.x:0.###}, {ToolShelfOffset.y:0.###}) facing {ToolShelfFacing}, its back on a wall, clear of the stair, every piece and place, and {nearest:0.00} m from his feet at the stair's foot and on his way to it";
         }
 
         /// <summary>The stove's footprint as it stands on the back wall: across the wall, and out from it in floor

@@ -436,11 +436,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheToolShelf_StandsOnTheEastWall_ClearOfTheStairAndEveryPlace_AndThePrefabHasItSo()
+        public void TheToolShelf_StandsInTheSouthEastCorner_ClearOfTheStairsFootAndEveryPlace_AndThePrefabHasItSo()
         {
             Assert.DoesNotThrow(() => StPetersTavern.CheckTheShelf());
-            (_, Vector2 max) = StPetersTavern.ToolShelfBox;
+            (Vector2 min, Vector2 max) = StPetersTavern.ToolShelfBox;
             Assert.That(max.y, Is.LessThan(StPetersTavern.Rooms.StairY0), "south of the stair's foot, not over its run or its top");
+            Assert.That(min.y, Is.EqualTo(-(StPetersTavern.Rooms.OuterHalfDepth - StPetersTavern.Rooms.WallThickness)).Within(1e-3f),
+                        "its back on the front wall's inside face");
+            // His feet where the stair sets him down: a walker's foot and skin clear of the shelf, both ways.
+            foreach (var (what, at) in StPetersTavern.GroundStairPoints())
+            {
+                Vector2 feet = at - new Vector2(0f, StPetersTavernKit.WalkerFootBelowPivotMetres);
+                Assert.That(StPetersTavernKit.GapToBox(feet, min, max),
+                            Is.GreaterThanOrEqualTo(StPetersTavernKit.WalkerFootRadiusMetres + StPetersTavernKit.WalkerSkinMetres),
+                            "his feet at " + what + " are clear of the shelf");
+            }
             // Off every walk: the backroom's places are still reached with it standing.
             HashSet<Vector2Int> reach = Reach(false);
             foreach (StPetersTavern.Seat s in StPetersTavern.Posts.Where(s => s.Level == 0))
@@ -450,10 +460,10 @@ namespace HiddenHarbours.Tests.EditMode
             Transform shelf = ground.Cast<Transform>().Single(t => t.name == "tool shelf");
             Assert.That(Vector2.Distance(shelf.localPosition, StPetersTavern.ToolShelfOffset), Is.LessThan(1e-4f));
             Assert.That(shelf.GetComponent<SpriteRenderer>().sprite.name, Does.EndWith("_d" + StPetersTavern.ToolShelfFacing),
-                        "drawn end-on, as it stands against the east wall");
+                        "drawn with its back to the camera, its shelves open to the room");
             Vector2[] path = shelf.GetComponent<PolygonCollider2D>().GetPath(0);
-            Assert.That(path.Max(p => p.x) - path.Min(p => p.x), Is.EqualTo(StPetersTavern.ToolShelf.FootD).Within(0.02f),
-                        "its collider turned with it: its depth across the room");
+            Assert.That(path.Max(p => p.x) - path.Min(p => p.x), Is.EqualTo(StPetersTavern.ToolShelf.FootW).Within(0.02f),
+                        "its collider turned with it: its width along the front wall");
         }
 
         [Test]
