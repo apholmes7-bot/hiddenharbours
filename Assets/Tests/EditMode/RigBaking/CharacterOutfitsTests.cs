@@ -171,8 +171,8 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         /// <summary>
-        /// <b>The accepted colour differences of villagers moved to rig 12</b> (2026-12-14, accepted on review for
-        /// batch 3). Each allows exactly what it states; <see cref="EveryVillagerMovedToRig12_KeepsItsColours"/> fails
+        /// <b>The accepted colour differences of villagers moved to rig 12</b> (2026-12-14, accepted on review for batches 3 and 4).
+        /// Each allows exactly what it states; <see cref="EveryVillagerMovedToRig12_KeepsItsColours"/> fails
         /// on any other difference, and on an exception the villager no longer needs.
         /// </summary>
         public static readonly Rig12ColourException[] Rig12ColourExceptions =
@@ -186,6 +186,11 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 Key = "lionel_cormier", FlatMaterial = "stub", FlatColour = new UnityEngine.Color32(138, 86, 54, 255),
                 Reason = "rig 12 draws the fisher body's stubble in one flat colour where rig 10 shades it over six",
+            },
+            new Rig12ColourException
+            {
+                Key = "alban_doucet", FlatMaterial = "stub", FlatColour = new UnityEngine.Color32(138, 86, 54, 255),
+                Reason = "rig 12 draws the fisher body's stubble in one flat colour where rig 10 shades it over six (accepted for batch 4)",
             },
         };
 

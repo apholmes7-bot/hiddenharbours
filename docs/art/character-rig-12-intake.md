@@ -183,7 +183,8 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
   - Aboard: every state their rig 10 skins draw is on the rig 12 skin except the three seated pleasure-boat helms,
     the jet ski seat and the rowing stroke, which take their `PlayerMeshRule` fallbacks; none of their boats asks for
     them (lobster boats and a Cape Islander under power).
-  - Not moved: Alban Doucet (fisher body: rig 12 draws `stub` in one flat colour, as for Lionel) and Wendell Arsenault
-    (deck boss body: the skin, beard and hair ramps resolve one step off) fail the check; Hector Bernard wears the
+  - Then Alban Doucet, the light keeper at the St Peters tower door, with one accepted difference named in
+    `Rig12ColourExceptions`: rig 12 draws the fisher body's stubble (`stub`) in one flat colour, as for Lionel.
+  - Not moved: Wendell Arsenault (deck boss body: the skin, beard and hair ramps resolve one step off) fails the check; Hector Bernard wears the
     cast-only `drab`, which only the rig 10 host installs, so his rig 12 bake would refuse; Armand Chiasson passes but
     is drawn only in the arrival opening, which the plate cannot frame.
