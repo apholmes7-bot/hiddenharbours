@@ -116,7 +116,10 @@ namespace HiddenHarbours.Art
         {
             MakeWindowed(host, def);
 
-            bool wantsLamps = def.Lamps != null && def.Lamps.Length > 0;
+            // A hull with no nav lamps may still carry a work light (the dory's lantern): it needs the
+            // component that says when it burns.
+            bool wantsLamps = (def.Lamps != null && def.Lamps.Length > 0)
+                              || HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id).Length > 0;
             var lamps = host.GetComponent<BoatLamps>();
 
             if (!wantsLamps)

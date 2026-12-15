@@ -510,6 +510,9 @@ MonoBehaviour:
     NormalMetres: {x: 0, y: 0, z: 0}
     LensMetres: {x: 8.5, y: -34.5, z: 21.15}
   WorkLightChoices:
+  - HullId: hullmesh.dory_iso
+    Kind: 1
+    Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     Reason: 'A working lobster boat: traps come over the rail aft of the house.'
@@ -556,6 +559,10 @@ MonoBehaviour:
     Kind: 0
     Reason: Shucks on deck through the night.
   WorkLights:
+  - HullId: hullmesh.dory_iso
+    Kind: 1
+    MountMetres: {x: 0, y: 1.356, z: 0.38599992}
+    LensMetres: {x: 0, y: 1.356, z: 0.5659999}
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     MountMetres: {x: 0, y: -1.4999977, z: 2.865}

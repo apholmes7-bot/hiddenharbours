@@ -270,6 +270,33 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
+        public void TheDorysLantern_StandsOnItsPost_OnHerForwardThwart()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.TryWorkFitting(BoatLampFittingSet.WorkLightKind.Lantern, out var fit), "the lantern body is not baked");
+            BoatLampFittingSet.WorkLight[] lanterns = set.WorkLights.Where(w => w.Kind == BoatLampFittingSet.WorkLightKind.Lantern).ToArray();
+            Assert.AreEqual(set.WorkLightChoices.Count(c => c.Kind == BoatLampFittingSet.WorkLightKind.Lantern), lanterns.Length,
+                "every lantern the table asks for is measured onto her");
+            Assert.Greater(lanterns.Length, 0, "no hull carries a lantern");
+            foreach (BoatLampFittingSet.WorkLight w in lanterns)
+            {
+                HullMeshDef hull = AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder })
+                    .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<HullMeshDef>)
+                    .First(d => d != null && d.Id == w.HullId);
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                // The post's foot is on her: straight down from the lens, her thwart's top one post-length below.
+                Assert.IsTrue(LampMountGeometry.Raycast(w.LensMetres, Vector3.back, shape.V, shape.T, null, 1f, out float down, out _, out Vector3 n)
+                              && n.z >= WorkLightProbe.DownMin, $"{w.HullId}: nothing under the lantern at {w.LensMetres:F3}");
+                Assert.That(Mathf.Abs(down - fit.BackMetres), Is.LessThan(set.MountToleranceMetres),
+                    $"{w.HullId}: the lantern's post foot is {down - fit.BackMetres:F3} m off her thwart");
+                Assert.Greater(w.LensMetres.y, hull.Mesh.bounds.center.y, $"{w.HullId}: the lantern is not toward her bow");
+                List<HullLampFittings.Placement> work = HullLampFittings.WorkPlacements(set, hull.Id);
+                Assert.AreEqual(1, work.Count, $"{w.HullId}: the lantern is not one fitting");
+                Assert.AreEqual(Vector3.zero, work[0].BracketMetres, $"{w.HullId}: the lantern has an extension post");
+            }
+        }
+
+        [Test]
         public void EverySidelight_IsBoltedFlushOnTheStructureItsMountNames()
         {
             BoatLampFittingSet set = Set();

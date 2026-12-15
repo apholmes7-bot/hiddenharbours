@@ -47,6 +47,11 @@ namespace HiddenHarbours.Art
         [Tooltip("The deck light's colour (a warm work flood).")]
         [SerializeField] private Color _deckLightColor = new Color(1f, 0.86f, 0.62f, 1f);
 
+        [Tooltip("A dory's lantern: a small warm glow over her forward thwart and whoever sits by it.")]
+        [SerializeField] private Glow _lantern = new Glow(1.6f, 0.6f);
+        [Tooltip("The lantern's colour (a wick's warm flame).")]
+        [SerializeField] private Color _lanternColor = new Color(1f, 0.78f, 0.48f, 1f);
+
         [Header("Work lights' darkness rule (the lamps' own)")]
         [Tooltip("Tint luminance under which a work light is fully on.")]
         [Range(0f, 1f)] [SerializeField] private float _workGateThreshold = 0.12f;
@@ -82,6 +87,7 @@ namespace HiddenHarbours.Art
         /// <summary>The glow and colour of one kind of work light.</summary>
         public Glow ForWork(BoatLampFittingSet.WorkLightKind kind, out Color color)
         {
+            if (kind == BoatLampFittingSet.WorkLightKind.Lantern) { color = _lanternColor; return _lantern; }
             color = _deckLightColor;
             return _deckLight;
         }

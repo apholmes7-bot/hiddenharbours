@@ -99,6 +99,64 @@ namespace HiddenHarbours.Tools.RigBaking
             return new Vector3(sx * half.y, yc + sy * half.x, z);
         }
 
+        /// <summary>How far a thwart's top stands above her bottom boards, at least, metres.</summary>
+        public const float ThwartRise = 0.12f;
+        /// <summary>How far in from her stem and transom the search keeps, metres.</summary>
+        public const float EndClear = 0.3f;
+        /// <summary>How far either way her bottom boards are looked at to judge a thwart's rise, metres.</summary>
+        public const float FloorWindowMetres = 0.5f;
+
+        /// <summary>
+        /// The dory's lantern: on its own short post, standing on her FORWARD THWART on the centreline. Down
+        /// her centreline, a thwart is a raised run of up-facing tops with her bottom boards lower on both
+        /// sides of it (the stem's breasthook, which runs into the bow, is not); the forward-most such run
+        /// carries the post's foot at its middle.
+        /// </summary>
+        public static Result Lantern(SidelightMountProbe.HullShape s, float footDepth, float postHalf)
+        {
+            float y0 = s.Bounds.min.y + EndClear, y1 = s.Bounds.max.y - EndClear;
+            int n = Mathf.Max(2, Mathf.CeilToInt((y1 - y0) / Step) + 1);
+            var h = new float[n];
+            float floor = float.MaxValue;
+            float top = s.Bounds.max.z + 1f;
+            for (int i = 0; i < n; i++)
+            {
+                float y = y0 + i * Step;
+                h[i] = float.NaN;
+                if (LampMountGeometry.Raycast(new Vector3(0f, y, top), Vector3.back, s.V, s.T, null, top - s.Bounds.min.z + 1f,
+                                              out float d, out _, out Vector3 nn) && nn.z >= DownMin)
+                { h[i] = top - d; floor = Mathf.Min(floor, h[i]); }
+            }
+            if (floor == float.MaxValue) return new Result { Note = "nothing of her under her centreline" };
+            // Raised against her LOCAL bottom (it rises toward the bow): the lowest boards within a window.
+            int win = Mathf.CeilToInt(FloorWindowMetres / Step);
+            var raised = new bool[n];
+            for (int i = 0; i < n; i++)
+            {
+                float local = float.MaxValue;
+                for (int k = Mathf.Max(0, i - win); k <= Mathf.Min(n - 1, i + win); k++)
+                    if (!float.IsNaN(h[k])) local = Mathf.Min(local, h[k]);
+                raised[i] = !float.IsNaN(h[i]) && h[i] >= local + ThwartRise;
+            }
+            int best0 = -1, best1 = -1;
+            for (int i = 1; i < n; i++)
+            {
+                if (!raised[i] || raised[i - 1]) continue;   // a run starts
+                int j = i;
+                while (j + 1 < n && raised[j + 1]) j++;
+                if (j + 1 < n) { best0 = i; best1 = j; }   // closed on both sides: a thwart, not the stem
+                i = j;
+            }
+            if (best0 < 0) return new Result { Note = "no thwart found down her centreline" };
+            int mid = (best0 + best1) / 2;
+            float yc = y0 + mid * Step;
+            float run = (best1 - best0 + 1) * Step;
+            if (run < postHalf * 2f) return new Result { Note = $"her forward thwart is narrower ({run:F2} m) than the post" };
+            var foot = new Vector3(0f, yc, h[mid]);
+            return new Result { Found = true, Mount = foot, Lens = foot + new Vector3(0f, 0f, footDepth),
+                                Note = $"on her forward thwart at {yc:F2} m ({run:F2} m wide), {h[mid]:F2} m up" };
+        }
+
         static bool Up(SidelightMountProbe.HullShape s, bool[] skip, Vector3 origin, out float z)
         {
             z = 0f;

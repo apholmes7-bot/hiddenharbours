@@ -57,6 +57,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.dory_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dory carries no wiring: a lantern on a short post on her forward thwart."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Sets and pumps her net over the after deck at night."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Shucks on deck through the night."),
         };
@@ -272,6 +273,9 @@ namespace HiddenHarbours.Tools.RigBaking
                         int room = Array.FindIndex(hull.Lamps ?? Array.Empty<HullLamp>(), l => l.Kind == HullLampKind.CabinGlow);
                         r = room < 0 ? new WorkLightProbe.Result { Note = "she has no room row" }
                                      : WorkLightProbe.DeckLight(shape, hull.Lamps[room].RigLocalMetres, fit.BackMetres, fit.BackHalfSizeMetres);
+                        break;
+                    case BoatLampFittingSet.WorkLightKind.Lantern:
+                        r = WorkLightProbe.Lantern(shape, fit.BackMetres, fit.BackHalfSizeMetres.x);
                         break;
                 }
                 if (!r.Found)

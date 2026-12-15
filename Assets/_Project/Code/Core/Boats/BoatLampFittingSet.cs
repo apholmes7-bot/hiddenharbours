@@ -169,6 +169,8 @@ namespace HiddenHarbours.Core
         {
             /// <summary>A flood under the after edge of her wheelhouse roof, aimed down at the working deck.</summary>
             DeckLight = 0,
+            /// <summary>A small lantern on its own short post, standing on a thwart near the bow (a dory's light).</summary>
+            Lantern = 1,
         }
 
         /// <summary>Which hulls carry which work light, and why (the owner's table; a re-bake keeps it).</summary>
@@ -204,6 +206,13 @@ namespace HiddenHarbours.Core
         /// <summary>The fitting a work light of this kind burns in.</summary>
         public bool TryWorkFitting(WorkLightKind kind, out FlushFitting fitting)
         {
+            if (kind == WorkLightKind.Lantern)
+            {
+                // The all-round lantern, its own short post under it: the post's foot is what stands on her.
+                fitting = new FlushFitting { Mesh = Lantern.Mesh, BackMetres = Lantern.FootDepthMetres,
+                                             BackHalfSizeMetres = new Vector2(Lantern.PostHalfWidthMetres, Lantern.PostHalfWidthMetres) };
+                return fitting.IsSet;
+            }
             fitting = kind == WorkLightKind.DeckLight ? DeckLight : default;
             return fitting.IsSet;
         }

@@ -32,6 +32,10 @@ MonoBehaviour:
     ReachMetres: 2.4
     Strength: 0.7
   _deckLightColor: {r: 1, g: 0.86, b: 0.62, a: 1}
+  _lantern:
+    ReachMetres: 1.6
+    Strength: 0.6
+  _lanternColor: {r: 1, g: 0.78, b: 0.48, a: 1}
   _workGateThreshold: 0.12
   _workGateSoftness: 0.35
   _bands: 3
