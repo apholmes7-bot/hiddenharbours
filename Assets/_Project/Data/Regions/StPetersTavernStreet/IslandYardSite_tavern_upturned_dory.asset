@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_upturned_dory
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_upturned_dory
+  RegionId: region.st_peters
+  SceneName: upturned_dory
+  Prefab: {fileID: 7023894837253499649, guid: 1e665fba3a72544489ec168be9e683c1, type: 3}
+  Position: {x: -21.3, y: -1.6}
+  Why: 'South of the road, opposite the woodshed: a dory turned over on her cribs
+    on the meadow.'

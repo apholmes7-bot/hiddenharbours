@@ -1,0 +1,272 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HiddenHarbours.Art;
+using HiddenHarbours.Art.Editor;
+using HiddenHarbours.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.App.Editor
+{
+    /// <summary>
+    /// <b>The tavern street, stage 1</b> (owner 2026-12-15: the tavern quarter is option 3, a street, built in stages;
+    /// stage 1 is the outbuildings, the cedar and the yard props, all from art the game already has). This builds the
+    /// pieces' prefabs and one <see cref="IslandYardSiteDef"/> per piece under
+    /// <see cref="StPetersLayerRefresh.TavernStreetFolder"/>; the named scene step
+    /// <see cref="StPetersLayerRefresh.TavernStreetStep"/> stands them, and <see cref="StPetersTavernStreetClearance"/>
+    /// keeps the plant field off them.
+    ///
+    /// <para><b>Each piece is made the way its neighbours are.</b></para>
+    /// <list type="bullet">
+    /// <item>The woodshed and the net loft are the village kit's outbuilding sheets (<c>Village_&lt;key&gt;.png</c>,
+    /// the <c>wharfBuilding2</c> rig) at one facing, with the village decor prefab's renderer and sorter and one solid
+    /// footprint collider: the kit sidecar's <c>footprintWd</c> x <c>footprintLn</c>, turned to the facing and
+    /// foreshortened to screen. No shadow component and no door: like the island yard's fuel shed, the tavern and every
+    /// village house, they carry no <see cref="SpriteShadow"/>, and with no room inside they offer nothing.</item>
+    /// <item>The privy is the washroom kit's own <c>Outhouse.prefab</c>, unchanged: its door opens and the player can
+    /// sit in it.</item>
+    /// <item>The upturned dory is the Whelps yard's <c>IslandYard_DoryKeelUp.prefab</c>, unchanged.</item>
+    /// <item>The white cedar is made through <see cref="AcadianTreeCatalog.Configure"/>, the one path every St Peters
+    /// tree is planted through (renderer, sorter, trunk anchor, reflection, shadow).</item>
+    /// <item>The yard props are made the way the village dressing stands its roadside pieces
+    /// (<see cref="StPetersVillageDressing"/>): the yard kit's pieces through <see cref="YardCatalog.Configure"/>, the
+    /// wharf decor pieces as a renderer and a sorter.</item>
+    /// </list>
+    ///
+    /// <para>A prefab that already exists is kept as it is (the scene's instances point at its file ids); delete it to
+    /// rebuild it. The site Defs are rewritten from <see cref="Pieces"/> on every run.</para>
+    /// </summary>
+    public static class StPetersTavernStreetBuilder
+    {
+        public const string PrefabFolder = "Assets/_Project/Prefabs/Decor/TavernStreet";
+        public const string VillagePrefabFolder = "Assets/_Project/Prefabs/Decor/Buildings/Village";
+        public const string VillageSpriteFolder = "Assets/_Project/Art/Sprites/Buildings/Village";
+        public const string OuthousePrefab = "Assets/_Project/Prefabs/Washrooms/Outhouse.prefab";
+        public const string RegionId = "region.st_peters";
+        public const int VillageFacings = 8;
+
+        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp }
+
+        /// <summary>One piece: its scene name, site id, where it stands, why, and what it is made from.</summary>
+        public sealed class Piece
+        {
+            public string Name, SiteId, Why;
+            public PieceKind Kind;
+            public Vector2 At;
+            /// <summary>Outbuilding: the village sheet key and facing cell. Props: the kit piece key and kit dir.
+            /// Tree: the species and the variant.</summary>
+            public string Key;
+            public int Cell;
+            /// <summary>A piece that stands an existing prefab unchanged.</summary>
+            public string ExistingPrefab;
+            /// <summary>The village plan's registry id, for the pieces the plan lists (the buildings and the tree).</summary>
+            public string PlanId;
+
+            public string PrefabPath => ExistingPrefab ?? $"{PrefabFolder}/TavernStreet_{Name}.prefab";
+            public string SitePath => $"{StPetersLayerRefresh.TavernStreetFolder}/IslandYardSite_tavern_{Name}.asset";
+            public bool IsBuilding => Kind == PieceKind.Outbuilding || Kind == PieceKind.Privy;
+        }
+
+        /// <summary>The stage-1 pieces. Spots are the tavern-quarter study's (2026-12-15) except where noted.</summary>
+        public static readonly Piece[] Pieces =
+        {
+            new Piece { Name = "woodshed", SiteId = "yardsite.st_peters_tavern_woodshed", Kind = PieceKind.Outbuilding,
+                Key = "ginnyWoodshed", Cell = 2, At = new Vector2(-17.3f, 7.6f), PlanId = "building.stp_tavern_woodshed",
+                Why = "West of the tavern, side-on to the road with its door to the east, toward the tavern's west gable: " +
+                      "the tavern's woodshed. 0.9 m east of the study's spot (-18.2, 7.6): broadside its footprint is " +
+                      "5.55 m across, and at the study's spot its west wall stood 0.4 m inside the ground kept for a " +
+                      "later white gable house at (-24, 8.6). Here it keeps 0.5 m from that ground and 1.25 m from the " +
+                      "tavern's west wall." },
+            new Piece { Name = "privy", SiteId = "yardsite.st_peters_tavern_privy", Kind = PieceKind.Privy,
+                ExistingPrefab = OuthousePrefab, At = new Vector2(-15.2f, 10.6f), PlanId = "building.stp_tavern_privy",
+                Why = "Behind the woodshed, off the tavern's north-west corner, its door to the south: the tavern's " +
+                      "privy. West of the strip north of the tavern that is kept empty for a later widening." },
+            new Piece { Name = "net_loft", SiteId = "yardsite.st_peters_tavern_net_loft", Kind = PieceKind.Outbuilding,
+                Key = "stPetersNetLoft", Cell = 4, At = new Vector2(-30f, 8f), PlanId = "building.stp_net_loft",
+                Why = "At the west end of the street, gable and door to the road: a net loft above the flake meadow. " +
+                      "0.5 m west of the ground kept for the later white gable house." },
+            new Piece { Name = "white_cedar", SiteId = "yardsite.st_peters_tavern_white_cedar", Kind = PieceKind.Tree,
+                Key = "WhiteCedar", Cell = 2, At = new Vector2(-16.3f, 5.4f), PlanId = "tree.stp_vl_tavern_cedar_01",
+                Why = "At the tavern's west corner, in front of the woodshed's east end: the one tree the study found " +
+                      "that frames the tavern front and the road without standing over a walk." },
+            new Piece { Name = "upturned_dory", SiteId = "yardsite.st_peters_tavern_upturned_dory", Kind = PieceKind.Boat,
+                ExistingPrefab = "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_DoryKeelUp.prefab",
+                At = new Vector2(-21.3f, -1.6f),
+                Why = "South of the road, opposite the woodshed: a dory turned over on her cribs on the meadow." },
+            new Piece { Name = "planter_door", SiteId = "yardsite.st_peters_tavern_planter_door", Kind = PieceKind.YardProp,
+                Key = "barrelPlanter", Cell = 4, At = new Vector2(-8.9f, 5.45f),
+                Why = "Against the tavern's front wall, west of the door step." },
+            new Piece { Name = "planter_corner", SiteId = "yardsite.st_peters_tavern_planter_corner", Kind = PieceKind.YardProp,
+                Key = "barrelPlanter", Cell = 4, At = new Vector2(-14f, 5.4f),
+                Why = "At the tavern's south-west corner, by the cedar." },
+            new Piece { Name = "menu_board", SiteId = "yardsite.st_peters_tavern_menu_board", Kind = PieceKind.DecorProp,
+                Key = "chalkSign", Cell = 4, At = new Vector2(-9.9f, 5.35f),
+                Why = "The tavern's chalk board, against the front wall west of the door." },
+            new Piece { Name = "trap_stack", SiteId = "yardsite.st_peters_tavern_trap_stack", Kind = PieceKind.DecorProp,
+                Key = "trapStack", Cell = 4, At = new Vector2(-25.6f, 4.9f),
+                Why = "Traps stacked by the flake, north of the road." },
+            new Piece { Name = "net_pile", SiteId = "yardsite.st_peters_tavern_net_pile", Kind = PieceKind.DecorProp,
+                Key = "netPile", Cell = 4, At = new Vector2(-30f, 4.3f),
+                Why = "Nets out in front of the net loft's door." },
+            new Piece { Name = "woodpile", SiteId = "yardsite.st_peters_tavern_woodpile", Kind = PieceKind.DecorProp,
+                Key = "woodStack", Cell = 4, At = new Vector2(-19f, 5.75f),
+                Why = "Split wood stacked against the woodshed's front wall. Moved from the study's (-14.4, 9.4), which " +
+                      "stood in front of the privy's door." },
+        };
+
+        public static Piece Find(string name) => Pieces.Single(p => p.Name == name);
+
+        /// <summary>The kit sidecar beside a village sheet: its footprint across the door wall and along the ridge, m.</summary>
+        public static Vector2 VillageFootprint(string key)
+        {
+            string json = File.ReadAllText($"{VillageSpriteFolder}/Village_{key}.json");
+            float Read(string field)
+            {
+                int at = json.IndexOf("\"" + field + "\"", StringComparison.Ordinal);
+                if (at < 0) throw new InvalidOperationException($"Village_{key}.json has no {field}.");
+                int colon = json.IndexOf(':', at), end = json.IndexOfAny(new[] { ',', '\n', '}' }, colon);
+                return float.Parse(json.Substring(colon + 1, end - colon - 1).Trim(), System.Globalization.CultureInfo.InvariantCulture);
+            }
+            return new Vector2(Read("footprintWd"), Read("footprintLn"));
+        }
+
+        /// <summary>An outbuilding's ground footprint on screen, centred on its pivot: the door wall's width across
+        /// the screen when the door faces the camera or away (cells 0 and 4), the ridge across it side-on (2 and 6),
+        /// each foreshortened north-south. Diagonal cells are refused: their footprint is a parallelogram.</summary>
+        public static Vector2[] FootprintScreen(string key, int cell)
+        {
+            if (cell < 0 || cell >= VillageFacings || cell % 2 != 0)
+                throw new InvalidOperationException($"{key}: facing cell {cell} is not one of 0, 2, 4, 6.");
+            Vector2 f = VillageFootprint(key);
+            bool sideOn = cell == 2 || cell == 6;
+            float hx = (sideOn ? f.y : f.x) * 0.5f;
+            float hy = (sideOn ? f.x : f.y) * 0.5f * SpriteLightMath.GroundDepthScale;
+            hx = (float)Math.Round(hx, 3); hy = (float)Math.Round(hy, 3);
+            return new[] { new Vector2(-hx, -hy), new Vector2(hx, -hy), new Vector2(hx, hy), new Vector2(-hx, hy) };
+        }
+
+        public static Sprite VillageFacing(string key, int cell) =>
+            AssetDatabase.LoadAllAssetsAtPath($"{VillageSpriteFolder}/Village_{key}.png").OfType<Sprite>()
+                .SingleOrDefault(s => s.name == $"Village_{key}_d{cell}")
+            ?? throw new InvalidOperationException($"no Village_{key}_d{cell} in Village_{key}.png.");
+
+        [MenuItem("Hidden Harbours/World/St Peters/Build the Tavern Street Prefabs and Sites")]
+        static void BuildMenu() => Build();
+
+        /// <summary>Batch: <c>-executeMethod HiddenHarbours.App.Editor.StPetersTavernStreetBuilder.BuildBatch</c>.</summary>
+        public static void BuildBatch()
+        {
+            bool ok;
+            try { Build(); ok = true; }
+            catch (Exception e) { Debug.LogError("[TavernStreetBuilder] FAILED: " + e); ok = false; }
+            if (Application.isBatchMode) EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        public static void Build()
+        {
+            EnsureFolder(PrefabFolder);
+            EnsureFolder(StPetersLayerRefresh.TavernStreetFolder);
+            foreach (Piece p in Pieces)
+            {
+                GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
+                if (prefab == null)
+                {
+                    if (p.ExistingPrefab != null) throw new InvalidOperationException("no prefab at " + p.ExistingPrefab);
+                    prefab = Save(MakePiece(p), p.PrefabPath);
+                    Debug.Log($"[TavernStreetBuilder] built {p.PrefabPath}");
+                }
+                var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(p.SitePath);
+                if (site == null)
+                {
+                    site = ScriptableObject.CreateInstance<IslandYardSiteDef>();
+                    AssetDatabase.CreateAsset(site, p.SitePath);
+                }
+                site.Id = p.SiteId;
+                site.RegionId = RegionId;
+                site.SceneName = p.Name;
+                site.Prefab = prefab;
+                site.Position = p.At;
+                site.Why = p.Why;
+                EditorUtility.SetDirty(site);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[TavernStreetBuilder] {Pieces.Length} pieces: prefabs under {PrefabFolder}, sites under {StPetersLayerRefresh.TavernStreetFolder}.");
+        }
+
+        /// <summary>The piece's GameObject, made the way its neighbours are (see the class remarks).</summary>
+        static GameObject MakePiece(Piece p)
+        {
+            string name = "TavernStreet_" + p.Name;
+            switch (p.Kind)
+            {
+                case PieceKind.Outbuilding:
+                {
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>($"{VillagePrefabFolder}/Village_{p.Key}.prefab")
+                                 ?? throw new InvalidOperationException($"no Village_{p.Key}.prefab");
+                    var go = (GameObject)UnityEngine.Object.Instantiate(source);
+                    go.name = name;
+                    var sr = go.GetComponent<SpriteRenderer>();
+                    sr.sprite = VillageFacing(p.Key, p.Cell);
+                    if (go.GetComponent<YSortSprite>() == null) throw new InvalidOperationException($"Village_{p.Key} has no sorter.");
+                    var poly = go.AddComponent<PolygonCollider2D>();
+                    poly.pathCount = 1;
+                    poly.SetPath(0, FootprintScreen(p.Key, p.Cell));
+                    return go;
+                }
+                case PieceKind.Tree:
+                {
+                    var placement = AcadianTreeCatalog.Scan().FirstOrDefault(x => x.Species == p.Key);
+                    if (!placement.IsValid) throw new InvalidOperationException($"no {p.Key} in the tree contract.");
+                    Sprite sprite = AcadianTreeCatalog.LoadVariant(placement, p.Cell)
+                                    ?? throw new InvalidOperationException($"no {p.Key} variant {p.Cell}.");
+                    var go = new GameObject(name);
+                    AcadianTreeCatalog.Configure(go, placement, sprite, AcadianTreeCatalog.LoadMaterial());
+                    return go;
+                }
+                case PieceKind.YardProp:
+                case PieceKind.DecorProp:
+                {
+                    var piece = new VillagePiece
+                    {
+                        Id = "prop.stp_vl_tavern_" + p.Name, Kit = p.Kind == PieceKind.YardProp ? "yardIso" : NineMileCreekDressing.DecorFamily,
+                        Piece = p.Key, Position = p.At, Dir = p.Cell, OptionsJson = "{}", MetadataJson = "{}",
+                    };
+                    StPetersVillageDressing.Row row = StPetersVillageDressing.Resolve("tavern_street", piece, false);
+                    Sprite sprite = StPetersVillageDressing.SpriteFor(row)
+                                    ?? throw new InvalidOperationException($"no art for {p.Key} dir {p.Cell}.");
+                    var go = new GameObject(name);
+                    if (row.Kit == "yardIso") YardCatalog.Configure(go, YardCatalog.Find(row.Key), sprite);
+                    else
+                    {
+                        go.AddComponent<SpriteRenderer>().sprite = sprite;
+                        go.AddComponent<YSortSprite>();
+                    }
+                    return go;
+                }
+                default:
+                    throw new InvalidOperationException($"{p.Name} stands an existing prefab; nothing to build.");
+            }
+        }
+
+        static GameObject Save(GameObject go, string path)
+        {
+            go.transform.position = Vector3.zero;
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(go, path, out bool ok);
+            UnityEngine.Object.DestroyImmediate(go);
+            if (!ok || saved == null) throw new InvalidOperationException("could not save " + path);
+            return saved;
+        }
+
+        static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path)) return;
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+    }
+}
+#endif

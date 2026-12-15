@@ -453,6 +453,10 @@ namespace HiddenHarbours.Tests.EditMode
             // The main street's chandlery and post office (keyscene.nmc_main_street) are two more seamless-interior
             // shells like the wholesalers: a BuildingInterior, sprites, YSort and wall colliders, no nested prefab and
             // no travel component. Re-counted: 35.
+            // The St Peters tavern street adds ten: the woodshed and the net loft (a sprite, a YSortSprite and a
+            // footprint collider), the cedar (a tree: sprite, sorter, trunk anchor, reflection, shadow), six yard props
+            // (a sprite and a YSortSprite) and the washroom kit's outhouse (a seat, its door art and a collider): no
+            // nested prefab and no travel component. Re-counted: 45.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -473,6 +477,15 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_menu_board.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_loft.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_pile.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_corner.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_door.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_trap_stack.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_white_cedar.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodpile.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodshed.prefab",
                 "Assets/_Project/Prefabs/GasStation/dispenser_sDock.prefab",
                 "Assets/_Project/Prefabs/LightStation/LightKeepersHouse.prefab",
                 "Assets/_Project/Prefabs/LightStation/LightTower.prefab",
@@ -485,6 +498,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab",
                 "Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Bath.prefab",
+                "Assets/_Project/Prefabs/Washrooms/Outhouse.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Shower.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Toilet.prefab",
                 "Assets/_Project/Prefabs/Washrooms/WashStand.prefab",

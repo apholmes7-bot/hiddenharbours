@@ -1,0 +1,457 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using HiddenHarbours.App;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using HiddenHarbours.Player;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// <b>The tavern street, stage 1, in play.</b> An evidence run only, by name, into the folder named by
+    /// <c>HH_MEDIA_DIR</c> (<c>HH_TS_TAG</c> names the files, before or after); ignored everywhere else (CI has no
+    /// graphics device). The tavern-quarter study's three key frames on its day at the game lens, at 13:00, dusk and
+    /// night, with the plain-ground shares measured the study's way; and, once the street stands, a villager and the
+    /// player each in front of and behind the woodshed, the net loft and the cedar. The save is never written (a no-op
+    /// save stands in) and the real save's redirect is asserted first.
+    /// </summary>
+    public class ZzTavernStreetPlates
+    {
+        const string Scene = "StPeters";
+        const string PlateDir = "zz-tavern-street";
+        const string DirEnv = "HH_MEDIA_DIR";
+        const string TagEnv = "HH_TS_TAG";
+        const string StreetRoot = "StPetersTavernStreet";
+        const int Fps = 60;
+        const int W = 1920, H = 1080;
+        const int Timeout = 3_600_000;
+        const int StudyDay = 1101;
+        /// <summary>The game lens: 1080 px at 3 px per art pixel and 32 art pixels a metre.</summary>
+        const float GameLens = 1080f / (3f * 32f);
+        static readonly float[] KeyHours = { 13f, 20f, 22.5f };
+        static readonly (string name, Vector2 at)[] KeyFrames =
+        {
+            ("k1-tavern-front", new Vector2(-7.25f, 7f)),
+            ("k2-green", new Vector2(3f, 6f)),
+            ("k3-south-road", new Vector2(-20f, 5f)),
+        };
+        /// <summary>Walker spots: the piece, the camera, in front (south of its foot), behind (north of it).</summary>
+        static readonly (string piece, Vector2 cam, Vector2 front, Vector2 behind)[] Walks =
+        {
+            ("woodshed", new Vector2(-17.3f, 9f), new Vector2(-17.6f, 5.7f), new Vector2(-17.6f, 9.5f)),
+            ("net_loft", new Vector2(-30f, 9f), new Vector2(-29f, 5.6f), new Vector2(-30.6f, 10.4f)),
+            ("white_cedar", new Vector2(-16.3f, 7.5f), new Vector2(-16.1f, 4.7f), new Vector2(-16.0f, 6.05f)),
+        };
+
+        sealed class PlateSave : ISaveService
+        {
+            public SaveData Current { get; } = new SaveData();
+            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey;
+            public void SetFlag(string key, bool value) { }
+            public void Save() { }
+        }
+
+        WharfNightStage _stage;
+        bool _loadedAny, _introOnEntry;
+        ISaveService _saveBefore;
+        bool _saveSwapped;
+        HiddenHarbours.Environment.EnvironmentService _env;
+        IGameClock _clock;
+        PlayerWalkController _player;
+        Rigidbody2D _playerBody;
+        CameraFollow _follow;
+        RenderTexture _rt;
+        Texture2D _read, _out;
+        Color32[] _pixels, _pixA, _pixB;
+        string _dir, _tag;
+        readonly StringBuilder _log = new StringBuilder();
+        double _spd;
+        GameObject _anchor;
+        bool _hidePlayer;
+        readonly List<Behaviour> _playerShadows = new List<Behaviour>();
+        VillagerRoutine _parked;
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            LogAssert.ignoreFailingMessages = false;
+            Time.timeScale = 1f;
+            Time.captureFramerate = 0;
+            if (_parked != null) { _parked.enabled = true; _parked = null; }
+            ShowThePlayer();
+            if (_env != null) { _env.DevForceSeaState = false; _env = null; }
+            if (_saveSwapped) { GameServices.Save = _saveBefore; _saveSwapped = false; }
+            if (_read != null) Object.DestroyImmediate(_read);
+            if (_out != null) Object.DestroyImmediate(_out);
+            _read = null; _out = null; _pixels = null; _pixA = null; _pixB = null;
+            if (_rt != null)
+            {
+                if (_stage?.Camera != null && _stage.Camera.targetTexture == _rt) _stage.Camera.targetTexture = null;
+                _rt.Release();
+                Object.DestroyImmediate(_rt);
+                _rt = null;
+            }
+            _player = null; _playerBody = null; _clock = null; _follow = null; _anchor = null;
+            if (_stage != null) { yield return _stage.TearDown(); _stage = null; }
+            if (!_loadedAny) yield break;
+            GameServices.Reset();
+            GameServices.OpeningCinematicRunning = _introOnEntry;
+            ShellFlow.Reset();
+            InteractionGate.Reset();
+            _loadedAny = false;
+            yield return null;
+        }
+
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_KeyFrames_AndWalkers()
+        {
+            yield return Begin();
+            var cover = new StringBuilder("frame,hour,state,trees,plants,props,buildings,plainGround\n");
+            foreach (var (name, at) in KeyFrames)
+                foreach (float h in KeyHours)
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    string png = $"{name}_{Tag(h)}_{_tag}.png";
+                    SaveFrame(Path.Combine(_dir, png));
+                    yield return Coverage(name, Tag(h), _tag, cover);
+                    Note($"{png}: view {ViewRect()}; in view {WhoIsInView()}");
+                }
+            File.WriteAllText(Path.Combine(_dir, $"coverage-{_tag}.csv"), cover.ToString());
+
+            GameObject street = GameObject.Find(StreetRoot);
+            Note($"street root {(street != null ? street.transform.childCount + " pieces" : "absent")}");
+            if (street != null)
+            {
+                // Pick a villager who is out and drawn at the walkers' hour (at night they are all indoors).
+                yield return Frame(Walks[0].cam, 13f, new Vector2(60f, 30f), true);
+                VillagerRoutine walker = null;
+                foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                    if (v.Routine != null && Drawn(v)) { walker = v; break; }
+                Assert.IsNotNull(walker, "no villager drawn to stand in");
+                foreach (var (piece, cam, front, behind) in Walks)
+                {
+                    Transform t = street.transform.Find(piece);
+                    Note($"{piece}: {(t != null ? Pt(t.position) : "missing")}");
+                    foreach (var (side, spot) in new[] { ("front", front), ("behind", behind) })
+                    {
+                        yield return Frame(cam, 13f, spot, false);
+                        PutThePlayerAt(spot);
+                        for (int i = 0; i < 10; i++) yield return null;
+                        SaveFrame(Path.Combine(_dir, $"walk-player-{piece}-{side}_{_tag}.png"));
+                        Note($"player {side} of {piece} at {Pt(_player.transform.position)} (asked {Pt(spot)}), order {OrderOf(_player.gameObject)}");
+
+                        yield return Frame(cam, 13f, new Vector2(60f, 30f), true);
+                        Park(walker, spot);
+                        for (int i = 0; i < 10; i++) { Park(walker, spot); yield return null; }
+                        SaveFrame(Path.Combine(_dir, $"walk-villager-{piece}-{side}_{_tag}.png"));
+                        Note($"{walker.Routine.Id} {side} of {piece} at {Pt(walker.transform.position)}, order {OrderOf(walker.gameObject)}");
+                        walker.enabled = true;
+                        _parked = null;
+                    }
+                }
+            }
+            Flush();
+        }
+
+        void Park(VillagerRoutine v, Vector2 at)
+        {
+            _parked = v;
+            v.enabled = false;
+            v.transform.position = new Vector3(at.x, at.y, v.transform.position.z);
+        }
+
+        static string OrderOf(GameObject go)
+        {
+            var sb = new StringBuilder();
+            foreach (SpriteRenderer r in go.GetComponentsInChildren<SpriteRenderer>())
+                if (r.enabled) { sb.Append(r.sortingOrder); break; }
+            return sb.Length > 0 ? sb.ToString() : "-";
+        }
+
+        // ------------------------------------------------------------------------------------------ the study's harness
+
+        IEnumerator Begin()
+        {
+            string root = System.Environment.GetEnvironmentVariable(DirEnv);
+            if (string.IsNullOrEmpty(root)) Assert.Ignore($"films only into a folder named by {DirEnv}");
+            WharfNightStage.RequireAGraphicsDevice();
+            _tag = System.Environment.GetEnvironmentVariable(TagEnv) ?? "plate";
+            LogAssert.ignoreFailingMessages = true;
+            string active = SaveStore.ActivePath;
+            Assert.AreNotEqual(Path.GetFullPath(SaveStore.DefaultPath), Path.GetFullPath(active), "the real save must never be active");
+            Assert.IsTrue(Path.GetFullPath(active).StartsWith(@"D:\hh-boxes\", System.StringComparison.OrdinalIgnoreCase), "save not box-local: " + active);
+            _dir = root;
+            Directory.CreateDirectory(_dir);
+            Note($"tag {_tag}; active save {active}");
+
+            if (!_loadedAny) _introOnEntry = GameServices.OpeningCinematicRunning;
+            _loadedAny = true;
+            _saveBefore = GameServices.Save;
+            GameServices.Save = new PlateSave();
+            _saveSwapped = true;
+            _stage = new WharfNightStage(Scene, PlateDir);
+            yield return _stage.Load();
+            ShellFlow.ContinueGame();
+            foreach (var opening in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None)) opening.enabled = false;
+            if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+            InteractionGate.Reset();
+            if (GameServices.Clock == null)
+            {
+                var live = Object.FindFirstObjectByType<HiddenHarbours.Environment.GameClock>();
+                if (live != null) { GameServices.Clock = live; if (GameServices.Config == null) GameServices.Config = live.Config; }
+            }
+            _clock = GameServices.Clock;
+            Assert.IsNotNull(_clock, "harness: no clock");
+            Assert.IsNotNull(GameServices.Config, "harness: no config");
+            _clock.IsHeld = false;
+            _clock.IsPaused = false;
+            _clock.TimeScale = 1f;
+            _spd = GameServices.Config.SecondsPerDay;
+            _env = GameServices.Environment as HiddenHarbours.Environment.EnvironmentService;
+            Assert.IsNotNull(_env, "harness: no environment service");
+            _env.DevForceSeaState = true;
+            _env.DevSeaState01 = 0f;
+            Note($"seed {_env.WorldSeed}; SecondsPerDay {_spd}; day {StudyDay}");
+            for (int f = 0; f < 240 && _player == null; f++)
+            {
+                Transform published = GameServices.PlayerTransform;
+                _player = published != null ? published.GetComponent<PlayerWalkController>() : null;
+                if (_player == null) yield return null;
+            }
+            Assert.IsNotNull(_player, "harness: no on-foot player");
+            _playerBody = _player.GetComponent<Rigidbody2D>();
+            foreach (CameraFollow f in Object.FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
+                if (f != null) _follow = f;
+            Time.captureFramerate = Fps;
+            yield return SeekHour(16f, 60);
+        }
+
+        double At(float hour) => (StudyDay + hour / 24.0) * _spd;
+
+        IEnumerator SeekHour(float hour, int frames)
+        {
+            _clock.SeekTo(At(hour));
+            for (int i = 0; i < frames; i++) { _clock.SeekTo(At(hour)); yield return null; ForceHidden(); }
+        }
+
+        void PutThePlayerAt(Vector2 at)
+        {
+            if (_playerBody != null) { _playerBody.linearVelocity = Vector2.zero; _playerBody.position = at; }
+            Vector3 was = _player.transform.position;
+            _player.transform.position = new Vector3(at.x, at.y, was.z);
+        }
+
+        IEnumerator Frame(Vector2 c, float h, Vector2 playerAt, bool hidePlayer)
+        {
+            HideThePlayer(hidePlayer);
+            PutThePlayerAt(playerAt);
+            yield return SeekHour(h - 0.05f, 20);
+            PutThePlayerAt(playerAt);
+            yield return Camera(c, GameLens);
+            yield return SeekHour(h, 20);
+        }
+
+        IEnumerator Camera(Vector2 at, float worldHeight)
+        {
+            if (_rt == null)
+            {
+                yield return _stage.FrameOn(at);
+                _rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGBHalf);
+                _rt.Create();
+                _stage.Camera.targetTexture = _rt;
+            }
+            if (_anchor == null) _anchor = _stage.Track(new GameObject("ClipAnchor"));
+            _anchor.transform.position = new Vector3(at.x, at.y, 0f);
+            _follow.Target = _anchor.transform;
+            _follow.Smooth = 1000f;
+            Time.timeScale = 1f;
+            _follow.SetFraming(worldHeight, 0f);
+            for (int f = 0; f < 20; f++) { yield return null; ForceHidden(); }
+        }
+
+        Rect ViewRect()
+        {
+            UnityEngine.Camera cam = _stage.Camera;
+            float hh = cam.orthographicSize, hw = hh * cam.aspect;
+            Vector2 c = cam.transform.position;
+            return new Rect(c.x - hw, c.y - hh, 2 * hw, 2 * hh);
+        }
+
+        /// <summary>people / trees / plants / props / buildings / ground, as the study grouped them.</summary>
+        static string Group(Renderer r, out bool skip)
+        {
+            skip = false;
+            Bounds b = r.bounds;
+            float area = b.size.x * b.size.y;
+            if (r.GetComponentInParent<VillagerRoutine>() != null || r.GetComponentInParent<PlayerWalkController>() != null) return "people";
+            if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer) { skip = true; return ""; }
+            if (r.GetComponentInParent<TreeTrunkAnchor>() != null) return "trees";
+            if (r.GetComponentInParent<GrassField>() != null) return "ground";
+            if (r.GetComponentInParent<PlantField>() != null) return "plants";
+            var sr = r as SpriteRenderer;
+            if (sr != null && sr.sprite != null && sr.sprite.name.Contains("_atGreen")) return "plants";
+            if (area > 600f) return "ground";
+            if (r.GetComponentInParent<BuildingInterior>() != null || area >= 16f) return "buildings";
+            return "props";
+        }
+
+        /// <summary>The study's pixel shares: render whole (people hidden), then hide trees, plants, props, buildings in
+        /// turn; a pixel that changes belongs to what was just hidden; what never changes is plain ground.</summary>
+        IEnumerator Coverage(string frame, string hour, string state, StringBuilder sb)
+        {
+            var groups = new Dictionary<string, List<Renderer>>
+            {
+                ["people"] = new List<Renderer>(), ["trees"] = new List<Renderer>(), ["plants"] = new List<Renderer>(),
+                ["props"] = new List<Renderer>(), ["buildings"] = new List<Renderer>()
+            };
+            Rect v = ViewRect();
+            v.yMax += 12f;
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy || r.forceRenderingOff) continue;
+                Bounds b = r.bounds;
+                if (!v.Overlaps(new Rect(b.min.x, b.min.y, b.size.x, b.size.y))) continue;
+                string g = Group(r, out bool skip);
+                if (skip || !groups.ContainsKey(g)) continue;
+                groups[g].Add(r);
+            }
+            foreach (Renderer r in groups["people"]) r.forceRenderingOff = true;
+            Grab(ref _pixA);
+            var share = new Dictionary<string, float>();
+            var fields = new List<Behaviour>();
+            foreach (string g in new[] { "trees", "plants", "props", "buildings" })
+            {
+                foreach (Renderer r in groups[g]) r.forceRenderingOff = true;
+                if (g == "plants")
+                {
+                    foreach (PlantField pf in Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None))
+                        if (pf.enabled) { pf.enabled = false; fields.Add(pf); }
+                    yield return null;
+                }
+                Grab(ref _pixB);
+                share[g] = Diff(_pixA, _pixB);
+                Color32[] t = _pixA; _pixA = _pixB; _pixB = t;
+            }
+            foreach (var kv in groups) foreach (Renderer r in kv.Value) if (r != null) r.forceRenderingOff = false;
+            foreach (Behaviour b in fields) if (b != null) b.enabled = true;
+            for (int i = 0; i < 3; i++) yield return null;
+            ForceHidden();
+            float rest = 1f - share["trees"] - share["plants"] - share["props"] - share["buildings"];
+            sb.Append(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3:0.000},{4:0.000},{5:0.000},{6:0.000},{7:0.000}\n",
+                frame, hour, state, share["trees"], share["plants"], share["props"], share["buildings"], rest));
+            yield return null;
+        }
+
+        void Grab(ref Color32[] into)
+        {
+            Render();
+            if (into == null || into.Length != _pixels.Length) into = new Color32[_pixels.Length];
+            System.Array.Copy(_pixels, into, _pixels.Length);
+        }
+
+        static float Diff(Color32[] a, Color32[] b)
+        {
+            int n = 0;
+            for (int i = 0; i < a.Length; i++)
+                if (Mathf.Abs(a[i].r - b[i].r) > 6 || Mathf.Abs(a[i].g - b[i].g) > 6 || Mathf.Abs(a[i].b - b[i].b) > 6) n++;
+            return n / (float)a.Length;
+        }
+
+        void Render()
+        {
+            UnityEngine.Camera cam = _stage.Camera;
+            cam.Render();
+            int w = _rt.width, h = _rt.height;
+            if (_read == null) _read = new Texture2D(w, h, TextureFormat.RGBAFloat, false, true);
+            if (_pixels == null) _pixels = new Color32[w * h];
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture.active = _rt;
+            _read.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            _read.Apply(false);
+            RenderTexture.active = prev;
+            Color[] px = _read.GetPixels();
+            for (int i = 0; i < px.Length; i++)
+            {
+                Color c = px[i];
+                c.r = Mathf.Clamp01(c.r); c.g = Mathf.Clamp01(c.g); c.b = Mathf.Clamp01(c.b);
+                c = c.gamma;
+                _pixels[i] = new Color32((byte)Mathf.RoundToInt(c.r * 255f), (byte)Mathf.RoundToInt(c.g * 255f),
+                                         (byte)Mathf.RoundToInt(c.b * 255f), 255);
+            }
+        }
+
+        void SaveFrame(string path)
+        {
+            Render();
+            if (_out == null) _out = new Texture2D(_rt.width, _rt.height, TextureFormat.RGBA32, false);
+            _out.SetPixels32(_pixels);
+            _out.Apply(false);
+            File.WriteAllBytes(path, _out.EncodeToPNG());
+        }
+
+        void HideThePlayer(bool hide)
+        {
+            _hidePlayer = hide;
+            if (!hide) { ShowThePlayer(); return; }
+            if (_playerShadows.Count == 0)
+                foreach (SpriteShadow s in _player.GetComponentsInChildren<SpriteShadow>(true))
+                    if (s.enabled) { s.enabled = false; _playerShadows.Add(s); }
+            ForceHidden();
+        }
+
+        void ForceHidden()
+        {
+            if (_player == null || !_hidePlayer) return;
+            foreach (Renderer r in _player.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = true;
+        }
+
+        void ShowThePlayer()
+        {
+            _hidePlayer = false;
+            if (_player != null) foreach (Renderer r in _player.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = false;
+            foreach (Behaviour s in _playerShadows) if (s != null) s.enabled = true;
+            _playerShadows.Clear();
+        }
+
+        string WhoIsInView()
+        {
+            var sb = new StringBuilder();
+            Rect view = ViewRect();
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+            {
+                if (!view.Contains(v.transform.position) || !Drawn(v)) continue;
+                sb.Append($"{v.name}[{(v.Pose.Walking ? "walking" : "still")} {Pt(v.transform.position)}] ");
+            }
+            return sb.ToString();
+        }
+
+        static bool Drawn(VillagerRoutine v)
+        {
+            foreach (Renderer r in v.GetComponentsInChildren<Renderer>()) if (r.enabled && r.gameObject.activeInHierarchy) return true;
+            return false;
+        }
+
+        static string Tag(float h)
+        {
+            int m = Mathf.RoundToInt(Mathf.Repeat(h, 24f) * 60f);
+            return $"{m / 60:00}{m % 60:00}";
+        }
+
+        static string Pt(Vector2 p) => string.Format(CultureInfo.InvariantCulture, "({0:0.00}, {1:0.00})", p.x, p.y);
+
+        void Note(string s) => _log.AppendLine(s);
+
+        void Flush()
+        {
+            if (_dir != null) File.WriteAllText(Path.Combine(_dir, $"log-{_tag}.txt"), _log.ToString(), new UTF8Encoding(false));
+        }
+    }
+}

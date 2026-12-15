@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_planter_corner
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_planter_corner
+  RegionId: region.st_peters
+  SceneName: planter_corner
+  Prefab: {fileID: 6083062946099656286, guid: 281b1c425d48e5d47ada735d826a17f1, type: 3}
+  Position: {x: -14, y: 5.4}
+  Why: At the tavern's south-west corner, by the cedar.

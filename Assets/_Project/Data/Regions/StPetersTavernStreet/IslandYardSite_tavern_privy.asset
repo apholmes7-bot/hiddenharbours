@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_privy
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_privy
+  RegionId: region.st_peters
+  SceneName: privy
+  Prefab: {fileID: 6634893107903659565, guid: 7433b796670d49898dae30c4601a1fc4, type: 3}
+  Position: {x: -15.2, y: 10.6}
+  Why: 'Behind the woodshed, off the tavern''s north-west corner, its door to the
+    south: the tavern''s privy. West of the strip north of the tavern that is kept
+    empty for a later widening.'
