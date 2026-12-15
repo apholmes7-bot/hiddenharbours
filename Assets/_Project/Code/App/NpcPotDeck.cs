@@ -312,7 +312,7 @@ namespace HiddenHarbours.App
 
             // Home and landing: on deck she is where the landing says, a lifted crate in her hands; once she
             // is on the ladder the figure ashore is the one drawn and the deck's hand is empty.
-            if (landing != null && landing.HasLanding && now >= landing.StartSeconds && now < landing.EndSeconds)
+            if (landing != null && landing.HasLanding && landing.IsLandingAt(now))
             {
                 NpcLandingMoment at = landing.MomentAt(now);
                 velocity = Vector2.zero;
@@ -803,12 +803,11 @@ namespace HiddenHarbours.App
 
         private void FillCrates(NpcPotDayCatch catchOfTheDay, double now, NpcPotLanding landing)
         {
-            bool landed = landing != null && landing.HasLanding && now >= landing.StartSeconds;
             bool newDay = catchOfTheDay != null && catchOfTheDay.DayIndex != _shownDay;
             for (int g = 0; g < _crates.Length; g++)
             {
                 int stowed = catchOfTheDay != null ? catchOfTheDay.StowedAt(now, g) : 0;
-                if (landed && landing.AboardAt(now, g) == 0) stowed = 0;   // that crate has gone up the ladder
+                if (landing != null) stowed = Mathf.Max(0, stowed - landing.LandedAt(now, g));   // those crates have gone up the ladder
                 int show = Mathf.Min(stowed, _crates[g].Length);
                 if (_crateBoxes[g] != null)
                 {
