@@ -271,6 +271,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.SupplyRunDef", new[] { "supplyrun" } },
             { "HiddenHarbours.World.TavernBandDef", new[] { "tavern_band" } },
             { "HiddenHarbours.World.TavernDef", new[] { "tavern" } },
+            { "HiddenHarbours.World.RoomGlanceDef", new[] { "room_glances" } },
             { "HiddenHarbours.World.TidalBarDef", new[] { "bar" } },
             { "HiddenHarbours.World.TidalCreekDef", new[] { "creek", "gut" } },
             { "HiddenHarbours.World.TidalFormDef", new[] { "tidalform" } },

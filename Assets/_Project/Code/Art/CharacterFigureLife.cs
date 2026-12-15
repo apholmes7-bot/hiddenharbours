@@ -77,6 +77,18 @@ namespace HiddenHarbours.Art
         /// </summary>
         public IsoCharacterFigureRenderer.Life Step(CharacterSkinDef def, string figureKey, uint keyHash, double now,
                                                     IsoCharacterFigureRenderer figure, bool looks, bool idle)
+            => Step(def, figureKey, keyHash, now, figure, looks, idle, clipKey: null);
+
+        /// <summary>
+        /// <see cref="Step(CharacterSkinDef, string, uint, double, IsoCharacterFigureRenderer, bool, bool)"/> with
+        /// the clip the figure draws this frame (<paramref name="clipKey"/>), so the glance seam
+        /// (<see cref="CharacterGlances"/>) can leave a head the clip pins alone. A glance comes before the look at
+        /// the player and before a fidget: a figure turned to the door attends to the door. Only a figure that
+        /// <paramref name="looks"/> asks.
+        /// </summary>
+        public IsoCharacterFigureRenderer.Life Step(CharacterSkinDef def, string figureKey, uint keyHash, double now,
+                                                    IsoCharacterFigureRenderer figure, bool looks, bool idle,
+                                                    string clipKey)
         {
             _key = figureKey ?? string.Empty;
             if (!_seeded || !ReferenceEquals(def, _def) || keyHash != _keyHash)
@@ -87,16 +99,19 @@ namespace HiddenHarbours.Art
                 _blink.Reset(def, CharacterFigureBlink.SeedFor(def != null ? def.Id : string.Empty, keyHash));
                 _fidgets.Reset();
                 _fidgetKeyFor = null;
+                _gestureClip = null;
             }
 
             var life = new IsoCharacterFigureRenderer.Life { BlinkEyes = CharacterSkinDef.NoFaceGroup };
+            GlanceWeight = 0f;
             if (def == null) { _fidgets.Reset(); return life; }
 
             if (GameServices.CharacterBlink && def.HasBlink) life.BlinkEyes = _blink.EyesAt(now);
 
-            // Someone to look at comes first: a figure attending to the player nearby does not look about,
-            // so the look at the player is never broken by a fidget and a fidget ends the moment he comes near.
-            bool attending = looks && TryExternalLook(def, figure, ref life);
+            // A glance (the door, the band) comes first, then someone to look at: a figure attending to the player
+            // nearby does not look about, so the look at the player is never broken by a fidget and a fidget ends
+            // the moment he comes near.
+            bool attending = looks && (TryGlance(def, figure, clipKey, now, ref life) || TryExternalLook(def, figure, ref life));
             if (StepFidget(def, keyHash, now, idle && !attending) && !attending) TryFidgetLook(def, figure, ref life);
             return life;
         }
@@ -119,6 +134,80 @@ namespace HiddenHarbours.Art
             life.Target = new Vector3(ground.x, ground.y, GameServices.CharacterLookTargetHeightMetres);
             life.HeadLook = head;
             life.EyeLook = eyes;
+            return true;
+        }
+
+        // ---------------------------------------------------------------- glances
+
+        private string _gestureClip;
+        private double _gestureStart;
+
+        /// <summary>How far into a glance the head was on the last step, 0..1 (0: none). Tests and plates.</summary>
+        public float GlanceWeight { get; private set; }
+
+        // The glance the seam names, if any: the head turned from straight ahead toward the target's bearing by
+        // the glance's weight, so it eases there and back. False, and the life untouched, when there is none, the
+        // def has no look, both halves of the look are off, or the target is further round than the glance allows.
+        private bool TryGlance(CharacterSkinDef def, IsoCharacterFigureRenderer figure, string clipKey, double now,
+                               ref IsoCharacterFigureRenderer.Life life)
+        {
+            if (figure == null || !def.HasLook) return false;
+            bool head = GameServices.CharacterHeadLook, eyes = GameServices.CharacterEyeLook;
+            if (!head && !eyes) return false;
+            if (!CharacterGlances.TryGet(_key, figure.transform.position, clipKey, now, out CharacterGlance g))
+                return false;
+            if (!string.IsNullOrEmpty(g.GestureClip))
+            {
+                _gestureClip = g.GestureClip;
+                _gestureStart = g.GestureStartSeconds;
+            }
+            float w = Mathf.Clamp01(g.Weight01);
+            if (!(w > 0f) || !figure.TryFigureGround(g.TargetWorld, out Vector3 ground)) return false;
+
+            var full = new Vector3(ground.x, ground.y, GameServices.CharacterLookTargetHeightMetres);
+            Vector3 eye = figure.DrawnFrame >= 0 ? figure.HeadLocalToFigure(figure.HeadMidLocal)
+                                                 : new Vector3(0f, 0f, full.z);
+            Vector3 to = full - eye;
+            float level = Mathf.Sqrt(to.x * to.x + to.y * to.y);
+            if (!(level > 1e-3f)) return false;
+            float yaw = Mathf.Atan2(to.x, to.y) * Mathf.Rad2Deg;
+            if (Mathf.Abs(yaw) > g.MaxYawDegrees) return false;
+            float up = Mathf.Atan2(to.z, level) * Mathf.Rad2Deg;
+
+            life.HasTarget = true;
+            life.Target = IdleFidgetDef.GazeTarget(eye, yaw * w, up * w, to.magnitude);
+            life.HeadLook = head;
+            life.EyeLook = eyes;
+            GlanceWeight = w;
+            return true;
+        }
+
+        /// <summary>
+        /// The one-shot clip a glance asked for (a regular's raised mug), when <paramref name="skin"/> carries it: its
+        /// state key and its frame, played once from the glance's start. Kept to its end once asked for, even after
+        /// the glance itself is over. False before its start, once it is over, or with none.
+        /// </summary>
+        public bool TryGlanceClip(CharacterSkinDef skin, double now, out string stateKey, out int frame)
+        {
+            stateKey = null;
+            frame = 0;
+            if (_gestureClip == null || skin == null) return false;
+            double local = now - _gestureStart;
+            if (local < 0d) return false;
+            if (!skin.TryGetClip(_gestureClip, out CharacterSkinDef.SkinClip clip) || clip.FrameCount <= 0
+                || !clip.KeysWellFormed(skin.BoneCount))
+            {
+                _gestureClip = null;
+                return false;
+            }
+            float fps = clip.FramesPerSecond > 0f ? clip.FramesPerSecond : CharacterSkinPose.FallbackFramesPerSecond;
+            if (local >= clip.FrameCount / fps)
+            {
+                _gestureClip = null;
+                return false;
+            }
+            stateKey = _gestureClip;
+            frame = IdleFidgetDef.ClipFrame(clip, local);
             return true;
         }
 
