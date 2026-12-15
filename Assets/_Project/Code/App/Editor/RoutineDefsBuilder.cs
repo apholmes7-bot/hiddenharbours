@@ -47,6 +47,9 @@ namespace HiddenHarbours.App.Editor
         const string BarKeeper = "BarKeeperActivity";
         // The keeper's turns at the kitchen stove.
         const string StoveKeeper = "StoveKeeperActivity";
+        // The clam digger at work on the flats: the beach clam dig's own clip and tool (BeachClamDig's WorkState and
+        // HeldProp), turn after turn while he stands at the flats head.
+        const string FlatsDig = "FlatsDigActivity";
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
         // wall, the station every band block names. The band strikes up at half past nine and plays until a quarter
         // past eleven. A four-piece: the tin whistle and the upright bass were dropped.
@@ -194,11 +197,11 @@ namespace HiddenHarbours.App.Editor
                            "out early — through the same door Basil left by an hour before him, and Basil " +
                            "is still a speck away up the island when he does it"),
                         At(6.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
-                           "west on the painted dirt to the head of the flats, and digs"),
+                           "west on the painted dirt to the head of the flats, and digs", FlatsDig),
                         At(12.00f, StPetersRoutines.StationStoreCustomerB, RoutineActivity.Errand,
                            "the long walk in for his dinner — the middle slot at the counter"),
                         At(14.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
-                           "back out west for the afternoon tide"),
+                           "back out west for the afternoon tide", FlatsDig),
                         At(18.50f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
