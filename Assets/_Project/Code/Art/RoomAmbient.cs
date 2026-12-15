@@ -254,7 +254,7 @@ namespace HiddenHarbours.Art
             return true;
         }
 
-        private static Material SharedMaterial()
+        internal static Material SharedMaterial()
         {
             if (s_Material != null) return s_Material;
             s_Material = Resources.Load<Material>(MaterialPath);
@@ -264,7 +264,7 @@ namespace HiddenHarbours.Art
             return s_Material;
         }
 
-        private static LampShadowProfile Profile()
+        internal static LampShadowProfile Profile()
         {
             if (s_Profile != null) return s_Profile;
             s_Profile = Resources.Load<LampShadowProfile>(ProfileResourcePath);

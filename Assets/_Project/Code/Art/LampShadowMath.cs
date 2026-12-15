@@ -99,13 +99,69 @@ namespace HiddenHarbours.Art
         /// returned unchanged.
         /// </summary>
         public static float ClampShearFold(Vector2 dir, float lengthMultiple, float minDenominator)
+            => ClampShearFold(dir, lengthMultiple, minDenominator, 0f);
+
+        /// <summary>
+        /// <see cref="ClampShearFold(Vector2, float, float)"/> for a shadow that is also LAID DOWN by
+        /// <paramref name="layDown"/> (<see cref="Shear(Vector2, Vector2, Vector2, float, float)"/>): the map's
+        /// vertical scale is then <c>1 − layDown + dir.y × L</c>, and the same floor holds — it never falls
+        /// below <paramref name="minDenominator"/>. The lay-down is bounded by <see cref="ClampLayDown"/>.
+        /// </summary>
+        public static float ClampShearFold(Vector2 dir, float lengthMultiple, float minDenominator, float layDown)
         {
             float len = Mathf.Max(lengthMultiple, 0f);
             float md = Mathf.Clamp(minDenominator, 0.05f, 1f);
             if (dir.y >= 0f) return len;
-            float limit = (1f - md) / -dir.y;
+            float keep = 1f - ClampLayDown(layDown, md);
+            float limit = Mathf.Max(keep - md, 0f) / -dir.y;
             return Mathf.Min(len, limit);
         }
+
+        /// <summary>
+        /// How much of a caster's standing height its shadow lays flat, bounded so the map stays invertible:
+        /// <c>[0, 1 − minDenominator]</c>. 0 is the upright skewed silhouette every outdoor lamp throws.
+        ///
+        /// <para><b>Why a room lays its shadows down</b> (recordings 2026-12-13/14: dark diagonal streaks up
+        /// the barroom's north wall while the band played). The shear keeps the WHOLE height of the caster on
+        /// screen and only pushes it sideways, so a wall lamp beside a figure leans a body-wide sliver from
+        /// its feet to past its head, and a lamp in front of it stands the shadow up behind it, over the head
+        /// and up the wall. Under a lamp in a small room the shadow is a dark patch on the floor round the
+        /// feet. Laying the silhouette down keeps its shape and its direction away from the lamp but squashes
+        /// it toward the floor, where it belongs.</para>
+        /// </summary>
+        public static float ClampLayDown(float layDown, float minDenominator)
+            => Mathf.Clamp(layDown, 0f, 1f - Mathf.Clamp(minDenominator, 0.05f, 1f));
+
+        /// <summary>
+        /// The lay-down for one lamp: <paramref name="indoorLayDown"/> for a lamp inside a room, 0 (the upright
+        /// skewed silhouette) for every other lamp. Bounded by <see cref="ClampLayDown"/>.
+        /// </summary>
+        public static float LayDownFor(bool indoor, float indoorLayDown, float minDenominator)
+            => indoor ? ClampLayDown(indoorLayDown, minDenominator) : 0f;
+
+        /// <summary>
+        /// The darkness share for one lamp: <paramref name="indoorShare"/> (0..1) for a lamp inside a room, 1 for
+        /// every other lamp. A room's walls and ceiling throw the lamplight back into the shade, so a shadow
+        /// under a wall lamp is softer than one under a lamp post on open ground.
+        /// </summary>
+        public static float StrengthFor(bool indoor, float indoorShare) => indoor ? Mathf.Clamp01(indoorShare) : 1f;
+
+        /// <summary>
+        /// Does a lamp throw this caster's shadow at all, as far as ROOMS go? Not when the caster stands inside
+        /// the roofed room the player is in and the lamp is not one of that room's own lamps: a doorstep lantern
+        /// or a window glow outside the walls cannot reach the floor inside them, and its shadow drawn there was
+        /// a long streak thrown from the far side of a wall (the general store at night, 2026-12-14).
+        /// </summary>
+        public static bool ReachesThroughWalls(bool lampIndoor, bool casterInShownRoom) => lampIndoor || !casterInShownRoom;
+
+        /// <summary>
+        /// The art-pixel grid a shadow is drawn on, in pixels per metre, or 0 for none (the shader's
+        /// <c>_ShadowDir.z</c>). Only a laid-down shadow takes it, and only with pixel snapping on: squashed toward
+        /// the floor, a silhouette sampled per screen pixel breaks into slivers thinner than an art pixel (mixels).
+        /// Every other lamp's shadow is drawn exactly as it was.
+        /// </summary>
+        public static float ArtGridFor(float layDown, bool pixelSnap, float pixelsPerUnit)
+            => layDown > 0f && pixelSnap ? Mathf.Max(pixelsPerUnit, 1f) : 0f;
 
         /// <summary>
         /// Where a point on the CASTER lands in the SHADOW: pushed along <paramref name="dir"/> by
@@ -114,9 +170,17 @@ namespace HiddenHarbours.Art
         /// the other way, exactly as the sun shader's negative <c>upFrac</c> does.
         /// </summary>
         public static Vector2 Shear(Vector2 casterPoint, Vector2 foot, Vector2 dir, float lengthMultiple)
+            => Shear(casterPoint, foot, dir, lengthMultiple, 0f);
+
+        /// <summary>
+        /// <see cref="Shear(Vector2, Vector2, Vector2, float)"/> with the silhouette also LAID DOWN: a point
+        /// <c>h</c> above the feet is pulled <c>layDown × h</c> back toward the floor as well as pushed
+        /// <c>L × h</c> along <paramref name="dir"/>. A lay-down of 0 is the plain shear.
+        /// </summary>
+        public static Vector2 Shear(Vector2 casterPoint, Vector2 foot, Vector2 dir, float lengthMultiple, float layDown)
         {
             float h = casterPoint.y - foot.y;
-            return casterPoint + dir * (lengthMultiple * h);
+            return casterPoint + dir * (lengthMultiple * h) - new Vector2(0f, layDown * h);
         }
 
         /// <summary>
@@ -125,8 +189,13 @@ namespace HiddenHarbours.Art
         /// <c>HiddenHarboursLampShadow.shader</c>), and the tests pin the two together.
         /// </summary>
         public static Vector2 Unshear(Vector2 shadowPoint, Vector2 foot, Vector2 dir, float lengthMultiple)
+            => Unshear(shadowPoint, foot, dir, lengthMultiple, 0f);
+
+        /// <summary>The inverse of <see cref="Shear(Vector2, Vector2, Vector2, float, float)"/> — the shader's
+        /// <c>HHUnshear</c>, pinned to it by the tests.</summary>
+        public static Vector2 Unshear(Vector2 shadowPoint, Vector2 foot, Vector2 dir, float lengthMultiple, float layDown)
         {
-            float denom = 1f + dir.y * lengthMultiple;
+            float denom = 1f - layDown + dir.y * lengthMultiple;
             float h = (shadowPoint.y - foot.y) / denom;
             return new Vector2(shadowPoint.x - dir.x * lengthMultiple * h, foot.y + h);
         }
@@ -138,11 +207,16 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static void ShearedBounds(Vector2 rectMin, Vector2 rectMax, Vector2 foot, Vector2 dir,
                                          float lengthMultiple, out Vector2 min, out Vector2 max)
+            => ShearedBounds(rectMin, rectMax, foot, dir, lengthMultiple, 0f, out min, out max);
+
+        /// <summary>The box of a LAID-DOWN sheared silhouette (<see cref="Shear(Vector2, Vector2, Vector2, float, float)"/>).</summary>
+        public static void ShearedBounds(Vector2 rectMin, Vector2 rectMax, Vector2 foot, Vector2 dir,
+                                         float lengthMultiple, float layDown, out Vector2 min, out Vector2 max)
         {
-            Vector2 a = Shear(new Vector2(rectMin.x, rectMin.y), foot, dir, lengthMultiple);
-            Vector2 b = Shear(new Vector2(rectMax.x, rectMin.y), foot, dir, lengthMultiple);
-            Vector2 c = Shear(new Vector2(rectMin.x, rectMax.y), foot, dir, lengthMultiple);
-            Vector2 d = Shear(new Vector2(rectMax.x, rectMax.y), foot, dir, lengthMultiple);
+            Vector2 a = Shear(new Vector2(rectMin.x, rectMin.y), foot, dir, lengthMultiple, layDown);
+            Vector2 b = Shear(new Vector2(rectMax.x, rectMin.y), foot, dir, lengthMultiple, layDown);
+            Vector2 c = Shear(new Vector2(rectMin.x, rectMax.y), foot, dir, lengthMultiple, layDown);
+            Vector2 d = Shear(new Vector2(rectMax.x, rectMax.y), foot, dir, lengthMultiple, layDown);
             min = Vector2.Min(Vector2.Min(a, b), Vector2.Min(c, d));
             max = Vector2.Max(Vector2.Max(a, b), Vector2.Max(c, d));
         }

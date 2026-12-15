@@ -317,7 +317,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "both silhouette variants must be compiled — a shader_feature would strip the one no asset enables");
             StringAssert.Contains("Blend Zero SrcColor", src, "the shadow MULTIPLIES the frame; it is not a dark sprite");
             StringAssert.Contains("ZTest Always", src);
-            StringAssert.Contains("float denom = 1.0 + dir.y * L;", src);
+            StringAssert.Contains("float denom = 1.0 - lay + dir.y * L;", src);
+            StringAssert.Contains("float2 c = HHUnshear(p, foot, dir, L, _ShadowFoot.w);", src,
+                "the lay-down rides in the feet vector's w, where LampShadowSystem publishes it");
             StringAssert.Contains("float h = (p.y - foot.y) / denom;", src);
             StringAssert.Contains("return float2(p.x - dir.x * L * h, foot.y + h);", src);
             StringAssert.Contains("if (a <= 0.0) discard;", src, "alpha 0 must write nothing at all");

@@ -17,6 +17,11 @@ namespace HiddenHarbours.Core
         /// <summary>Whether a building has reported him inside it (and not yet outside): under a roof.</summary>
         public static bool Indoors => _building != null;
 
+        /// <summary>The roofed room he is in, when the building that holds him can say where its roof is (null
+        /// outdoors, or for a building that cannot).</summary>
+        public static IRoofedRoom Room =>
+            _building is UnityEngine.Object o && o == null ? null : _building as IRoofedRoom;
+
         /// <summary>A building says whether he is inside it and on which storey. Stepping out of the
         /// building that last reported him inside puts him back on the ground; a building he was never
         /// reported inside changes nothing by saying he is outside it.</summary>

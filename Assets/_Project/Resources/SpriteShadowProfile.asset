@@ -30,6 +30,7 @@ MonoBehaviour:
   _trunkFootMaxHalfWidth: 1
   _sortByFarEnd: 1
   _screenSpaceShade: 1
+  _roofKeepsSunOffRoom: 1
   _edgeSoftness: 0
   _hullWaterLowSunAlpha: 0.25
   _hullWaterFullSunElevation: 0.6

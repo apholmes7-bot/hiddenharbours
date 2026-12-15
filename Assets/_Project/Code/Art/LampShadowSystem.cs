@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -455,6 +456,9 @@ namespace HiddenHarbours.Art
             int k = Mathf.Clamp(p.MaxShadowsPerCaster, 1, MaxShadowsPerCasterCap);
             bool snap = p.PixelSnap;
             float ppu = p.PixelsPerUnit;
+            // The roofed room the player stands in, if any (Core's seam; the building is World's). A caster on its
+            // floor is thrown only by the room's own lamps: see LampShadowMath.ReachesThroughWalls.
+            IRoofedRoom room = PlayerStorey.Room;
             int count = 0;
             for (int ci = 0; ci < casterCount; ci++)
             {
@@ -462,6 +466,7 @@ namespace HiddenHarbours.Art
                 if (!s.IsValid) continue;
                 Vector2 foot = snap ? LampShadowMath.SnapToPixels(s.Foot, ppu) : s.Foot;
                 Transform ct = _casterCarrier[ci];
+                int inRoom = room == null ? 0 : -1;   // -1 = not asked yet: only a lamp in reach pays for the test
                 int top = 0;
                 for (int li = 0; li < live; li++)
                 {
@@ -474,6 +479,11 @@ namespace HiddenHarbours.Art
                     Vector2 lamp = _liveLamp[li];
                     if ((s.Foot - lamp).sqrMagnitude >= _liveReachSq[li]) continue;
                     SceneLight light = _liveLight[li];
+                    if (!light.Indoor)
+                    {
+                        if (inRoom < 0) inRoom = room.Covers(s.Foot) ? 1 : 0;
+                        if (!LampShadowMath.ReachesThroughWalls(false, inRoom == 1)) continue;
+                    }
                     float score = LampShadowMath.PairScore(light.Intensity, ShapeAtFoot(light, lamp, foot), _liveGate[li]);
                     top = InsertTop(light, score, top, k + 1);
                 }
@@ -613,7 +623,8 @@ namespace HiddenHarbours.Art
                 bool radial = light.Shape == SceneLight.LightShape.Radial;
                 float shape = ShapeAtFoot(light, lamp, foot);
                 float alpha = LampShadowMath.ShadowAlpha(
-                    p.Strength, shape, gate, LampShadowMath.IntensityShare(light.Intensity));
+                    p.Strength, shape, gate, LampShadowMath.IntensityShare(light.Intensity))
+                    * LampShadowMath.StrengthFor(light.Indoor, p.IndoorShadowStrength);
                 // The eased edge: a pair near the strongest one the pool (or its caster's K) turned away
                 // fades toward nothing, read against the LIVE score so it eases between the pairing ticks.
                 if (alpha > 0f && (_globalCut > 0f || slot.CasterCut > 0f))
@@ -630,9 +641,11 @@ namespace HiddenHarbours.Art
                 float elevation = LampShadowMath.LampElevation(light.LampHeightMeters, dist, p.MinLampHeightMeters);
                 float len = LampShadowMath.ShadowLengthMultiple(elevation, p.LengthAtNoon, p.LengthAtHorizon,
                                                                 LampShadowMath.MaxLengthFor(light.Indoor, p.MaxLength, p.IndoorMaxLength));
-                len = LampShadowMath.ClampShearFold(dir, len, p.MinShearDenominator);
+                // A room's lamp lays its shadow down toward the floor (LampShadowMath.ClampLayDown); 0 elsewhere.
+                float lay = LampShadowMath.LayDownFor(light.Indoor, p.IndoorLayDown, p.MinShearDenominator);
+                len = LampShadowMath.ClampShearFold(dir, len, p.MinShearDenominator, lay);
 
-                LampShadowMath.ShearedBounds(s.RectMin, s.RectMax, foot, dir, len, out Vector2 bmin, out Vector2 bmax);
+                LampShadowMath.ShearedBounds(s.RectMin, s.RectMax, foot, dir, len, lay, out Vector2 bmin, out Vector2 bmax);
                 if (p.PixelSnap)
                 {
                     // Floor the corner and ceil the far edge to the grid so the quad always covers the
@@ -659,8 +672,9 @@ namespace HiddenHarbours.Art
                 // last frame must not hand its ids to the sprite it draws this frame.
                 slot.Renderer.GetPropertyBlock(_mpb);
                 _mpb.SetColor(IdShadowColor, new Color(shadowColor.r, shadowColor.g, shadowColor.b, alpha));
-                _mpb.SetVector(IdShadowDir, new Vector4(dir.x, dir.y, 0f, 0f));
-                _mpb.SetVector(IdShadowFoot, new Vector4(foot.x, foot.y, len, 0f));
+                // z: a laid-down (room) shadow is drawn on the art-pixel grid; 0 keeps every other lamp's as it was.
+                _mpb.SetVector(IdShadowDir, new Vector4(dir.x, dir.y, LampShadowMath.ArtGridFor(lay, p.PixelSnap, p.PixelsPerUnit), 0f));
+                _mpb.SetVector(IdShadowFoot, new Vector4(foot.x, foot.y, len, lay));
                 if (hull)
                 {
                     IsoFacetHullRenderer h = s.Hull;
