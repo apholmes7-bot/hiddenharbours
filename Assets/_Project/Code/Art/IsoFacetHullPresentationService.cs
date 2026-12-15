@@ -56,6 +56,7 @@ namespace HiddenHarbours.Art
             MakeReflective(renderer);
             MakeChurn(host, def);
             MakeLit(host, def);
+            MakeLampFittings(host, def);
             MakeShadowCasting(host);
             return renderer;
         }
@@ -67,6 +68,25 @@ namespace HiddenHarbours.Art
         /// wiring. The caster is a registration and an id hand-off, and costs nothing until a lamp
         /// is in range of her (see <see cref="HullLampShadowCaster"/>).
         /// </summary>
+        /// <summary>
+        /// (Owner, 2026-12-15: "one beam from between windows and not an actual mounted light") Give
+        /// this hull the BODIES her lights are bolted into — the searchlight, the two sidelight boxes,
+        /// the lanterns — as one merged fitting in one slot, each fitting's lens on its own lamp's
+        /// point (<see cref="HullLampFittings"/>). Built once per hull def, one draw call per boat, no
+        /// light of its own. A hull with no lamps (or no fitting set shipped) has the slot taken away,
+        /// the way a lost lamp table takes its glows.
+        /// </summary>
+        void MakeLampFittings(GameObject host, HullMeshDef def)
+        {
+            HullPropMeshDef fittings = HullLampFittings.DefFor(def, BoatLampFittingSet.Current);
+            if (fittings == null || !fittings.IsUsable())
+            {
+                DetachProp(host, HullLampFittings.Slot);
+                return;
+            }
+            AttachProp(host, fittings, HullLampFittings.Slot);
+        }
+
         static void MakeShadowCasting(GameObject host)
         {
             HullLampShadowCaster.Fit(host);
@@ -200,6 +220,9 @@ namespace HiddenHarbours.Art
                 // in the game is now key-capable and ownership is a question asked of Core. So the
                 // mark is now what it always meant: did THIS method make it.
                 if (beam != null && beam.MintedFromDef) Destroy(beam);
+                // The player's own beam stays, but a hull with no searchlight has no fitting to start
+                // it from: it goes back to its plane mount.
+                else if (beam != null) beam.UnmountFromHull();
                 return;
             }
 
@@ -207,7 +230,10 @@ namespace HiddenHarbours.Art
             if (minted) beam = root.AddComponent<BoatSpotlight>();
 
             HullLamp lamp = def.Lamps[at];
-            beam.MountOffsetMetres = new Vector2(lamp.RigLocalMetres.x, lamp.RigLocalMetres.y);
+            // The beam starts at the searchlight fitting's LENS: the lamp's full rig point, height and
+            // all, posed each frame by her lamps (BoatLamps.PoseNow). The plane offset under it stays
+            // what lights the water.
+            beam.MountOnHull(HullLampFittings.LensRigMetres(lamp));
 
             // Only for a beam this method MINTED. A spotlight that was already on the root is the
             // player's own — the builder puts one on the dory, off and on her key — and re-skinning
