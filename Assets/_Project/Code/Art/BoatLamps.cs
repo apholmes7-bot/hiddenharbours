@@ -57,6 +57,7 @@ namespace HiddenHarbours.Art
         private Transform _posed;
         private HullLamp[] _lamps;
         private SceneLight[] _lights;
+        private float[] _baseIntensity;
         private BoatWindowGlow _windows;
         private bool _subscribed;
         private bool _cabinOccupied;
@@ -298,7 +299,26 @@ namespace HiddenHarbours.Art
                 Vector3 p = _posed.TransformPoint(_hull.LampLens(i));
                 p.z = transform.position.z;
                 light.transform.position = p;
+
+                // A flush sidelight is shown only to its own side: once her side turns from the camera the
+                // hull stands between, so its glow goes (its quad has no depth to hide it by).
+                Vector3 n = _hull.LampNormal(i);
+                if (n.sqrMagnitude > 1e-8f && _baseIntensity != null && i < _baseIntensity.Length)
+                    light.Intensity = _baseIntensity[i] * BoatLampGlowLook.Current.SideShown(CameraFacing(n));
             }
+        }
+
+        /// <summary>The share of a rig-space normal that faces the camera through the posed frame (positive
+        /// toward it). Read against her own deck's up, which always faces the camera, so the frame's mirror and
+        /// the depth sign cannot invert it.</summary>
+        public float CameraFacing(Vector3 rigNormal)
+        {
+            if (_posed == null) return 1f;
+            Vector3 d = _posed.TransformVector(rigNormal);
+            Vector3 up = _posed.TransformVector(Vector3.forward);
+            float len = d.magnitude;
+            if (len < 1e-8f || Mathf.Abs(up.z) < 1e-8f) return 1f;
+            return d.z / len * Mathf.Sign(up.z);
         }
 
         /// <summary>
@@ -372,6 +392,7 @@ namespace HiddenHarbours.Art
             if (_lamps == null || _lamps.Length == 0) { _lights = null; return; }
 
             _lights = new SceneLight[_lamps.Length];
+            _baseIntensity = new float[_lamps.Length];
             for (int i = 0; i < _lamps.Length; i++)
             {
                 HullLamp lamp = _lamps[i];
@@ -418,6 +439,7 @@ namespace HiddenHarbours.Art
                 // read a little steeper than truth. Stated, not hidden; the def carries no waterline.
                 light.LampHeightMeters = Mathf.Max(0f, lamp.RigLocalMetres.z);
                 _lights[i] = light;
+                _baseIntensity[i] = light.Intensity;
             }
 
             ApplyCabinBoost();

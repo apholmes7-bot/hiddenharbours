@@ -63,6 +63,9 @@ namespace HiddenHarbours.Art
         /// <summary>Where each of <see cref="Lamps"/> is drawn: the lens of the fitting it burns in, rig
         /// metres, same order (<see cref="HullLampFittings.LensFor"/>). Null = each lamp's own point.</summary>
         public Vector3[] LampLenses;
+        /// <summary>Each lamp's lens normal where its fitting is bolted flush to her (a sidelight on her side,
+        /// rail or house), rig metres, same order; zero where the lamp shows all round. Null = none flush.</summary>
+        public Vector3[] LampNormals;
         /// <summary>The windows of the room her cabin glow lights, in her own rig metres
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Panes"/>). Null or empty = no lit windows,
         /// which is the shipped answer for every open boat: absence is data.</summary>
@@ -597,6 +600,14 @@ namespace HiddenHarbours.Art
             if (row < 0 || row >= lamps.Length) return Vector3.zero;
             Vector3[] lens = _setup != null ? _setup.LampLenses : null;
             return lens != null && lens.Length == lamps.Length ? lens[row] : lamps[row].RigLocalMetres;
+        }
+
+        /// <summary>Lamp row <paramref name="row"/>'s flush lens normal, rig metres (zero: it shows all round).</summary>
+        public Vector3 LampNormal(int row)
+        {
+            var lamps = Lamps;
+            Vector3[] n = _setup != null ? _setup.LampNormals : null;
+            return n != null && n.Length == lamps.Length && row >= 0 && row < n.Length ? n[row] : Vector3.zero;
         }
 
         /// <summary>

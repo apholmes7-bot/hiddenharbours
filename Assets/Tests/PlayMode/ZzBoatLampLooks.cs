@@ -217,7 +217,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Frame(c, TightWorldHeight);
                 Save("island-lobster-heel12-night");
                 hull.RollDegrees = 0f;
-                hull.ShowCutaway(island.CutawayForDeck("house"));
+                hull.ShowCutaway(island.CutawayForDeck("house_sole"));
                 for (int i = 0; i < 4; i++) yield return null;
                 yield return Frame(c, TightWorldHeight);
                 Save("island-lobster-roof-cutaway-night");
@@ -257,8 +257,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < 12; i++) yield return null;
                 var lamps = go.GetComponentInChildren<BoatLamps>();
                 var hull = go.GetComponentInChildren<IsoFacetHullRenderer>();
-                // Worked at night: lit as a boat under way (stern light, sidelights, masthead).
-                if (lamps != null) lamps.OnVesselWayChanged(VesselWay.UnderWay);
+
+                // Moored with her skipper on deck: the deck light is on by the occupancy rule.
                 for (int i = 0; i < 6; i++) yield return null;
                 Vector2 stern = hull != null && hull.PosedMesh != null
                     ? (Vector2)hull.PosedMesh.TransformPoint(moored.OccupantStandRigMeters) : (Vector2)go.transform.position;

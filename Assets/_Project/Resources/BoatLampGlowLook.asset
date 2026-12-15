@@ -20,11 +20,11 @@ MonoBehaviour:
     ReachMetres: 1.4
     Strength: 0.55
   _masthead:
-    ReachMetres: 1.4
-    Strength: 0.5
+    ReachMetres: 0.9
+    Strength: 0.2
   _anchorLight:
-    ReachMetres: 1.1
-    Strength: 0.35
+    ReachMetres: 0.9
+    Strength: 0.2
   _searchlight:
     ReachMetres: 1
     Strength: 0.6
@@ -32,3 +32,4 @@ MonoBehaviour:
   _lensRadiusMetres: 0.06
   _lensGainMultiple: 2.5
   _maxGain: 40
+  _hiddenSideFade: 0.15

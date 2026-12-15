@@ -540,6 +540,7 @@ namespace HiddenHarbours.Art
                 WatertightHalfBeamMeters = def.WatertightHalfBeamMeters,
                 Lamps = def.Lamps,
                 LampLenses = LensesOf(def),
+                LampNormals = NormalsOf(def),
                 Panes = def.Panes,
             };
         }
@@ -552,6 +553,19 @@ namespace HiddenHarbours.Art
             var lens = new Vector3[def.Lamps.Length];
             for (int i = 0; i < lens.Length; i++) lens[i] = HullLampFittings.LensFor(set, def.Id, i, def.Lamps[i]);
             return lens;
+        }
+
+        /// <summary>Each lamp's flush lens normal (zero for a lamp that shows all round).</summary>
+        static Vector3[] NormalsOf(HullMeshDef def)
+        {
+            if (def.Lamps == null || def.Lamps.Length == 0) return null;
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            var n = new Vector3[def.Lamps.Length];
+            for (int i = 0; i < n.Length; i++)
+                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m)
+                    && m.Mount != BoatLampFittingSet.SidelightMount.Rig)
+                    n[i] = m.NormalMetres;
+            return n;
         }
 
         // Editor-safe destroy: the A/B toggle runs in play mode, but tests and tooling call Remove

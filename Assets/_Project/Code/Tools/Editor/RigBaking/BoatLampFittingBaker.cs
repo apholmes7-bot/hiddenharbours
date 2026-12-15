@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.SidelightMount.Hull, "An open working lobster boat: flush on the bow topsides."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
             ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.Rack, "On the outer legs of her hardtop arch."),
-            ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Rack, "On the outer side of her roof rail and arch: the Strait sedan look."),
+            ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, "The island boat: low on her bow topsides, forward where they belong. Pictured both ways; on her rail they sat 4 m aft at the arch top and read as lights on a pole at the game lens."),
             ("hullmesh.lobster_inshore_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
             ("hullmesh.lobster_inshore_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
             ("hullmesh.lobster_inshore_open_northumberland_iso", BoatLampFittingSet.SidelightMount.Rack, "On the outer side of her cabin-top rail."),

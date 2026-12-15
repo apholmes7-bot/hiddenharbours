@@ -37,9 +37,9 @@ namespace HiddenHarbours.Art
         [Tooltip("The stern light: the transom and the after deck.")]
         [SerializeField] private Glow _sternLight = new Glow(1.4f, 0.55f);
         [Tooltip("The masthead (and the range light, which is the same lamp): the roof and mast round it.")]
-        [SerializeField] private Glow _masthead = new Glow(1.4f, 0.5f);
+        [SerializeField] private Glow _masthead = new Glow(0.9f, 0.2f);
         [Tooltip("The anchor light: dimmer than the masthead.")]
-        [SerializeField] private Glow _anchorLight = new Glow(1.1f, 0.35f);
+        [SerializeField] private Glow _anchorLight = new Glow(0.9f, 0.2f);
         [Tooltip("The searchlight's drum: the roof around it (its beam is drawn by the beam, not here).")]
         [SerializeField] private Glow _searchlight = new Glow(1.0f, 0.6f);
 
@@ -56,12 +56,21 @@ namespace HiddenHarbours.Art
         [Tooltip("The most any lamp's glow may multiply a surface by, over the night's ambient (a ceiling, as the pools have).")]
         [Min(1f)] [SerializeField] private float _maxGain = 40f;
 
+        [Tooltip("A sidelight is shown only to its own side: its glow fades out over this much of the camera-facing " +
+                 "share of its lens normal (0 = edge-on) and is gone once the lens faces away from the camera.")]
+        [Range(0.01f, 1f)] [SerializeField] private float _hiddenSideFade = 0.15f;
+
         /// <summary>The master switch (a fixture's A/B, the owner's way back).</summary>
         public bool Enabled { get => _enabled; set => _enabled = value; }
         public int Bands => Mathf.Clamp(_bands, 1, 6);
         public float LensRadiusMetres => Mathf.Max(0f, _lensRadiusMetres);
         public float LensGainMultiple => Mathf.Max(0f, _lensGainMultiple);
         public float MaxGain => Mathf.Max(1f, _maxGain);
+        public float HiddenSideFade => Mathf.Clamp(_hiddenSideFade, 0.01f, 1f);
+
+        /// <summary>How much of a flush lamp's glow shows, from the camera-facing share of its lens normal
+        /// (positive toward the camera): 1 facing the camera, 0 once it faces away.</summary>
+        public float SideShown(float cameraFacing) => Mathf.Clamp01(cameraFacing / HiddenSideFade);
 
         /// <summary>The glow of one lamp kind (zero for the cabin, whose windows are its own glow).</summary>
         public Glow For(HullLampKind kind)

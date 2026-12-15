@@ -61,8 +61,10 @@ MonoBehaviour:
     Mount: 1
     Reason: On the outer legs of her hardtop arch.
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
-    Mount: 1
-    Reason: 'On the outer side of her roof rail and arch: the Strait sedan look.'
+    Mount: 0
+    Reason: 'The island boat: low on her bow topsides, forward where they belong.
+      Pictured both ways; on her rail they sat 4 m aft at the arch top and read as
+      lights on a pole at the game lens.'
   - HullId: hullmesh.lobster_inshore_open_fundy_iso
     Mount: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
@@ -221,16 +223,16 @@ MonoBehaviour:
     LensMetres: {x: 1.2060148, y: 1.6456354, z: 2.9326491}
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Row: 0
-    Mount: 1
-    SurfaceMetres: {x: -1.151276, y: 0.23230508, z: 4.41584}
-    NormalMetres: {x: -0.9969432, y: -0.0000001641293, z: -0.07813038}
-    LensMetres: {x: -1.1911538, y: 0.23230508, z: 4.412715}
+    Mount: 0
+    SurfaceMetres: {x: -0.52967525, y: 3.8124008, z: 2.2293608}
+    NormalMetres: {x: -0.7486904, y: 0.63462204, z: -0.19161841}
+    LensMetres: {x: -0.5596229, y: 3.8377857, z: 2.2216961}
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Row: 1
-    Mount: 1
-    SurfaceMetres: {x: 1.1512759, y: 0.23230508, z: 4.41584}
-    NormalMetres: {x: 0.9969432, y: -0.00000016283586, z: -0.078130394}
-    LensMetres: {x: 1.1911536, y: 0.23230508, z: 4.412715}
+    Mount: 0
+    SurfaceMetres: {x: 0.52967525, y: 3.8124008, z: 2.2293608}
+    NormalMetres: {x: 0.7486904, y: 0.63462204, z: -0.19161841}
+    LensMetres: {x: 0.5596229, y: 3.8377857, z: 2.2216961}
   - HullId: hullmesh.lobster_inshore_open_fundy_iso
     Row: 0
     Mount: 0
