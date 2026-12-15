@@ -60,7 +60,7 @@ Source: [`Assets/_Project/Data/NPCs/Dialogue/NedLetter.asset`](../../Assets/_Pro
 
 | Key / field | Today | Proposed wording |
 | --- | --- | --- |
-| `FirstLines[0]` | A weathered letter from your uncle Ned waits on the cottage table, in a careful, salt-stained hand. | A weathered letter from your uncle Ned waits on the cottage table, in a careful, salt-stained hand. |
+| `FirstLines[0]` | A weathered letter from your uncle Ned waits in the mailbox by the road, in a careful, salt-stained hand. | A weathered letter from your uncle Ned waits in the mailbox by the road, in a careful, salt-stained hand. (Chosen 2026-12-15, when the letter moved to the mailbox.) |
 | `FirstLines[1]` | "If you're reading this, I've gone on ahead. I'm sorry there's no boat to leave you — my old dory's rotted past saving, and I'd not have you risk your neck in her." | "If you're reading this, I've gone on ahead. I'm sorry there's no boat to leave you — my old dory's rotted past saving, and I'd not have you risk your neck in her." |
 | `FirstLines[2]` | "So I'll leave you something better than a boat: the way to earn one. Dig clams on the low-water flats. Walk the bar to Nine Mile Creek. Buy a licence, a rod, and a hull worth mending." | "So I'll leave you something better than a boat: the way to earn one. Dig clams on the low-water flats. Sell them at the island store. Save for a hull worth mending." |
 | `FirstLines[3]` | "A boat you've bought and put right with your own hands is worth ten that were handed to you. Mind the tide, watch the sky, and don't fish angry." | "A boat you've bought and put right with your own hands is worth ten that were handed to you. Mind the tide, watch the sky, and don't fish angry." |
