@@ -286,7 +286,7 @@ Code paths are under `Assets/_Project/Code/`. `StPetersBuilder.cs` is `App/Edito
 | **The cannery** | (170, 16) | `App/Editor/StPetersCannery.cs` | 12 m round it, frozen |
 | **Ginny's camper and freezer** | (84, 42) and (78, 24) | `App/Editor/StPetersCamperLot.cs`, `App/Editor/StPetersGinnyPlot.cs:159` | frozen |
 | **The village hearth and the start spawn** | (0, 14) and (5, 0) | `StPetersBuilder.cs:697`, `:597` | frozen |
-| **The wet bucket** | (−59, 0), ground +3.14 | `StPetersBuilder.cs:727` | frozen |
+| **The wet bucket** | (−59, 0), ground +3.14 when frozen. **Moved 2026-12-15** (owner ruling): it is Junior's barrel at (−58, −5.75), painted ground +3.47 | `StPetersBuilder.WetBucketPos` | frozen in the plan's sources at (−59, 0), which is where the maps were derived with it; the barrel itself is no longer there |
 | **The roads** | the slip road and the bar-head road, cart tracks 1.5 m wide | `App/Editor/StPetersStarterSplat.cs:215-372` (`VillageToSlipPath`, `VillageToBarHeadPath`, `BentPath`) | 3 m each side, frozen; lowest ground +6.0 |
 | **The yards** | the 153 placed objects under `Yards` | `App/Editor/YardDressing.cs:45` (`RootName = "Yards"`) | each yard's outline + 3 m, frozen |
 | **The passages** | Nine Mile Creek (−356, 0); West Water (−356, 150); East Water (356, 40), arriving at (316, 40) | `StPetersBuilder.cs:600`, `:614`, `:650`, `:669` | 10 m round each, and a 20 m map edge, frozen |

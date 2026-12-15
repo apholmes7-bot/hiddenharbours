@@ -639,13 +639,8 @@ namespace HiddenHarbours.App.Editor
                     LanePostOffice, "the post office's own doorstep — where you hand in the day's mail");
 
             // --- the working spots, west and east.
-            Outdoor(StationFlatsHead, JuniorSpot, 270f, LaneFlatsHead,
-                    "the head of the flats, a few strides off the wet bucket — where a man who digs for a " +
-                    "living stands, looking west out over the bar (#354's own spot, unmoved)");
-            Vector2 lookout = Toward(JuniorSpot, green, BesideStationMetres);
-            Outdoor(StationFlatsLookout, lookout, 270f, LaneFlatsHead,
-                    "a few strides inland of the digging, looking west — the sun goes down over the bar, " +
-                    "and this is the only place on the island you can watch it do that");
+            Outdoor(StationFlatsHead, JuniorSpot, 270f, LaneFlatsHead, FlatsHeadWhy);
+            Outdoor(StationFlatsLookout, FlatsLookout, 270f, LaneFlatsHead, FlatsLookoutWhy);
             Outdoor(StationSlipHead, StPetersLandingLayout.Entry,
                     HeadingTo(StPetersLandingLayout.Entry, BasilSpot),
                     LaneSlipHead,
@@ -1175,6 +1170,18 @@ namespace HiddenHarbours.App.Editor
         /// <see cref="StPetersInhabitants"/>' own derivation rather than retyped, so the man and his
         /// station cannot end up in two places.</summary>
         public static Vector2 JuniorSpot => PersonSpot("JuniorPoirier");
+
+        /// <summary>The flats lookout: <see cref="BesideStationMetres"/> from Junior's spot toward the green, so it is
+        /// on higher ground than the digging and between it and the village.</summary>
+        public static Vector2 FlatsLookout => Toward(JuniorSpot, StPetersBuilder.VillageGreen, BesideStationMetres);
+
+        /// <summary>The two flats stations' reasons, as the station table carries them.</summary>
+        public const string FlatsHeadWhy =
+            "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a " +
+            "man who digs for a living stands, looking west out over the bar (moved off the grass 2026-12-15)";
+        public const string FlatsLookoutWhy =
+            "a few strides inland of the digging, looking west - the sun goes down over the bar, and this is the " +
+            "only place on the island you can watch it do that";
 
         /// <summary>Basil's spot up the wharf, by the same rule.</summary>
         public static Vector2 BasilSpot => PersonSpot("BasilSamson");

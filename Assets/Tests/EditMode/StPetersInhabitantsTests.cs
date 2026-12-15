@@ -234,6 +234,14 @@ namespace HiddenHarbours.Tests.EditMode
                                                   StPetersBuilder.IslandRadius, StPetersBuilder.IslandRadiusY);
             Assert.Greater(d, StPetersBuilder.IslandRadius,
                 "the clam digger works the foreshore, not the village green — he should be off the plateau");
+
+            // ⭐ 2026-12-15: his spot is his own value, not the bucket's plus an offset (which stood him on the
+            // island's grass at +4.98 m), and it is on the upper beach: dry at the top of a spring tide, but within
+            // two metres of it — the band the terrain draws as sand, below the grass.
+            Assert.AreEqual((Vector2)StPetersBuilder.JuniorFlatsPos, junior.Position, "Junior's spot is JuniorFlatsPos");
+            float e = _terrain.ElevationAt(junior.Position);
+            Assert.Greater(e, SpringHighWater, $"Junior's spot is at {e:0.00} m: the tide would reach his feet");
+            Assert.Less(e, SpringHighWater + 2f, $"Junior's spot is at {e:0.00} m: up on the grass, not on the beach");
         }
 
         [Test]
