@@ -360,19 +360,19 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(checkedBlocks, Is.Not.Empty, "no weekly tavern block was checked");
         }
 
-        /// <summary>Owner 2026-12-15: Marguerite shuts the store at 18:00 (it was 18:30), so she has an evening before
+        /// <summary>Owner 2026-12-15: Marguerite shuts the store at 17:30 (it was 18:30), so she has an evening before
         /// the tavern. Her day, the store's front (its displays come in) and its shelves (the islanders' buying ends)
         /// all say the same hour.</summary>
         [Test]
-        public void TheStoreShutsAtSix_InHerDay_ItsFront_AndItsShelves()
+        public void TheStoreShutsAtHalfPastFive_InHerDay_ItsFront_AndItsShelves()
         {
-            const float Shuts = 18f;
+            const float Shuts = 17.5f;
             RoutineDef marguerite = _routines.Single(r => r.Id == "routine.marguerite_leblanc");
             int last = System.Array.FindLastIndex(marguerite.Entries,
                                                   e => e.StationId == StPetersRoutines.StationStoreCounter);
             Assert.That(last, Is.GreaterThanOrEqualTo(0).And.LessThan(marguerite.Entries.Length - 1),
                         "her day has a last block behind the counter, and a block after it");
-            Assert.That(marguerite.Entries[last + 1].StartHour, Is.EqualTo(Shuts), "she leaves the counter at 18:00");
+            Assert.That(marguerite.Entries[last + 1].StartHour, Is.EqualTo(Shuts), "she leaves the counter at 17:30");
 
             var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(
                 "Assets/_Project/Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset");
@@ -384,7 +384,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(shelves.ClosesHour, Is.EqualTo(Shuts), "the islanders' buying ends when she shuts up");
         }
 
-        /// <summary>Owner 2026-12-15: the store shuts earlier and Eileen's evening starts earlier so that the tavern's
+        /// <summary>Owner 2026-12-15: the store shuts earlier, and Eileen's and Junior's evenings start earlier, so that the tavern's
         /// people can have a fire on the sand AND be at the tavern door on their hour. Eileen, whose evening this
         /// moved, is at a fire some evening of the sample, and on every fire evening each tavern person at the fire
         /// is at the tavern door on their hour.</summary>
@@ -403,6 +403,32 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That((w.AtDoor - w.Hour) * 60f, Is.LessThanOrEqualTo(LateMinutes), Line(w));
                     }
             Assert.That(checkedWalks, Is.GreaterThan(0), "no walk in from a fire was measured");
+        }
+
+        /// <summary>The fire is a gathering, not people taking turns at it: on at least one sampled evening three or
+        /// more are standing at it at the same time (counted at each arrival: everybody already there and not yet
+        /// gone), and every tavern person among them is at the tavern door on their hour.</summary>
+        [Test]
+        public void SomeFireEvening_HasThreeStandingAtTheFireTogether()
+        {
+            int best = 0;
+            (int seed, int day) where = default;
+            foreach (var fire in _gathered.GroupBy(x => (x.seed, x.day)))
+            {
+                var there = fire.ToList();
+                int together = there.Max(s => there.Count(o => o.arrive <= s.arrive && o.leave > s.arrive));
+                if (together <= best) continue;
+                best = together;
+                where = fire.Key;
+            }
+            Assert.That(best, Is.GreaterThanOrEqualTo(3),
+                        "no sampled evening has three people at the fire at the same time:\n" + Summary());
+            var people = _gathered.Where(x => x.seed == where.seed && x.day == where.day).ToArray();
+            foreach (var x in people.Where(x => x.tavern))
+                foreach (Walk w in _walks.Where(w => w.Seed == where.seed && w.Day == where.day && w.Who == x.who))
+                    Assert.That((w.AtDoor - w.Hour) * 60f, Is.LessThanOrEqualTo(LateMinutes), Line(w));
+            TestContext.WriteLine($"{best} together at the fire on seed {where.seed} day {where.day}: " +
+                                  string.Join(", ", people.Select(x => $"{x.who} {Clock(x.arrive)}-{Clock(x.leave)}")));
         }
 
         [Test]

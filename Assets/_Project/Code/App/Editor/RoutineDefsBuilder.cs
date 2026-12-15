@@ -142,7 +142,7 @@ namespace HiddenHarbours.App.Editor
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
                            "back behind the counter"),
-                        At(18.00f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
+                        At(17.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
                         At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
                            "her talk on the green done, across the road to the tavern, and she sits at the round table by " +
@@ -199,7 +199,7 @@ namespace HiddenHarbours.App.Editor
                            "the long walk in for his dinner — the middle slot at the counter"),
                         At(14.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
                            "back out west for the afternoon tide"),
-                        At(19.00f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
+                        At(18.50f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
                            "off the green and into the tavern, stood at the bar by the middle stool, talking " +

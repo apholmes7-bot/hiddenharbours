@@ -17,8 +17,8 @@ MonoBehaviour:
   LaneNodeName: flats_head
   Approach: []
   Spots:
-  - Top: {x: -54, y: -10}
-    Toe: {x: -66, y: -10}
+  - Top: {x: -54, y: -9}
+    Toe: {x: -66, y: -9}
     Why: South side of the bar head, well clear of the path down.
   - Top: {x: -54, y: -7}
     Toe: {x: -66, y: -7}

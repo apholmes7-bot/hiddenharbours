@@ -165,7 +165,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Report(report, key + " at 21:00", v);
             }
 
-            // Marguerite on the green at 19:00 (her block 18:00 to 20:28), standing out of doors in the dusk.
+            // Marguerite on the green at 19:00 (her block 17:30 to 20:28), standing out of doors in the dusk.
             double onTheGreen = (1.0 + OnTheGreenHour / 24.0) * perDay;
             yield return Settle(clock, onTheGreen);
             {
