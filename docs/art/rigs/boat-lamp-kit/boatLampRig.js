@@ -32,7 +32,7 @@
   // One cell for every fitting and facing, pivot (the lens) in the upper middle.
   const W = 24, H = 28, cx = 12, cy = 12;
 
-  const KINDS = ['searchlight', 'sidelightPort', 'sidelightStar', 'lantern', 'postUnit', 'flushPort', 'flushStar'];
+  const KINDS = ['searchlight', 'sidelightPort', 'sidelightStar', 'lantern', 'postUnit', 'flushPort', 'flushStar', 'deckLight'];
 
   // One material table for every fitting, so a hull's fittings merge into one mesh with one ramp table.
   const RAMPS = {
@@ -58,6 +58,9 @@
     // lens is the outboard face; the housing's flat back is back(kind) metres inboard of the lens centre and is
     // what touches the structure. The bake turns +x (outboard, starboard) onto the surface's own normal.
     flush:       { lens: [0.004, 0.05, 0.032], housing: [0.018, 0.065, 0.042] },
+    // THE DECK LIGHT: a flat flood screwed to the underside of the wheelhouse roof's after edge, lens facing
+    // straight down onto the working deck. Its flat top is back('deckLight') metres above the lens centre.
+    deckLight:   { lens: [0.07, 0.035, 0.004], housing: [0.08, 0.045, 0.026] },
   };
 
   const push = (F, a) => { for (const f of a) F.push(f); };
@@ -94,6 +97,13 @@
     return F;
   }
 
+  function deckLight() {
+    const F = [], d = DIMS.deckLight;
+    push(F, K.box([0, 0, 0], d.lens, 'LENS', TONE.LENS, 0.02));
+    push(F, K.box([0, 0, d.lens[2] + d.housing[2]], d.housing, 'BODY', TONE.BODY));
+    return F;
+  }
+
   function lantern() {
     const F = [], d = DIMS.lantern;
     push(F, K.box([0, 0, 0], d.glass, 'LENS', TONE.LENS));
@@ -122,6 +132,7 @@
       case 'lantern':       return lantern();
       case 'flushPort':     return flush(-1);
       case 'flushStar':     return flush(1);
+      case 'deckLight':     return deckLight();
       default: throw new Error('BoatLamp: unknown fitting ' + kind);
     }
   }
@@ -129,16 +140,18 @@
   const cache = {};
   const faces = (kind) => (cache[kind] || (cache[kind] = build(kind))).map((f) => Object.assign({}, f));
   const origin = () => [0, 0, 0];
-  const isFlush = (kind) => kind === 'flushPort' || kind === 'flushStar';
+  const isFlush = (kind) => kind === 'flushPort' || kind === 'flushStar' || kind === 'deckLight';
   const postHalf = (kind) => isFlush(kind) ? 0 : (kind === 'searchlight' ? DIMS.searchlight
                              : kind === 'lantern' ? DIMS.lantern : DIMS.sidelight).post;
   const foot = (kind) => isFlush(kind) ? 0 : (kind === 'searchlight' ? DIMS.searchlight
                          : kind === 'lantern' ? DIMS.lantern : DIMS.sidelight).foot;
   // How far the flush housing's flat back stands inboard of its lens centre (0 for a fitting on a post).
-  const back = (kind) => isFlush(kind) ? DIMS.flush.housing[0] * 2 + DIMS.flush.lens[0] : 0;
+  const back = (kind) => kind === 'deckLight' ? DIMS.deckLight.housing[2] * 2 + DIMS.deckLight.lens[2]
+                       : isFlush(kind) ? DIMS.flush.housing[0] * 2 + DIMS.flush.lens[0] : 0;
   // Half the flush housing's length (along the bow) and height: the patch of structure it must sit on.
-  const backHalfLength = (kind) => isFlush(kind) ? DIMS.flush.housing[1] : 0;
-  const backHalfHeight = (kind) => isFlush(kind) ? DIMS.flush.housing[2] : 0;
+  // (The deck light's back is level: its half-length runs along the bow, its "height" across her beam.)
+  const backHalfLength = (kind) => kind === 'deckLight' ? DIMS.deckLight.housing[1] : isFlush(kind) ? DIMS.flush.housing[1] : 0;
+  const backHalfHeight = (kind) => kind === 'deckLight' ? DIMS.deckLight.housing[0] : isFlush(kind) ? DIMS.flush.housing[2] : 0;
 
   const matsOf = () => { const M = {}; for (const k in RAMPS) M[k] = { ramp: RAMPS[k], off: 0 }; return M; };
   const MATS = matsOf();

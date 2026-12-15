@@ -35,6 +35,30 @@ namespace HiddenHarbours.Tools.RigBaking
             ("postUnit",      "LampPostUnitPropMesh",           "hullprop.lamp_post_unit",           "Unit post a lamp's post is carried down to the hull with"),
             ("flushPort",     "LampSidelightFlushPortPropMesh", "hullprop.lamp_sidelight_flush_port", "Port sidelight (red) bolted flush, no post"),
             ("flushStar",     "LampSidelightFlushStarboardPropMesh", "hullprop.lamp_sidelight_flush_starboard", "Starboard sidelight (green) bolted flush, no post"),
+            ("deckLight",     "LampDeckLightPropMesh",          "hullprop.lamp_deck_light",          "Deck flood under the roof's after edge, lens down"),
+        };
+
+        /// <summary>
+        /// The first table of work lights, written into the set only when its own table is EMPTY (then the
+        /// owner's). Deck lights go on the boats that are WORKED from an open after deck under a wheelhouse
+        /// roof; a hull whose roof the bake finds no overhang on gets none and the bake says so. (The side
+        /// dragger and both stern trawlers have no overhang: their after house wall runs up to the roof edge. The
+        /// Cape Islander's roof edge steps 0.6 m from its header to its underside: nothing flat to fix a flood to.)
+        /// </summary>
+        public static readonly (string HullId, BoatLampFittingSet.WorkLightKind Kind, string Reason)[] FirstWorkTable =
+        {
+            ("hullmesh.lobster_boat_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "A working lobster boat: traps come over the rail aft of the house."),
+            ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_offshore_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_offshore_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_offshore_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_standard_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
+            ("hullmesh.purse_seiner_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Sets and pumps her net over the after deck at night."),
+            ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Shucks on deck through the night."),
         };
 
         /// <summary>
@@ -152,7 +176,12 @@ namespace HiddenHarbours.Tools.RigBaking
             if (set.MountChoices == null || set.MountChoices.Length == 0)
                 set.MountChoices = Array.ConvertAll(FirstMountTable, c => new BoatLampFittingSet.MountChoice
                     { HullId = c.HullId, Mount = c.Mount, Reason = c.Reason });
+            set.DeckLight = Flush(baked["deckLight"].Mesh, "deckLight");
+            if (set.WorkLightChoices == null || set.WorkLightChoices.Length == 0)
+                set.WorkLightChoices = Array.ConvertAll(FirstWorkTable, c => new BoatLampFittingSet.WorkLightChoice
+                    { HullId = c.HullId, Kind = c.Kind, Reason = c.Reason });
             set.Mounts = MeasureMounts(set);
+            set.WorkLights = MeasureWorkLights(set);
             set.Drops = MeasureDrops(set);
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssets();
@@ -213,6 +242,48 @@ namespace HiddenHarbours.Tools.RigBaking
             }
             mounts.Sort((a, b) => a.HullId != b.HullId ? string.CompareOrdinal(a.HullId, b.HullId) : a.Row.CompareTo(b.Row));
             return mounts.ToArray();
+        }
+
+        /// <summary>For every work light the table names: where it is bolted on, measured from her mesh
+        /// (<see cref="WorkLightProbe"/>). One the probe cannot place is left off and named here.</summary>
+        public static BoatLampFittingSet.WorkLight[] MeasureWorkLights(BoatLampFittingSet set)
+        {
+            var lights = new List<BoatLampFittingSet.WorkLight>();
+            if (set.WorkLightChoices == null) return lights.ToArray();
+            var hulls = new Dictionary<string, HullMeshDef>(StringComparer.Ordinal);
+            foreach (string guid in AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder }))
+            {
+                var h = AssetDatabase.LoadAssetAtPath<HullMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (h != null && !string.IsNullOrEmpty(h.Id)) hulls[h.Id] = h;
+            }
+            foreach (BoatLampFittingSet.WorkLightChoice c in set.WorkLightChoices)
+            {
+                if (!hulls.TryGetValue(c.HullId ?? "", out HullMeshDef hull) || hull.Mesh == null)
+                {
+                    Debug.LogWarning($"[boat-lamp-fittings] work light {c.Kind} for '{c.HullId}': no such hull");
+                    continue;
+                }
+                if (!set.TryWorkFitting(c.Kind, out var fit)) continue;
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                WorkLightProbe.Result r = default;
+                switch (c.Kind)
+                {
+                    case BoatLampFittingSet.WorkLightKind.DeckLight:
+                        int room = Array.FindIndex(hull.Lamps ?? Array.Empty<HullLamp>(), l => l.Kind == HullLampKind.CabinGlow);
+                        r = room < 0 ? new WorkLightProbe.Result { Note = "she has no room row" }
+                                     : WorkLightProbe.DeckLight(shape, hull.Lamps[room].RigLocalMetres, fit.BackMetres, fit.BackHalfSizeMetres);
+                        break;
+                }
+                if (!r.Found)
+                {
+                    Debug.LogWarning($"[boat-lamp-fittings] {hull.Id} {c.Kind}: not placed ({r.Note})");
+                    continue;
+                }
+                lights.Add(new BoatLampFittingSet.WorkLight { HullId = hull.Id, Kind = c.Kind, MountMetres = r.Mount, LensMetres = r.Lens });
+                Debug.Log($"[boat-lamp-fittings] {hull.Id} {c.Kind}: lens {r.Lens:F3} ({r.Note})");
+            }
+            lights.Sort((a, b) => a.HullId != b.HullId ? string.CompareOrdinal(a.HullId, b.HullId) : a.Kind.CompareTo(b.Kind));
+            return lights.ToArray();
         }
 
         static float ReadNumber(string call)

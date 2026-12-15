@@ -28,6 +28,12 @@ MonoBehaviour:
   _searchlight:
     ReachMetres: 1
     Strength: 0.6
+  _deckLight:
+    ReachMetres: 2.4
+    Strength: 0.7
+  _deckLightColor: {r: 1, g: 0.86, b: 0.62, a: 1}
+  _workGateThreshold: 0.12
+  _workGateSoftness: 0.35
   _bands: 3
   _lensRadiusMetres: 0.06
   _lensGainMultiple: 2.5

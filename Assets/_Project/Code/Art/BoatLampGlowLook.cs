@@ -42,6 +42,16 @@ namespace HiddenHarbours.Art
         [SerializeField] private Glow _anchorLight = new Glow(0.9f, 0.2f);
         [Tooltip("The searchlight's drum: the roof around it (its beam is drawn by the beam, not here).")]
         [SerializeField] private Glow _searchlight = new Glow(1.0f, 0.6f);
+        [Tooltip("The deck light under the roof's after edge: a warm pool on the working deck, its crew and gear.")]
+        [SerializeField] private Glow _deckLight = new Glow(2.4f, 0.7f);
+        [Tooltip("The deck light's colour (a warm work flood).")]
+        [SerializeField] private Color _deckLightColor = new Color(1f, 0.86f, 0.62f, 1f);
+
+        [Header("Work lights' darkness rule (the lamps' own)")]
+        [Tooltip("Tint luminance under which a work light is fully on.")]
+        [Range(0f, 1f)] [SerializeField] private float _workGateThreshold = 0.12f;
+        [Tooltip("How far above the threshold it fades out.")]
+        [Range(0f, 1f)] [SerializeField] private float _workGateSoftness = 0.35f;
 
         [Header("The look")]
         [Tooltip("How many flat bands the glow is cut into (no gradient, no dither).")]
@@ -66,6 +76,16 @@ namespace HiddenHarbours.Art
         public float LensRadiusMetres => Mathf.Max(0f, _lensRadiusMetres);
         public float LensGainMultiple => Mathf.Max(0f, _lensGainMultiple);
         public float MaxGain => Mathf.Max(1f, _maxGain);
+        public float WorkGateThreshold => _workGateThreshold;
+        public float WorkGateSoftness => _workGateSoftness;
+
+        /// <summary>The glow and colour of one kind of work light.</summary>
+        public Glow ForWork(BoatLampFittingSet.WorkLightKind kind, out Color color)
+        {
+            color = _deckLightColor;
+            return _deckLight;
+        }
+
         public float HiddenSideFade => Mathf.Clamp(_hiddenSideFade, 0.01f, 1f);
 
         /// <summary>How much of a flush lamp's glow shows, from the camera-facing share of its lens normal

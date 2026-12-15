@@ -509,6 +509,105 @@ MonoBehaviour:
     SurfaceMetres: {x: 8.5, y: -34.5, z: 21.15}
     NormalMetres: {x: 0, y: 0, z: 0}
     LensMetres: {x: 8.5, y: -34.5, z: 21.15}
+  WorkLightChoices:
+  - HullId: hullmesh.lobster_boat_iso
+    Kind: 0
+    Reason: 'A working lobster boat: traps come over the rail aft of the house.'
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+  - HullId: hullmesh.purse_seiner_iso
+    Kind: 0
+    Reason: Sets and pumps her net over the after deck at night.
+  - HullId: hullmesh.scallop_dragger_iso
+    Kind: 0
+    Reason: Shucks on deck through the night.
+  WorkLights:
+  - HullId: hullmesh.lobster_boat_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -1.4999977, z: 2.865}
+    LensMetres: {x: 0, y: -1.4999977, z: 2.809}
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.34000117, z: 2.859144}
+    LensMetres: {x: 0, y: 0.34000117, z: 2.803144}
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.23349886, z: 2.7043812}
+    LensMetres: {x: 0, y: -0.23349886, z: 2.6483812}
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.602499, z: 2.790152}
+    LensMetres: {x: 0, y: -0.602499, z: 2.734152}
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.55000275, z: 3.58268}
+    LensMetres: {x: 0, y: 0.55000275, z: 3.52668}
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.4184978, z: 3.7762}
+    LensMetres: {x: 0, y: -0.4184978, z: 3.7202}
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -1.0574976, z: 3.49644}
+    LensMetres: {x: 0, y: -1.0574976, z: 3.44044}
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.46500212, z: 3.2538}
+    LensMetres: {x: 0, y: 0.46500212, z: 3.1978}
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.34499824, z: 3.1223333}
+    LensMetres: {x: 0, y: -0.34499824, z: 3.0663333}
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.8649981, z: 3.1754}
+    LensMetres: {x: 0, y: -0.8649981, z: 3.1194}
+  - HullId: hullmesh.purse_seiner_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.56500286, z: 4.9}
+    LensMetres: {x: 0, y: 0.56500286, z: 4.844}
+  - HullId: hullmesh.scallop_dragger_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.56500286, z: 4.55}
+    LensMetres: {x: 0, y: 0.56500286, z: 4.494}
+  DeckLight:
+    Mesh: {fileID: 11400000, guid: a9434d8038c65b94d910f0292e4c27c0, type: 2}
+    BackMetres: 0.056
+    BackHalfSizeMetres: {x: 0.045, y: 0.08}
   PostUnit: {fileID: 11400000, guid: b153a84d67bf69544bc50a803a726fac, type: 2}
   PostEmbedMetres: 0.02
   MaxBracketMetres: 0.35

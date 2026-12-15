@@ -117,6 +117,14 @@ namespace HiddenHarbours.Art
                     for (int i = 0; i < lights.Length && i < lamps.Length; i++)
                         Consider(lights[i], look.For(lamps[i].Kind), posed.TransformPoint(hull.LampLens(i)),
                                  look, luma, cycleActive, ambient, plane, scale, eye);
+                HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] work = hull.WorkLights;
+                for (int w = 0; w < work.Length; w++)
+                {
+                    if (!boat.WorkLightOn(work[w].Kind)) continue;
+                    BoatLampGlowLook.Glow g = look.ForWork(work[w].Kind, out Color wc);
+                    float wgate = LightMath.NightGateWithFallback(luma, look.WorkGateThreshold, look.WorkGateSoftness, cycleActive, 1f);
+                    Add(g, wc, wgate, posed.TransformPoint(work[w].LensMetres), look, ambient, plane, scale, eye);
+                }
                 BoatSpotlight beam = boat.Beam;
                 if (beam != null && beam.HullMounted)
                     Consider(beam.Light, look.For(HiddenHarbours.Core.HullLampKind.Spotlight),
@@ -137,7 +145,13 @@ namespace HiddenHarbours.Art
             if (light == null || !light.isActiveAndEnabled) return;
             if (glow.Strength <= 0f || glow.ReachMetres <= 0f) return;
             float gate = light.NightGateNow(luma, cycleActive);
-            if (gate <= 0f) return;
+            Add(glow, light.Color, gate, lensWorld, look, ambient, plane, scale, eye);
+        }
+
+        private void Add(BoatLampGlowLook.Glow glow, Color c, float gate, Vector3 lensWorld, BoatLampGlowLook look,
+                         float ambient, Vector4 plane, float scale, Vector2 eye)
+        {
+            if (gate <= 0f || glow.Strength <= 0f || glow.ReachMetres <= 0f) return;
             float distSq = ((Vector2)lensWorld - eye).sqrMagnitude;
 
             // Nearest the camera win the slots (insertion into a fixed array, no allocation).
@@ -149,7 +163,6 @@ namespace HiddenHarbours.Art
 
             Vector3 p = LightMath.HullPoint(lensWorld.x, lensWorld.y, lensWorld.z, plane, scale);
             float gain = LightMath.PoolBaseGain(glow.Strength, 1f, gate, ambient, look.MaxGain);
-            Color c = light.Color;
             s_Lamp[at] = new Vector4(p.x, p.y, p.z, glow.ReachMetres);
             s_Color[at] = new Vector4(c.r, c.g, c.b, gain);
             s_DistSq[at] = distSq;

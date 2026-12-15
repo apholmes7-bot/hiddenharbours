@@ -162,6 +162,52 @@ namespace HiddenHarbours.Core
             return fitting.IsSet;
         }
 
+        // ---- work lights: lamps that light her work, not her way ---------------------------------
+
+        /// <summary>A lamp she carries to see by rather than to be seen by.</summary>
+        public enum WorkLightKind
+        {
+            /// <summary>A flood under the after edge of her wheelhouse roof, aimed down at the working deck.</summary>
+            DeckLight = 0,
+        }
+
+        /// <summary>Which hulls carry which work light, and why (the owner's table; a re-bake keeps it).</summary>
+        [Serializable]
+        public struct WorkLightChoice
+        {
+            public string HullId;
+            public WorkLightKind Kind;
+            [TextArea(1, 3)] public string Reason;
+        }
+
+        [Tooltip("Which hulls carry a work light, and why. Written once by the bake when empty; yours after that.")]
+        public WorkLightChoice[] WorkLightChoices = Array.Empty<WorkLightChoice>();
+
+        /// <summary>Where one work light was measured onto her, rig metres.</summary>
+        [Serializable]
+        public struct WorkLight
+        {
+            public string HullId;
+            public WorkLightKind Kind;
+            [Tooltip("Where the fitting's back touches her (the roof's underside for a deck light).")]
+            public Vector3 MountMetres;
+            [Tooltip("The lens centre: where the light comes from.")]
+            public Vector3 LensMetres;
+        }
+
+        [Tooltip("Measured by the bake from each hull's mesh: never typed.")]
+        public WorkLight[] WorkLights = Array.Empty<WorkLight>();
+
+        [Tooltip("The deck light's fitting: lens facing down, its flat back on the roof's underside.")]
+        public FlushFitting DeckLight;
+
+        /// <summary>The fitting a work light of this kind burns in.</summary>
+        public bool TryWorkFitting(WorkLightKind kind, out FlushFitting fitting)
+        {
+            fitting = kind == WorkLightKind.DeckLight ? DeckLight : default;
+            return fitting.IsSet;
+        }
+
         [Tooltip("The unit post (1 m cube, top at its origin) an extension is scaled from.")]
         public HullPropMeshDef PostUnit;
 

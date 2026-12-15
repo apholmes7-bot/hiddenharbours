@@ -49,7 +49,7 @@ namespace HiddenHarbours.Art
             {
                 Row = row; Kind = kind; Fitting = fitting; LensRigMetres = lens; BracketMetres = bracket;
                 Flush = false; Turn = Quaternion.identity; Mount = BoatLampFittingSet.SidelightMount.Hull;
-                SurfaceRigMetres = lens; NormalRigMetres = Vector3.zero;
+                SurfaceRigMetres = lens; NormalRigMetres = Vector3.zero; Work = false;
             }
 
             public Placement(int row, HullLampKind kind, HullPropMeshDef flushMesh, BoatLampFittingSet.FlushMount m)
@@ -57,8 +57,21 @@ namespace HiddenHarbours.Art
                 Row = row; Kind = kind; LensRigMetres = m.LensMetres; BracketMetres = Vector3.zero;
                 Fitting = new BoatLampFittingSet.Fitting { Mesh = flushMesh, FootDepthMetres = 0f, PostHalfWidthMetres = 0f };
                 Flush = true; Mount = m.Mount; SurfaceRigMetres = m.SurfaceMetres; NormalRigMetres = m.NormalMetres;
-                Turn = FlushTurn(kind, m.NormalMetres);
+                Turn = FlushTurn(kind, m.NormalMetres); Work = false;
             }
+
+            /// <summary>A WORK light (a deck light, a lantern): no lamp row of hers (Row -1), bolted where the
+            /// bake measured it, the fitting turned as its rig draws it.</summary>
+            public Placement(HullPropMeshDef mesh, BoatLampFittingSet.WorkLight w)
+            {
+                Row = -1; Kind = HullLampKind.CabinGlow; LensRigMetres = w.LensMetres; BracketMetres = Vector3.zero;
+                Fitting = new BoatLampFittingSet.Fitting { Mesh = mesh, FootDepthMetres = 0f, PostHalfWidthMetres = 0f };
+                Flush = true; Mount = BoatLampFittingSet.SidelightMount.House; SurfaceRigMetres = w.MountMetres;
+                NormalRigMetres = Vector3.zero; Turn = Quaternion.identity; Work = true;
+            }
+
+            /// <summary>True for a work light (no lamp row: <see cref="Row"/> is -1).</summary>
+            public readonly bool Work;
 
             /// <summary>The bottom of the fitting's own post, in her rig metres.</summary>
             public Vector3 PostFootRigMetres => LensRigMetres - new Vector3(0f, 0f, Fitting.FootDepthMetres);
@@ -122,6 +135,24 @@ namespace HiddenHarbours.Art
             return list;
         }
 
+        /// <summary>Her work lights' fittings (a deck light under her roof), where the bake measured them.</summary>
+        public static List<Placement> WorkPlacements(BoatLampFittingSet set, string hullId)
+        {
+            var list = new List<Placement>();
+            if (set == null || hullId == null || set.WorkLights == null) return list;
+            foreach (BoatLampFittingSet.WorkLight w in set.WorkLights)
+                if (w.HullId == hullId && set.TryWorkFitting(w.Kind, out var fit))
+                    list.Add(new Placement(fit.Mesh, w));
+            return list;
+        }
+
+        /// <summary>Her work lights' lenses and kinds, rig metres (empty when she carries none).</summary>
+        public static BoatLampFittingSet.WorkLight[] WorkLightsOf(BoatLampFittingSet set, string hullId)
+        {
+            if (set == null || hullId == null || set.WorkLights == null) return System.Array.Empty<BoatLampFittingSet.WorkLight>();
+            return System.Array.FindAll(set.WorkLights, w => w.HullId == hullId);
+        }
+
         /// <summary>The lens point of a lamp's fitting, in her rig metres: the lamp point itself (the
         /// fitting's origin is its lens). The one statement of the convention the lights read too.</summary>
         public static Vector3 LensRigMetres(HullLamp lamp) => lamp.RigLocalMetres;
@@ -155,6 +186,7 @@ namespace HiddenHarbours.Art
                 return cached.Def;
 
             List<Placement> places = Placements(set, hull);
+            places.AddRange(WorkPlacements(set, hull.Id));
             HullPropMeshDef def = null;
             if (places.Count > 0)
             {

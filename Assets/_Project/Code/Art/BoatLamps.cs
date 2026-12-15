@@ -308,6 +308,18 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>
+        /// Whether her work light of this kind burns now. The DECK LIGHT is on while she is worked: under way,
+        /// or lying moored with someone on her deck. The darkness rule is the glow's, as for every lamp; the
+        /// master switch and a derelict's dead power put it out like the rest.
+        /// </summary>
+        public bool WorkLightOn(BoatLampFittingSet.WorkLightKind kind)
+        {
+            if (!_lampsOn || !isActiveAndEnabled || _way == VesselWay.Derelict) return false;
+            bool worked = _way == VesselWay.UnderWay || (_hull != null && _hull.DeckOccupied);
+            return worked;
+        }
+
         /// <summary>The share of a rig-space normal that faces the camera through the posed frame (positive
         /// toward it). Read against her own deck's up, which always faces the camera, so the frame's mirror and
         /// the depth sign cannot invert it.</summary>

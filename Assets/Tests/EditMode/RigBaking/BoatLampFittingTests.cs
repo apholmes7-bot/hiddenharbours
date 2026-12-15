@@ -225,6 +225,51 @@ namespace HiddenHarbours.Tests.RigBaking
         /// draws the boxes (Rig) adds no fitting and its glow sits on her box.
         /// </summary>
         [Test]
+        public void EveryDeckLight_HangsUnderItsRoof_LensDown_OverOpenDeck_WithNoPost()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.DeckLight.IsSet, "the deck light body is not baked");
+            Assert.Greater(set.DeckLight.BackMetres, 0f, "the deck light has no back depth");
+            var hulls = AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<HullMeshDef>)
+                .Where(d => d != null && !string.IsNullOrEmpty(d.Id)).ToDictionary(d => d.Id);
+            var bad = new List<string>();
+            int count = 0;
+            foreach (BoatLampFittingSet.WorkLightChoice c in set.WorkLightChoices)
+            {
+                if (c.Kind != BoatLampFittingSet.WorkLightKind.DeckLight) continue;
+                BoatLampFittingSet.WorkLight[] placed = set.WorkLights.Where(w => w.HullId == c.HullId && w.Kind == c.Kind).ToArray();
+                if (placed.Length != 1) { bad.Add($"{c.HullId}: {placed.Length} deck lights measured, the table asks for one"); continue; }
+                if (!hulls.TryGetValue(c.HullId, out HullMeshDef hull)) { bad.Add($"{c.HullId}: no such hull"); continue; }
+                count++;
+                BoatLampFittingSet.WorkLight w = placed[0];
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                // Over the housing's top (centre and corners): her roof's underside everywhere, touching it
+                // somewhere and never further than a fixing's gap anywhere.
+                float top = w.LensMetres.z + set.DeckLight.BackMetres;
+                Vector2 half = set.DeckLight.BackHalfSizeMetres;
+                float nearest = float.MaxValue;
+                for (int k = 0; k < 5; k++)
+                {
+                    Vector3 at = WorkLightProbe.TopPoint(k, w.LensMetres.y, half, top - 0.01f);
+                    if (!LampMountGeometry.Raycast(at, Vector3.forward, shape.V, shape.T, null, 1f, out float up, out _, out Vector3 n)
+                        || n.z > -WorkLightProbe.DownMin) { bad.Add($"{c.HullId}: no roof over the deck light at {at:F3}"); nearest = 0f; break; }
+                    float gap = up - 0.01f;
+                    if (gap > WorkLightProbe.MaxGapMetres + set.MountToleranceMetres) bad.Add($"{c.HullId}: {gap:F3} m of air over the deck light at {at:F3}");
+                    nearest = Mathf.Min(nearest, gap);
+                }
+                if (nearest > set.MountToleranceMetres) bad.Add($"{c.HullId}: the deck light touches nothing ({nearest:F3} m below her roof)");
+                if ((w.MountMetres - w.LensMetres - new Vector3(0f, 0f, set.DeckLight.BackMetres)).sqrMagnitude > 1e-6f)
+                    bad.Add($"{c.HullId}: lens {w.LensMetres:F3} is not straight under its mount {w.MountMetres:F3}");
+                List<HullLampFittings.Placement> work = HullLampFittings.WorkPlacements(set, hull.Id);
+                if (work.Count != 1 || !work[0].Flush || work[0].Fitting.FootDepthMetres > 0f || work[0].BracketMetres != Vector3.zero)
+                    bad.Add($"{c.HullId}: the deck light is not one post-less fitting ({work.Count} placed)");
+            }
+            Assert.Greater(count, 0, "no hull carries a deck light");
+            Assert.IsEmpty(bad, string.Join("\n", bad));
+        }
+
+        [Test]
         public void EverySidelight_IsBoltedFlushOnTheStructureItsMountNames()
         {
             BoatLampFittingSet set = Set();
