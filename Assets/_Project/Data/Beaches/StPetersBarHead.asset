@@ -82,4 +82,3 @@ MonoBehaviour:
     Toe: {x: -57.5, y: 25.5}
     Why: Further round the north shoulder.
   SampleStepMetres: 0.25
-  ShortestStayBeforeAnAppointmentMinutes: 15

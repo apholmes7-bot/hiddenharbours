@@ -263,8 +263,8 @@ namespace HiddenHarbours.World
                         continue;
                     if (activity.Kind == BeachActivityKind.Gather && a != gathering) continue;
                     // An appointment after the outing (an arrive-by block: the tavern in the evening) is always
-                    // kept: they leave the sand early enough to be at its door on its hour, however short that makes
-                    // the stay, down to the beach's ShortestStayBeforeAnAppointmentMinutes. Staying the usual time and
+                    // kept: they leave the sand early enough to be at its door on its hour. A stay that would then be
+                    // shorter than the activity's own minimum is not taken that day at all. Staying the usual time and
                     // arriving the length of the walk late put the tavern's evening people in 35 to 70 minutes after
                     // their hour on about one evening in four (TavernEveningArrivalTests).
                     if (TryOuting(routineId, authored, block, lanes, walkSpeedMetresPerSecond, activity,
@@ -397,8 +397,8 @@ namespace HiddenHarbours.World
             // An arrive-by block after the outing is an appointment (the tavern at half past eight): they leave the sand in
             // time to walk to it and be at its door on its hour. First timed from the head of the beach; the day made
             // below is then planned as it will be walked, from its last place on the sand, and the stay is cut shorter
-            // still by whatever that walk would make them late. A stay cut so short it is under the beach's
-            // ShortestStayBeforeAnAppointmentMinutes is not worth the walk, and the outing is not taken.
+            // still by whatever that walk would make them late. A stay that would fall under the activity's own
+            // MinStayMinutes is never cut to fit: the outing is not taken that day and they keep their authored evening.
             float metresOn = 0f;
             bool appointment = authored[block + 1].ArriveBy &&
                                TryLaneMetres(authored[block + 1], beach.LaneNodeName, nodeAt, lanes, out metresOn);
@@ -415,8 +415,6 @@ namespace HiddenHarbours.World
 
             float step = Mathf.Max(1f, activity.GateSampleMinutes) / 60f;
             float minStay = activity.MinStayMinutes / 60f;
-            // Leaving early for an appointment is the one thing that may cut the stay under the activity's own minimum.
-            if (appointment) minStay = Mathf.Min(minStay, beach.ShortestStayBeforeAnAppointmentMinutes / 60f);
             float waterStep = step / WaterReadsPerGateSample;
             uint beachDay = RoutineSchedule.Finalize(RoutineSchedule.Fold(
                 RoutineSchedule.RoutineSeed(day.WorldSeed, beach.Id), day.DayIndex));
