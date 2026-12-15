@@ -27,6 +27,9 @@ namespace HiddenHarbours.Tests.World.EditMode
                 { "barPickUpJug", (14 * 0.100f, false) },
                 { "barPutDownJug", (14 * 0.100f, false) },
                 { "barServe", (16 * 0.100f, false) },
+                // The beat-locked listener clips: 24 frames over the band's six beats at 66 bpm.
+                { "footTap", (6 * 60f / 66f, true) },
+                { "clapAlongSeated", (6 * 60f / 66f, true) },
             };
 
             public bool TryClip(string stateKey, out float seconds, out bool loop)
@@ -36,6 +39,14 @@ namespace HiddenHarbours.Tests.World.EditMode
                 if (stateKey == null || !Clips.TryGetValue(stateKey, out var c)) return false;
                 seconds = c.seconds;
                 loop = c.loop;
+                return true;
+            }
+
+            public bool TryFrames(string stateKey, out int frames)
+            {
+                frames = 0;
+                if (stateKey == null || !Clips.ContainsKey(stateKey)) return false;
+                frames = stateKey == "footTap" || stateKey == "clapAlongSeated" ? 24 : 16;
                 return true;
             }
         }
@@ -194,6 +205,165 @@ namespace HiddenHarbours.Tests.World.EditMode
                 float scrub = TavernClipSchedule.ScrubForFrame(f, loopFrames);
                 Assert.AreEqual(f, (int)System.Math.Floor(scrub * loopFrames));
             }
+        }
+
+        // ---- listeners keep the beat --------------------------------------------------------------------------
+
+        static NpcClipChoice Beat(string key, float weight) =>
+            new NpcClipChoice { StateKey = key, Weight = weight, BeatLocked = true };
+
+        static TavernBandDef TestBand()
+        {
+            var band = UnityEngine.ScriptableObject.CreateInstance<TavernBandDef>();
+            band.Id = "tavern_band.test";
+            band.BeatsPerLoop = 6;
+            band.FallbackBpm = 66f;
+            band.PlaysFromHour = 21.5f;
+            band.PlaysUntilHour = 23f;
+            return band;
+        }
+
+        /// <summary>With the band silent a beat-locked choice is out of the draw entirely: every turn picks exactly what
+        /// it picked before the choice was added.</summary>
+        [Test]
+        public void ABeatLockedChoice_IsNeverPicked_WhileTheBandIsSilent_AndLeavesEveryOtherPickAsItWas()
+        {
+            var lengths = new KitLengths();
+            var before = new[] { Choice("drinkSeated", 3f), Choice("toast", 1f), Choice("talkSeated", 2f), Choice("", 2f) };
+            var after = new[] { Choice("drinkSeated", 3f), Choice("toast", 1f), Choice("talkSeated", 2f), Choice("", 2f),
+                                Beat("footTap", 3f), Beat("clapAlongSeated", 1f) };
+            bool pickedBeat = false;
+            for (int turn = 0; turn < 600; turn++)
+            {
+                double t = turn * 8d + 0.5d;
+                Assert.AreEqual(TavernClipSchedule.PickTurn(before, 8f, t, 0xBEEFu, in lengths, out _),
+                                TavernClipSchedule.PickTurn(after, 8f, t, 0xBEEFu, in lengths, false, out _), "turn " + turn);
+                int playing = TavernClipSchedule.PickTurn(after, 8f, t, 0xBEEFu, in lengths, true, out _);
+                pickedBeat |= playing >= 4;
+            }
+            Assert.IsTrue(pickedBeat, "with the band playing, the beat-locked choices are picked");
+        }
+
+        /// <summary>The beat lock reads the clock, not the wall: a beat-locked clip's frame is the band's frame for the
+        /// phase it is handed (the same seam the players read), whatever the turn's own clock says, and a pure function
+        /// of it.</summary>
+        [Test]
+        public void ABeatLockedClip_IsOnTheBandsFrame_ForThePhase_NotTheTurnsClock()
+        {
+            const int frames = 24;
+            const double loop = 6 * 60d / 66d;
+            for (int k = 0; k < 4 * frames; k++)
+            {
+                double phase = (k + 0.5) / (4d * frames);
+                // The cycle began phase x loop ago; put the turn's start a second before that.
+                double into = 1d + phase * loop;
+                Assert.IsTrue(TavernClipSchedule.TryBeatCycleScrub(into, 8f, phase, loop, frames, out float scrub), "k " + k);
+                Assert.AreEqual(TavernClipSchedule.FrameFromLoopPhase(phase, frames), (int)System.Math.Floor(scrub * frames),
+                                "the band's frame at phase " + phase);
+                Assert.IsTrue(TavernClipSchedule.TryBeatCycleScrub(into, 8f, phase, loop, frames, out float again));
+                Assert.AreEqual(scrub, again, "pure");
+            }
+
+            // Through the rotation with a band: the phase handed in is what is drawn; the figure clock is the turn's only.
+            TavernBandDef band = TestBand();
+            try
+            {
+                var rotation = new NpcClipRotation { TurnSeconds = 8f, Band = band, Clips = new[] { Beat("footTap", 1f) } };
+                var lengths = new KitLengths();
+                int shown = 0;
+                for (double flow = 50000d; flow < 50400d; flow += 0.13d)
+                {
+                    double phase = band.LoopPhase(null, flow);
+                    if (!rotation.TryAt(flow, 7u, in lengths, true, phase, out string key, out float scrub, out _)) continue;
+                    shown++;
+                    Assert.AreEqual("footTap", key);
+                    Assert.AreEqual(TavernClipSchedule.FrameFromLoopPhase(phase, 24), (int)System.Math.Floor(scrub * 24),
+                                    "flow " + flow);
+                }
+                Assert.Greater(shown, 0, "the tap is seen while the band plays");
+                for (double flow = 50000d; flow < 50100d; flow += 0.13d)
+                    Assert.IsFalse(rotation.TryAt(flow, 7u, in lengths, false, 0d, out _, out _, out _), "silent band: no tap");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(band); }
+        }
+
+        /// <summary>A beat-locked clip plays only the band's whole cycles that fall inside its turn, so it starts and
+        /// stops on its first frame on a downbeat, and a turn with no whole cycle after its start rests.</summary>
+        [Test]
+        public void ABeatLockedClip_PlaysOnlyTheBandsWholeCyclesInsideItsTurn()
+        {
+            const double loop = 6 * 60d / 66d;   // 5.4545 s
+            // A cycle starting 1 s into an 8 s turn ends at 6.45 s: inside. On its downbeat the frame is 0.
+            Assert.IsTrue(TavernClipSchedule.TryBeatCycleScrub(1d, 8f, 0d, loop, 24, out float s0));
+            Assert.AreEqual(0, (int)System.Math.Floor(s0 * 24));
+            // A cycle starting 3 s in would end at 8.45 s: past the turn, so it rests.
+            Assert.IsFalse(TavernClipSchedule.TryBeatCycleScrub(3d, 8f, 0d, loop, 24, out _));
+            // A cycle already half over when the turn began: not started inside the turn, so it rests.
+            Assert.IsFalse(TavernClipSchedule.TryBeatCycleScrub(1d, 8f, 0.5d, loop, 24, out _));
+            // Exactly the turn's first instant is in.
+            Assert.IsTrue(TavernClipSchedule.TryBeatCycleScrub(0d, 8f, 0d, loop, 24, out _));
+            Assert.IsFalse(TavernClipSchedule.TryBeatCycleScrub(1d, 8f, double.NaN, loop, 24, out _));
+            Assert.IsFalse(TavernClipSchedule.TryBeatCycleScrub(1d, 8f, 0d, 0d, 24, out _));
+        }
+
+        [Test]
+        public void TheBandsHours_WrapPastMidnight_AndAreHalfOpen()
+        {
+            Assert.IsTrue(TavernClipSchedule.InHours(21.5f, 21.5f, 23f));
+            Assert.IsFalse(TavernClipSchedule.InHours(23f, 21.5f, 23f));
+            Assert.IsFalse(TavernClipSchedule.InHours(12f, 21.5f, 23f));
+            Assert.IsTrue(TavernClipSchedule.InHours(0.5f, 22f, 1f), "wraps past midnight");
+            Assert.IsTrue(TavernClipSchedule.InHours(23.5f, 22f, 1f));
+            Assert.IsFalse(TavernClipSchedule.InHours(1f, 22f, 1f));
+            Assert.IsFalse(TavernClipSchedule.InHours(5f, 5f, 5f), "an empty evening");
+            Assert.IsFalse(TavernClipSchedule.InHours(float.NaN, 21.5f, 23f));
+        }
+
+        // ---- sitting down and standing up ---------------------------------------------------------------------
+
+        /// <summary>At a seat: the sit-down as she arrives, the seat's own life between, the stand-up just before she
+        /// leaves, in that order, each scrubbed 0..1 by the clock.</summary>
+        [Test]
+        public void AtASeat_SheSitsDown_ThenSits_ThenStandsUp_InThatOrder()
+        {
+            const float sit = 1.2f, stand = 1.2f;
+            const double window = 60d;   // arrival to departure, seconds
+            var order = new List<TavernClipSchedule.SeatStep>();
+            float lastScrub = -1f;
+            TavernClipSchedule.SeatStep last = (TavernClipSchedule.SeatStep)(-1);
+            for (double since = 0d; since < window; since += 0.01d)
+            {
+                TavernClipSchedule.SeatStep step = TavernClipSchedule.SeatStepAt(since, window - since, true, true, sit, stand,
+                                                                                 out float scrub);
+                if (step != last) { order.Add(step); lastScrub = -1f; }
+                if (step != TavernClipSchedule.SeatStep.Seated)
+                {
+                    Assert.That(scrub, Is.InRange(0f, 1f));
+                    Assert.That(scrub, Is.GreaterThanOrEqualTo(lastScrub), "the clip runs forward");
+                    lastScrub = scrub;
+                }
+                last = step;
+            }
+            CollectionAssert.AreEqual(new[] { TavernClipSchedule.SeatStep.SittingDown, TavernClipSchedule.SeatStep.Seated,
+                                              TavernClipSchedule.SeatStep.StandingUp }, order);
+            Assert.AreEqual(TavernClipSchedule.SeatStep.SittingDown, TavernClipSchedule.SeatStepAt(0d, window, true, true, sit, stand, out float first));
+            Assert.AreEqual(0f, first, "the sit-down starts on its first frame the instant she arrives");
+        }
+
+        /// <summary>No clip (a skin without it: length 0), or no walk in or out (she stays in the seat through a change of
+        /// block), is no step: today's snap into and out of the seated pose.</summary>
+        [Test]
+        public void WithoutTheClips_OrWithoutAWalk_SheSnapsAsBefore()
+        {
+            for (double since = 0d; since < 10d; since += 0.05d)
+            {
+                Assert.AreEqual(TavernClipSchedule.SeatStep.Seated, TavernClipSchedule.SeatStepAt(since, 10d - since, true, true, 0f, 0f, out _));
+                Assert.AreEqual(TavernClipSchedule.SeatStep.Seated, TavernClipSchedule.SeatStepAt(since, 10d - since, false, false, 1.2f, 1.2f, out _));
+            }
+            Assert.AreEqual(TavernClipSchedule.SeatStep.StandingUp, TavernClipSchedule.SeatStepAt(0.1d, 0.5d, false, true, 1.2f, 1.2f, out _),
+                            "she stayed put into this block but walks off out of it");
+            Assert.AreEqual(TavernClipSchedule.SeatStep.Seated, TavernClipSchedule.SeatStepAt(-0.1d, 30d, true, true, 1.2f, 1.2f, out _),
+                            "still walking: not yet");
         }
     }
 }

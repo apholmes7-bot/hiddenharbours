@@ -328,7 +328,18 @@ namespace HiddenHarbours.World
         {
             get
             {
-                if (TrySeated(out NpcSeatedActivityDef seated)) return seated.SeatLiftPx;
+                if (TrySeated(out NpcSeatedActivityDef seated))
+                {
+                    // Getting in or out of the seat: the lift comes on as she sinks and goes as she rises, so her feet
+                    // are on the ground while she stands and the seated pose lands on the seat.
+                    CharacterVisualDef visual = _character != null ? _character.Visual : null;
+                    switch (SeatStepNow(seated, visual != null ? visual.Skin : null, out _, out float scrub))
+                    {
+                        case TavernClipSchedule.SeatStep.SittingDown: return seated.SeatLiftPx * scrub;
+                        case TavernClipSchedule.SeatStep.StandingUp: return seated.SeatLiftPx * (1f - scrub);
+                        default: return seated.SeatLiftPx;
+                    }
+                }
                 // A seated band part, while she plays it (talking, she stands at her stool).
                 return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
             }
@@ -377,11 +388,15 @@ namespace HiddenHarbours.World
             double flow = clock != null ? clock.FlowSeconds : double.NaN;
             var lengths = new TavernClipSchedule.SkinClipLengths(skin);
 
+            float hour = clock != null ? clock.HourOfDay : float.NaN;
             switch (doing)
             {
                 case NpcSeatedActivityDef seated when seated.DrawsOn(skin):
+                    // Into the seat as she arrives, out of it before she leaves (where her skin draws the clips).
+                    if (free && SeatStepNow(seated, skin, out stateKey, out scrub01) != TavernClipSchedule.SeatStep.Seated)
+                        return true;
                     if (free && seated.Rotation != null
-                        && seated.Rotation.TryAt(flow, _keyHash, in lengths, out stateKey, out scrub01, out heldProp))
+                        && TryRotation(seated.Rotation, flow, hour, in lengths, out stateKey, out scrub01, out heldProp))
                         return true;
                     stateKey = seated.PoseState;
                     scrub01 = seated.PoseScrub01;
@@ -389,7 +404,7 @@ namespace HiddenHarbours.World
                     return true;
                 case NpcStandingActivityDef standing:
                     return free && standing.Rotation != null
-                           && standing.Rotation.TryAt(flow, _keyHash, in lengths, out stateKey, out scrub01, out heldProp);
+                           && TryRotation(standing.Rotation, flow, hour, in lengths, out stateKey, out scrub01, out heldProp);
                 case NpcBarKeeperActivityDef keeper:
                     return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
                                                                     in lengths, out stateKey, out scrub01);
@@ -399,6 +414,56 @@ namespace HiddenHarbours.World
                 default:
                     return false;
             }
+        }
+
+        /// <summary>A station's turn of clips now: while its band plays (<see cref="NpcClipRotation.BandPlaysAt"/>) the
+        /// beat-locked choices are in the draw, on the band's phase from the venue's music clock (the figure clock while
+        /// none is heard), the same seam the players read. Pure function of the clocks and her key; allocation-free.</summary>
+        private bool TryRotation(NpcClipRotation rotation, double flow, float hour,
+                                 in TavernClipSchedule.SkinClipLengths lengths, out string stateKey, out float scrub01,
+                                 out HeldPropMeshDef heldProp)
+        {
+            bool band = rotation.BandPlaysAt(hour);
+            double phase = band ? rotation.Band.LoopPhase(MusicClocks.Current, flow) : 0d;
+            return rotation.TryAt(flow, _keyHash, in lengths, band, phase, out stateKey, out scrub01, out heldProp);
+        }
+
+        /// <summary>
+        /// Whether she is sitting down into <paramref name="seated"/> or standing up out of it now, and the clip and
+        /// scrub that show it (<see cref="TavernClipSchedule.SeatStepAt"/>): timed off her routine's window at the
+        /// station (when she arrived, when the next block sets her walking), and only while the pose is that block's,
+        /// she has stopped walking, and she is free. A clip her skin does not draw is no step. Pure function of the
+        /// routine's plan and the clock; allocation-free.
+        /// </summary>
+        public TavernClipSchedule.SeatStep SeatStepNow(NpcSeatedActivityDef seated, CharacterSkinDef skin,
+                                                       out string stateKey, out float scrub01)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            EnsureRoutine();
+            IGameClock clock = GameServices.Clock;
+            if (seated == null || skin == null || clock == null || _routine == null || !_routine.IsLiving
+                || _routine.IsAway || _routine.HoldPhase != ConversationHoldPhase.Idle)
+                return TavernClipSchedule.SeatStep.Seated;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null || plan.BlockCount == 0) return TavernClipSchedule.SeatStep.Seated;
+            RoutinePose pose = _routine.Pose;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            plan.StationWindowAt(clock.HourOfDay, secondsPerGameHour, out int block, out float since, out float until);
+            if (pose.Walking || block != pose.BlockIndex) return TavernClipSchedule.SeatStep.Seated;
+            var lengths = new TavernClipSchedule.SkinClipLengths(skin);
+            float sit = lengths.TryClip(seated.SitDownState, out float sitSeconds, out _) ? sitSeconds : 0f;
+            float stand = lengths.TryClip(seated.StandUpState, out float standSeconds, out _) ? standSeconds : 0f;
+            int next = (block + 1) % plan.BlockCount;
+            bool walkedIn = block < plan.RouteLengthMetres.Length && plan.RouteLengthMetres[block] > 0f;
+            bool walksOff = plan.BlockCount > 1 && next < plan.RouteLengthMetres.Length && plan.RouteLengthMetres[next] > 0f;
+            TavernClipSchedule.SeatStep step = TavernClipSchedule.SeatStepAt(
+                since * (double)secondsPerGameHour, until * (double)secondsPerGameHour, walkedIn, walksOff, sit, stand,
+                out scrub01);
+            stateKey = step == TavernClipSchedule.SeatStep.SittingDown ? seated.SitDownState
+                     : step == TavernClipSchedule.SeatStep.StandingUp ? seated.StandUpState
+                     : null;
+            return step;
         }
 
         /// <summary>This frame's angler answer, worked out once per frame and clock reading.</summary>
