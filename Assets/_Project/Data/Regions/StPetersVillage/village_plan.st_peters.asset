@@ -87,7 +87,7 @@ MonoBehaviour:
   - Name: "ginnyMark"
     Position: {x: 4.0, y: 11.0}
   - Name: "nedLetter"
-    Position: {x: 1.5, y: 1.5}
+    Position: {x: 2.5, y: 5.1}
   Footprints:
   - Id: "footprint.st_peters.school"
     LocalBounds: {x: -3.18, y: -2.453, z: 3.18, w: 2.452}

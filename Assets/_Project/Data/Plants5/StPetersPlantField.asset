@@ -10774,11 +10774,6 @@ MonoBehaviour:
     Species: 33
     Stage: 0
     Variant: 3
-  - Id: plant.stp_crossing_5_125
-    At: {x: -58.25, y: -8.83}
-    Species: 33
-    Stage: 1
-    Variant: 3
   - Id: plant.stp_crossing_5_126
     At: {x: -56.39, y: -8.96}
     Species: 45
@@ -10829,26 +10824,6 @@ MonoBehaviour:
     Species: 45
     Stage: 0
     Variant: 0
-  - Id: plant.stp_crossing_5_136
-    At: {x: -59.49, y: -7.62}
-    Species: 33
-    Stage: 1
-    Variant: 3
-  - Id: plant.stp_crossing_5_137
-    At: {x: -58.99, y: -7.91}
-    Species: 33
-    Stage: 1
-    Variant: 3
-  - Id: plant.stp_crossing_5_138
-    At: {x: -58.56, y: -7.64}
-    Species: 33
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_crossing_5_139
-    At: {x: -57.95, y: -7.93}
-    Species: 36
-    Stage: 0
-    Variant: 3
   - Id: plant.stp_crossing_5_140
     At: {x: -56.94, y: -7.7}
     Species: 33
@@ -10879,11 +10854,6 @@ MonoBehaviour:
     Species: 45
     Stage: 1
     Variant: 3
-  - Id: plant.stp_crossing_5_146
-    At: {x: -55.79, y: -7.16}
-    Species: 33
-    Stage: 1
-    Variant: 2
   - Id: plant.stp_crossing_5_147
     At: {x: -54.97, y: -7.41}
     Species: 15
@@ -10904,26 +10874,6 @@ MonoBehaviour:
     Species: 33
     Stage: 0
     Variant: 3
-  - Id: plant.stp_crossing_5_151
-    At: {x: -58.94, y: -6.54}
-    Species: 33
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_crossing_5_152
-    At: {x: -58.17, y: -6.59}
-    Species: 36
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_crossing_5_153
-    At: {x: -56.71, y: -6.39}
-    Species: 15
-    Stage: 0
-    Variant: 2
-  - Id: plant.stp_crossing_5_154
-    At: {x: -56.06, y: -6.47}
-    Species: 41
-    Stage: 0
-    Variant: 1
   - Id: plant.stp_crossing_5_155
     At: {x: -54.46, y: -6.48}
     Species: 33
@@ -10949,21 +10899,6 @@ MonoBehaviour:
     Species: 45
     Stage: 0
     Variant: 3
-  - Id: plant.stp_crossing_5_160
-    At: {x: -59.69, y: -5.83}
-    Species: 33
-    Stage: 0
-    Variant: 0
-  - Id: plant.stp_crossing_5_161
-    At: {x: -57.68, y: -6.26}
-    Species: 33
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_crossing_5_162
-    At: {x: -56.58, y: -5.88}
-    Species: 45
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_crossing_5_163
     At: {x: -48.59, y: -5.74}
     Species: 41
@@ -10974,16 +10909,6 @@ MonoBehaviour:
     Species: 45
     Stage: 1
     Variant: 1
-  - Id: plant.stp_crossing_5_165
-    At: {x: -59.26, y: -5.22}
-    Species: 33
-    Stage: 0
-    Variant: 1
-  - Id: plant.stp_crossing_5_166
-    At: {x: -57.43, y: -5.29}
-    Species: 36
-    Stage: 1
-    Variant: 3
   - Id: plant.stp_crossing_5_167
     At: {x: -54.11, y: -5.23}
     Species: 33
@@ -11014,21 +10939,6 @@ MonoBehaviour:
     Species: 45
     Stage: 0
     Variant: 1
-  - Id: plant.stp_crossing_5_173
-    At: {x: -58.76, y: -4.81}
-    Species: 33
-    Stage: 1
-    Variant: 3
-  - Id: plant.stp_crossing_5_174
-    At: {x: -58.37, y: -4.58}
-    Species: 33
-    Stage: 0
-    Variant: 1
-  - Id: plant.stp_crossing_5_175
-    At: {x: -57.68, y: -4.87}
-    Species: 33
-    Stage: 1
-    Variant: 3
   - Id: plant.stp_crossing_5_176
     At: {x: -55.64, y: -4.65}
     Species: 45
@@ -11049,11 +10959,6 @@ MonoBehaviour:
     Species: 45
     Stage: 0
     Variant: 3
-  - Id: plant.stp_crossing_5_180
-    At: {x: -59.8, y: -4.44}
-    Species: 33
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_crossing_5_181
     At: {x: -52.58, y: -4.33}
     Species: 45
@@ -11068,11 +10973,6 @@ MonoBehaviour:
     At: {x: -47.83, y: -4.35}
     Species: 45
     Stage: 1
-    Variant: 0
-  - Id: plant.stp_crossing_5_184
-    At: {x: -59.54, y: -3.58}
-    Species: 33
-    Stage: 0
     Variant: 0
   - Id: plant.stp_crossing_5_185
     At: {x: -54.58, y: -3.38}
@@ -11109,11 +11009,6 @@ MonoBehaviour:
     Species: 33
     Stage: 0
     Variant: 0
-  - Id: plant.stp_crossing_5_192
-    At: {x: -59.36, y: -3.22}
-    Species: 33
-    Stage: 0
-    Variant: 1
   - Id: plant.stp_crossing_5_193
     At: {x: -55.96, y: -2.84}
     Species: 45
@@ -11137,16 +11032,6 @@ MonoBehaviour:
   - Id: plant.stp_crossing_5_197
     At: {x: -52.05, y: -2.93}
     Species: 41
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_crossing_5_198
-    At: {x: -60, y: -2.24}
-    Species: 36
-    Stage: 0
-    Variant: 1
-  - Id: plant.stp_crossing_5_199
-    At: {x: -58.51, y: -2.15}
-    Species: 33
     Stage: 0
     Variant: 3
   - Id: plant.stp_crossing_5_200
@@ -11177,16 +11062,6 @@ MonoBehaviour:
   - Id: plant.stp_crossing_5_205
     At: {x: -46.62, y: -2.29}
     Species: 45
-    Stage: 0
-    Variant: 3
-  - Id: plant.stp_crossing_5_206
-    At: {x: -59.75, y: -1.54}
-    Species: 33
-    Stage: 1
-    Variant: 1
-  - Id: plant.stp_crossing_5_207
-    At: {x: -58.95, y: -1.63}
-    Species: 33
     Stage: 0
     Variant: 3
   - Id: plant.stp_crossing_5_208
@@ -12829,21 +12704,11 @@ MonoBehaviour:
     Species: 24
     Stage: 0
     Variant: 2
-  - Id: plant.stp_crossing_5_550
-    At: {x: -60.39, y: -1.93}
-    Species: 24
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_crossing_5_551
     At: {x: -62.91, y: -1.61}
     Species: 24
     Stage: 0
     Variant: 1
-  - Id: plant.stp_crossing_5_552
-    At: {x: -60.52, y: -1.39}
-    Species: 24
-    Stage: 0
-    Variant: 2
   - Id: plant.stp_crossing_5_553
     At: {x: -78.92, y: -0.97}
     Species: 24

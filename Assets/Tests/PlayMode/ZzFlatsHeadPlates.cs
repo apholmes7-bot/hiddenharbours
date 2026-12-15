@@ -69,8 +69,9 @@ namespace HiddenHarbours.Tests.PlayMode
         sealed class PlateSave : ISaveService
         {
             public SaveData Current { get; } = new SaveData();
-            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey;
-            public void SetFlag(string key, bool value) { }
+            readonly HashSet<string> _set = new HashSet<string> { ArrivalOpening.ArrivedFlagKey };
+            public bool GetFlag(string key) => _set.Contains(key);
+            public void SetFlag(string key, bool value) { if (value) _set.Add(key); else _set.Remove(key); }
             public void Save() { }
         }
 
@@ -137,7 +138,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(junior, "Junior is not in the village");
             GameObject barrel = GameObject.Find("WetBucketSpot");
             Assert.IsNotNull(barrel, "no seawater spot");
-            foreach (float hour in new[] { 10f, 15.5f })
+            foreach (float hour in new[] { 10f, 15.5f, 18.25f })
             {
                 double flow = (Day + hour / 24.0) * perDay;
                 yield return Still(clock, output, $"barhead-{Stamp(hour)}-{tag}", BarHead, flow, report);
@@ -161,6 +162,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Mark(report, "letter", letter.transform.position, terrain);
             Mark(report, "spawn", Spawn, terrain);
             report.Append($"  letter sprite {SpriteOf(letter)}, bubble anchor at {Fmt(it.BubbleAnchorWorld)}\n");
+            report.Append($"  paper in the box drawn {PaperDrawn(letter)}\n");
 
             // ---- the letter's bubble, open, with the player at the box ----------------------------------------
             Vector2 at = letter.transform.position;
@@ -182,6 +184,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
             // ---- the tavern, where the letter used to lie ------------------------------------------------------
             for (int i = 0; i < 40 && presenter.IsShowing; i++) { presenter.Advance(); yield return null; }
+            for (int i = 0; i < 10; i++) yield return null;
+            report.Append($"  after reading: bubble showing {presenter.IsShowing}, read_logbook {GameServices.Save.GetFlag(OnboardingFlags.ReadLogbookKey)}, paper drawn {PaperDrawn(letter)}\n");
+            yield return Still(clock, output, $"mailbox-read-0700-{tag}", at + new Vector2(0f, 1.5f), morning, report);
+            Put(player, Spawn);
+            yield return Still(clock, output, $"start-1930-{tag}", StartLook, (Day + 19.5 / 24.0) * perDay, report);
             Put(player, PlayerAway);
             yield return Still(clock, output, $"tavern-old-letter-1000-{tag}", OldLetter, (Day + 10.0 / 24.0) * perDay, report);
             Mark(report, "old letter (-2, 10.5)", OldLetter, terrain);
@@ -216,6 +223,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 r.canvas.sortingOrder = r.order;
             }
             _restored.Clear();
+        }
+
+        static string PaperDrawn(GameObject letter)
+        {
+            Transform paper = letter.transform.Find("Letter");
+            var sr = paper != null ? paper.GetComponent<SpriteRenderer>() : null;
+            return sr == null ? "-" : $"{sr.enabled} ({(sr.sprite != null ? sr.sprite.name : "-")}, order {sr.sortingOrder})";
         }
 
         static string SpriteOf(GameObject go)

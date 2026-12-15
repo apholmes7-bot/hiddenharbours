@@ -36,7 +36,9 @@ namespace HiddenHarbours.App.Editor
     /// checked, never written).</item>
     /// <item><b>mailbox</b>: <c>NedsLetter</c> takes the mailbox art at <see cref="StPetersBuilder.NedsLetterPos"/>,
     /// gains a <see cref="StPetersBuilder.MailboxBubbleAnchorName"/> child, and its <see cref="Interactable"/> hangs
-    /// the bubble there. Same object, same NpcDef; the world interactor already lists it (checked).</item>
+    /// the bubble there, and a <see cref="StPetersBuilder.MailboxLetterName"/> child: the letter in the box's door,
+    /// drawn while <c>read_logbook</c> is unset (<see cref="ShownWhileFlagUnset"/>). Same object, same NpcDef; the
+    /// world interactor already lists it (checked).</item>
     /// </list>
     /// </summary>
     public static partial class StPetersLayerRefresh
@@ -50,6 +52,7 @@ namespace HiddenHarbours.App.Editor
         const string WetBucketId = "fixture.st_peters.wet_bucket";
         const string WetBucketReach = "4";
         const string NedLetterNpcPath = "Assets/_Project/Data/NPCs/NedLetter.asset";
+        const string ShownWhileFlagUnsetScript = "Assets/_Project/Code/World/ShownWhileFlagUnset.cs";
 
         /// <summary>One named part of the step: its name and its planner (scene in, sealed patches out).</summary>
         static readonly (string Part, Func<SceneYaml, IEnumerable<LayerPatch>> Plan)[] FlatsHeadParts =
@@ -147,11 +150,19 @@ namespace HiddenHarbours.App.Editor
                 if (there != null && !(there.ClassId == GameObjectClass || there.ClassId == TransformClass))
                     throw new Refusal($"{FlatsHeadStep}: &{id} is taken by another document.");
             }
+            string L = "NedsLetter/" + StPetersBuilder.MailboxLetterName + "/";
+            long paperGo = FlatsHeadId(L + "GameObject"), paperTr = FlatsHeadId(L + "Transform");
+            long paperSr = FlatsHeadId(L + "SpriteRenderer"), paperShow = FlatsHeadId(L + "ShownWhileFlagUnset");
+            foreach ((long id, int cls) in new[] { (paperGo, GameObjectClass), (paperTr, TransformClass), (paperSr, SpriteRendererClass), (paperShow, MonoBehaviourClass) })
+            {
+                Doc there = scene.Get(id);
+                if (there != null && there.ClassId != cls) throw new Refusal($"{FlatsHeadStep}: &{id} is taken by another document.");
+            }
             List<long> children = tr.FieldRefs("m_Children");
-            if (children.Any(c => c != anchorTr))
+            if (children.Any(c => c != anchorTr && c != paperTr))
                 throw new Refusal($"{FlatsHeadStep}: NedsLetter has children the step does not know.");
 
-            Dress(patch, scene, go, StPetersBuilder.NedsLetterPos, box, "the mailbox", new List<long> { anchorTr });
+            Dress(patch, scene, go, StPetersBuilder.NedsLetterPos, box, "the mailbox", new List<long> { anchorTr, paperTr });
             patch.Edit(interactable, SetField(interactable.Text, "_bubbleAnchor", $"{{fileID: {anchorTr.ToString(CultureInfo.InvariantCulture)}}}"),
                        "NedsLetter's bubble hangs from the box");
             string id1 = anchorGo.ToString(CultureInfo.InvariantCulture), id2 = anchorTr.ToString(CultureInfo.InvariantCulture);
@@ -171,6 +182,54 @@ namespace HiddenHarbours.App.Editor
                 $"  m_Father: {{fileID: {tr.FileId.ToString(CultureInfo.InvariantCulture)}}}",
                 "  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}"),
                 "the letter's bubble anchor transform");
+
+            // The letter in the box's door: its own child, drawn one order in front of the box, shown while unread.
+            Sprite paper = StPetersBuilder.LoadSubSprite(StPetersBuilder.MailboxLetterSheet, null)
+                           ?? throw new Refusal($"{FlatsHeadStep}: no single sprite in {StPetersBuilder.MailboxLetterSheet}.");
+            if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(paper, out string paperGuid, out long paperLocal))
+                throw new Refusal($"{FlatsHeadStep}: {paper.name} has no asset reference.");
+            string showGuid = AssetDatabase.AssetPathToGUID(ShownWhileFlagUnsetScript);
+            if (string.IsNullOrEmpty(showGuid)) throw new Refusal($"{FlatsHeadStep}: no script at {ShownWhileFlagUnsetScript}.");
+            Doc boxSr = comps.Single(d => d.ClassId == SpriteRendererClass);
+            Doc boxSorter = comps.Single(d => d.IsScript(typeof(YSortSprite).FullName));
+            int paperOrder = SortingOrderFor(boxSorter, StPetersBuilder.NedsLetterPos.y) + StPetersBuilder.MailboxLetterOrderAboveBox;
+            string g = paperGo.ToString(CultureInfo.InvariantCulture), ptr = paperTr.ToString(CultureInfo.InvariantCulture);
+            string psr = paperSr.ToString(CultureInfo.InvariantCulture), pshow = paperShow.ToString(CultureInfo.InvariantCulture);
+            FlatsHeadPut(patch, scene, string.Join("\n",
+                $"--- !u!1 &{g}", "GameObject:", "  m_ObjectHideFlags: 0", "  m_CorrespondingSourceObject: {fileID: 0}",
+                "  m_PrefabInstance: {fileID: 0}", "  m_PrefabAsset: {fileID: 0}", "  serializedVersion: 6", "  m_Component:",
+                $"  - component: {{fileID: {ptr}}}", $"  - component: {{fileID: {psr}}}", $"  - component: {{fileID: {pshow}}}",
+                "  m_Layer: 0", "  m_Name: " + Plain(StPetersBuilder.MailboxLetterName), "  m_TagString: Untagged",
+                "  m_Icon: {fileID: 0}", "  m_NavMeshLayer: 0", "  m_StaticEditorFlags: 0", "  m_IsActive: 1"),
+                "the letter in the box");
+            FlatsHeadPut(patch, scene, string.Join("\n",
+                $"--- !u!4 &{ptr}", "Transform:", "  m_ObjectHideFlags: 0", "  m_CorrespondingSourceObject: {fileID: 0}",
+                "  m_PrefabInstance: {fileID: 0}", "  m_PrefabAsset: {fileID: 0}", $"  m_GameObject: {{fileID: {g}}}",
+                "  serializedVersion: 2", "  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}",
+                "  m_LocalPosition: " + Vec3Yaml(StPetersBuilder.MailboxLetterOffset.x, StPetersBuilder.MailboxLetterOffset.y, StPetersBuilder.MailboxLetterOffset.z),
+                "  m_LocalScale: {x: 1, y: 1, z: 1}", "  m_ConstrainProportionsScale: 0", "  m_Children: []",
+                $"  m_Father: {{fileID: {tr.FileId.ToString(CultureInfo.InvariantCulture)}}}",
+                "  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}"),
+                "the letter's transform");
+            // The box's own renderer, re-headed: same material, layer and flags, the letter's sprite, size and order.
+            Vector2 paperSize = paper.rect.size / paper.pixelsPerUnit;
+            var srLines = boxSr.Text.Split('\n').ToList();
+            srLines[0] = $"--- !u!212 &{psr}";
+            string srText = string.Join("\n", srLines);
+            srText = SetField(srText, "m_GameObject", $"{{fileID: {g}}}");
+            srText = SetField(srText, "m_Sprite", $"{{fileID: {paperLocal.ToString(CultureInfo.InvariantCulture)}, guid: {paperGuid}, type: 3}}");
+            srText = SetField(srText, "m_Color", "{r: 1, g: 1, b: 1, a: 1}");
+            srText = SetField(srText, "m_Size", $"{{x: {F(paperSize.x)}, y: {F(paperSize.y)}}}");
+            srText = SetField(srText, "m_SortingOrder", Int(paperOrder));
+            srText = SetField(srText, "m_Enabled", "1");
+            FlatsHeadPut(patch, scene, srText, "the letter's sprite");
+            FlatsHeadPut(patch, scene, string.Join("\n",
+                $"--- !u!114 &{pshow}", "MonoBehaviour:", "  m_ObjectHideFlags: 0", "  m_CorrespondingSourceObject: {fileID: 0}",
+                "  m_PrefabInstance: {fileID: 0}", "  m_PrefabAsset: {fileID: 0}", $"  m_GameObject: {{fileID: {g}}}",
+                "  m_Enabled: 1", "  m_EditorHideFlags: 0", $"  m_Script: {{fileID: 11500000, guid: {showGuid}, type: 3}}",
+                "  m_Name: ", "  m_EditorClassIdentifier: HiddenHarbours.World::" + typeof(ShownWhileFlagUnset).FullName,
+                "  _flag: " + Plain(OnboardingFlags.ReadLogbookKey), $"  _renderer: {{fileID: {psr}}}"),
+                "the letter shows until it is read");
             return patch.Seal(scene);
         }
 
@@ -317,7 +376,7 @@ namespace HiddenHarbours.App.Editor
         public static string DescribeFlatsHead() =>
             $"  Junior's spot (flats head) {At(StPetersRoutines.JuniorSpot)}; lookout {At(StPetersRoutines.FlatsLookout)}\n" +
             $"  barrel (WetBucketSpot) {At(StPetersBuilder.WetBucketPos)}, {F(Vector2.Distance(StPetersBuilder.WetBucketPos, StPetersRoutines.JuniorSpot))} m from Junior\n" +
-            $"  mailbox (NedsLetter) {At(StPetersBuilder.NedsLetterPos)}, {F(Vector2.Distance(StPetersBuilder.NedsLetterPos, StPetersBuilder.StartSpawnPos))} m from the spawn; bubble anchor {F(StPetersBuilder.MailboxBubbleAnchorHeight)} m up\n";
+            $"  mailbox (NedsLetter) {At(StPetersBuilder.NedsLetterPos)}, {F(Vector2.Distance(StPetersBuilder.NedsLetterPos, StPetersBuilder.StartSpawnPos))} m from the spawn; bubble anchor {F(StPetersBuilder.MailboxBubbleAnchorHeight)} m up; the letter at {At(StPetersBuilder.MailboxLetterOffset)} on the box until read\n";
     }
 }
 #endif

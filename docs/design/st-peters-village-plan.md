@@ -79,7 +79,7 @@
 | the post office | (15, 43), the scene's `IslandShops/postOffice` (`StPetersShops.cs:98`) | moves 7.4 |
 | the cannery, 12 m round | (170, 16) | unchanged |
 | Ginny's camper and freezer | (84, 42) and (78, 24) | unchanged |
-| the hearth and the start spawn | (0, 14) and (5, 0) | unchanged, as are the green (2.5, 7) and Ginny's mark (4, 11) (`StPetersBuilder.cs:685-715`). Ned's letter was (−2, 10.5), inside the tavern's footprint; since 2026-12-15 it waits in a mailbox at (1.5, 1.5) by the spawn, and the plan's `nedLetter` fixed point follows it |
+| the hearth and the start spawn | (0, 14) and (5, 0) | unchanged, as are the green (2.5, 7) and Ginny's mark (4, 11) (`StPetersBuilder.cs:685-715`). Ned's letter was (−2, 10.5), inside the tavern's footprint; since 2026-12-15 it waits in a mailbox at (2.5, 5.1), beside the road nearest the spawn, and the plan's `nedLetter` fixed point follows it |
 | the wet bucket | (−59, 0) | moved 2026-12-15: Junior's barrel at (−58, −5.75), beside his spot on the bar head's sand (−59.5, −3) |
 | the roads, 3 m each side | the slip road and the bar-head road (`StPetersStarterSplat.cs:215-372`) | unchanged; every footprint and yard keeps 3.75 m from them (the least: 3.80 m (`red_saltbox`'s yard)) |
 | the yards, each outline + 3 m | the 153 placed objects under `Yards` | the village's yards are redrawn (§5); Ginny's and the camper's are unchanged |
