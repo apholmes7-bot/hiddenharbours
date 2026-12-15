@@ -20,7 +20,7 @@ namespace HiddenHarbours.World
     /// the building shows only while someone is inside. Looks at the clock every
     /// <see cref="TavernDef.CheckRealSeconds"/>; nothing is saved (rule 5).</para>
     /// </summary>
-    public sealed class TavernLamps : MonoBehaviour, IMusicVenue
+    public sealed class TavernLamps : MonoBehaviour, IMusicVenue, IKeepsOwnLampHours
     {
         [SerializeField] private TavernDef _def;
         [Tooltip("What is switched on while the lamps are lit: each lamp's lit picture and its glow.")]

@@ -101,7 +101,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(stove.gameObject),
                         Is.EqualTo(InteriorFixturePlacement.PrefabFor(RoomFixturePlan.Kind.Stove)), "the kit's Stove, no new art");
             Transform shelf = ground.Cast<Transform>().Single(t => t.name == "tool shelf");
-            Assert.That(shelf.localPosition.x, Is.EqualTo(StPetersTavern.ToolShelfX).Within(1e-4f), "the tool shelf moved east for it");
+            Assert.That(Vector2.Distance(shelf.localPosition, StPetersTavern.ToolShelfOffset), Is.LessThan(1e-4f),
+                        "the tool shelf stands where the placement pass put it, in the south-east corner clear of the stove");
+            Assert.DoesNotThrow(() => StPetersTavern.CheckTheShelf());
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             try
             {

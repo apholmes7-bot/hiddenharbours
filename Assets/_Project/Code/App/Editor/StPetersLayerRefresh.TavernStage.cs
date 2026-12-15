@@ -31,6 +31,14 @@ namespace HiddenHarbours.App.Editor
     /// The rows are the ones every tavern step writes (<see cref="PlanTavernRoutines"/>); any other row, or the lane
     /// table, coming out different is refused.</para>
     ///
+    /// <para><b>The placement pass</b> (the same step): the stage's west player 0.3 m east, clear of the hearth's
+    /// chimney, the band evenly spaced (<see cref="StPetersTavern.StagePlayerX"/>; the stage stools move with it); the
+    /// tool shelf off the stair's top and clear of its foot landing, into the backroom's south-east corner, its back
+    /// on the front wall
+    /// (<see cref="TavernStagePlacedPieces"/>, refused unless <see cref="StPetersTavern.CheckTheShelf"/> passes); and
+    /// the three table seats' rows moved to where the sitters' feet are, ahead of their stools
+    /// (<see cref="StPetersTavern.SeatBehindFeetMetres"/>), with ways that come down beside the table to the stool.</para>
+    ///
     /// <para>A second run on what the first wrote changes nothing.</para>
     /// </summary>
     public static partial class StPetersLayerRefresh
@@ -47,6 +55,10 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The tavern's own pieces the step moves to where <see cref="StPetersTavern.Furniture"/> says.</summary>
         public static readonly string[] TavernStageMovedPieces =
             { "round table by the door", "door table stool west", "door table stool east" };
+
+        /// <summary>The tavern's own pieces the step stands where AND as <see cref="StPetersTavern.Furniture"/> says,
+        /// turned to its facing (the placement pass: the tool shelf off the stair's top and its foot, into the south-east corner).</summary>
+        public static readonly string[] TavernStagePlacedPieces = { "tool shelf" };
 
         /// <summary>The room's own stool every stage stool is a copy of.</summary>
         public const string TavernStageStoolTemplate = "bar stool west";
@@ -129,6 +141,14 @@ namespace HiddenHarbours.App.Editor
                     log.Append($"{TavernStageLog}   {(moved ? "Moved" : "Unchanged"),-9} the tavern's own {name}\n");
                     if (moved) n++;
                 }
+                foreach (string name in TavernStagePlacedPieces)
+                {
+                    bool placed = StPetersTavern.PlaceOwnPiece(ground, name, apply);
+                    StPetersTavern.Piece p = StPetersTavern.Furniture.Single(x => x.Name == name);
+                    log.Append($"{TavernStageLog}   {(placed ? "Placed" : "Unchanged"),-9} the tavern's own {name} at " +
+                               $"{p.Offset.x:0.###}, {p.Offset.y:0.###} facing {p.Facing}\n");
+                    if (placed) n++;
+                }
                 foreach (string name in StPetersTavern.StageStoolNames)
                 {
                     string change = StandStageStool(ground, name, apply);
@@ -186,8 +206,9 @@ namespace HiddenHarbours.App.Editor
                         throw new Refusal($"{ScenePath} is open. Close it before applying text patches.");
             string stageCheck = StPetersTavern.CheckTheStage(StPetersTavern.LoadBand());
             string stoveCheck = StPetersTavern.CheckTheStove();
+            string shelfCheck = StPetersTavern.CheckTheShelf();
             var log = new StringBuilder();
-            log.Append($"{TavernStageLog} {(apply ? "Apply" : "Dry run")} ({stageCheck}; {stoveCheck}):\n");
+            log.Append($"{TavernStageLog} {(apply ? "Apply" : "Dry run")} ({stageCheck}; {stoveCheck}; {shelfCheck}):\n");
             log.Append($"{TavernStageLog} the prefab {StPetersTavern.PrefabPath}:\n");
             int prefabWrites = RunTavernStagePrefab(apply, log);
             if (apply && prefabWrites > 0)

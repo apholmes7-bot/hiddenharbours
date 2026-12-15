@@ -131,8 +131,20 @@ namespace HiddenHarbours.Art
                  "than this keeps it.")]
         [Range(0f, 1f)] [SerializeField] private float _lampsOnDarkness = DefaultLampsOnDarkness;
 
+        [Tooltip("How much of the lamp band each fixed lamp and lit window spreads its own switch-on across. " +
+                 "0 = every light comes on together on the one ramp (the old look); 1 = each light takes its own " +
+                 "turn anywhere in the band, so the village lights up piece by piece at dusk and goes out piece " +
+                 "by piece at dawn. Each light's turn is a fixed hash of where it is and the world seed: the same " +
+                 "every evening, every run, every machine. Boat lamps, the headlamp and signs keep their own rules.")]
+        [Range(0f, 1f)] [SerializeField] private float _lampStaggerShare = DefaultLampStaggerShare;
+        [Tooltip("How long ONE staggered light takes to fade in, as frame darkness (the band above runs about " +
+                 "0.04 darkness per 10 game minutes at dusk, so 0.05 is roughly a 12-minute fade). Wider = softer.")]
+        [Range(0f, 1f)] [SerializeField] private float _lampStaggerFade = DefaultLampStaggerFade;
+
         public const float DefaultLampsOffDarkness = 0.40f;
         public const float DefaultLampsOnDarkness = 0.60f;
+        public const float DefaultLampStaggerShare = 1f;
+        public const float DefaultLampStaggerFade = 0.05f;
 
         // ---- read-only accessors (the controller + DayNightMath read these) ----
         public float WarmKeyBeforeSunsetHours => _warmKeyBeforeSunsetHours;
@@ -153,6 +165,8 @@ namespace HiddenHarbours.Art
         public float MoonlightLiftMax => _moonlightLiftMax;
         public float LampsOffDarkness => _lampsOffDarkness;
         public float LampsOnDarkness => _lampsOnDarkness;
+        public float LampStaggerShare => _lampStaggerShare;
+        public float LampStaggerFade => _lampStaggerFade;
 
         /// <summary>
         /// Author the shipped defaults onto a fresh asset (called from <see cref="Reset"/> in the editor and
@@ -217,6 +231,8 @@ namespace HiddenHarbours.Art
             _moonlightLiftMax = 0.45f;
             _lampsOffDarkness = DefaultLampsOffDarkness;
             _lampsOnDarkness = DefaultLampsOnDarkness;
+            _lampStaggerShare = DefaultLampStaggerShare;
+            _lampStaggerFade = DefaultLampStaggerFade;
         }
 
         /// <summary>

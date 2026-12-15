@@ -52,6 +52,9 @@ namespace HiddenHarbours.Art
         // The shared lamp band (x = darkness at/below which every gated lamp is off, y = darkness from which
         // it may be full; z/w unused). Every HLSL copy of the night gate reads it; 0 = no band (the old gate).
         private static readonly int IdLampGate = Shader.PropertyToID("_HHLampGate");
+        // The dusk stagger (x share, y fade, z the world seed's turn, w 1 when published): each fixed lamp and lit
+        // window takes its own place in the lamp band. Unset (0s) = the old shared ramp exactly.
+        private static readonly int IdLampStagger = Shader.PropertyToID("_HHLampStagger");
 
         private const string ProfileResourcePath = "DayNightProfile"; // Resources/DayNightProfile.asset (optional)
         private const string OverlayMaterialPath = "DayNight";        // Resources/DayNight.mat (the multiply overlay)
@@ -139,6 +142,8 @@ namespace HiddenHarbours.Art
             UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
             LightMath.SetLampBand(0f, 0f);
             Shader.SetGlobalVector(IdLampGate, Vector4.zero);
+            LightMath.SetLampStagger(0f, 0f, 0f);
+            Shader.SetGlobalVector(IdLampStagger, Vector4.zero);
         }
 
         private void Update()
@@ -224,6 +229,15 @@ namespace HiddenHarbours.Art
             float lampsOn  = _profile != null ? _profile.LampsOnDarkness : DayNightProfile.DefaultLampsOnDarkness;
             LightMath.SetLampBand(lampsOff, lampsOn);
             Shader.SetGlobalVector(IdLampGate, new Vector4(lampsOff, lampsOn, 0f, 0f));
+
+            // The dusk stagger: every fixed lamp and lit window takes its own turn inside that band, so the
+            // village lights up piece by piece. The seed's turn is a pure function of the world seed (rule 5).
+            float share = _profile != null ? _profile.LampStaggerShare : DayNightProfile.DefaultLampStaggerShare;
+            float fade  = _profile != null ? _profile.LampStaggerFade : DayNightProfile.DefaultLampStaggerFade;
+            int worldSeed = env != null ? env.WorldSeed : 0;
+            float seedTurn = LightMath.StaggerSeedPhase(worldSeed);
+            LightMath.SetLampStagger(share, fade, seedTurn);
+            Shader.SetGlobalVector(IdLampStagger, new Vector4(LightMath.StaggerShare, LightMath.StaggerFade, seedTurn, 1f));
 
             // --- colour the overlay (belt-and-braces: the material reads the global, but we also push the
             //     colour via a property block so it is correct even on the shared default material) ---

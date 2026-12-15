@@ -112,6 +112,13 @@ Shader "HiddenHarbours/LitSprite"
         // EmitterSourceGains; every other house leaves them at 1 and glows by the dark alone, as before.
         [HideInInspector] _EmitSourceGainLo ("Glow per source 0-3", Vector) = (1, 1, 1, 1)
         [HideInInspector] _EmitSourceGainHi ("Glow per source 4-7", Vector) = (1, 1, 1, 1)
+        // The dusk stagger: each source's own phase (written per renderer by SpriteLightBinding from where the
+        // building stands), so a street's windows light one by one. Off (0) = the one shared ramp. A building
+        // that keeps its own hours (EmitterSourceGains) marks itself and keeps the shared ramp.
+        [HideInInspector] _EmitStaggerLo ("Dusk phase per source 0-3", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _EmitStaggerHi ("Dusk phase per source 4-7", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _EmitStaggerOn ("Dusk stagger on", Float) = 0
+        [HideInInspector] _EmitOwnHours ("Keeps its own hours", Float) = 0
         // The stencil bit a BUILDING marks where it draws, so the lamp pools (a light on the GROUND) skip its
         // walls and roof. 0 = marks nothing, which is every material that does not set it: the default draws
         // exactly as before. The pool material reads the same bit (LampPool.mat).

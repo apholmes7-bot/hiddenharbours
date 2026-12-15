@@ -271,7 +271,11 @@ float3 SpriteLitDecorResponse(float2 uv, float2 rootWS, SpriteLitDecorParams p)
     float  _EmitGateSoftness; \
     float  _EmitGateNoCycle; \
     float4 _EmitSourceGainLo; \
-    float4 _EmitSourceGainHi;
+    float4 _EmitSourceGainHi; \
+    float4 _EmitStaggerLo; \
+    float4 _EmitStaggerHi; \
+    float  _EmitStaggerOn; \
+    float  _EmitOwnHours;
 
 struct SpriteLitDecorEmitParams
 {
@@ -282,6 +286,9 @@ struct SpriteLitDecorEmitParams
     float  gateNoCycle;
     float4 sourceGainLo;   // the glow per light source, 0..3 (EmitterSourceGains)
     float4 sourceGainHi;   // ... and 4..7
+    float4 staggerLo;      // each source's own dusk phase, 0..3 (LightMath.StaggerKeyPhase of the window key)
+    float4 staggerHi;      // ... and 4..7
+    float  staggered;      // 1 = this building's windows take their own turns; 0 = the one shared ramp
 };
 
 #define SPRITE_LIT_DECOR_EMIT_PARAMS(e) \
@@ -292,7 +299,10 @@ struct SpriteLitDecorEmitParams
     e.gateSoftness  = _EmitGateSoftness; \
     e.gateNoCycle   = _EmitGateNoCycle; \
     e.sourceGainLo  = _EmitSourceGainLo; \
-    e.sourceGainHi  = _EmitSourceGainHi;
+    e.sourceGainHi  = _EmitSourceGainHi; \
+    e.staggerLo     = _EmitStaggerLo; \
+    e.staggerHi     = _EmitStaggerHi; \
+    e.staggered     = (_EmitStaggerOn > 0.5 && _EmitOwnHours < 0.5) ? 1.0 : 0.0;
 
 // GLOWING GLASS on a house window (GlassLook, published as globals so every house reads one look):
 // _HHWindowGlassA = (on, head level, sill level, centre lift), _HHWindowGlassB = (probe texels, bands),
@@ -358,13 +368,27 @@ float WindowGlassLevel(float2 uv, out float id)
     return level;
 }
 
+// THE GATE OF ONE EMITTER TEXEL. Unstaggered (no phases bound, or a building that keeps hours of its own and
+// says so through EmitterSourceGains) it is the shared gate exactly. Staggered, the texel's SOURCE (its room)
+// picks its own phase, so the rooms of one house, and the houses of a street, light at their own moments.
+float SpriteLitDecorEmitGate(float texel, SpriteLitDecorEmitParams e)
+{
+    if (e.staggered < 0.5)
+        return SpriteLightNightGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle);
+    float source = SpriteLightEmitSource(texel);
+    float4 pick = source < 3.5 ? e.staggerLo : e.staggerHi;
+    float lane = source < 3.5 ? source : source - 4.0;
+    float keyPhase = dot(pick, float4(lane < 0.5, abs(lane - 1.0) < 0.5, abs(lane - 2.0) < 0.5, lane > 2.5));
+    return SpriteLightStaggeredGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle, keyPhase);
+}
+
 // Returns the ADDITIVE rgb of the glow, already compensated for the day/night overlay, because a lit
 // window must survive the night exactly as the boat lamp does (HDR stays ON). Sampled at the ALBEDO's
 // uv, like every other sheet: the emitter sheet is baked at the albedo's dimensions and cell layout.
 float3 SpriteLitDecorEmit(float2 uv, SpriteLitDecorEmitParams e)
 {
     float texel = SAMPLE_TEXTURE2D(_LightEmit, sampler_LightEmit, uv).r;
-    float gate = SpriteLightNightGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle);
+    float gate = SpriteLitDecorEmitGate(texel, e);
     float3 glow = e.color * (max(0.0, e.strength) * SpriteLightEmit(texel, gate));
     return SpriteLightCompensateForDayNight(glow, _DayNightTint.rgb);
 }
@@ -390,7 +414,7 @@ float3 WindowGlassShape(float2 uv, SpriteLitDecorEmitParams e)
 {
     if (_HHWindowGlassA.x < 0.5) return float3(1.0, 1.0, 1.0);
     float texel = SAMPLE_TEXTURE2D(_LightEmit, sampler_LightEmit, uv).r;
-    float gate = SpriteLightNightGate(_DayNightTint.rgb, e.gateThreshold, e.gateSoftness, e.gateNoCycle);
+    float gate = SpriteLitDecorEmitGate(texel, e);
     if (texel <= 0.5 / 255.0 || gate <= 0.0) return float3(1.0, 1.0, 1.0);
     float id;
     float level = WindowGlassLevel(uv, id);

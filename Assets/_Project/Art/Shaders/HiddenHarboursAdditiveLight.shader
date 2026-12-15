@@ -79,6 +79,8 @@ Shader "HiddenHarbours/AdditiveLight"
         _GateThreshold      ("Gate darkness threshold (0..1)", Range(0, 1)) = 0.12
         _GateSoftness       ("Gate fade band (0..1)", Range(0, 1)) = 0.35
         _GateFallback       ("Show when no cycle (0..1)", Range(0, 1)) = 1
+        // The dusk stagger, per light (SceneLight writes it): x this light's own 0..1 turn, y 1 when it takes one.
+        [HideInInspector] _GateStagger ("Dusk turn (phase, on)", Vector) = (0, 0, 0, 0)
 
         [Header(Geometry set by the component)]
         _LampPos            ("Lamp position in quad space (xy in minus1..1)", Vector) = (0, -1, 0, 0)
@@ -129,6 +131,10 @@ Shader "HiddenHarbours/AdditiveLight"
             #define HH_LAMP_GATE_DECLARED
             float4 _HHLampGate;   // the shared lamp band (x off-darkness, y on-darkness); global
             #endif
+            #ifndef HH_LAMP_STAGGER_DECLARED
+            #define HH_LAMP_STAGGER_DECLARED
+            float4 _HHLampStagger; // the dusk stagger (x share, y fade, z the world seed's turn); global
+            #endif
 
             // The streak's masks, all published globals (read-only here). WATER = the published seabed
             // below the published sea level (SeabedGlobals, WaterSurface), the same decode the foam
@@ -152,6 +158,7 @@ Shader "HiddenHarbours/AdditiveLight"
                 float  _GateThreshold;
                 float  _GateSoftness;
                 float  _GateFallback;
+                float4 _GateStagger;
                 float4 _LampPos;
                 float  _Throw;
                 float  _CoreRadius;
@@ -227,6 +234,19 @@ Shader "HiddenHarbours/AdditiveLight"
                 float lo = max(saturate(_GateThreshold), saturate(_HHLampGate.x));
                 float hi = max(saturate(_GateThreshold + max(_GateSoftness, 1e-4)), saturate(_HHLampGate.y));
                 hi = max(hi, lo + 1e-4);
+                // THE DUSK STAGGER (LightMath.StaggeredNightGate): a fixed lamp takes its own turn inside the
+                // band, so a village lights up piece by piece. Off (_GateStagger.y 0, or no share published) =
+                // the band itself, the old gate exactly.
+                if (_GateStagger.y > 0.5)
+                {
+                    // LightMath.StaggeredBandEnd: a ramp past the band's end is brought in to end there.
+                    if (lo < saturate(_HHLampGate.y)) hi = lerp(hi, min(hi, saturate(_HHLampGate.y)), saturate(_HHLampStagger.x));
+                    float phase = frac(_GateStagger.x + _HHLampStagger.z);
+                    float w = max(hi - lo, 0.0);
+                    float fw = lerp(w, min(max(_HHLampStagger.y, 1e-4), w), saturate(_HHLampStagger.x));
+                    lo = lo + saturate(phase) * (w - fw);
+                    hi = lo + max(fw, 1e-4);
+                }
                 float gated = smoothstep(lo, hi, darkness);
                 // No cycle => fall back to _GateFallback (default 1 = show).
                 return lerp(saturate(_GateFallback), gated, cycleActive);

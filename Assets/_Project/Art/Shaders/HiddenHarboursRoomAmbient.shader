@@ -23,6 +23,21 @@ Shader "HiddenHarbours/RoomAmbient"
         ZWrite Off
         ZTest Always
 
+        // THE ROOF. Every pixel this draws claims the sun shade's one-shade-per-pixel stencil (ref 1 in the low
+        // seven bits, the value every sun-shade material tests NotEqual against; SpriteShadow's header), and it
+        // draws in the rung under the sun shade, so no sun shade lands on the room afterwards: the roof is over
+        // it even while the cutaway hides the roof. RoomRoofShade draws the shown room's sheet with this at
+        // factor 1 (a multiply by one: the colour is untouched) for exactly that. The top bit (the lamp pool's
+        // roof mask) is neither read nor written.
+        Stencil
+        {
+            Ref 1
+            ReadMask 127
+            WriteMask 127
+            Comp Always
+            Pass Replace
+        }
+
         Pass
         {
             Tags { "LightMode" = "Universal2D" }

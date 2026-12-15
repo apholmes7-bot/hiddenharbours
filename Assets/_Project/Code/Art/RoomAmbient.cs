@@ -125,8 +125,7 @@ namespace HiddenHarbours.Art
                 SceneLight light = lights[i];
                 if (light == null || !light.Indoor || !light.isActiveAndEnabled || light.Intensity <= 0f) continue;
                 if (!Contains2D(bounds, light.WorldOrigin)) continue;
-                float gate = LightMath.NightGateWithFallback(tintLuminance, light.GateThreshold, light.GateSoftness,
-                                                             cycleActive, light.GateFallback);
+                float gate = light.NightGateNow(tintLuminance, cycleActive);
                 if (gate > lit) lit = gate;
             }
             return Mathf.Clamp01(lit);
@@ -254,7 +253,7 @@ namespace HiddenHarbours.Art
             return true;
         }
 
-        private static Material SharedMaterial()
+        internal static Material SharedMaterial()
         {
             if (s_Material != null) return s_Material;
             s_Material = Resources.Load<Material>(MaterialPath);
@@ -264,7 +263,7 @@ namespace HiddenHarbours.Art
             return s_Material;
         }
 
-        private static LampShadowProfile Profile()
+        internal static LampShadowProfile Profile()
         {
             if (s_Profile != null) return s_Profile;
             s_Profile = Resources.Load<LampShadowProfile>(ProfileResourcePath);

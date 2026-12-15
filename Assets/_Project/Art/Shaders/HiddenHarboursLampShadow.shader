@@ -42,8 +42,8 @@ Shader "HiddenHarbours/LampShadow"
     {
         [PerRendererData] _MainTex ("Silhouette sheet (the caster sprite; unused for a hull)", 2D) = "white" {}
         _ShadowColor  ("Shadow colour (rgb = fully shadowed tint, a = alpha)", Color) = (0.04, 0.05, 0.10, 0)
-        _ShadowDir    ("Shadow direction (xy, away from the lamp)", Vector) = (0, -1, 0, 0)
-        [HideInInspector] _ShadowFoot ("Feet xy, shear per metre z (published per renderer)", Vector) = (0, 0, 0, 0)
+        _ShadowDir    ("Shadow direction (xy, away from the lamp); z art pixels per metre (0 = off)", Vector) = (0, -1, 0, 0)
+        [HideInInspector] _ShadowFoot ("Feet xy, shear per metre z, lay-down w (published per renderer)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _SpriteRectWorld ("Sprite world rect: min xy, inverse size zw", Vector) = (0, 0, 1, 1)
         [HideInInspector] _SpriteRectUV ("Sprite uv rect: origin xy, extent zw", Vector) = (0, 0, 1, 1)
         [HideInInspector] _HullIds ("Hull id, fore block base, fore span (ids over 255)", Vector) = (0, 0, 0, 0)
@@ -111,11 +111,12 @@ Shader "HiddenHarbours/LampShadow"
                 return OUT;
             }
 
-            // The inverse shear — LampShadowMath.Unshear, verbatim. A shadow pixel p is the shadow of
-            // the caster point c with c + dir * L * (c.y - foot.y) == p.
-            float2 HHUnshear(float2 p, float2 foot, float2 dir, float L)
+            // The inverse shear — LampShadowMath.Unshear (the lay-down form), verbatim. A shadow pixel p is the shadow of
+            // the caster point c with c + dir * L * h - (0, lay * h) == p, h = c.y - foot.y. lay is 0 for every
+            // lamp but one inside a room, which lays its shadow down toward the floor (LampShadowMath.ClampLayDown).
+            float2 HHUnshear(float2 p, float2 foot, float2 dir, float L, float lay)
             {
-                float denom = 1.0 + dir.y * L;
+                float denom = 1.0 - lay + dir.y * L;
                 float h = (p.y - foot.y) / denom;
                 return float2(p.x - dir.x * L * h, foot.y + h);
             }
@@ -164,10 +165,16 @@ Shader "HiddenHarbours/LampShadow"
                 if (a <= 0.0) discard;   // strength 0 / gated off: write nothing at all
 
                 float2 p = IN.positionWS.xy;
+                #ifndef HH_LAMP_SHADOW_HULL
+                    // A room's laid-down shadow is decided once per ART pixel (_ShadowDir.z = art pixels per
+                    // metre; 0 = off, every other lamp): squashed toward the floor, a silhouette sampled per
+                    // screen pixel broke into thin sub-pixel slivers, and the art stays on its grid (no mixels).
+                    if (_ShadowDir.z > 0.0) p = (floor(p * _ShadowDir.z) + 0.5) / _ShadowDir.z;
+                #endif
                 float2 foot = _ShadowFoot.xy;
                 float2 dir = _ShadowDir.xy;
                 float L = _ShadowFoot.z;
-                float2 c = HHUnshear(p, foot, dir, L);
+                float2 c = HHUnshear(p, foot, dir, L, _ShadowFoot.w);
 
                 float mask;
                 #ifdef HH_LAMP_SHADOW_HULL

@@ -183,6 +183,17 @@ namespace HiddenHarbours.Art
                  "thin streak across the walls and booths; indoors the shadow stays short at the feet.")]
         [Min(0f)] [SerializeField] private float _indoorMaxLength = 0.6f;
 
+        [Tooltip("How much of a caster's height a lamp INSIDE a room lays down on the floor (0..1; capped at " +
+                 "1 − the min shear denominator). 0 = the upright skewed silhouette an outdoor lamp throws, which " +
+                 "stands a figure's shadow up the wall behind it or leans it into a sliver past its head; higher " +
+                 "squashes the same silhouette toward the floor, so a room's shadows lie as short pools round " +
+                 "the feet.")]
+        [Range(0f, 0.95f)] [SerializeField] private float _indoorLayDown = 0.7f;
+
+        [Tooltip("How dark a shadow from a lamp INSIDE a room is, as a share of an outdoor one (0..1). A room's " +
+                 "walls throw the lamplight back into the shade; 1 = as dark as under a lamp post.")]
+        [Range(0f, 1f)] [SerializeField] private float _indoorShadowStrength = 0.6f;
+
         [Tooltip("The lowest a lamp is ever treated as sitting above the ground its casters stand on " +
                  "(metres). A lamp that declares no height, or one declared at ground level, is floored " +
                  "here so its rake stays bounded.")]
@@ -261,6 +272,8 @@ namespace HiddenHarbours.Art
         public float MaxLength { get => _maxLength; set => _maxLength = Mathf.Max(0f, value); }
         /// <summary>The length cap for a lamp inside a room (× height); see <see cref="LampShadowMath.MaxLengthFor"/>.</summary>
         public float IndoorMaxLength { get => _indoorMaxLength; set => _indoorMaxLength = Mathf.Max(0f, value); }
+        public float IndoorLayDown { get => _indoorLayDown; set => _indoorLayDown = Mathf.Clamp(value, 0f, 0.95f); }
+        public float IndoorShadowStrength { get => _indoorShadowStrength; set => _indoorShadowStrength = Mathf.Clamp01(value); }
         public float MinLampHeightMeters { get => _minLampHeightMeters; set => _minLampHeightMeters = Mathf.Max(0.05f, value); }
         public float MinShearDenominator { get => _minShearDenominator; set => _minShearDenominator = Mathf.Clamp(value, 0.05f, 1f); }
         public bool PixelSnap { get => _pixelSnap; set => _pixelSnap = value; }
