@@ -44,15 +44,13 @@ namespace HiddenHarbours.Tests.PlayMode
             var lamps = boat != null ? boat.GetComponentInChildren<BoatLamps>() : null;
             var hull = boat != null ? boat.GetComponentInChildren<IsoFacetHullRenderer>() : null;
             var way = boat != null ? boat.GetComponent<IVesselWay>() : null;
-            var glow = BoatLampGlowSystem.Instance;
             _notes.AppendLine($"{label}: lamps={(lamps != null)} on={(lamps != null && lamps.LampsOn)} " +
                               $"way={(way != null ? way.Way.ToString() : "none")} deckOccupied={(hull != null && hull.DeckOccupied)} " +
                               $"workLights={(hull != null ? hull.WorkLights.Length : -1)} " +
                               $"deckLightOn={(lamps != null && lamps.WorkLightOn(BoatLampFittingSet.WorkLightKind.DeckLight))} " +
-                              $"glowLamps={(glow != null ? glow.LiveCount : -1)} tint={Shader.GetGlobalColor("_DayNightTint")}");
-            if (glow != null)
-                for (int i = 0; i < glow.LiveCount; i++)
-                    _notes.AppendLine($"   lamp {i}: at={BoatLampGlowSystem.LampAt(i):F2} colour={BoatLampGlowSystem.ColorAt(i):F3} aim={BoatLampGlowSystem.AimAt(i):F2}");
+                              $"glowLamps={BoatLampGlowSystem.LiveCount} tint={Shader.GetGlobalColor("_DayNightTint")}");
+            for (int i = 0; i < BoatLampGlowSystem.LiveCount; i++)
+                _notes.AppendLine($"   lamp {i}: at={BoatLampGlowSystem.LampAt(i):F2} colour={BoatLampGlowSystem.ColorAt(i):F3} aim={BoatLampGlowSystem.AimAt(i):F2}");
         }
 
         // One kind of glow alone (the rest at zero strength), on a clone of the shipped look: which lamp lights what.

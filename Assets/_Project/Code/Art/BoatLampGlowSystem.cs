@@ -55,14 +55,12 @@ namespace HiddenHarbours.Art
         private const float NoCone = -2f;
         private static readonly float[] s_DistSq = new float[MaxLamps];
 
-        private static BoatLampGlowSystem s_Instance;
-        private int _count;
-
-        /// <summary>The live system (null before install).</summary>
-        public static BoatLampGlowSystem Instance => s_Instance;
+        // No static handle on the system itself: it holds no state but the last frame's published lamps, read
+        // below by tests (one-player assumptions census).
+        private static int s_Count;
 
         /// <summary>How many lamps the last frame handed the shader. Tests and the cost plate.</summary>
-        public int LiveCount => _count;
+        public static int LiveCount => s_Count;
 
         /// <summary>Lamp <paramref name="i"/> of the last frame: (x, ground y, height, reach). Tests.</summary>
         public static Vector4 LampAt(int i) => s_Lamp[i];
@@ -81,15 +79,10 @@ namespace HiddenHarbours.Art
             host.AddComponent<BoatLampGlowSystem>();
         }
 
-        private void Awake() => s_Instance = this;
-
-        private void OnEnable() { if (s_Instance == null) s_Instance = this; }
-
         private void OnDisable()
         {
             Shader.SetGlobalFloat(IdCount, 0f);
-            _count = 0;
-            if (s_Instance == this) s_Instance = null;
+            s_Count = 0;
         }
 
         private void LateUpdate() => PublishFrame(ResolveCamera());
@@ -97,7 +90,7 @@ namespace HiddenHarbours.Art
         /// <summary>One frame: choose the lamps and publish them. Public so a fixture can drive a frame.</summary>
         public void PublishFrame(Camera camera)
         {
-            _count = 0;
+            s_Count = 0;
             BoatLampGlowLook look = BoatLampGlowLook.Current;
             if (look == null || !look.Enabled
                 || !DisplacedWaterRegistry.TryGetIsoDepthFrame(out WaterIsoDepthFrame frame))
@@ -164,7 +157,7 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, 0f, 0f));
             Shader.SetGlobalVector(IdSurface, new Vector4(look.SurfaceHueTakenOut, look.SurfaceFloor, look.TintHueCompensation,
                                                           HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre));
-            Shader.SetGlobalFloat(IdCount, _count);
+            Shader.SetGlobalFloat(IdCount, s_Count);
         }
 
         /// <summary>A direction on her, from <paramref name="from"/> toward <paramref name="toward"/> (both world),
@@ -198,10 +191,10 @@ namespace HiddenHarbours.Art
             float distSq = ((Vector2)lensWorld - eye).sqrMagnitude;
 
             // Nearest the camera win the slots (insertion into a fixed array, no allocation).
-            int at = _count;
+            int at = s_Count;
             while (at > 0 && s_DistSq[at - 1] > distSq) at--;
             if (at >= MaxLamps) return;
-            int last = Mathf.Min(_count, MaxLamps - 1);
+            int last = Mathf.Min(s_Count, MaxLamps - 1);
             for (int k = last; k > at; k--) { s_Lamp[k] = s_Lamp[k - 1]; s_Color[k] = s_Color[k - 1]; s_Aim[k] = s_Aim[k - 1]; s_DistSq[k] = s_DistSq[k - 1]; }
 
             // The colours are authored as seen (sRGB); the array is a plain vector, which Unity hands the shader
@@ -213,7 +206,7 @@ namespace HiddenHarbours.Art
             s_Color[at] = new Vector4(c.r, c.g, c.b, gain);
             s_Aim[at] = new Vector4(aim.x, aim.y, aim.z, cone);
             s_DistSq[at] = distSq;
-            if (_count < MaxLamps) _count++;
+            if (s_Count < MaxLamps) s_Count++;
         }
 
         private static Camera ResolveCamera()

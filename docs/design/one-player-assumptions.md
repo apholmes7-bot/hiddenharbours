@@ -530,6 +530,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|App/NpcPotBoats.cs|NpcPotBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|App/NpcTrawlBoats.cs|NpcTrawlBoats.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|App/NpcTrawlBoats.cs|NpcTrawlBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|Art/BoatLampGlowLook.cs|BoatLampGlowLook.Current` (1) -- SHARED -- The one authored table of how a boat's own lamps light her (a Resources asset of reach, strength, colour and bands); it holds no boat's or player's state, so no player-state split is needed.
+- `static|Art/BoatLampGlowLook.cs|BoatLampGlowLook.s_Current` (1) -- SHARED -- The one authored table of how a boat's own lamps light her (a Resources asset of reach, strength, colour and bands); it holds no boat's or player's state, so no player-state split is needed.
 - `static|Art/BoatLampLook.cs|BoatLampLook.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/BoatLampLook.cs|BoatLampLook.s_Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/CliffRibWarpDef.cs|CliffRibWarpDef.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
