@@ -241,6 +241,102 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 return ratio;
             }
 
+            // ---- A BOAT'S OWN LAMPS LIGHT HER (owner, 2026-12-15: "should boat lights iluminate the hull/mesh
+            // objects around them? ambient glow") ----------------------------------------------------------------
+            // A small FIXED set of lit boat lamps (BoatLampGlowSystem: the ones nearest the camera, at most
+            // HH_BOAT_GLOW_MAX), each a short soft reach of its own colour. A mesh pixel (a hull, a fitting, gear
+            // on her deck, a figure standing there) takes it by its OWN FACE: the face's normal is read from the
+            // hull depth exactly as the pools' face term reads it, so a face turned away from the lamp, and the
+            // far side of the boat, stay dark. The light is cut into FLAT BANDS (no gradient, no dither), like
+            // the rest of the art. A lamp's LENS is self-lit: inside its lens radius the facing is not asked.
+            // No pool, no quad, no real-time light: globals only, and nothing at all by day (count 0).
+            // The gain arrives already divided by the night's ambient (LightMath.PoolBaseGain), so the night
+            // tint's multiply leaves albedo x (ambient + lamp), as the ground pools do.
+            #define HH_BOAT_GLOW_MAX 16
+            float  _HHBoatGlowCount;                     // live lamps this frame (0 = none: by day, no sea frame)
+            float4 _HHBoatGlowPlane;                     // LightMath.HullHeightPlane, this system's own copy
+            float  _HHBoatGlowScale;                     // IsoGround.HeightScale
+            float4 _HHBoatGlowParams;                    // x bands, y lens radius (m), z lens gain multiple
+            float4 _HHBoatGlowLamp[HH_BOAT_GLOW_MAX];    // xyz the lens in the pool frame (x, ground y, height), w reach (m)
+            float4 _HHBoatGlowColor[HH_BOAT_GLOW_MAX];   // rgb colour, a gain (night-gated, over the ambient)
+
+            float3 HHGlowPoint(float2 world, float z)    // LightMath.HullPoint on this system's plane
+            {
+                float h = _HHBoatGlowPlane.y * world.y + _HHBoatGlowPlane.z * z + _HHBoatGlowPlane.w;
+                return float3(world.x, world.y - h * _HHBoatGlowScale, h);
+            }
+
+            bool HHGlowStep(int2 p, int2 axisPx, float2 axisWorld, int2 size, float id, float2 world, float z,
+                            out float3 step)
+            {
+                float zp, zm;
+                bool hp = HullTap(p + axisPx, size, id, zp);
+                bool hm = HullTap(p - axisPx, size, id, zm);
+                float3 c = HHGlowPoint(world, z);
+                step = float3(0, 0, 0);
+                if (!hp && !hm) return false;
+                bool usePlus = hp && (!hm || abs(zp - z) <= abs(z - zm));
+                step = usePlus ? HHGlowPoint(world + axisWorld, zp) - c : c - HHGlowPoint(world - axisWorld, zm);
+                return true;
+            }
+
+            // The factor this pixel's colour is multiplied by: 1 + the banded light of every lamp that reaches it.
+            // Exactly 1 with no lamp, by day, off any mesh, or with no sea frame to read heights from.
+            float3 HHBoatGlowFactor(float2 world, float2 stepX, float2 stepY, int2 p, float id)
+            {
+                float3 add = float3(0, 0, 0);
+                if (_HHBoatGlowCount < 0.5 || _HHHullDepthLive < 0.5 || _HHBoatGlowPlane.z == 0.0) return 1.0 + add;
+                uint tw, th;
+                _HHHullDepthTex.GetDimensions(tw, th);
+                int2 size = int2(tw, th);
+                if (any(p < 0) || any(p >= size) || id < 0.5 / 255.0) return 1.0 + add;
+
+                float z = _HHHullDepthTex.Load(int3(p, 0));
+                float3 pt = HHGlowPoint(world, z);
+                float3 sx, sy;
+                bool okX = HHGlowStep(p, int2(1, 0), stepX, size, id, world, z, sx);
+                bool okY = HHGlowStep(p, int2(0, 1), stepY, size, id, world, z, sy);
+                bool hasFace = okX && okY;
+                float3 n = float3(0, 0, 1);
+                if (hasFace)
+                {
+                    float3 view = float3(0.0, -_HHBoatGlowPlane.z * _HHBoatGlowScale, _HHBoatGlowPlane.z);
+                    n = cross(sx, sy);
+                    float nl = length(n);
+                    n = nl > 1e-8 ? n / nl : float3(0, 0, 1);
+                    if (dot(n, view) > 0.0) n = -n;
+                }
+                float bands = max(_HHBoatGlowParams.x, 1.0);
+                float lensR = _HHBoatGlowParams.y;
+                int count = (int)min(_HHBoatGlowCount, (float)HH_BOAT_GLOW_MAX);
+                for (int k = 0; k < HH_BOAT_GLOW_MAX; k++)
+                {
+                    if (k >= count) break;
+                    float4 L = _HHBoatGlowLamp[k];
+                    float3 toL = L.xyz - pt;
+                    float d = length(toL);
+                    float reach = max(L.w, 1e-4);
+                    if (d >= reach) continue;
+                    float t;
+                    float g = _HHBoatGlowColor[k].a;
+                    if (d <= lensR)
+                    {
+                        t = 1.0;                                   // the lens: self-lit, whichever way it faces
+                        g *= _HHBoatGlowParams.z;
+                    }
+                    else
+                    {
+                        if (!hasFace) continue;
+                        float facing = saturate(dot(n, toL / d));
+                        t = (1.0 - d / reach) * facing;
+                    }
+                    // FLAT BANDS: the share is cut into whole steps; the faintest sliver rounds to dark.
+                    float band = floor(t * bands + 0.35) / bands;
+                    add += _HHBoatGlowColor[k].rgb * (g * band);
+                }
+                return 1.0 + add;
+            }
+
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -282,6 +378,8 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 clip(c.a - 0.5 / 255.0);
                 // Her faces, lit by the lamps that reach her (see HHLampFaceRatio). 1 by day and with no pool.
                 c.rgb *= HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel);
+                // Her own lamps' glow on her faces, her fittings, her gear and her crew (see HHBoatGlowFactor).
+                c.rgb *= HHBoatGlowFactor(i.worldXY, stepX, stepY, p, hullIdAtPixel);
                 // While the calm mirror runs, a mesh pixel carries alpha 0.875 so the mirror leaves it to the mesh mirror pass.
                 return float4(c.rgb, _HHCalmMirrorMeshTag > 0.5 ? 0.875 : 1.0);
             }
