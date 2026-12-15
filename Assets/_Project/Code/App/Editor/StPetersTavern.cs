@@ -1219,6 +1219,9 @@ namespace HiddenHarbours.App.Editor
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
                 go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray(), sr);
+                // The evening light (StPetersTavernLight): the hearth, the windows' pools outside and the chimney
+                // smoke, as its own step stands them, so a rebuilt prefab keeps them.
+                StPetersTavernLight.Stand(go, def, apply: true, new StringBuilder());
                 int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);
