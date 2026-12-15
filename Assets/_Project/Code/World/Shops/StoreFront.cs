@@ -18,6 +18,7 @@ namespace HiddenHarbours.World
     {
         private StoreFrontDef _def;
         private readonly List<GameObject> _displays = new List<GameObject>();
+        private readonly List<GameObject> _closedOnly = new List<GameObject>();
         private readonly List<GameObject> _onWall = new List<GameObject>();
         private readonly List<GameObject> _lamps = new List<GameObject>();
         private readonly List<GameObject> _openLamps = new List<GameObject>();
@@ -40,6 +41,10 @@ namespace HiddenHarbours.World
 
         /// <summary>True while the displays are out.</summary>
         public bool DisplaysOut => _shown == 1;
+
+        /// <summary>True once the hour has been looked at and the store is shut: the pieces out only while
+        /// closed are up (unless the wall is away), the displays in.</summary>
+        public bool ShowsClosed => _shown == 0;
 
         /// <summary>True while the pieces on the wall (the board, its lamps) show: whenever the player is not inside.</summary>
         public bool WallPiecesShown => _wallShown != 0;
@@ -73,6 +78,9 @@ namespace HiddenHarbours.World
                 sr.sortingOrder = piece.SortingOrder;
                 if (def.Material != null) sr.sharedMaterial = def.Material;
                 if (piece.OnlyWhileOpen) _displays.Add(go);
+                // Until the hour is first looked at the front reads as open (the displays stand), so a piece
+                // out only while shut starts put away rather than showing beside its open twin.
+                if (piece.OnlyWhileClosed) { _closedOnly.Add(go); go.SetActive(false); }
                 if (piece.HideWhileInside) _onWall.Add(go);
                 if (piece.Glows)
                 {
@@ -162,6 +170,8 @@ namespace HiddenHarbours.World
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
                 if (_displays[i] != null) ShowAsDecided(_displays[i]);
+            for (int i = 0; i < _closedOnly.Count; i++)
+                if (_closedOnly[i] != null) ShowAsDecided(_closedOnly[i]);
             for (int i = 0; i < _openLamps.Count; i++)
                 if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
             // A night picture with an open version wears it while the store is open (windows lit after dark).
@@ -182,14 +192,16 @@ namespace HiddenHarbours.World
             }
         }
 
-        /// <summary>A piece is shown when both rules allow it: a display only while open, a wall piece only
-        /// while the player is outside. A piece that is both (the tavern's lit windows) answers to both, so the
-        /// hour turning never brings back a piece the wall took away, nor stepping out one the hour put away.</summary>
+        /// <summary>A piece is shown when every rule allows it: a display only while open, a closed-only piece
+        /// only once the hour says shut, a wall piece only while the player is outside. A piece that is both (the
+        /// tavern's lit windows, the card on the door) answers to both, so the hour turning never brings back a
+        /// piece the wall took away, nor stepping out one the hour put away.</summary>
         private void ShowAsDecided(GameObject piece)
         {
             bool open = _shown != 0 || !_displays.Contains(piece);
+            bool shut = _shown == 0 || !_closedOnly.Contains(piece);
             bool outside = _wallShown != 0 || !_onWall.Contains(piece);
-            bool want = open && outside;
+            bool want = open && shut && outside;
             if (piece.activeSelf != want) piece.SetActive(want);
         }
 

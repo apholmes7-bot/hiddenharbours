@@ -17,6 +17,8 @@ StoreFront_LampRight     its mirror over the right end
 StoreFront_PotatoCrate   a crate of potatoes on a low stand, out while the store is open
 StoreFront_BuoyRack      a rack of painted buoys and a coil of rope, out while the store is open
 StoreFront_BucketStand   galvanised buckets, a broom and a mop, out while the store is open
+StoreFront_PlacardOpen   the card hung in the door's glass, OPEN face, up while the store is open
+StoreFront_PlacardClosed the same card's CLOSED face, same size and pivot, up while the store is shut
 """
 import os
 import sys
@@ -318,11 +320,63 @@ def bucket_stand():
     return img
 
 
+# Plain block capitals for the card on the door, 3 wide and 5 tall: the smallest letters that still read as
+# letters at the game lens. Only the ones OPEN and CLOSED need.
+BLOCK = {
+    "O": ["###", "#.#", "#.#", "#.#", "###"],
+    "P": ["###", "#.#", "###", "#..", "#.."],
+    "E": ["###", "#..", "##.", "#..", "###"],
+    "N": ["#.#", "###", "###", "#.#", "#.#"],
+    "C": ["###", "#..", "#..", "#..", "###"],
+    "L": ["#..", "#..", "#..", "#..", "###"],
+    "S": ["###", "#..", "###", "..#", "###"],
+    "D": ["##.", "#.#", "#.#", "#.#", "##."],
+}
+
+PLACARD_W, PLACARD_H = 27, 11
+
+
+def placard(word, board, board_light, ink):
+    # The card hung inside the door's glass on a cord (owner 2026-12-15: "the store sign should flip from open to
+    # closed"): one card, two faces, the same size and pivot so the flip does not move it. A cord in a shallow
+    # V from its hook, then a painted board in a plain wood frame, lit on its top edge and shaded on its bottom
+    # one like the name board's. Flat tones: no outline is drawn, so there is nothing to step. Both faces are
+    # drawn on the same 27x11 rect.
+    w, h = PLACARD_W, PLACARD_H
+    img = canvas(w, h)
+    # The cord: unbroken from the hook at the top centre down to the board.
+    cx = w // 2
+    put(img, cx, 0, "H")
+    for x in range(cx - 3, cx + 4):
+        if x != cx:
+            put(img, x, 1, "h")
+    top = 2
+    rect(img, 0, top, w - 1, h - 1, "w")
+    rect(img, 0, top, w - 1, top, "W")
+    rect(img, 0, h - 1, w - 1, h - 1, "v")
+    rect(img, 1, top + 1, w - 2, h - 2, board)
+    rect(img, 1, top + 1, w - 2, top + 1, board_light)
+    tw = text_width(word, BLOCK, 1)
+    write(img, word, BLOCK, (w - tw) // 2, top + 2, ink)
+    return img
+
+
+def placard_open():
+    # OPEN: cream board, island-green letters, the store's own colours.
+    return placard("OPEN", "c", "c", "q")
+
+
+def placard_closed():
+    # CLOSED: the awning's red board, cream letters.
+    return placard("CLOSED", "r", "R", "c")
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_SignGlow", sign_glow()),("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
                       ("StoreFront_PotatoCrate", potato_crate()),
-                      ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand())):
+                      ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand()),
+                      ("StoreFront_PlacardOpen", placard_open()), ("StoreFront_PlacardClosed", placard_closed())):
         img.save(os.path.join(out, name + ".png"))
         print(name, img.size)
 

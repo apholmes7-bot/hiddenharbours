@@ -93,3 +93,28 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+  - Id: front.placard_open
+    Sprite: {fileID: 21300000, guid: 11996c36e5624f5fa8ce6b0a7447b89e, type: 3}
+    Offset: {x: 0, y: -2.65}
+    SortingOrder: 1061
+    OnlyWhileOpen: 1
+    HideWhileInside: 1
+    Glows: 0
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: 0}
+  - Id: front.placard_closed
+    Sprite: {fileID: 21300000, guid: 9fe27a2f33ad4b3996029c56c61b31ef, type: 3}
+    Offset: {x: 0, y: -2.65}
+    SortingOrder: 1061
+    OnlyWhileOpen: 0
+    HideWhileInside: 1
+    Glows: 0
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: 0}
+    OnlyWhileClosed: 1
