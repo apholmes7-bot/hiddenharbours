@@ -42,6 +42,14 @@ namespace HiddenHarbours.World
                  "the music's own beats a minute.")]
         [Min(1f)] public float FallbackBpm = 66f;
 
+        [Tooltip("The hour the band strikes up (0..24): the routine blocks that name its parts begin here, and the " +
+                 "listeners' beat-locked clips (NpcClipChoice.BeatLocked) are picked from here. A content test holds " +
+                 "it to the venue loop's own hours.")]
+        [Range(0f, 24f)] public float PlaysFromHour = 21.5f;
+
+        [Tooltip("The hour the band stops (0..24; earlier than PlaysFromHour wraps past midnight).")]
+        [Range(0f, 24f)] public float PlaysUntilHour = 23f;
+
         [Tooltip("The station every part's and spot's offset is measured from, and that the routine blocks naming " +
                  "them send the villager to (an existing tavern station: the way in is its own).")]
         public string AnchorStationId = "";
@@ -70,5 +78,13 @@ namespace HiddenHarbours.World
         /// <summary>The band's phase over its cycle, 0..1, now (<see cref="TavernClipSchedule.BeatLoopPhase"/>).</summary>
         public double LoopPhase(IMusicClock music, double flowSeconds) =>
             TavernClipSchedule.BeatLoopPhase(music, VenueId, BeatsPerLoop, FallbackBpm, flowSeconds);
+
+        /// <summary>Seconds in one of the band's cycles at its tempo: <see cref="BeatsPerLoop"/> beats at
+        /// <see cref="FallbackBpm"/> (the venue loop's own tempo, held equal by a content test).</summary>
+        public double LoopSeconds => FallbackBpm > 0f ? BeatsPerLoop * 60d / FallbackBpm : 0d;
+
+        /// <summary>True while the band plays at <paramref name="hourOfDay"/>: from <see cref="PlaysFromHour"/> up to
+        /// (not at) <see cref="PlaysUntilHour"/>, wrapping past midnight when the second is the earlier. Pure.</summary>
+        public bool PlaysAt(float hourOfDay) => TavernClipSchedule.InHours(hourOfDay, PlaysFromHour, PlaysUntilHour);
     }
 }

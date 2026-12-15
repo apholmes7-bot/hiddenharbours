@@ -18,6 +18,10 @@ namespace HiddenHarbours.World
             /// <summary>True when the figure draws <paramref name="stateKey"/>; its length in seconds at its own
             /// rate, and whether it loops.</summary>
             bool TryClip(string stateKey, out float seconds, out bool loop);
+
+            /// <summary>True when the figure draws <paramref name="stateKey"/>; how many frames it has (a
+            /// beat-locked loop's frame is read off the music's phase over them).</summary>
+            bool TryFrames(string stateKey, out int frames);
         }
 
         /// <summary>The lengths a skin's own clips give, for the clips it draws as a mesh.</summary>
@@ -38,6 +42,17 @@ namespace HiddenHarbours.World
                     return false;
                 seconds = clip.FrameCount / clip.FramesPerSecond;
                 loop = clip.Loop;
+                return true;
+            }
+
+            /// <inheritdoc/>
+            public bool TryFrames(string stateKey, out int frames)
+            {
+                frames = 0;
+                if (_skin == null || string.IsNullOrEmpty(stateKey) || !_skin.DrawsAsMesh(stateKey)
+                    || !_skin.TryGetClip(stateKey, out CharacterSkinDef.SkinClip clip) || clip.FrameCount <= 0)
+                    return false;
+                frames = clip.FrameCount;
                 return true;
             }
         }
@@ -70,6 +85,17 @@ namespace HiddenHarbours.World
         /// </summary>
         public static int PickTurn<TLengths>(NpcClipChoice[] clips, float turnSeconds, double flowSeconds, uint key,
                                              in TLengths lengths, out double into)
+            where TLengths : struct, IClipLengths =>
+            PickTurn(clips, turnSeconds, flowSeconds, key, in lengths, false, out into);
+
+        /// <summary>
+        /// As <see cref="PickTurn{TLengths}(NpcClipChoice[], float, double, uint, in TLengths, out double)"/>, with the
+        /// beat-locked choices (<see cref="NpcClipChoice.BeatLocked"/>) in the draw only while
+        /// <paramref name="bandPlaying"/>. With the band silent they are left out of the weights altogether, so every
+        /// other turn picks exactly what it picked before they were added.
+        /// </summary>
+        public static int PickTurn<TLengths>(NpcClipChoice[] clips, float turnSeconds, double flowSeconds, uint key,
+                                             in TLengths lengths, bool bandPlaying, out double into)
             where TLengths : struct, IClipLengths
         {
             into = 0d;
@@ -82,14 +108,14 @@ namespace HiddenHarbours.World
 
             double total = 0d;
             for (int i = 0; i < clips.Length; i++)
-                if (Usable(in clips[i], in lengths)) total += clips[i].Weight;
+                if (Usable(in clips[i], in lengths, bandPlaying)) total += clips[i].Weight;
             if (!(total > 0d)) return -1;
 
             double r = Hash01(key, (long)turn) * total;
             int last = -1;
             for (int i = 0; i < clips.Length; i++)
             {
-                if (!Usable(in clips[i], in lengths)) continue;
+                if (!Usable(in clips[i], in lengths, bandPlaying)) continue;
                 last = i;
                 r -= clips[i].Weight;
                 if (r < 0d) return i;
@@ -97,9 +123,93 @@ namespace HiddenHarbours.World
             return last;
         }
 
-        private static bool Usable<TLengths>(in NpcClipChoice c, in TLengths lengths)
+        private static bool Usable<TLengths>(in NpcClipChoice c, in TLengths lengths, bool bandPlaying)
             where TLengths : struct, IClipLengths =>
-            c.Weight > 0f && (string.IsNullOrEmpty(c.StateKey) || lengths.TryClip(c.StateKey, out _, out _));
+            c.Weight > 0f && (!c.BeatLocked || bandPlaying)
+            && (string.IsNullOrEmpty(c.StateKey) || lengths.TryClip(c.StateKey, out _, out _));
+
+        /// <summary>The tolerance, in seconds, a band cycle's edges are compared to its turn's with: the music's phase
+        /// and the figure clock are read as doubles a frame apart, so a cycle starting on the turn's own first instant
+        /// must not be refused for a rounding hair.</summary>
+        public const double CycleEdgeSeconds = 1e-4;
+
+        /// <summary>
+        /// <b>A beat-locked clip inside its turn</b> (a listener's foot tap or clap): the frame is the band's own for
+        /// <paramref name="loopPhase01"/> (<see cref="BeatLoopScrub"/>, the same seam the players use), never a frame
+        /// counter or the turn's own clock. It plays only the band cycles that lie wholly inside the turn: the cycle
+        /// now playing began <c>phase x loopSeconds</c> ago, and it is shown only if that is no earlier than the turn's
+        /// start and it ends by the turn's end. So the clip always starts and stops on its first frame (the seated
+        /// pose), on the music's downbeat, and a turn too short for any whole cycle after its start rests. False when
+        /// the cycle is not inside the turn or nothing can be shown.
+        /// </summary>
+        public static bool TryBeatCycleScrub(double into, float turnSeconds, double loopPhase01, double loopSeconds,
+                                             int loopFrames, out float scrub01)
+        {
+            scrub01 = float.NaN;
+            if (loopFrames <= 0 || !(loopSeconds > 0d) || double.IsNaN(into) || double.IsInfinity(into)
+                || double.IsNaN(loopPhase01) || double.IsInfinity(loopPhase01))
+                return false;
+            double p = loopPhase01 - Math.Floor(loopPhase01);
+            double cycleStart = into - p * loopSeconds;
+            if (cycleStart < -CycleEdgeSeconds || cycleStart + loopSeconds > turnSeconds + CycleEdgeSeconds) return false;
+            scrub01 = BeatLoopScrub(p, loopFrames);
+            return true;
+        }
+
+        /// <summary>Where a seated villager is in getting into or out of her seat.</summary>
+        public enum SeatStep
+        {
+            /// <summary>In the seat (or no clip to get there): the seat's own pose and turns.</summary>
+            Seated = 0,
+            /// <summary>Just arrived on her feet, playing the sit-down clip into the seated pose.</summary>
+            SittingDown = 1,
+            /// <summary>About to set off, playing the stand-up clip out of the seated pose.</summary>
+            StandingUp = 2,
+        }
+
+        /// <summary>
+        /// <b>Sitting down and standing up</b>, from the station's window on the clock: for the first
+        /// <paramref name="sitDownSeconds"/> after she arrives (<paramref name="secondsSinceArrival"/>, 0 the instant her
+        /// walk ends) she plays the sit-down clip, and for the last <paramref name="standUpSeconds"/> before the next
+        /// block sets her walking (<paramref name="secondsUntilDeparture"/>) the stand-up clip, both as one-shots
+        /// scrubbed by the clock. A block she did not walk into (<paramref name="walkedIn"/> false: she was already in
+        /// this seat) has no sit-down, and one she does not walk out of (<paramref name="walksOff"/> false) no
+        /// stand-up, so a sitter who stays put through a change of block never bobs. A length of 0 (her skin has no
+        /// such clip) is no step: she is seated the instant she arrives and on her feet the instant she leaves, as
+        /// before. The sit-down wins where a very short block would hold both. Pure.
+        /// </summary>
+        public static SeatStep SeatStepAt(double secondsSinceArrival, double secondsUntilDeparture, bool walkedIn,
+                                          bool walksOff, float sitDownSeconds, float standUpSeconds, out float scrub01)
+        {
+            scrub01 = float.NaN;
+            if (walkedIn && sitDownSeconds > 0f && secondsSinceArrival >= 0d && secondsSinceArrival < sitDownSeconds)
+            {
+                scrub01 = (float)(secondsSinceArrival / sitDownSeconds);
+                return SeatStep.SittingDown;
+            }
+            if (walksOff && standUpSeconds > 0f && secondsUntilDeparture > 0d && secondsUntilDeparture <= standUpSeconds)
+            {
+                scrub01 = Math.Min((float)((standUpSeconds - secondsUntilDeparture) / standUpSeconds), 1f - (float)FrameEpsilon);
+                return SeatStep.StandingUp;
+            }
+            return SeatStep.Seated;
+        }
+
+        /// <summary>True while <paramref name="hourOfDay"/> is in <c>[fromHour, untilHour)</c> on the day's clock,
+        /// wrapping past midnight when <paramref name="untilHour"/> is the earlier. Equal hours: never. Pure.</summary>
+        public static bool InHours(float hourOfDay, float fromHour, float untilHour)
+        {
+            if (float.IsNaN(hourOfDay)) return false;
+            float h = Wrap(hourOfDay), from = Wrap(fromHour), until = Wrap(untilHour);
+            if (from == until) return false;
+            return from < until ? h >= from && h < until : h >= from || h < until;
+        }
+
+        private static float Wrap(float hour)
+        {
+            float h = hour % RoutineSchedule.HoursPerDay;
+            return h < 0f ? h + RoutineSchedule.HoursPerDay : h;
+        }
 
         /// <summary>
         /// Where in its clip a turn is, <paramref name="into"/> seconds in: a one-shot plays once and is over; a
