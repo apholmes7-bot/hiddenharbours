@@ -145,6 +145,9 @@ namespace HiddenHarbours.Art
         /// <summary>How far into a glance the head was on the last step, 0..1 (0: none). Tests and plates.</summary>
         public float GlanceWeight { get; private set; }
 
+        /// <summary>The one-shot a glance asked for and that has not yet played out, or null. Tests and plates.</summary>
+        public string GlanceClip => _gestureClip;
+
         // The glance the seam names, if any: the head turned from straight ahead toward the target's bearing by
         // the glance's weight, so it eases there and back. False, and the life untouched, when there is none, the
         // def has no look, both halves of the look are off, or the target is further round than the glance allows.
