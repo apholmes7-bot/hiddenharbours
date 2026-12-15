@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <summary>
     /// <b>The tavern's evening people, in play.</b> An evidence run only, asked for on the command line with
     /// <c>-tavernEveningPlates &lt;dir&gt;</c> and skipped everywhere else (CI has no graphics device). St Peters on day
-    /// 1 with the player inside the tavern by the street door; the room and the front at 20:40, 21:00 and 21:10, each at
+    /// 1 with the player inside the tavern by the street door; the store at 17:35; the room and the front at 20:30, 21:00 and 21:10, each at
     /// a fixed framing (an offset from the tavern's ground point) at the game lens, so a run before a change and one
     /// after it give pairs. Every evening person's place, block and drawn clip is written down at each hour. Nothing
     /// on disk changes but the pictures and the report.
@@ -29,7 +29,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const string BuildingName = "tavern";
         const float GameLensHalfHeight = 7.03125f;
 
-        static readonly float[] Hours = { 20f + 40f / 60f, 21f, 21f + 10f / 60f };
+        static readonly float[] Hours = { 20.5f, 21f, 21f + 10f / 60f };
+        const float StoreHour = 17f + 35f / 60f;
         static readonly Vector2 PlayerStands = new Vector2(2.2f, -2.3f);
         static readonly Vector2 RoomLook = new Vector2(-1.4f, 0.1f);
         static readonly Vector2 FrontLook = new Vector2(-5.0f, -5.5f);
@@ -83,7 +84,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest, Timeout(900000)]
-        public IEnumerator TheRoomAndTheFront_At2040_2100_2110()
+        public IEnumerator TheStore_TheRoomAndTheFront_AndAFireEvening()
         {
             WharfNightStage.RequireAGraphicsDevice();
             string output = Arg("-tavernEveningPlates");
@@ -136,6 +137,19 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("tavern ground point ").Append(Fmt(ground)).Append(", day 1, world seed ")
                   .Append(GameServices.Environment != null ? GameServices.Environment.WorldSeed.ToString(CultureInfo.InvariantCulture) : "-")
                   .Append('\n');
+
+            // The store at 17:35: shut, nobody behind the counter. The player stands inside it so the room shows.
+            GameObject store = GameObject.Find(StoreName);
+            Assert.IsNotNull(store, "the store is not standing in the scene");
+            var storeRoom = store.GetComponentInChildren<BuildingInterior>(true);
+            Assert.IsNotNull(storeRoom, "the store has no interior");
+            Vector2 storeCentre = storeRoom.Footprint.Centre;
+            Vector2 storeInside = Vector2.Lerp(storeCentre, storeRoom.DoorWorld, 0.45f);
+            Put(player, storeInside);
+            yield return Still(clock, output, "store-1735-game-lens", storeCentre, (1.0 + StoreHour / 24.0) * perDay, report);
+            foreach (string id in People) Where(report, "1735", Find(id), storeCentre);
+            Put(player, inside);
+
             foreach (float hour in Hours)
             {
                 double flow = (1.0 + hour / 24.0) * perDay;
@@ -144,8 +158,96 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Still(clock, output, $"front-{stamp}-game-lens", ground + FrontLook, flow, report);
                 foreach (string id in People) Where(report, stamp, Find(id), ground);
             }
+
+            // A fire evening (-tavernEveningFire seed:day:hour): the world seed is set for the run (the villagers
+            // re-plan on a changed seed), the clock goes to that day, and the camera stands over the people on the
+            // sand at the bar head; then the tavern room at 21:00 the same evening.
+            string fire = Arg("-tavernEveningFire");
+            if (fire != null)
+            {
+                string[] parts = fire.Split(':');
+                int seed = int.Parse(parts[0], CultureInfo.InvariantCulture);
+                int day = int.Parse(parts[1], CultureInfo.InvariantCulture);
+                float fireHour = float.Parse(parts[2], CultureInfo.InvariantCulture);
+                var env = Object.FindFirstObjectByType<HiddenHarbours.Environment.EnvironmentService>();
+                Assert.IsNotNull(env);
+                typeof(HiddenHarbours.Environment.EnvironmentService)
+                    .GetField("_worldSeed", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(env, seed);
+                report.Append($"fire evening: world seed {seed}, day {day}\n");
+                Vector2 sand; int onSand;
+                clock.SeekTo((day + fireHour / 24.0) * perDay);
+                Time.timeScale = 1f;
+                yield return new WaitForSecondsRealtime(2f);
+                sand = PeopleOnTheSand(out onSand);
+                report.Append($"  people on the sand at {fireHour:F3}: {onSand}, middle {Fmt(sand)}\n");
+                var director = BeachLifeDirector.Instance;
+                GameObject fireMiddle = director != null ? director.FirstMiddle : null;
+                report.Append($"  beach director {(director != null ? "found" : "missing")}, middles shown " +
+                              $"{(director != null ? director.MiddlesShown : 0)}, first middle " +
+                              $"{(fireMiddle != null ? Fmt(fireMiddle.transform.position) + " renderers " + fireMiddle.GetComponentsInChildren<Renderer>(true).Length : "-")}\n");
+                Put(player, sand + new Vector2(0f, 6f));
+                int minutes = Mathf.RoundToInt(fireHour * 60f);
+                string stamp = $"{minutes / 60}{minutes % 60:00}";
+                yield return Still(clock, output, $"fire-seed{seed}-day{day}-{stamp}-game-lens", sand,
+                                   (day + fireHour / 24.0) * perDay, report);
+                foreach (string id in People) Where(report, "fire " + stamp, Find(id), sand);
+                Put(player, inside);
+                yield return Still(clock, output, $"room-seed{seed}-day{day}-2100-game-lens", ground + RoomLook,
+                                   (day + 21.0 / 24.0) * perDay, report);
+                foreach (string id in People) Where(report, "fire-evening 2100", Find(id), ground);
+            }
             File.WriteAllText(Path.Combine(output, "tavern-evening.txt"), report.ToString());
         }
+
+        const string StoreName = "generalStore";
+
+        static void Put(Transform player, Vector2 at)
+        {
+            var body = player.GetComponent<Rigidbody2D>();
+            if (body != null) body.position = at;
+            player.position = at;
+        }
+
+        /// <summary>The middle of the biggest knot of villagers (each within <see cref="KnotMetres"/> of one of them)
+        /// within 15 m of the middle of the beach's gathering lines, and how many are in it: the people at the fire.</summary>
+        static Vector2 PeopleOnTheSand(out int count)
+        {
+            count = 0;
+            var lanes = Object.FindFirstObjectByType<RoutineLanes>();
+            var library = Resources.Load<BeachLifeLibrary>("BeachLifeLibrary");
+            if (lanes == null || library == null) return Vector2.zero;
+            BeachActivityDef any = null;
+            foreach (BeachActivityDef a in library.Activities) if (any == null && a != null && a.Beach != null) any = a;
+            int node = any != null ? lanes.IndexOfNode(any.Beach.LaneNodeName) : -1;
+            if (node < 0) return Vector2.zero;
+            Vector2 head = lanes.NodePositions[node];
+            BeachTransect[] rings = any.Beach.Gatherings;
+            if (rings != null && rings.Length > 0)
+            {
+                head = Vector2.zero;
+                foreach (BeachTransect t in rings) head += (t.Top + t.Toe) * 0.5f;
+                head /= rings.Length;
+            }
+            var near = new System.Collections.Generic.List<Vector2>();
+            foreach (var v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+            {
+                Vector2 p = v.transform.position;
+                if (Vector2.Distance(p, head) <= RingMetres) near.Add(p);
+            }
+            Vector2 best = head;
+            foreach (Vector2 p in near)
+            {
+                Vector2 sum = Vector2.zero;
+                int n = 0;
+                foreach (Vector2 q in near)
+                    if (Vector2.Distance(p, q) <= KnotMetres) { sum += q; n++; }
+                if (n > count) { count = n; best = sum / n; }
+            }
+            return best;
+        }
+
+        const float KnotMetres = 5f;
+        const float RingMetres = 15f;
 
         static string Fmt(Vector2 v) => string.Format(CultureInfo.InvariantCulture, "({0:F2}, {1:F2})", v.x, v.y);
 
