@@ -16,7 +16,7 @@ MonoBehaviour:
   ShopId: shop.st_peters_general
   BuildingName: generalStore
   OpensHour: 7
-  ClosesHour: 19
+  ClosesHour: 17.5
   CheckRealSeconds: 1
   NightSortingOrder: 32765
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}

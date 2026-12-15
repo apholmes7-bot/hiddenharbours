@@ -34,7 +34,7 @@ MonoBehaviour:
     StationId: station.st_peters.school_desk
     Activity: 1
     Why: afternoon lessons
-  - StartHour: 17.5
+  - StartHour: 16.5
     StationId: station.st_peters.flats_lookout
     Activity: 3
     Why: 'out the painted dirt path west to the head of the flats: the sun goes down
