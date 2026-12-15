@@ -54,6 +54,114 @@ namespace HiddenHarbours.Core
         [Tooltip("The all-round lantern: masthead, stern, anchor and range lights.")]
         public Fitting Lantern;
 
+        /// <summary>A flush sidelight: a low housing with no post, its flat back bolted on the structure.</summary>
+        [Serializable]
+        public struct FlushFitting
+        {
+            [Tooltip("The baked housing (origin = lens centre, +x outboard to starboard, +y toward the bow).")]
+            public HullPropMeshDef Mesh;
+
+            [Tooltip("How far the housing's flat back stands inboard of the lens centre, metres (the rig's " +
+                     "back(kind)). The back is what touches the structure.")]
+            [Min(0f)] public float BackMetres;
+
+            [Tooltip("Half the housing's length along the bow and half its height, metres (the rig's " +
+                     "backHalfLength / backHalfHeight): the patch of structure it must sit on.")]
+            public Vector2 BackHalfSizeMetres;
+
+            public bool IsSet => Mesh != null && Mesh.Mesh != null;
+        }
+
+        [Tooltip("The port sidelight bolted flush on a structure: red lens outboard, no post.")]
+        public FlushFitting FlushPort;
+
+        [Tooltip("The starboard sidelight bolted flush on a structure: green lens outboard, no post.")]
+        public FlushFitting FlushStarboard;
+
+        /// <summary>
+        /// <b>What a hull's sidelights are bolted to</b> (owner, 2026-12-15: "some can be mounted on the hull,
+        /// some boats might have them on the sides of the mast head/roof rack"). Chosen per hull in
+        /// <see cref="MountChoices"/>; where the fittings actually sit is MEASURED from her mesh at bake.
+        /// </summary>
+        public enum SidelightMount
+        {
+            /// <summary>Flush on the hull's outer side near the bow, following the topside's slope.</summary>
+            Hull = 0,
+            /// <summary>Flush on the outer side of the roof rail, arch leg or mast structure she draws.</summary>
+            Rack = 1,
+            /// <summary>Flush on the wheelhouse or bridge side (a large ship's wing).</summary>
+            House = 2,
+            /// <summary>Her own rig already draws the sidelight boxes: no fitting is added, the glow is hers.</summary>
+            Rig = 3,
+        }
+
+        /// <summary>One hull's choice of sidelight mount, and why (the reason is for the owner's table).</summary>
+        [Serializable]
+        public struct MountChoice
+        {
+            public string HullId;
+            public SidelightMount Mount;
+            [TextArea(1, 3)] public string Reason;
+        }
+
+        [Tooltip("Which structure each hull's sidelights are bolted to. A hull not listed takes Default Mount.")]
+        public MountChoice[] MountChoices = Array.Empty<MountChoice>();
+
+        [Tooltip("The mount a hull not listed in Mount Choices takes.")]
+        public SidelightMount DefaultMount = SidelightMount.Hull;
+
+        /// <summary>The mount chosen for this hull's sidelights.</summary>
+        public SidelightMount MountFor(string hullId)
+        {
+            if (MountChoices != null)
+                for (int i = 0; i < MountChoices.Length; i++)
+                    if (string.Equals(MountChoices[i].HullId, hullId, StringComparison.Ordinal))
+                        return MountChoices[i].Mount;
+            return DefaultMount;
+        }
+
+        /// <summary>One sidelight bolted flush: where its back touches the structure, which way that surface
+        /// faces (outboard), and where its lens is. MEASURED against her mesh at bake, never typed.</summary>
+        [Serializable]
+        public struct FlushMount
+        {
+            public string HullId;
+            public int Row;
+            public SidelightMount Mount;
+            [Tooltip("The point of the structure the housing's back is centred on, rig metres.")]
+            public Vector3 SurfaceMetres;
+            [Tooltip("The structure's outward normal there (unit, rig metres).")]
+            public Vector3 NormalMetres;
+            [Tooltip("The lens centre: the surface point plus the housing's back depth along the normal.")]
+            public Vector3 LensMetres;
+        }
+
+        [Tooltip("Every sidelight bolted flush, as measured by the fitting bake.")]
+        public FlushMount[] Mounts = Array.Empty<FlushMount>();
+
+        /// <summary>The measured flush mount of this hull's lamp row, if it has one.</summary>
+        public bool TryMount(string hullId, int row, out FlushMount mount)
+        {
+            if (Mounts != null)
+                for (int i = 0; i < Mounts.Length; i++)
+                    if (Mounts[i].Row == row && string.Equals(Mounts[i].HullId, hullId, StringComparison.Ordinal))
+                    { mount = Mounts[i]; return true; }
+            mount = default;
+            return false;
+        }
+
+        /// <summary>Is this a sidelight (the lamps that take a flush mount)?</summary>
+        public static bool IsSidelight(HullLampKind kind) =>
+            kind == HullLampKind.PortSidelight || kind == HullLampKind.StarboardSidelight;
+
+        /// <summary>The flush body for a sidelight kind.</summary>
+        public bool TryFlushFor(HullLampKind kind, out FlushFitting fitting)
+        {
+            fitting = kind == HullLampKind.PortSidelight ? FlushPort
+                    : kind == HullLampKind.StarboardSidelight ? FlushStarboard : default;
+            return fitting.IsSet;
+        }
+
         [Tooltip("The unit post (1 m cube, top at its origin) an extension is scaled from.")]
         public HullPropMeshDef PostUnit;
 

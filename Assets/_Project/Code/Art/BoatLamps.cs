@@ -237,8 +237,23 @@ namespace HiddenHarbours.Art
             ApplyEnabled();
         }
 
+        private static readonly System.Collections.Generic.List<BoatLamps> s_Live = new System.Collections.Generic.List<BoatLamps>();
+
+        /// <summary>Every enabled hull's lamps: what <see cref="BoatLampGlowSystem"/> reads each frame.</summary>
+        public static System.Collections.Generic.IReadOnlyList<BoatLamps> Live => s_Live;
+
+        /// <summary>The hull renderer these lamps hang off (null until resolved).</summary>
+        public IsoFacetHullRenderer Hull => _hull;
+
+        /// <summary>Her posed mesh: the frame every lens is pushed through (null until resolved).</summary>
+        public Transform Posed => _posed;
+
+        /// <summary>Her searchlight, when she mounts one (null otherwise, or before the first pose).</summary>
+        public BoatSpotlight Beam => _beam;
+
         private void OnEnable()
         {
+            if (!s_Live.Contains(this)) s_Live.Add(this);
             // A hop or a hull swap may have replaced the renderer under us, so nothing is cached
             // across an enable — the same reason HullLocalAnchor clears its own resolution here.
             _hull = null;
@@ -252,6 +267,7 @@ namespace HiddenHarbours.Art
 
         private void OnDisable()
         {
+            s_Live.Remove(this);
             Unsubscribe();
             ApplyEnabled();
         }
@@ -279,7 +295,7 @@ namespace HiddenHarbours.Art
                 // displaced-water depth bias and the ADR 0033 shear compensation, which are answers
                 // to a z-buffer question and mean nothing to a light. SceneLight re-pins the quad to
                 // the camera anyway; this only keeps the node itself somewhere sane to inspect.
-                Vector3 p = _posed.TransformPoint(_lamps[i].RigLocalMetres);
+                Vector3 p = _posed.TransformPoint(_hull.LampLens(i));
                 p.z = transform.position.z;
                 light.transform.position = p;
             }

@@ -34,10 +34,30 @@ namespace HiddenHarbours.Art
             public readonly Vector3 LensRigMetres;
             /// <summary>The bracket from the post's foot to her hull (zero when the post meets her).</summary>
             public readonly Vector3 BracketMetres;
+            /// <summary>True for a sidelight bolted FLUSH on a structure: no post, its back on the surface.</summary>
+            public readonly bool Flush;
+            /// <summary>The flush fitting's turn onto its surface (identity for every fitting on a post).</summary>
+            public readonly Quaternion Turn;
+            /// <summary>What a flush fitting is bolted to (meaningless for a post fitting).</summary>
+            public readonly BoatLampFittingSet.SidelightMount Mount;
+            /// <summary>The point of the structure a flush fitting's back is centred on (the lens for a post fitting).</summary>
+            public readonly Vector3 SurfaceRigMetres;
+            /// <summary>The structure's outward normal under a flush fitting (zero for a post fitting).</summary>
+            public readonly Vector3 NormalRigMetres;
 
             public Placement(int row, HullLampKind kind, BoatLampFittingSet.Fitting fitting, Vector3 lens, Vector3 bracket)
             {
                 Row = row; Kind = kind; Fitting = fitting; LensRigMetres = lens; BracketMetres = bracket;
+                Flush = false; Turn = Quaternion.identity; Mount = BoatLampFittingSet.SidelightMount.Hull;
+                SurfaceRigMetres = lens; NormalRigMetres = Vector3.zero;
+            }
+
+            public Placement(int row, HullLampKind kind, HullPropMeshDef flushMesh, BoatLampFittingSet.FlushMount m)
+            {
+                Row = row; Kind = kind; LensRigMetres = m.LensMetres; BracketMetres = Vector3.zero;
+                Fitting = new BoatLampFittingSet.Fitting { Mesh = flushMesh, FootDepthMetres = 0f, PostHalfWidthMetres = 0f };
+                Flush = true; Mount = m.Mount; SurfaceRigMetres = m.SurfaceMetres; NormalRigMetres = m.NormalMetres;
+                Turn = FlushTurn(kind, m.NormalMetres);
             }
 
             /// <summary>The bottom of the fitting's own post, in her rig metres.</summary>
@@ -48,9 +68,30 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// The turn that lays a flush sidelight on its surface: the fitting's outboard axis (+x for the
+        /// starboard body, -x for the port one) onto the surface's outward normal, its bow axis onto the
+        /// boat's bow laid along that surface, so the housing follows the topside's flare and the sheer's
+        /// slope. A proper rotation (no mirror), so the baked faces keep their winding.
+        /// </summary>
+        public static Quaternion FlushTurn(HullLampKind kind, Vector3 normal)
+        {
+            if (normal.sqrMagnitude < 1e-8f) return Quaternion.identity;
+            Vector3 n = normal.normalized;
+            float side = kind == HullLampKind.PortSidelight ? -1f : 1f;
+            Vector3 xr = side * n;                                    // where the fitting's +x goes
+            Vector3 bow = Vector3.up - Vector3.Dot(Vector3.up, n) * n; // rig +y (bow) laid on the surface
+            if (bow.sqrMagnitude < 1e-6f) bow = Vector3.forward - Vector3.Dot(Vector3.forward, n) * n;
+            bow.Normalize();
+            Vector3 zr = Vector3.Cross(xr, bow);                      // right-handed: x × y = z
+            return Quaternion.LookRotation(zr, bow);
+        }
+
+        /// <summary>
         /// Where each of this table's fittings goes, by the one convention: every lamp but the cabin
         /// glow gets the body for its kind with its lens on the lamp point; a lamp that shares a point
         /// with an earlier lamp of the same body (the anchor light at the masthead) shares its fitting.
+        /// A SIDELIGHT the bake has measured a flush mount for is bolted flush there instead, with its
+        /// lens where the mount says (no post); one whose hull's own rig draws the box gets no fitting.
         /// </summary>
         public static List<Placement> Placements(BoatLampFittingSet set, HullMeshDef hull) =>
             hull == null ? new List<Placement>() : Placements(set, hull.Lamps, hull.Id);
@@ -64,6 +105,15 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < lamps.Length; i++)
             {
                 if (BoatLampFittingSet.IsRoomLight(lamps[i].Kind)) continue;
+                if (hullId != null && BoatLampFittingSet.IsSidelight(lamps[i].Kind) && set.TryMount(hullId, i, out var m))
+                {
+                    if (m.Mount == BoatLampFittingSet.SidelightMount.Rig) continue;   // her rig draws the box
+                    if (set.TryFlushFor(lamps[i].Kind, out var flush))
+                    {
+                        list.Add(new Placement(i, lamps[i].Kind, flush.Mesh, m));
+                        continue;
+                    }
+                }
                 if (BoatLampFittingSet.SharesEarlierFitting(lamps, i, set.LightToleranceMetres)) continue;
                 if (!set.TryFor(lamps[i].Kind, out BoatLampFittingSet.Fitting f)) continue;
                 Vector3 bracket = hullId != null ? set.BracketFor(hullId, i) : Vector3.zero;
@@ -75,6 +125,20 @@ namespace HiddenHarbours.Art
         /// <summary>The lens point of a lamp's fitting, in her rig metres: the lamp point itself (the
         /// fitting's origin is its lens). The one statement of the convention the lights read too.</summary>
         public static Vector3 LensRigMetres(HullLamp lamp) => lamp.RigLocalMetres;
+
+        /// <summary>
+        /// Where row <paramref name="row"/>'s light is drawn, in her rig metres: the lens of the fitting it
+        /// burns in. A flush sidelight's lens is where the bake measured it (on her side, her rail or her
+        /// wing); every other lamp's lens is its own point. The glows and the hull glow read this, so a light
+        /// always moves with its fitting.
+        /// </summary>
+        public static Vector3 LensFor(BoatLampFittingSet set, string hullId, int row, HullLamp lamp)
+        {
+            if (set != null && hullId != null && BoatLampFittingSet.IsSidelight(lamp.Kind)
+                && set.TryMount(hullId, row, out var m))
+                return m.LensMetres;
+            return lamp.RigLocalMetres;
+        }
 
         // ---- the merged mesh, built once per hull def ------------------------------------------
 
@@ -127,7 +191,8 @@ namespace HiddenHarbours.Art
                 }
                 else if (!SameChannels(channels, ch)) continue;
 
-                Append(src, Vector3.one, Quaternion.identity, p.LensRigMetres, channels, verts, norms, uvs, tris, scratch);
+                Append(src, Vector3.one, p.Turn, p.LensRigMetres, channels, verts, norms, uvs, tris, scratch);
+                if (p.Flush) continue;   // bolted flush: no post, no bracket
 
                 // A bracket carried on to the hull: the unit post, as thick as this fitting's own and as
                 // long as the measured bracket plus the embed at each end, from the fitting's foot.

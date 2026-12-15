@@ -60,6 +60,9 @@ namespace HiddenHarbours.Art
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Lamps"/>). Null or empty = no lamps, which is
         /// the shipped answer for every hull whose rig has not been measured: absence is data.</summary>
         public HiddenHarbours.Core.HullLamp[] Lamps;
+        /// <summary>Where each of <see cref="Lamps"/> is drawn: the lens of the fitting it burns in, rig
+        /// metres, same order (<see cref="HullLampFittings.LensFor"/>). Null = each lamp's own point.</summary>
+        public Vector3[] LampLenses;
         /// <summary>The windows of the room her cabin glow lights, in her own rig metres
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Panes"/>). Null or empty = no lit windows,
         /// which is the shipped answer for every open boat: absence is data.</summary>
@@ -585,6 +588,16 @@ namespace HiddenHarbours.Art
             _setup != null && _setup.Lamps != null
                 ? _setup.Lamps
                 : System.Array.Empty<HiddenHarbours.Core.HullLamp>();
+
+        /// <summary>Lamp row <paramref name="row"/>'s lens: where its glow is drawn, rig metres (its fitting's
+        /// lens; the lamp's own point when the setup carries no lens table).</summary>
+        public Vector3 LampLens(int row)
+        {
+            var lamps = Lamps;
+            if (row < 0 || row >= lamps.Length) return Vector3.zero;
+            Vector3[] lens = _setup != null ? _setup.LampLenses : null;
+            return lens != null && lens.Length == lamps.Length ? lens[row] : lamps[row].RigLocalMetres;
+        }
 
         /// <summary>
         /// The windows of the room her cabin glow lights, in her own rig metres — the def's table,

@@ -539,8 +539,19 @@ namespace HiddenHarbours.Art
                 WatertightDeckHeightMeters = def.WatertightDeckHeightMeters,
                 WatertightHalfBeamMeters = def.WatertightHalfBeamMeters,
                 Lamps = def.Lamps,
+                LampLenses = LensesOf(def),
                 Panes = def.Panes,
             };
+        }
+
+        /// <summary>Each lamp's lens (where its glow is drawn), by the fitting convention.</summary>
+        static Vector3[] LensesOf(HullMeshDef def)
+        {
+            if (def.Lamps == null || def.Lamps.Length == 0) return null;
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            var lens = new Vector3[def.Lamps.Length];
+            for (int i = 0; i < lens.Length; i++) lens[i] = HullLampFittings.LensFor(set, def.Id, i, def.Lamps[i]);
+            return lens;
         }
 
         // Editor-safe destroy: the A/B toggle runs in play mode, but tests and tooling call Remove
