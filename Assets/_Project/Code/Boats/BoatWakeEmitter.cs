@@ -1090,7 +1090,7 @@ namespace HiddenHarbours.Boats
                 // from the boat's name — presentation phase only, never a sim input.
                 _pulseSeed = WakeParticleSystem.Hash01((uint)(_host != null && _host.name != null ? _host.name.GetHashCode() : 0));
 
-                _root = new GameObject($"Wake[{boat.name}]").transform;
+                _root = new GameObject($"Wake[{(_host != null ? _host.name : "source")}]").transform;
                 _root.SetParent(parent, worldPositionStays: false);
 
                 // The graded PLUME renderer (one, created once). Sits UNDER the foam/crest by sort order so it reads
