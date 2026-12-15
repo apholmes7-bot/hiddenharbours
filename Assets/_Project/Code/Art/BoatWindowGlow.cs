@@ -148,6 +148,7 @@ namespace HiddenHarbours.Art
         static readonly int IdPaneFrame     = Shader.PropertyToID("_PaneFrame");
         static readonly int IdPaneLook2     = Shader.PropertyToID("_PaneLook2");
         static readonly int IdPaneTint      = Shader.PropertyToID("_PaneTint");
+        static readonly int IdPaneHiddenBehind = Shader.PropertyToID("_PaneHiddenBehind");
         static readonly int IdStreakMode    = Shader.PropertyToID("_StreakMode");
 
         private IsoFacetHullRenderer _hull;
@@ -163,6 +164,7 @@ namespace HiddenHarbours.Art
         // Each pane's drawn size in art pixels (UV1), for the glass look's frame and mullions. Rewritten
         // with the vertices: a pane seen edge-on is narrower than one seen square.
         private Vector2[] _paneSizes;
+        private Vector2[] _paneDepths;   // uv3: the glass's world z, and 1 = hide it behind her own mesh
         private int _breathSeed;
 
         private SceneLight[] _spills;
@@ -366,6 +368,7 @@ namespace HiddenHarbours.Art
         {
             _verts = new Vector3[n * 4];
             _paneSizes = new Vector2[n * 4];
+            _paneDepths = new Vector2[n * 4];
             Transform root = BoatLamps.BoatRootOf(transform);
             _breathSeed = StableSeed(root != null ? root.name : name);
             var uvs = new Vector2[n * 4];
@@ -387,6 +390,7 @@ namespace HiddenHarbours.Art
             _mesh.uv = uvs;
             _mesh.SetUVs(1, _paneSizes);
             _mesh.SetUVs(2, WindowIds(n, _breathSeed));
+            _mesh.SetUVs(3, _paneDepths);
             _mesh.triangles = tris;
         }
 
@@ -573,6 +577,10 @@ namespace HiddenHarbours.Art
                     _verts[v + 3] = new Vector3(a3.x, a3.y, 0f);
                     var size = new Vector2(((Vector2)(a1 - a0)).magnitude, ((Vector2)(a3 - a0)).magnitude) * ppm;
                     _paneSizes[v + 0] = _paneSizes[v + 1] = _paneSizes[v + 2] = _paneSizes[v + 3] = size;
+                    _paneDepths[v + 0] = new Vector2(a0.z, 1f);
+                    _paneDepths[v + 1] = new Vector2(a1.z, 1f);
+                    _paneDepths[v + 2] = new Vector2(a2.z, 1f);
+                    _paneDepths[v + 3] = new Vector2(a3.z, 1f);
 
                     int w = (int)p.Wall;
                     _wallOut[w] += new Vector2(nOut.x, nOut.y);
@@ -600,6 +608,7 @@ namespace HiddenHarbours.Art
             // allocates, and using the pair invites somebody to read it back in this same loop.
             _mesh.SetVertices(_verts);
             _mesh.SetUVs(1, _paneSizes);
+            _mesh.SetUVs(3, _paneDepths);
             _mesh.bounds = PaneBounds(_verts, v);   // see PaneBounds: SetVertices leaves them at zero
 
             if (_paneRenderer != null)
@@ -635,6 +644,7 @@ namespace HiddenHarbours.Art
             _mpb.SetVector(IdPaneFrame, new Vector4(p.FramePixels, p.MullionPixels, p.MullionMinPixels, 0f));
             _mpb.SetVector(IdPaneLook2, new Vector4(p.AcrossFalloff, p.Unevenness, p.TintVariation, 0f));
             _mpb.SetColor(IdPaneTint, p.TintAlt);
+            _mpb.SetFloat(IdPaneHiddenBehind, BoatLampLook.Current.PaneHiddenBehindMetres);
             _mpb.SetFloat(IdGlassCore, 0f);
             _mpb.SetFloat(IdCoreRadius, 0f);
             _mpb.SetFloat(IdStreakMode, 0f);
