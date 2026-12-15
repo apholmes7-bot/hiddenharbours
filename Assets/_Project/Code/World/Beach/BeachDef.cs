@@ -84,6 +84,14 @@ namespace HiddenHarbours.World
         [Tooltip("How finely the ground is read along a line or a leg, in metres.")]
         [Min(0.05f)] public float SampleStepMetres = 0.25f;
 
+        [Header("Leaving early")]
+        [Tooltip("Game minutes on the sand, at the least, for somebody who must leave early to keep an arrive-by " +
+                 "block after the outing (the tavern in the evening). They leave the sand in time to be at its door " +
+                 "on its hour, so their stay is cut shorter than the activity's own minimum; under this, the outing " +
+                 "is not worth the walk and they keep their authored evening. Somebody with no such block stays the " +
+                 "activity's own minimum or more.")]
+        [Min(1f)] public float ShortestStayBeforeAnAppointmentMinutes = 15f;
+
         /// <summary>Enough authored to send somebody there.</summary>
         public bool IsUsable => !string.IsNullOrEmpty(Id) && !string.IsNullOrEmpty(RegionId) &&
                                 !string.IsNullOrEmpty(LaneNodeName);

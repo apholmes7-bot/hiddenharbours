@@ -85,7 +85,9 @@ namespace HiddenHarbours.Tests.EditMode
         BeachLifeLibrary _library;
         RoutineDef[] _routines;
         readonly List<Walk> _walks = new List<Walk>();
-        int _outingDays;
+        readonly List<(int seed, int day, string who, float arrive, float leave, bool tavern)> _gathered =
+            new List<(int, int, string, float, float, bool)>();
+        int _outingDays, _crossingDays;
 
         [OneTimeSetUp]
         public void PlanTheEvenings()
@@ -146,10 +148,30 @@ namespace HiddenHarbours.Tests.EditMode
                     foreach (RoutineDef routine in _routines)
                     {
                         if (BeachPlanning.CouldEverGo(routine, _library.Activities, Region)) rank++;
-                        if (!HasTavernArriveBy(routine.Entries)) continue;
+                        bool tavern = HasTavernArriveBy(routine.Entries);
+
+                        string problem;
+                        RoutineEntry[] entries = RoutineLegs.EntriesFor(routine, day, _cfg.DaysPerWeek, out int weekly);
+                        if (routine.SpansRegionsIn(entries))
+                        {
+                            if (!tavern) continue;
+                            // A day that crosses to another region (Junior's Wednesday at Nine Mile Creek): its blocks
+                            // here, planned as VillagerRoutine plans them, with no beach.
+                            var deps = new float[entries.Length];
+                            RoutineLegs.DepartureHours(routine, entries, weekly, day, seed, deps);
+                            RoutineStop[] own = RoutinePlanner.OwnRegionStops(routine, entries, deps, _stations, out problem);
+                            Assert.That(own, Is.Not.Null, problem);
+                            RoutinePlan crossing = RoutinePlanner.BuildFromStops(
+                                routine.Id, own, _lanes, routine.WalkSpeedMetresPerSecond,
+                                routine.CatchUpSpeedMetresPerSecond, out _, out problem, _perHour);
+                            Assert.That(crossing, Is.Not.Null, problem);
+                            _crossingDays++;
+                            Measure(seed, day, routine, own, own, crossing, "(crossing day)");
+                            continue;
+                        }
 
                         RoutineStop[] authored = RoutinePlanner.ResolveStops(routine, _stations, _lanes, seed,
-                                                                            out string problem);
+                                                                            out problem);
                         Assert.That(authored, Is.Not.Null, problem);
 
                         RoutineStop[] stops = authored;
@@ -160,8 +182,11 @@ namespace HiddenHarbours.Tests.EditMode
                         {
                             stops = varied;
                             outing = went.Activity.Id;
-                            _outingDays++;
+                            if (tavern) _outingDays++;
+                            if (went.Activity.Kind == BeachActivityKind.Gather)
+                                _gathered.Add((seed, day, routine.Id, went.ArrivalHour, went.LeaveHour, tavern));
                         }
+                        if (!tavern) continue;
 
                         RoutinePlan plan = RoutinePlanner.BuildFromStops(
                             routine.Id, stops, _lanes, routine.WalkSpeedMetresPerSecond,
@@ -252,15 +277,26 @@ namespace HiddenHarbours.Tests.EditMode
         string Summary()
         {
             var sb = new StringBuilder();
-            sb.Append($"{_walks.Count} walks in, {_outingDays} beach days, {_routines.Length} routines read\n");
+            sb.Append($"{_walks.Count} walks in, {_outingDays} beach days, {_crossingDays} crossing days, {_routines.Length} routines read\n");
             foreach (var g in _walks.GroupBy(w => w.Who + " -> " + w.Station))
             {
                 float worstLate = g.Max(w => (w.AtDoor - w.Hour) * 60f);
                 float worstTurn = g.Max(w => w.TurnedAway);
                 sb.Append(string.Format(CultureInfo.InvariantCulture,
                     "  {0}: {1} walks, latest {2:+0.0;-0.0} min, worst turn-away {3:0.00} m, beach days {4}\n",
-                    g.Key, g.Count(), worstLate, worstTurn, g.Count(w => w.Outing != "(authored day)")));
+                    g.Key, g.Count(), worstLate, worstTurn, g.Count(w => w.Outing != "(authored day)" && w.Outing != "(crossing day)")));
             }
+            // Every gathering (a fire, a supper) in the sample: who is there, from when to when; '*' marks somebody
+            // who leaves early for the tavern.
+            foreach (var g in _gathered.GroupBy(x => (x.seed, x.day)).OrderByDescending(g => g.Count()).Take(12))
+            {
+                sb.Append($"  gathering seed {g.Key.seed} day {g.Key.day}: {g.Count()} there:");
+                foreach (var x in g.OrderBy(x => x.arrive))
+                    sb.Append($" {x.who.Replace("routine.", "")}{(x.tavern ? "*" : "")} {Clock(x.arrive)}-{Clock(x.leave)}");
+                sb.Append('\n');
+            }
+            sb.Append($"  gatherings in the sample: {_gathered.GroupBy(x => (x.seed, x.day)).Count()}, biggest " +
+                      $"{(_gathered.Count == 0 ? 0 : _gathered.GroupBy(x => (x.seed, x.day)).Max(g => g.Count()))}\n");
             foreach (Walk w in _walks.Where(w => (w.AtDoor - w.Hour) * 60f > LateMinutes || w.TurnedAway > TurnAwayMetres)
                                      .Take(40))
                 sb.Append("  BAD ").Append(Line(w)).Append('\n');
@@ -277,6 +313,12 @@ namespace HiddenHarbours.Tests.EditMode
                         "this has to measure walks or it passes vacuously:\n" + Summary());
             Assert.That(_outingDays, Is.GreaterThan(0),
                         "no beach day in the sample, so the varied days are never checked:\n" + Summary());
+            Assert.That(_walks.Any(w => w.Who == "routine.junior_poirier" && w.Outing == "(crossing day)"), Is.True,
+                        "Junior's Wednesday (his crossing day) is never walked into the tavern:\n" + Summary());
+            foreach (string who in new[] { "routine.marguerite_leblanc", "routine.eileen_doiron",
+                                           "routine.junior_poirier", "routine.basil_samson" })
+                Assert.That(_walks.Any(w => w.Who == who && w.Outing != "(authored day)" && w.Outing != "(crossing day)"),
+                            Is.True, $"{who} never goes to the beach before the tavern in the sample:\n" + Summary());
         }
 
         [Test]
