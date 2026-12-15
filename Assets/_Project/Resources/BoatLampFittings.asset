@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 949ab5e8e94068645b290a3766419980, type: 3}
+  m_Name: BoatLampFittings
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatLampFittingSet
+  Searchlight:
+    Mesh: {fileID: 11400000, guid: a3b1459d9bd8f814e8fe15cb178d1741, type: 2}
+    FootDepthMetres: 0.165
+    PostHalfWidthMetres: 0.03
+  SidelightPort:
+    Mesh: {fileID: 11400000, guid: b87d128f8ffcd044a96f18c4aff6abee, type: 2}
+    FootDepthMetres: 0.135
+    PostHalfWidthMetres: 0.015
+  SidelightStarboard:
+    Mesh: {fileID: 11400000, guid: 9c79e2401c270454a9fad066deeea5e9, type: 2}
+    FootDepthMetres: 0.135
+    PostHalfWidthMetres: 0.015
+  Lantern:
+    Mesh: {fileID: 11400000, guid: b4a34ea8a35923343972743d4f86ff21, type: 2}
+    FootDepthMetres: 0.18
+    PostHalfWidthMetres: 0.016
+  PostUnit: {fileID: 11400000, guid: b153a84d67bf69544bc50a803a726fac, type: 2}
+  PostEmbedMetres: 0.02
+  MaxBracketMetres: 0.35
+  Drops:
+  - HullId: hullmesh.coast_guard_lifeboat_iso
+    Row: 6
+    BracketMetres: {x: 0, y: -0.109999895, z: 0.00000047683716}
+  - HullId: hullmesh.coastal_packet_iso
+    Row: 0
+    BracketMetres: {x: 0.05000019, y: 0, z: 0}
+  - HullId: hullmesh.coastal_packet_iso
+    Row: 1
+    BracketMetres: {x: -0.05000019, y: 0, z: 0}
+  - HullId: hullmesh.lobster_boat_iso
+    Row: 5
+    BracketMetres: {x: -0.12, y: 0, z: -0.09500003}
+  MountToleranceMetres: 0.05
+  LightToleranceMetres: 0.02

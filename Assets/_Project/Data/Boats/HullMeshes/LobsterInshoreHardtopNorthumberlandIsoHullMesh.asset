@@ -505,7 +505,7 @@ MonoBehaviour:
     RigLocalMetres: {x: 0, y: 1.6125, z: 2.2435}
     IntensityScale: 1
   - Kind: 5
-    RigLocalMetres: {x: 0, y: 2.913, z: 2.865}
+    RigLocalMetres: {x: 0, y: 2.913, z: 3.060152}
     IntensityScale: 1
   - Kind: 6
     RigLocalMetres: {x: 0, y: 1.41845, z: 3.729952}
