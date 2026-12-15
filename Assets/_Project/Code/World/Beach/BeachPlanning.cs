@@ -262,13 +262,12 @@ namespace HiddenHarbours.World
                     if (!string.Equals(activity.Beach.RegionId, regionId, System.StringComparison.Ordinal))
                         continue;
                     if (activity.Kind == BeachActivityKind.Gather && a != gathering) continue;
-                    // An appointment after the outing is kept when the outing still fits before it; when it
-                    // does not, they stay their usual time and are late for it (a fire is worth being late for).
+                    // An appointment after the outing (an arrive-by block: the tavern in the evening) is always
+                    // kept: the outing is taken only when it fits before the walk to it. Staying the usual time and
+                    // arriving the length of the walk late put the tavern's evening people in 35 to 70 minutes after
+                    // their hour on about one evening in four (TavernEveningArrivalTests).
                     if (TryOuting(routineId, authored, block, lanes, walkSpeedMetresPerSecond, activity,
-                                  rank, terrain, sky, day, true, out stops, out outing) ||
-                        (authored[block + 1].ArriveBy &&
-                         TryOuting(routineId, authored, block, lanes, walkSpeedMetresPerSecond, activity,
-                                   rank, terrain, sky, day, false, out stops, out outing)))
+                                  rank, terrain, sky, day, out stops, out outing))
                         return true;
                 }
             }
@@ -345,7 +344,7 @@ namespace HiddenHarbours.World
         private static bool TryOuting(string routineId, RoutineStop[] authored, int block,
                                       RoutineLanes lanes, float walkSpeed, BeachActivityDef activity,
                                       int rank, ITidalTerrain terrain, IBeachSky sky, in BeachDay day,
-                                      bool keepAppointment, out RoutineStop[] stops, out BeachOuting outing)
+                                      out RoutineStop[] stops, out BeachOuting outing)
         {
             stops = null;
             outing = default;
@@ -395,8 +394,9 @@ namespace HiddenHarbours.World
             metresBack += approachMetres;
 
             // An arrive-by block after the outing is an appointment (the tavern at half past eight): off the sand in
-            // time to walk to it, rather than staying to its hour and arriving the length of the walk late.
-            if (keepAppointment && authored[block + 1].ArriveBy &&
+            // time to walk to it, rather than staying to its hour and arriving the length of the walk late. Timed here from
+            // the head of the beach; the day made below is checked against the real walk from its last place.
+            if (authored[block + 1].ArriveBy &&
                 TryLaneMetres(authored[block + 1], beach.LaneNodeName, nodeAt, lanes, out float metresOn))
             {
                 next -= RoutineSchedule.TravelHours(metresOn + approachMetres, walkSpeed, day.SecondsPerGameHour);
@@ -490,9 +490,15 @@ namespace HiddenHarbours.World
                 }
                 int onward = w;
                 for (int i = block + 1; i < n; i++) stops[w++] = authored[i];
-                // Staying their usual time, they leave at the block's hour and are late for it: the appointment is
-                // not kept today, so the planner must not pull the walk earlier into the stay.
-                if (!keepAppointment) stops[onward].ArriveBy = false;
+
+                // The appointment is kept by the day as it will be walked, from wherever the last place on the sand
+                // is (a wader out in the shallows, a walker at the far end): otherwise no outing.
+                if (authored[block + 1].ArriveBy && !ReachesByItsHour(routineId, stops, onward, lanes, walkSpeed, perHour))
+                {
+                    stops = null;
+                    if (goesBack) continue;
+                    return false;
+                }
 
                 outing = new BeachOuting
                 {
@@ -782,6 +788,24 @@ namespace HiddenHarbours.World
                 Strand = beach.Id,
             };
         }
+
+        /// <summary>Planned as the game plans it, does block <paramref name="onward"/> of <paramref name="stops"/> (an
+        /// arrive-by block) reach its door, or its station outdoors, by its own hour.</summary>
+        private static bool ReachesByItsHour(string routineId, RoutineStop[] stops, int onward, RoutineLanes lanes,
+                                             float walkSpeed, float perHour)
+        {
+            RoutinePlan plan = RoutinePlanner.BuildFromStops(routineId, stops, lanes, walkSpeed, walkSpeed, out _, out _,
+                                                             perHour);
+            if (plan == null) return false;
+            float enter = plan.EnterAtMetres[onward];
+            float toDoor = float.IsInfinity(enter) ? plan.RouteLengthMetres[onward] : enter;
+            float atDoor = plan.DepartureHours[onward] + RoutineSchedule.TravelHours(toDoor, walkSpeed, perHour);
+            return atDoor <= stops[onward].DepartureHour + ArriveByToleranceHours;
+        }
+
+        /// <summary>How late at the door an arrive-by block may be and still count as on its hour: a rounding, not a
+        /// minute (a game minute is 1/60 h).</summary>
+        private const float ArriveByToleranceHours = 1e-4f;
 
         /// <summary>
         /// Metres of walking between a stop and a lane node, exactly as the planner will lay it (doors

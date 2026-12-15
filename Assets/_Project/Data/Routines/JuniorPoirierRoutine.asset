@@ -146,6 +146,7 @@ MonoBehaviour:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
       Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+      ArriveByStartHour: 1
     - StartHour: 21.5
       StationId: station.st_peters.tavern_stage
       Activity: 3
