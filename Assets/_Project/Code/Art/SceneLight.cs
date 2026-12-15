@@ -47,6 +47,7 @@ namespace HiddenHarbours.Art
         private static readonly int IdGateThreshold  = Shader.PropertyToID("_GateThreshold");
         private static readonly int IdGateSoftness   = Shader.PropertyToID("_GateSoftness");
         private static readonly int IdGateFallback   = Shader.PropertyToID("_GateFallback");
+        private static readonly int IdGateStagger    = Shader.PropertyToID("_GateStagger");
         private static readonly int IdLampPos        = Shader.PropertyToID("_LampPos");
         private static readonly int IdThrow          = Shader.PropertyToID("_Throw");
         private static readonly int IdCoreRadius     = Shader.PropertyToID("_CoreRadius");
@@ -267,6 +268,7 @@ namespace HiddenHarbours.Art
         private MeshRenderer _streakRenderer;
         private UnityEngine.Rendering.SortingGroup _streakSorting;
         private MaterialPropertyBlock _streakMpb;
+        private bool _staggers;
 
         // ---- occlusion (GlassLook): sort among the world, behind whatever stands in front ----
         [System.NonSerialized] private bool _worldSort;
@@ -668,6 +670,29 @@ namespace HiddenHarbours.Art
         public float GateSoftness => _gateSoftness;
         /// <summary>What the light shows when no cycle runs (0..1).</summary>
         public float GateFallback => _gateFallback;
+
+        /// <summary>
+        /// Does this light take its OWN turn at dusk (the village's dusk stagger, <see cref="LightMath.StaggeredNightGate"/>)?
+        /// Off by default, so a boat lamp, a headlamp, a sign's cast or a lighthouse keeps the one shared ramp; a
+        /// fixed fitting (<see cref="PreconfiguredLight"/>) turns it on. Not saved: the fitting decides on wake.
+        /// </summary>
+        public bool Staggers { get => _staggers; set => _staggers = value; }
+
+        /// <summary>This light's own 0..1 place in the dusk, before the world seed's turn: a pure hash of its
+        /// authored hierarchy names (the same key its flicker uses), so it is the same every run.</summary>
+        public float StaggerKeyPhase => LightMath.StaggerKeyPhase(_flickerSeed);
+
+        /// <summary>
+        /// The night gate this light shows right now, as the additive shader computes it: the shared gate, or its
+        /// own staggered turn when <see cref="Staggers"/>. The one C# copy every system that follows a lamp (its
+        /// pool, its shadows, the room it lights) reads, so they fade in with its glow and never ahead of it.
+        /// </summary>
+        public float NightGateNow(float tintLuminance, bool cycleActive) =>
+            _staggers
+                ? LightMath.StaggeredNightGateWithFallback(tintLuminance, _gateThreshold, _gateSoftness,
+                                                           cycleActive, _gateFallback, StaggerKeyPhase)
+                : LightMath.NightGateWithFallback(tintLuminance, _gateThreshold, _gateSoftness,
+                                                  cycleActive, _gateFallback);
         /// <summary>The depth pin this light's quad uses (metres in front of the camera).</summary>
         public float CameraDepthOffset => _cameraDepthOffset;
         /// <summary>The lamp's world origin on the ground plane — this transform plus <see cref="OriginOffset"/>.</summary>
@@ -841,6 +866,7 @@ namespace HiddenHarbours.Art
             _mpb.SetFloat(IdGateThreshold, _gateThreshold);
             _mpb.SetFloat(IdGateSoftness, _gateSoftness);
             _mpb.SetFloat(IdGateFallback, _gateFallback);
+            _mpb.SetVector(IdGateStagger, new Vector4(StaggerKeyPhase, _staggers ? 1f : 0f, 0f, 0f));
             _mpb.SetVector(IdLampPos, lampPos);
             _mpb.SetFloat(IdThrow, throwQuad);
 
@@ -921,6 +947,7 @@ namespace HiddenHarbours.Art
             _streakMpb.SetFloat(IdGateThreshold, _gateThreshold);
             _streakMpb.SetFloat(IdGateSoftness, _gateSoftness);
             _streakMpb.SetFloat(IdGateFallback, _gateFallback);
+            _streakMpb.SetVector(IdGateStagger, new Vector4(StaggerKeyPhase, _staggers ? 1f : 0f, 0f, 0f));
             _streakMpb.SetFloat(IdStreakMode, 1f);
             _streakMpb.SetVector(IdStreakLook, new Vector4(rows, _streak.Breakup, _streak.Wobble, _streak.Speed));
             // Game time, wrapped so a float keeps its precision late in a long game (the streak only
