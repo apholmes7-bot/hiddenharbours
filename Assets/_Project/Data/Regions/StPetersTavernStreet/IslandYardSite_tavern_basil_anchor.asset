@@ -16,6 +16,7 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: basil_anchor
   Prefab: {fileID: 1096490831880977608, guid: d32a6797c0f44a643ab66f42a93cd890, type: 3}
-  Position: {x: -26.2, y: 5.2}
-  Why: 'A boat man''s front yard: an old anchor set in the grass west of Basil''s
-    walk.'
+  Position: {x: -14.9, y: 4.1}
+  Why: 'A boat man''s sign on the road: an old anchor set in the open grass between
+    Basil''s house and the tavern, clear of his porch (round 2: it crowded the porch''s
+    west rail at (-26.2, 5.2)).'

@@ -90,7 +90,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(poly, p.Name + " has no footprint collider");
                 Assert.IsFalse(poly.isTrigger, p.Name + "'s footprint is a trigger: the player would walk through the walls");
                 CollectionAssert.AreEqual(StPetersTavernStreetBuilder.FootprintScreen(p.Key, p.Cell), poly.GetPath(0), p.Name + "'s footprint");
-                Assert.AreEqual(StPetersTavernStreetBuilder.VillageFacing(p.Key, p.Cell), prefab.GetComponent<SpriteRenderer>().sprite, p.Name);
+                Assert.AreEqual(StPetersTavernStreetBuilder.FacingSprite(p), prefab.GetComponent<SpriteRenderer>().sprite, p.Name);
                 Assert.IsEmpty(prefab.GetComponentsInChildren<MonoBehaviour>(true).OfType<IInteractable>().ToArray(), p.Name + " offers a prompt but has no inside");
                 Assert.IsNull(prefab.GetComponentInChildren<BuildingInterior>(true), p.Name + " claims an inside");
             }
@@ -284,6 +284,45 @@ namespace HiddenHarbours.Tests.EditMode
                     if (house) Assert.That(d, Is.GreaterThan(0.4f), $"{solid[a].Name} and {solid[b].Name} touch");
                     else Assert.Greater(d, 1f, $"{solid[a].Name} and {solid[b].Name} are under a metre apart");
                 }
+        }
+
+        /// <summary>The woodshed's facing loses only the grass tuft its sheet paints off its west side (it drew on
+        /// Basil's roof): same sheet, same scale, every kept pixel where the whole facing puts it.</summary>
+        [Test]
+        public void TheWoodshedsTrim_CutsOnlyTheTuft_AndKeepsEveryOtherPixelInPlace()
+        {
+            StPetersTavernStreetBuilder.Piece shed = StPetersTavernStreetBuilder.Find("woodshed");
+            Assert.Greater(shed.TrimLeftPx, 0);
+            Sprite whole = StPetersTavernStreetBuilder.VillageFacing(shed.Key, shed.Cell);
+            Sprite cut = StPetersTavernStreetBuilder.FacingSprite(shed);
+            Assert.AreSame(whole.texture, cut.texture, "a trim draws from the same sheet");
+            Assert.AreEqual(whole.pixelsPerUnit, cut.pixelsPerUnit);
+            Assert.AreEqual(whole.rect.width - shed.TrimLeftPx, cut.rect.width);
+            Assert.AreEqual(whole.bounds.max.x, cut.bounds.max.x, 1e-4f, "the right edge moved");
+            Assert.AreEqual(whole.bounds.min.y, cut.bounds.min.y, 1e-4f, "the foot moved");
+            Assert.AreEqual(whole.bounds.min.x + shed.TrimLeftPx / whole.pixelsPerUnit, cut.bounds.min.x, 1e-4f);
+            // The cut lands left of Basil's roof's east eave plus the tuft's width: nothing of it remains over his roof.
+            float shedLeft = shed.At.x + cut.bounds.min.x;
+            Assert.Greater(shedLeft, StPetersBasilHouse.Footprint().Corners().Max(c => c.x), "the shed's art still reaches over his wall");
+        }
+
+        /// <summary>The anchor and the sawhorses stand on open grass by the road, each clear of Basil's porch (the
+        /// shell's south face and its steps) by a metre, and of each other.</summary>
+        [Test]
+        public void BasilsYardPropsStandClearOfHisPorch()
+        {
+            InteriorFootprint house = StPetersBasilHouse.Footprint();
+            float porchFront = house.Corners().Min(c => c.y) - 1f;   // the painted porch and steps run about a metre out
+            float west = house.Corners().Min(c => c.x), east = house.Corners().Max(c => c.x);
+            foreach (string n in new[] { "basil_anchor", "basil_sawhorses" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavernStreetBuilder.Find(n).PrefabPath);
+                Bounds b = prefab.GetComponent<SpriteRenderer>().bounds;
+                Vector2 at = StPetersTavernStreetBuilder.Find(n).At;
+                float x0 = at.x + b.min.x, x1 = at.x + b.max.x, top = at.y + b.max.y;
+                bool besideThePorch = x1 > west - 1f && x0 < east + 1f;
+                Assert.IsFalse(besideThePorch && top > porchFront - 1f, $"{n} draws over or against his porch ({x0:0.00}..{x1:0.00}, top {top:0.00})");
+            }
         }
 
         /// <summary>Basil's house: the white gable's shell at its south-door facing, its rooms standing under it with

@@ -16,5 +16,7 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: basil_sawhorses
   Prefab: {fileID: 7616933723928086688, guid: 0387fe3b398f32a469b970738d4e8c36, type: 3}
-  Position: {x: -21.9, y: 5}
-  Why: Sawhorses east of Basil's walk, where he trims a plank for a dory he is mending.
+  Position: {x: -17.2, y: 4.1}
+  Why: 'Sawhorses on the open grass by the road before the woodshed, where Basil
+    trims a plank for a dory he is mending (round 2: against his porch at (-21.9,
+    5.0) they read as a table on it).'

@@ -64,6 +64,9 @@ namespace HiddenHarbours.App.Editor
             public string ExistingPrefab;
             /// <summary>The village plan's registry id, for the pieces the plan lists (the buildings and the tree).</summary>
             public string PlanId;
+            /// <summary>Outbuilding: sheet columns cut off the facing's left edge, so a weed the sheet paints beside the
+            /// building's west wall is not drawn where a neighbour stands (0: the facing whole).</summary>
+            public int TrimLeftPx;
 
             public string PrefabPath => ExistingPrefab ?? $"{PrefabFolder}/TavernStreet_{Name}.prefab";
             public string SitePath => $"{StPetersLayerRefresh.TavernStreetFolder}/IslandYardSite_tavern_{Name}.asset";
@@ -75,6 +78,10 @@ namespace HiddenHarbours.App.Editor
         {
             new Piece { Name = "woodshed", SiteId = "yardsite.st_peters_tavern_woodshed", Kind = PieceKind.Outbuilding,
                 Key = "ginnyWoodshed", Cell = 2, At = new Vector2(-17.3f, 7.6f), PlanId = "building.stp_tavern_woodshed",
+                // The sheet paints a grass tuft 3.2 m west of the shed's centre, half-way up its side (columns 38-48 of
+                // the d2 cell). Basil's house stands 0.5 m off that side and sorts behind the shed, so the tuft drew on
+                // his roof's east eave. Columns 0-48 hold nothing else: the roof begins at column 49.
+                TrimLeftPx = 49,
                 Why = "West of the tavern, side-on to the road with its door to the east, toward the tavern's west gable: " +
                       "the tavern's woodshed. 0.9 m east of the study's spot (-18.2, 7.6): broadside its footprint is " +
                       "5.55 m across, and at the study's spot its west wall stood 0.4 m inside the ground kept for a " +
@@ -115,11 +122,13 @@ namespace HiddenHarbours.App.Editor
                       "net loft and the woodshed, its door to the road. The white gable's shell and rooms; he moved out of " +
                       "the sage cottage, which Junior keeps." },
             new Piece { Name = "basil_anchor", SiteId = "yardsite.st_peters_tavern_basil_anchor", Kind = PieceKind.YardProp,
-                Key = "anchorSet", Cell = 4, At = new Vector2(-26.2f, 5.2f),
-                Why = "A boat man's front yard: an old anchor set in the grass west of Basil's walk." },
+                Key = "anchorSet", Cell = 4, At = new Vector2(-14.9f, 4.1f),
+                Why = "A boat man's sign on the road: an old anchor set in the open grass between Basil's house and the " +
+                      "tavern, clear of his porch (round 2: it crowded the porch's west rail at (-26.2, 5.2))." },
             new Piece { Name = "basil_sawhorses", SiteId = "yardsite.st_peters_tavern_basil_sawhorses", Kind = PieceKind.YardProp,
-                Key = "sawhorses", Cell = 4, At = new Vector2(-21.9f, 5.0f),
-                Why = "Sawhorses east of Basil's walk, where he trims a plank for a dory he is mending." },
+                Key = "sawhorses", Cell = 4, At = new Vector2(-17.2f, 4.1f),
+                Why = "Sawhorses on the open grass by the road before the woodshed, where Basil trims a plank for a dory " +
+                      "he is mending (round 2: against his porch at (-21.9, 5.0) they read as a table on it)." },
             new Piece { Name = "woodpile", SiteId = "yardsite.st_peters_tavern_woodpile", Kind = PieceKind.DecorProp,
                 Key = "woodStack", Cell = 4, At = new Vector2(-19f, 5.75f),
                 Why = "Split wood stacked against the woodshed's front wall. Moved from the study's (-14.4, 9.4), which " +
@@ -157,6 +166,30 @@ namespace HiddenHarbours.App.Editor
             return new[] { new Vector2(-hx, -hy), new Vector2(hx, -hy), new Vector2(hx, hy), new Vector2(-hx, hy) };
         }
 
+        /// <summary>Where a trimmed facing is kept: a Sprite asset over the same sheet texture.</summary>
+        public const string TrimmedSpriteFolder = VillageSpriteFolder + "/Trimmed";
+
+        /// <summary>The sprite a piece draws: its village facing, or that facing with <see cref="Piece.TrimLeftPx"/>
+        /// columns cut off its left edge. The cut keeps the sheet, the pixels per unit and the world position of every
+        /// pixel kept (the pivot moves with the cut), so the building stands exactly where its facing would.</summary>
+        public static Sprite FacingSprite(Piece p)
+        {
+            Sprite whole = VillageFacing(p.Key, p.Cell);
+            if (p.TrimLeftPx <= 0) return whole;
+            string path = $"{TrimmedSpriteFolder}/Village_{p.Key}_d{p.Cell}_trimL{p.TrimLeftPx}.asset";
+            var trimmed = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (trimmed != null) return trimmed;
+            Rect r = whole.rect;
+            if (p.TrimLeftPx >= r.width) throw new InvalidOperationException($"{p.Name}: a trim of {p.TrimLeftPx} px leaves nothing.");
+            var cut = new Rect(r.x + p.TrimLeftPx, r.y, r.width - p.TrimLeftPx, r.height);
+            var pivot = new Vector2((whole.pivot.x - p.TrimLeftPx) / cut.width, whole.pivot.y / cut.height);
+            trimmed = Sprite.Create(whole.texture, cut, pivot, whole.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            trimmed.name = System.IO.Path.GetFileNameWithoutExtension(path);
+            EnsureFolder(TrimmedSpriteFolder);
+            AssetDatabase.CreateAsset(trimmed, path);
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
         public static Sprite VillageFacing(string key, int cell) =>
             AssetDatabase.LoadAllAssetsAtPath($"{VillageSpriteFolder}/Village_{key}.png").OfType<Sprite>()
                 .SingleOrDefault(s => s.name == $"Village_{key}_d{cell}")
@@ -186,6 +219,19 @@ namespace HiddenHarbours.App.Editor
                     if (p.ExistingPrefab != null) throw new InvalidOperationException("no prefab at " + p.ExistingPrefab);
                     prefab = Save(MakePiece(p), p.PrefabPath);
                     Debug.Log($"[TavernStreetBuilder] built {p.PrefabPath}");
+                }
+                else if (p.Kind == PieceKind.Outbuilding && prefab.GetComponent<SpriteRenderer>().sprite != FacingSprite(p))
+                {
+                    // Kept prefab, new facing (a trim): edited in place, so its guid and the scene's instance stand.
+                    GameObject contents = PrefabUtility.LoadPrefabContents(p.PrefabPath);
+                    try
+                    {
+                        contents.GetComponent<SpriteRenderer>().sprite = FacingSprite(p);
+                        PrefabUtility.SaveAsPrefabAsset(contents, p.PrefabPath);
+                    }
+                    finally { PrefabUtility.UnloadPrefabContents(contents); }
+                    prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
+                    Debug.Log($"[TavernStreetBuilder] re-faced {p.PrefabPath}");
                 }
                 var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(p.SitePath);
                 if (site == null)
@@ -218,7 +264,7 @@ namespace HiddenHarbours.App.Editor
                     var go = (GameObject)UnityEngine.Object.Instantiate(source);
                     go.name = name;
                     var sr = go.GetComponent<SpriteRenderer>();
-                    sr.sprite = VillageFacing(p.Key, p.Cell);
+                    sr.sprite = FacingSprite(p);
                     if (go.GetComponent<YSortSprite>() == null) throw new InvalidOperationException($"Village_{p.Key} has no sorter.");
                     var poly = go.AddComponent<PolygonCollider2D>();
                     poly.pathCount = 1;

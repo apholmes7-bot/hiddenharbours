@@ -314,6 +314,70 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>The tavern front, the south road and Basil's door at 13:00 and 20:00 (240 frames after each jump).</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_BasilFrames()
+        {
+            yield return Begin();
+            var cover = new StringBuilder("frame,hour,state,trees,plants,props,buildings,plainGround\n");
+            Vector2 door = new Vector2(-24f, 5.88f);
+            foreach (float h in new[] { 13f, 20f })
+            {
+                foreach (var (name, at) in new[] { KeyFrames[0], KeyFrames[2] })
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    yield return Settle();
+                    SaveFrame(Path.Combine(_dir, $"basil-{name}_{Tag(h)}_{_tag}.png"));
+                    yield return Coverage(name, Tag(h), _tag, cover);
+                }
+                yield return Frame(door + new Vector2(0f, 1.2f), h, new Vector2(60f, 30f), true);
+                yield return Camera(door + new Vector2(0f, 1.2f), GameLens * 0.5f);
+                yield return Settle();
+                SaveFrame(Path.Combine(_dir, $"basil-door_{Tag(h)}_{_tag}.png"));
+            }
+            File.WriteAllText(Path.Combine(_dir, $"basil-coverage-{_tag}.csv"), cover.ToString());
+            Flush();
+        }
+
+        /// <summary>Which renderers draw at given points on and before Basil's house: path, sprite, sorting, position.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_BasilProbe()
+        {
+            yield return Begin();
+            yield return Frame(new Vector2(-24f, 7.08f), 13f, new Vector2(60f, 30f), true);
+            var points = new[]
+            {
+                ("roof-east", new Vector2(-20.55f, 9.4f)), ("blade-1175", new Vector2(-22.88f, 5.4f)),
+                ("blade-1390", new Vector2(-21.76f, 5.4f)), ("blade-1475", new Vector2(-21.32f, 5.4f)),
+                ("blade-1560", new Vector2(-20.88f, 5.4f)), ("blade-615", new Vector2(-25.8f, 5.4f)),
+            };
+            foreach (var (name, p) in points)
+            {
+                Note($"== {name} {Pt(p)}");
+                foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                {
+                    if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                    Bounds b = r.bounds;
+                    if (p.x < b.min.x || p.x > b.max.x || p.y < b.min.y || p.y > b.max.y) continue;
+                    if (b.size.x * b.size.y > 400f) continue;
+                    var sr = r as SpriteRenderer;
+                    string path = r.name; for (Transform t = r.transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
+                    Note($"  {path} [{r.GetType().Name}] sprite {(sr != null && sr.sprite != null ? sr.sprite.name : "-")} " +
+                         $"layer {r.sortingLayerName}/{r.sortingOrder} pos {Pt(r.transform.position)} bounds {Pt(b.min)}..{Pt(b.max)}");
+                }
+            }
+            foreach (PlantField pf in Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None))
+            {
+                var roots = new List<Vector2>();
+                pf.CopyRootsTo(roots);
+                foreach (var (name, p) in points)
+                    foreach (Vector2 q in roots)
+                        if (Mathf.Abs(q.x - p.x) < 0.6f && q.y < p.y + 0.3f && q.y > p.y - 3f)
+                            Note($"  plant root near {name}: {Pt(q)} ({pf.name})");
+            }
+            Flush();
+        }
+
         float HourNow() => (float)((_clock.TotalSeconds / _spd - StudyDay) * 24.0);
 
         IEnumerator Settle()
