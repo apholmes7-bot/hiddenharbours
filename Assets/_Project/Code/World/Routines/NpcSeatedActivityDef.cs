@@ -17,6 +17,11 @@ namespace HiddenHarbours.World
     /// (<see cref="Rotation"/>: a sip, a toast, talk, a laugh, cards), each starting and ending on the seated pose.
     /// A clip her skin does not draw is never picked.</para>
     ///
+    /// <para><b>Into the seat and out of it.</b> Where her skin draws them, she plays <see cref="SitDownState"/> the
+    /// moment her walk ends and <see cref="StandUpState"/> just before the next block sets her walking, timed off the
+    /// routine's window at the station (<see cref="TavernClipSchedule.SeatStepAt"/>); her feet stay where her walk
+    /// stopped. Without them she snaps into and out of the pose as before.</para>
+    ///
     /// <para><b>The seat lift.</b> The seated clips sit on a 0.44 m seat and the furniture's are a little higher,
     /// so a seated figure is drawn <see cref="SeatLiftPx"/> screen pixels up (the tavern kit's 1 px).</para>
     ///
@@ -40,6 +45,17 @@ namespace HiddenHarbours.World
         [Tooltip("The seated clips she plays between the held frames, a turn at a time. Every clip should start " +
                  "and end on the seated pose's first frame.")]
         public NpcClipRotation Rotation = new NpcClipRotation();
+
+        [Header("Sitting down and standing up")]
+        [Tooltip("The clip played as she arrives on her feet at the seat, from standing into the seated pose (a " +
+                 "one-shot ending on PoseState's first frame, her feet where they stopped). Empty, or a clip her skin " +
+                 "does not draw: she is seated the instant she arrives, as before.")]
+        public string SitDownState = "";
+
+        [Tooltip("The clip played just before she sets off, from the seated pose up onto her feet (a one-shot " +
+                 "starting on PoseState's first frame). Empty, or a clip her skin does not draw: she is on her feet the " +
+                 "instant she leaves, as before.")]
+        public string StandUpState = "";
 
         [Header("Her table")]
         [Tooltip("Where a piece her clips set down rests (the mug between sips). ClipsOwn: where the clip puts it, " +

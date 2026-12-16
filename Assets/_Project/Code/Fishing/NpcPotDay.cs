@@ -133,6 +133,7 @@ namespace HiddenHarbours.Fishing
 
         private const int StreamDepart = 1;
         private const int StreamShift = 2;
+        private const int StreamSecondDepart = 3;
 
         private Segment[] _segments = Array.Empty<Segment>();
         private Vector2 _rest;
@@ -176,6 +177,13 @@ namespace HiddenHarbours.Fishing
         public int[] TripLoad { get; private set; } = Array.Empty<int>();
         /// <summary>Setting day: when each pot of the whole string goes over the side. Empty on any other day.</summary>
         public double[] StringSetStart { get; private set; } = Array.Empty<double>();
+        /// <summary>When she is fast at her berth at the end of each trip of <see cref="TripDepartSeconds"/>: where
+        /// each landing starts. The last is <see cref="ReturnSeconds"/>. Empty on a closed day.</summary>
+        public double[] TripReturnSeconds { get; private set; } = Array.Empty<double>();
+
+        /// <summary>True when <paramref name="def"/> splits a hauling day into a morning and an afternoon trip.</summary>
+        public static bool SplitsTheDay(NpcPotDayDef def)
+            => def != null && def.SecondTripPots > 0 && def.SecondTripPots < def.PotCount && def.SecondTripDepartHour > 0f;
 
         /// <summary>Her whole string's pot count: <see cref="NpcPotDayDef.StringPots"/>, at least one section.</summary>
         public static int StringPotsOf(NpcPotDayDef def)
@@ -391,9 +399,13 @@ namespace HiddenHarbours.Fishing
             }
             else
             {
-                SailAndWork(def, worldSeed, dayIndex, day, segments, ref cursor, settingDay);
-                day.TripDepartSeconds = new[] { day.DepartSeconds };
-                day.TripLoad = new[] { settingDay ? n : 0 };
+                SailAndWork(def, worldSeed, dayIndex, day, segments, ref cursor, settingDay, secondsPerDay);
+                if (day.TripDepartSeconds.Length == 0)
+                {
+                    day.TripDepartSeconds = new[] { day.DepartSeconds };
+                    day.TripLoad = new[] { settingDay ? n : 0 };
+                    day.TripReturnSeconds = new[] { cursor.T };
+                }
                 day.StringSetStart = settingDay ? (double[])day.SetStart.Clone() : Array.Empty<double>();
             }
 
@@ -413,20 +425,38 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>Out along her passage, the day's work at each pot of today's section, and home to her berth.
-        /// Exactly the day a one-section string has always had.</summary>
+        /// Exactly the day a one-section string has always had. A hauling day of a Def that
+        /// <see cref="SplitsTheDay"/> comes home after the morning's pots, lands, lies alongside, and goes out
+        /// again for the rest (<see cref="NpcPotDayDef.SecondTripPots"/>).</summary>
         private static void SailAndWork(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
-                                        ref Cursor cursor, bool settingDay)
+                                        ref Cursor cursor, bool settingDay, double secondsPerDay)
         {
             int n = def.PotCount;
-            for (int k = 0; k < def.PassageOut.Length; k++)
-            {
-                float speed = k < def.HarbourLegCount ? def.HarbourSpeed : def.CruiseSpeed;
-                cursor.Move(segments, def.PassageOut[k], speed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
-            }
+            int afternoonFrom = !settingDay && SplitsTheDay(def) ? n - def.SecondTripPots : n;
+            RunOut(def, segments, ref cursor);
 
             float bearing = def.StringBearingDegrees;
             for (int i = 0; i < n; i++)
             {
+                if (i == afternoonFrom)
+                {
+                    // Home with the morning's pots, landed, alongside until the afternoon's cast-off, and out again.
+                    SailHome(def, segments, ref cursor);
+                    double firstHome = cursor.T;
+                    double gameMinute = secondsPerDay / 1440.0;
+                    double jitter = (Hash01(worldSeed, def.Id, dayIndex, -1, StreamSecondDepart) * 2.0 - 1.0)
+                                    * def.DepartJitterMinutes * gameMinute;
+                    double planned = day.DayStartSeconds + def.SecondTripDepartHour / 24.0 * secondsPerDay + jitter;
+                    double landed = firstHome + NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds;
+                    double second = Math.Max(planned, landed);
+                    BetweenTrips(def, segments, ref cursor, landed, second);
+                    cursor.T = second;   // the dwells are laid in float seconds; the trip leaves on the double
+                    day.TripDepartSeconds = new[] { day.DepartSeconds, second };
+                    day.TripLoad = new[] { 0, 0 };
+                    day.TripReturnSeconds = new[] { firstHome, 0.0 };
+                    RunOut(def, segments, ref cursor);
+                }
+
                 Vector2 lying = PotPosition(def, worldSeed, dayIndex - 1, i);   // where yesterday's set left it
                 Vector2 today = PotPosition(def, worldSeed, dayIndex, i);
                 day.SetPositions[i] = today;
@@ -444,7 +474,7 @@ namespace HiddenHarbours.Fishing
                     continue;
                 }
 
-                if (i == 0)
+                if (i == 0 || i == afternoonFrom)
                     cursor.Move(segments, StationFor(def, lying), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
                 else
                     cursor.Move(segments, StationFor(def, lying), def.WorkSpeed, NpcPotBoatStage.Shifting, i, holdHeading: true);
@@ -462,6 +492,45 @@ namespace HiddenHarbours.Fishing
             }
 
             SailHome(def, segments, ref cursor);
+            if (afternoonFrom < n) day.TripReturnSeconds[1] = cursor.T;
+        }
+
+        /// <summary>
+        /// Between a split day's trips: alongside while she lands (until <paramref name="landedSeconds"/>), then, for
+        /// a boat that lies to a mooring and has the time, out to it and back alongside before the afternoon's
+        /// cast-off exactly as she comes in each morning; otherwise she lies alongside until
+        /// <paramref name="departSeconds"/>.
+        /// </summary>
+        private static void BetweenTrips(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor,
+                                         double landedSeconds, double departSeconds)
+        {
+            if (def.LiesToMooring)
+            {
+                double run = (def.MooringPosition - def.BerthPosition).magnitude / Mathf.Max(0.01f, def.HarbourSpeed)
+                             + def.MakeFastSeconds;
+                double comeAlongside = run + def.AlongsideBeforeDepartSeconds;
+                double slips = departSeconds - comeAlongside;
+                if (slips >= landedSeconds + run)
+                {
+                    cursor.Dwell(segments, (float)(landedSeconds - cursor.T), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+                    cursor.Move(segments, def.MooringPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
+                    cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.MooringHeadingDegrees);
+                    cursor.Dwell(segments, (float)(slips - cursor.T), NpcPotBoatStage.AtMooring, -1, def.MooringHeadingDegrees);
+                    cursor.Move(segments, def.BerthPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
+                    cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.BerthHeadingDegrees);
+                }
+            }
+            cursor.Dwell(segments, (float)(departSeconds - cursor.T), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+        }
+
+        /// <summary>Out along her passage from the berth: the harbour legs at harbour speed, the rest at cruise.</summary>
+        private static void RunOut(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor)
+        {
+            for (int k = 0; k < def.PassageOut.Length; k++)
+            {
+                float speed = k < def.HarbourLegCount ? def.HarbourSpeed : def.CruiseSpeed;
+                cursor.Move(segments, def.PassageOut[k], speed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
+            }
         }
 
         private static void SailHome(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor)
@@ -491,6 +560,7 @@ namespace HiddenHarbours.Fishing
             int trips = (total + perTrip - 1) / perTrip;
             day.TripDepartSeconds = new double[trips];
             day.TripLoad = new int[trips];
+            day.TripReturnSeconds = new double[trips];
             day.StringSetStart = new double[total];
             float bearing = def.StringBearingDegrees;
             for (int i = 0; i < n; i++) day.SetPositions[i] = PotPosition(def, worldSeed, dayIndex, i);
@@ -537,6 +607,7 @@ namespace HiddenHarbours.Fishing
                     }
                 }
                 SailHome(def, segments, ref cursor);
+                day.TripReturnSeconds[trip] = cursor.T;
                 first += load;
             }
             day.DepartSeconds = day.TripDepartSeconds[0];
@@ -595,6 +666,27 @@ namespace HiddenHarbours.Fishing
             float heading = Mathf.LerpAngle(s.HeadFrom, s.HeadTo, Mathf.SmoothStep(0f, 1f, turn));
             heading = Mathf.Repeat(heading, 360f);
             return new NpcPotBoatPose(Vector2.Lerp(s.A, s.B, f), heading, s.Stage, s.Pot, f, span);
+        }
+
+        /// <summary>
+        /// Her velocity over the ground at <paramref name="totalSeconds"/>, world metres per clock second: the
+        /// leg she is running, read off the plan like her pose (never a difference of frames). Zero while she
+        /// lies still, works a pot at rest, or is outside her working day.
+        /// </summary>
+        public Vector2 VelocityAt(double totalSeconds)
+        {
+            if (_segments.Length == 0 || totalSeconds < ActiveFromSeconds || totalSeconds >= ActiveUntilSeconds)
+                return Vector2.zero;
+            int lo = 0, hi = _segments.Length - 1;
+            while (lo < hi)
+            {
+                int mid = (lo + hi) >> 1;
+                if (totalSeconds >= _segments[mid].T1) lo = mid + 1; else hi = mid;
+            }
+            Segment s = _segments[lo];
+            double span = s.T1 - s.T0;
+            if (span <= 1e-9 || totalSeconds < s.T0) return Vector2.zero;
+            return (s.B - s.A) / (float)span;
         }
 
         /// <summary>

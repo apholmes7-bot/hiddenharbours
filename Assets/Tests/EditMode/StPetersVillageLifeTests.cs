@@ -27,7 +27,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(StPetersLayerRefresh.PlanVillageLife(text, null, writePatches: false), Is.EqualTo(text));
         }
 
-        /// <summary>The walk in from the green comes along the door yard's line: every point of it at least two
+        /// <summary>The walk in from the green comes along the road's sea side and up to the door: every point of it at least two
         /// walker foot radii off each yard piece's foot in front of the house (two kegs, the crate, the bench).</summary>
         [Test]
         public void TheWalkToTheTavernDoor_PassesClearOfItsYardPieces()

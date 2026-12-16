@@ -33,7 +33,7 @@ MonoBehaviour:
     StationId: station.st_peters.flats_head
     Activity: 1
     Why: back out west for the afternoon tide
-  - StartHour: 19
+  - StartHour: 18.5
     StationId: station.st_peters.green_d
     Activity: 3
     Why: in off the flats to the green
@@ -129,7 +129,7 @@ MonoBehaviour:
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
-    - StartHour: 19
+    - StartHour: 18.5
       StationId: station.st_peters.green_d
       Activity: 3
       Why: in off the flats to the green
@@ -146,6 +146,7 @@ MonoBehaviour:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
       Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+      ArriveByStartHour: 1
     - StartHour: 21.5
       StationId: station.st_peters.tavern_stage
       Activity: 3

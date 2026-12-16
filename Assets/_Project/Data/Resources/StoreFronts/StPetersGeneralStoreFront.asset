@@ -16,7 +16,7 @@ MonoBehaviour:
   ShopId: shop.st_peters_general
   BuildingName: generalStore
   OpensHour: 7
-  ClosesHour: 19
+  ClosesHour: 17.5
   CheckRealSeconds: 1
   NightSortingOrder: 32765
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
@@ -93,3 +93,28 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+  - Id: front.aframe_open
+    Sprite: {fileID: 21300000, guid: 169e0c24c08f4661a480cdca51c33874, type: 3}
+    Offset: {x: -1.375, y: -4.59375}
+    SortingOrder: 1079
+    OnlyWhileOpen: 1
+    HideWhileInside: 0
+    Glows: 0
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: 0}
+  - Id: front.aframe_closed
+    Sprite: {fileID: 21300000, guid: 2cd82100f9104ac692f5939375a53e23, type: 3}
+    Offset: {x: -1.375, y: -4.59375}
+    SortingOrder: 1079
+    OnlyWhileOpen: 0
+    HideWhileInside: 0
+    Glows: 0
+    GlowOffset: {x: 0, y: 0}
+    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
+    GlowRangeMetres: 1.25
+    GlowIntensity: 1
+    NightSprite: {fileID: 0}
+    OnlyWhileClosed: 1

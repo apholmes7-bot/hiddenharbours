@@ -92756,6 +92756,8 @@ MonoBehaviour:
   - leanOnBar
   - warmHandsAtStove
   - cardsSeated
+  - sitDown
+  - standUp
   ClipProps:
   - StateKey: drinkSeated
     FrameCount: 24

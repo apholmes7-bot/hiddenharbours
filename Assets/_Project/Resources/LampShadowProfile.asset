@@ -32,6 +32,10 @@ MonoBehaviour:
   _roomLightMaxLift: 64
   _roomLightMaskCutoff: 0.5
   _roomLightPoolMinGain: 1
+  _roomRecedeStrength: 0.5
+  _roomRecedeDimAtFull: 0.5
+  _roomRecedeGreyAtFull: 0.5
+  _roomRecedeEaseSeconds: 0.35
   _strength: 0.8
   _shadowColor: {r: 0.04, g: 0.05, b: 0.1, a: 1}
   _maxShadows: 48

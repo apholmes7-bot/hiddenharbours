@@ -246,6 +246,12 @@ namespace HiddenHarbours.Audio
         public static float DuckedGain(float baseGain, float duck01)
             => baseGain * (1f - DuckDepth * Mathf.Clamp01(duck01));
 
+        /// <summary>What the outdoor beds are multiplied by under a roof: 1 outdoors,
+        /// <paramref name="indoorsGain"/> fully indoors, blended by <paramref name="indoors01"/> (stepped by
+        /// <see cref="VenueMusicLogic.StepInside"/> over the clip set's blend time).</summary>
+        public static float UnderRoofGain(float indoors01, float indoorsGain)
+            => Mathf.Lerp(1f, Mathf.Clamp01(indoorsGain), Mathf.Clamp01(indoors01));
+
         // ---- the catch sting: one per haul --------------------------------------------------
         // FishCaught is raised once per animal, so a trap or a pot squared away raises several on one
         // frame. Summed, the same strum several times over is louder by the count and clips; one sting

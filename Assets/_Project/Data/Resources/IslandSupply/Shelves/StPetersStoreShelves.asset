@@ -18,7 +18,7 @@ MonoBehaviour:
   RecheckGameMinutes: 10
   Ledger: {fileID: 11400000, guid: e4bc34a533794007880fd70def1ab3fb, type: 2}
   OpensHour: 7
-  ClosesHour: 19
+  ClosesHour: 17.5
   Lines:
   - Id: line.grocery_box
     Good: {fileID: 11400000, guid: f95f5b361481478b8adc530394e0d777, type: 2}

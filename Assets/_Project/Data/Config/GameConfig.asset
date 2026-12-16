@@ -666,6 +666,7 @@ MonoBehaviour:
     StepSeconds: 0.18
     AboardStopsCloser: 2
     AboardStopsWider: 2
+    IndoorStopsCloser: 1
   InteriorRockScale: 0.45
   CutTheHelmRoomAtTheWheel: 1
   StairClimbSeconds: 0.5

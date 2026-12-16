@@ -189,6 +189,9 @@ namespace HiddenHarbours.Art
             // The calm mirror (GameConfig.WaterMirrorStrength): at 0 it records nothing and leaves every
             // value it owns at its unset 0. Before the early returns, so its per-camera state is never stale.
             CalmMirror.AddTo(renderer, renderingData.cameraData.camera);
+            // The village recedes while a roofed room is shown (LampShadowProfile.RoomRecedeStrength): at 0, or with
+            // no room shown, it records nothing. Enqueued after the mirror, so the mirror reads the undimmed frame.
+            VillageRecede.AddTo(renderer, renderingData.cameraData.camera);
             // "Hulls" is the facet block: every subject of the HHHullFacet list. A mesh hull is one;
             // a skinned figure standing on NO hull (ADR 0044, ashore) is the other, and only while
             // she holds a figure id. With neither registered this is false and nothing below changes.
@@ -349,6 +352,7 @@ namespace HiddenHarbours.Art
             // ADR 0040 B2: nor fading its lip under a curl nobody draws any more.
             CurlingBreakerPasses.Lower();
             CalmMirror.Release();
+            VillageRecede.Release();
             _pass?.Dispose();
             _pass = null;
             CoreUtils.Destroy(_resolveMaterial);

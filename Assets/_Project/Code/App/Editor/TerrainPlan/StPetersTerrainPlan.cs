@@ -380,7 +380,7 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        static Vector2[] Line(string name)
+        internal static Vector2[] Line(string name)
         {
             switch (name)
             {

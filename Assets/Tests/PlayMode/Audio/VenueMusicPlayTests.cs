@@ -105,7 +105,8 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(src.loop, Is.True);
             Assert.That(src.timeSamples, Is.GreaterThan(0), "its sample position advances");
             Assert.That(player.Fade, Is.EqualTo(1f), "faded in");
-            Assert.That(src.volume, Is.EqualTo(def.Volume).Within(1e-4f), "inside: full presence at the def's level");
+            Assert.That(src.volume, Is.EqualTo(def.Volume * VenueMusicLogic.RoomGain(def)).Within(1e-4f),
+                "inside: full presence at the def's level less its room trim");
             Assert.That(player.Clock.Playing, Is.True);
             double expectBeat = (double)src.timeSamples / loopSamples * def.LoopBeats;
             Assert.That(player.Clock.Beat, Is.EqualTo(expectBeat).Within(0.05), "the clock reads the source");

@@ -157,6 +157,11 @@ namespace HiddenHarbours.Art
         [Tooltip("Flicker speed multiplier. Higher = a faster, more nervous wobble.")]
         [Min(0f)] [SerializeField] private float _flickerSpeed = 1f;
 
+        [Tooltip("Does the ground pool flicker with this light's own flicker? Off (every lamp until now): the pool " +
+                 "is steady while the bloom breathes. On for a flame with no drawn bloom (the tavern's hearth), whose " +
+                 "only picture is the light on the floor.")]
+        [SerializeField] private bool _poolFlickers;
+
         [Header("Render")]
         [Tooltip("Sorting order of the additive light quad. MUST be ABOVE the day/night overlay (~32760) so the " +
                  "light brightens the darkened frame instead of being darkened by it.")]
@@ -343,6 +348,27 @@ namespace HiddenHarbours.Art
         public Vector2 OriginOffset { get => _originOffset; set => _originOffset = value; }
         /// <summary>Deterministic flicker amount (0 steady .. 1 strong).</summary>
         public float FlickerAmount { get => _flickerAmount; set => _flickerAmount = Mathf.Clamp01(value); }
+        /// <summary>Does the ground pool (<see cref="LampPoolSystem"/>) flicker with this light's flicker?</summary>
+        public bool PoolFlickers { get => _poolFlickers; set => _poolFlickers = value; }
+
+        /// <summary>The share of its intensity the ground pool takes now: this light's deterministic flicker (the same
+        /// one its bloom takes) when <see cref="PoolFlickers"/> is on, else exactly 1.</summary>
+        public float PoolFlickerNow()
+        {
+            return _poolFlickers ? FlickerNow() : 1f;
+        }
+
+        // Deterministic flicker (rule 5): a pure hash of (seed, time). Use the unscaled game time so it is
+        // reproducible and pause-aware; it is purely cosmetic and saves nothing. One read for the bloom and the pool.
+        private float FlickerNow() => FlickerAt(FlickerSeed(), FlickerSeconds());
+
+        private static int FlickerSeed() => GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+
+        private static double FlickerSeconds()
+        {
+            double seconds = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : Time.timeAsDouble;
+            return seconds;
+        }
         /// <summary>Radial edge softness (0 hard disc .. 1 soft halo).</summary>
         public float EdgeSoftness { get => _edgeSoftness; set => _edgeSoftness = Mathf.Clamp01(value); }
         /// <summary>Angular (cone) edge softness, as a fraction of the half-angle (0 hard .. 1 soft).</summary>
@@ -844,9 +870,8 @@ namespace HiddenHarbours.Art
 
             // Deterministic flicker (rule 5): a pure hash of (seed, time). Use the unscaled game time so it is
             // reproducible and pause-aware; it is purely cosmetic and saves nothing.
-            int worldSeed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            double seconds = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : Time.timeAsDouble;
-            float flicker = FlickerAt(worldSeed, seconds);
+            double seconds = FlickerSeconds();
+            float flicker = FlickerAt(FlickerSeed(), seconds);
 
             // Geometry the shader needs to know in QUAD SPACE (q in [-1,1]^2): where the lamp sits and how far
             // it throws. A cone's lamp is at the bottom-centre (0,-1) throwing "up" 2 units across the quad; a

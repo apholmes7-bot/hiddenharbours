@@ -191,6 +191,11 @@ namespace HiddenHarbours.App
             boat.SoakGradient = FadingRope(def.RopeColour);
             boat.HaulGradient = SolidRope(def.RopeColour);
             for (int i = 0; i < boat.Pots.Length; i++) boat.Pots[i] = BuildPot(boat, i);
+            boat.Wake = hull.GetComponent<NpcPotWakeSource>();
+            if (boat.Wake == null) boat.Wake = hull.gameObject.AddComponent<NpcPotWakeSource>();
+            boat.Wake.enabled = true;
+            BoatHullDef hullDef = hull.Owner != null ? hull.Owner.Boat : null;
+            boat.Wake.Configure(hullDef != null ? hullDef.LengthMeters : 0f, hullDef != null ? hullDef.MassKg : 0f);
             boat.Deck = new NpcPotDeck(def, hull, boat.Skipper);
             boat.Stacks = new NpcPotStacks(def, hull);
             boat.Walk = new NpcPotLandingWalk(def, hull.Owner != null ? hull.Owner.Skipper : null,
@@ -291,6 +296,8 @@ namespace HiddenHarbours.App
 
                 NpcPotBoatPose pose = boat.Today.PoseAt(now);
                 PlaceHull(boat, pose);
+                // Her wake reads her speed off the plan: metres per clock second, at the clock's own rate.
+                if (boat.Wake != null) boat.Wake.SetVelocity(boat.Today.VelocityAt(now) * clock.TimeScale);
                 boat.Pose = pose;
                 boat.Placed = true;
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
@@ -651,6 +658,7 @@ namespace HiddenHarbours.App
         {
             boat.Walk?.Dispose();
             boat.Stacks?.Dispose();
+            if (boat.Wake != null) boat.Wake.enabled = false;   // off the wake emitter's list; her hull keeps the component
             if (boat.GearRoot != null) Destroy(boat.GearRoot);
             if (boat.Hull == null) return;   // her scene went with her
             boat.Deck?.Dispose();
@@ -690,6 +698,7 @@ namespace HiddenHarbours.App
             public NpcPotDayCatch Catch;
             public NpcPotLanding Landing;
             public NpcPotLandingWalk Walk;
+            public NpcPotWakeSource Wake;   // her wake, told her speed each frame
             public int Seed;
             public double SecondsPerDay;
 

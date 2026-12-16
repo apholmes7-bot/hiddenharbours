@@ -22,30 +22,42 @@ MonoBehaviour:
     - StateKey: drinkSeated
       Weight: 3
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: toast
       Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: talkSeated
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: listenNodSeated
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: laughSeated
       Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: cardsSeated
       Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: footTap
-      Weight: 0
+      Weight: 3
       HeldProp: {fileID: 0}
+      BeatLocked: 1
     - StateKey: clapAlongSeated
-      Weight: 0
+      Weight: 1
       HeldProp: {fileID: 0}
+      BeatLocked: 1
     - StateKey: 
       Weight: 2
       HeldProp: {fileID: 0}
+      BeatLocked: 0
+    Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
+  SitDownState: sitDown
+  StandUpState: standUp
   Table: 1
   SetDownAt: {x: 0.13, y: 0.34}
   TableRiseMetres: -0.0408

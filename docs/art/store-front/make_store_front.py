@@ -17,6 +17,8 @@ StoreFront_LampRight     its mirror over the right end
 StoreFront_PotatoCrate   a crate of potatoes on a low stand, out while the store is open
 StoreFront_BuoyRack      a rack of painted buoys and a coil of rope, out while the store is open
 StoreFront_BucketStand   galvanised buckets, a broom and a mop, out while the store is open
+StoreFront_AFrameOpen    the folding sandwich board on the ground by the door, OPEN side out while the store is open
+StoreFront_AFrameClosed  the same board turned to its CLOSED side, same size and pivot, out while the store is shut
 """
 import os
 import sys
@@ -318,11 +320,73 @@ def bucket_stand():
     return img
 
 
+# Plain block capitals for the sandwich board, 3 wide and 5 tall (N 4 wide, so its slant shows and it cannot
+# read as H): the smallest letters that still read as letters at the game lens. Only the ones OPEN and CLOSED need.
+BLOCK = {
+    "O": ["###", "#.#", "#.#", "#.#", "###"],
+    "P": ["###", "#.#", "###", "#..", "#.."],
+    "E": ["###", "#..", "##.", "#..", "###"],
+    "N": ["#..#", "##.#", "#.##", "#..#", "#..#"],
+    "C": ["###", "#..", "#..", "#..", "###"],
+    "L": ["#..", "#..", "#..", "#..", "###"],
+    "S": ["###", "#..", "###", "..#", "###"],
+    "D": ["##.", "#.#", "#.#", "#.#", "##."],
+}
+
+AFRAME_W, AFRAME_H = 27, 32
+AFRAME_FACE_H = 27
+
+
+def aframe(word, board, board_light, ink):
+    # The folding sandwich board stood on the ground at the porch edge by the door (owner 2026-12-15: "should it be
+    # one of them folding A frame signs on the ground?"), turned to its OPEN side while the store is open and to its
+    # CLOSED side once it shuts: one board, two faces, the same size and pivot so the turn does not move it.
+    # 27 px wide and 32 tall at 32 px a metre (0.84 m by 1.0 m): wider than a 0.6 m board because CLOSED in the
+    # smallest letters that still read (3x5, a pixel apart) is 23 px, with a pixel of face either side and the
+    # frame round it. A painted face in a plain wood frame, lit on
+    # its top edge and shaded on its bottom one, a painted band over the word, and the two front legs splayed
+    # under it to its feet. Flat tones: no outline, so nothing to step.
+    w, h, fh = AFRAME_W, AFRAME_H, AFRAME_FACE_H
+    img = canvas(w, h)
+    # The legs, under the face, splaying a pixel outward to the feet; the far side's legs show between them.
+    for y in range(fh, h):
+        out = (y - fh) // 3
+        for x in (1 - out, 2 - out):
+            put(img, x, y, "w")
+        for x in (w - 3 + out, w - 2 + out):
+            put(img, x, y, "v")
+    for y in range(fh, h - 1):
+        put(img, 5, y, "v")
+        put(img, w - 6, y, "v")
+    # The face.
+    rect(img, 0, 0, w - 1, fh - 1, "w")
+    rect(img, 0, 0, w - 1, 0, "W")
+    rect(img, 0, fh - 1, w - 1, fh - 1, "v")
+    rect(img, 1, 1, w - 2, fh - 2, board)
+    rect(img, 1, 1, w - 2, 1, board_light)
+    # A painted band across the top, the store's green on either face.
+    rect(img, 2, 4, w - 3, 5, "q")
+    tw = text_width(word, BLOCK, 1)
+    write(img, word, BLOCK, (w - tw) // 2, 12, ink)
+    return img
+
+
+def aframe_open():
+    # OPEN: cream face, island-green letters.
+    return aframe("OPEN", "c", "c", "q")
+
+
+def aframe_closed():
+    # CLOSED: the awning's red face, cream letters.
+    return aframe("CLOSED", "r", "R", "c")
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_SignGlow", sign_glow()),("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
                       ("StoreFront_PotatoCrate", potato_crate()),
-                      ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand())):
+                      ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand()),
+                      ("StoreFront_AFrameOpen", aframe_open()), ("StoreFront_AFrameClosed", aframe_closed())):
         img.save(os.path.join(out, name + ".png"))
         print(name, img.size)
 

@@ -28,6 +28,8 @@ MonoBehaviour:
   AlongsideAfterLandingSeconds: 20
   DepartHour: 6
   DepartJitterMinutes: 20
+  SecondTripPots: 3
+  SecondTripDepartHour: 15.85
   PassageOut:
   - {x: 226, y: 2.5}
   - {x: 255, y: 0}

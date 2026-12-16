@@ -121,16 +121,26 @@ namespace HiddenHarbours.App.Editor
         public static Vector2 Dooryard => Site + DooryardOffset;
 
         /// <summary>
-        /// The bend the walk in from the green takes, from the door yard (promo clip 2: walkers came straight off the
-        /// green through the two kegs and the crate by the delivery door, and grazed the bench). Due east of the
-        /// door yard, past the kegs and crate (<see cref="YardKegOffset"/> .. <see cref="YardCrateOffset"/>, local x
-        /// 3.3 to 3.95) and the downspout's rain barrel at the east corner (local x ~5.6): the last stretch to the door
-        /// then runs along the door yard's own line, 0.75 m in front of the yard pieces and 1 m in front of the bench.
+        /// How far off the drawn bar-head road's centre, on its sea side, the walk in from the green passes the front
+        /// (<see cref="StPetersRoutines.TavernBends"/>). The road as drawn runs under the post lantern by the step and
+        /// past the downspout's rain barrel at the east corner, with the kegs and crate by the delivery door just above
+        /// it; out here a walker's feet clear all of them by a foot radius and skin and stay inside the road's 1.5 m
+        /// (clip 2 had walkers through the kegs; clip 3 had Basil's line 0.75 m in front of the kegs, brushing them).
         /// </summary>
-        public static readonly Vector2 ApproachBendOffset = new Vector2(6.4f, 0f);
+        public const float FrontPassOffsetMetres = 0.7f;
 
-        /// <summary>The approach bend in world metres.</summary>
-        public static Vector2 ApproachBend => Dooryard + ApproachBendOffset;
+        /// <summary>Along the road from its point in front of the door toward the green: where the walk is out at
+        /// <see cref="FrontPassOffsetMetres"/> (just past the post lantern, 1.3 m along), and where it turns back to
+        /// the road's line (past the rain barrel, 6 m along, by a stride).</summary>
+        public const float FrontPassFromMetres = 1.6f, FrontPassToMetres = 6.6f;
+
+        /// <summary>The post lantern beside the door step and the downspout's rain barrel at the east corner, where
+        /// their feet stand on the ground (measured off the 17:26 frame of the front at the game lens, ±0.05 m: both are
+        /// painted with the house, not placed pieces, so no other data names them), and how far round each foot reaches.
+        /// Read by the lane tests that keep walkers clear of them.</summary>
+        public static readonly Vector2 PostLanternOffset = new Vector2(1.24f, -4.54f),
+                                       RainBarrelOffset = new Vector2(5.57f, -3.07f);
+        public const float PostLanternFootRadiusMetres = 0.13f, RainBarrelFootRadiusMetres = 0.31f;
 
         /// <summary>
         /// The barroom's aisle, as a y offset from the ground centre: the clear strip between the round tables'
@@ -1219,6 +1229,9 @@ namespace HiddenHarbours.App.Editor
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
                 go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray(), sr);
+                // The evening light (StPetersTavernLight): the hearth, the windows' pools outside and the chimney
+                // smoke, as its own step stands them, so a rebuilt prefab keeps them.
+                StPetersTavernLight.Stand(go, def, apply: true, new StringBuilder());
                 int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);

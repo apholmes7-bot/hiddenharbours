@@ -169,6 +169,10 @@ namespace HiddenHarbours.Boats
         [Tooltip("How many boats to drive at once (each gets its own pool). One active player boat dominates; " +
                  "spare slots cover NPC traffic when it arrives.")]
         [Min(1)] [SerializeField] private int _maxBoats = 4;
+        [Tooltip("How many boats that are not the player's (NPC hulls moved by their own day, registered through " +
+                 "Core's WakeSources) get a wake at once. Their own slots: they never take a player boat's.")]
+        [Min(0)] [SerializeField] private int _maxSources = 4;
+        private int _sourceRigs;
         [Tooltip("Foam tint. White-ish reads as sea-foam over the blue water; the alpha is driven per-puff by the fade.")]
         [SerializeField] private Color _foamColor = new Color(0.92f, 0.96f, 1f, 1f);
         [Tooltip("Crest-LINE tint. A lighter, cooler-than-foam wave-crest colour so the lines read as the small " +
@@ -348,6 +352,7 @@ namespace HiddenHarbours.Boats
         {
             foreach (var rig in _rigs) rig.Dispose();
             _rigs.Clear();
+            _sourceRigs = 0;
         }
 
         private void LateUpdate()
@@ -524,8 +529,9 @@ namespace HiddenHarbours.Boats
             // Drop rigs whose boat is gone.
             for (int i = _rigs.Count - 1; i >= 0; i--)
             {
-                if (_rigs[i].Boat == null)
+                if (_rigs[i].Gone)
                 {
+                    if (_rigs[i].Source != null) _sourceRigs--;
                     _rigs[i].Dispose();
                     _rigs.RemoveAt(i);
                 }
@@ -536,29 +542,51 @@ namespace HiddenHarbours.Boats
                 }
             }
 
-            if (_rigs.Count >= _maxBoats) return;
+            RescanSources();
+            if (_rigs.Count - _sourceRigs >= _maxBoats) return;
 
             var boats = FindObjectsByType<BoatController>();
             if (boats == null) return;
             foreach (var boat in boats)
             {
                 if (boat == null) continue;
-                if (_rigs.Count >= _maxBoats) break;
+                if (_rigs.Count - _sourceRigs >= _maxBoats) break;
                 if (HasRigFor(boat)) continue;
-                // The crest stream draws the WAKE WAVE when it is enabled and the flat white crest LINES
-                // when it is not — chosen ONCE here, so a rig never writes a sprite reference per frame.
-                Sprite crest = _wave.Enabled && _waveSprite != null ? _waveSprite : _lineSprite;
-                // While the water draws real hull waves (HullWaveSettings), the painted crests and the
-                // painted stern roll are not built: they were drawn lines standing in for those waves.
-                bool painted = !PaintedCrestsRetired(GameServices.HullWaves);
-                _rigs.Add(new WakeRig(boat, _poolPerBoat, painted ? _linePoolPerBoat : 0, _dropletPoolPerBoat,
-                                      painted && _wave.TransomCrest ? _transomPoolPerBoat : 0,
-                                      BubblesDrawn(in _bubbles, GameServices.HullWaves) ? _bubblePoolPerBoat : 0,
-                                      _foamSprites,
-                                      crest, _bubbleSprites, _tierSprites, _spraySprites, transform,
-                                      _sortingLayer, _sortingOrder, _lineSortingOrder, _plumeSortingOrder,
-                                      _spraySortingOrder, _bubbleSortingOrder));
+                _rigs.Add(NewRig(boat, null));
             }
+        }
+
+        /// <summary>
+        /// Rigs for the boats that are not the player's: every <see cref="IWakeSource"/> registered with Core's
+        /// <see cref="WakeSources"/>, up to <see cref="_maxSources"/>, in slots of their own.
+        /// </summary>
+        private void RescanSources()
+        {
+            for (int i = 0; i < WakeSources.Count && _sourceRigs < _maxSources; i++)
+            {
+                IWakeSource source = WakeSources.At(i);
+                if (source == null || source.WakeRoot == null || HasRigFor(source)) continue;
+                _rigs.Add(NewRig(null, source));
+                _sourceRigs++;
+            }
+        }
+
+        /// <summary>One boat's rig, a player's (<paramref name="boat"/>) or another's (<paramref name="source"/>).</summary>
+        private WakeRig NewRig(BoatController boat, IWakeSource source)
+        {
+            // The crest stream draws the WAKE WAVE when it is enabled and the flat white crest LINES
+            // when it is not — chosen ONCE here, so a rig never writes a sprite reference per frame.
+            Sprite crest = _wave.Enabled && _waveSprite != null ? _waveSprite : _lineSprite;
+            // While the water draws real hull waves (HullWaveSettings), the painted crests and the
+            // painted stern roll are not built: they were drawn lines standing in for those waves.
+            bool painted = !PaintedCrestsRetired(GameServices.HullWaves);
+            return new WakeRig(boat, source, _poolPerBoat, painted ? _linePoolPerBoat : 0, _dropletPoolPerBoat,
+                               painted && _wave.TransomCrest ? _transomPoolPerBoat : 0,
+                               BubblesDrawn(in _bubbles, GameServices.HullWaves) ? _bubblePoolPerBoat : 0,
+                               _foamSprites,
+                               crest, _bubbleSprites, _tierSprites, _spraySprites, transform,
+                               _sortingLayer, _sortingOrder, _lineSortingOrder, _plumeSortingOrder,
+                               _spraySortingOrder, _bubbleSortingOrder);
         }
 
         /// <summary>True when the water's real hull waves replace the painted crest and stern-roll
@@ -581,6 +609,20 @@ namespace HiddenHarbours.Boats
         {
             for (int i = 0; i < _rigs.Count; i++)
                 if (_rigs[i].Boat == boat) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// A non-player source's speed through the water: her own velocity less the current, and exactly zero
+        /// while she reports none, so a boat lying still in a tideway draws no wake. Pure.
+        /// </summary>
+        public static float SourceSpeedThroughWater(Vector2 velocity, Vector2 current)
+            => velocity.sqrMagnitude > 1e-8f ? (velocity - current).magnitude : 0f;
+
+        private bool HasRigFor(IWakeSource source)
+        {
+            for (int i = 0; i < _rigs.Count; i++)
+                if (_rigs[i].Source == source) return true;
             return false;
         }
 
@@ -941,6 +983,13 @@ namespace HiddenHarbours.Boats
         private sealed class WakeRig
         {
             public readonly BoatController Boat;
+            /// <summary>The boat that is not a player's, or null on a player's rig.</summary>
+            public readonly IWakeSource Source;
+            /// <summary>What the rig reads components off: the player's boat, or the source's hull root.</summary>
+            private readonly Component _host;
+
+            /// <summary>True once the boat is gone: destroyed, or her source unregistered.</summary>
+            public bool Gone => _host == null || (Source != null && !WakeSources.Contains(Source));
             private readonly WakeParticleSystem _sys;         // the foam BUBBLES (unchanged)
             private readonly SpriteRenderer[] _renderers;
             private readonly WakeParticleSystem _lineSys;     // the crest LINES (same infra, streak-tuned)
@@ -1018,7 +1067,7 @@ namespace HiddenHarbours.Boats
             /// boat with no directional skin reads.</summary>
             private const float PlanViewElevationDegrees = 90f;
 
-            public WakeRig(BoatController boat, int pool, int linePool, int dropletPool, int transomPool,
+            public WakeRig(BoatController boat, IWakeSource source, int pool, int linePool, int dropletPool, int transomPool,
                            int bubblePool,
                            Sprite[][] foamRafts, Sprite crest, Sprite[] bubbleFilms,
                            Sprite[] tierSprites, Sprite[] spraySprites, Transform parent, string sortingLayer,
@@ -1026,6 +1075,8 @@ namespace HiddenHarbours.Boats
                            int bubbleSortingOrder)
             {
                 Boat = boat;
+                Source = boat != null ? null : source;
+                _host = boat != null ? boat : (Component)source?.WakeRoot;
                 _sys = new WakeParticleSystem(pool);
                 _tierSprites = tierSprites;
                 _spraySprites = spraySprites;
@@ -1037,9 +1088,9 @@ namespace HiddenHarbours.Boats
                     ? foamRafts[0][0] : null;
                 // A stable per-boat phase for the churn pulses so two boats never boil in lockstep. Hashed
                 // from the boat's name — presentation phase only, never a sim input.
-                _pulseSeed = WakeParticleSystem.Hash01((uint)(boat.name != null ? boat.name.GetHashCode() : 0));
+                _pulseSeed = WakeParticleSystem.Hash01((uint)(_host != null && _host.name != null ? _host.name.GetHashCode() : 0));
 
-                _root = new GameObject($"Wake[{boat.name}]").transform;
+                _root = new GameObject($"Wake[{(_host != null ? _host.name : "source")}]").transform;
                 _root.SetParent(parent, worldPositionStays: false);
 
                 // The graded PLUME renderer (one, created once). Sits UNDER the foam/crest by sort order so it reads
@@ -1109,13 +1160,16 @@ namespace HiddenHarbours.Boats
                 ResolveTideRide();
             }
 
+            private static float SourceSpeed(IWakeSource source, Vector2 current)
+                => SourceSpeedThroughWater(source != null ? source.WakeVelocity : Vector2.zero, current);
+
             /// <summary>
             /// Find this boat's <see cref="HullTideRide"/>, the component whose rise lifts her picture.
             /// Called when the rig is built and on every rescan, never per frame (rule 7).
             /// </summary>
             public void ResolveTideRide()
             {
-                if (_tideRide == null && Boat != null) _tideRide = Boat.GetComponent<HullTideRide>();
+                if (_tideRide == null && _host != null) _tideRide = _host.GetComponent<HullTideRide>();
             }
 
             /// <summary>
@@ -1235,12 +1289,12 @@ namespace HiddenHarbours.Boats
                 // The trail this hull lays: a jet-driven hull throws a narrow hard stream, not a churn strip.
                 WakeTrailConfig trail = WakeTrailMath.ForStyle(
                     in sharedTrail, Boat != null && Boat.Hull != null ? Boat.Hull.WakeStyle : WakeStyle.Propeller);
-                if (Boat == null) return;
+                if (_host == null) return;
 
-                Vector2 pos = Boat.transform.position;
-                Vector2 bow = Boat.transform.up;
-                float speed = (Boat.Velocity - current).magnitude;
-                bool aground = Boat.IsAground;
+                Vector2 pos = _host.transform.position;
+                Vector2 bow = _host.transform.up;
+                float speed = Boat != null ? (Boat.Velocity - current).magnitude : SourceSpeed(Source, current);
+                bool aground = Boat != null && Boat.IsAground;
                 float bakeElev = BakeElevationDegrees();
 
                 // The water's drawn rise under her picture this tick: the WATER's level, not her grounded
@@ -1251,7 +1305,7 @@ namespace HiddenHarbours.Boats
                     ? TidalRide.ScreenRise(waterLevel, _tideRide.BakedWaterlineElevation)
                     : 0f;
 
-                if (_lastHull != Boat.Hull)
+                if (Boat != null && _lastHull != Boat.Hull)
                 {
                     _lastHull = Boat.Hull;
                     _hasPrevStern = false;
@@ -1259,7 +1313,7 @@ namespace HiddenHarbours.Boats
                     _depositCarry = 0f;
                     _wakePoseSource = null;
                 }
-                if (_wakePoseSource == null) _wakePoseSource = Boat.GetComponent<IHullWakePoseSource>();
+                if (_wakePoseSource == null) _wakePoseSource = _host.GetComponent<IHullWakePoseSource>();
                 _hasPosedStern = _wakePoseSource != null && _wakePoseSource.TryGetWakePose(out _);
                 if (_hasPosedStern && _wakePoseSource.TryGetWakePose(out HullWakePose pose))
                 {
@@ -1271,8 +1325,12 @@ namespace HiddenHarbours.Boats
                 // --- GRADE the wake by hull SIZE + WEIGHT + SPEED (the owner's brief). Static hull stats come
                 // through the boat's public seam (rule 4); speed is live. The magnitude drives BOTH the plume
                 // tier/scale AND a coherent growth of the foam footprint so the whole wake scales with the boat. ---
-                float length = Boat.Hull != null ? Boat.Hull.LengthMeters : grade.LengthRefMin;
-                float mass = Boat.Hull != null ? Boat.Hull.MassKg : grade.MassRefMin;
+                float length = Boat != null
+                    ? (Boat.Hull != null ? Boat.Hull.LengthMeters : grade.LengthRefMin)
+                    : (Source.WakeHullLengthMeters > 0f ? Source.WakeHullLengthMeters : grade.LengthRefMin);
+                float mass = Boat != null
+                    ? (Boat.Hull != null ? Boat.Hull.MassKg : grade.MassRefMin)
+                    : (Source.WakeHullMassKg > 0f ? Source.WakeHullMassKg : grade.MassRefMin);
                 float magnitude = WakeGrading.Magnitude01(length, mass, speed, grade);
                 _driveStrength = WakeGrading.DriveStrength(speed, in grade);
                 int tier = WakeGrading.TierIndex(magnitude, grade);
@@ -1779,13 +1837,14 @@ namespace HiddenHarbours.Boats
             private float SternOffsetMeters()
             {
                 float rigged = 0f;
-                if (Boat != null)
+                if (_host != null)
                 {
-                    var host = Boat.GetComponent<BoatHullPresenterHost>();
+                    var host = _host.GetComponent<BoatHullPresenterHost>();
                     if (host != null && host.Presenter != null) rigged = host.Presenter.WakeSternOffsetMeters;
                     else if (_hullFallback != null) rigged = _hullFallback.WakeSternOffsetMeters;
                 }
-                float length = Boat != null && Boat.Hull != null ? Boat.Hull.LengthMeters : 0f;
+                float length = Boat != null ? (Boat.Hull != null ? Boat.Hull.LengthMeters : 0f)
+                    : Source != null ? Source.WakeHullLengthMeters : 0f;
                 return HiddenHarbours.Core.WakeRootMath.SternOffsetMeters(rigged, length);
             }
 
@@ -1799,9 +1858,9 @@ namespace HiddenHarbours.Boats
             private float WakeHalfWidthMeters(float hullLengthMeters, float lengthFraction)
             {
                 float halfBeam = 0f;
-                if (Boat != null)
+                if (_host != null)
                 {
-                    var host = Boat.GetComponent<BoatHullPresenterHost>();
+                    var host = _host.GetComponent<BoatHullPresenterHost>();
                     if (host != null && host.Presenter != null) halfBeam = host.Presenter.WatertightHalfBeamMeters;
                     else if (_hullFallback != null) halfBeam = _hullFallback.WatertightHalfBeamMeters;
                 }
@@ -1811,19 +1870,19 @@ namespace HiddenHarbours.Boats
 
             private float BakeElevationDegrees()
             {
-                if (Boat == null) return PlanViewElevationDegrees;
+                if (_host == null) return PlanViewElevationDegrees;
 
                 // The live presenter first (no allocation: the host component holds it) — the skinner
                 // republishes it on every hull apply, so a swap to a mesh hull (whose compass component
                 // is destroyed) keeps answering with the new artwork's elevation instead of decaying to
                 // the plan view.
-                var host = Boat.GetComponent<BoatHullPresenterHost>();
+                var host = _host.GetComponent<BoatHullPresenterHost>();
                 if (host != null && host.Presenter != null) return host.Presenter.BakeElevationDegrees;
 
                 // Legacy fallback (a rig the skinner has not touched): wrap the compass once and keep it.
                 if (_hullFallback == null)
                 {
-                    var directional = Boat.GetComponent<DirectionalBoatSprite>();
+                    var directional = _host.GetComponent<DirectionalBoatSprite>();
                     if (directional != null) _hullFallback = new SpriteHullPresenter(directional);
                 }
                 return _hullFallback != null ? _hullFallback.BakeElevationDegrees : PlanViewElevationDegrees;

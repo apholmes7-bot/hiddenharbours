@@ -34,7 +34,7 @@ MonoBehaviour:
     StationId: station.st_peters.school_desk
     Activity: 1
     Why: afternoon lessons
-  - StartHour: 17.5
+  - StartHour: 16.5
     StationId: station.st_peters.flats_lookout
     Activity: 3
     Why: 'out the painted dirt path west to the head of the flats: the sun goes down
@@ -48,8 +48,8 @@ MonoBehaviour:
   - StartHour: 21.5
     StationId: station.st_peters.tavern_stage
     Activity: 3
-    Why: up from the door table when the band strikes up, and out onto the floor in front of the stage to lead Marguerite in the waltz until it stops
-    Doing: {fileID: 11400000, guid: 83fce11164c642a5bb86b7ff1c5cc2cd, type: 2}
+    Why: up from the door table when the band strikes up, and onto the stage beside Rose with her tin whistle until it stops
+    Doing: {fileID: 11400000, guid: 392d84605d8d48e0a34734bf06097697, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23
     StationId: station.st_peters.home_farmhouse
