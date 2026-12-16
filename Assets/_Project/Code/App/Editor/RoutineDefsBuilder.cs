@@ -56,7 +56,8 @@ namespace HiddenHarbours.App.Editor
         // 2026-12-15); the upright bass is heard in the music, never seen.
         public const float BandHour = 21.5f;
         /// <summary>When the band stops and the players and the door table's two go home: early enough that the
-        /// longest walk home (Basil's, to the Sage house) is done before midnight. Public: visitors from another
+        /// longest walk home is done before midnight (Basil's used to be, to the sage cottage; since 2026-12-15 he
+        /// lives two doors west of the tavern). Public: visitors from another
         /// region leave with the audience, and their content test reads this hour.</summary>
         public const float BandStopsHour = 23f;
         const string BandStage = StPetersRoutines.StationTavernStage;
@@ -195,8 +196,8 @@ namespace HiddenHarbours.App.Editor
                     new[]
                     {
                         At(6.00f, StPetersRoutines.StationSageDooryard, RoutineActivity.Home,
-                           "out early — through the same door Basil left by an hour before him, and Basil " +
-                           "is still a speck away up the island when he does it"),
+                           "out early through his own door, alone in the cottage since Basil moved to his own " +
+                           "house on the tavern street"),
                         At(6.50f, StPetersRoutines.StationFlatsDig, RoutineActivity.Work,
                            "west on the painted dirt to the head of the flats, and digs", FlatsDig),
                         At(12.00f, StPetersRoutines.StationStoreCustomerB, RoutineActivity.Errand,
@@ -240,8 +241,10 @@ namespace HiddenHarbours.App.Editor
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the bar and up onto the stage with the accordion when the band strikes up",
                            BandAccordion, arriveBy: true),
-                        At(BandStopsHour, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
-                           "across the green and in"),
+                        // Home is his own house on the tavern street since 2026-12-15, ~17 m west of the
+                        // tavern's door yard along the road, so he is in well before midnight.
+                        At(BandStopsHour, StPetersRoutines.StationHomeBasil, RoutineActivity.Home,
+                           "along the road to his own door, two doors west of the tavern, and in"),
                     }),
 
             // -----------------------------------------------------------------------------------------

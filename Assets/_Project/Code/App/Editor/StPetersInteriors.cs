@@ -338,7 +338,8 @@ namespace HiddenHarbours.App.Editor
         /// under every test in the suite.</para>
         /// </summary>
         public static readonly string[] UpperLevelPlanKeys =
-            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable", TavernPlanKey, LightKeepersHousePlanKey };
+            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable", TavernPlanKey, LightKeepersHousePlanKey,
+              StPetersBasilHouse.PlanKey };
 
         /// <summary>The St Peters tavern's plan key: its barroom's room key (the build is the tavern's alone).</summary>
         public const string TavernPlanKey = HiddenHarbours.Tools.RigBaking.StPetersTavernShell.Key;
@@ -393,6 +394,8 @@ namespace HiddenHarbours.App.Editor
             "harbourGable" => EmptyUpperRoom("harbourGableUpper"),
             "creamSaltbox" => EmptyUpperRoom("creamSaltboxUpper"),
             "whiteGable" => EmptyUpperRoom("whiteGableUpper"),
+            // Basil's house on the tavern street: the white gable's rooms, his bed on the ground floor.
+            StPetersBasilHouse.PlanKey => StPetersBasilHouse.Plan(),
             TavernPlanKey => TavernUpperLevel(),
             GinnyCottagePlanKey => new UpperLevelPlan(
                 // No baked upstairs room: the storey above draws its own painted sheet (never the ground

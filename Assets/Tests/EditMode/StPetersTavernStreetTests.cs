@@ -17,15 +17,24 @@ namespace HiddenHarbours.Tests.EditMode
     /// byte-identical; the plant clearance is settled; every piece stands where its site says, sorts by its foot, casts
     /// the same shadow as its neighbours (none for a building or a prop, the tree's own for the cedar), and the sheds
     /// are solid with nothing to press. Nothing stands on a villager's lane, the painted road, a door, a station, the
-    /// start, the mailbox, the strip kept north of the tavern or the ground kept for the later white gable house.
+    /// start, the mailbox, or the strip kept north of the tavern; only Basil's house (stage 2) stands on the ground stage
+    /// 1 kept for it. His house is enterable, his bed is in it, and the island's routine tables send him home to it.
     /// </summary>
     public class StPetersTavernStreetTests
     {
         /// <summary>The strip north of the tavern kept empty for a later widening (owner 2026-12-14).</summary>
         static readonly Rect NorthStrip = Rect.MinMaxRect(-13.27f, 11.53f, -1.23f, 14.1f);
 
-        /// <summary>The ground kept for the later white gable house: 6.84 x 5.44 m centred on (-24, 8.6).</summary>
+        /// <summary>The ground stage 1 kept for the white gable house, which stage 2 is: 6.84 x 5.44 m centred on (-24, 8.6).</summary>
         static readonly Rect HouseReserve = new Rect(-24f - 3.42f, 8.6f - 2.72f, 6.84f, 5.44f);
+
+        /// <summary>The piece a zone belongs to: the house's walk zone is the house's.</summary>
+        static StPetersTavernStreetBuilder.Piece PieceOf(string zone) =>
+            StPetersTavernStreetBuilder.Find(zone.EndsWith("_walk") ? zone.Substring(0, zone.Length - 5) : zone);
+
+        static bool IsWalk(StPetersTavernStreetClearance.Zone z) => z.Name.EndsWith("_walk");
+        static bool IsHouse(StPetersTavernStreetClearance.Zone z) =>
+            PieceOf(z.Name).Kind == StPetersTavernStreetBuilder.PieceKind.House;
 
         /// <summary>The tavern's front door, at the middle of its south wall.</summary>
         static readonly Vector2 TavernDoor = new Vector2(-7.25f, 5.83f);
@@ -81,7 +90,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(poly, p.Name + " has no footprint collider");
                 Assert.IsFalse(poly.isTrigger, p.Name + "'s footprint is a trigger: the player would walk through the walls");
                 CollectionAssert.AreEqual(StPetersTavernStreetBuilder.FootprintScreen(p.Key, p.Cell), poly.GetPath(0), p.Name + "'s footprint");
-                Assert.AreEqual(StPetersTavernStreetBuilder.VillageFacing(p.Key, p.Cell), prefab.GetComponent<SpriteRenderer>().sprite, p.Name);
+                Assert.AreEqual(StPetersTavernStreetBuilder.FacingSprite(p), prefab.GetComponent<SpriteRenderer>().sprite, p.Name);
                 Assert.IsEmpty(prefab.GetComponentsInChildren<MonoBehaviour>(true).OfType<IInteractable>().ToArray(), p.Name + " offers a prompt but has no inside");
                 Assert.IsNull(prefab.GetComponentInChildren<BuildingInterior>(true), p.Name + " claims an inside");
             }
@@ -147,7 +156,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void NothingStandsOnALane_TheRoad_ADoor_AStation_TheStart_OrTheMailbox()
         {
-            List<StPetersTavernStreetClearance.Zone> feet = Footprints();
+            // The house's walk is kept clear FOR his lane and runs down on to the road: it is ground, not a thing standing.
+            List<StPetersTavernStreetClearance.Zone> feet = Footprints().Where(z => !IsWalk(z)).ToList();
             StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
             for (int i = 0; i < t.Count; i++)
             {
@@ -213,13 +223,14 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.Greater(z.Distance(StPetersBuilder.NedsLetterPos), 3f, $"{z.Name} crowds the mailbox");
                 Assert.Greater(z.Distance(TavernDoor), 1.2f, $"{z.Name} crowds the tavern's door");
                 Assert.IsFalse(Overlaps(z, NorthStrip), $"{z.Name} stands in the strip kept north of the tavern");
-                Assert.IsFalse(Overlaps(z, HouseReserve), $"{z.Name} stands on the ground kept for the white gable house");
+                if (!IsHouse(z)) Assert.IsFalse(Overlaps(z, HouseReserve), $"{z.Name} stands on the ground kept for the white gable house");
                 foreach (var b in StPetersBuildingClearance.ReadZones(scene))
                 {
                     var other = new StPetersTavernStreetClearance.Zone { Name = b.Path, Corners = b.Corners, Margin = 0f };
                     // A shed keeps a walkable metre from a building; the cedar's trunk half a metre; a prop may stand
                     // against a wall (the menu board and the planters on the tavern's front) but never inside it.
-                    StPetersTavernStreetBuilder.Piece piece = StPetersTavernStreetBuilder.Find(z.Name);
+                    if (b.Path.EndsWith("/" + StPetersBasilHouse.Name)) continue;   // its own walls
+                    StPetersTavernStreetBuilder.Piece piece = PieceOf(z.Name);
                     float least = piece.IsBuilding ? 1f : piece.Kind == StPetersTavernStreetBuilder.PieceKind.Tree ? 0.5f : 0f;
                     foreach (Vector2 c in z.Corners)
                         Assert.Greater(other.Distance(c), least, $"{z.Name} crowds the building {b.Path}");
@@ -239,6 +250,7 @@ namespace HiddenHarbours.Tests.EditMode
             var before = Rect.MinMaxRect(door.x - 1f, door.y - 2f, door.x + 1f, door.y);
             foreach (var z in Footprints().Where(z => z.Name != "net_loft"))
                 Assert.IsFalse(Overlaps(z, before), $"{z.Name} stands before the loft's door");
+            Assert.IsTrue(Footprints().Any(IsHouse), "Basil's house is not standing");
         }
 
         /// <summary>The cedar stands in the gap between the woodshed and the tavern, its foot behind both front
@@ -255,15 +267,107 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(cedar.y, TavernDoor.y, "the cedar's foot is in front of the tavern's, so it draws over it");
         }
 
+        /// <summary>The three outbuildings keep a walkable metre between them. Basil's house stands in the row on the
+        /// ground kept for it, shoulder to shoulder with the loft and the woodshed (half a metre each side, too narrow to
+        /// step into, so nobody is caught in a crack), and the row is walked round at its ends.</summary>
         [Test]
         public void TheOutbuildingsLeaveAGapBetweenThem_SoNoOneIsWalledIn()
         {
-            var solid = Footprints().Where(z => StPetersTavernStreetBuilder.Find(z.Name).IsBuilding).ToList();
-            Assert.AreEqual(3, solid.Count);
+            var solid = Footprints().Where(z => !IsWalk(z) && PieceOf(z.Name).IsBuilding).ToList();
+            Assert.AreEqual(4, solid.Count);
             for (int a = 0; a < solid.Count; a++)
             for (int b = a + 1; b < solid.Count; b++)
                 foreach (Vector2 c in solid[a].Corners)
-                    Assert.Greater(solid[b].Distance(c), 1f, $"{solid[a].Name} and {solid[b].Name} are under a metre apart");
+                {
+                    bool house = IsHouse(solid[a]) || IsHouse(solid[b]);
+                    float d = solid[b].Distance(c);
+                    if (house) Assert.That(d, Is.GreaterThan(0.4f), $"{solid[a].Name} and {solid[b].Name} touch");
+                    else Assert.Greater(d, 1f, $"{solid[a].Name} and {solid[b].Name} are under a metre apart");
+                }
+        }
+
+        /// <summary>The woodshed's facing loses only the grass tuft its sheet paints off its west side (it drew on
+        /// Basil's roof): same sheet, same scale, every kept pixel where the whole facing puts it.</summary>
+        [Test]
+        public void TheWoodshedsTrim_CutsOnlyTheTuft_AndKeepsEveryOtherPixelInPlace()
+        {
+            StPetersTavernStreetBuilder.Piece shed = StPetersTavernStreetBuilder.Find("woodshed");
+            Assert.Greater(shed.TrimLeftPx, 0);
+            Sprite whole = StPetersTavernStreetBuilder.VillageFacing(shed.Key, shed.Cell);
+            Sprite cut = StPetersTavernStreetBuilder.FacingSprite(shed);
+            Assert.AreSame(whole.texture, cut.texture, "a trim draws from the same sheet");
+            Assert.AreEqual(whole.pixelsPerUnit, cut.pixelsPerUnit);
+            Assert.AreEqual(whole.rect.width - shed.TrimLeftPx, cut.rect.width);
+            Assert.AreEqual(whole.bounds.max.x, cut.bounds.max.x, 1e-4f, "the right edge moved");
+            Assert.AreEqual(whole.bounds.min.y, cut.bounds.min.y, 1e-4f, "the foot moved");
+            Assert.AreEqual(whole.bounds.min.x + shed.TrimLeftPx / whole.pixelsPerUnit, cut.bounds.min.x, 1e-4f);
+            // The cut lands left of Basil's roof's east eave plus the tuft's width: nothing of it remains over his roof.
+            float shedLeft = shed.At.x + cut.bounds.min.x;
+            Assert.Greater(shedLeft, StPetersBasilHouse.Footprint().Corners().Max(c => c.x), "the shed's art still reaches over his wall");
+        }
+
+        /// <summary>The anchor and the sawhorses stand on open grass by the road, each clear of Basil's porch (the
+        /// shell's south face and its steps) by a metre, and of each other.</summary>
+        [Test]
+        public void BasilsYardPropsStandClearOfHisPorch()
+        {
+            InteriorFootprint house = StPetersBasilHouse.Footprint();
+            float porchFront = house.Corners().Min(c => c.y) - 1f;   // the painted porch and steps run about a metre out
+            float west = house.Corners().Min(c => c.x), east = house.Corners().Max(c => c.x);
+            foreach (string n in new[] { "basil_anchor", "basil_sawhorses" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavernStreetBuilder.Find(n).PrefabPath);
+                Bounds b = prefab.GetComponent<SpriteRenderer>().bounds;
+                Vector2 at = StPetersTavernStreetBuilder.Find(n).At;
+                float x0 = at.x + b.min.x, x1 = at.x + b.max.x, top = at.y + b.max.y;
+                bool besideThePorch = x1 > west - 1f && x0 < east + 1f;
+                Assert.IsFalse(besideThePorch && top > porchFront - 1f, $"{n} draws over or against his porch ({x0:0.00}..{x1:0.00}, top {top:0.00})");
+            }
+        }
+
+        /// <summary>Basil's house: the white gable's shell at its south-door facing, its rooms standing under it with
+        /// his bed (somebody else's bed: a polite refusal) on the ground floor, its walls solid with the doorway open.</summary>
+        [Test]
+        public void BasilsHouseIsEnterable_WithHisBed_ItsDoorToTheRoad()
+        {
+            StPetersTavernStreetBuilder.Piece p = StPetersTavernStreetBuilder.Find(StPetersBasilHouse.Name);
+            Assert.AreEqual(StPetersTavernStreetBuilder.PieceKind.House, p.Kind);
+            Assert.AreEqual(StPetersBasilHouse.Site, p.At);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
+            var room = prefab.GetComponent<BuildingInterior>();
+            Assert.IsNotNull(room, "the house has no inside");
+            Assert.IsNotNull(prefab.GetComponent<SpriteLightBinder>(), "its windows do not glow as the other homes' do");
+            InteriorFootprint here = StPetersBasilHouse.Footprint();
+            Assert.Less(here.DoorWorld.y, StPetersBasilHouse.Site.y - 2f, "the door is not on the road side");
+            Assert.AreEqual(StPetersBasilHouse.Site.x, here.DoorWorld.x, 0.6f, "the door is not at the front's middle");
+            InteriorFootprint inPrefab = room.FootprintFor(0);
+            Assert.Less(Vector2.Distance(here.DoorWorld - StPetersBasilHouse.Site, inPrefab.DoorWorld), 0.01f, "the prefab's room is not the house's");
+            var beds = prefab.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Bed ", System.StringComparison.Ordinal)).ToArray();
+            Assert.AreEqual(1, beds.Length, "his bed: " + string.Join(", ", beds.Select(b => b.name)));
+            Assert.IsNotNull(prefab.transform.Find(StPetersInteriors.WallsChildName), "no walls");
+        }
+
+        /// <summary>The routine tables send Basil home to his own house: the station row inside it points at the house's
+        /// room, hangs off his junction, and his routine's night block names it. Junior keeps the sage cottage.</summary>
+        [Test]
+        public void BasilGoesHomeToHisHouse_JuniorKeepsTheSageCottage()
+        {
+            string text = File.ReadAllText(StPetersLayerRefresh.ScenePath).Replace("\r\n", "\n");
+            Assert.IsTrue(StPetersLayerRefresh.PlanBasilHouseRoutines(text).IsEmpty, "his home row and junction are not settled");
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(text);
+            long room = StPetersLayerRefresh.BasilHouseInteriorId(scene);
+            Assert.AreNotEqual(0, room, "the house's room is not in the scene");
+            StringAssert.Contains("  - Id: " + StPetersRoutines.StationHomeBasil + "\n", text);
+            int at = text.IndexOf("  - Id: " + StPetersRoutines.StationHomeBasil + "\n");
+            string row = text.Substring(at, text.IndexOf("    Why:", at) - at);
+            StringAssert.Contains("    Interior: {fileID: " + room + "}", row);
+            StringAssert.Contains("    LaneNodeName: " + StPetersRoutines.LaneBasilHouse, row);
+            var basil = AssetDatabase.LoadAssetAtPath<RoutineDef>("Assets/_Project/Data/Routines/BasilSamsonRoutine.asset");
+            var junior = AssetDatabase.LoadAssetAtPath<RoutineDef>("Assets/_Project/Data/Routines/JuniorPoirierRoutine.asset");
+            Assert.IsTrue(basil.Entries.Any(e => e.StationId == StPetersRoutines.StationHomeBasil && e.Activity == RoutineActivity.Home));
+            Assert.IsFalse(basil.Entries.Any(e => e.StationId == StPetersRoutines.StationHomeSageB), "Basil still sleeps at the sage cottage");
+            Assert.IsTrue(junior.Entries.Any(e => e.StationId == StPetersRoutines.StationHomeSageA && e.Activity == RoutineActivity.Home),
+                "Junior lost his bed");
         }
     }
 }

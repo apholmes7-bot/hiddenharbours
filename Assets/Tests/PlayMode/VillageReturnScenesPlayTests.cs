@@ -157,7 +157,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator EveryHouseInStPeters_Lights_OnItsOwnSheets() =>
-            EveryHouseLights("StPeters", expectedHouses: 10, expectedOthers: 9); // The tavern street adds its woodshed and net loft, the eighth and ninth others. O3 adds bait store, loft and shed; ice house waits. The village pass adds creamSaltbox, harbourGable and whiteGable. The cottage above the Whelps is the ninth house; the tavern is the tenth.
+            EveryHouseLights("StPeters", expectedHouses: 11, expectedOthers: 9); // Basil's house on the tavern street is the eleventh (2026-12-15); the tavern street's woodshed and net loft (stage 1) are the eighth and ninth others. O3 adds bait store, loft and shed; ice house waits. The village pass adds creamSaltbox, harbourGable and whiteGable. The cottage above the Whelps is the ninth house; the tavern is the tenth.
 
         [UnityTest]
         public IEnumerator EveryHouseInNineMileCreek_Lights_OnItsOwnSheets() =>
@@ -250,7 +250,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator EveryRoomInStPeters_IsDrawnWithItsDoorwayInTheGapItsWallsLeave()
         {
-            const int expectedRooms = 11;   // the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable; the tavern's barroom is the ninth; the light station's keepers' house and tower are the tenth and eleventh
+            const int expectedRooms = 12;   // Basil's house on the tavern street is the twelfth (2026-12-15); the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable; the tavern's barroom is the ninth; the light station's keepers' house and tower are the tenth and eleventh
             const int expectedOneFacingRooms = 2;   // the keepers' house and the tower
             int oneFacingRooms = 0;
             const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;

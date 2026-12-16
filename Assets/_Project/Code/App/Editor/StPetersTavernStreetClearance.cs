@@ -36,6 +36,10 @@ namespace HiddenHarbours.App.Editor
         /// <summary>Kept clear round a prop's footprint, m.</summary>
         public const float PropMarginMetres = 0.35f;
 
+        /// <summary>The width of the walk kept clear from Basil's door to the road: a village house walk's
+        /// (every <c>route.stpeters.*_walk</c> is a 1.1 m footpath), m.</summary>
+        public const float HouseWalkWidthMetres = 1.1f;
+
         /// <summary>A prop's footprint depth at its pivot (its drawn width is its width), m.</summary>
         public const float PropDepthMetres = 0.6f;
 
@@ -101,6 +105,15 @@ namespace HiddenHarbours.App.Editor
                     corners = new[] { site.Position };
                     margin = TrunkRadiusMetres;
                 }
+                else if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.House)
+                {
+                    // The house's walls are its room's footprint (the stander's walls, with the doorway in them), and
+                    // its walk runs from the door straight down to the road where his lane meets it.
+                    InteriorFootprint room = StPetersBasilHouse.Footprint();
+                    corners = room.Corners();
+                    margin = BuildingMarginMetres;
+                    zones.Add(new Zone { Name = site.ObjectName + "_walk", Corners = HouseWalk(room.DoorWorld), Margin = PropMarginMetres });
+                }
                 else if (poly != null && poly.pathCount > 0)
                 {
                     corners = poly.GetPath(0).Select(c => c + poly.offset + site.Position).ToArray();
@@ -118,6 +131,18 @@ namespace HiddenHarbours.App.Editor
                 zones.Add(new Zone { Name = site.ObjectName, Corners = corners, Margin = margin });
             }
             return zones;
+        }
+
+        /// <summary>The walk from Basil's door to the road: a <see cref="HouseWalkWidthMetres"/> strip from the door down
+        /// to the first bend of his lane, the road point nearest his door.</summary>
+        public static Vector2[] HouseWalk(Vector2 door)
+        {
+            StPetersRoutines.LaneTable table = StPetersRoutines.BuildLaneTable();
+            int at = table.IndexOf(StPetersRoutines.LaneBasilHouse);
+            if (at < 0 || table.ViaCount[at] == 0) throw new InvalidOperationException("Basil's lane has no way down to the road.");
+            Vector2 road = table.Via[table.ViaStart[at]];
+            Vector2 along = (road - door).normalized, across = new Vector2(-along.y, along.x) * (HouseWalkWidthMetres * 0.5f);
+            return new[] { door - across, door + across, road + across, road - across };
         }
 
         public static float Distance(IReadOnlyList<Zone> zones, Vector2 p)

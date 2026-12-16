@@ -241,6 +241,16 @@ MonoBehaviour:
     OptionsJson: "{\"era\":\"colonial\",\"shape\":\"gable\",\"siding\":\"clapboard\",\"body\":\"white\",\"roof\":\"asphaltBrown\",\"size\":0.35,\"windows\":\"sixOverSix\",\"winDensity\":0.7,\"attic\":\"gable\",\"porch\":\"front\",\"dormers\":0,\"chimneys\":1,\"bay\":false,\"weather\":0.2}"
     CasterAnchors: []
     MetadataJson: "{\"look\":\"the plan (Buildings.json)\",\"shell\":\"camera-first shell and room: art ask\",\"plan\":\"white_gable\",\"isNew\":true}"
+  - Id: "building.stp_basil_house"
+    Kit: "houseIso"
+    Piece: "white_gable"
+    Position: {x: -24.0, y: 8.6}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{\"beds\":1}"
+    CasterAnchors: []
+    MetadataJson: "{\"look\":\"the white gable's village sheet and rooms (StPetersBasilHouse)\",\"plan\":\"basil_house\",\"who\":\"Basil Samson\",\"placedBy\":\"the TavernStreet scene step (stage 2)\",\"added\":\"2026-12-15\",\"isNew\":true}"
   - Id: "building.stp_red_saltbox"
     Kit: "houseIso"
     Piece: "red_saltbox"
@@ -1528,7 +1538,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Junior or Basil, whoever is home first\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Junior on his way home\"}}"
   - Id: "light.st_peters.fire_pit_square"
     Kit: "yardIso"
     Piece: "firePit"

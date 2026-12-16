@@ -44,8 +44,8 @@ MonoBehaviour:
     Doing: {fileID: 11400000, guid: ea9d249e4bee47fd955f6bb77c1f3237, type: 2}
     ArriveByStartHour: 1
   - StartHour: 23
-    StationId: station.st_peters.home_sage_b
+    StationId: station.st_peters.home_basil
     Activity: 0
-    Why: across the green and in
+    Why: along the road to his own door, two doors west of the tavern, and in
   WalkSpeedMetresPerSecond: 0.95
   ScheduleJitterMinutes: 8

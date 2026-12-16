@@ -211,6 +211,175 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>Stage 2, Basil's house: the tavern front and the south road at 13:00, 20:00 and 22:30 (240 frames
+        /// after each jump) with the plain-ground shares; his door close up; his room with the player in it, by day and
+        /// with him home; Basil leaving at 05:00 and coming home after 23:00; the sage cottage with Junior home alone.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_BasilsHouse()
+        {
+            yield return Begin();
+            var cover = new StringBuilder("frame,hour,state,trees,plants,props,buildings,plainGround\n");
+            foreach (var (name, at) in new[] { KeyFrames[0], KeyFrames[2] })
+                foreach (float h in new[] { 13f, 20f, 22.5f })
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    yield return Settle();
+                    string png = $"basil-{name}_{Tag(h)}_{_tag}.png";
+                    SaveFrame(Path.Combine(_dir, png));
+                    yield return Coverage(name, Tag(h), _tag, cover);
+                    Note($"{png}: view {ViewRect()}; in view {WhoIsInView()}; {LampState()}");
+                }
+            File.WriteAllText(Path.Combine(_dir, $"basil-coverage-{_tag}.csv"), cover.ToString());
+
+            GameObject street = GameObject.Find(StreetRoot);
+            Assert.IsNotNull(street, "no tavern street");
+            Transform houseT = street.transform.Find("basil_house");
+            Assert.IsNotNull(houseT, "no basil_house under the street");
+            BuildingInterior house = houseT.GetComponent<BuildingInterior>();
+            Assert.IsNotNull(house, "basil_house has no inside");
+            Vector2 door = house.DoorWorld;
+            Note($"house at {Pt(houseT.position)}, door {Pt(door)}, centre {Pt(house.Footprint.Centre)}");
+
+            VillagerRoutine basil = null, junior = null;
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+            {
+                string id = v.Routine != null ? v.Routine.Id : v.name;
+                if (id.Contains("basil")) basil = v;
+                else if (id.Contains("junior")) junior = v;
+            }
+            Assert.IsNotNull(basil, "no Basil");
+
+            foreach (float h in new[] { 13f, 20f })
+            {
+                yield return Frame(door + new Vector2(0f, 1.2f), h, new Vector2(60f, 30f), true);
+                yield return Camera(door + new Vector2(0f, 1.2f), GameLens * 0.5f);
+                yield return Settle();
+                SaveFrame(Path.Combine(_dir, $"basil-door_{Tag(h)}_{_tag}.png"));
+            }
+
+            Vector2 inside = house.Footprint.Centre + (door - house.Footprint.Centre) * 0.45f;
+            foreach (float h in new[] { 13f, 23.75f })
+            {
+                yield return Frame(house.Footprint.Centre, h, inside, false);
+                PutThePlayerAt(inside);
+                yield return Settle();
+                PutThePlayerAt(inside);
+                for (int i = 0; i < 20; i++) yield return null;
+                SaveFrame(Path.Combine(_dir, $"basil-room-ground_{Tag(h)}_{_tag}.png"));
+                Note($"room {Tag(h)}: player {Pt(_player.transform.position)} inside {house.IsInside}; Basil at {Pt(basil.transform.position)} " +
+                     $"in his house {house.Footprint.Contains(basil.transform.position, 0f)} drawn {Drawn(basil)}");
+            }
+
+            // Leaving: from just before 05:00, a frame every second of play until he is 8 m from his door.
+            yield return Frame(door + new Vector2(0f, -1.5f), 4.9f, new Vector2(60f, 30f), true);
+            yield return Settle();
+            Note($"{Tag(HourNow())} Basil at {Pt(basil.transform.position)} in his house {house.Footprint.Contains(basil.transform.position, 0f)}");
+            for (int s = 0, shot = 0; s < 240 && shot < 8; s++)
+            {
+                for (int i = 0; i < Fps; i++) { yield return null; ForceHidden(); }
+                float away = Vector2.Distance(basil.transform.position, door);
+                Note($"leave t+{s}s {Tag(HourNow())}: Basil {Pt(basil.transform.position)} {(basil.Pose.Walking ? "walking" : "still")} drawn {Drawn(basil)} {away:0.0} m from door");
+                if (Drawn(basil) && away < 9f && s % 2 == 0) SaveFrame(Path.Combine(_dir, $"basil-leaving-{shot++}_{_tag}.png"));
+                if (away > 9f) break;
+            }
+
+            // Coming home: from 23:00 he walks from the tavern's stage; a frame every 2 s until he is inside.
+            yield return Frame(door + new Vector2(5f, -1.5f), 23f, new Vector2(60f, 30f), true);
+            for (int s = 0, shot = 0; s < 300; s++)
+            {
+                for (int i = 0; i < Fps; i++) { yield return null; ForceHidden(); }
+                bool home = house.Footprint.Contains(basil.transform.position, 0f);
+                Note($"home t+{s}s {Tag(HourNow())}: Basil {Pt(basil.transform.position)} {(basil.Pose.Walking ? "walking" : "still")} drawn {Drawn(basil)} home {home}");
+                if (s % 2 == 0 && shot < 10 && ViewRect().Contains(basil.transform.position))
+                    SaveFrame(Path.Combine(_dir, $"basil-coming-home-{shot++}_{_tag}.png"));
+                if (home) { SaveFrame(Path.Combine(_dir, $"basil-home-in_{_tag}.png")); break; }
+            }
+
+            // The sage cottage at night: the player inside, Junior home, Basil not.
+            BuildingInterior sage = null;
+            foreach (BuildingInterior b in Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None))
+                if (b.name.ToLowerInvariant().Contains("sage")) { sage = b; break; }
+            Assert.IsNotNull(sage, "no sage cottage");
+            Vector2 sIn = sage.Footprint.Centre + (sage.DoorWorld - sage.Footprint.Centre) * 0.45f;
+            yield return Frame(sage.Footprint.Centre, 23.75f, sIn, false);
+            PutThePlayerAt(sIn);
+            yield return Settle();
+            PutThePlayerAt(sIn);
+            for (int i = 0; i < 20; i++) yield return null;
+            SaveFrame(Path.Combine(_dir, $"sage-cottage-junior_{Tag(23.75f)}_{_tag}.png"));
+            var who = new StringBuilder();
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                if (sage.Footprint.Contains(v.transform.position, 0f)) who.Append(v.name).Append(' ');
+            Note($"sage cottage {sage.name} at 23:45 holds: {who}(Junior {(junior != null ? Pt(junior.transform.position) : "absent")}, Basil {Pt(basil.transform.position)})");
+            Flush();
+        }
+
+        /// <summary>The tavern front, the south road and Basil's door at 13:00 and 20:00 (240 frames after each jump).</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_BasilFrames()
+        {
+            yield return Begin();
+            var cover = new StringBuilder("frame,hour,state,trees,plants,props,buildings,plainGround\n");
+            Vector2 door = new Vector2(-24f, 5.88f);
+            foreach (float h in new[] { 13f, 20f })
+            {
+                foreach (var (name, at) in new[] { KeyFrames[0], KeyFrames[2] })
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    yield return Settle();
+                    SaveFrame(Path.Combine(_dir, $"basil-{name}_{Tag(h)}_{_tag}.png"));
+                    yield return Coverage(name, Tag(h), _tag, cover);
+                }
+                yield return Frame(door + new Vector2(0f, 1.2f), h, new Vector2(60f, 30f), true);
+                yield return Camera(door + new Vector2(0f, 1.2f), GameLens * 0.5f);
+                yield return Settle();
+                SaveFrame(Path.Combine(_dir, $"basil-door_{Tag(h)}_{_tag}.png"));
+            }
+            File.WriteAllText(Path.Combine(_dir, $"basil-coverage-{_tag}.csv"), cover.ToString());
+            Flush();
+        }
+
+        /// <summary>Which renderers draw at given points on and before Basil's house: path, sprite, sorting, position.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_BasilProbe()
+        {
+            yield return Begin();
+            yield return Frame(new Vector2(-24f, 7.08f), 13f, new Vector2(60f, 30f), true);
+            var points = new[]
+            {
+                ("roof-east", new Vector2(-20.55f, 9.4f)), ("blade-1175", new Vector2(-22.88f, 5.4f)),
+                ("blade-1390", new Vector2(-21.76f, 5.4f)), ("blade-1475", new Vector2(-21.32f, 5.4f)),
+                ("blade-1560", new Vector2(-20.88f, 5.4f)), ("blade-615", new Vector2(-25.8f, 5.4f)),
+            };
+            foreach (var (name, p) in points)
+            {
+                Note($"== {name} {Pt(p)}");
+                foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                {
+                    if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                    Bounds b = r.bounds;
+                    if (p.x < b.min.x || p.x > b.max.x || p.y < b.min.y || p.y > b.max.y) continue;
+                    if (b.size.x * b.size.y > 400f) continue;
+                    var sr = r as SpriteRenderer;
+                    string path = r.name; for (Transform t = r.transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
+                    Note($"  {path} [{r.GetType().Name}] sprite {(sr != null && sr.sprite != null ? sr.sprite.name : "-")} " +
+                         $"layer {r.sortingLayerName}/{r.sortingOrder} pos {Pt(r.transform.position)} bounds {Pt(b.min)}..{Pt(b.max)}");
+                }
+            }
+            foreach (PlantField pf in Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None))
+            {
+                var roots = new List<Vector2>();
+                pf.CopyRootsTo(roots);
+                foreach (var (name, p) in points)
+                    foreach (Vector2 q in roots)
+                        if (Mathf.Abs(q.x - p.x) < 0.6f && q.y < p.y + 0.3f && q.y > p.y - 3f)
+                            Note($"  plant root near {name}: {Pt(q)} ({pf.name})");
+            }
+            Flush();
+        }
+
+        float HourNow() => (float)((_clock.TotalSeconds / _spd - StudyDay) * 24.0);
+
         IEnumerator Settle()
         {
             for (int i = 0; i < 240; i++) { yield return null; ForceHidden(); }

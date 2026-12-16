@@ -19,8 +19,8 @@ MonoBehaviour:
   - StartHour: 6
     StationId: station.st_peters.sage_dooryard
     Activity: 0
-    Why: "out early \u2014 through the same door Basil left by an hour before him,
-      and Basil is still a speck away up the island when he does it"
+    Why: out early through his own door, alone in the cottage since Basil moved to
+      his own house on the tavern street
   - StartHour: 6.5
     StationId: station.st_peters.flats_dig
     Activity: 1
