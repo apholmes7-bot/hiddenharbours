@@ -4658,7 +4658,7 @@ MonoBehaviour:
   _poolFlickers: 0
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
-  _castsShadows: 1
+  _castsShadows: 0
   _lampHeightMeters: 1.7247694
   _bloomLiftMetres: 1.32125
   _reachMetres: 4.2

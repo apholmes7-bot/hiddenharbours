@@ -140,8 +140,10 @@ namespace HiddenHarbours.World
                  "(1 = the preset, as theirs).")]
         [Min(0f)] public float PostLanternIntensityScale = 1f;
 
-        [Tooltip("Does the post lantern throw people's shadows, as the island's lantern posts do?")]
-        public bool PostLanternCastsShadows = true;
+        [Tooltip("Does the post lantern throw people's shadows, as the island's lantern posts do? Off at the tavern: " +
+                 "it stands close to the front wall, and a person on the step threw a long streak up the wall and " +
+                 "the door frame.")]
+        public bool PostLanternCastsShadows;
 
         [Header("Visiting the flat (owner 2026-12-04: once the player has a relationship with the keeper)")]
         [Tooltip("How well the player must stand with the keeper before the stair takes him up to the flat. The " +
