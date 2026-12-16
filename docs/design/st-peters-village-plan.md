@@ -836,7 +836,6 @@ Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a ston
 
 | piece | where | notes |
 |---|---|---|
-| stone walk, tavern | (-7.25, 4.9) down to the road's near edge (about y 4.0), 1.5 m | from the foot of the step to the road's near edge, its end on the road's slant; the `_Hi` tile. The road comes within half a metre of the step here, so the walk is short |
 | stone walk, Basil | (-24.0, 4.75) down to the road's near edge (about y 3.0), 1.2 m | from the foot of his steps to the road's near edge; the base tile |
 | hedge, 1 m, west | cells from x -27.85 to -24.85 at y 3.65, 3 m | on the road's north edge, from Basil's walk west to just short of the fish flake's legs |
 | hedge, 1 m, east | cells from x -23.25 to -19.25 at y 3.65, 4 m | on the road's north edge, from Basil's walk east to just short of the scrub at the verge; the wayside bench stands on its road side |
@@ -845,6 +844,7 @@ Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a ston
 | apple tree | (-26.4, -2.7) | on the meadow south of the road, north of the marsh's reeds; its midday shadow (about 4 m north of its foot) stays on the grass short of the road |
 | smokehouse | front wall foot at (-15.6, -3.2), 4 x 3 m | on the meadow south of the road, its back to the road and its door south; solid, no way in, no shadow (like every St Peters building) |
 
+- **The tavern has no stone walk.** The road comes within half a metre of its front step, so a walk cut to the road's near edge was a scrap of stones with a grass hole; the road itself meets the step.
 - **The stone walks are ground decals.** The terrain's last zone (Path) is taken, and a new layer would mean a repaint of the frozen St Peters splat. Each walk is one flat sprite cut from the kit's own tile at the world's texel grid, laid at the floor sorting band under every figure. A stone is laid or left whole by where its centre lies: within the walk's width, not behind the step, and no more than 0.1 m past the road's near edge. A laid stone that touches no other is dropped, and joints are drawn only between two laid stones, so the outer stones meet the grass with no joint round them. The walk starts square at the step and stops in a tidy edge at the road. Its sprite name is excluded from the sun's casters, as every floor piece is.
 - **The hedge** is one prefab per run, one sorter per 1 m cell and one solid band at the kit's thickness. Like the island's shrubs, it draws on the shrubs' lit material (the player shows through it) and casts their shadow. A villager behind it shows from the waist up.
 - **The tavern's 50 cm hedge is left out** (round 2). The lawn's road side runs on the slant the road climbs, the kit's runs are east-west, and between the corner planter, the farm stand and the walk there is no straight 4 m of lawn by the road; a two-cell clump there read as a stray bush.

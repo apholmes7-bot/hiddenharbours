@@ -157,10 +157,8 @@ namespace HiddenHarbours.App.Editor
                       "stood in front of the privy's door." },
 
             // ---- stage 3 (owner 2026-12-16): the tavern street kit ----
-            new Piece { Name = "walk_tavern", SiteId = "yardsite.st_peters_tavern_walk_tavern", Kind = PieceKind.Walk,
-                Key = "tavern",
-                Why = "Stage 3: a stone walk from the foot of the tavern's front step down to the road, on the ground its " +
-                      "lane already takes." },
+            // Round 3: the tavern has no stone walk. The road reaches within half a metre of its step, so a walk cut
+            // to the road's edge was a scrap of stones with a grass hole.
             new Piece { Name = "walk_basil", SiteId = "yardsite.st_peters_tavern_walk_basil", Kind = PieceKind.Walk,
                 Key = "basil",
                 Why = "Stage 3: a stone walk from the foot of Basil's porch steps down to the road, on his house walk." },

@@ -94,7 +94,7 @@ namespace HiddenHarbours.Tests.EditMode
                         else if (kept >= count - 2) whole++;
                         else Assert.Fail($"{w.Name}: a stone of {count} px at ({x}, {y}) is cut ({kept} kept)");
                     }
-                    Assert.Greater(whole, 4, $"{w.Name}: {stones} stones, {whole} drawn");
+                    Assert.Greater(whole, 10,$"{w.Name}: {stones} stones, {whole} drawn");
                     Assert.Greater(none, 0, $"{w.Name}: no stone dropped at the edge");
                     // It stops at the road's near edge: no texel lies further into the road than the tuck and half a
                     // stone (round 2: the tavern's crossed the whole road).

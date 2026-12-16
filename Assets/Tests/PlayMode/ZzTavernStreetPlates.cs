@@ -362,7 +362,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             File.WriteAllText(Path.Combine(_dir, $"s3-coverage-{_tag}.csv"), cover.ToString());
 
-            foreach (var (name, at) in new[] { ("walk-tavern", new Vector2(-7.25f, 4.6f)), ("walk-basil", new Vector2(-24f, 4.4f)),
+            foreach (var (name, at) in new[] { ("walk-basil", new Vector2(-24f, 4.4f)),
                                                ("smokehouse", new Vector2(-15.6f, -1.4f)) })
                 foreach (float h in name == "smokehouse" ? new[] { 13f, 20f } : new[] { 13f })
                 {

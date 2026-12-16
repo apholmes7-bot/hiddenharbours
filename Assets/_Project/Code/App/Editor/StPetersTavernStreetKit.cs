@@ -77,15 +77,10 @@ namespace HiddenHarbours.App.Editor
         public const int StoneTouchTexels = 3;
 
         /// <summary>The stone walks. Each runs from a door's step down to the road on the ground its lane already
-        /// takes, and stops in a tidy edge at the road's near edge (round 2: the tavern's crossed the whole road).</summary>
+        /// takes, and stops in a tidy edge at the road's near edge. The tavern has none (round 3): the road reaches
+        /// within half a metre of its step, and a walk cut to that edge was a scrap.</summary>
         public static readonly Walk[] Walks =
         {
-            new Walk { Name = "tavern", Tile = "StonePath_Hi", WidthMetres = 1.5f,
-                Line = new[] { new Vector2(-7.25f, 4.9f), new Vector2(-7.25f, 3.6f) },
-                RoadEdge = new[] { new Vector2(-8.1f, 3.95f), new Vector2(-6.4f, 4.3f) },
-                Why = "From the foot of the tavern's front step straight down to the road's near edge, the way its lane " +
-                      "goes; the hardest-trodden tile (_Hi), for the busiest door on the street. The road climbs to the " +
-                      "east here, so the walk is short and its end follows the road's slant." },
             new Walk { Name = "basil", Tile = "StonePath", WidthMetres = 1.2f,
                 Line = new[] { new Vector2(-24.0f, 4.75f), new Vector2(-24.05f, 2.6f) },
                 RoadEdge = new[] { new Vector2(-24.9f, 3.15f), new Vector2(-23.2f, 2.85f) },
