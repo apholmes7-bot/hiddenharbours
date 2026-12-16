@@ -830,8 +830,17 @@ namespace HiddenHarbours.App.Editor
                 if (after != before) File.WriteAllText(path, after, utf8);
                 foreach (ScenePlan plan in plans) RecordPlacement(plan);
             }
-            Debug.Log("[" + Step + "] " + (apply ? "Applied" : "Dry run") + ":\n" + string.Join("\n", patches.Select(p => p.Summary())) + "\n" + report);
+            Debug.Log("[" + Step + "] " + (apply ? "Applied" : "Dry run") + ": scene sha256 " + Sha256(before, utf8) + " -> " +
+                      Sha256(after, utf8) + (after == before ? " (unchanged)" : "") + "\n" +
+                      string.Join("\n", patches.Select(p => p.Summary())) + "\n" + report);
             return patches;
+        }
+
+        /// <summary>The sha256 of the scene text as the step writes it, so a dry run names the file an apply will leave.</summary>
+        static string Sha256(string text, Encoding encoding)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return string.Concat(sha.ComputeHash(encoding.GetBytes(text)).Select(b => b.ToString("x2", CultureInfo.InvariantCulture)));
         }
 
         /// <summary>Per scene: how many rows stand and by which route, and every row still waiting for its art.</summary>
