@@ -69,4 +69,4 @@ MonoBehaviour:
   _wallSpillAngularSoftness: 0.85
   _wallSpillEdgeSoftness: 0.9
   _spillFootBelowSillPaneHeights: 1
-  _paneHiddenBehindMetres: 0.06
+  _paneHiddenBehindMetres: 0.4
