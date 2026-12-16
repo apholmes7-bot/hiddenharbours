@@ -17,4 +17,4 @@ MonoBehaviour:
   SceneName: planter_corner
   Prefab: {fileID: 6083062946099656286, guid: 281b1c425d48e5d47ada735d826a17f1, type: 3}
   Position: {x: -14, y: 5.4}
-  Why: At the tavern's south-west corner, by the cedar.
+  Why: At the tavern's south-west corner.

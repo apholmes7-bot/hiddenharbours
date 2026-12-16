@@ -16,7 +16,9 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: white_cedar
   Prefab: {fileID: 5036915773806507700, guid: 5552b4490715d0247868a3bfeec4ed82, type: 3}
-  Position: {x: -16.3, y: 5.4}
-  Why: 'At the tavern''s west corner, in front of the woodshed''s east end: the one
-    tree the study found that frames the tavern front and the road without standing
-    over a walk.'
+  Position: {x: -13.9, y: 8.2}
+  Why: 'In the 1.25 m gap between the woodshed and the tavern''s west wall, its foot
+    behind both front lines: each wall draws over its own edge of the crown, so the
+    tree shows only in the gap and above the roofs, hiding neither wall nor door.
+    Moved from the study''s (-16.3, 5.4), where it stood in front of the woodshed
+    and hid a third of it.'

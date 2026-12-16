@@ -87,11 +87,15 @@ namespace HiddenHarbours.App.Editor
             new Piece { Name = "net_loft", SiteId = "yardsite.st_peters_tavern_net_loft", Kind = PieceKind.Outbuilding,
                 Key = "stPetersNetLoft", Cell = 4, At = new Vector2(-30f, 8f), PlanId = "building.stp_net_loft",
                 Why = "At the west end of the street, gable and door to the road: a net loft above the flake meadow. " +
-                      "0.5 m west of the ground kept for the later white gable house." },
+                      "0.5 m west of the ground kept for the later white gable house. Its door is drawn shut and " +
+                      "offers nothing, as the St Peters net shed's and the island yard's fuel shed's do (solid walls, " +
+                      "no way in yet); the ground before it is kept clear for when it opens." },
             new Piece { Name = "white_cedar", SiteId = "yardsite.st_peters_tavern_white_cedar", Kind = PieceKind.Tree,
-                Key = "WhiteCedar", Cell = 2, At = new Vector2(-16.3f, 5.4f), PlanId = "tree.stp_vl_tavern_cedar_01",
-                Why = "At the tavern's west corner, in front of the woodshed's east end: the one tree the study found " +
-                      "that frames the tavern front and the road without standing over a walk." },
+                Key = "WhiteCedar", Cell = 2, At = new Vector2(-13.9f, 8.2f), PlanId = "tree.stp_vl_tavern_cedar_01",
+                Why = "In the 1.25 m gap between the woodshed and the tavern's west wall, its foot behind both front " +
+                      "lines: each wall draws over its own edge of the crown, so the tree shows only in the gap and " +
+                      "above the roofs, hiding neither wall nor door. Moved from the study's (-16.3, 5.4), where it " +
+                      "stood in front of the woodshed and hid a third of it." },
             new Piece { Name = "upturned_dory", SiteId = "yardsite.st_peters_tavern_upturned_dory", Kind = PieceKind.Boat,
                 ExistingPrefab = "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_DoryKeelUp.prefab",
                 At = new Vector2(-21.3f, -1.6f),
@@ -101,16 +105,10 @@ namespace HiddenHarbours.App.Editor
                 Why = "Against the tavern's front wall, west of the door step." },
             new Piece { Name = "planter_corner", SiteId = "yardsite.st_peters_tavern_planter_corner", Kind = PieceKind.YardProp,
                 Key = "barrelPlanter", Cell = 4, At = new Vector2(-14f, 5.4f),
-                Why = "At the tavern's south-west corner, by the cedar." },
+                Why = "At the tavern's south-west corner." },
             new Piece { Name = "menu_board", SiteId = "yardsite.st_peters_tavern_menu_board", Kind = PieceKind.DecorProp,
                 Key = "chalkSign", Cell = 4, At = new Vector2(-9.9f, 5.35f),
                 Why = "The tavern's chalk board, against the front wall west of the door." },
-            new Piece { Name = "trap_stack", SiteId = "yardsite.st_peters_tavern_trap_stack", Kind = PieceKind.DecorProp,
-                Key = "trapStack", Cell = 4, At = new Vector2(-25.6f, 4.9f),
-                Why = "Traps stacked by the flake, north of the road." },
-            new Piece { Name = "net_pile", SiteId = "yardsite.st_peters_tavern_net_pile", Kind = PieceKind.DecorProp,
-                Key = "netPile", Cell = 4, At = new Vector2(-30f, 4.3f),
-                Why = "Nets out in front of the net loft's door." },
             new Piece { Name = "woodpile", SiteId = "yardsite.st_peters_tavern_woodpile", Kind = PieceKind.DecorProp,
                 Key = "woodStack", Cell = 4, At = new Vector2(-19f, 5.75f),
                 Why = "Split wood stacked against the woodshed's front wall. Moved from the study's (-14.4, 9.4), which " +

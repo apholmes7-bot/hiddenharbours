@@ -36,7 +36,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const int StudyDay = 1101;
         /// <summary>The game lens: 1080 px at 3 px per art pixel and 32 art pixels a metre.</summary>
         const float GameLens = 1080f / (3f * 32f);
-        static readonly float[] KeyHours = { 13f, 20f, 22.5f };
+        static readonly float[] KeyHours = { 13f, 20f, 21f, 22.5f };
         static readonly (string name, Vector2 at)[] KeyFrames =
         {
             ("k1-tavern-front", new Vector2(-7.25f, 7f)),
@@ -119,6 +119,15 @@ namespace HiddenHarbours.Tests.PlayMode
                 foreach (float h in KeyHours)
                 {
                     yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    if (h > 20.75f)
+                    {
+                        // Night as first taken (40 frames after the seek), then after the lamps' own real-second
+                        // check has had time to run (TavernDef.CheckRealSeconds), as a player arriving would see.
+                        SaveFrame(Path.Combine(_dir, $"{name}_{Tag(h)}_{_tag}-quick.png"));
+                        Note($"{name} {Tag(h)} quick: {LampState()}");
+                        yield return Settle();
+                        Note($"{name} {Tag(h)} settled: {LampState()}");
+                    }
                     string png = $"{name}_{Tag(h)}_{_tag}.png";
                     SaveFrame(Path.Combine(_dir, png));
                     yield return Coverage(name, Tag(h), _tag, cover);
@@ -159,6 +168,64 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
             Flush();
+        }
+
+        /// <summary>Behind a building, with the walker's cast shadow on and then off: whether the dark figure over
+        /// the roof is that shadow, and whether the tavern and a village house show the same.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_ShadowBehindBuildings()
+        {
+            yield return Begin();
+            var spots = new List<(string name, Vector2 at)>
+            {
+                ("woodshed", new Vector2(-17.6f, 9.5f)),
+                ("tavern", new Vector2(-7.25f, 12.2f)),
+            };
+            foreach (BuildingInterior b in Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None))
+            {
+                string n = b.name.ToLowerInvariant();
+                if (!(n.Contains("saltbox") || n.Contains("farmhouse") || n.Contains("cottage") || n.Contains("gable"))) continue;
+                Vector2[] c = b.Footprint.Corners();
+                float top = float.MinValue; foreach (Vector2 v in c) top = Mathf.Max(top, v.y);
+                spots.Add(("house-" + b.name, new Vector2(b.Footprint.Centre.x, top + 0.6f)));
+                break;
+            }
+            foreach (float h in new[] { 13f, 17f })
+                foreach (var (name, at) in spots)
+                {
+                    yield return Frame(at + new Vector2(0f, -2.5f), h, at, false);
+                    PutThePlayerAt(at);
+                    for (int i = 0; i < 10; i++) yield return null;
+                    SaveFrame(Path.Combine(_dir, $"shadow-{name}-{Tag(h)}-on_{_tag}.png"));
+                    var shadows = new List<Behaviour>();
+                    var orders = new StringBuilder();
+                    foreach (SpriteShadow sh in _player.GetComponentsInChildren<SpriteShadow>(true))
+                        if (sh.enabled) { shadows.Add(sh); sh.enabled = false; }
+                    foreach (SpriteRenderer r in _player.GetComponentsInChildren<SpriteRenderer>(true))
+                        if (r.name.StartsWith("SpriteShadow")) orders.Append($"{r.name}:{r.sortingLayerName}/{r.sortingOrder}/{(r.enabled ? "on" : "off")} ");
+                    for (int i = 0; i < 10; i++) yield return null;
+                    SaveFrame(Path.Combine(_dir, $"shadow-{name}-{Tag(h)}-off_{_tag}.png"));
+                    foreach (Behaviour sh in shadows) if (sh != null) sh.enabled = true;
+                    Note($"shadow {name} {Tag(h)} player at {Pt(_player.transform.position)} order {OrderOf(_player.gameObject)}; shadow renderers {orders}");
+                }
+            Flush();
+        }
+
+        IEnumerator Settle()
+        {
+            for (int i = 0; i < 240; i++) { yield return null; ForceHidden(); }
+        }
+
+        static string LampState()
+        {
+            var sb = new StringBuilder();
+            foreach (TavernLamps t in Object.FindObjectsByType<TavernLamps>(FindObjectsSortMode.None))
+                sb.Append($"tavern lamps lit {t.Lit}, flat lit {t.FlatLit}; ");
+            int lights = 0, on = 0;
+            foreach (Behaviour b in Object.FindObjectsByType<Behaviour>(FindObjectsSortMode.None))
+                if (b.GetType().Name == "Light2D") { lights++; if (b.isActiveAndEnabled) on++; }
+            sb.Append($"Light2D {on}/{lights} active");
+            return sb.ToString();
         }
 
         void Park(VillagerRoutine v, Vector2 at)
@@ -451,7 +518,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         void Flush()
         {
-            if (_dir != null) File.WriteAllText(Path.Combine(_dir, $"log-{_tag}.txt"), _log.ToString(), new UTF8Encoding(false));
+            if (_dir != null) File.WriteAllText(Path.Combine(_dir, $"log-{TestContext.CurrentContext.Test.Name}-{_tag}.txt"), _log.ToString(), new UTF8Encoding(false));
         }
     }
 }

@@ -227,6 +227,34 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>The loft's door is drawn shut and offers nothing, like the net shed's; nothing of the street
+        /// stands on the ground before it, so the door can open on to it when the loft gets a way in.</summary>
+        [Test]
+        public void NothingStandsBeforeTheLoftsDoor()
+        {
+            StPetersTavernStreetBuilder.Piece loft = StPetersTavernStreetBuilder.Find("net_loft");
+            Assert.AreEqual(4, loft.Cell, "the loft's door faces the road (facing 4)");
+            Vector2[] foot = StPetersTavernStreetBuilder.FootprintScreen(loft.Key, loft.Cell);
+            Vector2 door = loft.At + new Vector2(0f, foot.Min(c => c.y));
+            var before = Rect.MinMaxRect(door.x - 1f, door.y - 2f, door.x + 1f, door.y);
+            foreach (var z in Footprints().Where(z => z.Name != "net_loft"))
+                Assert.IsFalse(Overlaps(z, before), $"{z.Name} stands before the loft's door");
+        }
+
+        /// <summary>The cedar stands in the gap between the woodshed and the tavern, its foot behind both front
+        /// lines, so each wall draws over its own edge of the crown and the tree hides neither.</summary>
+        [Test]
+        public void TheCedarStandsInTheGap_BehindBothFronts()
+        {
+            Vector2 cedar = StPetersTavernStreetBuilder.Find("white_cedar").At;
+            StPetersTavernStreetBuilder.Piece shed = StPetersTavernStreetBuilder.Find("woodshed");
+            Vector2[] foot = StPetersTavernStreetBuilder.FootprintScreen(shed.Key, shed.Cell);
+            Assert.Greater(cedar.x, shed.At.x + foot.Max(c => c.x), "the cedar is not east of the woodshed");
+            Assert.Less(cedar.x, NorthStrip.xMin, "the cedar is not west of the tavern");
+            Assert.Greater(cedar.y, shed.At.y, "the cedar's foot is in front of the woodshed's, so it draws over it");
+            Assert.Greater(cedar.y, TavernDoor.y, "the cedar's foot is in front of the tavern's, so it draws over it");
+        }
+
         [Test]
         public void TheOutbuildingsLeaveAGapBetweenThem_SoNoOneIsWalledIn()
         {
