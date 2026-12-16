@@ -86,6 +86,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
             Time.captureFramerate = 0;
             if (_parked != null) { _parked.enabled = true; _parked = null; }
+            SeasonSprite.ClearOverride();
             ShowThePlayer();
             if (_env != null) { _env.DevForceSeaState = false; _env = null; }
             if (_saveSwapped) { GameServices.Save = _saveBefore; _saveSwapped = false; }
@@ -336,6 +337,81 @@ namespace HiddenHarbours.Tests.PlayMode
                 SaveFrame(Path.Combine(_dir, $"basil-door_{Tag(h)}_{_tag}.png"));
             }
             File.WriteAllText(Path.Combine(_dir, $"basil-coverage-{_tag}.csv"), cover.ToString());
+            Flush();
+        }
+
+        /// <summary>Stage 3, the kit pieces: the tavern front, the south road and the meadow south of it at 13:00, 20:00
+        /// and 22:30 (240 frames after each jump) with the plain-ground shares; the stone walks close up at both doors;
+        /// the player and a villager behind the road hedge and behind the apple tree; the tree in autumn; the smokehouse
+        /// close up by day and at dusk. Taken the same way before the pieces stand and after.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_Stage3()
+        {
+            yield return Begin();
+            var cover = new StringBuilder("frame,hour,state,trees,plants,props,buildings,plainGround\n");
+            var frames = new[] { KeyFrames[0], KeyFrames[2], ("k4-south-meadow", new Vector2(-21f, 0.5f)) };
+            foreach (var (name, at) in frames)
+                foreach (float h in new[] { 13f, 20f, 22.5f })
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    yield return Settle();
+                    string png = $"s3-{name}_{Tag(h)}_{_tag}.png";
+                    SaveFrame(Path.Combine(_dir, png));
+                    yield return Coverage(name, Tag(h), _tag, cover);
+                    Note($"{png}: view {ViewRect()}; in view {WhoIsInView()}; {LampState()}");
+                }
+            File.WriteAllText(Path.Combine(_dir, $"s3-coverage-{_tag}.csv"), cover.ToString());
+
+            foreach (var (name, at) in new[] { ("walk-tavern", new Vector2(-7.25f, 4.6f)), ("walk-basil", new Vector2(-24f, 4.4f)),
+                                               ("smokehouse", new Vector2(-15.6f, -1.4f)) })
+                foreach (float h in name == "smokehouse" ? new[] { 13f, 20f } : new[] { 13f })
+                {
+                    yield return Frame(at, h, new Vector2(60f, 30f), true);
+                    yield return Camera(at, GameLens * 0.5f);
+                    yield return Settle();
+                    SaveFrame(Path.Combine(_dir, $"s3-{name}_{Tag(h)}_{_tag}.png"));
+                }
+
+            // The tree in autumn (the season pinned for the frame, then given back to the clock).
+            Vector2 treeCam = new Vector2(-26.4f, 0.2f);
+            SeasonSprite.OverrideSeason(Season.TheTurn);
+            yield return Frame(treeCam, 13f, new Vector2(60f, 30f), true);
+            yield return Camera(treeCam, GameLens * 0.5f);
+            yield return Settle();
+            SaveFrame(Path.Combine(_dir, $"s3-apple-autumn_{Tag(13f)}_{_tag}.png"));
+            SeasonSprite.ClearOverride();
+            yield return null;
+            SaveFrame(Path.Combine(_dir, $"s3-apple-summer_{Tag(13f)}_{_tag}.png"));
+
+            // Behind the hedge and behind the tree: the player, then a villager parked on the same spot.
+            yield return Frame(KeyFrames[2].at, 13f, new Vector2(60f, 30f), true);
+            VillagerRoutine walker = null;
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                if (v.Routine != null && Drawn(v)) { walker = v; break; }
+            foreach (var (piece, cam, behind) in new[]
+                     {
+                         ("hedge", new Vector2(-19.9f, 4.6f), new Vector2(-19.9f, 4.15f)),
+                         ("apple", new Vector2(-26.4f, 0.4f), new Vector2(-26.3f, -0.55f)),
+                     })
+            {
+                yield return Frame(cam, 13f, behind, false);
+                yield return Camera(cam, GameLens * 0.5f);
+                PutThePlayerAt(behind);
+                for (int i = 0; i < 10; i++) yield return null;
+                SaveFrame(Path.Combine(_dir, $"s3-behind-{piece}-player_{_tag}.png"));
+                Note($"player behind {piece} at {Pt(_player.transform.position)} (asked {Pt(behind)}), order {OrderOf(_player.gameObject)}");
+                if (walker == null) continue;
+                yield return Frame(cam, 13f, new Vector2(60f, 30f), true);
+                yield return Camera(cam, GameLens * 0.5f);
+                Park(walker, behind);
+                for (int i = 0; i < 10; i++) { Park(walker, behind); yield return null; }
+                SaveFrame(Path.Combine(_dir, $"s3-behind-{piece}-villager_{_tag}.png"));
+                Note($"{walker.Routine.Id} behind {piece} at {Pt(walker.transform.position)}, order {OrderOf(walker.gameObject)}");
+                walker.enabled = true;
+                _parked = null;
+            }
+            GameObject street = GameObject.Find(StreetRoot);
+            Note($"street root {(street != null ? street.transform.childCount + " pieces" : "absent")}");
             Flush();
         }
 

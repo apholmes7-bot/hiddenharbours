@@ -460,6 +460,10 @@ namespace HiddenHarbours.Tests.EditMode
             // Its stage 2 adds three: Basil's house (the white gable's shell with its rooms, walls and his bed stood
             // under it: a BuildingInterior, sprites, YSort and wall colliders, like the light keepers' house), an anchor
             // and sawhorses (a sprite and a YSortSprite): no nested prefab and no travel component. Re-counted: 46.
+            // Its stage 3 adds twelve: two stone walks (a floor sprite), three hedge runs (a sorted, shadowed sprite per
+            // cell and one collider band), five flower clumps and the wall bed (a sprite), the apple tree (a sprite, a
+            // sorter, a shadow and its season pictures) and the smokehouse (a sprite, a YSortSprite and a footprint
+            // collider): no nested prefab and no travel component. Re-counted: 58.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -480,13 +484,25 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_apple_tree.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_anchor.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_house.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_sawhorses.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flower_bed_wall.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_basil_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_basil_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_smoke_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_smoke_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_road_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_road_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_menu_board.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_loft.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_corner.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_door.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_smokehouse.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_basil.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_white_cedar.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodpile.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodshed.prefab",

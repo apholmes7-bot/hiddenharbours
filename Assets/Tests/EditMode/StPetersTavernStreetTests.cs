@@ -73,7 +73,7 @@ namespace HiddenHarbours.Tests.EditMode
                 IslandYardSiteDef site = sites.SingleOrDefault(s => s.Id == p.SiteId);
                 Assert.IsNotNull(site, p.SiteId);
                 Assert.AreEqual(p.Name, site.ObjectName, p.SiteId);
-                Assert.AreEqual(p.At, site.Position, p.SiteId);
+                Assert.AreEqual(StPetersTavernStreetBuilder.SiteAt(p), site.Position, p.SiteId);
                 Assert.AreEqual(p.PrefabPath, AssetDatabase.GetAssetPath(site.Prefab), p.SiteId);
                 Assert.AreEqual(StPetersTavernStreetBuilder.RegionId, site.RegionId, p.SiteId);
                 StringAssert.StartsWith("yardsite.st_peters_tavern_", site.Id);
@@ -116,6 +116,13 @@ namespace HiddenHarbours.Tests.EditMode
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
                 if (p.Kind == StPetersTavernStreetBuilder.PieceKind.Privy)
                     Assert.IsNotNull(prefab.GetComponent<OuthouseArt>(), "the outhouse's art orders itself by its seat's foot");
+                else if (p.Kind == StPetersTavernStreetBuilder.PieceKind.Walk)
+                {
+                    // A stone walk is a floor: flat under every figure, sorted by no foot.
+                    var floor = prefab.GetComponent<SpriteRenderer>();
+                    Assert.AreEqual(SortingBands.DecorFloor, floor.sortingOrder, p.Name + " does not lie on the floor band");
+                    Assert.IsNull(prefab.GetComponentInChildren<YSortSprite>(true), p.Name + " sorts like a standing piece");
+                }
                 else foreach (SpriteRenderer sr in prefab.GetComponentsInChildren<SpriteRenderer>(true))
                     Assert.IsNotNull(sr.GetComponentInParent<YSortSprite>(true), $"{p.Name}/{sr.name} does not sort by its foot");
                 bool shadow = prefab.GetComponentInChildren<SpriteShadow>(true) != null;
@@ -127,6 +134,24 @@ namespace HiddenHarbours.Tests.EditMode
                         break;
                     case StPetersTavernStreetBuilder.PieceKind.Privy:
                         break; // the washroom kit's own prefab, unchanged
+                    case StPetersTavernStreetBuilder.PieceKind.Hedge:
+                        // Every cell casts, as the island's shrubs do, and draws on their material (the player reads
+                        // through it).
+                        foreach (SpriteRenderer sr in prefab.GetComponentsInChildren<SpriteRenderer>(true))
+                        {
+                            Assert.IsNotNull(sr.GetComponent<SpriteShadow>(), $"{p.Name}/{sr.name} casts no shadow; the island's shrubs do");
+                            Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(sr.sharedMaterial), $"{p.Name}/{sr.name}");
+                        }
+                        break;
+                    case StPetersTavernStreetBuilder.PieceKind.FruitTree:
+                        Assert.IsTrue(shadow, "the apple tree casts no shadow; every St Peters tree does");
+                        Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial),
+                            "the apple tree does not draw the player through its crown");
+                        break;
+                    case StPetersTavernStreetBuilder.PieceKind.Flower:
+                        Assert.IsFalse(shadow, $"{p.Name} casts a shadow; the island's grass and flowers do not");
+                        Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial), p.Name);
+                        break;
                     default:
                         Assert.IsFalse(shadow, $"{p.Name} casts a shadow its neighbours (the tavern, the houses, the fuel shed, the roadside props) do not");
                         break;
@@ -157,7 +182,9 @@ namespace HiddenHarbours.Tests.EditMode
         public void NothingStandsOnALane_TheRoad_ADoor_AStation_TheStart_OrTheMailbox()
         {
             // The house's walk is kept clear FOR his lane and runs down on to the road: it is ground, not a thing standing.
-            List<StPetersTavernStreetClearance.Zone> feet = Footprints().Where(z => !IsWalk(z)).ToList();
+            // So are the stone walks (stage 3), laid on that ground.
+            List<StPetersTavernStreetClearance.Zone> feet = Footprints()
+                .Where(z => !IsWalk(z) && PieceOf(z.Name).Kind != StPetersTavernStreetBuilder.PieceKind.Walk).ToList();
             StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
             for (int i = 0; i < t.Count; i++)
             {
@@ -274,7 +301,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheOutbuildingsLeaveAGapBetweenThem_SoNoOneIsWalledIn()
         {
             var solid = Footprints().Where(z => !IsWalk(z) && PieceOf(z.Name).IsBuilding).ToList();
-            Assert.AreEqual(4, solid.Count);
+            Assert.AreEqual(5, solid.Count, "the woodshed, the privy, the net loft, Basil's house and the smokehouse (stage 3)");
             for (int a = 0; a < solid.Count; a++)
             for (int b = a + 1; b < solid.Count; b++)
                 foreach (Vector2 c in solid[a].Corners)
