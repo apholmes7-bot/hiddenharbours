@@ -1,0 +1,93 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.0.0",
+  "family": "appleTree",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "raised",
+  "sizeMetres": {
+    "height": 3.3,
+    "crown": 2.7,
+    "clearTrunk": 1.2
+  },
+  "notes": "One tree, four states on one skeleton. Pivot at the foot of the trunk; sort there.",
+  "importHints": {
+    "spriteMode": 2,
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "castsShadow": true,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "AppleTree_Summer",
+      "file": "TavernStreet_appleTreeSummer.png",
+      "w": 93,
+      "h": 91,
+      "sha256": "45c78deec3123ba53a836ca55fcc228dbb4bad9520ebdd32ddc2ad1be62a5478",
+      "pivotPx": [
+        42,
+        88
+      ],
+      "pivotUnity": [
+        0.45161290322580644,
+        0.03296703296703297
+      ]
+    },
+    {
+      "key": "AppleTree_Blossom",
+      "file": "TavernStreet_appleTreeBlossom.png",
+      "w": 93,
+      "h": 91,
+      "sha256": "20191a975adb5537e00a5de2491bca895ddcb41abb2a786dbe3edc2bc00d3f8a",
+      "pivotPx": [
+        42,
+        88
+      ],
+      "pivotUnity": [
+        0.45161290322580644,
+        0.03296703296703297
+      ]
+    },
+    {
+      "key": "AppleTree_Autumn",
+      "file": "TavernStreet_appleTreeAutumn.png",
+      "w": 93,
+      "h": 91,
+      "sha256": "b80fa10e1ea7cce68c7c3372433380c471bb1edd083574a3a0c3c44bf0f3bc53",
+      "pivotPx": [
+        42,
+        88
+      ],
+      "pivotUnity": [
+        0.45161290322580644,
+        0.03296703296703297
+      ]
+    },
+    {
+      "key": "AppleTree_Bare",
+      "file": "TavernStreet_appleTreeBare.png",
+      "w": 77,
+      "h": 82,
+      "sha256": "4209f39748cedf967173968f72c7905a811d4f884a55d79b5d64856a25007e29",
+      "pivotPx": [
+        32,
+        79
+      ],
+      "pivotUnity": [
+        0.4155844155844156,
+        0.036585365853658534
+      ]
+    }
+  ],
+  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+}

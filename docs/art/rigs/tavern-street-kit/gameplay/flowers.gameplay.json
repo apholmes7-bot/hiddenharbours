@@ -1,0 +1,95 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.0.0",
+  "family": "flowers",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "raised",
+  "sizeMetres": {
+    "clump": 0.5,
+    "bed": [
+      2,
+      0.5
+    ]
+  },
+  "notes": "Clumps: pivot at the clump ground centre. Bed: pivot at the middle of its front edge; its back edge stands 0.5 m north, against the wall.",
+  "importHints": {
+    "spriteMode": 2,
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "castsShadow": true,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "FlowerClump_Daisy",
+      "file": "TavernStreet_flowerClumpDaisy.png",
+      "w": 21,
+      "h": 21,
+      "sha256": "c27220af0db0e37f265d7717c2ed7a47dc093946fb183c73d80cb6f20c65896c",
+      "pivotPx": [
+        11,
+        18
+      ],
+      "pivotUnity": [
+        0.5238095238095238,
+        0.14285714285714285
+      ]
+    },
+    {
+      "key": "FlowerClump_Lupin",
+      "file": "TavernStreet_flowerClumpLupin.png",
+      "w": 19,
+      "h": 26,
+      "sha256": "94a6179c6855c9f4e438b97a9f39723cb1afcb9bcb6a2fa6237b6fd0e47aa4b5",
+      "pivotPx": [
+        10,
+        25
+      ],
+      "pivotUnity": [
+        0.5263157894736842,
+        0.038461538461538464
+      ]
+    },
+    {
+      "key": "FlowerClump_Rose",
+      "file": "TavernStreet_flowerClumpRose.png",
+      "w": 22,
+      "h": 18,
+      "sha256": "b442daddcbd0b756fd62034067e3c02725a001999f9a582a2dedf3aabe5d7597",
+      "pivotPx": [
+        11,
+        16
+      ],
+      "pivotUnity": [
+        0.5,
+        0.1111111111111111
+      ]
+    },
+    {
+      "key": "FlowerBed_Wall",
+      "file": "TavernStreet_flowerBedWall.png",
+      "w": 66,
+      "h": 33,
+      "sha256": "214b1e067ba86c8a1b80dc50254afa9c7a3c79f64cbc9ab02e2fe2f979e4c290",
+      "pivotPx": [
+        32,
+        32
+      ],
+      "pivotUnity": [
+        0.48484848484848486,
+        0.030303030303030304
+      ]
+    }
+  ],
+  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+}

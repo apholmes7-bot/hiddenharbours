@@ -1,0 +1,577 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.0.0",
+  "family": "hedge",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "raised",
+  "sizeMetres": {
+    "cellEast": 1,
+    "cellNorth": 1.5557238268604126,
+    "thick": 0.78,
+    "heights": [
+      1,
+      0.5
+    ]
+  },
+  "notes": "One piece per 32 x 32 px ground cell, pivot at the cell ground centre (sort there). The piece name gives the sides the hedge leaves by. Runs carry join sets: A (0,0), B (0,1), C (1,0), D (1,1) as (W,E) or (S,N); ends, corners and shrubs join with set 0. Pick a set for every join between two runs and take the run that has it. Draw north rows first.",
+  "importHints": {
+    "spriteMode": 2,
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "castsShadow": true,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "Hedge100_RunEW_A",
+      "file": "TavernStreet_hedge100RunEwA.png",
+      "w": 32,
+      "h": 39,
+      "sha256": "375d5c7caf50488508c93dce4bc77d0b00b3d4e317d997dbdf018637e84d4645",
+      "pivotPx": [
+        16,
+        30
+      ],
+      "pivotUnity": [
+        0.5,
+        0.23076923076923078
+      ]
+    },
+    {
+      "key": "Hedge100_RunEW_B",
+      "file": "TavernStreet_hedge100RunEwB.png",
+      "w": 32,
+      "h": 38,
+      "sha256": "311b9ca28dd192e23a0769f22a66d49c3ec038f3a96a19b488c56691ea53f260",
+      "pivotPx": [
+        16,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.23684210526315788
+      ]
+    },
+    {
+      "key": "Hedge100_RunEW_C",
+      "file": "TavernStreet_hedge100RunEwC.png",
+      "w": 32,
+      "h": 38,
+      "sha256": "ff71baa09cc0a9cd6b0c076e319d8ad881f7137b89c718744fe643fdb5259c33",
+      "pivotPx": [
+        16,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.23684210526315788
+      ]
+    },
+    {
+      "key": "Hedge100_RunEW_D",
+      "file": "TavernStreet_hedge100RunEwD.png",
+      "w": 32,
+      "h": 37,
+      "sha256": "2e5e436b9401422ee87c01aa43df95bc1c2e8a46b195f73ef37812652715eb8f",
+      "pivotPx": [
+        16,
+        29
+      ],
+      "pivotUnity": [
+        0.5,
+        0.21621621621621623
+      ]
+    },
+    {
+      "key": "Hedge100_RunNS_A",
+      "file": "TavernStreet_hedge100RunNsA.png",
+      "w": 36,
+      "h": 49,
+      "sha256": "540d373649d799efefae17adb9d086e17c5dd6b05002a76ec1b7f5bb85870731",
+      "pivotPx": [
+        18,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0.1836734693877551
+      ]
+    },
+    {
+      "key": "Hedge100_RunNS_B",
+      "file": "TavernStreet_hedge100RunNsB.png",
+      "w": 35,
+      "h": 50,
+      "sha256": "2969985d3a6207f0dcb757014b73f7df9181da7ff46f61ad1519dd665637bf44",
+      "pivotPx": [
+        18,
+        41
+      ],
+      "pivotUnity": [
+        0.5142857142857142,
+        0.18
+      ]
+    },
+    {
+      "key": "Hedge100_RunNS_C",
+      "file": "TavernStreet_hedge100RunNsC.png",
+      "w": 35,
+      "h": 51,
+      "sha256": "43245cac0d5e2864235efcce8bf0bd9fe9a33f7545cd1e12be18335b44645b18",
+      "pivotPx": [
+        17,
+        40
+      ],
+      "pivotUnity": [
+        0.4857142857142857,
+        0.21568627450980393
+      ]
+    },
+    {
+      "key": "Hedge100_RunNS_D",
+      "file": "TavernStreet_hedge100RunNsD.png",
+      "w": 35,
+      "h": 52,
+      "sha256": "55d0d56d321d2756ad42c7b8981376c40f3c68b5486a3a5c410f1789a36fa9e2",
+      "pivotPx": [
+        17,
+        41
+      ],
+      "pivotUnity": [
+        0.4857142857142857,
+        0.21153846153846154
+      ]
+    },
+    {
+      "key": "Hedge100_EndE",
+      "file": "TavernStreet_hedge100EndE.png",
+      "w": 27,
+      "h": 38,
+      "sha256": "f45b8f6698c9cf8ed540ec82b0cdd191e8f6dc65fa92f31dff84877b9ad22a44",
+      "pivotPx": [
+        16,
+        29
+      ],
+      "pivotUnity": [
+        0.5925925925925926,
+        0.23684210526315788
+      ]
+    },
+    {
+      "key": "Hedge100_EndW",
+      "file": "TavernStreet_hedge100EndW.png",
+      "w": 26,
+      "h": 40,
+      "sha256": "6470f17963d586be57f2c09eafc030c213ae8b4ac2325a218881090a6845264f",
+      "pivotPx": [
+        10,
+        31
+      ],
+      "pivotUnity": [
+        0.38461538461538464,
+        0.225
+      ]
+    },
+    {
+      "key": "Hedge100_EndN",
+      "file": "TavernStreet_hedge100EndN.png",
+      "w": 34,
+      "h": 36,
+      "sha256": "c46cd8969ee2a730f08eca89975465839722faf1a6121e20f552d7c83a7dfcdb",
+      "pivotPx": [
+        18,
+        26
+      ],
+      "pivotUnity": [
+        0.5294117647058824,
+        0.2777777777777778
+      ]
+    },
+    {
+      "key": "Hedge100_EndS",
+      "file": "TavernStreet_hedge100EndS.png",
+      "w": 35,
+      "h": 46,
+      "sha256": "9c00f45f900a48d46d6b4b9785856fba9daf8a8cf1c8bca571e943ade377aece",
+      "pivotPx": [
+        17,
+        40
+      ],
+      "pivotUnity": [
+        0.4857142857142857,
+        0.13043478260869565
+      ]
+    },
+    {
+      "key": "Hedge100_CornerNE",
+      "file": "TavernStreet_hedge100CornerNE.png",
+      "w": 33,
+      "h": 49,
+      "sha256": "5b9bbce283274c548b6e58bba33cab469e829d6993d2f6fcad25f97e759dc13d",
+      "pivotPx": [
+        17,
+        40
+      ],
+      "pivotUnity": [
+        0.5151515151515151,
+        0.1836734693877551
+      ]
+    },
+    {
+      "key": "Hedge100_CornerNW",
+      "file": "TavernStreet_hedge100CornerNW.png",
+      "w": 35,
+      "h": 49,
+      "sha256": "69a65e043c64a46ef068289e7b0acd5218b09583fbd4f6a634068ae07474dd9d",
+      "pivotPx": [
+        16,
+        40
+      ],
+      "pivotUnity": [
+        0.45714285714285713,
+        0.1836734693877551
+      ]
+    },
+    {
+      "key": "Hedge100_CornerSE",
+      "file": "TavernStreet_hedge100CornerSE.png",
+      "w": 36,
+      "h": 39,
+      "sha256": "ba1a1f4e511031a32d2ff3dc754546c7226dfe27f76d2656f62f3d2b88f45334",
+      "pivotPx": [
+        20,
+        30
+      ],
+      "pivotUnity": [
+        0.5555555555555556,
+        0.23076923076923078
+      ]
+    },
+    {
+      "key": "Hedge100_CornerSW",
+      "file": "TavernStreet_hedge100CornerSW.png",
+      "w": 33,
+      "h": 35,
+      "sha256": "fe06b90ca13ee7ba5e379d11ef31119b0d87d6fec2ad9410e9e662935d63870e",
+      "pivotPx": [
+        16,
+        26
+      ],
+      "pivotUnity": [
+        0.48484848484848486,
+        0.2571428571428571
+      ]
+    },
+    {
+      "key": "Hedge100_ShrubA",
+      "file": "TavernStreet_hedge100ShrubA.png",
+      "w": 21,
+      "h": 37,
+      "sha256": "920aace0b97652fbb45a61f78f73587a3c435f79ea21741c637ea35484964f0a",
+      "pivotPx": [
+        11,
+        28
+      ],
+      "pivotUnity": [
+        0.5238095238095238,
+        0.24324324324324326
+      ]
+    },
+    {
+      "key": "Hedge100_ShrubB",
+      "file": "TavernStreet_hedge100ShrubB.png",
+      "w": 21,
+      "h": 36,
+      "sha256": "a8930b1c8ad5bc44c87926b1774091180ab7e64912b27c2beeed33e00ff7fd6d",
+      "pivotPx": [
+        10,
+        28
+      ],
+      "pivotUnity": [
+        0.47619047619047616,
+        0.2222222222222222
+      ]
+    },
+    {
+      "key": "Hedge50_RunEW_A",
+      "file": "TavernStreet_hedge50RunEwA.png",
+      "w": 32,
+      "h": 22,
+      "sha256": "8b3a2428db6df236ec019493b71b2573c218f8d3387c8cb85336c9569de1144a",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3181818181818182
+      ]
+    },
+    {
+      "key": "Hedge50_RunEW_B",
+      "file": "TavernStreet_hedge50RunEwB.png",
+      "w": 32,
+      "h": 22,
+      "sha256": "0dc080d992513296ff28013bc485d22d6ffe3ad28b86398a96087af3d273c195",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3181818181818182
+      ]
+    },
+    {
+      "key": "Hedge50_RunEW_C",
+      "file": "TavernStreet_hedge50RunEwC.png",
+      "w": 32,
+      "h": 22,
+      "sha256": "8dae9090c1a5f2ea1fb936c316776391c3fbc456852f08f1e9f9273686178a4d",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3181818181818182
+      ]
+    },
+    {
+      "key": "Hedge50_RunEW_D",
+      "file": "TavernStreet_hedge50RunEwD.png",
+      "w": 32,
+      "h": 22,
+      "sha256": "9118f9b3dfeaaee9a0146f2b46ebcea5c8b8db022cedd9d2f23d87520d0c2510",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3181818181818182
+      ]
+    },
+    {
+      "key": "Hedge50_RunNS_A",
+      "file": "TavernStreet_hedge50RunNsA.png",
+      "w": 29,
+      "h": 39,
+      "sha256": "4c599e46f670ef5f57f3175f1d2cd500f78f57f25e1669ad33d285aae0e35ac9",
+      "pivotPx": [
+        15,
+        29
+      ],
+      "pivotUnity": [
+        0.5172413793103449,
+        0.2564102564102564
+      ]
+    },
+    {
+      "key": "Hedge50_RunNS_B",
+      "file": "TavernStreet_hedge50RunNsB.png",
+      "w": 28,
+      "h": 38,
+      "sha256": "c95faf5b767ce5488c5a5b6234f05eb9ec62e87a015c7effb2232acb8e2efb1e",
+      "pivotPx": [
+        14,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2631578947368421
+      ]
+    },
+    {
+      "key": "Hedge50_RunNS_C",
+      "file": "TavernStreet_hedge50RunNsC.png",
+      "w": 29,
+      "h": 39,
+      "sha256": "c961de87f178ea24d77da34162b368a5da584c5ecda87e3c7c32efb0f2d2fce8",
+      "pivotPx": [
+        15,
+        29
+      ],
+      "pivotUnity": [
+        0.5172413793103449,
+        0.2564102564102564
+      ]
+    },
+    {
+      "key": "Hedge50_RunNS_D",
+      "file": "TavernStreet_hedge50RunNsD.png",
+      "w": 29,
+      "h": 38,
+      "sha256": "314eadce8de48b680b9f86ec7a2294097605f0726155390fb1bb403199532c3d",
+      "pivotPx": [
+        15,
+        28
+      ],
+      "pivotUnity": [
+        0.5172413793103449,
+        0.2631578947368421
+      ]
+    },
+    {
+      "key": "Hedge50_EndE",
+      "file": "TavernStreet_hedge50EndE.png",
+      "w": 24,
+      "h": 21,
+      "sha256": "beafa90571f58fa7f72f738cfbed3dcce5b284c489a3ed53aba96d23cb20ebe8",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.6666666666666666,
+        0.2857142857142857
+      ]
+    },
+    {
+      "key": "Hedge50_EndW",
+      "file": "TavernStreet_hedge50EndW.png",
+      "w": 25,
+      "h": 23,
+      "sha256": "e22e3df8f5e22b5fddd727d31b103e8219e0a2b80a71c00d4195a5041591f2b2",
+      "pivotPx": [
+        9,
+        14
+      ],
+      "pivotUnity": [
+        0.36,
+        0.391304347826087
+      ]
+    },
+    {
+      "key": "Hedge50_EndN",
+      "file": "TavernStreet_hedge50EndN.png",
+      "w": 29,
+      "h": 25,
+      "sha256": "e3e9524f9cc2a6e7c38e09515cab1cb2e3905a25a94acf3b75cd988eab56cb7d",
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5172413793103449,
+        0.4
+      ]
+    },
+    {
+      "key": "Hedge50_EndS",
+      "file": "TavernStreet_hedge50EndS.png",
+      "w": 28,
+      "h": 38,
+      "sha256": "05b08e69177e3fa4f013b9122c4ee93c5644b3da4be7d85b084fe971665d052b",
+      "pivotPx": [
+        15,
+        29
+      ],
+      "pivotUnity": [
+        0.5357142857142857,
+        0.23684210526315788
+      ]
+    },
+    {
+      "key": "Hedge50_CornerNE",
+      "file": "TavernStreet_hedge50CornerNE.png",
+      "w": 29,
+      "h": 36,
+      "sha256": "1d63b368030f620fc9f6e02a46586aabe09bbee69dfb641aafc4f3c8a73da967",
+      "pivotPx": [
+        13,
+        29
+      ],
+      "pivotUnity": [
+        0.4482758620689655,
+        0.19444444444444445
+      ]
+    },
+    {
+      "key": "Hedge50_CornerNW",
+      "file": "TavernStreet_hedge50CornerNW.png",
+      "w": 31,
+      "h": 35,
+      "sha256": "95a396e5bb2fec6be3c391833b34337681b378388926d476185231f4908285fc",
+      "pivotPx": [
+        16,
+        29
+      ],
+      "pivotUnity": [
+        0.5161290322580645,
+        0.17142857142857143
+      ]
+    },
+    {
+      "key": "Hedge50_CornerSE",
+      "file": "TavernStreet_hedge50CornerSE.png",
+      "w": 29,
+      "h": 27,
+      "sha256": "6d379858859b03b32ba375e95c0009b313ce72f5bd7f4e706c24f659edf2ae1f",
+      "pivotPx": [
+        13,
+        17
+      ],
+      "pivotUnity": [
+        0.4482758620689655,
+        0.37037037037037035
+      ]
+    },
+    {
+      "key": "Hedge50_CornerSW",
+      "file": "TavernStreet_hedge50CornerSW.png",
+      "w": 30,
+      "h": 25,
+      "sha256": "1e4ccd6f54ddbe56cf80ecfea613a7bdfd83feb6df965f4226b82a3b59e6ce55",
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5333333333333333,
+        0.4
+      ]
+    },
+    {
+      "key": "Hedge50_ShrubA",
+      "file": "TavernStreet_hedge50ShrubA.png",
+      "w": 17,
+      "h": 23,
+      "sha256": "5e45cbc286e9b268e3fd37f1908afeb4c4af4d056e1ed46fee897eeffd3b6d51",
+      "pivotPx": [
+        9,
+        14
+      ],
+      "pivotUnity": [
+        0.5294117647058824,
+        0.391304347826087
+      ]
+    },
+    {
+      "key": "Hedge50_ShrubB",
+      "file": "TavernStreet_hedge50ShrubB.png",
+      "w": 18,
+      "h": 21,
+      "sha256": "18f60a0239704b7af3baa96d5a10a50be80fa5aa67bdc37f5a8b2b9f83e3bd31",
+      "pivotPx": [
+        10,
+        14
+      ],
+      "pivotUnity": [
+        0.5555555555555556,
+        0.3333333333333333
+      ]
+    }
+  ],
+  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+}

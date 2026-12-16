@@ -1,0 +1,59 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.0.0",
+  "family": "stonePath",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "ground",
+  "sizeMetres": {
+    "east": 8,
+    "north": 8
+  },
+  "notes": "Tileable albedo, 256 px = 8 m, ladder _Lo grassed and settled, base worn, _Hi trodden hardest. Repeat + Point. The _keep map ranks every texel: one value per stone (64-255), joints and turf below 64. Show the path where keep / 255 > 1 - coverage, so an edge drops whole stones, joints first.",
+  "importHints": {
+    "wrap": "Repeat",
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "sRGB": true
+  },
+  "castsShadow": false,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "StonePath_Lo",
+      "file": "StonePath_Lo.png",
+      "w": 256,
+      "h": 256,
+      "sha256": "67ee335c4bf3acd5b7f082e6f2024e2afc9e9717761d79afcdea22d9e5f1fbc3",
+      "keep": {
+        "file": "StonePath_Lo_keep.png",
+        "sha256": "802c6ac459179bd06674d975e3bf6164f698c0362e0866838d2d577e19c8a1ee"
+      }
+    },
+    {
+      "key": "StonePath",
+      "file": "StonePath.png",
+      "w": 256,
+      "h": 256,
+      "sha256": "83d3bd64c0a91187cbeb5ee1a75b6e95d23c6f5592e510ab5939a32cbd9815ea",
+      "keep": {
+        "file": "StonePath_keep.png",
+        "sha256": "3d3ee42f0ec2a626048db5d9ab74918fb9c3d561999d2058a7e1ad3113f47cd2"
+      }
+    },
+    {
+      "key": "StonePath_Hi",
+      "file": "StonePath_Hi.png",
+      "w": 256,
+      "h": 256,
+      "sha256": "7ab61d0d3ea0b267c17475089ead304965fdfb1d3af6bc718b569263825ad72a",
+      "keep": {
+        "file": "StonePath_Hi_keep.png",
+        "sha256": "4a8e24ac198bba4fc53e39b73fdaf2079d608dd5523ff53c74cbf66778df0f80"
+      }
+    }
+  ],
+  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+}

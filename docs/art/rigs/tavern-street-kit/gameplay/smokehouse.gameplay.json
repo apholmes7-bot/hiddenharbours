@@ -1,0 +1,49 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.0.0",
+  "family": "smokehouse",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "raised",
+  "sizeMetres": {
+    "east": 4,
+    "north": 3,
+    "wall": 2.1,
+    "ridge": 3.11
+  },
+  "notes": "Square to the screen, door to the street. Pivot at the middle of the front wall foot; footprint 4 m east by 3 m north from there. The PNG holds no ground, shadow or glow.",
+  "importHints": {
+    "spriteMode": 2,
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "castsShadow": true,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "Smokehouse",
+      "file": "TavernStreet_smokehouse.png",
+      "w": 138,
+      "h": 125,
+      "sha256": "763319be92d51ed98df66e7088ee94069d571358385075fe388211a37a18c27b",
+      "pivotPx": [
+        69,
+        124
+      ],
+      "pivotUnity": [
+        0.5,
+        0.008
+      ]
+    }
+  ],
+  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+}
