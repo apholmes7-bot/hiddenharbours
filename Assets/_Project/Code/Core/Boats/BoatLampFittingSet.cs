@@ -180,10 +180,24 @@ namespace HiddenHarbours.Core
             public string HullId;
             public WorkLightKind Kind;
             [TextArea(1, 3)] public string Reason;
+            [Tooltip("How far this hull's work light reaches, metres: 0 = the glow look's own reach for its kind. " +
+                     "A deck light hung high over a long working deck (an offshore hardtop) needs more to reach it.")]
+            [Min(0f)] public float ReachMetres;
         }
 
         [Tooltip("Which hulls carry a work light, and why. Written once by the bake when empty; yours after that.")]
         public WorkLightChoice[] WorkLightChoices = Array.Empty<WorkLightChoice>();
+
+        /// <summary>The reach this hull's work light of this kind is given in the table, metres; 0 when the
+        /// table gives none (the glow look's own reach then).</summary>
+        public float WorkReachFor(string hullId, WorkLightKind kind)
+        {
+            if (WorkLightChoices == null || hullId == null) return 0f;
+            for (int i = 0; i < WorkLightChoices.Length; i++)
+                if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
+                    return Mathf.Max(0f, WorkLightChoices[i].ReachMetres);
+            return 0f;
+        }
 
         /// <summary>Where one work light was measured onto her, rig metres.</summary>
         [Serializable]

@@ -545,6 +545,8 @@ namespace HiddenHarbours.Art
                 LampLenses = LensesOf(def),
                 LampNormals = NormalsOf(def),
                 WorkLights = HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id),
+                WorkLightReach = HullLampFittings.WorkReachOf(BoatLampFittingSet.Current, def.Id,
+                                                              HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 Panes = def.Panes,
             };
         }

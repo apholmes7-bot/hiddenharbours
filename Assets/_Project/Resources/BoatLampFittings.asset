@@ -521,51 +521,64 @@ MonoBehaviour:
   - HullId: hullmesh.dory_iso
     Kind: 1
     Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     Reason: 'A working lobster boat: traps come over the rail aft of the house.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 4.6
   - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 4.6
   - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 4.6
   - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
+    ReachMetres: 0
   - HullId: hullmesh.purse_seiner_iso
     Kind: 0
     Reason: Sets and pumps her net over the after deck at night.
+    ReachMetres: 0
   - HullId: hullmesh.scallop_dragger_iso
     Kind: 0
     Reason: Shucks on deck through the night.
+    ReachMetres: 0
   WorkLights:
   - HullId: hullmesh.dory_iso
     Kind: 1

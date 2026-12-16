@@ -68,6 +68,9 @@ namespace HiddenHarbours.Art
         public Vector3[] LampNormals;
         /// <summary>Her work lights (a deck light, a lantern) as the bake measured them; null or empty = none.</summary>
         public HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] WorkLights;
+        /// <summary>Each of <see cref="WorkLights"/>' reach from the owner's table, metres, same order; 0 (or
+        /// null) = the glow look's own reach for its kind.</summary>
+        public float[] WorkLightReach;
         /// <summary>The windows of the room her cabin glow lights, in her own rig metres
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Panes"/>). Null or empty = no lit windows,
         /// which is the shipped answer for every open boat: absence is data.</summary>
@@ -607,6 +610,13 @@ namespace HiddenHarbours.Art
         /// <summary>Her work lights, rig metres (empty when she carries none).</summary>
         public HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] WorkLights =>
             _setup != null && _setup.WorkLights != null ? _setup.WorkLights : System.Array.Empty<HiddenHarbours.Core.BoatLampFittingSet.WorkLight>();
+
+        /// <summary>Work light <paramref name="w"/>'s reach from the owner's table, metres; 0 = the look's own.</summary>
+        public float WorkLightReach(int w)
+        {
+            float[] r = _setup != null ? _setup.WorkLightReach : null;
+            return r != null && w >= 0 && w < r.Length ? r[w] : 0f;
+        }
 
         /// <summary>True while someone stands on her deck (a deck slot is in use this frame).</summary>
         public bool DeckOccupied => _publishedDeckOccupants > 0;
