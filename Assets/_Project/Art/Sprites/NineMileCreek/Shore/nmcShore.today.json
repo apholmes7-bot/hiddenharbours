@@ -86,7 +86,7 @@
   {
    "id": "keyscene.nmc_south_shore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_south_shore.asset",
-   "sha256Lf": "11f2be7a874d2912767a1fcc4b88b6335fa8dad9e55364d5449af94c9b823a73",
+   "sha256Lf": "bfa4884056f812a6b344acca780a30103c373b1b1ad785fc43f072333ed58b7b",
    "placed": true,
    "rows": 66
   },
@@ -1611,12 +1611,12 @@
    "sprite": "NmcShore_gatePiers_1",
    "at": [
     -345,
-    -130.88
+    -131.93
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -131.28,
+   "sortY": -132.33,
    "sortPivotYOffsetUnits": -0.257,
    "nightLit": false
   },
@@ -1626,12 +1626,12 @@
    "sprite": "NmcShore_mailbox_1",
    "at": [
     -349.2,
-    -132.048
+    -132.598
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -132.048,
+   "sortY": -132.598,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -1641,12 +1641,12 @@
    "sprite": "NmcShore_hedge_1",
    "at": [
     -317.95,
-    -124.56
+    -125.61
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -125.06,
+   "sortY": -126.11,
    "sortPivotYOffsetUnits": -0.321,
    "nightLit": false
   },
@@ -1791,12 +1791,12 @@
    "sprite": "NmcShore_gatePiers_4",
    "at": [
     -356,
-    -128.222
+    -126.972
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -128.622,
+   "sortY": -127.372,
    "sortPivotYOffsetUnits": -0.257,
    "nightLit": false
   },
@@ -1806,12 +1806,12 @@
    "sprite": "NmcShore_mailbox_2",
    "at": [
     -360,
-    -130.75
+    -130.1
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -130.75,
+   "sortY": -130.1,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },

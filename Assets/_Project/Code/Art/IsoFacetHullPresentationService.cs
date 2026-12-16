@@ -116,7 +116,10 @@ namespace HiddenHarbours.Art
         {
             MakeWindowed(host, def);
 
-            bool wantsLamps = def.Lamps != null && def.Lamps.Length > 0;
+            // A hull with no nav lamps may still carry a work light (the dory's lantern): it needs the
+            // component that says when it burns.
+            bool wantsLamps = (def.Lamps != null && def.Lamps.Length > 0)
+                              || HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id).Length > 0;
             var lamps = host.GetComponent<BoatLamps>();
 
             if (!wantsLamps)
@@ -539,8 +542,36 @@ namespace HiddenHarbours.Art
                 WatertightDeckHeightMeters = def.WatertightDeckHeightMeters,
                 WatertightHalfBeamMeters = def.WatertightHalfBeamMeters,
                 Lamps = def.Lamps,
+                LampLenses = LensesOf(def),
+                LampNormals = NormalsOf(def),
+                WorkLights = HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id),
+                WorkLightReach = HullLampFittings.WorkReachOf(BoatLampFittingSet.Current, def.Id,
+                                                              HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 Panes = def.Panes,
             };
+        }
+
+        /// <summary>Each lamp's lens (where its glow is drawn), by the fitting convention.</summary>
+        static Vector3[] LensesOf(HullMeshDef def)
+        {
+            if (def.Lamps == null || def.Lamps.Length == 0) return null;
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            var lens = new Vector3[def.Lamps.Length];
+            for (int i = 0; i < lens.Length; i++) lens[i] = HullLampFittings.LensFor(set, def.Id, i, def.Lamps[i]);
+            return lens;
+        }
+
+        /// <summary>Each lamp's flush lens normal (zero for a lamp that shows all round).</summary>
+        static Vector3[] NormalsOf(HullMeshDef def)
+        {
+            if (def.Lamps == null || def.Lamps.Length == 0) return null;
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            var n = new Vector3[def.Lamps.Length];
+            for (int i = 0; i < n.Length; i++)
+                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m)
+                    && m.Mount != BoatLampFittingSet.SidelightMount.Rig)
+                    n[i] = m.NormalMetres;
+            return n;
         }
 
         // Editor-safe destroy: the A/B toggle runs in play mode, but tests and tooling call Remove

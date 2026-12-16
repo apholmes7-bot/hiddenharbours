@@ -61,6 +61,57 @@ namespace HiddenHarbours.Tools.RigBaking
             return hit;
         }
 
+        /// <summary>
+        /// The first triangle a ray meets (Moller-Trumbore, both faces): its distance along the unit
+        /// <paramref name="dir"/>, which triangle (index of its first corner in <paramref name="t"/>), and its
+        /// geometric normal turned to face back along the ray. <paramref name="skip"/> (optional, per triangle)
+        /// leaves triangles out. False when it meets nothing within <paramref name="maxDistance"/>.
+        /// </summary>
+        public static bool Raycast(Vector3 origin, Vector3 dir, Vector3[] v, int[] t, bool[] skip, float maxDistance,
+                                   out float distance, out int tri, out Vector3 normal)
+        {
+            distance = maxDistance; tri = -1; normal = Vector3.zero;
+            for (int i = 0; i < t.Length; i += 3)
+            {
+                if (skip != null && skip[i / 3]) continue;
+                Vector3 a = v[t[i]], b = v[t[i + 1]], c = v[t[i + 2]];
+                Vector3 e1 = b - a, e2 = c - a;
+                Vector3 pv = Vector3.Cross(dir, e2);
+                float det = Vector3.Dot(e1, pv);
+                if (Mathf.Abs(det) < 1e-12f) continue;
+                float inv = 1f / det;
+                Vector3 tv = origin - a;
+                float u = Vector3.Dot(tv, pv) * inv;
+                if (u < 0f || u > 1f) continue;
+                Vector3 qv = Vector3.Cross(tv, e1);
+                float w = Vector3.Dot(dir, qv) * inv;
+                if (w < 0f || u + w > 1f) continue;
+                float d = Vector3.Dot(e2, qv) * inv;
+                if (d < 0f || d >= distance) continue;
+                distance = d; tri = i;
+            }
+            if (tri < 0) return false;
+            Vector3 n = Vector3.Cross(v[t[tri + 1]] - v[t[tri]], v[t[tri + 2]] - v[t[tri]]);
+            if (n.sqrMagnitude < 1e-16f) return false;
+            n.Normalize();
+            normal = Vector3.Dot(n, dir) > 0f ? -n : n;
+            return true;
+        }
+
+        /// <summary>The level id each triangle carries (UV1.x, the rig's geometry().ids: 0 hull, 5 rigging,
+        /// the walkable levels between), or null when her mesh carries no level tags.</summary>
+        public static int[] TriangleLevels(Mesh mesh)
+        {
+            if (mesh == null || !mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1)) return null;
+            var uv1 = new System.Collections.Generic.List<Vector4>();
+            mesh.GetUVs(1, uv1);
+            int[] t = mesh.triangles;
+            if (uv1.Count != mesh.vertexCount) return null;
+            var lv = new int[t.Length / 3];
+            for (int i = 0; i < lv.Length; i++) lv[i] = Mathf.RoundToInt(uv1[t[i * 3]].x);
+            return lv;
+        }
+
         static bool Barycentric2D(Vector2 p, Vector3 a, Vector3 b, Vector3 c, out float u, out float w)
         {
             Vector2 e0 = new Vector2(b.x - a.x, b.y - a.y), e1 = new Vector2(c.x - a.x, c.y - a.y), ep = p - new Vector2(a.x, a.y);

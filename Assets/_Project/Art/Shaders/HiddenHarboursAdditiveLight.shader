@@ -66,6 +66,7 @@ Shader "HiddenHarbours/AdditiveLight"
         _PaneFrame          ("Pane x frame px, y mullion px, z mullion min px", Vector) = (0, 1, 7, 0)
         _PaneLook2          ("Pane x across falloff, y unevenness, z tint variation, w spill shape (0 off, 1 half-ellipse, 2 dithered)", Vector) = (0, 0, 0, 0)
         _PaneTint           ("Pane second warm interior colour", Color) = (1, 0.72, 0.42, 1)
+        _PaneHiddenBehind   ("Pane hidden where her own mesh stands this far nearer (m, 0 off)", Float) = 0
 
         [Header(Reflection streak. Mode zero is off)]
         _StreakMode         ("Reflection streak mode (0 off, 1 on)", Float) = 0
@@ -114,6 +115,7 @@ Shader "HiddenHarbours/AdditiveLight"
                 float2 uv         : TEXCOORD0;
                 float2 uv1        : TEXCOORD1;   // window panes only: the pane's drawn size in art pixels
                 float2 uv2        : TEXCOORD2;   // window panes only: x = this window's own 0..1 (stable)
+                float2 uv3        : TEXCOORD3;   // window panes only: x = the glass's world z (nearer is smaller), y = 1
             };
 
             struct Varyings
@@ -123,6 +125,7 @@ Shader "HiddenHarbours/AdditiveLight"
                 float2 uv1        : TEXCOORD1;
                 float2 positionWS : TEXCOORD2;   // the streak's water test
                 float2 uv2        : TEXCOORD3;
+                float2 uv3        : TEXCOORD4;
             };
 
             // Global published by DayNightController (read-only here): the whole-frame multiply tint.
@@ -182,6 +185,7 @@ Shader "HiddenHarbours/AdditiveLight"
                 float4 _PaneFrame;
                 float4 _PaneLook2;
                 float4 _PaneTint;
+                float  _PaneHiddenBehind;
                 float  _StreakMode;
                 float4 _StreakLook;
                 float  _StreakTime;
@@ -337,6 +341,22 @@ Shader "HiddenHarbours/AdditiveLight"
                 return bar * kept * body;
             }
 
+            // Her world depth per pixel beside the resolved screen above (_HHHullScreenTex, alpha = a hull's id,
+            // 0 where none; IsoFacetHullFeature; nearer is smaller), with the flag that says this camera published it.
+            Texture2D<float>  _HHHullDepthTex;
+            float  _HHHullDepthLive;
+
+            bool PaneHiddenByHull(float2 positionCS, float glassZ)
+            {
+                if (_HHHullDepthLive < 0.5) return false;
+                uint tw, th;
+                _HHHullDepthTex.GetDimensions(tw, th);
+                int2 p = int2(positionCS);
+                if (any(p < 0) || p.x >= (int)tw || p.y >= (int)th) return false;
+                if (_HHHullScreenTex.Load(int3(p, 0)).a < 0.5 / 255.0) return false;
+                return _HHHullDepthTex.Load(int3(p, 0)) < glassZ - _PaneHiddenBehind;
+            }
+
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
@@ -346,6 +366,7 @@ Shader "HiddenHarbours/AdditiveLight"
                 OUT.uv = IN.uv;
                 OUT.uv1 = IN.uv1;
                 OUT.uv2 = IN.uv2;
+                OUT.uv3 = IN.uv3;
                 return OUT;
             }
 
@@ -354,6 +375,11 @@ Shader "HiddenHarbours/AdditiveLight"
                 // ---- the lit window pane (BoatWindowGlow) ----------------------------------------------
                 if (_PaneMode > 0.5)
                 {
+                    // Her own mesh standing IN FRONT of the glass (the searchlight's drum on the roof over the
+                    // windscreen, a mast, a davit) hides it: the pane is drawn above the night overlay, so
+                    // without this it would burn through whatever stands before it.
+                    if (IN.uv3.y > 0.5 && _PaneHiddenBehind > 0.0 && PaneHiddenByHull(IN.positionCS.xy, IN.uv3.x))
+                        discard;
                     float id = IN.uv2.x;
                     float pk = max(_Intensity, 0.0) * PaneShape(IN.uv, IN.uv1, id) * NightGate();
                     if (pk <= 0.0) discard;
