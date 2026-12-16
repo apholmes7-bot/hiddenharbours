@@ -273,6 +273,17 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             float4 _HHBoatGlowColor[HH_BOAT_GLOW_MAX];   // rgb colour, a gain (night-gated, over the ambient)
             float4 _HHBoatGlowAim[HH_BOAT_GLOW_MAX];     // xyz axis x stretch (0 = round), w cone cosine (< -1 = no cone)
             float4 _HHBoatGlowFalloff;                   // x: the share is (1 - distance/reach)^x before the bands; y facing wrap
+            float4 _HHBoatGlowFigure;                    // x: art pixels scanned down for a figure's feet; y a figure's surface floor
+            float4 _HHBoatGlowOwner[HH_BOAT_GLOW_MAX];   // whose lamp: x hull id, y fore-block base (both /255), z fore span
+
+            // True when the pixel's id is one of the lamp's own boat's (a boat's lamps light HER, not a neighbour).
+            bool HHGlowOwns(float4 o, float id)
+            {
+                if (abs(id - o.x) * 255.0 < 0.5) return true;
+                if (o.y <= 0.0) return false;
+                float d = (id - o.y) * 255.0;
+                return d > -0.5 && d < o.z - 0.5;
+            }
             float4 _DayNightTint;                        // GLOBAL (DayNightController): multiplies the frame after this pass
 
             float3 HHGlowPoint(float2 world, float z)    // LightMath.HullPoint on this system's plane
@@ -317,8 +328,40 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 worldQ = world + round(a) * stepX + round(b) * stepY;
             }
 
+            // ⭐ A FIGURE ON HER DECK IS LIT AS THE DECK UNDER ITS FEET IS. A figure is not in the hull depth (it is
+            // drawn into its own art-pixel target, IsoFacetFigureTarget), so the depth at a figure pixel is whatever
+            // stands BEHIND it: a coaming, the house, the deck further off. Lit by that, a skipper in the middle of a
+            // lit deck came out darker than the planks he stood on. So a figure pixel walks down its own column of
+            // figure texels to the first one that is not figure (the deck just in front of its boots) and takes the
+            // light THAT pixel takes: the same lamps, the same steps. False when the pixel is not a figure, or no
+            // feet were found within the scan.
+            bool HHFigureFoot(float2 pos, out int2 footP)
+            {
+                footP = int2(pos);
+                if (_HHFigurePixelMap.w < 0.5 || _HHBoatGlowFigure.x < 1.0) return false;
+                int2 t = int2(floor((pos - _HHFigurePixelMap.xy) * _HHFigurePixelMap.z));
+                uint w, h;
+                _HHFigureScreenTex.GetDimensions(w, h);
+                if (any(t < 0) || t.x >= (int)w || t.y >= (int)h) return false;
+                if (_HHFigureScreenTex.Load(int3(t, 0)).a < 0.5 / 255.0) return false;
+                int scan = (int)_HHBoatGlowFigure.x;
+                [loop] for (int k = 1; k <= 256; k++)
+                {
+                    if (k > scan) break;
+                    int2 u = t + int2(0, k);
+                    if (u.y >= (int)h) return false;
+                    if (_HHFigureScreenTex.Load(int3(u, 0)).a < 0.5 / 255.0)
+                    {
+                        footP = int2(_HHFigurePixelMap.xy + (float2(u) + 0.5) * _HHFigurePixelMap.w);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
             // The light this pixel of her receives from her own lamps, ADDED to its colour (see above).
-            float3 HHBoatGlowAdd(float3 albedo, float2 world, float2 stepX, float2 stepY, int2 p, float id)
+            // floorOf: the floor its surface answers with (the look's surface floor; a figure's own for a figure).
+            float3 HHBoatGlowAdd(float3 albedo, float2 world, float2 stepX, float2 stepY, int2 p, float id, float floorOf)
             {
                 float3 add = float3(0, 0, 0);
                 if (_HHBoatGlowCount < 0.5 || _HHHullDepthLive < 0.5 || _HHBoatGlowPlane.z == 0.0) return add;
@@ -348,7 +391,7 @@ Shader "HiddenHarbours/IsoFacetOverlay"
 
                 // How the surface answers a lamp: its albedo with part of its hue taken out, plus a floor.
                 float luma = dot(albedo, float3(0.2126, 0.7152, 0.0722));
-                float3 surface = lerp(albedo, luma.xxx, saturate(_HHBoatGlowSurface.x)) + _HHBoatGlowSurface.y;
+                float3 surface = lerp(albedo, luma.xxx, saturate(_HHBoatGlowSurface.x)) + floorOf;
                 // The night's hue, divided out of the lamp colour (its brightness already is, in the gain).
                 float3 tint = max(_DayNightTint.rgb, 1e-3);
                 float tintLuma = max(dot(tint, float3(0.2126, 0.7152, 0.0722)), 1e-3);
@@ -361,6 +404,7 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 for (int k = 0; k < HH_BOAT_GLOW_MAX; k++)
                 {
                     if (k >= count) break;
+                    if (!HHGlowOwns(_HHBoatGlowOwner[k], id)) continue;
                     float4 L = _HHBoatGlowLamp[k];
                     float4 A = _HHBoatGlowAim[k];
                     float3 fromL = pt - L.xyz;
@@ -445,7 +489,17 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 // Her faces, lit by the lamps that reach her (see HHLampFaceRatio). 1 by day and with no pool.
                 c.rgb *= HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel);
                 // Her own lamps' light on her faces, her fittings, her gear and her crew, ADDED (see HHBoatGlowAdd).
-                c.rgb += HHBoatGlowAdd(c.rgb, i.worldXY, stepX, stepY, p, hullIdAtPixel);
+                // A figure takes the light the deck at its feet takes (see HHFigureFoot).
+                int2 footP;
+                if (HHFigureFoot(i.positionCS.xy, footP))
+                {
+                    float2 d = float2(footP - p);
+                    float footId = _HHHullScreenTex.Load(int3(footP, 0)).a;
+                    c.rgb += HHBoatGlowAdd(c.rgb, i.worldXY + d.x * stepX + d.y * stepY, stepX, stepY, footP, footId,
+                                           _HHBoatGlowFigure.y);
+                }
+                else
+                    c.rgb += HHBoatGlowAdd(c.rgb, i.worldXY, stepX, stepY, p, hullIdAtPixel, _HHBoatGlowSurface.y);
                 // While the calm mirror runs, a mesh pixel carries alpha 0.875 so the mirror leaves it to the mesh mirror pass.
                 return float4(c.rgb, _HHCalmMirrorMeshTag > 0.5 ? 0.875 : 1.0);
             }

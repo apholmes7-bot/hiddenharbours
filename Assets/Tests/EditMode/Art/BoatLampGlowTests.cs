@@ -80,5 +80,96 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.DoesNotContain("HHBoatGlowFactor", text, "the old multiply came out olive on a blue-grey deck");
             StringAssert.Contains("_HHBoatGlowAim[HH_BOAT_GLOW_MAX]", text);
         }
+
+        // A sidelight 1.6 m up her bow, outboard to +x, in the pool frame (x across, y along, z height).
+        static readonly Vector3 SideLens = new Vector3(1.2f, 4f, 1.6f);
+
+        static Vector4 ScreenedSidelight(BoatLampGlowLook look, out Vector4 lamp)
+        {
+            Vector3 axis = BoatLampGlowLook.ScreenAxis(HullLampKind.StarboardSidelight, SideLens, Vector3.zero);
+            lamp = new Vector4(SideLens.x, SideLens.y, SideLens.z, look.For(HullLampKind.StarboardSidelight).ReachMetres);
+            return new Vector4(axis.x, axis.y, axis.z, Mathf.Cos(look.ScreenHalfAngleDegrees * Mathf.Deg2Rad));
+        }
+
+        [Test]
+        public void ASidelightsWash_ColoursOnlyTheHullRightRoundItsFitting()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            Assert.IsNotNull(look);
+            BoatLampGlowLook.Glow side = look.For(HullLampKind.PortSidelight);
+            Assert.LessOrEqual(side.ReachMetres, 1.0f + 1e-4f, "a wash about a metre round the fitting, not a coat of paint");
+            Assert.LessOrEqual(side.Strength, 0.5f + 1e-4f, "a wash, not paint");
+            Vector4 aim = ScreenedSidelight(look, out Vector4 lamp);
+            Assert.AreEqual(1f, aim.x, 1e-5f, "a starboard sidelight is screened outboard");
+
+            // Her topsides just below the fitting it is bolted to (the lens stands a little proud of her): washed.
+            Vector3 topsides = SideLens + new Vector3(-0.05f, 0.2f, -0.45f);
+            Assert.Greater(BoatLampGlowSystem.LevelAt(topsides, new Vector3(1f, 0f, 0f), lamp, aim, look), 0f,
+                           "the hull right round the fitting takes the wash");
+            // The house side 0.6 m inboard and a little aft, facing outboard toward the lamp: none.
+            Vector3 house = SideLens + new Vector3(-0.6f, -0.4f, 0.3f);
+            Assert.AreEqual(0f, BoatLampGlowSystem.LevelAt(house, new Vector3(1f, 0f, 0f), lamp, aim, look),
+                            "the house inboard of the screen takes none");
+            // The other side's fitting, across her foredeck, facing this way: none (no green on the port lamp).
+            Vector3 across = SideLens + new Vector3(-0.9f, 0.2f, 0f);
+            Assert.AreEqual(0f, BoatLampGlowSystem.LevelAt(across, new Vector3(1f, 0f, 0f), lamp, aim, look),
+                            "the far fitting across the deck takes none");
+            // Her topsides further off than the reach: none.
+            Vector3 far = SideLens + new Vector3(0.2f, -1.1f, -0.4f);
+            Assert.AreEqual(0f, BoatLampGlowSystem.LevelAt(far, new Vector3(1f, 0f, 0f), lamp, aim, look),
+                            "nothing past the wash's reach");
+        }
+
+        [Test]
+        public void AWindowsLight_LeavesTheGlass_AndTheWallItIsSetInTakesNone()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            Assert.IsNotNull(look);
+            Assert.IsTrue(look.ThrowsWindowLight, "the shipped glow throws a lit cabin's window light onto her deck");
+            Assert.Less(look.WindowSpillHalfAngleDegrees, 90f, "only out of the glass");
+            var glass = new Vector3(1f, 0f, 2f);
+            var lamp = new Vector4(glass.x, glass.y, glass.z, look.WindowSpill.ReachMetres);
+            var aim = new Vector4(1f, 0f, 0f, Mathf.Cos(look.WindowSpillHalfAngleDegrees * Mathf.Deg2Rad));
+            Vector3 sideDeck = glass + new Vector3(0.35f, 0f, -0.55f);
+            Assert.Greater(BoatLampGlowSystem.LevelAt(sideDeck, Vector3.forward, lamp, aim, look), 0f,
+                           "the side deck under the window takes its light");
+            Vector3 wall = glass + new Vector3(0f, 0.5f, -0.3f);
+            Assert.AreEqual(0f, BoatLampGlowSystem.LevelAt(wall, new Vector3(1f, 0f, 0f), lamp, aim, look),
+                            "the wall the window is set in takes none");
+        }
+
+        [Test]
+        public void AFigureOnALitDeck_IsLitByTheDeckAtItsFeet()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            Assert.IsNotNull(look);
+            // A standing figure is about 1.8 m: the scan down its column must be able to reach its boots.
+            Assert.GreaterOrEqual(look.FigureFootScanArtPixels, Mathf.CeilToInt(1.8f * FigurePixelGrid.ArtPixelsPerMetre),
+                                  "the foot scan must reach a standing figure's boots");
+            Assert.GreaterOrEqual(look.FigureSurfaceFloor, look.SurfaceFloor,
+                                  "dark clothes on a lit deck answer the light at least as a dark plank does");
+            string path = Path.Combine(Application.dataPath, "_Project/Art/Shaders/HiddenHarboursIsoFacetOverlay.shader");
+            string text = File.ReadAllText(path);
+            StringAssert.Contains("bool HHFigureFoot(", text, "a figure pixel finds the deck at its feet");
+            StringAssert.Contains("if (HHFigureFoot(i.positionCS.xy, footP))", text, "and the overlay uses it");
+            StringAssert.Contains("footP, footId,", text, "the figure takes the light the deck at its feet takes");
+            Assert.IsTrue(Regex.IsMatch(text, @"for \(int k = 1; k <= 256; k\+\+\)"),
+                          "the scan's loop bound covers the look's largest scan");
+        }
+
+        [Test]
+        public void AnOffshoreHardtopsDeckLight_ReachesHerWorkingDeck()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            Assert.IsNotNull(look);
+            Assert.IsNotNull(set);
+            float shared = look.ForWork(BoatLampFittingSet.WorkLightKind.DeckLight, out _).ReachMetres;
+            foreach (string id in new[] { "hullmesh.lobster_offshore_hardtop_fundy_iso",
+                                          "hullmesh.lobster_offshore_hardtop_newfoundland_iso",
+                                          "hullmesh.lobster_offshore_hardtop_northumberland_iso" })
+                Assert.Greater(set.WorkReachFor(id, BoatLampFittingSet.WorkLightKind.DeckLight), shared,
+                               $"{id}: her deck light hangs higher over a longer deck and must reach further");
+        }
     }
 }

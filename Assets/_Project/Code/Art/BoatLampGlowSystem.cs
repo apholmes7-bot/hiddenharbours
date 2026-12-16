@@ -45,11 +45,17 @@ namespace HiddenHarbours.Art
         private static readonly int IdAim    = Shader.PropertyToID("_HHBoatGlowAim");
         private static readonly int IdSurface = Shader.PropertyToID("_HHBoatGlowSurface");
         private static readonly int IdFalloff = Shader.PropertyToID("_HHBoatGlowFalloff");
+        private static readonly int IdFigure = Shader.PropertyToID("_HHBoatGlowFigure");
+        private static readonly int IdOwner = Shader.PropertyToID("_HHBoatGlowOwner");
         private static readonly int IdDayNightTint = Shader.PropertyToID("_DayNightTint");
 
         private static readonly Vector4[] s_Lamp = new Vector4[MaxLamps];
         private static readonly Vector4[] s_Color = new Vector4[MaxLamps];
         private static readonly Vector4[] s_Aim = new Vector4[MaxLamps];
+        // Whose lamp each is: (hull id, fore-block base, fore-block span, 0), over 255 as the overlay reads ids.
+        // A boat's lamps light HER: a neighbour moored alongside is not washed by them.
+        private static readonly Vector4[] s_Owner = new Vector4[MaxLamps];
+        private static Vector4 s_BoatOwner;
 
         /// <summary>The shader's "no cone" (a cone cosine under -1).</summary>
         private const float NoCone = -2f;
@@ -70,6 +76,37 @@ namespace HiddenHarbours.Art
 
         /// <summary>Lamp <paramref name="i"/>'s shape: (axis x stretch, cone cosine). Tests.</summary>
         public static Vector4 AimAt(int i) => s_Aim[i];
+
+        /// <summary>
+        /// What the overlay's flat-band glow gives one surface point from one lamp, before colour and gain: the
+        /// C# statement of <c>HHBoatGlowAdd</c>'s per-lamp level (HiddenHarboursIsoFacetOverlay.shader), so a
+        /// test can pin what a lamp reaches. All vectors in the pool frame; <paramref name="normal"/> a unit
+        /// face normal; <paramref name="aim"/> axis x stretch and cone cosine as published. 0 = no light.
+        /// </summary>
+        public static float LevelAt(Vector3 point, Vector3 normal, Vector4 lamp, Vector4 aim, BoatLampGlowLook look)
+        {
+            Vector3 fromL = point - (Vector3)lamp;
+            float dTrue = fromL.magnitude;
+            float reach = Mathf.Max(lamp.w, 1e-4f);
+            if (dTrue <= look.LensRadiusMetres) return 1f;
+            Vector3 a = new Vector3(aim.x, aim.y, aim.z);
+            float stretch = a.magnitude;
+            Vector3 axis = stretch > 1e-4f ? a / stretch : Vector3.zero;
+            if (aim.w >= -1f && Vector3.Dot(fromL / dTrue, axis) < aim.w) return 0f;
+            Vector3 shaped = fromL;
+            float along = Vector3.Dot(fromL, axis);
+            if (stretch > 1f && along > 0f) shaped -= axis * (along * (1f - 1f / stretch));
+            float d = shaped.magnitude;
+            if (d >= reach) return 0f;
+            float nl = Vector3.Dot(normal, -fromL / dTrue);
+            if (nl <= 0f) return 0f;
+            float wrap = look.FacingWrap;
+            float facing = Mathf.Clamp01((Vector3.Dot(normal, -shaped / Mathf.Max(d, 1e-5f)) + wrap) / (1f + wrap));
+            float t = Mathf.Pow(Mathf.Clamp01(1f - d / reach), look.FalloffPower) * facing;
+            if (t <= 0f) return 0f;
+            int bands = look.Bands;
+            return Mathf.Pow(Mathf.Ceil(t * bands - 1e-3f) / bands, look.BandCurve);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -116,18 +153,38 @@ namespace HiddenHarbours.Art
                 IsoFacetHullRenderer hull = boat.Hull;
                 Transform posed = boat.Posed;
                 if (hull == null || posed == null) continue;
+                int fore = hull.ForeHullId;
+                s_BoatOwner = new Vector4(hull.HullId / 255f, fore / 255f, fore == 0 ? 0f : hull.ForeHullIdTop - fore + 1, 0f);
                 HiddenHarbours.Core.HullLamp[] lamps = boat.Lamps;
                 SceneLight[] lights = boat.Lights;
                 if (lights != null)
+                {
+                    float screenCos = Mathf.Cos(look.ScreenHalfAngleDegrees * Mathf.Deg2Rad);
                     for (int i = 0; i < lights.Length && i < lamps.Length; i++)
+                    {
+                        // A screened lamp (a sidelight outboard, the stern light aft) lights only its own side of
+                        // its screen: never the house inboard of it, nor the other side's fitting across her deck.
+                        Vector3 lensRig = hull.LampLens(i);
+                        Vector3 lens = posed.TransformPoint(lensRig);
+                        Vector3 screen = BoatLampGlowLook.ScreenAxis(lamps[i].Kind, lensRig, hull.LampNormal(i));
+                        Vector4 aim = Vector4.zero;
+                        float cone = NoCone;
+                        if (screen != Vector3.zero)
+                        {
+                            aim = PoolAxis(lens, posed.TransformPoint(lensRig + screen), plane, scale, 1f);
+                            if (aim != Vector4.zero) cone = screenCos;
+                        }
                         Consider(lights[i], look.For(lamps[i].Kind), look.SpillFor(lamps[i].Kind, lights[i] != null ? lights[i].Color : Color.white),
-                                 boat.ShownShare(i), posed.TransformPoint(hull.LampLens(i)), Vector4.zero, NoCone,
-                                 look, luma, cycleActive, ambient, plane, scale, eye);
+                                 boat.ShownShare(i), lens, aim, cone, look, luma, cycleActive, ambient, plane, scale, eye);
+                    }
+                }
                 HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] work = hull.WorkLights;
                 for (int w = 0; w < work.Length; w++)
                 {
                     if (!boat.WorkLightOn(work[w].Kind)) continue;
                     BoatLampGlowLook.Glow g = look.ForWork(work[w].Kind, out Color wc);
+                    float ownReach = hull.WorkLightReach(w);   // the owner's table, per hull (0 = the look's)
+                    if (ownReach > 0f) g.ReachMetres = ownReach;
                     float wgate = LightMath.NightGateWithFallback(luma, look.WorkGateThreshold, look.WorkGateSoftness, cycleActive, 1f);
                     // A deck light's pool is drawn out aft (rig -y) along her length; a lantern's is round.
                     Vector3 lens = posed.TransformPoint(work[w].LensMetres);
@@ -136,6 +193,25 @@ namespace HiddenHarbours.Art
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.DeckLightAftStretch);
                     Add(g, wc, wgate, lens, aim, NoCone, look, ambient, plane, scale, eye);
                 }
+                // A lit cabin's windows: warm light out of each glazed wall the camera sees, onto her side deck and
+                // rail below it, in the same steps; only out of the glass, so the wall it is set in takes none.
+                BoatWindowGlow windows = boat.Windows;
+                SceneLight[] spills = windows != null ? windows.Spills : null;
+                HiddenHarbours.Core.HullWall[] walls = windows != null ? windows.SpillWalls : null;
+                if (spills != null && walls != null)
+                {
+                    float windowCos = Mathf.Cos(look.WindowSpillHalfAngleDegrees * Mathf.Deg2Rad);
+                    for (int s = 0; s < spills.Length && s < walls.Length; s++)
+                    {
+                        if (spills[s] == null || !spills[s].enabled) continue;
+                        if (!windows.TryWallGlass(walls[s], out Vector3 glass, out Vector3 outward)) continue;
+                        Vector4 aim = PoolAxis(glass, glass + outward, plane, scale, 1f);
+                        if (aim == Vector4.zero) continue;
+                        Consider(spills[s], look.WindowSpill, look.SpillColor, 1f, glass, aim, windowCos,
+                                 look, luma, cycleActive, ambient, plane, scale, eye);
+                    }
+                }
+
                 BoatSpotlight beam = boat.Beam;
                 if (beam != null && beam.HullMounted)
                 {
@@ -151,10 +227,12 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVectorArray(IdLamp, s_Lamp);
             Shader.SetGlobalVectorArray(IdColor, s_Color);
             Shader.SetGlobalVectorArray(IdAim, s_Aim);
+            Shader.SetGlobalVectorArray(IdOwner, s_Owner);
             Shader.SetGlobalVector(IdPlane, plane);
             Shader.SetGlobalFloat(IdScale, scale);
             Shader.SetGlobalVector(IdParams, new Vector4(look.Bands, look.LensRadiusMetres, look.LensGainMultiple, look.BandCurve));
             Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, 0f, 0f));
+            Shader.SetGlobalVector(IdFigure, new Vector4(look.FigureFootScanArtPixels, look.FigureSurfaceFloor, 0f, 0f));
             Shader.SetGlobalVector(IdSurface, new Vector4(look.SurfaceHueTakenOut, look.SurfaceFloor, look.TintHueCompensation,
                                                           HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre));
             Shader.SetGlobalFloat(IdCount, s_Count);
@@ -195,7 +273,7 @@ namespace HiddenHarbours.Art
             while (at > 0 && s_DistSq[at - 1] > distSq) at--;
             if (at >= MaxLamps) return;
             int last = Mathf.Min(s_Count, MaxLamps - 1);
-            for (int k = last; k > at; k--) { s_Lamp[k] = s_Lamp[k - 1]; s_Color[k] = s_Color[k - 1]; s_Aim[k] = s_Aim[k - 1]; s_DistSq[k] = s_DistSq[k - 1]; }
+            for (int k = last; k > at; k--) { s_Lamp[k] = s_Lamp[k - 1]; s_Color[k] = s_Color[k - 1]; s_Aim[k] = s_Aim[k - 1]; s_Owner[k] = s_Owner[k - 1]; s_DistSq[k] = s_DistSq[k - 1]; }
 
             // The colours are authored as seen (sRGB); the array is a plain vector, which Unity hands the shader
             // as it is, so it is taken to linear here, as SetGlobalColor would (else a warm amber arrives pale).
@@ -205,6 +283,7 @@ namespace HiddenHarbours.Art
             s_Lamp[at] = new Vector4(p.x, p.y, p.z, glow.ReachMetres);
             s_Color[at] = new Vector4(c.r, c.g, c.b, gain);
             s_Aim[at] = new Vector4(aim.x, aim.y, aim.z, cone);
+            s_Owner[at] = s_BoatOwner;
             s_DistSq[at] = distSq;
             if (s_Count < MaxLamps) s_Count++;
         }

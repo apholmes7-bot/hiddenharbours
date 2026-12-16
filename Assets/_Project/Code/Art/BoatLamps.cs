@@ -163,6 +163,9 @@ namespace HiddenHarbours.Art
         /// </summary>
         public bool HasWindows => _hull != null && _hull.Panes.Length > 0;
 
+        /// <summary>Her lit windows (null when she has none): the glow throws their light onto her side deck.</summary>
+        public BoatWindowGlow Windows => _windows != null || !HasWindows ? _windows : (_windows = GetComponent<BoatWindowGlow>());
+
         /// <summary>This hull's own trim on her cabin glow, from her lamp table; 1 when she declares
         /// no cabin row at all (a hull whose windows are lit by data her lamp table never mentioned
         /// is not dimmed to nothing for it).</summary>

@@ -177,6 +177,8 @@ namespace HiddenHarbours.Art
         // Where each wall meets the deck under its lit glass (summed, like _wallAt): the pool's origin.
         private readonly Vector3[] _wallFoot = new Vector3[4];
         private readonly int[] _wallHits = new int[4];
+        // Each wall's outward direction in the world, summed over its lit glass (the 3D twin of _wallOut).
+        private readonly Vector3[] _wallOut3 = new Vector3[4];
 
         private bool _lit;
         private float _boost = 1f;
@@ -190,6 +192,21 @@ namespace HiddenHarbours.Art
 
         /// <summary>Which wall each entry of <see cref="Spills"/> belongs to.</summary>
         public HullWall[] SpillWalls => _spillWalls;
+
+        /// <summary>
+        /// The middle of a wall's lit glass this frame and the way that glass faces, both world (the posed hull),
+        /// for the boat's own glow to throw the window's light onto her side deck from. False when no pane of
+        /// that wall faces the camera this frame.
+        /// </summary>
+        public bool TryWallGlass(HullWall wall, out Vector3 glassWorld, out Vector3 outwardWorld)
+        {
+            int w = (int)wall;
+            glassWorld = outwardWorld = Vector3.zero;
+            if (w < 0 || w >= 4 || _wallHits[w] <= 0 || _wallOut3[w].sqrMagnitude < 1e-12f) return false;
+            glassWorld = _wallAt[w] / _wallHits[w];
+            outwardWorld = _wallOut3[w].normalized;
+            return true;
+        }
 
         /// <summary>Is her cabin lit right now, as <see cref="BoatLamps"/> last said? Public so a test
         /// reads the state rather than inferring it back out of which quads happen to be enabled.</summary>
@@ -549,7 +566,7 @@ namespace HiddenHarbours.Art
                 Mathf.Approximately(parent.z, 0f) ? 1f : 1f / parent.z);
 
             int v = 0;
-            for (int w = 0; w < 4; w++) { _wallOut[w] = Vector2.zero; _wallAt[w] = Vector3.zero; _wallFoot[w] = Vector3.zero; _wallHits[w] = 0; }
+            for (int w = 0; w < 4; w++) { _wallOut[w] = Vector2.zero; _wallOut3[w] = Vector3.zero; _wallAt[w] = Vector3.zero; _wallFoot[w] = Vector3.zero; _wallHits[w] = 0; }
 
             // How far under the glass the pool starts, in pane half-heights: one down to the sill,
             // then the look's own drop below it (data, BoatLampLook).
@@ -584,6 +601,7 @@ namespace HiddenHarbours.Art
 
                     int w = (int)p.Wall;
                     _wallOut[w] += new Vector2(nOut.x, nOut.y);
+                    _wallOut3[w] += nOut;
                     _wallAt[w] += c;
                     _wallFoot[w] += _posed.TransformPoint(p.CentreMetres - p.HalfUpMetres * footDrop);
                     _wallHits[w]++;

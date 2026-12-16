@@ -32,14 +32,15 @@ namespace HiddenHarbours.Art
         [SerializeField] private bool _enabled = true;
 
         [Header("Each kind of lamp")]
-        [Tooltip("Port and starboard sidelights: red and green on the hull skin, rail or house side around them.")]
-        [SerializeField] private Glow _sidelight = new Glow(1.4f, 1f);
+        [Tooltip("Port and starboard sidelights: a red or green wash on the hull right round the fitting, on its own " +
+                 "side of its screen only (see Screen half angle): never the house, never the other side's fitting.")]
+        [SerializeField] private Glow _sidelight = new Glow(1.0f, 0.5f);
         [Tooltip("The stern light: the transom and the after deck.")]
         [SerializeField] private Glow _sternLight = new Glow(1.4f, 0.55f);
         [Tooltip("The masthead (and the range light, which is the same lamp): the roof and mast round it.")]
-        [SerializeField] private Glow _masthead = new Glow(0.75f, 0.6f);
+        [SerializeField] private Glow _masthead = new Glow(0.35f, 0.6f);
         [Tooltip("The anchor light: dimmer than the masthead.")]
-        [SerializeField] private Glow _anchorLight = new Glow(0.75f, 0.4f);
+        [SerializeField] private Glow _anchorLight = new Glow(0.35f, 0.4f);
         [Tooltip("The searchlight's drum: the roof around it (its beam is drawn by the beam, not here).")]
         [SerializeField] private Glow _searchlight = new Glow(1.0f, 0.6f);
         [Tooltip("The deck light under the roof's after edge: a warm pool on the working deck, its crew and gear.")]
@@ -56,7 +57,18 @@ namespace HiddenHarbours.Art
                  "warm family, so their spill reads as lamplight and not as a cold grey disc. The sidelights keep red and green.")]
         [SerializeField] private Color _spillColor = new Color(1f, 0.80f, 0.46f, 1f);
 
+        [Tooltip("A lit cabin's windows: warm light out of the glass onto her side deck and rail below it, in the " +
+                 "same steps (it replaces the soft screen-space pool the wall spill used to lay there).")]
+        [SerializeField] private Glow _windowSpill = new Glow(0.8f, 0.4f);
+
         [Header("The light's shape")]
+        [Tooltip("A screened lamp (a sidelight, outboard; the stern light, aft) lights only within this angle of the " +
+                 "way its screen faces, degrees from that axis: 90 = its own half of the world exactly, a little over " +
+                 "lets it touch the rail edge beside it.")]
+        [Range(30f, 180f)] [SerializeField] private float _screenHalfAngleDegrees = 100f;
+        [Tooltip("A window's light leaves the glass only within this angle of the wall's outward face, degrees (under " +
+                 "90, so the wall it is set in takes none).")]
+        [Range(10f, 89f)] [SerializeField] private float _windowSpillHalfAngleDegrees = 80f;
         [Tooltip("The deck light's pool is drawn out aft along her length by this much (1 = round).")]
         [Min(1f)] [SerializeField] private float _deckLightAftStretch = 3f;
         [Tooltip("The searchlight lights only ahead of its lens, inside this full cone angle, degrees (no ring behind it).")]
@@ -91,6 +103,14 @@ namespace HiddenHarbours.Art
         [Tooltip("A floor added to every surface's answer, so a wash still shows on near-black planking.")]
         [Range(0f, 1f)] [SerializeField] private float _surfaceFloor = 0.06f;
 
+        [Tooltip("A figure on her deck is lit as the deck under its feet is: how far down the screen, in art pixels, " +
+                 "the overlay looks from a figure pixel for the deck it stands on.")]
+        [Range(8, 256)] [SerializeField] private int _figureFootScanArtPixels = 96;
+
+        [Tooltip("The floor a FIGURE's surface answers with (in place of the surface floor), so dark clothes standing " +
+                 "on a lit deck still read as lit and not as a cut-out.")]
+        [Range(0f, 1f)] [SerializeField] private float _figureSurfaceFloor = 0.15f;
+
         [Tooltip("How much of the night tint's hue is divided out of the lamp colour (1 = the light comes out of the " +
                  "night in the lamp's own colour; 0 = graded by the night like everything else).")]
         [Range(0f, 1f)] [SerializeField] private float _tintHueCompensation = 1f;
@@ -123,6 +143,30 @@ namespace HiddenHarbours.Art
         public Color SpillColor => _spillColor;
         public float DeckLightAftStretch => Mathf.Max(1f, _deckLightAftStretch);
         public float SearchlightConeDegrees => Mathf.Clamp(_searchlightConeDegrees, 1f, 180f);
+        public float ScreenHalfAngleDegrees => Mathf.Clamp(_screenHalfAngleDegrees, 30f, 180f);
+        public Glow WindowSpill => _windowSpill;
+
+        /// <summary>True when this glow throws a lit cabin's window light onto her deck itself (so the wall
+        /// spill's screen-space pool stands down, <see cref="BoatLampPresets.ApplyWallSpill"/>).</summary>
+        public bool ThrowsWindowLight => _enabled && _windowSpill.Strength > 0f && _windowSpill.ReachMetres > 0f;
+        public float WindowSpillHalfAngleDegrees => Mathf.Clamp(_windowSpillHalfAngleDegrees, 10f, 89f);
+        public int FigureFootScanArtPixels => Mathf.Clamp(_figureFootScanArtPixels, 8, 256);
+        public float FigureSurfaceFloor => Mathf.Clamp01(_figureSurfaceFloor);
+
+        /// <summary>The way a lamp of this kind is screened, rig metres, or zero for one that shows all round:
+        /// a sidelight outboard (its flush lens normal, else the side its lens is on), the stern light aft.</summary>
+        public static Vector3 ScreenAxis(HullLampKind kind, Vector3 lensRig, Vector3 flushNormalRig)
+        {
+            if (kind == HullLampKind.PortSidelight || kind == HullLampKind.StarboardSidelight)
+            {
+                if (flushNormalRig.sqrMagnitude > 1e-8f) return flushNormalRig.normalized;
+                float side = Mathf.Abs(lensRig.x) > 1e-4f ? Mathf.Sign(lensRig.x)
+                           : (kind == HullLampKind.StarboardSidelight ? 1f : -1f);
+                return new Vector3(side, 0f, 0f);
+            }
+            if (kind == HullLampKind.SternLight) return Vector3.down;   // rig -y: aft
+            return Vector3.zero;
+        }
 
         /// <summary>The colour a lamp of this kind throws on her: the sidelights their own, the rest the spill colour.</summary>
         public Color SpillFor(HullLampKind kind, Color lampColor) =>

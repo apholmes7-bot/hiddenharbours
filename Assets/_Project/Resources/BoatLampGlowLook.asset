@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.BoatLampGlowLook
   _enabled: 1
   _sidelight:
-    ReachMetres: 1.4
-    Strength: 1
+    ReachMetres: 1
+    Strength: 0.5
   _sternLight:
     ReachMetres: 1.4
     Strength: 0.55
   _masthead:
-    ReachMetres: 0.75
+    ReachMetres: 0.35
     Strength: 0.6
   _anchorLight:
-    ReachMetres: 0.75
+    ReachMetres: 0.35
     Strength: 0.4
   _searchlight:
     ReachMetres: 1
@@ -37,8 +37,13 @@ MonoBehaviour:
     Strength: 0.6
   _lanternColor: {r: 1, g: 0.78, b: 0.48, a: 1}
   _spillColor: {r: 1, g: 0.8, b: 0.46, a: 1}
+  _windowSpill:
+    ReachMetres: 0.8
+    Strength: 0.4
   _deckLightAftStretch: 3
   _searchlightConeDegrees: 70
+  _screenHalfAngleDegrees: 100
+  _windowSpillHalfAngleDegrees: 80
   _workGateThreshold: 0.12
   _workGateSoftness: 0.35
   _bands: 4
@@ -47,6 +52,8 @@ MonoBehaviour:
   _facingWrap: 0.4
   _surfaceHueTakenOut: 1
   _surfaceFloor: 0.06
+  _figureFootScanArtPixels: 96
+  _figureSurfaceFloor: 0.15
   _tintHueCompensation: 1
   _lensRadiusMetres: 0.06
   _lensGainMultiple: 2.5
