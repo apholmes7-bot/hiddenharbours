@@ -15,8 +15,8 @@ namespace HiddenHarbours.Art
     /// shape lookup is a loop over at most four rows, and only a shape change touches the sprite (a swap that
     /// <see cref="SpriteShadow"/> follows through its sprite-change callback, so the shadow is the new shape).</para>
     ///
-    /// <para>Placed by the pass-6 replant step (docs/art/tree-pass-6-intake.md); nothing in a scene carries one
-    /// yet.</para>
+    /// <para>Made by <c>TreeKit6Plant</c> (docs/art/tree-pass-6-intake.md). One stands in a scene today: the old
+    /// apple in the St Peters tavern street; the replant of the island's woods is still to come.</para>
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(SpriteRenderer))]

@@ -23,3 +23,6 @@ ok    RedOak mid-turn, ten trees: turn runs 0.1875 to 0.8125
 ok    TremblingAspen: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout summer peak fall
 ok    TremblingAspen meets every state it has ramps for (bare leafout summer peak fall)
 ok    TremblingAspen mid-turn, ten trees: turn runs 0.1 to 0.9
+ok    AppleTree: 0 bad answers, 0 unrepeatable, over the year x 5 trees; states met: bare leafout blossom summer fruit peak fall
+ok    AppleTree meets every state it has ramps for (bare leafout blossom summer fruit peak fall)
+ok    AppleTree mid-turn, ten trees: turn runs 0.1667 to 0.8333

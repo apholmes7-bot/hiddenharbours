@@ -1,9 +1,9 @@
 GIMP Palette
 Name: Tree Set
 Columns: 5
-# The tree set: 25 tones for trees only, beside the master palette in this folder, which is unchanged.
+# The tree set: 27 tones for trees only, beside the master palette in this folder, which is unchanged.
 # Source: tree rig pass 6, TreeRig6.PALETTE_EXTENSION in docs/art/rigs/treeIsoRig6.js (kit README, Palette).
-# Every tree ramp is drawn from these 25 and the master's kelp, tar, wood, drift, fogG, haze and foam.
+# Every tree ramp is drawn from these 27 and the master's kelp, tar, wood, drift, fogG, haze and foam.
 # Flat tones only: no dither, no gradient. Folding this set into the master is a later, separate decision.
 # Each line ends with the rig's own tone key, then its hex. TreePass6IntakeTests holds this file to the rig.
 #
@@ -37,3 +37,6 @@ Columns: 5
 200 117  46	e7 C8752E
 193 160  64	e8 C1A040
 145 122  44	e9 917A2C
+# --- Apple blossom, pink and pale ---
+185 142 152	bl1 B98E98
+224 201 208	bl2 E0C9D0

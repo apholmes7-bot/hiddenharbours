@@ -48,7 +48,16 @@ namespace HiddenHarbours.App.Editor
         public const string RegionId = "region.st_peters";
         public const int VillageFacings = 8;
 
-        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp, House }
+        /// <summary><see cref="PieceKind.Tree"/> is a pass-4 tree (<see cref="AcadianTreeCatalog"/>); <see cref="PieceKind.Tree6"/>
+        /// a pass-6 tree (<see cref="TreeKit6Plant"/>: the stepped light and a year of states).</summary>
+        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp, House, Hedge, Flower, Tree6, Smokehouse, Walk }
+
+        /// <summary>The stage-3 kinds, made from the tavern street kit (<see cref="StPetersTavernStreetKit"/>).</summary>
+        public static bool IsKitKind(PieceKind k) =>
+            k == PieceKind.Hedge || k == PieceKind.Flower || k == PieceKind.Smokehouse || k == PieceKind.Walk;
+
+        /// <summary>A tree of either pass: it stands on its trunk alone, and the crown is open above.</summary>
+        public static bool IsTree(PieceKind k) => k == PieceKind.Tree || k == PieceKind.Tree6;
 
         /// <summary>One piece: its scene name, site id, where it stands, why, and what it is made from.</summary>
         public sealed class Piece
@@ -57,7 +66,7 @@ namespace HiddenHarbours.App.Editor
             public PieceKind Kind;
             public Vector2 At;
             /// <summary>Outbuilding: the village sheet key and facing cell. Props: the kit piece key and kit dir.
-            /// Tree: the species and the variant.</summary>
+            /// Tree and Tree6: the species and the variant.</summary>
             public string Key;
             public int Cell;
             /// <summary>A piece that stands an existing prefab unchanged.</summary>
@@ -67,11 +76,29 @@ namespace HiddenHarbours.App.Editor
             /// <summary>Outbuilding: sheet columns cut off the facing's left edge, so a weed the sheet paints beside the
             /// building's west wall is not drawn where a neighbour stands (0: the facing whole).</summary>
             public int TrimLeftPx;
+            /// <summary>Hedge: the kit piece of each 1 m cell, west to east (<c>EndW</c>, <c>RunEwA</c>..., <c>EndE</c>);
+            /// <see cref="Key"/> is the height (<c>hedge100</c>, <c>hedge50</c>) and <see cref="At"/> the west cell's
+            /// ground centre.</summary>
+            public string[] Parts;
 
             public string PrefabPath => ExistingPrefab ?? $"{PrefabFolder}/TavernStreet_{Name}.prefab";
             public string SitePath => $"{StPetersLayerRefresh.TavernStreetFolder}/IslandYardSite_tavern_{Name}.asset";
-            public bool IsBuilding => Kind == PieceKind.Outbuilding || Kind == PieceKind.Privy || Kind == PieceKind.House;
+            public bool IsBuilding => Kind == PieceKind.Outbuilding || Kind == PieceKind.Privy || Kind == PieceKind.House ||
+                                      Kind == PieceKind.Smokehouse;
         }
+
+        /// <summary>Where a piece's site stands: its spot, or for a stone walk the corner its cut sprite hangs from.</summary>
+        public static Vector2 SiteAt(Piece p) =>
+            p.Kind == PieceKind.Walk ? StPetersTavernStreetKit.WalkOrigin(WalkOf(p)) : p.At;
+
+        public static StPetersTavernStreetKit.Walk WalkOf(Piece p) =>
+            StPetersTavernStreetKit.Walks.Single(w => w.Name == p.Key);
+
+        /// <summary>A hedge cell's ground centre: the run's west cell plus a metre a cell.</summary>
+        public static Vector2 HedgeCell(Piece p, int i) => p.At + new Vector2(i * HedgeCellMetres, 0f);
+
+        /// <summary>A hedge cell's length along its run (the kit's 32 px ground cell), m.</summary>
+        public const float HedgeCellMetres = 1f;
 
         /// <summary>The stage-1 pieces. Spots are the tavern-quarter study's (2026-12-15) except where noted.</summary>
         public static readonly Piece[] Pieces =
@@ -133,6 +160,51 @@ namespace HiddenHarbours.App.Editor
                 Key = "woodStack", Cell = 4, At = new Vector2(-19f, 5.75f),
                 Why = "Split wood stacked against the woodshed's front wall. Moved from the study's (-14.4, 9.4), which " +
                       "stood in front of the privy's door." },
+
+            // ---- stage 3 (owner 2026-12-16): the tavern street kit ----
+            // Round 3: the tavern has no stone walk. The road reaches within half a metre of its step, so a walk cut
+            // to the road's edge was a scrap of stones with a grass hole.
+            new Piece { Name = "walk_basil", SiteId = "yardsite.st_peters_tavern_walk_basil", Kind = PieceKind.Walk,
+                Key = "basil",
+                Why = "Stage 3: a stone walk from the foot of Basil's porch steps down to the road, on his house walk." },
+            // Round 2: the tavern's 50 cm hedge is left out. The lawn's road side runs on the slant the road climbs,
+            // the kit's runs are east-west, and between the corner planter, the farm stand and the walk there is no
+            // straight 4 m of lawn by the road; a two-cell clump there read as a stray bush.
+            new Piece { Name = "hedge_road_w", SiteId = "yardsite.st_peters_tavern_hedge_road_w", Kind = PieceKind.Hedge,
+                Key = "hedge100", Parts = new[] { "EndW", "RunEwA", "EndE" }, At = new Vector2(-27.35f, 3.65f),
+                Why = "Stage 3: a 1 m hedge along the road's north edge before Basil's house, from his walk west to just " +
+                      "short of the fish flake's legs (round 2: three cells, as long as the walk and the flake allow)." },
+            new Piece { Name = "hedge_road_e", SiteId = "yardsite.st_peters_tavern_hedge_road_e", Kind = PieceKind.Hedge,
+                Key = "hedge100", Parts = new[] { "EndW", "RunEwA", "RunEwB", "EndE" }, At = new Vector2(-22.75f, 3.65f),
+                Why = "Stage 3: a 1 m hedge along the road's north edge from Basil's walk east to just short of the scrub " +
+                      "at the road verge (round 2: four cells, the wayside bench moved to its road side); open from the " +
+                      "scrub east, so the woodshed's front, the sawhorses and the anchor are reached from the road." },
+            new Piece { Name = "flower_bed_wall", SiteId = "yardsite.st_peters_tavern_flower_bed_wall", Kind = PieceKind.Flower,
+                Key = "flowerBedWall", At = new Vector2(-12.2f, 5.5f),
+                Why = "Stage 3: a 2 m flower bed against the tavern's front wall west of the door." },
+            new Piece { Name = "flowers_basil_w", SiteId = "yardsite.st_peters_tavern_flowers_basil_w", Kind = PieceKind.Flower,
+                Key = "flowerClumpDaisy", At = new Vector2(-25.5f, 4.6f),
+                Why = "Stage 3: daisies at the foot of Basil's porch, west of his steps." },
+            new Piece { Name = "flowers_basil_e", SiteId = "yardsite.st_peters_tavern_flowers_basil_e", Kind = PieceKind.Flower,
+                Key = "flowerClumpLupin", At = new Vector2(-21.0f, 4.75f),
+                Why = "Stage 3: lupins at his house's south-east corner, behind the hedge's west end." },
+            new Piece { Name = "old_apple", SiteId = "yardsite.st_peters_tavern_old_apple", Kind = PieceKind.Tree6,
+                Key = "AppleTree", Cell = 1, At = new Vector2(-27.6f, -2.7f), PlanId = "tree.stp_vl_tavern_apple_01",
+                Why = "An old dooryard apple on the meadow south of the road, opposite Basil's house: the pass-6 tree " +
+                      "(its open, crooked variant), in blossom, leaf, fruit and autumn at their dates. It replaces the " +
+                      "street kit's apple, 1.2 m further west, so its wide crown clears the upturned dory; its midday shadow " +
+                      "reaches the road's south edge; its trunk stands on the grass north of the marsh's reeds." },
+            new Piece { Name = "smokehouse", SiteId = "yardsite.st_peters_tavern_smokehouse", Kind = PieceKind.Smokehouse,
+                Key = "smokehouse", At = new Vector2(-15.6f, -3.2f),
+                Why = "Stage 3: a smokehouse on the meadow south of the road, east of the upturned dory, its back to the " +
+                      "road and its door to the south, kept clear. Solid, no way in. Its roof stays below the road, so " +
+                      "nobody on the road walks behind it." },
+            new Piece { Name = "flowers_smoke_w", SiteId = "yardsite.st_peters_tavern_flowers_smoke_w", Kind = PieceKind.Flower,
+                Key = "flowerClumpRose", At = new Vector2(-17.9f, -3.35f),
+                Why = "Stage 3: a rose at the smokehouse's south-west corner." },
+            new Piece { Name = "flowers_smoke_e", SiteId = "yardsite.st_peters_tavern_flowers_smoke_e", Kind = PieceKind.Flower,
+                Key = "flowerClumpLupin", At = new Vector2(-13.3f, -3.35f),
+                Why = "Stage 3: lupins at the smokehouse's south-east corner." },
         };
 
         public static Piece Find(string name) => Pieces.Single(p => p.Name == name);
@@ -211,6 +283,7 @@ namespace HiddenHarbours.App.Editor
         {
             EnsureFolder(PrefabFolder);
             EnsureFolder(StPetersLayerRefresh.TavernStreetFolder);
+            foreach (string line in StPetersTavernStreetKit.Import()) Debug.Log("[TavernStreetBuilder] kit: " + line);
             foreach (Piece p in Pieces)
             {
                 GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
@@ -233,6 +306,12 @@ namespace HiddenHarbours.App.Editor
                     prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
                     Debug.Log($"[TavernStreetBuilder] re-faced {p.PrefabPath}");
                 }
+                else if (p.Kind == PieceKind.Hedge && !HasCells(prefab, p))
+                {
+                    // Kept prefab, new run of cells: written over in place, so its guid and the scene's instance stand.
+                    prefab = Save(MakePiece(p), p.PrefabPath);
+                    Debug.Log($"[TavernStreetBuilder] re-ran {p.PrefabPath}: {string.Join(", ", p.Parts)}");
+                }
                 var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(p.SitePath);
                 if (site == null)
                 {
@@ -243,7 +322,7 @@ namespace HiddenHarbours.App.Editor
                 site.RegionId = RegionId;
                 site.SceneName = p.Name;
                 site.Prefab = prefab;
-                site.Position = p.At;
+                site.Position = SiteAt(p);
                 site.Why = p.Why;
                 EditorUtility.SetDirty(site);
             }
@@ -303,9 +382,93 @@ namespace HiddenHarbours.App.Editor
                     }
                     return go;
                 }
+                case PieceKind.Hedge:
+                {
+                    // One sorter per 1 m cell (the kit: "pivot at the cell ground centre, sort there"), and one solid
+                    // band along the whole run at the kit's thickness, so nobody walks through it.
+                    var go = new GameObject(name);
+                    float thick = 0f;
+                    for (int i = 0; i < p.Parts.Length; i++)
+                    {
+                        PropPieceDef def = StPetersTavernStreetKit.Def(p.Key + p.Parts[i]);
+                        thick = Mathf.Max(thick, def.RunColliderThicknessMetres);
+                        var cell = new GameObject($"cell_{i}_{p.Parts[i]}");
+                        cell.transform.SetParent(go.transform, false);
+                        cell.transform.localPosition = new Vector3(i * HedgeCellMetres, 0f, 0f);
+                        Foliage(cell, def.Sprites[0], def.CastsShadow);
+                    }
+                    float hx = (float)Math.Round(HedgeCellMetres * 0.5f, 3), x1 = (p.Parts.Length - 1) * HedgeCellMetres + hx;
+                    float hy = (float)Math.Round(thick * 0.5f * SpriteLightMath.GroundDepthScale, 3);
+                    var poly = go.AddComponent<PolygonCollider2D>();
+                    poly.pathCount = 1;
+                    poly.SetPath(0, new[] { new Vector2(-hx, -hy), new Vector2(x1, -hy), new Vector2(x1, hy), new Vector2(-hx, hy) });
+                    return go;
+                }
+                case PieceKind.Flower:
+                {
+                    PropPieceDef def = StPetersTavernStreetKit.Def(p.Key);
+                    var go = new GameObject(name);
+                    Foliage(go, def.Sprites[0], def.CastsShadow);
+                    return go;
+                }
+                case PieceKind.Tree6:
+                {
+                    // The pass-6 tree: its species Def and baked sheets, the stepped material, the season driver's
+                    // renderer, the tree class's sun shadow and a trunk-sized collider (TreeKit6Plant).
+                    TreeSpeciesDef def = TreeKit6Catalog.LoadDefs().SingleOrDefault(d => d.SpeciesKey == p.Key)
+                                         ?? throw new InvalidOperationException($"no pass-6 Def for {p.Key}.");
+                    var go = new GameObject(name);
+                    TreeKit6Plant.Configure(go, def, p.Cell);
+                    return go;
+                }
+                case PieceKind.Smokehouse:
+                {
+                    // A building like the woodshed beside it: the default sprite material, a sorter at its front wall's
+                    // foot, one solid footprint, no shadow and no door.
+                    PropPieceDef def = StPetersTavernStreetKit.Def(p.Key);
+                    var go = new GameObject(name);
+                    go.AddComponent<SpriteRenderer>().sprite = def.Sprites[0];
+                    go.AddComponent<YSortSprite>();
+                    var poly = go.AddComponent<PolygonCollider2D>();
+                    poly.pathCount = def.Colliders.Length;
+                    for (int i = 0; i < def.Colliders.Length; i++) poly.SetPath(i, def.Colliders[i].Points);
+                    return go;
+                }
+                case PieceKind.Walk:
+                {
+                    // Flat on the ground under every figure, as the key scenes' floor pads are: no sorter, no shadow.
+                    PropPieceDef def = StPetersTavernStreetKit.Def(WalkOf(p).Stem);
+                    var go = new GameObject(name);
+                    var sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = def.Sprites[0];
+                    sr.sortingOrder = HiddenHarbours.Core.SortingBands.DecorFloor;
+                    return go;
+                }
                 default:
                     throw new InvalidOperationException($"{p.Name} stands an existing prefab; nothing to build.");
             }
+        }
+
+        /// <summary>A kit plant: the island shrubs' lit material (it draws the player through it), a sorter at its
+        /// foot and, when its Def says so, the shrubs' shadow.</summary>
+        static void Foliage(GameObject go, Sprite sprite, bool casts)
+        {
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(StPetersWoodsPlanter.LitShrubMaterialPath)
+                                ?? throw new InvalidOperationException("no " + StPetersWoodsPlanter.LitShrubMaterialPath);
+            go.AddComponent<YSortSprite>();
+            if (casts) go.AddComponent<SpriteShadow>();
+        }
+
+        /// <summary>True when a hedge prefab holds exactly the piece's cells, in order.</summary>
+        static bool HasCells(GameObject prefab, Piece p)
+        {
+            Transform t = prefab.transform;
+            if (t.childCount != p.Parts.Length) return false;
+            for (int i = 0; i < p.Parts.Length; i++)
+                if (t.GetChild(i).name != $"cell_{i}_{p.Parts[i]}") return false;
+            return true;
         }
 
         static GameObject Save(GameObject go, string path)

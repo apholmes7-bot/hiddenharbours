@@ -46,7 +46,7 @@ namespace HiddenHarbours.Art.Editor
 
         public const string DefsFolder = "Assets/_Project/Data/Trees6";
         public const string TreeSetPalettePath = "Assets/_Project/Art/Palette/TreeSet.gpl";
-        public const int TreeSetTones = 25;
+        public const int TreeSetTones = 27;   // 25, and the apple blossom's bl1 and bl2
 
         /// <summary>The sun-caster class every pass-6 sheet must fall under (SunCasterRules.asset).</summary>
         public const string SunCasterClassId = "tree";
@@ -70,6 +70,9 @@ namespace HiddenHarbours.Art.Editor
         /// <summary>The shader that draws a pass-6 tree, and the component that binds its sheets.</summary>
         public const string ShaderName = "HiddenHarbours/TreeStepped";
         public const string ShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursTreeStepped.shader";
+        /// <summary>The one material every planted pass-6 tree shares (<see cref="TreeKit6Plant"/> makes it with the
+        /// shader's defaults the first time a tree is planted).</summary>
+        public const string MaterialPath = "Assets/_Project/Art/Materials/TreeStepped.mat";
 
         /// <summary>The channel whose sheet a renderer draws (and sheds its shadow from): the colour sheet,
         /// imported as four variant sprites with a full-rect mesh (the wind moves whole texels inside the cell). Every
@@ -81,6 +84,9 @@ namespace HiddenHarbours.Art.Editor
         public static readonly string[] RampMaterials = { "none", "folA", "folB", "bark", "twig", "snow" };
         public static readonly string[] RampBands = { "shade", "half", "lit", "key" };
         public static int RampTableWidth => RampMaterials.Length * RampBands.Length;
+        /// <summary>One species' ramp table width: four tones a column it has (<see cref="TreeSpeciesDef.RampColumns"/>;
+        /// the six, or the apple's seven with fruit).</summary>
+        public static int RampTableWidthOf(TreeSpeciesDef def) => def.RampColumns.Length * RampBands.Length;
         public const string RampsSuffix = "_ramps";
 
         public enum Channel { Albedo, Mask, Normal, Form, Snow, Shadow }
@@ -194,7 +200,7 @@ namespace HiddenHarbours.Art.Editor
                 if (wanted != null && !wanted.Contains(stage.Stage)) continue;
                 bytes += (long)stage.RestSheetW * stage.RestSheetH * perTexel * def.Shapes.Length;
             }
-            return bytes + (long)RampTableWidth * def.RampRows.Length * RampBytesPerTexel;
+            return bytes + (long)RampTableWidthOf(def) * def.RampRows.Length * RampBytesPerTexel;
         }
 
         /// <summary>Runtime bytes of one species' sheets as the game holds them (<see cref="ChannelRule.ImportedBytesPerTexel"/>
@@ -209,7 +215,7 @@ namespace HiddenHarbours.Art.Editor
                 if (wanted != null && !wanted.Contains(stage.Stage)) continue;
                 bytes += (long)stage.RestSheetW * stage.RestSheetH * perTexel * def.Shapes.Length;
             }
-            return bytes + (long)RampTableWidth * def.RampRows.Length * RampBytesPerTexel;
+            return bytes + (long)RampTableWidthOf(def) * def.RampRows.Length * RampBytesPerTexel;
         }
 
         /// <summary>The ten species Defs, in id order.</summary>

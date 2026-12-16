@@ -83,7 +83,9 @@
   "e6": "#A8432A",
   "e7": "#C8752E",
   "e8": "#C1A040",
-  "e9": "#917A2C"
+  "e9": "#917A2C",
+  "bl1": "#B98E98",
+  "bl2": "#E0C9D0"
  },
  "paletteExtension": [
   "t0",
@@ -110,7 +112,9 @@
   "e6",
   "e7",
   "e8",
-  "e9"
+  "e9",
+  "bl1",
+  "bl2"
  ],
  "sheet": {
   "layout": "rest",
@@ -147,6 +151,14 @@
    "shape": "full",
    "wind": 1
   },
+  "blossom": {
+   "shape": "full",
+   "wind": 0.9
+  },
+  "fruit": {
+   "shape": "full",
+   "wind": 1
+  },
   "peak": {
    "shape": "full",
    "wind": 1
@@ -159,6 +171,357 @@
  "yearDays": 112,
  "snowWind": 0.5,
  "species": {
+  "AppleTree": {
+   "name": "Apple (old dooryard)",
+   "latin": "Malus domestica",
+   "form": "round",
+   "evergreen": false,
+   "states": [
+    "bare",
+    "leafout",
+    "blossom",
+    "summer",
+    "fruit",
+    "peak",
+    "fall"
+   ],
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ],
+   "defaultState": {
+    "full": "summer",
+    "thin": "leafout",
+    "fall": "fall",
+    "bare": "bare"
+   },
+   "ramps": {
+    "bare": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#241A14",
+      "#382D24"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ]
+    },
+    "leafout": {
+     "folA": [
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D",
+      "#789040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D",
+      "#647E3D"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#57524A",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D",
+      "#789040"
+     ]
+    },
+    "blossom": {
+     "folA": [
+      "#243A2E",
+      "#B98E98",
+      "#E0C9D0",
+      "#E8EEF0"
+     ],
+     "folB": [
+      "#243A2E",
+      "#3A5A29",
+      "#E0C9D0",
+      "#E8EEF0"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#57524A",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#243A2E",
+      "#B98E98",
+      "#E0C9D0",
+      "#E8EEF0"
+     ]
+    },
+    "summer": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#57524A",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ]
+    },
+    "fruit": {
+     "folA": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "folB": [
+      "#13241D",
+      "#243A2E",
+      "#3A5A29",
+      "#647E3D"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#57524A",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#7E2A20",
+      "#A8432A",
+      "#A8432A",
+      "#A8432A"
+     ]
+    },
+    "peak": {
+     "folA": [
+      "#43602A",
+      "#789040",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#43602A",
+      "#789040",
+      "#917A2C"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#57524A",
+      "#6F5942"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#43602A",
+      "#789040",
+      "#917A2C",
+      "#C1A040"
+     ]
+    },
+    "fall": {
+     "folA": [
+      "#43602A",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ],
+     "folB": [
+      "#243A2E",
+      "#43602A",
+      "#917A2C",
+      "#C1A040"
+     ],
+     "bark": [
+      "#13241D",
+      "#241A14",
+      "#241A14",
+      "#382D24"
+     ],
+     "twig": [
+      "#13241D",
+      "#241A14",
+      "#382D24",
+      "#382D24"
+     ],
+     "snow": [
+      "#6E7A80",
+      "#A9C7D4",
+      "#E8EEF0",
+      "#E8EEF0"
+     ],
+     "fruit": [
+      "#43602A",
+      "#917A2C",
+      "#C1A040",
+      "#C1A040"
+     ]
+    }
+   },
+   "rampRows": [
+    "bare",
+    "leafout",
+    "blossom",
+    "summer",
+    "fruit",
+    "peak",
+    "fall"
+   ],
+   "peakVariants": 1,
+   "peakPick": "variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N",
+   "year": [
+    [
+     "bare",
+     0
+    ],
+    [
+     "leafout",
+     12
+    ],
+    [
+     "blossom",
+     18
+    ],
+    [
+     "summer",
+     26
+    ],
+    [
+     "fruit",
+     50
+    ],
+    [
+     "peak",
+     66
+    ],
+    [
+     "fall",
+     74
+    ],
+    [
+     "bare",
+     82
+    ]
+   ],
+   "turnDays": 6,
+   "staggerDays": 4,
+   "materials": [
+    "none",
+    "folA",
+    "folB",
+    "bark",
+    "twig",
+    "snow",
+    "fruit"
+   ]
+  },
   "BalsamFir": {
    "name": "Balsam Fir",
    "latin": "Abies balsamea",
@@ -2340,6 +2703,34 @@
   }
  },
  "trees": {
+  "AppleTree/mature": {
+   "species": "AppleTree",
+   "stage": "mature",
+   "metres": 4.32,
+   "trueMetres": 7.2,
+   "cell": [
+    237,
+    138
+   ],
+   "pivot": [
+    115,
+    133
+   ],
+   "nearFlarePad": 4,
+   "windPad": 10,
+   "trunkAnchor": 0.0362,
+   "sheet": [
+    948,
+    138
+   ],
+   "fitsUnity2048": true,
+   "shapes": [
+    "full",
+    "thin",
+    "fall",
+    "bare"
+   ]
+  },
   "BalsamFir/mature": {
    "species": "BalsamFir",
    "stage": "mature",

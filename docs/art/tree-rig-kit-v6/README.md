@@ -1,7 +1,11 @@
 # Acadian tree rig, pass 6: stepped light, a year of states, the game's own shadow
 
-A proposal beside the live pass. **Nothing in the game reads these files.** Pass 4 (`treeIsoRig4.js`) is what the
-game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three-species proposal and is untouched.
+Beside the live pass. Pass 4 (`treeIsoRig4.js`) is what the island's woods are drawn from and is untouched; pass 5
+(`treeIsoRig5.js`) is the earlier three-species proposal and is untouched. **Pass 6 is used in St Peters:** the game
+bakes its mature sheets (`TreePass6Baker`, into `Assets/_Project/Art/Foliage/Trees6`) and draws them with the stepped
+shader and the season driver (docs/art/tree-pass-6-intake.md). One pass-6 tree stands in the game: the old dooryard
+apple (`AppleTree`, variant 1) on the meadow of the St Peters tavern street, in blossom, leaf, fruit and autumn at
+their dates. The other ten species are baked and planted nowhere yet.
 
     ../rigs/treeIsoRig6.js                       the rig → globalThis.TreeRig6 (plain JS, no imports)
     ../rigs/_treeBake6.js                        the bake harness → globalThis.TREE_BAKE6
@@ -15,12 +19,28 @@ game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three
     audit/                                       the live pass 4, drawn by its own code, for the audit
     SHA256SUMS.txt                               every file above
 
-Species in this pass: **all ten of pass 4's**, all four stages, four variants. RedSpruce, RedMaple and Tamarack were
+Species in this pass: **all ten of pass 4's, and the apple**, all four stages, four variants. RedSpruce, RedMaple and Tamarack were
 built and reviewed first (`proofs/compare.png`); BlackSpruce, BalsamFir, WhitePine, WhiteCedar, WhiteBirch, RedOak and
 TremblingAspen follow the same model (`proofs/compare-7.png`). Rules a species has of its own, beyond colours, year
 and bark grain: the twig form of its bare crown (the five broadleaves, `TWIG_FORM`), the conifer silhouettes (fir and
 black spruce, `SILHOUETTE`; red spruce's looser tiers, `BEND`), three peak colours (maple, birch, oak, aspen) and the
 young oak's winter leaves. An unknown key throws.
+
+**The eleventh species, AppleTree (old dooryard apple, `Malus domestica`), is pass 6's own**: it is not in pass 4 and
+pass 4 is not edited. Its form is drawn by pass 4's own broadleaf builder from a `form4` entry on the pass 6 species,
+lent to `TreeRig4.byKey` in memory only (`lend4`; never to `TreeRig4.SPECIES`, so pass 4's species list, its sheets
+and the game's bake are unchanged). Then `OLD_FORM` makes it old: the crown leans off the short trunk (a whole number
+of px, to alternate sides by variant) and the outer limbs and their leaf masses droop by the square of their reach. Its
+bare crown has its own `TWIG_FORM`: crooked, kinked spurs rising up and out along the limbs (a shoot every 4 px), the
+crown's outline rounded like its summer crown, on darker bark (`APPLE_BARK_BARE`, bare and fallen). 7.2 m true, 9.2 m
+crown, the trunk to the fork 0.28 of its height so a person stands under the outer boughs (which droop no lower than
+0.30 of it): about 2.9 people tall and wider than tall, still the smallest broadleaf. Its crown is 14 to 16 round
+leaf masses in three depths (orm4: 
+P 6, one secondary per primary, two hanging, a heart), so each mass is lit on
+top, mid at the side and dark underneath with a dark gap to the next, as the maple's are; its leaves are the birch's
+small grain (2 x 2 clusters and up, in mixed directions), which at its size match the maple's and birch's.
+Its bare twigs are fewer and spread wider (four primaries a mass, three deep), so they do not bunch. It bears: a seventh material, `fruit` (see The year). The other ten species' sheets are byte for byte what they
+were before it was added.
 
 Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4.js` are loaded before
 `treeIsoRig6.js` (the checks, the proof script and the bake harness do this). None of the three is edited.
@@ -304,7 +324,7 @@ stays dark there.
 tone's hue. A warm or neutral sky colour brings its hue too; a blue one brings none (`SKY_TINT` 0), and the band
 multipliers of a blue ambient are neutral. So shade, dawn, overcast and night stay in each tree's own greens and
 browns, darker, never navy or teal. A pale ambient lifts a tone by at most 1.15 (`SKY_LIFT`). The `hue` check fails on
-any tree pixel (snow itself aside) whose blue is at least its green and above its red: ten species, summer, bare and
+any tree pixel (snow itself aside) whose blue is at least its green and above its red: eleven species, summer, bare and
 peak, bare and under 0.8 snow, six skies: 0 of 2,964,306. (With a blue sky colour still bringing 0.2 of its hue, this
 round's first try, the night alone gave 151,666 of 494,051: the deep tone went teal.)
 
@@ -320,8 +340,20 @@ in-between tone where a hard light edge meets a limb's corner. Per species and s
 
 ## The year
 
-States: `bare`, `bud` (red maple only: flower clusters), `leafout`, `summer`, `flush` (spruces, fir and pine: pale
-new growth; the pine's candles), `peak`, `fall`. The cedar has one state (its flush does not read at 1x). Shapes: `bare` → bare; `bud`, `leafout` → thin; `summer`, `flush`, `peak` → full; `fall` → fall.
+States: `bare`, `bud` (red maple only: flower clusters), `leafout`, `blossom` and `fruit` (the apple only), `summer`, `flush` (spruces, fir and pine: pale
+new growth; the pine's candles), `peak`, `fall`. The cedar has one state (its flush does not read at 1x). Shapes: `bare` → bare; `bud`, `leafout` → thin; `summer`, `flush`, `blossom`, `fruit`, `peak` → full; `fall` → fall.
+The apple's `blossom` is pale apple blossom over every mass: the shade step stays leaf green and the lit bands are a
+light cool pink and the master `foam` white (folA with a thin cool rose half step, folB with a green one), so leaf shows
+between the clusters and nothing reads as confetti. Its `fruit` state is the summer greens
+with the `fruit` column red: a few apples (two or three a folA mass, one more on the near half of the crown; 12 to 16 a
+mature tree, held there by the `fruit` check) are drawn into every full sheet as material 6, each a flat 3 x 3 or 2 x 2 cluster in the lower part of its
+mass, at least 5 px apart, and wear their mass's
+leaf ramp in every other state, so they show only when ripe and come and go clump by clump like any colour. No apples
+on the ground: the rig has no clean ground layer for them. Peak runs yellow-green to dull gold over every mass in
+uneven steps; the apple's `fall` shape keeps `fallThin` (0.30) of every mass's leaves (pass 6 only: the other species
+still drop whole masses), so what is left is scattered over the whole crown. Old readers: the six-column ramp table and materials 0 to 5
+are unchanged; the apple's ramp table has a seventh column (28 px wide) and its sidecar and the contract list
+`materials`. The `fruit` check guards it.
 One skeleton serves every shape of a tree, in one cell with one pivot, so nothing moves when the state does.
 
 `TreeRig6.seasonAt(key, day, u)` is the function: `day` is the day of the game's 112-day year (0 = the first day of
@@ -339,6 +371,7 @@ the snow byte, on any shape.
 | White Birch | bare 0 · leafout 12 · summer 20 · peak 64 · fall 72 · bare 80 | 6 days | 4 days |
 | Red Oak | bare 0 · leafout 18 · summer 26 · peak 70 · fall 80 · bare 96 (late to leaf, holds its brown leaves into winter) | 8 days | 5 days |
 | Trembling Aspen | bare 0 · leafout 13 · summer 21 · peak 66 · fall 74 · bare 80 | 5 days | 4 days |
+| Apple (old dooryard) | bare 0 · leafout 12 · blossom 18 · summer 26 · fruit 50 · peak 66 · fall 74 · bare 82 | 6 days | 4 days |
 | Black Spruce | summer 0 · flush 26 · summer 42 | 4 days | 3 days |
 | Balsam Fir | summer 0 · flush 22 · summer 38 | 4 days | 3 days |
 | White Pine | summer 0 · flush 20 · summer 36 | 4 days | 3 days |
@@ -398,22 +431,22 @@ side (straight down and a little east when there is no sun to shear), clipped to
 that side, in the shadow's one flat tone. It follows the flare's own outline, so it is small, irregular and never an
 oval. The `shadow` check fails on a disc, on a shade wider than 1.5 trunk widths, and on a shadow that does not meet
 the trunk. The sidecars' `SHADOW.contact` says the same, and that the game's soft ground-contact pool
-(`SpriteShadow.CastsGroundContact`) is expected off for trees: left on, it would put the disc back. `proofs/shadow.png`: all ten species (broadleaves full and bare) under noon, afternoon and a low sun.
+(`SpriteShadow.CastsGroundContact`) is expected off for trees: left on, it would put the disc back. `proofs/shadow.png`: all eleven species (broadleaves full and bare) under noon, afternoon and a low sun.
 
 ## Memory
 
 `checks/out/budget.txt`. Pass 6 per shape: albedo, mask, normal, form + snow = 17 B/px (13 once the engine colours
 from the ramp table and drops the albedo sheet); pass 4 per season with its own maps 21 B/px.
 
-| Ten species | Pass 4 | Pass 6 | Pass 6 lean |
+| Eleven species (pass 4: its ten) | Pass 4 | Pass 6 | Pass 6 lean |
 |---|---|---|---|
-| mature only (what the game imports today) | 132.87 MB | 105.89 MB | 80.98 MB |
-| all four stages (what the bake writes: 510 sheets and the ramp tables) | 236.87 MB | 183.52 MB | 140.34 MB |
+| mature only (what the game imports today) | 132.87 MB | 110.62 MB | 84.59 MB |
+| all four stages (what the bake writes: 591 sheets and the ramp tables) | 236.87 MB | 192.27 MB | 147.03 MB |
 
 ## Palette
 
 `TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set** (`PALETTE_EXTENSION`), for trees only.
-The master palette is not changed. The tree set is now **25 tones** (it was 36, plus the master `navy` and `stormG` on
+The master palette is not changed. The tree set is now **27 tones** (25, plus the apple's two blossom tones) (it was 36, plus the master `navy` and `stormG` on
 the pale barks). Folding it into the master is for after the night and snow fixes, as decided.
 
 | Tones | What |
@@ -430,7 +463,9 @@ the pale barks). Folding it into the master is for after the night and snow fixe
 | `pg1` `#57524A` `pa2` `#6C7168` | pale bark: warm shade grey, mid grey (birch and aspen; deep `bk2`) |
 | `pb3` `#C0BCAE`, `pa3` `#A9AB99` | birch and aspen bark, lit |
 | `or1` `#6D4321` `or2` `#9B6434` | oak russet |
-| `e5` `#7E2A20` `e6` `#A8432A` `e7` `#C8752E` `e8` `#C1A040` `e9` `#917A2C` | leaf dark red, red, orange, yellow, gold |
+| `e5` `#7E2A20` `e6` `#A8432A` `e7` `#C8752E` `e8` `#C1A040` `e9` `#917A2C` | leaf dark red, red, orange, yellow, gold; `e5` `e6` are also the ripe apples |
+| `bl1` `#B98E98` `bl2` `#E0C9D0` (new, the apple) and master `foam` | apple blossom: a cool rose for the thin half step and a light cool pink, with `foam` for the white. No pink existed; both lie between `foam` and a muted rose, cooler than `e6` so they never read as brick or bark |
+| apple: bark `t0` `tar` `pg1` `bk3` (bare and fallen `t0` `tar` `tar` `bk2`); summer `cb2` `cb3`; peak `tm2` `tm3` `e9` `e8`; fall `tm2` `e9` `e8` | no new tone: the rough grey-brown bark is `pg1` on the turn from `tar` to `bk3`; autumn is yellow-green to dull gold, never maple orange |
 
 Every merge, and what it costs the look (max channel change; luminance change):
 

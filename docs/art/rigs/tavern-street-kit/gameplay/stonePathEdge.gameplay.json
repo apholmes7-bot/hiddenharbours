@@ -1,0 +1,69 @@
+{
+  "schema": "hidden-harbours/tavern-street-piece@1",
+  "generatedBy": "TavernStreet 1.1.0",
+  "family": "stonePathEdge",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "layer": "edge",
+  "sizeMetres": {
+    "along": 8,
+    "across": 4
+  },
+  "notes": "Edge strips in the terrain edge format, 256 x 128 (Terrain/Edges, TerrainEdge256x128): row 0 lies inside the path, the strip runs outward; repeat across, clamp down, binary alpha. Turf: the joints go first and the last loose stones sit in the grass. Dirt: the earth joints run on and the stones thin out into the road. Steps _Lo, base, _Hi match the tile. Every stone is whole: a stone is kept or dropped by its keep rank.",
+  "importHints": {
+    "wrapU": "Repeat",
+    "wrapV": "Clamp",
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "sRGB": true
+  },
+  "castsShadow": false,
+  "lights": [],
+  "colliders": [],
+  "pieces": [
+    {
+      "key": "StonePathTurf_Lo",
+      "file": "StonePathTurf_Lo.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "d521da2e51e2ab75207f2344b7d8c9d2ec5973fd4dc2be21b0d9cb1c8c284fd4"
+    },
+    {
+      "key": "StonePathTurf",
+      "file": "StonePathTurf.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "159d461207c990eff7a4ee3bb9db0a7f506ca4b4efc1a7db663003ce2463c38b"
+    },
+    {
+      "key": "StonePathTurf_Hi",
+      "file": "StonePathTurf_Hi.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "57690b51011c73b1aa12b7f75c1cb799e7094f06671f7bac2143694d24d7277d"
+    },
+    {
+      "key": "StonePathDirt_Lo",
+      "file": "StonePathDirt_Lo.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "80f0bf639dcce53b71f17635335c98fd51d9a0aa9eb5b49142c0be3393437f95"
+    },
+    {
+      "key": "StonePathDirt",
+      "file": "StonePathDirt.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "235b4f780cf2d5eb255884d1d34e7b3d4c5419337423822243c8d2d9138c8c1f"
+    },
+    {
+      "key": "StonePathDirt_Hi",
+      "file": "StonePathDirt_Hi.png",
+      "w": 256,
+      "h": 128,
+      "sha256": "201ed1b73e5542ce58cdbe3ed6da1824962ec71fe27fa3979b286dec9f1c2afa"
+    }
+  ],
+  "derivedFromRigSha256": "0f2fb872001b9a358d38103bb5623f5e25009ff226b3dc92c322abaa2876a363"
+}

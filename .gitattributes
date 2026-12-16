@@ -500,3 +500,21 @@ docs/art/rigs/character/rig10-stow/tools/check.cjs                              
 docs/art/rigs/character/rig10-stow/README.md                                       text eol=lf
 docs/art/rigs/character/rig10-stow/SHA256SUMS.txt                                  text eol=lf
 docs/art/rigs/character/rig10-stow/gameplay/characterIsoRig10.fisher.landStow.gameplay.json text eol=lf linguist-language=json linguist-generated
+# The tavern street kit: its sidecars stamp derivedFromRigSha256 over the rig's bytes and its check compares
+# baked files byte for byte, so its text files stay LF on every checkout. Named by extension, so a png dropped
+# in the folder stays on the *.png LFS rule.
+docs/art/rigs/tavern-street-kit/**/*.js      text eol=lf
+docs/art/rigs/tavern-street-kit/**/*.cjs     text eol=lf
+docs/art/rigs/tavern-street-kit/**/*.json    text eol=lf linguist-language=json linguist-generated
+docs/art/rigs/tavern-street-kit/**/*.md      text eol=lf
+# The tree rig pass 6 kit (docs/art/tree-rig-kit-v6/) ships SHA256SUMS.txt over the rig, its bake harness, its
+# sidecars and the kit's own text files AS WRITTEN, which are LF, and the sidecars and the Data/Trees6 Defs stamp the
+# rig's LF sha256. With core.autocrlf on, an unpinned checkout hashes the CRLF form and every pin misses for line
+# endings alone. Named by file or extension, so the kit's audit and look pngs stay on the *.png LFS rule. (The
+# sidecars in docs/art/rigs/gameplay/trees/ are already LF by the rule above.)
+docs/art/rigs/treeIsoRig6.js                 text eol=lf
+docs/art/rigs/_treeBake6.js                  text eol=lf
+docs/art/rigs/gameplay/trees/treeIsoRig6.*.gameplay.json text eol=lf
+docs/art/tree-rig-kit-v6/**/*.js             text eol=lf
+docs/art/tree-rig-kit-v6/**/*.md             text eol=lf
+docs/art/tree-rig-kit-v6/**/*.txt            text eol=lf

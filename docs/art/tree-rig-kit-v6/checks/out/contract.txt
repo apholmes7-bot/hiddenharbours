@@ -54,6 +54,7 @@ ok    TremblingAspen true height m: 18
 ok    TremblingAspen true crown m: 5
 ok    TremblingAspen true dbh m: 0.35
 ok    TremblingAspen latin: "Populus tremuloides"
+ok    AppleTree is pass 6's own species: not in pass 4's species list (pass 4 and what the game bakes from it are untouched); its form is drawn by pass 4's builder from pass 6's form4, lent by key in memory
 ok    RedSpruce/sapling cell 51x86 pivot 25,77 sway sheet 204x344 fits 2048
 ok    RedSpruce/sapling metres: 2.77
 ok    RedSpruce/young cell 81x152 pivot 41,147 sway sheet 324x608 fits 2048
@@ -134,5 +135,13 @@ ok    TremblingAspen/pole cell 119x176 pivot 58,171 sway sheet 476x704 fits 2048
 ok    TremblingAspen/pole metres: 7.56
 ok    TremblingAspen/mature cell 166x288 pivot 83,283 sway sheet 664x1152 fits 2048
 ok    TremblingAspen/mature metres: 10.8
+ok    AppleTree/sapling cell 65x40 pivot 32,35 sway sheet 260x160 fits 2048
+ok    AppleTree/sapling metres: 0.95
+ok    AppleTree/young cell 111x66 pivot 55,61 sway sheet 444x264 fits 2048
+ok    AppleTree/young metres: 1.94
+ok    AppleTree/pole cell 162x99 pivot 80,94 sway sheet 648x396 fits 2048
+ok    AppleTree/pole metres: 3.02
+ok    AppleTree/mature cell 237x138 pivot 115,133 sway sheet 948x552 fits 2048
+ok    AppleTree/mature metres: 4.32
 ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
 ok    an unknown species key throws (pass 4 drew the default tree)

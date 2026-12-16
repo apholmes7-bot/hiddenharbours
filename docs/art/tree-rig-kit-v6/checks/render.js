@@ -47,7 +47,8 @@ function drawLamp(im, x, y, g) {   // a post, a lit head, and a flat two-step po
 const BARK_BEFORE = '0cf19795';   // the commit the bark sheet's "before" column is drawn from (the loud grain)
 const LAMP = { east: 2, south: 0.4, up: 2.5, range: 7, colour: '#ffb964', intensity: 1.15 };
 const KEYS3 = ['RedSpruce', 'RedMaple', 'Tamarack'], KEYS = R.SPECIES.map(s => s.key);
-const STATE_SHEETS = ['bare', 'leafout', 'summer', 'peak', 'fall', 'snow'];   // the states the stages and variants sheets are drawn in
+const FOREST = KEYS.filter(k => !R.byKey[k].form4);   // the hillsides are woods: pass 4's ten (the dooryard apple stays in the dooryard)
+const STATE_SHEETS = ['bare', 'leafout', 'blossom', 'summer', 'fruit', 'peak', 'fall', 'snow'];   // the states the stages and variants sheets are drawn in
 
 const SHEETS = {
   // each species under dawn, noon, sunset, overcast storm, moonlit night, and night with one warm lamp 2 m east (head
@@ -88,7 +89,7 @@ const SHEETS = {
     const rng = (() => { let a = 20261207; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
     const W = 1600, H = 900, trees = [];
     for (let i = 0; i < 40; i++) { const gx = i % 8, gy = (i / 8) | 0, r = rng();
-      trees.push({ key: KEYS[(rng() * KEYS.length) | 0], stage: r < 0.55 ? 'mature' : r < 0.8 ? 'pole' : r < 0.93 ? 'young' : 'sapling', variant: (rng() * 4) | 0, u: rng(),
+      trees.push({ key: FOREST[(rng() * FOREST.length) | 0], stage: r < 0.55 ? 'mature' : r < 0.8 ? 'pole' : r < 0.93 ? 'young' : 'sapling', variant: (rng() * 4) | 0, u: rng(),
         x: Math.round(100 + gx * 200 + (rng() - 0.5) * 130), y: Math.round(300 + gy * 140 + (rng() - 0.5) * 90) }); }
     trees.sort((a, b) => a.y - b.y);
     const near = trees.filter(t => t.stage === 'mature' && t.key === 'RedSpruce' && t.x > 300 && t.x < 1200 && t.y > 450)[0] || trees[20];
@@ -162,7 +163,7 @@ const SHEETS = {
       const g = groundOf(sky, GROUND), im = L.img(CW, CH, g), l = rig.light(fr, sky, { state: st }), x0 = fr.pivot[0] - CW / 2, y0 = fr.pivot[1] + 4 - CH;
       for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const X = x + x0, Y = y + y0; if (X < 0 || Y < 0 || X >= fr.w || Y >= fr.h || fr.part[Y * fr.w + X] < 0) continue; const s = (Y * fr.w + X) * 4, d = (y * CW + x) * 4; im.rgba[d] = l[s]; im.rgba[d + 1] = l[s + 1]; im.rgba[d + 2] = l[s + 2]; }
       return L.up(im, 3); };
-    const rows = KEYS.map(k => L.row([crop(RB, k, SKIES.noon), crop(R, k, SKIES.noon), crop(RB, k, SKIES.sunset), crop(R, k, SKIES.sunset)], DARK, 6));
+    const rows = FOREST.map(k => L.row([crop(RB, k, SKIES.noon), crop(R, k, SKIES.noon), crop(RB, k, SKIES.sunset), crop(R, k, SKIES.sunset)], DARK, 6));
     out('proofs/bark-before-after', L.stack(rows, DARK), false);
   },
   // THE LIVE PASS (4), drawn by its own code, for the audit
@@ -171,7 +172,7 @@ const SHEETS = {
     const R4 = globalThis.TreeRig4, M4 = globalThis.TreeMaps4, I = (fr, b) => ({ w: fr.v.w, h: fr.v.h, rgba: new Uint8ClampedArray(b) });
     const rest = (k, stage, season, v) => M4.rest(k, { stage, season, variant: v || 0 });
     out('audit/pass4-species-stages-summer', L.stack(R4.SPECIES.map(sp => L.row(R4.STAGE_KEYS.map(st => { const fr = rest(sp.key, st, 'summer'); return I(fr, R4.relight(fr, R4.REF_SKY)); }), GROUND, 6)), GROUND), false);
-    const seas = []; for (const k of KEYS) { for (const s of R4.SEASONS) { const fr = rest(k, 'mature', s); seas.push(I(fr, R4.relight(fr, R4.REF_SKY))); } const fr = rest(k, 'mature', 'winter'); seas.push(I(fr, R4.relight(fr, Object.assign({}, R4.REF_SKY, { snow: 0.8 })))); }
+    const seas = []; for (const k of FOREST) { for (const s of R4.SEASONS) { const fr = rest(k, 'mature', s); seas.push(I(fr, R4.relight(fr, R4.REF_SKY))); } const fr = rest(k, 'mature', 'winter'); seas.push(I(fr, R4.relight(fr, Object.assign({}, R4.REF_SKY, { snow: 0.8 })))); }
     out('audit/pass4-seasons', L.row(seas, GROUND, 6), false);
     const ch = []; for (const k of ['RedSpruce', 'RedMaple']) { const fr = rest(k, 'mature', 'summer'); for (const c of ['unlit', 'lit', 'normal', 'light', 'snow']) ch.push(I(fr, M4.view(fr, c, R4.REF_SKY))); }
     out('audit/pass4-channels', L.row(ch, DARK, 6), false);

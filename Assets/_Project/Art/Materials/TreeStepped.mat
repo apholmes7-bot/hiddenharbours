@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TreeStepped
+  m_Shader: {fileID: 4800000, guid: d4e836ff0e0b4dcf89200f7125cc094a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TreeFormTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TreeNormalTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TreeRampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaClip: 0.01
+    - _BendY: 0.2
+    - _GustScale: 0.2
+    - _GustStrength: 0.6
+    - _HHReflectLit: 0
+    - _IdleSway: 0.02
+    - _PhaseScale: 0.12
+    - _PixelsPerUnit: 32
+    - _SwayAmount: 0.12
+    - _SwaySpeed: 1.1
+    - _TreeInterimSway: 0
+    - _TreeLampHeadM: 2.4
+    - _TreeLampSurvive: 1
+    - _TreeSkyDay: 0.6
+    - _TreeSkyNight: 0.2
+    - _TreeSkyRise: 0.3
+    - _TreeStepped: 0
+    - _TreeWindFlutterPx: 1
+    - _TreeWindFreq: 0.3
+    - _TreeWindGustPx: 2
+    - _TreeWindIdlePx: 0.6
+    - _TreeWindLeanPx: 2
+    - _TreeWindTickHz: 6
+    - _TrunkAnchor: 0.1
+    - _WindLean: 0.35
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _HHReflectOrigin: {r: 0, g: 0, b: 0, a: 0}
+    - _SpriteRootWS: {r: 0, g: 0, b: 0, a: 0}
+    - _TreeCell: {r: 0, g: 0, b: 1, a: 1}
+    - _TreeRamp: {r: 0, g: 0, b: 1, a: 1}
+    - _TreeSheet: {r: 0, g: 1, b: 0.5, a: 0}
+    - _TreeSize: {r: 1, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
