@@ -4,20 +4,20 @@
    picture and casts its shadow). Coordinates are cell corners from the top left, +x right, +y down. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0', PPU = 32, ELEVATION = 40;
+  const VERSION = '1.1.0', PPU = 32, ELEVATION = 40;
   const UP = PPU * Math.cos(ELEVATION * Math.PI / 180);     // 24.51 px per metre of height
   const NORTH = PPU * Math.sin(ELEVATION * Math.PI / 180);  // 20.57 px per metre of depth
 
   /* ---------------------------------------------------------------- tones, by material (3 to 5 each) */
   const MATERIALS = {
     // grey-brown beach stone with a few red island sandstones among them
-    stone: { s1: '#6c5a43', s2: '#7a6749', s3: '#887453', s4: '#96815d', red: '#82603f' },
+    stone: { s1: '#715840', s2: '#7f654a', s3: '#8d7253', s4: '#9b7f5c', red: '#875e3e' },
     // the joints: packed earth, the island's red-brown dirt
-    joint: { earth: '#5f4632', worn: '#715339' },
+    joint: { earth: '#654837', worn: '#74523a' },
     // turf in the joints
     turf: { mid: '#485d2f', tip: '#53683e' },
     // hedge leaves (the island's shrub greens, one step warmer)
-    hedge: { hollow: '#1a2b25', deep: '#263b2f', mid: '#355238', light: '#4c6a40', tip: '#6c8150' },
+    hedge: { hollow: '#18241f', deep: '#233629', mid: '#314a33', light: '#4a663f', tip: '#71824f' },
     // apple tree
     leaf: { hollow: '#20342a', deep: '#2d4832', mid: '#416338', light: '#5c7d45', tip: '#7f9256' },
     bark: { dark: '#352b25', mid: '#4d4036' },
@@ -31,8 +31,8 @@
     bedleaf: { deep: '#24392b', mid: '#365436', light: '#4e6d40' },
     soil: { dark: '#3f2f26', mid: '#563f30' },
     // the outbuilding
-    shingle: { dark: '#4a4440', mid: '#5f5852', light: '#736b63', pale: '#857c71' },
-    wall: { seam: '#4f4841', dark: '#625a51', mid: '#746b60', light: '#867c6f' },
+    shingle: { dark: '#544d47', mid: '#5f5852', light: '#6a625a', pale: '#746b62' },
+    wall: { seam: '#5d554c', dark: '#675f55', mid: '#72695e', light: '#7e7468' },
     trim: { dark: '#7d7a6e', light: '#a19d8c' },
     door: { seam: '#3e3128', plank: '#5b4636', worn: '#6d5643' },
     iron: { dark: '#2b2c2e', mid: '#45474a' },
@@ -71,7 +71,7 @@
   // A pixel no same-tone 4-neighbour touches takes its neighbours' commonest tone (transparent counts as a tone).
   // `wrap` treats the grid as a torus (ground tiles). Runs until nothing is left alone, then breaks 2 x 2 checks.
   function despeckle(G, wrap, keep) {
-    const get = wrap ? atWrap : at;
+    const get = wrap === 'x' ? (g, x, y) => (y < 0 || y >= g.h) ? null : g.k[y * g.w + mod(x, g.w)] : wrap ? atWrap : at;
     for (let pass = 0; pass < 12; pass++) {
       let changed = 0;
       for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
@@ -89,7 +89,7 @@
       for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
         if (!wrap && (x + 1 >= G.w || y + 1 >= G.h)) continue;
         const a = get(G, x, y), b = get(G, x + 1, y), c = get(G, x, y + 1), d = get(G, x + 1, y + 1);
-        if (a !== b && a === d && b === c) { G.k[mod(y, G.h) * G.w + mod(x + 1, G.w)] = a; changed++; }
+        if (a !== b && a === d && b === c && (wrap !== 'x' || y + 1 < G.h)) { G.k[mod(y, G.h) * G.w + mod(x + 1, G.w)] = a; changed++; }
       }
       if (!changed) return;
     }
@@ -113,9 +113,19 @@
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const off = (j & 1) ? 0.5 : 0;
       const jx = (u01(seed, i, j, 1) - 0.5) * 0.5, jy = (u01(seed, i, j, 2) - 0.5) * 0.45;
-      const size = 0.62 + u01(seed, i, j, 3) * 0.52;
+      const size = 0.74 + u01(seed, i, j, 3) * 0.36;
       st.push({ id: st.length, x: (i + off + jx) * sx, y: (j + 0.5 + jy) * sy, r: size, tone: u01(seed, i, j, 4), lostRoll: u01(seed, i, j, 5),
         keep: u01(seed, i, j, 6), lobe: [u01(seed, i, j, 8), u01(seed, i, j, 9), u01(seed, i, j, 10)] });
+    }
+    // tones, stratified: the stones alternate between a darker pair of greys and a lighter pair (a quarter of
+    // them swap), so every few stones hold both and no patch of the tile runs darker than another; a patch
+    // that did would show the repeat. A red island stone now and then stands in for a darker grey.
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const s = st[j * cols + i];
+      let light = ((i + (j >> 1)) & 1) === 1;
+      if (u01(seed, i, j, 21) < 0.25) light = !light;
+      const r = u01(seed, i, j, 22);
+      s.tk = light ? (r < 0.5 ? 'stone.s3' : 'stone.s4') : (r < 0.16 ? 'stone.red' : r < 0.5 ? 'stone.s1' : 'stone.s2');
     }
     return { st, sx, sy };
   }
@@ -152,18 +162,17 @@
       // wear: a broad trodden band plus patches (both wrap with the tile)
       const wear = vnoise(x, y, 32, 8, 8, seed + 11) * 0.5 + vnoise(x, y, 16, 16, 16, seed + 12) * 0.5;
       const green = vnoise(x, y, 32, 8, 8, seed + 21) * 0.4 + vnoise(x, y, 8, 32, 32, seed + 22) * 0.6;
-      const lost = s.lostRoll < P.lost * (0.4 + wear * 1.4);
+      const lost = s.lostRoll < P.lost * (0.85 + wear * 0.3);   // evenly: a broad worn patch would show as the tile repeats
       const loose = vnoise(x, y, 8, 32, 32, seed + 31);
-      const rim = 0.74 + 0.10 * (1 - loose) - 0.05 * P.wide * wear;
-      const isStone = !lost && F.d1s[i] < rim && F.gaps[i] > 0.08 + 0.30 * loose * loose + 0.06 * P.wide * wear;
+      const rim = 0.74 + 0.10 * (1 - loose) - 0.02 * P.wide;
+      const isStone = !lost && F.d1s[i] < rim && F.gaps[i] > 0.08 + 0.30 * loose * loose + 0.03 * P.wide;
       if (isStone) {
-        const t = s.tone;
-        G.k[i] = t < 0.08 ? 'stone.red' : t < 0.30 ? 'stone.s1' : t < 0.58 ? 'stone.s2' : t < 0.84 ? 'stone.s3' : 'stone.s4';
+        G.k[i] = s.tk;
         keep[i] = 64 + Math.floor(s.keep * 191);
       } else {
         const open = lost || F.d1s[i] > 0.86 || F.gaps[i] > 0.30;
         const turf = open && green > 1 - P.turf + (lost ? 0.10 : 0);
-        G.k[i] = turf ? (green > 1 - P.turf * 0.55 ? 'turf.tip' : 'turf.mid') : (open && wear > 0.55 ? 'joint.worn' : 'joint.earth');
+        G.k[i] = turf ? (green > 1 - P.turf * 0.55 ? 'turf.tip' : 'turf.mid') : (open && vnoise(x, y, 8, 32, 32, seed + 13) > 0.5 ? 'joint.worn' : 'joint.earth');
         keep[i] = turf ? 8 : 24 + Math.floor(wear * 24);
       }
     }
@@ -173,7 +182,26 @@
       if (!G.k[i].startsWith('stone')) keep[i] = Math.min(keep[i], 48);
       else keep[i] = 64 + Math.floor(F.st[F.own[i]].keep * 191);
     }
-    return { G, keep };
+    return { G, keep, F };
+  }
+  /* The path's edge strips, 256 x 128 like the terrain's other edges (Terrain/Edges): row 0 lies inside the
+     path, the bottom row outside it; across the strip whole stones drop out by their keep rank, so the edge
+     is a line of loose stones, never a cut one. Into turf the joints go first (the grass shows between the
+     last stones); into the dirt road the earth joints run on further and the stones thin out in the dirt.
+     Wraps across, clamped down, binary alpha. */
+  function pathEdge(step, kind) {
+    const { G, keep, F } = pathTile(step), W = PATH.size, H = 128, seed = PATH.seed;
+    const ys = new Float64Array(F.st.length), n = new Float64Array(F.st.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (G.k[i].startsWith('stone')) { ys[F.own[i]] += y; n[F.own[i]]++; } }
+    const T = (y, x) => (y - 10) / 56 + 0.18 * (vnoise(x, 0, 32, 8, 0, seed + 41) - 0.5) + 0.08 * (vnoise(x, 0, 8, 32, 0, seed + 42) - 0.5);
+    const E = grid(W, H), lim = kind === 'Turf' ? 0.19 : 0.52;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, k = G.k[i];
+      if (k.startsWith('stone')) { const s = F.st[F.own[i]]; if (keep[i] / 255 > T(ys[s.id] / n[s.id], mod(Math.round(s.x), W))) E.k[i] = k; }
+      else if (T(y, x) < lim) E.k[i] = kind === 'Dirt' && k.startsWith('turf') ? 'joint.earth' : k;
+    }
+    despeckle(E, 'x');
+    return E;
   }
 
   /* ================================================================ raised pieces: clumps seen by a ray
@@ -219,7 +247,7 @@
       const L = lobes[li];
       let tone = L.tone;
       if (L.speck) { // leaf clusters: irregular cells about 5 x 4 px fixed to the lobe on screen, one step up or down
-        const u = (i % W) - L.su, v = Math.floor(i / W) - L.sv, cw = 5, ch = 4;
+        const u = (i % W) - L.su, v = Math.floor(i / W) - L.sv, cw = L.cell ? L.cell[0] : 5, ch = L.cell ? L.cell[1] : 4;
         const gi = Math.floor(u / cw), gj = Math.floor(v / ch);
         let best = 1e9, pick = 0;
         for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
@@ -231,6 +259,11 @@
         if (L.bloom && pick > 1 - L.bloom) tone = pick > 1 - L.bloom * 0.45 ? 'blossom.white' : 'blossom.pink';
         else if (pick < L.speck[0]) tone = L.ramp[Math.max(1, step - 1)];
         else if (pick > 1 - L.speck[1]) tone = L.ramp[Math.min(L.ramp.length - 1, step + 1)];
+      }
+      if (L.cap) { // a cluster's own growth: the upturned leaves a step younger, the underside a step older
+        const nz = (R.hz[i] - L.z) / L.rz, step = L.ramp.indexOf(tone);
+        if (nz > L.cap[0]) tone = L.ramp[Math.min(L.ramp.length - 1, step + 1)];
+        else if (nz < L.cap[1]) tone = L.ramp[Math.max(1, step - 1)];
       }
       G.k[i] = tone;
     }
@@ -254,78 +287,112 @@
     return { G: N, px: px - x0, py: py - y0 };
   }
 
-  /* ================================================================ 2. rounded hedge and shrub row
+  /* ================================================================ 2. rounded hedge
      Modular on the world grid: a piece is one cell, 1 m east by 1.556 m north (32 x 32 px of ground on
-     screen). A piece names the sides the hedge leaves by (N, E, S, W). Clumps that sit on a shared side are
-     the SAME set for every piece with that side, so any two pieces that meet draw the same leaves across
-     the join; each piece keeps only the leaves whose visible point lies in its own cell. The pivot is the
-     centre of the cell's ground, the sort point. Heights: 1.0 m and 0.5 m. */
+     screen). A piece names the sides the hedge leaves by (N, E, S, W). The hedge is a rounded body (a dark
+     core) wrapped in small leaf clusters, 6 to 8 px across like the island's own shrubs, set on a lattice
+     fixed to the world. A cluster's colour is its own step of the leaf ramp: the young growth on the top
+     of the hedge is a step lighter, the old growth at the foot a step darker; the core shows dark through
+     the gaps between clusters. Near a side the hedge leaves by, the clusters come from the join set of that
+     side, so two pieces that meet draw the same leaves across the join; away from the sides they come from
+     the piece's own variant, whose top also rises and falls a little. Each piece keeps only the leaves
+     whose visible point lies in its own cell. The pivot is the centre of the cell's ground. */
   const CELL_X = 1, CELL_Y = 1 / SIN;                 // metres east and north of one 32 x 32 ground cell
   // A run's two joins each come in two sets, 0 and 1: run A joins (0, 0), B (0, 1), C (1, 0), D (1, 1), listed
-  // as (W, E) or (S, N). Ends, corners and shrubs always join with set 0. A placer picks a set for every join
-  // between two runs and takes the run piece that has it, so the leaves across a join never repeat in step.
+  // as (W, E) or (S, N). Ends and corners always join with set 0. A placer picks a set for every join between
+  // two runs and takes the run piece that has it, so the leaves across a join never repeat in step.
   const JOIN_SETS = { A: [0, 0], B: [0, 1], C: [1, 0], D: [1, 1] };
-  const HEDGE = { seed: 9157, thick: 0.78, ramp: ['hedge.hollow', 'hedge.deep', 'hedge.mid', 'hedge.light', 'hedge.tip'] };
+  const HEDGE = { seed: 9157, ramp: ['hedge.hollow', 'hedge.deep', 'hedge.mid', 'hedge.light', 'hedge.tip'], band: 0.22, lat: 0.11 };
   const HEDGE_PIECES = {
     RunEW_A: 'EW', RunEW_B: 'EW', RunEW_C: 'EW', RunEW_D: 'EW', RunNS_A: 'NS', RunNS_B: 'NS', RunNS_C: 'NS', RunNS_D: 'NS',
-    EndE: 'W', EndW: 'E', EndN: 'S', EndS: 'N', CornerNE: 'NE', CornerNW: 'NW', CornerSE: 'SE', CornerSW: 'SW', ShrubA: '', ShrubB: ''
+    EndE: 'W', EndW: 'E', EndN: 'S', EndS: 'N', CornerNE: 'NE', CornerNW: 'NW', CornerSE: 'SE', CornerSW: 'SW'
   };
-  function hedgeClump(list, seed, x, y, z, r, H, salt, group) {
-    // one clump = a few lobes round its centre; lumpier at the top
-    const n = 3 + (h32(seed, salt, 1, 0) % 3);
-    const roll = u01(seed, salt, 2, 0);
-    const base = (!String(group).startsWith('c') && roll < 0.30) ? 'hedge.deep' : roll < 0.74 ? 'hedge.mid' : 'hedge.light';
-    for (let k = 0; k < n; k++) {
-      const a = u01(seed, salt, 10 + k, 1) * 6.283, e = (u01(seed, salt, 10 + k, 2) - 0.3) * 1.2;
-      const d = r * (k === 0 ? 0 : 0.45 + 0.25 * u01(seed, salt, 10 + k, 3));
-      const rr = r * (k === 0 ? 0.92 : 0.55 + 0.2 * u01(seed, salt, 10 + k, 4));
-      const zz = Math.min(z + Math.sin(e) * d, H - rr * 0.82);
-      list.push({ x: x + Math.cos(a) * Math.cos(e) * d, y: y + Math.sin(a) * Math.cos(e) * d * 0.8, z: zz, rx: rr, ry: rr * 0.95, rz: rr * 0.9,
-        tone: base, ramp: HEDGE.ramp, speck: [0.12, 0.22], seed: h32(seed, salt, k, 99), hollow: 'hedge.hollow', hollowGap: 0.22, group });
-    }
+  // the hedge body as a signed distance: each arm is a segment from the cell centre out past its side, the
+  // section a box T wide each way and Ht high with a rounded top. `rise` lifts the top away from the sides.
+  function hedgeSdf(arms, T, Ht, rise) {
+    const cx = CELL_X / 2, cy = CELL_Y / 2, over = 0.6;
+    const segs = arms.split('').map(sd => [cx, cy, sd === 'E' ? CELL_X + over : sd === 'W' ? -over : cx, sd === 'N' ? CELL_Y + over : sd === 'S' ? -over : cy]);
+    return (x, y, z) => {
+      let dp = 1e9;
+      for (const [ax, ay, bx, by] of segs) {
+        const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+        dp = Math.min(dp, Math.hypot(x - ax - vx * t, y - ay - vy * t));
+      }
+      const H = Ht * (1 + rise(x, y)), rr = Math.min(T, H) * 0.55;            // rounded top corners
+      const qx = dp - (T - rr), qz = z - (H - rr);
+      const top = (qx > 0 && qz > 0) ? Math.hypot(qx, qz) - rr : Math.max(qx - rr, qz - rr, -z);
+      return Math.max(top, -z);
+    };
   }
-  // the clumps of one straight stretch from a to b (ground metres) at the hedge's height H
-  function hedgeStretch(list, seed, a, b, H, tag, canonical) {
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = -uy, ny = ux;
-    const rows = H > 0.75 ? [[-0.24, 0.20, 0.25], [0.20, 0.22, 0.27], [-0.05, 0.56, 0.30], [0.12, 0.70, 0.28], [-0.18, 0.74, 0.26]]
-                          : [[-0.20, 0.30, 0.21], [0.18, 0.32, 0.22], [-0.02, 0.62, 0.22]];
-    const step = 0.27, n = Math.max(1, Math.round(len / step));
-    for (let k = 0; k < n; k++) for (let r = 0; r < rows.length; r++) {
-      const salt = h32(tag, k, r, 5), f = (k + 0.5) / n;
-      const [lat, zf, rad] = rows[r];
-      const jl = (u01(seed, salt, 1, 1) - 0.5) * 0.10, ja = (u01(seed, salt, 1, 2) - 0.5) * 0.10, jz = (u01(seed, salt, 1, 3) - 0.5) * (zf > 0.5 ? 0.22 : 0.10) * H;
-      const sc = 1;
-      const x = a[0] + ux * (f * len + ja) + nx * (lat * sc + jl), y = a[1] + uy * (f * len + ja) + ny * (lat * sc + jl);
-      hedgeClump(list, seed, x, y, zf * H + jz, rad * sc * (0.85 + 0.3 * u01(seed, salt, 1, 4)), H, salt, canonical ? 'c' + tag + ':' + k + ':' + r : tag + ':' + k + ':' + r);
-    }
-  }
-  function hedgePiece(key, H) {
-    const arms = HEDGE_PIECES[key], seed = HEDGE.seed + (H > 0.75 ? 0 : 500) + h32(key.length, key.charCodeAt(key.length - 1), 3, 3) % 97;
-    const cx = CELL_X / 2, cy = CELL_Y / 2, lobes = [];
-    // the shared sets on each side: centred on the side, 0.30 m long, identical for every piece with that side
-    const sideSeed = HEDGE.seed + (H > 0.75 ? 0 : 500);
+  function hedgePiece(key, Ht) {
+    const arms = HEDGE_PIECES[key], tall = Ht > 0.75, T = tall ? 0.36 : 0.27;
+    const base = HEDGE.seed + (tall ? 0 : 500), variant = h32(base, key.length, key.charCodeAt(key.length - 1), key.charCodeAt(0));
     const sets = key.startsWith('Run') ? JOIN_SETS[key.slice(-1)] : [0, 0];
-    for (const sd of arms) {
-      const tag = sd === 'E' || sd === 'W' ? 1 : 2, local = [];
-      const set = (sd === 'W' || sd === 'S') ? sets[0] : sets[1];
-      hedgeStretch(local, sideSeed, tag === 1 ? [-0.15, cy] : [cx, -0.15], tag === 1 ? [0.15, cy] : [cx, 0.15], H, 7000 + tag * 10 + set, true);
-      const ox = sd === 'E' ? CELL_X : 0, oy = sd === 'N' ? CELL_Y : 0;
-      for (const L of local) lobes.push(Object.assign({}, L, { x: L.x + ox, y: L.y + oy }));
+    const cx = CELL_X / 2, cy = CELL_Y / 2;
+    // which side's band a point is in (and its offset across that side), or null in the body
+    const sideOf = (x, y) => {
+      if (arms.includes('E') && Math.abs(x - CELL_X) < HEDGE.band) return ['E', x - CELL_X, sets[1], 1];
+      if (arms.includes('W') && Math.abs(x) < HEDGE.band) return ['W', x, sets[0], 1];
+      if (arms.includes('N') && Math.abs(y - CELL_Y) < HEDGE.band) return ['N', y - CELL_Y, sets[1], 2];
+      if (arms.includes('S') && Math.abs(y) < HEDGE.band) return ['S', y, sets[0], 2];
+      return null;
+    };
+    // the variant's top rises and falls along the hedge, zero across the join bands
+    const rise = (x, y) => {
+      const sd = sideOf(x, y); if (sd) return 0;
+      const s = arms.includes('E') || arms.includes('W') ? x : y;
+      const fade = Math.min(1, Math.max(0, (Math.min(...['E', 'W', 'N', 'S'].filter(a => arms.includes(a)).map(a => a === 'E' ? CELL_X - x : a === 'W' ? x : a === 'N' ? CELL_Y - y : y)) - HEDGE.band) / 0.15));
+      return fade * 0.10 * (Math.sin(s * 5.1 + u01(variant, 1, 1, 1) * 6.283) * 0.6 + (u01(variant, 1, 1, 2) - 0.5) * 0.8);
+    };
+    const sdf = hedgeSdf(arms, T, Ht, rise), lobes = [];
+    // the core: dark, a little inside the surface, so gaps between clusters read as depth
+    for (const sd of arms) for (let f = 0; f <= 10; f++) {
+      const ex = sd === 'E' ? CELL_X + 0.3 : sd === 'W' ? -0.3 : cx, ey = sd === 'N' ? CELL_Y + 0.3 : sd === 'S' ? -0.3 : cy;
+      const x = cx + (ex - cx) * f / 10, y = cy + (ey - cy) * f / 10;
+      lobes.push({ x, y, z: Ht * 0.42, rx: T - 0.07, ry: T - 0.07, rz: Ht * 0.48, tone: 'hedge.hollow', group: 'core' });
     }
-    // the body: from the centre to each side the hedge leaves by, stopping short of the shared set
-    const reachX = CELL_X / 2 - 0.15, reachY = CELL_Y / 2 - 0.15;
-    const ends = { E: [cx + reachX, cy], W: [cx - reachX, cy], N: [cx, cy + reachY], S: [cx, cy - reachY] };
-    if (!arms.length) { // a lone shrub: one rounded mass a little narrower than the hedge is thick
-      hedgeStretch(lobes, seed, [cx - 0.16, cy], [cx + 0.16, cy], H, 300, false);
-    } else {
-      for (const sd of arms) hedgeStretch(lobes, seed, [cx, cy], ends[sd], H, 100 + 'NESW'.indexOf(sd) * 10, false);
-      if (arms.length === 1) hedgeStretch(lobes, seed, [cx - 0.02, cy], [cx + 0.02, cy], H, 200, false); // the rounded end
-    }
+    // the leaf clusters: a world lattice, kept where it lies on the body's skin
+    const L = HEDGE.lat, nY = Math.round(CELL_Y / L), Ly = CELL_Y / nY, lz = L * 0.9;   // 8 x 12 lattice steps per cell
+    for (let ix = -4; ix <= Math.round(CELL_X / L) + 4; ix++)
+      for (let iy = -4; iy <= nY + 4; iy++)
+        for (let iz = 0; iz <= Math.ceil(Ht * 1.3 / lz); iz++) {
+          // hash key: in a join band, the band's set and the lattice step counted from that side (the same
+          // numbers in both pieces that meet there); in the body, the piece's variant and the lattice index
+          const gx = ix * L, gy = iy * Ly, gz = iz * lz + 0.04;
+          const sd = sideOf(gx, gy);
+          let hs;
+          if (!sd) hs = h32(variant, ix, iy, iz);
+          else if (sd[3] === 1) hs = h32(base + 7010 + sd[2], Math.round(sd[1] / L), iy, iz);
+          else hs = h32(base + 7020 + sd[2], ix, Math.round(sd[1] / Ly), iz);
+          const r = (n) => ((h32(hs, n, 3, 7) >>> 0) / 4294967296);
+          const x = gx + (r(1) - 0.5) * L * 1.1, y = gy + (r(2) - 0.5) * Ly * 1.1, z = gz + (r(3) - 0.5) * lz * 0.9;
+          const d = sdf(x, y, z);
+          if (d < -L * 0.55 || d > L * 0.45) continue;
+          const H = Ht * (1 + rise(x, y));
+          const foot = z < 0.16, topSkin = z > H - 0.16;
+          if (foot && r(4) < 0.35) continue;                     // a broken foot: the core shows dark
+          if (!foot && !topSkin && r(4) < 0.2) continue;         // darker gaps in the face
+          if (topSkin && r(4) < 0.1) continue;
+          const push = 0.09 * r(5) * r(5) + (topSkin && r(6) < 0.3 ? 0.05 + 0.07 * r(10) : 0);   // a loose skin, sprigs above the top
+          const rad = 0.06 + 0.06 * r(7);
+          // the step of the ramp: top growth young (light), foot old (deep)
+          const roll = r(8);
+          let tone = roll < 0.65 ? 'hedge.deep' : 'hedge.mid';
+          if (topSkin) tone = roll < 0.6 ? 'hedge.mid' : 'hedge.light';
+          if (foot) tone = 'hedge.deep';
+          // a cluster is two or three leaf lobes of one colour, so its outline is never a plain ellipse
+          const zc = z + push * (z > H * 0.5 ? 1 : 0.3), nSub = 1 + (h32(hs, 9, 9, 9) % 3);
+          for (let q = 0; q < nSub; q++) {
+            const a = r(20 + q) * 6.283, dd = q ? rad * (0.5 + 0.3 * r(30 + q)) : 0, rr = q ? rad * (0.55 + 0.25 * r(40 + q)) : rad;
+            lobes.push({ x: x + Math.cos(a) * dd, y: y + Math.sin(a) * dd * 0.8, z: zc + (r(50 + q) - 0.3) * dd, rx: rr, ry: rr * 0.95, rz: rr * 0.8, tone, ramp: HEDGE.ramp,
+              cap: [0.72, -0.15], group: 'k' + hs });
+          }
+        }
     // picture: wide enough for the cell and its leaves
     const W = 64, Hp = 96, ox = 16, oy = 80;          // ground (0, 0) of the cell at picture (16, 80)
     const pivotX = ox + 16, pivotY = oy - 16;          // the cell's ground centre
     const Rr = raycast(lobes, W, Hp, ox, oy);
-    const own = (i, L) => {
+    const own = (i) => {
       const X = Rr.hx[i], Y = Rr.hy[i];
       if (arms.includes('E') && X >= CELL_X) return false;
       if (arms.includes('W') && X < 0) return false;
@@ -339,88 +406,140 @@
   }
 
   /* ================================================================ 3. small garden tree (apple)
-     3.3 m high, crown about 2.7 m across on a 1.2 m clear trunk, so a person shows past it. The limbs are
-     chains of small lobes; the crown is leaf clumps set on the limb tips. Four states share one skeleton:
-     summer, blossom, autumn (whole clumps gone, fruit), bare. Pivot = the foot of the trunk. */
-  const TREE = { seed: 6113, height: 3.3, clear: 1.2 };
+     About 3.2 m high with one connected crown about 2.8 m across. The trunk splits low (0.75 m) into three
+     limbs that rise into the crown. The crown is built the way the island's broadleaf trees are: a dozen
+     big leaf masses, each with a scalloped rim of smaller lobes, one flat tone to a mass (upper masses a
+     step younger), a few small gaps where the sky or the ground shows through. Blossom and autumn are the
+     same crown in other colours. The bare tree is the same limbs carrying thin, forked, uneven twigs.
+     Wood is drawn as whole-pixel strokes, four-connected, so a twig one pixel wide never breaks into dots.
+     Pivot = the foot of the trunk. */
+  const TREE = { seed: 6113, split: 0.75, crown: [0, 0.10, 2.32], radii: [1.38, 1.05, 0.82] };
   const TREE_STATES = ['Summer', 'Blossom', 'Autumn', 'Bare'];
-  function limb(list, a, b, r0, r1, tone, group) {
+  function limb(list, a, b, r0, r1, tone, group) { // a chain of small lobes (flower stems)
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.ceil(len / (Math.min(r0, r1) * 0.9)));
     for (let k = 0; k <= n; k++) {
       const f = k / n, r = r0 + (r1 - r0) * f;
       list.push({ x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, z: a[2] + (b[2] - a[2]) * f, rx: r, ry: r, rz: r, tone, group, wood: true });
     }
   }
-  function treeSkeleton() {
-    const s = TREE.seed, wood = [], tips = [];
-    const top = [0.06, 0.04, TREE.clear];
-    limb(wood, [0, 0, 0], [0.0, 0.0, 0.12], 0.15, 0.11, 'bark.mid', 'trunk');
-    limb(wood, [0.0, 0.0, 0.12], top, 0.11, 0.085, 'bark.mid', 'trunk');
-    const nLimb = 6;
-    for (let k = 0; k < nLimb; k++) {
-      const a = (k / nLimb + u01(s, k, 1, 0) * 0.12) * 6.283, rise = 0.55 + u01(s, k, 2, 0) * 0.35, reach = 0.75 + u01(s, k, 3, 0) * 0.45;
-      const base = [top[0], top[1], top[2] - 0.08 + 0.12 * u01(s, k, 4, 0)];
-      const mid = [base[0] + Math.cos(a) * reach * 0.55, base[1] + Math.sin(a) * reach * 0.45, base[2] + rise * 0.6];
-      const end = [base[0] + Math.cos(a) * reach, base[1] + Math.sin(a) * reach * 0.8, base[2] + rise + 0.35 * u01(s, k, 5, 0)];
-      const tone = u01(s, k, 6, 0) < 0.5 ? 'bark.mid' : 'bark.dark';
-      limb(wood, base, mid, 0.07, 0.055, tone, 'limb' + k);
-      limb(wood, mid, end, 0.055, 0.035, tone, 'limb' + k);
-      tips.push({ p: end, k });
-      tips.push({ p: mid, k: k + 10 });
-      for (let t = 0; t < 4; t++) { // forks and twigs, up and out, two steps each
-        const ta = a + (u01(s, k, 20 + t, 0) - 0.5) * 1.8, tl = 0.22 + 0.22 * u01(s, k, 30 + t, 0);
-        const from = t >= 2 ? mid : end;
-        const knee = [from[0] + Math.cos(ta) * tl * 0.5, from[1] + Math.sin(ta) * tl * 0.4, from[2] + 0.10 + 0.08 * u01(s, k, 45 + t, 0)];
-        const to = [from[0] + Math.cos(ta + 0.3) * tl, from[1] + Math.sin(ta + 0.3) * tl * 0.8, from[2] + 0.20 + 0.25 * u01(s, k, 40 + t, 0)];
-        limb(wood, from, knee, 0.035, 0.03, 'bark.dark', 'twig' + k + t);
-        limb(wood, knee, to, 0.03, 0.022, 'bark.dark', 'twig' + k + t);
-        tips.push({ p: to, k: 100 + k * 4 + t });
-        if (t < 2) { const sp = [knee[0] + Math.cos(ta - 0.9) * 0.2, knee[1] + Math.sin(ta - 0.9) * 0.16, knee[2] + 0.16];
-          limb(wood, knee, sp, 0.022, 0.02, 'bark.dark', 'spur' + k + t); tips.push({ p: sp, k: 500 + k * 4 + t }); }
+  // a whole-pixel stroke from a to b (picture px), square brush w wide; w = 1 steps four-connected
+  function stroke(G, a, b, w, tone, onlyEmpty) {
+    const n = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) * 2));
+    let px = null, py = null;
+    const put = (x, y) => {
+      const lo = -Math.floor((w - 1) / 2), hi = Math.ceil((w - 1) / 2);
+      for (let yy = y + lo; yy <= y + hi; yy++) for (let xx = x + lo; xx <= x + hi; xx++) {
+        if (xx < 0 || yy < 0 || xx >= G.w || yy >= G.h) continue;
+        const i = yy * G.w + xx; if (onlyEmpty && G.k[i] !== null && !String(G.k[i]).startsWith('bark')) continue;
+        G.k[i] = tone;
+      }
+    };
+    for (let k = 0; k <= n; k++) {
+      const x = Math.round(a[0] + (b[0] - a[0]) * k / n), y = Math.round(a[1] + (b[1] - a[1]) * k / n);
+      if (px !== null && x !== px && y !== py) put(x, py);
+      if (x !== px || y !== py) put(x, y);
+      px = x; py = y;
+    }
+  }
+  const TREE_PIC = { W: 120, H: 128, ox: 60, oy: 122 };
+  const tp = p => [TREE_PIC.ox + p[0] * PPU, TREE_PIC.oy - (p[1] * SIN + p[2] * COS) * PPU];
+  function treeWood() {
+    const s = TREE.seed, segs = [];          // [a, b, width px, tone, front]
+    const foot = [0, 0, 0], split = [0.03, 0.02, TREE.split];
+    segs.push([foot, [0.02, 0.01, 0.4], 5, 'bark.mid', true], [[0.02, 0.01, 0.4], split, 4, 'bark.mid', true]);
+    const ends = [];
+    const ang = [3.55, 5.95, 1.75];           // west and a little south, east and a little south, north (behind)
+    for (let k = 0; k < 3; k++) {
+      const a = ang[k] + (u01(s, k, 1, 0) - 0.5) * 0.3, reach = 0.50 + 0.16 * u01(s, k, 2, 0);
+      const mid = [split[0] + Math.cos(a) * reach, split[1] + Math.sin(a) * reach * 0.8, 1.55 + 0.25 * u01(s, k, 3, 0)];
+      const a2 = a + (u01(s, k, 4, 0) - 0.5) * 0.5;
+      const end = [mid[0] + Math.cos(a2) * 0.45, mid[1] + Math.sin(a2) * 0.35, mid[2] + 0.55 + 0.2 * u01(s, k, 5, 0)];
+      const front = Math.sin(a) < 0.3;
+      segs.push([split, mid, 3, 'bark.mid', front], [mid, end, 2, 'bark.dark', false]);
+      ends.push({ p: end, a: a2, k }, { p: mid, a: a + 0.9, k: k + 10 });
+    }
+    return { segs, ends };
+  }
+  // twigs for the bare tree: forks of uneven length and angle, each a kinked pair of strokes
+  function treeTwigs(ends) {
+    const s = TREE.seed, segs = [], C = TREE.crown, Rr = TREE.radii;
+    const inside = p => ((p[0] - C[0]) / Rr[0]) ** 2 + ((p[1] - C[1]) / Rr[1]) ** 2 + ((p[2] - C[2]) / Rr[2]) ** 2 < 1.05;
+    function grow(p, yaw, pitch, len, depth, id) {
+      if (depth > 5 || len < 0.06) return;
+      const kink = (u01(s, id, 1, depth) - 0.5) * 0.5;
+      const dir = (yw, pt) => [Math.cos(yw) * Math.cos(pt), Math.sin(yw) * Math.cos(pt) * 0.8, Math.sin(pt)];
+      const d1 = dir(yaw + kink, pitch), d2 = dir(yaw - kink * 0.6, pitch + 0.15);
+      const m = [p[0] + d1[0] * len * 0.5, p[1] + d1[1] * len * 0.5, p[2] + d1[2] * len * 0.5];
+      let e = [m[0] + d2[0] * len * 0.5, m[1] + d2[1] * len * 0.5, m[2] + d2[2] * len * 0.5];
+      if (!inside(e)) { e = [m[0] + d2[0] * len * 0.2, m[1] + d2[1] * len * 0.2, m[2] + d2[2] * len * 0.2]; depth = 9; }
+      segs.push([p, m, 1, 'bark.dark', false], [m, e, 1, 'bark.dark', false]);
+      const forks = u01(s, id, 2, depth) < 0.2 ? 1 : u01(s, id, 3, depth) < 0.12 ? 3 : 2;
+      for (let f = 0; f < forks; f++) {
+        const spread = (0.3 + 0.5 * u01(s, id, 10 + f, depth)) * (f % 2 ? 1 : -1) * (forks === 1 ? 0.3 : 1) + (f === 2 ? 0.9 : 0);
+        const lift = (u01(s, id, 20 + f, depth) - 0.35) * 0.6;
+        grow(f === 2 ? m : e, yaw + spread, Math.max(-0.2, Math.min(1.3, pitch + lift)), len * (0.58 + 0.28 * u01(s, id, 30 + f, depth)), depth + 1, h32(id, f, depth, 77) % 100000);
       }
     }
-    limb(wood, top, [0.0, 0.12, TREE.height - 0.75], 0.06, 0.04, 'bark.mid', 'leader');
-    tips.push({ p: [0.0, 0.12, TREE.height - 0.6], k: 900 });
-    for (let f = 0; f < 6; f++) { // fill the top of the dome round the leader
-      const a = f / 6 * 6.283 + u01(s, f, 70, 0), d = 0.25 + 0.3 * u01(s, f, 71, 0);
-      tips.push({ p: [Math.cos(a) * d, 0.12 + Math.sin(a) * d * 0.8, TREE.height - 0.55 - 0.3 * u01(s, f, 72, 0)], k: 910 + f });
+    for (const t of ends) { grow(t.p, t.a, t.k >= 10 ? 0.35 : 0.75, t.k >= 10 ? 0.36 : 0.42, 0, t.k * 31 + 5);
+      grow(t.p, t.a + 1.3, 0.9, 0.3, 1, t.k * 31 + 6); grow(t.p, t.a - 1.2, 0.5, 0.3, 1, t.k * 31 + 7); }
+    grow([0.05, 0.1, 2.0], 1.4, 1.2, 0.5, 1, 999);       // a leader up the middle
+    return segs;
+  }
+  function crownMasses(state) {
+    const s = TREE.seed, C = TREE.crown, Rr = TREE.radii, lobes = [];
+    const n = 19, golden = Math.PI * (3 - Math.sqrt(5));
+    for (let k = 0; k < n; k++) {
+      const e = -0.45 + 1.35 * (k + 0.5) / n, az = 0.9 + k * golden + u01(s, k, 1, 3) * 0.5;   // elevation -0.45 .. 0.9
+      const ce = Math.cos(Math.asin(Math.max(-1, Math.min(1, e))));
+      const d = 0.56 + 0.26 * u01(s, k, 2, 3);
+      const m = { x: C[0] + Math.cos(az) * ce * Rr[0] * d, y: C[1] + Math.sin(az) * ce * Rr[1] * d, z: C[2] + e * Rr[2] * d, r: 0.36 + 0.12 * u01(s, k, 3, 3) };
+      const roll = u01(s, k, 4, 3) - 0.15 + e * 0.5;   // upper masses a step younger
+      let tone = roll > 0.62 ? 'leaf.light' : roll > 0.12 ? 'leaf.mid' : 'leaf.deep';
+      let ramp = ['leaf.hollow', 'leaf.deep', 'leaf.mid', 'leaf.light', 'leaf.tip'];
+      if (state === 'Autumn') { tone = { 'leaf.light': u01(s, k, 5, 3) < 0.5 ? 'autumn.gold' : 'autumn.ochre', 'leaf.mid': u01(s, k, 5, 3) < 0.55 ? 'autumn.ochre' : 'autumn.rust', 'leaf.deep': u01(s, k, 5, 3) < 0.5 ? 'autumn.olive' : 'autumn.rust' }[tone]; ramp = ['autumn.olive', 'autumn.rust', 'autumn.ochre', 'autumn.gold']; }
+      const common = { tone, ramp, group: 'm' + k, hollow: state === 'Autumn' ? 'autumn.olive' : 'leaf.deep', hollowGap: 0.32 };
+      // leaf cells: the same small clusters as the island's broadleaves, a step up or down inside a mass
+      Object.assign(common, { speck: [0.16, 0.2], cell: [4, 3], seed: h32(s, k, 6, 3) });
+      if (state === 'Blossom') Object.assign(common, { speck: [0.1, 0.1], bloom: e > 0.2 ? 0.42 : 0.28, cell: [5, 4] });
+      lobes.push(Object.assign({ x: m.x, y: m.y, z: m.z, rx: m.r, ry: m.r * 0.92, rz: m.r * 0.82 }, common));
+      for (let q = 0; q < 9; q++) { // the scalloped rim
+        const qa = u01(s, k, 10 + q, 4) * 6.283, qe = (u01(s, k, 30 + q, 4) - 0.35) * 1.6, rr = 0.11 + 0.07 * u01(s, k, 50 + q, 4), dd = m.r * 0.9;
+        lobes.push(Object.assign({ x: m.x + Math.cos(qa) * Math.cos(qe) * dd, y: m.y + Math.sin(qa) * Math.cos(qe) * dd * 0.9, z: m.z + Math.sin(qe) * dd * 0.85, rx: rr, ry: rr, rz: rr * 0.9 }, common));
+      }
+      if (state === 'Autumn' && e < 0.35 && u01(s, k, 7, 3) < 0.8) for (let f = 0; f < 2; f++) // apples on the lower masses' fronts
+        lobes.push({ x: m.x + (u01(s, k, 60 + f, 3) - 0.5) * m.r, y: m.y - m.r * 0.95, z: m.z - 0.12 + (u01(s, k, 70 + f, 3) - 0.5) * 0.25, rx: 0.05, ry: 0.05, rz: 0.05, tone: 'fruit.red', group: 'f' + k + f });
     }
-    return { wood, tips };
+    return lobes;
   }
   function treePiece(state) {
-    const s = TREE.seed, { wood, tips } = treeSkeleton(), lobes = wood.slice();
-    const ramps = {
-      Summer: ['leaf.hollow', 'leaf.deep', 'leaf.mid', 'leaf.light', 'leaf.tip'],
-      Autumn: ['leaf.hollow', 'autumn.olive', 'autumn.rust', 'autumn.ochre', 'autumn.gold']
-    };
-    if (state !== 'Bare') {
-      for (const t of tips) {
-        const n = 1;
-        for (let c = 0; c < n; c++) {
-          const salt = t.k * 7 + c;
-          if (state === 'Autumn' && u01(s, salt, 77, 0) < 0.34) continue;   // a third of the clumps have fallen, whole
-          const r = (t.k >= 100 ? 0.21 : t.k >= 10 ? 0.22 : 0.29) * (0.85 + 0.3 * u01(s, salt, 1, 1));
-          const p = [t.p[0] + (u01(s, salt, 2, 1) - 0.5) * 0.25, t.p[1] + (u01(s, salt, 3, 1) - 0.5) * 0.2, Math.min(TREE.height - r * 0.85, t.p[2] + 0.08 + (u01(s, salt, 4, 1) - 0.5) * 0.2)];
-          const roll = u01(s, salt, 5, 1);
-          let base, ramp = ramps[state];
-          if (state === 'Blossom') { base = roll < 0.5 ? 'leaf.mid' : 'leaf.light'; ramp = ramps.Summer; }
-          else if (state === 'Autumn') base = roll < 0.25 ? 'autumn.olive' : roll < 0.6 ? 'autumn.ochre' : 'autumn.rust';
-          else base = roll < 0.3 ? 'leaf.deep' : roll < 0.75 ? 'leaf.mid' : 'leaf.light';
-          const m = 3 + (h32(s, salt, 6, 1) % 3);
-          for (let q = 0; q < m; q++) {
-            const a = u01(s, salt, 10 + q, 2) * 6.283, e = (u01(s, salt, 10 + q, 3) - 0.3) * 1.2, d = q === 0 ? 0 : r * (0.45 + 0.25 * u01(s, salt, 10 + q, 4));
-            const rr = r * (q === 0 ? 0.9 : 0.55 + 0.2 * u01(s, salt, 10 + q, 5));
-            lobes.push({ x: p[0] + Math.cos(a) * Math.cos(e) * d, y: p[1] + Math.sin(a) * Math.cos(e) * d * 0.8, z: p[2] + Math.sin(e) * d, rx: rr, ry: rr * 0.95, rz: rr * 0.88,
-              tone: base, ramp, speck: [0.10, 0.22], bloom: state === 'Blossom' ? 0.42 : 0, seed: h32(s, salt, q, 9), hollow: 'leaf.hollow', hollowGap: 0.45, group: 'c' + salt });
-          }
-          if (state === 'Autumn' && u01(s, salt, 8, 1) < 0.6) // apples hanging under the clump
-            for (let f = 0; f < 2; f++) lobes.push({ x: p[0] + (u01(s, salt, 50 + f, 1) - 0.5) * r * 1.4, y: p[1] - r * 0.55, z: p[2] - r * 0.45 + (u01(s, salt, 60 + f, 1) - 0.5) * 0.15, rx: 0.045, ry: 0.045, rz: 0.045, tone: 'fruit.red', group: 'f' + salt + f });
+    const { W, H, ox, oy } = TREE_PIC, s = TREE.seed;
+    const wood = treeWood();
+    let G;
+    if (state === 'Bare') {
+      G = grid(W, H);
+      for (const [a, b, w, tone] of treeTwigs(wood.ends)) stroke(G, tp(a), tp(b), w, tone, false);
+      for (const [a, b, w, tone] of wood.segs) stroke(G, tp(a), tp(b), w, tone, false);
+    } else {
+      const lobes = crownMasses(state), R = raycast(lobes, W, H, ox, oy);
+      G = shadeLobes(lobes, R, W, H, null, ox, oy);
+      // small gaps through the crown, well inside it, the same in every leafy state
+      let made = 0;
+      for (let t = 0; t < 400 && made < 4; t++) {
+        const x = Math.floor(u01(s, t, 1, 8) * W), y = Math.floor(u01(s, t, 2, 8) * H);
+        let ok = true;
+        for (let dy = -5; dy <= 5 && ok; dy++) for (let dx = -6; dx <= 6 && ok; dx++) { const c = at(G, x + dx, y + dy); if (c === null || String(c).startsWith('fruit')) ok = false; }
+        if (!ok) continue;
+        const hw = 2 + (h32(s, t, 3, 8) % 2), sk = (h32(s, t, 4, 8) % 3) - 1;   // a ragged hole about 4 x 3 px
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -hw; dx <= hw; dx++) {
+          if (dy === -1 && (dx < -hw + 1 || dx > hw - 2 + sk)) continue;
+          if (dy === 1 && (dx < -hw + 1 + Math.max(0, sk) || dx > hw - 1)) continue;
+          G.k[(y + dy) * W + x + dx] = null;
         }
+        made++;
       }
+      // the wood: drawn behind the leaves (and through the gaps); the front limbs below the crown in front
+      for (const [a, b, w, tone, front] of wood.segs) stroke(G, tp(a), tp(b), w, tone, !front);
     }
-    const W = 112, Hp = 120, ox = 56, oy = 112;
-    const R = raycast(lobes, W, Hp, ox, oy);
-    const G = shadeLobes(lobes, R, W, Hp, null, ox, oy);
     despeckle(G, false);
     return crop(G, ox, oy);
   }
@@ -457,14 +576,16 @@
   }
   function lupins(list, seed, cx, cy, w, d, h, salt) {
     leafMound(list, seed, cx, cy, w, d, h * 0.4, salt);
-    const n = Math.max(3, Math.round(w * d / 0.035)), tones = ['lupin.deep', 'lupin.mid', 'lupin.pale'];
+    const n = Math.max(3, Math.round(w * d / 0.045)), tones = ['lupin.deep', 'lupin.mid', 'lupin.pale'];
     for (let k = 0; k < n; k++) {
-      const x = cx + (u01(seed, salt, k, 11) - 0.5) * w * 0.8, y = cy + (u01(seed, salt, k, 12) - 0.5) * d * 0.8, top = h * (0.8 + 0.2 * u01(seed, salt, k, 13));
-      const base = h * 0.4, pick = Math.floor(u01(seed, salt, k, 14) * 3);
-      // a spike: lower florets open (deeper), the tip still in bud (paler); one hue family per spike
-      for (let f = 0; f < 6; f++) {
-        const z = base + (top - base) * (f / 5), r = 0.045 - f * 0.004;
-        list.push({ x, y, z, rx: r, ry: r, rz: 0.05, tone: tones[Math.min(2, Math.max(0, pick + (f > 3 ? 1 : 0) - (f < 2 ? 1 : 0)))], group: 'p' + salt + k });
+      const x = cx + (u01(seed, salt, k, 11) - 0.5) * w * 0.85, y = cy + (u01(seed, salt, k, 12) - 0.5) * d * 0.8, top = h * (0.55 + 0.45 * u01(seed, salt, k, 13));
+      const base = h * 0.38, pick = Math.floor(u01(seed, salt, k, 14) * 3);
+      const lean = (u01(seed, salt, k, 15) - 0.5) * 0.16, bend = (u01(seed, salt, k, 16) - 0.5) * 0.05;   // spikes lean and bow
+      const nf = Math.max(4, Math.ceil((top - base) / 0.045) + 1);   // florets close enough to make one spike
+      // a spike: lower florets open (deeper), the tip still in bud (paler) and thinner; one hue family per spike
+      for (let f = 0; f < nf; f++) {
+        const t = f / (nf - 1), z = base + (top - base) * t, r = 0.044 - t * 0.016;
+        list.push({ x: x + lean * t + bend * t * t, y, z, rx: r, ry: r, rz: 0.045, tone: tones[Math.min(2, Math.max(0, pick + (t > 0.6 ? 1 : 0) - (t < 0.3 ? 1 : 0)))], group: 'p' + salt + k });
       }
     }
   }
@@ -487,6 +608,13 @@
       roses(lobes, s, -0.55, 0.36, 0.9, 0.26, 0.62, 11); roses(lobes, s, 0.5, 0.36, 0.9, 0.26, 0.58, 12);
       lupins(lobes, s, -0.05, 0.30, 0.6, 0.24, 0.95, 13); lupins(lobes, s, 0.82, 0.30, 0.34, 0.22, 0.85, 14); lupins(lobes, s, -0.85, 0.30, 0.25, 0.2, 0.9, 17);
       daisies(lobes, s, -0.5, 0.15, 0.95, 0.24, 0.45, 15); daisies(lobes, s, 0.48, 0.15, 0.95, 0.24, 0.45, 16);
+      // leaves spilling over the front edge, so the soil shows only here and there
+      for (let k = 0; k < 26; k++) {
+        if (u01(s, k, 90, 1) < 0.25) continue;
+        const x = -0.98 + k * 0.078 + (u01(s, k, 91, 1) - 0.5) * 0.05, r = 0.065 + 0.04 * u01(s, k, 92, 1), roll = u01(s, k, 93, 1);
+        lobes.push({ x, y: 0.03 + 0.05 * u01(s, k, 94, 1), z: 0.04 + 0.05 * u01(s, k, 95, 1), rx: r, ry: r, rz: r * 0.8, tone: roll < 0.5 ? 'bedleaf.deep' : 'bedleaf.mid',
+          ramp: LEAF_RAMP, speck: [0.15, 0.15], seed: h32(s, k, 96, 1), hollow: 'bedleaf.deep', hollowGap: 0.12, group: 'e' + k });
+      }
     }
     const R = raycast(lobes, W, Hp, ox, oy);
     const G = shadeLobes(lobes, R, W, Hp, null, ox, oy);
@@ -516,19 +644,21 @@
     const G = grid(W, H), x0 = ov, base = H - 1;                                                 // base: the ground row
     const set = (x, y, k) => { if (x >= 0 && y >= 0 && x < W && y < H) G.k[y * W + x] = k; };
     const wallTop = base - wallH + 1;
-    // walls: shingle courses 5 px high (a seam row and four of face), shingles 6 to 11 px wide, staggered;
-    // only every other joint opens a seam, so the courses read as long rows, not blocks
-    for (let row = 0; wallTop + row * 5 <= base; row++) {
-      let x = x0 - ((row * 4) % 9), n = 0;
+    // walls: small shingles, courses 4 px high (three of face over a butt line), 3 to 6 px wide, staggered;
+    // a shingle is told from its neighbour by its own grey more than by a seam, and a butt line runs on
+    // under most of a course but breaks where a shingle hangs a pixel lower, so they never read as brick
+    for (let row = 0; wallTop + row * 4 <= base; row++) {
+      let x = x0 - ((row * 3) % 5), n = 0, last = null;
       while (x < x0 + wallW) {
-        const w = 6 + (h32(s, row, n, 1) % 6), r = u01(s, row, n, 2), seam = h32(s, row, n, 3) % 2 === 0;
-        const tone = r < 0.18 ? 'wall.dark' : r < 0.80 ? 'wall.mid' : 'wall.light';
-        for (let yy = 0; yy < 5; yy++) for (let xx = 0; xx < w; xx++) {
-          const X = x + xx, Y = wallTop + row * 5 + yy;
+        const w = 3 + (h32(s, row, n, 1) % 4), r = u01(s, row, n, 2), long = h32(s, row, n, 3) % 4 === 0;
+        let tone = r < 0.22 ? 'wall.dark' : r < 0.74 ? 'wall.mid' : 'wall.light';
+        if (tone === last) tone = tone === 'wall.mid' ? (r < 0.5 ? 'wall.dark' : 'wall.light') : 'wall.mid';
+        for (let yy = 0; yy < 4; yy++) for (let xx = 0; xx < w; xx++) {
+          const X = x + xx, Y = wallTop + row * 4 + yy;
           if (X < x0 || X >= x0 + wallW || Y > base) continue;
-          set(X, Y, yy === 4 ? 'wall.seam' : (seam && xx === w - 1 && yy >= 1) ? 'wall.seam' : tone);
+          set(X, Y, yy === 3 && !long ? 'wall.seam' : tone);
         }
-        x += w; n++;
+        last = tone; x += w; n++;
       }
     }
     // sill stones along the foot, 4 px
@@ -557,7 +687,7 @@
       let x = -((course * 5) % 9), n = 0;
       while (x < W) {
         const w = 6 + (h32(s, 500 + course, n, 1) % 5), r = u01(s, 500 + course, n, 2);
-        const tone = r < 0.12 ? 'shingle.dark' : r < 0.66 ? 'shingle.mid' : r < 0.94 ? 'shingle.light' : 'shingle.pale';
+        const tone = r < 0.08 ? 'shingle.dark' : r < 0.62 ? 'shingle.mid' : r < 0.96 ? 'shingle.light' : 'shingle.pale';
         for (let xx = 0; xx < w; xx++) { const X = x + xx; if (X < 0 || X >= W) continue;
           set(X, y, inC === 0 ? 'shingle.dark' : (xx === w - 1 && inC > 1 && (n % 2 === 0)) ? 'shingle.dark' : tone); }
         x += w; n++;
@@ -581,12 +711,18 @@
   /* ---------------------------------------------------------------- render entry points */
   const HEDGE_KEYS = [];
   for (const h of ['Hedge100', 'Hedge50']) for (const k of Object.keys(HEDGE_PIECES)) HEDGE_KEYS.push(h + '_' + k);
-  const KEYS = ['StonePath_Lo', 'StonePath', 'StonePath_Hi'].concat(HEDGE_KEYS, TREE_STATES.map(t => 'AppleTree_' + t), FLOWER_KEYS, ['Smokehouse']);
+  const EDGE_KEYS = [];
+  for (const k of ['Turf', 'Dirt']) for (const st of ['_Lo', '', '_Hi']) EDGE_KEYS.push('StonePath' + k + st);
+  const KEYS = ['StonePath_Lo', 'StonePath', 'StonePath_Hi'].concat(EDGE_KEYS, HEDGE_KEYS, TREE_STATES.map(t => 'AppleTree_' + t), FLOWER_KEYS, ['Smokehouse']);
   const cache = new Map();
   function build(key) {
     if (cache.has(key)) return cache.get(key);
     let out;
-    if (key.startsWith('StonePath')) {
+    if (EDGE_KEYS.includes(key)) {
+      const kind = key.includes('Turf') ? 'Turf' : 'Dirt', step = key.endsWith('_Lo') ? 'Lo' : key.endsWith('_Hi') ? 'Hi' : 'Base';
+      const E = pathEdge(step, kind);
+      out = { w: E.w, h: E.h, rgba: toRGBA(E), tones: E.k.slice(), kind: 'edge' };
+    } else if (key.startsWith('StonePath')) {
       const step = key.endsWith('_Lo') ? 'Lo' : key.endsWith('_Hi') ? 'Hi' : 'Base';
       const { G, keep } = pathTile(step);
       out = { w: G.w, h: G.h, rgba: toRGBA(G), keep, tones: G.k.slice(), kind: 'ground' };
