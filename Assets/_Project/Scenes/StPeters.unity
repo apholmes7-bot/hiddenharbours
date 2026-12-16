@@ -60310,7 +60310,7 @@ MonoBehaviour:
   - {x: -21.5, y: 35.38}
   - {x: 4, y: 11}
   - {x: 76.73723, y: 26.12861}
-  - {x: -59.5, y: -3}
+  - {x: -57.916695, y: -0.09523977}
   - {x: 183.5, y: 4.392827}
   - {x: 207, y: 4.752202}
   - {x: -7.25, y: 4.6375}
@@ -60329,11 +60329,9 @@ MonoBehaviour:
   - slip_head
   - wharf_head
   - lane_tavern
-  _viaStart: 000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000001000000010000000
-  _viaCount: 0000000000000000000000000000000000000000000000000000000000000000000000000a000000060000000000000003000000
+  _viaStart: 00000000000000000000000000000000000000000000000000000000000000000000000000000000080000000e0000000e000000
+  _viaCount: 00000000000000000000000000000000000000000000000000000000000000000000000008000000060000000000000003000000
   _via:
-  - {x: -59.41598, y: -0.059543364}
-  - {x: -58, y: -0.1}
   - {x: -54.5, y: 0.1}
   - {x: -51, y: 0.3}
   - {x: -47.5, y: 0.4}
@@ -89372,11 +89370,11 @@ MonoBehaviour:
     LaneNodeName: lane_post_office
     Why: "the post office's own doorstep \u2014 where you hand in the day's mail"
   - Id: station.st_peters.flats_head
-    Position: {x: -59.5, y: -3}
+    Position: {x: -57.916695, y: -0.09523977}
     StandHeadingDegrees: 270
     Interior: {fileID: 0}
     LaneNodeName: flats_head
-    Why: "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a man who digs for a living stands, looking west out over the bar (moved off the grass 2026-12-15)"
+    Why: "the bar head, where the bar-head road meets the sand - the landing the creek boat and the quad cross from, and the end of the lane west (on the road since 2026-12-15)"
   - Id: station.st_peters.flats_lookout
     Position: {x: -56.538277, y: -2.5223026}
     StandHeadingDegrees: 270
@@ -89571,6 +89569,12 @@ MonoBehaviour:
     InsideWay:
     - {x: -7.25, y: 8.6375}
     - {x: -10.22, y: 8.6375}
+  - Id: station.st_peters.flats_dig
+    Position: {x: -59.5, y: -3}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 0}
+    LaneNodeName: flats_head
+    Why: "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a man who digs for a living stands, looking west out over the bar, a few strides down off the road's end"
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0

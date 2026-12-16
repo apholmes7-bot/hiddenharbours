@@ -160,7 +160,7 @@
 | `yard_ginny_plot` | `green_row_east` | (76.74, 26.13) | StPetersGinnyPlot.Dooryard (unchanged); via (62, 27) |
 | `garden_gate` | `cross_walk` | (-17.5, 12.5) | the west garden's gate, where the Garden Path meets the Garden Walk |
 | `yard_cottage` | `green` | (4, 11) | Ginny's village mark (4, 11), unchanged |
-| `flats_head` | `green` | (-55, 2.5) | unchanged, with its bends (bar road) |
+| `flats_head` | `green` | (-57.92, -0.10) | the bar head on the road where it meets the sand (2026-12-15); Junior's digging spot (-59.5, -3) hangs off it as station `flats_dig`; with its bends (bar road) |
 | `slip_head` | `green` | (190, 0) | unchanged, with its bends (slip road) |
 | `wharf_head` | `slip_head` | (207.5, 1.5) | unchanged |
 

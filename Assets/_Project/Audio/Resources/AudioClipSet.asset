@@ -61,3 +61,5 @@ MonoBehaviour:
     ReleaseStartSeconds: 1
     ReleaseLengthSeconds: 0.3
     CutFadeSeconds: 0.005
+  IndoorsAmbienceGain: 0.35
+  IndoorsAmbienceBlendSeconds: 0.35

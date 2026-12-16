@@ -112,7 +112,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             }
 
             Pin(3f, "station.st_peters.home_sage_a", RoutineActivity.Home);
-            Pin(10f, "station.st_peters.flats_head", RoutineActivity.Work);
+            Pin(10f, "station.st_peters.flats_dig", RoutineActivity.Work);   // his digging spot, off the bar head (2026-12-15)
             Pin(13f, "station.st_peters.store_customer_b", RoutineActivity.Errand);
             Pin(20f, "station.st_peters.green_d", RoutineActivity.Recreation);
             Pin(23.5f, "station.st_peters.home_sage_a", RoutineActivity.Home);

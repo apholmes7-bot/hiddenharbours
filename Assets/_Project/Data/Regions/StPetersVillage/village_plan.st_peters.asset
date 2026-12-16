@@ -1717,11 +1717,11 @@ MonoBehaviour:
     Reason: "Ginny's village mark (4, 11), unchanged"
   - Node: "flats_head"
     Parent: "green"
-    Position: {x: -59.5, y: -3.0}
+    Position: {x: -57.917, y: -0.095}
     Via:
     - {x: -12.867, y: 1.55}
     - {x: -29.139, y: 2.158}
-    Reason: "Junior's spot on the bar head's sand (moved 2026-12-15), with its bends (bar road)"
+    Reason: "the bar head on the road, where it meets the sand (2026-12-15); Junior's spot hangs off it as station flats_dig, with its bends (bar road)"
   - Node: "slip_head"
     Parent: "green"
     Position: {x: 190.0, y: 0.0}

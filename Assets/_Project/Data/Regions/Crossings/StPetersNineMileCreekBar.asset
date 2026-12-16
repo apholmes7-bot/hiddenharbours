@@ -18,7 +18,7 @@ MonoBehaviour:
   ToRegionId: region.nine_mile_creek
   ToStationId: station.nine_mile_creek.bar_landing
   FromPath:
-  - {x: -55, y: 2.5}
+  - {x: -57.916695, y: -0.09523977}
   - {x: -350, y: 0}
   - {x: -356, y: 0}
   ToPath:

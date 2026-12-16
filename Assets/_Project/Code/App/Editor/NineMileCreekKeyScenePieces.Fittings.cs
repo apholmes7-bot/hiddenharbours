@@ -25,7 +25,7 @@ namespace HiddenHarbours.App.Editor
     /// glass and comes on with the dark through the light's own gate. Reach, strength and the shadow word are the bake's;
     /// the colour picks the preset.</item>
     /// <item><b>Window glow.</b> Each cluster of lit glass in the bake's overlay (the creek-and-camp <c>glow</c>, the
-    /// shore's <c>night</c>) is a window spill at the foot of the wall below it.</item>
+    /// shore's <c>night</c>) is a window spill at the foot of the wall below it (<see cref="WindowSpillSites"/>).</item>
     /// <item><b>Walk strips.</b> A kit deck whose anchors give its run and height is stood on at the row's height plus
     /// the deck's (<see cref="StandablePlatform"/>).</item>
     /// <item><b>Footprints.</b> A piece with no sidecar blocks on the record's footprint for it.</item>
@@ -184,90 +184,7 @@ namespace HiddenHarbours.App.Editor
             return kind;
         }
 
-        // ---- the window glow ---------------------------------------------------------------------------------------------
-
-        /// <summary>One window spill: where its pool stands from the piece's ground point and how high the glass is.</summary>
-        public struct GlowSite
-        {
-            public Vector2 Foot;
-            public float Rise;
-            public int Pixels;
-        }
-
-        /// <summary>A lit-glass cluster in picture pixels (x right, y up from the bottom row).</summary>
-        public struct GlowCluster
-        {
-            public float X, Y;
-            public int Pixels;
-        }
-
-        /// <summary>
-        /// The clusters of lit pixels in a <paramref name="width"/> x <paramref name="height"/> mask (row 0 at the bottom).
-        /// Pixels are binned into cells <paramref name="cellPixels"/> wide; lit cells touching (eight ways) are one cluster;
-        /// clusters under <paramref name="minPixels"/> are dropped; then the two nearest are joined, weighted by size,
-        /// until at most <paramref name="maxClusters"/> remain. Pure and deterministic (scan order).
-        /// </summary>
-        public static List<GlowCluster> Clusters(bool[] lit, int width, int height, int cellPixels, int minPixels, int maxClusters)
-        {
-            int cell = Math.Max(1, cellPixels);
-            int cw = (width + cell - 1) / cell, ch = (height + cell - 1) / cell;
-            var count = new int[cw * ch];
-            var sx = new double[cw * ch];
-            var sy = new double[cw * ch];
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                {
-                    if (!lit[y * width + x]) continue;
-                    int c = (y / cell) * cw + x / cell;
-                    count[c]++; sx[c] += x; sy[c] += y;
-                }
-            var seen = new bool[cw * ch];
-            var clusters = new List<(double x, double y, int n)>();
-            var stack = new Stack<int>();
-            for (int start = 0; start < count.Length; start++)
-            {
-                if (count[start] == 0 || seen[start]) continue;
-                double tx = 0, ty = 0; int tn = 0;
-                seen[start] = true; stack.Push(start);
-                while (stack.Count > 0)
-                {
-                    int c = stack.Pop();
-                    tx += sx[c]; ty += sy[c]; tn += count[c];
-                    int cx = c % cw, cy = c / cw;
-                    for (int dy = -1; dy <= 1; dy++)
-                        for (int dx = -1; dx <= 1; dx++)
-                        {
-                            int nx = cx + dx, ny = cy + dy;
-                            if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
-                            int n = ny * cw + nx;
-                            if (count[n] == 0 || seen[n]) continue;
-                            seen[n] = true; stack.Push(n);
-                        }
-                }
-                if (tn >= minPixels) clusters.Add((tx / tn, ty / tn, tn));
-            }
-            while (clusters.Count > Math.Max(1, maxClusters))
-            {
-                int bi = 0, bj = 1; double best = double.MaxValue;
-                for (int i = 0; i < clusters.Count; i++)
-                    for (int j = i + 1; j < clusters.Count; j++)
-                    {
-                        double ddx = clusters[i].x - clusters[j].x, ddy = clusters[i].y - clusters[j].y, d = ddx * ddx + ddy * ddy;
-                        if (d < best) { best = d; bi = i; bj = j; }
-                    }
-                var a = clusters[bi]; var b = clusters[bj]; int m = a.n + b.n;
-                clusters[bi] = ((a.x * a.n + b.x * b.n) / m, (a.y * a.n + b.y * b.n) / m, m);
-                clusters.RemoveAt(bj);
-            }
-            return clusters.Select(c => new GlowCluster { X = (float)c.x, Y = (float)c.y, Pixels = c.n }).ToList();
-        }
-
-        /// <summary>The lowest drawn pixel of column <paramref name="x"/> at or below row <paramref name="top"/>, or -1.</summary>
-        public static int FootRow(bool[] drawn, int width, int x, int top)
-        {
-            for (int y = 0; y <= top; y++) if (drawn[y * width + x]) return y;
-            return -1;
-        }
+        // ---- the window glow (the derivation is WindowSpillSites, shared with the tavern) ---------------------------------
 
         static readonly Dictionary<string, (int w, int h, Color32[] px)> s_pictures = new Dictionary<string, (int, int, Color32[])>(StringComparer.Ordinal);
 
@@ -288,36 +205,10 @@ namespace HiddenHarbours.App.Editor
             finally { UnityEngine.Object.DestroyImmediate(t); }
         }
 
-        /// <summary>
-        /// The foot of the wall below a window, metres in the piece's shown frame from its ground point: of the wall blocks
-        /// whose span holds <paramref name="x"/>, each block's front face there (its lowest edge crossing), and of those at
-        /// or below <paramref name="below"/> the one nearest it. Null when no block stands under the window. Pure.
-        /// </summary>
-        public static float? WallFootMetres(IReadOnlyList<Vector2[]> walls, float x, float below)
-        {
-            float? best = null;
-            if (walls == null) return null;
-            foreach (Vector2[] wall in walls)
-            {
-                if (wall == null || wall.Length < 3) continue;
-                float? front = null;
-                for (int i = 0; i < wall.Length; i++)
-                {
-                    Vector2 a = wall[i], b = wall[(i + 1) % wall.Length];
-                    if (Mathf.Approximately(a.x, b.x) || x < Mathf.Min(a.x, b.x) || x > Mathf.Max(a.x, b.x)) continue;
-                    float y = Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
-                    if (front == null || y < front.Value) front = y;
-                }
-                if (front == null || front.Value > below) continue;
-                if (best == null || front.Value > best.Value) best = front;
-            }
-            return best;
-        }
-
         /// <summary>The window spills of one piece: each lit cluster of <paramref name="overlayPath"/>, standing at the foot
         /// of the wall below it (<see cref="WallFootMetres"/>, when the fittings ask and <paramref name="walls"/> has one
         /// there), else at the foot of the day picture's silhouette below it.</summary>
-        public static List<GlowSite> GlowSites(string overlayPath, Sprite day, KeySceneFittingsDef fittings, string rowId,
+        public static List<WindowSpillSites.GlowSite> GlowSites(string overlayPath, Sprite day, KeySceneFittingsDef fittings, string rowId,
             IReadOnlyList<Vector2[]> walls = null)
         {
             string dayPath = AssetDatabase.GetAssetPath(day);
@@ -332,33 +223,10 @@ namespace HiddenHarbours.App.Editor
             var lit = new bool[glow.w * glow.h];
             var drawn = new bool[pic.w * pic.h];
             for (int i = 0; i < lit.Length; i++) { lit[i] = glow.px[i].a >= threshold; drawn[i] = pic.px[i].a >= threshold; }
-            var sites = new List<GlowSite>();
-            Vector2 pivot = day.pivot;
-            foreach (GlowCluster c in Clusters(lit, glow.w, glow.h, Mathf.Max(1, Mathf.RoundToInt(fittings.GlowMergeMetres * ppu * 0.5f)),
-                         fittings.MinGlowPixels, fittings.MaxGlowsPerPiece))
-            {
-                int x = Mathf.Clamp(Mathf.RoundToInt(c.X), 0, pic.w - 1), top = Mathf.Clamp(Mathf.RoundToInt(c.Y), 0, pic.h - 1);
-                int foot = FootRow(drawn, pic.w, x, top);
-                float footY = foot < 0 ? pivot.y : foot;
-                float? wallFoot = fittings.WindowGlowFootAtWalls
-                    ? WallFootMetres(walls, (c.X - pivot.x) / ppu, (c.Y - pivot.y) / ppu) : null;
-                if (wallFoot.HasValue) footY = pivot.y + wallFoot.Value * ppu;
-                sites.Add(new GlowSite
-                {
-                    Foot = new Vector2((c.X - pivot.x) / ppu, (footY - pivot.y) / ppu),
-                    Rise = Mathf.Max(0f, (c.Y - footY) / ppu),
-                    Pixels = c.Pixels,
-                });
-            }
-            return sites;
-        }
-
-        /// <summary>The spills whose foot is at least <paramref name="clearance"/> metres from every one of the piece's own
-        /// lamps (zero keeps them all): a spill on a lamp's ground doubles its pool into a hot spot. Pure.</summary>
-        public static List<GlowSite> ClearOfLamps(List<GlowSite> sites, IReadOnlyList<Vector2> lampFeet, float clearance)
-        {
-            if (clearance <= 0f || lampFeet == null || lampFeet.Count == 0) return sites;
-            return sites.Where(s => lampFeet.All(f => (s.Foot - f).sqrMagnitude >= clearance * clearance)).ToList();
+            Func<float, float, float?> wallFoot = fittings.WindowGlowFootAtWalls
+                ? (x, y) => WindowSpillSites.WallFootMetres(walls, x, y) : (Func<float, float, float?>)null;
+            return WindowSpillSites.Sites(lit, drawn, glow.w, glow.h, day.pivot, ppu,
+                WindowSpillSites.CellPixels(fittings.GlowMergeMetres, ppu), fittings.MinGlowPixels, fittings.MaxGlowsPerPiece, wallFoot);
         }
 
         // ---- writing -------------------------------------------------------------------------------------------------------
@@ -407,7 +275,7 @@ namespace HiddenHarbours.App.Editor
             {
                 LightPresets.Kind kind = PresetNamed(fittings.WindowGlowPreset, FittingsPath + " window glow");
                 float reach = fittings.WindowGlowReachMetres > 0f ? fittings.WindowGlowReachMetres : LightPresets.ReachMetres(kind);
-                List<GlowSite> sites = ClearOfLamps(GlowSites(art.GlowPath, art.Sprite, fittings, row.Id, art.Walls), lampFeet,
+                List<WindowSpillSites.GlowSite> sites = WindowSpillSites.ClearOfLamps(GlowSites(art.GlowPath, art.Sprite, fittings, row.Id, art.Walls), lampFeet,
                     fittings.WindowGlowLampClearanceMetres);
                 for (int i = 0; i < sites.Count; i++)
                     Light(row.Id + "/glow" + i, "windowGlow_" + i, sites[i].Foot, kind, 0f, drawsBloom: false, fittings.WindowGlowCastsShadows,

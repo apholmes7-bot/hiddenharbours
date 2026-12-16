@@ -26,10 +26,11 @@ namespace HiddenHarbours.App.Editor
     /// <para>Parts, in order:</para>
     /// <list type="number">
     /// <item><b>flats-lanes</b>: the lane tree as <see cref="StPetersRoutines.BuildLaneTable"/> lays it (the village
-    /// life step's own planner, <see cref="VillageLifeLanes"/>): the flats node at Junior's new spot, off the road's
-    /// west end.</item>
-    /// <item><b>flats-stations</b>: the flats head (<see cref="StPetersRoutines.JuniorSpot"/>) and the lookout beside
-    /// it (<see cref="StPetersRoutines.FlatsLookout"/>), heading and reason.</item>
+    /// life step's own planner, <see cref="VillageLifeLanes"/>): the flats node at the bar head ON the road
+    /// (<see cref="StPetersRoutines.BarHead"/>), so the creek visitors and the quad never walk down to the sand.</item>
+    /// <item><b>flats-stations</b>: the flats head at the bar head, the lookout (<see cref="StPetersRoutines.FlatsLookout"/>),
+    /// and Junior's digging spot (<see cref="StPetersRoutines.StationFlatsDig"/> at <see cref="StPetersRoutines.JuniorSpot"/>,
+    /// added once, at the end of the table, if missing), each with heading and reason, all off the flats node.</item>
     /// <item><b>junior-stand</b>: Junior's own placed body, at his spot, with the sort its sorter gives there.</item>
     /// <item><b>barrel</b>: <c>WetBucketSpot</c> takes the bait barrel art, untinted at unit scale, at
     /// <see cref="StPetersBuilder.WetBucketPos"/>. Same object, same <see cref="WetBucketPoint"/> (id and reach are
@@ -64,7 +65,8 @@ namespace HiddenHarbours.App.Editor
             ("mailbox", s => new[] { FlatsHeadMailbox(s) }),
         };
 
-        /// <summary>The flats head and the lookout beside it: position, heading (west, over the bar) and reason.</summary>
+        /// <summary>The flats head (the bar head on the road), the lookout and Junior's digging spot: position, heading
+        /// (west, over the bar) and reason. The digging spot's row is appended to the table if it is not there yet.</summary>
         public static LayerPatch FlatsHeadStations(SceneYaml scene)
         {
             Doc root = scene.RootNamed(StPetersRoutines.RootName);
@@ -74,10 +76,28 @@ namespace HiddenHarbours.App.Editor
             Doc stationGo = scene.ChildNamed(rootTr, RoutineStations.ObjectName);
             Doc stationDoc = scene.ComponentsOf(stationGo).Single(d => d.IsScript(typeof(RoutineStations).FullName));
             var lines = stationDoc.Lines.ToList();
+            if (!lines.Contains("  - Id: " + StPetersRoutines.StationFlatsDig))
+            {
+                // Appended after the table's last row (the table is the document's last block; ids are append-only).
+                int stationsAt = lines.IndexOf("  _stations:");
+                if (stationsAt < 0) throw new Refusal($"{FlatsHeadStep}: the station table has no _stations block.");
+                int endAt = stationsAt + 1;
+                while (endAt < lines.Count && !lines[endAt].StartsWith("  _", StringComparison.Ordinal)) endAt++;
+                lines.InsertRange(endAt, new[]
+                {
+                    "  - Id: " + StPetersRoutines.StationFlatsDig,
+                    "    Position: {x: 0, y: 0}",
+                    "    StandHeadingDegrees: 0",
+                    "    Interior: {fileID: 0}",
+                    "    LaneNodeName: " + StPetersRoutines.LaneFlatsHead,
+                    "    Why: \"\"",
+                });
+            }
             foreach ((string id, Vector2 at, string why) in new[]
             {
-                (StPetersRoutines.StationFlatsHead, StPetersRoutines.JuniorSpot, StPetersRoutines.FlatsHeadWhy),
+                (StPetersRoutines.StationFlatsHead, StPetersRoutines.BarHead, StPetersRoutines.FlatsHeadWhy),
                 (StPetersRoutines.StationFlatsLookout, StPetersRoutines.FlatsLookout, StPetersRoutines.FlatsLookoutWhy),
+                (StPetersRoutines.StationFlatsDig, StPetersRoutines.JuniorSpot, StPetersRoutines.FlatsDigWhy),
             })
             {
                 if (why.IndexOf('"') >= 0 || why.IndexOf('\\') >= 0 || why.Any(c => c > 126))
@@ -103,7 +123,7 @@ namespace HiddenHarbours.App.Editor
                 lines.RemoveRange(whyAt, whyEnd - whyAt);
                 lines.Insert(whyAt, "    Why: \"" + why + "\"");
             }
-            patch.Edit(stationDoc, string.Join("\n", lines), "RoutineStations: the flats head and its lookout");
+            patch.Edit(stationDoc, string.Join("\n", lines), "RoutineStations: the bar head, the lookout and Junior's digging spot");
             return patch.Seal(scene);
         }
 
@@ -374,7 +394,8 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The dry run's facts: where each piece will stand.</summary>
         public static string DescribeFlatsHead() =>
-            $"  Junior's spot (flats head) {At(StPetersRoutines.JuniorSpot)}; lookout {At(StPetersRoutines.FlatsLookout)}\n" +
+            $"  bar head (flats head, the lane node, on the road) {Vec2Yaml(StPetersRoutines.BarHead)}; " +
+            $"Junior's spot (flats dig) {At(StPetersRoutines.JuniorSpot)}, {F(Vector2.Distance(StPetersRoutines.BarHead, StPetersRoutines.JuniorSpot))} m off it; lookout {At(StPetersRoutines.FlatsLookout)}\n" +
             $"  barrel (WetBucketSpot) {At(StPetersBuilder.WetBucketPos)}, {F(Vector2.Distance(StPetersBuilder.WetBucketPos, StPetersRoutines.JuniorSpot))} m from Junior\n" +
             $"  mailbox (NedsLetter) {At(StPetersBuilder.NedsLetterPos)}, {F(Vector2.Distance(StPetersBuilder.NedsLetterPos, StPetersBuilder.StartSpawnPos))} m from the spawn; bubble anchor {F(StPetersBuilder.MailboxBubbleAnchorHeight)} m up; the letter at {At(StPetersBuilder.MailboxLetterOffset)} on the box until read\n";
     }

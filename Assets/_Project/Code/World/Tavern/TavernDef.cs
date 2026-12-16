@@ -90,6 +90,46 @@ namespace HiddenHarbours.World
                  "shared sky's night) in the evening, whether or not the bar is open.")]
         [Range(0f, 12f)] public float FlatLampsOutHour = 0.75f;
 
+        [Header("The hearth and the lit windows on the ground outside (the evening light, pass 1)")]
+        [Tooltip("Where the hearth's light stands on the barroom floor, metres from the ground floor's centre (the " +
+                 "frame the furniture stands in): just east of the stone hearth on the west wall. Lit with the lamps, " +
+                 "on the Lantern preset, so it carries the flame's flicker. Read when the tavern's evening-light step runs.")]
+        public Vector2 HearthGlowOffset = new Vector2(-4.95f, 1.2f);
+
+        [Tooltip("How bright the hearth's light is over the Lantern preset (1 = the preset).")]
+        [Min(0f)] public float HearthGlowIntensityScale = 1.8f;
+
+        [Tooltip("How far the hearth's light reaches across the floor, metres.")]
+        [Min(0f)] public float HearthGlowReachMetres = 2.6f;
+
+        [Tooltip("How high over the floor the fire's light comes from, metres: it shapes the pool on the floor.")]
+        [Min(0f)] public float HearthGlowHeightMetres = 0.5f;
+
+        [Tooltip("Does the hearth's light throw people's shadows? Off keeps the lamp-shadow budget for the lamps.")]
+        public bool HearthCastsShadows;
+
+        [Tooltip("How bright each lit ground-floor window's pool on the ground outside is over the Window Glow preset.")]
+        [Min(0f)] public float WindowPoolIntensityScale = 1.4f;
+
+        [Tooltip("How far each window's pool reaches across the ground, metres. Small enough that the ground between " +
+                 "two windows stays dark.")]
+        [Min(0f)] public float WindowPoolReachMetres = 0.9f;
+
+        [Tooltip("Lit glass closer than this, metres, is one window (the shared window-spill clustering).")]
+        [Min(0f)] public float WindowPoolMergeMetres = 0.5f;
+
+        [Tooltip("The fewest lit texels a window needs to throw a pool: the door's small panes fall under it.")]
+        [Min(1)] public int WindowPoolMinPixels = 400;
+
+        [Tooltip("The most window pools the front throws.")]
+        [Min(1)] public int WindowPoolMaxCount = 6;
+
+        [Tooltip("The picture alpha above which a texel is drawn (the shell's silhouette, the delivery door over a window).")]
+        [Range(0f, 1f)] public float WindowPoolAlphaThreshold = 0.5f;
+
+        [Tooltip("Do the window pools throw shadows? Off: steady pools of light, no shadow slots spent.")]
+        public bool WindowPoolsCastShadows;
+
         [Header("Visiting the flat (owner 2026-12-04: once the player has a relationship with the keeper)")]
         [Tooltip("How well the player must stand with the keeper before the stair takes him up to the flat. The " +
                  "owner named no tier; Acquaintance (says hello by name) is the first warm one. The keeper and his " +

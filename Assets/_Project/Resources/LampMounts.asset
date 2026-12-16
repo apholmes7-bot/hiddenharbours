@@ -44,4 +44,9 @@ MonoBehaviour:
     WallBackMetres: 0.3
     HangsUnderCanopy: 0
     BloomLiftMetres: 0
+  - IdPrefix: light.st_peters.tavern_hearth
+    Facing: {x: 1, y: 0}
+    WallBackMetres: 0.25
+    HangsUnderCanopy: 0
+    BloomLiftMetres: 0
   _wallSoftMetres: 0.35

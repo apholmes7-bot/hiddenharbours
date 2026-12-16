@@ -1,0 +1,222 @@
+using System.Collections.Generic;
+using HiddenHarbours.Core;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace HiddenHarbours.Art
+{
+    /// <summary>
+    /// <b>The bodies a hull's lights are bolted into, as ONE fitting mesh per hull</b> — every lamp in
+    /// her lamp table gets the fitting <see cref="BoatLampFittingSet"/> gives its kind, placed with its
+    /// lens on the lamp's own point, and the lot is merged into one mesh drawn as one hull fitting.
+    ///
+    /// <para><b>Why one merged mesh.</b> A fitting is a draw call; a lobster boat wears six lamps and
+    /// Nine Mile Creek moors two dozen hulls. Every fitting is baked from one rig against one material
+    /// table, so they merge exactly as a pot stack's pots do: one mesh, one ramp table, one draw. Built
+    /// once per hull DEF and shared by every boat wearing that def (rule 7) — never per boat, never per
+    /// frame.</para>
+    ///
+    /// <para><b>No pose of its own.</b> The merged mesh is in the hull's rig metres and is hung from her
+    /// posed child at identity, exactly where <see cref="BoatLamps"/> poses each glow, so a fitting and
+    /// its light are one point through one transform at every heading, heel and heave.</para>
+    /// </summary>
+    public static class HullLampFittings
+    {
+        /// <summary>The child slot the merged fittings hang in under the hull's posed mesh.</summary>
+        public const string Slot = "LampFittings";
+
+        /// <summary>One fitting placed on a hull: which lamp row, which body, and the point its lens is on.</summary>
+        public readonly struct Placement
+        {
+            public readonly int Row;
+            public readonly HullLampKind Kind;
+            public readonly BoatLampFittingSet.Fitting Fitting;
+            public readonly Vector3 LensRigMetres;
+            /// <summary>The bracket from the post's foot to her hull (zero when the post meets her).</summary>
+            public readonly Vector3 BracketMetres;
+
+            public Placement(int row, HullLampKind kind, BoatLampFittingSet.Fitting fitting, Vector3 lens, Vector3 bracket)
+            {
+                Row = row; Kind = kind; Fitting = fitting; LensRigMetres = lens; BracketMetres = bracket;
+            }
+
+            /// <summary>The bottom of the fitting's own post, in her rig metres.</summary>
+            public Vector3 PostFootRigMetres => LensRigMetres - new Vector3(0f, 0f, Fitting.FootDepthMetres);
+
+            /// <summary>Where the fitting is bolted to her hull: the post's foot, or the bracket's far end.</summary>
+            public Vector3 MountRigMetres => PostFootRigMetres + BracketMetres;
+        }
+
+        /// <summary>
+        /// Where each of this table's fittings goes, by the one convention: every lamp but the cabin
+        /// glow gets the body for its kind with its lens on the lamp point; a lamp that shares a point
+        /// with an earlier lamp of the same body (the anchor light at the masthead) shares its fitting.
+        /// </summary>
+        public static List<Placement> Placements(BoatLampFittingSet set, HullMeshDef hull) =>
+            hull == null ? new List<Placement>() : Placements(set, hull.Lamps, hull.Id);
+
+        /// <summary>As <see cref="Placements(BoatLampFittingSet, HullMeshDef)"/>, for a lamp table and the id
+        /// her measured post drops are filed under (null: no drops).</summary>
+        public static List<Placement> Placements(BoatLampFittingSet set, HullLamp[] lamps, string hullId)
+        {
+            var list = new List<Placement>();
+            if (set == null || lamps == null) return list;
+            for (int i = 0; i < lamps.Length; i++)
+            {
+                if (BoatLampFittingSet.IsRoomLight(lamps[i].Kind)) continue;
+                if (BoatLampFittingSet.SharesEarlierFitting(lamps, i, set.LightToleranceMetres)) continue;
+                if (!set.TryFor(lamps[i].Kind, out BoatLampFittingSet.Fitting f)) continue;
+                Vector3 bracket = hullId != null ? set.BracketFor(hullId, i) : Vector3.zero;
+                list.Add(new Placement(i, lamps[i].Kind, f, LensRigMetres(lamps[i]), bracket));
+            }
+            return list;
+        }
+
+        /// <summary>The lens point of a lamp's fitting, in her rig metres: the lamp point itself (the
+        /// fitting's origin is its lens). The one statement of the convention the lights read too.</summary>
+        public static Vector3 LensRigMetres(HullLamp lamp) => lamp.RigLocalMetres;
+
+        // ---- the merged mesh, built once per hull def ------------------------------------------
+
+        private static readonly Dictionary<HullMeshDef, (HullLamp[] Lamps, BoatLampFittingSet Set, HullPropMeshDef Def)> s_Built =
+            new Dictionary<HullMeshDef, (HullLamp[], BoatLampFittingSet, HullPropMeshDef)>();
+
+        /// <summary>The runtime fitting def for this hull's lamps, built on first ask and shared; null when
+        /// she has no fittings to wear (no lamps, no fitting set, or only a cabin).</summary>
+        public static HullPropMeshDef DefFor(HullMeshDef hull, BoatLampFittingSet set)
+        {
+            if (hull == null || set == null) return null;
+            if (s_Built.TryGetValue(hull, out var cached) && cached.Def != null
+                && ReferenceEquals(cached.Lamps, hull.Lamps) && ReferenceEquals(cached.Set, set))
+                return cached.Def;
+
+            List<Placement> places = Placements(set, hull);
+            HullPropMeshDef def = null;
+            if (places.Count > 0)
+            {
+                Mesh mesh = Build(places, set.PostUnit, set.PostEmbedMetres);
+                if (mesh != null) def = CreateRuntimeDef(places[0].Fitting.Mesh, mesh, "hullprop.lamp_fittings." + hull.Id);
+            }
+            s_Built[hull] = (hull.Lamps, set, def);
+            return def;
+        }
+
+        /// <summary>Merge the placed fittings into one mesh in the hull's rig metres. Every fitting comes
+        /// from one rig and one material table, so their channels agree; one that does not is left out
+        /// rather than merged with the wrong material ids.</summary>
+        public static Mesh Build(List<Placement> places, HullPropMeshDef postUnit, float embedMetres)
+        {
+            var verts = new List<Vector3>();
+            var norms = new List<Vector3>();
+            var tris = new List<int>();
+            List<int> channels = null;
+            var uvs = new List<List<Vector4>>();
+            var scratch = new List<Vector4>();
+
+            foreach (Placement p in places)
+            {
+                Mesh src = p.Fitting.Mesh != null ? p.Fitting.Mesh.Mesh : null;
+                if (src == null) continue;
+                var ch = new List<int>();
+                for (int c = 0; c < 8; c++)
+                    if (src.HasVertexAttribute((VertexAttribute)((int)VertexAttribute.TexCoord0 + c))) ch.Add(c);
+                if (channels == null)
+                {
+                    channels = ch;
+                    foreach (int _ in channels) uvs.Add(new List<Vector4>());
+                }
+                else if (!SameChannels(channels, ch)) continue;
+
+                Append(src, Vector3.one, Quaternion.identity, p.LensRigMetres, channels, verts, norms, uvs, tris, scratch);
+
+                // A bracket carried on to the hull: the unit post, as thick as this fitting's own and as
+                // long as the measured bracket plus the embed at each end, from the fitting's foot.
+                Mesh unit = postUnit != null ? postUnit.Mesh : null;
+                float reach = p.BracketMetres.magnitude;
+                if (reach > 0f && unit != null)
+                {
+                    var uch = new List<int>();
+                    for (int c = 0; c < 8; c++)
+                        if (unit.HasVertexAttribute((VertexAttribute)((int)VertexAttribute.TexCoord0 + c))) uch.Add(c);
+                    if (SameChannels(channels, uch))
+                    {
+                        float w = p.Fitting.PostHalfWidthMetres;
+                        Vector3 dir = p.BracketMetres / reach;
+                        // The unit post hangs DOWN from its origin; turn "down" onto the bracket.
+                        Quaternion turn = Quaternion.FromToRotation(Vector3.down, dir);
+                        Append(unit, new Vector3(w, w, reach + 2f * embedMetres), turn,
+                               p.PostFootRigMetres - dir * embedMetres, channels, verts, norms, uvs, tris, scratch);
+                    }
+                }
+            }
+            if (verts.Count == 0) return null;
+
+            var mesh = new Mesh { name = "LampFittings", hideFlags = HideFlags.DontSave };
+            mesh.indexFormat = verts.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            mesh.SetVertices(verts);
+            mesh.SetNormals(norms);
+            for (int u = 0; u < uvs.Count; u++) mesh.SetUVs(channels[u], uvs[u]);
+            mesh.SetTriangles(tris, 0, calculateBounds: true);
+            return mesh;
+        }
+
+        static void Append(Mesh src, Vector3 scale, Quaternion turn, Vector3 offset, List<int> channels, List<Vector3> verts,
+                           List<Vector3> norms, List<List<Vector4>> uvs, List<int> tris, List<Vector4> scratch)
+        {
+            int b = verts.Count;
+            Vector3[] v = src.vertices;
+            Vector3[] n = src.normals;
+            for (int i = 0; i < v.Length; i++)
+            {
+                verts.Add(turn * Vector3.Scale(v[i], scale) + offset);
+                // A box scaled on its own axes keeps its face normals; the turn carries them round.
+                norms.Add(turn * (n != null && n.Length == v.Length ? n[i] : Vector3.forward));
+            }
+            for (int u = 0; u < channels.Count; u++)
+            {
+                scratch.Clear();
+                src.GetUVs(channels[u], scratch);
+                uvs[u].AddRange(scratch);
+            }
+            int[] t = src.triangles;
+            for (int i = 0; i < t.Length; i++) tris.Add(b + t[i]);
+        }
+
+        static bool SameChannels(List<int> a, List<int> b)
+        {
+            if (a.Count != b.Count) return false;
+            for (int i = 0; i < a.Count; i++) if (a[i] != b[i]) return false;
+            return true;
+        }
+
+        /// <summary>A fitting def for the merged mesh: the fittings' own shading (ramps, light, flat tones)
+        /// and a cell wide enough for the whole hull's spread of lamps. Made at runtime, never saved.</summary>
+        static HullPropMeshDef CreateRuntimeDef(HullPropMeshDef shading, Mesh mesh, string id)
+        {
+            var def = ScriptableObject.CreateInstance<HullPropMeshDef>();
+            def.hideFlags = HideFlags.DontSave;
+            def.name = id;
+            def.Id = id;
+            def.SourceRigPath = shading.SourceRigPath;
+            def.SourceFaceBuilder = nameof(HullLampFittings);
+            def.Mesh = mesh;
+            def.Ramps = shading.Ramps;
+            def.LightN = shading.LightN;
+            def.Gain = shading.Gain;
+            def.Bias = shading.Bias;
+            def.Bayer16 = shading.Bayer16;
+            def.FlatTones = shading.FlatTones;
+            def.Keyline = shading.Keyline;
+            def.PxPerMetre = shading.PxPerMetre;
+            def.ElevationDeg = shading.ElevationDeg;
+            def.StandsOnDeck = false;
+            float reach = 0f;
+            foreach (Vector3 v in mesh.vertices) reach = Mathf.Max(reach, new Vector2(v.x, v.y).magnitude + Mathf.Max(0f, v.z));
+            int half = Mathf.CeilToInt(reach * shading.PxPerMetre) + 8;
+            def.CellW = def.CellH = 2 * half;
+            def.PivotPx = new Vector2(half, half);
+            def.PivotLocalMeters = Vector3.zero;
+            return def;
+        }
+    }
+}

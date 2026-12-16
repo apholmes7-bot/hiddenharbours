@@ -171,7 +171,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         band = part.Band;
                     }
             }
-            Assert.That(players.Count, Is.EqualTo(4), "four players in the scene's villagers");
+            Assert.That(players.Count, Is.EqualTo(5), "five players in the scene's villagers");
             Assert.IsNotNull(band);
             double secondsPerBeat = 60d / band.FallbackBpm;
 

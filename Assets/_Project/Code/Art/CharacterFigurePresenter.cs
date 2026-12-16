@@ -648,11 +648,22 @@ namespace HiddenHarbours.Art
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
             bool idle = !driven && !working && IdleFidgetSchedule.IsStandingIdle(stateKey);
-            IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _ashoreFigure, looks: true, idle: idle);
+            // The clip drawn is named to the glance seam, so a head an instrument or a pour pins is left alone.
+            IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _ashoreFigure, looks: true,
+                                                              idle: idle, clipKey: stateKey);
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame) && skin.DrawsAsMesh(fidgetKey))
             {
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
+            }
+            // A glance's one-shot (a regular raising his mug at someone coming in) plays only over a station's clip,
+            // in place of it, with no tool in hand; the beat's blend carries the change in and out.
+            else if (inBeat && _life.TryGlanceClip(skin, now, out string gestureKey, out int gestureFrame)
+                     && skin.DrawsAsMesh(gestureKey))
+            {
+                stateKey = gestureKey;
+                frame = gestureFrame;
+                _workProp = null;
             }
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))

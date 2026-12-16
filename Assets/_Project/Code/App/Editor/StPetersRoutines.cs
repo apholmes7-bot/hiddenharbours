@@ -101,6 +101,12 @@ namespace HiddenHarbours.App.Editor
         /// station onto HIGHER ground than the one it was derived from.</summary>
         public const float BesideStationMetres = 3f;
 
+        /// <summary>How far back along the bar-head road toward the green, in metres, the bar head stands from where the
+        /// road passes nearest Junior's digging spot. The bar head is the flats lane's end and the landing the creek
+        /// boat and the quad use, so it stays on the road's own line; only Junior (and whoever takes the lookout)
+        /// steps down off it onto the sand. About where the road's dirt meets the beach.</summary>
+        public const float BarHeadShortOfDigMetres = 1.5f;
+
         /// <summary>Sample step (m) along a lane when checking it against the terrain. Finer than the
         /// narrowest thing a lane could stray into — the wharf deck is 6 m wide — so a two-metre puddle
         /// cannot hide between samples.</summary>
@@ -366,9 +372,9 @@ namespace HiddenHarbours.App.Editor
             Add(LaneGinnyPlot, StPetersGinnyPlot.Dooryard, nGreen);
 
             // --- WEST, on the painted dirt: out to the head of the flats where the clam digging is. The
-            //     node is the digger's own validated spot rather than the bar head itself, because the bar
-            //     FLOODS at every tide (crest 0.88 m against a 2.2 m spring high) and a lane must not end
-            //     in the sea.
+            //     node is the bar head where the road meets the sand (BarHeadOn), not the bar itself, because
+            //     the bar FLOODS at every tide (crest 0.88 m against a 2.2 m spring high) and a lane must not
+            //     end in the sea.
             // Its parent is the tavern's door yard (set below, once that node exists), not the green: the
             // painted dirt's last stretch to the green runs past the tavern's front, so a walker off the flats
             // for the tavern used to walk 9.75 m on past its door to the green and back again (promo clip 2).
@@ -378,7 +384,11 @@ namespace HiddenHarbours.App.Editor
             // lane used to keep only the painter's two interior bends and walked the grass north of the road).
             Vector2[] road = BarHeadRoadWalk(LoadBarHeadRoad());
             float doorAlong = TavernDoorAlong(road);
-            int nFlats = Add(LaneFlatsHead, JuniorSpot, nGreen, FlatsBends(road, JuniorSpot, doorAlong));
+            // The node is the BAR HEAD on the road (2026-12-15), not Junior's digging spot: the creek visitors and the
+            // quad cross from it, so their way must not walk down to the sand and back. His spot hangs off it as its
+            // own station (StationFlatsDig), a short last walk of his own.
+            Vector2 barHead = BarHeadOn(road);
+            int nFlats = Add(LaneFlatsHead, barHead, nGreen, FlatsBends(road, barHead, doorAlong));
 
             // --- EAST, on the painted dirt: down the island to the slip, then out along the planks. The
             //     slip end lands ON the wharf deck (BerthTo is inside StPetersWharf.DeckFootprint), which
@@ -471,12 +481,26 @@ namespace HiddenHarbours.App.Editor
             return along;
         }
 
-        /// <summary>The flats edge's bends, child→parent: off the road at its nearest point to <paramref name="flats"/>,
+        /// <summary>The bar head: on the bar-head road's own line, <see cref="BarHeadShortOfDigMetres"/> back toward the
+        /// green from where the road passes nearest <see cref="JuniorSpot"/>.</summary>
+        public static Vector2 BarHeadOn(Vector2[] road)
+        {
+            Polyline.NearestPoint(road, 0, road.Length, JuniorSpot, out float digAlong);
+            return Polyline.PointAlong(road, 0, road.Length, Mathf.Max(0f, digAlong - BarHeadShortOfDigMetres));
+        }
+
+        /// <summary>The bar head, on the terrain plan's drawn road (<see cref="BarHeadOn"/>).</summary>
+        public static Vector2 BarHead => BarHeadOn(BarHeadRoadWalk(LoadBarHeadRoad()));
+
+        /// <summary>The flats edge's bends, child→parent: off the road at its nearest point to <paramref name="flats"/>
+        /// (none when the node is on the road),
         /// every road point between there and the door, then the road's point in front of the door.</summary>
         public static Vector2[] FlatsBends(Vector2[] road, Vector2 flats, float doorAlong)
         {
             Polyline.NearestPoint(road, 0, road.Length, flats, out float flatsAlong);
-            var bends = new List<Vector2> { Polyline.PointAlong(road, 0, road.Length, flatsAlong) };
+            Vector2 onRoad = Polyline.PointAlong(road, 0, road.Length, flatsAlong);
+            var bends = new List<Vector2>();
+            if (Vector2.Distance(onRoad, flats) > SameBendMetres) bends.Add(onRoad);   // a node on the road needs no step off it
             float[] at = Alongs(road);
             for (int k = road.Length - 1; k >= 0; k--)
                 if (at[k] < flatsAlong - SameBendMetres && at[k] > doorAlong + SameBendMetres) bends.Add(road[k]);
@@ -639,8 +663,9 @@ namespace HiddenHarbours.App.Editor
                     LanePostOffice, "the post office's own doorstep — where you hand in the day's mail");
 
             // --- the working spots, west and east.
-            Outdoor(StationFlatsHead, JuniorSpot, 270f, LaneFlatsHead, FlatsHeadWhy);
+            Outdoor(StationFlatsHead, BarHead, 270f, LaneFlatsHead, FlatsHeadWhy);
             Outdoor(StationFlatsLookout, FlatsLookout, 270f, LaneFlatsHead, FlatsLookoutWhy);
+            Outdoor(StationFlatsDig, JuniorSpot, 270f, LaneFlatsHead, FlatsDigWhy);
             Outdoor(StationSlipHead, StPetersLandingLayout.Entry,
                     HeadingTo(StPetersLandingLayout.Entry, BasilSpot),
                     LaneSlipHead,
@@ -1055,6 +1080,8 @@ namespace HiddenHarbours.App.Editor
         public const string StationSchoolDesk = P + "school_desk";
         public const string StationFlatsHead = P + "flats_head";
         public const string StationFlatsLookout = P + "flats_lookout";
+        /// <summary>Junior's digging spot on the sand, off the bar head's lane node (2026-12-15).</summary>
+        public const string StationFlatsDig = P + "flats_dig";
         public const string StationSlipHead = P + "slip_head";
         public const string StationWharfHead = P + "wharf_head";
         public const string StationHomeSaltbox = P + "home_saltbox";
@@ -1152,6 +1179,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
             StationTavernStove, StationTavernStage,
+            StationFlatsDig,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
@@ -1175,10 +1203,13 @@ namespace HiddenHarbours.App.Editor
         /// on higher ground than the digging and between it and the village.</summary>
         public static Vector2 FlatsLookout => Toward(JuniorSpot, StPetersBuilder.VillageGreen, BesideStationMetres);
 
-        /// <summary>The two flats stations' reasons, as the station table carries them.</summary>
+        /// <summary>The three flats stations' reasons, as the station table carries them.</summary>
         public const string FlatsHeadWhy =
+            "the bar head, where the bar-head road meets the sand - the landing the creek boat and the quad cross " +
+            "from, and the end of the lane west (on the road since 2026-12-15)";
+        public const string FlatsDigWhy =
             "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a " +
-            "man who digs for a living stands, looking west out over the bar (moved off the grass 2026-12-15)";
+            "man who digs for a living stands, looking west out over the bar, a few strides down off the road's end";
         public const string FlatsLookoutWhy =
             "a few strides inland of the digging, looking west - the sun goes down over the bar, and this is the " +
             "only place on the island you can watch it do that";

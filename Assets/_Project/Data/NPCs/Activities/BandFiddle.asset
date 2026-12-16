@@ -17,7 +17,7 @@ MonoBehaviour:
   StateKey: playFiddle
   Seated: 0
   SeatLiftPx: 0
-  OffsetFromStation: {x: 0.725, y: 0.43}
+  OffsetFromStation: {x: 0.375, y: 0.43}
   FacingDegrees: 180
   Instrument: 0
   StandIn: 0

@@ -74,6 +74,16 @@ namespace HiddenHarbours.Tools.RigBaking
         public const float SearchlightBracketUpMetres = 0.08f;
 
         /// <summary>
+        /// (Owner, 2026-12-15: "not an actual mounted light") How far above the room's published roof
+        /// her BUILT top is looked for. The rigs publish the room's ceiling or eave, and a hardtop's crown
+        /// or an overhanging slab stands up to a third of a metre above it: a searchlight seated on the
+        /// published number sits INSIDE the slab and its body is never seen. So the seat is her mesh's own
+        /// top surface over the mount, within this reach; anything higher (a mast, a gantry) is something
+        /// the lamp stands under, not on.
+        /// </summary>
+        public const float SearchlightSeatWindowMetres = 0.5f;
+
+        /// <summary>
         /// How far the shipped <see cref="BoatSpotlight"/> throws, in metres — the number that decides
         /// which hulls are given a searchlight at all (see <see cref="ClearsHerOwnStem"/>). Read from
         /// the component's own default rather than restated, so a retune moves the verdict with it.
@@ -115,6 +125,26 @@ namespace HiddenHarbours.Tools.RigBaking
             public double StemY, BeamClearanceMetres;
             /// <summary>Null when she clears her own stem; otherwise why she carries no searchlight.</summary>
             public string SearchlightRefusal;
+        }
+
+        /// <summary>The roof the searchlight is seated on: her mesh's top surface over the mount when it
+        /// stands above the published roof (within <see cref="SearchlightSeatWindowMetres"/>), else the
+        /// published roof. A hull not baked yet keeps the published number.</summary>
+        static float SeatOnHerTop(string meshAssetPath, float mountY, float roofZ, out bool lifted)
+        {
+            lifted = false;
+            Mesh mesh = null;
+            if (!string.IsNullOrEmpty(meshAssetPath))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<HullMeshDef>(meshAssetPath);
+                mesh = def != null ? def.Mesh : AssetDatabase.LoadAssetAtPath<Mesh>(meshAssetPath);
+            }
+            if (mesh == null) return roofZ;
+            if (!LampMountGeometry.HullBelow(new Vector3(0f, mountY, roofZ + SearchlightSeatWindowMetres),
+                                             mesh.vertices, mesh.triangles, out float top)) return roofZ;
+            if (top <= roofZ) return roofZ;
+            lifted = true;
+            return top;
         }
 
         // -------------------------------------------------------------------------------------------
@@ -282,9 +312,12 @@ namespace HiddenHarbours.Tools.RigBaking
                 float mountY = house.ConnedRoofFrontY - SearchlightBracketAftMetres;
                 m.BeamClearanceMetres = mountY + ShippedBeamRangeMetres - m.StemY;
                 if (ClearsHerOwnStem(m.BeamClearanceMetres))
+                {
+                    float seat = SeatOnHerTop(hull.MeshAssetPath, mountY, house.ConnedRoofZ, out bool lifted);
                     m.Stations.Add(new Station(HullLampKind.Spotlight,
-                        new Vector3(0f, mountY, house.ConnedRoofZ + SearchlightBracketUpMetres), 0,
-                        "front of the " + house.ConnedRoom + " roof"));
+                        new Vector3(0f, mountY, seat + SearchlightBracketUpMetres), 0,
+                        "front of the " + house.ConnedRoom + " roof" + (lifted ? ", on her built top" : "")));
+                }
                 else
                     m.SearchlightRefusal = string.Format(CultureInfo.InvariantCulture,
                         "she is conned from y {0:F2} and her stem is at y {1:F2}, so the shipped {2:F1} m " +

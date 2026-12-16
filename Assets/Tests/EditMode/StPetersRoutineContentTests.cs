@@ -745,7 +745,8 @@ namespace HiddenHarbours.Tests.EditMode
                 stationId == StPetersRoutines.StationStoreCustomerC) return StPetersRoutines.LaneStore;
             if (stationId == StPetersRoutines.StationPostOfficeDoor) return StPetersRoutines.LanePostOffice;
             if (stationId == StPetersRoutines.StationFlatsHead ||
-                stationId == StPetersRoutines.StationFlatsLookout) return StPetersRoutines.LaneFlatsHead;
+                stationId == StPetersRoutines.StationFlatsLookout ||
+                stationId == StPetersRoutines.StationFlatsDig) return StPetersRoutines.LaneFlatsHead;
             if (stationId == StPetersRoutines.StationSlipHead) return StPetersRoutines.LaneSlipHead;
             if (stationId == StPetersRoutines.StationWharfHead) return StPetersRoutines.LaneWharfHead;
             // The tavern's seats are indoors but hang off its door-yard junction, so the walk TO the tavern is

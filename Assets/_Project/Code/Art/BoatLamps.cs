@@ -244,6 +244,7 @@ namespace HiddenHarbours.Art
             _hull = null;
             _posed = null;
             _windows = null;
+            _beam = null;
             Subscribe();
             Rebuild();
             RefreshWay();
@@ -255,9 +256,17 @@ namespace HiddenHarbours.Art
             ApplyEnabled();
         }
 
-        private void LateUpdate()
+        private void LateUpdate() => PoseNow();
+
+        /// <summary>
+        /// Put every glow on its fitting's lens for the pose she is drawn in now, and the SEARCHLIGHT's
+        /// beam on its fitting's lens too. Runs each LateUpdate after the hull poses (-110) and before
+        /// the light quads pose (0); public so a fixture can pose a hull it has just turned. No allocation.
+        /// </summary>
+        public void PoseNow()
         {
             if (!Resolve()) return;
+            PoseBeam();
             if (_lights == null) return;
 
             for (int i = 0; i < _lights.Length; i++)
@@ -274,6 +283,33 @@ namespace HiddenHarbours.Art
                 p.z = transform.position.z;
                 light.transform.position = p;
             }
+        }
+
+        /// <summary>
+        /// The searchlight's lens, through the same posed frame as every glow: the beam starts at its
+        /// fitting (the lamp's full rig point, height and all), not at that point's shadow on the boat's
+        /// flat plane. The beam lives on the ROOT, so it is found there (cached; re-found after a re-skin).
+        /// </summary>
+        private void PoseBeam()
+        {
+            if (_beam == null)
+            {
+                if (!DeclaresSearchlight()) return;   // a hull with no searchlight fitting mounts no beam
+                Transform root = BoatRootOf(transform);
+                _beam = root != null ? root.GetComponent<BoatSpotlight>() : null;
+                if (_beam == null) return;
+            }
+            if (!_beam.HullMounted) return;
+            _beam.PoseLensAt(_posed.TransformPoint(_beam.HullMountRigMetres));
+        }
+
+        private BoatSpotlight _beam;
+
+        private bool DeclaresSearchlight()
+        {
+            if (_lamps == null) return false;
+            for (int i = 0; i < _lamps.Length; i++) if (_lamps[i].Kind == HullLampKind.Spotlight) return true;
+            return false;
         }
 
         // -------------------------------------------------------------------------------------------

@@ -75,6 +75,16 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Seeded spread on the cast-off, game minutes either side, different every day.")]
         [Min(0f)] public float DepartJitterMinutes = 20f;
 
+        [Header("A second trip (hauling days only)")]
+        [Tooltip("Pots of today's section she leaves for an afternoon trip: the morning trip hauls the rest, she " +
+                 "comes home and lands, lies alongside, and goes out again for these. Every pot is still hauled " +
+                 "once a day. 0 = one trip a day. Setting day is never split.")]
+        [Min(0)] public int SecondTripPots = 0;
+
+        [Tooltip("The hour of the game day she casts off on the second trip (the same seeded spread as the " +
+                 "first). She never leaves before her morning landing is done.")]
+        [Range(0f, 24f)] public float SecondTripDepartHour = 0f;
+
         [Header("Passage")]
         [Tooltip("The way out, berth to ground, world metres. The berth itself is not listed. The last point " +
                  "should lie on the line she works the string along.")]

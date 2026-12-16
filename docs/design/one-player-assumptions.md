@@ -578,6 +578,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Boats/RadarContactSource.cs|RadarContactSource.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|Boats/RadarContactSource.cs|RadarContactSource._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|Boats/TrapBuoyPresenter.cs|TrapBuoyPresenter._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|Core/Boats/BoatLampFittingSet.cs|BoatLampFittingSet.Current` (1) -- SHARED -- The one authored table of lamp fittings every hull is built from (a Resources asset); it holds no boat's or player's state, so no player-state split is needed.
+- `static|Core/Boats/BoatLampFittingSet.cs|BoatLampFittingSet.s_Current` (1) -- SHARED -- The one authored table of lamp fittings every hull is built from (a Resources asset); it holds no boat's or player's state, so no player-state split is needed.
 - `static|Core/Boats/DeckOccupantSlots.cs|NoDeckOccupantSlots.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Body/IPlayerStrength.cs|NeutralStrength.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Body/IPlayerStrength.cs|NoCarriedLoad.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
