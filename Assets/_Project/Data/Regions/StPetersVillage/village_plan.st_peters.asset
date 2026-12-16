@@ -1322,7 +1322,7 @@ MonoBehaviour:
   - Id: "prop.stp_vl_road_cod_flake_01"
     Kit: "wharfDecor"
     Piece: "codFlake"
-    Position: {x: -28, y: 4.52}
+    Position: {x: -28.8, y: 4.52}
     Z: 6
     Dir: 4
     Pending: 0
@@ -1574,7 +1574,7 @@ MonoBehaviour:
     MetadataJson: "{\"rig\":\"WharfDecor\",\"road\":\"bar_head_road\",\"why\":\"traps at the bar head, waiting for low water\"}"
   - PieceId: "prop.stp_vl_road_cod_flake_01"
     Kind: "codFlake"
-    Position: {x: -28.0, y: 4.516}
+    Position: {x: -28.8, y: 4.516}
     RouteId: ""
     Road: "bar_head_road"
     MetadataJson: "{\"rig\":\"WharfDecor\",\"road\":\"bar_head_road\",\"why\":\"a salt-fish flake on the meadow above the bar-head road\"}"

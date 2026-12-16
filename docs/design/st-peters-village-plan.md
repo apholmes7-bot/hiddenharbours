@@ -828,7 +828,29 @@ Stage 2 is one house on the south road for Basil Samson, the boat man, on the gr
 - **Why the white gable.** The plot is 7.87 m wide between the net loft and the woodshed. The harbour gable's 8.26 m does not fit. The red saltbox is the house the player can buy. The white gable's and the cream saltbox's 6.84 x 5.44 m footprint is the plot. The white gable's twin stands 77 m away at the east end of Green Row, in no frame with the tavern street; the cream saltbox stands in the store's frame. Here it has no pickets and none of the family's toys: a boat man's anchor and sawhorses, between a net loft and a woodshed.
 - **Basil's day.** His home station is `station.st_peters.home_basil`, just inside his door. His junction `yard_basil_house` hangs off the tavern's door yard and runs down to the road in front of his door and along it, as the flats lane does. Only his 23:00 block changes: home is now about 17 m from the tavern's door yard instead of about 220 m. `home_sage_b` stays in the station table (ids are append-only), unused. Junior keeps `home_sage_a`.
 - **The step.** The tavern street step stands the house as one prefab instance with a stripped copy of its room, and appends his home row and his junction to the routine tables (`BasilHouseRoutines`). The plant field is closed over the house, its walk to the road, the anchor and the sawhorses.
-- **Not done.** No bathroom: the white gable's rooms paint none, every ground-floor corner holds painted furniture, and its upper storey has no stair stood. No doorstep lantern Def. The walk to the road is the road's own dirt and the meadow, not a painted footpath (paths are painted by the terrain-plan bake).
+- **Not done.** No bathroom: the white gable's rooms paint none, every ground-floor corner holds painted furniture, and its upper storey has no stair stood. No doorstep lantern Def. The walk to the road is the road's own dirt and the meadow, not a painted footpath (paths are painted by the terrain-plan bake). Stage 3 lays stones on it.
+
+## 17. The tavern street, stage 3: the street kit (2026-12-16)
+
+Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a stone path, a hedge, an apple tree, flowers and a smokehouse. Each picture is imported as the kit's sidecar says (Point, PPU 32, its custom pivot) under `Art/Sprites/TavernStreet`, with one `PropPieceDef` each (`proppiece.tavern_street_*`, `Data/PropPieces/TavernStreet`). The same tavern street step stands them, one site Def and prefab per piece.
+
+| piece | where | notes |
+|---|---|---|
+| stone walk, tavern | (-7.25, 4.9) down to (-7.25, 3.0), 1.5 m | from the foot of the step to the road; the `_Hi` tile |
+| stone walk, Basil | (-24.0, 4.75) down to (-24.05, 2.9), 1.2 m | from the foot of his steps to the road; the base tile |
+| hedge, 50 cm | west cell at (-13.2, 4.75), 2 m | before the tavern's west front, outside the post lantern's pool |
+| hedge, 1 m, west | west cell at (-26.7, 3.65), 2 m | on the road's north edge, open at the loft's door and at Basil's walk |
+| hedge, 1 m, east | west cell at (-20.9, 3.65), 3 m | on the road's north edge, open at the wayside bench and from the sawhorses east |
+| wall bed | (-12.2, 5.5), 2 m | against the tavern's front wall, behind the low hedge |
+| flower clumps | daisy (-25.5, 4.6), lupin (-21.0, 4.75), rose (-17.9, -3.35), lupin (-13.3, -3.35) | at Basil's porch and the smokehouse's front corners |
+| apple tree | (-26.4, -1.2) | on the meadow south of the road; a walker on the road behind it keeps head and shoulders above the crown |
+| smokehouse | front wall foot at (-15.6, -3.2), 4 x 3 m | on the meadow south of the road, its back to the road and its door south; solid, no way in, no shadow (like every St Peters building) |
+
+- **The stone walks are ground decals.** The terrain's last zone (Path) is taken, and a new layer would mean a repaint of the frozen St Peters splat. Each walk is one flat sprite cut from the kit's own tile at the world's texel grid, laid at the floor sorting band under every figure. A stone is kept or dropped whole by the walk's coverage at its centre against its keep rank; joints are kept only beside a kept stone. The walk starts square at the step and breaks up into the road. Its sprite name is excluded from the sun's casters, as every floor piece is.
+- **The hedge** is one prefab per run, one sorter per 1 m cell and one solid band at the kit's thickness. Like the island's shrubs, it draws on the shrubs' lit material (the player shows through it) and casts their shadow. A villager behind it shows from the waist up.
+- **Seasons.** The St Peters trees keep their summer leaf all year and only take snow. The apple tree (`SeasonSprite`) draws its summer picture in spring, summer and winter, and its autumn picture at the turn. The blossom and bare pictures wait to be redrawn and are not imported.
+- **The fish flake** on the meadow above the road moved 0.8 m west, to (-28.8, 4.516), in the village plan's roadside list. The village pass moved only its transform.
+- **The plant field** is closed under the new pieces (`StPetersTavernStreetClearance`). A named step (`StPetersTavernStreetReopen`) gives back street-closed cells that nothing still needs, from a ledger of the cells stages 1 and 2 closed. Today it finds none: every such cell lies under a piece or in the 1.5 m every St Peters building keeps clear round its rooms (`StPetersBuildingClearance`). That ring makes the straight-edged plain patch before Basil's porch.
 
 ## Appendix A. The prototype's checks
 

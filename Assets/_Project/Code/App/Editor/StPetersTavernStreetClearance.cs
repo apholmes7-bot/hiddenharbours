@@ -100,7 +100,22 @@ namespace HiddenHarbours.App.Editor
                 var poly = prefab.GetComponent<PolygonCollider2D>();
                 Vector2[] corners;
                 float margin;
-                if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.Tree)
+                if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.Walk)
+                {
+                    // A stone walk is a floor: a plant rooted on it would draw over the stones. Its full drawn width.
+                    StPetersTavernStreetKit.Walk walk = StPetersTavernStreetBuilder.WalkOf(piece);
+                    corners = WalkStrip(walk.Line[0], walk.Line[walk.Line.Length - 1],
+                                        walk.WidthMetres + StPetersTavernStreetKit.WalkFeatherMetres);
+                    margin = PropMarginMetres;
+                }
+                else if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.Hedge)
+                {
+                    // A hedge's solid band, kept as a prop's: grass at its foot reads as grass at a hedge's foot.
+                    corners = poly.GetPath(0).Select(c => c + poly.offset + site.Position).ToArray();
+                    margin = PropMarginMetres;
+                }
+                else if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.Tree ||
+                         piece.Kind == StPetersTavernStreetBuilder.PieceKind.FruitTree)
                 {
                     corners = new[] { site.Position };
                     margin = TrunkRadiusMetres;
@@ -143,6 +158,13 @@ namespace HiddenHarbours.App.Editor
             Vector2 road = table.Via[table.ViaStart[at]];
             Vector2 along = (road - door).normalized, across = new Vector2(-along.y, along.x) * (HouseWalkWidthMetres * 0.5f);
             return new[] { door - across, door + across, road + across, road - across };
+        }
+
+        /// <summary>A straight strip of ground <paramref name="width"/> across, from <paramref name="a"/> to <paramref name="b"/>.</summary>
+        public static Vector2[] WalkStrip(Vector2 a, Vector2 b, float width)
+        {
+            Vector2 along = (b - a).normalized, across = new Vector2(-along.y, along.x) * (width * 0.5f);
+            return new[] { a - across, a + across, b + across, b - across };
         }
 
         public static float Distance(IReadOnlyList<Zone> zones, Vector2 p)
