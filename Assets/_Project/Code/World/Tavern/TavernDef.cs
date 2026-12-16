@@ -130,6 +130,19 @@ namespace HiddenHarbours.World
         [Tooltip("Do the window pools throw shadows? Off: steady pools of light, no shadow slots spent.")]
         public bool WindowPoolsCastShadows;
 
+        [Header("The post lantern by the step (painted with the house; its glass is the shell's porch light)")]
+        [Tooltip("How far the post lantern's light reaches across the step, the door and the road, metres. The " +
+                 "island's lantern posts reach 3.6; the tavern's reaches a little further (4.2) so its door is in the " +
+                 "light, not at the pool's soft rim. Read when the tavern's evening-light step runs.")]
+        [Min(0f)] public float PostLanternReachMetres = 3.6f;
+
+        [Tooltip("How bright the post lantern is over the Hung Lantern preset the island's lantern posts burn " +
+                 "(1 = the preset, as theirs).")]
+        [Min(0f)] public float PostLanternIntensityScale = 1f;
+
+        [Tooltip("Does the post lantern throw people's shadows, as the island's lantern posts do?")]
+        public bool PostLanternCastsShadows = true;
+
         [Header("Visiting the flat (owner 2026-12-04: once the player has a relationship with the keeper)")]
         [Tooltip("How well the player must stand with the keeper before the stair takes him up to the flat. The " +
                  "owner named no tier; Acquaintance (says hello by name) is the first warm one. The keeper and his " +

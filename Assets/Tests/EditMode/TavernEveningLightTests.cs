@@ -137,6 +137,81 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        // ---- the post lantern by the step ------------------------------------------------------------------------
+
+        [Test]
+        public void ThePostLantern_StandsAtItsPaintedFoot_WithItsGlowAtTheGlass_AsTheIslandsLanternPosts()
+        {
+            TavernDef def = Def();
+            GameObject prefab = Prefab();
+            var shell = prefab.GetComponent<SpriteRenderer>();
+            StPetersTavernLight.LanternGlass glass = StPetersTavernLight.PostLanternGlass(shell.sprite);
+            Assert.That(glass.Texels, Is.GreaterThan(0).And.LessThan(def.WindowPoolMinPixels),
+                "the lantern's pane is real glass, too small to pass as a window (why the window step never lit it)");
+            Assert.That(glass.Rise, Is.InRange(0.5f, 2.5f), "the glass is up on the post, not at its foot");
+
+            Transform t = prefab.transform.Find(StPetersTavernLight.PostLanternName);
+            Assert.That(t, Is.Not.Null, "the post lantern's light stands on the tavern root, outside the rooms");
+            Assert.AreEqual((Vector3)(Vector2)StPetersTavern.PostLanternOffset, t.localPosition);
+            var light = t.GetComponent<SceneLight>();
+            var preset = t.GetComponent<PreconfiguredLight>();
+            Assert.AreEqual(LampPosts.PresetFor(LampPosts.LanternPost), preset.Preset, "the island's lantern-post preset");
+            Assert.IsFalse(preset.PoolOnly, "it has a fitting: its glow is drawn at the glass");
+            Assert.AreEqual(def.PostLanternReachMetres, preset.ReachOverrideMetres, 1e-5f);
+            Assert.IsFalse(light.Indoor);
+            Assert.IsFalse(light.PoolFlickers);
+            Assert.AreEqual(def.PostLanternCastsShadows, light.CastsShadows);
+            Assert.AreEqual(glass.Rise, light.BloomLiftMetres, 1e-5f, "the glow at the painted glass");
+            Assert.AreEqual(glass.Rise / IsoGround.HeightScale, light.LampHeightMeters, 1e-5f, "the pool shaped from the glass's height");
+            Assert.IsFalse(t.gameObject.activeSelf, "dark until the lamps are lit");
+            Assert.That(prefab.GetComponent<TavernLamps>().LitObjects, Has.Member(t.gameObject),
+                "switched with the bar's hours, as its pane (the porch light) is");
+            Assert.AreEqual(default(LampMounts.Mount).HasWall, LampMounts.Current.For(t.name, preset.Preset).HasWall,
+                "a lantern on a post stands free: no wall cuts its pool");
+        }
+
+        [Test]
+        public void ThePostLantern_LightsTheStepAndTheDoor_WhenTheTavernIsOpenAtNight_AndIsDarkOnceItCloses()
+        {
+            TavernDef def = Def();
+            GameObject go = Object.Instantiate(Prefab());
+            go.hideFlags = HideFlags.HideAndDontSave;
+            try
+            {
+                go.transform.position = StPetersTavern.Site;
+                var lamps = go.GetComponent<TavernLamps>();
+                GameObject lantern = go.transform.Find(StPetersTavernLight.PostLanternName).gameObject;
+                var light = lantern.GetComponent<SceneLight>();
+                var preset = lantern.GetComponent<PreconfiguredLight>();
+                LampShadowProfile profile = Resources.Load<LampShadowProfile>("LampShadowProfile") ?? LampShadowProfile.CreateDefault();
+                const float NightLuminance = 0.07f;   // the night tint the 22:30 frame of the front measures
+
+                Assert.That(def.IsOpenAt(22.5f), Is.True, "22:30 is in the bar's hours");
+                Assert.IsTrue(lamps.ApplyHour(22.5f, true));
+                Assert.IsTrue(lantern.activeSelf, "lit with the bar's lamps");
+                preset.PoolOnly = preset.PoolOnly;   // stamp the preset, as its enable does in play
+                Assert.IsTrue(LampPoolSystem.PoolsLight(light, NightLuminance, true, out float gate), "it lays a pool");
+                float baseGain = LightMath.PoolBaseGain(profile.PoolStrength, light.Intensity, gate, NightLuminance,
+                                                        SceneLight.PoolCeiling(profile.PoolMaxGain, light.PoolMaxGain));
+                float GainAt(Vector2 world) => LightMath.PoolGain(baseGain, light.LampHeightMeters,
+                    Vector2.Distance(light.WorldOrigin, world), light.ReachMetres, profile.PoolEdgeSoftness);
+
+                Vector2 step = StPetersTavern.Dooryard + new Vector2(0f, 0.35f);
+                BuildingInterior interior = go.GetComponent<BuildingInterior>();
+                Vector2 door = interior != null ? interior.DoorWorld : StPetersTavern.Site + new Vector2(0f, -1.66f);
+                Assert.That(GainAt(step), Is.GreaterThan(1f), "the step comes back at least twice as bright as the night");
+                Assert.That(GainAt(door), Is.GreaterThan(0f), "the door is inside the pool");
+                Assert.That(GainAt(light.WorldOrigin + new Vector2(light.ReachMetres + 0.5f, 0f)), Is.EqualTo(0f),
+                    "past its reach the night stays dark");
+
+                Assert.IsFalse(lamps.ApplyHour(def.ClosesHour % 24f + 0.5f, true), "after closing");
+                Assert.IsFalse(lantern.activeSelf, "out with the bar's lamps once it closes");
+                Assert.IsFalse(lamps.ApplyHour(13f, false));
+                Assert.IsFalse(lantern.activeSelf, "dark by day");
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
         [Test]
         public void TheStep_WritesNothingASecondTime()
         {

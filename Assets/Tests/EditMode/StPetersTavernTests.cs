@@ -556,10 +556,10 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(lamps.Def, Is.EqualTo(Def()));
                 int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room != StPetersTavern.TavernRoom.Flat);
                 int flatLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room == StPetersTavern.TavernRoom.Flat);
-                int evening = 1 + go.transform.Find(StPetersTavernLight.WindowPoolsName).childCount;
+                int evening = 1 + go.transform.Find(StPetersTavernLight.WindowPoolsName).childCount + 1;   // + the post lantern
                 Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2 + 1 + evening),
                             "each barroom and backroom lamp's lit picture and its glow, the night glass on the panes, " +
-                            "and the evening light's hearth and window pools (StPetersTavernLight)");
+                            "and the evening light's hearth, window pools and post lantern (StPetersTavernLight)");
                 Assert.That(lamps.FlatLitObjects.Length, Is.EqualTo(flatLamps * 2), "each of the flat's lamps, picture and glow");
                 Assert.That(flatLamps, Is.GreaterThanOrEqualTo(1), "the flat has lamps of its own");
                 Assert.That(lamps.LitObjects.Concat(lamps.FlatLitObjects).All(o => o != null), Is.True);
@@ -615,9 +615,11 @@ namespace HiddenHarbours.Tests.EditMode
         public void EachGlowStandsUnderItsFlame_BloomsInTheGlass_AndIsMountedOnItsWall()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
-            // The evening light's hearth and window pools are lights with no lamp fitting (StPetersTavernLight).
+            // The evening light's hearth and window pools are lights with no lamp fitting, and its post lantern stands
+            // outside on its post, not on a wall (StPetersTavernLight).
             var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true)
                               .Where(g => g.name != StPetersTavernLight.HearthName
+                                          && g.name != StPetersTavernLight.PostLanternName
                                           && !g.name.StartsWith(StPetersTavernLight.WindowPoolPrefix)).ToArray();
             StPetersTavern.Piece[] lamps = StPetersTavern.Furniture.Where(p => p.Lamp).ToArray();
             Assert.That(glows.Length, Is.EqualTo(lamps.Length), "one glow a wall lamp");
