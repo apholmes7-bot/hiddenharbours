@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_530_142;
+            const long MeasuredStPetersSceneBytes = 5_560_899;
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -217,6 +217,9 @@ namespace HiddenHarbours.Tests.EditMode
             // bytes over main's 5,518,876), re-measured from the applied scene file.
             // 5,530,142 with the landing's two tyre fenders hung at the rub band (two objects of four documents under
             // the pier's fittings) and its coiled line in its own picture: 6,678 bytes over main's 5,523,464,
+            // re-measured from the applied scene file.
+            // 5,560,899 with the tavern street's nine pieces placed by the TavernStreet step (nine prefab
+            // instances and their stripped transforms, the root and its transform: 24,715 bytes over 5,536,184),
             // re-measured from the applied scene file.
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove

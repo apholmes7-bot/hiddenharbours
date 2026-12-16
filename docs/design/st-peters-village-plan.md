@@ -797,6 +797,22 @@ It is `option: "B"`: a new layout. Option A, today's pads turned camera-first, i
 
 ---
 
+## 15. The tavern street, stage 1 (2026-12-15)
+
+The owner chose option 3 of the tavern-quarter study, a street west of the tavern, to be built in stages. Stage 1 uses only art the game already has. It is not part of this plan's package. The scene step `TavernStreet` places it from its own site Defs, `Data/Regions/StPetersTavernStreet/` (one `IslandYardSiteDef` per piece, ids `yardsite.st_peters_tavern_*`), under the root `StPetersTavernStreet`. `StPetersTavernStreetBuilder` writes the prefabs and the sites. `StPetersTavernStreetClearance` keeps the plant field off them.
+
+| piece | where | made from | notes |
+|---|---|---|---|
+| woodshed | (-17.3, 7.6), door east | `Village_ginnyWoodshed` facing 2, footprint collider | 0.9 m east of the study's spot, to stay off the white gable house's ground |
+| privy | (-15.2, 10.6), door south | the washroom kit's `Outhouse.prefab` | a working outhouse: its door opens and the seat is a toilet |
+| net loft | (-30, 8), gable to the road | `Village_stPetersNetLoft` facing 4, footprint collider | its door is drawn shut and offers nothing, like the net shed's; the ground before it is kept clear |
+| white cedar | (-13.9, 8.2), in the gap between the woodshed and the tavern | `WhiteCedar` variant 2, planted through `AcadianTreeCatalog.Configure` | its foot is behind both front lines, so each wall draws over its edge of the crown |
+| upturned dory | (-21.3, -1.6) | `IslandYard_DoryKeelUp.prefab` | south of the road |
+| two barrel planters, the chalk menu board | the tavern's front wall and south-west corner | yard kit and wharf decor, as the roadside pieces | |
+| woodpile | before the woodshed | wharf decor | moved off the privy's door |
+
+The sheds have no inside, so they have nothing to press, and they cast no shadow, like the tavern, the houses and the fuel shed. Kept clear: the strip north of the tavern (x -13.27 to -1.23, y 11.53 to 14.1), the white gable house's ground (6.84 x 5.44 m at (-24, 8.6)), every lane, the painted road, the stations, the tavern's door, the start and the mailbox (`StPetersTavernStreetTests`).
+
 ## Appendix A. The prototype's checks
 
 The prototype (Python and node scripts, kept outside the repo in the session's `Evidence~`) derives the plan from its lines and checks it. Each check family and its cases:

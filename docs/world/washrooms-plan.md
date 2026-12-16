@@ -120,6 +120,9 @@ door, press moves the leaf). Candidate spots where there is no building with a b
 **Join for the world lane.** Author the outhouse prefab (a small shed, a door, one toilet anchor
 with verb `sit`) and set it on `Outhouse.asset`'s `Prefab`; place instances in the region scenes.
 
+**Placed (2026-12-15):** the first instance is the St Peters tavern's privy at (-15.2, 10.6), its door to
+the south, placed by the tavern street step (`StPetersLayerRefresh.TavernStreet`).
+
 ## 5. Villagers using the washrooms
 
 Routines are a pure function of the clock (`RoutinePlan.SampleAt`). `RoutineActivity.Washroom` (5) is
