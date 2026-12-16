@@ -76,7 +76,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             ReadGolden(out var skies, out var pale, out var px);
             Assert.That(skies.Count, Is.EqualTo(6));
-            Assert.That(pale.Count, Is.EqualTo(10));
+            Assert.That(pale.Count, Is.EqualTo(11));   // the ten of pass 4 and the old apple
             Assert.That(px.Count, Is.GreaterThan(4000));
             var bad = new List<string>();
             int bands = 0;
@@ -179,7 +179,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0, TreeSteppedLightMath.LampSteps(high, false, 0, 1, 0, 1, 1, 2.4, 7, 1, 3, broadleaf: true));
             // the Defs say which species are broadleaves
             var broad = TreeKit6Catalog.LoadDefs().Where(d => d.Broadleaf).Select(d => d.SpeciesKey).OrderBy(k => k).ToArray();
-            CollectionAssert.AreEqual(new[] { "RedMaple", "RedOak", "TremblingAspen", "WhiteBirch" }, broad);
+            CollectionAssert.AreEqual(new[] { "AppleTree", "RedMaple", "RedOak", "TremblingAspen", "WhiteBirch" }, broad);
         }
 
         /// <summary>Every TREE_STEP_ define in the include is the twin's constant of the same name.</summary>
@@ -285,7 +285,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void SeasonClock_LooksUp_ARampRowForEveryStateAndPeakColour_AllYear()
         {
             TreeSpeciesDef[] defs = TreeKit6Catalog.LoadDefs();
-            Assert.AreEqual(10, defs.Length);
+            Assert.AreEqual(11, defs.Length);   // the ten of pass 4 and the old apple
             foreach (TreeSpeciesDef def in defs)
             {
                 foreach (TreeStateRow st in def.States)
@@ -331,29 +331,36 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // ---- the bake's plan and the import rules ---------------------------------------------------------------
 
         [Test]
-        public void Bake_WritesTheMatureSheetsOnly_110Sheets10Ramps_About65MBAsImported()
+        public void Bake_WritesTheMatureSheetsOnly_127Sheets11Ramps_About68MBAsImported()
         {
             Assert.That(TreeKit6Catalog.BakeStages, Is.EqualTo(new[] { "mature" }));
             TreeSpeciesDef[] defs = TreeKit6Catalog.LoadDefs();
             var stems = defs.SelectMany(TreeKit6Catalog.BakeSheetStems).ToList();
-            Assert.AreEqual(110, stems.Count);   // 25 shapes x (colour, normal, form, shadow caster), ten ramps
-            Assert.AreEqual(25, stems.Count(s => s.EndsWith(TreeKit6Catalog.ShadowRule.Suffix, StringComparison.Ordinal)));
+            Assert.AreEqual(127, stems.Count);   // 29 shapes x (colour, normal, form, shadow caster), eleven ramps
+            Assert.AreEqual(29, stems.Count(s => s.EndsWith(TreeKit6Catalog.ShadowRule.Suffix, StringComparison.Ordinal)));
             Assert.AreEqual(0, stems.Count(s => s.EndsWith("_mask", StringComparison.Ordinal)), "the mask is not imported");
             Assert.AreEqual(0, stems.Count(s => s.EndsWith("_snow", StringComparison.Ordinal)), "snow rides in the normal's alpha");
             Assert.AreEqual(stems.Count, stems.Distinct().Count());
-            Assert.AreEqual(10, stems.Count(s => s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal)));
+            Assert.AreEqual(11, stems.Count(s => s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal)));
             Assert.IsTrue(stems.Where(s => !s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal))
                                .All(s => s.Contains("_mature_")));
             long rig = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages));
             long bytes = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, withShadow: true));
             long lean = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, lean: true, withShadow: true));
-            Assert.AreEqual(111.04, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
-            Assert.AreEqual(117.57, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
-            Assert.AreEqual(91.44, lean / 1e6, 0.02);
+            // the apple adds 4.96 MB, 5.25 with its shadow caster (744 x 98 a shape, four shapes, a 28 x 7 ramp table)
+            Assert.AreEqual(116.00, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
+            Assert.AreEqual(122.82, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
+            Assert.AreEqual(95.53, lean / 1e6, 0.02);
             // as the game holds them: colour Alpha8, normal (snow in its alpha) and form RGBA32, shadow Alpha8 (10 B)
             long imported = defs.Sum(d => TreeKit6Catalog.ImportedBytes(d, TreeKit6Catalog.BakeStages));
-            Assert.AreEqual(65.32, imported / 1e6, 0.02);
-            Assert.Less(imported / 1e6, TodayTreesMB, "the mature set is under what today's planted trees bind");
+            Assert.AreEqual(68.24, imported / 1e6, 0.02);
+            // the ten that replace a pass-4 tree are under what today's planted trees bind; the apple (2.92 MB) has no
+            // pass-4 tree to replace, it is a new one
+            long replacing = defs.Where(d => Directory.GetFiles(Path.Combine(Directory.GetParent(Application.dataPath).FullName, TreeKitCatalog.TreesRoot),
+                                                                d.SpeciesKey + "_mature_*.png").Length > 0)
+                                 .Sum(d => TreeKit6Catalog.ImportedBytes(d, TreeKit6Catalog.BakeStages));
+            Assert.AreEqual(65.32, replacing / 1e6, 0.02);
+            Assert.Less(replacing / 1e6, TodayTreesMB, "the ten that replace today's trees are under what those trees bind");
         }
 
         [Test]

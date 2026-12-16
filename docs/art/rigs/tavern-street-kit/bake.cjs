@@ -22,8 +22,6 @@ const FAMILIES = [
   { name: 'hedge', test: k => k.startsWith('Hedge'), layer: 'raised',
     sizeMetres: { cellEast: 1, cellNorth: 1 / Math.sin(40 * Math.PI / 180), thick: [0.72, 0.54], heights: [1.0, 0.5] },
     notes: 'One piece per 32 x 32 px ground cell, pivot at the cell ground centre (sort there). The piece name gives the sides the hedge leaves by. Runs carry join sets: A (0,0), B (0,1), C (1,0), D (1,1) as (W,E) or (S,N); ends and corners join with set 0. Pick a set for every join between two runs and take the run that has it. A lone cell takes one of the island shrubs, not a hedge piece. Draw north rows first.' },
-  { name: 'appleTree', test: k => k.startsWith('AppleTree'), layer: 'raised',
-    sizeMetres: { height: 3.2, crown: 2.8, split: 0.75 }, notes: 'One tree, four states on one crown and one set of limbs. Pivot at the foot of the trunk; sort there. A person right behind the crown is hidden by it.' },
   { name: 'flowers', test: k => k.startsWith('Flower'), layer: 'raised',
     sizeMetres: { clump: 0.5, bed: [2.0, 0.5] }, notes: 'Clumps: pivot at the clump ground centre. Bed: pivot at the middle of its front edge; its back edge stands 0.5 m north, against the wall.' },
   { name: 'smokehouse', test: k => k === 'Smokehouse', layer: 'raised',

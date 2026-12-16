@@ -13,8 +13,7 @@ using UnityEngine;
 namespace HiddenHarbours.App.Editor
 {
     /// <summary>
-    /// <b>The tavern street kit, imported</b> (stage 3: the stone path, the hedge, the apple tree, the flowers and the
-    /// smokehouse; <c>docs/art/rigs/tavern-street-kit</c>). Each picture the street uses is copied into
+    /// <b>The tavern street kit, imported</b> (stage 3: the stone path, the hedge, the flowers and the smokehouse; <c>docs/art/rigs/tavern-street-kit</c>). Each picture the street uses is copied into
     /// <see cref="SpriteFolder"/> and imported the way the kit's sidecars say (Point, PPU 32, no compression, no mips,
     /// the sidecar's custom pivot), and each gets one <see cref="PropPieceDef"/> with a stable id under
     /// <see cref="DefFolder"/>: the picture, its layer, its height, its walk-blocking shape and whether it casts.
@@ -38,9 +37,9 @@ namespace HiddenHarbours.App.Editor
         public const int PixelsPerUnit = 32;
         public const string IdPrefix = "proppiece.tavern_street_";
 
-        /// <summary>The kit pictures the street stands, by sidecar family. The apple tree's blossom and bare pictures
-        /// are not imported (owner 2026-12-16: they wait to be redrawn), nor the hedge's north-south runs, corners and
-        /// 50 cm north-south pieces (no run turns).</summary>
+        /// <summary>The kit pictures the street stands, by sidecar family. The hedge's north-south runs, corners and
+        /// 50 cm north-south pieces are not imported (no run turns). The street's apple is the pass-6 tree
+        /// (Data/Trees6/AppleTree), not a kit picture.</summary>
         public static readonly (string Family, string[] Stems)[] Used =
         {
             ("hedge", new[]
@@ -48,7 +47,6 @@ namespace HiddenHarbours.App.Editor
                 "hedge100EndW", "hedge100EndE", "hedge100RunEwA", "hedge100RunEwB", "hedge100RunEwC", "hedge100RunEwD",
                 "hedge50EndW", "hedge50EndE", "hedge50RunEwA", "hedge50RunEwB", "hedge50RunEwC", "hedge50RunEwD",
             }),
-            ("appleTree", new[] { "appleTreeSummer", "appleTreeAutumn" }),
             ("flowers", new[] { "flowerClumpDaisy", "flowerClumpLupin", "flowerClumpRose", "flowerBedWall" }),
             ("smokehouse", new[] { "smokehouse" }),
         };
@@ -121,7 +119,7 @@ namespace HiddenHarbours.App.Editor
 
         [Serializable] sealed class SidecarSize
         {
-            public float east, north, wall, ridge, height, crown, cellEast;
+            public float east, north, wall, ridge, cellEast;
             public float[] thick, heights;
         }
 
@@ -175,7 +173,6 @@ namespace HiddenHarbours.App.Editor
         {
             if (stem.StartsWith("hedge100")) return "Hedge, 1 m";
             if (stem.StartsWith("hedge50")) return "Hedge, 50 cm";
-            if (stem.StartsWith("appleTree")) return "Apple tree";
             if (stem == "flowerBedWall") return "Flower bed";
             if (stem.StartsWith("flowerClump")) return "Flowers";
             if (stem == "smokehouse") return "Smokehouse";
@@ -185,7 +182,6 @@ namespace HiddenHarbours.App.Editor
         static float HeightOf(Sidecar car, string stem)
         {
             if (car.family == "hedge") return stem.StartsWith("hedge100") ? car.sizeMetres.heights[0] : car.sizeMetres.heights[1];
-            if (car.family == "appleTree") return car.sizeMetres.height;
             if (car.family == "smokehouse") return car.sizeMetres.ridge;
             return 0f;
         }
@@ -204,10 +200,9 @@ namespace HiddenHarbours.App.Editor
             return new[] { new PropPieceShape { Points = new[] { new Vector2(-hx, 0f), new Vector2(hx, 0f), new Vector2(hx, d), new Vector2(-hx, d) } } };
         }
 
-        /// <summary>The hedge and the tree cast as the island's shrubs and trees do; the flowers are grass-sized and do
-        /// not; the smokehouse is a building, and no St Peters building carries a sprite shadow (the tavern, the village
+        /// <summary>The hedge casts as the island's shrubs do; the flowers are grass-sized and do not; the smokehouse is a building, and no St Peters building carries a sprite shadow (the tavern, the village
         /// houses, the woodshed and the loft beside it).</summary>
-        static bool CastsOf(Sidecar car, string stem) => car.castsShadow && (car.family == "hedge" || car.family == "appleTree");
+        static bool CastsOf(Sidecar car, string stem) => car.castsShadow && car.family == "hedge";
 
         static Sprite ImportPicture(string source, string target, Vector2 pivot, List<string> log)
         {

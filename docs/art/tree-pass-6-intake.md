@@ -179,6 +179,32 @@ entry for the two region scenes.
     sets them again right before each shot.
   - The night tint needs the moon overload, or a linear-space multiply turns the frame black.
 
+## The old apple: the eleventh species, and the first pass-6 tree in a scene (2026-12-16)
+
+The rig's own species `AppleTree` (`tree.apple_tree`, an old dooryard apple: 5.2 m, crown 6.8 m) is pass 6's
+only species with no pass-4 tree. It adds:
+
+- **A seventh ramp column, fruit** (`TreeRig6.MAT.FRUIT` = 6). Its ramp table is 28 px wide (seven columns of four
+  tones); the other ten keep 24. The Def lists its columns (`RampMaterials`, written by `defs.mjs` only where
+  they differ from the six), and the baker and the memory figures read the width per species
+  (`TreeKit6Catalog.RampTableWidthOf`). The glue writes the seventh column as the rig's harness does.
+- **Fruit draws as the leaf mass it hangs in.** The rig lights every pixel of a clump as foliage, so the shader
+  counts material 6 as foliage (`TreeStepIsFoliage`: the tone, both lamp steps and the leaf flutter), and so
+  does the C# twin (`TreeSteppedLightMath.MatFruit`, `IsFoliage`). No other species has a texel of it: the light
+  golden gains the apple's rows (eight fruit pixels a frame among them) and not one of the ten species' rows
+  changed; the season golden gains the apple's year and nothing else.
+- **Two states**, blossom and fruit, in its year table and ramp rows. The fruit column is the leaf colour in every
+  state but fruit, so the apples show only then. Both are data: the season clock needed no change.
+- **Two tones** in the tree set, `bl1` and `bl2` (the blossom): 27 tones.
+- **Memory:** 4.96 MB at the rig's count, 2.92 MB as imported (744 x 98 a shape, four shapes, a 28 x 7 table).
+  The pins: 116.00 / 122.82 / 95.53 MB and 68.24 MB as imported for the eleven. The ten that replace a pass-4 tree
+  stay at 65.32 MB, under today's 66.15.
+
+**Planted.** One tree stands in St Peters, through the tavern street step: `old_apple` at (-27.2, -2.7), variant
+1, made by `TreeKit6Plant.Configure` (the stepped material `Art/Materials/TreeStepped.mat`, a `YSortSprite`, a
+`TreeStateRenderer` with the four mature shapes, the tree class's shadow, a `ReflectiveObject` and a trunk
+`CircleCollider2D` of the Def's trunk radius). The replant of the island's pass-4 woods is still to come.
+
 ## For a separate change: snap the sun shadow to the art grid
 
 The bare, leaf-out and late-fall grove frames still count 7,000 to 12,000 mixed 2x2 blocks against the grass's

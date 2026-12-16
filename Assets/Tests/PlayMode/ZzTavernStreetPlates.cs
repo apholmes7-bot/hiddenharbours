@@ -86,7 +86,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
             Time.captureFramerate = 0;
             if (_parked != null) { _parked.enabled = true; _parked = null; }
-            SeasonSprite.ClearOverride();
+            TreeSeasonBridge.ClearOverride();
+            FoliageSnowBridge.ClearOverride();
             ShowThePlayer();
             if (_env != null) { _env.DevForceSeaState = false; _env = null; }
             if (_saveSwapped) { GameServices.Save = _saveBefore; _saveSwapped = false; }
@@ -343,7 +344,8 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>Stage 3, the kit pieces: the tavern front, the south road and the meadow south of it at 13:00, 20:00
         /// and 22:30 (240 frames after each jump) with the plain-ground shares; the stone walks close up at both doors;
         /// the player and a villager behind the road hedge and behind the apple tree; the tree in autumn; the smokehouse
-        /// close up by day and at dusk. Taken the same way before the pieces stand and after.</summary>
+        /// close up by day and at dusk. Taken the same way before the pieces stand and after. The apple is the pass-6
+        /// tree now: its autumn is its fall state, pinned through the season driver.</summary>
         [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
         public IEnumerator Zz_TavernStreet_Stage3()
         {
@@ -373,15 +375,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
 
             // The tree in autumn (the season pinned for the frame, then given back to the clock).
-            Vector2 treeCam = new Vector2(-26.4f, -1.3f);
-            SeasonSprite.OverrideSeason(Season.TheTurn);
+            Vector2 treeCam = AppleFoot + new Vector2(0f, 1.4f);
+            TreeStateRenderer apple = TheOldApple();
             yield return Frame(treeCam, 13f, new Vector2(60f, 30f), true);
+            TreeSeasonBridge.OverrideDay(DayIn(apple, "fall"));
             yield return Camera(treeCam, GameLens * 0.5f);
             yield return Settle();
             SaveFrame(Path.Combine(_dir, $"s3-apple-autumn_{Tag(13f)}_{_tag}.png"));
-            SeasonSprite.ClearOverride();
-            yield return null;
+            TreeSeasonBridge.OverrideDay(DayIn(apple, "summer"));
+            for (int i = 0; i < 3; i++) yield return null;
             SaveFrame(Path.Combine(_dir, $"s3-apple-summer_{Tag(13f)}_{_tag}.png"));
+            TreeSeasonBridge.ClearOverride();
 
             // Behind the hedge and behind the tree: the player, then a villager parked on the same spot.
             yield return Frame(KeyFrames[2].at, 13f, new Vector2(60f, 30f), true);
@@ -391,7 +395,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (var (piece, cam, behind) in new[]
                      {
                          ("hedge", new Vector2(-20.6f, 4.6f), new Vector2(-20.6f, 4.15f)),
-                         ("apple", new Vector2(-26.4f, -1.1f), new Vector2(-26.3f, -2.05f)),
+                         ("apple", AppleFoot + new Vector2(0f, 1.6f), AppleFoot + new Vector2(0.1f, 0.65f)),
                      })
             {
                 yield return Frame(cam, 13f, behind, false);
@@ -412,6 +416,111 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             GameObject street = GameObject.Find(StreetRoot);
             Note($"street root {(street != null ? street.transform.childCount + " pieces" : "absent")}");
+            Flush();
+        }
+
+        /// <summary>The old apple's foot (the street builder's <c>old_apple</c> piece).</summary>
+        static readonly Vector2 AppleFoot = new Vector2(-27.2f, -2.7f);
+
+        /// <summary>The pass-6 old apple standing in the street, read from the scene.</summary>
+        static TreeStateRenderer TheOldApple()
+        {
+            foreach (TreeStateRenderer t in Object.FindObjectsByType<TreeStateRenderer>(FindObjectsSortMode.None))
+                if (t.Species != null && t.Species.SpeciesKey == "AppleTree") return t;
+            Assert.Fail("no pass-6 apple in the scene");
+            return null;
+        }
+
+        /// <summary>The middle of the run of days on which this tree stands wholly in <paramref name="state"/> (not
+        /// turning), on the game's year and its own number: the day the season driver is pinned to for its picture.</summary>
+        static double DayIn(TreeStateRenderer tree, string state)
+        {
+            int year = TreeSeasonClock.YearDays(TreeSeasonBridge.DaysPerSeason);
+            double u = TreeSeasonClock.TreeNumber(TreeSeasonBridge.WorldSeed, tree.PlacementKey);
+            var days = new List<double>();
+            for (double d = 0.5; d < year; d += 0.25)
+            {
+                TreeSeasonClock.TreeLook look = TreeSeasonClock.LookAt(tree.Species, d, u, year);
+                if (look.State == state && look.FromRow == look.ToRow) days.Add(d);   // not turning: both rows the same
+            }
+            Assert.Greater(days.Count, 0, $"the apple is never wholly {state}");
+            // the longest unbroken run (bare comes twice a year, at both ends of the table)
+            int bestAt = 0, bestLen = 0;
+            for (int i = 0; i < days.Count;)
+            {
+                int j = i;
+                while (j + 1 < days.Count && days[j + 1] - days[j] < 0.3) j++;
+                if (j - i + 1 > bestLen) { bestLen = j - i + 1; bestAt = i; }
+                i = j + 1;
+            }
+            return days[bestAt + bestLen / 2];
+        }
+
+        /// <summary>The pass-6 old apple (phase 2): the south meadow's key frame at 13:00, 20:00 and 22:30 in summer
+        /// (240 frames after each jump); the tree close up in blossom, fruit, peak, fall, bare and under snow at 13:00;
+        /// the player and a villager behind its crown. The season is pinned through the driver and given back.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStreet_OldApple()
+        {
+            yield return Begin();
+            TreeStateRenderer apple = TheOldApple();
+            Note($"apple at {Pt(apple.transform.position)}, variant {apple.Variant}, placement {apple.PlacementKey}, " +
+                 $"order {apple.GetComponent<SpriteRenderer>().sortingOrder}");
+            Vector2 k4 = new Vector2(-21f, 0.5f);
+            foreach (float h in new[] { 13f, 20f, 22.5f })
+            {
+                yield return Frame(k4, h, new Vector2(60f, 30f), true);
+                TreeSeasonBridge.OverrideDay(DayIn(apple, "summer"));
+                FoliageSnowBridge.OverrideCoverage(0f);
+                yield return Settle();
+                string png = $"apple-k4-summer_{Tag(h)}_{_tag}.png";
+                SaveFrame(Path.Combine(_dir, png));
+                Note($"{png}: state {apple.Look.State} {apple.Look.Shape} turn {apple.Look.Turn:0.00}; {LampState()}");
+            }
+
+            Vector2 cam = AppleFoot + new Vector2(0f, 1.4f);
+            foreach (string state in new[] { "blossom", "fruit", "peak", "fall", "bare", "snow" })
+            {
+                yield return Frame(cam, 13f, new Vector2(60f, 30f), true);
+                double day = DayIn(apple, state == "snow" ? "bare" : state);
+                TreeSeasonBridge.OverrideDay(day);
+                FoliageSnowBridge.OverrideCoverage(state == "snow" ? 1f : 0f);
+                yield return Camera(cam, GameLens * 0.5f);
+                yield return Settle();
+                string png = $"apple-close-{state}_{Tag(13f)}_{_tag}.png";
+                SaveFrame(Path.Combine(_dir, png));
+                Note($"{png}: day {day:0.00}, state {apple.Look.State} {apple.Look.Shape} rows {apple.Look.FromRow}->{apple.Look.ToRow} turn {apple.Look.Turn:0.00}");
+            }
+            // Pinned clear rather than given back: given back, the calendar's own cover for the study day is
+            // published, and the summer frames behind the crown would carry snow.
+            FoliageSnowBridge.OverrideCoverage(0f);
+
+            // Behind the crown: the player, then a villager parked on the same spot, in summer leaf.
+            Vector2 behind = AppleFoot + new Vector2(0.1f, 0.65f), close = AppleFoot + new Vector2(0f, 1.6f);
+            yield return Frame(k4, 13f, new Vector2(60f, 30f), true);
+            TreeSeasonBridge.OverrideDay(DayIn(apple, "summer"));
+            VillagerRoutine walker = null;
+            foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                if (v.Routine != null && Drawn(v)) { walker = v; break; }
+            yield return Frame(close, 13f, behind, false);
+            yield return Camera(close, GameLens * 0.5f);
+            PutThePlayerAt(behind);
+            for (int i = 0; i < 10; i++) yield return null;
+            SaveFrame(Path.Combine(_dir, $"apple-behind-player_{Tag(13f)}_{_tag}.png"));
+            Note($"player behind the apple at {Pt(_player.transform.position)} (asked {Pt(behind)}), order {OrderOf(_player.gameObject)}");
+            if (walker != null)
+            {
+                yield return Frame(close, 13f, new Vector2(60f, 30f), true);
+                yield return Camera(close, GameLens * 0.5f);
+                Park(walker, behind);
+                for (int i = 0; i < 10; i++) { Park(walker, behind); yield return null; }
+                SaveFrame(Path.Combine(_dir, $"apple-behind-villager_{Tag(13f)}_{_tag}.png"));
+                Note($"{walker.Routine.Id} behind the apple at {Pt(walker.transform.position)}, order {OrderOf(walker.gameObject)}");
+                walker.enabled = true;
+                _parked = null;
+            }
+            else Note("no villager drawn to park behind the apple");
+            TreeSeasonBridge.ClearOverride();
             Flush();
         }
 
@@ -605,7 +714,7 @@ namespace HiddenHarbours.Tests.PlayMode
             float area = b.size.x * b.size.y;
             if (r.GetComponentInParent<VillagerRoutine>() != null || r.GetComponentInParent<PlayerWalkController>() != null) return "people";
             if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer) { skip = true; return ""; }
-            if (r.GetComponentInParent<TreeTrunkAnchor>() != null) return "trees";
+            if (r.GetComponentInParent<TreeTrunkAnchor>() != null || r.GetComponentInParent<TreeStateRenderer>() != null) return "trees";
             if (r.GetComponentInParent<GrassField>() != null) return "ground";
             if (r.GetComponentInParent<PlantField>() != null) return "plants";
             var sr = r as SpriteRenderer;

@@ -27,8 +27,8 @@ console.log('PASS  two bakes and the plain script give the same bytes:', files.s
 const palette = new Map();
 for (const m of Object.keys(rig.MATERIALS)) {
   const n = Object.keys(rig.MATERIALS[m]).length;
-  // accents (a joint, turf in it, bark, petals, fruit, a strap, a sill) may hold 1 or 2; a main surface holds 3 to 5
-  const accent = ['joint', 'turf', 'bark', 'blossom', 'rose', 'fruit', 'iron', 'soil', 'trim', 'sill'].includes(m);
+  // accents (a joint, turf in it, petals, a strap, a sill) may hold 1 or 2; a main surface holds 3 to 5
+  const accent = ['joint', 'turf', 'rose', 'iron', 'soil', 'trim', 'sill'].includes(m);
   assert.ok(n >= (accent ? 1 : 3) && n <= 5, m + ' has ' + n + ' tones');
   for (const k of Object.keys(rig.MATERIALS[m])) palette.set(rig.MATERIALS[m][k], m);
 }

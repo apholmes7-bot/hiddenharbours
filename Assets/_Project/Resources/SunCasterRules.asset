@@ -102,7 +102,7 @@ MonoBehaviour:
     FootOffset: 0
     AllowOutsideBands: 1
   - Id: tree
-    Names: ['BalsamFir*', 'BlackSpruce*', 'RedMaple*', 'RedOak*', 'RedSpruce*', 'Tamarack*', 'TremblingAspen*', 'WhiteBirch*', 'WhiteCedar*', 'WhitePine*']
+    Names: ['AppleTree*', 'BalsamFir*', 'BlackSpruce*', 'RedMaple*', 'RedOak*', 'RedSpruce*', 'Tamarack*', 'TremblingAspen*', 'WhiteBirch*', 'WhiteCedar*', 'WhitePine*']
     CastsGroundContact: 0
     CastsTrunkFoot: 1
     FootOffset: 0

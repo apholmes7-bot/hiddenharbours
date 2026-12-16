@@ -1,0 +1,1170 @@
+fileFormatVersion: 2
+guid: 2e157420ce677e54d825cffc73bddd6a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7163078804487491883
+    second: AppleTree_mature_fall_form_0
+  - first:
+      213: -6108195314697308626
+    second: AppleTree_mature_fall_form_1
+  - first:
+      213: 9176773981752340802
+    second: AppleTree_mature_fall_form_2
+  - first:
+      213: -3189430217701103858
+    second: AppleTree_mature_fall_form_3
+  - first:
+      213: 1303983569868089024
+    second: AppleTree_mature_fall_form_4
+  - first:
+      213: -7603657133829102908
+    second: AppleTree_mature_fall_form_5
+  - first:
+      213: -3712913180667347848
+    second: AppleTree_mature_fall_form_6
+  - first:
+      213: 7736994340442525924
+    second: AppleTree_mature_fall_form_7
+  - first:
+      213: 5184881462061939919
+    second: AppleTree_mature_fall_form_8
+  - first:
+      213: 1390493196796508112
+    second: AppleTree_mature_fall_form_9
+  - first:
+      213: 2309967851819351400
+    second: AppleTree_mature_fall_form_10
+  - first:
+      213: -6916187557202051176
+    second: AppleTree_mature_fall_form_11
+  - first:
+      213: 2154399517871739853
+    second: AppleTree_mature_fall_form_12
+  - first:
+      213: -6250935292768341570
+    second: AppleTree_mature_fall_form_13
+  - first:
+      213: -6441996297925511105
+    second: AppleTree_mature_fall_form_14
+  - first:
+      213: -7804756167210903135
+    second: AppleTree_mature_fall_form_15
+  - first:
+      213: -8491073176745957830
+    second: AppleTree_mature_fall_form_16
+  - first:
+      213: 2779792882109284576
+    second: AppleTree_mature_fall_form_17
+  - first:
+      213: 7018046634803429299
+    second: AppleTree_mature_fall_form_18
+  - first:
+      213: 130612509297997594
+    second: AppleTree_mature_fall_form_19
+  - first:
+      213: 604358209872822545
+    second: AppleTree_mature_fall_form_20
+  - first:
+      213: -651093482458538657
+    second: AppleTree_mature_fall_form_21
+  - first:
+      213: 3137519672532012788
+    second: AppleTree_mature_fall_form_22
+  - first:
+      213: -4366294043471922831
+    second: AppleTree_mature_fall_form_23
+  - first:
+      213: 1956137241464062842
+    second: AppleTree_mature_fall_form_24
+  - first:
+      213: -2680732056874639360
+    second: AppleTree_mature_fall_form_25
+  - first:
+      213: 1931849349684722673
+    second: AppleTree_mature_fall_form_26
+  - first:
+      213: -3090966793883380784
+    second: AppleTree_mature_fall_form_27
+  - first:
+      213: -2223085199433191520
+    second: AppleTree_mature_fall_form_28
+  - first:
+      213: -2787422019601724891
+    second: AppleTree_mature_fall_form_29
+  - first:
+      213: 5383750541759007189
+    second: AppleTree_mature_fall_form_30
+  - first:
+      213: 6514310825444666703
+    second: AppleTree_mature_fall_form_31
+  - first:
+      213: -7006041792683061619
+    second: AppleTree_mature_fall_form_32
+  - first:
+      213: 5475224330060573959
+    second: AppleTree_mature_fall_form_33
+  - first:
+      213: -8104489627279659400
+    second: AppleTree_mature_fall_form_34
+  - first:
+      213: -4214609552022271625
+    second: AppleTree_mature_fall_form_35
+  - first:
+      213: 3466029938112946411
+    second: AppleTree_mature_fall_form_36
+  - first:
+      213: -5339622349228614341
+    second: AppleTree_mature_fall_form_37
+  - first:
+      213: -6867674557443356199
+    second: AppleTree_mature_fall_form_38
+  - first:
+      213: -2956447308220620272
+    second: AppleTree_mature_fall_form_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 87
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b215b97983e586360800000000000000
+      internalID: 7163078804487491883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 56
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26f2c059b45b3ba0800000000000000
+      internalID: -6108195314697308626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 45
+        width: 45
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2413566d0537a5f70800000000000000
+      internalID: 9176773981752340802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_3
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 33
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0767068d1edcb3d0800000000000000
+      internalID: -3189430217701103858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_4
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 67
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6eee2e52ea81210800000000000000
+      internalID: 1303983569868089024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_5
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c260486f126a7690800000000000000
+      internalID: -7603657133829102908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_6
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 49
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cf4705225197cc0800000000000000
+      internalID: -3712913180667347848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_7
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 67
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0d84b3c535f5b60800000000000000
+      internalID: 7736994340442525924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_8
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 45
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fccb5b4183664f740800000000000000
+      internalID: 5184881462061939919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_9
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 49
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d737a102360c4310800000000000000
+      internalID: 1390493196796508112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_10
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 67
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86db342c587ae0020800000000000000
+      internalID: 2309967851819351400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_11
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 45
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89fbefc6f04c400a0800000000000000
+      internalID: -6916187557202051176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_12
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 63
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3940f62f6f5ed10800000000000000
+      internalID: 2154399517871739853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_13
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 53
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1379858773049a0800000000000000
+      internalID: -6250935292768341570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_14
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 51
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38b4c98f7e6996a0800000000000000
+      internalID: -6441996297925511105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_15
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 39
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9dad60e9fefa390800000000000000
+      internalID: -7804756167210903135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_16
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 37
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36a532fee5a92a80800000000000000
+      internalID: -8491073176745957830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_17
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 45
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e08847f5eec39620800000000000000
+      internalID: 2779792882109284576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_18
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 42
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf759c2b3c156160800000000000000
+      internalID: 7018046634803429299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_19
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 36
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17fdeb926700d100800000000000000
+      internalID: 130612509297997594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_20
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 53
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1118f80079c136800800000000000000
+      internalID: 604358209872822545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_21
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 42
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d9c766de9d6f6f0800000000000000
+      internalID: -651093482458538657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_22
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 45
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe0215d485ba8b20800000000000000
+      internalID: 3137519672532012788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_23
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 39
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179b3f973bec763c0800000000000000
+      internalID: -4366294043471922831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_24
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 40
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73c0610578952b10800000000000000
+      internalID: 1956137241464062842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_25
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 43
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0002cfbb5602ccad0800000000000000
+      internalID: -2680732056874639360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_26
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 32
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbf6878fbe4fca10800000000000000
+      internalID: 1931849349684722673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_27
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 24
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d39d0ed31eaa15d0800000000000000
+      internalID: -3090966793883380784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_28
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 39
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af2b5e1ac30621e0800000000000000
+      internalID: -2223085199433191520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_29
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 30
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a898a01761159d0800000000000000
+      internalID: -2787422019601724891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_30
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 27
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9ccd8e79ce6ba40800000000000000
+      internalID: 5383750541759007189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_31
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 25
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d6c137e2b776a50800000000000000
+      internalID: 6514310825444666703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_32
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 26
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ec591fb1a85ce90800000000000000
+      internalID: -7006041792683061619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_33
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 24
+        width: 49
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d26dae487ebfb40800000000000000
+      internalID: 5475224330060573959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_34
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 39
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e68289f91178f80800000000000000
+      internalID: -8104489627279659400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_35
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 33
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7798eb041f2b285c0800000000000000
+      internalID: -4214609552022271625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_36
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0671a6ddfc91030800000000000000
+      internalID: 3466029938112946411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_37
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 26
+        width: 38
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ddd7f83c9d5e5b0800000000000000
+      internalID: -5339622349228614341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_38
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 32
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9c992606e11b0a0800000000000000
+      internalID: -6867674557443356199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AppleTree_mature_fall_form_39
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 27
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012a95c46d698f6d0800000000000000
+      internalID: -2956447308220620272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AppleTree_mature_fall_form_0: 7163078804487491883
+      AppleTree_mature_fall_form_1: -6108195314697308626
+      AppleTree_mature_fall_form_10: 2309967851819351400
+      AppleTree_mature_fall_form_11: -6916187557202051176
+      AppleTree_mature_fall_form_12: 2154399517871739853
+      AppleTree_mature_fall_form_13: -6250935292768341570
+      AppleTree_mature_fall_form_14: -6441996297925511105
+      AppleTree_mature_fall_form_15: -7804756167210903135
+      AppleTree_mature_fall_form_16: -8491073176745957830
+      AppleTree_mature_fall_form_17: 2779792882109284576
+      AppleTree_mature_fall_form_18: 7018046634803429299
+      AppleTree_mature_fall_form_19: 130612509297997594
+      AppleTree_mature_fall_form_2: 9176773981752340802
+      AppleTree_mature_fall_form_20: 604358209872822545
+      AppleTree_mature_fall_form_21: -651093482458538657
+      AppleTree_mature_fall_form_22: 3137519672532012788
+      AppleTree_mature_fall_form_23: -4366294043471922831
+      AppleTree_mature_fall_form_24: 1956137241464062842
+      AppleTree_mature_fall_form_25: -2680732056874639360
+      AppleTree_mature_fall_form_26: 1931849349684722673
+      AppleTree_mature_fall_form_27: -3090966793883380784
+      AppleTree_mature_fall_form_28: -2223085199433191520
+      AppleTree_mature_fall_form_29: -2787422019601724891
+      AppleTree_mature_fall_form_3: -3189430217701103858
+      AppleTree_mature_fall_form_30: 5383750541759007189
+      AppleTree_mature_fall_form_31: 6514310825444666703
+      AppleTree_mature_fall_form_32: -7006041792683061619
+      AppleTree_mature_fall_form_33: 5475224330060573959
+      AppleTree_mature_fall_form_34: -8104489627279659400
+      AppleTree_mature_fall_form_35: -4214609552022271625
+      AppleTree_mature_fall_form_36: 3466029938112946411
+      AppleTree_mature_fall_form_37: -5339622349228614341
+      AppleTree_mature_fall_form_38: -6867674557443356199
+      AppleTree_mature_fall_form_39: -2956447308220620272
+      AppleTree_mature_fall_form_4: 1303983569868089024
+      AppleTree_mature_fall_form_5: -7603657133829102908
+      AppleTree_mature_fall_form_6: -3712913180667347848
+      AppleTree_mature_fall_form_7: 7736994340442525924
+      AppleTree_mature_fall_form_8: 5184881462061939919
+      AppleTree_mature_fall_form_9: 1390493196796508112
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

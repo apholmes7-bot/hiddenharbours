@@ -18,12 +18,6 @@
     turf: { mid: '#485d2f', tip: '#53683e' },
     // hedge leaves (the island's shrub greens, one step warmer)
     hedge: { hollow: '#18241f', deep: '#233629', mid: '#314a33', light: '#4a663f', tip: '#71824f' },
-    // apple tree
-    leaf: { hollow: '#20342a', deep: '#2d4832', mid: '#416338', light: '#5c7d45', tip: '#7f9256' },
-    bark: { dark: '#352b25', mid: '#4d4036' },
-    blossom: { pink: '#d99aa6', white: '#eedfd8' },
-    autumn: { rust: '#8a5a33', ochre: '#a88343', gold: '#c4a253', olive: '#6d7040' },
-    fruit: { red: '#a8403a' },
     // flower beds
     daisy: { white: '#e9e7dc', cream: '#cfcab8', eye: '#d8b542' },
     lupin: { pale: '#a58ec4', mid: '#8a72ad', deep: '#654f8a' },
@@ -256,8 +250,7 @@
           if (d < best) { best = d; pick = u01(L.seed, a + 99, b + 99, 3); }
         }
         const step = L.ramp.indexOf(tone);
-        if (L.bloom && pick > 1 - L.bloom) tone = pick > 1 - L.bloom * 0.45 ? 'blossom.white' : 'blossom.pink';
-        else if (pick < L.speck[0]) tone = L.ramp[Math.max(1, step - 1)];
+        if (pick < L.speck[0]) tone = L.ramp[Math.max(1, step - 1)];
         else if (pick > 1 - L.speck[1]) tone = L.ramp[Math.min(L.ramp.length - 1, step + 1)];
       }
       if (L.cap) { // a cluster's own growth: the upturned leaves a step younger, the underside a step older
@@ -405,143 +398,14 @@
     return crop(G, pivotX, pivotY);
   }
 
-  /* ================================================================ 3. small garden tree (apple)
-     About 3.2 m high with one connected crown about 2.8 m across. The trunk splits low (0.75 m) into three
-     limbs that rise into the crown. The crown is built the way the island's broadleaf trees are: a dozen
-     big leaf masses, each with a scalloped rim of smaller lobes, one flat tone to a mass (upper masses a
-     step younger), a few small gaps where the sky or the ground shows through. Blossom and autumn are the
-     same crown in other colours. The bare tree is the same limbs carrying thin, forked, uneven twigs.
-     Wood is drawn as whole-pixel strokes, four-connected, so a twig one pixel wide never breaks into dots.
-     Pivot = the foot of the trunk. */
-  const TREE = { seed: 6113, split: 0.75, crown: [0, 0.10, 2.32], radii: [1.38, 1.05, 0.82] };
-  const TREE_STATES = ['Summer', 'Blossom', 'Autumn', 'Bare'];
+  /* ================================================================ 3. stems
+     The street's apple is the pass-6 tree (docs/art/rigs/treeIsoRig6.js, AppleTree), not a piece of this kit. */
   function limb(list, a, b, r0, r1, tone, group) { // a chain of small lobes (flower stems)
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.ceil(len / (Math.min(r0, r1) * 0.9)));
     for (let k = 0; k <= n; k++) {
       const f = k / n, r = r0 + (r1 - r0) * f;
       list.push({ x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, z: a[2] + (b[2] - a[2]) * f, rx: r, ry: r, rz: r, tone, group, wood: true });
     }
-  }
-  // a whole-pixel stroke from a to b (picture px), square brush w wide; w = 1 steps four-connected
-  function stroke(G, a, b, w, tone, onlyEmpty) {
-    const n = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) * 2));
-    let px = null, py = null;
-    const put = (x, y) => {
-      const lo = -Math.floor((w - 1) / 2), hi = Math.ceil((w - 1) / 2);
-      for (let yy = y + lo; yy <= y + hi; yy++) for (let xx = x + lo; xx <= x + hi; xx++) {
-        if (xx < 0 || yy < 0 || xx >= G.w || yy >= G.h) continue;
-        const i = yy * G.w + xx; if (onlyEmpty && G.k[i] !== null && !String(G.k[i]).startsWith('bark')) continue;
-        G.k[i] = tone;
-      }
-    };
-    for (let k = 0; k <= n; k++) {
-      const x = Math.round(a[0] + (b[0] - a[0]) * k / n), y = Math.round(a[1] + (b[1] - a[1]) * k / n);
-      if (px !== null && x !== px && y !== py) put(x, py);
-      if (x !== px || y !== py) put(x, y);
-      px = x; py = y;
-    }
-  }
-  const TREE_PIC = { W: 120, H: 128, ox: 60, oy: 122 };
-  const tp = p => [TREE_PIC.ox + p[0] * PPU, TREE_PIC.oy - (p[1] * SIN + p[2] * COS) * PPU];
-  function treeWood() {
-    const s = TREE.seed, segs = [];          // [a, b, width px, tone, front]
-    const foot = [0, 0, 0], split = [0.03, 0.02, TREE.split];
-    segs.push([foot, [0.02, 0.01, 0.4], 5, 'bark.mid', true], [[0.02, 0.01, 0.4], split, 4, 'bark.mid', true]);
-    const ends = [];
-    const ang = [3.55, 5.95, 1.75];           // west and a little south, east and a little south, north (behind)
-    for (let k = 0; k < 3; k++) {
-      const a = ang[k] + (u01(s, k, 1, 0) - 0.5) * 0.3, reach = 0.50 + 0.16 * u01(s, k, 2, 0);
-      const mid = [split[0] + Math.cos(a) * reach, split[1] + Math.sin(a) * reach * 0.8, 1.55 + 0.25 * u01(s, k, 3, 0)];
-      const a2 = a + (u01(s, k, 4, 0) - 0.5) * 0.5;
-      const end = [mid[0] + Math.cos(a2) * 0.45, mid[1] + Math.sin(a2) * 0.35, mid[2] + 0.55 + 0.2 * u01(s, k, 5, 0)];
-      const front = Math.sin(a) < 0.3;
-      segs.push([split, mid, 3, 'bark.mid', front], [mid, end, 2, 'bark.dark', false]);
-      ends.push({ p: end, a: a2, k }, { p: mid, a: a + 0.9, k: k + 10 });
-    }
-    return { segs, ends };
-  }
-  // twigs for the bare tree: forks of uneven length and angle, each a kinked pair of strokes
-  function treeTwigs(ends) {
-    const s = TREE.seed, segs = [], C = TREE.crown, Rr = TREE.radii;
-    const inside = p => ((p[0] - C[0]) / Rr[0]) ** 2 + ((p[1] - C[1]) / Rr[1]) ** 2 + ((p[2] - C[2]) / Rr[2]) ** 2 < 1.05;
-    function grow(p, yaw, pitch, len, depth, id) {
-      if (depth > 5 || len < 0.06) return;
-      const kink = (u01(s, id, 1, depth) - 0.5) * 0.5;
-      const dir = (yw, pt) => [Math.cos(yw) * Math.cos(pt), Math.sin(yw) * Math.cos(pt) * 0.8, Math.sin(pt)];
-      const d1 = dir(yaw + kink, pitch), d2 = dir(yaw - kink * 0.6, pitch + 0.15);
-      const m = [p[0] + d1[0] * len * 0.5, p[1] + d1[1] * len * 0.5, p[2] + d1[2] * len * 0.5];
-      let e = [m[0] + d2[0] * len * 0.5, m[1] + d2[1] * len * 0.5, m[2] + d2[2] * len * 0.5];
-      if (!inside(e)) { e = [m[0] + d2[0] * len * 0.2, m[1] + d2[1] * len * 0.2, m[2] + d2[2] * len * 0.2]; depth = 9; }
-      segs.push([p, m, 1, 'bark.dark', false], [m, e, 1, 'bark.dark', false]);
-      const forks = u01(s, id, 2, depth) < 0.2 ? 1 : u01(s, id, 3, depth) < 0.12 ? 3 : 2;
-      for (let f = 0; f < forks; f++) {
-        const spread = (0.3 + 0.5 * u01(s, id, 10 + f, depth)) * (f % 2 ? 1 : -1) * (forks === 1 ? 0.3 : 1) + (f === 2 ? 0.9 : 0);
-        const lift = (u01(s, id, 20 + f, depth) - 0.35) * 0.6;
-        grow(f === 2 ? m : e, yaw + spread, Math.max(-0.2, Math.min(1.3, pitch + lift)), len * (0.58 + 0.28 * u01(s, id, 30 + f, depth)), depth + 1, h32(id, f, depth, 77) % 100000);
-      }
-    }
-    for (const t of ends) { grow(t.p, t.a, t.k >= 10 ? 0.35 : 0.75, t.k >= 10 ? 0.36 : 0.42, 0, t.k * 31 + 5);
-      grow(t.p, t.a + 1.3, 0.9, 0.3, 1, t.k * 31 + 6); grow(t.p, t.a - 1.2, 0.5, 0.3, 1, t.k * 31 + 7); }
-    grow([0.05, 0.1, 2.0], 1.4, 1.2, 0.5, 1, 999);       // a leader up the middle
-    return segs;
-  }
-  function crownMasses(state) {
-    const s = TREE.seed, C = TREE.crown, Rr = TREE.radii, lobes = [];
-    const n = 19, golden = Math.PI * (3 - Math.sqrt(5));
-    for (let k = 0; k < n; k++) {
-      const e = -0.45 + 1.35 * (k + 0.5) / n, az = 0.9 + k * golden + u01(s, k, 1, 3) * 0.5;   // elevation -0.45 .. 0.9
-      const ce = Math.cos(Math.asin(Math.max(-1, Math.min(1, e))));
-      const d = 0.56 + 0.26 * u01(s, k, 2, 3);
-      const m = { x: C[0] + Math.cos(az) * ce * Rr[0] * d, y: C[1] + Math.sin(az) * ce * Rr[1] * d, z: C[2] + e * Rr[2] * d, r: 0.36 + 0.12 * u01(s, k, 3, 3) };
-      const roll = u01(s, k, 4, 3) - 0.15 + e * 0.5;   // upper masses a step younger
-      let tone = roll > 0.62 ? 'leaf.light' : roll > 0.12 ? 'leaf.mid' : 'leaf.deep';
-      let ramp = ['leaf.hollow', 'leaf.deep', 'leaf.mid', 'leaf.light', 'leaf.tip'];
-      if (state === 'Autumn') { tone = { 'leaf.light': u01(s, k, 5, 3) < 0.5 ? 'autumn.gold' : 'autumn.ochre', 'leaf.mid': u01(s, k, 5, 3) < 0.55 ? 'autumn.ochre' : 'autumn.rust', 'leaf.deep': u01(s, k, 5, 3) < 0.5 ? 'autumn.olive' : 'autumn.rust' }[tone]; ramp = ['autumn.olive', 'autumn.rust', 'autumn.ochre', 'autumn.gold']; }
-      const common = { tone, ramp, group: 'm' + k, hollow: state === 'Autumn' ? 'autumn.olive' : 'leaf.deep', hollowGap: 0.32 };
-      // leaf cells: the same small clusters as the island's broadleaves, a step up or down inside a mass
-      Object.assign(common, { speck: [0.16, 0.2], cell: [4, 3], seed: h32(s, k, 6, 3) });
-      if (state === 'Blossom') Object.assign(common, { speck: [0.1, 0.1], bloom: e > 0.2 ? 0.42 : 0.28, cell: [5, 4] });
-      lobes.push(Object.assign({ x: m.x, y: m.y, z: m.z, rx: m.r, ry: m.r * 0.92, rz: m.r * 0.82 }, common));
-      for (let q = 0; q < 9; q++) { // the scalloped rim
-        const qa = u01(s, k, 10 + q, 4) * 6.283, qe = (u01(s, k, 30 + q, 4) - 0.35) * 1.6, rr = 0.11 + 0.07 * u01(s, k, 50 + q, 4), dd = m.r * 0.9;
-        lobes.push(Object.assign({ x: m.x + Math.cos(qa) * Math.cos(qe) * dd, y: m.y + Math.sin(qa) * Math.cos(qe) * dd * 0.9, z: m.z + Math.sin(qe) * dd * 0.85, rx: rr, ry: rr, rz: rr * 0.9 }, common));
-      }
-      if (state === 'Autumn' && e < 0.35 && u01(s, k, 7, 3) < 0.8) for (let f = 0; f < 2; f++) // apples on the lower masses' fronts
-        lobes.push({ x: m.x + (u01(s, k, 60 + f, 3) - 0.5) * m.r, y: m.y - m.r * 0.95, z: m.z - 0.12 + (u01(s, k, 70 + f, 3) - 0.5) * 0.25, rx: 0.05, ry: 0.05, rz: 0.05, tone: 'fruit.red', group: 'f' + k + f });
-    }
-    return lobes;
-  }
-  function treePiece(state) {
-    const { W, H, ox, oy } = TREE_PIC, s = TREE.seed;
-    const wood = treeWood();
-    let G;
-    if (state === 'Bare') {
-      G = grid(W, H);
-      for (const [a, b, w, tone] of treeTwigs(wood.ends)) stroke(G, tp(a), tp(b), w, tone, false);
-      for (const [a, b, w, tone] of wood.segs) stroke(G, tp(a), tp(b), w, tone, false);
-    } else {
-      const lobes = crownMasses(state), R = raycast(lobes, W, H, ox, oy);
-      G = shadeLobes(lobes, R, W, H, null, ox, oy);
-      // small gaps through the crown, well inside it, the same in every leafy state
-      let made = 0;
-      for (let t = 0; t < 400 && made < 4; t++) {
-        const x = Math.floor(u01(s, t, 1, 8) * W), y = Math.floor(u01(s, t, 2, 8) * H);
-        let ok = true;
-        for (let dy = -5; dy <= 5 && ok; dy++) for (let dx = -6; dx <= 6 && ok; dx++) { const c = at(G, x + dx, y + dy); if (c === null || String(c).startsWith('fruit')) ok = false; }
-        if (!ok) continue;
-        const hw = 2 + (h32(s, t, 3, 8) % 2), sk = (h32(s, t, 4, 8) % 3) - 1;   // a ragged hole about 4 x 3 px
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -hw; dx <= hw; dx++) {
-          if (dy === -1 && (dx < -hw + 1 || dx > hw - 2 + sk)) continue;
-          if (dy === 1 && (dx < -hw + 1 + Math.max(0, sk) || dx > hw - 1)) continue;
-          G.k[(y + dy) * W + x + dx] = null;
-        }
-        made++;
-      }
-      // the wood: drawn behind the leaves (and through the gaps); the front limbs below the crown in front
-      for (const [a, b, w, tone, front] of wood.segs) stroke(G, tp(a), tp(b), w, tone, !front);
-    }
-    despeckle(G, false);
-    return crop(G, ox, oy);
   }
 
   /* ================================================================ 4. flower clumps and a bed
@@ -713,7 +577,7 @@
   for (const h of ['Hedge100', 'Hedge50']) for (const k of Object.keys(HEDGE_PIECES)) HEDGE_KEYS.push(h + '_' + k);
   const EDGE_KEYS = [];
   for (const k of ['Turf', 'Dirt']) for (const st of ['_Lo', '', '_Hi']) EDGE_KEYS.push('StonePath' + k + st);
-  const KEYS = ['StonePath_Lo', 'StonePath', 'StonePath_Hi'].concat(EDGE_KEYS, HEDGE_KEYS, TREE_STATES.map(t => 'AppleTree_' + t), FLOWER_KEYS, ['Smokehouse']);
+  const KEYS = ['StonePath_Lo', 'StonePath', 'StonePath_Hi'].concat(EDGE_KEYS, HEDGE_KEYS, FLOWER_KEYS, ['Smokehouse']);
   const cache = new Map();
   function build(key) {
     if (cache.has(key)) return cache.get(key);
@@ -728,9 +592,6 @@
       out = { w: G.w, h: G.h, rgba: toRGBA(G), keep, tones: G.k.slice(), kind: 'ground' };
     } else if (key.startsWith('Hedge')) {
       const H = key.startsWith('Hedge100') ? 1.0 : 0.5, r = hedgePiece(key.slice(key.indexOf('_') + 1), H);
-      out = { w: r.G.w, h: r.G.h, rgba: toRGBA(r.G), tones: r.G.k.slice(), px: r.px, py: r.py, kind: 'raised' };
-    } else if (key.startsWith('AppleTree_')) {
-      const r = treePiece(key.slice(10));
       out = { w: r.G.w, h: r.G.h, rgba: toRGBA(r.G), tones: r.G.k.slice(), px: r.px, py: r.py, kind: 'raised' };
     } else if (key.startsWith('Flower')) {
       const r = flowerPiece(key);

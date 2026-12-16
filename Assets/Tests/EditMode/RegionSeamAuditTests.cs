@@ -464,6 +464,9 @@ namespace HiddenHarbours.Tests.EditMode
             // cell and one collider band), four flower clumps and the wall bed (a sprite), the apple tree (a sprite, a
             // sorter, a shadow and its season pictures) and the smokehouse (a sprite, a YSortSprite and a footprint
             // collider): no nested prefab and no travel component. Re-counted: 56.
+            // The kit's apple tree is replaced by the pass-6 old apple (a sprite on the stepped material, a sorter, its
+            // TreeStateRenderer, a shadow, a reflection and a trunk collider): no nested prefab and no travel
+            // component. One for one: 56.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -484,7 +487,6 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
-                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_apple_tree.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_anchor.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_house.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_sawhorses.prefab",
@@ -497,6 +499,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_road_w.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_menu_board.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_loft.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_old_apple.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_corner.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_door.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_smokehouse.prefab",

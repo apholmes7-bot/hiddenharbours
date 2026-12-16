@@ -48,11 +48,16 @@ namespace HiddenHarbours.App.Editor
         public const string RegionId = "region.st_peters";
         public const int VillageFacings = 8;
 
-        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp, House, Hedge, Flower, FruitTree, Smokehouse, Walk }
+        /// <summary><see cref="PieceKind.Tree"/> is a pass-4 tree (<see cref="AcadianTreeCatalog"/>); <see cref="PieceKind.Tree6"/>
+        /// a pass-6 tree (<see cref="TreeKit6Plant"/>: the stepped light and a year of states).</summary>
+        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp, House, Hedge, Flower, Tree6, Smokehouse, Walk }
 
         /// <summary>The stage-3 kinds, made from the tavern street kit (<see cref="StPetersTavernStreetKit"/>).</summary>
         public static bool IsKitKind(PieceKind k) =>
-            k == PieceKind.Hedge || k == PieceKind.Flower || k == PieceKind.FruitTree || k == PieceKind.Smokehouse || k == PieceKind.Walk;
+            k == PieceKind.Hedge || k == PieceKind.Flower || k == PieceKind.Smokehouse || k == PieceKind.Walk;
+
+        /// <summary>A tree of either pass: it stands on its trunk alone, and the crown is open above.</summary>
+        public static bool IsTree(PieceKind k) => k == PieceKind.Tree || k == PieceKind.Tree6;
 
         /// <summary>One piece: its scene name, site id, where it stands, why, and what it is made from.</summary>
         public sealed class Piece
@@ -61,7 +66,7 @@ namespace HiddenHarbours.App.Editor
             public PieceKind Kind;
             public Vector2 At;
             /// <summary>Outbuilding: the village sheet key and facing cell. Props: the kit piece key and kit dir.
-            /// Tree: the species and the variant.</summary>
+            /// Tree and Tree6: the species and the variant.</summary>
             public string Key;
             public int Cell;
             /// <summary>A piece that stands an existing prefab unchanged.</summary>
@@ -183,11 +188,12 @@ namespace HiddenHarbours.App.Editor
             new Piece { Name = "flowers_basil_e", SiteId = "yardsite.st_peters_tavern_flowers_basil_e", Kind = PieceKind.Flower,
                 Key = "flowerClumpLupin", At = new Vector2(-21.0f, 4.75f),
                 Why = "Stage 3: lupins at his house's south-east corner, behind the hedge's west end." },
-            new Piece { Name = "apple_tree", SiteId = "yardsite.st_peters_tavern_apple_tree", Kind = PieceKind.FruitTree,
-                Key = "appleTree", At = new Vector2(-26.4f, -2.7f),
-                Why = "Stage 3: an apple tree on the meadow south of the road, opposite Basil's house. Round 2: 1.5 m " +
-                      "further south, so its midday shadow (reaching about 4 m north of its foot) stays on the grass " +
-                      "short of the road, still north of the marsh's reeds and clear of the dory." },
+            new Piece { Name = "old_apple", SiteId = "yardsite.st_peters_tavern_old_apple", Kind = PieceKind.Tree6,
+                Key = "AppleTree", Cell = 1, At = new Vector2(-27.2f, -2.7f), PlanId = "tree.stp_vl_tavern_apple_01",
+                Why = "An old dooryard apple on the meadow south of the road, opposite Basil's house: the pass-6 tree " +
+                      "(its open, crooked variant), in blossom, leaf, fruit and autumn at their dates. It replaces the " +
+                      "street kit's apple, 0.8 m further west, so its crown clears the upturned dory; its midday shadow " +
+                      "stays on the grass short of the road, north of the marsh's reeds." },
             new Piece { Name = "smokehouse", SiteId = "yardsite.st_peters_tavern_smokehouse", Kind = PieceKind.Smokehouse,
                 Key = "smokehouse", At = new Vector2(-15.6f, -3.2f),
                 Why = "Stage 3: a smokehouse on the meadow south of the road, east of the upturned dory, its back to the " +
@@ -405,19 +411,14 @@ namespace HiddenHarbours.App.Editor
                     Foliage(go, def.Sprites[0], def.CastsShadow);
                     return go;
                 }
-                case PieceKind.FruitTree:
+                case PieceKind.Tree6:
                 {
-                    // The season's picture (summer all year as the island's trees, autumn at the turn), the shrubs'
-                    // lit material (the player reads through the crown as through every bush and tree on the island)
-                    // and a shadow like every tree.
-                    PropPieceDef summer = StPetersTavernStreetKit.Def(p.Key + "Summer");
-                    PropPieceDef autumn = StPetersTavernStreetKit.Def(p.Key + "Autumn");
+                    // The pass-6 tree: its species Def and baked sheets, the stepped material, the season driver's
+                    // renderer, the tree class's sun shadow and a trunk-sized collider (TreeKit6Plant).
+                    TreeSpeciesDef def = TreeKit6Catalog.LoadDefs().SingleOrDefault(d => d.SpeciesKey == p.Key)
+                                         ?? throw new InvalidOperationException($"no pass-6 Def for {p.Key}.");
                     var go = new GameObject(name);
-                    Foliage(go, summer.Sprites[0], summer.CastsShadow);
-                    var bySeason = new Sprite[4];
-                    bySeason[(int)HiddenHarbours.Core.Season.HighSummer] = summer.Sprites[0];
-                    bySeason[(int)HiddenHarbours.Core.Season.TheTurn] = autumn.Sprites[0];
-                    go.AddComponent<SeasonSprite>().SetPictures(bySeason);
+                    TreeKit6Plant.Configure(go, def, p.Cell);
                     return go;
                 }
                 case PieceKind.Smokehouse:

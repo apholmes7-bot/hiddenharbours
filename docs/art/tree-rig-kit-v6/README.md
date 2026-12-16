@@ -1,7 +1,11 @@
 # Acadian tree rig, pass 6: stepped light, a year of states, the game's own shadow
 
-A proposal beside the live pass. **Nothing in the game reads these files.** Pass 4 (`treeIsoRig4.js`) is what the
-game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three-species proposal and is untouched.
+Beside the live pass. Pass 4 (`treeIsoRig4.js`) is what the island's woods are drawn from and is untouched; pass 5
+(`treeIsoRig5.js`) is the earlier three-species proposal and is untouched. **Pass 6 is used in St Peters:** the game
+bakes its mature sheets (`TreePass6Baker`, into `Assets/_Project/Art/Foliage/Trees6`) and draws them with the stepped
+shader and the season driver (docs/art/tree-pass-6-intake.md). One pass-6 tree stands in the game: the old dooryard
+apple (`AppleTree`, variant 1) on the meadow of the St Peters tavern street, in blossom, leaf, fruit and autumn at
+their dates. The other ten species are baked and planted nowhere yet.
 
     ../rigs/treeIsoRig6.js                       the rig → globalThis.TreeRig6 (plain JS, no imports)
     ../rigs/_treeBake6.js                        the bake harness → globalThis.TREE_BAKE6

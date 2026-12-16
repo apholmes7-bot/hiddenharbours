@@ -143,10 +143,14 @@ namespace HiddenHarbours.Tests.EditMode
                             Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(sr.sharedMaterial), $"{p.Name}/{sr.name}");
                         }
                         break;
-                    case StPetersTavernStreetBuilder.PieceKind.FruitTree:
+                    case StPetersTavernStreetBuilder.PieceKind.Tree6:
+                        // The pass-6 tree: the stepped material draws a figure behind the crown as a silhouette, as the
+                        // island's tree material does (SilhouetteThrough in both).
                         Assert.IsTrue(shadow, "the apple tree casts no shadow; every St Peters tree does");
-                        Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial),
-                            "the apple tree does not draw the player through its crown");
+                        Assert.AreEqual(HiddenHarbours.Art.Editor.TreeKit6Catalog.MaterialPath,
+                            AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial),
+                            "the apple tree is not on the pass-6 trees' material");
+                        Assert.IsNotNull(prefab.GetComponent<TreeStateRenderer>(), "the apple tree was not planted the pass-6 trees' way");
                         break;
                     case StPetersTavernStreetBuilder.PieceKind.Flower:
                         Assert.IsFalse(shadow, $"{p.Name} casts a shadow; the island's grass and flowers do not");
@@ -258,7 +262,7 @@ namespace HiddenHarbours.Tests.EditMode
                     // against a wall (the menu board and the planters on the tavern's front) but never inside it.
                     if (b.Path.EndsWith("/" + StPetersBasilHouse.Name)) continue;   // its own walls
                     StPetersTavernStreetBuilder.Piece piece = PieceOf(z.Name);
-                    float least = piece.IsBuilding ? 1f : piece.Kind == StPetersTavernStreetBuilder.PieceKind.Tree ? 0.5f : 0f;
+                    float least = piece.IsBuilding ? 1f : StPetersTavernStreetBuilder.IsTree(piece.Kind) ? 0.5f : 0f;
                     foreach (Vector2 c in z.Corners)
                         Assert.Greater(other.Distance(c), least, $"{z.Name} crowds the building {b.Path}");
                 }

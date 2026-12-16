@@ -56,7 +56,11 @@ namespace HiddenHarbours.Art
 
         // ---- materials (TreeRig6.MAT) and tone steps (STEP_OF) ---------------------------------------------------
         public const int MatNone = 0, MatFolA = 1, MatFolB = 2, MatBark = 3, MatTwig = 4, MatSnow = 5;
+        /// <summary>The six ramp columns every species has.</summary>
         public const int Materials = 6;
+        /// <summary>The apple's fruit (TreeRig6.MAT.FRUIT), a seventh ramp column on a species that bears: lit as the leaf
+        /// mass it hangs in, as the rig lights every pixel of a clump. No other species has a texel of it.</summary>
+        public const int MatFruit = 6;
         public static int StepOf(int toneStep) => toneStep == 1 ? -1 : toneStep == 2 ? -2 : toneStep == 3 ? 1 : 0;
 
         // ---- the lamp (LAMP_REACH, LAMP_MASS_R, LAMP_ABOVE, LAMP_LOW, LAMP_UNDER, LAMP_FACE) --------------------
@@ -96,7 +100,7 @@ namespace HiddenHarbours.Art
                 EastTrueM = eastTrueM; HeightTrueM = heightTrueM;
             }
 
-            public bool IsFoliage => Material == MatFolA || Material == MatFolB;
+            public bool IsFoliage => Material == MatFolA || Material == MatFolB || Material == MatFruit;
             public bool IsWood => Material == MatBark || Material == MatTwig;
         }
 

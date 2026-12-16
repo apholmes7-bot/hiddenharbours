@@ -88,6 +88,17 @@ namespace HiddenHarbours.Art
         [Tooltip("SHA-256 of the rig source (LF line endings) the sidecar was written from.")]
         public string RigSha256;
 
+        [Tooltip("The ramp table's columns, four tones each, when the species has more than the six every tree has " +
+                 "(none, folA, folB, bark, twig, snow): the apple adds `fruit`. Empty means the six. Written from the " +
+                 "sidecar's RAMPS.materials by tools/tree-pass-6/defs.mjs.")]
+        public string[] RampMaterials = Array.Empty<string>();
+
+        /// <summary>The six ramp columns every species has, in the rig's order (TreeRig6.MAT_KEYS).</summary>
+        public static readonly string[] DefaultRampMaterials = { "none", "folA", "folB", "bark", "twig", "snow" };
+
+        /// <summary>This species' ramp columns: <see cref="RampMaterials"/>, or the six.</summary>
+        public string[] RampColumns => RampMaterials != null && RampMaterials.Length > 0 ? RampMaterials : DefaultRampMaterials;
+
         /// <summary>What a tree with number <paramref name="u"/> is on <paramref name="day"/>.</summary>
         public TreeSeasonSample SeasonAt(double day, double u, int gameYearDays = 0) =>
             TreeSeasonMath.At(Year, States, TurnDays, StaggerDays, YearDays, day, u, gameYearDays);

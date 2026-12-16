@@ -13,8 +13,8 @@ namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
     /// The tavern street kit (stage 3): its pictures are imported as the kit's sidecars say, each has one Def with a
-    /// stable id, the stone walks are cut from the kit's tile in whole stones and are settled on disk, and the apple
-    /// tree's season picture falls back to summer where the kit has no picture for a season.
+    /// stable id, and the stone walks are cut from the kit's tile in whole stones and are settled on disk. The street's
+    /// apple is the pass-6 tree, standing on its trunk; the kit's own apple is gone.
     /// </summary>
     public class TavernStreetKitTests
     {
@@ -35,8 +35,6 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(AssetDatabase.LoadAssetAtPath<Sprite>(StPetersTavernStreetKit.SpritePath(stem)), def.Sprites.Single(), stem);
                     StringAssert.IsMatch("^proppiece\\.tavern_street_[a-z0-9_]+$", def.Id);
                 }
-            Assert.IsFalse(File.Exists(StPetersTavernStreetKit.SpritePath("appleTreeBlossom")), "the blossom picture waits to be redrawn");
-            Assert.IsFalse(File.Exists(StPetersTavernStreetKit.SpritePath("appleTreeBare")), "the bare picture waits to be redrawn");
         }
 
         [Test]
@@ -113,47 +111,57 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheAppleTree_DrawsSummer_InASeasonWithNoPictureOfItsOwn()
+        public void TheOldApple_IsThePass6Tree_StandingOnItsTrunk()
         {
-            Texture2D a = new Texture2D(2, 2), b = new Texture2D(2, 2);
-            var go = new GameObject("apple");
-            try
+            StPetersTavernStreetBuilder.Piece p = StPetersTavernStreetBuilder.Find("old_apple");
+            Assert.AreEqual(StPetersTavernStreetBuilder.PieceKind.Tree6, p.Kind);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
+            Assert.IsNotNull(prefab, p.PrefabPath);
+            var tree = prefab.GetComponent<TreeStateRenderer>();
+            Assert.IsNotNull(tree, "the apple is not drawn by the season driver");
+            Assert.AreEqual("tree.apple_tree", tree.Species.Id);
+            Assert.AreEqual(p.Cell, tree.Variant, "the open, crooked variant");
+            CollectionAssert.AreEqual(tree.Species.Shapes, tree.Shapes.Select(s => s.Shape));
+            foreach (TreeStateRenderer.ShapeSheets s in tree.Shapes)
             {
-                Sprite summer = Sprite.Create(a, new Rect(0, 0, 2, 2), Vector2.zero), autumn = Sprite.Create(b, new Rect(0, 0, 2, 2), Vector2.zero);
-                go.AddComponent<SpriteRenderer>();
-                var s = go.AddComponent<SeasonSprite>();
-                var by = new Sprite[4];
-                by[(int)Season.HighSummer] = summer;
-                by[(int)Season.TheTurn] = autumn;
-                s.SetPictures(by);
-                Assert.AreSame(summer, s.PictureFor(Season.EarlySpring));
-                Assert.AreSame(summer, s.PictureFor(Season.HighSummer));
-                Assert.AreSame(autumn, s.PictureFor(Season.TheTurn));
-                Assert.AreSame(summer, s.PictureFor(Season.HardWinter));
-                SeasonSprite.OverrideSeason(Season.TheTurn);
-                s.Apply();
-                Assert.AreSame(autumn, go.GetComponent<SpriteRenderer>().sprite);
-                SeasonSprite.ClearOverride();
+                Assert.IsNotNull(s.Sprite, s.Shape);
+                Assert.IsNotNull(s.Form, s.Shape);
+                Assert.IsNotNull(s.Normal, s.Shape);
+                Assert.IsNotNull(s.Shadow, s.Shape);
+                StringAssert.EndsWith("_v" + p.Cell, s.Sprite.name, s.Shape);
+                // the lowest leaf mass, read from the form sheet as the grove plate reads it; bare has no leaf, so 0
+                if (s.Shape == "bare") Assert.AreEqual(0f, s.LowestMassTrueM, "bare: no leaf mass");
+                else Assert.Greater(s.LowestMassTrueM, 0f, s.Shape + ": the lowest leaf mass");
             }
-            finally
-            {
-                SeasonSprite.ClearOverride();
-                Object.DestroyImmediate(go);
-                Object.DestroyImmediate(a);
-                Object.DestroyImmediate(b);
-            }
+            Assert.IsNotNull(tree.Ramps, "no ramp table");
+            Assert.AreEqual(28, tree.Ramps.width, "seven ramp columns: the six and the fruit");
+            Assert.AreEqual(HiddenHarbours.Art.Editor.TreeKit6Catalog.MaterialPath,
+                            AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial));
+            Assert.IsNull(prefab.GetComponent<TreeTrunkAnchor>(), "the stepped shader reads the anchor from its own block");
+            Collider2D[] solid = prefab.GetComponentsInChildren<Collider2D>(true);
+            Assert.AreEqual(1, solid.Length, "the trunk is the only solid part");
+            var trunk = solid[0] as CircleCollider2D;
+            Assert.IsNotNull(trunk, "the trunk is a circle");
+            Assert.AreEqual(tree.Species.Stage("mature").TrunkRadiusM, trunk.radius, 1e-6f);
+            Assert.AreEqual(Vector2.zero, trunk.offset, "the trunk stands at the foot");
+            var shadow = prefab.GetComponent<SpriteShadow>();
+            Assert.IsNotNull(shadow, "every St Peters tree casts");
+            Assert.IsFalse(shadow.CastsGroundContact, "trees throw no round pool");
+            Assert.IsTrue(shadow.CastsTrunkFoot, "the trunk-foot shade meets the ground");
         }
 
         [Test]
-        public void TheAppleTreePrefab_HoldsOnlyTheSummerAndAutumnPictures()
+        public void TheKitsApple_IsGone()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavernStreetBuilder.Find("apple_tree").PrefabPath);
-            var s = prefab.GetComponent<SeasonSprite>();
-            Assert.IsNotNull(s, "the apple tree does not change with the seasons");
-            Assert.AreEqual(StPetersTavernStreetKit.Def("appleTreeSummer").Sprites[0], s.BySeason[(int)Season.HighSummer]);
-            Assert.AreEqual(StPetersTavernStreetKit.Def("appleTreeAutumn").Sprites[0], s.BySeason[(int)Season.TheTurn]);
-            Assert.IsNull(s.BySeason[(int)Season.EarlySpring], "spring draws summer until the blossom is redrawn");
-            Assert.IsNull(s.BySeason[(int)Season.HardWinter], "winter draws summer, as the island's trees do");
+            foreach (string stem in new[] { "appleTreeSummer", "appleTreeAutumn", "appleTreeBlossom", "appleTreeBare" })
+            {
+                Assert.IsFalse(File.Exists(StPetersTavernStreetKit.SpritePath(stem)), stem + ": the street's apple is the pass-6 tree");
+                Assert.IsFalse(File.Exists($"{StPetersTavernStreetKit.DefFolder}/PropPiece_TavernStreet_{stem}.asset"), stem);
+                Assert.IsFalse(File.Exists($"{StPetersTavernStreetKit.KitFolder}/sprites/TavernStreet_{stem}.png"), stem + " is still in the kit");
+            }
+            Assert.IsFalse(File.Exists($"{StPetersTavernStreetKit.KitFolder}/gameplay/appleTree.gameplay.json"), "the kit's apple sidecar");
+            Assert.IsFalse(StPetersTavernStreetKit.Used.Any(u => u.Family == "appleTree"));
+            Assert.IsFalse(StPetersTavernStreetBuilder.Pieces.Any(x => x.Name == "apple_tree"));
         }
     }
 }

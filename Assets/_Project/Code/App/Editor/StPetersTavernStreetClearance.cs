@@ -114,8 +114,7 @@ namespace HiddenHarbours.App.Editor
                     corners = poly.GetPath(0).Select(c => c + poly.offset + site.Position).ToArray();
                     margin = PropMarginMetres;
                 }
-                else if (piece.Kind == StPetersTavernStreetBuilder.PieceKind.Tree ||
-                         piece.Kind == StPetersTavernStreetBuilder.PieceKind.FruitTree)
+                else if (StPetersTavernStreetBuilder.IsTree(piece.Kind))
                 {
                     corners = new[] { site.Position };
                     margin = TrunkRadiusMetres;

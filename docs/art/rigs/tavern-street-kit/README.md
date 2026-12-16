@@ -1,9 +1,15 @@
 # Tavern street kit
 
-Pieces for the street in front of the St Peters tavern: a worn stone path, a rounded hedge and shrub row, a
-small apple tree in four seasons, flower clumps and a wall bed, and a kept smokehouse. All are drawn by one
-script, `tavernStreet.js`, at 32 px to the metre in the game's 40 degree view. Nothing in them is random from
-run to run. Every seed is a fixed number and the only hashing is integer.
+Pieces for the street in front of the St Peters tavern: a worn stone path, a rounded hedge and shrub row,
+flower clumps and a wall bed, and a kept smokehouse. All are drawn by one script, `tavernStreet.js`, at 32 px
+to the metre in the game's 40 degree view. Nothing in them is random from run to run. Every seed is a fixed
+number and the only hashing is integer.
+
+**Used in St Peters.** The tavern street stands the hedge, the flowers, the wall bed and the smokehouse, and cuts
+Basil's stone walk from the path tile (`StPetersTavernStreetKit`, `StPetersTavernStreetBuilder`). The street's
+apple tree is not a piece of this kit: it is the pass-6 tree `AppleTree` (`docs/art/rigs/treeIsoRig6.js`,
+`docs/art/tree-rig-kit-v6`), drawn through the year by the season driver. The kit's own apple tree was taken out
+of the rig, the bake, the check, the sidecars and the sprites; every other picture is byte for byte what it was.
 
 ## Files
 
@@ -18,8 +24,8 @@ run to run. Every seed is a fixed number and the only hashing is integer.
 
 ## Rules the pictures keep
 
-- Flat, stepped tones from `MATERIALS`: 3 to 5 per surface material. Small accents (a joint, bark, petals,
-  a strap, a sill) have 1 or 2.
+- Flat, stepped tones from `MATERIALS`: 3 to 5 per surface material. Small accents (a joint, petals, a strap,
+  a sill) have 1 or 2.
 - No dots, dither, lone pixels or 2 x 2 checkers. No outline, and no light or shadow painted in. The game's
   lights and shadow pass supply both.
 - Alpha is only 0 or 255, and every clear pixel is (0, 0, 0, 0).
@@ -58,15 +64,6 @@ missing, so the core shows dark through the gaps.
   Ends and corners carry set 0. Choosing a set for each join between two runs breaks up the repeat. Away
   from its joins each run version has its own leaves, and its top rises and falls a little.
 - Pivot: the cell's ground centre. Draw rows from north to south.
-
-**Apple tree** (`TavernStreet_appleTree*`): about 3.2 m tall, with one connected crown about 2.8 m across.
-- The trunk splits low, at 0.75 m, into three limbs.
-- The crown is built like the island's broadleaf trees: big leaf masses with scalloped rims, small leaf
-  cells inside them, and a few small gaps.
-- Blossom and Autumn are the same crown in other colours; Autumn has apples.
-- Bare is the same limbs carrying thin, forked, uneven twigs, drawn as whole-pixel four-connected strokes.
-- A person standing right behind the crown is hidden by it.
-- Pivot: the foot of the trunk.
 
 **Flowers** (`TavernStreet_flowerClump*`, `TavernStreet_flowerBedWall`): daisy, lupin and wild-rose clumps,
 each about 0.5 m across, plus a 2 m by 0.5 m bed. The bed stands against a wall, with its pivot at the middle

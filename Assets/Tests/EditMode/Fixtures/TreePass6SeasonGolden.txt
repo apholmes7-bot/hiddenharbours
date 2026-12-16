@@ -2,6 +2,667 @@
 # tools/tree-pass-6/defs.mjs from docs/art/rigs/treeIsoRig6.js; regenerate, do not hand-edit.
 # season <Key> <day> <u> <state> <shape> <to> <turn> <wind>   (turn to 4 places, as the rig rounds it)
 # peak <Key> <u> <variant>
+season AppleTree 0 0 bare bare bare 1 0.45
+season AppleTree 1 0 bare bare bare 1 0.45
+season AppleTree 2 0 bare bare bare 1 0.45
+season AppleTree 3 0 bare bare bare 1 0.45
+season AppleTree 4 0 bare bare bare 1 0.45
+season AppleTree 5 0 bare bare bare 1 0.45
+season AppleTree 6 0 bare bare bare 1 0.45
+season AppleTree 7 0 bare bare bare 1 0.45
+season AppleTree 8 0 bare bare bare 1 0.45
+season AppleTree 9 0 bare bare bare 1 0.45
+season AppleTree 10 0 leafout thin leafout 1 0.8
+season AppleTree 11 0 leafout thin leafout 1 0.8
+season AppleTree 12 0 leafout thin leafout 1 0.8
+season AppleTree 13 0 leafout thin leafout 1 0.8
+season AppleTree 14 0 leafout thin leafout 1 0.8
+season AppleTree 15 0 leafout thin leafout 1 0.8
+season AppleTree 16 0 blossom full blossom 1 0.9
+season AppleTree 17 0 blossom full blossom 1 0.9
+season AppleTree 18 0 blossom full blossom 1 0.9
+season AppleTree 19 0 blossom full summer 0.1667 0.9
+season AppleTree 20 0 blossom full summer 0.3333 0.9
+season AppleTree 21 0 blossom full summer 0.5 0.9
+season AppleTree 22 0 blossom full summer 0.6667 0.9
+season AppleTree 23 0 blossom full summer 0.8333 0.9
+season AppleTree 24 0 summer full summer 1 1
+season AppleTree 25 0 summer full summer 1 1
+season AppleTree 26 0 summer full summer 1 1
+season AppleTree 27 0 summer full summer 1 1
+season AppleTree 28 0 summer full summer 1 1
+season AppleTree 29 0 summer full summer 1 1
+season AppleTree 30 0 summer full summer 1 1
+season AppleTree 31 0 summer full summer 1 1
+season AppleTree 32 0 summer full summer 1 1
+season AppleTree 33 0 summer full summer 1 1
+season AppleTree 34 0 summer full summer 1 1
+season AppleTree 35 0 summer full summer 1 1
+season AppleTree 36 0 summer full summer 1 1
+season AppleTree 37 0 summer full summer 1 1
+season AppleTree 38 0 summer full summer 1 1
+season AppleTree 39 0 summer full summer 1 1
+season AppleTree 40 0 summer full summer 1 1
+season AppleTree 41 0 summer full summer 1 1
+season AppleTree 42 0 summer full summer 1 1
+season AppleTree 43 0 summer full fruit 0.1667 1
+season AppleTree 44 0 summer full fruit 0.3333 1
+season AppleTree 45 0 summer full fruit 0.5 1
+season AppleTree 46 0 summer full fruit 0.6667 1
+season AppleTree 47 0 summer full fruit 0.8333 1
+season AppleTree 48 0 fruit full fruit 1 1
+season AppleTree 49 0 fruit full fruit 1 1
+season AppleTree 50 0 fruit full fruit 1 1
+season AppleTree 51 0 fruit full fruit 1 1
+season AppleTree 52 0 fruit full fruit 1 1
+season AppleTree 53 0 fruit full fruit 1 1
+season AppleTree 54 0 fruit full fruit 1 1
+season AppleTree 55 0 fruit full fruit 1 1
+season AppleTree 56 0 fruit full fruit 1 1
+season AppleTree 57 0 fruit full fruit 1 1
+season AppleTree 58 0 fruit full fruit 1 1
+season AppleTree 59 0 fruit full peak 0.1667 1
+season AppleTree 60 0 fruit full peak 0.3333 1
+season AppleTree 61 0 fruit full peak 0.5 1
+season AppleTree 62 0 fruit full peak 0.6667 1
+season AppleTree 63 0 fruit full peak 0.8333 1
+season AppleTree 64 0 peak full peak 1 1
+season AppleTree 65 0 peak full peak 1 1
+season AppleTree 66 0 peak full peak 1 1
+season AppleTree 67 0 peak full peak 1 1
+season AppleTree 68 0 peak full peak 1 1
+season AppleTree 69 0 peak full peak 1 1
+season AppleTree 70 0 peak full peak 1 1
+season AppleTree 71 0 peak full peak 1 1
+season AppleTree 72 0 fall fall fall 1 0.75
+season AppleTree 73 0 fall fall fall 1 0.75
+season AppleTree 74 0 fall fall fall 1 0.75
+season AppleTree 75 0 fall fall fall 1 0.75
+season AppleTree 76 0 fall fall fall 1 0.75
+season AppleTree 77 0 fall fall fall 1 0.75
+season AppleTree 78 0 fall fall fall 1 0.75
+season AppleTree 79 0 fall fall fall 1 0.75
+season AppleTree 80 0 bare bare bare 1 0.45
+season AppleTree 81 0 bare bare bare 1 0.45
+season AppleTree 82 0 bare bare bare 1 0.45
+season AppleTree 83 0 bare bare bare 1 0.45
+season AppleTree 84 0 bare bare bare 1 0.45
+season AppleTree 85 0 bare bare bare 1 0.45
+season AppleTree 86 0 bare bare bare 1 0.45
+season AppleTree 87 0 bare bare bare 1 0.45
+season AppleTree 88 0 bare bare bare 1 0.45
+season AppleTree 89 0 bare bare bare 1 0.45
+season AppleTree 90 0 bare bare bare 1 0.45
+season AppleTree 91 0 bare bare bare 1 0.45
+season AppleTree 92 0 bare bare bare 1 0.45
+season AppleTree 93 0 bare bare bare 1 0.45
+season AppleTree 94 0 bare bare bare 1 0.45
+season AppleTree 95 0 bare bare bare 1 0.45
+season AppleTree 96 0 bare bare bare 1 0.45
+season AppleTree 97 0 bare bare bare 1 0.45
+season AppleTree 98 0 bare bare bare 1 0.45
+season AppleTree 99 0 bare bare bare 1 0.45
+season AppleTree 100 0 bare bare bare 1 0.45
+season AppleTree 101 0 bare bare bare 1 0.45
+season AppleTree 102 0 bare bare bare 1 0.45
+season AppleTree 103 0 bare bare bare 1 0.45
+season AppleTree 104 0 bare bare bare 1 0.45
+season AppleTree 105 0 bare bare bare 1 0.45
+season AppleTree 106 0 bare bare bare 1 0.45
+season AppleTree 107 0 bare bare bare 1 0.45
+season AppleTree 108 0 bare bare bare 1 0.45
+season AppleTree 109 0 bare bare bare 1 0.45
+season AppleTree 110 0 bare bare bare 1 0.45
+season AppleTree 111 0 bare bare bare 1 0.45
+season AppleTree 0 0.25 bare bare bare 1 0.45
+season AppleTree 1 0.25 bare bare bare 1 0.45
+season AppleTree 2 0.25 bare bare bare 1 0.45
+season AppleTree 3 0.25 bare bare bare 1 0.45
+season AppleTree 4 0.25 bare bare bare 1 0.45
+season AppleTree 5 0.25 bare bare bare 1 0.45
+season AppleTree 6 0.25 bare bare bare 1 0.45
+season AppleTree 7 0.25 bare bare bare 1 0.45
+season AppleTree 8 0.25 bare bare bare 1 0.45
+season AppleTree 9 0.25 bare bare bare 1 0.45
+season AppleTree 10 0.25 bare bare bare 1 0.45
+season AppleTree 11 0.25 leafout thin leafout 1 0.8
+season AppleTree 12 0.25 leafout thin leafout 1 0.8
+season AppleTree 13 0.25 leafout thin leafout 1 0.8
+season AppleTree 14 0.25 leafout thin leafout 1 0.8
+season AppleTree 15 0.25 leafout thin leafout 1 0.8
+season AppleTree 16 0.25 leafout thin leafout 1 0.8
+season AppleTree 17 0.25 blossom full blossom 1 0.9
+season AppleTree 18 0.25 blossom full blossom 1 0.9
+season AppleTree 19 0.25 blossom full blossom 1 0.9
+season AppleTree 20 0.25 blossom full summer 0.1667 0.9
+season AppleTree 21 0.25 blossom full summer 0.3333 0.9
+season AppleTree 22 0.25 blossom full summer 0.5 0.9
+season AppleTree 23 0.25 blossom full summer 0.6667 0.9
+season AppleTree 24 0.25 blossom full summer 0.8333 0.9
+season AppleTree 25 0.25 summer full summer 1 1
+season AppleTree 26 0.25 summer full summer 1 1
+season AppleTree 27 0.25 summer full summer 1 1
+season AppleTree 28 0.25 summer full summer 1 1
+season AppleTree 29 0.25 summer full summer 1 1
+season AppleTree 30 0.25 summer full summer 1 1
+season AppleTree 31 0.25 summer full summer 1 1
+season AppleTree 32 0.25 summer full summer 1 1
+season AppleTree 33 0.25 summer full summer 1 1
+season AppleTree 34 0.25 summer full summer 1 1
+season AppleTree 35 0.25 summer full summer 1 1
+season AppleTree 36 0.25 summer full summer 1 1
+season AppleTree 37 0.25 summer full summer 1 1
+season AppleTree 38 0.25 summer full summer 1 1
+season AppleTree 39 0.25 summer full summer 1 1
+season AppleTree 40 0.25 summer full summer 1 1
+season AppleTree 41 0.25 summer full summer 1 1
+season AppleTree 42 0.25 summer full summer 1 1
+season AppleTree 43 0.25 summer full summer 1 1
+season AppleTree 44 0.25 summer full fruit 0.1667 1
+season AppleTree 45 0.25 summer full fruit 0.3333 1
+season AppleTree 46 0.25 summer full fruit 0.5 1
+season AppleTree 47 0.25 summer full fruit 0.6667 1
+season AppleTree 48 0.25 summer full fruit 0.8333 1
+season AppleTree 49 0.25 fruit full fruit 1 1
+season AppleTree 50 0.25 fruit full fruit 1 1
+season AppleTree 51 0.25 fruit full fruit 1 1
+season AppleTree 52 0.25 fruit full fruit 1 1
+season AppleTree 53 0.25 fruit full fruit 1 1
+season AppleTree 54 0.25 fruit full fruit 1 1
+season AppleTree 55 0.25 fruit full fruit 1 1
+season AppleTree 56 0.25 fruit full fruit 1 1
+season AppleTree 57 0.25 fruit full fruit 1 1
+season AppleTree 58 0.25 fruit full fruit 1 1
+season AppleTree 59 0.25 fruit full fruit 1 1
+season AppleTree 60 0.25 fruit full peak 0.1667 1
+season AppleTree 61 0.25 fruit full peak 0.3333 1
+season AppleTree 62 0.25 fruit full peak 0.5 1
+season AppleTree 63 0.25 fruit full peak 0.6667 1
+season AppleTree 64 0.25 fruit full peak 0.8333 1
+season AppleTree 65 0.25 peak full peak 1 1
+season AppleTree 66 0.25 peak full peak 1 1
+season AppleTree 67 0.25 peak full peak 1 1
+season AppleTree 68 0.25 peak full peak 1 1
+season AppleTree 69 0.25 peak full peak 1 1
+season AppleTree 70 0.25 peak full peak 1 1
+season AppleTree 71 0.25 peak full peak 1 1
+season AppleTree 72 0.25 peak full peak 1 1
+season AppleTree 73 0.25 fall fall fall 1 0.75
+season AppleTree 74 0.25 fall fall fall 1 0.75
+season AppleTree 75 0.25 fall fall fall 1 0.75
+season AppleTree 76 0.25 fall fall fall 1 0.75
+season AppleTree 77 0.25 fall fall fall 1 0.75
+season AppleTree 78 0.25 fall fall fall 1 0.75
+season AppleTree 79 0.25 fall fall fall 1 0.75
+season AppleTree 80 0.25 fall fall fall 1 0.75
+season AppleTree 81 0.25 bare bare bare 1 0.45
+season AppleTree 82 0.25 bare bare bare 1 0.45
+season AppleTree 83 0.25 bare bare bare 1 0.45
+season AppleTree 84 0.25 bare bare bare 1 0.45
+season AppleTree 85 0.25 bare bare bare 1 0.45
+season AppleTree 86 0.25 bare bare bare 1 0.45
+season AppleTree 87 0.25 bare bare bare 1 0.45
+season AppleTree 88 0.25 bare bare bare 1 0.45
+season AppleTree 89 0.25 bare bare bare 1 0.45
+season AppleTree 90 0.25 bare bare bare 1 0.45
+season AppleTree 91 0.25 bare bare bare 1 0.45
+season AppleTree 92 0.25 bare bare bare 1 0.45
+season AppleTree 93 0.25 bare bare bare 1 0.45
+season AppleTree 94 0.25 bare bare bare 1 0.45
+season AppleTree 95 0.25 bare bare bare 1 0.45
+season AppleTree 96 0.25 bare bare bare 1 0.45
+season AppleTree 97 0.25 bare bare bare 1 0.45
+season AppleTree 98 0.25 bare bare bare 1 0.45
+season AppleTree 99 0.25 bare bare bare 1 0.45
+season AppleTree 100 0.25 bare bare bare 1 0.45
+season AppleTree 101 0.25 bare bare bare 1 0.45
+season AppleTree 102 0.25 bare bare bare 1 0.45
+season AppleTree 103 0.25 bare bare bare 1 0.45
+season AppleTree 104 0.25 bare bare bare 1 0.45
+season AppleTree 105 0.25 bare bare bare 1 0.45
+season AppleTree 106 0.25 bare bare bare 1 0.45
+season AppleTree 107 0.25 bare bare bare 1 0.45
+season AppleTree 108 0.25 bare bare bare 1 0.45
+season AppleTree 109 0.25 bare bare bare 1 0.45
+season AppleTree 110 0.25 bare bare bare 1 0.45
+season AppleTree 111 0.25 bare bare bare 1 0.45
+season AppleTree 0 0.5 bare bare bare 1 0.45
+season AppleTree 1 0.5 bare bare bare 1 0.45
+season AppleTree 2 0.5 bare bare bare 1 0.45
+season AppleTree 3 0.5 bare bare bare 1 0.45
+season AppleTree 4 0.5 bare bare bare 1 0.45
+season AppleTree 5 0.5 bare bare bare 1 0.45
+season AppleTree 6 0.5 bare bare bare 1 0.45
+season AppleTree 7 0.5 bare bare bare 1 0.45
+season AppleTree 8 0.5 bare bare bare 1 0.45
+season AppleTree 9 0.5 bare bare bare 1 0.45
+season AppleTree 10 0.5 bare bare bare 1 0.45
+season AppleTree 11 0.5 bare bare bare 1 0.45
+season AppleTree 12 0.5 leafout thin leafout 1 0.8
+season AppleTree 13 0.5 leafout thin leafout 1 0.8
+season AppleTree 14 0.5 leafout thin leafout 1 0.8
+season AppleTree 15 0.5 leafout thin leafout 1 0.8
+season AppleTree 16 0.5 leafout thin leafout 1 0.8
+season AppleTree 17 0.5 leafout thin leafout 1 0.8
+season AppleTree 18 0.5 blossom full blossom 1 0.9
+season AppleTree 19 0.5 blossom full blossom 1 0.9
+season AppleTree 20 0.5 blossom full blossom 1 0.9
+season AppleTree 21 0.5 blossom full summer 0.1667 0.9
+season AppleTree 22 0.5 blossom full summer 0.3333 0.9
+season AppleTree 23 0.5 blossom full summer 0.5 0.9
+season AppleTree 24 0.5 blossom full summer 0.6667 0.9
+season AppleTree 25 0.5 blossom full summer 0.8333 0.9
+season AppleTree 26 0.5 summer full summer 1 1
+season AppleTree 27 0.5 summer full summer 1 1
+season AppleTree 28 0.5 summer full summer 1 1
+season AppleTree 29 0.5 summer full summer 1 1
+season AppleTree 30 0.5 summer full summer 1 1
+season AppleTree 31 0.5 summer full summer 1 1
+season AppleTree 32 0.5 summer full summer 1 1
+season AppleTree 33 0.5 summer full summer 1 1
+season AppleTree 34 0.5 summer full summer 1 1
+season AppleTree 35 0.5 summer full summer 1 1
+season AppleTree 36 0.5 summer full summer 1 1
+season AppleTree 37 0.5 summer full summer 1 1
+season AppleTree 38 0.5 summer full summer 1 1
+season AppleTree 39 0.5 summer full summer 1 1
+season AppleTree 40 0.5 summer full summer 1 1
+season AppleTree 41 0.5 summer full summer 1 1
+season AppleTree 42 0.5 summer full summer 1 1
+season AppleTree 43 0.5 summer full summer 1 1
+season AppleTree 44 0.5 summer full summer 1 1
+season AppleTree 45 0.5 summer full fruit 0.1667 1
+season AppleTree 46 0.5 summer full fruit 0.3333 1
+season AppleTree 47 0.5 summer full fruit 0.5 1
+season AppleTree 48 0.5 summer full fruit 0.6667 1
+season AppleTree 49 0.5 summer full fruit 0.8333 1
+season AppleTree 50 0.5 fruit full fruit 1 1
+season AppleTree 51 0.5 fruit full fruit 1 1
+season AppleTree 52 0.5 fruit full fruit 1 1
+season AppleTree 53 0.5 fruit full fruit 1 1
+season AppleTree 54 0.5 fruit full fruit 1 1
+season AppleTree 55 0.5 fruit full fruit 1 1
+season AppleTree 56 0.5 fruit full fruit 1 1
+season AppleTree 57 0.5 fruit full fruit 1 1
+season AppleTree 58 0.5 fruit full fruit 1 1
+season AppleTree 59 0.5 fruit full fruit 1 1
+season AppleTree 60 0.5 fruit full fruit 1 1
+season AppleTree 61 0.5 fruit full peak 0.1667 1
+season AppleTree 62 0.5 fruit full peak 0.3333 1
+season AppleTree 63 0.5 fruit full peak 0.5 1
+season AppleTree 64 0.5 fruit full peak 0.6667 1
+season AppleTree 65 0.5 fruit full peak 0.8333 1
+season AppleTree 66 0.5 peak full peak 1 1
+season AppleTree 67 0.5 peak full peak 1 1
+season AppleTree 68 0.5 peak full peak 1 1
+season AppleTree 69 0.5 peak full peak 1 1
+season AppleTree 70 0.5 peak full peak 1 1
+season AppleTree 71 0.5 peak full peak 1 1
+season AppleTree 72 0.5 peak full peak 1 1
+season AppleTree 73 0.5 peak full peak 1 1
+season AppleTree 74 0.5 fall fall fall 1 0.75
+season AppleTree 75 0.5 fall fall fall 1 0.75
+season AppleTree 76 0.5 fall fall fall 1 0.75
+season AppleTree 77 0.5 fall fall fall 1 0.75
+season AppleTree 78 0.5 fall fall fall 1 0.75
+season AppleTree 79 0.5 fall fall fall 1 0.75
+season AppleTree 80 0.5 fall fall fall 1 0.75
+season AppleTree 81 0.5 fall fall fall 1 0.75
+season AppleTree 82 0.5 bare bare bare 1 0.45
+season AppleTree 83 0.5 bare bare bare 1 0.45
+season AppleTree 84 0.5 bare bare bare 1 0.45
+season AppleTree 85 0.5 bare bare bare 1 0.45
+season AppleTree 86 0.5 bare bare bare 1 0.45
+season AppleTree 87 0.5 bare bare bare 1 0.45
+season AppleTree 88 0.5 bare bare bare 1 0.45
+season AppleTree 89 0.5 bare bare bare 1 0.45
+season AppleTree 90 0.5 bare bare bare 1 0.45
+season AppleTree 91 0.5 bare bare bare 1 0.45
+season AppleTree 92 0.5 bare bare bare 1 0.45
+season AppleTree 93 0.5 bare bare bare 1 0.45
+season AppleTree 94 0.5 bare bare bare 1 0.45
+season AppleTree 95 0.5 bare bare bare 1 0.45
+season AppleTree 96 0.5 bare bare bare 1 0.45
+season AppleTree 97 0.5 bare bare bare 1 0.45
+season AppleTree 98 0.5 bare bare bare 1 0.45
+season AppleTree 99 0.5 bare bare bare 1 0.45
+season AppleTree 100 0.5 bare bare bare 1 0.45
+season AppleTree 101 0.5 bare bare bare 1 0.45
+season AppleTree 102 0.5 bare bare bare 1 0.45
+season AppleTree 103 0.5 bare bare bare 1 0.45
+season AppleTree 104 0.5 bare bare bare 1 0.45
+season AppleTree 105 0.5 bare bare bare 1 0.45
+season AppleTree 106 0.5 bare bare bare 1 0.45
+season AppleTree 107 0.5 bare bare bare 1 0.45
+season AppleTree 108 0.5 bare bare bare 1 0.45
+season AppleTree 109 0.5 bare bare bare 1 0.45
+season AppleTree 110 0.5 bare bare bare 1 0.45
+season AppleTree 111 0.5 bare bare bare 1 0.45
+season AppleTree 0 0.75 bare bare bare 1 0.45
+season AppleTree 1 0.75 bare bare bare 1 0.45
+season AppleTree 2 0.75 bare bare bare 1 0.45
+season AppleTree 3 0.75 bare bare bare 1 0.45
+season AppleTree 4 0.75 bare bare bare 1 0.45
+season AppleTree 5 0.75 bare bare bare 1 0.45
+season AppleTree 6 0.75 bare bare bare 1 0.45
+season AppleTree 7 0.75 bare bare bare 1 0.45
+season AppleTree 8 0.75 bare bare bare 1 0.45
+season AppleTree 9 0.75 bare bare bare 1 0.45
+season AppleTree 10 0.75 bare bare bare 1 0.45
+season AppleTree 11 0.75 bare bare bare 1 0.45
+season AppleTree 12 0.75 bare bare bare 1 0.45
+season AppleTree 13 0.75 leafout thin leafout 1 0.8
+season AppleTree 14 0.75 leafout thin leafout 1 0.8
+season AppleTree 15 0.75 leafout thin leafout 1 0.8
+season AppleTree 16 0.75 leafout thin leafout 1 0.8
+season AppleTree 17 0.75 leafout thin leafout 1 0.8
+season AppleTree 18 0.75 leafout thin leafout 1 0.8
+season AppleTree 19 0.75 blossom full blossom 1 0.9
+season AppleTree 20 0.75 blossom full blossom 1 0.9
+season AppleTree 21 0.75 blossom full blossom 1 0.9
+season AppleTree 22 0.75 blossom full summer 0.1667 0.9
+season AppleTree 23 0.75 blossom full summer 0.3333 0.9
+season AppleTree 24 0.75 blossom full summer 0.5 0.9
+season AppleTree 25 0.75 blossom full summer 0.6667 0.9
+season AppleTree 26 0.75 blossom full summer 0.8333 0.9
+season AppleTree 27 0.75 summer full summer 1 1
+season AppleTree 28 0.75 summer full summer 1 1
+season AppleTree 29 0.75 summer full summer 1 1
+season AppleTree 30 0.75 summer full summer 1 1
+season AppleTree 31 0.75 summer full summer 1 1
+season AppleTree 32 0.75 summer full summer 1 1
+season AppleTree 33 0.75 summer full summer 1 1
+season AppleTree 34 0.75 summer full summer 1 1
+season AppleTree 35 0.75 summer full summer 1 1
+season AppleTree 36 0.75 summer full summer 1 1
+season AppleTree 37 0.75 summer full summer 1 1
+season AppleTree 38 0.75 summer full summer 1 1
+season AppleTree 39 0.75 summer full summer 1 1
+season AppleTree 40 0.75 summer full summer 1 1
+season AppleTree 41 0.75 summer full summer 1 1
+season AppleTree 42 0.75 summer full summer 1 1
+season AppleTree 43 0.75 summer full summer 1 1
+season AppleTree 44 0.75 summer full summer 1 1
+season AppleTree 45 0.75 summer full summer 1 1
+season AppleTree 46 0.75 summer full fruit 0.1667 1
+season AppleTree 47 0.75 summer full fruit 0.3333 1
+season AppleTree 48 0.75 summer full fruit 0.5 1
+season AppleTree 49 0.75 summer full fruit 0.6667 1
+season AppleTree 50 0.75 summer full fruit 0.8333 1
+season AppleTree 51 0.75 fruit full fruit 1 1
+season AppleTree 52 0.75 fruit full fruit 1 1
+season AppleTree 53 0.75 fruit full fruit 1 1
+season AppleTree 54 0.75 fruit full fruit 1 1
+season AppleTree 55 0.75 fruit full fruit 1 1
+season AppleTree 56 0.75 fruit full fruit 1 1
+season AppleTree 57 0.75 fruit full fruit 1 1
+season AppleTree 58 0.75 fruit full fruit 1 1
+season AppleTree 59 0.75 fruit full fruit 1 1
+season AppleTree 60 0.75 fruit full fruit 1 1
+season AppleTree 61 0.75 fruit full fruit 1 1
+season AppleTree 62 0.75 fruit full peak 0.1667 1
+season AppleTree 63 0.75 fruit full peak 0.3333 1
+season AppleTree 64 0.75 fruit full peak 0.5 1
+season AppleTree 65 0.75 fruit full peak 0.6667 1
+season AppleTree 66 0.75 fruit full peak 0.8333 1
+season AppleTree 67 0.75 peak full peak 1 1
+season AppleTree 68 0.75 peak full peak 1 1
+season AppleTree 69 0.75 peak full peak 1 1
+season AppleTree 70 0.75 peak full peak 1 1
+season AppleTree 71 0.75 peak full peak 1 1
+season AppleTree 72 0.75 peak full peak 1 1
+season AppleTree 73 0.75 peak full peak 1 1
+season AppleTree 74 0.75 peak full peak 1 1
+season AppleTree 75 0.75 fall fall fall 1 0.75
+season AppleTree 76 0.75 fall fall fall 1 0.75
+season AppleTree 77 0.75 fall fall fall 1 0.75
+season AppleTree 78 0.75 fall fall fall 1 0.75
+season AppleTree 79 0.75 fall fall fall 1 0.75
+season AppleTree 80 0.75 fall fall fall 1 0.75
+season AppleTree 81 0.75 fall fall fall 1 0.75
+season AppleTree 82 0.75 fall fall fall 1 0.75
+season AppleTree 83 0.75 bare bare bare 1 0.45
+season AppleTree 84 0.75 bare bare bare 1 0.45
+season AppleTree 85 0.75 bare bare bare 1 0.45
+season AppleTree 86 0.75 bare bare bare 1 0.45
+season AppleTree 87 0.75 bare bare bare 1 0.45
+season AppleTree 88 0.75 bare bare bare 1 0.45
+season AppleTree 89 0.75 bare bare bare 1 0.45
+season AppleTree 90 0.75 bare bare bare 1 0.45
+season AppleTree 91 0.75 bare bare bare 1 0.45
+season AppleTree 92 0.75 bare bare bare 1 0.45
+season AppleTree 93 0.75 bare bare bare 1 0.45
+season AppleTree 94 0.75 bare bare bare 1 0.45
+season AppleTree 95 0.75 bare bare bare 1 0.45
+season AppleTree 96 0.75 bare bare bare 1 0.45
+season AppleTree 97 0.75 bare bare bare 1 0.45
+season AppleTree 98 0.75 bare bare bare 1 0.45
+season AppleTree 99 0.75 bare bare bare 1 0.45
+season AppleTree 100 0.75 bare bare bare 1 0.45
+season AppleTree 101 0.75 bare bare bare 1 0.45
+season AppleTree 102 0.75 bare bare bare 1 0.45
+season AppleTree 103 0.75 bare bare bare 1 0.45
+season AppleTree 104 0.75 bare bare bare 1 0.45
+season AppleTree 105 0.75 bare bare bare 1 0.45
+season AppleTree 106 0.75 bare bare bare 1 0.45
+season AppleTree 107 0.75 bare bare bare 1 0.45
+season AppleTree 108 0.75 bare bare bare 1 0.45
+season AppleTree 109 0.75 bare bare bare 1 0.45
+season AppleTree 110 0.75 bare bare bare 1 0.45
+season AppleTree 111 0.75 bare bare bare 1 0.45
+season AppleTree 0 1 bare bare bare 1 0.45
+season AppleTree 1 1 bare bare bare 1 0.45
+season AppleTree 2 1 bare bare bare 1 0.45
+season AppleTree 3 1 bare bare bare 1 0.45
+season AppleTree 4 1 bare bare bare 1 0.45
+season AppleTree 5 1 bare bare bare 1 0.45
+season AppleTree 6 1 bare bare bare 1 0.45
+season AppleTree 7 1 bare bare bare 1 0.45
+season AppleTree 8 1 bare bare bare 1 0.45
+season AppleTree 9 1 bare bare bare 1 0.45
+season AppleTree 10 1 bare bare bare 1 0.45
+season AppleTree 11 1 bare bare bare 1 0.45
+season AppleTree 12 1 bare bare bare 1 0.45
+season AppleTree 13 1 bare bare bare 1 0.45
+season AppleTree 14 1 leafout thin leafout 1 0.8
+season AppleTree 15 1 leafout thin leafout 1 0.8
+season AppleTree 16 1 leafout thin leafout 1 0.8
+season AppleTree 17 1 leafout thin leafout 1 0.8
+season AppleTree 18 1 leafout thin leafout 1 0.8
+season AppleTree 19 1 leafout thin leafout 1 0.8
+season AppleTree 20 1 blossom full blossom 1 0.9
+season AppleTree 21 1 blossom full blossom 1 0.9
+season AppleTree 22 1 blossom full blossom 1 0.9
+season AppleTree 23 1 blossom full summer 0.1667 0.9
+season AppleTree 24 1 blossom full summer 0.3333 0.9
+season AppleTree 25 1 blossom full summer 0.5 0.9
+season AppleTree 26 1 blossom full summer 0.6667 0.9
+season AppleTree 27 1 blossom full summer 0.8333 0.9
+season AppleTree 28 1 summer full summer 1 1
+season AppleTree 29 1 summer full summer 1 1
+season AppleTree 30 1 summer full summer 1 1
+season AppleTree 31 1 summer full summer 1 1
+season AppleTree 32 1 summer full summer 1 1
+season AppleTree 33 1 summer full summer 1 1
+season AppleTree 34 1 summer full summer 1 1
+season AppleTree 35 1 summer full summer 1 1
+season AppleTree 36 1 summer full summer 1 1
+season AppleTree 37 1 summer full summer 1 1
+season AppleTree 38 1 summer full summer 1 1
+season AppleTree 39 1 summer full summer 1 1
+season AppleTree 40 1 summer full summer 1 1
+season AppleTree 41 1 summer full summer 1 1
+season AppleTree 42 1 summer full summer 1 1
+season AppleTree 43 1 summer full summer 1 1
+season AppleTree 44 1 summer full summer 1 1
+season AppleTree 45 1 summer full summer 1 1
+season AppleTree 46 1 summer full summer 1 1
+season AppleTree 47 1 summer full fruit 0.1667 1
+season AppleTree 48 1 summer full fruit 0.3333 1
+season AppleTree 49 1 summer full fruit 0.5 1
+season AppleTree 50 1 summer full fruit 0.6667 1
+season AppleTree 51 1 summer full fruit 0.8333 1
+season AppleTree 52 1 fruit full fruit 1 1
+season AppleTree 53 1 fruit full fruit 1 1
+season AppleTree 54 1 fruit full fruit 1 1
+season AppleTree 55 1 fruit full fruit 1 1
+season AppleTree 56 1 fruit full fruit 1 1
+season AppleTree 57 1 fruit full fruit 1 1
+season AppleTree 58 1 fruit full fruit 1 1
+season AppleTree 59 1 fruit full fruit 1 1
+season AppleTree 60 1 fruit full fruit 1 1
+season AppleTree 61 1 fruit full fruit 1 1
+season AppleTree 62 1 fruit full fruit 1 1
+season AppleTree 63 1 fruit full peak 0.1667 1
+season AppleTree 64 1 fruit full peak 0.3333 1
+season AppleTree 65 1 fruit full peak 0.5 1
+season AppleTree 66 1 fruit full peak 0.6667 1
+season AppleTree 67 1 fruit full peak 0.8333 1
+season AppleTree 68 1 peak full peak 1 1
+season AppleTree 69 1 peak full peak 1 1
+season AppleTree 70 1 peak full peak 1 1
+season AppleTree 71 1 peak full peak 1 1
+season AppleTree 72 1 peak full peak 1 1
+season AppleTree 73 1 peak full peak 1 1
+season AppleTree 74 1 peak full peak 1 1
+season AppleTree 75 1 peak full peak 1 1
+season AppleTree 76 1 fall fall fall 1 0.75
+season AppleTree 77 1 fall fall fall 1 0.75
+season AppleTree 78 1 fall fall fall 1 0.75
+season AppleTree 79 1 fall fall fall 1 0.75
+season AppleTree 80 1 fall fall fall 1 0.75
+season AppleTree 81 1 fall fall fall 1 0.75
+season AppleTree 82 1 fall fall fall 1 0.75
+season AppleTree 83 1 fall fall fall 1 0.75
+season AppleTree 84 1 bare bare bare 1 0.45
+season AppleTree 85 1 bare bare bare 1 0.45
+season AppleTree 86 1 bare bare bare 1 0.45
+season AppleTree 87 1 bare bare bare 1 0.45
+season AppleTree 88 1 bare bare bare 1 0.45
+season AppleTree 89 1 bare bare bare 1 0.45
+season AppleTree 90 1 bare bare bare 1 0.45
+season AppleTree 91 1 bare bare bare 1 0.45
+season AppleTree 92 1 bare bare bare 1 0.45
+season AppleTree 93 1 bare bare bare 1 0.45
+season AppleTree 94 1 bare bare bare 1 0.45
+season AppleTree 95 1 bare bare bare 1 0.45
+season AppleTree 96 1 bare bare bare 1 0.45
+season AppleTree 97 1 bare bare bare 1 0.45
+season AppleTree 98 1 bare bare bare 1 0.45
+season AppleTree 99 1 bare bare bare 1 0.45
+season AppleTree 100 1 bare bare bare 1 0.45
+season AppleTree 101 1 bare bare bare 1 0.45
+season AppleTree 102 1 bare bare bare 1 0.45
+season AppleTree 103 1 bare bare bare 1 0.45
+season AppleTree 104 1 bare bare bare 1 0.45
+season AppleTree 105 1 bare bare bare 1 0.45
+season AppleTree 106 1 bare bare bare 1 0.45
+season AppleTree 107 1 bare bare bare 1 0.45
+season AppleTree 108 1 bare bare bare 1 0.45
+season AppleTree 109 1 bare bare bare 1 0.45
+season AppleTree 110 1 bare bare bare 1 0.45
+season AppleTree 111 1 bare bare bare 1 0.45
+peak AppleTree 0 0
+peak AppleTree 0.01 0
+peak AppleTree 0.02 0
+peak AppleTree 0.03 0
+peak AppleTree 0.04 0
+peak AppleTree 0.05 0
+peak AppleTree 0.06 0
+peak AppleTree 0.07 0
+peak AppleTree 0.08 0
+peak AppleTree 0.09 0
+peak AppleTree 0.1 0
+peak AppleTree 0.11 0
+peak AppleTree 0.12 0
+peak AppleTree 0.13 0
+peak AppleTree 0.14 0
+peak AppleTree 0.15 0
+peak AppleTree 0.16 0
+peak AppleTree 0.17 0
+peak AppleTree 0.18 0
+peak AppleTree 0.19 0
+peak AppleTree 0.2 0
+peak AppleTree 0.21 0
+peak AppleTree 0.22 0
+peak AppleTree 0.23 0
+peak AppleTree 0.24 0
+peak AppleTree 0.25 0
+peak AppleTree 0.26 0
+peak AppleTree 0.27 0
+peak AppleTree 0.28 0
+peak AppleTree 0.29 0
+peak AppleTree 0.3 0
+peak AppleTree 0.31 0
+peak AppleTree 0.32 0
+peak AppleTree 0.33 0
+peak AppleTree 0.34 0
+peak AppleTree 0.35 0
+peak AppleTree 0.36 0
+peak AppleTree 0.37 0
+peak AppleTree 0.38 0
+peak AppleTree 0.39 0
+peak AppleTree 0.4 0
+peak AppleTree 0.41 0
+peak AppleTree 0.42 0
+peak AppleTree 0.43 0
+peak AppleTree 0.44 0
+peak AppleTree 0.45 0
+peak AppleTree 0.46 0
+peak AppleTree 0.47 0
+peak AppleTree 0.48 0
+peak AppleTree 0.49 0
+peak AppleTree 0.5 0
+peak AppleTree 0.51 0
+peak AppleTree 0.52 0
+peak AppleTree 0.53 0
+peak AppleTree 0.54 0
+peak AppleTree 0.55 0
+peak AppleTree 0.56 0
+peak AppleTree 0.57 0
+peak AppleTree 0.58 0
+peak AppleTree 0.59 0
+peak AppleTree 0.6 0
+peak AppleTree 0.61 0
+peak AppleTree 0.62 0
+peak AppleTree 0.63 0
+peak AppleTree 0.64 0
+peak AppleTree 0.65 0
+peak AppleTree 0.66 0
+peak AppleTree 0.67 0
+peak AppleTree 0.68 0
+peak AppleTree 0.69 0
+peak AppleTree 0.7 0
+peak AppleTree 0.71 0
+peak AppleTree 0.72 0
+peak AppleTree 0.73 0
+peak AppleTree 0.74 0
+peak AppleTree 0.75 0
+peak AppleTree 0.76 0
+peak AppleTree 0.77 0
+peak AppleTree 0.78 0
+peak AppleTree 0.79 0
+peak AppleTree 0.8 0
+peak AppleTree 0.81 0
+peak AppleTree 0.82 0
+peak AppleTree 0.83 0
+peak AppleTree 0.84 0
+peak AppleTree 0.85 0
+peak AppleTree 0.86 0
+peak AppleTree 0.87 0
+peak AppleTree 0.88 0
+peak AppleTree 0.89 0
+peak AppleTree 0.9 0
+peak AppleTree 0.91 0
+peak AppleTree 0.92 0
+peak AppleTree 0.93 0
+peak AppleTree 0.94 0
+peak AppleTree 0.95 0
+peak AppleTree 0.96 0
+peak AppleTree 0.97 0
+peak AppleTree 0.98 0
+peak AppleTree 0.99 0
+peak AppleTree 1 0
 season BalsamFir 0 0 summer full summer 1 1
 season BalsamFir 1 0 summer full summer 1 1
 season BalsamFir 2 0 summer full summer 1 1

@@ -98,6 +98,9 @@ function speciesYaml(scriptGuid, j) {
     '  PeakVariants: ' + num(j.RAMPS.peak_variants), '  PeakPickMultiplier: ' + num(peakMultiplier(j.RAMPS.peak_pick)),
     '  SnowWindShare: ' + num(j.WIND.snow_share),
     '  PaleBark: ' + bool(!!R.byKey[key].paleBark), '  Broadleaf: ' + bool(broadleaf(R.byKey[key])), '  RigSha256: ' + j.derivedFromRigSha256);
+  // a species with more ramp columns than the six (the apple's seventh, fruit) lists them; the six are the default
+  const mats = j.RAMPS.materials;
+  if (mats.join() !== R.MAT_KEYS.join()) { L.push('  RampMaterials:'); for (const m of mats) L.push('  - ' + str(m)); }
   return L.join('\n') + '\n';
 }
 // A broadleaf (owner ruling 12-08: a night lamp may reach a mature broadleaf crown one step) is a species that drops
@@ -119,7 +122,7 @@ const R = globalThis.TreeRig6;
 const scriptGuid = guidOf(DEF_SCRIPT_META);
 if (!scriptGuid) throw new Error(DEF_SCRIPT_META + ' has no guid');
 const files = fs.readdirSync(SIDECARS).filter(f => /^treeIsoRig6\.[A-Za-z]+\.gameplay\.json$/.test(f)).sort();
-if (files.length !== 10) throw new Error('expected ten pass 6 sidecars, found ' + files.length);
+if (files.length !== R.SPECIES.length) throw new Error('expected ' + R.SPECIES.length + ' pass 6 sidecars (one per rig species), found ' + files.length);
 meta(DATA, FOLDER_META);
 const keys = [];
 for (const f of files) {
