@@ -53,30 +53,43 @@ namespace HiddenHarbours.App.Editor
             ("smokehouse", new[] { "smokehouse" }),
         };
 
-        /// <summary>One stone walk: its ground line (world), its width and the kit tile it is cut from.</summary>
+        /// <summary>One stone walk: its ground line (world), its width, the kit tile it is cut from, and the road's near
+        /// edge where it stops (two world points on the edge as the road draws it).</summary>
         public sealed class Walk
         {
             public string Name, Tile, Why;
             public Vector2[] Line;
             public float WidthMetres;
+            public Vector2[] RoadEdge;
             public string Stem => "walk_" + Name;
         }
 
-        /// <summary>How far a walk's coverage fades from full to none across its edge, m: wide enough that the edge
-        /// stones are chosen by their own keep rank, not cut on a line.</summary>
+        /// <summary>The margin round a walk's strip that its cut rectangle and its cleared ground take, m: a whole edge
+        /// stone, kept by its centre, reaches up to about this far past the strip.</summary>
         public const float WalkFeatherMetres = 0.35f;
 
-        /// <summary>The stone walks. Each runs from a door's step down to the road, on the ground its lane already
-        /// takes, and ends a little way into the road so the last stones break up on the road's dirt.</summary>
+        /// <summary>How far past the road's near edge a stone's centre may lie and still be laid, m: the last row tucks
+        /// into the dirt, no more.</summary>
+        public const float WalkTuckMetres = 0.1f;
+
+        /// <summary>How close two stones' texels come for the stones to touch, texels: the joint between them is one
+        /// or two texels wide.</summary>
+        public const int StoneTouchTexels = 3;
+
+        /// <summary>The stone walks. Each runs from a door's step down to the road on the ground its lane already
+        /// takes, and stops in a tidy edge at the road's near edge (round 2: the tavern's crossed the whole road).</summary>
         public static readonly Walk[] Walks =
         {
             new Walk { Name = "tavern", Tile = "StonePath_Hi", WidthMetres = 1.5f,
-                Line = new[] { new Vector2(-7.25f, 4.9f), new Vector2(-7.25f, 3.0f) },
-                Why = "From the foot of the tavern's front step straight down to the road, the way its lane goes; the " +
-                      "hardest-trodden tile (_Hi), for the busiest door on the street." },
+                Line = new[] { new Vector2(-7.25f, 4.9f), new Vector2(-7.25f, 3.6f) },
+                RoadEdge = new[] { new Vector2(-8.1f, 3.95f), new Vector2(-6.4f, 4.3f) },
+                Why = "From the foot of the tavern's front step straight down to the road's near edge, the way its lane " +
+                      "goes; the hardest-trodden tile (_Hi), for the busiest door on the street. The road climbs to the " +
+                      "east here, so the walk is short and its end follows the road's slant." },
             new Walk { Name = "basil", Tile = "StonePath", WidthMetres = 1.2f,
-                Line = new[] { new Vector2(-24.0f, 4.75f), new Vector2(-24.05f, 2.9f) },
-                Why = "From the foot of Basil's porch steps down to the road, on his house walk; the base tile." },
+                Line = new[] { new Vector2(-24.0f, 4.75f), new Vector2(-24.05f, 2.6f) },
+                RoadEdge = new[] { new Vector2(-24.9f, 3.15f), new Vector2(-23.2f, 2.85f) },
+                Why = "From the foot of Basil's porch steps down to the road's near edge, on his house walk; the base tile." },
         };
 
         public static string SpritePath(string stem) => $"{SpriteFolder}/TavernStreet_{stem}.png";
@@ -292,11 +305,13 @@ namespace HiddenHarbours.App.Editor
             return tex;
         }
 
-        /// <summary>The coverage of a walk at a world point: 1 within its half width, fading to 0 across the feather.
-        /// The walk starts square at its first point (the foot of a step): nothing lies behind it.</summary>
-        public static float Coverage(Walk w, Vector2 p)
+        /// <summary>True where a stone centred at world point <paramref name="p"/> is laid: within the walk's half width
+        /// of its line, not behind its first point (the walk starts square at the step), and not more than the tuck
+        /// past the road's near edge.</summary>
+        public static bool Inside(Walk w, Vector2 p)
         {
-            if (w.Line.Length > 1 && Vector2.Dot(p - w.Line[0], w.Line[1] - w.Line[0]) < 0f) return 0f;
+            Vector2 start = w.Line[0], dir = w.Line[w.Line.Length - 1] - start;
+            if (Vector2.Dot(p - start, dir) < 0f) return false;
             float d = float.MaxValue;
             for (int i = 0; i + 1 < w.Line.Length; i++)
             {
@@ -304,11 +319,22 @@ namespace HiddenHarbours.App.Editor
                 float t = ab.sqrMagnitude < 1e-12f ? 0f : Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
                 d = Mathf.Min(d, Vector2.Distance(p, a + ab * t));
             }
-            return Mathf.Clamp01((w.WidthMetres * 0.5f + WalkFeatherMetres * 0.5f - d) / WalkFeatherMetres);
+            if (d > w.WidthMetres * 0.5f) return false;
+            return RoadSide(w, p) >= -WalkTuckMetres;
         }
 
-        /// <summary>Cut a walk from its tile: whole stones by their centre's coverage, joints only beside a kept stone,
-        /// lone pixels dropped.</summary>
+        /// <summary>A point's distance from the road's near edge, m: positive on the walk's side (toward its step),
+        /// negative into the road.</summary>
+        public static float RoadSide(Walk w, Vector2 p)
+        {
+            Vector2 e0 = w.RoadEdge[0], along = (w.RoadEdge[1] - e0).normalized;
+            var normal = new Vector2(-along.y, along.x);
+            if (Vector2.Dot(w.Line[0] - e0, normal) < 0f) normal = -normal;
+            return Vector2.Dot(p - e0, normal);
+        }
+
+        /// <summary>Cut a walk from its tile: whole stones laid by their centre, a stone that touches no other laid
+        /// stone dropped, joints only between two laid stones, lone pixels dropped.</summary>
         public static Cut CutPixels(Walk w)
         {
             Texture2D albedo = LoadKitTexture(w.Tile + ".png"), keepTex = LoadKitTexture(w.Tile + "_keep.png");
@@ -361,7 +387,36 @@ namespace HiddenHarbours.App.Editor
                 for (int id = 0; id < count.Count; id++)
                 {
                     var centre = CentreOf(x0 - Pad + (int)Math.Round(sumX[id] / count[id]), y0 - Pad + (int)Math.Round(sumY[id] / count[id]));
-                    stoneKept[id] = rank[id] / 255f > 1f - Coverage(w, centre);
+                    stoneKept[id] = Inside(w, centre);
+                }
+                // Which stones touch: any two texels within StoneTouchTexels of each other (the joint between them).
+                var touches = new HashSet<long>();
+                for (int py = 0; py < PH; py++)
+                for (int px = 0; px < PW; px++)
+                {
+                    int a = label[py * PW + px];
+                    if (a < 0 || !stoneKept[a]) continue;
+                    for (int dy = -StoneTouchTexels; dy <= StoneTouchTexels; dy++)
+                    for (int dx = -StoneTouchTexels; dx <= StoneTouchTexels; dx++)
+                    {
+                        int nx = px + dx, ny = py + dy;
+                        if (nx < 0 || ny < 0 || nx >= PW || ny >= PH) continue;
+                        int b = label[ny * PW + nx];
+                        if (b >= 0 && b != a) touches.Add(((long)a << 32) | (uint)b);
+                    }
+                }
+                // A laid stone that touches no other laid stone is dropped, until none is left loose.
+                for (bool dropped = true; dropped;)
+                {
+                    dropped = false;
+                    for (int id = 0; id < count.Count; id++)
+                    {
+                        if (!stoneKept[id]) continue;
+                        bool held = false;
+                        foreach (long t in touches)
+                            if ((int)(t >> 32) == id && stoneKept[(int)(uint)t]) { held = true; break; }
+                        if (!held) { stoneKept[id] = false; dropped = true; }
+                    }
                 }
 
                 var keep = new bool[W * H];
@@ -371,22 +426,25 @@ namespace HiddenHarbours.App.Editor
                     int l = label[(y + Pad) * PW + x + Pad];
                     if (l >= 0) keep[y * W + x] = stoneKept[l];
                 }
-                // Joints: by the kit's own rule, and only where they touch a kept stone (8 neighbours).
+                // Joints: only between two laid stones (a laid stone beside it, and another within two texels), so the
+                // walk's outer stones meet the grass with no joint drawn round them.
                 var joint = new bool[W * H];
                 for (int y = 0; y < H; y++)
                 for (int x = 0; x < W; x++)
                 {
                     if (label[(y + Pad) * PW + x + Pad] >= 0) continue;
-                    int k = KeepAt(x0 + x, y0 + y);
-                    if (!(k / 255f > 1f - Coverage(w, CentreOf(x0 + x, y0 + y)))) continue;
-                    bool beside = false;
-                    for (int dy = -1; dy <= 1 && !beside; dy++)
-                    for (int dx = -1; dx <= 1 && !beside; dx++)
+                    int first = -1;
+                    bool beside = false, between = false;
+                    for (int dy = -2; dy <= 2; dy++)
+                    for (int dx = -2; dx <= 2; dx++)
                     {
-                        int nx = x + dx, ny = y + dy;
-                        if (nx >= 0 && ny >= 0 && nx < W && ny < H && keep[ny * W + nx]) beside = true;
+                        int l = label[(y + Pad + dy) * PW + x + Pad + dx];
+                        if (l < 0 || !stoneKept[l]) continue;
+                        if (Math.Abs(dx) <= 1 && Math.Abs(dy) <= 1) beside = true;
+                        if (first < 0) first = l;
+                        else if (l != first) between = true;
                     }
-                    joint[y * W + x] = beside;
+                    joint[y * W + x] = beside && between;
                 }
                 for (int i = 0; i < keep.Length; i++) keep[i] |= joint[i];
                 // A lone pixel (fewer than two kept 4-neighbours) is dropped, once, from a copy.

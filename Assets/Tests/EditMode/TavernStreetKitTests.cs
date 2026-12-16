@@ -94,8 +94,19 @@ namespace HiddenHarbours.Tests.EditMode
                         else if (kept >= count - 2) whole++;
                         else Assert.Fail($"{w.Name}: a stone of {count} px at ({x}, {y}) is cut ({kept} kept)");
                     }
-                    Assert.Greater(whole, 10, $"{w.Name}: {stones} stones, {whole} drawn");
+                    Assert.Greater(whole, 4, $"{w.Name}: {stones} stones, {whole} drawn");
                     Assert.Greater(none, 0, $"{w.Name}: no stone dropped at the edge");
+                    // It stops at the road's near edge: no texel lies further into the road than the tuck and half a
+                    // stone (round 2: the tavern's crossed the whole road).
+                    float ppu = StPetersTavernStreetKit.PixelsPerUnit;
+                    for (int y = 0; y < cut.H; y++)
+                    for (int x = 0; x < cut.W; x++)
+                    {
+                        if (cut.Pixels[y * cut.W + x].a == 0) continue;
+                        var at = new Vector2((cut.X0 + x + 0.5f) / ppu, (cut.Y0 + y + 0.5f) / ppu);
+                        Assert.GreaterOrEqual(StPetersTavernStreetKit.RoadSide(w, at), -(StPetersTavernStreetKit.WalkTuckMetres + 0.3f),
+                            $"{w.Name}: a stone at {at} lies out in the road");
+                    }
                 }
                 finally { Object.DestroyImmediate(keep); }
             }

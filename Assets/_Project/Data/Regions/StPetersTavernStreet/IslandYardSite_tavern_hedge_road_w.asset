@@ -16,6 +16,7 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: hedge_road_w
   Prefab: {fileID: 7200299473051382851, guid: 2c3f85b51d3b71a43ba3142c8a3cbd85, type: 3}
-  Position: {x: -26.7, y: 3.65}
+  Position: {x: -27.35, y: 3.65}
   Why: 'Stage 3: a 1 m hedge along the road''s north edge before Basil''s house,
-    west of his walk; open before the net loft''s door and at his walk.'
+    from his walk west to just short of the fish flake''s legs (round 2: three cells,
+    as long as the walk and the flake allow).'

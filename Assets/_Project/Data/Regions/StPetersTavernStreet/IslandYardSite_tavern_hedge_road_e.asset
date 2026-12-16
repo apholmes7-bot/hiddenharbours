@@ -16,7 +16,8 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: hedge_road_e
   Prefab: {fileID: 4779224729675618497, guid: faf47d3fdaecf6b4bbafe906adac8873, type: 3}
-  Position: {x: -20.9, y: 3.65}
-  Why: 'Stage 3: a 1 m hedge along the road''s north edge from the wayside bench
-    to the sawhorses; open at the bench and from the sawhorses east, so the woodshed''s
-    front and the anchor are reached from the road.'
+  Position: {x: -22.75, y: 3.65}
+  Why: 'Stage 3: a 1 m hedge along the road''s north edge from Basil''s walk east
+    to just short of the scrub at the road verge (round 2: four cells, the wayside
+    bench moved to its road side); open from the scrub east, so the woodshed''s front,
+    the sawhorses and the anchor are reached from the road.'

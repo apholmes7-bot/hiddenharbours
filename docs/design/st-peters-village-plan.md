@@ -836,21 +836,21 @@ Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a ston
 
 | piece | where | notes |
 |---|---|---|
-| stone walk, tavern | (-7.25, 4.9) down to (-7.25, 3.0), 1.5 m | from the foot of the step to the road; the `_Hi` tile |
-| stone walk, Basil | (-24.0, 4.75) down to (-24.05, 2.9), 1.2 m | from the foot of his steps to the road; the base tile |
-| hedge, 50 cm | west cell at (-13.2, 4.75), 2 m | before the tavern's west front, outside the post lantern's pool |
-| hedge, 1 m, west | west cell at (-26.7, 3.65), 2 m | on the road's north edge, open at the loft's door and at Basil's walk |
-| hedge, 1 m, east | west cell at (-20.9, 3.65), 3 m | on the road's north edge, open at the wayside bench and from the sawhorses east |
-| wall bed | (-12.2, 5.5), 2 m | against the tavern's front wall, behind the low hedge |
+| stone walk, tavern | (-7.25, 4.9) down to the road's near edge (about y 4.0), 1.5 m | from the foot of the step to the road's near edge, its end on the road's slant; the `_Hi` tile. The road comes within half a metre of the step here, so the walk is short |
+| stone walk, Basil | (-24.0, 4.75) down to the road's near edge (about y 3.0), 1.2 m | from the foot of his steps to the road's near edge; the base tile |
+| hedge, 1 m, west | cells from x -27.85 to -24.85 at y 3.65, 3 m | on the road's north edge, from Basil's walk west to just short of the fish flake's legs |
+| hedge, 1 m, east | cells from x -23.25 to -19.25 at y 3.65, 4 m | on the road's north edge, from Basil's walk east to just short of the scrub at the verge; the wayside bench stands on its road side |
+| wall bed | (-12.2, 5.5), 2 m | against the tavern's front wall west of the door |
 | flower clumps | daisy (-25.5, 4.6), lupin (-21.0, 4.75), rose (-17.9, -3.35), lupin (-13.3, -3.35) | at Basil's porch and the smokehouse's front corners |
-| apple tree | (-26.4, -1.2) | on the meadow south of the road; a walker on the road behind it keeps head and shoulders above the crown |
+| apple tree | (-26.4, -2.7) | on the meadow south of the road, north of the marsh's reeds; its midday shadow (about 4 m north of its foot) stays on the grass short of the road |
 | smokehouse | front wall foot at (-15.6, -3.2), 4 x 3 m | on the meadow south of the road, its back to the road and its door south; solid, no way in, no shadow (like every St Peters building) |
 
-- **The stone walks are ground decals.** The terrain's last zone (Path) is taken, and a new layer would mean a repaint of the frozen St Peters splat. Each walk is one flat sprite cut from the kit's own tile at the world's texel grid, laid at the floor sorting band under every figure. A stone is kept or dropped whole by the walk's coverage at its centre against its keep rank; joints are kept only beside a kept stone. The walk starts square at the step and breaks up into the road. Its sprite name is excluded from the sun's casters, as every floor piece is.
+- **The stone walks are ground decals.** The terrain's last zone (Path) is taken, and a new layer would mean a repaint of the frozen St Peters splat. Each walk is one flat sprite cut from the kit's own tile at the world's texel grid, laid at the floor sorting band under every figure. A stone is laid or left whole by where its centre lies: within the walk's width, not behind the step, and no more than 0.1 m past the road's near edge. A laid stone that touches no other is dropped, and joints are drawn only between two laid stones, so the outer stones meet the grass with no joint round them. The walk starts square at the step and stops in a tidy edge at the road. Its sprite name is excluded from the sun's casters, as every floor piece is.
 - **The hedge** is one prefab per run, one sorter per 1 m cell and one solid band at the kit's thickness. Like the island's shrubs, it draws on the shrubs' lit material (the player shows through it) and casts their shadow. A villager behind it shows from the waist up.
+- **The tavern's 50 cm hedge is left out** (round 2). The lawn's road side runs on the slant the road climbs, the kit's runs are east-west, and between the corner planter, the farm stand and the walk there is no straight 4 m of lawn by the road; a two-cell clump there read as a stray bush.
 - **Seasons.** The St Peters trees keep their summer leaf all year and only take snow. The apple tree (`SeasonSprite`) draws its summer picture in spring, summer and winter, and its autumn picture at the turn. The blossom and bare pictures wait to be redrawn and are not imported.
-- **The fish flake** on the meadow above the road moved 0.8 m west, to (-28.8, 4.516), in the village plan's roadside list. The village pass moved only its transform.
-- **The plant field** is closed under the new pieces (`StPetersTavernStreetClearance`). A named step (`StPetersTavernStreetReopen`) gives back street-closed cells that nothing still needs, from a ledger of the cells stages 1 and 2 closed. Today it finds none: every such cell lies under a piece or in the 1.5 m every St Peters building keeps clear round its rooms (`StPetersBuildingClearance`). That ring makes the straight-edged plain patch before Basil's porch.
+- **The fish flake** on the meadow above the road moved 1.2 m west in all, to (-29.2, 4.516), in the village plan's roadside list (0.8 m at first, 0.4 m more in round 2 to clear the west hedge). The wayside bench moved to the hedge's road side, (-22.0, 3.38), still looking south and 0.45 m clear of the road's walked line. The village pass moved only their transforms and the bench's sorting order.
+- **The plant field** is closed under the new pieces (`StPetersTavernStreetClearance`). A named step (`StPetersTavernStreetReopen`) gives back street-closed cells that nothing still needs, from a ledger of the cells stages 1 to 3 closed. In round 2 it gave back 9 cells; every other ledger cell lies under a piece or in the 1.5 m every St Peters building keeps clear round its rooms (`StPetersBuildingClearance`). That ring makes the straight-edged plain patch before Basil's porch.
 
 ## Appendix A. The prototype's checks
 

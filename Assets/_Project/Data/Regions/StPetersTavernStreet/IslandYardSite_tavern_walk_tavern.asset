@@ -16,6 +16,6 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: walk_tavern
   Prefab: {fileID: 6927416475730418376, guid: 3a8abd5cdd7f02442bcdf9bda0d2067a, type: 3}
-  Position: {x: -8.375, y: 1.875}
+  Position: {x: -8.375, y: 2.5}
   Why: 'Stage 3: a stone walk from the foot of the tavern''s front step down to the
     road, on the ground its lane already takes.'

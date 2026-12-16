@@ -373,7 +373,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
 
             // The tree in autumn (the season pinned for the frame, then given back to the clock).
-            Vector2 treeCam = new Vector2(-26.4f, 0.2f);
+            Vector2 treeCam = new Vector2(-26.4f, -1.3f);
             SeasonSprite.OverrideSeason(Season.TheTurn);
             yield return Frame(treeCam, 13f, new Vector2(60f, 30f), true);
             yield return Camera(treeCam, GameLens * 0.5f);
@@ -390,8 +390,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (v.Routine != null && Drawn(v)) { walker = v; break; }
             foreach (var (piece, cam, behind) in new[]
                      {
-                         ("hedge", new Vector2(-19.9f, 4.6f), new Vector2(-19.9f, 4.15f)),
-                         ("apple", new Vector2(-26.4f, 0.4f), new Vector2(-26.3f, -0.55f)),
+                         ("hedge", new Vector2(-20.6f, 4.6f), new Vector2(-20.6f, 4.15f)),
+                         ("apple", new Vector2(-26.4f, -1.1f), new Vector2(-26.3f, -2.05f)),
                      })
             {
                 yield return Frame(cam, 13f, behind, false);

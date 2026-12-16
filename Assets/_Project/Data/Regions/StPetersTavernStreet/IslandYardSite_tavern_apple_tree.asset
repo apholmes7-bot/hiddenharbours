@@ -16,7 +16,8 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: apple_tree
   Prefab: {fileID: 6777314258671414517, guid: 7b1da0d000384eb44929909a0a8ce3b9, type: 3}
-  Position: {x: -26.4, y: -1.2}
+  Position: {x: -26.4, y: -2.7}
   Why: 'Stage 3: an apple tree on the meadow south of the road, opposite Basil''s
-    house. Far enough south that a walker on the road behind it keeps head and shoulders
-    above the crown.'
+    house. Round 2: 1.5 m further south, so its midday shadow (reaching about 4 m
+    north of its foot) stays on the grass short of the road, still north of the marsh''s
+    reeds and clear of the dory.'

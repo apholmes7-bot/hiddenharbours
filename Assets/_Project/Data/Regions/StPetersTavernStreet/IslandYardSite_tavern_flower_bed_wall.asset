@@ -17,5 +17,4 @@ MonoBehaviour:
   SceneName: flower_bed_wall
   Prefab: {fileID: 4793254644897755031, guid: 51942e2f19bbdf74aa95b2e165268f6b, type: 3}
   Position: {x: -12.2, y: 5.5}
-  Why: 'Stage 3: a 2 m flower bed against the tavern''s front wall west of the door,
-    behind the low hedge.'
+  Why: 'Stage 3: a 2 m flower bed against the tavern''s front wall west of the door.'

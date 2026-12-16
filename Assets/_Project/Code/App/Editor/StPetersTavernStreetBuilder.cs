@@ -164,21 +164,21 @@ namespace HiddenHarbours.App.Editor
             new Piece { Name = "walk_basil", SiteId = "yardsite.st_peters_tavern_walk_basil", Kind = PieceKind.Walk,
                 Key = "basil",
                 Why = "Stage 3: a stone walk from the foot of Basil's porch steps down to the road, on his house walk." },
-            new Piece { Name = "hedge_tavern", SiteId = "yardsite.st_peters_tavern_hedge_tavern", Kind = PieceKind.Hedge,
-                Key = "hedge50", Parts = new[] { "EndW", "EndE" }, At = new Vector2(-13.2f, 4.75f),
-                Why = "Stage 3: a 50 cm hedge before the tavern's west front, from its corner to the farm stand, in front " +
-                      "of the wall bed and outside the post lantern's pool; the step, the door and the stand stay open." },
+            // Round 2: the tavern's 50 cm hedge is left out. The lawn's road side runs on the slant the road climbs,
+            // the kit's runs are east-west, and between the corner planter, the farm stand and the walk there is no
+            // straight 4 m of lawn by the road; a two-cell clump there read as a stray bush.
             new Piece { Name = "hedge_road_w", SiteId = "yardsite.st_peters_tavern_hedge_road_w", Kind = PieceKind.Hedge,
-                Key = "hedge100", Parts = new[] { "EndW", "EndE" }, At = new Vector2(-26.7f, 3.65f),
-                Why = "Stage 3: a 1 m hedge along the road's north edge before Basil's house, west of his walk; open " +
-                      "before the net loft's door and at his walk." },
+                Key = "hedge100", Parts = new[] { "EndW", "RunEwA", "EndE" }, At = new Vector2(-27.35f, 3.65f),
+                Why = "Stage 3: a 1 m hedge along the road's north edge before Basil's house, from his walk west to just " +
+                      "short of the fish flake's legs (round 2: three cells, as long as the walk and the flake allow)." },
             new Piece { Name = "hedge_road_e", SiteId = "yardsite.st_peters_tavern_hedge_road_e", Kind = PieceKind.Hedge,
-                Key = "hedge100", Parts = new[] { "EndW", "RunEwA", "EndE" }, At = new Vector2(-20.9f, 3.65f),
-                Why = "Stage 3: a 1 m hedge along the road's north edge from the wayside bench to the sawhorses; open at " +
-                      "the bench and from the sawhorses east, so the woodshed's front and the anchor are reached from the road." },
+                Key = "hedge100", Parts = new[] { "EndW", "RunEwA", "RunEwB", "EndE" }, At = new Vector2(-22.75f, 3.65f),
+                Why = "Stage 3: a 1 m hedge along the road's north edge from Basil's walk east to just short of the scrub " +
+                      "at the road verge (round 2: four cells, the wayside bench moved to its road side); open from the " +
+                      "scrub east, so the woodshed's front, the sawhorses and the anchor are reached from the road." },
             new Piece { Name = "flower_bed_wall", SiteId = "yardsite.st_peters_tavern_flower_bed_wall", Kind = PieceKind.Flower,
                 Key = "flowerBedWall", At = new Vector2(-12.2f, 5.5f),
-                Why = "Stage 3: a 2 m flower bed against the tavern's front wall west of the door, behind the low hedge." },
+                Why = "Stage 3: a 2 m flower bed against the tavern's front wall west of the door." },
             new Piece { Name = "flowers_basil_w", SiteId = "yardsite.st_peters_tavern_flowers_basil_w", Kind = PieceKind.Flower,
                 Key = "flowerClumpDaisy", At = new Vector2(-25.5f, 4.6f),
                 Why = "Stage 3: daisies at the foot of Basil's porch, west of his steps." },
@@ -186,9 +186,10 @@ namespace HiddenHarbours.App.Editor
                 Key = "flowerClumpLupin", At = new Vector2(-21.0f, 4.75f),
                 Why = "Stage 3: lupins at his house's south-east corner, behind the hedge's west end." },
             new Piece { Name = "apple_tree", SiteId = "yardsite.st_peters_tavern_apple_tree", Kind = PieceKind.FruitTree,
-                Key = "appleTree", At = new Vector2(-26.4f, -1.2f),
-                Why = "Stage 3: an apple tree on the meadow south of the road, opposite Basil's house. Far enough south " +
-                      "that a walker on the road behind it keeps head and shoulders above the crown." },
+                Key = "appleTree", At = new Vector2(-26.4f, -2.7f),
+                Why = "Stage 3: an apple tree on the meadow south of the road, opposite Basil's house. Round 2: 1.5 m " +
+                      "further south, so its midday shadow (reaching about 4 m north of its foot) stays on the grass " +
+                      "short of the road, still north of the marsh's reeds and clear of the dory." },
             new Piece { Name = "smokehouse", SiteId = "yardsite.st_peters_tavern_smokehouse", Kind = PieceKind.Smokehouse,
                 Key = "smokehouse", At = new Vector2(-15.6f, -3.2f),
                 Why = "Stage 3: a smokehouse on the meadow south of the road, east of the upturned dory, its back to the " +
@@ -300,6 +301,12 @@ namespace HiddenHarbours.App.Editor
                     finally { PrefabUtility.UnloadPrefabContents(contents); }
                     prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.PrefabPath);
                     Debug.Log($"[TavernStreetBuilder] re-faced {p.PrefabPath}");
+                }
+                else if (p.Kind == PieceKind.Hedge && !HasCells(prefab, p))
+                {
+                    // Kept prefab, new run of cells: written over in place, so its guid and the scene's instance stand.
+                    prefab = Save(MakePiece(p), p.PrefabPath);
+                    Debug.Log($"[TavernStreetBuilder] re-ran {p.PrefabPath}: {string.Join(", ", p.Parts)}");
                 }
                 var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(p.SitePath);
                 if (site == null)
@@ -453,6 +460,16 @@ namespace HiddenHarbours.App.Editor
                                 ?? throw new InvalidOperationException("no " + StPetersWoodsPlanter.LitShrubMaterialPath);
             go.AddComponent<YSortSprite>();
             if (casts) go.AddComponent<SpriteShadow>();
+        }
+
+        /// <summary>True when a hedge prefab holds exactly the piece's cells, in order.</summary>
+        static bool HasCells(GameObject prefab, Piece p)
+        {
+            Transform t = prefab.transform;
+            if (t.childCount != p.Parts.Length) return false;
+            for (int i = 0; i < p.Parts.Length; i++)
+                if (t.GetChild(i).name != $"cell_{i}_{p.Parts[i]}") return false;
+            return true;
         }
 
         static GameObject Save(GameObject go, string path)
