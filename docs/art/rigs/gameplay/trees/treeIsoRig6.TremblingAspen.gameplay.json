@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "6d98f1a3bf062d2726c4e0130d0a5babc4627129779f263388dbd70d7a305488",
+  "derivedFromRigSha256": "405bf5d11e799216ad04941f4acd554b3eb9a8343bff7365e792fdced636ea5f",
   "species": "TremblingAspen",
   "frame": {
     "units": "metres (scene)",

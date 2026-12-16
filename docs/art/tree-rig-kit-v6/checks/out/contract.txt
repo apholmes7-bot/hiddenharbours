@@ -135,13 +135,13 @@ ok    TremblingAspen/pole cell 119x176 pivot 58,171 sway sheet 476x704 fits 2048
 ok    TremblingAspen/pole metres: 7.56
 ok    TremblingAspen/mature cell 166x288 pivot 83,283 sway sheet 664x1152 fits 2048
 ok    TremblingAspen/mature metres: 10.8
-ok    AppleTree/sapling cell 59x37 pivot 32,30 sway sheet 236x148 fits 2048
-ok    AppleTree/sapling metres: 0.55
-ok    AppleTree/young cell 90x48 pivot 45,41 sway sheet 360x192 fits 2048
-ok    AppleTree/young metres: 1.13
-ok    AppleTree/pole cell 121x61 pivot 60,56 sway sheet 484x244 fits 2048
-ok    AppleTree/pole metres: 1.76
-ok    AppleTree/mature cell 171x87 pivot 85,82 sway sheet 684x348 fits 2048
-ok    AppleTree/mature metres: 2.52
+ok    AppleTree/sapling cell 57x34 pivot 30,29 sway sheet 228x136 fits 2048
+ok    AppleTree/sapling metres: 0.69
+ok    AppleTree/young cell 91x50 pivot 45,45 sway sheet 364x200 fits 2048
+ok    AppleTree/young metres: 1.4
+ok    AppleTree/pole cell 131x69 pivot 65,64 sway sheet 524x276 fits 2048
+ok    AppleTree/pole metres: 2.18
+ok    AppleTree/mature cell 186x98 pivot 91,93 sway sheet 744x392 fits 2048
+ok    AppleTree/mature metres: 3.12
 ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
 ok    an unknown species key throws (pass 4 drew the default tree)

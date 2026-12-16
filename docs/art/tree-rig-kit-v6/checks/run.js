@@ -207,26 +207,27 @@ const CHECKS = {
     return o;
   },
   fruit() {      // the apple's fruit and blossom: whole clusters, placed, only where and when they belong
-    const o = []; let other = 0, wrongShape = 0, pieces = 0, small = 0, notRed = 0; const per = [];
+    const o = []; let other = 0, wrongShape = 0, pieces = 0, small = 0, big = 0, notRed = 0; const per = [];
     eachFrame((fr, k, st, sh) => { const W = fr.w, N = W * fr.h, F = (i) => fr.part[i] >= 0 && fr.mat[i] === R.MAT.FRUIT;
       let n = 0; for (let i = 0; i < N; i++) if (F(i)) n++; if (!n) return;
       if (!R.byKey[k].fruit) { other += n; return; } if (sh !== 'full') { wrongShape += n; return; }
       const lab = new Int32Array(N).fill(-1); let id = 0; const lit = st === 'mature' ? R.light(fr, WS.at({ time: 14 }), { state: 'fruit' }) : null;
       for (let i0 = 0; i0 < N; i0++) { if (!F(i0) || lab[i0] >= 0) continue; const P = [], q = [i0]; lab[i0] = id;
         while (q.length) { const i = q.pop(); P.push(i); const x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && F(j) && lab[j] < 0) { lab[j] = id; q.push(j); } }
-        pieces++; if (!P.some(i => (i % W) < W - 1 && lab[i + 1] === id && lab[i + W] === id && lab[i + W + 1] === id)) small++;
+        pieces++; if (!P.some(i => (i % W) < W - 1 && lab[i + 1] === id && lab[i + W] === id && lab[i + W + 1] === id)) small++; if (P.length > 9) big++;
         if (lit && P.some(i => !(lit[i * 4] > lit[i * 4 + 1] * 1.4))) notRed++; id++; }
       if (st === 'mature' && fr.sway === 0) per.push(id); });
     o.push([other === 0, 'fruit px on a species that bears none: ' + other + ' (must be 0)']);
     o.push([wrongShape === 0, 'fruit px on a thin, fall or bare shape: ' + wrongShape + ' (must be 0: apples hang in the full crown only)']);
     o.push([small === 0, pieces + ' apples over every stage, variant and sway pose: ' + small + ' cannot hold a 2 x 2 block (must be 0: whole clusters, never a dot)']);
+    o.push([big === 0, 'apples over 3 x 3 (9 px): ' + big + ' (must be 0: two touching apples would read as one blot)']);
     o.push([notRed === 0, 'mature apples lit in the ripe state, afternoon: ' + notRed + ' with a pixel that is not clearly red (red over 1.4 x green)']);
-    o.push([per.length > 0 && Math.min(...per) >= 3 && Math.max(...per) <= 30, 'apples on a mature tree, four variants: ' + per.join(', ') + ' (few and placed: 3 to 30)']);
+    o.push([per.length > 0 && Math.min(...per) >= 12 && Math.max(...per) <= 16, 'apples on a mature tree, four variants: ' + per.join(', ') + ' (a few, placed, enough to show at game zoom: 12 to 16)']);
     for (const k of KEYS.filter(k => R.byKey[k].fruit)) { const sp = R.byKey[k], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const hid = sp.states.filter(st => st !== 'fruit' && !same(R.rampOf(k, st).fruit, R.rampOf(k, st).folA));
       o.push([hid.length === 0, k + ': the fruit wears its leaves\' ramp in every state but the ripe one (' + (hid.length ? 'not in ' + hid.join(' ') : 'so no apple shows before or after') + ')']);
-      const bl = R.rampOf(k, 'blossom'), pink = (r) => r.filter(t => /^bl/.test(t)).length;
-      o.push([pink(bl.folA) >= 2 && pink(bl.folB) === 0, k + ' blossom: pink and white on whole folA masses (' + bl.folA.join(' ') + '), folB masses stay green (' + bl.folB.join(' ') + ')']); }
+      const bl = R.rampOf(k, 'blossom'), pale = (t) => /^bl|^foam$/.test(t), n = (r) => r.filter(pale).length;
+      o.push([n(bl.folA) >= 2 && n(bl.folB) >= 2 && !pale(bl.folA[0]) && !pale(bl.folB[0]), k + ' blossom: pale pink and white over every mass (folA ' + bl.folA.join(' ') + ', folB ' + bl.folB.join(' ') + '), the shade step green so leaf shows between the clusters']); }
     return o;
   },  budget() {     // texture memory, pass 4 as shipped against pass 6, mature, four variants at rest
     const o = [], MB = (b) => (b / 1048576).toFixed(2); let t4 = 0, t6 = 0, t6l = 0;

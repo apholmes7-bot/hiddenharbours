@@ -91,10 +91,10 @@
     or1: '#6D4321', or2: '#9B6434',                   // oak russet, mid and high
     e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
     // the apple's own (APPLE_TONES): each sits between two tones above, so nothing new is out of the set's range
-      bl1: '#BB7665', bl2: '#D0ADA5', bl3: '#EBE8D7',   // blossom: dusty pink and pale pink (e6 0.30 and 0.62 of the way to foam), warm white (foam 0.25 toward warm)
+      bl1: '#B98E98', bl2: '#E0C9D0',   // apple blossom: a cool rose for the thin shade step, a light cool pink; the white is the master foam
   };
   const PALETTE_EXTENSION = ['t0', 'sp2', 'sp3', 'bs3', 'mp2', 'mp3', 'tm2', 'tm3', 'wp2', 'wp3', 'cb2', 'cb3', 'bk2', 'bk3', 'pg1', 'pa2', 'pb3', 'pa3',
-    'or1', 'or2', 'e5', 'e6', 'e7', 'e8', 'e9', 'bl1', 'bl2', 'bl3'];   // the TREE SET: for trees only, not the master ramp
+    'or1', 'or2', 'e5', 'e6', 'e7', 'e8', 'e9', 'bl1', 'bl2'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
@@ -109,7 +109,7 @@
   const BIRCH_BARK = R4('bk2', 'pg1', 'pa2', 'pb3');             // pass 4's warm white birch bark over warm greys (its twigs stay brown)
   const ASPEN_BARK = R4('bk2', 'pg1', 'pa2', 'pa3');             // pass 4's grey-green aspen bark over the same greys
   const TWIG = R4('t0', 'tar', 'bk2', 'bk2');                    // a bare crown's fine twigs: one step darker than the bark, never its lit brown
-  const APPLE_BARK = R4('t0', 'tar', 'pg1', 'bk3');              // an old apple's rough bark: grey-brown over the warm shade grey, brown-black under
+  const APPLE_BARK = R4('t0', 'tar', 'pg1', 'bk3'), APPLE_BARK_BARE = R4('t0', 'tar', 'tar', 'bk2');   // bare (and fallen) limbs: a step darker, so the spurs read against the sky              // an old apple's rough bark: grey-brown over the warm shade grey, brown-black under
   const ev = (folA, flushA) => ({ summer: { folA, folB: folA, bark: BARK, twig: TWIG }, flush: { folA: flushA, folB: folA, bark: BARK, twig: TWIG } });
 
   // ---- STATES: what a tree can be on a given day ------------------------------------------------
@@ -228,20 +228,20 @@
     // into its file or its species list (lend4); then pass 6's apple rules (APPLE) and its twig form make it old: low,
     // wide, a short leaning trunk that splits low into crooked limbs, an open crown of separate masses, drooping boughs.
     { key: 'AppleTree', name: 'Apple (old dooryard)', latin: 'Malus domestica', form: 'round', evergreen: false,
-      real: 4.2, crown: 6.2, dbh: 0.36, wind: [0.050, 3.0],
+      real: 5.2, crown: 6.8, dbh: 0.42, wind: [0.050, 3.0],
       ramps: {
-        bare: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
+        bare: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
         leafout: { folA: R4('kelp', 'cb2', 'cb3', 'tm3'), folB: R4('kelp', 'cb2', 'cb3', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'cb2', 'cb3', 'tm3') },
-        blossom: { folA: R4('kelp', 'bl1', 'bl2', 'bl3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'bl1', 'bl2', 'bl3') },
+        blossom: { folA: R4('kelp', 'bl1', 'bl2', 'foam'), folB: R4('kelp', 'cb2', 'bl2', 'foam'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'bl1', 'bl2', 'foam') },
         summer: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
         fruit: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e6') },
-        peak: { folA: R4('kelp', 'tm2', 'e9', 'e8'), folB: R4('t0', 'kelp', 'tm2', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'tm2', 'e9', 'e8') },
-        fall: { folA: R4('wood', 'e9', 'e9', 'e8'), folB: R4('kelp', 'tm2', 'e9', 'e8'), bark: APPLE_BARK, twig: TWIG, fruit: R4('wood', 'e9', 'e9', 'e8') },
+        peak: { folA: R4('tm2', 'tm3', 'e9', 'e8'), folB: R4('kelp', 'tm2', 'tm3', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('tm2', 'tm3', 'e9', 'e8') },
+        fall: { folA: R4('tm2', 'e9', 'e8', 'e8'), folB: R4('kelp', 'tm2', 'e9', 'e8'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('tm2', 'e9', 'e8', 'e8') },
       },
-      fruit: true,
+      fruit: true, fallThin: 0.30,
       year: [['bare', 0], ['leafout', 12], ['blossom', 18], ['summer', 26], ['fruit', 50], ['peak', 66], ['fall', 74], ['bare', 82]], turnDays: 6, stagger: 4,
       form4: { form: 'round', grain: 'broad', barkGrain: 'furrow', fol: '#4c7036', bark: '#5c5246', fall: '#b09a3a', wind: [0.050, 3.0, 0.40, 0.7], sigma: 0.058, trans: 0.8,
-        shimmer: [0.40, 0.04], under: '#9aa77c', fork: 0.24, nP: 5, curve: 'oak', kink: 0.30, limbR: [0.70, 0.40, 0.18], cycF: 0.64, chF: 0.30, underOpen: 0.90,
+        shimmer: [0.40, 0.04], under: '#9aa77c', fork: 0.30, nP: 5, curve: 'oak', kink: 0.30, limbR: [0.85, 0.55, 0.25], cycF: 0.64, chF: 0.30, underOpen: 0.90,
         flor: 0.24, hang: 3, secs: 0, secAt: 0.5, droop: 0.40, fill: 0.8 } },
   ];
   const byKey = {}; SPECIES.forEach(s => { byKey[s.key] = s; s.worldH = s.real * M2PX; s.states = Object.keys(s.ramps); s.shapes = s.evergreen ? ['full'] : SHAPES.slice(); });
@@ -425,7 +425,7 @@
   // A leaf mass carries its move as whole screen px (C.lean east, C.drop down) for its leaves, which come from pass 4's
   // upright tree; its centre moves by exactly that. Each limb keeps its upright points (a0 c0 b0) so the wood can
   // still find itself in pass 4's traced crown.
-  const OLD_FORM = { AppleTree: { lean: 0.30, droop: 0.22, from: 0.30, floor: 0.20 } };
+  const OLD_FORM = { AppleTree: { lean: 0.28, droop: 0.20, from: 0.35, floor: 0.30 } };
   function oldForm(T, F, side, z1) {
     const k = F.lean * side; z1 = Math.round(Math.abs(k) * z1) / Math.abs(k);   // the crown moves a whole number of px
     const R = T.cw / 2, H = T.H, done = new Set();
@@ -455,7 +455,7 @@
     WhiteBirch:     { n: 3, forks: 2, ang: 28, len: 0.48, ratio: 0.76, depth: 4, up: -0.55, arc: -0.14, crook: 0.12, bow: -0.06, lcrook: 0.03 },
     TremblingAspen: { n: 4, forks: 2, ang: 24, len: 0.48, ratio: 0.72, depth: 4, up: 0.70, arc: 0.06, crook: 0.10, bow: 0.06, lcrook: 0.02 },
     Tamarack:       { n: 3, forks: 2, ang: 40, len: 0.65, ratio: 0.70, depth: 4, up: -0.30, arc: 0.20, crook: 0.10, bow: -0.08, lcrook: 0.02 },
-    AppleTree:      { n: 5, forks: 2, ang: 44, len: 0.58, ratio: 0.72, depth: 3, up: 0.10, arc: -0.06, crook: 0.18, bow: -0.05, lcrook: 0.14, kinks: 3, lead: true, spread: 1.0, shoot: 8, reach: 1.5 },
+    AppleTree:      { n: 6, forks: 2, ang: 38, len: 0.50, ratio: 0.68, depth: 4, up: 0.55, arc: 0.10, crook: 0.26, bow: 0.06, lcrook: 0.16, kinks: 3, lead: true, spread: 1.0, shoot: 4, reach: 1.15 },
   };
   function bowOf(sp, a, b, stem, idx) {
     const f = TWIG_FORM[sp.key], mid = mul(add(a, b), 0.5); if (!f || stem) return mid;
@@ -796,7 +796,7 @@
     if (shape !== 'bare' || held) {
       const L4 = leaves4(key, size, T.variant), v = L4.v, W4 = v.w, H4 = v.h, ox = px - L4.pivot.x, oy = py - L4.pivot.y, byM = new Map();
       for (const C of T.clumps) {
-        if (shape === 'fall' && !(C.order > 0.5)) continue;           // leaf-fall by whole masses
+        if (shape === 'fall' && !sp.fallThin && !(C.order > 0.5)) continue;   // leaf-fall by whole masses (the apple: by leaves, below)
         const M = L4.mass.get(C.m); if (!M) continue;
         const cc = pose.at(C.c, C.g), pid = parts.length;
         parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, orderByte: C.orderByte, g: C.g, m: C.m, nm: M.n, occ: M.occ,
@@ -807,6 +807,7 @@
         const j = y * W4 + x; if (!v.a[j] || v.mat[j] !== L4.FOL) continue;
         const pid = byM.get(v.mid[j]); if (pid == null) continue;
         const s = v.st[j]; if (shape === 'thin' && !thinKeep(L4, s, x, y, v.mid[j], THIN_KEEP)) continue;
+        if (shape === 'fall' && sp.fallThin && !thinKeep(L4, s, x, y, v.mid[j], sp.fallThin)) continue;   // FALL THIN (the apple): every mass keeps sp.fallThin of its leaves, so what is left is scattered over the whole crown
         if (held && !thinKeep(L4, s, x, y, v.mid[j], sp.winterLeaves.keep)) continue;
         const P = parts[pid], X = x + ox + P.dx + (P.clump.lean || 0), Y = y + oy + P.dy + (P.clump.drop || 0); if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
         const i = Y * W + X, d = v.z[j] + P.dz; if (d <= depth[i]) continue;
@@ -844,22 +845,28 @@
 
   // ---- FRUIT (the apple) ------------------------------------------------------------------------------
   // A few apples, placed, never confetti: on each folA leaf mass (whose ramp the fruit wears in every state but the
-  // ripe one, so the apples are only there to see when ripe) up to FRUIT_PER mass, each a flat 2 x 2 cluster of the
-  // FRUIT material on one leaf, inside the crown (every pixel round it is the same mass), in the lower part of the
-  // mass (its lowest FRUIT_LOW: apples hang), its top and sides in the mass, at least FRUIT_GAP px from the next. It keeps its leaf's
+  // ripe one, so the apples are only there to see when ripe) up to FRUIT_PER mass (one more on a mass on the near half
+  // of the crown, south of the trunk), each a flat cluster of the FRUIT material, 3 x 3 where the mass holds it (every
+  // other apple tries) and 2 x 2 on one leaf otherwise, inside the crown (every pixel round it is the same mass), in the
+  // lower part of the mass (its lowest FRUIT_LOW: apples hang), at least FRUIT_GAP px from the next. It keeps its leaf's
   // normal, self-shadow and turn order, so it is one tone of red under any sun; a placement that would leave any pixel
   // round it a single pixel of its own value is not made.
-  const FRUIT_PER = [1, 2, 2, 3], FRUIT_LOW = 0.6, FRUIT_GAP = 5;
+  const FRUIT_PER = [2, 2, 3, 3], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
   function bearFruit(fr) {
     const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, placed = [];
     const isC = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
     const kv = (i) => part[i] < 0 ? -1 : keyOf(fr, i) * 8 + fr.mat[i];
     const lone = (i) => { if (part[i] < 0) return false; const x = i % W, k = kv(i); return ![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => j >= 0 && j < N && kv(j) === k); };
+    const holds2 = (j0) => { const L = fr.leaf[j0], seen = new Set([j0]), st = [j0];   // the piece of j0's leaf it sits in holds a 2 x 2 block
+      const same = (j) => j >= 0 && j < N && isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] === L;
+      while (st.length) { const i = st.pop(), x = i % W; if (x < W - 1 && same(i + 1) && same(i + W) && same(i + W + 1)) return true;
+        for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (same(j) && !seen.has(j)) { seen.add(j); st.push(j); } }
+      return false; };
     const box = new Map();
     for (let i = 0; i < N; i++) { if (!isC(i)) continue; const p = part[i], y = (i / W) | 0; let b = box.get(p); if (!b) box.set(p, b = [y, y]); if (y < b[0]) b[0] = y; if (y > b[1]) b[1] = y; }
     for (const [pid, b] of box) {
       const P = parts[pid]; if (P.mat !== MAT.FOL_A) continue;
-      const want = FRUIT_PER[Math.floor(lh(P.m, fr.variant, 71) * FRUIT_PER.length)]; if (!want) continue;
+      const want = FRUIT_PER[Math.floor(lh(P.m, fr.variant, 71) * FRUIT_PER.length)] + (P.clump && P.clump.c[1] > 0 ? 1 : 0); if (!want) continue;
       const yLow = b[0] + (b[1] - b[0]) * (1 - FRUIT_LOW), cand = [];
       for (let i = 0; i < N; i++) { if (part[i] !== pid || fr.leaf[i] < 0) continue; const x = i % W, y = (i / W) | 0; if (y < yLow || x < 2 || x > W - 4 || y < 2 || y > Hh - 4) continue;
         const q = [i, i + 1, i + W, i + W + 1]; if (q.some(j => fr.leaf[j] !== fr.leaf[i] || fr.brk[j] !== fr.brk[i] || part[j] !== pid || fr.mat[j] !== P.mat)) continue;
@@ -868,10 +875,17 @@
       cand.sort((a, c) => lh(a, P.m, 73) - lh(c, P.m, 73));
       let n = 0;
       for (const i of cand) { if (n >= want) break; const x = i % W, y = (i / W) | 0; if (placed.some(([px, py]) => Math.abs(px - x) < FRUIT_GAP && Math.abs(py - y) < FRUIT_GAP)) continue;
-        const q = [i, i + 1, i + W, i + W + 1], ring = []; for (let dy = -1; dy <= 2; dy++) for (let dx = -1; dx <= 2; dx++) ring.push(i + dy * W + dx);
-        const was = ring.map(lone), keep = q.map(j => [fr.mat[j], fr.brk[j]]);
-        for (const j of q) { fr.mat[j] = MAT.FRUIT; fr.brk[j] = STEP.NONE; }
-        if (ring.some((j, k) => lone(j) && !was[k])) { q.forEach((j, k) => { fr.mat[j] = keep[k][0]; fr.brk[j] = keep[k][1]; }); continue; }
+        const tryAt = (s) => { if (x + s >= W || y + s >= Hh) return false; const q = [], ring = [];
+          for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) q.push(i + dy * W + dx);
+          if (q.some(j => part[j] !== pid || fr.mat[j] !== P.mat)) return false;
+          for (let dy = -1; dy <= s; dy++) for (let dx = -1; dx <= s; dx++) { const j = i + dy * W + dx; if (dy >= 0 && dy < s && dx >= 0 && dx < s) continue; if (dy < s && part[j] !== pid) return false; ring.push(j); }
+          // one apple is one flat shape: every pixel takes the anchor leaf's normal, self-shadow, turn order and leaf
+          const was = ring.map(lone), keep = q.map(j => [fr.mat[j], fr.brk[j], fr.leaf[j], fr.occ[j], fr.order[j], fr.nv[j * 3], fr.nv[j * 3 + 1], fr.nv[j * 3 + 2]]);
+          for (const j of q) { fr.mat[j] = MAT.FRUIT; fr.brk[j] = STEP.NONE; fr.leaf[j] = fr.leaf[i]; fr.occ[j] = fr.occ[i]; fr.order[j] = fr.order[i]; for (let c = 0; c < 3; c++) fr.nv[j * 3 + c] = fr.nv[i * 3 + c]; }
+          const cut = ring.some(j => isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] >= 0 && !holds2(j));   // a leaf the apple cuts keeps a 2 x 2 of itself
+          if (cut || ring.some((j, k) => lone(j) && !was[k])) { q.forEach((j, k) => { const K = keep[k]; fr.mat[j] = K[0]; fr.brk[j] = K[1]; fr.leaf[j] = K[2]; fr.occ[j] = K[3]; fr.order[j] = K[4]; fr.nv[j * 3] = K[5]; fr.nv[j * 3 + 1] = K[6]; fr.nv[j * 3 + 2] = K[7]; }); return false; }
+          return true; };
+        if (!((placed.length % 2 === 0 && tryAt(3)) || tryAt(2))) continue;
         placed.push([x, y]); n++; }
     }
     fr.fruit = placed.length;
