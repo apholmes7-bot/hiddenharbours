@@ -197,11 +197,11 @@ namespace HiddenHarbours.App.Editor
                         At(6.00f, StPetersRoutines.StationSageDooryard, RoutineActivity.Home,
                            "out early — through the same door Basil left by an hour before him, and Basil " +
                            "is still a speck away up the island when he does it"),
-                        At(6.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
+                        At(6.50f, StPetersRoutines.StationFlatsDig, RoutineActivity.Work,
                            "west on the painted dirt to the head of the flats, and digs", FlatsDig),
                         At(12.00f, StPetersRoutines.StationStoreCustomerB, RoutineActivity.Errand,
                            "the long walk in for his dinner — the middle slot at the counter"),
-                        At(14.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
+                        At(14.50f, StPetersRoutines.StationFlatsDig, RoutineActivity.Work,
                            "back out west for the afternoon tide", FlatsDig),
                         At(18.50f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),

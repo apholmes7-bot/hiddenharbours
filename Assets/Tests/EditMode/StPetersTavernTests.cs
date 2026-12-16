@@ -327,7 +327,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             if (System.Array.IndexOf(StPetersRoutines.GreenSlotIds, station) >= 0) return StPetersRoutines.LaneGreen;
             if (station == StPetersRoutines.StationWharfHead) return StPetersRoutines.LaneWharfHead;
-            if (station == StPetersRoutines.StationFlatsLookout || station == StPetersRoutines.StationFlatsHead) return StPetersRoutines.LaneFlatsHead;
+            if (station == StPetersRoutines.StationFlatsLookout || station == StPetersRoutines.StationFlatsHead ||
+                station == StPetersRoutines.StationFlatsDig) return StPetersRoutines.LaneFlatsHead;
             if (station == StPetersRoutines.StationSchoolDesk) return StPetersRoutines.LaneSchool;
             Assert.Fail("no lane node known for the station before a tavern block: " + station);
             return null;

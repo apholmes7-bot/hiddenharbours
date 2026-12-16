@@ -208,7 +208,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         static bool IsFlatsWork(RoutineEntry e) =>
-            e.StationId == StPetersRoutines.StationFlatsHead && e.Activity == RoutineActivity.Work;
+            e.StationId == StPetersRoutines.StationFlatsDig && e.Activity == RoutineActivity.Work;
 
         [Test]
         public void EveryFlatsWorkBlock_NamesTheDig_AndNoOtherBlockDoes()
@@ -253,13 +253,13 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void HeDigsAtTheFlatsHead_UpToHisHour_AndNeverAfterIt()
         {
-            Assert.That(_stations.TryFind(StPetersRoutines.StationFlatsHead, out RoutineStationEntry flats), Is.True);
+            Assert.That(_stations.TryFind(StPetersRoutines.StationFlatsDig, out RoutineStationEntry flats), Is.True);
             var problems = new StringBuilder();
             foreach (Day d in _days)
             {
                 int lastFlats = -1;
                 for (int j = 0; j < d.Stops.Length; j++)
-                    if (d.Stops[j].Station.Id == StPetersRoutines.StationFlatsHead &&
+                    if (d.Stops[j].Station.Id == StPetersRoutines.StationFlatsDig &&
                         d.Stops[j].Activity == RoutineActivity.Work) lastFlats = j;
                 Assert.That(lastFlats, Is.GreaterThanOrEqualTo(0), $"seed {d.Seed} day {d.Index}: a flats block");
                 Assert.That(lastFlats + 1, Is.LessThan(d.Stops.Length));
@@ -287,7 +287,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// while he is at work there, the highest water over the ground then, and the evening's beach outing.</summary>
         string Report()
         {
-            _stations.TryFind(StPetersRoutines.StationFlatsHead, out RoutineStationEntry flats);
+            _stations.TryFind(StPetersRoutines.StationFlatsDig, out RoutineStationEntry flats);
             float ground = _terrain.ElevationAt(flats.Position);
             var sb = new StringBuilder();
             sb.Append(string.Format(CultureInfo.InvariantCulture,
