@@ -19,7 +19,7 @@ namespace HiddenHarbours.App.Editor
 {
     /// <summary>
     /// <b>The tavern's evening light, pass 1</b>: ONE named step on the tavern prefab
-    /// (<see cref="StPetersTavern.PrefabPath"/>), dry run first, that stands three things and nothing else.
+    /// (<see cref="StPetersTavern.PrefabPath"/>), dry run first, that stands four things and nothing else.
     /// <list type="bullet">
     /// <item><b>The hearth.</b> A warm indoor light at the foot of the barroom's stone hearth on the west wall
     /// (<see cref="TavernDef.HearthGlowOffset"/>), on the Lantern preset so it carries the one live flame's flicker
@@ -35,6 +35,10 @@ namespace HiddenHarbours.App.Editor
     /// (<see cref="WindowSpillSites"/>) in the shell's own emitter sheet: only the ground floor's sources
     /// (<see cref="EmitterSourceGains.ForStoreys"/>, ground lit, upper not), and not the window the backroom's
     /// delivery door is drawn over. Switched with the lamps, so they are dark by day and while the bar is shut.</item>
+    /// <item><b>The post lantern by the step.</b> The lantern on its post beside the door step is painted with the house,
+    /// its pane lit by the shell's porch light; it stands a light of its own at its painted foot, as the island's lantern
+    /// posts do (<see cref="PostLanternGlass"/>, <see cref="StandThePostLantern"/>), so the step, the door and the road
+    /// round it are lit. Switched with the lamps, as its pane is.</item>
     /// <item><b>Chimney smoke</b> (<see cref="ChimneySmoke"/>, as Ginny's cottage) at the shell's chimney and
     /// stovepipe anchors for the facing the scene draws, read off the art drop's sidecar.</item>
     /// </list>
@@ -51,6 +55,9 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The window spills' parent on the tavern root, and each spill's name before its index.</summary>
         public const string WindowPoolsName = "window pools", WindowPoolPrefix = "light.st_peters.tavern_window_pool_";
+
+        /// <summary>The post lantern's light on the tavern root, named as its placement id (no mount: it stands free).</summary>
+        public const string PostLanternName = "light.st_peters.tavern_post_lantern";
 
         /// <summary>The smoke objects at the sidecar's chimney anchors and its stovepipe anchor.</summary>
         public const string ChimneySmokePrefix = "chimney smoke ", StovepipeSmokeName = "stovepipe smoke";
@@ -256,6 +263,121 @@ namespace HiddenHarbours.App.Editor
                    && po.FindProperty("_poolOnly").boolValue;
         }
 
+        // ---- the post lantern by the step -----------------------------------------------------------------------
+
+        /// <summary>Where the post lantern painted with the house has its lit glass, read off the shell's emitter sheet:
+        /// its foot (<see cref="StPetersTavern.PostLanternOffset"/>), how far up the screen the glass's centre stands over
+        /// that foot and how wide the glass is (metres), and how many lit texels it has.</summary>
+        public readonly struct LanternGlass
+        {
+            public readonly Vector2 Foot;
+            public readonly float Rise, Width;
+            public readonly int Texels;
+            public LanternGlass(Vector2 foot, float rise, float width, int texels) { Foot = foot; Rise = rise; Width = width; Texels = texels; }
+        }
+
+        /// <summary>
+        /// The post lantern's glass on the shell drawn by <paramref name="shell"/>: every lit texel of the emitter sheet
+        /// whose source is the porch light (<see cref="EmitterSourceGains.Porch"/>, lit with the ground floor, so with
+        /// the bar's hours). On the tavern that is the lantern's pane and nothing else; it is too small to pass as a
+        /// window (<see cref="TavernDef.WindowPoolMinPixels"/>), which is why the window step never lit the ground
+        /// under it. Refused when there is no porch glass, or when it does not stand over the lantern's painted foot.
+        /// </summary>
+        public static LanternGlass PostLanternGlass(Sprite shell)
+        {
+            if (shell == null) throw new Refusal($"{StepName}: the tavern has no shell picture.");
+            string emitPath = $"{StPetersTavern.ArtFolder}/{VillageBuildingKit.StemFor(StPetersTavern.RoomKey, VillageBuildingKit.Channel.Emit)}.png";
+            var emit = Picture(emitPath);
+            Rect r = shell.rect;
+            int x0 = Mathf.RoundToInt(r.x), y0 = Mathf.RoundToInt(r.y), w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
+            int n = 0, minX = int.MaxValue, maxX = int.MinValue;
+            double sx = 0, sy = 0;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float texel = EmitByteOf(emit, (y0 + y) * emit.w + x0 + x) / 255f;
+                    if (SpriteLightMath.EmitLevel(texel) <= 0f) continue;
+                    if (Mathf.RoundToInt(SpriteLightMath.EmitSource(texel)) != EmitterSourceGains.Porch) continue;
+                    n++;
+                    sx += x + 0.5;
+                    sy += y + 0.5;
+                    minX = Mathf.Min(minX, x);
+                    maxX = Mathf.Max(maxX, x);
+                }
+            if (n == 0) throw new Refusal($"{StepName}: the shell's emitter sheet has no porch glass for the post lantern.");
+            float ppu = shell.pixelsPerUnit;
+            var centre = new Vector2(((float)(sx / n) - shell.pivot.x) / ppu, ((float)(sy / n) - shell.pivot.y) / ppu);
+            Vector2 foot = StPetersTavern.PostLanternOffset;
+            if (Mathf.Abs(centre.x - foot.x) > StPetersTavern.PostLanternFootRadiusMetres || centre.y <= foot.y)
+                throw new Refusal($"{StepName}: the porch glass at {centre.x:0.###}, {centre.y:0.###} does not stand over the " +
+                                  $"post lantern's foot at {foot.x:0.###}, {foot.y:0.###}.");
+            return new LanternGlass(foot, centre.y - foot.y, (maxX - minX + 1) / ppu, n);
+        }
+
+        /// <summary>The lantern's height over the ground: the glass's rise on screen over the ground's foreshortening,
+        /// as the window spills' (<see cref="PoolHeight(WindowSpillSites.GlowSite)"/>).</summary>
+        public static float PoolHeight(LanternGlass glass) => glass.Rise / IsoGround.HeightScale;
+
+        /// <summary>Stand the post lantern's light on the tavern root at its painted foot, as the island's lantern posts
+        /// stand theirs (<see cref="StPetersVillageLights.Configure"/>: the Hung Lantern preset, the glow at the glass, the
+        /// pool from the glass's height) with the tavern's reach, strength and shadows. Found by its name among the root's
+        /// direct children; written only where it differs; with <paramref name="apply"/> false nothing is touched.</summary>
+        public static (Change change, GameObject go) StandThePostLantern(Transform building, LanternGlass glass, TavernDef def, bool apply)
+        {
+            List<Transform> found = building.Cast<Transform>().Where(t => t.name == PostLanternName).ToList();
+            if (found.Count > 1) throw new Refusal($"{StepName}: the tavern has {found.Count} '{PostLanternName}'s.");
+            GameObject go = found.Count == 1 ? found[0].gameObject : null;
+            Change change = go == null ? Change.Added : PostLanternMatches(go, glass, def) ? Change.Unchanged : Change.Updated;
+            if (!apply || change == Change.Unchanged) return (change, go);
+            if (go == null)
+            {
+                go = new GameObject(PostLanternName);
+                go.transform.SetParent(building, false);
+                go.SetActive(false);   // TavernLamps lights it with the lamps
+            }
+            go.transform.localPosition = new Vector3(glass.Foot.x, glass.Foot.y, 0f);
+            SceneLight light = go.GetComponent<SceneLight>() ?? go.AddComponent<SceneLight>();
+            PreconfiguredLight preset = go.GetComponent<PreconfiguredLight>() ?? go.AddComponent<PreconfiguredLight>();
+            var so = new SerializedObject(light);
+            so.FindProperty("_indoor").boolValue = false;
+            so.FindProperty("_castsShadows").boolValue = def.PostLanternCastsShadows;
+            so.FindProperty("_lampHeightMeters").floatValue = PoolHeight(glass);
+            so.FindProperty("_bloomLiftMetres").floatValue = glass.Rise;
+            so.FindProperty("_poolFlickers").boolValue = false;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            var po = new SerializedObject(preset);
+            po.FindProperty("_preset").intValue = (int)PostLanternPreset;
+            po.FindProperty("_intensityScale").floatValue = def.PostLanternIntensityScale;
+            po.FindProperty("_reachOverrideMetres").floatValue = def.PostLanternReachMetres;
+            po.FindProperty("_fittingWidthMetres").floatValue = glass.Width;
+            po.FindProperty("_poolOnly").boolValue = false;
+            po.ApplyModifiedPropertiesWithoutUndo();
+            return (change, go);
+        }
+
+        /// <summary>The preset the island's lantern posts burn (<see cref="LampPosts.PresetFor"/>), which this one is.</summary>
+        public static LightPresets.Kind PostLanternPreset => LampPosts.PresetFor(LampPosts.LanternPost);
+
+        static bool PostLanternMatches(GameObject go, LanternGlass glass, TavernDef def)
+        {
+            if (((Vector2)go.transform.localPosition - glass.Foot).sqrMagnitude > 1e-8f) return false;
+            var light = go.GetComponent<SceneLight>();
+            var preset = go.GetComponent<PreconfiguredLight>();
+            if (light == null || preset == null) return false;
+            var so = new SerializedObject(light);
+            var po = new SerializedObject(preset);
+            return !so.FindProperty("_indoor").boolValue
+                   && so.FindProperty("_castsShadows").boolValue == def.PostLanternCastsShadows
+                   && Mathf.Approximately(so.FindProperty("_lampHeightMeters").floatValue, PoolHeight(glass))
+                   && Mathf.Approximately(so.FindProperty("_bloomLiftMetres").floatValue, glass.Rise)
+                   && !so.FindProperty("_poolFlickers").boolValue
+                   && po.FindProperty("_preset").intValue == (int)PostLanternPreset
+                   && Mathf.Approximately(po.FindProperty("_intensityScale").floatValue, def.PostLanternIntensityScale)
+                   && Mathf.Approximately(po.FindProperty("_reachOverrideMetres").floatValue, def.PostLanternReachMetres)
+                   && Mathf.Approximately(po.FindProperty("_fittingWidthMetres").floatValue, glass.Width)
+                   && !po.FindProperty("_poolOnly").boolValue;
+        }
+
         // ---- the chimney smoke ----------------------------------------------------------------------------
 
         /// <summary>The smoke's flue mouths on the shell drawn by <paramref name="shell"/>, metres from its pivot: each
@@ -378,6 +500,13 @@ namespace HiddenHarbours.App.Editor
             for (int i = sites.Count; i < poolChanges.Count; i++) log.Append($"{Log}   Removed   a window pool past the {sites.Count} the shell has\n");
             n += poolChanges.Count(c => c != Change.Unchanged);
 
+            LanternGlass glass = PostLanternGlass(shell.sprite);
+            (Change lantern, GameObject lanternGo) = StandThePostLantern(building.transform, glass, def, apply);
+            log.Append($"{Log}   {lantern,-9} the post lantern {PostLanternName} at {glass.Foot.x:0.###}, {glass.Foot.y:0.###} " +
+                       $"(glass {glass.Rise:0.###} m up, {glass.Width:0.###} m wide, {glass.Texels} lit texels; {PostLanternPreset}, " +
+                       $"reach {def.PostLanternReachMetres:0.##} m, x{def.PostLanternIntensityScale:0.##}, shadows {def.PostLanternCastsShadows})\n");
+            if (lantern != Change.Unchanged) n++;
+
             List<(string name, Vector2 top)> tops = SmokeTops(shell.sprite);
             List<Change> smoke = StandTheSmoke(building.transform, tops, apply);
             for (int i = 0; i < tops.Count; i++)
@@ -386,6 +515,7 @@ namespace HiddenHarbours.App.Editor
 
             var switched = new List<GameObject> { hearthGo };
             switched.AddRange(pools);
+            switched.Add(lanternGo);
             int added = apply ? SwitchWithTheLamps(lamps, switched, true)
                               : SwitchWithTheLamps(lamps, switched.Where(g => g != null).ToList(), false) + switched.Count(g => g == null);
             log.Append($"{Log}   {(added > 0 ? "Updated" : "Unchanged"),-9} TavernLamps: {added} object(s) added to what the lamps switch\n");
