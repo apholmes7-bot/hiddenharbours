@@ -83,9 +83,13 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     HullLamp lamp = hull.Lamps[i];
                     if (BoatLampFittingSet.IsRoomLight(lamp.Kind)) continue;
+                    // A sidelight whose own rig draws the box (the tanker's wing boxes) takes no fitting.
+                    if (set.TryMount(hull.Id, i, out var rigBox) && rigBox.Mount == BoatLampFittingSet.SidelightMount.Rig) continue;
+                    Vector3 lens = HullLampFittings.LensFor(set, hull.Id, i, lamp);
                     bool fitted = places.Any(p =>
-                        Vector3.Distance(p.LensRigMetres, lamp.RigLocalMetres) <= set.LightToleranceMetres
-                        && set.TryFor(lamp.Kind, out var f) && f.Mesh == p.Fitting.Mesh);
+                        Vector3.Distance(p.LensRigMetres, lens) <= set.LightToleranceMetres
+                        && (p.Flush ? set.TryFlushFor(lamp.Kind, out var ff) && ff.Mesh == p.Fitting.Mesh
+                                    : set.TryFor(lamp.Kind, out var f) && f.Mesh == p.Fitting.Mesh));
                     if (!fitted) bad.Add($"{hull.Id} row {i} {lamp.Kind} at {lamp.RigLocalMetres:F3}");
                 }
                 HullPropMeshDef merged = HullLampFittings.DefFor(hull, set);
@@ -108,6 +112,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 int[] t = hull.Mesh.triangles;
                 foreach (HullLampFittings.Placement p in HullLampFittings.Placements(set, hull))
                 {
+                    if (p.Flush) continue;   // no post: EverySidelight_IsBoltedFlush asks what it touches
                     // The post runs from the lens straight down to its foot, and on along its bracket where
                     // the bake measured her hull stands clear of it: the far end must be ON her.
                     float d = p.BracketMetres == Vector3.zero
@@ -182,7 +187,8 @@ namespace HiddenHarbours.Tests.RigBaking
                         foreach (HullLampFittings.Placement p in HullLampFittings.Placements(set, hull))
                         {
                             Vector3 lens = posed.transform.TransformPoint(p.LensRigMetres);
-                            Vector3 glow = posed.transform.TransformPoint(hull.Lamps[p.Row].RigLocalMetres); // as BoatLamps poses it
+                            Vector3 glow = posed.transform.TransformPoint(
+                                HullLampFittings.LensFor(set, hull.Id, p.Row, hull.Lamps[p.Row])); // as BoatLamps poses it
                             if (Vector2.Distance(lens, glow) > set.LightToleranceMetres)
                                 bad.Add($"{hull.Id} {p.Kind} dir {dir}: glow {Vector2.Distance(lens, glow):F3} m off its lens");
 
@@ -207,6 +213,162 @@ namespace HiddenHarbours.Tests.RigBaking
             }
             Assert.IsEmpty(bad, string.Join("\n", bad.Take(40)));
         }
+
+        /// <summary>
+        /// <b>Every sidelight is bolted FLUSH on the structure its hull's choice names</b> (owner, 2026-12-15:
+        /// "mounted right on the hull and not on little standoffs"; "some boats might have them on the sides of
+        /// the mast head/roof rack"). For every lamped hull and every sidelight: it has a measured mount; it has
+        /// no post and no bracket; the housing's back is ON a face of the named structure (her hull shell, her
+        /// rigging, her house), and that face looks outboard to the light's own side; the lens stands outboard
+        /// of the face it is bolted to; and nothing of her is between the lens and the sea on its own side, so
+        /// the light is neither buried in her nor hidden by her from the side it shows to. A hull whose own rig
+        /// draws the boxes (Rig) adds no fitting and its glow sits on her box.
+        /// </summary>
+        [Test]
+        public void EveryDeckLight_HangsUnderItsRoof_LensDown_OverOpenDeck_WithNoPost()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.DeckLight.IsSet, "the deck light body is not baked");
+            Assert.Greater(set.DeckLight.BackMetres, 0f, "the deck light has no back depth");
+            var hulls = AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<HullMeshDef>)
+                .Where(d => d != null && !string.IsNullOrEmpty(d.Id)).ToDictionary(d => d.Id);
+            var bad = new List<string>();
+            int count = 0;
+            foreach (BoatLampFittingSet.WorkLightChoice c in set.WorkLightChoices)
+            {
+                if (c.Kind != BoatLampFittingSet.WorkLightKind.DeckLight) continue;
+                BoatLampFittingSet.WorkLight[] placed = set.WorkLights.Where(w => w.HullId == c.HullId && w.Kind == c.Kind).ToArray();
+                if (placed.Length != 1) { bad.Add($"{c.HullId}: {placed.Length} deck lights measured, the table asks for one"); continue; }
+                if (!hulls.TryGetValue(c.HullId, out HullMeshDef hull)) { bad.Add($"{c.HullId}: no such hull"); continue; }
+                count++;
+                BoatLampFittingSet.WorkLight w = placed[0];
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                // Over the housing's top (centre and corners): her roof's underside everywhere, touching it
+                // somewhere and never further than a fixing's gap anywhere.
+                float top = w.LensMetres.z + set.DeckLight.BackMetres;
+                Vector2 half = set.DeckLight.BackHalfSizeMetres;
+                float nearest = float.MaxValue;
+                for (int k = 0; k < 5; k++)
+                {
+                    Vector3 at = WorkLightProbe.TopPoint(k, w.LensMetres.y, half, top - 0.01f);
+                    if (!LampMountGeometry.Raycast(at, Vector3.forward, shape.V, shape.T, null, 1f, out float up, out _, out Vector3 n)
+                        || n.z > -WorkLightProbe.DownMin) { bad.Add($"{c.HullId}: no roof over the deck light at {at:F3}"); nearest = 0f; break; }
+                    float gap = up - 0.01f;
+                    if (gap > WorkLightProbe.MaxGapMetres + set.MountToleranceMetres) bad.Add($"{c.HullId}: {gap:F3} m of air over the deck light at {at:F3}");
+                    nearest = Mathf.Min(nearest, gap);
+                }
+                if (nearest > set.MountToleranceMetres) bad.Add($"{c.HullId}: the deck light touches nothing ({nearest:F3} m below her roof)");
+                if ((w.MountMetres - w.LensMetres - new Vector3(0f, 0f, set.DeckLight.BackMetres)).sqrMagnitude > 1e-6f)
+                    bad.Add($"{c.HullId}: lens {w.LensMetres:F3} is not straight under its mount {w.MountMetres:F3}");
+                List<HullLampFittings.Placement> work = HullLampFittings.WorkPlacements(set, hull.Id);
+                if (work.Count != 1 || !work[0].Flush || work[0].Fitting.FootDepthMetres > 0f || work[0].BracketMetres != Vector3.zero)
+                    bad.Add($"{c.HullId}: the deck light is not one post-less fitting ({work.Count} placed)");
+            }
+            Assert.Greater(count, 0, "no hull carries a deck light");
+            Assert.IsEmpty(bad, string.Join("\n", bad));
+        }
+
+        [Test]
+        public void TheDorysLantern_StandsOnItsPost_OnHerForwardThwart()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.TryWorkFitting(BoatLampFittingSet.WorkLightKind.Lantern, out var fit), "the lantern body is not baked");
+            BoatLampFittingSet.WorkLight[] lanterns = set.WorkLights.Where(w => w.Kind == BoatLampFittingSet.WorkLightKind.Lantern).ToArray();
+            Assert.AreEqual(set.WorkLightChoices.Count(c => c.Kind == BoatLampFittingSet.WorkLightKind.Lantern), lanterns.Length,
+                "every lantern the table asks for is measured onto her");
+            Assert.Greater(lanterns.Length, 0, "no hull carries a lantern");
+            foreach (BoatLampFittingSet.WorkLight w in lanterns)
+            {
+                HullMeshDef hull = AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder })
+                    .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<HullMeshDef>)
+                    .First(d => d != null && d.Id == w.HullId);
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                // The post's foot is on her: straight down from the lens, her thwart's top one post-length below.
+                Assert.IsTrue(LampMountGeometry.Raycast(w.LensMetres, Vector3.back, shape.V, shape.T, null, 1f, out float down, out _, out Vector3 n)
+                              && n.z >= WorkLightProbe.DownMin, $"{w.HullId}: nothing under the lantern at {w.LensMetres:F3}");
+                Assert.That(Mathf.Abs(down - fit.BackMetres), Is.LessThan(set.MountToleranceMetres),
+                    $"{w.HullId}: the lantern's post foot is {down - fit.BackMetres:F3} m off her thwart");
+                Assert.Greater(w.LensMetres.y, hull.Mesh.bounds.center.y, $"{w.HullId}: the lantern is not toward her bow");
+                List<HullLampFittings.Placement> work = HullLampFittings.WorkPlacements(set, hull.Id);
+                Assert.AreEqual(1, work.Count, $"{w.HullId}: the lantern is not one fitting");
+                Assert.AreEqual(Vector3.zero, work[0].BracketMetres, $"{w.HullId}: the lantern has an extension post");
+            }
+        }
+
+        [Test]
+        public void EverySidelight_IsBoltedFlushOnTheStructureItsMountNames()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.FlushPort.IsSet && set.FlushStarboard.IsSet, "the flush sidelight bodies are not baked");
+            Assert.Greater(set.FlushPort.BackMetres, 0f, "the flush housing has no back depth");
+            var bad = new List<string>();
+            int checkedCount = 0;
+            foreach (HullMeshDef hull in LampedHulls())
+            {
+                SidelightMountProbe.HullShape shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                List<HullLampFittings.Placement> places = HullLampFittings.Placements(set, hull);
+                for (int i = 0; i < hull.Lamps.Length; i++)
+                {
+                    HullLamp lamp = hull.Lamps[i];
+                    if (!BoatLampFittingSet.IsSidelight(lamp.Kind)) continue;
+                    string tag = $"{hull.Id} row {i} {lamp.Kind}";
+                    if (!set.TryMount(hull.Id, i, out var m)) { bad.Add($"{tag}: no measured mount ({set.MountFor(hull.Id)} asked)"); continue; }
+                    if (m.Mount != set.MountFor(hull.Id)) bad.Add($"{tag}: measured as {m.Mount} but her choice is {set.MountFor(hull.Id)}");
+                    checkedCount++;
+                    if (m.Mount == BoatLampFittingSet.SidelightMount.Rig)
+                    {
+                        if (places.Any(p => p.Row == i)) bad.Add($"{tag}: her rig draws the box, yet a fitting was added (two sets)");
+                        float own = LampMountGeometry.SegmentToMesh(lamp.RigLocalMetres, lamp.RigLocalMetres, shape.V, shape.T);
+                        if (own > RigBoxReachMetres) bad.Add($"{tag}: Rig mount but nothing of her within {RigBoxReachMetres} m of the lamp ({own:F3} m)");
+                        continue;
+                    }
+                    var place = places.Where(p => p.Row == i).ToList();
+                    if (place.Count != 1) { bad.Add($"{tag}: {place.Count} fittings"); continue; }
+                    HullLampFittings.Placement f = place[0];
+                    if (!f.Flush || f.Fitting.FootDepthMetres > 0f || f.BracketMetres != Vector3.zero)
+                    { bad.Add($"{tag}: stands on a post or bracket"); continue; }
+
+                    float side = lamp.Kind == HullLampKind.PortSidelight ? -1f : 1f;
+                    Vector3 n = m.NormalMetres.normalized;
+                    if (side * n.x < SidelightMountProbe.SideFacingMin)
+                        bad.Add($"{tag}: the face it is bolted to looks {n:F2}, not outboard to its own side");
+                    if (side * m.LensMetres.x <= side * m.SurfaceMetres.x)
+                        bad.Add($"{tag}: the lens is not outboard of the face it is bolted to");
+                    if (side * m.LensMetres.x <= 0f) bad.Add($"{tag}: on the wrong side of her centreline");
+
+                    // The back is ON the named structure.
+                    float onIt = float.MaxValue;
+                    for (int t = 0; t < shape.T.Length; t += 3)
+                    {
+                        if (!shape.Belongs(t, m.Mount)) continue;
+                        float d = LampMountGeometry.PointToTriangle(m.SurfaceMetres, shape.V[shape.T[t]], shape.V[shape.T[t + 1]], shape.V[shape.T[t + 2]]);
+                        if (d < onIt) onIt = d;
+                    }
+                    if (onIt > set.MountToleranceMetres)
+                        bad.Add($"{tag}: its back stands {onIt:F3} m off her {m.Mount} (tolerance {set.MountToleranceMetres} m)");
+                    BoatLampFittingSet.FlushFitting body = side < 0 ? set.FlushPort : set.FlushStarboard;
+                    if (Vector3.Distance(m.LensMetres, m.SurfaceMetres + n * body.BackMetres) > set.LightToleranceMetres)
+                        bad.Add($"{tag}: the lens is not the housing's depth out from its back");
+
+                    // Not buried, not hidden from its own side: nothing of her outboard of the lens along its face.
+                    if (LampMountGeometry.Raycast(m.LensMetres + n * 0.002f, n, shape.V, shape.T, null, HiddenReachMetres,
+                                                  out float hit, out _, out _))
+                        bad.Add($"{tag}: {hit:F3} m outboard of the lens, her own structure hides it");
+                    if (LampMountGeometry.Raycast(m.LensMetres + new Vector3(0.002f * side, 0f, 0f), new Vector3(side, 0f, 0f),
+                                                  shape.V, shape.T, null, HiddenReachMetres, out float hitX, out _, out _))
+                        bad.Add($"{tag}: {hitX:F3} m out to her side, her own structure hides it");
+                }
+            }
+            Assert.Greater(checkedCount, 0);
+            Assert.IsEmpty(bad, "sidelights not bolted flush where their hull says:\n" + string.Join("\n", bad));
+        }
+
+        /// <summary>How near a Rig-mounted sidelight's point her own drawn box must be, metres.</summary>
+        const float RigBoxReachMetres = 0.1f;
+
+        /// <summary>How far out from a sidelight's lens nothing of her may stand, metres.</summary>
+        const float HiddenReachMetres = 1.0f;
 
         [Test]
         public void TheBeam_TakesTheLampsFullPoint_NotItsShadowOnTheDeck()
