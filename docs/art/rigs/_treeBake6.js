@@ -15,7 +15,7 @@
      <Key>_<stage>_<shape>_normal.png   view-space normal, R x · G y-up · B toward camera, one value per face
      <Key>_<stage>_<shape>_form.png     NEW  R clump east · G clump height · B material << 4 | self-shadow · A turn order
      <Key>_<stage>_<shape>_snow.png     the cover x 254 at which the pixel turns to snow (64 · 128 · 200 · 255 never)
-     <Key>_ramps.png                    NEW  the ramp table: a row per state, 4 tones x 6 materials (24 px wide)
+     <Key>_ramps.png                    NEW  the ramp table: a row per state, 4 tones x 6 materials (24 px wide; 7 and 28 px for a species that bears fruit)
    Optional channels 'wind' and 'phase' (pass 4's encodings, flat per clump) bake on request; pass 6 does not need
    them, the same numbers come out of form R, G, A and mask B.
 
@@ -62,12 +62,14 @@ globalThis.TREE_BAKE6 = async function (o) {
   for (const key of species) {
     const sp = R.byKey[key];
     if (!sp) throw new Error('TREE_BAKE6: unknown species "' + key + '"');
+    const mk = R.matKeysOf ? R.matKeysOf(key) : R.MAT_KEYS;   // the ramp table's columns: six, a seventh (fruit) for a species that bears
     const rampRows = R.rampRows(key), ramps = {}; for (const [row, st, v] of rampRows) {   // not `rows`: that is the sheet's row count
-      const r = R.rampOf(key, st, { variant: v }); ramps[row] = {}; for (const m of R.MAT_KEYS) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]); }
+      const r = R.rampOf(key, st, { variant: v }); ramps[row] = {}; for (const m of mk) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]); }
     contract.species[key] = { name: sp.name, latin: sp.latin, form: sp.form, evergreen: sp.evergreen, states: sp.states, shapes: sp.shapes, defaultState: DEFAULT_STATE, ramps, rampRows: rampRows.map(r => r[0]), peakVariants: 1 + (sp.peaks || []).length, peakPick: 'variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N', year: sp.year, turnDays: sp.turnDays, staggerDays: sp.stagger };
+    if (mk !== R.MAT_KEYS) contract.species[key].materials = mk;   // a species that bears fruit: a seventh ramp column, after the six
     // the ramp table: rows = states (in sp.states order), then each extra peak variant (R.rampRows), columns = material x 4 tones
-    { const w = R.MAT_KEYS.length * 4, h = rampRows.length, px = new Uint8ClampedArray(w * h * 4);
-      rampRows.map(r => r[0]).forEach((st, y) => R.MAT_KEYS.forEach((m, mi) => { const tones = ramps[st][m]; if (!tones) return; tones.forEach((hexc, b) => { const q = (y * w + mi * 4 + b) * 4; px[q] = parseInt(hexc.slice(1, 3), 16); px[q + 1] = parseInt(hexc.slice(3, 5), 16); px[q + 2] = parseInt(hexc.slice(5, 7), 16); px[q + 3] = 255; }); }));
+    { const w = mk.length * 4, h = rampRows.length, px = new Uint8ClampedArray(w * h * 4);
+      rampRows.map(r => r[0]).forEach((st, y) => mk.forEach((m, mi) => { const tones = ramps[st][m]; if (!tones) return; tones.forEach((hexc, b) => { const q = (y * w + mi * 4 + b) * 4; px[q] = parseInt(hexc.slice(1, 3), 16); px[q + 1] = parseInt(hexc.slice(3, 5), 16); px[q + 2] = parseInt(hexc.slice(5, 7), 16); px[q + 3] = 255; }); }));
       await writePng(dir + key + '_ramps.png', w, h, px); files++; }
     for (const stage of stages) {
       const size = R.STAGES[stage], spec = R.sheetSpec(key, size), cw = spec.cell[0], ch = spec.cell[1], W = cw * R.VARIANTS, H = ch * rows;
