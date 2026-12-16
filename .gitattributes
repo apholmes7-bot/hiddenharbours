@@ -500,3 +500,10 @@ docs/art/rigs/character/rig10-stow/tools/check.cjs                              
 docs/art/rigs/character/rig10-stow/README.md                                       text eol=lf
 docs/art/rigs/character/rig10-stow/SHA256SUMS.txt                                  text eol=lf
 docs/art/rigs/character/rig10-stow/gameplay/characterIsoRig10.fisher.landStow.gameplay.json text eol=lf linguist-language=json linguist-generated
+# The tavern street kit: its sidecars stamp derivedFromRigSha256 over the rig's bytes and its check compares
+# baked files byte for byte, so its text files stay LF on every checkout. Named by extension, so a png dropped
+# in the folder stays on the *.png LFS rule.
+docs/art/rigs/tavern-street-kit/**/*.js      text eol=lf
+docs/art/rigs/tavern-street-kit/**/*.cjs     text eol=lf
+docs/art/rigs/tavern-street-kit/**/*.json    text eol=lf linguist-language=json linguist-generated
+docs/art/rigs/tavern-street-kit/**/*.md      text eol=lf
