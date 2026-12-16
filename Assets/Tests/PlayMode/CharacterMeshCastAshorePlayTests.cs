@@ -72,6 +72,9 @@ namespace HiddenHarbours.Tests.PlayMode
         private const float WalkBandMiddle = 0.5f;
         private const float RunPastThreshold = 1.5f;
 
+        /// <summary>How far into her walk off a station a villager is read: one game minute, well inside any walk.</summary>
+        private const float WalkedOffHours = 1f / 60f;
+
         private readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
         private readonly List<Object> _spawned = new();
         private bool _serviceSwapped;
@@ -177,7 +180,16 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return AtNoon();
 
             List<IsoCharacterSprite> villagers = Villagers();
-            foreach (IsoCharacterSprite villager in villagers) BringHerOut(villager);
+            // A villager the clock has standing at a station that plays its own clip (Junior digging on the flats)
+            // shows that clip at any held speed, by design: standing there is the only speed her routine gives her.
+            // She alone is first walked off it on her own day, so her gaits can be read; the rest stay at noon.
+            List<IsoCharacterSprite> atAStationClip = villagers.Where(AtAStationClip).ToList();
+            foreach (IsoCharacterSprite villager in villagers.Except(atAStationClip)) BringHerOut(villager);
+            foreach (IsoCharacterSprite villager in atAStationClip)
+            {
+                yield return WalkHerOffHerStation(villager);
+                BringHerOut(villager);
+            }
             var problems = new List<string>();
             var drawn = new List<string>();
             try
@@ -577,6 +589,42 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(routine, $"harness: '{villager.name}' has no VillagerRoutine");
             routine.enabled = false;
             Assert.IsTrue(Shows(villager), $"harness: '{villager.name}' is still hidden with her routine switched off");
+        }
+
+        /// <summary>Whether her stand has her at a station playing its own clip (a standing, seated or keeper's
+        /// turn, or a beach outing's work) rather than the clip her gait maps to.</summary>
+        private static bool AtAStationClip(IsoCharacterSprite villager)
+        {
+            if (!villager.TryGetComponent(out NpcFigureStand stand)) return false;
+            if (stand.TryGetFigureWork(out string work, out _) && !string.IsNullOrEmpty(work)) return true;
+            return stand.TryGetFigureBeat(out string beat, out _, out _, out _) && !string.IsNullOrEmpty(beat);
+        }
+
+        /// <summary>The clock moved, with her routine still on, to <see cref="WalkedOffHours"/> past the moment her
+        /// routine sets her walking off the station she stands at: her own departure, jitter and all.</summary>
+        private static IEnumerator WalkHerOffHerStation(IsoCharacterSprite villager)
+        {
+            var routine = villager.GetComponent<VillagerRoutine>();
+            Assert.IsNotNull(routine, $"harness: '{villager.name}' has no VillagerRoutine");
+            RoutinePlan plan = routine.Today;
+            int block = routine.Pose.BlockIndex;
+            Assert.IsTrue(plan != null && block >= 0, $"harness: '{villager.name}' has no day to walk off her station by");
+            int next = (block + 1) % plan.BlockCount;
+            Assert.Greater(plan.RouteLengthMetres[next], 0f,
+                $"harness: '{villager.name}' does not walk off her station at {plan.DepartureHours[next]:0.00} h");
+            float leave = plan.DepartureHours[next] + WalkedOffHours;
+            Assert.Greater(leave, GameServices.Clock.HourOfDay,
+                $"harness: '{villager.name}' leaves her station after midnight, on another day's plan");
+
+            double spd = GameServices.Config.SecondsPerDay;
+            GameServices.Clock.SeekTo((1d + leave / 24d) * spd);
+            yield return new WaitForSecondsRealtime(VillagerRoutine.ShelterCheckSeconds * ShelterChecksToWait);
+            yield return Settle();
+
+            Assert.IsTrue(routine.Pose.Walking && routine.Pose.BlockIndex == next,
+                $"harness: '{villager.name}' is not on her way off her station at {GameServices.Clock.HourOfDay:0.000} h");
+            Assert.IsFalse(AtAStationClip(villager),
+                $"'{villager.name}' walks off her station at {GameServices.Clock.HourOfDay:0.000} h and still shows its clip");
         }
 
         /// <summary>A speed inside the band her art def draws <paramref name="gait"/> for
