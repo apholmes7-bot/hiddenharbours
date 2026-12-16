@@ -32,9 +32,14 @@ lent to `TreeRig4.byKey` in memory only (`lend4`; never to `TreeRig4.SPECIES`, s
 and the game's bake are unchanged). Then `OLD_FORM` makes it old: the crown leans off the short trunk (a whole number
 of px, to alternate sides by variant) and the outer limbs and their leaf masses droop by the square of their reach. Its
 bare crown has its own `TWIG_FORM`: crooked, kinked spurs rising up and out along the limbs (a shoot every 4 px), the
-crown's outline rounded like its summer crown, on darker bark (`APPLE_BARK_BARE`, bare and fallen). 5.2 m true, 6.8 m
-crown, the trunk to the fork 0.30 of its height so a person stands under the outer boughs (which droop no lower than
-0.30 of it): about 2.1 people tall and wider than tall. It bears: a seventh material, `fruit` (see The year). The other ten species' sheets are byte for byte what they
+crown's outline rounded like its summer crown, on darker bark (`APPLE_BARK_BARE`, bare and fallen). 7.2 m true, 9.2 m
+crown, the trunk to the fork 0.28 of its height so a person stands under the outer boughs (which droop no lower than
+0.30 of it): about 2.9 people tall and wider than tall, still the smallest broadleaf. Its crown is 14 to 16 round
+leaf masses in three depths (orm4: 
+P 6, one secondary per primary, two hanging, a heart), so each mass is lit on
+top, mid at the side and dark underneath with a dark gap to the next, as the maple's are; its leaves are the birch's
+small grain (2 x 2 clusters and up, in mixed directions), which at its size match the maple's and birch's.
+Its bare twigs are fewer and spread wider (four primaries a mass, three deep), so they do not bunch. It bears: a seventh material, `fruit` (see The year). The other ten species' sheets are byte for byte what they
 were before it was added.
 
 Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4.js` are loaded before

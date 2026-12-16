@@ -2706,22 +2706,22 @@
   "AppleTree/mature": {
    "species": "AppleTree",
    "stage": "mature",
-   "metres": 3.12,
-   "trueMetres": 5.2,
+   "metres": 4.32,
+   "trueMetres": 7.2,
    "cell": [
-    186,
-    98
+    237,
+    138
    ],
    "pivot": [
-    91,
-    93
+    115,
+    133
    ],
    "nearFlarePad": 4,
-   "windPad": 8,
-   "trunkAnchor": 0.051,
+   "windPad": 10,
+   "trunkAnchor": 0.0362,
    "sheet": [
-    744,
-    98
+    948,
+    138
    ],
    "fitsUnity2048": true,
    "shapes": [

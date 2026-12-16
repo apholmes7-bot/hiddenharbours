@@ -841,7 +841,7 @@ Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a ston
 | hedge, 1 m, east | cells from x -23.25 to -19.25 at y 3.65, 4 m | on the road's north edge, from Basil's walk east to just short of the scrub at the verge; the wayside bench stands on its road side |
 | wall bed | (-12.2, 5.5), 2 m | against the tavern's front wall west of the door |
 | flower clumps | daisy (-25.5, 4.6), lupin (-21.0, 4.75), rose (-17.9, -3.35), lupin (-13.3, -3.35) | at Basil's porch and the smokehouse's front corners |
-| old apple | (-27.2, -2.7) | the pass-6 `AppleTree`, variant 1 (the open, crooked one), site `yardsite.st_peters_tavern_old_apple`; on the meadow south of the road, north of the marsh's reeds, its crown clear of the upturned dory; its midday shadow stays on the grass short of the road. Solid at the trunk only |
+| old apple | (-27.6, -2.7) | the pass-6 `AppleTree`, variant 1 (the open, crooked one), site `yardsite.st_peters_tavern_old_apple`; on the meadow south of the road, north of the marsh's reeds, its crown 0.9 m clear of the upturned dory (7.2 m tall, crown 9.2 m); its midday shadow reaches the road's south edge, its trunk on the grass. Solid at the trunk only |
 | smokehouse | front wall foot at (-15.6, -3.2), 4 x 3 m | on the meadow south of the road, its back to the road and its door south; solid, no way in, no shadow (like every St Peters building) |
 
 - **The tavern has no stone walk.** The road comes within half a metre of its front step, so a walk cut to the road's near edge was a scrap of stones with a grass hole; the road itself meets the step.

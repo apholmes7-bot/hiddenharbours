@@ -181,7 +181,7 @@ entry for the two region scenes.
 
 ## The old apple: the eleventh species, and the first pass-6 tree in a scene (2026-12-16)
 
-The rig's own species `AppleTree` (`tree.apple_tree`, an old dooryard apple: 5.2 m, crown 6.8 m) is pass 6's
+The rig's own species `AppleTree` (`tree.apple_tree`, an old dooryard apple: 7.2 m, crown 9.2 m) is pass 6's
 only species with no pass-4 tree. It adds:
 
 - **A seventh ramp column, fruit** (`TreeRig6.MAT.FRUIT` = 6). Its ramp table is 28 px wide (seven columns of four
@@ -196,11 +196,11 @@ only species with no pass-4 tree. It adds:
 - **Two states**, blossom and fruit, in its year table and ramp rows. The fruit column is the leaf colour in every
   state but fruit, so the apples show only then. Both are data: the season clock needed no change.
 - **Two tones** in the tree set, `bl1` and `bl2` (the blossom): 27 tones.
-- **Memory:** 4.96 MB at the rig's count, 2.92 MB as imported (744 x 98 a shape, four shapes, a 28 x 7 table).
-  The pins: 116.00 / 122.82 / 95.53 MB and 68.24 MB as imported for the eleven. The ten that replace a pass-4 tree
+- **Memory:** 8.90 MB at the rig's count, 5.23 MB as imported (948 x 138 a shape, four shapes, a 28 x 7 table;
+  4.96 and 2.92 MB before it grew to 7.2 m). The pins: 119.94 / 126.99 / 98.77 MB and 70.55 MB as imported for the eleven. The ten that replace a pass-4 tree
   stay at 65.32 MB, under today's 66.15.
 
-**Planted.** One tree stands in St Peters, through the tavern street step: `old_apple` at (-27.2, -2.7), variant
+**Planted.** One tree stands in St Peters, through the tavern street step: `old_apple` at (-27.6, -2.7), variant
 1, made by `TreeKit6Plant.Configure` (the stepped material `Art/Materials/TreeStepped.mat`, a `YSortSprite`, a
 `TreeStateRenderer` with the four mature shapes, the tree class's shadow, a `ReflectiveObject` and a trunk
 `CircleCollider2D` of the Def's trunk radius). The replant of the island's pass-4 woods is still to come.

@@ -98,19 +98,19 @@ ok    TremblingAspen bare at 11.5 h: the shadow meets the trunk foot (25 foot-si
 ok    TremblingAspen bare at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 1977 px of shadow
 ok    TremblingAspen bare at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2476 px of shadow
 ok    TremblingAspen bare with no sun: 17 px of root-flare shade show, 9 px wide against a trunk 7 px wide (at most 1.5 widths), 5 left of the axis and 10 right (lopsided)
-ok    AppleTree full at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1693 px of shadow
-ok    AppleTree full at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 2086 px of shadow
-ok    AppleTree full at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2751 px of shadow
+ok    AppleTree full at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 3315 px of shadow
+ok    AppleTree full at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 4069 px of shadow
+ok    AppleTree full at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 5369 px of shadow
 ok    AppleTree full with no sun: 20 px of root-flare shade show, 12 px wide against a trunk 10 px wide (at most 1.5 widths), 8 left of the axis and 10 right (lopsided)
-ok    AppleTree thin at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1358 px of shadow
-ok    AppleTree thin at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 1709 px of shadow
-ok    AppleTree thin at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2228 px of shadow
+ok    AppleTree thin at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 2795 px of shadow
+ok    AppleTree thin at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 3506 px of shadow
+ok    AppleTree thin at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 4517 px of shadow
 ok    AppleTree thin with no sun: 20 px of root-flare shade show, 12 px wide against a trunk 10 px wide (at most 1.5 widths), 8 left of the axis and 10 right (lopsided)
-ok    AppleTree fall at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1258 px of shadow
-ok    AppleTree fall at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 1591 px of shadow
-ok    AppleTree fall at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2081 px of shadow
+ok    AppleTree fall at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 2620 px of shadow
+ok    AppleTree fall at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 3329 px of shadow
+ok    AppleTree fall at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 4293 px of shadow
 ok    AppleTree fall with no sun: 20 px of root-flare shade show, 12 px wide against a trunk 10 px wide (at most 1.5 widths), 8 left of the axis and 10 right (lopsided)
-ok    AppleTree bare at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1055 px of shadow
-ok    AppleTree bare at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 1348 px of shadow
-ok    AppleTree bare at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 1761 px of shadow
+ok    AppleTree bare at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 2021 px of shadow
+ok    AppleTree bare at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 2705 px of shadow
+ok    AppleTree bare at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 3382 px of shadow
 ok    AppleTree bare with no sun: 20 px of root-flare shade show, 12 px wide against a trunk 10 px wide (at most 1.5 widths), 8 left of the axis and 10 right (lopsided)

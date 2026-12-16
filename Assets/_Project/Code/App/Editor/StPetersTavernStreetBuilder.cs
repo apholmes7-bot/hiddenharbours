@@ -189,11 +189,11 @@ namespace HiddenHarbours.App.Editor
                 Key = "flowerClumpLupin", At = new Vector2(-21.0f, 4.75f),
                 Why = "Stage 3: lupins at his house's south-east corner, behind the hedge's west end." },
             new Piece { Name = "old_apple", SiteId = "yardsite.st_peters_tavern_old_apple", Kind = PieceKind.Tree6,
-                Key = "AppleTree", Cell = 1, At = new Vector2(-27.2f, -2.7f), PlanId = "tree.stp_vl_tavern_apple_01",
+                Key = "AppleTree", Cell = 1, At = new Vector2(-27.6f, -2.7f), PlanId = "tree.stp_vl_tavern_apple_01",
                 Why = "An old dooryard apple on the meadow south of the road, opposite Basil's house: the pass-6 tree " +
                       "(its open, crooked variant), in blossom, leaf, fruit and autumn at their dates. It replaces the " +
-                      "street kit's apple, 0.8 m further west, so its crown clears the upturned dory; its midday shadow " +
-                      "stays on the grass short of the road, north of the marsh's reeds." },
+                      "street kit's apple, 1.2 m further west, so its wide crown clears the upturned dory; its midday shadow " +
+                      "reaches the road's south edge; its trunk stands on the grass north of the marsh's reeds." },
             new Piece { Name = "smokehouse", SiteId = "yardsite.st_peters_tavern_smokehouse", Kind = PieceKind.Smokehouse,
                 Key = "smokehouse", At = new Vector2(-15.6f, -3.2f),
                 Why = "Stage 3: a smokehouse on the meadow south of the road, east of the upturned dory, its back to the " +

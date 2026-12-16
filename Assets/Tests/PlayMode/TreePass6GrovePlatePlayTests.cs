@@ -304,6 +304,102 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // =========================================================================================================
+        //  The apple beside its kin: one frame, one light, one zoom
+        // =========================================================================================================
+
+        // The old apple among the broadleaves it must look drawn by the same hand as (oak, maple, birch, all pass 6),
+        // then three of the trees planted today (pass 4) at the same zoom, all on one ground in one frame.
+        static readonly (string species, Vector2 root)[] Kin =
+        {
+            ("RedOak", new Vector2(-12f, 0f)), ("RedMaple", new Vector2(-4f, 0f)), ("AppleTree", new Vector2(1.5f, 0f)),
+            ("WhiteBirch", new Vector2(6.5f, 0f)),
+        };
+        static readonly (string species, Vector2 root)[] KinToday =
+        {
+            ("RedMaple", new Vector2(12f, 0f)), ("WhiteBirch", new Vector2(17f, 0f)), ("RedSpruce", new Vector2(21.5f, 0f)),
+        };
+
+        /// <summary>The frame the apple is judged in: summer at 13:00 and 17:45, peak colour at 13:00, a boat lamp
+        /// at night; each written whole and as a crop of oak, maple, apple and birch at 4 px an art pixel. Files go
+        /// to HH_MEDIA_DIR (or the plate dir), tagged HH_TS_TAG.</summary>
+        [UnityTest, Explicit("pictures for the eye; run alone")]
+        public IEnumerator Zz_AppleBesideItsKin()
+        {
+            var (newGo, newR) = PlantNewGrove("Kin", Kin);
+            var (todayGo, todayR) = PlantTodayGrove("KinToday", KinToday);
+            todayGo.SetActive(true);
+            BuildOverlay();
+            yield return null;
+            Rect world = SnapFrame(Union(newR.Concat(todayR)), FramePadM);
+            Camera cam = MakeCamera(world, GamePxPerMetre, out int w, out int h);
+            MakeGround(world);
+            Rect kinWorld = SnapFrame(Union(newR), FramePadM);
+            string dir = System.Environment.GetEnvironmentVariable("HH_MEDIA_DIR");
+            if (string.IsNullOrEmpty(dir)) dir = _outDir;
+            Directory.CreateDirectory(dir);
+            string tag = System.Environment.GetEnvironmentVariable("HH_TS_TAG") ?? "run";
+            var trees = newR.Select(r => r.GetComponent<TreeStateRenderer>()).ToList();
+            TreeStateRenderer apple = trees.First(t => t.Species.SpeciesKey == "AppleTree");
+            foreach (var (label, state, hour, lamp) in new[] { ("summer_1300", "summer", 13f, false), ("summer_1745", "summer", SunsetHours, false),
+                         ("peak_1300", "peak", 13f, false), ("summer_2230_lamp", "summer", 22.5f, true) })
+            {
+                double day = DayAllIn(trees, apple, state);
+                TreeSeasonBridge.OverrideDay(day);
+                FoliageSnowBridge.OverrideCoverage(0f);
+                SetHour(hour);
+                _lampOn = lamp; _lampAt = new Vector2(1.5f, -2.5f);
+                PublishLamp(lamp, _lampAt);
+                yield return null;
+                TreeSeasonBridge.ApplyAll();
+                yield return new WaitForSeconds(ShadowTickSeconds);
+                Texture2D shot = Render(cam, w, h);
+                File.WriteAllBytes(Path.Combine(dir, $"kin-{label}_{tag}.png"), shot.EncodeToPNG());
+                int cx = Mathf.RoundToInt((kinWorld.xMin - world.xMin) * GamePxPerMetre), cy = Mathf.RoundToInt((kinWorld.yMin - world.yMin) * GamePxPerMetre);
+                int cw = Mathf.Min(w - cx, Mathf.RoundToInt(kinWorld.width * GamePxPerMetre)), ch = Mathf.Min(h - cy, Mathf.RoundToInt(kinWorld.height * GamePxPerMetre));
+                Color32[] src = shot.GetPixels(cx, cy, cw, ch).Select(c => (Color32)c).ToArray();
+                var big = new Texture2D(cw * 2, ch * 2, TextureFormat.RGBA32, false);
+                var px = new Color32[cw * 2 * ch * 2];
+                for (int y = 0; y < ch * 2; y++) for (int x = 0; x < cw * 2; x++) px[y * cw * 2 + x] = src[(y / 2) * cw + x / 2];
+                big.SetPixels32(px); big.Apply();
+                File.WriteAllBytes(Path.Combine(dir, $"kin-{label}-4x_{tag}.png"), big.EncodeToPNG());
+                Note($"kin {label}: day {day}, {hour:0.00} h; " + string.Join(", ", trees.Select(t => $"{t.Species.SpeciesKey} {t.Look.State}/{t.Look.Shape}")) +
+                     $"; frame {w}x{h}, crop {cw * 2}x{ch * 2}");
+                Object.Destroy(shot); Object.Destroy(big);
+            }
+            File.WriteAllText(Path.Combine(dir, $"kin-log_{tag}.txt"), _log.ToString());
+            Assert.IsTrue(trees.All(t => t.HasLook), "a pass-6 tree drew no look");
+        }
+
+        /// <summary>The middle of the longest run of days on which every tree is wholly in <paramref name="state"/>
+        /// (not turning); if they never share one, the apple's own run.</summary>
+        static double DayAllIn(List<TreeStateRenderer> trees, TreeStateRenderer apple, string state)
+        {
+            int year = TreeSeasonClock.YearDays(TreeSeasonBridge.DaysPerSeason);
+            bool In(TreeStateRenderer t, double d)
+            {
+                var look = TreeSeasonClock.LookAt(t.Species, d, TreeSeasonClock.TreeNumber(TreeSeasonBridge.WorldSeed, t.PlacementKey), year);
+                return look.State == state && look.FromRow == look.ToRow;
+            }
+            foreach (var who in new[] { trees, new List<TreeStateRenderer> { apple } })
+            {
+                var days = new List<double>();
+                for (double d = 0.5; d < year; d += 0.25) if (who.All(t => In(t, d))) days.Add(d);
+                if (days.Count == 0) continue;
+                int bestAt = 0, bestLen = 0;
+                for (int i = 0; i < days.Count;)
+                {
+                    int j = i;
+                    while (j + 1 < days.Count && days[j + 1] - days[j] < 0.3) j++;
+                    if (j - i + 1 > bestLen) { bestLen = j - i + 1; bestAt = i; }
+                    i = j + 1;
+                }
+                return days[bestAt + bestLen / 2];
+            }
+            Assert.Fail($"the apple is never wholly {state}");
+            return 0;
+        }
+
+        // =========================================================================================================
         //  Planting
         // =========================================================================================================
 

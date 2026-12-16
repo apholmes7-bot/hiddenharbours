@@ -228,7 +228,7 @@
     // into its file or its species list (lend4); then pass 6's apple rules (APPLE) and its twig form make it old: low,
     // wide, a short leaning trunk that splits low into crooked limbs, an open crown of separate masses, drooping boughs.
     { key: 'AppleTree', name: 'Apple (old dooryard)', latin: 'Malus domestica', form: 'round', evergreen: false,
-      real: 5.2, crown: 6.8, dbh: 0.42, wind: [0.050, 3.0],
+      real: 7.2, crown: 9.2, dbh: 0.42, wind: [0.050, 3.0],
       ramps: {
         bare: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
         leafout: { folA: R4('kelp', 'cb2', 'cb3', 'tm3'), folB: R4('kelp', 'cb2', 'cb3', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'cb2', 'cb3', 'tm3') },
@@ -240,9 +240,9 @@
       },
       fruit: true, fallThin: 0.30,
       year: [['bare', 0], ['leafout', 12], ['blossom', 18], ['summer', 26], ['fruit', 50], ['peak', 66], ['fall', 74], ['bare', 82]], turnDays: 6, stagger: 4,
-      form4: { form: 'round', grain: 'broad', barkGrain: 'furrow', fol: '#4c7036', bark: '#5c5246', fall: '#b09a3a', wind: [0.050, 3.0, 0.40, 0.7], sigma: 0.058, trans: 0.8,
-        shimmer: [0.40, 0.04], under: '#9aa77c', fork: 0.30, nP: 5, curve: 'oak', kink: 0.30, limbR: [0.85, 0.55, 0.25], cycF: 0.64, chF: 0.30, underOpen: 0.90,
-        flor: 0.24, hang: 3, secs: 0, secAt: 0.5, droop: 0.40, fill: 0.8 } },
+      form4: { form: 'round', grain: 'small', barkGrain: 'furrow', fol: '#4c7036', bark: '#5c5246', fall: '#b09a3a', wind: [0.050, 3.0, 0.40, 0.7], sigma: 0.058, trans: 0.8,
+        shimmer: [0.40, 0.04], under: '#9aa77c', fork: 0.28, nP: 6, curve: 'oak', kink: 0.30, limbR: [0.85, 0.55, 0.25], cycF: 0.64, chF: 0.44, underOpen: 0.80,
+        flor: 0.22, hang: 2, secs: 1, secAt: 0.4, droop: 0.22, fill: 1.0 } },
   ];
   const byKey = {}; SPECIES.forEach(s => { byKey[s.key] = s; s.worldH = s.real * M2PX; s.states = Object.keys(s.ramps); s.shapes = s.evergreen ? ['full'] : SHAPES.slice(); });
   const need = (key) => { const sp = byKey[key]; if (!sp) throw new Error('TreeRig6: unknown species key "' + key + '" (pass 6 draws ' + SPECIES.map(s => s.key).join(', ') + ')'); return sp; };
@@ -455,7 +455,7 @@
     WhiteBirch:     { n: 3, forks: 2, ang: 28, len: 0.48, ratio: 0.76, depth: 4, up: -0.55, arc: -0.14, crook: 0.12, bow: -0.06, lcrook: 0.03 },
     TremblingAspen: { n: 4, forks: 2, ang: 24, len: 0.48, ratio: 0.72, depth: 4, up: 0.70, arc: 0.06, crook: 0.10, bow: 0.06, lcrook: 0.02 },
     Tamarack:       { n: 3, forks: 2, ang: 40, len: 0.65, ratio: 0.70, depth: 4, up: -0.30, arc: 0.20, crook: 0.10, bow: -0.08, lcrook: 0.02 },
-    AppleTree:      { n: 6, forks: 2, ang: 38, len: 0.50, ratio: 0.68, depth: 4, up: 0.55, arc: 0.10, crook: 0.26, bow: 0.06, lcrook: 0.16, kinks: 3, lead: true, spread: 1.0, shoot: 4, reach: 1.15 },
+    AppleTree:      { n: 4, forks: 2, ang: 44, len: 0.55, ratio: 0.68, depth: 3, up: 0.55, arc: 0.10, crook: 0.26, bow: 0.06, lcrook: 0.16, kinks: 3, lead: true, spread: 1.0, shoot: 4, reach: 1.15 },
   };
   function bowOf(sp, a, b, stem, idx) {
     const f = TWIG_FORM[sp.key], mid = mul(add(a, b), 0.5); if (!f || stem) return mid;
@@ -639,7 +639,7 @@
     WhiteBirch: { tone: 0.20, bark: 'paper', conifer: false },
     RedOak:    { tone: 0.24, bark: 'furrow', conifer: false },
     TremblingAspen: { tone: 0.20, bark: 'smooth', conifer: false },
-    AppleTree: { tone: 0.24, bark: 'scaly', conifer: false },
+    AppleTree: { tone: 0.30, bark: 'scaly', conifer: false },
   };
   // the quiet bark grain, per pass 4 grain: lane width across the limb, streak length range and cell length along it
   // (px), chance a cell holds a streak. Streaks are one step down, never up; never across the limb.
@@ -851,7 +851,7 @@
   // lower part of the mass (its lowest FRUIT_LOW: apples hang), at least FRUIT_GAP px from the next. It keeps its leaf's
   // normal, self-shadow and turn order, so it is one tone of red under any sun; a placement that would leave any pixel
   // round it a single pixel of its own value is not made.
-  const FRUIT_PER = [2, 2, 3, 3], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
+  const FRUIT_PER = [1, 1, 1, 1], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
   function bearFruit(fr) {
     const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, placed = [];
     const isC = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';

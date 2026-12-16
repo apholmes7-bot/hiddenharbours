@@ -1,8 +1,8 @@
 ok    fruit px on a species that bears none: 0 (must be 0)
 ok    fruit px on a thin, fall or bare shape: 0 (must be 0: apples hang in the full crown only)
-ok    118 apples over every stage, variant and sway pose: 0 cannot hold a 2 x 2 block (must be 0: whole clusters, never a dot)
+ok    123 apples over every stage, variant and sway pose: 0 cannot hold a 2 x 2 block (must be 0: whole clusters, never a dot)
 ok    apples over 3 x 3 (9 px): 0 (must be 0: two touching apples would read as one blot)
 ok    mature apples lit in the ripe state, afternoon: 0 with a pixel that is not clearly red (red over 1.4 x green)
-ok    apples on a mature tree, four variants: 14, 16, 12, 13 (a few, placed, enough to show at game zoom: 12 to 16)
+ok    apples on a mature tree, four variants: 13, 15, 15, 15 (a few, placed, enough to show at game zoom: 12 to 16)
 ok    AppleTree: the fruit wears its leaves' ramp in every state but the ripe one (so no apple shows before or after)
 ok    AppleTree blossom: pale pink and white over every mass (folA kelp bl1 bl2 foam, folB kelp cb2 bl2 foam), the shade step green so leaf shows between the clusters

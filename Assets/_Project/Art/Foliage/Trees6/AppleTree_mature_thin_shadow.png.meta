@@ -127,10 +127,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 186
-        height: 98
+        width: 237
+        height: 138
       alignment: 9
-      pivot: {x: 0.48924732, y: 0.040816326}
+      pivot: {x: 0.48523206, y: 0.028985508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,12 +147,12 @@ TextureImporter:
       name: AppleTree_mature_thin_shadow_v1
       rect:
         serializedVersion: 2
-        x: 186
+        x: 237
         y: 0
-        width: 186
-        height: 98
+        width: 237
+        height: 138
       alignment: 9
-      pivot: {x: 0.48924732, y: 0.040816326}
+      pivot: {x: 0.48523206, y: 0.028985508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -169,12 +169,12 @@ TextureImporter:
       name: AppleTree_mature_thin_shadow_v2
       rect:
         serializedVersion: 2
-        x: 372
+        x: 474
         y: 0
-        width: 186
-        height: 98
+        width: 237
+        height: 138
       alignment: 9
-      pivot: {x: 0.48924732, y: 0.040816326}
+      pivot: {x: 0.48523206, y: 0.028985508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,12 +191,12 @@ TextureImporter:
       name: AppleTree_mature_thin_shadow_v3
       rect:
         serializedVersion: 2
-        x: 558
+        x: 711
         y: 0
-        width: 186
-        height: 98
+        width: 237
+        height: 138
       alignment: 9
-      pivot: {x: 0.48924732, y: 0.040816326}
+      pivot: {x: 0.48523206, y: 0.028985508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

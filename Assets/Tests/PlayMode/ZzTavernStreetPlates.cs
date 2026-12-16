@@ -420,7 +420,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>The old apple's foot (the street builder's <c>old_apple</c> piece).</summary>
-        static readonly Vector2 AppleFoot = new Vector2(-27.2f, -2.7f);
+        static readonly Vector2 AppleFoot = new Vector2(-27.6f, -2.7f);
 
         /// <summary>The pass-6 old apple standing in the street, read from the scene.</summary>
         static TreeStateRenderer TheOldApple()

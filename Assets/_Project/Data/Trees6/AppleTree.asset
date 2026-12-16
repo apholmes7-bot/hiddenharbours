@@ -18,8 +18,8 @@ MonoBehaviour:
   Latin: Malus domestica
   Form: round
   Evergreen: 0
-  TrueHeightM: 5.2
-  TrueCrownM: 6.8
+  TrueHeightM: 7.2
+  TrueCrownM: 9.2
   TrueDbhM: 0.42
   Variants: 4
   Shapes:
@@ -38,211 +38,211 @@ MonoBehaviour:
   Stages:
   - Stage: sapling
     Size: 0.22
-    SceneHeightM: 0.69
-    TrueHeightM: 1.14
-    CellW: 57
-    CellH: 34
-    PivotX: 30
-    PivotY: 29
+    SceneHeightM: 0.95
+    TrueHeightM: 1.58
+    CellW: 65
+    CellH: 40
+    PivotX: 32
+    PivotY: 35
     PadBelowPx: 4
     WindPadPx: 4
-    TrunkAnchor: 0.1471
-    RestSheetW: 228
-    RestSheetH: 34
+    TrunkAnchor: 0.125
+    RestSheetW: 260
+    RestSheetH: 40
     TrunkRadiusM: 0.045
     TrunkFootRadiusM: 0.02
     Canopy:
     - Shape: full
       Foliage: 1
-      PlanWestM: -0.493
-      PlanEastM: 0.402
-      PlanNorthM: -0.381
-      PlanSouthM: 0.248
-      BaseM: 0.204
-      TopM: 0.689
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
       WalkUnder: 0
     - Shape: thin
       Foliage: 1
-      PlanWestM: -0.493
-      PlanEastM: 0.402
-      PlanNorthM: -0.381
-      PlanSouthM: 0.248
-      BaseM: 0.204
-      TopM: 0.689
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
       WalkUnder: 0
     - Shape: fall
       Foliage: 1
-      PlanWestM: -0.493
-      PlanEastM: 0.402
-      PlanNorthM: -0.381
-      PlanSouthM: 0.248
-      BaseM: 0.204
-      TopM: 0.689
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
       WalkUnder: 0
     - Shape: bare
       Foliage: 0
-      PlanWestM: -0.569
-      PlanEastM: 0.43
-      PlanNorthM: -0.396
-      PlanSouthM: 0.317
-      BaseM: 0.244
-      TopM: 0.811
+      PlanWestM: -0.627
+      PlanEastM: 0.639
+      PlanNorthM: -0.382
+      PlanSouthM: 0.314
+      BaseM: 0.285
+      TopM: 1.043
       WalkUnder: 0
   - Stage: young
     Size: 0.45
-    SceneHeightM: 1.4
-    TrueHeightM: 2.34
-    CellW: 91
-    CellH: 50
-    PivotX: 45
-    PivotY: 45
+    SceneHeightM: 1.94
+    TrueHeightM: 3.24
+    CellW: 111
+    CellH: 66
+    PivotX: 55
+    PivotY: 61
     PadBelowPx: 4
-    WindPadPx: 5
-    TrunkAnchor: 0.1
-    RestSheetW: 364
-    RestSheetH: 50
+    WindPadPx: 6
+    TrunkAnchor: 0.0758
+    RestSheetW: 444
+    RestSheetH: 66
     TrunkRadiusM: 0.045
     TrunkFootRadiusM: 0.02
     Canopy:
     - Shape: full
       Foliage: 1
-      PlanWestM: -0.969
-      PlanEastM: 0.962
-      PlanNorthM: -0.509
-      PlanSouthM: 0.427
-      BaseM: 0.365
-      TopM: 1.186
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
       WalkUnder: 0
     - Shape: thin
       Foliage: 1
-      PlanWestM: -0.969
-      PlanEastM: 0.962
-      PlanNorthM: -0.509
-      PlanSouthM: 0.427
-      BaseM: 0.365
-      TopM: 1.186
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
       WalkUnder: 0
     - Shape: fall
       Foliage: 1
-      PlanWestM: -0.969
-      PlanEastM: 0.962
-      PlanNorthM: -0.509
-      PlanSouthM: 0.427
-      BaseM: 0.365
-      TopM: 1.186
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
       WalkUnder: 0
     - Shape: bare
       Foliage: 0
-      PlanWestM: -1.006
-      PlanEastM: 0.937
-      PlanNorthM: -0.454
-      PlanSouthM: 0.541
-      BaseM: 0.421
-      TopM: 1.306
+      PlanWestM: -1.29
+      PlanEastM: 1.258
+      PlanNorthM: -0.524
+      PlanSouthM: 0.597
+      BaseM: 0.553
+      TopM: 1.929
       WalkUnder: 0
   - Stage: pole
     Size: 0.7
-    SceneHeightM: 2.18
-    TrueHeightM: 3.64
-    CellW: 131
-    CellH: 69
-    PivotX: 65
-    PivotY: 64
+    SceneHeightM: 3.02
+    TrueHeightM: 5.04
+    CellW: 162
+    CellH: 99
+    PivotX: 80
+    PivotY: 94
     PadBelowPx: 4
-    WindPadPx: 6
-    TrunkAnchor: 0.0725
-    RestSheetW: 524
-    RestSheetH: 69
+    WindPadPx: 8
+    TrunkAnchor: 0.0505
+    RestSheetW: 648
+    RestSheetH: 99
     TrunkRadiusM: 0.073
     TrunkFootRadiusM: 0.033
     Canopy:
     - Shape: full
       Foliage: 1
-      PlanWestM: -1.499
-      PlanEastM: 1.53
-      PlanNorthM: -0.724
-      PlanSouthM: 0.733
-      BaseM: 0.61
-      TopM: 1.979
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
       WalkUnder: 0
     - Shape: thin
       Foliage: 1
-      PlanWestM: -1.499
-      PlanEastM: 1.53
-      PlanNorthM: -0.724
-      PlanSouthM: 0.733
-      BaseM: 0.61
-      TopM: 1.979
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
       WalkUnder: 0
     - Shape: fall
       Foliage: 1
-      PlanWestM: -1.499
-      PlanEastM: 1.53
-      PlanNorthM: -0.724
-      PlanSouthM: 0.733
-      BaseM: 0.61
-      TopM: 1.979
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
       WalkUnder: 0
     - Shape: bare
       Foliage: 0
-      PlanWestM: -1.603
-      PlanEastM: 1.609
-      PlanNorthM: -0.693
-      PlanSouthM: 0.749
-      BaseM: 0.655
-      TopM: 2.104
+      PlanWestM: -1.975
+      PlanEastM: 1.932
+      PlanNorthM: -0.897
+      PlanSouthM: 1.043
+      BaseM: 0.859
+      TopM: 3.118
       WalkUnder: 0
   - Stage: mature
     Size: 1
-    SceneHeightM: 3.12
-    TrueHeightM: 5.2
-    CellW: 186
-    CellH: 98
-    PivotX: 91
-    PivotY: 93
+    SceneHeightM: 4.32
+    TrueHeightM: 7.2
+    CellW: 237
+    CellH: 138
+    PivotX: 115
+    PivotY: 133
     PadBelowPx: 4
-    WindPadPx: 8
-    TrunkAnchor: 0.051
-    RestSheetW: 744
-    RestSheetH: 98
+    WindPadPx: 10
+    TrunkAnchor: 0.0362
+    RestSheetW: 948
+    RestSheetH: 138
     TrunkRadiusM: 0.129
     TrunkFootRadiusM: 0.058
     Canopy:
     - Shape: full
       Foliage: 1
-      PlanWestM: -2.289
-      PlanEastM: 2.306
-      PlanNorthM: -0.908
-      PlanSouthM: 1.147
-      BaseM: 0.813
-      TopM: 2.957
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
       WalkUnder: 0
     - Shape: thin
       Foliage: 1
-      PlanWestM: -2.289
-      PlanEastM: 2.306
-      PlanNorthM: -0.908
-      PlanSouthM: 1.147
-      BaseM: 0.813
-      TopM: 2.957
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
       WalkUnder: 0
     - Shape: fall
       Foliage: 1
-      PlanWestM: -2.289
-      PlanEastM: 2.306
-      PlanNorthM: -0.908
-      PlanSouthM: 1.147
-      BaseM: 0.813
-      TopM: 2.957
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
       WalkUnder: 0
     - Shape: bare
       Foliage: 0
-      PlanWestM: -2.36
-      PlanEastM: 2.43
-      PlanNorthM: -0.911
-      PlanSouthM: 1.112
-      BaseM: 0.936
-      TopM: 3.16
+      PlanWestM: -2.994
+      PlanEastM: 3.226
+      PlanNorthM: -1.185
+      PlanSouthM: 1.459
+      BaseM: 1.247
+      TopM: 4.852
       WalkUnder: 0
   States:
   - State: bare
@@ -291,7 +291,7 @@ MonoBehaviour:
   SnowWindShare: 0.5
   PaleBark: 0
   Broadleaf: 1
-  RigSha256: 405bf5d11e799216ad04941f4acd554b3eb9a8343bff7365e792fdced636ea5f
+  RigSha256: e52e95bc147cda6cd7574b5e73b89a6831e0b3b9078122892ea43d067f74c144
   RampMaterials:
   - none
   - folA

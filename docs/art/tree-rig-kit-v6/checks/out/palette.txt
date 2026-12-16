@@ -1186,5 +1186,5 @@ ok    AppleTree fall fruit tone tm2
 ok    AppleTree fall fruit tone e9
 ok    AppleTree fall fruit tone e8
 ok    AppleTree fall fruit tone e8
-ok    3111371 albedo pixels over every species, stage, shape, state and variant: 0 off the palette or not binary alpha
+ok    3325399 albedo pixels over every species, stage, shape, state and variant: 0 off the palette or not binary alpha
 ok    tones used: 34 (7 from the 22-colour master ramp, 27 tree extension: t0 sp2 sp3 bk2 bk3 mp2 mp3 e5 e6 e7 tm3 e8 tm2 e9 bs3 wp2 wp3 cb2 cb3 pg1 pa2 pb3 or1 or2 pa3 bl1 bl2)

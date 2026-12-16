@@ -347,14 +347,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             long rig = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages));
             long bytes = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, withShadow: true));
             long lean = defs.Sum(d => TreeKit6Catalog.TextureBytes(d, TreeKit6Catalog.BakeStages, lean: true, withShadow: true));
-            // the apple adds 4.96 MB, 5.25 with its shadow caster (744 x 98 a shape, four shapes, a 28 x 7 ramp table)
-            Assert.AreEqual(116.00, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
-            Assert.AreEqual(122.82, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
-            Assert.AreEqual(95.53, lean / 1e6, 0.02);
+            // the apple adds 8.90 MB, 9.42 with its shadow caster (948 x 138 a shape, four shapes, a 28 x 7 ramp table)
+            Assert.AreEqual(119.94, rig / 1e6, 0.01);     // the rig's five channels, measured off the baked sheets
+            Assert.AreEqual(126.99, bytes / 1e6, 0.02);   // and the shadow caster, one byte a texel
+            Assert.AreEqual(98.77, lean / 1e6, 0.02);
             // as the game holds them: colour Alpha8, normal (snow in its alpha) and form RGBA32, shadow Alpha8 (10 B)
             long imported = defs.Sum(d => TreeKit6Catalog.ImportedBytes(d, TreeKit6Catalog.BakeStages));
-            Assert.AreEqual(68.24, imported / 1e6, 0.02);
-            // the ten that replace a pass-4 tree are under what today's planted trees bind; the apple (2.92 MB) has no
+            Assert.AreEqual(70.55, imported / 1e6, 0.02);
+            // the ten that replace a pass-4 tree are under what today's planted trees bind; the apple (5.23 MB) has no
             // pass-4 tree to replace, it is a new one
             long replacing = defs.Where(d => Directory.GetFiles(Path.Combine(Directory.GetParent(Application.dataPath).FullName, TreeKitCatalog.TreesRoot),
                                                                 d.SpeciesKey + "_mature_*.png").Length > 0)

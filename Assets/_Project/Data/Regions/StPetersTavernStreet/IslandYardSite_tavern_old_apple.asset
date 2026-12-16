@@ -16,9 +16,9 @@ MonoBehaviour:
   RegionId: region.st_peters
   SceneName: old_apple
   Prefab: {fileID: 4855807958927267566, guid: ae075a1f1fd19334297f1b19853ff14c, type: 3}
-  Position: {x: -27.2, y: -2.7}
+  Position: {x: -27.6, y: -2.7}
   Why: 'An old dooryard apple on the meadow south of the road, opposite Basil''s
     house: the pass-6 tree (its open, crooked variant), in blossom, leaf, fruit and
-    autumn at their dates. It replaces the street kit''s apple, 0.8 m further west,
-    so its crown clears the upturned dory; its midday shadow stays on the grass short
-    of the road, north of the marsh''s reeds.'
+    autumn at their dates. It replaces the street kit''s apple, 1.2 m further west,
+    so its wide crown clears the upturned dory; its midday shadow reaches the road''s
+    south edge; its trunk stands on the grass north of the marsh''s reeds.'
