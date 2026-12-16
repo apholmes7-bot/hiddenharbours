@@ -30,10 +30,11 @@ namespace HiddenHarbours.Tests.EditMode
             LoadAll<RegionDef>().Where(r => r.HousesForSale > 0).ToDictionary(r => r.Id, r => r.HousesForSale);
 
         /// <summary>St Peters buildings that are plot-critical and must never be sold: the school,
-        /// Junior and Basil's sage cottage, and the white farmhouse (the likely farm homestead).
-        /// Ginny's cottage, the store and the post office are not StPetersVillage sites at all, so the
-        /// site-key check below already keeps them out.</summary>
-        private static readonly string[] ProtectedStPetersSites = { "school", "sageCottage", "whiteFarmhouse" };
+        /// Junior's sage cottage, the white farmhouse (the likely farm homestead), and Basil's own house on the
+        /// tavern street (2026-12-15). Ginny's cottage, the store and the post office are not StPetersVillage sites
+        /// at all, so the site-key check below already keeps them out.</summary>
+        private static readonly string[] ProtectedStPetersSites =
+            { "school", "sageCottage", "whiteFarmhouse", HiddenHarbours.App.Editor.StPetersBasilHouse.Name };
 
         private static List<T> LoadAll<T>() where T : Object
         {

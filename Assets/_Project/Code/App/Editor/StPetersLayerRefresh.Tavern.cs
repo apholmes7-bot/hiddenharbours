@@ -295,10 +295,11 @@ namespace HiddenHarbours.App.Editor
             // The junction's via start is where the OTHER nodes' bends end, as the lane table's own builder counts
             // it (StPetersRoutines.BuildLaneTable), and never the count of lines under _via: the landing step's
             // rewrite leaves a stale tail line there that no node points at, and counting it put this node one
-            // past the builder, so the landing step always had one edit left.
+            // past the builder, so the landing step always had one edit left. Only the nodes BEFORE it count, as the
+            // builder adds them in order: a node appended after it (Basil's door yard, 2026-12-15) owns a later slice.
             int viaTotal = 0;
             for (int i = 0; i < names.Count; i++)
-                if (i != at) viaTotal = Math.Max(viaTotal, viaStart[i] + viaCount[i]);
+                if (at < 0 || i < at) viaTotal = Math.Max(viaTotal, viaStart[i] + viaCount[i]);
             string l = lanes.Text;
             if (at < 0)
             {

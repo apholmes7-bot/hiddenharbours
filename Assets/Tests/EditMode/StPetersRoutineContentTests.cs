@@ -624,7 +624,7 @@ namespace HiddenHarbours.Tests.EditMode
                 StPetersRoutines.StationHomeSaltbox, StPetersRoutines.StationHomeFarmhouse,
                 StPetersRoutines.StationHomeSageA, StPetersRoutines.StationHomeSageB,
                 StPetersRoutines.StationHomeStore, StPetersRoutines.StationSchoolDesk,
-                StPetersRoutines.StationPostOfficeCounter,
+                StPetersRoutines.StationPostOfficeCounter, StPetersRoutines.StationHomeBasil,
             }, System.StringComparer.Ordinal);
 
             float secondsPerGameHour = GameConfig.DefaultSecondsPerDay / RoutineSchedule.HoursPerDay;

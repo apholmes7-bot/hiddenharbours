@@ -36,6 +36,12 @@ namespace HiddenHarbours.App.Editor
         {
             public string Path, Guid;
             public long GameObject, Transform;
+
+            /// <summary>The root's <see cref="BuildingInterior"/> and its script reference as the prefab file writes it,
+            /// for a piece with a room inside (0 and null otherwise). A step that stands rooms gives the instance a
+            /// stripped copy of it, so the island's routine stations can point at the room.</summary>
+            public long Interior;
+            public string InteriorScript;
         }
 
         /// <summary>One piece to stand: its scene name, its prefab and where.</summary>
@@ -55,7 +61,8 @@ namespace HiddenHarbours.App.Editor
         /// way (the island yard itself, the keel-up dory): the root, its transform, and an instance and a stripped
         /// transform per piece, with ids derived from the root's name and each piece's, so a re-run edits in place.
         /// </summary>
-        public static LayerPatch PrefabPieces(SceneYaml scene, IReadOnlyList<YardPiece> pieces, string step, string rootName)
+        public static LayerPatch PrefabPieces(SceneYaml scene, IReadOnlyList<YardPiece> pieces, string step, string rootName,
+                                              bool standRooms = false)
         {
             if (pieces == null || pieces.Count == 0) throw new Refusal($"{step}: no pieces to place.");
             var root = scene.Docs.Any(d => d.ClassId == GameObjectClass && !d.Stripped && d.Field("m_Name") == rootName)
@@ -75,6 +82,9 @@ namespace HiddenHarbours.App.Editor
                 children.Add(tr);
                 wanted.Add(Want(YardInstanceYaml(pi, rootTr, p), p.Name, "PrefabInstance"));
                 wanted.Add(Want(YardStrippedYaml(tr, pi, p.Prefab), p.Name, "Transform (stripped)"));
+                if (standRooms && p.Prefab.Interior != 0)
+                    wanted.Add(Want(YardStrippedInteriorYaml(Next(p.Name, "BuildingInterior"), pi, p.Prefab), p.Name,
+                                    "BuildingInterior (stripped)"));
             }
             wanted.Add(Want(GameObjectYaml(rootGo, rootName, new[] { rootTr }), rootName, "GameObject"));
             wanted.Add(Want(TransformYaml(rootTr, rootGo, Vector2.zero, children, 0), rootName, "Transform"));
@@ -144,13 +154,35 @@ namespace HiddenHarbours.App.Editor
             $"  m_PrefabInstance: {{fileID: {Id(instance)}}}",
             "  m_PrefabAsset: {fileID: 0}");
 
+        /// <summary>A room's stripped <see cref="BuildingInterior"/>, the doc a routine station's <c>Interior</c> points at.</summary>
+        static string YardStrippedInteriorYaml(long id, long instance, PrefabRoot prefab) => string.Join("\n",
+            $"--- !u!{Int(MonoBehaviourClass)} &{Id(id)} stripped",
+            "MonoBehaviour:",
+            $"  m_CorrespondingSourceObject: {{fileID: {Id(prefab.Interior)}, guid: {prefab.Guid}, type: 3}}",
+            $"  m_PrefabInstance: {{fileID: {Id(instance)}}}",
+            "  m_PrefabAsset: {fileID: 0}",
+            "  m_GameObject: {fileID: 0}",
+            "  m_Enabled: 1",
+            "  m_EditorHideFlags: 0",
+            "  m_Script: " + prefab.InteriorScript,
+            "  m_Name: ",
+            "  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.BuildingInterior");
+
         /// <summary>A prefab file's root: the one GameObject whose Transform has no father.</summary>
         public static PrefabRoot ReadPrefabRoot(string path, string guid, string text)
         {
             SceneYaml prefab = SceneYaml.Parse(text);
             var roots = prefab.Docs.Where(d => d.ClassId == TransformClass && !d.Stripped && d.FieldRef("m_Father") == 0).ToList();
             if (roots.Count != 1) throw new Refusal($"{IslandYardStep}: {path} has {roots.Count} root transforms.");
-            return new PrefabRoot { Path = path, Guid = guid, GameObject = roots[0].FieldRef("m_GameObject"), Transform = roots[0].FileId };
+            long rootGo = roots[0].FieldRef("m_GameObject");
+            Doc interior = prefab.Docs.FirstOrDefault(d => d.ClassId == MonoBehaviourClass && !d.Stripped &&
+                                                          d.FieldRef("m_GameObject") == rootGo &&
+                                                          d.IsScript("HiddenHarbours.World.BuildingInterior"));
+            return new PrefabRoot
+            {
+                Path = path, Guid = guid, GameObject = rootGo, Transform = roots[0].FileId,
+                Interior = interior?.FileId ?? 0, InteriorScript = interior?.Field("m_Script"),
+            };
         }
 
         /// <summary>St Peters' placed island-yard pieces: in this region, with a prefab, ordinal id order.</summary>

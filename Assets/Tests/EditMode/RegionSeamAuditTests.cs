@@ -457,6 +457,9 @@ namespace HiddenHarbours.Tests.EditMode
             // footprint collider), the cedar (a tree: sprite, sorter, trunk anchor, reflection, shadow), four yard props
             // (a sprite and a YSortSprite) and the washroom kit's outhouse (a seat, its door art and a collider): no
             // nested prefab and no travel component. Re-counted: 43.
+            // Its stage 2 adds three: Basil's house (the white gable's shell with its rooms, walls and his bed stood
+            // under it: a BuildingInterior, sprites, YSort and wall colliders, like the light keepers' house), an anchor
+            // and sawhorses (a sprite and a YSortSprite): no nested prefab and no travel component. Re-counted: 46.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -477,6 +480,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_anchor.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_house.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_sawhorses.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_menu_board.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_loft.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_corner.prefab",

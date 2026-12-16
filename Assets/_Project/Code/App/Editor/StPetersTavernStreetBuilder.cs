@@ -48,7 +48,7 @@ namespace HiddenHarbours.App.Editor
         public const string RegionId = "region.st_peters";
         public const int VillageFacings = 8;
 
-        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp }
+        public enum PieceKind { Outbuilding, Privy, Boat, Tree, YardProp, DecorProp, House }
 
         /// <summary>One piece: its scene name, site id, where it stands, why, and what it is made from.</summary>
         public sealed class Piece
@@ -67,7 +67,7 @@ namespace HiddenHarbours.App.Editor
 
             public string PrefabPath => ExistingPrefab ?? $"{PrefabFolder}/TavernStreet_{Name}.prefab";
             public string SitePath => $"{StPetersLayerRefresh.TavernStreetFolder}/IslandYardSite_tavern_{Name}.asset";
-            public bool IsBuilding => Kind == PieceKind.Outbuilding || Kind == PieceKind.Privy;
+            public bool IsBuilding => Kind == PieceKind.Outbuilding || Kind == PieceKind.Privy || Kind == PieceKind.House;
         }
 
         /// <summary>The stage-1 pieces. Spots are the tavern-quarter study's (2026-12-15) except where noted.</summary>
@@ -109,6 +109,17 @@ namespace HiddenHarbours.App.Editor
             new Piece { Name = "menu_board", SiteId = "yardsite.st_peters_tavern_menu_board", Kind = PieceKind.DecorProp,
                 Key = "chalkSign", Cell = 4, At = new Vector2(-9.9f, 5.35f),
                 Why = "The tavern's chalk board, against the front wall west of the door." },
+            new Piece { Name = StPetersBasilHouse.Name, SiteId = "yardsite.st_peters_tavern_basil_house", Kind = PieceKind.House,
+                Key = StPetersBasilHouse.ShellKey, At = StPetersBasilHouse.Site, PlanId = "building.stp_basil_house",
+                Why = "Stage 2 (owner 2026-12-15): Basil Samson's own house, on the ground stage 1 kept for it between the " +
+                      "net loft and the woodshed, its door to the road. The white gable's shell and rooms; he moved out of " +
+                      "the sage cottage, which Junior keeps." },
+            new Piece { Name = "basil_anchor", SiteId = "yardsite.st_peters_tavern_basil_anchor", Kind = PieceKind.YardProp,
+                Key = "anchorSet", Cell = 4, At = new Vector2(-26.2f, 5.2f),
+                Why = "A boat man's front yard: an old anchor set in the grass west of Basil's walk." },
+            new Piece { Name = "basil_sawhorses", SiteId = "yardsite.st_peters_tavern_basil_sawhorses", Kind = PieceKind.YardProp,
+                Key = "sawhorses", Cell = 4, At = new Vector2(-21.9f, 5.0f),
+                Why = "Sawhorses east of Basil's walk, where he trims a plank for a dory he is mending." },
             new Piece { Name = "woodpile", SiteId = "yardsite.st_peters_tavern_woodpile", Kind = PieceKind.DecorProp,
                 Key = "woodStack", Cell = 4, At = new Vector2(-19f, 5.75f),
                 Why = "Split wood stacked against the woodshed's front wall. Moved from the study's (-14.4, 9.4), which " +
@@ -214,6 +225,8 @@ namespace HiddenHarbours.App.Editor
                     poly.SetPath(0, FootprintScreen(p.Key, p.Cell));
                     return go;
                 }
+                case PieceKind.House:
+                    return StPetersBasilHouse.Build(name);
                 case PieceKind.Tree:
                 {
                     var placement = AcadianTreeCatalog.Scan().FirstOrDefault(x => x.Species == p.Key);

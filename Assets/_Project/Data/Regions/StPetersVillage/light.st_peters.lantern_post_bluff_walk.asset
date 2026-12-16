@@ -19,6 +19,6 @@ MonoBehaviour:
   KitPiece: "lanternPost"
   Position: {x: -16.08, y: 26.714264}
   Preset: "HungLantern"
-  LitBy: "lit at dusk by Junior or Basil, whoever is home first"
+  LitBy: "lit at dusk by Junior on his way home"
   Reach: 3.6
   CastsShadow: 1

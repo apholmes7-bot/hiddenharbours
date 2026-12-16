@@ -407,6 +407,12 @@ namespace HiddenHarbours.App.Editor
             int nTavern = Add(LaneTavern, StPetersTavern.Dooryard, nGreen, TavernBends(road, doorAlong));
             parents[nFlats] = nTavern;
 
+            // --- Basil's house on the tavern street (stage 2, 2026-12-15), appended last so every older index
+            //     stands: off the tavern's door yard, down to the road in front of his door and along it, the way
+            //     the flats lane comes (his door is between the tavern and the flats).
+            Vector2 basilYard = StPetersBasilHouse.Dooryard;
+            Add(LaneBasilHouse, basilYard, nTavern, FlatsBends(road, basilYard, doorAlong));
+
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
@@ -681,9 +687,12 @@ namespace HiddenHarbours.App.Editor
                    "the farmhouse hall — the biggest floor on the island, and the only one that seats four");
             Indoor(StationHomeSageA, "sageCottage", -HousemateStrideMetres, LaneSageCottage,
                    "the fisherman's cottage, one side of the doorway lane — Junior's");
+            // Basil's until 2026-12-15, when he moved to his own house on the tavern street (StationHomeBasil). The
+            // station is kept, words and all: ids are append-only, and nobody's routine sends anyone here now.
             Indoor(StationHomeSageB, "sageCottage", HousemateStrideMetres, LaneSageCottage,
                    "the same cottage, the other side — Basil's. Two men of the water under one roof, and " +
                    "two people leaving one door at dawn is a thing you can watch happen");
+            Indoor(StationHomeBasil, StPetersBasilHouse.Name, 0f, LaneBasilHouse, StPetersBasilHouse.HomeWhy);
             Indoor(StationHomeStore, "generalStore", 0f, LaneStore,
                    "the store's own floor — the storekeeper lives over her shop, which is why the shop is " +
                    "dark at night by the same data that draws her asleep");
@@ -1046,6 +1055,10 @@ namespace HiddenHarbours.App.Editor
         /// from <see cref="StPetersTavern.Site"/>, so moving the tavern moves it.</summary>
         public const string LaneTavern = "lane_tavern";
 
+        /// <summary>A stride in front of Basil's door on the tavern street (2026-12-15), off the tavern's door yard.
+        /// Derived from <see cref="StPetersBasilHouse.Site"/>, so moving the house moves it.</summary>
+        public const string LaneBasilHouse = "yard_basil_house";
+
         // Stations.
         const string P = "station.st_peters.";
         public const string StationGreenA = P + "green_a";
@@ -1089,6 +1102,9 @@ namespace HiddenHarbours.App.Editor
         public const string StationHomeSageA = P + "home_sage_a";
         public const string StationHomeSageB = P + "home_sage_b";
         public const string StationHomeStore = P + "home_store";
+
+        /// <summary>Basil's home, inside his own house on the tavern street (2026-12-15).</summary>
+        public const string StationHomeBasil = P + "home_basil";
 
         // The tavern's six seats (owner, 2026-12-03): three stools at the bar, three places at the tables.
         public const string StationTavernBarA = P + "tavern_bar_a";
@@ -1180,6 +1196,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
             StationTavernStove, StationTavernStage,
             StationFlatsDig,
+            StationHomeBasil,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
@@ -1188,6 +1205,7 @@ namespace HiddenHarbours.App.Editor
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
             LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
+            LaneBasilHouse,
         };
 
         // =====================================================================================

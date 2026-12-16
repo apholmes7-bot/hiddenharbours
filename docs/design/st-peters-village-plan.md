@@ -3,7 +3,7 @@
 > - **Status:** PLAN, for the owner's ruling. Session 1 of the village redesign arc. Docs only: no code, no asset, no scene.
 > - **Lane:** world-content, with art-pipeline. Charter: `seat/HANDOFF-2026-09-25-st-peters-village-redesign.md`.
 > - **Pillars:**
->   - **P3 Living Working Coast:** a village you can read from its street: a school, a store, a post office, six homes, a square to gather in, a garden, and a flake yard where the cannery's hands turn the fish.
+>   - **P3 Living Working Coast:** a village you can read from its street: a school, a store, a post office, seven homes (six until 2026-12-15), a square to gather in, a garden, and a flake yard where the cannery's hands turn the fish.
 >   - **P2 Dory to Dynasty:** the island's work has somewhere to live: the cannery's four hands get homes on the island (settlement-population Q8).
 >   - **P5 Cozy but with Teeth:** at dusk the village lights itself a lantern at a time, by the hands of the people who live there. There is still no pole and no wire.
 > - **Siblings:** `docs/design/st-peters-terrain-pass-9.md` · `docs/design/municipal-infrastructure.md` · `docs/design/settlement-population.md` · `docs/design/lighting-and-daynight.md` · `docs/design/world-and-regions.md` · ADRs 0003, 0004, 0016, 0019.
@@ -23,13 +23,15 @@
 - **The square** lies between the street and the green, round the hearth, which stays the middle of the village. It has log benches by the fire pit, a notice board, two benches, flower beds and two young maples. The school, the store and the post office face it from across the street. Rose's red saltbox faces it from the east, across the East Walk. Those are the houses round the square.
 - **The west garden** is the square's other half: four garden beds, two benches, a water butt and a potting bench, on public ground.
 - **Breaking the grid.** Two homes do not face the street. Rose's red saltbox and Eileen's white farmhouse each sit down a walk of their own, on the island's two largest lots (17.6 × 27.5 m and 14.4 × 23.5 m), facing west. The fronts step back by 0 to 1.7 m, the lots run from 8 to 18 m across, and every home has its own kind of fence.
-- **Nearer the shore.** The sage cottage (Junior and Basil) moves up to the Shore Walk above the harbour shore, and a new house, the harbour gable, stands at the head of the Bluff Path.
+- **Nearer the shore.** The sage cottage (Junior and Basil; Junior alone since 2026-12-15) moves up to the Shore Walk above the harbour shore, and a new house, the harbour gable, stands at the head of the Bluff Path.
 - **Closer together.** The store, the post office and the new cream saltbox stand shoulder to shoulder, their yards 1 m apart. The white gable and the farmhouse have room round them.
 - **Six homes.** Three are today's (the red saltbox, the white farmhouse and the sage cottage). Three are new, all clapboard:
   - the cream saltbox and the harbour gable, with two of the cannery's four hands in each. This answers Q8: they live on the island;
   - the white gable, for a family. Its two children need your ruling that children exist (Q6).
 
   Marguerite still lives over the store, and Ginny's plot does not change.
+
+  **Seven homes (2026-12-15).** Basil Samson moved out of the sage cottage into a house of his own on the tavern street, stage 2 of the street (§16). Junior keeps the sage cottage.
 - **Doors.** 7 of the 9 doors face south, and the camera sees them. Rose's and Eileen's face west onto their walks. Today's art shows those two doors side-on, so each is marked by a doorstep lantern and a gate. Claude Design's Job 1 can give them a side entry that turns the house's best face to the camera (asked in §10).
 - **Yards.** One per home, each with its own fence (pickets, post and rail, wire or stone), its gate on the home's path, and dressing that says whose it is. No fence crosses a path.
 - **Paths.** A path goes to every door. Green Row is the street (4 m of dirt); the rest are 1.5 m footpaths. The villagers walk a tree of them, as the game's rule requires. Five links that a routine might like would make a loop, so they stay the player's (decision 2).
@@ -191,7 +193,7 @@
 | `white_gable` | HouseIso · new: white_gable | (53, 35.2) | S (4) · (53, 32.48) | seen | Green Row · (53, 28.3) | new | a family with two school-age children (the school gets its pupils) |
 | `red_saltbox` | HouseIso · Buildings.json redSaltbox | (22.56, 19.6) | W (6) · (18.22, 19.6) | edge-on | East Walk · (13.25, 20.3) | 11.8 from (25, 8) | Rose |
 | `white_farmhouse` | HouseIso · Buildings.json whiteFarmhouse | (43.43, 18.9) | W (6) · (38.46, 18.9) | edge-on | Farm Walk · (34, 18.9) | 23.5 from (21, 26) | Eileen |
-| `sage_cottage` | HouseIso · Buildings.json sageCottage | (-21.5, 41.64) | S (4) · (-21.5, 39.05) | seen | Shore Walk · (-21.5, 34.5) | 69.2 from (10, -20) | Junior and Basil (housemates) |
+| `sage_cottage` | HouseIso · Buildings.json sageCottage | (-21.5, 41.64) | S (4) · (-21.5, 39.05) | seen | Shore Walk · (-21.5, 34.5) | 69.2 from (10, -20) | Junior (Basil's too until 2026-12-15) |
 | `harbour_gable` | HouseIso · new: harbour_gable | (-6.25, 46.12) | S (4) · (-6.25, 43.47) | seen | Bluff Path · (-6.25, 41.1) | new | the other two cannery hands (Q8) |
 
 **Facings:**
@@ -346,7 +348,7 @@ Every piece is from today's kits: the yard kit's fire pit, benches, island beds,
 | lanternPost | (3.92, 8.3) | green | hurricane lantern (lanternPost) | lit at dusk by whoever is last up from the slip |
 | lanternPost | (32.58, 26.52) | farm_walk | hurricane lantern (lanternPost) | lit at dusk by Eileen, home from the school |
 | lanternPost | (42.42, 30.09) | barren_gap | hurricane lantern (lanternPost) | lit at dusk by the cannery hands at the cream saltbox |
-| lanternPost | (-16.08, 26.52) | bluff_walk | hurricane lantern (lanternPost) | lit at dusk by Junior or Basil, whoever is home first |
+| lanternPost | (-16.08, 26.52) | bluff_walk | hurricane lantern (lanternPost) | lit at dusk by Junior on his way home (Basil until 2026-12-15) |
 | firePit | (0, 14) | square | wood (the hearth ring) | a hall night or a warm evening only |
 | batteryShedLight | (-17.9, 44.9) | sage_cottage | battery set (a shed light) | a gear night |
 
@@ -356,7 +358,7 @@ Every piece is from today's kits: the yard kit's fire pit, benches, island beds,
   - whoever is last up from the slip, at the green, where the two roads come in;
   - Eileen, home from the school, at the Farm Walk's head;
   - the cannery hands, at the Barren Gap;
-  - Junior or Basil, whoever is home first, at the foot of the Bluff Walk.
+  - Junior, on his way home, at the foot of the Bluff Walk (Basil lives on the tavern street since 2026-12-15).
 
   The ruling gives the hurricane lantern on a `lanternPost` to "working after dark in a dooryard" (`:358`), and one lantern to the slip head, "lit by whoever is last off the water" (`:359`). The slip head keeps its own lantern, outside the village. These five posts read "dooryard" as the village's shared ground as well as a household's; that reading is yours to confirm (decision 3).
 - **The fire pit.** A wood fire in the hearth ring, on a hall night or a warm evening only.
@@ -812,6 +814,21 @@ The owner chose option 3 of the tavern-quarter study, a street west of the taver
 | woodpile | before the woodshed | wharf decor | moved off the privy's door |
 
 The sheds have no inside, so they have nothing to press, and they cast no shadow, like the tavern, the houses and the fuel shed. Kept clear: the strip north of the tavern (x -13.27 to -1.23, y 11.53 to 14.1), the white gable house's ground (6.84 x 5.44 m at (-24, 8.6)), every lane, the painted road, the stations, the tavern's door, the start and the mailbox (`StPetersTavernStreetTests`).
+
+## 16. The tavern street, stage 2: Basil's house (2026-12-15)
+
+Stage 2 is one house on the south road for Basil Samson, the boat man, on the ground stage 1 kept for it. It is the village's seventh home; the canon's house count (`docs/vision-and-pillars.md`) says seven from this date. Like stage 1 it is not part of this plan's package grid: no lot, yard or walk Def. The plan lists the building (`building.stp_basil_house`) so the house list is whole.
+
+| piece | where | made from | notes |
+|---|---|---|---|
+| Basil's house | (-24, 8.6), door south to the road | the white gable's village sheet at its south-door facing, and the white gable's two rooms stood under it (`StPetersBasilHouse`) | his bed on the ground floor (plan key `basilHouse`); the painted kitchen is his kitchen; the upper room is the white gable's, with no stair stood, as in every white gable |
+| an anchor | (-26.2, 5.2) | yard kit `anchorSet` | west of his walk |
+| sawhorses | (-21.9, 5.0) | yard kit `sawhorses` | east of his walk |
+
+- **Why the white gable.** The plot is 7.87 m wide between the net loft and the woodshed. The harbour gable's 8.26 m does not fit. The red saltbox is the house the player can buy. The white gable's and the cream saltbox's 6.84 x 5.44 m footprint is the plot. The white gable's twin stands 77 m away at the east end of Green Row, in no frame with the tavern street; the cream saltbox stands in the store's frame. Here it has no pickets and none of the family's toys: a boat man's anchor and sawhorses, between a net loft and a woodshed.
+- **Basil's day.** His home station is `station.st_peters.home_basil`, just inside his door. His junction `yard_basil_house` hangs off the tavern's door yard and runs down to the road in front of his door and along it, as the flats lane does. Only his 23:00 block changes: home is now about 17 m from the tavern's door yard instead of about 220 m. `home_sage_b` stays in the station table (ids are append-only), unused. Junior keeps `home_sage_a`.
+- **The step.** The tavern street step stands the house as one prefab instance with a stripped copy of its room, and appends his home row and his junction to the routine tables (`BasilHouseRoutines`). The plant field is closed over the house, its walk to the road, the anchor and the sawhorses.
+- **Not done.** No bathroom: the white gable's rooms paint none, every ground-floor corner holds painted furniture, and its upper storey has no stair stood. No doorstep lantern Def. The walk to the road is the road's own dirt and the meadow, not a painted footpath (paths are painted by the terrain-plan bake).
 
 ## Appendix A. The prototype's checks
 

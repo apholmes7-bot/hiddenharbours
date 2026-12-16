@@ -38,7 +38,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const float TourBudgetSeconds = 120f; // simulated time; one load leaves headroom below 3 minutes
         const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
-        enum Gap { BareShop, EmptyHomeWithDeadUpper }
+        enum Gap { BareShop, EmptyHomeWithDeadUpper, FurnishedHomeWithDeadUpper }
 
         // Exceptions ONLY, never the discovery list. Change/remove one row when its audit slice lands.
         static readonly Dictionary<string, Gap> KnownGaps = new Dictionary<string, Gap>
@@ -46,6 +46,9 @@ namespace HiddenHarbours.Tests.PlayMode
             { "creamSaltbox", Gap.EmptyHomeWithDeadUpper }, // Audit slice 2: no furniture or stairs on either floor.
             { "harbourGable", Gap.EmptyHomeWithDeadUpper }, // Audit slice 2: no furniture or stairs on either floor.
             { "whiteGable", Gap.EmptyHomeWithDeadUpper },   // Audit slice 2: no furniture or stairs on either floor.
+            // Basil's house (the tavern street, 2026-12-15): the white gable's rooms with his bed on the ground floor; its
+            // upper storey is the white gable's, with no stair stood, as in every white gable (audit slice 2).
+            { "basil_house", Gap.FurnishedHomeWithDeadUpper },
             { "generalStore", Gap.BareShop },             // Audit slice 7: fixtures still stand outside the shop.
             { "postOffice", Gap.BareShop },               // Audit slice 7: no indoor fixtures have been placed.
         };
@@ -344,10 +347,13 @@ namespace HiddenHarbours.Tests.PlayMode
             if (KnownGaps.TryGetValue(building.name, out Gap gap))
             {
                 Assert.That(gapsSeen.Add(building.name), Is.True, "A known gap identifies one building only");
-                AssertEmpty(Read<Transform>(building, "_props"), building.name + " audit slice " + (gap == Gap.BareShop ? "7" : "2"));
+                bool deadUpper = gap == Gap.EmptyHomeWithDeadUpper || gap == Gap.FurnishedHomeWithDeadUpper;
+                if (gap == Gap.FurnishedHomeWithDeadUpper)
+                    Assert.That(Read<Transform>(building, "_props").childCount, Is.GreaterThan(0), building.name + " is furnished");
+                else AssertEmpty(Read<Transform>(building, "_props"), building.name + " audit slice " + (gap == Gap.BareShop ? "7" : "2"));
                 Assert.That(stairs, Is.Empty, building.name + " has no usable stair today (audit slice 2/7)");
-                Assert.That(building.HasUpperLevel, Is.EqualTo(gap == Gap.EmptyHomeWithDeadUpper), building.name);
-                if (gap == Gap.EmptyHomeWithDeadUpper)
+                Assert.That(building.HasUpperLevel, Is.EqualTo(deadUpper), building.name);
+                if (deadUpper)
                 {
                     AssertEmpty(Read<Transform>(building, "_upperProps"), building.name + " empty upper floor (audit slice 2)");
                     Assert.That(Read<SpriteRenderer>(building, "_upperRoom").sprite, Is.Not.Null);

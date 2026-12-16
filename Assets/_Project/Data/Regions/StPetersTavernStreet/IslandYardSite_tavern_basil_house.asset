@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_basil_house
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_basil_house
+  RegionId: region.st_peters
+  SceneName: basil_house
+  Prefab: {fileID: 9191677948970768806, guid: 129f45e8952de6246a4652d37057b8f8, type: 3}
+  Position: {x: -24, y: 8.6}
+  Why: 'Stage 2 (owner 2026-12-15): Basil Samson''s own house, on the ground stage
+    1 kept for it between the net loft and the woodshed, its door to the road. The
+    white gable''s shell and rooms; he moved out of the sage cottage, which Junior
+    keeps.'
