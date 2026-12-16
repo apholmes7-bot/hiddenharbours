@@ -433,8 +433,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var definition = Definition(); Assert.IsNotNull(definition);
             // 9024 less the four the keeper's garden walk and beds took off (plant.stp_ne_light_266, _287, _288, _295),
-            // less the 26 inside the light station keepers' house and tower clearance zones (removed with the owner's yes).
-            Assert.AreEqual(8994, definition.Authored.Length);
+            // less the 26 inside the light station keepers' house and tower clearance zones (removed with the owner's yes),
+            // less the 27 in the worn patch round Junior and his barrel at the head of the flats (StPetersFlatsHeadClearance).
+            Assert.AreEqual(8967, definition.Authored.Length);
             var ids = new HashSet<string>();
             foreach (var site in definition.Authored)
             {

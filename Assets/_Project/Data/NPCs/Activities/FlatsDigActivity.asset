@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba83372c5a66429eabebd666eff6f3e2, type: 3}
+  m_Name: FlatsDigActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcStandingActivityDef
+  Id: npc_activity.flats_dig
+  Rotation:
+    TurnSeconds: 9
+    Clips:
+    - StateKey: dig
+      Weight: 1
+      HeldProp: {fileID: 11400000, guid: 0c552481041f20f47b91f48ad16a4023, type: 2}
+  TurnDegrees: 0
+  StepMetres: 0

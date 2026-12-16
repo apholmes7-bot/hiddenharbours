@@ -22,17 +22,19 @@ MonoBehaviour:
     Why: "out early \u2014 through the same door Basil left by an hour before him,
       and Basil is still a speck away up the island when he does it"
   - StartHour: 6.5
-    StationId: station.st_peters.flats_head
+    StationId: station.st_peters.flats_dig
     Activity: 1
     Why: west on the painted dirt to the head of the flats, and digs
+    Doing: {fileID: 11400000, guid: f576a64d5cda43dca1a27681ee620fb7, type: 2}
   - StartHour: 12
     StationId: station.st_peters.store_customer_b
     Activity: 2
     Why: "the long walk in for his dinner \u2014 the middle slot at the counter"
   - StartHour: 14.5
-    StationId: station.st_peters.flats_head
+    StationId: station.st_peters.flats_dig
     Activity: 1
     Why: back out west for the afternoon tide
+    Doing: {fileID: 11400000, guid: f576a64d5cda43dca1a27681ee620fb7, type: 2}
   - StartHour: 18.5
     StationId: station.st_peters.green_d
     Activity: 3
@@ -122,13 +124,14 @@ MonoBehaviour:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
     - StartHour: 14.5
-      StationId: station.st_peters.flats_head
+      StationId: station.st_peters.flats_dig
       Activity: 1
       Why: back out west for the afternoon tide, as any day
       Uninterruptible: 0
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 11400000, guid: f576a64d5cda43dca1a27681ee620fb7, type: 2}
     - StartHour: 18.5
       StationId: station.st_peters.green_d
       Activity: 3

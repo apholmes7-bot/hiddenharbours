@@ -87,7 +87,7 @@ MonoBehaviour:
   - Name: "ginnyMark"
     Position: {x: 4.0, y: 11.0}
   - Name: "nedLetter"
-    Position: {x: -2.0, y: 10.5}
+    Position: {x: 2.5, y: 5.1}
   Footprints:
   - Id: "footprint.st_peters.school"
     LocalBounds: {x: -3.18, y: -2.453, z: 3.18, w: 2.452}
@@ -1717,11 +1717,11 @@ MonoBehaviour:
     Reason: "Ginny's village mark (4, 11), unchanged"
   - Node: "flats_head"
     Parent: "green"
-    Position: {x: -55.0, y: 2.5}
+    Position: {x: -57.917, y: -0.095}
     Via:
     - {x: -12.867, y: 1.55}
     - {x: -29.139, y: 2.158}
-    Reason: "unchanged, with its bends (bar road)"
+    Reason: "the bar head on the road, where it meets the sand (2026-12-15); Junior's spot hangs off it as station flats_dig, with its bends (bar road)"
   - Node: "slip_head"
     Parent: "green"
     Position: {x: 190.0, y: 0.0}

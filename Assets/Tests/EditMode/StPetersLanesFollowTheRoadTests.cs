@@ -95,7 +95,8 @@ namespace HiddenHarbours.Tests.EditMode
                 if (along > doorAlong + 0.05f && along < flatsAlong - 0.05f) expected.Add(walk[k]);
             }
             expected.Reverse();
-            Vector2[] interior = edge.Skip(2).Take(edge.Length - 4).ToArray();
+            // [the bar head (on the road: no foot of its own), ...road bends..., the road in front of the door, door yard]
+            Vector2[] interior = edge.Skip(1).Take(edge.Length - 3).ToArray();
             Assert.That(interior.Length, Is.EqualTo(expected.Count), "the flats edge should carry every road bend between its two feet");
             for (int k = 0; k < expected.Count; k++)
                 Assert.That(Vector2.Distance(interior[k], expected[k]), Is.LessThan(1e-3f), $"bend {k}");
@@ -126,12 +127,12 @@ namespace HiddenHarbours.Tests.EditMode
             float half = road.Width * 0.5f;
             StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
 
-            // flats: [flats spot, its foot on the road, ...road..., the road in front of the door, door yard]
+            // flats: [the bar head, on the road, ...road..., the road in front of the door, door yard]
             Vector2[] flats = Edge(t, StPetersRoutines.LaneFlatsHead);
             // tavern: [door yard, the road in front of the door, ...front pass..., green]
             Vector2[] tavern = Edge(t, StPetersRoutines.LaneTavern);
             float worst = 0f;
-            foreach (var (name, line, from, to) in new[] { ("flats", flats, 1, flats.Length - 2), ("tavern", tavern, 1, tavern.Length - 1) })
+            foreach (var (name, line, from, to) in new[] { ("flats", flats, 0, flats.Length - 2), ("tavern", tavern, 1, tavern.Length - 1) })
                 foreach (Vector2 p in Samples(line, from, to))
                 {
                     float off = LineDistance(p, centre);
@@ -145,6 +146,33 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(Vector2.Distance(flats[flats.Length - 2], flats[flats.Length - 1]), Is.LessThan(road.Width));
             Assert.That(Vector2.Distance(tavern[0], tavern[1]), Is.LessThan(road.Width));
         }
+
+        /// <summary>The bar head is the flats lane's node and stands on the road: the creek visitors and the quad cross
+        /// from it, so their way never walks down to Junior's digging and back (the full check caught the pair missing
+        /// their boat when the node moved with him, 2026-12-15). His spot and the lookout are the only stations that
+        /// step off it, each a short walk; the bar crossing starts where the bar head stands.</summary>
+        [Test]
+        public void TheBarHead_IsTheFlatsNodeOnTheRoad_AndOnlyTheDigAndTheLookoutStepOffIt()
+        {
+            PathDef road = StPetersRoutines.LoadBarHeadRoad();
+            Vector2[] centre = StPetersRoutines.BarHeadRoadCentre(road);
+            StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
+            Vector2 node = t.Positions[t.IndexOf(StPetersRoutines.LaneFlatsHead)];
+            Assert.That(Vector2.Distance(node, StPetersRoutines.BarHead), Is.LessThan(1e-3f), "the flats node is the bar head");
+            Assert.That(LineDistance(node, centre), Is.LessThanOrEqualTo(road.Width * 0.5f + 1e-3f), "the bar head is on the road");
+            float dig = Vector2.Distance(node, StPetersRoutines.JuniorSpot), look = Vector2.Distance(node, StPetersRoutines.FlatsLookout);
+            TestContext.Out.WriteLine($"bar head {node}; Junior's spot {dig:0.00} m off it, the lookout {look:0.00} m");
+            Assert.That(dig, Is.LessThan(StPetersRoutines.BesideStationMetres + StPetersRoutines.BarHeadShortOfDigMetres),
+                        "Junior's last walk down to the sand is a few strides");
+            Assert.That(look, Is.LessThan(StPetersRoutines.BesideStationMetres + StPetersRoutines.BarHeadShortOfDigMetres));
+
+            var bar = AssetDatabase.LoadAssetAtPath<RegionCrossingDef>(BarCrossing);
+            Assert.That(bar, Is.Not.Null, BarCrossing);
+            Assert.That(bar.FromStationId, Is.EqualTo(StPetersRoutines.StationFlatsHead));
+            Assert.That(Vector2.Distance(bar.FromPath[0], node), Is.LessThan(1e-3f), "the bar crossing starts at the bar head");
+        }
+
+        const string BarCrossing = "Assets/_Project/Data/Regions/Crossings/StPetersNineMileCreekBar.asset";
 
         // ---- clear of the pieces -----------------------------------------------------------------------------------
 

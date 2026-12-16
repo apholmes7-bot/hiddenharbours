@@ -154,11 +154,11 @@ namespace HiddenHarbours.App.Editor
                        "school the moment its teacher is standing at it"),
 
             new Person("JuniorPoirier", "Junior",
-                       new Vector2(StPetersBuilder.WetBucketPos.x + 4f,
-                                   StPetersBuilder.WetBucketPos.y + 2.5f), Footing.DryGround,
+                       StPetersBuilder.JuniorFlatsPos, Footing.DryGround,
                        new Color(0.70f, 0.66f, 0.46f),
-                       "the head of the flats, a few strides off the wet bucket — where you come up off " +
-                       "the sand with a bucket, which is where the man who digs for a living would be"),
+                       "the head of the flats, on the sand above the tide with his barrel up the beach behind " +
+                       "him — where you come up off the flats with a bucket, which is where the man who digs " +
+                       "for a living would be"),
 
             new Person("BasilSamson", "Basil",
                        StPetersLandingLayout.Basil, Footing.Deck,

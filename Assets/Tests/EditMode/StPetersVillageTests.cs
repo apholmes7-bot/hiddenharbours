@@ -107,6 +107,33 @@ namespace HiddenHarbours.Tests.EditMode
                     $"{p} is more than 30 m from the start spawn — the player should wake up IN the village");
         }
 
+        /// <summary>
+        /// The letter's mailbox stands on open ground, not inside a building. Its old place, (−2, 10.5) where the
+        /// cottage's hearth used to be, was inside the tavern's footprint once the tavern went up (x −13.27 to
+        /// −1.23, y 5.85 to 11.53); the 2026-12-15 move put it in a mailbox by the spawn. Every village lot's
+        /// footprint from the village plan, and the tavern's outer walls.
+        /// </summary>
+        [Test]
+        public void NedsLetter_StandsOutsideEveryBuildingsFootprint()
+        {
+            var footprints = new List<(string Id, Vector4 Box)>();
+            foreach (var b in StPetersVillageTestData.Load().Derive().Buildings) footprints.Add((b.LotId, b.Footprint));
+            float hw = StPetersTavern.Rooms.OuterHalfWidth, hd = StPetersTavern.Rooms.OuterHalfDepth;
+            Vector2 site = StPetersTavern.Site;
+            footprints.Add(("tavern", new Vector4(site.x - hw, site.y - hd, site.x + hw, site.y + hd)));
+            Assert.That(footprints.Count, Is.GreaterThanOrEqualTo(10), "the nine village lots and the tavern");
+
+            bool Inside(Vector2 p, Vector4 f) => p.x >= f.x && p.x <= f.z && p.y >= f.y && p.y <= f.w;
+            Vector2 letter = StPetersBuilder.NedsLetterPos;
+            foreach (var (id, box) in footprints)
+                Assert.IsFalse(Inside(letter, box),
+                    $"Ned's letter at {letter} is inside {id}'s footprint x {box.x:0.00}..{box.z:0.00}, y {box.y:0.00}..{box.w:0.00}");
+
+            // The check can fail: the old place was inside the tavern.
+            Assert.IsTrue(footprints.Any(f => Inside(new Vector2(-2f, 10.5f), f.Box)),
+                "the letter's old place (−2, 10.5) should read as inside the tavern, or this test checks nothing");
+        }
+
         // =================================================================================
         //  AUNT GINNY'S PLOT (the owner's 2026-08-16 move)
         // =================================================================================
@@ -381,6 +408,135 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Less(justWest, SpringHighWater,
                 $"20 m west the ground is {justWest:0.00} m and still above high water — the barrel is not " +
                 "at the head of anything");
+        }
+
+        /// <summary>
+        /// The barrel is JUNIOR'S (owner, 2026-12-15): about three metres from his working spot, and in nobody's
+        /// way — off the bar-head road (the greybox square used to stand in the middle of it), off his own walk out
+        /// to the spot, off the lookout beside him, and off every line the bar head's beach day stands people on.
+        /// </summary>
+        [Test]
+        public void TheBarrel_StandsBesideJunior_ClearOfTheRoadHisWalkAndTheBeachLines()
+        {
+            Vector2 barrel = StPetersBuilder.WetBucketPos;
+            Vector2 junior = StPetersRoutines.JuniorSpot;
+            float toJunior = Vector2.Distance(barrel, junior);
+            Assert.That(toJunior, Is.InRange(2.5f, 4f), $"the barrel is {toJunior:0.00} m from Junior's spot; about three");
+            Assert.Greater(Vector2.Distance(barrel, StPetersRoutines.FlatsLookout), 3f, "the barrel stands on the lookout");
+
+            PathDef road = StPetersRoutines.LoadBarHeadRoad();
+            Vector2[] centre = StPetersRoutines.BarHeadRoadCentre(road);
+            float offRoad = Vector2.Distance(barrel, Polyline.NearestPoint(centre, 0, centre.Length, barrel, out _)) - road.Width * 0.5f;
+            Assert.Greater(offRoad, 2f, $"the barrel is {offRoad:0.00} m off the road's edge");
+
+            Vector2[] walk = StPetersRoutines.BarHeadRoadWalk(road);
+            Vector2[] edge = new[] { junior }.Concat(StPetersRoutines.FlatsBends(walk, junior, StPetersRoutines.TavernDoorAlong(walk))).ToArray();
+            float offWalk = Vector2.Distance(barrel, Polyline.NearestPoint(edge, 0, edge.Length, barrel, out _));
+            Assert.Greater(offWalk, 1.5f, $"the barrel is {offWalk:0.00} m off Junior's walk out to his spot");
+
+            var beach = UnityEditor.AssetDatabase.LoadAssetAtPath<BeachDef>("Assets/_Project/Data/Beaches/StPetersBarHead.asset");
+            Assert.IsNotNull(beach, "the bar head's beach");
+            foreach (BeachTransect line in beach.Spots.Concat(beach.Promenade).Concat(beach.Flats)
+                                                 .Concat(beach.Shallows).Concat(beach.Gatherings))
+            {
+                float off = StPetersShoreMap.DistanceToSegment(barrel, line.Top, line.Toe);
+                Assert.Greater(off, 1f, $"the barrel is {off:0.00} m off the beach line {line.Top}→{line.Toe} ({line.Why})");
+            }
+        }
+
+        static PlantFieldDefinition StPetersField() =>
+            UnityEditor.AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(StPetersBuildingClearance.DefinitionPath);
+        static PlantFieldGroundData StPetersGround() =>
+            UnityEditor.AssetDatabase.LoadAssetAtPath<PlantFieldGroundData>(StPetersBuildingClearance.GroundPath);
+
+        /// <summary>The letter's mailbox stands at the road: off the painted road, with road within a step and a half
+        /// north of it, inside the game lens from the spawn, and clear of every walking lane, every station and the
+        /// bench's end of the green.</summary>
+        [Test]
+        public void TheMailbox_StandsBesideTheRoadNearestTheStart_NotOnItAndClearOfTheLanes()
+        {
+            Vector2 box = StPetersBuilder.NedsLetterPos;
+            // The painted road: the path slot is _SplatF's red channel, painted 0 or 255 on the plant ground's own
+            // grid (origin, 0.5 m cells, the PNG loaded bottom row first).
+            PlantFieldGroundData grid = StPetersGround();
+            var splat = new Texture2D(2, 2);
+            try
+            {
+                Assert.IsTrue(splat.LoadImage(System.IO.File.ReadAllBytes("Assets/_Project/Data/Terrain/StPetersSplatF.png")), "the path splat");
+                Assert.AreEqual(grid.Width, splat.width, "the path splat is on the plant ground's grid");
+                bool PathAt(Vector2 p)
+                {
+                    int c = Mathf.FloorToInt((p.x - grid.Origin.x) / grid.CellSize), r = Mathf.FloorToInt((p.y - grid.Origin.y) / grid.CellSize);
+                    return c >= 0 && r >= 0 && c < splat.width && r < splat.height && splat.GetPixel(c, r).r > 0.5f;
+                }
+                Assert.IsFalse(PathAt(box), "the mailbox's post stands on the road");
+                float toRoad = float.MaxValue;
+                for (float r = 0.25f; r <= 3f; r += 0.25f)
+                for (float a = 0f; a < 360f; a += 10f)
+                {
+                    Vector2 p = box + new Vector2(Mathf.Cos(a * Mathf.Deg2Rad), Mathf.Sin(a * Mathf.Deg2Rad)) * r;
+                    if (PathAt(p)) toRoad = Mathf.Min(toRoad, r);
+                }
+                Assert.That(toRoad, Is.InRange(0.5f, 1.5f), $"the mailbox is {toRoad:0.00} m from the painted road");
+            }
+            finally { Object.DestroyImmediate(splat); }
+
+            Vector2 spawn = StPetersBuilder.StartSpawnPos;
+            Assert.Less(Mathf.Abs(box.y - spawn.y), 7.03125f - 1.25f, "the box (1.2 m tall) is not inside the game lens from the spawn");
+            Assert.Less(Vector2.Distance(box, spawn), 7f, "the mailbox is more than a few seconds' walk from where you wake");
+
+            StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
+            for (int i = 0; i < t.Count; i++)
+            {
+                if (t.Parents[i] < 0) continue;
+                var line = new List<Vector2> { t.Positions[i] };
+                for (int k = 0; k < t.ViaCount[i]; k++) line.Add(t.Via[t.ViaStart[i] + k]);
+                line.Add(t.Positions[t.Parents[i]]);
+                Vector2[] l = line.ToArray();
+                float off = Vector2.Distance(box, Polyline.NearestPoint(l, 0, l.Length, box, out _));
+                Assert.Greater(off, 1.5f, $"the mailbox is {off:0.00} m off the lane {t.Names[i]}");
+            }
+            Assert.Greater(Vector2.Distance(box, StPetersBuilder.GinnyPos), 3f, "the mailbox crowds Ginny's mark");
+        }
+
+        /// <summary>Junior's workplace is worn bare: no plant is rooted in the patch round him and his barrel, the
+        /// grass is left standing round its edge (it is not a cut circle), and the clearing has nothing left to do.</summary>
+        [Test]
+        public void JuniorsWorkplace_IsTroddenBare_WithGrassLeftAtItsEdge()
+        {
+            PlantFieldDefinition field = StPetersField();
+            PlantFieldGroundData ground = StPetersGround();
+            var plan = StPetersFlatsHeadClearance.Work(field, ground);
+            Assert.IsEmpty(plan.CellsToClose, plan.Describe());
+            Assert.IsEmpty(plan.AuthoredToRemove, plan.Describe());
+
+            List<Vector2> roots = StPetersPickingBedClearance.Roots(field, ground);
+            Assert.Greater(roots.Count, 0, "the field built");
+            foreach (Vector2 who in new[] { StPetersFlatsHeadClearance.Junior, StPetersFlatsHeadClearance.Barrel })
+            {
+                var near = roots.Where(r => Vector2.Distance(r, who) < StPetersFlatsHeadClearance.RadiusMetres - StPetersFlatsHeadClearance.EdgeJitterMetres).ToList();
+                Assert.IsEmpty(near, $"plants rooted at {string.Join(", ", near.Take(5))} round {who}");
+            }
+            int rim = roots.Count(r =>
+            {
+                float d = StPetersFlatsHeadClearance.Distance(r);
+                return d > 0f && d < 1.5f;
+            });
+            Assert.Greater(rim, 10, "the grass round the patch's edge is gone too: it reads as a cut");
+            int inside = roots.Count(r => StPetersFlatsHeadClearance.Distance(r) < 0f);
+            Assert.Greater(inside, 0, "no plant stands even a little inside the smooth line: the edge is a clean cut, not a ragged one");
+        }
+
+        /// <summary>The scene holds what the flats-head step plans: Junior's spot, his barrel and the letter's mailbox
+        /// as the constants above place them, and a second apply is byte-identical.</summary>
+        [Test]
+        public void TheFlatsHeadStep_IsSettledOnTheCommittedScene_AndASecondApplyIsByteIdentical()
+        {
+            string text = System.IO.File.ReadAllText(StPetersLayerRefresh.ScenePath);
+            Assert.That(StPetersLayerRefresh.FlatsHeadIsSettled(text), Is.True,
+                "the scene is not what the flats-head step plans: apply it (Hidden Harbours > World > St Peters Layer Refresh)");
+            Assert.That(StPetersLayerRefresh.PlanFlatsHead(text, null, writePatches: false), Is.EqualTo(text),
+                "a second apply of the flats-head step changes the scene");
         }
 
         [Test]

@@ -739,11 +739,31 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>
         /// Ned's letter — the opening's other piece, and the one thing that stayed behind when the cottage
-        /// went. It reads as lying on the ground where the hearth used to be, a few strides from where you
-        /// wake; it is the PLAYER's letter at the PLAYER's spawn, so it belongs to the opening and not to
-        /// Ginny. The vacated site gets nothing else: an empty lot is what an empty lot looks like.
+        /// went. It is the PLAYER's letter at the PLAYER's spawn, so it belongs to the opening and not to
+        /// Ginny.
+        /// <para>⚠ MOVED 2026-12-15 (owner ruling): it lay on the ground at (−2, 10.5), where the hearth used to
+        /// be — which is inside the tavern's footprint now (x −13.27 to −1.23, y 5.85 to 11.53). It waits in a
+        /// MAILBOX a few strides north-west of where you wake: the box's post foot stands here, on the green's
+        /// grass at +6.0 m, 3.8 m from the spawn (5, 0), 2.5 m clear of the starting tools around it and 4 m off
+        /// the lane up to the green, so it neither blocks the start nor offers itself on the first frame (the
+        /// interactor's reach is 1.8 m). The letter is read AT the box.</para>
+        /// <para>⚠ MOVED AGAIN 2026-12-15 (round 2): standing alone in the grass at (1.5, 1.5) it read as a post
+        /// lost in a field. A mailbox stands at the road, so its post foot is here: on the grass a metre south of
+        /// the painted edge of the road past the green (the road's south edge is at y ≈ 6.1 from x 1 to 4.75),
+        /// beside the road and not on it. That is 5.7 m from the spawn, the road edge nearest where you wake,
+        /// inside the game lens from the spawn (half height 7 m), and 4.8 m from the bench.</para>
         /// </summary>
-        public static readonly Vector3 NedsLetterPos = new Vector3(-2f, 10.5f, 0f);     // where the hearth was
+        public static readonly Vector3 NedsLetterPos = new Vector3(2.5f, 5.1f, 0f);     // the mailbox's post foot
+
+        /// <summary>
+        /// ⭐ JUNIOR'S WORKING SPOT, the head of the flats — his own value since 2026-12-15 (it used to be the wet
+        /// bucket's spot plus (4, 2.5), which put him on the island's grass at +4.98 m). Here he stands on the
+        /// sand of the bar head's upper beach, painted ground +2.83 m: 0.6 m clear of spring high water (2.2 m),
+        /// so the tide never reaches his feet; the ground under him is drawn as sand with dune grass (the terrain paints that band from 1.6 m to 4.2 m) and the bare sand starts 2.5 m west of him. Between the bar
+        /// head's beach lines at y −1.5 and −4.5, 3 m south of the road, and his lane comes off the road's
+        /// west end straight to him across the sand. He faces west, over the bar.
+        /// </summary>
+        public static readonly Vector3 JuniorFlatsPos = new Vector3(-59.5f, -3f, 0f);
         // ⭐ The wet bucket belongs AT THE WATER, and on this island that means the HEAD OF THE FLATS — the
         // last dry ground before the sandbar's cobble spine runs out west. The ground here is +4.49 m
         // (measured off the analytic profile — the same beach-band point the old island had it at), about
@@ -755,7 +775,48 @@ namespace HiddenHarbours.App.Editor
         // (ground 4.49 m) ended up 2.3 m above the highest tide, i.e. up the beach, and
         // StPetersVillageTests caught it. At −59 the ground is 3.02 m — 0.8 m clear of spring high, which
         // is the same "dry, but only just" it had before (it was 0.99 m clear).
-        public static readonly Vector3 WetBucketPos  = new Vector3(-59f, 0f, 0f);
+        // ⚠ MOVED 2026-12-15 (owner ruling): the greybox square stood in the middle of the bar-head road. It is
+        // JUNIOR'S BARREL now, 3.1 m from his working spot (JuniorFlatsPos), up the beach behind him to the
+        // south-east: painted ground +3.47 m, 1.27 m clear of spring high water, still on the bar's footprint and
+        // still "at the water" (the bare flats are four metres west). It stands between the bar head's beach
+        // lines at y −4.5 and −7 (1.25 m off each), 5.75 m south of the road and 3.1 m from the end of his lane.
+        public static readonly Vector3 WetBucketPos  = new Vector3(-58f, -5.75f, 0f);
+
+        /// <summary>The barrel's art: the open seawater barrel from the St Peters work props rig (one ¾ view, water
+        /// showing in the mouth, two iron hoops). Its pivot is the barrel's foot.</summary>
+        public const string WetBucketBarrelSheet = "Assets/_Project/Art/Sprites/StPeters/WorkProps/seawaterBarrel.png";
+        public const string WetBucketBarrelSprite = "seawaterBarrel";
+
+        /// <summary>The letter in the box: a sheet of paper drawn as an overlay on the mailbox's door, from the same
+        /// rig as the barrel (<c>docs/art/rigs/st-peters-work-props-kit</c>). It shows while the letter is unread.</summary>
+        public const string MailboxLetterSheet = "Assets/_Project/Art/Sprites/StPeters/WorkProps/nedsLetter.png";
+        public const string MailboxLetterName = "Letter";
+
+        /// <summary>Where the letter sits on the box, from the post foot: the rig's own projected offset (8 px right
+        /// and 24 px up at 32 px a metre), so the paper lies in the door.</summary>
+        public static readonly Vector3 MailboxLetterOffset = new Vector3(0.25f, 0.75f, 0f);
+
+        /// <summary>The letter draws this many orders in front of the box it sits in.</summary>
+        public const int MailboxLetterOrderAboveBox = 1;
+
+        /// <summary>The letter's mailbox: the black YardLane post box, door to the east (toward the spawn), red
+        /// flag up. One sprite, pivot at the post's foot.</summary>
+        public const string MailboxSheet = "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastBlack.png";
+
+        /// <summary>The child the letter's bubble hangs from, and its height above the post foot: just over the
+        /// box's lid (the box's top edge is 1.06 m up the 1.22 m sprite), where a person's would be over their
+        /// head.</summary>
+        public const string MailboxBubbleAnchorName = "BubbleAnchor";
+        public const float MailboxBubbleAnchorHeight = 1.35f;
+
+        /// <summary>A sprite from a sheet: the one named, or the sheet's only sprite when no name is given. Null
+        /// when it is missing (the caller falls back to the greybox square).</summary>
+        public static Sprite LoadSubSprite(string sheet, string name)
+        {
+            Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().ToArray();
+            if (name == null) return sprites.Length == 1 ? sprites[0] : null;
+            return sprites.FirstOrDefault(s => s.name == name);
+        }
 
         // --- THE FIVE BUILDINGS (§5.1: "three clapboard houses, a one-room school, a general store") ----
         // ⭐ AUTHORED, NOT SCATTERED (ADR 0002: author identity, simulate variety). A village is the one
@@ -1583,13 +1644,14 @@ namespace HiddenHarbours.App.Editor
             // house. StPetersGinnyPlot places it. That is a live cold-chain change — freezing a catch
             // was three metres from the spawn and is now an 85 m walk inland — and nothing in the
             // economy was retuned to match.
+            // ⭐ 2026-12-15: Junior's barrel — the wharf's bait barrel art (WetBucketBarrelSprite), untinted at unit
+            // scale, foot on the ground point. A barrel that SHOWS its water is an art ask; the square it replaces
+            // was a blue greybox marker. StPetersLayerRefresh's flats-head step writes the same into the scene.
             var wetGo = new GameObject("WetBucketSpot");
-            wetGo.transform.position = WetBucketPos;   // the head of the flats — the last dry ground
+            wetGo.transform.position = WetBucketPos;   // Junior's barrel, up the beach behind his working spot
             var wetSr = wetGo.AddComponent<SpriteRenderer>();
-            wetSr.sprite = waterSprite;
-            wetSr.color = new Color(0.25f, 0.45f, 0.60f);   // a seawater barrel, reads wet
+            wetSr.sprite = LoadSubSprite(WetBucketBarrelSheet, WetBucketBarrelSprite) ?? waterSprite;
             wetSr.sortingOrder = 3;   // pre-Play default only; the YSortSprite below OWNS the order
-            wetGo.transform.localScale = new Vector3(0.9f, 0.9f, 1f);
             wetGo.AddComponent<WetBucketPoint>();
             wetGo.AddComponent<YSortSprite>();   // walk-up prop: layers by world Y (see the freezer above)
 
@@ -2184,11 +2246,28 @@ namespace HiddenHarbours.App.Editor
 
             // "Ned's Letter" on the cottage step — the remembered presence (no inherited dory; the boat is
             // bought + mended). Read it to set read_logbook. A small book-sized marker if the art's absent.
-            var letterGo = MakeNpc("NedsLetter", NedsLetterPos, null,
+            // ⭐ 2026-12-15: it waits in a MAILBOX near the spawn (the black YardLane box; its raised red flag is
+            // drawn on the art, and the letter itself shows in the door until it is read). The
+            // bubble hangs from the box's own anchor, not head height. StPetersLayerRefresh's flats-head step
+            // writes the same into the scene.
+            var letterGo = MakeNpc("NedsLetter", NedsLetterPos, LoadSubSprite(MailboxSheet, null),
                                    waterSprite, new Color(0.62f, 0.47f, 0.30f));
-            letterGo.transform.localScale = new Vector3(0.6f, 0.8f, 1f);
             var letterIt = letterGo.AddComponent<Interactable>();
             ConfigureInteractableNpc(letterIt, nedNpc);
+            var letterAnchor = new GameObject(MailboxBubbleAnchorName).transform;
+            letterAnchor.SetParent(letterGo.transform, false);
+            letterAnchor.localPosition = new Vector3(0f, MailboxBubbleAnchorHeight, 0f);
+            letterIt.ConfigureBubbleAnchor(letterAnchor);
+            // The letter itself, in the box's door, drawn only until it has been read.
+            var paper = new GameObject(MailboxLetterName);
+            paper.transform.SetParent(letterGo.transform, false);
+            paper.transform.localPosition = MailboxLetterOffset;
+            var paperSr = paper.AddComponent<SpriteRenderer>();
+            paperSr.sprite = LoadSubSprite(MailboxLetterSheet, null);
+            var boxSr = letterGo.GetComponent<SpriteRenderer>();
+            paperSr.sortingLayerID = boxSr.sortingLayerID;
+            paperSr.sortingOrder = boxSr.sortingOrder + MailboxLetterOrderAboveBox;
+            paper.AddComponent<ShownWhileFlagUnset>().Configure(OnboardingFlags.ReadLogbookKey, paperSr);
 
             // --- THE ISLAND'S OWN PEOPLE (M1 §7.1) -------------------------------------------------------
             // Ginny and the letter are the OPENING; these five are the PLACE. §7.1 asks for "4–6 named

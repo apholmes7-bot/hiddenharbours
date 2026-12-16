@@ -1,0 +1,75 @@
+{
+  "schema": "hidden-harbours/st-peters-work-prop@1",
+  "generatedBy": "StPetersWorkProps 1.0.0",
+  "piece": "seawaterBarrel",
+  "ppu": 32,
+  "elevationDegrees": 40,
+  "dir": 4,
+  "layer": "raised",
+  "sprite": {
+    "file": "seawaterBarrel.png",
+    "w": 26,
+    "h": 35,
+    "pivotPx": [
+      13,
+      28
+    ],
+    "pivotUnity": [
+      0.5,
+      0.2
+    ],
+    "sha256": "1b31f796dbb53f0310686ac79645dcadacad50c8775cd17461fde120cd398494"
+  },
+  "importHints": {
+    "spriteMode": 2,
+    "rect": [
+      0,
+      0,
+      26,
+      35
+    ],
+    "alignment": 9,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "tint": "#ffffffff",
+    "localScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "units": "Cell corners in px from top left, +x right +y down. Unity localXY in projected world units, +y up.",
+  "mount": "ground",
+  "anchors": {
+    "groundPx": [
+      13,
+      28
+    ],
+    "rimCentrePx": [
+      13,
+      8
+    ],
+    "waterCentrePx": [
+      13,
+      10
+    ]
+  },
+  "sizeMetres": {
+    "east": 0.8125,
+    "north": 0.8125,
+    "up": 0.82,
+    "baseDiameter": 0.6875,
+    "rimDiameter": 0.75,
+    "freeboard": 0.08
+  },
+  "sortLine": "ground centre",
+  "lights": [],
+  "castsShadow": true,
+  "colliders": [],
+  "binding": {
+    "object": "WetBucketSpot",
+    "fixture": "fixture.st_peters.wet_bucket"
+  },
+  "derivedFromRigSha256": "aed5fc7b8d7ef0a2c36ebab6ca90fc676370c27d0cde1daebb43b6c38d71b3fb"
+}

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.ned_letter
   FirstLines:
-  - 'A weathered letter from your uncle Ned waits on the cottage table, in a careful,
-    salt-stained hand.'
+  - 'A weathered letter from your uncle Ned waits in the mailbox by the road, in a
+    careful, salt-stained hand.'
   - '"If you''re reading this, I''ve gone on ahead. I''m sorry there''s no boat to leave
     you — my old dory''s rotted past saving, and I''d not have you risk your neck in her."'
   - '"So I''ll leave you something better than a boat: the way to earn one. Dig clams
