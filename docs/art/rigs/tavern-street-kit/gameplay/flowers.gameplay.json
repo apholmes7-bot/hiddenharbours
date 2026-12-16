@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-street-piece@1",
-  "generatedBy": "TavernStreet 1.0.0",
+  "generatedBy": "TavernStreet 1.1.0",
   "family": "flowers",
   "ppu": 32,
   "elevationDegrees": 40,
@@ -49,15 +49,15 @@
       "key": "FlowerClump_Lupin",
       "file": "TavernStreet_flowerClumpLupin.png",
       "w": 19,
-      "h": 26,
-      "sha256": "94a6179c6855c9f4e438b97a9f39723cb1afcb9bcb6a2fa6237b6fd0e47aa4b5",
+      "h": 24,
+      "sha256": "0408f1595b001a6ab7c851cb49dd084e3a9e6080990ec6179daa926d6ced4c00",
       "pivotPx": [
         10,
-        25
+        23
       ],
       "pivotUnity": [
         0.5263157894736842,
-        0.038461538461538464
+        0.041666666666666664
       ]
     },
     {
@@ -78,18 +78,18 @@
     {
       "key": "FlowerBed_Wall",
       "file": "TavernStreet_flowerBedWall.png",
-      "w": 66,
+      "w": 69,
       "h": 33,
-      "sha256": "214b1e067ba86c8a1b80dc50254afa9c7a3c79f64cbc9ab02e2fe2f979e4c290",
+      "sha256": "2055904219f7648ce3c465974a1393d3fbe600c81200a602d3f77ed550b607a6",
       "pivotPx": [
-        32,
+        35,
         32
       ],
       "pivotUnity": [
-        0.48484848484848486,
+        0.5072463768115942,
         0.030303030303030304
       ]
     }
   ],
-  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+  "derivedFromRigSha256": "4e2e07258e17d870af7d415e4a320bd73b908d33f455c8cf73c5e31245bdcd74"
 }

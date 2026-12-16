@@ -1,16 +1,16 @@
 {
   "schema": "hidden-harbours/tavern-street-piece@1",
-  "generatedBy": "TavernStreet 1.0.0",
+  "generatedBy": "TavernStreet 1.1.0",
   "family": "appleTree",
   "ppu": 32,
   "elevationDegrees": 40,
   "layer": "raised",
   "sizeMetres": {
-    "height": 3.3,
-    "crown": 2.7,
-    "clearTrunk": 1.2
+    "height": 3.2,
+    "crown": 2.8,
+    "split": 0.75
   },
-  "notes": "One tree, four states on one skeleton. Pivot at the foot of the trunk; sort there.",
+  "notes": "One tree, four states on one crown and one set of limbs. Pivot at the foot of the trunk; sort there. A person right behind the crown is hidden by it.",
   "importHints": {
     "spriteMode": 2,
     "alignment": 9,
@@ -32,62 +32,62 @@
       "key": "AppleTree_Summer",
       "file": "TavernStreet_appleTreeSummer.png",
       "w": 93,
-      "h": 91,
-      "sha256": "45c78deec3123ba53a836ca55fcc228dbb4bad9520ebdd32ddc2ad1be62a5478",
+      "h": 96,
+      "sha256": "b347e15e6e45a9cdd84b7bb142f653b3ad1c8e1383fc53202fe685d80af9f528",
       "pivotPx": [
-        42,
-        88
+        45,
+        93
       ],
       "pivotUnity": [
-        0.45161290322580644,
-        0.03296703296703297
+        0.4838709677419355,
+        0.03125
       ]
     },
     {
       "key": "AppleTree_Blossom",
       "file": "TavernStreet_appleTreeBlossom.png",
       "w": 93,
-      "h": 91,
-      "sha256": "20191a975adb5537e00a5de2491bca895ddcb41abb2a786dbe3edc2bc00d3f8a",
+      "h": 96,
+      "sha256": "38ad6c029b18735886e9fdae746a2204f0c7ca5b6d28d2ad5bb3ebdee377a99b",
       "pivotPx": [
-        42,
-        88
+        45,
+        93
       ],
       "pivotUnity": [
-        0.45161290322580644,
-        0.03296703296703297
+        0.4838709677419355,
+        0.03125
       ]
     },
     {
       "key": "AppleTree_Autumn",
       "file": "TavernStreet_appleTreeAutumn.png",
       "w": 93,
-      "h": 91,
-      "sha256": "b80fa10e1ea7cce68c7c3372433380c471bb1edd083574a3a0c3c44bf0f3bc53",
+      "h": 96,
+      "sha256": "00737b371950e63ebe58455ca5c87d28736df22b6b9fb3411de76bfdc03b689f",
       "pivotPx": [
-        42,
-        88
+        45,
+        93
       ],
       "pivotUnity": [
-        0.45161290322580644,
-        0.03296703296703297
+        0.4838709677419355,
+        0.03125
       ]
     },
     {
       "key": "AppleTree_Bare",
       "file": "TavernStreet_appleTreeBare.png",
-      "w": 77,
-      "h": 82,
-      "sha256": "4209f39748cedf967173968f72c7905a811d4f884a55d79b5d64856a25007e29",
+      "w": 87,
+      "h": 98,
+      "sha256": "7f9dcde4ad0d63e83c7e754548aa2e2cc55e685c88984be28ba50b34632e4d5c",
       "pivotPx": [
-        32,
-        79
+        43,
+        95
       ],
       "pivotUnity": [
-        0.4155844155844156,
-        0.036585365853658534
+        0.4942528735632184,
+        0.030612244897959183
       ]
     }
   ],
-  "derivedFromRigSha256": "325f2be4205acf51ad989b35fc71ccd06e709d625c644192934ed062d67b11b4"
+  "derivedFromRigSha256": "4e2e07258e17d870af7d415e4a320bd73b908d33f455c8cf73c5e31245bdcd74"
 }
