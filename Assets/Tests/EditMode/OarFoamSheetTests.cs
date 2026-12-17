@@ -324,6 +324,43 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Mathf.Clamp01(smear + sheet.OarCatch * strength), once.Amount, 1e-6f);
         }
 
+        /// <summary>The 12-17 review: the far shaft ended on open water where its blade was under. With a
+        /// throat given, the catch's white is drawn from where the loom goes in out to the blade; the pull's
+        /// smear after it is the blade's alone, as before, and no throat keeps the older catch.</summary>
+        [Test]
+        public void TheCatch_StartsWhereTheLoomGoesIn()
+        {
+            OarSplashConfig cfg = OarSplashConfig.Default;
+            Assert.Greater(cfg.CatchEntryReachMeters, 0f, "the shipped dory starts its catch at the throat");
+            Assert.Less(cfg.CatchEntryReachMeters, cfg.SplashReachMeters, "the throat is inboard of the blade centre");
+            FoamSheetSettings sheet = FoamSheetSettings.Default;
+            Vector2 blade = new Vector2(1.2f, 0f), throat = new Vector2(0.95f, 0f);
+            foreach (float grow in new[] { sheet.OarCatchGrowSeconds, 0f })
+            {
+                sheet.OarCatchGrowSeconds = grow;
+                var sys = NewSystem(in cfg);
+                var star = Held(1f, Vector2.zero);
+                var up = Held(0.2f, blade);
+                sys.Step(in up, in star, 2f, Vector2.zero, Dt, in cfg, in sheet);
+                var dip = Held(-0.05f, blade);
+                dip.EntryWorld = throat;
+                dip.HasEntry = true;
+                sys.Step(in dip, in star, 2f, Vector2.zero, Dt, in cfg, in sheet);
+                Assert.IsTrue(sys.TryGetSheetDeposit(DoryOarSplashSystem.Port, out var d));
+                Assert.AreEqual(throat.x, d.From.x, 1e-5f, "grow " + grow + ": from the throat");
+                Assert.AreEqual(blade.x, d.To.x, 1e-5f, "grow " + grow + ": out to the blade");
+            }
+
+            var plain = NewSystem(in cfg);
+            var s2 = Held(1f, Vector2.zero);
+            var a = Held(0.2f, blade);
+            plain.Step(in a, in s2, 2f, Vector2.zero, Dt, in cfg, in sheet);
+            var b = Held(-0.05f, blade);
+            plain.Step(in b, in s2, 2f, Vector2.zero, Dt, in cfg, in sheet);
+            Assert.IsTrue(plain.TryGetSheetDeposit(DoryOarSplashSystem.Port, out var p));
+            Assert.AreEqual(blade.x, p.From.x, 1e-5f, "no throat given: the catch at the blade alone");
+        }
+
         [Test]
         public void TheSplashSeam_KeepsOneFramesDeposits_UpToItsCap()
         {

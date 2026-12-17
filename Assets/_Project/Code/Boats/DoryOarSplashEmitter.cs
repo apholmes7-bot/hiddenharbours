@@ -212,6 +212,10 @@ namespace HiddenHarbours.Boats
                                                                 _config.SplashReachMeters, waterline);
             Vector3 tip = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
                                                               _config.BladeReachMeters, waterline);
+            bool hasEntry = _config.CatchEntryReachMeters > 0f;
+            Vector3 entry = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
+                                                                Mathf.Min(_config.CatchEntryReachMeters,
+                                                                          _config.SplashReachMeters), waterline);
             return new DoryOarSplashSystem.OarFrame
             {
                 Stroking = stroking,
@@ -223,6 +227,8 @@ namespace HiddenHarbours.Boats
                 Effort01 = Mathf.Clamp01(Mathf.Abs(oarState)),
                 StrokeDirection = oarState < 0f ? -1f : 1f,
                 TipOnWaterWorld = origin + MountedRockPoseMath.Project(tip, turntable, 0f, 0f, elevation),
+                EntryWorld = origin + MountedRockPoseMath.Project(entry, turntable, 0f, 0f, elevation),
+                HasEntry = hasEntry,
                 GroundSquash = _groundSquash,
                 HeightToScreen = heightToScreen,
             };

@@ -24,6 +24,11 @@ namespace HiddenHarbours.Boats
         [Tooltip("Oarlock to blade CENTRE along the loom (m): where the splash and the foam are " +
                  "laid. The rig's blade is 0.5 m long, so its middle sits 1.2 m out.")]
         [Min(0.1f)] public float SplashReachMeters;
+        [Tooltip("Oarlock to the blade's THROAT along the loom (m): the catch's foam (joined to the sheet) is " +
+                 "laid from here out to the blade centre, so the white starts where the loom goes into the sea " +
+                 "and the drawn shaft reads as entering it rather than ending on open water (the 12-17 review). " +
+                 "The dory rig's blade runs 0.95 to 1.45 m out. 0 = the catch at the blade centre alone, as before.")]
+        [Min(0f)] public float CatchEntryReachMeters;
 
         [Header("How hard a stroke splashes")]
         [Tooltip("Strength of the gentlest working stroke (0..1). A light pull still makes a small splash.")]
@@ -169,7 +174,8 @@ namespace HiddenHarbours.Boats
             Enabled               = true,
             BladeReachMeters      = 1.45f,
             SplashReachMeters     = 1.2f,
-            MinStrength           = 0.35f,
+            CatchEntryReachMeters = 0.95f,
+            MinStrength          = 0.35f,
             SpeedShare            = 0.35f,
             SpeedForFullSplash    = 2.0f,
             CatchDropsMin         = 3,
@@ -438,6 +444,12 @@ namespace HiddenHarbours.Boats
             public float StrokeDirection;
             /// <summary>The blade TIP dropped onto the waterline, world metres: where its drips land.</summary>
             public Vector2 TipOnWaterWorld;
+            /// <summary>The blade's throat dropped onto the waterline, world metres: where the catch's foam
+            /// starts (<see cref="OarSplashConfig.CatchEntryReachMeters"/>). Read only when
+            /// <see cref="HasEntry"/>.</summary>
+            public Vector2 EntryWorld;
+            /// <summary>True when <see cref="EntryWorld"/> is set; false lays the catch at the blade alone.</summary>
+            public bool HasEntry;
             /// <summary>Screen metres per ground metre across the view, <c>sin(elevation)</c>: how much a
             /// ring lying on the water is squashed. 0 or less is read as 1 (seen from straight above).</summary>
             public float GroundSquash;
@@ -730,9 +742,11 @@ namespace HiddenHarbours.Boats
                 if (entered)
                 {
                     float catchFoam = Mathf.Max(0f, _sheetCfg.OarCatch) * strength;
+                    // The catch's white runs from where the loom goes in (its throat) out to the blade.
+                    Vector2 entry = f.HasEntry ? f.EntryWorld : f.BladeWorld;
                     if (grow > 0f)
                     {
-                        _growEntry[oar] = f.BladeWorld;
+                        _growEntry[oar] = entry;
                         _growTime[oar] = 0f;
                         _growLeft[oar] = catchFoam;
                     }
@@ -740,6 +754,7 @@ namespace HiddenHarbours.Boats
                     {
                         amount += catchFoam;
                         radius = _sheetCfg.OarCatchRadius;
+                        from = entry;
                     }
                 }
                 if (_growLeft[oar] > 0f)
