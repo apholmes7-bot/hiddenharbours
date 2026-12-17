@@ -273,6 +273,59 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         /// <summary>
+        /// <b>The blade is two faces on the same points, so the facet shader must settle the tie.</b> The
+        /// 12-17 water audit saw the blade drawn as a field of single-pixel dots of two tones (the owner's
+        /// 12-04 ruling is flat tones on boats). The cause is not a dither, the oar's ramps are flat: the
+        /// rig's buildOar lays each blade panel twice with opposite windings, the two are lit by their own
+        /// normals into two tones, and on the GPU the two triangles at one depth win pixel by pixel on the
+        /// last bits of their interpolated depth. This pins the premise on the committed meshes and the
+        /// cure in the shader: the face turned from the camera stands a hair further back.
+        /// </summary>
+        [Test]
+        public void TheBladeIsTwoFacesOnTheSamePoints_AndTheFacetShaderShowsTheFront()
+        {
+            foreach (string assetPath in new[] { PortAsset, StarAsset })
+            {
+                var def = AssetDatabase.LoadAssetAtPath<HullPropMeshDef>(assetPath);
+                Assert.IsNotNull(def, $"{assetPath} did not load");
+                Mesh mesh = def.Mesh;
+                Vector3[] v = mesh.vertices;
+                Vector3[] n = mesh.normals;
+                int[] t = mesh.triangles;
+                var seen = new Dictionary<string, Vector3>();
+                int twins = 0;
+                for (int i = 0; i + 2 < t.Length; i += 3)
+                {
+                    var keys = new[] { Key(v[t[i]]), Key(v[t[i + 1]]), Key(v[t[i + 2]]) };
+                    Array.Sort(keys, StringComparer.Ordinal);
+                    string key = string.Join("|", keys);
+                    Vector3 normal = n != null && n.Length == v.Length
+                        ? n[t[i]]
+                        : Vector3.Cross(v[t[i + 1]] - v[t[i]], v[t[i + 2]] - v[t[i]]);
+                    if (seen.TryGetValue(key, out Vector3 other) && Vector3.Dot(other, normal) < 0f) twins++;
+                    else seen[key] = normal;
+                }
+                Assert.Greater(twins, 0,
+                    $"{assetPath}: no triangle shares its three points with an opposite-facing twin. If the " +
+                    "blade has been given a thickness, the facet shader's back-face tie is no longer what " +
+                    "keeps it one tone; re-check the blade at closest zoom before removing the tie.");
+            }
+
+            string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursIsoFacet.shader");
+            StringAssert.Contains("#define HH_BACK_FACE_TIE 0.002", shader);
+            StringAssert.Contains("return dot(worldNormal, UNITY_MATRIX_V[2].xyz) >= 0.0 ? 0.0 : HH_BACK_FACE_TIE;", shader);
+            int pull = shader.IndexOf("wp.z  -= v.attrs.z;", StringComparison.Ordinal);
+            int tie = shader.IndexOf("wp.z  += HHBackFaceTie(wn);", StringComparison.Ordinal);
+            int ease = shader.IndexOf("wp.z   = HHKeepBehindNearPlane(wp.z);", StringComparison.Ordinal);
+            Assert.That(pull > 0 && tie > pull && ease > tie,
+                "the back-face tie is applied to the facet depth after the face pull and before the near-plane " +
+                "ease, inside the non-reflection branch, so the guard pass (which reads this positionCS) agrees");
+
+            static string Key(Vector3 p) => string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                                                          "{0:F5},{1:F5},{2:F5}", p.x, p.y, p.z);
+        }
+
+        /// <summary>
         /// <b>The sabotage, and the resolution it proves.</b> Pose the oar with an extra HALF-DEGREE
         /// twist about its own axis — pure feather error, the loom lands in exactly the right place
         /// and only the blade's roll is wrong, so this is the failure most likely to be waved through

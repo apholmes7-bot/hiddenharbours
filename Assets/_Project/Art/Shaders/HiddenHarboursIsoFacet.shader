@@ -376,6 +376,25 @@ Shader "HiddenHarbours/IsoFacet"
                 return t > 0.0 ? edge - HH_NEAR_EASE * t / (t + HH_NEAR_EASE) : z;
             }
 
+            // A TWO-SIDED PANEL SHOWS ITS FRONT. The rigs draw thin parts — the oar's blade above all
+            // (doryIsoRig.js buildOar) — as two faces on the same points with opposite windings, and they
+            // are lit by their own normals, so the two sides are two different tones at one depth. The
+            // rig's painter settles that tie the same way at every pixel (strict less-than: the face drawn
+            // first, the blade's upper side). The GPU does not: the two triangles interpolate depth in a
+            // different vertex order, the last bits differ pixel by pixel, and the blade came out as a
+            // field of single-pixel dots of the two tones that crawled as the oar turned (the 12-17 audit:
+            // "alternating single-screen-pixel gold and brown dots"). Here the face turned away from the
+            // camera stands HH_BACK_FACE_TIE metres further back, so the front always wins the tie. The
+            // same "front" vertGuard reads (the stored normal against the view's toward-camera axis). Two
+            // millimetres is many depth steps clear of the interpolation noise and a hundredth of the
+            // rigs' own face pulls (f.db, 0.15 to 0.2 m), so only faces that were tied, or as good as,
+            // change which one is in front. The reflection keeps its own depth (not pushed here).
+            #define HH_BACK_FACE_TIE 0.002
+            float HHBackFaceTie(float3 worldNormal)
+            {
+                return dot(worldNormal, UNITY_MATRIX_V[2].xyz) >= 0.0 ? 0.0 : HH_BACK_FACE_TIE;
+            }
+
             struct FragOut
             {
                 float4 facet : SV_Target0;       // rgb = facet colour, a = hull id
@@ -469,6 +488,9 @@ Shader "HiddenHarbours/IsoFacet"
                 {
                     wp.z  -= (wp.y - _HullShear.y) * _HullShear.x;   // ADR 0033: the y→z shear
                     wp.z  -= v.attrs.z;              // f.db pulls the face toward the camera
+#ifndef HH_FIGURE
+                    wp.z  += HHBackFaceTie(wn);      // a two-sided panel shows its front, not both
+#endif
                     wp.z   = HHKeepBehindNearPlane(wp.z);   // a tall mast is not cut by the near plane
                 }
                 o.positionCS = TransformWorldToHClip(wp);
