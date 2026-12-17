@@ -37,6 +37,10 @@ namespace HiddenHarbours.Tests.EditMode
         {
             [("drive.nmc_south_shore_1", "prop.nmc_south_shore_1_wall_e")] =
                 "the drive's bend runs east of the gate through the whole east wall; it wants a G3 drive line through the gate piers (or a wall with an opening)",
+            [("drive.nmc_south_shore_4", "prop.nmc_south_shore_4_piers")] =
+                "the painted gravel neck between the piers is the real opening; the drive's plan line runs through the west pier, west of the neck's centre, and moving it needs a floor re-bake",
+            [("drive.nmc_south_shore_4", "prop.nmc_south_shore_4_wall_e")] =
+                "the east wall joins the piers where they stand on the painted neck; the same off-centre plan line grazes its end (a floor re-bake to move)",
             [("drive.nmc_south_shore_5", "structure.nmc_south_shore_house_5")] =
                 "the drive's last bend cuts the house's north-east corner by half a metre; it wants a G3 drive edit, the house does not move",
             [("court.nmc_south_shore_1", "prop.nmc_south_shore_1_bed_w")] = "the planters stand at the court's two ends, marking them",
