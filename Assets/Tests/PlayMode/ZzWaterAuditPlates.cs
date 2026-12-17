@@ -317,6 +317,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 boatAt = at;
             _boatFraming = 0f;
             ClearSet();
+            _env.DevForceSeaState = false;
             _set = ParseSet(x);
             // lookat=<name part>: frame the nearest live object of that name (a buoy), at its place on the day
             Transform lookAt = null;
@@ -365,6 +366,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     string[] xy = pl.Split(',');
                     Put(GameServices.PlayerTransform, new Vector2(F(xy[0]), F(xy[1])));
                 }
+                // force=<sea01>: the dev storm override, for a sea state the region's own weather never
+                // reaches (St Peters' wind is railed at 5.7 m/s). Labelled in the notes; off after the shot.
+                if (x.TryGetValue("force", out string fsea))
+                {
+                    _env.DevForceSeaState = true;
+                    _env.DevSeaState01 = F(fsea);
+                    _log.AppendLine($"  {tag}: FORCED sea state {F(fsea):0.00} (dev override, not the sim's weather)");
+                }
                 // the hour first, held, so the light and the sea mood settle on it
                 yield return Settle(times[ti]);
                 if (boat != null)
@@ -401,6 +410,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 else { _follow.Target = _anchor; _follow.Smooth = 1000f; _anchor.position = look; }
                 _follow.SetFraming(worldH, 0f);
                 yield return Arrive();
+                // a tried dial goes in a few frames ahead: the displaced sea's chunks copy the flat
+                // renderer's block once a frame, so a write just before the render reaches only the flat pass
+                if (_set != null)
+                {
+                    for (int f = 0; f < 3; f++) { ApplySet(); if (_drive != null) _drive(); yield return null; }
+                }
 
                 if (!motion)
                 {
@@ -465,6 +480,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _drive = null;
             }
             ClearSet();
+            if (_env.DevForceSeaState) { _env.DevForceSeaState = false; _env.DevSeaState01 = 0f; }
         }
 
         // ---------------------------------------------------------------- a dial tried for one shot only
