@@ -287,10 +287,10 @@ namespace HiddenHarbours.Tests.EditMode
         public void TwoPeople_ShareOneOpening_ItWaitsForTheSecond()
         {
             using var rig = new Rig();
-            VillagerRoutine first = rig.Walker(4f), second = rig.Walker(2.0f);
+            VillagerRoutine first = rig.Walker(4f), second = rig.Walker(1.0f);
             rig.Walk(first.transform, 4f, -2.5f, 1.4f);   // the second waits on the step behind her
             Assert.That(rig.Door.Openness, Is.EqualTo(1f), "held open for the one still on the step");
-            float second_ = rig.Walk(second.transform, 2.0f, -2.5f, 1.4f);
+            float second_ = rig.Walk(second.transform, 1.0f, -2.5f, 1.4f);
             Assert.That(second_, Is.EqualTo(1f).Within(1e-3f));
             Assert.That(rig.Heard.Count(h => h.Opened), Is.EqualTo(1), "one opening for both");
             rig.Wait(rig.Door.Def.LingerSeconds + rig.Door.Def.CloseSeconds + 0.2f);
@@ -341,6 +341,75 @@ namespace HiddenHarbours.Tests.EditMode
             using var rig = new Rig();
             float crossed = rig.Walk(rig.Player, 3f, -1.5f, 6f);
             Assert.That(crossed, Is.EqualTo(1f).Within(1e-3f), "open by the time he reaches the threshold at a run");
+        }
+
+        [Test]
+        public void AWalker_SeesItSwing_AndItIsOpenByTheDoorway()
+        {
+            // Walking pace: the four open pictures each show while she walks, over about 0.35-0.5 s, and it is wide
+            // open before her body reaches the doorway (the sweep's outer edge).
+            using var rig = new Rig();
+            VillagerRoutine v = rig.Walker(5f);
+            float at = 5f, began = float.NaN, full = float.NaN, fullAt = float.NaN, t = 0f;
+            var seen = new HashSet<int>();
+            v.transform.position = rig.Out(at);
+            rig.Door.Tick(Dt);
+            while (at > 0f)
+            {
+                at -= 1.4f * Dt; t += Dt;
+                v.transform.position = rig.Out(at);
+                rig.Door.Tick(Dt);
+                if (rig.Door.Frame >= 0) seen.Add(rig.Door.Frame);
+                if (float.IsNaN(began) && rig.Door.Openness > 0f) began = t;
+                if (float.IsNaN(full) && rig.Door.Openness >= 1f) { full = t; fullAt = at; }
+            }
+            Assert.That(seen.Count, Is.EqualTo(rig.Door.Frames.Count), "every open picture shows on the way");
+            Assert.That(full - began, Is.InRange(0.33f, 0.52f), "the swing takes about 0.35-0.5 s at walking pace");
+            Assert.That(fullAt, Is.GreaterThanOrEqualTo(rig.Door.Def.SweepOutMetres), "fully open before she reaches the doorway");
+        }
+
+        [Test]
+        public void ASprintingPlayer_NeverMeetsAShutLeaf()
+        {
+            // The fastest the player goes on foot (sprint 5.5 m/s, with the fastest walking trait's lift on top) still
+            // finds the door wide open at the threshold.
+            using var rig = new Rig();
+            float crossed = rig.Walk(rig.Player, 4f, -1.5f, 6.6f);
+            Assert.That(crossed, Is.EqualTo(1f).Within(1e-3f), "wide open as he crosses at a sprint");
+        }
+
+        [Test]
+        public void TheDoorwaysGlow_IsFlatBands_OnTheLeafAlone()
+        {
+            using var rig = new Rig();
+            var shell = rig.Go.GetComponent<SpriteRenderer>();
+            VillagerRoutine v = rig.Walker(0f);
+            rig.Wait(1f);
+            Assert.That(rig.Door.Leaf.enabled, Is.True);
+            var block = new MaterialPropertyBlock();
+            rig.Door.Leaf.GetPropertyBlock(block);
+            Assert.That(block.HasVector(GlowUnevenness.Property), Is.True, "the leaf carries its own glow unevenness");
+            Assert.That(GlowUnevenness.Read(rig.Door.Leaf), Is.EqualTo(rig.Door.Def.GlowUnevenness));
+            Assert.That(rig.Door.Def.GlowUnevenness, Is.EqualTo(0f), "the tavern's doorway glows in flat bands");
+            var shellBlock = new MaterialPropertyBlock();
+            shell.GetPropertyBlock(shellBlock);
+            Assert.That(shellBlock.HasVector(GlowUnevenness.Property), Is.False, "the shell's windows keep the published look");        }
+
+        [Test]
+        public void TheLeaf_CastsNoSunShadowOfItsOwn()
+        {
+            // The open door is part of the building's picture: the building's own shadow is its shadow. Given a sun
+            // caster of its own by the installer (SunCasterInstaller), its sheared copy drew one order under it, over
+            // the step, as a dark doorway-wide box by day for as long as the door stood open.
+            using var rig = new Rig();
+            var rules = Resources.Load<HiddenHarbours.Art.SunCasterRules>(nameof(HiddenHarbours.Art.SunCasterRules));
+            Assert.That(rules, Is.Not.Null);
+            VillagerRoutine v = rig.Walker(0f);
+            rig.Wait(1f);
+            Assert.That(rig.Door.Leaf.enabled, Is.True, "open, the leaf drawn");
+            Assert.That(rules.IsExcludedObject(rig.Door.Leaf), Is.True, "the sun-caster rules name the leaf");
+            Assert.That(rules.Qualifies(rig.Door.Leaf, out _), Is.False, "so the installer never gives it a caster");
+            Assert.That(rig.Door.Leaf.GetComponent<HiddenHarbours.Art.SpriteShadow>(), Is.Null);
         }
 
         [Test]

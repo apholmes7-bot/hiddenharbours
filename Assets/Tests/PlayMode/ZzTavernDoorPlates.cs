@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using HiddenHarbours.App;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
 using HiddenHarbours.World;
@@ -152,6 +153,58 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>Diagnosis, over time: the villager hidden in the doorway then gone, with the door's component off
+        /// (as before it existed) and on; the step's mean every 10 frames.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernDoor_StepBoxTimeline()
+        {
+            yield return Begin();
+            _tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                            .FirstOrDefault(b => b.GetComponent<TavernDoor>() != null);
+            _door = _tavern.GetComponent<DoorLeaf>();
+            Vector2 doorAt = _tavern.DoorWorld;
+            Vector2 away = doorAt + new Vector2(30f, -20f);
+            _walker = PickAWalker(doorAt);
+            Note($"tavern '{PathOf(_tavern.transform)}', leaf '{PathOf(_door.Leaf.transform)}' order {_door.Leaf.sortingOrder}, shell order {_tavern.GetComponent<SpriteRenderer>().sortingOrder}");
+            yield return Frame(doorAt + CamFromDoor, 14f, away, true);
+            foreach (bool doorOn in new[] { false, true, false, true })
+            {
+                _door.enabled = doorOn;
+                ParkTheWalker(away + new Vector2(-50f, 0f));
+                yield return Hold(120);
+                foreach (var (label, at, show) in new[] { ("visible", -0.31f, true), ("hidden", -0.31f, false), ("gone", 40f, true) })
+                {
+                    ParkTheWalker(at > 10f ? away + new Vector2(-50f, 0f) : OutOf(at));
+                    ShowTheWalker(show);
+                    for (int f = 0; f < 120; f++)
+                    {
+                        _clock.SeekTo(At(_hour));
+                        yield return null;
+                        if (f % 20 == 0) Probe($"door {(doorOn ? "on" : "off")} {label} f{f}", save: f == 100);
+                    }
+                }
+            }
+            Flush();
+        }
+
+        static string PathOf(Transform t) => t.parent == null ? t.name : PathOf(t.parent) + "/" + t.name;
+
+        void Probe(string what, bool save = true)
+        {
+            Render();
+            int w = _rt.width, h = _rt.height;
+            // the top step under the doorway: screen x 910..1000, y 735..775 from the top
+            double r = 0, g = 0, b = 0; int n = 0;
+            for (int y = 735; y < 775; y++)
+                for (int x = 910; x < 1000; x++)
+                {
+                    Color32 p = _pixels[(h - 1 - y) * w + x];
+                    r += p.r; g += p.g; b += p.b; n++;
+                }
+            Note(string.Format(CultureInfo.InvariantCulture, "{0}: step mean ({1:0.0}, {2:0.0}, {3:0.0}); openness {4:0.00}", what, r / n, g / n, b / n, _door.Openness));
+            if (save) SaveFrame(System.IO.Path.Combine(_dir, "probe_" + what.Replace(' ', '-').Replace("+", "and").Replace(",", "") + ".png"));
+        }
+
         VillagerRoutine PickAWalker(Vector2 near)
         {
             VillagerRoutine best = null;
@@ -198,12 +251,22 @@ namespace HiddenHarbours.Tests.PlayMode
 
         IEnumerator WalkStrip(Transform who, float from, float to, string name, bool hideInside)
         {
+            // A picture at each of the strip's places on the walk, and one each time the drawn door picture
+            // changes (so every swing position, opening and shutting, is caught), numbered in time order.
             bool isPlayer = _player != null && who == _player.transform;
             float at = from, dir = Mathf.Sign(to - from);
-            int shot = 0;
+            int shot = 0, seq = 0, lastFrame = -2;
             float[] marks = dir < 0f ? StripAt : StripAt.Reverse().ToArray();
             Place(who, OutOf(at), isPlayer);
             yield return null;
+            void Take(string why)
+            {
+                SaveFrame(Path.Combine(_dir, $"{name}_{seq:00}.png"));
+                Note($"{name}_{seq:00} ({why}): {(isPlayer ? "player" : "villager")} {at:0.00} m out; openness {_door.Openness:0.00}, " +
+                     $"frame {_door.Frame}, leaf drawn {_door.Leaf.enabled}, light {(_door.Spill != null && _door.Spill.activeInHierarchy)}, " +
+                     $"inside {_tavern.IsInside}");
+                seq++;
+            }
             for (int guard = 0; guard < 2000 && (to - at) * dir > 0f; guard++)
             {
                 float was = at;
@@ -212,20 +275,23 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (hideInside) ShowTheWalker(at > -_door.Def.SweepInMetres * 0.8f);
                 _clock.SeekTo(At(_hour));
                 yield return null;
+                bool taken = false;
+                int drawn = _door.Leaf.enabled ? _door.Frame : -1;
+                if (drawn != lastFrame) { lastFrame = drawn; Take($"door picture {drawn}"); taken = true; }
                 while (shot < marks.Length && (was - marks[shot]) * (at - marks[shot]) <= 0f)
                 {
-                    SaveFrame(Path.Combine(_dir, $"{name}_{shot}.png"));
-                    Note($"{name}_{shot}: {(isPlayer ? "player" : "villager")} {at:0.00} m out; openness {_door.Openness:0.00}, " +
-                         $"frame {_door.Frame}, leaf drawn {_door.Leaf.enabled}, light {(_door.Spill != null && _door.Spill.activeInHierarchy)}, " +
-                         $"inside {_tavern.IsInside}");
+                    if (!taken) { Take($"mark {marks[shot]:0.0}"); taken = true; }
                     shot++;
                 }
             }
-            for (int i = 0; i < 90; i++) { _clock.SeekTo(At(_hour)); Place(who, OutOf(at), isPlayer); yield return null; }
-            SaveFrame(Path.Combine(_dir, $"{name}_after.png"));
-            Note($"{name}_after: openness {_door.Openness:0.00}, leaf drawn {_door.Leaf.enabled}");
+            for (int i = 0; i < 120; i++)
+            {
+                _clock.SeekTo(At(_hour)); Place(who, OutOf(at), isPlayer); yield return null;
+                int drawn = _door.Leaf.enabled ? _door.Frame : -1;
+                if (drawn != lastFrame) { lastFrame = drawn; Take($"door picture {drawn}"); }
+            }
+            Take("after");
         }
-
         void Place(Transform who, Vector2 at, bool isPlayer)
         {
             if (isPlayer) { PutThePlayerAt(at); return; }
