@@ -1007,6 +1007,7 @@ namespace HiddenHarbours.Boats
             // left behind in world space). Same infra as the foam; its own tiny pool.
             private readonly WakeParticleSystem _dropletSys;
             private readonly SpriteRenderer[] _dropletRenderers;
+            private readonly Sprite[] _dropletDots;   // the oars' pixel droplets: one picture for all spray
             // The STERN ROLL: the wake wave's transom segment — a fourth pooled stream. Its own pool
             // rather than a share of the crest pool because it lives a fraction as long and is drawn to a
             // different length rule; sharing would let a fast hull's rolls evict live arm crests and
@@ -1136,6 +1137,9 @@ namespace HiddenHarbours.Boats
                     _dropletSys = new WakeParticleSystem(dp);
                     _dropletRenderers = BuildRenderers(dp, "bowDroplet", _fallbackSprite, sortingLayer,
                                                        spraySortingOrder);
+                    // Drawn as whole art pixels on the sea's lattice, the same flecks the oars throw: the
+                    // soft round raft drawn at screen resolution was a mixel beside the sea's cells.
+                    _dropletDots = DoryOarSplashEmitter.BuildDotSprites();
                 }
 
                 // The STERN ROLL: a fourth pooled slice, same crest sprite, same sorting band as the arms.
@@ -2140,15 +2144,12 @@ namespace HiddenHarbours.Boats
                     float depth = DepthUnder(in lift, in ramp, p.Pos);
                     float ride = lift.LiftAt(p.Pos, depth);
 
-                    var t = sr.transform;
-                    t.position = new Vector3(p.Pos.x, p.Pos.y + ride + _tideRise, 0f);
-                    t.localScale = new Vector3(sizeM, sizeM, 1f);
                     // A thrown droplet ages too: bright at the stem, then the sea's blues as it falls back.
                     var col = WakeFoamAgeing.Shade(sprayColor, life, p.Seed, in ramp, in palette,
                                                    BodyUnder(in ramp, in palette, depth));
                     col.a = alpha;
-                    sr.color = col;
-                    if (!sr.gameObject.activeSelf) sr.gameObject.SetActive(true);
+                    DoryOarSplashEmitter.PlacePixelDot(sr, _dropletDots,
+                        new Vector2(p.Pos.x, p.Pos.y + ride + _tideRise), sizeM, col);
                 }
             }
 
@@ -2316,6 +2317,7 @@ namespace HiddenHarbours.Boats
             public void Dispose()
             {
                 if (_root != null) Destroy(_root.gameObject);
+                DoryOarSplashEmitter.FreeDotSprites(_dropletDots);
             }
         }
     }

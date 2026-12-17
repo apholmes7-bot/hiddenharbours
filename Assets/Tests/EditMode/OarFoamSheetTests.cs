@@ -210,6 +210,11 @@ namespace HiddenHarbours.Tests.EditMode
             string src = System.IO.File.ReadAllText(System.IO.Path.Combine(UnityEngine.Application.dataPath,
                 "_Project/Code/Boats/DoryOarSplashEmitter.cs"));
             StringAssert.Contains("new Rect(0, 0, n, n), Vector2.zero, n)", src);
+            // And a motored bow throws the same flecks, drawn the same way (the 12-17 review).
+            string wake = System.IO.File.ReadAllText(System.IO.Path.Combine(UnityEngine.Application.dataPath,
+                "_Project/Code/Boats/BoatWakeEmitter.cs"));
+            StringAssert.Contains("_dropletDots = DoryOarSplashEmitter.BuildDotSprites();", wake);
+            StringAssert.Contains("DoryOarSplashEmitter.PlacePixelDot(sr, _dropletDots,", wake);
         }
 
         [Test]

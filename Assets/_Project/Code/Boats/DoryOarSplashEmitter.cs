@@ -310,7 +310,10 @@ namespace HiddenHarbours.Boats
             return any;
         }
 
-        private static void PlacePixelDot(SpriteRenderer sr, Sprite[] dots, Vector2 pos, float sizeMeters, Color tint)
+        /// <summary>Draw one droplet as whole art pixels: the dot of its size, its corner on the lattice.
+        /// Shared with the motored bow's droplets (<see cref="BoatWakeEmitter"/>), so every thrown fleck of
+        /// water in the game is one picture.</summary>
+        internal static void PlacePixelDot(SpriteRenderer sr, Sprite[] dots, Vector2 pos, float sizeMeters, Color tint)
         {
             int px = DropletPixels(sizeMeters);
             Sprite dot = dots != null && dots.Length >= px ? dots[px - 1] : null;
@@ -509,7 +512,9 @@ namespace HiddenHarbours.Boats
             return a;
         }
 
-        private static Sprite[] BuildDotSprites()
+        /// <summary>The droplet pictures, 1 to <see cref="MaxDropletPixels"/> art pixels; the caller frees
+        /// them with <see cref="FreeDotSprites"/>.</summary>
+        internal static Sprite[] BuildDotSprites()
         {
             var sprites = new Sprite[MaxDropletPixels];
             for (int k = 1; k <= MaxDropletPixels; k++) sprites[k - 1] = BuildDotSprite(k);
@@ -539,6 +544,18 @@ namespace HiddenHarbours.Boats
             return sprite;
         }
 
+        /// <summary>Free what <see cref="BuildDotSprites"/> made: each sprite and its texture.</summary>
+        internal static void FreeDotSprites(Sprite[] dots)
+        {
+            if (dots == null) return;
+            foreach (Sprite dot in dots)
+            {
+                if (dot == null) continue;
+                Texture2D tex = dot.texture;
+                if (Application.isPlaying) { Destroy(dot); if (tex != null) Destroy(tex); }
+                else { DestroyImmediate(dot); if (tex != null) DestroyImmediate(tex); }
+            }
+        }
         /// <summary>Every sprite the oars are drawing with right now, for tests: the droplet dot, and the
         /// older foam rafts and ring only on the A/B path.</summary>
         public void CollectSprites(System.Collections.Generic.List<Sprite> into)
@@ -643,16 +660,7 @@ namespace HiddenHarbours.Boats
                 if (Application.isPlaying) { Destroy(_ringSprite); if (tex != null) Destroy(tex); }
                 else { DestroyImmediate(_ringSprite); if (tex != null) DestroyImmediate(tex); }
             }
-            if (_dotSprites != null)
-            {
-                foreach (Sprite dot in _dotSprites)
-                {
-                    if (dot == null) continue;
-                    Texture2D tex = dot.texture;
-                    if (Application.isPlaying) { Destroy(dot); if (tex != null) Destroy(tex); }
-                    else { DestroyImmediate(dot); if (tex != null) DestroyImmediate(tex); }
-                }
-            }
+            FreeDotSprites(_dotSprites);
             _dotSprites = null;
             _dotSprite = null;
             _ringSprite = null;
