@@ -76,6 +76,36 @@ namespace HiddenHarbours.Tests.Audio
             Assert.Less(t.IndoorsCutoffHz, 2000f, "and muffled");
         }
 
+        /// <summary>Stepping indoors muffles the rain over its own, longer, eased roof time rather than switching
+        /// it off with the other beds' quick indoor blend (which is left as it was).</summary>
+        [Test]
+        public void Rain_MovesUnderTheRoof_SlowlyAndEased()
+        {
+            AudioClipSetDef set = Set();
+            RainAudioTuning t = set.Rain;
+            Assert.Greater(t.RoofSeconds, set.IndoorsAmbienceBlendSeconds * 4f, "slower than the beds' own blend");
+            Assert.AreEqual(0.35f, set.IndoorsAmbienceBlendSeconds, 1e-6f, "the other beds' blend is unchanged");
+
+            var rain = new RainBedPlayer(t, null, null, null, null);
+            float dt = 1f / 60f;
+            float first = rain.StepRoof(true, dt);
+            Assert.Less(first, dt / t.RoofSeconds, "eased: the first frame moves less than a linear ramp would");
+            float prev = first, mid = 0f;
+            int frames = Mathf.CeilToInt(t.RoofSeconds / dt);
+            for (int i = 1; i < frames; i++)
+            {
+                float r = rain.StepRoof(true, dt);
+                Assert.GreaterOrEqual(r, prev, "never back");
+                Assert.LessOrEqual(r - prev, 1.6f * dt / t.RoofSeconds, "no frame jumps: at most the eased ramp's steepest");
+                if (i == frames / 2) mid = r;
+                prev = r;
+            }
+            Assert.AreEqual(0.5f, mid, 0.05f, "half way under by half the time");
+            Assert.AreEqual(1f, rain.StepRoof(true, dt), 1e-5f, "under the roof by the roof time");
+            for (int i = 0; i < frames + 1; i++) rain.StepRoof(false, dt);
+            Assert.AreEqual(0f, rain.Roof01, 1e-5f, "and out again");
+        }
+
         // ---- the hearth ---------------------------------------------------------------------------
 
         [Test]

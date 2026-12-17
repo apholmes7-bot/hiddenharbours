@@ -27,6 +27,8 @@ namespace HiddenHarbours.Audio
         public float Pitch;
         public float Pan;
         public bool Player;
+        /// <summary>Seconds after the plant to start (a small, deterministic looseness in the stride).</summary>
+        public float Delay;
     }
 
     /// <summary>
@@ -99,15 +101,18 @@ namespace HiddenHarbours.Audio
             int take = PickTake(t.Seed, _steps, takes, _lastTake[surface]);
             _lastTake[surface] = take;
 
-            float level = (player ? t.PlayerGain : t.VillagerGain) * (e.Running ? t.RunGain : 1f) * set.Gain * reach;
+            float level = (player ? t.PlayerGain : t.VillagerGain) * (e.Running ? t.RunGain : 1f) * set.Gain * reach
+                          * (e.Left ? 1f - Mathf.Clamp01(t.LeftRightGain) : 1f);
+            float foot = e.Left ? -Mathf.Max(0f, t.LeftRightPitch) : Mathf.Max(0f, t.LeftRightPitch);
             voice = new FootstepVoice
             {
                 Surface = surface,
                 Take = take,
                 Player = player,
-                Pitch = 1f + OarStrokeVoicing.Signed(t.Seed, _steps, 1) * Mathf.Max(0f, t.PitchJitter),
+                Pitch = 1f + foot + OarStrokeVoicing.Signed(t.Seed, _steps, 1) * Mathf.Max(0f, t.PitchJitter),
                 Gain = Mathf.Clamp01(level * (1f + OarStrokeVoicing.Signed(t.Seed, _steps, 2) * Mathf.Max(0f, t.GainJitter))),
                 Pan = player ? 0f : OarStrokeVoicing.Pan(e.Position.x - listener.x, t.VillagerEarshotMetres, t.PanWidth),
+                Delay = (OarStrokeVoicing.Signed(t.Seed, _steps, 4) + 1f) * 0.5f * Mathf.Max(0f, t.TimingJitterSeconds),
             };
             return true;
         }

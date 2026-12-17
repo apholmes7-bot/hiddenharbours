@@ -379,8 +379,11 @@ namespace HiddenHarbours.Audio
             float wall = WallFrame.DeltaSeconds;
             float ambDucked = AudioDirectorLogic.DuckedGain(_ambienceVolume * _masterVolume, _duck);
             if (_rain != null)
-                _rain.Tick(VisibleRain.Intensity01, wall, RainAudioLogic.Bus(ambDucked, _indoors01, _tell01, _rainTuning),
-                           _indoors01);
+            {
+                // The rain keeps its own, slower and eased roof (the other beds keep the quick indoor blend).
+                float roof = _rain.StepRoof(PlayerStorey.Indoors, wall);
+                _rain.Tick(VisibleRain.Intensity01, wall, RainAudioLogic.Bus(ambDucked, roof, _tell01, _rainTuning), roof);
+            }
             if (_hearth != null)
             {
                 IMusicVenue venue = MusicVenues.Find(_hearthTuning.VenueId);

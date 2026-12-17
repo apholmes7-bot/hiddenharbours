@@ -36,6 +36,8 @@ namespace HiddenHarbours.Tests.Audio
         private IGameClock _clockWas;
         private IEnvironmentService _envWas;
         private string _regionWas;
+        private ITidalTerrain _terrainWas;
+        private bool _terrainSet;
 
         private sealed class Tap : MonoBehaviour
         {
@@ -107,6 +109,8 @@ namespace HiddenHarbours.Tests.Audio
             GameServices.Clock = _clockWas;
             GameServices.Environment = _envWas;
             GameServices.CurrentRegionId = _regionWas;
+            if (_terrainSet) GameServices.TidalTerrain = _terrainWas;
+            _terrainSet = false;
             if (_zones != null) GroundZoneSources.Unregister(_zones);
             _zones = null;
             foreach (var s in _surfaces) StandableSurfaces.Unregister(s);
@@ -218,7 +222,92 @@ namespace HiddenHarbours.Tests.Audio
             return t != null ? t.GetComponent<AudioSource>().volume : -1f;
         }
 
-        // ---- 1. the walk ------------------------------------------------------------------------------
+        // ---- 1 and 4. the walks -------------------------------------------------------------------------
+
+        /// <summary>Wet ground for the water leg: the terrain lies under the test weather's water level from
+        /// <see cref="FromX"/> on, dry before it.</summary>
+        private sealed class Foreshore : ITidalTerrain
+        {
+            public float FromX;
+            public float ElevationAt(Vector2 p) => p.x >= FromX ? -10.2f : 5f;   // TestWeather's water stands at -10
+        }
+
+        /// <summary>
+        /// One walk at the walk's pace, leg by leg (<paramref name="legMetres"/> each), the listener with the
+        /// walker: the whole walk with everything up; then, standing, the bed and the music alone (the steps'
+        /// fader down); then each leg again with only the steps up. Returns each step's ground.
+        /// </summary>
+        private IEnumerator Walk(string name, string[] legs, float legMetres, List<string> grounds)
+        {
+            var (ears, tap) = Ears(camera: false);
+            var walker = new GameObject("[capture walker]");
+            _made.Add(walker);
+            walker.AddComponent<SpriteRenderer>();
+            var sheet = walker.AddComponent<IsoCharacterSprite>();
+            sheet.Configure(FootstepsRainHearthPlayTests.BlankVisual(_made));
+            sheet.Footfalls = FootfallSource.Player;
+            sheet.HoldSpeed(0f);
+            walker.transform.position = new Vector3(-1f, 0f, 0f);
+            Put(ears, new Vector2(-1f, 0f));
+            yield return FootstepsRainHearthPlayTests.Seconds(6f);   // the village tune comes in
+
+            float speed = FootstepsRainHearthPlayTests.WalkMetresPerSecond;
+            var notes = new StringBuilder();
+            notes.AppendLine($"rate={AudioSettings.outputSampleRate} legs={string.Join(",", legs)} leg_seconds={legMetres / speed:F2}");
+            int frameNow = 0;
+            Action<FootPlanted> heard = e =>
+            {
+                grounds.Add(_director.Footsteps.LastSurface);
+                notes.AppendLine($"step {frameNow} {e.Position.x:F2} {(e.Left ? "L" : "R")} {_director.Footsteps.LastSurface}");
+            };
+            EventBus.Subscribe(heard);
+            try
+            {
+                sheet.HoldSpeed(speed);
+                yield return Capture(tap, legs.Length * legMetres / speed, (t, f) =>
+                {
+                    frameNow = f;
+                    float x = t * speed;
+                    walker.transform.position = new Vector3(x, 0f, 0f);
+                    Put(ears, new Vector2(x, 0f));
+                }, (s, ch) => WriteWav($"{name}_walk.wav", s, ch));
+            }
+            finally { EventBus.Unsubscribe(heard); }
+
+            sheet.HoldSpeed(0f);
+            walker.transform.position = new Vector3(-1f, 0f, 0f);
+            Put(ears, new Vector2(-1f, 0f));
+            Faders(Master, Ambience, 0f, Music);
+            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
+            yield return Capture(tap, 8f, null, (s, ch) => WriteWav($"{name}_bed_music_alone.wav", s, ch));
+            Faders(Master, Ambience, 0f, 0f);
+            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
+            yield return Capture(tap, 6f, null, (s, ch) => WriteWav($"{name}_bed_alone.wav", s, ch));
+            Faders(Master, 0f, 0f, Music);
+            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
+            yield return Capture(tap, 6f, null, (s, ch) => WriteWav($"{name}_music_alone.wav", s, ch));
+
+            Faders(Master, 0f, Sfx, 0f);
+            for (int i = 0; i < legs.Length; i++)
+            {
+                float x0 = i * legMetres;
+                walker.transform.position = new Vector3(x0, 0f, 0f);
+                Put(ears, new Vector2(x0, 0f));
+                yield return null;
+                sheet.HoldSpeed(speed);
+                yield return Capture(tap, legMetres / speed, (t, f) =>
+                {
+                    float x = x0 + t * speed;
+                    walker.transform.position = new Vector3(x, 0f, 0f);
+                    Put(ears, new Vector2(x, 0f));
+                }, (s, ch) => WriteWav($"{name}_steps_alone_{legs[i]}.wav", s, ch));
+                sheet.HoldSpeed(0f);
+                yield return FootstepsRainHearthPlayTests.Seconds(0.5f);
+            }
+            Faders(Master, Ambience, Sfx, Music);
+            WriteNote($"{name}_notes.txt", notes.ToString());
+            Debug.Log($"[Footsteps capture] {name}: {grounds.Count} steps");
+        }
 
         [UnityTest]
         public IEnumerator Demo1_AWalk_DirtGrassWharf_WithTheSeaAndTheVillageTune()
@@ -227,7 +316,6 @@ namespace HiddenHarbours.Tests.Audio
             GameServices.Clock = new MiddayClock();
             GameServices.Environment = null;
             GameServices.CurrentRegionId = StPeters;
-            var (ears, tap) = Ears(camera: false);
             const float Leg = 24f;   // metres per ground: 8 s at the walk
             _zones = new FootstepsRainHearthPlayTests.StripZones { From = new[] { -1000f, Leg }, Zone = new[] { "dirt", "grass" } };
             GroundZoneSources.Register(_zones);
@@ -235,62 +323,37 @@ namespace HiddenHarbours.Tests.Audio
             StandableSurfaces.Register(wharf);
             _surfaces.Add(wharf);
 
-            var walker = new GameObject("[capture walker]");
-            _made.Add(walker);
-            walker.AddComponent<SpriteRenderer>();
-            var sheet = walker.AddComponent<IsoCharacterSprite>();
-            sheet.Configure(FootstepsRainHearthPlayTests.BlankVisual(_made));
-            sheet.Footfalls = FootfallSource.Player;
-            sheet.HoldSpeed(0f);
-            yield return FootstepsRainHearthPlayTests.Seconds(6f);   // the village tune comes in
-
-            var notes = new StringBuilder();
-            notes.AppendLine($"rate={AudioSettings.outputSampleRate}");
-            var steps = new List<string>();
-            int frameNow = 0;
-            Action<FootPlanted> heard = e => steps.Add($"{frameNow} {e.Position.x:F2} {_director.Footsteps.LastSurface}");
-            EventBus.Subscribe(heard);
-            float x = 0f;
-            try
-            {
-                sheet.HoldSpeed(FootstepsRainHearthPlayTests.WalkMetresPerSecond);
-                yield return Capture(tap, 3f * Leg / FootstepsRainHearthPlayTests.WalkMetresPerSecond, (t, f) =>
-                {
-                    frameNow = f;
-                    x = t * FootstepsRainHearthPlayTests.WalkMetresPerSecond;
-                    walker.transform.position = new Vector3(x, 0f, 0f);
-                    Put(ears, new Vector2(x, 0f));
-                }, (s, ch) => { WriteWav("demo1_walk.wav", s, ch); notes.AppendLine($"channels={ch}"); });
-            }
-            finally { EventBus.Unsubscribe(heard); }
-            notes.AppendLine($"steps={steps.Count}");
-            foreach (string s in steps) notes.AppendLine("step " + s);
-            notes.AppendLine($"bed_volume={Volume(_director, "Bed"):F5}");
-            Assert.That(steps.Count, Is.GreaterThan(40), "a step every 0.4 s for 24 s");
-            Assert.That(steps.Exists(s => s.EndsWith(" dirt")) && steps.Exists(s => s.EndsWith(" grass"))
-                        && steps.Exists(s => s.EndsWith(" boat_deck")), "dirt, grass and the wharf's planks");
-
-            // Each layer alone, standing (the steps alone walk again, with the beds and music down).
-            sheet.HoldSpeed(0f);
-            Faders(Master, Ambience, Sfx, 0f);
-            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
-            yield return Capture(tap, 6f, null, (s, ch) => WriteWav("demo1_bed_alone.wav", s, ch));
-            Faders(Master, 0f, Sfx, Music);
-            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
-            yield return Capture(tap, 6f, null, (s, ch) => WriteWav("demo1_music_alone.wav", s, ch));
-            Faders(Master, 0f, Sfx, 0f);
-            sheet.HoldSpeed(FootstepsRainHearthPlayTests.WalkMetresPerSecond);
-            float x0 = Leg + 2f;   // on the grass
-            yield return Capture(tap, 6f, (t, f) =>
-            {
-                float xx = x0 + t * FootstepsRainHearthPlayTests.WalkMetresPerSecond * 0.5f;   // stays on the grass
-                walker.transform.position = new Vector3(xx, 0f, 0f);
-                Put(ears, new Vector2(xx, 0f));
-            }, (s, ch) => WriteWav("demo1_steps_alone_grass.wav", s, ch));
-            WriteNote("demo1_notes.txt", notes.ToString());
-            Debug.Log("[Footsteps capture] " + steps.Count + " steps");
+            var grounds = new List<string>();
+            yield return Walk("demo1", new[] { "dirt", "grass", "wharf" }, Leg, grounds);
+            Assert.That(grounds.Count, Is.GreaterThan(40), "a step every 0.4 s for 24 s");
+            Assert.That(grounds.Contains("dirt") && grounds.Contains("grass") && grounds.Contains("boat_deck"),
+                        "dirt, grass and the wharf's planks");
         }
 
+        [UnityTest]
+        public IEnumerator Demo4_AWalk_GravelShingleMudShallowWater()
+        {
+            yield return Begin();
+            GameServices.Clock = new MiddayClock();
+            var weather = new FootstepsRainHearthPlayTests.TestWeather { Visibility = 1f, SeaState01 = 0f };
+            GameServices.Environment = weather;
+            GameServices.CurrentRegionId = StPeters;
+            const float Leg = 15f;   // 5 s a ground
+            _terrainWas = GameServices.TidalTerrain;
+            _terrainSet = true;
+            GameServices.TidalTerrain = new Foreshore { FromX = 3f * Leg };
+            _zones = new FootstepsRainHearthPlayTests.StripZones
+            {
+                From = new[] { -1000f, Leg, 2f * Leg },
+                Zone = new string[] { null, "shingle", "mud" },   // unpainted (a road) is gravel; the water leg is mud under water
+            };
+            GroundZoneSources.Register(_zones);
+
+            var grounds = new List<string>();
+            yield return Walk("demo4", new[] { "gravel", "shingle", "mud", "shallow_water" }, Leg, grounds);
+            foreach (string g in new[] { "gravel", "shingle", "mud", "shallow_water" })
+                Assert.That(grounds.Contains(g), $"{g} heard");
+        }
         // ---- 2. the rain, then indoors ----------------------------------------------------------------
 
         [UnityTest]
@@ -315,10 +378,10 @@ namespace HiddenHarbours.Tests.Audio
                 if (!inside && t >= InAt) { inside = true; PlayerStorey.Report(this, true, 0); }
                 if (t >= nextLog)
                 {
-                    nextLog += 1f;
-                    log.Add($"t={t:F1} frame={f} drawn={VisibleRain.Intensity01:F3} level={_director.RainBeds.Level:F3} " +
+                    nextLog += t >= InAt - 0.5f && t < InAt + 3.5f ? 0.25f : 1f;
+                    log.Add($"t={t:F2} frame={f} drawn={VisibleRain.Intensity01:F3} level={_director.RainBeds.Level:F3} " +
                             $"water={_director.RainBeds.WaterShare:F2} ground_vol={Volume(_director, "RainOnGround"):F4} " +
-                            $"bed_vol={Volume(_director, "Bed"):F4} moderate_vol={Volume(_director, "ModerateSea"):F4} inside={inside}");
+                            $"bed_vol={Volume(_director, "Bed"):F4} moderate_vol={Volume(_director, "ModerateSea"):F4} roof={_director.RainBeds.Roof01:F2} inside={inside}");
                 }
             }, (s, ch) => WriteWav("demo2_rain_indoors.wav", s, ch));
             foreach (string l in log) notes.AppendLine(l);

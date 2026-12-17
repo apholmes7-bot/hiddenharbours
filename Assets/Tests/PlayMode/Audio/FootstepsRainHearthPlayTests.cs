@@ -206,7 +206,9 @@ namespace HiddenHarbours.Tests.Audio
 
             PlayerStorey.Report(this, true, 0);
             float outside = ground.volume;
-            yield return Seconds(1f);
+            yield return Seconds(0.25f);
+            Assert.That(ground.volume, Is.GreaterThan(outside * 0.9f), "a step indoors muffles the rain, it does not switch it off");
+            yield return Seconds(_director.RainBeds != null ? 2.75f : 0f);
             Assert.That(ground.volume, Is.LessThan(outside * 0.6f), "under a roof the rain is lower");
             Assert.That(ground.GetComponent<AudioLowPassFilter>().enabled, Is.True, "and muffled");
             PlayerStorey.Clear();

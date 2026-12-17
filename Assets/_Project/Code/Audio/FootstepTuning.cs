@@ -14,7 +14,8 @@ namespace HiddenHarbours.Audio
                  "never the same take twice running.")]
         public AudioClip[] Steps = new AudioClip[0];
 
-        [Tooltip("This ground's level against the others (the clips are cut to one loudness; 1 = as cut).")]
+        [Tooltip("This ground's level against the others. The clips are cut to one loudness between 200 Hz and 5 kHz; " +
+                 "this evens out how far each stands out over the sea bed and the music (1 = as cut).")]
         [Range(0f, 2f)] public float Gain = 1f;
     }
 
@@ -64,10 +65,20 @@ namespace HiddenHarbours.Audio
 
         [Header("Per-step variation (deterministic, from the step's own count)")]
         [Tooltip("Each step's pitch, +/- this share.")]
-        [Range(0f, 0.25f)] public float PitchJitter = 0.04f;
+        [Range(0f, 0.25f)] public float PitchJitter = 0.06f;
 
         [Tooltip("Each step's level, +/- this share.")]
-        [Range(0f, 0.5f)] public float GainJitter = 0.1f;
+        [Range(0f, 0.5f)] public float GainJitter = 0.15f;
+
+        [Tooltip("The two feet differ: the left foot's pitch is lowered and the right's raised by this share.")]
+        [Range(0f, 0.2f)] public float LeftRightPitch = 0.03f;
+
+        [Tooltip("The two feet differ: the left foot is this share quieter than the right.")]
+        [Range(0f, 0.5f)] public float LeftRightGain = 0.1f;
+
+        [Tooltip("Each step starts up to this many seconds after its drawn plant (a human stride is never " +
+                 "metronomic; well under a frame of the 10 fps walk, so it still lands with the foot).")]
+        [Range(0f, 0.05f)] public float TimingJitterSeconds = 0.02f;
 
         [Tooltip("Seeds the per-step choice and variation. Audio is not simulation, but there is no global " +
                  "randomness either.")]

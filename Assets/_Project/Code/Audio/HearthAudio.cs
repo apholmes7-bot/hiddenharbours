@@ -26,8 +26,9 @@ namespace HiddenHarbours.Audio
         public Vector2 OffsetMetres = new Vector2(-4.95f, 1.2f);
 
         [Header("Level (on the ambience bus; the cue duck applies)")]
-        [Tooltip("The fire at the stone. The loop is cut to -30 LUFS; the band in the room plays near -23.")]
-        [Range(0f, 1f)] public float Gain = 0.5f;
+        [Tooltip("The fire at the stone. The loop is cut to -30 LUFS with its roar taken out and its crackle lifted; " +
+                 "at this gain it sits about 6-7 dB under the band at the stone, crackle heard between phrases.")]
+        [Range(0f, 1f)] public float Gain = 0.9f;
 
         [Tooltip("Full level within this many metres of the hearth...")]
         [Min(0f)] public float FullMetres = 2.5f;

@@ -223,10 +223,36 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(t.VillagerEarshotMetres, Is.GreaterThan(t.VillagerFullMetres));
         }
 
+        [Test]
+        public void TheTwoFeet_Differ_AndNoStrideIsMetronomic()
+        {
+            FootstepTuning t = Shipped();
+            var ground = new FootGround { Zone = "dirt", WaterDepth = -1f };
+            var left = new FootPlanted(Vector2.zero, true, false, false, FootfallSource.Player, 1);
+            var right = new FootPlanted(Vector2.zero, false, false, false, FootfallSource.Player, 1);
+            Assert.IsTrue(new FootstepVoicing().TryVoice(in left, in ground, true, 0d, Vector2.zero, t, out FootstepVoice l));
+            Assert.IsTrue(new FootstepVoicing().TryVoice(in right, in ground, true, 0d, Vector2.zero, t, out FootstepVoice r));
+            Assert.Greater(t.LeftRightPitch, 0f);
+            Assert.AreEqual(2f * t.LeftRightPitch, r.Pitch - l.Pitch, 1e-5f, "the same step count: only the foot differs");
+            Assert.AreEqual(1f - t.LeftRightGain, l.Gain / r.Gain, 1e-4f);
+
+            var v = new FootstepVoicing();
+            float lo = float.MaxValue, hi = float.MinValue;
+            for (int i = 0; i < 64; i++)
+            {
+                var e = new FootPlanted(Vector2.zero, (i & 1) == 0, false, false, FootfallSource.Player, 1);
+                Assert.IsTrue(v.TryVoice(in e, in ground, true, i, Vector2.zero, t, out FootstepVoice s));
+                Assert.That(s.Delay, Is.InRange(0f, t.TimingJitterSeconds));
+                lo = Mathf.Min(lo, s.Delay); hi = Mathf.Max(hi, s.Delay);
+            }
+            Assert.Greater(hi - lo, t.TimingJitterSeconds * 0.5f, "the start moves step to step");
+            Assert.Less(t.TimingJitterSeconds, 0.1f * 0.5f, "well inside one drawn frame of the walk: it still lands with the foot");
+        }
+
         // ---- the steps as content -----------------------------------------------------------------
 
         [Test]
-        public void EveryGround_HasFourToSixMonoSteps_ShortAndLicensed()
+        public void EveryGround_HasFourToTenMonoSteps_ShortAndLicensed()
         {
             FootstepTuning t = Shipped();
             string ledger = File.ReadAllText(Path.Combine(ProjectRoot, "Assets/_Project/Audio/LICENSES.md"));
@@ -235,7 +261,7 @@ namespace HiddenHarbours.Tests.Audio
             long bytes = 0;
             foreach (FootstepSurfaceSet s in t.Surfaces)
             {
-                Assert.That(s.Steps.Length, Is.InRange(4, 6), $"{s.Surface}: takes");
+                Assert.That(s.Steps.Length, Is.InRange(4, 10), $"{s.Surface}: takes");
                 foreach (AudioClip c in s.Steps)
                 {
                     Assert.IsNotNull(c, $"{s.Surface}: an empty take");
@@ -255,8 +281,13 @@ namespace HiddenHarbours.Tests.Audio
             Assert.LessOrEqual(bytes, 2L * 1024 * 1024, "the footsteps stay small");
         }
 
+        /// <summary>
+        /// Every take is levelled on what is heard over the sea bed and the music: its loudest 50 ms between
+        /// 200 Hz and 5 kHz. Levelled on the full band, a set that is mostly low thud (the planks were) passes at
+        /// the same number and is still masked.
+        /// </summary>
         [Test]
-        public void TheSteps_WereCutToOneLoudness()
+        public void TheSteps_WereCutToOneLoudness_WhereTheyAreHeard()
         {
             FootstepTuning t = Shipped();
             foreach (FootstepSurfaceSet s in t.Surfaces)
@@ -264,6 +295,8 @@ namespace HiddenHarbours.Tests.Audio
             {
                 var data = new float[c.samples];
                 Assert.IsTrue(c.GetData(data, 0), c.name);
+                Biquad(data, c.frequency, 200.0, highPass: true);
+                Biquad(data, c.frequency, 5000.0, highPass: false);
                 int w = c.frequency / 20;
                 double best = 0, sum = 0;
                 for (int i = 0; i < data.Length; i++)
@@ -273,7 +306,23 @@ namespace HiddenHarbours.Tests.Audio
                     if (i >= w - 1) best = Math.Max(best, sum / w);
                 }
                 double db = 10 * Math.Log10(Math.Max(best, 1e-12));
-                Assert.That(db, Is.InRange(-22.5, -17.0), $"{c.name}: loudest 50 ms at {db:F1} dBFS");
+                Assert.That(db, Is.InRange(-22.0, -18.0), $"{c.name}: loudest 50 ms in 200 Hz-5 kHz at {db:F1} dBFS");
+            }
+        }
+
+        // RBJ second-order high- or low-pass (Q 0.7071), in place.
+        private static void Biquad(float[] x, int fs, double f0, bool highPass)
+        {
+            double w = 2 * Math.PI * f0 / fs, c = Math.Cos(w), al = Math.Sin(w) / (2 * 0.7071);
+            double b0 = highPass ? (1 + c) / 2 : (1 - c) / 2, b1 = highPass ? -(1 + c) : 1 - c, b2 = b0;
+            double a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+            double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+            for (int i = 0; i < x.Length; i++)
+            {
+                double v = x[i];
+                double o = (b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+                x2 = x1; x1 = v; y2 = y1; y1 = o;
+                x[i] = (float)o;
             }
         }
     }

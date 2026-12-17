@@ -75,7 +75,8 @@ namespace HiddenHarbours.Audio
             voice.pitch = v.Pitch;
             voice.panStereo = v.Pan;
             voice.volume = BusGain * v.Gain;
-            voice.Play();
+            if (v.Delay > 0f) voice.PlayDelayed(v.Delay);
+            else voice.Play();
             Started++;
             LastSurface = _tuning.Surfaces[v.Surface].Surface;
             return true;

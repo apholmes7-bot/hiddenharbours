@@ -54,6 +54,11 @@ namespace HiddenHarbours.Audio
         [Tooltip("The beds' low-pass cutoff outdoors (Hz): above hearing, so the filter is off.")]
         [Min(10f)] public float OutdoorsCutoffHz = 22000f;
 
+        [Tooltip("Seconds for the rain to move under a roof (and back out): its own, slower and eased, so " +
+                 "stepping indoors muffles the rain rather than switching a layer off. The other beds keep the " +
+                 "clip set's IndoorsAmbienceBlendSeconds.")]
+        [Min(0.01f)] public float RoofSeconds = 2.5f;
+
         [Header("The rising-wind tell is never masked")]
         [Tooltip("The rain's level once the rising-wind tell is up, as a share of its level without it.")]
         [Range(0f, 1f)] public float UnderTellFloor = 0.15f;
@@ -99,6 +104,14 @@ namespace HiddenHarbours.Audio
         public static float Bus(float ambDucked, float indoors01, float tell01, RainAudioTuning t)
             => ambDucked * AudioDirectorLogic.UnderRoofGain(indoors01, t.IndoorsGain) * UnderTell(tell01, t);
 
+        /// <summary>How far under the roof the rain is heard, 0 out .. 1 in, from the linear roof follower
+        /// <paramref name="roofLinear01"/>: eased at both ends (smoothstep), so the muffle starts and settles softly.</summary>
+        public static float RoofEase(float roofLinear01)
+        {
+            float x = Mathf.Clamp01(roofLinear01);
+            return x * x * (3f - 2f * x);
+        }
+
         /// <summary>The rain's give-way to the rising-wind tell: 1 with no tell, down to the floor by the knee.</summary>
         public static float UnderTell(float tell01, RainAudioTuning t)
             => Mathf.Lerp(1f, Mathf.Clamp01(t.UnderTellFloor), Mathf.Clamp01(tell01 / Mathf.Max(0.01f, t.UnderTellKnee)));
@@ -129,6 +142,18 @@ namespace HiddenHarbours.Audio
             _t = tuning ?? new RainAudioTuning();
             _ground = ground; _water = water;
             _groundFilter = groundFilter; _waterFilter = waterFilter;
+        }
+
+        private float _roofLinear01;
+
+        /// <summary>How far under the roof the rain is heard now, 0..1, eased (tests and captures).</summary>
+        public float Roof01 => RainAudioLogic.RoofEase(_roofLinear01);
+
+        /// <summary>Move the rain toward under-the-roof (or out) by one frame; returns <see cref="Roof01"/>.</summary>
+        public float StepRoof(bool indoors, float deltaSeconds)
+        {
+            _roofLinear01 = RainAudioLogic.Follow(_roofLinear01, indoors ? 1f : 0f, deltaSeconds, _t.RoofSeconds);
+            return Roof01;
         }
 
         /// <summary>The water share sampled now (the director samples at its 4 Hz).</summary>
