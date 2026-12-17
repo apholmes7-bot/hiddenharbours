@@ -750,6 +750,7 @@ Shader "HiddenHarbours/Water"
         _MoonColor        ("Moon color (cool silver)", Color) = (0.78, 0.84, 0.95, 1.0)
         _StarStrength     ("Star sparkle strength (night, faint)", Range(0,1)) = 0.18
         _StarDensity      ("Star sparkle density (higher = more, smaller stars)", Float) = 7.0
+        _StarGlint        ("Star glints (x share, y art px per m, z facet sharpness, w brightness)", Vector) = (0, 32, 3, 1)
         _StarTwinkleSpeed ("Star twinkle speed", Float) = 1.4
         _NightStart       ("Night content start (darkness 0..1 where moon/stars fade in)", Range(0,1)) = 0.35
         _NightSoftness    ("Night content dusk ramp width", Range(0,1)) = 0.3
@@ -2096,6 +2097,7 @@ Shader "HiddenHarbours/Water"
                 float4 _MoonColor;
                 float  _StarStrength;
                 float  _StarDensity;
+                float4 _StarGlint;
                 float  _StarTwinkleSpeed;
                 float  _NightStart;
                 float  _NightSoftness;
@@ -5926,6 +5928,25 @@ Shader "HiddenHarbours/Water"
                         // each star twinkles on its own phase (hash drives the phase offset), 0..1 brightness.
                         float phase = FoamHash21(cell + 1.7) * 6.2831853;
                         float twinkle = 0.4 + 0.6 * (0.5 + 0.5 * sin(t * max(_StarTwinkleSpeed, 0.0) + phase));
+                        // GLINTS, NOT SQUARES (_StarGlint; twin: StarGlintMath): a whole star cell (1/7 m, 12-15 px)
+                        // lit as one block read as a floating square. Only one or two art pixels inside the cell
+                        // light (a hashed spot, sometimes a pair), and they flash when the surface under them turns
+                        // through the star's own facet angle (surf, the moving surface value), so they wink with
+                        // the water and not on a clock alone. x share (0 = the whole cell, exact), y art pixels
+                        // per metre, z facet sharpness, w brightness.
+                        [branch] if (_StarGlint.x > 0.0)
+                        {
+                            float n = max(floor(_StarGlint.y / max(_StarDensity, 1e-3)), 1.0);   // art px a cell
+                            // the art pixel this fragment is in, counted from the first art pixel of its star cell
+                            float2 inCell = floor(worldXY * _StarGlint.y)
+                                          - ceil(cell / max(_StarDensity, 1e-3) * _StarGlint.y);
+                            float2 spot = floor(float2(FoamHash21(cell + 5.3), FoamHash21(cell + 9.1)) * n);
+                            float2 dd = abs(inCell - spot);
+                            float pair = step(0.5, FoamHash21(cell + 2.9));                  // some glints are two px
+                            float lit = (dd.x + dd.y < 0.5) ? 1.0 : ((pair > 0.5 && dd.y < 0.5 && inCell.x - spot.x == 1.0) ? 0.6 : 0.0);
+                            float facet = saturate(1.0 - abs(frac(surf * _StarGlint.z + FoamHash21(cell + 3.7)) - 0.5) * 4.0);
+                            star *= lerp(1.0, lit * facet * _StarGlint.w, saturate(_StarGlint.x));
+                        }
                         // NIGHT-gated content -> the compensated post-grade part (stars must survive the overlay).
                         nightRGB += _MoonColor.rgb * star * twinkle * _StarStrength * night;
                     }

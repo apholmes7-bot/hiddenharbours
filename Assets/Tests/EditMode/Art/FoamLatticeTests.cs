@@ -95,7 +95,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int end = src.IndexOf("(4) the SUN GLITTER PATH", at, System.StringComparison.Ordinal);
             Assert.That(end, Is.GreaterThan(at), "the glitter block's header moved");
             string stars = Regex.Replace(src.Substring(at, end - at), @"//[^\n]*", "");
-            Assert.That(Regex.Matches(stars, @"FoamHash21\(").Count, Is.EqualTo(2));
+            // 2 = the star's cell and its twinkle phase; the open-sea second pass's glints (_StarGlint) add four
+            // more reads of the same lattice: the lit spot's two axes, the pair and the facet phase.
+            Assert.That(Regex.Matches(stars, @"FoamHash21\(").Count, Is.EqualTo(6));
             Assert.That(Regex.Matches(stars, @"(?<!Foam)Hash21\(").Count, Is.EqualTo(0),
                 "a star read left on the shared lattice brings the grid back");
         }
