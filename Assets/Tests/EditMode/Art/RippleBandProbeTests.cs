@@ -91,6 +91,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             _sea.SetFloat("_PaletteGradeStrength", 0f);   // the guard-rail would compress the deltas
             _sea.SetFloat("_ObjectReflectStrength", 0f);
             _sea.SetFloat("_RippleStrength", 0f);         // the SHIPPED state
+            // The patch mask (Water.mat carries it on) leaves quiet water across much of this small quad, so
+            // it would measure where the patches fall, not whether the band reaches the surface. The
+            // patches have their own pins in WaterRippleTests; here the band is drawn whole.
+            _sea.SetVector("_RipplePatch", new Vector4(0f, 0.15f, 0.5f, 0.12f));
 
             _seaGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             _seaGo.name = "ProbeSea";

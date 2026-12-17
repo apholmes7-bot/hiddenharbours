@@ -90,9 +90,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // 20-cell period put the same stars back every 2.9 m up the screen. The stars' cell and their
             // twinkle phase read the foam lattice; Hash21 itself stays as it is.
             string src = File.ReadAllText(WaterShaderPath);
-            int at = src.IndexOf("faint STAR sparkle (night)", System.StringComparison.Ordinal);
+            int at = src.IndexOf("(3) faint STAR sparkle (night)", System.StringComparison.Ordinal);
             Assert.That(at, Is.GreaterThan(0), "the star block's header moved");
-            int end = src.IndexOf("the SUN GLITTER PATH", at, System.StringComparison.Ordinal);
+            int end = src.IndexOf("(4) the SUN GLITTER PATH", at, System.StringComparison.Ordinal);
+            Assert.That(end, Is.GreaterThan(at), "the glitter block's header moved");
             string stars = Regex.Replace(src.Substring(at, end - at), @"//[^\n]*", "");
             Assert.That(Regex.Matches(stars, @"FoamHash21\(").Count, Is.EqualTo(2));
             Assert.That(Regex.Matches(stars, @"(?<!Foam)Hash21\(").Count, Is.EqualTo(0),

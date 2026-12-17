@@ -24,7 +24,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void ShareZero_KeepsTheOlderEaseIn_BitForBit()
         {
             foreach (float r in new[] { 0f, 0.25f, 0.475f, 0.8f, 1f })
-                Assert.AreEqual(r * r, StormFoamLaneMath.Blow01(r, 0f, 3f), 0f);
+                Assert.AreEqual((float)(r * r), StormFoamLaneMath.Blow01(r, 0f, 3f), 0f);   // float, as the twin rounds
         }
 
         [Test]

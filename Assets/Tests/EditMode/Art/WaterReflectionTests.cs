@@ -342,7 +342,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void MirrorShare_SoftZero_IsTheOlderCusp()
         {
             foreach (float s in new[] { 0f, 0.02f, 0.1f, 0.4f })
-                Assert.AreEqual(1f / (1f + s * 6f), WaterReflection.MirrorShare(s, 6f, 0f), 0f);
+                Assert.AreEqual((float)(1f / (1f + s * 6f)), WaterReflection.MirrorShare(s, 6f, 0f), 0f);   // float, as the twin rounds
         }
 
         [Test]
