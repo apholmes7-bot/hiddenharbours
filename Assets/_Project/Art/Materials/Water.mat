@@ -383,6 +383,7 @@ Material:
     - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}
     - _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}
     - _StarGlint: {r: 1, g: 32, b: 3, a: 1}
+    - _SunGlitterCeil: {r: 1, g: 0.6, b: 0, a: 0}
     - _DriftLineBreak: {r: 1, g: 1, b: 0.6, a: 0}
     - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
   m_BuildTextureStacks: []

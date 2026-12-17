@@ -768,6 +768,9 @@ Shader "HiddenHarbours/Water"
         _SunGlitterCell   ("Sun sparkle grid (x,y = cell metres, z = share of cells lit in the lane, w = lives per second)", Vector) = (0.5, 0.25, 0.35, 1.2)
         _SunGlitterDash   ("Sun sparkle dash (x = half length m, y = half thickness m, z = lane half width m, w = share lit outside the lane)", Vector) = (0.09, 0.016, 3.0, 0.15)
         _SunGlitterSpark  ("Sun sparkle brightness (a gain on the sparkle form only)", Range(0,16)) = 1
+        // The most light one glint adds (x share, 0 = off, exact; y the ceiling, kept under the grade's bloom
+        // threshold so a glint stays a crisp art pixel instead of a soft blot).
+        _SunGlitterCeil   ("Sun glint ceiling (x share, y most light one glint adds)", Vector) = (0, 0.6, 0, 0)
         // The sparkles' grid read at a position carried along the wind at the wind chop's own speed, so the glints
         // ride the ripples that make them instead of blinking on a grid nailed to the world (the dusk clip's
         // "fixed yellow dashes"). 0 = the world-fixed grid exactly. Twin: WaterLowSun.SparkleDrift.
@@ -2108,6 +2111,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunGlitterCell;
                 float4 _SunGlitterDash;
                 float  _SunGlitterSpark;
+                float4 _SunGlitterCeil;
                 float  _SunGlitterDrift;
                 float4 _LowSunWindow;
                 float4 _LowSunSheen;
@@ -6018,6 +6022,14 @@ Shader "HiddenHarbours/Water"
                         sunPathMask = lerp(sunPathMask, SunSparkle(Pixelize(worldXY + SunSparkleDrift(t)), lit, t) * max(_SunGlitterSpark, 0.0), saturate(_SunGlitterForm));
                     }
 
+                    // THE GLINT'S CEILING (_SunGlitterCeil; twin: WaterLowSun.GlintCeiling): a glint at the sparkle
+                    // gain adds several times the bloom threshold, so the grade's bloom spread each into a soft gold
+                    // blot off the art grid. Here one glint adds at most y, under the bloom, and stays a crisp art
+                    // pixel. x = 0 skips this, bit-exact.
+                    [branch] if (_SunGlitterCeil.x > 0.0)
+                        sunPathMask = lerp(sunPathMask,
+                                           min(sunPathMask, max(_SunGlitterCeil.y, 0.0) / max(_SunGlitterStrength * sunGate, 1e-4)),
+                                           saturate(_SunGlitterCeil.x));
                     // sun-gated content -> the compensated post-grade bucket (survives the dusk tint).
                     nightRGB += _SunGlitterColor.rgb * sunPathMask * _SunGlitterStrength * sunGate;
                 }

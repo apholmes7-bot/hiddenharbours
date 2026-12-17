@@ -39,6 +39,27 @@ namespace HiddenHarbours.Art
             public float Seed;
         }
 
+        /// <summary>The art grid (PPU 32, ADR 0005's pixel scale). A mote is drawn as whole art pixels ON that grid:
+        /// a sub-pixel dot with a half-alpha ring, placed anywhere, read as a soft speck off the grid.</summary>
+        public const int ArtPixelsPerUnit = 32;
+
+        /// <summary>The dot sprite's own size in art pixels; a mote's <c>Size</c> scales it, so the size a mote is
+        /// drawn at is <c>Size × DotTexels</c> art pixels, rounded and never under one.</summary>
+        public const int DotTexels = 8;
+
+        /// <summary>Whole art pixels a mote of config size <paramref name="size"/> is drawn at (at least one).</summary>
+        public static int MotePixels(float size) => Mathf.Max(1, Mathf.RoundToInt(size * DotTexels));
+
+        /// <summary>The centre that puts a square of <paramref name="pixels"/> art pixels exactly on the art grid
+        /// nearest <paramref name="p"/>.</summary>
+        public static Vector2 OnArtGrid(Vector2 p, int pixels)
+        {
+            float half = pixels * 0.5f;
+            return new Vector2(
+                (Mathf.Round(p.x * ArtPixelsPerUnit - half) + half) / ArtPixelsPerUnit,
+                (Mathf.Round(p.y * ArtPixelsPerUnit - half) + half) / ArtPixelsPerUnit);
+        }
+
         private Mote[] _pool;
         private SpriteRenderer[] _renderers;
         private Sprite _sprite;
@@ -61,7 +82,8 @@ namespace HiddenHarbours.Art
 
         private void Awake()
         {
-            _sprite = AmbientGlobals.BuildDot("DustMotes.Dot", 8, 32);
+            // one solid art pixel; MotePixels scales it by whole pixels
+            _sprite = AmbientGlobals.BuildDot("DustMotes.Dot", 1, ArtPixelsPerUnit);
             BuildPool();
         }
 
@@ -135,8 +157,10 @@ namespace HiddenHarbours.Art
                 float alpha = Mathf.Clamp01(_config.MaxAlpha * env01 * dayOpacity);
 
                 var t = sr.transform;
-                t.position = new Vector3(m.Pos.x, m.Pos.y + bob, 0f);
-                t.localScale = new Vector3(m.Size, m.Size, 1f);
+                int pixels = MotePixels(m.Size);
+                Vector2 onGrid = OnArtGrid(new Vector2(m.Pos.x, m.Pos.y + bob), pixels);
+                t.position = new Vector3(onGrid.x, onGrid.y, 0f);
+                t.localScale = new Vector3(pixels, pixels, 1f);
                 Color col = _config.Color * tint;
                 col.a = alpha;
                 sr.color = col;

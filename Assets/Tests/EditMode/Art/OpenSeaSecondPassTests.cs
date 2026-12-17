@@ -132,6 +132,42 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _DriftLineStrength: 0.2\n", Mat());
         }
 
+        // [glint] ---- the sun glint's ceiling ------------------------------------------------------------------
+
+        [Test]
+        public void AGlint_AddsAtMostTheCeiling()
+        {
+            // Water.mat: strength 0.25, sparkle gain 10 -> a lit glint's mask is 10
+            float mask = WaterLowSun.GlintCeiling(10f, 0.25f, 1f, 1f, 0.6f);
+            Assert.LessOrEqual(mask * 0.25f, 0.6f + 1e-5f);
+            Assert.AreEqual(0.3f, WaterLowSun.GlintCeiling(0.3f, 0.25f, 1f, 1f, 0.6f), 1e-6f, "a faint glint is untouched");
+            Assert.AreEqual(10f, WaterLowSun.GlintCeiling(10f, 0.25f, 1f, 0f, 0.6f), 0f, "share 0: exact");
+        }
+
+        [Test]
+        public void TheGlintCeiling_TheShaderAndMaterialMirrorTheTwin()
+        {
+            StringAssert.Contains(
+                "min(sunPathMask, max(_SunGlitterCeil.y, 0.0) / max(_SunGlitterStrength * sunGate, 1e-4)),", Shader());
+            StringAssert.Contains("- _SunGlitterCeil: {r: 1, g: 0.6, b: 0, a: 0}", Mat());
+        }
+
+        [Test]
+        public void ADustMote_IsWholeArtPixels_OnTheArtGrid()
+        {
+            // the speck near 1278,348 in the Moderate closest view was a dust mote: a sub-pixel dot with a half-alpha
+            // ring placed anywhere, so it read soft and off the grid
+            Assert.AreEqual(1, DustMotes.MotePixels(DustMoteConfig.Default.Size), "the default mote is one art pixel");
+            Assert.AreEqual(1, DustMotes.MotePixels(0.001f), "never under one");
+            Assert.AreEqual(3, DustMotes.MotePixels(0.4f));
+            const float px = 1f / DustMotes.ArtPixelsPerUnit;
+            Vector2 one = DustMotes.OnArtGrid(new Vector2(1.013f, -2.271f), 1);
+            Assert.AreEqual(0.5f, Mathf.Repeat(one.x / px, 1f), 1e-4f, "an odd square sits on a pixel's centre");
+            Assert.AreEqual(0.5f, Mathf.Repeat(one.y / px, 1f), 1e-4f);
+            Assert.LessOrEqual(Mathf.Abs(one.x - 1.013f), px * 0.5f + 1e-6f);
+            Vector2 two = DustMotes.OnArtGrid(new Vector2(1.013f, -2.271f), 2);
+            Assert.AreEqual(0f, Mathf.Abs(two.x / px - Mathf.Round(two.x / px)), 1e-4f, "an even square on a grid line");
+        }
         // [end]
     }
 }
