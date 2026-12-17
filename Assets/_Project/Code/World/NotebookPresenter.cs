@@ -474,6 +474,7 @@ namespace HiddenHarbours.World
             SpreadIndex = 0;
             RebuildModel();
             Rebuild();
+            EventBus.Publish(new NotebookShown(true));   // the cover, heard (Audio); presentation only
         }
 
         /// <summary>
@@ -504,6 +505,7 @@ namespace HiddenHarbours.World
             _lastAxis = Vector2.zero;
 
             if (_root != null) _root.SetActive(false);
+            EventBus.Publish(new NotebookShown(false));
         }
 
         // ---- the model ---------------------------------------------------------------------------------
@@ -568,7 +570,11 @@ namespace HiddenHarbours.World
             TabIndex = wrapped;
             SpreadIndex = 0;
             _spreads = NotebookLayout.Paginate(_tabs[TabIndex].Blocks, Fit.Cols, Fit.Lines);
-            if (IsOpen) Rebuild();
+            if (IsOpen)
+            {
+                Rebuild();
+                EventBus.Publish(new NotebookPageTurned(true));
+            }
         }
 
         /// <summary>Turn a page. Clamped rather than wrapped: running off the end of a book puts you at
@@ -581,7 +587,11 @@ namespace HiddenHarbours.World
             if (next == SpreadIndex) return;
 
             SpreadIndex = next;
-            if (IsOpen) Rebuild();
+            if (IsOpen)
+            {
+                Rebuild();
+                EventBus.Publish(new NotebookPageTurned(false));
+            }
         }
 
         /// <summary>True when there is a spread after this one — what the "next" mark is drawn for.</summary>

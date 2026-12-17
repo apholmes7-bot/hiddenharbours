@@ -131,6 +131,7 @@ namespace HiddenHarbours.Art
         public bool Rowing { get; private set; }
         private readonly CharacterFigureLife _life = new CharacterFigureLife();
         private readonly FootPlantTracker _feet = new FootPlantTracker();
+        private readonly FigureClipTracker _contacts = new FigureClipTracker();   // a mug set down, a toast, a pour
 
         // Who she is (ADR 0044 §9): the stand's one key, read in Configure, and its one hash, taken there
         // once. The hash moves her idle phase ashore and seeds her blink; the key names her to the look.
@@ -489,6 +490,8 @@ namespace HiddenHarbours.Art
             // Her footfalls, on the frames this figure plants a foot (the sheet is hidden, so it publishes none).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
                        aboard: true, character.GetEntityId().GetHashCode());
+            _contacts.Step(stateKey, frame, clip.FrameCount, character.transform.position,
+                           character.GetEntityId().GetHashCode());
 
             _figure.Visible = true;
             sprite.forceRenderingOff = true;
@@ -682,6 +685,9 @@ namespace HiddenHarbours.Art
             // plants follow the drawn feet too).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
                        aboard: false, character.GetEntityId().GetHashCode());
+            // Her clip's contacts someone listens for (a mug on the table, a toast, a pour), on the drawn frame.
+            _contacts.Step(stateKey, frame, clip.FrameCount, character.transform.position,
+                           character.GetEntityId().GetHashCode());
 
             // ⭐ THE SAME-FRAME SORT. YSortSprite wrote her sprite's order at execution order 0, and the
             // figure's own copy, also at 0, may have run before it. This is order 100, so the copy made here
@@ -859,6 +865,7 @@ namespace HiddenHarbours.Art
             // must settle again when he steps back on deck, not resume an idle begun before he left.
             _life.EndIdle();
             _feet.Reset();   // the sheet takes the feet over from here
+            _contacts.Reset();
             RestoreSprite();
             if (_ashoreFigure != null) _ashoreFigure.Visible = false;
             StandDownAboard();
