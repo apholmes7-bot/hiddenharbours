@@ -83,6 +83,17 @@ namespace HiddenHarbours.Audio
         [Tooltip("Never again within this many seconds of its last start.")]
         [Min(0f)] public float MinSpacingSeconds = 0.25f;
 
+        [Tooltip("Cues naming the same group share one gap across the whole room (every mug set down in the tavern): " +
+                 "after any of them starts, none of them starts again for GroupGapSeconds plus a seeded share of " +
+                 "GroupGapJitterSeconds, so a room of drinkers is heard now and then, unevenly. Empty = no group.")]
+        public string GapGroup = "";
+
+        [Tooltip("The shortest gap between two starts in the group.")]
+        [Min(0f)] public float GroupGapSeconds;
+
+        [Tooltip("Up to this much more, seeded per start, so the gaps are uneven.")]
+        [Min(0f)] public float GroupGapJitterSeconds;
+
         [Header("Where it is heard")]
         [Tooltip("The player's own (the notebook, a letter, the camera): flat, no distance, no room.")]
         public bool Flat;
@@ -158,7 +169,13 @@ namespace HiddenHarbours.Audio
     {
         private readonly int[] _lastTake;
         private readonly double[] _lastStart;
+        private readonly System.Collections.Generic.Dictionary<string, double> _groupOpensAt =
+            new System.Collections.Generic.Dictionary<string, double>(StringComparer.Ordinal);
         private int _fired;
+
+        /// <summary>When the group's next start may come (tests).</summary>
+        public double GroupOpensAt(string group)
+            => !string.IsNullOrEmpty(group) && _groupOpensAt.TryGetValue(group, out double t) ? t : double.NegativeInfinity;
 
         public OneShotVoicing(int cues)
         {
@@ -171,6 +188,7 @@ namespace HiddenHarbours.Audio
         public void Reset()
         {
             for (int i = 0; i < _lastTake.Length; i++) { _lastTake[i] = -1; _lastStart[i] = double.NegativeInfinity; }
+            _groupOpensAt.Clear();
             _fired = 0;
         }
 
@@ -190,15 +208,18 @@ namespace HiddenHarbours.Audio
         /// <paramref name="inRoom"/> is whether the listener is in the cue's venue room (true for a cue that names
         /// none). True with the voice to start.
         /// </summary>
-        public bool TryVoice(OneShotTuning t, int index, Vector2 source, Vector2 listener, bool inRoom, double now,
-                             out OneShotVoice voice)
+        /// <summary>True when cue <paramref name="index"/> would sound now (in reach, in its room, past its spacing and
+        /// its group's gap), without taking its turn.</summary>
+        public bool Wanted(OneShotTuning t, int index, Vector2 source, Vector2 listener, bool inRoom, double now)
+            => Check(t, index, source, listener, inRoom, now, out _, out _);
+
+        private bool Check(OneShotTuning t, int index, Vector2 source, Vector2 listener, bool inRoom, double now,
+                           out float reach, out float pan)
         {
-            voice = default;
+            reach = 1f; pan = 0f;
             if (t == null || t.Cues == null || index < 0 || index >= t.Cues.Length || index >= _lastTake.Length) return false;
             OneShotCue c = t.Cues[index];
             if (c == null || c.TakeCount == 0) return false;
-
-            float reach = 1f, pan = 0f;
             if (!c.Flat)
             {
                 if (!inRoom) return false;
@@ -208,12 +229,27 @@ namespace HiddenHarbours.Audio
                 pan = OarStrokeVoicing.Pan(source.x - listener.x, Mathf.Max(1f, c.EarshotMetres), t.PanWidth);
             }
             if (now - _lastStart[index] < Mathf.Max(0f, c.MinSpacingSeconds)) return false;
+            return string.IsNullOrEmpty(c.GapGroup) || now >= GroupOpensAt(c.GapGroup);
+        }
+
+        public bool TryVoice(OneShotTuning t, int index, Vector2 source, Vector2 listener, bool inRoom, double now,
+                             out OneShotVoice voice)
+        {
+            voice = default;
+            if (!Check(t, index, source, listener, inRoom, now, out float reach, out float pan)) return false;
+            OneShotCue c = t.Cues[index];
+            bool grouped = !string.IsNullOrEmpty(c.GapGroup);
 
             _fired++;
             int take = FootstepVoicing.PickTake(t.Seed + index * 7919, _fired, c.TakeCount, _lastTake[index]);
             if (c.Takes[take] == null) return false;
             _lastTake[index] = take;
             _lastStart[index] = now;
+            if (grouped)
+            {
+                float share = 0.5f + 0.5f * OarStrokeVoicing.Signed(t.Seed, _fired, 13);   // 0..1, seeded
+                _groupOpensAt[c.GapGroup] = now + Mathf.Max(0f, c.GroupGapSeconds) + share * Mathf.Max(0f, c.GroupGapJitterSeconds);
+            }
             voice = new OneShotVoice
             {
                 Cue = index,
@@ -281,6 +317,9 @@ namespace HiddenHarbours.Audio
             return total;
         }
 
+        /// <summary>When a gap group's next start may come, on the director's one-shot clock (tests).</summary>
+        public double GroupOpensAt(string group) => _voicing.GroupOpensAt(group);
+
         /// <summary>World voices sounding now (tests: the cap).</summary>
         public int WorldPlaying
         {
@@ -295,8 +334,17 @@ namespace HiddenHarbours.Audio
         /// <summary>Fire cue <paramref name="index"/>. True when it started.</summary>
         public bool Fire(int index, Vector2 source, Vector2 listener, bool inRoom, double now)
         {
+            // A world cue with no free voice is dropped before it is voiced, so a dropped cue takes no turn: its
+            // spacing, its gap group and its take order are left for the next one that can sound.
+            bool flat = index >= 0 && _t.Cues != null && index < _t.Cues.Length && _t.Cues[index] != null && _t.Cues[index].Flat;
+            AudioSource voice = flat ? null : FreeWorld();
+            if (!flat && voice == null)
+            {
+                if (_voicing.Wanted(_t, index, source, listener, inRoom, now)) Dropped++;
+                return false;
+            }
             if (!_voicing.TryVoice(_t, index, source, listener, inRoom, now, out OneShotVoice v)) return false;
-            AudioSource voice = v.Flat ? NextFlat() : FreeWorld();
+            if (flat) voice = NextFlat();
             if (voice == null) { Dropped++; return false; }
             OneShotCue c = _t.Cues[index];
             voice.Stop();

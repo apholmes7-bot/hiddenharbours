@@ -99,6 +99,22 @@ namespace HiddenHarbours.Tests.Audio
             yield return FootstepsRainHearthPlayTests.Seconds(1.3f);
         }
 
+        internal const string MugGroup = "tavern.mugs";
+
+        /// <summary>Wait until the tavern's room-wide mug gap is open again.</summary>
+        private IEnumerator MugGapOpen()
+        {
+            while (Time.unscaledTimeAsDouble < _director.OneShots.GroupOpensAt(MugGroup) + 0.05) yield return null;
+        }
+
+        private int MugStarts()
+        {
+            int n = 0;
+            foreach (OneShotCue c in _director.OneShots.Tuning.Cues)
+                if (c.GapGroup == MugGroup) n += _director.OneShots.StartedOf(c.Id);
+            return n;
+        }
+
         [UnityTest]
         public IEnumerator EachMoment_PlaysItsSoundOnce()
         {
@@ -116,15 +132,23 @@ namespace HiddenHarbours.Tests.Audio
             yield return Expect(() => EventBus.Publish(new InteractPerformed("fixture.something_else")));
 
             // The tavern: each drawn contact, inside the room; none from outside it.
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("drinkSeated", 18, new Vector2(2f, 1f), 1)), "cue.mug_down_seated");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("drinkStanding", 18, new Vector2(2f, 1f), 1)), "cue.mug_down_standing");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("barPutDownGlass", 6, new Vector2(2f, 1f), 2)), "cue.mug_down_bar");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("barPutDownGlassAndCloth", 7, new Vector2(2f, 1f), 2)), "cue.mug_down_bar_cloth");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("barServe", 5, new Vector2(2f, 1f), 2)), "cue.mug_served");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("barPutDownJug", 7, new Vector2(2f, 1f), 2)), "cue.jug_down");
             yield return Expect(() => EventBus.Publish(new FigureClipContact("toast", 9, new Vector2(2f, 1f), 3)), "cue.toast_clink");
             yield return Expect(() => EventBus.Publish(new FigureClipContact("barPour", 1, new Vector2(2f, 1f), 2)), "cue.keeper_pour");
+            yield return MugGapOpen();
             yield return Expect(() => EventBus.Publish(new FigureClipContact("drinkSeated", 17, new Vector2(2f, 1f), 1)));
+            yield return MugGapOpen();
             _venue.ListenerInside = false;
             yield return Expect(() => EventBus.Publish(new FigureClipContact("drinkSeated", 18, new Vector2(2f, 1f), 1)));
             _venue.ListenerInside = true;
@@ -188,8 +212,17 @@ namespace HiddenHarbours.Tests.Audio
             int[] frames = { 18, 18, 6, 5, 9, 1, 7 };
             float t = 0f;
             int n = 0;
-            while (t < 4f)
+            yield return MugGapOpen();
+            int mugsSeen = MugStarts();
+            var mugTimes = new List<double>();
+            float minGap = float.MaxValue;
+            foreach (OneShotCue c in _director.OneShots.Tuning.Cues)
+                if (c.GapGroup == MugGroup) minGap = Mathf.Min(minGap, c.GroupGapSeconds);
+            const float Busy = 12f;
+            while (t < Busy)
             {
+                int now = MugStarts();
+                if (now != mugsSeen) { mugTimes.Add(Time.unscaledTimeAsDouble); Assert.AreEqual(mugsSeen + 1, now, "one mug at a time"); mugsSeen = now; }
                 // Eight drinkers and the keeper all landing at once, every frame, and the door going too.
                 for (int i = 0; i < keys.Length; i++)
                     EventBus.Publish(new FigureClipContact(keys[i], frames[i], new Vector2(i - 3f, 1f), 100 + n++));
@@ -199,7 +232,16 @@ namespace HiddenHarbours.Tests.Audio
                 yield return null;
                 t += Time.unscaledDeltaTime;
             }
-            Debug.Log($"[Audio test] busy tavern: most at once {most}, cap {cap}, dropped {_director.OneShots.Dropped - dropped0}");
+            var gaps = new List<string>();
+            for (int i = 1; i < mugTimes.Count; i++)
+            {
+                double gap = mugTimes[i] - mugTimes[i - 1];
+                gaps.Add(gap.ToString("F2"));
+                Assert.GreaterOrEqual(gap, minGap - 0.05, "the room's mug gap holds under a crowd");
+            }
+            Assert.That(mugTimes.Count, Is.InRange(2, 1 + (int)(Busy / minGap)), "a crowd setting mugs down every frame is heard now and then");
+            Debug.Log($"[Audio test] busy tavern over {Busy:F0} s: most at once {most}, cap {cap}, dropped {_director.OneShots.Dropped - dropped0}, " +
+                      $"mugs heard {mugTimes.Count} with gaps {string.Join(", ", gaps)} s (room gap from {minGap:F1} s)");
             Assert.Greater(_director.OneShots.Dropped - dropped0, 0, "a crowd that wants more than the cap is thinned, not stacked");
         }
     }

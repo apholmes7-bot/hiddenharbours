@@ -151,6 +151,52 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(flat.Gain, Is.InRange(0.45f, 0.55f));
         }
 
+        [Test]
+        public void AGapGroup_SpacesEveryCueInIt_Unevenly_AndLeavesOthersAlone()
+        {
+            OneShotCue a = Cue(2), b = Cue(2), other = Cue(2);
+            foreach (OneShotCue c in new[] { a, b }) { c.GapGroup = "room.test"; c.GroupGapSeconds = 5f; c.GroupGapJitterSeconds = 3f; }
+            OneShotTuning t = Tuning(a, b, other);
+            var v = new OneShotVoicing(3);
+            Assert.IsTrue(v.TryVoice(t, 0, Vector2.zero, Vector2.zero, true, 0.0, out _));
+            Assert.IsFalse(v.TryVoice(t, 1, Vector2.zero, Vector2.zero, true, 1.0, out _), "another cue of the group waits too");
+            Assert.IsTrue(v.TryVoice(t, 2, Vector2.zero, Vector2.zero, true, 1.0, out _), "a cue outside the group does not");
+            var gaps = new HashSet<double>();
+            double now = 0.0, last = 0.0;
+            for (int i = 0; i < 40; i++)
+            {
+                double opens = v.GroupOpensAt("room.test");
+                Assert.That(opens - last, Is.InRange(5.0, 8.0 + 1e-6), "5 s plus up to 3 s");
+                gaps.Add(Math.Round(opens - last, 3));
+                Assert.IsFalse(v.TryVoice(t, i % 2, Vector2.zero, Vector2.zero, true, opens - 0.01, out _));
+                now = opens;
+                Assert.IsTrue(v.TryVoice(t, i % 2, Vector2.zero, Vector2.zero, true, now, out _));
+                last = now;
+            }
+            Assert.Greater(gaps.Count, 20, "the gaps are uneven");
+            var w = new OneShotVoicing(3);
+            Assert.IsTrue(w.TryVoice(t, 0, Vector2.zero, Vector2.zero, true, 0.0, out _));
+            Assert.AreEqual(new OneShotVoicing(3).GroupOpensAt("room.test"), double.NegativeInfinity);
+            var x = new OneShotVoicing(3);
+            Assert.IsTrue(x.TryVoice(t, 0, Vector2.zero, Vector2.zero, true, 0.0, out _));
+            Assert.AreEqual(w.GroupOpensAt("room.test"), x.GroupOpensAt("room.test"), "seeded: the same every run");
+        }
+
+        [Test]
+        public void TheTavernsMugs_ShareOneRoomGap_OfFiveToEightSeconds()
+        {
+            var mugs = Set().OneShots.Cues.Where(c => c.Takes.Any(k => k != null && k.name.StartsWith("mug_down"))).ToList();
+            Assert.That(mugs.Count, Is.GreaterThanOrEqualTo(6));
+            foreach (OneShotCue c in mugs)
+            {
+                Assert.AreEqual("tavern.mugs", c.GapGroup, c.Id);
+                Assert.That(c.GroupGapSeconds, Is.InRange(5f, 8f), c.Id);
+                Assert.That(c.GroupGapSeconds + c.GroupGapJitterSeconds, Is.InRange(5f, 8f), c.Id);
+                Assert.That(c.GroupGapJitterSeconds, Is.GreaterThan(0f), $"{c.Id}: uneven");
+                Assert.That(c.TakeCount, Is.GreaterThanOrEqualTo(4), $"{c.Id}: varied takes");
+            }
+        }
+
         // ---- the notebook's signals -----------------------------------------------------------------
 
         [Test]
