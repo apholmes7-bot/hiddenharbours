@@ -317,8 +317,10 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 boatAt = at;
             _boatFraming = 0f;
             ClearSet();
+            ShowHidden();
             _env.DevForceSeaState = false;
             _set = ParseSet(x);
+            if (x.TryGetValue("hide", out string hideTypes)) Hide(hideTypes);
             // lookat=<name part>: frame the nearest live object of that name (a buoy), at its place on the day
             Transform lookAt = null;
             if (x.TryGetValue("lookat", out string la))
@@ -480,7 +482,32 @@ namespace HiddenHarbours.Tests.PlayMode
                 _drive = null;
             }
             ClearSet();
+            ShowHidden();
             if (_env.DevForceSeaState) { _env.DevForceSeaState = false; _env.DevSeaState01 = 0f; }
+        }
+
+        // ---------------------------------------------------------------- a layer hidden for one shot only
+        // hide=TypeA/TypeB : every live component of that type name has its GameObject switched off for this
+        // shot (hidden self-installed hosts included), and switched back on after it.
+        readonly List<GameObject> _hidden = new List<GameObject>();
+
+        void Hide(string types)
+        {
+            var names = new HashSet<string>(types.Split('/'));
+            foreach (MonoBehaviour mb in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
+            {
+                if (mb == null || !names.Contains(mb.GetType().Name) || !mb.gameObject.scene.IsValid() && mb.gameObject.hideFlags == HideFlags.None) continue;
+                if (!mb.gameObject.activeSelf) continue;
+                mb.gameObject.SetActive(false);
+                _hidden.Add(mb.gameObject);
+                Debug.Log($"[ZzWaterAudit] hidden for this shot: {mb.GetType().Name} on '{mb.gameObject.name}'");
+            }
+        }
+
+        void ShowHidden()
+        {
+            foreach (GameObject go in _hidden) if (go != null) go.SetActive(true);
+            _hidden.Clear();
         }
 
         // ---------------------------------------------------------------- a dial tried for one shot only
