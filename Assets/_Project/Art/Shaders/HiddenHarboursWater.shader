@@ -724,6 +724,9 @@ Shader "HiddenHarbours/Water"
         _CloudScale       ("Cloud reflection scale (small = bigger clouds)", Float) = 0.06
         _CloudDriftSpeed  ("Cloud drift speed (along the wind)", Float) = 0.06
         _CloudSoftness    ("Cloud edge softness (0 = crisp, 1 = wispy)", Range(0,1)) = 0.6
+        // How much of the camera's ground position the cloud reflection is anchored to: 1 = fixed to the screen
+        // (the older look, bit-exact), 0 = fixed to the water; between, a distant sky's slower slide.
+        _CloudCameraShare ("Cloud anchor: share of the camera (1 = screen, 0 = water)", Range(0,1)) = 1
         // The clouds in flat tones on the art grid: the soft cover rounded by hard thresholds to this many flat tones
         // above clear (no dither, no ripple), so the reflection never draws a smooth ramp. Twin:
         // WaterReflection.CloudToneFlat. 0 = the soft, rippled cover as before, bit for bit.
@@ -2046,6 +2049,7 @@ Shader "HiddenHarbours/Water"
                 float  _CloudScale;
                 float  _CloudDriftSpeed;
                 float  _CloudSoftness;
+                float  _CloudCameraShare;
                 float  _CloudTones;
                 float4 _CloudColor;
                 float  _CloudMoonlitVis;
@@ -5602,7 +5606,15 @@ Shader "HiddenHarbours/Water"
                     // Subtracting the camera ground position cancels the boat motion; _WorldSpaceCameraPos is a
                     // URP built-in already read by the moon anchor — no new uniform. col.rgb-only, deterministic.
                     // anisotropic cloud coord: stretch ALONG the wind (compress the cross axis) so cells elongate.
-                    float2 cp = ((worldXY - _WorldSpaceCameraPos.xy) + drift) * max(_CloudScale, 1e-4);
+                    // …but wholly camera-anchored, the clouds rode the GLASS: on a pan they stayed put on the screen
+                    // while the sea slid under them, and read as pale marks on a lens (the open-sea audit). They are
+                    // anchored to _CloudCameraShare of the camera's ground position: 1 = the screen (the older look,
+                    // bit-exact), 0 = the water. Between, the reflection slides with the sea but slower than it, the
+                    // parallax of a distant sky, so they belong to the water without scrolling past at boat speed.
+                    // Twin: WaterReflection.CloudAnchor.
+                    float2 cloudAnchor = _CloudCameraShare >= 1.0 ? _WorldSpaceCameraPos.xy
+                                                                  : _WorldSpaceCameraPos.xy * saturate(_CloudCameraShare);
+                    float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);
                     float2 capr = float2(dot(cp, wdir), dot(cp, wperp) * 2.5);
                     float clouds = Fbm(Pixelize(capr));            // 0..1 broad fractal field (pixelized inside Fbm)
                     // shape into bands: a soft threshold makes pale clumps with gaps of clear sky between.

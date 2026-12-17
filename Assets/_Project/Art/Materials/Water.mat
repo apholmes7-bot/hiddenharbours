@@ -94,10 +94,11 @@ Material:
     - _CausticTexStrength: 0.78
     - _Chop: 0.12
     - _CloudDriftSpeed: 0.06
+    - _CloudCameraShare: 0.4
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
     - _CloudTones: 0
-    - _CloudStrength: 0.5
+    - _CloudStrength: 0.3
     - _CrossSwellScale: 0.16
     - _CrossSwellSpeed: 0.025
     - _DeepBlueStart: 0.25

@@ -204,6 +204,23 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the shader's cloud ANCHOR: the ground point the cloud reflection's pattern is measured from.
+        /// <paramref name="share"/> (<c>_CloudCameraShare</c>) 1 is the camera's own position (the clouds fixed
+        /// to the screen, the older look, bit-exact); 0 is the world origin (fixed to the water). Between, the
+        /// pattern slides across the screen at (1 − share) of the camera's speed — a distant sky's parallax.
+        /// </summary>
+        public static Vector2 CloudAnchor(Vector2 cameraGround, float share)
+            => share >= 1f ? cameraGround : cameraGround * Mathf.Clamp01(share);
+
+        /// <summary>
+        /// How fast the cloud reflection moves across the SCREEN (m/s) when the camera moves at
+        /// <paramref name="cameraSpeed"/> over still air: (1 − share) × the camera's speed, in the opposite
+        /// direction, as the sea itself does at share 0.
+        /// </summary>
+        public static float CloudScreenSlide(float cameraSpeed, float share)
+            => cameraSpeed * (1f - Mathf.Clamp01(share));
+
+        /// <summary>
         /// Twin of the shader's <c>CloudToneFlat</c>: the cloud cover (0..1) rounded to one of
         /// <paramref name="tones"/> flat tones above clear by hard thresholds, no dither. Fewer than one tone
         /// (after rounding) returns the cover unchanged. Change one, change BOTH in the same PR.

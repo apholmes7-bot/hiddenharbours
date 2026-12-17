@@ -305,6 +305,37 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0f, gate * seaStorm, 1e-6f, "a storm does not mirror — the sun glitter dies in chop");
         }
 
+        // ===== the cloud ANCHOR (the open-sea audit: the clouds rode the glass, not the water) =============
+
+        [Test]
+        public void CloudAnchor_ShareOne_IsTheCamera_TheOlderLookBitExact()
+        {
+            var cam = new Vector2(120.95f, -149.75f);
+            Assert.AreEqual(cam, WaterReflection.CloudAnchor(cam, 1f));
+            Assert.AreEqual(Vector2.zero, WaterReflection.CloudAnchor(cam, 0f), "share 0: fixed to the water");
+        }
+
+        [Test]
+        public void CloudAnchor_BetweenTheEnds_TheCloudsSlideWithTheSeaButSlower()
+        {
+            // Rowing at 1.5 m/s: the sea slides past at 1.5, the clouds at the screen's share of it.
+            Assert.AreEqual(1.5f, WaterReflection.CloudScreenSlide(1.5f, 0f), 1e-6f);
+            Assert.AreEqual(0f, WaterReflection.CloudScreenSlide(1.5f, 1f), 1e-6f, "share 1: stuck on the glass");
+            float mid = WaterReflection.CloudScreenSlide(1.5f, 0.4f);
+            Assert.Greater(mid, 0f);
+            Assert.Less(mid, 1.5f);
+        }
+
+        [Test]
+        public void TheShaderAnchorsTheCloudsByTheTwin()
+        {
+            string src = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains(
+                "float2 cloudAnchor = _CloudCameraShare >= 1.0 ? _WorldSpaceCameraPos.xy", src);
+            StringAssert.Contains(": _WorldSpaceCameraPos.xy * saturate(_CloudCameraShare);", src);
+            StringAssert.Contains("float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);", src);
+        }
+
         // ===== the MOONLIT night-cloud gate (owner playtest 2026-07-23 — the white-veil fix) =============
 
         [Test]
