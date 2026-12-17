@@ -51,6 +51,7 @@ namespace HiddenHarbours.Tests.Audio
         {
             "CalmBed", "Gulls", "HullRow", "OutboardEngine", "WindTell", "ModerateSeaBed", "RoughSeaBed",
             "RodCreakLoop", "PayoutTickLoop", "StrainGroanLoop", "ReelClickLoop", "SurfaceThrashLoop",
+            "RainOnGround", "RainOnWater", "TavernHearth",
         };
 
         /// <summary>The slots deliberately left empty — and they are empty for two different reasons.
@@ -67,7 +68,7 @@ namespace HiddenHarbours.Tests.Audio
             "HullRow", "HomeWarmth", "CastEntry",
         };
 
-        private const int ExpectedFilledSlots = 25;
+        private const int ExpectedFilledSlots = 28;
 
         // ---- fixture ----------------------------------------------------------------------------
 
@@ -121,10 +122,10 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the slot inventory -----------------------------------------------------------------
 
         [Test]
-        public void SetHasTwentyEightSlots_OneForEachManifestRow()
+        public void SetHasThirtyOneSlots_OneForEachManifestRow()
         {
-            Assert.AreEqual(28, ClipFields().Count(),
-                "The manifest has 28 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, and 3 sea/fog slots. AudioClipSetDef must " +
+            Assert.AreEqual(31, ClipFields().Count(),
+                "The manifest has 31 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water and the hearth. AudioClipSetDef must " +
                 "carry exactly one AudioClip field per slot.");
         }
 

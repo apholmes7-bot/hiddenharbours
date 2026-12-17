@@ -110,6 +110,9 @@ namespace HiddenHarbours.Art
 
         private void OnEnable() => _tickTimer = 0f;
 
+        // No rain host, no rain drawn: what is heard stops with it.
+        private void OnDisable() => VisibleRain.Report(0f);
+
         private void BuildPool()
         {
             int n = Mathf.Max(1, _config.MaxDrops);
@@ -139,7 +142,7 @@ namespace HiddenHarbours.Art
         private void Tick(float dt)
         {
             Camera cam = AmbientGlobals.ResolveCamera();
-            if (cam == null) { HideAll(); return; }
+            if (cam == null) { HideAll(); VisibleRain.Report(0f); return; }
             Vector2 center = cam.transform.position;
 
             // --- shared signals (read-only) ---
@@ -166,6 +169,8 @@ namespace HiddenHarbours.Art
             // An authored local squall brings rain of its own, and heavier streaks with it (Core's
             // LocalWeather; the surface rings ask the same question, so drops and rings stay one rain).
             intensity = LocalWeather.Rain(intensity);
+            // What is drawn is what is heard: the Audio module's rain beds read this through Core.
+            VisibleRain.Report(intensity);
             Vector2 streak = LocalWeather.RainStreakScale;
 
             // --- spawn (rate ∝ intensity, integrated with a carry; recycle round-robin) ---

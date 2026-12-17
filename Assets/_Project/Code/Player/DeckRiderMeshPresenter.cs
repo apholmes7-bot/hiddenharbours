@@ -162,6 +162,7 @@ namespace HiddenHarbours.Player
         // has no key, hash 0) and the carry-pose table, loaded once on first ask (a missing table carries
         // nothing).
         private readonly CharacterFigureLife _life = new CharacterFigureLife();
+        private readonly FootPlantTracker _feet = new FootPlantTracker();
 
         /// <summary>The idle fidget his figure is playing as of the last pose (plates and tests).</summary>
         public IdleFidgetMoment Fidget => _life.Fidget;
@@ -536,6 +537,9 @@ namespace HiddenHarbours.Player
             bool seatedNow = !string.IsNullOrEmpty(seatedKey) || atOars;
             StepHelmMove(config, seatedNow, ref life);
             if (!_figure.SetPose(stateKey, frame, life)) { Stop($"could not pose '{stateKey}' frame {frame}"); return; }
+            // His footfalls on deck, on the frames this figure plants a foot (his sheet is hidden meanwhile).
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: true, character.GetEntityId().GetHashCode());
             _lastPoseDrew = true;
             _lastPoseSeated = seatedNow;
 
@@ -682,6 +686,9 @@ namespace HiddenHarbours.Player
                 frame = fidgetFrame;
             }
             if (!_ashoreFigure.SetPose(stateKey, frame, life)) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
+            // His footfalls ashore, on the frames this figure plants a foot (his sheet is hidden meanwhile).
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: false, character.GetEntityId().GetHashCode());
             ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
 
             // Her facing: the sprite's own compass heading, through the def's MEASURED azimuth sign. The
