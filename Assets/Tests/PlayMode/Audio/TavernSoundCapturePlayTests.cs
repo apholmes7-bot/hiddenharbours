@@ -210,7 +210,7 @@ namespace HiddenHarbours.Tests.Audio
             int rate = AudioSettings.outputSampleRate;
             int loop = def.Loop.samples;
             int startSample = (int)(CaptureFromBeat / def.LoopBeats * loop);
-            float bus = Music * Master;
+            float bus = Music * Master * MusicMixLogic.VenueGain(set.MusicMix);   // a venue's band has its own share of the bus
             var report = new System.Text.StringBuilder();
             report.AppendLine($"output_rate={rate}");
 
@@ -250,8 +250,8 @@ namespace HiddenHarbours.Tests.Audio
                     Assert.That(walls.cutoffFrequency, Is.EqualTo(def.OutsideCutoffHz).Within(1f), "muffled outside");
                 }
             }
-            Assert.That(bedLevel["inside"], Is.EqualTo(bedLevel["wall"] * set.IndoorsAmbienceGain).Within(1e-3f),
-                "under the roof the sea bed ducks to the clip set's indoor level");
+            Assert.That(bedLevel["inside"], Is.EqualTo(bedLevel["wall"] * set.Outdoor.Sea.IndoorGain).Within(1e-3f),
+                "under the roof the sea bed ducks to the sea's own indoor level");
             Assert.That(bedLevel["20m"], Is.EqualTo(bedLevel["wall"]).Within(1e-4f), "outdoors the bed does not depend on the tavern");
             Assert.That(rms["inside"], Is.GreaterThan(rms["wall"]), "louder in the room than at the wall");
             Assert.That(rms["wall"], Is.GreaterThan(rms["20m"]), "louder at the wall than 20 m out");
@@ -307,15 +307,16 @@ namespace HiddenHarbours.Tests.Audio
             {
                 float open = band.volume;
                 EventBus.Publish(new DialogueOpened("test.speaker"));
-                yield return Wait(def.TalkDuckAttackSeconds + 0.3f);
+                yield return Wait(Mathf.Max(def.TalkDuckAttackSeconds, set.MusicMix.TalkDipAttackSeconds) + 0.3f);
                 float dipped = band.volume;
                 EventBus.Publish(new DialogueClosed("test.speaker"));
-                yield return Wait(def.TalkDuckReleaseSeconds + 0.3f);
+                yield return Wait(Mathf.Max(def.TalkDuckReleaseSeconds, set.MusicMix.TalkDipReleaseSeconds) + 0.3f);
                 float back = band.volume;
                 string line = $"talk: band volume open {open:F4}, under a conversation {dipped:F4} ({Db(dipped) - Db(open):F2} dB), after {back:F4}";
                 Debug.Log("[Tavern sound capture] " + line);
                 report.AppendLine(line);
-                Assert.That(Db(dipped) - Db(open), Is.EqualTo(def.TalkDuckDb).Within(0.05f), "the band dips under a conversation");
+                Assert.That(Db(dipped) - Db(open), Is.EqualTo(def.TalkDuckDb + set.MusicMix.TalkDipDb).Within(0.05f),
+                    "the band dips by its own duck and by the ease all the music gets under a conversation");
                 Assert.That(back, Is.EqualTo(open).Within(1e-3f), "and comes back after it");
             }
 
