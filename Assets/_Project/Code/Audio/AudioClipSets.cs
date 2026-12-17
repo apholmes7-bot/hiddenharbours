@@ -74,6 +74,7 @@ namespace HiddenHarbours.Audio
                 merged.Footsteps = publicSet.Footsteps;
                 merged.Rain = publicSet.Rain;
                 merged.Hearth = publicSet.Hearth;
+                merged.OneShots = publicSet.OneShots;
                 merged.Songs = SongsOf(publicSet);
                 CopyNonNullSlots(publicSet, merged);
             }

@@ -179,6 +179,9 @@ namespace HiddenHarbours.Tests.EditMode
             // PRESENTATION, current line(s) 421: a footstep's wall-clock time, only to space villagers' steps so
             // a crowd never stacks; sound gating only, never saved or read by game state.
             new SourceAllowance("Audio/AudioDirector.cs", "c7e6a0d16ba6471f2273dff746fe4b865ad73f9679e2c1dfd386713aebe130a0", 1),
+            // PRESENTATION, current line(s) 1043: the one-shot cues' wall clock (OneShotNow), only to space a cue
+            // from its own last start so a busy room never stacks it; sound gating only, never saved or read by game state.
+            new SourceAllowance("Audio/AudioDirector.cs", "fccc3c7181d2064d85408391e63e7b3eb8d2c16af05d59c107f04bd2c111d3ac", 1),
             // PRESENTATION, base line(s) 157: Fishing sound cooldown only.
             new SourceAllowance("Audio/FishingAudio.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
