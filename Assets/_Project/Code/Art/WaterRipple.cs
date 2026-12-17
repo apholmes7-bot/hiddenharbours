@@ -233,5 +233,53 @@ namespace HiddenHarbours.Art
             float w = Mathf.Max(edge, MinGateBand);
             return Mathf.Lerp(1f, SmoothstepEdge(quietLevel - w, quietLevel + w, noise01), Mathf.Clamp01(share));
         }
+
+        /// <summary>The broken ripples' side-train start phases (the shader's <c>RIPPLE_BREAK_PHASE_A</c>/<c>_B</c>):
+        /// they keep the three trains from starting in step at the origin.</summary>
+        public const float BreakPhaseA = 2.1f, BreakPhaseB = 4.4f;
+
+        /// <summary>The noise levels a broken-ripple weight eases in between (<c>RIPPLE_BREAK_LO</c>/<c>_HI</c>).</summary>
+        public const float BreakLo = 0.35f, BreakHi = 0.65f;
+
+        /// <summary>The wind's own train never falls below this weight (<c>RIPPLE_BREAK_FLOOR</c>), so the ripples
+        /// still say where the wind blows.</summary>
+        public const float BreakFloor = 0.25f;
+
+        /// <summary>The crest cut's noise cell, in radians of the ripple (<c>RIPPLE_BREAK_DASH</c>).</summary>
+        public const float BreakDash = 12f;
+
+        /// <summary>The noise levels over which the crests' half-wave stagger turns (<c>RIPPLE_BREAK_FLIP_LO</c>/
+        /// <c>_HI</c>): narrow, so the seam between the offset dashes is a few pixels.</summary>
+        public const float BreakFlipLo = 0.47f, BreakFlipHi = 0.53f;
+
+        /// <summary>
+        /// The two side trains' wave numbers for a wind train of wave number <paramref name="k"/> under spread
+        /// <paramref name="spread"/> (<c>_RippleBreak.w</c>): one longer, one shorter, so the spacing changes from
+        /// place to place instead of holding one period across the sea.
+        /// </summary>
+        public static void BreakWaveNumbers(float k, float spread, out float kA, out float kB)
+        {
+            kA = k / (1f + spread);
+            kB = k / Mathf.Max(1f - spread, 0.2f);
+        }
+
+        /// <summary>
+        /// The broken ripple (−1..1) the band reads, out of the wind train <paramref name="s0"/> and the side
+        /// trains <paramref name="sA"/>, <paramref name="sB"/>, their slow noises <paramref name="nA01"/>,
+        /// <paramref name="nB01"/> and the stagger noise <paramref name="nCut01"/>. The trains mix at constant
+        /// power (an average of trains that cancel sat on the band's mid tone over whole patches, which the
+        /// posterized band drew as flat blocks), and the crests are staggered by half a wave where the third noise
+        /// crosses its middle. <paramref name="share"/> (<c>_RippleBreak.x</c>) 0 returns <paramref name="s0"/>
+        /// exactly: the single train.
+        /// </summary>
+        public static float BrokenSine(float s0, float sA, float sB, float nA01, float nB01, float nCut01, float share)
+        {
+            float wA = SmoothstepEdge(BreakLo, BreakHi, nA01);
+            float wB = SmoothstepEdge(BreakLo, BreakHi, nB01);
+            float w0 = Mathf.Max(1f - Mathf.Max(wA, wB), BreakFloor);
+            float mix = Mathf.Clamp((w0 * s0 + wA * sA + wB * sB) / Mathf.Sqrt(w0 * w0 + wA * wA + wB * wB), -1f, 1f);
+            float flip = 1f - 2f * SmoothstepEdge(BreakFlipLo, BreakFlipHi, nCut01);
+            return Mathf.Lerp(s0, mix * flip, Mathf.Clamp01(share));
+        }
     }
 }

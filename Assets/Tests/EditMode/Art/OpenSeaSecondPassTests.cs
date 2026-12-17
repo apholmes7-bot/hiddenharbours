@@ -44,6 +44,65 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.LessOrEqual(c.Stretch, 2f, "drawn out a little, not into a lozenge");
         }
 
+        // [ripples] ---- broken ripples -------------------------------------------------------------------------
+
+        [Test]
+        public void BrokenRipples_ShareZero_IsTheSingleTrain()
+        {
+            foreach (float s in new[] { -1f, -0.3f, 0.4f, 1f })
+                Assert.AreEqual(s, WaterRipple.BrokenSine(s, 0.9f, -0.9f, 0.8f, 0.2f, 0.1f, 0f), 0f);
+        }
+
+        [Test]
+        public void BrokenRipples_SpacingChangesFromPlaceToPlace()
+        {
+            WaterRipple.BreakWaveNumbers(10f, 0.3f, out float kA, out float kB);
+            Assert.Less(kA, 10f * 0.9f, "one side train is clearly longer");
+            Assert.Greater(kB, 10f * 1.1f, "the other clearly shorter");
+        }
+
+        [Test]
+        public void BrokenRipples_AreStaggered_NeverFlattenedToAPatch()
+        {
+            // where the wind's train is alone it is drawn whole, and the stagger turns it half a wave over
+            Assert.AreEqual(0.7f, WaterRipple.BrokenSine(0.7f, 0.2f, -0.4f, 0f, 0f, 0f, 1f), 1e-6f);
+            Assert.AreEqual(-0.7f, WaterRipple.BrokenSine(0.7f, 0.2f, -0.4f, 0f, 0f, 1f, 1f), 1e-6f);
+            Assert.AreEqual(0f, WaterRipple.BrokenSine(0.7f, 0.2f, -0.4f, 0f, 0f, 0.5f, 1f), 1e-6f, "the seam");
+            Assert.AreEqual(1f, WaterRipple.BrokenSine(1f, 1f, 0f, 1f, 0f, 0f, 1f), 1e-6f,
+                "trains that agree keep a whole crest: constant power, not an average");
+        }
+
+        [Test]
+        public void BrokenRipples_NeverLoseTheWind()
+        {
+            // where both side trains take over, the wind's train keeps its floor
+            float w0 = WaterRipple.BreakFloor;
+            float onlyWind = WaterRipple.BrokenSine(1f, 0f, 0f, 1f, 1f, 0f, 1f);
+            Assert.AreEqual(w0 / Mathf.Sqrt(w0 * w0 + 2f), onlyWind, 1e-5f);
+        }
+
+        [Test]
+        public void BrokenRipples_TheShaderAndMaterialMirrorTheTwin()
+        {
+            string src = Shader();
+            StringAssert.Contains("#define RIPPLE_BREAK_PHASE_A 2.1", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_PHASE_B 4.4", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_LO      0.35", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_HI      0.65", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_FLOOR   0.25", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_DASH    12.0", src);
+            StringAssert.Contains("float kA = k / (1.0 + _RippleBreak.w);", src);
+            StringAssert.Contains("float kB = k / max(1.0 - _RippleBreak.w, 0.2);", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_FLIP_LO 0.47", src);
+            StringAssert.Contains("#define RIPPLE_BREAK_FLIP_HI 0.53", src);
+            StringAssert.Contains("float w0 = max(1.0 - max(wA, wB), RIPPLE_BREAK_FLOOR);", src);
+            StringAssert.Contains(
+                "float mixS = clamp((w0 * s0 + wA * sA + wB * sB) * rsqrt(w0 * w0 + wA * wA + wB * wB), -1.0, 1.0);", src);
+            StringAssert.Contains("float flip = 1.0 - 2.0 * smoothstep(RIPPLE_BREAK_FLIP_LO, RIPPLE_BREAK_FLIP_HI,", src);
+            StringAssert.Contains("s0 = lerp(s0, mixS * flip, saturate(_RippleBreak.x));", src);
+            StringAssert.Contains("- _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}", Mat());
+        }
+
         // [end]
     }
 }

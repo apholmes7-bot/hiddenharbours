@@ -95,6 +95,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // it would measure where the patches fall, not whether the band reaches the surface. The
             // patches have their own pins in WaterRippleTests; here the band is drawn whole.
             _sea.SetVector("_RipplePatch", new Vector4(0f, 0.15f, 0.5f, 0.12f));
+            // The broken ripples (Water.mat carries them on) stagger the band's crests along their length, which on
+            // this small quad measures where the seams fall in the same way. They have their own pins in
+            // OpenSeaSecondPassTests; here the band is drawn as one train.
+            _sea.SetVector("_RippleBreak", new Vector4(0f, 1.2f, 0.45f, 0.3f));
 
             _seaGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             _seaGo.name = "ProbeSea";

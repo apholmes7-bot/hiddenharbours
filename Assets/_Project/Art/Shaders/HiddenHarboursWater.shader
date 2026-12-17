@@ -1246,6 +1246,9 @@ Shader "HiddenHarbours/Water"
         // water is quiet (higher = more quiet water), w = the soft half-width of a patch's edge. The noise is
         // the foam lattice (no short period). Twin: WaterRipple.PatchMask01.
         _RipplePatch         ("Ripple patches (x share, y per m, z quiet level, w edge)", Vector) = (0, 0.15, 0.5, 0.12)
+        // Broken ripples: x share (0 = the one even train, exact), y the cell (m) over which spacing and
+        // direction change, z the turn of the two side trains (radians), w their spacing spread (0..0.6).
+        _RippleBreak         ("Broken ripples (x share, y cell m, z turn rad, w spacing spread)", Vector) = (0, 1.2, 0.45, 0.3)
 
         [Header(ADVECTED FOAM BUFFER (ADR 0027 num 6)   wake as a mark on the sea   default OFF)]
         // IsoFacetHullFeature keeps a persistent single-channel buffer of "how much churned foam is on
@@ -2271,6 +2274,7 @@ Shader "HiddenHarbours/Water"
                 float  _RippleFadeFar;
                 float  _RippleFadeFloor;
                 float4 _RipplePatch;
+                float4 _RippleBreak;
             CBUFFER_END
 
             #define HH_CAUSTIC_VEINS
@@ -2804,6 +2808,21 @@ Shader "HiddenHarbours/Water"
             // not leave the ripple as the one band ignoring the relation. At _DispersionScale = 0
             // DispersionBandSpeed returns _RippleSpeed bit-exactly — the PASSTHROUGH contract. The shipped
             // materials carry 0.5, so the live ripple speed is NOT _RippleSpeed.
+            // Broken-ripple shaping constants (twin: WaterRipple.Break*). The phases keep the three trains from
+            // starting in step at the origin; LO/HI ease a noise's 0..1 into a weight; FLOOR keeps a little of the
+            // wind's own train everywhere so the ripples still say where the wind blows; DASH is the cut noise's
+            // cell in radians of the ripple (about two wavelengths a dash); the seeds pick independent noise.
+            #define RIPPLE_BREAK_PHASE_A 2.1
+            #define RIPPLE_BREAK_PHASE_B 4.4
+            #define RIPPLE_BREAK_LO      0.35
+            #define RIPPLE_BREAK_HI      0.65
+            #define RIPPLE_BREAK_FLOOR   0.25
+            #define RIPPLE_BREAK_DASH    12.0
+            #define RIPPLE_BREAK_FLIP_LO 0.47
+            #define RIPPLE_BREAK_FLIP_HI 0.53
+            #define RIPPLE_BREAK_SEED_A  float2(11.3, 4.7)
+            #define RIPPLE_BREAK_SEED_B  float2(53.9, 27.1)
+            #define RIPPLE_BREAK_SEED_C  float2(7.1, 91.3)
             float RippleField(float2 worldXY, float t, float2 windN)
             {
                 float lambda = max(_RippleWavelength, 0.01);
@@ -2812,7 +2831,38 @@ Shader "HiddenHarbours/Water"
                 float2 p = Pixelize(worldXY);
                 float wander = ValueNoise(p * (RIPPLE_WANDER_FREQ / lambda) + t * RIPPLE_WANDER_DRIFT) - 0.5;
                 float phase = (dot(p, windN) - speed * t) * k + wander * RIPPLE_WANDER_RAD;
-                return sin(phase) * 0.5 + 0.5;
+                float s0 = sin(phase);
+                // BROKEN RIPPLES (_RippleBreak; twin: WaterRipple.BrokenField): one wavelength in one direction
+                // over the whole sea measured as a period of about 18 px inside every patch. Two more trains,
+                // turned +-z radians off the wind and stretched / shortened by w, each take over where its own
+                // slow noise says so (cells of y metres), so spacing and direction change from place to place,
+                // and where they overlap they beat into dashes; a third noise staggers the crests along their length.
+                // Every train is a plain plane wave, so nothing scales with the distance from the origin.
+                // Share 0 returns the single train, bit-exact.
+                [branch] if (_RippleBreak.x > 0.0)
+                {
+                    float cell = max(_RippleBreak.y, 1e-3);
+                    float a = _RippleBreak.z;
+                    float2 dirA = float2(windN.x * cos(a) - windN.y * sin(a), windN.x * sin(a) + windN.y * cos(a));
+                    float2 dirB = float2(windN.x * cos(a) + windN.y * sin(a), -windN.x * sin(a) + windN.y * cos(a));
+                    float kA = k / (1.0 + _RippleBreak.w);
+                    float kB = k / max(1.0 - _RippleBreak.w, 0.2);
+                    float sA = sin((dot(p, dirA) - speed * t) * kA + wander * RIPPLE_WANDER_RAD + RIPPLE_BREAK_PHASE_A);
+                    float sB = sin((dot(p, dirB) - speed * t) * kB + wander * RIPPLE_WANDER_RAD + RIPPLE_BREAK_PHASE_B);
+                    float2 q = p / cell;
+                    float wA = smoothstep(RIPPLE_BREAK_LO, RIPPLE_BREAK_HI, FoamValueNoise(q + RIPPLE_BREAK_SEED_A));
+                    float wB = smoothstep(RIPPLE_BREAK_LO, RIPPLE_BREAK_HI, FoamValueNoise(q + RIPPLE_BREAK_SEED_B));
+                    float w0 = max(1.0 - max(wA, wB), RIPPLE_BREAK_FLOOR);
+                    // mixed at constant power, not averaged: an average of trains that cancel sits on the
+                    // band's mid tone over whole patches, which the posterized band draws as flat blocks
+                    float mixS = clamp((w0 * s0 + wA * sA + wB * sB) * rsqrt(w0 * w0 + wA * wA + wB * wB), -1.0, 1.0);
+                    // the crests are broken by a half-wave STAGGER where the third noise crosses its middle:
+                    // a few pixels of seam between offset dashes, never a cut down to a flat patch
+                    float flip = 1.0 - 2.0 * smoothstep(RIPPLE_BREAK_FLIP_LO, RIPPLE_BREAK_FLIP_HI,
+                                           FoamValueNoise(p * (k / RIPPLE_BREAK_DASH) + RIPPLE_BREAK_SEED_C));
+                    s0 = lerp(s0, mixS * flip, saturate(_RippleBreak.x));
+                }
+                return s0 * 0.5 + 0.5;
             }
 
             // THE PATCHES — cat's paws, not a grating. Two octaves of the foam lattice's noise (no short period),
