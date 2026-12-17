@@ -2937,6 +2937,56 @@ namespace HiddenHarbours.Art
         public static float ShoreSurfLook01(float shoreShare, float lookFloor)
             => Mathf.Max(shoreShare, Mathf.Clamp01(lookFloor));
 
+        /// <summary>
+        /// (the beach audit of 12-17, one flat white veil) The shore surf's clock as a pixel reads it — the shader's
+        /// <c>ageRead</c>: seconds since its sheet's front passed, offset by the raw churn (low churn reads older, by up
+        /// to half the fresh time), so the lip's back edge and each drain step tear instead of ruling a line.
+        /// </summary>
+        public static float ShoreSurfAgeRead(float frontAgeSeconds, float churnRead, float freshSeconds)
+            => frontAgeSeconds + (0.5f - churnRead) * freshSeconds;
+
+        /// <summary>How fresh the shore surf still draws — the shader's <c>surfFresh</c>: 1 at its front, 0 by
+        /// <paramref name="freshSeconds"/> of read age (a smoothstep). 0 seconds = never fresh (the law is off).</summary>
+        public static float ShoreSurfFresh01(float ageRead, float freshSeconds)
+            => freshSeconds <= 0f ? 0f : 1f - HlslSmoothStep(0f, freshSeconds, ageRead);
+
+        /// <summary>
+        /// The share of its weight the shore surf keeps in the water — the shader's <c>surfAgedShare</c>: 1 while fresh,
+        /// <paramref name="olderShare"/> once the fresh time is past, then falling on by exp(-age / drainSeconds), so
+        /// through the shore's tone ladder it steps from the top tone to the edge tone and drains to bare water.
+        /// </summary>
+        public static float ShoreSurfAgedShare01(float ageRead, float freshSeconds, float olderShare, float drainSeconds)
+        {
+            float fresh = ShoreSurfFresh01(ageRead, freshSeconds);
+            float older = Mathf.Clamp01(olderShare) * Mathf.Exp(-Mathf.Max(ageRead - freshSeconds, 0f) / Mathf.Max(drainSeconds, 1e-3f));
+            return Mathf.Lerp(older, 1f, fresh);
+        }
+
+        /// <summary>The cap the fresh lip may reach — the shader's <c>freshCap</c>: <paramref name="maxCover"/> raised
+        /// toward <paramref name="freshCap"/> (never below the cap) by how fresh the shore surf is here.</summary>
+        public static float ShoreSurfFreshCap(float maxCover, float freshCap, float fresh01)
+        {
+            float cap = Mathf.Clamp01(maxCover);
+            return Mathf.Lerp(cap, Mathf.Max(Mathf.Clamp01(freshCap), cap), Mathf.Clamp01(fresh01));
+        }
+
+        /// <summary>(the beach audit of 12-17: the solid white band was the lip) The lip band's width under the
+        /// surf look — the shader's <c>lipWidth</c>: <paramref name="lipWidth"/> (floored at 0.05 m) times
+        /// <paramref name="widthShare"/> (floored at 0.05) by <paramref name="look01"/>. A share of 1 = as wide.</summary>
+        public static float ShoreSurfLipWidth(float lipWidth, float widthShare, float look01)
+            => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), look01);
+
+        /// <summary>The shore lip's own tear — the shader's <c>surfLipTear</c>: the churn before its evening, evened
+        /// only by <paramref name="even"/> times one less <paramref name="tear"/>, thresholded like the break.
+        /// 1 = the lip whole there.</summary>
+        public static float ShoreSurfLipTear01(float churnRead, float even, float tear, float threshold, float soft)
+        {
+            float s = Mathf.Max(soft, 1e-3f);
+            float thr = Mathf.Clamp01(threshold);
+            return HlslSmoothStep(thr - s, thr + s,
+                                  Mathf.Lerp(churnRead, 0.5f, Mathf.Clamp01(even) * (1f - Mathf.Clamp01(tear))));
+        }
+
         static float HlslSmoothStep(float a, float b, float x)
         {
             float t = Mathf.Clamp01((x - a) / (b - a));

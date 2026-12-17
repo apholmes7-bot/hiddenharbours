@@ -61,5 +61,98 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(zone < zoneLook && zoneLook < call, "the bore's residue reads the same one look");
         }
 
+        // ---- the shore surf by age ----------------------------------------------------------------------------
+
+        [Test]
+        public void ByAge_TheTopToneIsTheFreshFront_ThenItStepsDownAndDrains()
+        {
+            const float Fresh = 0.6f, Older = 0.45f, Drain = 1.5f;
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfAgedShare01(0f, Fresh, Older, Drain), 1e-6f, "the front is whole");
+            Assert.AreEqual(Older, WaterSurface.ShoreSurfAgedShare01(Fresh, Fresh, Older, Drain), 1e-6f, "older: its share");
+            float prev = 2f;
+            for (float a = 0f; a < 8f; a += 0.05f)
+            {
+                float s = WaterSurface.ShoreSurfAgedShare01(a, Fresh, Older, Drain);
+                Assert.LessOrEqual(s, prev + 1e-6f, "it never brightens again behind its front (nothing rewinds)");
+                prev = s;
+            }
+            // through the shore's tone ladder (cut 0.5, edge cut 0.2): top tone only while fresh, the edge tone after,
+            // then under the drain's cuts: water shows through
+            float top = WaterSurface.ShoreToneHard01(1f * WaterSurface.ShoreSurfAgedShare01(0.1f, Fresh, Older, Drain), 2f, 0.5f, 0.2f, 0.5f);
+            float edge = WaterSurface.ShoreToneHard01(0.84f * WaterSurface.ShoreSurfAgedShare01(1f, Fresh, Older, Drain), 2f, 0.5f, 0.2f, 0.5f);
+            float old = WaterSurface.ShoreToneHard01(0.84f * WaterSurface.ShoreSurfAgedShare01(4f, Fresh, Older, Drain), 2f, 0.5f, 0.2f, 0.5f);
+            Assert.AreEqual(1f, top);
+            Assert.AreEqual(0.5f, edge);
+            Assert.AreEqual(0f, old);
+        }
+
+        [Test]
+        public void ByAge_TheChurnTearsTheClock_AndZeroSecondsIsOff()
+        {
+            Assert.Greater(WaterSurface.ShoreSurfAgeRead(0.3f, 0.2f, 0.6f), WaterSurface.ShoreSurfAgeRead(0.3f, 0.8f, 0.6f),
+                "low churn reads older: holes open there first");
+            Assert.AreEqual(0.3f, WaterSurface.ShoreSurfAgeRead(0.3f, 0.5f, 0.6f), 1e-6f, "the field's middle reads the front's own age");
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfFresh01(0f, 0f), "0 seconds: never fresh");
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfFresh01(-0.2f, 0.6f), 1e-6f, "ahead of the front reads whole");
+        }
+
+        [Test]
+        public void ByAge_TheFreshCapLiftsOnlyTheLip_NeverBelowTheCap()
+        {
+            Assert.AreEqual(0.6f, WaterSurface.ShoreSurfFreshCap(0.6f, 0.9f, 0f), 1e-6f);
+            Assert.AreEqual(0.9f, WaterSurface.ShoreSurfFreshCap(0.6f, 0.9f, 1f), 1e-6f);
+            Assert.AreEqual(0.6f, WaterSurface.ShoreSurfFreshCap(0.6f, 0.3f, 1f), 1e-6f, "a lower fresh cap never darkens");
+        }
+
+        [Test]
+        public void ByAge_TheShaderReadsItInTheWaterOnly_AndXZeroIsBitExact()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfShoreAge      (\"Shore surf by age: x fresh seconds, y older share, z fresh cap, w drain seconds\", Vector) = (0, 1, 0, 1)", src);
+            StringAssert.Contains("surfFrontAgeS = sheetSince - sheetDelay;", src, "the sheet's own clock");
+            StringAssert.Contains("if (_SurfShoreAge.x > 0.0 && surfFrontAgeS < 1e3)", src,
+                "with the beat off there is no front: the steady sheet must not drain (BreakerBoreLookTests' passthrough)");
+            StringAssert.Contains("float ageRead = surfFrontAgeS + (0.5 - churnShore) * _SurfShoreAge.x;", src);
+            StringAssert.Contains("if (_SurfShoreAge.x > 0.0) cover *= lerp(1.0, surfAgedShare, shoreSurf * (1.0 - washBeach));", src,
+                "the run-up on the sand keeps its own wash");
+            int aged = IndexOf(src, "if (_SurfShoreAge.x > 0.0) cover *= lerp(1.0, surfAgedShare,");
+            int tone = IndexOf(src, "cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),");
+            Assert.Less(aged, tone, "the share is taken before the tone ladder: flat tones, never a ramp");
+            int cap = IndexOf(src, "float washCapScale = washHeaviest > saturate(_WashMaxCover)");
+            int fresh = IndexOf(src, "if (_SurfShoreAge.z > 0.0 && surfFresh * shoreSurf > 0.0)");
+            Assert.Less(cap, fresh);
+        }
+
+        // ---- the shore lip (the layer captures: the solid band was the lip) -----------------------------------
+
+        [Test]
+        public void TheLip_NarrowsUnderTheLook_AndAShareOfOneIsAsWide()
+        {
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 1f, 1f), 1e-6f);
+            Assert.AreEqual(0.6f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 1f), 1e-6f);
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 0f), 1e-6f, "no look, no change");
+        }
+
+        [Test]
+        public void TheLip_TearsOnTheChurnBeforeItsEvening_AndZeroKeepsTheEvenedBreak()
+        {
+            const float Even = 0.7f, Thr = 0.42f, Soft = 0.16f;
+            // a low churn read: evened it still draws part of the lip, torn it is water
+            float evened = WaterSurface.ShoreSurfLipTear01(0.1f, Even, 0f, Thr, Soft);
+            float torn = WaterSurface.ShoreSurfLipTear01(0.1f, Even, 1f, Thr, Soft);
+            Assert.Greater(evened, 0.25f);   // lerp(0.1, 0.5, 0.7) = 0.38 against 0.26..0.58: ~0.32
+            Assert.AreEqual(0f, torn, 1e-6f);
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTear01(0.9f, Even, 1f, Thr, Soft), 1e-6f, "a high churn stays white");
+
+            string src = Src();
+            StringAssert.Contains("float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), surfLook);", src);
+            StringAssert.Contains("* (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));", src);
+            int tear = IndexOf(src, "surfLipTear = smoothstep(thr - soft, thr + soft,");
+            int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
+            Assert.Less(tear, evening, "the tear reads the churn before it is evened");
+            StringAssert.Contains("if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);", src);
+            StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
+        }
+
     }
 }
