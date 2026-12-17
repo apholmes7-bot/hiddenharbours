@@ -316,12 +316,26 @@ namespace HiddenHarbours.Tests.PlayMode
             BoatController boat = null;
             Vector2 boatAt = at;
             _boatFraming = 0f;
+            ClearSet();
+            _set = ParseSet(x);
+            // lookat=<name part>: frame the nearest live object of that name (a buoy), at its place on the day
+            Transform lookAt = null;
+            if (x.TryGetValue("lookat", out string la))
+            {
+                lookAt = Nearest(la, at);
+                Assert.IsNotNull(lookAt, "nothing named like " + la);
+                at = lookAt.position;
+                if (x.TryGetValue("lookofs", out string lo)) { string[] q = lo.Split(','); at += new Vector2(F(q[0]), F(q[1])); }
+                _log.AppendLine($"  {name}: lookat '{lookAt.name}' at {Fmt(lookAt.position)} parent '{(lookAt.parent != null ? lookAt.parent.name : "-")}'");
+                boatAt = at;
+            }
             if (x.TryGetValue("boat", out string boatMode))
             {
                 boat = FindBoat(x.TryGetValue("hull", out string hullId) ? hullId : null);
                 Assert.IsNotNull(boat, "no boat in the region");
                 if (boat.Hull != null) _boatFraming = boat.Hull.CameraWorldHeightMeters;
                 if (x.TryGetValue("boatat", out string ba)) { string[] q = ba.Split(','); boatAt = new Vector2(F(q[0]), F(q[1])); }
+                if (lookAt != null && x.TryGetValue("boatofs", out string bo)) { string[] q = bo.Split(','); boatAt = (Vector2)lookAt.position + new Vector2(F(q[0]), F(q[1])); }
             }
 
             // time series and the rising sea are a sequence of stills at different game times
@@ -417,6 +431,11 @@ namespace HiddenHarbours.Tests.PlayMode
                     Time.timeScale = 1f;
                     int per = Mathf.Max(1, Mathf.RoundToInt(dt / Step));
                     if (boatMode == "stop" && boat != null) { BoatController sb = boat; _drive = () => { sb.SetOarInput(0f, 0f, false); sb.SetControl(0f, 0f); }; }
+                    // the light first: after a seek the day/night tint, the grade and the 10 Hz sun shadows
+                    // must be ticked before frame 0, or frame 0 is drawn with no shadows (audit m07 #00)
+                    TickLight();
+                    for (int f = 0; f < 10; f++) { if (boat != null && _drive != null) _drive(); yield return null; }
+                    TickLight();
                     for (int i = 0; i < frames; i++)
                     {
                         string file = Path.Combine("motion", tag, $"{tag}-{i:00}-t{i * per * Step:00.00}s.png");
@@ -445,20 +464,104 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 _drive = null;
             }
+            ClearSet();
+        }
+
+        // ---------------------------------------------------------------- a dial tried for one shot only
+        // set=_Prop:value/_Prop2:x,y,z,w : written into every water renderer's property block just before
+        // each render of this shot, and put back to the material's own value after it. Nothing on disk.
+
+        struct SetVal { public int Id; public string Name; public bool Vec; public Vector4 V; }
+        List<SetVal> _set;
+        readonly MaterialPropertyBlock _setBlock = new MaterialPropertyBlock();
+
+        static List<SetVal> ParseSet(Dictionary<string, string> x)
+        {
+            if (!x.TryGetValue("set", out string s)) return null;
+            var list = new List<SetVal>();
+            foreach (string e in s.Split('/'))
+            {
+                int at = e.IndexOf(':');
+                if (at <= 0) continue;
+                string[] v = e.Substring(at + 1).Split(',');
+                var sv = new SetVal { Name = e.Substring(0, at).Trim(), Vec = v.Length > 1 };
+                sv.Id = Shader.PropertyToID(sv.Name);
+                for (int i = 0; i < v.Length && i < 4; i++) sv.V[i] = F(v[i]);
+                list.Add(sv);
+            }
+            return list;
+        }
+
+        static IEnumerable<Renderer> WaterRenderers()
+        {
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                Material m = r != null ? r.sharedMaterial : null;
+                if (m != null && m.shader != null && m.shader.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0
+                    && m.shader.name.IndexOf("Overlay", StringComparison.OrdinalIgnoreCase) < 0)
+                    yield return r;
+            }
+        }
+
+        void ApplySet()
+        {
+            if (_set == null) return;
+            foreach (Renderer r in WaterRenderers())
+            {
+                r.GetPropertyBlock(_setBlock);
+                foreach (SetVal s in _set)
+                {
+                    if (!r.sharedMaterial.HasProperty(s.Id)) continue;
+                    if (s.Vec) _setBlock.SetVector(s.Id, s.V); else _setBlock.SetFloat(s.Id, s.V.x);
+                }
+                r.SetPropertyBlock(_setBlock);
+            }
+        }
+
+        void ClearSet()
+        {
+            if (_set == null) return;
+            foreach (Renderer r in WaterRenderers())
+            {
+                r.GetPropertyBlock(_setBlock);
+                foreach (SetVal s in _set)
+                {
+                    Material m = r.sharedMaterial;
+                    if (!m.HasProperty(s.Id)) continue;
+                    if (s.Vec) _setBlock.SetVector(s.Id, m.GetVector(s.Id)); else _setBlock.SetFloat(s.Id, m.GetFloat(s.Id));
+                }
+                r.SetPropertyBlock(_setBlock);
+            }
+            _set = null;
+        }
+
+        Transform Nearest(string part, Vector2 near)
+        {
+            Transform best = null;
+            float bd = float.MaxValue;
+            foreach (Transform tr in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (tr == null || tr.name.IndexOf(part, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (tr.parent != null && tr.parent.name.IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                float d = ((Vector2)tr.position - near).sqrMagnitude;
+                if (d < bd) { bd = d; best = tr; }
+            }
+            return best;
         }
 
         Action _drive;
         Vector2 _lastLook;
 
-        static List<Transform> Tracked(Dictionary<string, string> x, BoatController boat)
+        List<Transform> Tracked(Dictionary<string, string> x, BoatController boat)
         {
             var list = new List<Transform>();
             if (boat != null) list.Add(boat.transform);
             if (x.TryGetValue("track", out string names))
                 foreach (string n in names.Split(','))
                 {
-                    GameObject go = GameObject.Find(n.Trim());
-                    if (go != null) list.Add(go.transform);
+                    // the nearest of that name to the camera: a name alone found a buoy 300 m away (audit m09)
+                    Transform tr = Nearest(n.Trim(), _cam.transform.position);
+                    if (tr != null) list.Add(tr);
                 }
             return list;
         }
@@ -587,6 +690,7 @@ namespace HiddenHarbours.Tests.PlayMode
         byte[] Capture()
         {
             WharfNightStage.AssertTheLensKeepsTheFigureGrid(_cam);
+            ApplySet();
             _cam.Render();
             RenderTexture prev = RenderTexture.active;
             RenderTexture.active = _rt;
@@ -621,6 +725,32 @@ namespace HiddenHarbours.Tests.PlayMode
             File.WriteAllBytes(path, tex.EncodeToPNG());
             Object.DestroyImmediate(tex);
             Note(file.Replace('\\', '/'), boat);
+            if (boat != null && dir == null) WhereDrawn(file, boat);
+        }
+
+        /// <summary>Where the camera's own maths puts the boat, against where her drawn parts are: the check
+        /// for the "drawn about 4 m low" report. Logged only.</summary>
+        void WhereDrawn(string file, BoatController boat)
+        {
+            Vector3 root = boat.transform.position;
+            Vector3 vp = _cam.WorldToViewportPoint(root);
+            var sb = new StringBuilder();
+            sb.Append(string.Format(CultureInfo.InvariantCulture,
+                "  where {0}: cam ({1:0.000}, {2:0.000}, {3:0.00}) ortho {4:0.000} pixelRect {5} screen {6}x{7} rt {8}x{9}; boat root ({10:0.000}, {11:0.000}, {12:0.000}) viewport ({13:0.000}, {14:0.000}) = px ({15:0}, {16:0}) from top-left",
+                file, _cam.transform.position.x, _cam.transform.position.y, _cam.transform.position.z, _cam.orthographicSize,
+                _cam.pixelRect, Screen.width, Screen.height, _rt.width, _rt.height, root.x, root.y, root.z, vp.x, vp.y, vp.x * W, (1f - vp.y) * H));
+            Matrix4x4 pm = _cam.projectionMatrix;
+            sb.Append(string.Format(CultureInfo.InvariantCulture, "; proj m02 {0:0.0000} m12 {1:0.0000} m03 {2:0.0000} m13 {3:0.0000}", pm.m02, pm.m12, pm.m03, pm.m13));
+            foreach (Renderer r in boat.GetComponentsInChildren<Renderer>())
+            {
+                if (r == null || !r.enabled) continue;
+                Bounds b = r.bounds;
+                Vector3 bv = _cam.WorldToViewportPoint(b.center);
+                sb.Append(string.Format(CultureInfo.InvariantCulture, "\n    renderer '{0}' ({1}) at ({2:0.00}, {3:0.00}, {4:0.00}) bounds centre ({5:0.00}, {6:0.00}, {7:0.00}) size ({8:0.00}, {9:0.00}, {10:0.00}) -> px ({11:0}, {12:0})",
+                    r.name, r.GetType().Name, r.transform.position.x, r.transform.position.y, r.transform.position.z,
+                    b.center.x, b.center.y, b.center.z, b.size.x, b.size.y, b.size.z, bv.x * W, (1f - bv.y) * H));
+            }
+            _log.AppendLine(sb.ToString());
         }
 
         void Note(string file, BoatController boat)
