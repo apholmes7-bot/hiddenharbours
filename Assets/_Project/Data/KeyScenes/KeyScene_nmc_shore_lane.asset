@@ -1061,7 +1061,7 @@ MonoBehaviour:
     Kit: NmcShoreLane.mailboxes
     Piece: mailboxes
     State: 
-    At: {x: -199.5, y: -138.818}
+    At: {x: -199.2, y: -138.218}
     Z: 5.39
     StandsOn: ground
     MountHost: 
@@ -1070,7 +1070,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -138.818
+    SortY: -138.218
     Layer: 
     Walk: 
     Collider: 
@@ -1144,7 +1144,7 @@ MonoBehaviour:
     Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter
     Piece: binShelter
     State: 
-    At: {x: -167.6, y: -150.256}
+    At: {x: -167.85, y: -150.556}
     Z: 4.43
     StandsOn: ground
     MountHost: 
@@ -1153,7 +1153,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -150.256
+    SortY: -150.556
     Layer: 
     Walk: 
     Collider: 
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     Kit: NmcShoreLane (shore-lane/nmcShoreLaneProps.js), binShelter
     Piece: binShelter
     State: 
-    At: {x: -148.2, y: -151.694}
+    At: {x: -148.2, y: -151.944}
     Z: 4.36
     StandsOn: ground
     MountHost: 
@@ -1194,7 +1194,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -151.694
+    SortY: -151.944
     Layer: 
     Walk: 
     Collider: 
@@ -1516,7 +1516,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost
     Piece: lampPost
     State: 
-    At: {x: -163.4, y: -150.488}
+    At: {x: -163.45, y: -150.638}
     Z: 4.42
     StandsOn: ground
     MountHost: 
@@ -1525,7 +1525,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -150.488
+    SortY: -150.638
     Layer: 
     Walk: 
     Collider: 
@@ -1553,7 +1553,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost
     Piece: lampPost
     State: 
-    At: {x: -141.6, y: -151.7}
+    At: {x: -141.6, y: -153.6}
     Z: 4.36
     StandsOn: ground
     MountHost: 
@@ -1562,7 +1562,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -151.7
+    SortY: -153.6
     Layer: 
     Walk: 
     Collider: 
@@ -1672,7 +1672,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), gardenBed
     Piece: gardenBed
     State: 
-    At: {x: -167.2, y: -157.6}
+    At: {x: -167.85, y: -157.6}
     Z: 4.53
     StandsOn: ground
     MountHost: 

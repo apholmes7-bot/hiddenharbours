@@ -86,14 +86,14 @@
   {
    "id": "keyscene.nmc_south_shore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_south_shore.asset",
-   "sha256Lf": "d3e4ab867916ed56d89a61ea9773adbb2691acefaac8329f55f7bd94a34c0fbc",
+   "sha256Lf": "730db8131fed27ad1da6a65bd600ac9c7bbc005d6a9e71f0f5c54face21d13b8",
    "placed": true,
    "rows": 66
   },
   {
    "id": "keyscene.nmc_shore_lane",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_shore_lane.asset",
-   "sha256Lf": "feea7fbd6c5e14fad02f8d76a381a77e1858576a1dbab58cfec7a1cd8df07d60",
+   "sha256Lf": "04310a23c27cb30c026109f2026a998b254484f5e7a21df6f3da3a9f7d0068ad",
    "placed": true,
    "rows": 40
   }
@@ -1775,13 +1775,13 @@
    "scene": "keyscene.nmc_south_shore",
    "sprite": "NmcShore_stoneWall_6",
    "at": [
-    -344.85,
-    -123.223
+    -344.05,
+    -122.833
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -127.253,
+   "sortY": -126.863,
    "sortPivotYOffsetUnits": -2.59,
    "nightLit": false
   },
@@ -1790,13 +1790,13 @@
    "scene": "keyscene.nmc_south_shore",
    "sprite": "NmcShore_gatePiers_4",
    "at": [
-    -356,
-    -126.972
+    -355.2,
+    -126.522
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -127.372,
+   "sortY": -126.922,
    "sortPivotYOffsetUnits": -0.257,
    "nightLit": false
   },
@@ -1940,13 +1940,13 @@
    "scene": "keyscene.nmc_south_shore",
    "sprite": "NmcShore_lawnChairs_1",
    "at": [
-    -250.8,
-    -153.6
+    -252,
+    -151.95
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -153.6,
+   "sortY": -151.95,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -1955,13 +1955,13 @@
    "scene": "keyscene.nmc_south_shore",
    "sprite": "NmcShore_flagpole",
    "at": [
-    -256.4,
-    -157
+    -256.85,
+    -155.6
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -157,
+   "sortY": -155.6,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2660,13 +2660,13 @@
    "scene": "keyscene.nmc_shore_lane",
    "sprite": "NmcShore_mailboxes",
    "at": [
-    -199.5,
-    -138.818
+    -199.2,
+    -138.218
    ],
    "z": 5.39,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -138.818,
+   "sortY": -138.218,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2690,13 +2690,13 @@
    "scene": "keyscene.nmc_shore_lane",
    "sprite": "NmcShore_binShelter",
    "at": [
-    -167.6,
-    -150.256
+    -167.85,
+    -150.556
    ],
    "z": 4.43,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -150.256,
+   "sortY": -150.556,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2706,12 +2706,12 @@
    "sprite": "NmcShore_binShelter",
    "at": [
     -148.2,
-    -151.694
+    -151.944
    ],
    "z": 4.36,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -151.694,
+   "sortY": -151.944,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2825,13 +2825,13 @@
    "scene": "keyscene.nmc_shore_lane",
    "sprite": "NmcShore_lampPost",
    "at": [
-    -163.4,
-    -150.488
+    -163.45,
+    -150.638
    ],
    "z": 4.42,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -150.488,
+   "sortY": -150.638,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2841,12 +2841,12 @@
    "sprite": "NmcShore_lampPost",
    "at": [
     -141.6,
-    -151.7
+    -153.6
    ],
    "z": 4.36,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -151.7,
+   "sortY": -153.6,
    "sortPivotYOffsetUnits": 0,
    "nightLit": false
   },
@@ -2885,7 +2885,7 @@
    "scene": "keyscene.nmc_shore_lane",
    "sprite": "NmcShore_gardenBed_7",
    "at": [
-    -167.2,
+    -167.85,
     -157.6
    ],
    "z": 4.53,
