@@ -56,27 +56,27 @@
    "blocks": "walk",
    "pts": [
     [
-     -10,
-     -0.5
+     -16.8,
+     -0.45
     ],
     [
-     10,
-     -0.5
+     16.8,
+     -0.45
     ],
     [
-     10,
-     0.5
+     16.8,
+     0.45
     ],
     [
-     -10,
-     0.5
+     -16.8,
+     0.45
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -0.5,
-  "pivotYOffsetUnits": -0.321,
+  "southEdgeM": -0.45,
+  "pivotYOffsetUnits": -0.289,
   "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "stations": [],

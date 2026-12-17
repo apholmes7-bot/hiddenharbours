@@ -2235,7 +2235,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), hedge
     Piece: hedge
     State: 
-    At: {x: -269.8, y: -115.227}
+    At: {x: -269.8, y: -114.227}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2244,7 +2244,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -115.727
+    SortY: -114.727
     Layer: 
     Walk: 
     Collider: 
@@ -2264,7 +2264,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcCreekHouses"'
     - Key: nmc.centre
-      Value: '[-269.8,-115.227]'
+      Value: '[-269.8,-114.227]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -2283,7 +2283,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_6"'
     - Key: nmc.reachBox
-      Value: '[-286.6,-253,-132.03,-98.43,5.5,9.2]'
+      Value: '[-286.6,-253,-131.03,-97.43,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type

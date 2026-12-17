@@ -86,7 +86,7 @@
   {
    "id": "keyscene.nmc_south_shore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_south_shore.asset",
-   "sha256Lf": "bfa4884056f812a6b344acca780a30103c373b1b1ad785fc43f072333ed58b7b",
+   "sha256Lf": "d3e4ab867916ed56d89a61ea9773adbb2691acefaac8329f55f7bd94a34c0fbc",
    "placed": true,
    "rows": 66
   },
@@ -1866,12 +1866,12 @@
    "sprite": "NmcShore_hedge_3",
    "at": [
     -269.8,
-    -115.227
+    -114.227
    ],
    "z": 6,
    "dir": 4,
    "standsOn": "ground",
-   "sortY": -115.727,
+   "sortY": -114.727,
    "sortPivotYOffsetUnits": -0.321,
    "nightLit": false
   },
@@ -3439,8 +3439,8 @@
   "NmcShore_stoneWall_2.gameplay.json": "4742ce5ce49ff69cb6bf5119aff6eb64012594d05b1240beaaa72883fbc7553e",
   "NmcShore_gatePiers_1.gameplay.json": "6b812fde49c2ca441d5ea74c1615fea210bbdb03392c5560d9377cea33704bd7",
   "NmcShore_mailbox_1.gameplay.json": "e2d5e6bb4621a0c3508d85cd621cb636f0b3634d65a5bded7d7c740edd81875e",
-  "NmcShore_hedge_1.gameplay.json": "592e09f969d9dfc31e08a2c0859eb1cbd6a5f5b02193e133e3138813628ca473",
-  "NmcShore_hedge_2.gameplay.json": "f3355b018663f69dc67242c722f462288e8e815a9674cd338d4d21b0e73b9dfd",
+  "NmcShore_hedge_1.gameplay.json": "43f9db6798eba6a9da98af0781f82c242bc8a3daeb334d3fa46e83be3f3a4ab6",
+  "NmcShore_hedge_2.gameplay.json": "a19f3b404385d4e737b2f200a4a7b8a6aa2c7d6fcbc3675b5891d0e43f4e8a3e",
   "NmcShore_gatePiers_2.gameplay.json": "1d5eb2f74eafb79e41c639959bab68375c1edc99f1ddfca8d5c216ff4e56891a",
   "NmcShore_mailbox_2.gameplay.json": "5ca04d496c51d7c0cc02379e0bbabe66b746644883a3495a1df97eb67566dec4",
   "NmcShore_stoneWall_3.gameplay.json": "e2cbc289071bd2f7f00b750277c82bad4881bd870b03fe9343313354b0bab134",
@@ -3452,8 +3452,8 @@
   "NmcShore_gatePiers_4.gameplay.json": "d87be0d6c00212e49a9ef4e07404156bbc6a0953b9255d82ee98bd6be1c70f69",
   "NmcShore_picketFence_1.gameplay.json": "7c54eca4f264e996ba65cbaf6c1d4cc3315f6db832e3870d99523c91d42188f7",
   "NmcShore_arbor.gameplay.json": "c336a258f64e25d2d64f62d8cf56fa950ff7b218aa9bfc940a767131b2e790c5",
-  "NmcShore_hedge_3.gameplay.json": "e273730270880253f45a9497eef74da1fd8f50c42d2c0b16762c3f144c1e4d15",
-  "NmcShore_hedge_4.gameplay.json": "759eb0b5b40698ad78ffae123947ad8c996e499c018fe437ca16d4728c4f4e31",
+  "NmcShore_hedge_3.gameplay.json": "7cf1dcf0cdab455876aa3c709302f0946218accb1e014b8165052e0bcf44996d",
+  "NmcShore_hedge_4.gameplay.json": "45f9dcc16de38809aa5f2c105b7b010366de15bd76a56061c75c15f54afbff98",
   "NmcShore_mailbox_4.gameplay.json": "4b334b6f6b5f023ef4bb0d7d3e541b78aa9df96297d231b42ae077ca93862bd5",
   "NmcShore_boatRack.gameplay.json": "fc3ef2bfcaa4cf13b45a8c4a6cdb7d32d68e21075b260e1a8f20118c632a8ace",
   "NmcShore_beachSet.gameplay.json": "67a3ecb4628832810da65c21d343e6990dcb65066e36eca57cb6932a352bd20e",
@@ -3466,12 +3466,12 @@
   "NmcShore_outdoorShower.gameplay.json": "74f8fb8c26bc8d22678853aa8b69956a4f44d8f89852fb4e5847316419508804",
   "NmcShore_boatCradle.gameplay.json": "b3cd101081f36ed45678d99009a598b85f7b6bce5d61e1c2bfc2a2f1022834f5",
   "NmcShore_lampPost.gameplay.json": "fe25508459ca1385c10a188fd7bafff87826c3eecab54fd275010aac9a5a8751",
-  "NmcShore_gardenBed_1.gameplay.json": "e5373d46af8b6f084251f196cac650dd50334620cef8617b18d1099324c2e786",
-  "NmcShore_gardenBed_2.gameplay.json": "9bdd02d47799f81b833767179fc76f8a0575309486693cd0fb9c3e41e3219ef9",
-  "NmcShore_gardenBed_3.gameplay.json": "ef9bbd94b3bccbd16fb4cefb54c1193789cd500cfb028ab293c6e423dff05c2f",
-  "NmcShore_gardenBed_4.gameplay.json": "f3a5a7dacd290cf47e327996bc14e4ab5851ffd38fa0c5a75b4ffe6da4e6aa0c",
-  "NmcShore_gardenBed_5.gameplay.json": "e657516d0ac03650bc5ada2681a00de5ed77313589491a0640d9591f571c5ead",
-  "NmcShore_gardenBed_6.gameplay.json": "6a551d9954bef30bfac164f1f35eb2aa61ab74e9203592ca9ea6228d996d1266",
+  "NmcShore_gardenBed_1.gameplay.json": "6d6efb06542dd1dd16c9dca07603455d3abccd962dee826f6ce4ebf6d9722e79",
+  "NmcShore_gardenBed_2.gameplay.json": "a9f0fe5ef218532a9e959eb78d13e64ab6b2ddddd7aec04a15309db17d176931",
+  "NmcShore_gardenBed_3.gameplay.json": "3a1b93d67e978fa11f8092ca743335f07339501e5b6420aa86f2f6c047bded69",
+  "NmcShore_gardenBed_4.gameplay.json": "c68a6811e0caa3e7b5e92119a17a31cb93f4bc735774c6fa7788d5113f34083f",
+  "NmcShore_gardenBed_5.gameplay.json": "dfec8ee0866f0687a55b9f4133aa4083f6aef58c4d96f26b4f4c55051cf84098",
+  "NmcShore_gardenBed_6.gameplay.json": "99382c0ea4f917faca822d45bb8a7dd1124c6232773090d6de038bba6edb5af7",
   "NmcShore_saltbox.gameplay.json": "752fe2eb2a0a2dfb02c1013a96decf1b15e9c2e0e33af1db7e9ff73756353149",
   "NmcShore_beachStairs_1.gameplay.json": "de93fb158cbb858e54aff97c82f2e42c883606efc8b31d27f3b05fefaad20b08",
   "NmcShore_summerCottage.gameplay.json": "ce22f0797c9541e5ac0d367cce4e6c4fbd6ba9a4b0bc6756ae67e5a4f2e526f1",
@@ -3500,8 +3500,8 @@
   "NmcShore_sandFence_4.gameplay.json": "5e74beb5ca7bf5f7791d79a0d0530acdf91109d2d8d27af3895acf7b7c78a8b8",
   "NmcShore_bikeRack_2.gameplay.json": "63d0460f1e6dc8faf1bd68026a6645e71e4d71cd06d727de4b6ee0f37149f8c3",
   "NmcShore_lawnChairs_2.gameplay.json": "9b49a6219489f1286bd9bef893d116651386c6d2263fef978e393f1f92477351",
-  "NmcShore_gardenBed_7.gameplay.json": "d988edcdc70429ac5c2a2cbb1722835852f6de85f5fb93ad5c6e3f96c94d6ddd",
-  "NmcShore_gardenBed_8.gameplay.json": "032078130e6a2a0b2af8bf87e2e935d261c3e9d06d1359b0a5f099a880de4d73",
-  "NmcShore_gardenBed_9.gameplay.json": "61c70c2d37d3fbb54053c8ecff0a412aff2f40e2dd04c622e21571e54a003b7b"
+  "NmcShore_gardenBed_7.gameplay.json": "32460f8a57cdf457fbfdeaf1ed086282aea70888ed035cde649e62d06e1b4acc",
+  "NmcShore_gardenBed_8.gameplay.json": "3f9b06153e28c199ed44af5240ce891bebadc0abd9f2db8c4185c3bc36521009",
+  "NmcShore_gardenBed_9.gameplay.json": "b248a4631a73dbdb68342ccbd37d3a8d787801e8c62e68e3f28c5810da5702c1"
  }
 }

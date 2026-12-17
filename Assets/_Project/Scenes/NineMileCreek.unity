@@ -476785,10 +476785,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -0.899999976, y: -0.5}
+      - {x: 0.899999976, y: -0.5}
+      - {x: 0.899999976, y: 0.5}
+      - {x: -0.899999976, y: 0.5}
   m_UseDelaunayMesh: 1
 --- !u!1 &497087333
 GameObject:
@@ -476948,10 +476948,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.29999995, y: -0.449999988}
+      - {x: 1.29999995, y: -0.449999988}
+      - {x: 1.29999995, y: 0.449999988}
+      - {x: -1.29999995, y: 0.449999988}
   m_UseDelaunayMesh: 1
 --- !u!1 &112637280
 GameObject:
@@ -479672,10 +479672,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -10, y: -0.5}
-      - {x: 10, y: -0.5}
-      - {x: 10, y: 0.5}
-      - {x: -10, y: 0.5}
+    - - {x: -9.55000019, y: -0.449999988}
+      - {x: 9.55000019, y: -0.449999988}
+      - {x: 9.55000019, y: 0.449999988}
+      - {x: -9.55000019, y: 0.449999988}
   m_UseDelaunayMesh: 1
 --- !u!1 &567206678
 GameObject:
@@ -479835,10 +479835,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -10, y: -0.5}
-      - {x: 10, y: -0.5}
-      - {x: 10, y: 0.5}
-      - {x: -10, y: 0.5}
+    - - {x: -8.55000019, y: -0.449999988}
+      - {x: 8.55000019, y: -0.449999988}
+      - {x: 8.55000019, y: 0.449999988}
+      - {x: -8.55000019, y: 0.449999988}
   m_UseDelaunayMesh: 1
 --- !u!1 &474121899
 GameObject:
@@ -482156,7 +482156,7 @@ Transform:
   m_GameObject: {fileID: 2037178052}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -269.799988, y: -115.226997, z: 0}
+  m_LocalPosition: {x: -269.799988, y: -114.226997, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -482209,7 +482209,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1665
+  m_SortingOrder: 1661
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3144575832121741450, guid: 79a9a98996583e8c480fd699ee2b2630, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -482286,10 +482286,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -10, y: -0.5}
-      - {x: 10, y: -0.5}
-      - {x: 10, y: 0.5}
-      - {x: -10, y: 0.5}
+    - - {x: -16.7999992, y: -0.449999988}
+      - {x: 16.7999992, y: -0.449999988}
+      - {x: 16.7999992, y: 0.449999988}
+      - {x: -16.7999992, y: 0.449999988}
   m_UseDelaunayMesh: 1
 --- !u!1 &1600618427
 GameObject:
@@ -482449,10 +482449,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -10, y: -0.5}
-      - {x: 10, y: -0.5}
-      - {x: 10, y: 0.5}
-      - {x: -10, y: 0.5}
+    - - {x: -1.39999998, y: -0.449999988}
+      - {x: 1.39999998, y: -0.449999988}
+      - {x: 1.39999998, y: 0.449999988}
+      - {x: -1.39999998, y: 0.449999988}
   m_UseDelaunayMesh: 1
 --- !u!1 &1150577612
 GameObject:
@@ -485901,10 +485901,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -0.899999976, y: -0.600000024}
+      - {x: 0.899999976, y: -0.600000024}
+      - {x: 0.899999976, y: 0.600000024}
+      - {x: -0.899999976, y: 0.600000024}
   m_UseDelaunayMesh: 1
 --- !u!1 &1067495866
 GameObject:
@@ -486064,10 +486064,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -0.899999976, y: -0.600000024}
+      - {x: 0.899999976, y: -0.600000024}
+      - {x: 0.899999976, y: 0.600000024}
+      - {x: -0.899999976, y: 0.600000024}
   m_UseDelaunayMesh: 1
 --- !u!1 &761333294
 GameObject:
@@ -486227,10 +486227,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.20000005, y: -0.5}
+      - {x: 1.20000005, y: -0.5}
+      - {x: 1.20000005, y: 0.5}
+      - {x: -1.20000005, y: 0.5}
   m_UseDelaunayMesh: 1
 --- !u!1 &674865437
 GameObject:
@@ -486390,10 +486390,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.20000005, y: -0.5}
+      - {x: 1.20000005, y: -0.5}
+      - {x: 1.20000005, y: 0.5}
+      - {x: -1.20000005, y: 0.5}
   m_UseDelaunayMesh: 1
 --- !u!1 &317141345
 GameObject:
@@ -486553,10 +486553,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.29999995, y: -0.600000024}
+      - {x: 1.29999995, y: -0.600000024}
+      - {x: 1.29999995, y: 0.600000024}
+      - {x: -1.29999995, y: 0.600000024}
   m_UseDelaunayMesh: 1
 --- !u!1 &1401026185
 GameObject:
@@ -486716,10 +486716,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.29999995, y: -0.600000024}
+      - {x: 1.29999995, y: -0.600000024}
+      - {x: 1.29999995, y: 0.600000024}
+      - {x: -1.29999995, y: 0.600000024}
   m_UseDelaunayMesh: 1
 --- !u!1 &1661285219
 GameObject:
@@ -486879,10 +486879,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.39999998, y: -0.550000012}
+      - {x: 1.39999998, y: -0.550000012}
+      - {x: 1.39999998, y: 0.550000012}
+      - {x: -1.39999998, y: 0.550000012}
   m_UseDelaunayMesh: 1
 --- !u!1 &1385872465
 GameObject:
@@ -487042,10 +487042,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.29999995, y: -0.550000012}
+      - {x: 1.29999995, y: -0.550000012}
+      - {x: 1.29999995, y: 0.550000012}
+      - {x: -1.29999995, y: 0.550000012}
   m_UseDelaunayMesh: 1
 --- !u!1 &927957634
 GameObject:
@@ -487205,10 +487205,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.29999995, y: -0.550000012}
+      - {x: 1.29999995, y: -0.550000012}
+      - {x: 1.29999995, y: 0.550000012}
+      - {x: -1.29999995, y: 0.550000012}
   m_UseDelaunayMesh: 1
 --- !u!1 &1884459564
 GameObject:
@@ -487368,10 +487368,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: -1}
-      - {x: 1.5, y: -1}
-      - {x: 1.5, y: 1}
-      - {x: -1.5, y: 1}
+    - - {x: -1.20000005, y: -0.5}
+      - {x: 1.20000005, y: -0.5}
+      - {x: 1.20000005, y: 0.5}
+      - {x: -1.20000005, y: 0.5}
   m_UseDelaunayMesh: 1
 --- !u!1 &1570138688
 GameObject:
