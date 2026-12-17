@@ -214,7 +214,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 60fc742b2ee149f09e9ae5b73add3e55, type: 3}
       - {fileID: 8300000, guid: 35a66e5c56344bc3a8f40da7155bc84a, type: 3}
       - {fileID: 8300000, guid: 63e66f7bff7648c1b44dbcb9b83a930e, type: 3}
-      Gain: 0.606
+      Gain: 0.481
     - Surface: boat_deck
       Steps:
       - {fileID: 8300000, guid: 280cb798758a483d8aabf277d0dcbe6f, type: 3}
@@ -838,7 +838,6 @@ MonoBehaviour:
       Keys: []
       ContactFrame: 0
       Takes:
-      - {fileID: 8300000, guid: 053e5a38a7974da49259995093c87c85, type: 3}
       - {fileID: 8300000, guid: 47d2e24abe7b411d8805f6c91b7488d8, type: 3}
       - {fileID: 8300000, guid: 6871e5eb0add4327b1635be3b3f94da0, type: 3}
       - {fileID: 8300000, guid: ba3688dcc369415581ca51272c470b93, type: 3}
