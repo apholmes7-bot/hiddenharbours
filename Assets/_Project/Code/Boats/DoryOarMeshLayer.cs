@@ -473,16 +473,27 @@ namespace HiddenHarbours.Boats
             // lies in the boat and is drawn as the stow laid it, not levelled.
             float roll = DrawnRollDegrees();
             bool level = _hasStation && !OarsStowed;
+            // How far each oar is into its rest (0 rowing, 1 at rest, eased through the swing): the idle
+            // floor and the idle depth pull come in with it, so nothing about the blade jumps at the stop.
+            float portIdle = level ? IdleWeight(PortStroking, _portSettle.Easing, _portSettle.Elapsed,
+                                                _station.OarSettleSeconds, _portSettle.IdleFrom) : 0f;
+            float starIdle = level ? IdleWeight(StarboardStroking, _starSettle.Easing, _starSettle.Elapsed,
+                                                _station.OarSettleSeconds, _starSettle.IdleFrom) : 0f;
+            _portSettle.Idle = portIdle;
+            _starSettle.Idle = starIdle;
             DrawnPortPose = level ? DoryOarMeshPose.Levelled(PortSide, PortPose, _portLock, roll,
                                         _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                        BladeFloorFor(PortStroking, in _station)) : PortPose;
+                                        BladeFloorAt(portIdle, in _station)) : PortPose;
             DrawnStarboardPose = level ? DoryOarMeshPose.Levelled(StarboardSide, StarboardPose, _starLock, roll,
                                              _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                             BladeFloorFor(StarboardStroking, in _station)) : StarboardPose;
+                                             BladeFloorAt(starIdle, in _station)) : StarboardPose;
             _port.LocalRotation = DoryOarMeshPose.Rotation(PortSide, DrawnPortPose);
             _star.LocalRotation = DoryOarMeshPose.Rotation(StarboardSide, DrawnStarboardPose);
-            _port.FitmentOffsetMeters = _portShift;
-            _star.FitmentOffsetMeters = _starShift;
+            // The depth pull moves the fitting along the camera's axis only: its depth, nothing on screen.
+            // It is kept out of _portShift, so the hands' grips are where the oar is drawn, as before.
+            float pull = _hasStation ? _station.IdleOarDepthPullMeters : 0f;
+            _port.FitmentOffsetMeters = _portShift + TowardCamera(_port) * (pull * portIdle);
+            _star.FitmentOffsetMeters = _starShift + TowardCamera(_star) * (pull * starIdle);
         }
 
         /// <summary>True while the rower's hands are on the port oar: rowing, trailing, or swinging to rest.</summary>
@@ -508,7 +519,26 @@ namespace HiddenHarbours.Boats
         /// where a sea lifts round her (it is depth-tested against the drawn sea).
         /// </summary>
         public static float BladeFloorFor(bool stroking, in RowingStationConfig station)
-            => stroking ? station.BladeFloorMeters : Mathf.Max(station.BladeFloorMeters, station.IdleBladeFloorMeters);
+            => BladeFloorAt(stroking ? 0f : 1f, in station);
+
+        /// <summary>The blade floor part way into rest: the rowing floor at <paramref name="idle01"/> 0, the
+        /// idle floor (when higher) at 1.</summary>
+        public static float BladeFloorAt(float idle01, in RowingStationConfig station)
+            => Mathf.Lerp(station.BladeFloorMeters, Mathf.Max(station.BladeFloorMeters, station.IdleBladeFloorMeters),
+                          Mathf.Clamp01(idle01));
+
+        /// <summary>
+        /// How far an oar is into its rest: 0 while it rows, 1 once it trails or rests, and through the swing
+        /// between (<paramref name="easing"/>, <paramref name="elapsed"/> of <paramref name="settleSeconds"/>)
+        /// the same smoothstep the swing itself takes.
+        /// </summary>
+        public static float IdleWeight(bool stroking, bool easing, float elapsed, float settleSeconds, float idleFrom = 0f)
+        {
+            if (stroking) return 0f;
+            if (!easing || !(settleSeconds > 0f)) return 1f;
+            float t = Mathf.Clamp01(elapsed / settleSeconds);
+            return Mathf.Lerp(Mathf.Clamp01(idleFrom), 1f, t * t * (3f - 2f * t));
+        }
 
         /// <summary>One oar's swing into a pose it was not drawn in last frame.</summary>
         private struct OarSettle
@@ -519,6 +549,8 @@ namespace HiddenHarbours.Boats
             public float Elapsed;           // seconds into the swing
             public DoryOarMeshPose.Pose From;
             public DoryOarMeshPose.Pose Shown;   // where it was drawn last frame (before the levelling)
+            public float IdleFrom;          // how far into rest it was when this swing began
+            public float Idle;              // how far into rest it is drawn this frame (IdleWeight)
         }
 
         private OarSettle _portSettle, _starSettle;
@@ -535,6 +567,9 @@ namespace HiddenHarbours.Boats
             if (!s.Seen || column != s.Column)
             {
                 s.Easing = s.Seen && !IsStrokeColumn(column) && station.OarSettleSeconds > 0f;
+                // The swing brings the idle floor and pull in from wherever they stood: 0 leaving a stroke,
+                // already 1 going on from trailing to rest.
+                s.IdleFrom = s.Seen ? s.Idle : 1f;
                 s.From = s.Shown;
                 s.Elapsed = 0f;
                 s.Column = column;

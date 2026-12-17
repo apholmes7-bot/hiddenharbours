@@ -130,8 +130,17 @@ namespace HiddenHarbours.Boats
         [Tooltip("The floor for a blade that is NOT rowing (trailing, or shipped at rest), metres over the " +
                  "design waterline, in place of Blade Floor Meters when it is higher. A resting blade at the " +
                  "rowing floor lost the shared depth test to a breeze sea and vanished into it (12-17 water " +
-                 "pass: lost at 0.2, its tip cut at 0.35, whole at 0.5 through a 0.36 breeze). 0 = the rowing floor.")]
+                 "pass: lost at 0.2, its tip cut at 0.35, whole at 0.5 through a 0.36 breeze; 0.3 once Idle Oar Depth " +
+                 "Pull Meters gave back the rig's painter bias, so the far oar no longer tilts up over its lock). " +
+                 "0 = the rowing floor.")]
         [Min(0f)] public float IdleBladeFloorMeters;
+
+        [Tooltip("Metres an oar that is not rowing is drawn nearer the camera in the shared depth test, and in " +
+                 "nothing else (its place on screen does not move). The oar's baked faces carry the rig's own " +
+                 "painter bias (blade 0.2 m, loom 0.15 m further), which the sea's depth test reads as real depth " +
+                 "and so took a resting blade under a calm sea; this gives it back for a resting oar only, so the " +
+                 "blade can lie low over the water and still show. Eased in with the swing to rest. 0 = off.")]
+        [Min(0f)] public float IdleOarDepthPullMeters;
 
         [Header("Easing the oars to rest")]
         [Tooltip("Seconds an oar takes to swing from where it was drawn into its trailing or resting pose when the " +
@@ -170,7 +179,8 @@ namespace HiddenHarbours.Boats
             RockLevelling = 1f,
             RockLevelReachMeters = 1.45f,
             BladeFloorMeters = 0.2f,
-            IdleBladeFloorMeters = 0.5f,
+            IdleBladeFloorMeters = 0.3f,
+            IdleOarDepthPullMeters = 0.3f,
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
         };

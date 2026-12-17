@@ -206,6 +206,28 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
         }
 
+        /// <summary>An oar comes into its rest as it swings: nothing of the idle floor or the idle depth pull
+        /// while it rows, all of it once it trails or rests, the swing's own smoothstep between, and a swing
+        /// that starts part way in starts from there (no jump back to the rowing floor).</summary>
+        [Test]
+        public void AnOar_ComesIntoItsRest_WithTheSwing()
+        {
+            Assert.AreEqual(0f, DoryOarMeshLayer.IdleWeight(true, true, 0.4f, 0.8f), 1e-6f);
+            Assert.AreEqual(1f, DoryOarMeshLayer.IdleWeight(false, false, 0f, 0.8f), 1e-6f);
+            Assert.AreEqual(1f, DoryOarMeshLayer.IdleWeight(false, true, 0f, 0f), 1e-6f, "no easing: at rest at once");
+            Assert.AreEqual(0f, DoryOarMeshLayer.IdleWeight(false, true, 0f, 0.8f), 1e-6f);
+            Assert.AreEqual(0.5f, DoryOarMeshLayer.IdleWeight(false, true, 0.4f, 0.8f), 1e-6f);
+            Assert.AreEqual(1f, DoryOarMeshLayer.IdleWeight(false, true, 0.8f, 0.8f), 1e-6f);
+            Assert.AreEqual(0.6f, DoryOarMeshLayer.IdleWeight(false, true, 0f, 0.8f, 0.6f), 1e-6f);
+
+            RowingStationConfig station = RowingStationConfig.Default;
+            float mid = DoryOarMeshLayer.BladeFloorAt(0.5f, in station);
+            Assert.AreEqual(0.5f * (station.BladeFloorMeters + station.IdleBladeFloorMeters), mid, 1e-6f);
+            Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorAt(-1f, in station), 1e-6f);
+            Assert.AreEqual(station.IdleBladeFloorMeters, DoryOarMeshLayer.BladeFloorAt(2f, in station), 1e-6f);
+            Assert.Greater(station.IdleOarDepthPullMeters, 0f, "the shipped station gives a resting oar its depth back");
+        }
+
         /// <summary>The hands stay on an oar while it rows, trails and swings to rest, and let go once it
         /// lies at rest (the 12-17 review: the handles swung past hands left in his lap).</summary>
         [Test]
