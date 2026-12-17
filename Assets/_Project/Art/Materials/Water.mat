@@ -338,6 +338,8 @@ Material:
     - _WindChop: 0.07
     - _WindChopScale: 0.7
     - _WindChopSpeed: 0.09
+    - _CapCrestSpan: 0.25
+    - _CapCrestStorm: 0.4
     m_Colors:
     - _AbsorptionRatio: {r: 1, g: 0.18, b: 0.08, a: 0}
     - _CausticColor: {r: 0.5, g: 0.85, b: 0.95, a: 1}
@@ -376,5 +378,8 @@ Material:
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
     - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}
+    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}
+    - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
+    - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

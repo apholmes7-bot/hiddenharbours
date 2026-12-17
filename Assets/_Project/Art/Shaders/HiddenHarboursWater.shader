@@ -1132,6 +1132,27 @@ Shader "HiddenHarbours/Water"
         _CapEnvelopeThreshold  ("Cap envelope threshold (crest factor where cores begin)", Range(0,1)) = 0.62
         _CapSolidMargin        ("Cap solid core margin (above threshold = fully solid)", Range(0,1)) = 0.3
         _CapDitherBand         ("Cap dither fringe width (crest factor above threshold)", Range(0.01,1)) = 0.25
+        // CAPS ON EACH WAVE'S OWN CREST (open-sea audit, second pass). The lifecycle above asks for a crest
+        // near the ENVELOPE of all trains summed, which a 40 m swell under three shorter trains reaches only
+        // where they all line up, and what it does draw is mostly residual, which the one-foam age walk ends
+        // on the water's own colour: no cap could be seen at Moderate or in a storm. This places a torn cap
+        // on the crests of the steepest waves (WaveCapCrest), born fresh on the crest and ageing down its
+        // back, with the wind deciding how many crests break and how far down them.
+        //   _CapCrest: x share (0 = off, exact), y crest onset in a sea just breaking (0..1 of the steepest
+        //              train's crest), z roughness at which the first caps break, w roughness of a full storm.
+        //   _CapCrestStorm: the crest onset in a full storm (lower: a storm breaks far down its crests).
+        //   _CapTear:  x tear threshold in a sea just breaking (fewer, smaller caps), y the same at full storm,
+        //              z residual share left behind a crest, w the residual's age on the one-foam walk (keep it
+        //              inside the white-to-blue reach; past it old foam turns darker than the water).
+        //   _CapCrestSpan: how far above the onset (in the same units) a cap reaches full size.
+        //   _CapCrestBreak: x how far a slow noise lowers the crest where it is high (0 = off, exact), y its
+        //              cell in metres: one train's crest is a long line, and this breaks it into uneven runs.
+        // At full share these REPLACE the envelope lifecycle's caps.
+        _CapCrest              ("Caps on wave crests (x share, y crest onset, z first roughness, w full roughness)", Vector) = (0, 0.35, 0.4, 0.95)
+        _CapTear               ("Cap tear (x threshold first caps, y threshold full storm, z residual share, w residual age)", Vector) = (0.8, 0.5, 0.5, 0.6)
+        _CapCrestSpan          ("Cap crest span (height over the onset for a full cap)", Range(0.01,1)) = 0.5
+        _CapCrestStorm         ("Cap crest onset in a full storm", Range(0,1)) = 0.35
+        _CapCrestBreak         ("Cap crest breaks (x depth, y noise cell metres)", Vector) = (0, 6, 0, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2188,6 +2209,11 @@ Shader "HiddenHarbours/Water"
                 float  _CapEnvelopeThreshold;
                 float  _CapSolidMargin;
                 float  _CapDitherBand;
+                float4 _CapCrest;
+                float  _CapCrestSpan;
+                float  _CapCrestStorm;
+                float4 _CapCrestBreak;
+                float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
                 float  _EnvelopeBandPatchScale;
@@ -4505,6 +4531,104 @@ Shader "HiddenHarbours/Water"
                 // FADE: behind the crest the cap ages to milky residual, dying at the collapse rate.
                 residual = saturate(pow(max(c, 1e-4), max(_WhitecapCollapseRate, 0.05))
                                     * passed * saturate(density));
+            }
+
+            // ---- caps on each wave's own crest (_CapCrest / _CapTear; twin: WhitecapCrestMath) ---------------
+            // hn: the pixel's height over the summed train amplitude (0..1); primCos: >0 behind the crest;
+            // field: the evolving wind-streaked cap field; soft: its threshold half-width. Returns the cap's
+            // opacity and its age (0 newborn white .. 1 the water's own colour). The wind picks how many
+            // crests break (the tear threshold falls from x to y as roughness climbs from z to w); a cap is
+            // fresh on the crest and the front face, and leaves a thinner, older residual down the back.
+            // WHERE A CAP BREAKS: the crest of the STEEP waves, read off the same trains, phases and fetch as
+            // WaveFieldSample. The summed height against the summed amplitude is ruled by the long swell (most
+            // of the amplitude, little of the steepness), so it nears 1 only on the one band where every train
+            // lines up: caps drew one clustered band or, below that, everywhere. An AVERAGE of the trains does
+            // the same (a few close trains beat, and their mean nears a crest only inside one group). So each
+            // train's own unsharpened phase (sin, -1 trough .. 1 crest; the sharpening p only pinches the drawn
+            // crest) is scaled by its steepness (fetched amplitude x k) against the steepest train's, and the
+            // highest wins: 1 along the steepest waves' crests, less on gentler ones, the long swell's crest
+            // barely counting. The torn cap field then breaks those crests into short, uneven caps that move
+            // with them. faceCos is the winning train's face (positive = the back of its crest).
+            // localAmp is the sea's own amplitude HERE: _WaveFieldParams.z is unfetched, and fetch-limited water
+            // (most of the coast in a storm's wind) never stood high against it. Where the trains turn to the
+            // shore the crest is the turned one, blended as WaveFieldSample blends it, so a cap stays on the crest
+            // the eye sees (ShoreFade01 still ends the caps at the waterline). Twin: WhitecapCrestMath.SteepCrest.
+            void WaveCapCrest(float2 worldXY, float freqScale, FetchFactors fetch,
+                              out float crest, out float faceCos, out float localAmp)
+            {
+                float4 trains[WAVE_MAX_TRAINS] = { _WaveTrain0, _WaveTrain1, _WaveTrain2, _WaveTrain3,
+                                                   _WaveTrain4, _WaveTrain5, _WaveTrain6, _WaveTrain7 };
+                float phis[WAVE_MAX_TRAINS] = { _WavePhases.x,  _WavePhases.y,  _WavePhases.z,  _WavePhases.w,
+                                                _WavePhases2.x, _WavePhases2.y, _WavePhases2.z, _WavePhases2.w };
+                int count = (int)(_WaveFieldParams.x + 0.5);
+                float fs = max(freqScale, 1e-3);
+                float steepest = 0.0;
+                localAmp = 0.0;
+                [unroll]
+                for (int i = 0; i < WAVE_MAX_TRAINS; i++)
+                {
+                    float amplitude = max(trains[i].w, 0.0) * FetchFactorAt(fetch, i);
+                    if (i < count && amplitude > 0.0)
+                    {
+                        steepest = max(steepest, amplitude * trains[i].z * fs);
+                        localAmp += amplitude;
+                    }
+                }
+                float shoreMetres;
+                float2 shoreGradient;
+                float turned = ShoreWaveTurn(worldXY, shoreMetres, shoreGradient);
+                crest = -1.0;
+                faceCos = 0.0;
+                [unroll]
+                for (int j = 0; j < WAVE_MAX_TRAINS; j++)
+                {
+                    float amplitude = max(trains[j].w, 0.0) * FetchFactorAt(fetch, j);
+                    if (j < count && amplitude > 0.0 && steepest > 1e-6)
+                    {
+                        float k = trains[j].z * fs;
+                        float theta = k * dot(trains[j].xy, worldXY) + phis[j];
+                        float thetaS = phis[j] - k * shoreMetres;   // the turned copy, as WaveFieldSample
+                        float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);
+                        if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); }
+                    }
+                }
+            }
+
+            // The wind sets HOW MANY caps tear through (the threshold), never how faint they are: a cap drawn at a
+            // fraction of its opacity is eaten whole by the one foam sheet's tear downstream. Past the onset
+            // roughness z the caps come in over the first CAP_ON_SPAN of the z..w ramp at full strength.
+            #define CAP_ON_SPAN 0.1
+            // the local sea that first breaks, and breaks fully, as shares of _WhitecapOnsetAmp
+            #define CAP_LOCAL_LO 0.1
+            #define CAP_LOCAL_HI 0.2
+            // the crest breaks' noise levels (about half the sea broken) and seed
+            #define CAP_BREAK_LO 0.3
+            #define CAP_BREAK_HI 0.7
+            #define CAP_BREAK_SEED float2(17.3, 41.9)
+            void CapOnCrest(float hn, float primCos, float field, float soft, float roughness,
+                            out float cover, out float age01)
+            {
+                float span = max(_CapCrest.w - _CapCrest.z, 1e-3);
+                float sea = smoothstep(_CapCrest.z, _CapCrest.z + span, roughness);
+                float on = smoothstep(_CapCrest.z, _CapCrest.z + span * CAP_ON_SPAN, roughness);
+                // a sea just breaking breaks only at its crests' tops; a storm sea far down their fronts, which
+                // also keeps caps in a frame whose long storm crest lies just outside it
+                float onset = saturate(lerp(_CapCrest.y, _CapCrestStorm, sea));
+                // 0 at the onset, 1 a span above it
+                float up = saturate((hn - onset) / max(_CapCrestSpan, 1e-3));
+                float behind = saturate(primCos);
+                float thr = lerp(_CapTear.x, _CapTear.y, sea);
+                float torn = smoothstep(thr - soft, thr + soft, field);
+                // the fresh cap: on the crest's top, its size growing with how far the crest stands up
+                float fresh = torn * up * (1.0 - behind * up) * on;
+                // the residual: the crest has passed; a thinner tear of the same field, half way down its back
+                float tornOld = smoothstep(thr + soft, thr + soft * 3.0, field);
+                float residual = tornOld * behind * smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn)
+                               * saturate(_CapTear.z) * on;
+                cover = max(fresh, residual);
+                // ages stay inside the walk's white-to-blue reach (w at most): a cap thins and dies by its
+                // cover, never by walking through the darker-than-water deep stop
+                age01 = fresh >= residual ? saturate(behind * 0.5 * _CapTear.w) : saturate(_CapTear.w);
             }
 
             // ---- ADR 0027 #3: the CONVERGENCE (Jacobian) gate ------------------------------------------------
@@ -8535,6 +8659,34 @@ Shader "HiddenHarbours/Water"
                         // unreachable and the composite below is BIT-IDENTICAL to the pre-#3 line
                         // (same left-to-right multiply order).
                         float lifecyclePart = saturate(max(solidPart, milkyPart)) * crestGate;
+                        // CAPS ON EACH WAVE'S OWN CREST (_CapCrest): the main foam offshore, REPLACING the envelope
+                        // lifecycle above at full share. That lifecycle asked for a near-envelope crest and drew
+                        // mostly old residual, which the one-foam walk ends on the water's own colour, so no cap was
+                        // seen at Moderate or in a storm. Not under crestGate, which reads the same summed envelope.
+                        // Share 0 skips it, bit-exact.
+                        [branch] if (_CapCrest.x > 0.0)
+                        {
+                            float ccCover, ccAge, ccCrest, ccFace, ccLocalAmp;
+                            // the crest of the steep waves (WaveCapCrest), and caps only where the sea HERE is big
+                            // enough to break: past CAP_LOCAL_LO of the onset amplitude, whole by CAP_LOCAL_HI (a
+                            // short threshold, not a fade: a faint cap is eaten by the sheet), so a sheltered
+                            // corner's small waves stay uncapped however hard it blows
+                            WaveCapCrest(Pixelize(worldXY), waveFreqScale, waveFetchFactors,
+                                         ccCrest, ccFace, ccLocalAmp);
+                            // BROKEN CRESTS (_CapCrestBreak): one train's crest is a long line, and caps torn
+                            // along it still read as one. A slow noise y metres across, drifting with the foam,
+                            // lowers the crest by up to x where it is high, so the caps come in uneven runs with
+                            // clear water between. x = 0 skips this, bit-exact.
+                            [branch] if (_CapCrestBreak.x > 0.0)
+                                ccCrest -= _CapCrestBreak.x * smoothstep(CAP_BREAK_LO, CAP_BREAK_HI,
+                                    FoamValueNoise(wp / max(_CapCrestBreak.y, 1e-3) + CAP_BREAK_SEED));
+                            CapOnCrest(saturate(ccCrest), ccFace,
+                                       capField, capSoft, saturate(_Roughness), ccCover, ccAge);
+                            ccCover *= smoothstep(_WhitecapOnsetAmp * CAP_LOCAL_LO,
+                                                  max(_WhitecapOnsetAmp * CAP_LOCAL_HI, 1e-3), ccLocalAmp);
+                            capAge01 = lerp(capAge01, ccAge, saturate(_CapCrest.x));
+                            lifecyclePart = lerp(lifecyclePart, ccCover, saturate(_CapCrest.x));
+                        }
                         if (_FoamConvergenceStrength > 0.001)
                         {
                             float fe = max(_FoamConvergenceStep, 1e-3);

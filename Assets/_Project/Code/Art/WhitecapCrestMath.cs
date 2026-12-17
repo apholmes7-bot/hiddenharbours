@@ -1,0 +1,118 @@
+using UnityEngine;
+
+namespace HiddenHarbours.Art
+{
+    /// <summary>
+    /// Headless twin of the caps on each wave's own crest in <c>HiddenHarboursWater.shader</c>
+    /// (<c>CapOnCrest</c>, under <c>_CapCrest</c>, <c>_CapTear</c> and <c>_CapCrestSpan</c>). Change one, change
+    /// both; <c>WhitecapCrestTests</c> ties the constant to the shader's define.
+    ///
+    /// <para>The open-sea audit saw no whitecap at Moderate or in a storm. The envelope lifecycle placed its caps
+    /// only where the summed trains came near their envelope, which a 40 m swell under shorter trains seldom
+    /// does, measured against the unfetched amplitude a fetch-limited coast never reaches, and drew them mostly
+    /// as old residual that the one-foam walk ends on the water's own colour. These caps stand where the steep
+    /// waves' crests meet (<see cref="SteepCrest"/>), torn by the evolving cap field: the wind decides how many
+    /// tear through, never how faint they are, because a faint cap is eaten whole by the one foam sheet's tear.</para>
+    /// </summary>
+    public static class WhitecapCrestMath
+    {
+        /// <summary>The share of the z..w roughness ramp over which caps come in at full strength
+        /// (<c>CAP_ON_SPAN</c>).</summary>
+        public const float OnSpan = 0.1f;
+
+        /// <summary>The local sea, as a share of <c>_WhitecapOnsetAmp</c>, at which caps first break
+        /// (<c>CAP_LOCAL_LO</c>) and break fully (<c>CAP_LOCAL_HI</c>).</summary>
+        public const float LocalLo = 0.1f, LocalHi = 0.2f;
+
+        /// <summary>
+        /// Twin of <c>WaveCapCrest</c>: where a cap breaks. Each live train's unsharpened phase sin θ (−1 trough ..
+        /// 1 crest) scaled by its steepness (fetched amplitude × k) against the steepest train's; the highest is
+        /// <paramref name="crest"/> and that train's face cos θ is <paramref name="faceCos"/> (&gt; 0 behind the
+        /// crest); the sea's own fetched amplitude is <paramref name="localAmplitude"/>. The summed height against
+        /// the summed amplitude is ruled by the long swell and nears 1 only where every train lines up, and an
+        /// average of a few close trains nears 1 only inside one beat group: both drew the caps as one band.
+        /// Where the trains turn to the shore (<paramref name="turned"/>, the shore turn) each phase is blended
+        /// with its turned copy <paramref name="thetaTurned"/> as the wave field blends it, so a cap stays on the
+        /// crest the eye sees.
+        /// </summary>
+        public static void SteepCrest(float[] amplitudes, float[] fetchFactors, float[] k, float[] theta,
+                                      float[] thetaTurned, float turned, int count,
+                                      out float crest, out float faceCos, out float localAmplitude)
+        {
+            int n = Mathf.Min(count, amplitudes.Length);
+            float steepest = 0f;
+            localAmplitude = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float a = Mathf.Max(amplitudes[i], 0f) * fetchFactors[i];
+                if (a <= 0f) continue;
+                steepest = Mathf.Max(steepest, a * k[i]);
+                localAmplitude += a;
+            }
+            crest = -1f;
+            faceCos = 0f;
+            for (int i = 0; i < n && steepest > 1e-6f; i++)
+            {
+                float a = Mathf.Max(amplitudes[i], 0f) * fetchFactors[i];
+                if (a <= 0f) continue;
+                float c = Mathf.Lerp(Mathf.Sin(theta[i]), Mathf.Sin(thetaTurned[i]), turned) * (a * k[i] / steepest);
+                if (c > crest)
+                {
+                    crest = c;
+                    faceCos = Mathf.Lerp(Mathf.Cos(theta[i]), Mathf.Cos(thetaTurned[i]), turned);
+                }
+            }
+        }
+
+        /// <summary>The crest breaks' noise levels (<c>CAP_BREAK_LO</c>/<c>_HI</c>): about half the sea broken.</summary>
+        public const float BreakLo = 0.3f, BreakHi = 0.7f;
+
+        /// <summary>
+        /// Twin of the broken crests (<c>_CapCrestBreak</c>): the crest after a slow noise <paramref name="noise01"/>
+        /// lowers it by up to <paramref name="depth"/> where the noise is high. One train's crest is a long line and
+        /// caps torn along it still read as one; this breaks it into uneven runs. Depth 0 is the crest exactly.
+        /// </summary>
+        public static float BreakCrest(float crest, float noise01, float depth)
+            => crest - depth * Smoothstep(BreakLo, BreakHi, noise01);
+
+        /// <summary>Whether the local sea <paramref name="localAmplitude"/> is big enough to break, against
+        /// <paramref name="onsetAmplitude"/> (<c>_WhitecapOnsetAmp</c>): a short threshold, not a fade.</summary>
+        public static float LocalGate(float localAmplitude, float onsetAmplitude)
+            => Smoothstep(onsetAmplitude * LocalLo, Mathf.Max(onsetAmplitude * LocalHi, 1e-3f), localAmplitude);
+
+        static float Smoothstep(float e0, float e1, float x)
+        {
+            float t = Mathf.Clamp01((x - e0) / (e1 - e0));
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>
+        /// The cap at one point. <paramref name="hn"/>: the steep waves' crest (<see cref="SteepCrest"/>, 0..1);
+        /// <paramref name="primCos"/>: their face (&gt; 0 behind the crest);
+        /// <paramref name="field"/>: the evolving cap field (0..1); <paramref name="soft"/>: its threshold
+        /// half-width; <paramref name="roughness"/>: the sim's <c>_Roughness</c>. <paramref name="crest"/> and
+        /// <paramref name="tear"/> are <c>_CapCrest</c> and <c>_CapTear</c>; <paramref name="stormOnset"/> is <c>_CapCrestStorm</c>, the onset in a full storm (a sea
+        /// just breaking breaks only at its crests' tops, a storm far down their fronts); <paramref name="span"/> is
+        /// <c>_CapCrestSpan</c>. Returns the cap's cover and its age on the one-foam walk.
+        /// </summary>
+        public static void Cap(float hn, float primCos, float field, float soft, float roughness,
+                               Vector4 crest, float stormOnset, Vector4 tear, float span,
+                               out float cover, out float age01)
+        {
+            float rampSpan = Mathf.Max(crest.w - crest.z, 1e-3f);
+            float sea = Smoothstep(crest.z, crest.z + rampSpan, roughness);
+            float on = Smoothstep(crest.z, crest.z + rampSpan * OnSpan, roughness);
+            float onset = Mathf.Clamp01(Mathf.Lerp(crest.y, stormOnset, sea));
+            float up = Mathf.Clamp01((hn - onset) / Mathf.Max(span, 1e-3f));
+            float behind = Mathf.Clamp01(primCos);
+            float thr = Mathf.Lerp(tear.x, tear.y, sea);
+            float torn = Smoothstep(thr - soft, thr + soft, field);
+            float fresh = torn * up * (1f - behind * up) * on;
+            float tornOld = Smoothstep(thr + soft, thr + soft * 3f, field);
+            float residual = tornOld * behind * Smoothstep(onset * 0.5f, Mathf.Max(onset, onset * 0.5f + 1e-3f), hn)
+                           * Mathf.Clamp01(tear.z) * on;
+            cover = Mathf.Max(fresh, residual);
+            age01 = fresh >= residual ? Mathf.Clamp01(behind * 0.5f * tear.w) : Mathf.Clamp01(tear.w);
+        }
+    }
+}
