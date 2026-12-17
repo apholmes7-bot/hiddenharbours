@@ -40,6 +40,10 @@ namespace HiddenHarbours.Art
         [Min(0.01f)] public float Size;
         [Tooltip("± deterministic variation in per-wisp size (0..1 fraction).")]
         [Range(0f, 1f)] public float SizeJitter;
+        [Tooltip("How much longer a wisp is along the wind than across it (1 = a round puff). Round puffs read as soft " +
+                 "pale discs on the glass (the open-sea audit's 'lens spots'); drawn out along the wind they read as haze " +
+                 "blowing over the water. The wisp's length is Size; its width is Size / Stretch.")]
+        [Min(1f)] public float Stretch;
         [Tooltip("Mist tint. A soft cool white reads as haze over the water; alpha is driven by life + intensity + day/night.")]
         public Color Color;
         [Tooltip("Peak opacity at full intensity (0..1) before the life envelope + day/night scale it. Keep low — mist is subtle.")]
@@ -60,7 +64,7 @@ namespace HiddenHarbours.Art
             AreaHalfSize      = new Vector2(16f, 10f),
             BaselineIntensity = 0.18f,
             FogWeight         = 0.9f,
-            SeaStateWeight    = 0.6f,
+            SeaStateWeight    = 0.25f,   // was 0.6: a clear moderate blow laid a dozen pale discs over the open sea
             WindResponse      = 1.6f,
             BaseDrift         = new Vector2(0.05f, 0.02f),
             Lifetime          = 7f,
@@ -68,6 +72,7 @@ namespace HiddenHarbours.Art
             FadeOut           = 0.45f,
             Size              = 3.2f,
             SizeJitter        = 0.4f,
+            Stretch           = 3f,
             Color             = new Color(0.86f, 0.92f, 0.97f, 1f),
             MaxAlpha          = 0.22f,
             ShoreFadeMetres   = 0.5f,

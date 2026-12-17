@@ -120,6 +120,18 @@ namespace HiddenHarbours.Art
             return Mathf.Clamp01(depthMetres / shoreFadeMetres);
         }
 
+        /// <summary>
+        /// The angle (degrees, counter-clockwise from +x) a sea-mist wisp is drawn along: the wind it rides,
+        /// or its own slow creep <paramref name="baseDrift"/> when the air is dead, or +x when both are zero.
+        /// The wisp's length lies on this line, so drawn-out wisps read as haze blowing over the water.
+        /// </summary>
+        public static float MistAlongWindDegrees(Vector2 wind, Vector2 baseDrift)
+        {
+            const float Dead = 1e-6f;
+            Vector2 d = wind.sqrMagnitude > Dead ? wind : baseDrift;
+            return d.sqrMagnitude > Dead ? Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg : 0f;
+        }
+
         // ==== rain intensity (a squall = chop kicked up AND the light gone murky) ==========================
 
         /// <summary>
