@@ -262,11 +262,11 @@ namespace HiddenHarbours.Tests.EditMode
                     yaml = yaml.Replace("    - _RippleStrength: 0.12\n", "    - _RippleStrength: 0.25\n")
                                .Replace("    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n", "");
                     // The open-sea foam tracks (feat/open-sea-water, the audit's H, U and zigzag lanes): the base Water.mat
-                    // gains the lane form _StormFoamLaneForm (1, 5, 0.55, 3): never-joining lanes cut into tapered pieces,
+                    // gains the lane form _StormFoamLaneForm (1, 9, 0.55, 3): never-joining lanes cut into tapered pieces,
                     // rising as roughness cubed. Exactly that value is authorized; it is stripped before the hash.
                     // StormFoamLaneFormTests pins the form.
-                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _StormFoamLaneForm: \{r: 1, g: 5, b: 0\.55, a: 3\}$").Count, Is.EqualTo(1), files[i] + ": lane form");
-                    yaml = yaml.Replace("    - _StormFoamLaneForm: {r: 1, g: 5, b: 0.55, a: 3}\n", "");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _StormFoamLaneForm: \{r: 1, g: 9, b: 0\.55, a: 3\}$").Count, Is.EqualTo(1), files[i] + ": lane form");
+                    yaml = yaml.Replace("    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n", "");
                     // The open-sea clouds (feat/open-sea-water, the audit's pale bands that rode the glass): the base
                     // Water.mat anchors the cloud reflection to 0.4 of the camera (_CloudCameraShare, new) and lowers it
                     // 0.5 -> 0.3 (the broad diagonal bands across the harbour). Exactly those values are authorized; the
