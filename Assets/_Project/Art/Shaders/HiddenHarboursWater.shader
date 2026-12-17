@@ -1172,18 +1172,13 @@ Shader "HiddenHarbours/Water"
         // _RippleStrength = 0 is an EXACT passthrough (the whole block is skipped) -- the shipped look is
         // byte-identical until the owner dials it in, the discipline every ADR-0010 addendum has kept.
         _RippleStrength      ("Ripple strength (0 = OFF / today exactly)", Range(0,1)) = 0.0
-        // ⚠️ CORRECTED 2026-08-01 (owner: "too regular like a pattern"). The note here used to reason at
-        // PPU 32 and conclude 0.12 m = 3.84 cells per cycle, "comfortably" past the ~4-cells-per-cycle
-        // moire floor. But the GRID THIS BAND IS QUANTIZED TO is the shader's own _PixelsPerUnit, which
-        // SHIPS AT 24, not the camera's assetsPPU 32 (those are different quantities — RipplePixelFootprint
-        // Tests measures the SCREEN footprint against assetsPPU and is unaffected by this). At PPU 24 the
-        // world cell is 4.17 cm, so 0.12 m bought only 2.88 cells per cycle — well UNDER the shader's own
-        // stated floor, and an under-sampled sine beating against a regular grid is textbook moire: extra
-        // striping that reads as exactly the "regular pattern" complaint.
-        // 0.17 m = 4.08 cells per cycle at PPU 24 — back over the floor, still inside the ADR's
-        // 0.08-0.15 m intent at the coarse end. The value now ships on the materials rather than relying
-        // on this default, so applying a preset cannot silently take the band back under the floor.
-        _RippleWavelength    ("Ripple wavelength (m; 0.17 = 4.1 cells at the shipped PPU 24)", Range(0.04,0.4)) = 0.17
+        // ⚠️ CORRECTED 2026-08-01 (owner: "too regular like a pattern"). The GRID THIS BAND IS QUANTIZED TO
+        // is the shader's own _PixelsPerUnit. When this note was written it shipped at 24 (a 4.17 cm cell),
+        // so 0.12 m bought only 2.88 cells per cycle, under the ~4-cells-per-cycle moire floor, and 0.17 m
+        // (4.08 cells) was chosen to clear it. Since the no-mixels ruling of 11-26 every sea material ships
+        // _PixelsPerUnit 32 (the art's 3.125 cm cell), so 0.17 m is 5.4 cells per cycle. The value ships on
+        // the materials rather than relying on this default.
+        _RippleWavelength    ("Ripple wavelength (m; 0.17 = 5.4 cells at the shipped PPU 32)", Range(0.04,0.4)) = 0.17
         // World m/s ALONG the wind. Default 0.09 = the wind-chop band's own speed, so the ripple sits in
         // the sea's established (deliberately slow) feel family at ~0.75 wavelengths/sec. The PHYSICAL
         // deep-water speed for 0.12 m is 0.43 m/s -- ~5x this, which at 3.8 px/cycle reads as temporal
@@ -1209,6 +1204,13 @@ Shader "HiddenHarbours/Water"
         _RippleFadeNear      ("Framing (m of sea on screen) at or below which ripples are FULL", Float) = 16
         _RippleFadeFar       ("Framing at or above which ripples reach the floor", Float) = 30
         _RippleFadeFloor     ("Floor the framing fade never goes below (0 = gone when wide)", Range(0,1)) = 0.2
+        // THE PATCHES (the open-sea audit's ribs: one even grating of fine stripes over the whole sea,
+        // "too regular like a pattern" again). Real wind ripples come in cat's-paw patches with quiet water
+        // between, travelling with the wind. x = how much of that patching is applied (0 = the even band,
+        // bit-exact: the read is skipped), y = patches per metre, z = the patch noise level below which the
+        // water is quiet (higher = more quiet water), w = the soft half-width of a patch's edge. The noise is
+        // the foam lattice (no short period). Twin: WaterRipple.PatchMask01.
+        _RipplePatch         ("Ripple patches (x share, y per m, z quiet level, w edge)", Vector) = (0, 0.15, 0.5, 0.12)
 
         [Header(ADVECTED FOAM BUFFER (ADR 0027 num 6)   wake as a mark on the sea   default OFF)]
         // IsoFacetHullFeature keeps a persistent single-channel buffer of "how much churned foam is on
@@ -2224,6 +2226,7 @@ Shader "HiddenHarbours/Water"
                 float  _RippleFadeNear;
                 float  _RippleFadeFar;
                 float  _RippleFadeFloor;
+                float4 _RipplePatch;
             CBUFFER_END
 
             #define HH_CAUSTIC_VEINS
@@ -2766,6 +2769,23 @@ Shader "HiddenHarbours/Water"
                 float wander = ValueNoise(p * (RIPPLE_WANDER_FREQ / lambda) + t * RIPPLE_WANDER_DRIFT) - 0.5;
                 float phase = (dot(p, windN) - speed * t) * k + wander * RIPPLE_WANDER_RAD;
                 return sin(phase) * 0.5 + 0.5;
+            }
+
+            // THE PATCHES — cat's paws, not a grating. Two octaves of the foam lattice's noise (no short period),
+            // on the world grid, carried downwind at the ripple's own speed so a patch travels with the wind.
+            // Below _RipplePatch.z the water is quiet; the edge eases over +-w. Returns 1 at share 0 (the caller
+            // skips the read then, so the even band is bit-exact). Twin: WaterRipple.PatchMask01 / PatchNoise01.
+            #define RIPPLE_PATCH_MAIN    0.65 // the broad octave's weight (the fine one carries the rest): the
+                                              // fine octave ragged-edges a patch (twin: PatchMainWeight).
+            #define RIPPLE_PATCH_OCTAVE  2.3  // the fine octave's frequency over the broad one's (twin: PatchOctave).
+            float RipplePatchMask(float2 worldXY, float t, float2 windN)
+            {
+                float f = max(_RipplePatch.y, 1e-4);
+                float2 q = Pixelize(worldXY) * f - windN * (_RippleSpeed * t * f);
+                float n = RIPPLE_PATCH_MAIN * FoamValueNoise(q)
+                        + (1.0 - RIPPLE_PATCH_MAIN) * FoamValueNoise(q * RIPPLE_PATCH_OCTAVE + 19.7);
+                float w = max(_RipplePatch.w, 1e-3);
+                return lerp(1.0, smoothstep(_RipplePatch.z - w, _RipplePatch.z + w, n), saturate(_RipplePatch.x));
             }
 
             // ---- FBM: fractal value-noise (low-frequency organic variance) ----------------------------------
@@ -7704,6 +7724,9 @@ Shader "HiddenHarbours/Water"
                         // (3) the framing fade — the anti-density guard that REPLACED the ADR's per-zoom-tier
                         // amplitude fade (see RippleFramingFade: there is nothing sub-pixel to fade).
                         float rAmp = saturate(_RippleStrength) * rWind * rFace * RippleFramingFade();
+                        // (4) the patches: ripples in cat's paws with quiet water between (share 0 skips it).
+                        [branch] if (_RipplePatch.x > 0.0 && rAmp > 0.001)
+                            rAmp *= RipplePatchMask(worldXY, t, rWindN);
                         if (rAmp > 0.001)
                         {
                             float rBand = RippleField(worldXY, t, rWindN);

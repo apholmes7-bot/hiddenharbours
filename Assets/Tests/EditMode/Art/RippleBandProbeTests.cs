@@ -195,7 +195,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // suppresses the signal, so the fixture's first draw must not be one a claim rests on.
             Shoot(null);
 
-            // (0) THE SHIPPED STATE: _RippleStrength is 0 in Water.mat, so the whole block is skipped.
+            // (0) THE OFF STATE: this fixture's own material sits at the shader's default _RippleStrength 0
+            // (the base Water.mat has carried the band dialled in since 11-21), so the whole block is skipped.
             Color32[] off = Shoot("0-shipped-off");
 
             // ---- the temporal noise floor, sampled first -----------------------------------------

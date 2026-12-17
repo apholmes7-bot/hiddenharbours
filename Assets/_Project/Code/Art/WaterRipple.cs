@@ -205,5 +205,33 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static float SignedAdd(float band01, float amplitude01)
             => (Mathf.Clamp01(band01) * 2f - 1f) * Mathf.Clamp01(amplitude01) * AddCeiling;
+
+        /// <summary>The broad octave's weight in the patch noise (the shader's <c>RIPPLE_PATCH_MAIN</c>).</summary>
+        public const float PatchMainWeight = 0.65f;
+
+        /// <summary>The fine octave's frequency over the broad one's (the shader's <c>RIPPLE_PATCH_OCTAVE</c>).</summary>
+        public const float PatchOctave = 2.3f;
+
+        /// <summary>
+        /// (4) THE PATCHES — the open-sea audit's ribs (an even grating of fine stripes over the whole sea).
+        /// Ripples come in cat's-paw patches with quiet water between. <paramref name="broad01"/> and
+        /// <paramref name="fine01"/> are the two octaves of foam-lattice noise at this point; the mix is
+        /// the patch noise the shader thresholds.
+        /// </summary>
+        public static float PatchNoise01(float broad01, float fine01)
+            => PatchMainWeight * broad01 + (1f - PatchMainWeight) * fine01;
+
+        /// <summary>
+        /// The share of the band kept at a point whose patch noise is <paramref name="noise01"/>:
+        /// quiet (0) below <paramref name="quietLevel"/> − <paramref name="edge"/>, full (1) above
+        /// <paramref name="quietLevel"/> + <paramref name="edge"/>, Hermite between, then blended in by
+        /// <paramref name="share"/>. <paramref name="share"/> 0 returns EXACTLY 1 — the even band, the
+        /// older look (the shader skips the read there). The shader's <c>RipplePatchMask</c>.
+        /// </summary>
+        public static float PatchMask01(float noise01, float share, float quietLevel, float edge)
+        {
+            float w = Mathf.Max(edge, MinGateBand);
+            return Mathf.Lerp(1f, SmoothstepEdge(quietLevel - w, quietLevel + w, noise01), Mathf.Clamp01(share));
+        }
     }
 }

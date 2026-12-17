@@ -183,7 +183,7 @@ Material:
     - _RainRingScale: 6
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
-    - _RippleStrength: 0.25
+    - _RippleStrength: 0.12
     - _ReflectionChopScatter: 1.5
     - _ReflectionFadeChop: 0.6
     - _ReflectionSkyTint: 0.85
@@ -372,5 +372,6 @@ Material:
     - _SurfColor: {r: 1, g: 1, b: 1, a: 1}
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
+    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
