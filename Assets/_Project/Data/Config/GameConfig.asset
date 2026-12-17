@@ -887,6 +887,8 @@ MonoBehaviour:
     SideReach: 0.7
     ContactBowTaper: 0.35
     ContactStemHalfBeams: 0.12
+    LaneClearMeters: 0.08
+    LaneClearSoftMeters: 0.06
   HullWaves:
     Enabled: 1
     RetirePaintedCrests: 1
