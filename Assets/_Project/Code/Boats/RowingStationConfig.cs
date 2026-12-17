@@ -155,6 +155,11 @@ namespace HiddenHarbours.Boats
                  "the blades clear of the water to bring the oars in. 0 = a flat swing.")]
         [Range(0f, 30f)] public float OarSettleLiftDegrees;
 
+        [Tooltip("Seconds the rower's hands and body take to come back from the handles to his lap once the " +
+                 "oars lie at rest: the hands travel from the grips to his thighs and he settles into his rest " +
+                 "over this time. 0 = in one frame, the look before the 12-17 third review.")]
+        [Min(0f)] public float LetGoSeconds;
+
         public static RowingStationConfig Default => new RowingStationConfig
         {
             Enabled = true,
@@ -186,6 +191,7 @@ namespace HiddenHarbours.Boats
             IdleOarsAheadOfSea = true,
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
+            LetGoSeconds = 0.3f,
         };
     }
 }

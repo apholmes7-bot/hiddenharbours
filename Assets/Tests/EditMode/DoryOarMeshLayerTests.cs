@@ -227,6 +227,32 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(station.IdleBladeFloorMeters, DoryOarMeshLayer.BladeFloorAt(2f, in station), 1e-6f);
         }
 
+        /// <summary>He lets go over the station's let-go time, not in one frame (the 12-17 third review: the
+        /// torso straightened at once at 2.0 to 2.1 s): 0 while held, rising to 1 over the time, at once with
+        /// no time or under power, and the solver's ease and reach share follow it.</summary>
+        [Test]
+        public void TheRower_LetsGo_OverTheLetGoTime()
+        {
+            RowingStationConfig station = RowingStationConfig.Default;
+            Assert.Greater(station.LetGoSeconds, 0f, "the shipped station lets go in a movement");
+            float s = station.LetGoSeconds;
+            Assert.AreEqual(0f, DoryOarMeshLayer.StepLetGo(0.7f, true, false, 0.1f, s), 1e-6f);
+            float g = DoryOarMeshLayer.StepLetGo(0f, false, false, 0.5f * s, s);
+            Assert.AreEqual(0.5f, g, 1e-5f);
+            Assert.AreEqual(1f, DoryOarMeshLayer.StepLetGo(g, false, false, s, s), 1e-6f);
+            Assert.AreEqual(1f, DoryOarMeshLayer.StepLetGo(0f, false, false, 0.01f, 0f), 1e-6f, "no time: at once");
+            Assert.AreEqual(1f, DoryOarMeshLayer.StepLetGo(0f, false, true, 0.01f, s), 1e-6f, "under power: at once");
+
+            Assert.AreEqual(0f, RowingPoseSolver.LetGoEase(0f), 1e-6f);
+            Assert.AreEqual(0.5f, RowingPoseSolver.LetGoEase(0.5f), 1e-6f);
+            Assert.AreEqual(1f, RowingPoseSolver.LetGoEase(1f), 1e-6f);
+            var t = new RowingPoseSolver.Targets { HasGripLeft = true, HasGripRight = true, LetGoLeft = 0.2f, LetGoRight = 0.6f };
+            Assert.AreEqual(0.2f, RowingPoseSolver.HeldLetGo(in t), 1e-6f, "the hand still nearest its grip decides the reach");
+            Assert.AreEqual(0f, RowingPoseSolver.HeldLetGo(new RowingPoseSolver.Targets()), 1e-6f);
+            var onHull = new RowingTargets { PortGripValid = true, PortLetGo = 0.4f };
+            Assert.AreEqual(0.4f, RowingFigureReader.LetGoOf(in onHull), 1e-6f);
+        }
+
         /// <summary>A SHIPPED oar is seated in its tholes and rocks with her (the 12-17 third review: a levelled
         /// resting blade hung above the forward oarlock): no seat while it rows or trails, all of it once it
         /// lies at rest, the swing's smoothstep between, and the station's weight scales it.</summary>

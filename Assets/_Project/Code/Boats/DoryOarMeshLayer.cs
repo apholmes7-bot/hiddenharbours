@@ -253,8 +253,12 @@ namespace HiddenHarbours.Boats
             if (!_hasStation || !IsWired || !isActiveAndEnabled) return false;
             // A stowed oar's lock point is where the stow laid it, not the tholes: the handle ends the
             // station reports are then where the handles are drawn. The hands take the DRAWN oars.
+            // A hand that is letting go still has its grip to come away from, until it is in his lap.
             targets = StationTargets(_portLock + _portShift, _starLock + _starShift, in _station,
-                                     DrawnPortPose, PortHeld, DrawnStarboardPose, StarboardHeld);
+                                     DrawnPortPose, PortHeld || _portLetGo < 1f,
+                                     DrawnStarboardPose, StarboardHeld || _starLetGo < 1f);
+            targets.PortLetGo = PortHeld ? 0f : _portLetGo;
+            targets.StarboardLetGo = StarboardHeld ? 0f : _starLetGo;
             targets.LaybackDegrees *= _laybackScale;
             targets.RestWeight = _restWeight;
             targets.RestBreath = _restBreath;
@@ -441,6 +445,10 @@ namespace HiddenHarbours.Boats
             // to rest; he lets go once it lies at rest (or is stowed under power).
             PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing);
             StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing);
+            // And once he lets go, his hands and body come back to his lap over the station's let-go time.
+            float letGoSeconds = _hasStation ? _station.LetGoSeconds : 0f;
+            _portLetGo = StepLetGo(_portLetGo, PortHeld, underPower, dt, letGoSeconds);
+            _starLetGo = StepLetGo(_starLetGo, StarboardHeld, underPower, dt, letGoSeconds);
             PortOarState = PortStroking ? portState : 0f;
             StarboardOarState = StarboardStroking ? starState : 0f;
 
@@ -515,6 +523,22 @@ namespace HiddenHarbours.Boats
             if (!easing || !(station.OarSettleSeconds > 0f)) return w;
             float t = Mathf.Clamp01(elapsed / station.OarSettleSeconds);
             return w * t * t * (3f - 2f * t);
+        }
+
+        // How far each hand has come away from its grip since he let go (0 on the grip, 1 at rest in his lap).
+        // Starts at rest: a rower found with his oars shipped has nothing to let go of.
+        private float _portLetGo = 1f, _starLetGo = 1f;
+
+        /// <summary>
+        /// One hand's let-go after a frame of <paramref name="dt"/>: 0 while it <paramref name="held"/> the
+        /// oar; once it lets go, up to 1 over <paramref name="letGoSeconds"/> (0 = at once); at once under
+        /// power, where the oars are stowed.
+        /// </summary>
+        public static float StepLetGo(float letGo, bool held, bool underPower, float dt, float letGoSeconds)
+        {
+            if (held) return 0f;
+            if (underPower || !(letGoSeconds > 0f)) return 1f;
+            return Mathf.Min(1f, Mathf.Max(0f, letGo) + Mathf.Max(0f, dt) / letGoSeconds);
         }
 
         /// <summary>True while the rower's hands are on the port oar: rowing, trailing, or swinging to rest.</summary>
