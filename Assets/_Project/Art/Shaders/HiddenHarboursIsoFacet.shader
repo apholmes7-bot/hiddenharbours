@@ -385,11 +385,16 @@ Shader "HiddenHarbours/IsoFacet"
             // field of single-pixel dots of the two tones that crawled as the oar turned (the 12-17 audit:
             // "alternating single-screen-pixel gold and brown dots"). Here the face turned away from the
             // camera stands HH_BACK_FACE_TIE metres further back, so the front always wins the tie. The
-            // same "front" vertGuard reads (the stored normal against the view's toward-camera axis). Two
-            // millimetres is many depth steps clear of the interpolation noise and a hundredth of the
-            // rigs' own face pulls (f.db, 0.15 to 0.2 m), so only faces that were tied, or as good as,
-            // change which one is in front. The reflection keeps its own depth (not pushed here).
-            #define HH_BACK_FACE_TIE 0.002
+            // same "front" vertGuard reads (the stored normal against the view's toward-camera axis).
+            // KEEP IT TINY. It also reaches faces that are tied only where they meet: a closed part's
+            // near and far faces share its silhouette, and the oar's loom box is wound INSIDE OUT in the
+            // rig (buildOar's ring runs the other way round from its normals), so there the push lands on
+            // the face that should win. At 2 mm that put a dotted far-face highlight along both loom edges
+            // (one pixel per stair step, the 12-17 review); 0.2 mm keeps the blade's sides clean (measured
+            // with 2, 0.5 and 0.2 mm on the same drift views) and leaves only a rare dot on the loom. The
+            // full cure is the rig's loom winding, and that relights the loom. The reflection keeps its
+            // own depth (not pushed here).
+            #define HH_BACK_FACE_TIE 0.0002
             float HHBackFaceTie(float3 worldNormal)
             {
                 return dot(worldNormal, UNITY_MATRIX_V[2].xyz) >= 0.0 ? 0.0 : HH_BACK_FACE_TIE;

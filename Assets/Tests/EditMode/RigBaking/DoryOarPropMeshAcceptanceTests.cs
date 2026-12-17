@@ -316,7 +316,8 @@ namespace HiddenHarbours.Tests.RigBaking
             }
 
             string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursIsoFacet.shader");
-            StringAssert.Contains("#define HH_BACK_FACE_TIE 0.002", shader);
+            // 0.2 mm since the 12-17 review: at 2 mm the push also dotted the loom's silhouette (see the shader).
+            StringAssert.Contains("#define HH_BACK_FACE_TIE 0.0002", shader);
             StringAssert.Contains("return dot(worldNormal, UNITY_MATRIX_V[2].xyz) >= 0.0 ? 0.0 : HH_BACK_FACE_TIE;", shader);
             int pull = shader.IndexOf("wp.z  -= v.attrs.z;", StringComparison.Ordinal);
             int tie = shader.IndexOf("wp.z  += HHBackFaceTie(wn);", StringComparison.Ordinal);
