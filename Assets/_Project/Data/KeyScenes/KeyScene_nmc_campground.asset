@@ -618,7 +618,7 @@ MonoBehaviour:
     Kit: NmcCampKit (campground/nmcCampKit.js), fifthWheel
     Piece: fifthWheel
     State: 
-    At: {x: 0.63, y: -47.25}
+    At: {x: 0.28, y: -47.25}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -652,7 +652,7 @@ MonoBehaviour:
         and awning south (to the camera)","pitch":"pitch.nmc_camp_a7","household":"a
         family from Fredericton for two weeks"}'
     - Key: nmc.reachBox
-      Value: '[-5.37,6.63,-53.25,-41.25,4.8,13.5]'
+      Value: '[-5.72,6.28,-53.25,-41.25,4.8,13.5]'
     - Key: nmc.lights
       Value: '[{"at":[1.95,-1.72,2.9],"reachM":3.2,"intensity":0.55,"colour":"#ffcf86","when":"dusk","pool":true,"dot":false}]'
     - Key: nmc.ownerScene
@@ -2471,7 +2471,7 @@ MonoBehaviour:
     Kit: NmcCampKit (campground/nmcCampKit.js), fifthWheel
     Piece: fifthWheel
     State: 
-    At: {x: -16.06, y: -69.16}
+    At: {x: -15.86, y: -69.16}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2505,7 +2505,7 @@ MonoBehaviour:
         and awning north (its road side to the camera)","pitch":"pitch.nmc_camp_a21","household":"travellers
         from Ontario on their way round the Cabot Trail"}'
     - Key: nmc.reachBox
-      Value: '[-22.06,-10.06,-75.16,-63.16,4.8,13.5]'
+      Value: '[-21.86,-9.86,-75.16,-63.16,4.8,13.5]'
     - Key: nmc.lights
       Value: '[{"at":[-1.95,1.72,2.9],"reachM":3.2,"intensity":0.55,"colour":"#ffcf86","when":"dusk","pool":true,"dot":false}]'
     - Key: nmc.ownerScene
@@ -7663,7 +7663,7 @@ MonoBehaviour:
     Kit: NmcSetPieces 1.4.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)
     Piece: fireRing
     State: 
-    At: {x: -71.43, y: -69.95}
+    At: {x: -71.28, y: -70.2}
     Z: 5.43
     StandsOn: ground
     MountHost: 
@@ -7688,7 +7688,7 @@ MonoBehaviour:
     - Key: nmc.pitch
       Value: '"pitch.nmc_camp_b17"'
     - Key: nmc.reachBox
-      Value: '[-73.23,-69.63,-71.75,-68.15,4.23,8.93]'
+      Value: '[-73.08,-69.48,-72,-68.4,4.23,8.93]'
     - Key: nmc.lights
       Value: '[{"at":[0,0,0.6],"reachM":5.6,"intensity":1,"colour":"#ff8a3c","when":"dusk","pool":true,"dot":true}]'
     - Key: nmc.gameplay

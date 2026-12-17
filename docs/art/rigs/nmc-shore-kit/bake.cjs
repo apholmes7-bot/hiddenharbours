@@ -37,6 +37,7 @@ const HOUSES = ['estateHouse', 'saltbox', 'summerCottage', 'gardenCape', 'garden
 /* how a walker meets each piece: solid (blocked by its colliders), on (walked over: no collider), stairs (walked up between its rails) */
 const WALK = { beachSet: 'on', estatePool: 'solid', bluffDeck: 'on', beachStairs: 'stairs', driftLogs: 'solid', gardenBed: 'solid' };
 const LAYER = { beachSet: 'raised', estatePool: 'floor' };
+const SIZED = ['hedge', 'gardenBed'];                                    // pieces drawn at the row's own w (len) and d: their collider is the drawn box, from the frame's dims
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
 function plan() {
@@ -120,6 +121,8 @@ function colliders(ctx, sp, d) { const o = sp.options, P = [], add = (pts, block
   else if (sp.piece === 'beachSet') add(rectPoly(-0.1, 0.1, 0.1, 0.3));
   else if (sp.piece === 'bluffDeck') { /* walked on: the rail is the edge; no collider on the boards */ }
   else if (sp.piece === 'arbor') { const w = (o.w || 1.6) / 2; add(rectPoly(-w - 0.08, -w + 0.08, -0.35, 0.35)); add(rectPoly(w - 0.08, w + 0.08, -0.35, 0.35)); }
+  // a hedge and a planted bed are drawn at the row's own length and depth (B.hedge, B.gardenBed write them to the frame's dims): the solid is what was drawn, never the kind's fixed foot
+  else if (SIZED.includes(sp.piece)) { if (!d.dims) throw new Error(sp.name + ': a ' + sp.piece + ' frame carries no dims'); add(rectPoly(-d.dims.w / 2, d.dims.w / 2, -d.dims.d / 2, d.dims.d / 2)); }
   else if (d.setPiece) for (const c of d.setPiece.colliders || []) P.push(c);
   else if (foot) add(rectPoly(foot[0], foot[1], foot[2], foot[3]));
   return { walk, colliders: P }; }

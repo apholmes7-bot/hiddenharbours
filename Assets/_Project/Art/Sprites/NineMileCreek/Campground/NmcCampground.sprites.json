@@ -4,7 +4,7 @@
  "note": "The campground’s pieces as sprites, baked by node from the rig sources. Flat tones, no outline; a glow sprite is lit window glass only and every lamp is a recorded position. A sprite with drawnBy is drawn by that kit and read here.",
  "record": {
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset",
-  "sha256Lf": "b73c9ea0deab63ae992cb4bfc97aa4920e2fa3263ef30dd598cdb639b8768737",
+  "sha256Lf": "c27ddaeee9c36bf0e4380fbd99bd0d963a30f817bef7671c3dc60bcbf64464f1",
   "pieces": 178
  },
  "kit": {
@@ -3574,7 +3574,7 @@
    "piece": "fifthWheel",
    "sprite": "NmcCamp_fifthWheel_d4_3ac31768",
    "at": [
-    0.63,
+    0.28,
     -47.25
    ],
    "z": 6,
@@ -4189,7 +4189,7 @@
    "piece": "fifthWheel",
    "sprite": "NmcCamp_fifthWheel_d0_dcf43fc1",
    "at": [
-    -16.06,
+    -15.86,
     -69.16
    ],
    "z": 6,
@@ -5959,8 +5959,8 @@
    "piece": "fireRing",
    "sprite": "NmcCamp_fireRing_d0_a36bc7bf",
    "at": [
-    -71.43,
-    -69.95
+    -71.28,
+    -70.2
    ],
    "z": 5.43,
    "dir": 0,
