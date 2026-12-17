@@ -178,8 +178,10 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(a == 0f || a == 1f, $"a {k}-pixel droplet has a part-covered texel ({a})");
             CollectionAssert.AreEqual(new[] { 1f }, DoryOarSplashEmitter.DotCoverage(1), "one pixel is one pixel");
             CollectionAssert.AreEqual(new[] { 1f, 1f, 1f, 1f }, DoryOarSplashEmitter.DotCoverage(2), "two pixels is a 2x2 block");
-            CollectionAssert.AreEqual(new[] { 0f, 1f, 0f, 1f, 1f, 1f, 0f, 1f, 0f }, DoryOarSplashEmitter.DotCoverage(3),
-                "three pixels is a cross: a drop, not a square");
+            // (Was the plus sign {0,1,0,1,1,1,0,1,0} until the 12-17 review read the largest droplets as plus
+            // signs; two opposite corners clear reads as a blob of water.)
+            CollectionAssert.AreEqual(new[] { 0f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0f }, DoryOarSplashEmitter.DotCoverage(3),
+                "three pixels is a blob with two opposite corners clear: not a square, not a plus");
 
             // Its width is its size on the 32 px/m grid, one to three pixels: the dory's 0.09 m droplet is
             // the 3-pixel cross, her 0.05 m drip two pixels, and nothing is drawn under one or over three.
@@ -188,19 +190,26 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, DoryOarSplashEmitter.DropletPixels(0.004f));
             Assert.AreEqual(3, DoryOarSplashEmitter.DropletPixels(0.5f));
 
-            // Its edges sit on whole multiples of 1/32 m in the world: an odd width centres on a pixel
-            // centre, an even one on a pixel corner.
+            // It is drawn from its lower-left corner, and that corner is a whole multiple of 1/32 m in the
+            // world: the lattice the sea shades on, and the one the pixel-perfect camera snaps a sprite's
+            // origin to, so the snap cannot push it half a pixel off the foam's cells. (It was placed by its
+            // centre until the 12-17 review: an odd-width dot then sat half a cell off the foam.)
             const float px = 1f / 32f;
             foreach (Vector2 p in new[] { new Vector2(10.013f, -3.29f), new Vector2(-0.001f, 0.0156f), new Vector2(120.4f, -150.77f) })
                 for (int k = 1; k <= DoryOarSplashEmitter.MaxDropletPixels; k++)
                 {
-                    Vector2 c = DoryOarSplashEmitter.SnapToArtGrid(p, k);
-                    float left = (c.x - k * 0.5f * px) / px, bottom = (c.y - k * 0.5f * px) / px;
+                    Vector2 c = DoryOarSplashEmitter.ArtGridCorner(p, k);
+                    float left = c.x / px, bottom = c.y / px;
                     Assert.AreEqual(Mathf.Round(left), left, 1e-3f, $"a {k}-pixel droplet at {p} has its left edge off the grid");
                     Assert.AreEqual(Mathf.Round(bottom), bottom, 1e-3f, $"a {k}-pixel droplet at {p} has its bottom edge off the grid");
-                    Assert.LessOrEqual(Mathf.Abs(c.x - p.x), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
-                    Assert.LessOrEqual(Mathf.Abs(c.y - p.y), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                    Vector2 centre = c + new Vector2(k, k) * (0.5f * px);
+                    Assert.LessOrEqual(Mathf.Abs(centre.x - p.x), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                    Assert.LessOrEqual(Mathf.Abs(centre.y - p.y), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
                 }
+            // The dot sprites pivot at that corner, never at the centre the camera's snap would move.
+            string src = System.IO.File.ReadAllText(System.IO.Path.Combine(UnityEngine.Application.dataPath,
+                "_Project/Code/Boats/DoryOarSplashEmitter.cs"));
+            StringAssert.Contains("new Rect(0, 0, n, n), Vector2.zero, n)", src);
         }
 
         [Test]

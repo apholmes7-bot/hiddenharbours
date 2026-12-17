@@ -262,7 +262,7 @@ namespace HiddenHarbours.Boats
         /// <summary>
         /// Draw the droplets as hard art pixels (no mixels, the owner 2026-11-26): each is a cluster of
         /// <see cref="DropletPixels"/> whole art pixels, its edges on the world's 1/32 m lattice
-        /// (<see cref="SnapToArtGrid"/>). Where, when and how long a droplet flies is the system's, untouched;
+        /// (<see cref="ArtGridCorner"/>). Where, when and how long a droplet flies is the system's, untouched;
         /// only the picture is quantised, so the splash keeps its timing.
         /// </summary>
         private static bool RenderDroplets(WakeParticleSystem system, SpriteRenderer[] renderers,
@@ -316,7 +316,7 @@ namespace HiddenHarbours.Boats
             Sprite dot = dots != null && dots.Length >= px ? dots[px - 1] : null;
             if (dot == null) { if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false); return; }
             if (sr.sprite != dot) sr.sprite = dot;
-            Vector2 at = SnapToArtGrid(pos, px);
+            Vector2 at = ArtGridCorner(pos, px);
             Transform t = sr.transform;
             t.position = new Vector3(at.x, at.y, 0f);
             float scale = px * (float)FigurePixelGrid.ArtTexelMetres * SpriteScale(sr);
@@ -325,7 +325,7 @@ namespace HiddenHarbours.Boats
             if (!sr.gameObject.activeSelf) sr.gameObject.SetActive(true);
         }
 
-        /// <summary>The largest droplet, in art pixels: the 3-pixel cross. A droplet is a fleck of water
+        /// <summary>The largest droplet, in art pixels: the 3-pixel blob. A droplet is a fleck of water
         /// catching the light, never a ball (the reviewer's 1 to 3 art pixels).</summary>
         public const int MaxDropletPixels = 3;
 
@@ -342,16 +342,21 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
-        /// The centre a <paramref name="pixels"/>-wide dot is drawn at so its edges sit on whole multiples of
-        /// one art pixel (1/32 m) in the WORLD: an odd width centres on a pixel centre, an even one on a
-        /// pixel corner. The lattice is the world's, so a dot does not crawl as the camera pans.
+        /// The lower-left CORNER a <paramref name="pixels"/>-wide dot is drawn from: a whole multiple of one
+        /// art pixel (1/32 m) in the WORLD, the nearest one to where the dot's own centre would put it. The
+        /// sea shades on this same lattice (its art-grid snap: cell <c>floor(xy*32)</c>, shaded at the
+        /// centre), so a dot's edges are the foam's edges.
+        /// <para>Why the corner and not the centre: the pixel-perfect camera snaps every SpriteRenderer's
+        /// ORIGIN to the 1/32 m lattice. A centre pivot on an odd-width dot sits half a pixel off that
+        /// lattice, and the snap then moved the whole dot half a pixel, off the sea's cells. The dot sprites
+        /// pivot at their lower-left corner, so the snap has nothing to move.</para>
         /// </summary>
-        public static Vector2 SnapToArtGrid(Vector2 world, int pixels)
+        public static Vector2 ArtGridCorner(Vector2 world, int pixels)
         {
             float ppm = FigurePixelGrid.ArtPixelsPerMetre;
-            float half = (pixels & 1) == 1 ? 0.5f : 0f;
-            return new Vector2((Mathf.Floor(world.x * ppm + 0.5f - half) + half) / ppm,
-                               (Mathf.Floor(world.y * ppm + 0.5f - half) + half) / ppm);
+            float half = 0.5f * Mathf.Max(1, pixels);
+            return new Vector2(Mathf.Round(world.x * ppm - half) / ppm,
+                               Mathf.Round(world.y * ppm - half) / ppm);
         }
 
         /// <summary>
@@ -486,20 +491,20 @@ namespace HiddenHarbours.Boats
 
         /// <summary>
         /// The droplet's picture, as numbers: <paramref name="size"/> texels across, each either fully on or
-        /// fully off (white, the fleck in the alpha). One texel is one pixel, two a 2x2 block, three a cross
-        /// with its corners clear, so the largest reads as a drop rather than a square. Never a soft edge:
-        /// a soft edge drawn at screen resolution is exactly the mixel the art forbids.
+        /// fully off (white, the fleck in the alpha). One texel is one pixel, two a 2x2 block, three a 3x3
+        /// with two OPPOSITE corners clear: a lopsided blob of water, not a square and not the plus sign all
+        /// four clear corners made (the 12-17 review). Never a soft edge: a soft edge drawn at screen
+        /// resolution is exactly the mixel the art forbids.
         /// </summary>
         public static float[] DotCoverage(int size)
         {
             int n = Mathf.Max(1, size);
             var a = new float[n * n];
-            float c = (n - 1) * 0.5f, reach = n * 0.5f - 0.25f;
-            for (int y = 0; y < n; y++)
-            for (int x = 0; x < n; x++)
+            for (int i = 0; i < a.Length; i++) a[i] = 1f;
+            if (n >= 3)
             {
-                float dx = x - c, dy = y - c;
-                a[y * n + x] = dx * dx + dy * dy <= reach * reach + 1e-4f ? 1f : 0f;
+                a[0] = 0f;              // lower-left
+                a[n * n - 1] = 0f;      // upper-right
             }
             return a;
         }
@@ -527,8 +532,8 @@ namespace HiddenHarbours.Boats
             tex.SetPixels32(px);
             tex.Apply(false, false);
             // n texels per unit: the sprite is one metre across whatever its width, and is scaled to
-            // n art pixels when drawn (PlacePixelDot).
-            var sprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
+            // n art pixels when drawn (PlacePixelDot). Pivot at the lower-left corner (ArtGridCorner).
+            var sprite = Sprite.Create(tex, new Rect(0, 0, n, n), Vector2.zero, n);
             sprite.name = "OarSplash.Droplet" + n;
             sprite.hideFlags = HideFlags.HideAndDontSave;
             return sprite;
