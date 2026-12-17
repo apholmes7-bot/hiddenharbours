@@ -133,7 +133,8 @@ namespace HiddenHarbours.Art
             }
 
             float intensity = AmbientParticleMath.MistIntensity(
-                visibility, seaState01, _config.BaselineIntensity, _config.FogWeight, _config.SeaStateWeight);
+                visibility, seaState01, _config.BaselineIntensity, _config.FogWeight, _config.SeaStateWeight)
+                * AmbientParticleMath.MistFogGate(visibility, _config.FogVisibility, _config.ClearVisibility);
 
             // Sea mist is drawn over the sea only. The ground and the water level come through Core (the same
             // depth rule the foam and the spray read), so a wisp is never laid on grass, sand or a roof, and one

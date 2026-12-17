@@ -24,6 +24,11 @@ namespace HiddenHarbours.Art
         [Range(0f, 2f)] public float FogWeight;
         [Tooltip("How much HIGHER sea-state (spray kicking up) thickens the mist (added to baseline).")]
         [Range(0f, 2f)] public float SeaStateWeight;
+        [Tooltip("Visibility at or above which there is NO sea mist: a clear day has none, whatever the baseline and the " +
+                 "sea say (the open-sea audit: wisps over a clear sea read as pale lozenges, orange darts at golden hour).")]
+        [Range(0f, 1f)] public float ClearVisibility;
+        [Tooltip("Visibility at or below which the mist is all there (fog, heavy rain); it eases in between the two.")]
+        [Range(0f, 1f)] public float FogVisibility;
 
         [Header("Drift & look")]
         [Tooltip("Metres of downwind drift per unit of the shared 0..1 scene wind — how strongly mist rides the breeze (cohesion with grass/water).")]
@@ -65,16 +70,18 @@ namespace HiddenHarbours.Art
             BaselineIntensity = 0.18f,
             FogWeight         = 0.9f,
             SeaStateWeight    = 0.1f,    // was 0.6: a clear moderate blow laid a dozen pale discs over the open sea
+            ClearVisibility   = 0.7f,    // a clear day (St Peters 0.86..1) has no mist at all
+            FogVisibility     = 0.45f,   // fog (0.38) and heavy rain (0.40) have all of it
             WindResponse      = 1.6f,
             BaseDrift         = new Vector2(0.05f, 0.02f),
             Lifetime          = 7f,
             FadeIn            = 0.35f,
             FadeOut           = 0.45f,
-            Size              = 3.2f,
+            Size              = 6f,      // was 3.2: in fog a wisp is a wide bank of haze, not a puff
             SizeJitter        = 0.4f,
-            Stretch           = 5f,
+            Stretch           = 2f,      // was 5: drawn out 5:1 a wisp read as a lozenge
             Color             = new Color(0.86f, 0.92f, 0.97f, 1f),
-            MaxAlpha          = 0.22f,
+            MaxAlpha          = 0.16f,   // was 0.22: a wider wisp at the same alpha whitens the fog
             ShoreFadeMetres   = 0.5f,
             NightFade         = 0.55f,
             MoonlightCatch    = 0.12f,

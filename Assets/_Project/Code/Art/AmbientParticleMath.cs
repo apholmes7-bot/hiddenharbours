@@ -121,6 +121,19 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// How much sea mist the air allows: 1 at or below <paramref name="fogVisibility"/>, 0 at or above
+        /// <paramref name="clearVisibility"/>, a smoothstep between. A clear day has no mist at all, so the
+        /// baseline and the sea-state share only shape a mist the weather has already called for.
+        /// Degenerate bounds (clear at or below fog) read as a hard cut at <paramref name="clearVisibility"/>.
+        /// </summary>
+        public static float MistFogGate(float visibility, float fogVisibility, float clearVisibility)
+        {
+            if (clearVisibility <= fogVisibility) return visibility < clearVisibility ? 1f : 0f;
+            float t = Mathf.Clamp01((clearVisibility - visibility) / (clearVisibility - fogVisibility));
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>
         /// The angle (degrees, counter-clockwise from +x) a sea-mist wisp is drawn along: the wind it rides,
         /// or its own slow creep <paramref name="baseDrift"/> when the air is dead, or +x when both are zero.
         /// The wisp's length lies on this line, so drawn-out wisps read as haze blowing over the water.
