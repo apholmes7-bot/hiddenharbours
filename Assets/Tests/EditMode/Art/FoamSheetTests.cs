@@ -198,14 +198,17 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int brk = code.IndexOf("surfShoreBreak = smoothstep(thr - soft, thr + soft, churnShore);", System.StringComparison.Ordinal);
             Assert.That(even > 0 && even < brk, "the shore surf's churn is evened before it is thresholded");
             StringAssert.Contains("leftChurn = lerp(leftChurn, 0.5, saturate(_WashSurfEven));", code);
-            // The breaker beside a beach evens and calms by the shore share only: behind a bar and on the open sea
-            // (surfShore 0) its patches and lace are untouched.
-            StringAssert.Contains("if (surfShore > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfShore);", code);
-            int openEven = code.IndexOf("if (surfShore > 0.0) churn = lerp(", System.StringComparison.Ordinal);
+            // The breaker beside a beach evens and calms by the look it wears: the shore share, floored by
+            // _SurfShoreLook (the beach audit of 12-17, the one surf look; at 0 surfLook IS surfShore, so behind a bar
+            // and on the open sea its patches and lace are untouched, as before).
+            StringAssert.Contains("if (surfLook > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfLook);", code);
+            int openEven = code.IndexOf("if (surfLook > 0.0) churn = lerp(", System.StringComparison.Ordinal);
             int openThr = code.IndexOf("float field = saturate(churn + density * 0.75);", System.StringComparison.Ordinal);
             Assert.That(openEven > 0 && openEven < openThr, "the breaker's churn is evened before its threshold");
             StringAssert.Contains(
-                "if (surfShore > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfShore);", code);
+                "if (surfLook > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfLook);", code);
+            StringAssert.Contains("surfLook = max(surfShore, saturate(_SurfShoreLook));", code);
+            Assert.AreEqual(0f, FloatDefault(src, "_SurfShoreLook"), "the floor's default is the shore zone alone");
             // What the base sea ships: the owner tunes these on Water.mat.
             string mat = File.ReadAllText("Assets/_Project/Art/Materials/Water.mat", Encoding.UTF8).Replace("\r\n", "\n");
             StringAssert.Contains("\n    - _WashSurfEven: 0.7\n", mat);

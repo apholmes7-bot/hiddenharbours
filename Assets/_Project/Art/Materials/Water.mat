@@ -261,6 +261,7 @@ Material:
     - _SurfSheetSweepFromMetres: 10
     - _SurfSheetSweepMps: 5
     - _SurfSheetSweepUpMps: 1
+    - _SurfShoreLook: 1
     - _SurfStrength: 1
     - _SurfSupersedeFringe: 1
     - _SurfSwellYield: 1

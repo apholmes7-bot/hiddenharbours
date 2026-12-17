@@ -491,6 +491,11 @@ Shader "HiddenHarbours/Water"
         // v9 (the fix3 editor look): the shore surf's churn is read this many times finer than the open
         // breaker's (_SurfNoiseScale), so it breaks into foam lace, not metre-wide blobs with lattice-straight edges.
         _WashSurfDetail    ("Shore surf: churn detail over the open breaker's (1 = the same scale)", Range(1,8)) = 3
+        // THE ONE SURF LOOK (the beach audit of 12-17: a ruler-straight cut across the band where the shore zone ended,
+        // and opaque slabs on the bars at low tide): the shore surf's look is worn by every breaker at least this much,
+        // so the two looks cannot meet on a seam. Only the look: the shore zone still decides the gate's box and the
+        // envelope reads. 0 = the shore zone alone, bit-exact.
+        _SurfShoreLook     ("Shore surf: its look on every breaker, not only beside a beach (0 = the shore zone alone)", Range(0,1)) = 0
         // THE SHORE FOAM'S MARBLING (the owner, 11-25: "the shoreline foam still exhibits marbling ... smoother and
         // less distracting"). The shore surf's whitewater is its churn thresholded, patches with water between them,
         // and the wash and the shore line then tear what is left with the one foam sheet's fine lace: together a
@@ -1991,6 +1996,7 @@ Shader "HiddenHarbours/Water"
                 float  _WashLeftFoamSeconds, _WashLeftFoamOpacity;
                 float  _WashLeftFoamDrainTones, _WashLeftFoamBreakup, _WashLeftFoamCarry, _WashLeftFoamJoin;
                 float4 _WashLeftFoamDrainCuts, _WashLeftFoamDrainLevels;
+                float  _SurfShoreLook;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -6586,6 +6592,8 @@ Shader "HiddenHarbours/Water"
                 // surf's share and cover (the breaker's band beside a beach; 0 = the open breaker's look).
                 float2 groundDir = float2(0.0, 0.0);
                 float surfShore = 0.0, surfCoverShore = 0.0, surfShoreBreak = 1.0;
+                // The look the breaker wears: the shore zone's share, floored by _SurfShoreLook (= surfShore at 0).
+                float surfLook = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -6651,6 +6659,12 @@ Shader "HiddenHarbours/Water"
                         float shoreTapDepth = _WaterLevel - SeabedElevation(surfEvalXY + surfDir * _WashSurfReach);
                         surfShore = saturate(-shoreTapDepth / max(surfBeachReach, 1e-3));
                     }
+                    // THE ONE SURF LOOK: the zone above is a 0.35 m ramp of ground 10 m inland, so wherever the inland
+                    // ground stepped, the band in the water switched look along one shore normal: a straight cut
+                    // between the capped translucent sheet and the open breaker's solid one. Floored here, the look is
+                    // the shore surf's on every breaker; surfShore itself still gates the box and the envelope reads.
+                    // Twin: WaterSurface.ShoreSurfLook01.
+                    surfLook = max(surfShore, saturate(_SurfShoreLook));
                     // v9 (the fix3 editor look, the band's ~20 px square steps): the break gate's contour IS a
                     // depth contour of the 8-bit painted height, which holds one code for ~3 texels (1.5 m, 144 px at
                     // 96 px/m) along this shore and then steps 0.047 m; at the shore's slope one code is ~0.2 m of
@@ -6912,7 +6926,7 @@ Shader "HiddenHarbours/Water"
                         // veined between them. By the shore share (surfShore: 0 behind a bar and on the open sea, so
                         // those breakers keep their patches bit-exact) the churn is pulled toward its middle by
                         // _WashSurfEven, so the band reads as one soft sheet that thins with the bore's own age.
-                        if (surfShore > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfShore);
+                        if (surfLook > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfLook);
 
                         // Metaball soft-threshold, lifted by how live the water is here: at the break the
                         // field clears the threshold almost everywhere (solid white), and as the bore ages
@@ -6979,7 +6993,7 @@ Shader "HiddenHarbours/Water"
                         // _WashSurfDetail times finer: at the open breaker's scale its blobs were metres wide with
                         // lattice-straight edges, drawn as brown and grey patches and a straight seam in the swash.
                         // Twins: WaterSurface.ShoreSurfShare01 / ShoreSurfCover01.
-                        if (surfShore > 0.0)
+                        if (surfLook > 0.0)
                         {
                             float churnShore = EvolvingField(worldXY, surfDrift,
                                                              max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0),
@@ -8236,6 +8250,9 @@ Shader "HiddenHarbours/Water"
                     // v8: the shore surf's share (0 on open water and behind a bar: every line below is then the
                     // open breaker's, bit for bit). washThin: where the wash's smooth, unbanded language is drawn.
                     float shoreSurf = surfShore * saturate(washPresence);
+                    // The one surf look: the band stands seaward of the beach's reach, where washPresence is 0, so the
+                    // floor is not gated on it (that gate left the band the open breaker's opaque, uncapped sheet).
+                    shoreSurf = max(shoreSurf, surfLook * saturate(_SurfShoreLook));   // floor 0 = bit-exact
                     float washThin = max(saturate(washOnSand), shoreSurf);
                     float surfCoverDrawn = lerp(surfCover, surfCoverShore, shoreSurf);
 
@@ -8267,7 +8284,7 @@ Shader "HiddenHarbours/Water"
                     float surfTorn = _FoamSheetCaps.z > 0.001 ? FoamSheetLace(worldXY) : 0.5;
                     // Beside a beach the breaker's lace reads fainter by the shore share, like the wash's
                     // (_ShoreLaceContrast; its size is left alone so the pattern does not warp across the share).
-                    if (surfShore > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfShore);
+                    if (surfLook > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfLook);
                     float surfBanded = FoamSheetJoin(SurfBandValue(surfCoverDrawn, surfBay), surfCoverDrawn * _FoamSheetCaps.w,
                                                      surfAge01, surfTorn, surfSheetBay, _FoamSheetCaps.z);
                     // THE WASH JOINS THE SHEET TOO (the owner, 11-19: "Yes, unify surf"): the run-up's smooth
@@ -8660,6 +8677,8 @@ Shader "HiddenHarbours/Water"
                 // share the band itself is drawn by) now takes the residue's smooth read too; open water and a
                 // bar with water behind it (share 0) keep the point read, bit for bit.
                 float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));
+                // The one surf look reads the residue the same way: one shore language, no point-read slab on a bar.
+                washZone = max(washZone, surfLook * saturate(_SurfShoreLook));
                 // v4: across the hand-off the open-water read is taken WITHOUT its Bayer, so the blend of the
                 // two reads never shows a checker (the owner's "screen door" band in the wash).
                 float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);

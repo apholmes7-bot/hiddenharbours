@@ -2929,6 +2929,14 @@ namespace HiddenHarbours.Art
         public static float ShoreLip01(float lip, float shoreBreak, float shoreSurf)
             => Mathf.Clamp01(lip) * Mathf.Lerp(1f, Mathf.Clamp01(shoreBreak), Mathf.Clamp01(shoreSurf));
 
+        /// <summary>
+        /// (the beach audit of 12-17, the straight cut across the band) <b>The one surf look</b> — the shader's
+        /// <c>surfLook</c>: the shore zone's share floored by <paramref name="lookFloor"/> (<c>_SurfShoreLook</c>), so
+        /// the shore surf's look is worn by every breaker and the two looks cannot meet on a seam. 0 = the share.
+        /// </summary>
+        public static float ShoreSurfLook01(float shoreShare, float lookFloor)
+            => Mathf.Max(shoreShare, Mathf.Clamp01(lookFloor));
+
         static float HlslSmoothStep(float a, float b, float x)
         {
             float t = Mathf.Clamp01((x - a) / (b - a));
