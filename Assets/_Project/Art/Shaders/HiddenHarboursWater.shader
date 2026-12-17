@@ -167,6 +167,9 @@ Shader "HiddenHarbours/Water"
         // never depth/clip()/the deep tint/_WaterLevel/the sim wave field (P1 integrity, CLAUDE.md
         // rule 5). _SwellFaceShade = 0 is an EXACT passthrough.
         _SwellFaceShade ("Swell face shading (0 = off / flat bands)", Range(0,1)) = 0.22
+        // Faces that read from Moderate up: x = extra swing at a full sea (0 = off, exact), y = roughness
+        // where it starts, z = roughness where it is full. w unused.
+        _FaceRead ("Face read in a building sea (x gain, y onset roughness, z full roughness)", Vector) = (0, 0.3, 0.9, 0)
 
         [Header(Sun SIDE (the low sun colours the faces it rakes))]
         // Water-fidelity register row 11 — the owner: "the light needs to affect the environment".
@@ -1930,6 +1933,7 @@ Shader "HiddenHarbours/Water"
                 float  _SwellReadRelative;
                 // Swell FACE shading (lit face / shaded back off the wave field's analytic slope).
                 float  _SwellFaceShade;
+                float4 _FaceRead;
                 float  _SunSideStrength;
                 // Crest GLOW (gains 3): light through a thin crest at low sun, behind it.
                 float  _CrestGlowStrength;
@@ -7680,7 +7684,15 @@ Shader "HiddenHarbours/Water"
                     // 0.15 is the add ceiling (the swell-read idiom): at the 0.22 default the swing is
                     // +/-0.033 — shading, not glare — and the §13 palette rail bounds the extremes like
                     // every other layer.
-                    col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15;
+                    // FACES THAT READ FROM MODERATE UP (_FaceRead): the same facing, its swing raised by x at a
+                    // full sea, eased in from roughness y to z, so calm and a light breeze keep today's shading
+                    // and a building sea's 8-30 m waves carry light and dark across their moving faces. Share 0
+                    // skips it, bit-exact. Twin: WaveFaceReadMath.Gain.
+                    float faceGain = 1.0;
+                    [branch] if (_FaceRead.x > 0.0)
+                        faceGain = 1.0 + _FaceRead.x * smoothstep(_FaceRead.y, max(_FaceRead.z, _FaceRead.y + 1e-3),
+                                                                   saturate(_Roughness));
+                    col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15 * faceGain;
                 }
 
                 // ---- THE LIGHT ON THE MOUND AT HER LEADING END (col.rgb ONLY) ----------------------------

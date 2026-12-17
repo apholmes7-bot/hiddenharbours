@@ -380,6 +380,7 @@ Material:
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}
     - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}
     - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
+    - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}
     - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
