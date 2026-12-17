@@ -115,6 +115,7 @@ idles when moored and revs underway.
 | `_saleChime`  | `SFX/sale_chime.wav`  | no  | SFX | **the sale's reward beat** on `CatchSold` (with the coins flying in the notebook; §4.2) | **real** — LICENSES.md row 19. Coins changing hands: **foley**, not a musical sting, so it does not pre-empt the score's key the way `_catchSting` would |
 | `_digStrike`  | `SFX/dig_strike.wav`  | no  | SFX | **the shovel's strike** — `JuiceMomentCue(DigImpact)`, the blade entering the ground (`timing.dig` `ImpactDelaySeconds` after the press), with the sand chunks (§4.3) | **real** — LICENSES.md row 20 |
 | `_castEntry`  | — | no  | SFX | **the line touches down** — `JuiceMomentCue(CastEntry)`, with the rings (§4.3) | **slot held — already voiced**, not unsourced: `FishingAudio` plays `_splashDown` on the same frame from the same call, so a clip here would double it. Waits on flag (a), the shared bus, so it can sit *under*. See LICENSES.md |
+| `_talkTick`   | `SFX/talk_tick.wav`   | no  | SFX | **talk as the bubble fills** — `DialogueTypewriterTick`, thinned to about every third letter, pitched per villager by a stable hash of the speaker id (the clip set's `TalkTicks`: 1.0–1.5, ±5 % per tick); overheard lines at 0.35 of the level, the player's thoughts silent (`InnerVoiceGain` 0); never from a bubble off the screen | **real** — LICENSES.md row 25 (Freesound preview copy; the full original replaces it under the same name). No placeholder: a null slot is silent |
 
 ## Rod-fight sound layer (Rod Fishing v2 — `FishingAudio`)
 

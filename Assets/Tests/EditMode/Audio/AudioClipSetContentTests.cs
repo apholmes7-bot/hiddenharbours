@@ -67,7 +67,7 @@ namespace HiddenHarbours.Tests.Audio
             "HullRow", "HomeWarmth", "CastEntry",
         };
 
-        private const int ExpectedFilledSlots = 24;
+        private const int ExpectedFilledSlots = 25;
 
         // ---- fixture ----------------------------------------------------------------------------
 
@@ -121,10 +121,10 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the slot inventory -----------------------------------------------------------------
 
         [Test]
-        public void SetHasTwentySevenSlots_OneForEachManifestRow()
+        public void SetHasTwentyEightSlots_OneForEachManifestRow()
         {
-            Assert.AreEqual(27, ClipFields().Count(),
-                "The manifest has 27 slots — 7 original director slots, 4 moments, 13 rod-fight slots, and 3 sea/fog slots. AudioClipSetDef must " +
+            Assert.AreEqual(28, ClipFields().Count(),
+                "The manifest has 28 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, and 3 sea/fog slots. AudioClipSetDef must " +
                 "carry exactly one AudioClip field per slot.");
         }
 
@@ -163,6 +163,32 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(set.CatchStingMinGapSeconds, Is.GreaterThan(0f).And.LessThan(set.CatchSting.length),
                 "the gap collapses one haul's FishCaught events into one sting; it must be shorter than the " +
                 "sting itself, or two separate catches in a row would lose their second.");
+        }
+
+        [Test]
+        public void TalkTickSlot_CarriesTheSoftTick_ShortAndTuned()
+        {
+            var set = LoadSet();
+            Assert.IsNotNull(set.TalkTick,
+                "TalkTick is empty: the bubbles fill in silence again (SFX/talk_tick.wav, LICENSES.md row 25).");
+            Assert.AreEqual("talk_tick", set.TalkTick.name, "the slot holds SFX/talk_tick.wav (a stable name the " +
+                                                            "full original replaces the preview under)");
+            Assert.LessOrEqual(set.TalkTick.length, 0.15f, "a tick, not a word: about every third letter at " +
+                                                          "42 characters a second is 0.07-0.09 s apart");
+
+            TalkTickTuning t = set.TalkTicks;
+            Assert.IsNotNull(t, "the clip set carries the TalkTicks tuning");
+            Assert.That(t.Gain, Is.GreaterThan(0f).And.LessThanOrEqualTo(1f), "the conversation's ticks are heard");
+            Assert.That(t.OverheardGain, Is.GreaterThan(0f).And.LessThan(1f),
+                "overheard talk is heard, and quieter than the conversation the player is in");
+            Assert.That(t.InnerVoiceGain, Is.LessThan(t.OverheardGain),
+                "the player's own thoughts are quieter than a villager overheard, or silent");
+            Assert.That(t.PitchLow, Is.GreaterThan(0f).And.LessThan(t.PitchHigh),
+                "villagers are spread over a real pitch range");
+            Assert.That(t.CharactersPerTick, Is.InRange(2.5f, 4.5f), "about every third letter, as auditioned");
+            Assert.That(t.MinSpacingSeconds, Is.GreaterThan(0f), "a long frame gives one tick, never a burst");
+            Assert.That(t.OverheardMinSpacingSeconds, Is.GreaterThan(t.MinSpacingSeconds),
+                "several bubbles filling at once share one slower cap");
         }
 
         // ---- the shape the runtime assumes ------------------------------------------------------
@@ -272,6 +298,16 @@ namespace HiddenHarbours.Tests.Audio
                     "repository is public, so every committed byte is redistributed under some licence " +
                     "and we have to be able to name it.");
             }
+
+            // The talk tick is Freesound's preview copy, not the full original: the row has to say so,
+            // so the original can replace it under the same name.
+            int row = text.IndexOf("`SFX/talk_tick.wav`", StringComparison.Ordinal);
+            Assert.GreaterOrEqual(row, 0, "LICENSES.md has no row for SFX/talk_tick.wav");
+            int end = text.IndexOf('\n', row);
+            string line = end > row ? text.Substring(row, end - row) : text.Substring(row);
+            StringAssert.Contains("preview copy", line, "the talk tick's row must say it is the preview, not the original");
+            StringAssert.Contains("CC0", line, "the talk tick's row names its licence");
+            StringAssert.Contains("759826", line, "the talk tick's row names its Freesound item");
         }
     }
 }

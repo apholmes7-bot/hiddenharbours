@@ -26,6 +26,7 @@ MonoBehaviour:
   SaleChime: {fileID: 8300000, guid: 4ab2d3441b75466c91ce1b25d781a916, type: 3}
   DigStrike: {fileID: 8300000, guid: 5705b59c5ec54cef8347b3a6a50be380, type: 3}
   CastEntry: {fileID: 0}
+  TalkTick: {fileID: 8300000, guid: 87d1d51ae2b8490faf509fd89b4fad3f, type: 3}
   RodCreakLoop: {fileID: 8300000, guid: a7673b17c7b645b3a9822ccfa0ddcae5, type: 3}
   PayoutTickLoop: {fileID: 8300000, guid: c3a0f795504c42fcaaac96cb9395744e, type: 3}
   StrainGroanLoop: {fileID: 8300000, guid: caa29e605b044e3e9cf2cf09127fcc6c, type: 3}
@@ -63,3 +64,18 @@ MonoBehaviour:
     CutFadeSeconds: 0.005
   IndoorsAmbienceGain: 0.35
   IndoorsAmbienceBlendSeconds: 0.35
+  TalkTicks:
+    Gain: 0.62
+    GainJitter: 0.13
+    OverheardGain: 0.35
+    InnerVoiceGain: 0
+    PitchLow: 1
+    PitchHigh: 1.5
+    PitchJitter: 0.05
+    CharactersPerTick: 4
+    MinSpacingSeconds: 0.05
+    OverheardMinSpacingSeconds: 0.065
+    ConversationHoldsSeconds: 0.3
+    FreshLineSeconds: 0.5
+    Voices: 4
+    Seed: 41

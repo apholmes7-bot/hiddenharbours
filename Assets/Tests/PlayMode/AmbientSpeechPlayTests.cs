@@ -384,6 +384,70 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(ticks[0].SpeakerId, Is.EqualTo("npc.test"),
                     "the tick must carry WHO is talking, or an overheard voice becomes anonymous");
                 Assert.That(ticks[0].VoiceId, Is.EqualTo("timbre.test"));
+                Assert.That(ticks[0].Source, Is.EqualTo(DialogueTickSource.Overheard),
+                    "the audio lane plays an overheard line quieter than the conversation the player is in");
+            }
+            finally
+            {
+                EventBus.Unsubscribe<DialogueTypewriterTick>(Collect);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AThoughtTicksAsTheInnerVoice()
+        {
+            var ticks = new List<DialogueTypewriterTick>();
+            void Collect(DialogueTypewriterTick t) => ticks.Add(t);
+            EventBus.Subscribe<DialogueTypewriterTick>(Collect);
+            try
+            {
+                Say("Hm.", _speaker, AmbientSpeechKind.InnerVoice);
+                float t = 0f;
+                while (t < AmbientDwell.FillSeconds("Hm.", SlowVoice) + 0.1f)
+                {
+                    yield return null;
+                    t += Time.deltaTime;
+                }
+
+                Assert.IsNotEmpty(ticks);
+                Assert.That(ticks.TrueForAll(k => k.Source == DialogueTickSource.InnerVoice), Is.True,
+                    "a thought is the player's own head, not a villager");
+            }
+            finally
+            {
+                EventBus.Unsubscribe<DialogueTypewriterTick>(Collect);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ASpeakerOffTheScreen_FillsWithoutTicking()
+        {
+            var ticks = new List<DialogueTypewriterTick>();
+            void Collect(DialogueTypewriterTick t) => ticks.Add(t);
+            EventBus.Subscribe<DialogueTypewriterTick>(Collect);
+            try
+            {
+                _speaker.position = new Vector3(400f, 0f, 0f);   // far past the camera's edge
+                Say("Ayuh.", _speaker);
+                float t = 0f;
+                while (t < AmbientDwell.FillSeconds("Ayuh.", SlowVoice) + 0.1f)
+                {
+                    yield return null;
+                    t += Time.deltaTime;
+                }
+
+                Assert.IsEmpty(ticks, "speech the player cannot see makes no sound");
+
+                // Back on the screen, the next line ticks again.
+                _speaker.position = Vector3.zero;
+                Say("Ayuh.", _speaker);
+                t = 0f;
+                while (t < AmbientDwell.FillSeconds("Ayuh.", SlowVoice) + 0.1f)
+                {
+                    yield return null;
+                    t += Time.deltaTime;
+                }
+                Assert.IsNotEmpty(ticks, "a speaker back in view is heard again");
             }
             finally
             {
