@@ -52,6 +52,7 @@ namespace HiddenHarbours.World
         private float _occupantLastDistance = float.NaN;
         private BuildingInterior _building;
         private IDoorHours _hours;
+        private MaterialPropertyBlock _block;
 
         /// <summary>The door's numbers.</summary>
         public DoorLeafDef Def => _def;
@@ -207,7 +208,12 @@ namespace HiddenHarbours.World
                     int order = _shell.sortingOrder + OrderAboveShell;
                     if (_leaf.sortingOrder != order) _leaf.sortingOrder = order;
                 }
-                if (_leaf.enabled != drawn) _leaf.enabled = drawn;
+                if (_leaf.enabled != drawn)
+                {
+                    // The doorway's glow is flat bands, not a window pane's grain: this picture alone, by the def.
+                    if (drawn && _def != null) GlowUnevenness.Apply(_leaf, _block ??= new MaterialPropertyBlock(), _def.GlowUnevenness);
+                    _leaf.enabled = drawn;
+                }
             }
             if (_spill != null)
             {

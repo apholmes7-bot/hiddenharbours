@@ -59,6 +59,10 @@ namespace HiddenHarbours.World
         [Tooltip("How open the door must be (0 to 1) before the warm light through it falls on the step.")]
         [Range(0f, 1f)] public float SpillFromOpen = 0.25f;
 
+        [Tooltip("How uneven the warm glow in the open doorway is (the grain a lit window pane shows through its " +
+                 "curtains). 0 = flat bands of warm colour. Only this door's picture takes it; windows keep their look.")]
+        [Min(0f)] public float GlowUnevenness = 0f;
+
         [Tooltip("One line on this door, for the owner reading the table. Authoring note only.")]
         [TextArea] public string Why;
     }
