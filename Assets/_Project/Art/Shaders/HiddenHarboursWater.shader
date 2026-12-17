@@ -670,6 +670,10 @@ Shader "HiddenHarbours/Water"
         _MirrorForm      ("Mirror form (0 = the shipped 1.6 m stripe; 1 = the surface's own tilt)", Range(0,1)) = 1
         _MirrorSheen     ("Mirror sheen (how much sky a LEVEL facet returns)", Range(0,2)) = 0.3125
         _MirrorTiltScale ("Mirror tilt break-up (how fast a tilted facet stops returning the sky)", Range(0,40)) = 6
+        // The break-up's knee: 0 = 1/(1 + k|s|), whose cusp at zero slope drew a thin bright line along every
+        // crest and trough of the fine trains (the open-sea audit's calm-water scratches); 1 = 1/(1 + (k|s|)^2),
+        // a round peak. 0 is the older read, bit-exact.
+        _MirrorTiltSoft  ("Mirror tilt knee (0 = sharp cusp, 1 = soft round)", Range(0,1)) = 0
         _ReflectionSunStreak   ("Reflection sun streak intensity", Range(0,2)) = 0.9
         _ReflectionSunSharp    ("Reflection sun streak sharpness", Float) = 6.0
 
@@ -2035,6 +2039,7 @@ Shader "HiddenHarbours/Water"
                 float  _MirrorForm;
                 float  _MirrorSheen;
                 float  _MirrorTiltScale;
+                float  _MirrorTiltSoft;
                 float  _ReflectionSunStreak;
                 float  _ReflectionSunSharp;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
@@ -5305,6 +5310,13 @@ Shader "HiddenHarbours/Water"
                 // replaces. The change is the form, not the exposure — the owner asked for a mirror, not a
                 // brighter sea, and a knob is there if he wants one.
                 float tilt = length(waveSlopeXY) * max(_MirrorTiltScale, 0.0);
+                // THE SOFT KNEE (the open-sea audit's scratches on calm water): 1/(1 + k|s|) has a CUSP at zero
+                // slope, so every crest and trough line of the fine trains, where the slope passes through 0, drew a
+                // thin bright line of sky: vertical scratches over the whole calm sea. Read through the square of
+                // the tilt the peak is round, so the same lines widen into soft swells of sheen. _MirrorTiltSoft 0
+                // is the cusp, bit-exact (skipped); 1 the square. Twin: WaterReflection.MirrorShare.
+                [branch] if (_MirrorTiltSoft > 0.0)
+                    tilt = lerp(tilt, tilt * tilt, saturate(_MirrorTiltSoft));
                 float mirrorShare = 1.0 / (1.0 + tilt);          // 1 on dead-flat water, falling with tilt
                 float tiltShare = 1.0 - mirrorShare;             // …and its exact complement: the two sum to 1
                 band = lerp(band, max(_MirrorSheen, 0.0) * mirrorShare, saturate(_MirrorForm));

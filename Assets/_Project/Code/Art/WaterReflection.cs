@@ -221,6 +221,21 @@ namespace HiddenHarbours.Art
             => cameraSpeed * (1f - Mathf.Clamp01(share));
 
         /// <summary>
+        /// Twin of the shader's mirror share: how much sky a facet of slope length <paramref name="slope"/>
+        /// returns, 1 on dead-flat water. <paramref name="scale"/> is <c>_MirrorTiltScale</c>;
+        /// <paramref name="soft"/> (<c>_MirrorTiltSoft</c>) 0 reads <c>1/(1 + k|s|)</c>, whose cusp at zero
+        /// slope drew a thin bright line along every crest and trough of the fine trains (the open-sea
+        /// audit's calm-water scratches); 1 reads <c>1/(1 + (k|s|)²)</c>, a round peak. The glitter takes the
+        /// complement, so the two still sum to 1.
+        /// </summary>
+        public static float MirrorShare(float slope, float scale, float soft)
+        {
+            float tilt = Mathf.Abs(slope) * Mathf.Max(scale, 0f);
+            if (soft > 0f) tilt = Mathf.Lerp(tilt, tilt * tilt, Mathf.Clamp01(soft));
+            return 1f / (1f + tilt);
+        }
+
+        /// <summary>
         /// Twin of the shader's <c>CloudToneFlat</c>: the cloud cover (0..1) rounded to one of
         /// <paramref name="tones"/> flat tones above clear by hard thresholds, no dither. Fewer than one tone
         /// (after rounding) returns the cover unchanged. Change one, change BOTH in the same PR.

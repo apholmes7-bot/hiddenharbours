@@ -336,6 +336,36 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);", src);
         }
 
+        // ===== the mirror's soft knee (the open-sea audit: thin bright scratches over a calm sea) ==========
+
+        [Test]
+        public void MirrorShare_SoftZero_IsTheOlderCusp()
+        {
+            foreach (float s in new[] { 0f, 0.02f, 0.1f, 0.4f })
+                Assert.AreEqual(1f / (1f + s * 6f), WaterReflection.MirrorShare(s, 6f, 0f), 0f);
+        }
+
+        [Test]
+        public void MirrorShare_Soft_RoundsThePeak_SoZeroSlopeLinesNoLongerDrawThinLines()
+        {
+            // Near zero slope the cusp falls at once (a thin line); the round knee barely moves (a broad swell).
+            const float near = 0.02f;   // a facet just off a crest of the fine trains
+            float cuspDrop = 1f - WaterReflection.MirrorShare(near, 6f, 0f);
+            float roundDrop = 1f - WaterReflection.MirrorShare(near, 6f, 1f);
+            Assert.Greater(cuspDrop, roundDrop * 5f);
+            Assert.AreEqual(1f, WaterReflection.MirrorShare(0f, 6f, 1f), 0f, "dead-flat water still returns the whole sky");
+            Assert.Less(WaterReflection.MirrorShare(0.5f, 6f, 1f), 0.2f, "a steep facet still stops returning it");
+        }
+
+        [Test]
+        public void TheShaderRoundsTheKneeByTheTwin()
+        {
+            string src = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("[branch] if (_MirrorTiltSoft > 0.0)", src);
+            StringAssert.Contains("tilt = lerp(tilt, tilt * tilt, saturate(_MirrorTiltSoft));", src);
+            StringAssert.Contains("float mirrorShare = 1.0 / (1.0 + tilt);", src);
+        }
+
         // ===== the MOONLIT night-cloud gate (owner playtest 2026-07-23 — the white-veil fix) =============
 
         [Test]
