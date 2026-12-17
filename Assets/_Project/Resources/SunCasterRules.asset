@@ -70,6 +70,7 @@ MonoBehaviour:
   - 'float_*'
   - 'finger*'
   - 'recFloat*'
+  - door leaf
   ExcludedScenes:
   - 'InitTestScene*'
   Classes:

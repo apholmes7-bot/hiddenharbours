@@ -134,7 +134,7 @@ async function bakeBench(flat) {
 
 /** Installs the house rig and its prerequisites in RigCatalog's order: buildingLifecycle, interiorProp (CoastalPass
  *  needs it), coastalPass, house. The house is evaluated verbatim. */
-function installHouse() {
+export function installHouse() {
   if (globalThis.HouseIso) return globalThis.HouseIso;
   for (const f of ['docs/art/rigs/building-lifecycle-kit/buildingLifecycleRig.js', PROP_RIG, `${VR}/coastalPass.js`, `${VR}/houseIsoRig.js`])
     (0, eval)(read(f));
@@ -155,7 +155,7 @@ function loadPropIso(flat) {
 
 // ---- shared bake machinery (BuildingRigBaker / InteriorRigBaker, transcribed) --------------------------------------
 // RigBaker.DirForCell for a counter-clockwise rig: cell k emits dir (N-k)%N, so cell i genuinely depicts +45*i.
-const dirForCell = (k) => (FACINGS - k) % FACINGS;
+export const dirForCell = (k) => (FACINGS - k) % FACINGS;
 const bytesOf = (a) => Buffer.from(a.buffer, a.byteOffset, a.length);
 
 function unionCrop(cells, W, H) {
@@ -254,7 +254,7 @@ function thickness(field, w, h) {
 }
 
 /** One facing's mask (RGBA), normal (RGBA) and emitter byte (R8), on the albedo's own pixels. */
-function lightChannels(H, dir, optsJs, albedo) {
+export function lightChannels(H, dir, optsJs, albedo) {
   installLightFrame();
   const LF = globalThis.__hhBuildingLightFrame;
   const info = JSON.parse(LF.take(H, dir, (0, eval)('(' + optsJs + ')')));
@@ -357,7 +357,7 @@ const CRC = crcTable();
 const crc32 = (b) => { let c = 0xffffffff; for (const x of b) c = CRC[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 function chunk(type, data) { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type, 'ascii'), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc32(td)); return Buffer.concat([len, td, c]); }
 /** An 8-bit greyscale PNG, the shape the editor writes an R8 channel sheet in. */
-function encodeGrey(data, w, h) {
+export function encodeGrey(data, w, h) {
   const raw = Buffer.alloc((w + 1) * h);
   for (let y = 0; y < h; y++) data.copy(raw, y * (w + 1) + 1, y * w, (y + 1) * w);
   const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 0;

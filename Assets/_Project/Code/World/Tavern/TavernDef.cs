@@ -130,6 +130,20 @@ namespace HiddenHarbours.World
         [Tooltip("Do the window pools throw shadows? Off: steady pools of light, no shadow slots spent.")]
         public bool WindowPoolsCastShadows;
 
+        [Header("The light through the open front door (its leaf: DoorLeaf, timed by its DoorLeafDef)")]
+        [Tooltip("How bright the barroom's light falling out of the open door onto the step is over the Window Glow " +
+                 "preset the window pools burn. Lit only while the door is open and the lamps are.")]
+        [Min(0f)] public float DoorSpillIntensityScale = 1.6f;
+
+        [Tooltip("How far the light out of the open door reaches across the step, metres.")]
+        [Min(0f)] public float DoorSpillReachMetres = 1.3f;
+
+        [Tooltip("How far out from the threshold, metres, the light's pool stands: on the step, in front of the door.")]
+        [Min(0f)] public float DoorSpillOutMetres = 0.6f;
+
+        [Tooltip("How high over the ground the light comes from, metres: the middle of the doorway it pours out of.")]
+        [Min(0f)] public float DoorSpillHeightMetres = 1.0f;
+
         [Header("The post lantern by the step (painted with the house; its glass is the shell's porch light)")]
         [Tooltip("How far the post lantern's light reaches across the step, the door and the road, metres. The " +
                  "island's lantern posts reach 3.6; the tavern's reaches a little further (4.2) so its door is in the " +
