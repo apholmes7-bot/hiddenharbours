@@ -1232,6 +1232,8 @@ namespace HiddenHarbours.App.Editor
                 // The evening light (StPetersTavernLight): the hearth, the windows' pools outside and the chimney
                 // smoke, as its own step stands them, so a rebuilt prefab keeps them.
                 StPetersTavernLight.Stand(go, def, apply: true, new StringBuilder());
+                // The front door that opens (StPetersTavernDoor), as its own step stands it, so a rebuilt prefab keeps it.
+                StPetersTavernDoor.StandInBuild(go, def);
                 int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);
