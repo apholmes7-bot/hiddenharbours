@@ -85,9 +85,18 @@ namespace HiddenHarbours.Tests.Audio
             public Moment(float at, string label, Action act) { At = at; Label = label; Do = act; }
         }
 
+        private IndoorSoundsPlayTests.Controls _controls;
+        private bool _running;   // false when SetUp skipped the class: TearDown then restores nothing it did not take
+
         [SetUp]
         public void Remember()
         {
+            _controls = IndoorSoundsPlayTests.Controls.Now();
+            // Opt-in: these are the demos, not checks the build needs (IndoorSoundsPlayTests is). They run only when
+            // HH_SOUND_CAPTURE_DIR names a folder to write them to, and are skipped in every other run.
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable(CaptureDirVariable)))
+                Assert.Ignore("The indoor sound demos run only when " + CaptureDirVariable + " names a capture folder.");
+            _running = true;
             _clockWas = GameServices.Clock;
             _regionWas = GameServices.CurrentRegionId;
             _playerWas = GameServices.PlayerTransform;
@@ -96,6 +105,8 @@ namespace HiddenHarbours.Tests.Audio
         [TearDown]
         public void Clean()
         {
+            if (!_running) return;
+            _running = false;
             GameServices.Clock = _clockWas;
             GameServices.CurrentRegionId = _regionWas;
             GameServices.PlayerTransform = _playerWas;
@@ -110,6 +121,7 @@ namespace HiddenHarbours.Tests.Audio
             _made.Clear();
             foreach (var l in _silenced) if (l != null) l.enabled = true;
             _silenced.Clear();
+            IndoorSoundsPlayTests.AssertControlsReleased(_controls);
         }
 
         private void Faders(float master, float amb, float sfx, float music)
@@ -339,7 +351,7 @@ namespace HiddenHarbours.Tests.Audio
             yield return FootstepsRainHearthPlayTests.Seconds(4f);
             Func<List<Moment>> moments = () => new List<Moment>
             {
-                new Moment(1.0f, "the clothes cupboard opened", () => EventBus.Publish(new WardrobeRequested("fixture.demo_wardrobe"))),
+                new Moment(1.0f, "the clothes cupboard opened", () => { EventBus.Publish(new WardrobeRequested("fixture.demo_wardrobe")); IndoorSoundsPlayTests.CloseWardrobe(); }),
                 new Moment(3.5f, "the board: chopping begins", () => EventBus.Publish(new FoodCookStarted("cooking_station.prep_counter", "prep.demo", "recipe.demo", "item.demo", 0d))),
                 new Moment(6.5f, "the stove lit", () => EventBus.Publish(new FoodCookStarted("cooking_station.stove", "stove.demo", "recipe.demo", "item.demo", 0d))),
                 new Moment(10.5f, "a light switch (a boat cabin's)", () => EventBus.Publish(new CabinLightSwitchThrown(default, "fixture.boat.demo.light_switch.a", true))),

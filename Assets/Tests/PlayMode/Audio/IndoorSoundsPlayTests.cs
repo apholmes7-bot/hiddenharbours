@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using HiddenHarbours.Audio;
 using HiddenHarbours.Core;
+using HiddenHarbours.UI;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.Audio
@@ -38,11 +39,61 @@ namespace HiddenHarbours.Tests.Audio
             public Vector2 Position { get; set; }
         }
 
+        /// <summary>
+        /// The player's controls as a test found them: the modal interaction gate, the move action and the cancel
+        /// key. <see cref="WardrobeRequested"/> is also heard by the live <see cref="WardrobePicker"/>, which opens
+        /// and takes the gate and the move action; a test that publishes it closes the picker through its own
+        /// cancel path (<see cref="CloseWardrobe"/>), and TearDown proves nothing was left held.
+        /// </summary>
+        internal struct Controls
+        {
+            public bool Gate, Move, Cancel;
+
+            public static Controls Now() => new Controls
+            {
+                Gate = InteractionGate.IsBlocked, Move = MoveActionClaim.IsClaimed, Cancel = CancelKeyClaim.IsHeld,
+            };
+
+            /// <summary>Empty when the controls are as <paramref name="before"/>; otherwise what is still held.</summary>
+            public string LeakSince(Controls before)
+            {
+                var held = new List<string>();
+                if (Gate != before.Gate) held.Add($"InteractionGate.IsBlocked {before.Gate} -> {Gate}");
+                if (Move != before.Move) held.Add($"MoveActionClaim.IsClaimed {before.Move} -> {Move}");
+                if (Cancel != before.Cancel) held.Add($"CancelKeyClaim.IsHeld {before.Cancel} -> {Cancel}");
+                return string.Join("; ", held);
+            }
+        }
+
+        /// <summary>Close the live wardrobe the cupboard's signal opened, through its cancel path: the preview goes
+        /// back to the saved outfit, the panel shuts and both holds are released.</summary>
+        internal static void CloseWardrobe()
+        {
+            WardrobePicker picker = WardrobePicker.Instance;
+            if (picker != null && picker.IsOpen) picker.CancelAndClose();
+        }
+
+        /// <summary>TearDown's check: fail this class (not a later one) if the controls are not as SetUp found them,
+        /// after closing what was left open and restoring them, so the leak stops here.</summary>
+        internal static void AssertControlsReleased(Controls before)
+        {
+            string leak = Controls.Now().LeakSince(before);
+            if (leak.Length == 0) return;
+            CloseWardrobe();
+            InteractionGate.IsBlocked = before.Gate;
+            MoveActionClaim.IsClaimed = before.Move;
+            if (before.Cancel) CancelKeyClaim.Hold(); else CancelKeyClaim.Release();
+            Assert.Fail("the test left the player's controls taken: " + leak);
+        }
+
+        private Controls _controls;
+
         [SetUp]
         public void Remember()
         {
             _regionWas = GameServices.CurrentRegionId;
             _playerWas = GameServices.PlayerTransform;
+            _controls = Controls.Now();
         }
 
         [TearDown]
@@ -57,6 +108,7 @@ namespace HiddenHarbours.Tests.Audio
             _made.Clear();
             foreach (var l in _silenced) if (l != null) l.enabled = true;
             _silenced.Clear();
+            AssertControlsReleased(_controls);
         }
 
         private Transform Ears(Vector2 at)
@@ -154,7 +206,8 @@ namespace HiddenHarbours.Tests.Audio
             _venue.ListenerInside = true;
 
             // Home: the cupboard, a light switch, the stove and the board.
-            yield return Expect(() => EventBus.Publish(new WardrobeRequested("fixture.test_wardrobe")), "cue.cupboard");
+            // The live wardrobe hears this too and opens: close it through its own cancel path at once.
+            yield return Expect(() => { EventBus.Publish(new WardrobeRequested("fixture.test_wardrobe")); CloseWardrobe(); }, "cue.cupboard");
             yield return Expect(() => EventBus.Publish(new CabinLightSwitchThrown(default, "fixture.boat.test.light_switch.a", true)), "cue.light_switch");
             yield return Expect(() => EventBus.Publish(new FoodCookStarted("cooking_station.stove", "stove.test", "recipe.test", "item.test", 0d)), "cue.stove_lights");
             yield return Expect(() => EventBus.Publish(new FoodCookStarted("cooking_station.prep_counter", "prep.test", "recipe.test", "item.test", 0d)), "cue.chopping");
