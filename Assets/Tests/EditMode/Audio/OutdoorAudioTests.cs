@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Audio;
@@ -248,18 +249,21 @@ namespace HiddenHarbours.Tests.Audio
         /// <summary>The eight phrases' lengths as cut (seconds).</summary>
         private static readonly float[] PhraseLengths = { 4.3f, 3.16f, 2.92f, 2.94f, 2.71f, 2.66f, 2.64f, 3.31f };
 
+        /// <summary>
+        /// One listener heard the old slots as a beat (phrases 13 s apart, again and again). The waits are now drawn
+        /// 6-30 s, leaning short so a phrase still comes about every 13 s, and two waits in a row are never within
+        /// 25% of each other.
+        /// </summary>
         [Test]
-        public void Songbirds_OnePhraseAtATime_SixToTwentySecondsApart_NeverTheSameTwice_Seeded()
+        public void Songbirds_OnePhraseAtATime_SixToThirtySecondsApart_NoBeat_NeverTheSameTwice_Seeded()
         {
             SongbirdTuning s = T.Songbirds;
             var starts = new List<double>();
             var takes = new List<int>();
-            var rests = new HashSet<int>();
             long lastSlot = long.MinValue;
             double lastEnd = double.NaN;
-            int longRests = 0;
-            const double Hour = 3600d;
-            for (double t = 0; t < Hour; t += 0.05)
+            const double Hour = 3600d, Step = 0.05;
+            for (double t = 0; t < 2 * Hour; t += Step)
             {
                 bool on = OutdoorAudioLogic.PhraseAt(t, 7, s, PhraseLengths, out long slot, out int take, out double start);
                 bool again = OutdoorAudioLogic.PhraseAt(t, 7, s, PhraseLengths, out long slot2, out int take2, out double start2);
@@ -267,24 +271,34 @@ namespace HiddenHarbours.Tests.Audio
                 if (!on || slot == lastSlot) continue;
                 lastSlot = slot;
                 if (!double.IsNaN(lastEnd))
-                {
-                    double rest = start - lastEnd;
-                    Assert.That(rest, Is.GreaterThanOrEqualTo(s.MinGapSeconds - 0.06), $"a rest of {rest:F1} s");
-                    if (rest > 20.0) longRests++;
-                    rests.Add((int)Math.Round(rest));
-                }
+                    Assert.That(start - lastEnd, Is.GreaterThanOrEqualTo(s.MinSilenceSeconds - Step), "a silence between phrases");
                 if (takes.Count > 0) Assert.AreNotEqual(takes[takes.Count - 1], take, "never the same phrase twice running");
                 starts.Add(start);
                 takes.Add(take);
                 lastEnd = start + PhraseLengths[take];
             }
-            double mean = (starts[starts.Count - 1] - starts[0]) / (starts.Count - 1);
-            Debug.Log($"[Outdoor test] songbird phrases: {starts.Count} in an hour, one every {mean:F1} s on average, " +
-                      $"{longRests} longer rests over 20 s, {rests.Count} different rest lengths, takes used {new HashSet<int>(takes).Count}");
-            Assert.That(mean, Is.InRange(10.0, 15.0), "a phrase every 10-15 s on average on a fair morning");
-            Assert.That(longRests, Is.GreaterThan(0), "a longer rest now and then");
-            Assert.That(longRests, Is.LessThan(starts.Count / 4), "...but only now and then");
-            Assert.That(rests.Count, Is.GreaterThan(8), "the silences are uneven");
+
+            var gaps = new List<double>();
+            for (int i = 1; i < starts.Count; i++) gaps.Add(starts[i] - starts[i - 1]);
+            int beats = 0, shortish = 0, longRests = 0;
+            var spread = new HashSet<int>();
+            for (int i = 0; i < gaps.Count; i++)
+            {
+                Assert.That(gaps[i], Is.InRange(s.GapMinSeconds - 1e-6, s.GapMaxSeconds + 1e-6), $"wait {i}: {gaps[i]:F2} s");
+                if (i > 0 && Math.Min(gaps[i], gaps[i - 1]) > Math.Max(gaps[i], gaps[i - 1]) * (1.0 - s.NeighbourApart) + 1e-9) beats++;
+                if (gaps[i] < 13.0) shortish++;
+                if (gaps[i] > 22.0) longRests++;
+                spread.Add((int)Math.Floor(gaps[i] / 2.0));
+            }
+            double mean = (starts[starts.Count - 1] - starts[0]) / gaps.Count;
+            Debug.Log($"[Outdoor test] songbird phrases: {starts.Count} in two hours, one every {mean:F1} s on average, waits " +
+                      $"{gaps.Min():F1}-{gaps.Max():F1} s, {longRests} over 22 s, {beats} pairs within {s.NeighbourApart:P0}, " +
+                      $"first waits {string.Join(" ", gaps.Take(10).Select(g => g.ToString("F1")))}");
+            Assert.That(mean, Is.InRange(11.5, 14.8), "a phrase about every 13 s on average");
+            Assert.AreEqual(0, beats, "two waits in a row within 25% of each other");
+            Assert.That(longRests, Is.GreaterThan(gaps.Count / 20), "a long rest now and then");
+            Assert.That(shortish, Is.GreaterThan(gaps.Count / 2), "most waits short");
+            Assert.That(spread.Count, Is.GreaterThanOrEqualTo(10), "the waits spread over the whole 6-30 s");
             Assert.AreEqual(PhraseLengths.Length, new HashSet<int>(takes).Count, "every phrase is heard");
 
             int differ = 0;
@@ -294,7 +308,6 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(differ, Is.GreaterThan(50), "another world, another schedule");
             Assert.IsFalse(OutdoorAudioLogic.PhraseAt(5d, 7, s, new float[0], out _, out _, out _), "no phrases: silent");
         }
-
         // ---- the shipped tuning ----------------------------------------------------------------
 
         [Test]

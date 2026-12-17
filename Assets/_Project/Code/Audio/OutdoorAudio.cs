@@ -99,16 +99,27 @@ namespace HiddenHarbours.Audio
         [Tooltip("The phrases, one recording each, played one at a time and never the same one twice running.")]
         public AudioClip[] Phrases = new AudioClip[0];
 
-        [Tooltip("Clock seconds per slot. Each slot holds one phrase at a seeded start, or (now and then) none: " +
-                 "12 s with the gap and chance below gives a phrase about every 13.6 s on average, mostly 6-12 s of silence apart, " +
-                 "and an empty slot (a rest of about 18-24 s) now and then.")]
-        [Min(1f)] public float SlotSeconds = 12f;
+        [Tooltip("The shortest wait from one phrase's start to the next's, clock seconds.")]
+        [Min(1f)] public float GapMinSeconds = 6f;
 
-        [Tooltip("The chance a slot holds a phrase (an empty slot is the longer rest now and then).")]
-        [Range(0f, 1f)] public float PhraseChance = 0.88f;
+        [Tooltip("The longest such wait, clock seconds.")]
+        [Min(1f)] public float GapMaxSeconds = 30f;
 
-        [Tooltip("The shortest silence between two phrases, clock seconds.")]
-        [Min(0f)] public float MinGapSeconds = 6f;
+        [Tooltip("How the waits lean to the short end: each is min + (max - min) x u^this. 3 with 6-30 s gives a " +
+                 "phrase about every 13 s on average, most waits 6-15 s and a long rest now and then.")]
+        [Range(1f, 6f)] public float GapSkew = 3f;
+
+        [Tooltip("Two waits in a row are never this close (as a share of the longer): 0.25 means one is at least 25% " +
+                 "longer than the other, so the song never settles into a beat.")]
+        [Range(0f, 0.6f)] public float NeighbourApart = 0.25f;
+
+        [Tooltip("The shortest silence after a phrase, clock seconds (a wait is never shorter than the longest " +
+                 "phrase plus this).")]
+        [Min(0f)] public float MinSilenceSeconds = 1.5f;
+
+        [Tooltip("The waits are drawn as a seeded pattern of this many, played round and round; long enough that " +
+                 "nobody hears it come back (64 is about 14 minutes).")]
+        [Range(8, 256)] public int PatternLength = 64;
 
         [Tooltip("Seconds for the song to fall silent when the day, the weather or the place stops it mid-phrase.")]
         [Min(0.01f)] public float FadeSeconds = 0.9f;
@@ -521,34 +532,89 @@ namespace HiddenHarbours.Audio
         }
 
         /// <summary>
-        /// The phrase schedule at clock second <paramref name="seconds"/>. The clock is cut into slots of
-        /// <c>SlotSeconds</c>; each holds one phrase (a take, by its seeded pick, never the same take as the phrase
-        /// before) at a seeded start that leaves at least <c>MinGapSeconds</c> before the next slot, or none now and
-        /// then (a longer rest). Returns whether a phrase is sounding, and its slot, take and start (clock seconds).
+        /// The <paramref name="i"/>-th wait (start to start, seconds) of the seeded pattern, given the one before it
+        /// (<paramref name="previous"/>, or NaN) and, for the pattern's last, its first (<paramref name="next"/>, or NaN):
+        /// drawn between the tuning's shortest and longest, leaning short, and never within NeighbourApart of either
+        /// neighbour. <paramref name="floor"/> is the longest phrase plus the shortest silence.
+        /// </summary>
+        public static double PatternGap(int seed, SongbirdTuning t, int i, double previous, double next, double floor)
+        {
+            double lo = Math.Max(Math.Max(1.0, t.GapMinSeconds), floor);
+            double hi = Math.Max(lo, t.GapMaxSeconds);
+            double apart = Mathf.Clamp(t.NeighbourApart, 0f, 0.6f);
+            double g = lo;
+            for (int k = 0; k < 24; k++)
+            {
+                double u = Hash01(seed, 4, (long)i * 32 + k);
+                g = lo + (hi - lo) * Math.Pow(u, Math.Max(1.0, t.GapSkew));
+                if (FarEnough(g, previous, apart) && FarEnough(g, next, apart)) return g;
+            }
+            // Every draw fell beside a neighbour: step away from the one before, inside the range.
+            double up = previous / (1.0 - apart) * 1.01, down = previous * (1.0 - apart) * 0.99;
+            return double.IsNaN(previous) ? g : up <= hi ? up : Math.Max(lo, down);
+        }
+
+        private static bool FarEnough(double a, double b, double apart)
+            => double.IsNaN(b) || Math.Min(a, b) <= Math.Max(a, b) * (1.0 - apart);
+
+        /// <summary>
+        /// The phrase schedule at clock second <paramref name="seconds"/>. The waits from one phrase's start to the
+        /// next are a seeded pattern of PatternLength waits, played round and round from the clock's zero: each
+        /// between GapMinSeconds and GapMaxSeconds, leaning short, and never within NeighbourApart of the wait before
+        /// (the pattern's last checks its first too, where it comes round). Each phrase is a take by its seeded pick,
+        /// never the same take as the phrase before. Returns whether a phrase is sounding, and its index
+        /// (<paramref name="slot"/>, counted from the clock's zero), take and start (clock seconds).
         /// <paramref name="lengths"/> are the takes' lengths in seconds. Pure and allocation-free.
         /// </summary>
         public static bool PhraseAt(double seconds, int worldSeed, SongbirdTuning t, float[] lengths,
                                     out long slot, out int take, out double start)
         {
-            double s = Math.Max(1.0, t.SlotSeconds);
-            slot = (long)Math.Floor(seconds / s);
+            slot = 0;
             take = -1;
             start = 0d;
             int n = lengths != null ? lengths.Length : 0;
             if (n == 0) return false;
             int seed = unchecked(worldSeed * 31 + t.Seed);
-            // Walk forward from a few slots back, so "never the same twice running" holds without recursion.
+            float longest = 0f;
+            for (int i = 0; i < n; i++) longest = Mathf.Max(longest, lengths[i]);
+            double floor = longest + Math.Max(0f, t.MinSilenceSeconds);
+            int m = Mathf.Clamp(t.PatternLength, 8, 256);
+
+            // The pattern's length (its waits added up), then where the clock sits in it.
+            double first = PatternGap(seed, t, 0, double.NaN, double.NaN, floor);
+            double period = first, prev = first;
+            for (int i = 1; i < m; i++)
+            {
+                prev = PatternGap(seed, t, i, prev, i == m - 1 ? first : double.NaN, floor);
+                period += prev;
+            }
+            double offset = Hash01(seed, 5, 0) * first;   // the first phrase is not on the clock's zero
+            double since = seconds - offset;
+            long round = (long)Math.Floor(since / period);
+            double within = since - round * period;
+            int at = 0;
+            double startIn = 0d, gap = first;
+            prev = first;
+            while (at < m - 1 && startIn + gap <= within)
+            {
+                startIn += gap;
+                at++;
+                gap = PatternGap(seed, t, at, prev, at == m - 1 ? first : double.NaN, floor);
+                prev = gap;
+            }
+            slot = round * m + at;
+            start = offset + round * period + startIn;
+
+            // Walk forward from a few phrases back, so "never the same twice running" holds without recursion.
             int last = -1;
             for (long k = slot - 8; k <= slot; k++)
             {
-                if (Hash01(seed, 1, k) >= t.PhraseChance) { if (k == slot) return false; continue; }
                 int pick = Mathf.Min(n - 1, (int)(Hash01(seed, 2, k) * n));
                 if (pick == last && n > 1) pick = (pick + 1) % n;
                 last = pick;
             }
             take = last;
             float length = Mathf.Max(0f, lengths[take]);
-            start = slot * s + Hash01(seed, 3, slot) * Math.Max(0.0, s - length - t.MinGapSeconds);
             return seconds >= start && seconds < start + length;
         }
     }

@@ -84,6 +84,63 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        /// <summary>
+        /// Two listeners heard the keeper's pour twice, 1.9 s apart. It was one pour: the keeper's pour task loops the
+        /// barPour clip twice (BarKeeperActivity, LoopCycles 2), and each time round the jug tipped on the contact frame.
+        /// A contact now says how many came before it in the run of the clip, and the pour sounds on the first only.
+        /// Separate pours (a new run of the clip) each sound, and with two or three takes never the same take twice.
+        /// </summary>
+        [Test]
+        public void TheKeepersPour_SoundsOncePerPour_HoweverOftenTheJugTipsInIt()
+        {
+            ClipContacts.Clear();
+            ClipContacts.Register("barPour", 1);
+            var heard = new List<FigureClipContact>();
+            Action<FigureClipContact> on = e => heard.Add(e);
+            EventBus.Subscribe(on);
+            try
+            {
+                var t = new FigureClipTracker();
+                for (int lap = 0; lap < 2; lap++)
+                    for (int f = 0; f < 12; f++) t.Step("barPour", f, 12, Vector2.zero, 3);
+                Assert.AreEqual(2, heard.Count, "the jug tips twice in one pour");
+                Assert.AreEqual(0, heard[0].Repeat, "the first tip");
+                Assert.AreEqual(1, heard[1].Repeat, "the second time round");
+                t.Step("barPutDownJug", 0, 8, Vector2.zero, 3);   // a clip nobody listens to: the pour is over
+                for (int f = 0; f < 12; f++) t.Step("barPour", f, 12, Vector2.zero, 3);
+                Assert.AreEqual(0, heard[2].Repeat, "the next pour is a pour of its own");
+            }
+            finally
+            {
+                EventBus.Unsubscribe(on);
+                ClipContacts.Clear();
+            }
+
+            OneShotCue pour = Array.Find(Set().OneShots.Cues, c => c.Id == "cue.keeper_pour");
+            Assert.IsNotNull(pour);
+            Assert.IsTrue(pour.FirstContactOnly, "the pour sounds on the first tip of a pour only");
+            Assert.IsTrue(OneShotVoicing.AnswersRepeat(pour, 0));
+            Assert.IsFalse(OneShotVoicing.AnswersRepeat(pour, 1), "not again the next time the clip comes round");
+            Assert.That(pour.TakeCount, Is.InRange(1, 3), "one take now; two or three drop in with no code");
+
+            foreach (int takes in new[] { 2, 3 })
+            {
+                OneShotCue c = Cue(takes);
+                var v = new OneShotVoicing(1);
+                OneShotTuning tuning = Tuning(c);
+                int last = -1;
+                var used = new HashSet<int>();
+                for (int i = 0; i < 30; i++)
+                {
+                    Assert.IsTrue(v.TryVoice(tuning, 0, Vector2.zero, Vector2.zero, true, i * 10.0, out OneShotVoice voice));
+                    Assert.AreNotEqual(last, voice.Take, $"{takes} takes: never the same twice running");
+                    used.Add(voice.Take);
+                    last = voice.Take;
+                }
+                Assert.AreEqual(takes, used.Count, $"{takes} takes: all heard");
+            }
+        }
+
         // ---- voicing ---------------------------------------------------------------------------------
 
         private static OneShotTuning Tuning(params OneShotCue[] cues) => new OneShotTuning { Seed = 5, Cues = cues };

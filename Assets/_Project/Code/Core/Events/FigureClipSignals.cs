@@ -25,9 +25,17 @@ namespace HiddenHarbours.Core
         /// <summary>A stable id for this figure for the session, so a listener can keep per-figure state.</summary>
         public readonly int WalkerId;
 
+        /// <summary>How many contacts this figure already reached since it began drawing this clip: 0 for the
+        /// first, 1 for the next (a looped clip's second time round), and so on. A listener that wants one sound
+        /// per run of a looped clip (one pour, however many times the jug tips) answers only 0.</summary>
+        public readonly int Repeat;
+
         public FigureClipContact(string stateKey, int frame, Vector2 position, int walkerId)
+            : this(stateKey, frame, position, walkerId, 0) { }
+
+        public FigureClipContact(string stateKey, int frame, Vector2 position, int walkerId, int repeat)
         {
-            StateKey = stateKey; Frame = frame; Position = position; WalkerId = walkerId;
+            StateKey = stateKey; Frame = frame; Position = position; WalkerId = walkerId; Repeat = repeat;
         }
     }
 
@@ -90,6 +98,7 @@ namespace HiddenHarbours.Core
     {
         private string _key;
         private int _frame = -1;
+        private int _reached;   // contacts published since this clip began
 
         /// <summary>Contacts published so far (tests).</summary>
         public int Published { get; private set; }
@@ -99,6 +108,7 @@ namespace HiddenHarbours.Core
         {
             _key = null;
             _frame = -1;
+            _reached = 0;
         }
 
         /// <summary>The clip <paramref name="stateKey"/> is drawn at <paramref name="frame"/> of
@@ -108,6 +118,7 @@ namespace HiddenHarbours.Core
             if (!ClipContacts.TryGet(stateKey, out int[] contacts)) { Reset(); return false; }
             bool sameClip = _frame >= 0 && string.Equals(_key, stateKey, StringComparison.Ordinal);
             int previous = _frame;
+            if (!sameClip) _reached = 0;
             _key = stateKey;
             _frame = frame;
             bool any = false;
@@ -118,7 +129,8 @@ namespace HiddenHarbours.Core
                 if (!hit) continue;
                 Published++;
                 any = true;
-                EventBus.Publish(new FigureClipContact(stateKey, c, position, walkerId));
+                EventBus.Publish(new FigureClipContact(stateKey, c, position, walkerId, _reached));
+                _reached++;
             }
             return any;
         }

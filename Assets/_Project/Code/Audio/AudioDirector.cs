@@ -1268,7 +1268,7 @@ namespace HiddenHarbours.Audio
         private void OnInteractPerformed(InteractPerformed e) => FireWorld(OneShotMoment.Interacted, e.Id, -1, Where(e.Id));
 
         // A drawn clip reached a contact frame (a mug set down, a toast, the keeper's pour).
-        private void OnFigureClipContact(FigureClipContact e) => FireWorld(OneShotMoment.ClipContact, e.StateKey, e.Frame, e.Position);
+        private void OnFigureClipContact(FigureClipContact e) => FireWorld(OneShotMoment.ClipContact, e.StateKey, e.Frame, e.Position, e.Repeat);
 
         // Cooking began at a station: the stove lights, the board takes the knife.
         private void OnFoodCookStarted(FoodCookStarted e) => FireWorld(OneShotMoment.CookStarted, e.StationId, -1, Where(e.StationKey));
@@ -1292,7 +1292,11 @@ namespace HiddenHarbours.Audio
 
         /// <summary>Every cue on <paramref name="moment"/> answering <paramref name="key"/> (and, for a clip contact,
         /// <paramref name="frame"/>), heard from <paramref name="at"/>.</summary>
-        private void FireWorld(OneShotMoment moment, string key, int frame, Vector2 at)
+        private void FireWorld(OneShotMoment moment, string key, int frame, Vector2 at) => FireWorld(moment, key, frame, at, 0);
+
+        /// <param name="repeat">For a clip contact, how many contacts the figure already reached in this run of
+        /// the clip; a cue that sounds on the first contact only answers 0.</param>
+        private void FireWorld(OneShotMoment moment, string key, int frame, Vector2 at, int repeat)
         {
             if (_oneShots == null || _oneShotTuning == null || _oneShotTuning.Cues == null) return;
             OneShotCue[] cues = _oneShotTuning.Cues;
@@ -1303,6 +1307,7 @@ namespace HiddenHarbours.Audio
                 OneShotCue c = cues[i];
                 if (c == null || c.Moment != moment || !c.Answers(key)) continue;
                 if (frame >= 0 && c.ContactFrame != frame) continue;
+                if (!OneShotVoicing.AnswersRepeat(c, repeat)) continue;
                 _oneShots.Fire(i, at, listener, InRoom(c), now);
             }
         }
