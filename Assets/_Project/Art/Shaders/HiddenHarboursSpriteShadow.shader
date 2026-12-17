@@ -177,6 +177,12 @@ Shader "HiddenHarbours/SpriteShadow"
         // A caster on LAND whose shade runs out over open water: (cut fraction in caster heights, water
         // alpha, breakup, on). Only the pixels the published seabed puts under the sea are touched.
         [HideInInspector] _HHWaterEdge ("Water edge for a land caster (cut, alpha, breakup, on)", Vector) = (0, 0, 0, 0)
+        // A caster standing ON A HULL whose own parts may stand in front of it (DeckOccludedSprite): the
+        // occupant's id range, copied by SpriteShadow from the caster's own block. Where the hull's resolved
+        // picture puts one of those parts at this pixel (her wheelhouse roof, in front of a skipper standing
+        // inside), the caster is hidden there, and so is his shade. 0 = not aboard, nothing is tested.
+        [HideInInspector] _HHDeckOccluderId ("Deck occluder low id over 255 (published per renderer)", Float) = 0
+        [HideInInspector] _HHDeckOccluderIdTop ("Deck occluder high id over 255 (published per renderer)", Float) = 0
     }
 
     SubShader
@@ -263,7 +269,13 @@ Shader "HiddenHarbours/SpriteShadow"
                 float4 _FootUV;
                 float4 _FootShape;
                 float4 _FootTex_ST;
+                float  _HHDeckOccluderId;
+                float  _HHDeckOccluderIdTop;
             CBUFFER_END
+
+            // GLOBAL, bound by IsoFacetHullFeature after the keyline resolve (a 1x1 clear fallback before it
+            // has ever run): every mesh hull's pixels, alpha = her id over 255. Read only by a deck caster.
+            Texture2D<float4> _HHHullScreenTex;
 
             // The sea level and the seabed the water is drawing (WaterSurface / SeabedGlobals): globals, the
             // same height map the C# side's ShadowOnWater.IsOverWater reads, so the two cannot disagree.
@@ -357,6 +369,16 @@ Shader "HiddenHarbours/SpriteShadow"
 
             half4 frag(Varyings IN) : SV_Target
             {
+                // A CASTER ABOARD IS HIDDEN BY HER PARTS IN FRONT OF IT, AND SO IS ITS SHADE: the same id test
+                // DeckOccludedSprite makes for the caster itself, so a skipper inside a wheelhouse throws no
+                // shade over its roof. Uniform per draw; 0 (everything not aboard) skips it.
+                if (_HHDeckOccluderId > 0.0)
+                {
+                    float hullId = _HHHullScreenTex.Load(int3(int2(IN.positionCS.xy), 0)).a * 255.0;
+                    if (hullId > _HHDeckOccluderId * 255.0 - 0.5 &&
+                        hullId < _HHDeckOccluderIdTop * 255.0 + 0.5) discard;
+                }
+
                 half mask;
                 if (_GroundContact > 0.0 && _FootShade > 0.0)
                 {

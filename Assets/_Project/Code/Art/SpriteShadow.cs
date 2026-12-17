@@ -85,6 +85,18 @@ namespace HiddenHarbours.Art
         private static readonly int IdFootMap    = Shader.PropertyToID("_FootMap");
         private static readonly int IdFootUV     = Shader.PropertyToID("_FootUV");
         private static readonly int IdFootShape  = Shader.PropertyToID("_FootShape");
+        private static readonly int IdDeckOccluderId    = Shader.PropertyToID("_HHDeckOccluderId");
+        private static readonly int IdDeckOccluderIdTop = Shader.PropertyToID("_HHDeckOccluderIdTop");
+
+        /// <summary>The shader a caster aboard a mesh hull draws through, so the hull's own parts can stand in
+        /// front of it (the deck-occupant seam).</summary>
+        public const string DeckOccludedShaderName = "HiddenHarbours/DeckOccludedSprite";
+
+        // The caster's deck-occupant ids, read from its own block (see PublishDeckOccluder). The material is
+        // checked only when it changes, so a caster that is not aboard pays one reference compare a tick.
+        private MaterialPropertyBlock _casterBlock;
+        private Material _occluderCheckedFor;
+        private bool _casterAboard;
 
         // ONE shared fallback material for the missing-Resources path, minted at most once across ALL
         // casters (the normal path loads Resources/SpriteShadow.mat). A per-instance Material here would
@@ -820,6 +832,34 @@ namespace HiddenHarbours.Art
         /// Recorded as published, so <see cref="SyncFootOffset"/> rewrites only on a change.
         /// </summary>
         /// <summary>
+        /// Copy the caster's deck-occupant id range (<c>_HHDeckOccluderId</c>, <c>_HHDeckOccluderIdTop</c>) into
+        /// <paramref name="block"/>, so wherever the hull's own parts stand in front of a caster aboard her (a
+        /// skipper inside her wheelhouse), the shade it throws is hidden there just as the caster is: a man under
+        /// a roof throws no shade over the roof. A caster not drawn through the deck-occluded shader publishes
+        /// zero, which the shadow shader takes as "nothing in front of it", exactly as before.
+        /// </summary>
+        private void PublishDeckOccluder(MaterialPropertyBlock block)
+        {
+            float id = 0f, top = 0f;
+            Material material = _caster != null ? _caster.sharedMaterial : null;
+            if (!ReferenceEquals(material, _occluderCheckedFor))
+            {
+                _occluderCheckedFor = material;
+                _casterAboard = material != null && material.shader != null &&
+                                material.shader.name == DeckOccludedShaderName;
+            }
+            if (_casterAboard && _caster.HasPropertyBlock())
+            {
+                _casterBlock ??= new MaterialPropertyBlock();
+                _caster.GetPropertyBlock(_casterBlock);
+                id = _casterBlock.GetFloat(IdDeckOccluderId);
+                top = _casterBlock.GetFloat(IdDeckOccluderIdTop);
+            }
+            block.SetFloat(IdDeckOccluderId, id);
+            block.SetFloat(IdDeckOccluderIdTop, top);
+        }
+
+        /// <summary>
         /// Write the shade arm's self lookup into <paramref name="block"/>: <c>_ShadowUVPerUnit</c> (uv per
         /// unit, foot offset) and <c>_ShadowSelfRect</c> (the caster's own cell). Every write of either goes
         /// through here, so the two can never disagree about which caster they describe.
@@ -1067,6 +1107,7 @@ namespace HiddenHarbours.Art
             // first frame without depending on a silhouette swap ever happening.
             _mpb.SetVector(IdShadowUV, _shearMap);
             PublishSelfLookup(_mpb);
+            PublishDeckOccluder(_mpb);
             _mpb.SetFloat(IdEdgeSoftness, look.EdgeSoftness);
             // 0 = draw this caster's sheared SILHOUETTE. Published explicitly rather than left to the
             // material's default, because a MaterialPropertyBlock is STICKY: the pool below sets this on
@@ -1176,6 +1217,7 @@ namespace HiddenHarbours.Art
             _pool.transform.localScale = new Vector3(size.x / parentX, size.y / parentY, 1f);
 
             _pool.GetPropertyBlock(_mpb);
+            PublishDeckOccluder(_mpb);
             _mpb.SetColor(IdShadowColor, new Color(color.r, color.g, color.b, poolAlpha));
             // ⚠️ ONE float carries BOTH "this is a pool" and "this is its softness", and the shader's mode
             // test is `> 0`. So a hard-edged pool (softness 0) must still publish something positive or it
@@ -1229,6 +1271,7 @@ namespace HiddenHarbours.Art
             float alpha = castAlpha * look.TrunkFootAlpha;
 
             _pool.GetPropertyBlock(_mpb);
+            PublishDeckOccluder(_mpb);
             _mpb.SetTexture(IdFootTex, tex);
             _mpb.SetFloat(IdFootShade, 1f);
             // Ground mode in the shader (no shear, no cast-path self-exclusion); the foot flag picks its shape.
