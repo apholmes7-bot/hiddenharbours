@@ -5685,13 +5685,15 @@ Shader "HiddenHarbours/Water"
                 {
                     float2 sp = Pixelize(worldXY * max(_StarDensity, 1e-3));
                     float2 cell = floor(sp);
-                    float h = Hash21(cell);                              // per-cell "is there a star here" + phase
+                    // On the FOAM lattice, not Hash21: Hash21 repeats every 50 x 20 cells, which at _StarDensity 7
+                    // put the same stars back every 7.1 m across and 2.9 m up the screen, a grid in one view.
+                    float h = FoamHash21(cell);                          // per-cell "is there a star here" + phase
                     // only the brightest few cells host a star (sparse); the rest are dark sky.
                     float star = smoothstep(0.985, 1.0, h);
                     if (star > 0.0)
                     {
                         // each star twinkles on its own phase (hash drives the phase offset), 0..1 brightness.
-                        float phase = Hash21(cell + 1.7) * 6.2831853;
+                        float phase = FoamHash21(cell + 1.7) * 6.2831853;
                         float twinkle = 0.4 + 0.6 * (0.5 + 0.5 * sin(t * max(_StarTwinkleSpeed, 0.0) + phase));
                         // NIGHT-gated content -> the compensated post-grade part (stars must survive the overlay).
                         nightRGB += _MoonColor.rgb * star * twinkle * _StarStrength * night;
