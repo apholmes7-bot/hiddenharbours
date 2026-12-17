@@ -152,9 +152,10 @@ namespace HiddenHarbours.Audio
         private AudioClip _dockLapping;
         private AudioClip _creek;
         private AudioClip _hens;
-        private AudioClip _songbirds;         // the Songbirds slot (null = silent)
-        private OutdoorAudioTuning _outdoorTuning;
+        private OutdoorAudioTuning _outdoorTuning;   // carries the songbird phrases (takes, not a slot)
         private PlaceLoopPlayer _placeLoops;      // at most two place loops at once (ambience)
+        private AudioSource[] _placeVoices;
+        private AudioSource _songbirdSource;
         private SongbirdPlayer _songbirdPlayer;
         private readonly DirectorShoreGround _shoreGround = new DirectorShoreGround();
         private float _windMs;                // the wind's strength at the last sample (the songbirds fall quiet in it)
@@ -317,7 +318,6 @@ namespace HiddenHarbours.Audio
             if (set.DockLapping  != null) _dockLapping  = set.DockLapping;
             if (set.Creek        != null) _creek        = set.Creek;
             if (set.Hens         != null) _hens         = set.Hens;
-            if (set.Songbirds    != null) _songbirds    = set.Songbirds;
 
             // The one-shot cues: doors, the tavern, the store, home, the notebook and the camera.
             if (set.OneShots     != null) _oneShotTuning = set.OneShots;
@@ -541,7 +541,9 @@ namespace HiddenHarbours.Audio
             if (_placeLoops == null && _songbirdPlayer == null) return;
             float wall = WallFrame.DeltaSeconds;
             float ambDucked = AudioDirectorLogic.DuckedGain(_ambienceVolume * _masterVolume, _duck);
-            float outdoorBus = ambDucked * AudioDirectorLogic.UnderRoofGain(_indoors01, _indoorsAmbienceGain);
+            // Under a roof the place loops and the birds come through the walls as the sea beds do: the same
+            // gain and the same muffle (the filters are set in ApplyMix with the beds').
+            float outdoorBus = ambDucked * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, _outdoorTuning.Sea);
             if (_placeLoops != null) _placeLoops.Tick(_outdoorTuning, wall, outdoorBus);
             if (_songbirdPlayer == null) return;
 
@@ -563,8 +565,9 @@ namespace HiddenHarbours.Audio
                            * AudioDirectorLogic.CalmBedGain(_tell01);
             }
             var env = GameServices.Environment;
-            bool inPhrase = OutdoorAudioLogic.PhraseAt(seconds, env != null ? env.WorldSeed : 0, s, out long phrase, out float start);
-            _songbirdPlayer.Tick(s, conditions, inPhrase, phrase, start, wall, outdoorBus);
+            bool inPhrase = OutdoorAudioLogic.PhraseAt(seconds, env != null ? env.WorldSeed : 0, s, _songbirdPlayer.Lengths,
+                                                      out long slot, out int take, out double start);
+            _songbirdPlayer.Tick(s, conditions, inPhrase, slot, take, (float)(seconds - start), wall, outdoorBus);
         }
 
         /// <summary>The two place-loop voices and the songbirds' voice. Made stopped: a place starts its voice when it
@@ -583,13 +586,19 @@ namespace HiddenHarbours.Audio
             clips[(int)PlaceLoop.Creek] = _creek;
             clips[(int)PlaceLoop.Hens] = _hens;
             _placeLoops = new PlaceLoopPlayer(voices, clips);
-            _songbirdPlayer = new SongbirdPlayer(MakeSource("Songbirds", _songbirds, loop: true, play: false), _songbirds);
+            _placeVoices = voices;
+            _songbirdSource = MakeSource("Songbirds", null, loop: false, play: false);
+            _songbirdPlayer = new SongbirdPlayer(_songbirdSource, _outdoorTuning.Songbirds.Phrases);
         }
 
-        /// <summary>The walls' muffle on the three sea beds (off outdoors). After the beds are made.</summary>
+        /// <summary>The walls' muffle on the three sea beds, the place loops and the birds (off outdoors). After
+        /// all of them are made.</summary>
         private void BuildSeaWalls()
         {
-            var beds = new[] { _bed, _moderateSea, _roughSea };
+            int places = _placeVoices != null ? _placeVoices.Length : 0;
+            var beds = new AudioSource[4 + places];
+            beds[0] = _bed; beds[1] = _moderateSea; beds[2] = _roughSea; beds[3] = _songbirdSource;
+            for (int i = 0; i < places; i++) beds[4 + i] = _placeVoices[i];
             _seaWalls = new AudioLowPassFilter[beds.Length];
             for (int i = 0; i < beds.Length; i++)
             {

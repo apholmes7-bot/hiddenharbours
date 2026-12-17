@@ -96,19 +96,21 @@ namespace HiddenHarbours.Audio
         [Min(1f)] public float GullKnee = 3f;
 
         [Header("Phrases and silences (seeded from the world seed and the clock)")]
-        [Tooltip("Clock seconds per slot. Each slot holds at most one phrase, at a seeded start, or none.")]
-        [Min(1f)] public float SlotSeconds = 16f;
+        [Tooltip("The phrases, one recording each, played one at a time and never the same one twice running.")]
+        public AudioClip[] Phrases = new AudioClip[0];
 
-        [Tooltip("The chance a slot holds a phrase.")]
-        [Range(0f, 1f)] public float PhraseChance = 0.55f;
+        [Tooltip("Clock seconds per slot. Each slot holds one phrase at a seeded start, or (now and then) none: " +
+                 "12 s with the gap and chance below gives a phrase about every 13.6 s on average, mostly 6-12 s of silence apart, " +
+                 "and an empty slot (a rest of about 18-24 s) now and then.")]
+        [Min(1f)] public float SlotSeconds = 12f;
 
-        [Tooltip("The shortest phrase, clock seconds.")]
-        [Min(0.5f)] public float PhraseSecondsMin = 3.5f;
+        [Tooltip("The chance a slot holds a phrase (an empty slot is the longer rest now and then).")]
+        [Range(0f, 1f)] public float PhraseChance = 0.88f;
 
-        [Tooltip("The longest phrase, clock seconds (kept inside its slot).")]
-        [Min(0.5f)] public float PhraseSecondsMax = 9f;
+        [Tooltip("The shortest silence between two phrases, clock seconds.")]
+        [Min(0f)] public float MinGapSeconds = 6f;
 
-        [Tooltip("Seconds of fade at each end of a phrase.")]
+        [Tooltip("Seconds for the song to fall silent when the day, the weather or the place stops it mid-phrase.")]
         [Min(0.01f)] public float FadeSeconds = 0.9f;
 
         [Tooltip("Seconds for the day, weather and place to move the song from none to full.")]
@@ -196,9 +198,9 @@ namespace HiddenHarbours.Audio
         [Tooltip("The most place loops heard at once.")]
         [Range(1, PlaceLoopMixer.Slots)] public int MaxPlaceLoops = 2;
 
-        [Tooltip("Seconds for a place loop to come up from nothing to full (and to go): walking the beach is " +
-                 "never a hard switch.")]
-        [Min(0.01f)] public float PlaceEaseSeconds = 3f;
+        [Tooltip("Seconds for a place loop to come up to its level, and to leave from whatever level it had (leaving the creek is a long " +
+                 "fade): walking the beach is never a hard switch.")]
+        [Min(0.01f)] public float PlaceEaseSeconds = 5f;
 
         [Tooltip("A loop already heard ranks this much above its level when the two loudest are picked, so two " +
                  "close places do not swap back and forth.")]
@@ -220,7 +222,7 @@ namespace HiddenHarbours.Audio
             new PlaceLoopTuning { Kind = PlaceLoop.FarSurf, Gain = 0.35f, FullMetres = 30f, EarshotMetres = 75f,
                                   CloseOutMetres = 6f, CloseInMetres = 18f, SeaFollow = 1f, CalmLevel = 0.06f,
                                   FullAtSeaState = 0.55f, RoughGiveWay = 0.6f },
-            new PlaceLoopTuning { Kind = PlaceLoop.DockLapping, Gain = 0.4f, FullMetres = 3f, EarshotMetres = 16f, SeaFollow = 0.6f,
+            new PlaceLoopTuning { Kind = PlaceLoop.DockLapping, Gain = 0.25f, FullMetres = 3f, EarshotMetres = 16f, SeaFollow = 0.6f,
                                   CalmLevel = 0.45f, FullAtSeaState = 0.4f, RoughGiveWay = 0.5f },
             new PlaceLoopTuning { Kind = PlaceLoop.Creek, Gain = 0.35f, FullMetres = 3f, EarshotMetres = 18f, SeaFollow = 0f },
             new PlaceLoopTuning { Kind = PlaceLoop.Hens, Gain = 0.3f, FullMetres = 4f, EarshotMetres = 26f, SeaFollow = 0f },
@@ -516,21 +518,34 @@ namespace HiddenHarbours.Audio
         }
 
         /// <summary>
-        /// The phrase schedule at clock second <paramref name="seconds"/>: whether a phrase is sounding, its index
-        /// (the slot), and where in the recording it starts (0..1). The clock is cut into slots; each holds one
-        /// phrase or none, at a seeded start and length inside it, so the silences between are uneven.
+        /// The phrase schedule at clock second <paramref name="seconds"/>. The clock is cut into slots of
+        /// <c>SlotSeconds</c>; each holds one phrase (a take, by its seeded pick, never the same take as the phrase
+        /// before) at a seeded start that leaves at least <c>MinGapSeconds</c> before the next slot, or none now and
+        /// then (a longer rest). Returns whether a phrase is sounding, and its slot, take and start (clock seconds).
+        /// <paramref name="lengths"/> are the takes' lengths in seconds. Pure and allocation-free.
         /// </summary>
-        public static bool PhraseAt(double seconds, int worldSeed, SongbirdTuning t, out long phrase, out float startIn01)
+        public static bool PhraseAt(double seconds, int worldSeed, SongbirdTuning t, float[] lengths,
+                                    out long slot, out int take, out double start)
         {
-            double slot = Math.Max(1.0, t.SlotSeconds);
-            phrase = (long)Math.Floor(seconds / slot);
+            double s = Math.Max(1.0, t.SlotSeconds);
+            slot = (long)Math.Floor(seconds / s);
+            take = -1;
+            start = 0d;
+            int n = lengths != null ? lengths.Length : 0;
+            if (n == 0) return false;
             int seed = unchecked(worldSeed * 31 + t.Seed);
-            startIn01 = Hash01(seed, 4, phrase);
-            if (Hash01(seed, 1, phrase) >= t.PhraseChance) return false;
-            float max = Mathf.Min(t.PhraseSecondsMax, (float)slot);
-            float min = Mathf.Min(t.PhraseSecondsMin, max);
-            float length = Mathf.Lerp(min, max, Hash01(seed, 2, phrase));
-            double start = phrase * slot + Hash01(seed, 3, phrase) * (slot - length);
+            // Walk forward from a few slots back, so "never the same twice running" holds without recursion.
+            int last = -1;
+            for (long k = slot - 8; k <= slot; k++)
+            {
+                if (Hash01(seed, 1, k) >= t.PhraseChance) { if (k == slot) return false; continue; }
+                int pick = Mathf.Min(n - 1, (int)(Hash01(seed, 2, k) * n));
+                if (pick == last && n > 1) pick = (pick + 1) % n;
+                last = pick;
+            }
+            take = last;
+            float length = Mathf.Max(0f, lengths[take]);
+            start = slot * s + Hash01(seed, 3, slot) * Math.Max(0.0, s - length - t.MinGapSeconds);
             return seconds >= start && seconds < start + length;
         }
     }
@@ -551,6 +566,7 @@ namespace HiddenHarbours.Audio
 
         private readonly int[] _kind = { -1, -1 };
         private readonly float[] _level = new float[Slots];
+        private readonly float[] _leaveFrom = new float[Slots];
 
         /// <summary>The place a slot holds (-1: free).</summary>
         public int KindOf(int slot) => _kind[slot];
@@ -570,8 +586,9 @@ namespace HiddenHarbours.Audio
 
         private bool Held(int kind) => _kind[0] == kind || _kind[1] == kind;
 
-        /// <summary>One frame toward <paramref name="targets"/> (by place). The whole range takes
-        /// <paramref name="easeSeconds"/>.</summary>
+        /// <summary>One frame toward <paramref name="targets"/> (by place). A place arrives at its level, and leaves
+        /// from wherever it was, over <paramref name="easeSeconds"/> whatever that level is; a level that follows a
+        /// moving target moves at the same pace for its size.</summary>
         public void Step(float[] targets, int maxLoops, float deltaSeconds, float easeSeconds, float holdBias)
         {
             int want0 = -1, want1 = -1;
@@ -591,8 +608,18 @@ namespace HiddenHarbours.Audio
                 int k = _kind[s];
                 if (k < 0) continue;
                 bool wanted = k == want0 || k == want1;
-                _level[s] = Mathf.MoveTowards(_level[s], wanted ? Mathf.Clamp01(targets[k]) : 0f, rate);
-                if (!wanted && _level[s] <= Silent) { _kind[s] = -1; _level[s] = 0f; }
+                if (wanted)
+                {
+                    float to = Mathf.Clamp01(targets[k]);
+                    _leaveFrom[s] = 0f;
+                    _level[s] = Mathf.MoveTowards(_level[s], to, rate * Mathf.Max(Mathf.Max(_level[s], to), Silent));
+                }
+                else
+                {
+                    if (_leaveFrom[s] <= 0f) _leaveFrom[s] = Mathf.Max(_level[s], Silent);
+                    _level[s] = Mathf.MoveTowards(_level[s], 0f, rate * _leaveFrom[s]);
+                }
+                if (!wanted && _level[s] <= Silent) { _kind[s] = -1; _level[s] = 0f; _leaveFrom[s] = 0f; }
             }
             Take(want0, targets, rate);
             Take(want1, targets, rate);
@@ -605,7 +632,9 @@ namespace HiddenHarbours.Audio
             {
                 if (_kind[s] >= 0) continue;
                 _kind[s] = kind;
-                _level[s] = Mathf.MoveTowards(0f, Mathf.Clamp01(targets[kind]), rate);
+                _leaveFrom[s] = 0f;
+                float to = Mathf.Clamp01(targets[kind]);
+                _level[s] = Mathf.MoveTowards(0f, to, rate * to);
                 return;
             }
         }
@@ -674,58 +703,74 @@ namespace HiddenHarbours.Audio
     }
 
     /// <summary>
-    /// <b>The songbirds.</b> One looping source, heard in phrases: the clock's seeded schedule
-    /// (<see cref="OutdoorAudioLogic.PhraseAt"/>) opens and closes it with a fade, each phrase starting at its own
-    /// seeded place in the recording, under the day, the weather and the place. Stopped while silent.
+    /// <b>The songbirds.</b> One voice, heard in phrases: the clock's seeded schedule
+    /// (<see cref="OutdoorAudioLogic.PhraseAt"/>) says when a phrase is due and which take; the take plays once, from
+    /// where the schedule is in it, under the day, the weather and the place. Stopped while silent.
     /// </summary>
     public sealed class SongbirdPlayer
     {
         private readonly AudioSource _src;
-        private readonly AudioClip _clip;
+        private readonly AudioClip[] _takes;
+        private readonly float[] _lengths;
         private float _conditions;   // day x weather x place x gulls, followed
-        private float _gate;         // the phrase's fade
-        private long _phrase = long.MinValue;
+        private float _gate;         // falls when the conditions stop a phrase
+        private long _slot = long.MinValue;
 
         /// <summary>The followed conditions, 0..1 (tests and captures).</summary>
         public float Conditions => _conditions;
 
-        /// <summary>The phrase fade, 0..1.</summary>
+        /// <summary>1 while a phrase may sound, falling to 0 over <c>FadeSeconds</c> when it is stopped.</summary>
         public float Gate => _gate;
 
-        /// <summary>The level heard now, before the bus (gain x conditions x gate).</summary>
+        /// <summary>The level heard now, before the bus (gain x conditions x gate) while a phrase plays, else 0.</summary>
         public float Level { get; private set; }
 
-        /// <summary>Phrases started since boot (tests).</summary>
+        /// <summary>Phrases started since boot, and the last take started (tests).</summary>
         public int PhrasesStarted { get; private set; }
+        public int LastTake { get; private set; } = -1;
 
-        public SongbirdPlayer(AudioSource source, AudioClip clip)
+        /// <summary>The takes' lengths in seconds, by take (the schedule reads them).</summary>
+        public float[] Lengths => _lengths;
+
+        public SongbirdPlayer(AudioSource source, AudioClip[] takes)
         {
             _src = source;
-            _clip = clip;
-            if (_src != null) _src.clip = clip;
+            int n = 0;
+            if (takes != null) foreach (AudioClip c in takes) if (c != null) n++;
+            _takes = new AudioClip[n];
+            _lengths = new float[n];
+            n = 0;
+            if (takes != null)
+                foreach (AudioClip c in takes)
+                    if (c != null) { _takes[n] = c; _lengths[n] = c.length; n++; }
+            if (_src != null) _src.loop = false;
         }
 
-        /// <summary>One frame. <paramref name="conditions"/> is the target day x weather x place x gulls;
-        /// <paramref name="inPhrase"/>, <paramref name="phrase"/> and <paramref name="startIn01"/> the schedule now.</summary>
-        public void Tick(SongbirdTuning t, float conditions, bool inPhrase, long phrase, float startIn01,
+        /// <summary>One frame. <paramref name="conditions"/> is the target day x weather x place x gulls; the
+        /// schedule now is <paramref name="inPhrase"/>, its <paramref name="slot"/>, <paramref name="take"/> and how far
+        /// into it the clock is (<paramref name="into"/> seconds).</summary>
+        public void Tick(SongbirdTuning t, float conditions, bool inPhrase, long slot, int take, float into,
                          float deltaSeconds, float bus)
         {
             _conditions = Mathf.MoveTowards(_conditions, Mathf.Clamp01(conditions), deltaSeconds / Mathf.Max(0.01f, t.FollowSeconds));
-            bool open = inPhrase && _conditions > PlaceLoopMixer.Silent;
-            // A new phrase starts from silence at its own place in the recording.
-            if (open && _gate <= 0f && phrase != _phrase && _src != null && _clip != null)
+            bool open = _conditions > PlaceLoopMixer.Silent;
+            _gate = Mathf.MoveTowards(_gate, open ? 1f : 0f, deltaSeconds / Mathf.Max(0.01f, t.FadeSeconds));
+            // A due phrase starts once (late by a frame or a seek: from where the schedule is in it).
+            if (inPhrase && open && slot != _slot && take >= 0 && take < _takes.Length && _src != null)
             {
-                _phrase = phrase;
-                _src.timeSamples = Mathf.Clamp((int)(startIn01 * _clip.samples), 0, Mathf.Max(0, _clip.samples - 1));
-                if (!_src.isPlaying) _src.Play();
+                _slot = slot;
+                AudioClip c = _takes[take];
+                _src.clip = c;
+                _src.timeSamples = Mathf.Clamp((int)(into * c.frequency), 0, Mathf.Max(0, c.samples - 1));
+                _src.Play();
                 PhrasesStarted++;
+                LastTake = take;
             }
-            bool sounding = open && phrase == _phrase;
-            _gate = Mathf.MoveTowards(_gate, sounding ? 1f : 0f, deltaSeconds / Mathf.Max(0.01f, t.FadeSeconds));
-            Level = t.Gain * _conditions * _gate;
+            bool playing = _src != null && _src.isPlaying;
+            Level = playing ? t.Gain * _conditions * _gate : 0f;
             if (_src == null) return;
             _src.volume = Mathf.Clamp01(Level * bus);
-            if (_gate <= 0f && _src.isPlaying) _src.Stop();
+            if (_gate <= 0f && playing) _src.Stop();
         }
     }
 }

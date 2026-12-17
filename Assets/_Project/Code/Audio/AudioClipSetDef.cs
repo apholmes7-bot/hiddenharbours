@@ -170,9 +170,6 @@ namespace HiddenHarbours.Audio
         [Tooltip("A small brook running: a seamless mono loop, even.")]
         public AudioClip Creek;
 
-        [Tooltip("Songbirds on a fair day: a mono loop heard in phrases with silences between.")]
-        public AudioClip Songbirds;
-
         [Tooltip("Hens in a run: a seamless mono loop, clucks only, no rooster.")]
         public AudioClip Hens;
 

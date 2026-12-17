@@ -139,7 +139,7 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(_director.Places.ClipFor(PlaceLoop.SandWash), Is.Not.Null, "the shipped set fills the slot");
             ears.position = new Vector3(150f, 0f, 0f);
             // Long enough for whatever a previous test left sounding to ease out.
-            yield return FootstepsRainHearthPlayTests.Seconds(6f);
+            yield return FootstepsRainHearthPlayTests.Seconds(8f);
             Assert.AreEqual(0f, Heard("shore_sand", out int inland), "150 m inland: no wash");
             Assert.AreEqual(0, inland, "and no place loop running at all");
 
@@ -173,7 +173,9 @@ namespace HiddenHarbours.Tests.Audio
             ears.position = new Vector3(150f, 0f, 0f);
             yield return FootstepsRainHearthPlayTests.Seconds(0.6f);
             Assert.That(Heard("shore_sand", out _), Is.GreaterThan(0f), "it eases out, it does not cut");
-            yield return FootstepsRainHearthPlayTests.Seconds(5f);
+            yield return FootstepsRainHearthPlayTests.Seconds(2.4f);
+            Assert.That(Heard("shore_sand", out _), Is.GreaterThan(0f), "three seconds on it is still leaving: about 5 s, not 3");
+            yield return FootstepsRainHearthPlayTests.Seconds(4f);
             Assert.AreEqual(0f, Heard("shore_sand", out int after));
             Assert.AreEqual(0, after, "back inland: every place loop stopped");
         }
@@ -213,20 +215,33 @@ namespace HiddenHarbours.Tests.Audio
 
             // Indoors right on the shore: lower and muffled, eased over about 0.8 s.
             ears.position = new Vector3(3f, 0f, 0f);
-            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            yield return FootstepsRainHearthPlayTests.Seconds(6f);
             float outside = Bed();
+            float washOut = Heard("shore_sand", out _);
             PlayerStorey.Report(this, true, 0);
             yield return FootstepsRainHearthPlayTests.Seconds(0.2f);
             Assert.That(Bed(), Is.GreaterThan(outside * 0.4f), "it eases under the roof, no cut");
             yield return FootstepsRainHearthPlayTests.Seconds(1f);
             float inside = Bed();
+            float washIn = Heard("shore_sand", out _);
             var lp = _director.transform.Find("Bed").GetComponent<AudioLowPassFilter>();
-            Debug.Log($"[Sea test] shore house: outside {outside:F3}, inside {inside:F3}, low-pass {(lp != null && lp.enabled ? lp.cutoffFrequency : 0f):F0} Hz");
+            AudioLowPassFilter washLp = null;
+            for (int i = 0; i < 2; i++)
+            {
+                var v = _director.transform.Find(PlaceLoopPlayer.VoiceName(i)).GetComponent<AudioSource>();
+                if (v.clip != null && v.clip.name == "shore_sand") washLp = v.GetComponent<AudioLowPassFilter>();
+            }
+            Debug.Log($"[Sea test] shore house: outside {outside:F3}, inside {inside:F3}, low-pass {(lp != null && lp.enabled ? lp.cutoffFrequency : 0f):F0} Hz; " +
+                      $"wash outside {washOut:F4}, inside {washIn:F4}, its low-pass {(washLp != null && washLp.enabled ? washLp.cutoffFrequency : 0f):F0} Hz");
             Assert.That(inside, Is.InRange(outside * 0.1f, outside * 0.3f), "a soft murmur");
             Assert.That(lp != null && lp.enabled && lp.cutoffFrequency < 1000f, "muffled through the walls");
+            Assert.That(washOut, Is.GreaterThan(0f), "the wash is heard at the shore house");
+            Assert.That(washIn, Is.InRange(washOut * 0.1f, washOut * 0.3f), "the wash comes through the walls as the bed does");
+            Assert.That(washLp != null && washLp.enabled && washLp.cutoffFrequency < 1000f, "and muffled the same");
             PlayerStorey.Clear();
             yield return FootstepsRainHearthPlayTests.Seconds(1.2f);
             Assert.That(lp.enabled, Is.False, "outdoors again: no muffle");
+            Assert.That(washLp.enabled, Is.False, "on the wash either");
 
             // The wind warning is unchanged inland, where the bed is gone.
             ears.position = new Vector3(60f, 0f, 0f);
@@ -249,10 +264,10 @@ namespace HiddenHarbours.Tests.Audio
             var weather = new FootstepsRainHearthPlayTests.TestWeather { SeaState01 = 0f, Wind = 1f };
             Transform ears = Begin(weather, new Coast { Edge = 0f }, new SetClock { Seconds = 5000d });
             ears.position = new Vector3(3f, 0f, 0f);
-            yield return FootstepsRainHearthPlayTests.Seconds(5f);
+            yield return FootstepsRainHearthPlayTests.Seconds(7f);
             float calm = Heard("shore_sand", out _);
             weather.SeaState01 = 0.5f;
-            yield return FootstepsRainHearthPlayTests.Seconds(5f);
+            yield return FootstepsRainHearthPlayTests.Seconds(7f);
             float lively = Heard("shore_sand", out _);
             Debug.Log($"[Outdoor test] wash at the water: flat calm {calm:F4}, sea state 0.5 {lively:F4}");
             Assert.That(calm, Is.GreaterThan(0f).And.LessThan(lively * 0.25f), "a glassy sea barely breaks");
@@ -267,11 +282,11 @@ namespace HiddenHarbours.Tests.Audio
             HenYards.Register(yard);
             _yards.Add(yard);
             ears.position = new Vector3(504f, 0f, 0f);
-            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            yield return FootstepsRainHearthPlayTests.Seconds(6f);
             float out3 = Heard("hens", out _);
             Assert.That(out3, Is.GreaterThan(0.02f), "hens out four metres away");
             yard.HensOut = 0;
-            yield return FootstepsRainHearthPlayTests.Seconds(5f);
+            yield return FootstepsRainHearthPlayTests.Seconds(7f);
             Assert.AreEqual(0f, Heard("hens", out int playing), "roosting: none");
             Assert.AreEqual(0, playing);
         }
@@ -280,19 +295,36 @@ namespace HiddenHarbours.Tests.Audio
         public IEnumerator Songbirds_SingByDayInland_AndFallSilentAtNightAndInRain()
         {
             var weather = new FootstepsRainHearthPlayTests.TestWeather { SeaState01 = 0.1f, Wind = 2f };
-            SongbirdTuning s = OutdoorAudioTuning.Default.Songbirds;
-            // A clock second where the seeded schedule has a phrase running for a while.
-            double at = 3000d;
-            while (!(OutdoorAudioLogic.PhraseAt(at, weather.WorldSeed, s, out _, out _) &&
-                     OutdoorAudioLogic.PhraseAt(at + 3d, weather.WorldSeed, s, out _, out _))) at += 0.5d;
-            var clock = new SetClock { Seconds = at, Hour = 9f };
+            var clock = new SetClock { Seconds = 3000d, Hour = 9f };
             Transform ears = Begin(weather, new Coast { Edge = -5000f }, clock);
             ears.position = new Vector3(400f, 0f, 0f);
             AudioSource birds = _director.transform.Find("Songbirds").GetComponent<AudioSource>();
-            yield return FootstepsRainHearthPlayTests.Seconds(3f);
-            Debug.Log($"[Outdoor test] songbirds by day: conditions {_director.Songbirds.Conditions:F3}, gate {_director.Songbirds.Gate:F3}, volume {birds.volume:F4}");
+            SongbirdTuning s = Resources.Load<AudioClipSetDef>("AudioClipSet").Outdoor.Songbirds;   // what the director plays
+            float[] lengths = _director.Songbirds.Lengths;
+            Assert.AreEqual(8, lengths.Length, "the eight phrases are loaded");
+            yield return FootstepsRainHearthPlayTests.Seconds(s.FollowSeconds + 0.5f);   // the conditions come up first
             Assert.That(_director.Songbirds.Conditions, Is.GreaterThan(0.9f), "a fair morning inland");
-            Assert.That(birds.isPlaying && birds.volume > 0f, "and a phrase sounding");
+
+            // Two phrases in turn, the clock set just inside each: each plays once, and they are not the same take.
+            int[] heard = new int[2];
+            double at = 3000d + 2d * s.SlotSeconds;   // past any phrase the held clock already started
+            for (int k = 0; k < 2; k++)
+            {
+                long slot; int take; double start;
+                while (!OutdoorAudioLogic.PhraseAt(at, weather.WorldSeed, s, lengths, out slot, out take, out start)) at += 0.25d;
+                clock.Seconds = start + 0.1d;
+                yield return FootstepsRainHearthPlayTests.Seconds(0.5f);
+                Debug.Log($"[Outdoor test] songbird phrase {k}: slot {slot} take {take} ({lengths[take]:F2} s), playing {birds.isPlaying}, " +
+                          $"clip {(birds.clip != null ? birds.clip.name : "none")}, volume {birds.volume:F4}");
+                Assert.That(birds.isPlaying && birds.volume > 0f, "a phrase sounding");
+                Assert.AreEqual(take, _director.Songbirds.LastTake, "the scheduled take");
+                Assert.IsFalse(birds.loop, "a phrase plays once");
+                heard[k] = take;
+                yield return FootstepsRainHearthPlayTests.Seconds(lengths[take] + 0.3f);
+                Assert.IsFalse(birds.isPlaying, "and ends: the silence between is real silence");
+                at = start + lengths[take] + 0.1d;
+            }
+            Assert.AreNotEqual(heard[0], heard[1], "never the same phrase twice running");
 
             clock.Hour = 1f;
             yield return FootstepsRainHearthPlayTests.Seconds(s.FollowSeconds + s.FadeSeconds + 0.5f);

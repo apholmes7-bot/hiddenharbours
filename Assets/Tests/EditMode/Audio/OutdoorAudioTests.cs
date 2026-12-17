@@ -164,7 +164,10 @@ namespace HiddenHarbours.Tests.Audio
 
             targets[(int)PlaceLoop.SandWash] = 0.4f;
             targets[(int)PlaceLoop.FarSurf] = 0.2f;
-            Run(4f);
+            Run(t.PlaceEaseSeconds * 0.5f);
+            Assert.That(m.LevelFor(PlaceLoop.SandWash), Is.EqualTo(0.2f).Within(0.01f), "halfway there at half the ease, whatever the level");
+            Assert.That(m.LevelFor(PlaceLoop.FarSurf), Is.EqualTo(0.1f).Within(0.01f));
+            Run(t.PlaceEaseSeconds * 0.5f + 0.5f);
             Assert.That(m.LevelFor(PlaceLoop.SandWash), Is.EqualTo(0.4f).Within(1e-4f));
             Assert.That(m.LevelFor(PlaceLoop.FarSurf), Is.EqualTo(0.2f).Within(1e-4f));
 
@@ -174,13 +177,15 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual(0f, m.LevelFor(PlaceLoop.DockLapping), "no third voice while two still sound");
             last[(int)PlaceLoop.SandWash] = m.LevelFor(PlaceLoop.SandWash);
             last[(int)PlaceLoop.FarSurf] = m.LevelFor(PlaceLoop.FarSurf);
-            Run(6f);
+            Run(t.PlaceEaseSeconds * 0.5f);
+            Assert.That(m.LevelFor(PlaceLoop.FarSurf), Is.EqualTo(0.1f).Within(0.01f), "leaving takes the whole ease from its own level");
+            Run(t.PlaceEaseSeconds * 1.5f + 1f);
             Assert.That(m.LevelFor(PlaceLoop.DockLapping), Is.EqualTo(0.5f).Within(1e-4f), "it took the freed voice");
             Assert.That(m.LevelFor(PlaceLoop.SandWash), Is.EqualTo(0.4f).Within(1e-4f), "the louder of the two kept");
             Assert.AreEqual(0f, m.LevelFor(PlaceLoop.FarSurf), "the quietest eased away");
 
             Array.Clear(targets, 0, targets.Length);
-            Run(4f);
+            Run(t.PlaceEaseSeconds + 0.5f);
             Assert.AreEqual(0, m.Sounding, "inland: nothing");
         }
 
@@ -240,33 +245,54 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(OutdoorAudioLogic.UnderGulls(5, s), Is.LessThan(0.5f), "the gulls lead where they are");
         }
 
+        /// <summary>The eight phrases' lengths as cut (seconds).</summary>
+        private static readonly float[] PhraseLengths = { 4.3f, 3.16f, 2.92f, 2.94f, 2.71f, 2.66f, 2.64f, 3.31f };
+
         [Test]
-        public void Songbirds_PhrasesHaveUnevenSilences_SeededFromTheWorld()
+        public void Songbirds_OnePhraseAtATime_SixToTwentySecondsApart_NeverTheSameTwice_Seeded()
         {
             SongbirdTuning s = T.Songbirds;
-            var gaps = new HashSet<int>();
-            int sounding = 0, samples = 0, starts = 0;
-            double gapStart = -1;
-            bool was = false;
-            for (double t = 0; t < 3600; t += 0.1)
+            var starts = new List<double>();
+            var takes = new List<int>();
+            var rests = new HashSet<int>();
+            long lastSlot = long.MinValue;
+            double lastEnd = double.NaN;
+            int longRests = 0;
+            const double Hour = 3600d;
+            for (double t = 0; t < Hour; t += 0.05)
             {
-                bool on = OutdoorAudioLogic.PhraseAt(t, 7, s, out _, out _);
-                Assert.AreEqual(on, OutdoorAudioLogic.PhraseAt(t, 7, s, out _, out _), "the same seed and clock: the same");
-                if (on) sounding++;
-                samples++;
-                if (on && !was) { starts++; if (gapStart >= 0) gaps.Add((int)Math.Round(t - gapStart)); }
-                if (!on && was) gapStart = t;
-                was = on;
+                bool on = OutdoorAudioLogic.PhraseAt(t, 7, s, PhraseLengths, out long slot, out int take, out double start);
+                bool again = OutdoorAudioLogic.PhraseAt(t, 7, s, PhraseLengths, out long slot2, out int take2, out double start2);
+                Assert.IsTrue(on == again && slot == slot2 && take == take2 && start == start2, "the same seed and clock: the same");
+                if (!on || slot == lastSlot) continue;
+                lastSlot = slot;
+                if (!double.IsNaN(lastEnd))
+                {
+                    double rest = start - lastEnd;
+                    Assert.That(rest, Is.GreaterThanOrEqualTo(s.MinGapSeconds - 0.06), $"a rest of {rest:F1} s");
+                    if (rest > 20.0) longRests++;
+                    rests.Add((int)Math.Round(rest));
+                }
+                if (takes.Count > 0) Assert.AreNotEqual(takes[takes.Count - 1], take, "never the same phrase twice running");
+                starts.Add(start);
+                takes.Add(take);
+                lastEnd = start + PhraseLengths[take];
             }
-            float share = sounding / (float)samples;
-            Assert.That(share, Is.InRange(0.12f, 0.5f), "more silence than song");
-            Assert.That(starts, Is.GreaterThan(60));
-            Assert.That(gaps.Count, Is.GreaterThan(10), "the silences are uneven");
+            double mean = (starts[starts.Count - 1] - starts[0]) / (starts.Count - 1);
+            Debug.Log($"[Outdoor test] songbird phrases: {starts.Count} in an hour, one every {mean:F1} s on average, " +
+                      $"{longRests} longer rests over 20 s, {rests.Count} different rest lengths, takes used {new HashSet<int>(takes).Count}");
+            Assert.That(mean, Is.InRange(10.0, 15.0), "a phrase every 10-15 s on average on a fair morning");
+            Assert.That(longRests, Is.GreaterThan(0), "a longer rest now and then");
+            Assert.That(longRests, Is.LessThan(starts.Count / 4), "...but only now and then");
+            Assert.That(rests.Count, Is.GreaterThan(8), "the silences are uneven");
+            Assert.AreEqual(PhraseLengths.Length, new HashSet<int>(takes).Count, "every phrase is heard");
 
             int differ = 0;
             for (double t = 0; t < 600; t += 0.5)
-                if (OutdoorAudioLogic.PhraseAt(t, 7, s, out _, out _) != OutdoorAudioLogic.PhraseAt(t, 8, s, out _, out _)) differ++;
+                if (OutdoorAudioLogic.PhraseAt(t, 7, s, PhraseLengths, out _, out _, out _) !=
+                    OutdoorAudioLogic.PhraseAt(t, 8, s, PhraseLengths, out _, out _, out _)) differ++;
             Assert.That(differ, Is.GreaterThan(50), "another world, another schedule");
+            Assert.IsFalse(OutdoorAudioLogic.PhraseAt(5d, 7, s, new float[0], out _, out _, out _), "no phrases: silent");
         }
 
         // ---- the shipped tuning ----------------------------------------------------------------
@@ -287,8 +313,13 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual("surf_far", set.SurfFar.name);
             Assert.AreEqual("dock_lapping", set.DockLapping.name);
             Assert.AreEqual("creek", set.Creek.name);
-            Assert.AreEqual("songbirds", set.Songbirds.name);
             Assert.AreEqual("hens", set.Hens.name);
+            Assert.AreEqual(8, t.Songbirds.Phrases.Length, "eight songbird phrases");
+            for (int i = 0; i < t.Songbirds.Phrases.Length; i++)
+                Assert.AreEqual("songbird_" + (i + 1), t.Songbirds.Phrases[i].name);
+            Assert.That(t.PlaceEaseSeconds, Is.InRange(4.5f, 6f), "a place loop leaves over about 5 s");
+            Assert.That(t.For(PlaceLoop.DockLapping).Gain, Is.LessThan(t.For(PlaceLoop.RockWash).Gain * 0.7f),
+                        "the dock sits about 4 dB under the shore washes");
         }
     }
 }

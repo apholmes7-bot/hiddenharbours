@@ -51,7 +51,6 @@ MonoBehaviour:
   SurfFar: {fileID: 8300000, guid: ee7076500a9e4e03bafce067f7aa733f, type: 3}
   DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
   Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
-  Songbirds: {fileID: 8300000, guid: bbfb8e8b3b4a4dfd84744d0804493edf, type: 3}
   Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
   Songs: []
   SongGapSeconds: 4
@@ -254,6 +253,144 @@ MonoBehaviour:
     TalkDuckDb: -6
     TalkDuckAttackSeconds: 0.3
     TalkDuckReleaseSeconds: 1
+  Outdoor:
+    RingMetres:
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    - 30
+    - 40
+    - 55
+    - 70
+    Rays: 16
+    RockZones:
+    - shingle
+    - shelf
+    - talus
+    - ledge
+    - rockweed
+    - musselbed
+    - oysterreef
+    - irishmoss
+    CreekRingMetres:
+    - 0
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    CreekRays: 8
+    CreekMinDepthMetres: 0.02
+    CreekSlopeStepMetres: 2
+    CreekMinSlope: 0.004
+    MaxPlaceLoops: 2
+    PlaceEaseSeconds: 5
+    HoldBias: 1.25
+    UnderTellFloor: 0.4
+    UnderTellKnee: 0.3
+    Places:
+    - Kind: 0
+      Gain: 0.45
+      FullMetres: 5
+      EarshotMetres: 28
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 1
+      Gain: 0.4
+      FullMetres: 4
+      EarshotMetres: 24
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 2
+      Gain: 0.35
+      FullMetres: 30
+      EarshotMetres: 75
+      CloseOutMetres: 6
+      CloseInMetres: 18
+      SeaFollow: 1
+      CalmLevel: 0.06
+      FullAtSeaState: 0.55
+      RoughGiveWay: 0.6
+    - Kind: 3
+      Gain: 0.25
+      FullMetres: 3
+      EarshotMetres: 16
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0.6
+      CalmLevel: 0.45
+      FullAtSeaState: 0.4
+      RoughGiveWay: 0.5
+    - Kind: 4
+      Gain: 0.35
+      FullMetres: 3
+      EarshotMetres: 18
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 5
+      Gain: 0.3
+      FullMetres: 4
+      EarshotMetres: 26
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    Songbirds:
+      Gain: 0.3
+      FullAfterSunriseHours: 0.5
+      GoesBeforeSunsetHours: 0.5
+      RampHours: 0.75
+      RainQuietFrom: 0.03
+      RainSilentAt: 0.25
+      WindQuietFromMs: 6
+      WindSilentMs: 10
+      SilentNearWaterMetres: 12
+      FullFromWaterMetres: 35
+      GullGiveWay: 0.8
+      GullKnee: 3
+      Phrases:
+      - {fileID: 8300000, guid: e379f3d1b5cc425581309ea31c187742, type: 3}
+      - {fileID: 8300000, guid: b8c3891d5c0c4508bf6d25e1e9f7895b, type: 3}
+      - {fileID: 8300000, guid: 6a5344922086428d95554fb4468364b4, type: 3}
+      - {fileID: 8300000, guid: f41c48c336044433b75546f3432f74b8, type: 3}
+      - {fileID: 8300000, guid: 9077867c64874223b23c533831ae3825, type: 3}
+      - {fileID: 8300000, guid: 0559e70b575f4b49a2634e0ea4898852, type: 3}
+      - {fileID: 8300000, guid: b9ecd11e94824515b9e40bb10b44b858, type: 3}
+      - {fileID: 8300000, guid: 421b4136b92947b68612ead4d2bb6a8d, type: 3}
+      SlotSeconds: 12
+      PhraseChance: 0.88
+      MinGapSeconds: 6
+      FadeSeconds: 0.9
+      FollowSeconds: 3
+      Seed: 41
+    Sea:
+      FullMetres: 2
+      HalfMetresCalm: 12
+      HalfMetresRough: 26
+      Steepness: 3
+      FollowSeconds: 2
+      IndoorGain: 0.18
+      IndoorCutoffHz: 650
+      RoofSeconds: 0.8
+      BedGiveWayAtFullShore: 0.11
   OneShots:
     Seed: 61
     WorldVoices: 3
