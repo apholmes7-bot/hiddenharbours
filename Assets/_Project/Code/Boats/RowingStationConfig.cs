@@ -127,6 +127,12 @@ namespace HiddenHarbours.Boats
                  "only a dark loom showed; held here it rides the surface. The splash still reads the stroke's dip.")]
         public float BladeFloorMeters;
 
+        [Tooltip("The floor for a blade that is NOT rowing (trailing, or shipped at rest), metres over the " +
+                 "design waterline, in place of Blade Floor Meters when it is higher. A resting blade at the " +
+                 "rowing floor lost the shared depth test to a breeze sea and vanished into it (12-17 water " +
+                 "pass: lost at 0.2, its tip cut at 0.35, whole at 0.5 through a 0.36 breeze). 0 = the rowing floor.")]
+        [Min(0f)] public float IdleBladeFloorMeters;
+
         [Header("Easing the oars to rest")]
         [Tooltip("Seconds an oar takes to swing from where it was drawn into its trailing or resting pose when the " +
                  "rower stops (and from trailing on to rest). 0 = the old snap, a 148 degree swing in one frame. Only " +
@@ -164,6 +170,7 @@ namespace HiddenHarbours.Boats
             RockLevelling = 1f,
             RockLevelReachMeters = 1.45f,
             BladeFloorMeters = 0.2f,
+            IdleBladeFloorMeters = 0.5f,
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
         };

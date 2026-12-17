@@ -191,5 +191,19 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(to.SweepDegrees, DoryOarMeshLayer.Settled(from, to, 3f, 10f).SweepDegrees, 1e-5f);
         }
 
+        /// <summary>A resting or trailing blade is held higher than a rowing one, so a breeze sea does not
+        /// swallow it; a rowing blade keeps the floor it always had, and an idle floor under the rowing
+        /// floor never lowers a blade.</summary>
+        [Test]
+        public void AnIdleBlade_IsHeldAtTheIdleFloor_ARowingOneAtTheRowingFloor()
+        {
+            RowingStationConfig station = RowingStationConfig.Default;
+            Assert.Greater(station.IdleBladeFloorMeters, station.BladeFloorMeters);
+            Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(true, in station), 1e-6f);
+            Assert.AreEqual(station.IdleBladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
+            station.IdleBladeFloorMeters = 0f;
+            Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
+        }
+
     }
 }

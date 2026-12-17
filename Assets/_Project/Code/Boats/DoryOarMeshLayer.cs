@@ -470,15 +470,23 @@ namespace HiddenHarbours.Boats
             bool level = _hasStation && !OarsStowed;
             DrawnPortPose = level ? DoryOarMeshPose.Levelled(PortSide, PortPose, _portLock, roll,
                                         _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                        _station.BladeFloorMeters) : PortPose;
+                                        BladeFloorFor(PortStroking, in _station)) : PortPose;
             DrawnStarboardPose = level ? DoryOarMeshPose.Levelled(StarboardSide, StarboardPose, _starLock, roll,
                                              _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                             _station.BladeFloorMeters) : StarboardPose;
+                                             BladeFloorFor(StarboardStroking, in _station)) : StarboardPose;
             _port.LocalRotation = DoryOarMeshPose.Rotation(PortSide, DrawnPortPose);
             _star.LocalRotation = DoryOarMeshPose.Rotation(StarboardSide, DrawnStarboardPose);
             _port.FitmentOffsetMeters = _portShift;
             _star.FitmentOffsetMeters = _starShift;
         }
+
+        /// <summary>
+        /// The floor a blade is held over (metres above the design waterline): the rowing floor while it
+        /// rows, and the higher idle floor while it trails or rests, so a resting blade stays in sight
+        /// where a sea lifts round her (it is depth-tested against the drawn sea).
+        /// </summary>
+        public static float BladeFloorFor(bool stroking, in RowingStationConfig station)
+            => stroking ? station.BladeFloorMeters : Mathf.Max(station.BladeFloorMeters, station.IdleBladeFloorMeters);
 
         /// <summary>One oar's swing into a pose it was not drawn in last frame.</summary>
         private struct OarSettle
