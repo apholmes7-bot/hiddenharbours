@@ -345,6 +345,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // too LOW, so it reads the worst clock frame; the re-orientation claim is broken by a floor
             // sampled too HIGH, so it reads the typical one.
             _sea.SetFloat("_DriftLineStrength", 0.6f);
+            // The drift line pieces (Water.mat carries them on) cut the lanes into short pieces, which hides most
+            // of a re-orientation on this small quad. They have their own pins in OpenSeaSecondPassTests; here the
+            // lanes are drawn whole.
+            _sea.SetVector("_DriftLineBreak", new Vector4(0f, 1f, 0.6f, 0f));
             Color32[] shipped = Shoot("1-dialled-in-defaults");
             int[] floorSamples = SampleTemporalFloor(out Color32[] again);
             int floorTypical = Median(floorSamples);

@@ -127,5 +127,25 @@ namespace HiddenHarbours.Art
         {
             return v.sqrMagnitude > 1e-8f ? v.normalized : fallback;
         }
+
+        /// <summary>The pieces' taper in noise units (the shader's <c>DRIFT_BREAK_TAPER</c>): soft, so a cut through a
+        /// broad lane is a fading end, never a hard stair-stepped block.</summary>
+        public const float BreakTaper = 0.25f;
+
+        /// <summary>The pieces' noise cell across the lanes against the piece length (<c>DRIFT_BREAK_ACROSS</c>).</summary>
+        public const float BreakAcross = 2f;
+
+        /// <summary>
+        /// Twin of the drift lines' pieces (<c>_DriftLineBreak</c>): the share of a lane kept where the piece noise
+        /// read along it is <paramref name="noise01"/>. Gone under <paramref name="cut"/>, whole past
+        /// <paramref name="cut"/> + <see cref="BreakTaper"/>; <paramref name="share"/> 0 is exactly 1, the whole
+        /// lane. A lane is the zero contour of |g1 − g2|, and contours close: whole, stretched along the flow, they
+        /// drew long smooth loops (the open-sea audit's "tube lights").
+        /// </summary>
+        public static float Piece01(float noise01, float cut, float share)
+        {
+            float t = Mathf.Clamp01((noise01 - cut) / BreakTaper);
+            return Mathf.Lerp(1f, t * t * (3f - 2f * t), Mathf.Clamp01(share));
+        }
     }
 }

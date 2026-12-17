@@ -1006,6 +1006,9 @@ Shader "HiddenHarbours/Water"
         _DriftLineStrength   ("Drift line strength (0 = off / today)", Range(0,1)) = 0.0
         _DriftLineSpeed      ("Drift line downstream speed (x _Flow)", Float) = 0.5
         _DriftLineStretch    ("Drift line along-flow stretch (thin lanes)", Float) = 5.0
+        // Broken drift lines: x share (0 = the whole lanes, exact), y piece length (m along the lane), z the
+        // share of the lane cut away (noise level under which it is gone). Whole lanes close into long loops.
+        _DriftLineBreak      ("Drift line pieces (x share, y piece length m, z cut level)", Vector) = (0, 2, 0.5, 0)
         _DriftLineScale      ("Drift line scale (lanes/unit)", Float) = 0.3
         // ---- the Arc C UPGRADE: the lines join the SHARED drift + the SHARED field ------------------
         // Three knobs, each defaulting to the SHIPPED behaviour bit-for-bit. Twin: WaterDriftLines.
@@ -2169,6 +2172,7 @@ Shader "HiddenHarbours/Water"
                 float  _DriftLineStrength;
                 float  _DriftLineSpeed;
                 float  _DriftLineStretch;
+                float4 _DriftLineBreak;
                 float  _DriftLineScale;
                 float  _DriftLineFoamDrift;
                 float  _DriftLineConvergence;
@@ -6496,6 +6500,12 @@ Shader "HiddenHarbours/Water"
             //   * DEPTH: fade out at the very shore (dt) so the lines live on open, navigable water, not the wet
             //     foam edge. All coords Pixelized (pixel-art faithful); noise is the shader's own ValueNoise
             //     (deterministic — no new RNG). Returns the additive RGB (faint, tinted toward the foam colour).
+            // the pieces' taper (noise units: soft, so a cut through a broad lane is a fading end, never a hard
+            // stair-stepped block), their across scale against the piece length (coarse, for the same reason) and
+            // the noise seed (twin: WaterDriftLines)
+            #define DRIFT_BREAK_TAPER 0.25
+            #define DRIFT_BREAK_ACROSS 2.0
+            #define DRIFT_BREAK_SEED float2(23.9, 61.3)
             float3 DriftLines(float2 worldXY, float dt, float depth, float t, float waveFreqScale,
                               FetchFactors waveFetchFactors)
             {
@@ -6576,6 +6586,22 @@ Shader "HiddenHarbours/Water"
                     float dHxy = ((dspx.y - dsmx.y) + (dspy.x - dsmy.x)) / (4.0 * de);
                     float conv = ConvergenceGate(dHxx, dHyy, dHxy, _FoamConvergencePinch);
                     lanes *= lerp(1.0, conv, saturate(_DriftLineConvergence));
+                }
+
+                // (4b') BROKEN INTO PIECES (_DriftLineBreak; twin: WaterDriftLines.Piece01): a lane is the zero
+                // contour of |g1 - g2|, and contours close, so stretched along the flow they drew long smooth
+                // loops, the "tube lights" of the open-sea audit. A slow noise read along the lane's own length
+                // (y metres a piece) cuts it where it falls under z, tapering over DRIFT_BREAK_TAPER, and its
+                // across term moves the cuts slowly from lane to lane. x = 0 skips this, bit-exact.
+                [branch] if (_DriftLineBreak.x > 0.0)
+                {
+                    float metre = max(_DriftLineScale, 1e-4);
+                    float pieceLen = max(_DriftLineBreak.y, 1e-3);
+                    float2 pieceUV = float2(along * stretch / (metre * pieceLen),
+                                            across / (metre * pieceLen * DRIFT_BREAK_ACROSS)) + DRIFT_BREAK_SEED;
+                    float piece = smoothstep(_DriftLineBreak.z, _DriftLineBreak.z + DRIFT_BREAK_TAPER,
+                                             ValueNoise(PixelizeGrid(pieceUV, _DriftLineGrid)));
+                    lanes *= lerp(1.0, piece, saturate(_DriftLineBreak.x));
                 }
 
                 // (4c) the lanes in flat tones on the art grid (_DriftLineTones; 0 = the smooth lanes, bit for bit).

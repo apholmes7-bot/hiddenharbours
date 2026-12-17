@@ -103,6 +103,35 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}", Mat());
         }
 
+        // [drift] ---- broken drift lines -----------------------------------------------------------------------
+
+        [Test]
+        public void DriftLinePieces_ShareZero_IsTheWholeLane()
+        {
+            Assert.AreEqual(1f, WaterDriftLines.Piece01(0f, 0.5f, 0f), 0f);
+        }
+
+        [Test]
+        public void DriftLinePieces_AreCutAndTaper()
+        {
+            Assert.AreEqual(0f, WaterDriftLines.Piece01(0.45f, 0.5f, 1f), 1e-6f, "under the cut: gone");
+            Assert.AreEqual(1f, WaterDriftLines.Piece01(0.5f + WaterDriftLines.BreakTaper, 0.5f, 1f), 1e-6f);
+            float mid = WaterDriftLines.Piece01(0.5f + WaterDriftLines.BreakTaper * 0.5f, 0.5f, 1f);
+            Assert.That(mid, Is.GreaterThan(0.2f).And.LessThan(0.8f), "a tapering end, not a hard block");
+        }
+
+        [Test]
+        public void DriftLinePieces_TheShaderAndMaterialMirrorTheTwin()
+        {
+            string src = Shader();
+            StringAssert.Contains("#define DRIFT_BREAK_TAPER 0.25", src);
+            StringAssert.Contains("#define DRIFT_BREAK_ACROSS 2.0", src);
+            StringAssert.Contains("lanes *= lerp(1.0, piece, saturate(_DriftLineBreak.x));", src);
+            StringAssert.Contains("- _DriftLineBreak: {r: 1, g: 1, b: 0.6, a: 0}", Mat());
+            // dimmed with the pieces: a whole lit piece at 0.35 still read as a tube light (k25/k26 A/B)
+            StringAssert.Contains("- _DriftLineStrength: 0.2\n", Mat());
+        }
+
         // [end]
     }
 }
