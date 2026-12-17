@@ -435371,7 +435371,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineLanes
   _nodePositions:
   - {x: -148.4, y: 232.36467}
-  - {x: -138.4, y: 232.36467}
+  - {x: -138.4, y: 230.4363}
   _nodeParents: ffffffff00000000
   _nodeNames:
   - boat_gear_doorstep
@@ -435400,7 +435400,7 @@ MonoBehaviour:
     LaneNodeName: boat_gear_doorstep
     Why: behind the NmcBoatGearWholesaler counter, facing the door
   - Id: station.nine_mile_creek.boat_gear_keeper_home
-    Position: {x: -136.4, y: 232.36467}
+    Position: {x: -136.4, y: 230.4363}
     StandHeadingDegrees: 180
     Interior: {fileID: 0}
     OutOfSight: 1
