@@ -294,9 +294,13 @@ namespace HiddenHarbours.Tests.RigBaking
                 int[] t = mesh.triangles;
                 var seen = new Dictionary<string, Vector3>();
                 int twins = 0;
-                for (int i = 0; i + 2 < t.Length; i += 3)
+                // The rig's panels are quads, two triangles each, and a reversed twin is cut along the
+                // OTHER diagonal: so the twins are matched by the quad's four corners, not per triangle.
+                for (int i = 0; i + 5 < t.Length; i += 6)
                 {
-                    var keys = new[] { Key(v[t[i]]), Key(v[t[i + 1]]), Key(v[t[i + 2]]) };
+                    var corners = new HashSet<string>();
+                    for (int k = 0; k < 6; k++) corners.Add(Key(v[t[i + k]]));
+                    var keys = new List<string>(corners).ToArray();
                     Array.Sort(keys, StringComparer.Ordinal);
                     string key = string.Join("|", keys);
                     Vector3 normal = n != null && n.Length == v.Length
