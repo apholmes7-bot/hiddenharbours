@@ -145,6 +145,69 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        /// <summary>
+        /// Two listeners heard one call as a piercing double squeal on the beach (gull_call_5): it is 6 dB down, and
+        /// the calls are levelled by how loud the ear hears them (the loudest 400 ms, K-weighted, as momentary LUFS are
+        /// measured), not by plain rms, so none stands out. The squeal stays under the rest rather than back up to them.
+        /// </summary>
+        [Test]
+        public void TheGullCalls_SitTogetherByEar_AndTheSquealIsUnderTheRest()
+        {
+            var levels = new List<(string Name, double Lufs)>();
+            foreach (var (name, clip) in GullCalls())
+            {
+                Assert.IsNotNull(clip, name);
+                if (clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();
+                var d = new float[clip.samples];
+                Assert.IsTrue(clip.GetData(d, 0), name);
+                levels.Add((Path.GetFileName(AssetDatabase.GetAssetPath(clip)), MomentaryMaxLufs(d, clip.frequency)));
+            }
+            int squeal = levels.FindIndex(l => l.Name == "gull_call_5.ogg");
+            Assert.GreaterOrEqual(squeal, 0, "the squealing call is still one of the calls");
+            var rest = levels.Where((l, i) => i != squeal).Select(l => l.Lufs).OrderBy(v => v).ToList();
+            double median = rest[rest.Count / 2];
+            Debug.Log("[Audio test] gull calls, momentary LUFS: " + string.Join(", ", levels.Select(l => $"{l.Name} {l.Lufs:F1}")));
+            foreach (var (name, lufs) in levels)
+                Assert.That(lufs, Is.LessThanOrEqualTo(median + 1.0), name + " stands out above the others by ear");
+            foreach (double v in rest) Assert.That(v, Is.GreaterThanOrEqualTo(median - 1.0), "the calls sit together");
+            Assert.That(levels[squeal].Lufs, Is.LessThanOrEqualTo(median - 1.0), "the squeal is under the rest");
+        }
+
+        /// <summary>The loudest 400 ms of <paramref name="x"/>, K-weighted (BS.1770's two stages), as LUFS.</summary>
+        private static double MomentaryMaxLufs(float[] x, int rate)
+        {
+            // Stage 1: the head's high shelf (+4 dB above about 1.7 kHz); stage 2: the 38 Hz high-pass.
+            double w = 2 * Math.PI * 1681.9744509555319 / rate, A = Math.Pow(10, 3.99984385397 / 40), q = 0.7071752369554193;
+            double al = Math.Sin(w) / (2 * q), c = Math.Cos(w), sa = 2 * Math.Sqrt(A) * al;
+            double[] b1 = { A * ((A + 1) + (A - 1) * c + sa), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sa) };
+            double[] a1 = { (A + 1) - (A - 1) * c + sa, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sa };
+            double w2 = 2 * Math.PI * 38.13547087602444 / rate, al2 = Math.Sin(w2) / (2 * 0.5003270373238773), c2 = Math.Cos(w2);
+            double[] b2 = { (1 + c2) / 2, -(1 + c2), (1 + c2) / 2 };
+            double[] a2 = { 1 + al2, -2 * c2, 1 - al2 };
+            double[] y = Biquad(Biquad(x.Select(v => (double)v).ToArray(), b1, a1), b2, a2);
+            int win = (int)(0.4 * rate);
+            double sum = 0, best = 0;
+            for (int i = 0; i < y.Length; i++)
+            {
+                sum += y[i] * y[i];
+                if (i >= win) sum -= y[i - win] * y[i - win];
+                best = Math.Max(best, sum);
+            }
+            return -0.691 + 10 * Math.Log10(Math.Max(1e-20, best / win));
+        }
+
+        private static double[] Biquad(double[] x, double[] b, double[] a)
+        {
+            var y = new double[x.Length];
+            double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+            for (int i = 0; i < x.Length; i++)
+            {
+                double v = (b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2) / a[0];
+                x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v;
+            }
+            return y;
+        }
+
         private static List<(string Name, AudioClip Clip)> SongbirdPhrases()
         {
             var set = LoadSet();

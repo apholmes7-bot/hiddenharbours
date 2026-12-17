@@ -192,7 +192,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 40fca9bad8634cfa8af27abb75bf6505, type: 3}
       - {fileID: 8300000, guid: e53651168fd241698eae445baac5bcdc, type: 3}
       - {fileID: 8300000, guid: 1e98bddc0c764ef79561ac994f4c6a6d, type: 3}
-      Gain: 0.358
+      Gain: 0.226
     - Surface: shingle
       Steps:
       - {fileID: 8300000, guid: c34a5b113e5943e98ecd878ad3e9d95b, type: 3}
@@ -224,7 +224,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 1c5e4231e4c74328a893b12df0d44026, type: 3}
       - {fileID: 8300000, guid: 81a4735d5abb4c93bc8807cc3b7773fe, type: 3}
       - {fileID: 8300000, guid: db2b502d9ce349518e980010d33c6603, type: 3}
-      Gain: 1.414
+      Gain: 1.123
     - Surface: snow
       Steps:
       - {fileID: 8300000, guid: 7d1eda00368241c5b8e50b5974f824f8, type: 3}
@@ -385,9 +385,12 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 0559e70b575f4b49a2634e0ea4898852, type: 3}
       - {fileID: 8300000, guid: b9ecd11e94824515b9e40bb10b44b858, type: 3}
       - {fileID: 8300000, guid: 421b4136b92947b68612ead4d2bb6a8d, type: 3}
-      SlotSeconds: 12
-      PhraseChance: 0.88
-      MinGapSeconds: 6
+      GapMinSeconds: 6
+      GapMaxSeconds: 30
+      GapSkew: 3
+      NeighbourApart: 0.25
+      MinSilenceSeconds: 1.5
+      PatternLength: 64
       FadeSeconds: 0.9
       FollowSeconds: 3
       Seed: 41
@@ -414,7 +417,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: 0fd942cea946451483b5288e76f7f0ca, type: 3}
-      Gain: 0.331
+      Gain: 0.263
       PitchJitter: 0.03
       GainJitter: 0.08
       DelaySeconds: 0
@@ -654,8 +657,11 @@ MonoBehaviour:
       - barPour
       - barPullPint
       ContactFrame: 1
+      FirstContactOnly: 1
       Takes:
       - {fileID: 8300000, guid: 04906d41e05348f5917b7212ac078313, type: 3}
+      - {fileID: 8300000, guid: f4fe11e0d128459c8b0fa82fcec275b2, type: 3}
+      - {fileID: 8300000, guid: 558c7b5f27bd480c87fec78e8d4f0a13, type: 3}
       Gain: 0.17
       PitchJitter: 0.03
       GainJitter: 0.08

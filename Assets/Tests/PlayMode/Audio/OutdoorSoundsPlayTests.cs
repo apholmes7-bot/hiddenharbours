@@ -311,7 +311,7 @@ namespace HiddenHarbours.Tests.Audio
 
             // Two phrases in turn, the clock set just inside each: each plays once, and they are not the same take.
             int[] heard = new int[2];
-            double at = 3000d + 2d * s.SlotSeconds;   // past any phrase the held clock already started
+            double at = 3000d + 2d * s.GapMaxSeconds;   // past any phrase the held clock already started
             for (int k = 0; k < 2; k++)
             {
                 long slot; int take; double start;
