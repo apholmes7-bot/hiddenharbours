@@ -212,7 +212,6 @@ MonoBehaviour:
     - Surface: shallow_water
       Steps:
       - {fileID: 8300000, guid: 60fc742b2ee149f09e9ae5b73add3e55, type: 3}
-      - {fileID: 8300000, guid: cd3a47380b6648468175a657b94d01fa, type: 3}
       - {fileID: 8300000, guid: 35a66e5c56344bc3a8f40da7155bc84a, type: 3}
       - {fileID: 8300000, guid: 63e66f7bff7648c1b44dbcb9b83a930e, type: 3}
       Gain: 0.606
@@ -354,7 +353,7 @@ MonoBehaviour:
       FullAtSeaState: 0.45
       RoughGiveWay: 0.7
     - Kind: 5
-      Gain: 0.3
+      Gain: 0.533
       FullMetres: 4
       EarshotMetres: 26
       CloseOutMetres: 0
@@ -662,7 +661,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 04906d41e05348f5917b7212ac078313, type: 3}
       - {fileID: 8300000, guid: f4fe11e0d128459c8b0fa82fcec275b2, type: 3}
       - {fileID: 8300000, guid: 558c7b5f27bd480c87fec78e8d4f0a13, type: 3}
-      Gain: 0.17
+      Gain: 0.12
       PitchJitter: 0.03
       GainJitter: 0.08
       DelaySeconds: 0

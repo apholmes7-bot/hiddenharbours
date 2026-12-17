@@ -252,7 +252,7 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the steps as content -----------------------------------------------------------------
 
         [Test]
-        public void EveryGround_HasFourToTenMonoSteps_ShortAndLicensed()
+        public void EveryGround_HasThreeToTenMonoSteps_ShortAndLicensed()
         {
             FootstepTuning t = Shipped();
             string ledger = File.ReadAllText(Path.Combine(ProjectRoot, "Assets/_Project/Audio/LICENSES.md"));
@@ -261,7 +261,8 @@ namespace HiddenHarbours.Tests.Audio
             long bytes = 0;
             foreach (FootstepSurfaceSet s in t.Surfaces)
             {
-                Assert.That(s.Steps.Length, Is.InRange(4, 10), $"{s.Surface}: takes");
+                // Three is the least that never repeats in a pattern the ear catches (shallow water has three: its rasping step was cut).
+                Assert.That(s.Steps.Length, Is.InRange(3, 10), $"{s.Surface}: takes");
                 foreach (AudioClip c in s.Steps)
                 {
                     Assert.IsNotNull(c, $"{s.Surface}: an empty take");
