@@ -29,6 +29,9 @@ namespace HiddenHarbours.World
         [SerializeField] private GameObject[] _flatLit = new GameObject[0];
         [Tooltip("The tavern's shell, whose emitter sheet lights the windows outside: the ground floor's with the lamps, the flat's with the flat.")]
         [SerializeField] private SpriteRenderer _shell;
+        [Tooltip("Pictures drawn over the shell that carry its emitter sheet's sources too (the front door swung open, " +
+                 "its doorway the hall's light): their glass and doorways glow with the same storeys as the shell's.")]
+        [SerializeField] private SpriteRenderer[] _glowsWithShell = new SpriteRenderer[0];
         private MaterialPropertyBlock _block;
 
         private float _sinceCheck;
@@ -52,6 +55,9 @@ namespace HiddenHarbours.World
 
         /// <summary>The shell whose windows these lamps light.</summary>
         public SpriteRenderer Shell => _shell;
+
+        /// <summary>The pictures over the shell whose glow follows the shell's (the open front door).</summary>
+        public SpriteRenderer[] GlowsWithShell => _glowsWithShell;
 
         // ---- IMusicVenue: the barroom's evening music is on while the lamps are lit ----------------
         // The Audio module plays it (a music Def names this tavern's id) and never names this class.
@@ -110,6 +116,9 @@ namespace HiddenHarbours.World
             EmitterSourceGains.ForStoreys(_shown == 1 ? 1f : 0f, _flatShown == 1 ? 1f : 0f,
                                           out Vector4 low, out Vector4 high);
             EmitterSourceGains.Apply(_shell, _block, low, high);
+            if (_glowsWithShell == null) return;
+            for (int i = 0; i < _glowsWithShell.Length; i++)
+                if (_glowsWithShell[i] != null) EmitterSourceGains.Apply(_glowsWithShell[i], _block, low, high);
         }
 
         private static void Switch(GameObject[] objects, bool on)

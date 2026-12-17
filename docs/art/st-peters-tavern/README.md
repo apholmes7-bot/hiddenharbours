@@ -72,6 +72,24 @@ python3 docs/art/st-peters-tavern/make_contact_sheet.py
 
 Node 16 or later and Python 3 with Pillow. No Unity, no dependencies to install.
 
+### The front door swung open
+
+```bash
+node docs/art/st-peters-tavern/bake_tavern_door.mjs           # writes the strip
+node docs/art/st-peters-tavern/bake_tavern_door.mjs --check   # proves, writes nothing
+```
+
+The house rig draws its own front door open (`houseIsoRig.js`, `openDoor`, asked for with the live look's
+`doorOpen`, 0 shut to 1 open; shut, the rig draws exactly what it always drew). The bake first re-bakes the shell's
+exterior cell (cell 2) shut and stops unless all four channels are byte for byte the committed sheets; then bakes the
+door at 25, 50, 75 and 100 percent open and cuts every frame to the one rectangle the open door changes (34 x 48 px
+at 235, 428 of the cell; fully opaque, so it covers the shut door it lies over). Out: `TavernDoor_Leaf.png` and its
+`_mask`, `_normal`, `_emit` channels, four frames in a row, and `TavernDoor_Leaf.json` (frame size, the pivot that
+lands each frame on the shell's door, the openness of each). The doorway behind the leaf is the hall's dark, its emitter
+the hall's light source, so it is dark by day and warm when the tavern's lamps light the ground floor. In the editor,
+`Hidden Harbours/World/St Peters Tavern/Front Door (dry run)` then `(apply)` (`StPetersTavernDoor`) imports the strip
+and stands it on the tavern prefab.
+
 ## Reused instead of redrawn
 
 Every furniture and room-kit piece was checked first (`docs/art/home-furniture-audit.md`, `Interiors.json`, the prop

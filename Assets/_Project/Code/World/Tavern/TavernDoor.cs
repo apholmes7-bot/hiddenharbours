@@ -14,7 +14,7 @@ namespace HiddenHarbours.World
     /// (rule 5).</para>
     /// </summary>
     [RequireComponent(typeof(BuildingInterior))]
-    public sealed class TavernDoor : MonoBehaviour
+    public sealed class TavernDoor : MonoBehaviour, IDoorHours
     {
         /// <summary>The name of the child that carries the doorway collider.</summary>
         public const string PlugChildName = "DoorClosed";
@@ -30,6 +30,12 @@ namespace HiddenHarbours.World
 
         /// <summary>True while the door is shut (the doorway collider is on).</summary>
         public bool IsShut => _plug != null && _plug.enabled;
+
+        private bool _closedHours;
+
+        /// <summary>The tavern's hours, for its door leaf (<see cref="DoorLeaf"/>): the player outside is let in
+        /// only while it is open, as of the last look at the clock.</summary>
+        public bool LetsInFromOutside => !_closedHours;
 
         /// <summary>Points this door at its tavern. For the prefab builder and tests.</summary>
         public void Configure(TavernDef def) => _def = def;
@@ -64,6 +70,7 @@ namespace HiddenHarbours.World
         {
             EnsurePlug();
             bool closed = _def != null && !_def.IsOpenAt(hourOfDay);
+            _closedHours = closed;
             bool shut = closed && !_building.IsInside;
             if (_plug.enabled != shut) _plug.enabled = shut;
             return shut;
