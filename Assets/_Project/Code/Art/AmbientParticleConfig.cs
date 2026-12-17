@@ -64,7 +64,7 @@ namespace HiddenHarbours.Art
             AreaHalfSize      = new Vector2(16f, 10f),
             BaselineIntensity = 0.18f,
             FogWeight         = 0.9f,
-            SeaStateWeight    = 0.25f,   // was 0.6: a clear moderate blow laid a dozen pale discs over the open sea
+            SeaStateWeight    = 0.1f,    // was 0.6: a clear moderate blow laid a dozen pale discs over the open sea
             WindResponse      = 1.6f,
             BaseDrift         = new Vector2(0.05f, 0.02f),
             Lifetime          = 7f,
@@ -72,7 +72,7 @@ namespace HiddenHarbours.Art
             FadeOut           = 0.45f,
             Size              = 3.2f,
             SizeJitter        = 0.4f,
-            Stretch           = 3f,
+            Stretch           = 5f,
             Color             = new Color(0.86f, 0.92f, 0.97f, 1f),
             MaxAlpha          = 0.22f,
             ShoreFadeMetres   = 0.5f,
