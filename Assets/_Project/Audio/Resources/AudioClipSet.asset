@@ -162,10 +162,6 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 8b5ef65c512f4bf3b41e410d0490d934, type: 3}
       - {fileID: 8300000, guid: 4646fc0dc0304af8b4fad451871895eb, type: 3}
       - {fileID: 8300000, guid: 68bde2474ddd41cea1b45b08217f0387, type: 3}
-      - {fileID: 8300000, guid: a7e4915163f4463aa15b6684fbda519e, type: 3}
-      - {fileID: 8300000, guid: 6126cf725f7c432e8e3c9b1b11af1cb4, type: 3}
-      - {fileID: 8300000, guid: bf94b2332c36449fae121fa1f68c5bec, type: 3}
-      - {fileID: 8300000, guid: 5018d240b5cf46a5a4aabc30e1427396, type: 3}
       Gain: 1.23
     - Surface: gravel
       Steps:
@@ -623,6 +619,7 @@ MonoBehaviour:
       Takes:
       - {fileID: 8300000, guid: 21a247a9cccb4237805af8a220ee680b, type: 3}
       - {fileID: 8300000, guid: 0d7e4e587e884ac999dbb87634a1039a, type: 3}
+      - {fileID: 8300000, guid: 534e313a98f843beac0f5afc5bbf9908, type: 3}
       Gain: 0.112
       PitchJitter: 0.05
       GainJitter: 0.12
