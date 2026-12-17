@@ -474,26 +474,47 @@ namespace HiddenHarbours.Boats
             float roll = DrawnRollDegrees();
             bool level = _hasStation && !OarsStowed;
             // How far each oar is into its rest (0 rowing, 1 at rest, eased through the swing): the idle
-            // floor and the idle depth pull come in with it, so nothing about the blade jumps at the stop.
+            // floor comes in with it, so nothing about the blade jumps at the stop.
             float portIdle = level ? IdleWeight(PortStroking, _portSettle.Easing, _portSettle.Elapsed,
                                                 _station.OarSettleSeconds, _portSettle.IdleFrom) : 0f;
             float starIdle = level ? IdleWeight(StarboardStroking, _starSettle.Easing, _starSettle.Elapsed,
                                                 _station.OarSettleSeconds, _starSettle.IdleFrom) : 0f;
             _portSettle.Idle = portIdle;
             _starSettle.Idle = starIdle;
+            // A SHIPPED oar lies in its tholes along the gunwale and rocks with her: the levelling (and the
+            // floor it carries) fades out as it comes into rest, so its loom stays seated on the rail through
+            // the whole rocking cycle instead of being held level over the water above it.
+            float portSeat = level ? SeatWeight(portColumn, _portSettle.Easing, _portSettle.Elapsed, in _station) : 0f;
+            float starSeat = level ? SeatWeight(starColumn, _starSettle.Easing, _starSettle.Elapsed, in _station) : 0f;
             DrawnPortPose = level ? DoryOarMeshPose.Levelled(PortSide, PortPose, _portLock, roll,
-                                        _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                        BladeFloorAt(portIdle, in _station)) : PortPose;
+                                        _station.RockLevelReachMeters, _station.RockLevelling * (1f - portSeat),
+                                        _waterlineZ, BladeFloorAt(portIdle, in _station)) : PortPose;
             DrawnStarboardPose = level ? DoryOarMeshPose.Levelled(StarboardSide, StarboardPose, _starLock, roll,
-                                             _station.RockLevelReachMeters, _station.RockLevelling, _waterlineZ,
-                                             BladeFloorAt(starIdle, in _station)) : StarboardPose;
+                                             _station.RockLevelReachMeters, _station.RockLevelling * (1f - starSeat),
+                                             _waterlineZ, BladeFloorAt(starIdle, in _station)) : StarboardPose;
             _port.LocalRotation = DoryOarMeshPose.Rotation(PortSide, DrawnPortPose);
             _star.LocalRotation = DoryOarMeshPose.Rotation(StarboardSide, DrawnStarboardPose);
-            // The depth pull moves the fitting along the camera's axis only: its depth, nothing on screen.
-            // It is kept out of _portShift, so the hands' grips are where the oar is drawn, as before.
-            float pull = _hasStation ? _station.IdleOarDepthPullMeters : 0f;
-            _port.FitmentOffsetMeters = _portShift + TowardCamera(_port) * (pull * portIdle);
-            _star.FitmentOffsetMeters = _starShift + TowardCamera(_star) * (pull * starIdle);
+            _port.FitmentOffsetMeters = _portShift;
+            _star.FitmentOffsetMeters = _starShift;
+            // And the sea does not draw over an oar that is not rowing: it lies at its true height and depth,
+            // its hull still sorts against it, and its blade never sinks from view.
+            bool exempt = _hasStation && _station.IdleOarsAheadOfSea;
+            if (_port is ISeaCoverExemptFitting portFit) portFit.AheadOfSea = exempt && level && portIdle > 0f;
+            if (_star is ISeaCoverExemptFitting starFit) starFit.AheadOfSea = exempt && level && starIdle > 0f;
+        }
+
+        /// <summary>
+        /// How far an oar is seated in its tholes for <paramref name="column"/>: 0 unless it is shipped at
+        /// rest, 1 once it lies there, and through the swing into rest the same smoothstep the swing takes,
+        /// scaled by the station's <see cref="RowingStationConfig.RestSeatedWeight"/>.
+        /// </summary>
+        public static float SeatWeight(int column, bool easing, float elapsed, in RowingStationConfig station)
+        {
+            if (column != DoryOarMath.RestingColumn) return 0f;
+            float w = Mathf.Clamp01(station.RestSeatedWeight);
+            if (!easing || !(station.OarSettleSeconds > 0f)) return w;
+            float t = Mathf.Clamp01(elapsed / station.OarSettleSeconds);
+            return w * t * t * (3f - 2f * t);
         }
 
         /// <summary>True while the rower's hands are on the port oar: rowing, trailing, or swinging to rest.</summary>
@@ -567,7 +588,7 @@ namespace HiddenHarbours.Boats
             if (!s.Seen || column != s.Column)
             {
                 s.Easing = s.Seen && !IsStrokeColumn(column) && station.OarSettleSeconds > 0f;
-                // The swing brings the idle floor and pull in from wherever they stood: 0 leaving a stroke,
+                // The swing brings the idle floor in from wherever it stood: 0 leaving a stroke,
                 // already 1 going on from trailing to rest.
                 s.IdleFrom = s.Seen ? s.Idle : 1f;
                 s.From = s.Shown;

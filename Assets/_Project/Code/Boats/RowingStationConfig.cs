@@ -127,20 +127,22 @@ namespace HiddenHarbours.Boats
                  "only a dark loom showed; held here it rides the surface. The splash still reads the stroke's dip.")]
         public float BladeFloorMeters;
 
-        [Tooltip("The floor for a blade that is NOT rowing (trailing, or shipped at rest), metres over the " +
-                 "design waterline, in place of Blade Floor Meters when it is higher. A resting blade at the " +
-                 "rowing floor lost the shared depth test to a breeze sea and vanished into it (12-17 water " +
-                 "pass: lost at 0.2, its tip cut at 0.35, whole at 0.5 through a 0.36 breeze; 0.3 once Idle Oar Depth " +
-                 "Pull Meters gave back the rig's painter bias, so the far oar no longer tilts up over its lock). " +
-                 "0 = the rowing floor.")]
+        [Tooltip("The floor for a blade that is NOT rowing (trailing, or swinging in to rest), metres over the " +
+                 "design waterline, in place of Blade Floor Meters when it is higher. It goes with the levelling: " +
+                 "a shipped oar seated in its tholes (Rest Seated Weight) is not held over it. 0 = the rowing floor.")]
         [Min(0f)] public float IdleBladeFloorMeters;
 
-        [Tooltip("Metres an oar that is not rowing is drawn nearer the camera in the shared depth test, and in " +
-                 "nothing else (its place on screen does not move). The oar's baked faces carry the rig's own " +
-                 "painter bias (blade 0.2 m, loom 0.15 m further), which the sea's depth test reads as real depth " +
-                 "and so took a resting blade under a calm sea; this gives it back for a resting oar only, so the " +
-                 "blade can lie low over the water and still show. Eased in with the swing to rest. 0 = off.")]
-        [Min(0f)] public float IdleOarDepthPullMeters;
+        [Tooltip("How fully a SHIPPED oar lies in its tholes along the gunwale and rocks with her, instead of " +
+                 "being turned against her roll and held over the blade floor: 1 = its loom stays seated on the " +
+                 "rail through the whole rocking cycle (the 12-17 review: a levelled resting blade hung above the " +
+                 "forward oarlock); 0 = levelled and floored like a trailing oar. Eased in with the swing to rest.")]
+        [Range(0f, 1f)] public float RestSeatedWeight;
+
+        [Tooltip("On: an oar that is not rowing is drawn at its true place and depth and the sea's surface does " +
+                 "not draw over it, so a resting blade never sinks from view while the boat's own parts (an " +
+                 "oarlock pin in front of the loom) still sort against it by depth and its reflection is where it " +
+                 "really is. Off: the sea covers it like any other part of the boat.")]
+        public bool IdleOarsAheadOfSea;
 
         [Header("Easing the oars to rest")]
         [Tooltip("Seconds an oar takes to swing from where it was drawn into its trailing or resting pose when the " +
@@ -180,7 +182,8 @@ namespace HiddenHarbours.Boats
             RockLevelReachMeters = 1.45f,
             BladeFloorMeters = 0.2f,
             IdleBladeFloorMeters = 0.3f,
-            IdleOarDepthPullMeters = 0.3f,
+            RestSeatedWeight = 1f,
+            IdleOarsAheadOfSea = true,
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
         };

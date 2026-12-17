@@ -206,9 +206,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
         }
 
-        /// <summary>An oar comes into its rest as it swings: nothing of the idle floor or the idle depth pull
-        /// while it rows, all of it once it trails or rests, the swing's own smoothstep between, and a swing
-        /// that starts part way in starts from there (no jump back to the rowing floor).</summary>
+        /// <summary>An oar comes into its rest as it swings: nothing of the idle floor while it rows, all of
+        /// it once it trails or rests, the swing's own smoothstep between, and a swing that starts part way in
+        /// starts from there (no jump back to the rowing floor).</summary>
         [Test]
         public void AnOar_ComesIntoItsRest_WithTheSwing()
         {
@@ -225,7 +225,33 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0.5f * (station.BladeFloorMeters + station.IdleBladeFloorMeters), mid, 1e-6f);
             Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorAt(-1f, in station), 1e-6f);
             Assert.AreEqual(station.IdleBladeFloorMeters, DoryOarMeshLayer.BladeFloorAt(2f, in station), 1e-6f);
-            Assert.Greater(station.IdleOarDepthPullMeters, 0f, "the shipped station gives a resting oar its depth back");
+        }
+
+        /// <summary>A SHIPPED oar is seated in its tholes and rocks with her (the 12-17 third review: a levelled
+        /// resting blade hung above the forward oarlock): no seat while it rows or trails, all of it once it
+        /// lies at rest, the swing's smoothstep between, and the station's weight scales it.</summary>
+        [Test]
+        public void AShippedOar_IsSeatedInItsTholes_AsItComesToRest()
+        {
+            RowingStationConfig station = RowingStationConfig.Default;
+            Assert.AreEqual(1f, station.RestSeatedWeight, 1e-6f, "the shipped station seats a resting oar");
+            Assert.IsTrue(station.IdleOarsAheadOfSea, "the shipped station keeps a resting blade out of the sea's cover");
+            Assert.AreEqual(0f, DoryOarMeshLayer.SeatWeight(DoryOarMath.TrailingColumn, false, 0f, in station), 1e-6f);
+            Assert.AreEqual(0f, DoryOarMeshLayer.SeatWeight(0, false, 0f, in station), 1e-6f, "a rowing column is never seated");
+            Assert.AreEqual(1f, DoryOarMeshLayer.SeatWeight(DoryOarMath.RestingColumn, false, 0f, in station), 1e-6f);
+            Assert.AreEqual(0f, DoryOarMeshLayer.SeatWeight(DoryOarMath.RestingColumn, true, 0f, in station), 1e-6f);
+            Assert.AreEqual(0.5f, DoryOarMeshLayer.SeatWeight(DoryOarMath.RestingColumn, true,
+                                                               0.5f * station.OarSettleSeconds, in station), 1e-6f);
+            station.RestSeatedWeight = 0.25f;
+            Assert.AreEqual(0.25f, DoryOarMeshLayer.SeatWeight(DoryOarMath.RestingColumn, false, 0f, in station), 1e-6f);
+
+            // Seated, the drawn pose IS the rig's rest pose whatever the roll: it rocks with her.
+            DoryOarMeshPose.Pose rest = DoryOarMeshPose.Resting;
+            DoryOarMeshPose.Pose seated = DoryOarMeshPose.Levelled(DoryOarMeshLayer.PortSide, rest, new Vector3(-0.7f, 0f, 0.5f),
+                                                                   8f, station.RockLevelReachMeters, station.RockLevelling * 0f,
+                                                                   0f, station.IdleBladeFloorMeters);
+            Assert.AreEqual(rest.SweepDegrees, seated.SweepDegrees, 1e-5f);
+            Assert.AreEqual(rest.DipDegrees, seated.DipDegrees, 1e-5f);
         }
 
         /// <summary>The hands stay on an oar while it rows, trails and swings to rest, and let go once it
