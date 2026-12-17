@@ -247,3 +247,510 @@ MonoBehaviour:
     TalkDuckDb: -6
     TalkDuckAttackSeconds: 0.3
     TalkDuckReleaseSeconds: 1
+  OneShots:
+    Seed: 61
+    WorldVoices: 3
+    FlatVoices: 2
+    PanWidth: 0.5
+    Cues:
+    - Id: cue.door_shut_soft
+      Moment: 1
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 0fd942cea946451483b5288e76f7f0ca, type: 3}
+      Gain: 0.209
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.door_shut_far
+      Moment: 1
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: be27bc94f41f4d0fa40e89718579aee9, type: 3}
+      Gain: 0.095
+      PitchJitter: 0.04
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 8
+      EarshotMetres: 24
+      FromMetres: 8
+      InsideVenueId: 
+    - Id: cue.door_knock
+      Moment: 2
+      Keys:
+      - door.stp_ne_light_house
+      - door.stp_whelps_cottage
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8c66e4c26bfa426e9dc27ba792694f1d, type: 3}
+      Gain: 0.275
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.6
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 12
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.store_bell
+      Moment: 3
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 22ed0f46a671413fb1e1fd3d6c698b89, type: 3}
+      - {fileID: 8300000, guid: e3c08ec788a141f895440aac74a637d0, type: 3}
+      Gain: 0.06
+      PitchJitter: 0.02
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 4
+      EarshotMetres: 12
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.mug_down_seated
+      Moment: 5
+      Keys:
+      - drinkSeated
+      ContactFrame: 18
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.138
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_standing
+      Moment: 5
+      Keys:
+      - drinkStanding
+      ContactFrame: 18
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.138
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_bar
+      Moment: 5
+      Keys:
+      - barPutDownGlass
+      ContactFrame: 6
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.123
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_bar_cloth
+      Moment: 5
+      Keys:
+      - barPutDownGlassAndCloth
+      ContactFrame: 7
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.123
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_served
+      Moment: 5
+      Keys:
+      - barServe
+      ContactFrame: 5
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.138
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.jug_down
+      Moment: 5
+      Keys:
+      - barPutDownJug
+      ContactFrame: 7
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.123
+      PitchJitter: 0.05
+      GainJitter: 0.1
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.toast_clink
+      Moment: 5
+      Keys:
+      - toast
+      ContactFrame: 9
+      Takes:
+      - {fileID: 8300000, guid: 21a247a9cccb4237805af8a220ee680b, type: 3}
+      - {fileID: 8300000, guid: 0d7e4e587e884ac999dbb87634a1039a, type: 3}
+      Gain: 0.112
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.keeper_pour
+      Moment: 5
+      Keys:
+      - barPour
+      - barPullPint
+      ContactFrame: 1
+      Takes:
+      - {fileID: 8300000, guid: 04906d41e05348f5917b7212ac078313, type: 3}
+      Gain: 0.17
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 1.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.till_register
+      Moment: 4
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: b8d487f6480544e89c3557e9f621f198, type: 3}
+      Gain: 0.168
+      PitchJitter: 0.02
+      GainJitter: 0.05
+      DelaySeconds: 0.3
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.till_coins
+      Moment: 4
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 56135e597fad4fce9a6e436a6df404d0, type: 3}
+      Gain: 0.141
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 1.3
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.cupboard
+      Moment: 8
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 9e6dcd912e2a440b951437a0ca0c38e8, type: 3}
+      - {fileID: 8300000, guid: 5ae256097a3a4dd48a829b3facd25370, type: 3}
+      Gain: 0.143
+      PitchJitter: 0.04
+      GainJitter: 0.05
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.4
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.light_switch
+      Moment: 7
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8cd815dae637407b8ff4bc7ad5218040, type: 3}
+      - {fileID: 8300000, guid: 34644bb87a7e4071bf4438f34b71b2f8, type: 3}
+      Gain: 0.2
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.15
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 6
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.stove_lights
+      Moment: 6
+      Keys:
+      - cooking_station.stove
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 3dede34d070c41abb870a981bf0f707a, type: 3}
+      Gain: 0.251
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.chopping
+      Moment: 6
+      Keys:
+      - cooking_station.prep_counter
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 76af2175a0bb4483b855e4a4fa394265, type: 3}
+      - {fileID: 8300000, guid: e67f60d97b9c43d09c95136e1bccd490, type: 3}
+      Gain: 0.266
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.notebook_open
+      Moment: 9
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: b19c075965724b839756246765db5992, type: 3}
+      Gain: 0.224
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.notebook_close
+      Moment: 10
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 20e3a05db40f4b479ab8b5b8bb1da600, type: 3}
+      Gain: 0.248
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.page_turn
+      Moment: 11
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 053e5a38a7974da49259995093c87c85, type: 3}
+      - {fileID: 8300000, guid: 47d2e24abe7b411d8805f6c91b7488d8, type: 3}
+      - {fileID: 8300000, guid: 6871e5eb0add4327b1635be3b3f94da0, type: 3}
+      - {fileID: 8300000, guid: ba3688dcc369415581ca51272c470b93, type: 3}
+      Gain: 0.136
+      PitchJitter: 0.06
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.08
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.letter_unfold
+      Moment: 12
+      Keys:
+      - npc.ned_letter
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8d35c955b5ab4c0690cc2fb17500bba4, type: 3}
+      - {fileID: 8300000, guid: 832ec5f6a0a24a0d869724c2c96dc12b, type: 3}
+      Gain: 0.122
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.pencil_line
+      Moment: 13
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: c1c69f75f06d4825b0c840b0f02a3789, type: 3}
+      - {fileID: 8300000, guid: 66f9a692e7894ff2b2c5062eaf139c3a, type: 3}
+      Gain: 0.076
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 1.2
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.camera_shutter
+      Moment: 14
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 5042cc255c754657899c95b1c9ee82ef, type: 3}
+      Gain: 0.785
+      PitchJitter: 0.02
+      GainJitter: 0.05
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.3
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 

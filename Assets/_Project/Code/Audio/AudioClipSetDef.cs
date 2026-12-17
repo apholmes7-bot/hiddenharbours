@@ -208,5 +208,13 @@ namespace HiddenHarbours.Audio
         [Header("Director — the hearth (a venue's fire, inside only, while the evening is on)")]
         [Tooltip("Where the fire is and how it is heard. The public set's values are the ones played.")]
         public HearthAudioTuning Hearth = new HearthAudioTuning();
+
+        // ---- AudioDirector: one-shot cues on the moments that exist (tunables and the takes) -------
+
+        [Header("Director — one-shot cues (doors, the tavern, the store, home, the notebook, the camera)")]
+        [Tooltip("Each cue: the moment that fires it, its takes, its level, and where it is heard. The takes live " +
+                 "here, not in slots: a cue may have several. The public set's block is the one played, with or " +
+                 "without the private pack.")]
+        public OneShotTuning OneShots = new OneShotTuning();
     }
 }

@@ -91,6 +91,9 @@ namespace HiddenHarbours.Audio
         /// <summary>The hearth's player (tests and captures).</summary>
         public HearthPlayer Hearth => _hearth;
 
+        /// <summary>The one-shot cues' player: doors, the tavern, the store, home, the notebook, the camera (tests and captures).</summary>
+        public OneShotPlayer OneShots => _oneShots;
+
         [Header("Tuning")]
         [Tooltip("Wind/environment poll cadence (Hz). Matches the HUD's 4 Hz sampling — not per frame.")]
         [SerializeField] private float _envSampleHz = 4f;
@@ -137,6 +140,10 @@ namespace HiddenHarbours.Audio
         private HearthPlayer _hearth;         // a venue's fire, inside only (ambience)
         private HearthAudioTuning _hearthTuning;
         private AudioClip _tavernHearth;        // the TavernHearth slot (null = silent)
+        private OneShotPlayer _oneShots;      // one-shot cues on the moments that already exist (sfx): pooled voices
+        private OneShotTuning _oneShotTuning;
+        private bool[] _inPlace = new bool[0];      // per cue: the player was in its place at the last look (PlaceEntered)
+        private bool[] _placeRead = new bool[0];    // per cue: there has been a first look (a load inside rings nothing)
         private AudioListener _listener;     // where the stroke sounds are heard from (found on demand)
         private float _nextListenerSearch;    // unscaled time before which a missing listener is not searched for again
         private AudioSource _engine;  // outboard-engine bed (ambience, aboard an engine hull)
@@ -273,6 +280,9 @@ namespace HiddenHarbours.Audio
             if (set.RainOnGround != null) _rainOnGround = set.RainOnGround;
             if (set.RainOnWater  != null) _rainOnWater  = set.RainOnWater;
             if (set.TavernHearth != null) _tavernHearth   = set.TavernHearth;
+
+            // The one-shot cues: doors, the tavern, the store, home, the notebook and the camera.
+            if (set.OneShots     != null) _oneShotTuning = set.OneShots;
         }
 
         private void OnEnable()  => Subscribe();
@@ -302,6 +312,15 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<QuestStepCompleted>(OnQuestStepCompleted);
             EventBus.Subscribe<DialogueTypewriterTick>(OnTypewriterTick);
             EventBus.Subscribe<FootPlanted>(OnFootPlanted);
+            EventBus.Subscribe<DoorLeafSwung>(OnDoorLeafSwung);
+            EventBus.Subscribe<InteractPerformed>(OnInteractPerformed);
+            EventBus.Subscribe<FigureClipContact>(OnFigureClipContact);
+            EventBus.Subscribe<FoodCookStarted>(OnFoodCookStarted);
+            EventBus.Subscribe<CabinLightSwitchThrown>(OnLightSwitch);
+            EventBus.Subscribe<WardrobeRequested>(OnWardrobeRequested);
+            EventBus.Subscribe<NotebookShown>(OnNotebookShown);
+            EventBus.Subscribe<NotebookPageTurned>(OnNotebookPageTurned);
+            EventBus.Subscribe<PhotoTaken>(OnPhotoTaken);
             _subscribed = true;
         }
 
@@ -321,6 +340,15 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<QuestStepCompleted>(OnQuestStepCompleted);
             EventBus.Unsubscribe<DialogueTypewriterTick>(OnTypewriterTick);
             EventBus.Unsubscribe<FootPlanted>(OnFootPlanted);
+            EventBus.Unsubscribe<DoorLeafSwung>(OnDoorLeafSwung);
+            EventBus.Unsubscribe<InteractPerformed>(OnInteractPerformed);
+            EventBus.Unsubscribe<FigureClipContact>(OnFigureClipContact);
+            EventBus.Unsubscribe<FoodCookStarted>(OnFoodCookStarted);
+            EventBus.Unsubscribe<CabinLightSwitchThrown>(OnLightSwitch);
+            EventBus.Unsubscribe<WardrobeRequested>(OnWardrobeRequested);
+            EventBus.Unsubscribe<NotebookShown>(OnNotebookShown);
+            EventBus.Unsubscribe<NotebookPageTurned>(OnNotebookPageTurned);
+            EventBus.Unsubscribe<PhotoTaken>(OnPhotoTaken);
             _subscribed = false;
         }
 
@@ -369,6 +397,7 @@ namespace HiddenHarbours.Audio
             if (_gullPlayer != null) _gullPlayer.Tick(dt);
             if (_talkPlayer != null) _talkPlayer.Tick(Time.unscaledTimeAsDouble);
             TickRainAndHearth();
+            TickPlaceEntries();
         }
 
         // ---- rain and the hearth --------------------------------------------------------------
@@ -511,6 +540,9 @@ namespace HiddenHarbours.Audio
             if (_talkPlayer != null) _talkPlayer.BusGain = AudioDirectorLogic.DuckedGain(_sfxVolume * _masterVolume, _duck);
             // Footsteps too: sfx fader, giving way under a cue.
             if (_footsteps != null) _footsteps.BusGain = AudioDirectorLogic.DuckedGain(_sfxVolume * _masterVolume, _duck);
+            // The one-shot cues ride the sfx fader, not ducked: the till and the coins follow the sale chime and keep
+            // their own level under it (their gains and delays are set for that).
+            if (_oneShots != null) _oneShots.BusGain = _sfxVolume * _masterVolume;
             if (_stinger != null) _stinger.volume = _musicVolume * _masterVolume;   // the score's stingers ride the music fader
             // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
             if (_music != null)
@@ -831,10 +863,18 @@ namespace HiddenHarbours.Audio
         private void OnSleepReachedMorning(SleepReachedMorning e) => PlayStinger(StingerMoment.NewDay);
 
         /// <summary>A task in the notebook done: the "done" stinger, under the stingers' own gap.</summary>
-        private void OnQuestStepCompleted(QuestStepCompleted e) => PlayStinger(StingerMoment.Done);
+        private void OnQuestStepCompleted(QuestStepCompleted e)
+        {
+            PlayStinger(StingerMoment.Done);
+            FireFlat(OneShotMoment.TaskWritten, e.QuestId);   // the pencil, after the stinger (its cue's delay)
+        }
 
         // A conversation up on screen: a place tune whose rule says so turns to its quiet mix on its next bar.
-        private void OnDialogueOpened(DialogueOpened e) => _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: true);
+        private void OnDialogueOpened(DialogueOpened e)
+        {
+            _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: true);
+            FireFlat(OneShotMoment.DialogueOpened, e.SpeakerId);   // a letter read is opened as a conversation
+        }
         private void OnDialogueClosed(DialogueClosed e)
         {
             _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: false);
@@ -868,7 +908,12 @@ namespace HiddenHarbours.Audio
             }
             PlayCue(AudioDirectorLogic.CueFor(AudioMoment.FishLanded));
         }
-        private void OnCatchSold(CatchSold e)   => PlayCue(AudioDirectorLogic.CueFor(AudioMoment.CatchSold));
+        private void OnCatchSold(CatchSold e)
+        {
+            PlayCue(AudioDirectorLogic.CueFor(AudioMoment.CatchSold));   // the sale chime stays the sale's voice
+            // Sold over a counter in a place (the store): the till and the coins, timed after the chime by their cues.
+            FirePlaceCues(OneShotMoment.SaleInPlace, edgeOnly: false);
+        }
         /// <summary>The three moments' slots (juice charter §4.5): landing, dig strike, cast entry. The sale's
         /// cue is NOT keyed here — <c>CatchSold</c> above already plays it.</summary>
         private void OnMoment(JuiceMomentCue e) => PlayCue(AudioDirectorLogic.CueFor(e.Kind));
@@ -967,6 +1012,131 @@ namespace HiddenHarbours.Audio
             _duck = 1f; // duck the beds under the cue
         }
 
+        // ---- one-shot cues on the moments that already exist ---------------------------------------
+
+        // The tavern's door came to rest shut: a soft close near it, a distant door further off (two cues, by reach).
+        private void OnDoorLeafSwung(DoorLeafSwung e)
+        {
+            if (!e.Opened) FireWorld(OneShotMoment.DoorShut, e.BuildingId, -1, e.Position);
+        }
+
+        // The player acted on a thing (a knock on a keeper's door): heard where the thing is.
+        private void OnInteractPerformed(InteractPerformed e) => FireWorld(OneShotMoment.Interacted, e.Id, -1, Where(e.Id));
+
+        // A drawn clip reached a contact frame (a mug set down, a toast, the keeper's pour).
+        private void OnFigureClipContact(FigureClipContact e) => FireWorld(OneShotMoment.ClipContact, e.StateKey, e.Frame, e.Position);
+
+        // Cooking began at a station: the stove lights, the board takes the knife.
+        private void OnFoodCookStarted(FoodCookStarted e) => FireWorld(OneShotMoment.CookStarted, e.StationId, -1, Where(e.StationKey));
+
+        private void OnLightSwitch(CabinLightSwitchThrown e) => FireWorld(OneShotMoment.LightSwitch, e.SwitchId, -1, Where(e.SwitchId));
+
+        private void OnWardrobeRequested(WardrobeRequested e) => FireWorld(OneShotMoment.WardrobeOpened, e.FixtureId, -1, Where(e.FixtureId));
+
+        private void OnNotebookShown(NotebookShown e) => FireFlat(e.Open ? OneShotMoment.NotebookOpened : OneShotMoment.NotebookClosed, "");
+
+        private void OnNotebookPageTurned(NotebookPageTurned e) => FireFlat(OneShotMoment.NotebookPage, "");
+
+        private void OnPhotoTaken(PhotoTaken e) => FireFlat(OneShotMoment.PhotoTaken, "");
+
+        /// <summary>The wall clock the one-shot cues are spaced on (presentation only: never saved or read by game state).</summary>
+        private static double OneShotNow() => Time.unscaledTimeAsDouble;
+
+        /// <summary>Where a thing the player acted on stands: its registered transform, else his feet.</summary>
+        private Vector2 Where(string id)
+            => Interactables.TryGetTransform(id, out Transform t) && t != null ? (Vector2)t.position : PlayerFeet();
+
+        /// <summary>Every cue on <paramref name="moment"/> answering <paramref name="key"/> (and, for a clip contact,
+        /// <paramref name="frame"/>), heard from <paramref name="at"/>.</summary>
+        private void FireWorld(OneShotMoment moment, string key, int frame, Vector2 at)
+        {
+            if (_oneShots == null || _oneShotTuning == null || _oneShotTuning.Cues == null) return;
+            OneShotCue[] cues = _oneShotTuning.Cues;
+            double now = OneShotNow();
+            Vector2 listener = ListenerPosition(at);
+            for (int i = 0; i < cues.Length; i++)
+            {
+                OneShotCue c = cues[i];
+                if (c == null || c.Moment != moment || !c.Answers(key)) continue;
+                if (frame >= 0 && c.ContactFrame != frame) continue;
+                _oneShots.Fire(i, at, listener, InRoom(c), now);
+            }
+        }
+
+        /// <summary>The player's own cues (the notebook, a letter, a task written, the camera): flat.</summary>
+        private void FireFlat(OneShotMoment moment, string key)
+        {
+            Vector2 at = ListenerPosition(Vector2.zero);
+            FireWorld(moment, key, -1, at);
+        }
+
+        /// <summary>True when the listener is in the cue's room, or the cue names none (heard anywhere in earshot).</summary>
+        private static bool InRoom(OneShotCue c)
+        {
+            if (c == null || string.IsNullOrEmpty(c.InsideVenueId)) return true;
+            IMusicVenue venue = MusicVenues.Find(c.InsideVenueId);
+            return venue != null && venue.ListenerInside;
+        }
+
+        /// <summary>True when the player stands in the place tune <paramref name="placeId"/>'s area now.</summary>
+        private bool InPlace(string placeId)
+        {
+            for (int i = 0; i < _placeDefs.Length; i++)
+            {
+                ScoreThemeDef d = _placeDefs[i];
+                if (d == null || !string.Equals(d.Id, placeId, System.StringComparison.Ordinal)) continue;
+                return ScoreThemeLogic.PlaceWanted(_regionId, d.RegionId, d.Areas, d.IndoorsOnly,
+                                                   AudioDirectorLogic.IsOnBoat(_mode), PlayerStorey.Indoors, PlayerFeet());
+            }
+            return false;
+        }
+
+        private bool InAnyPlace(OneShotCue c)
+        {
+            if (c.Keys == null) return false;
+            for (int k = 0; k < c.Keys.Length; k++) if (InPlace(c.Keys[k])) return true;
+            return false;
+        }
+
+        /// <summary>The place cues: walking in (an edge, once per entry; the first look after a load only reads),
+        /// or a moment while in it.</summary>
+        private void FirePlaceCues(OneShotMoment moment, bool edgeOnly)
+        {
+            if (_oneShots == null || _oneShotTuning == null || _oneShotTuning.Cues == null) return;
+            OneShotCue[] cues = _oneShotTuning.Cues;
+            if (_inPlace.Length != cues.Length) { _inPlace = new bool[cues.Length]; _placeRead = new bool[cues.Length]; }
+            Vector2 feet = PlayerFeet();
+            for (int i = 0; i < cues.Length; i++)
+            {
+                OneShotCue c = cues[i];
+                if (c == null || c.Moment != moment) continue;
+                bool inside = InAnyPlace(c);
+                bool fire = edgeOnly ? inside && !_inPlace[i] && _placeRead[i] : inside;
+                if (edgeOnly) { _inPlace[i] = inside; _placeRead[i] = true; }
+                if (fire) _oneShots.Fire(i, feet, ListenerPosition(feet), InRoom(c), OneShotNow());
+            }
+        }
+
+        private void TickPlaceEntries() => FirePlaceCues(OneShotMoment.PlaceEntered, edgeOnly: true);
+
+        /// <summary>The one-shot voices (a few for the world, capped; two for the player's own), and the clip frames
+        /// the cues listen for, registered with Core's <see cref="ClipContacts"/> so the drawn figures report them.</summary>
+        private void BuildOneShotVoices()
+        {
+            if (_oneShotTuning == null) _oneShotTuning = new OneShotTuning();
+            var world = new AudioSource[Mathf.Clamp(_oneShotTuning.WorldVoices, 1, 8)];
+            for (int i = 0; i < world.Length; i++) world[i] = MakeSource(OneShotPlayer.VoiceName(false, i), null, loop: false, play: false);
+            var flat = new AudioSource[Mathf.Clamp(_oneShotTuning.FlatVoices, 1, 4)];
+            for (int i = 0; i < flat.Length; i++) flat[i] = MakeSource(OneShotPlayer.VoiceName(true, i), null, loop: false, play: false);
+            _oneShots = new OneShotPlayer(_oneShotTuning, world, flat);
+            if (_oneShotTuning.Cues == null) return;
+            foreach (OneShotCue c in _oneShotTuning.Cues)
+            {
+                if (c == null || c.Moment != OneShotMoment.ClipContact || c.Keys == null) continue;
+                foreach (string key in c.Keys) ClipContacts.Register(key, c.ContactFrame);
+            }
+        }
+
         // ---- construction -------------------------------------------------------------------
 
         private void BuildSources()
@@ -981,6 +1151,7 @@ namespace HiddenHarbours.Audio
             BuildTalkVoices();
             BuildFootstepVoices();
             BuildRainAndHearth();
+            BuildOneShotVoices();
             _engine =MakeSource("Outboard", _outboardEngine, loop: true,  play: true);
             _tell   = MakeSource("WindTell", _windTell,       loop: true,  play: true);
             _cue    = MakeSource("Cue",      null,            loop: false, play: false);
