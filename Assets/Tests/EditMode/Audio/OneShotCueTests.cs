@@ -280,22 +280,63 @@ namespace HiddenHarbours.Tests.Audio
             return 20f * Mathf.Log10(Mathf.Max(1e-9f, (float)Math.Sqrt(Math.Max(0, best)) * gain));
         }
 
+        /// <summary>How far every cue's loudest 50 ms (at the top of its jitter) sits under the conversation's
+        /// ticks and the catch sting. The listening desk's balance (2026-12-17) set the cues where blind listeners
+        /// preferred them; that put the notebook closing 4 dB under talk and a few cues over the sale chime,
+        /// which plays only in the store, where the till cues keep their old level.</summary>
+        private const float UnderTalkAndStingDb = 3f;
+
         [Test]
-        public void EveryCue_SitsClearlyUnderTalk_TheCatchSting_AndTheSaleChime()
+        public void EveryCue_SitsUnderTalk_AndTheCatchSting_AndNeverPassesFullScale()
         {
             AudioClipSetDef set = Set();
             float talk = Max50(set.TalkTick, set.TalkTicks.Gain);
             float sting = Max50(set.CatchSting, set.CatchStingGain);
-            float chime = Max50(set.SaleChime, 1f);
-            float under = Mathf.Min(talk, Mathf.Min(sting, chime)) - 6f;
+            float under = Mathf.Min(talk, sting) - UnderTalkAndStingDb;
             foreach (OneShotCue c in set.OneShots.Cues)
+            {
+                Assert.LessOrEqual(c.Gain * (1f + c.GainJitter), 1f,
+                    $"{c.Id}: gain {c.Gain} at the top of its jitter passes 1, where a voice stops getting louder: " +
+                    "lift the take instead");
                 foreach (AudioClip clip in c.Takes)
                 {
                     float level = Max50(clip, c.Gain * (1f + c.GainJitter));
                     Assert.LessOrEqual(level, under,
                         $"{c.Id}: {clip.name} peaks {level:F1} dBFS (loudest 50 ms, at its top jitter) against {under:F1}: " +
-                        $"6 dB under the quietest of talk {talk:F1}, the catch sting {sting:F1} and the sale chime {chime:F1}");
+                        $"{UnderTalkAndStingDb} dB under the quieter of talk {talk:F1} and the catch sting {sting:F1}");
                 }
+            }
+        }
+
+        /// <summary>
+        /// The cues no scene of the desk heard took their sibling's change; none may come out louder than the
+        /// nearer or bigger one beside it. Pairs are (never louder, than this), by each cue's loudest take.
+        /// </summary>
+        [Test]
+        public void UnheardCues_AreNeverLouderThanTheirNearerOrBiggerSibling()
+        {
+            AudioClipSetDef set = Set();
+            float Loudest(string id)
+            {
+                OneShotCue c = Array.Find(set.OneShots.Cues, x => x.Id == id);
+                Assert.IsNotNull(c, id);
+                float best = float.NegativeInfinity;
+                foreach (AudioClip clip in c.Takes) best = Mathf.Max(best, Max50(clip, c.Gain));
+                return best;
+            }
+            var pairs = new (string quieter, string louder)[]
+            {
+                ("cue.door_shut_far", "cue.door_shut_soft"),       // the same door, further off
+                ("cue.mug_down_standing", "cue.mug_down_seated"),  // your own mug, set down standing or seated
+                ("cue.mug_served", "cue.mug_down_seated"),         // the keeper's mug, never over your own
+                ("cue.mug_served", "cue.mug_down_bar_cloth"),
+                ("cue.notebook_open", "cue.cupboard"),             // the cupboard took the notebook's change; it is the bigger
+            };
+            foreach ((string quieter, string louder) in pairs)
+            {
+                float q = Loudest(quieter), l = Loudest(louder);
+                Assert.LessOrEqual(q, l + 0.05f, $"{quieter} at {q:F1} dBFS is louder than {louder} at {l:F1}");
+            }
         }
 
         [Test]

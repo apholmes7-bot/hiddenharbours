@@ -53,6 +53,9 @@ namespace HiddenHarbours.Audio
     {
         public int Voice;
         public int BirdKey;
+        /// <summary>Which of the separate calls plays (from its start), or -1 when the call is a window of
+        /// the one clip (<see cref="ClipStartSeconds"/>).</summary>
+        public int Take;
         public float ClipStartSeconds;
         public float LengthSeconds;
         public float DurationSeconds;
@@ -229,6 +232,49 @@ namespace HiddenHarbours.Audio
             return 1f + (float)(2.0 * u - 1.0) * j;
         }
 
+        /// <summary>The wait from a group's last call to the next group, from a uniform draw in [0, 1): evenly
+        /// between the tuning's shortest and longest.</summary>
+        public static double GroupGapSeconds(GullCallTuning t, double u) => Between(t.GroupGapMinSeconds, t.GroupGapMaxSeconds, u);
+
+        /// <summary>The wait between two calls of a group, start to start, from a uniform draw in [0, 1).</summary>
+        public static double CallSpacingSeconds(GullCallTuning t, double u) => Between(t.CallSpacingMinSeconds, t.CallSpacingMaxSeconds, u);
+
+        /// <summary>The wait to the first group once gulls come into earshot, from a uniform draw in [0, 1).</summary>
+        public static double FirstGroupSeconds(GullCallTuning t, double u) => Between(0f, t.FirstGroupWithinSeconds, u);
+
+        /// <summary>
+        /// How many calls a group holds, from a uniform draw in [0, 1): one up to as many as the chorus calls in
+        /// the tuning's group window (rounded up), never more than its most. None for a silent chorus.
+        /// </summary>
+        public static int GroupSize(GullCallTuning t, float callsPerSecond, double u)
+        {
+            if (t == null || !(callsPerSecond > 0f)) return 0;
+            int most = Mathf.Clamp(Mathf.CeilToInt(callsPerSecond * Mathf.Max(0f, t.GroupWindowSeconds)), 1,
+                                   Mathf.Clamp(t.GroupCallsMax, 1, MaxVoiceCap));
+            int n = 1 + (int)((u < 0.0 ? 0.0 : u) * most);
+            return Math.Min(n, most);
+        }
+
+        /// <summary>
+        /// Which of <paramref name="count"/> separate calls plays, from a uniform draw in [0, 1): any but the one
+        /// before (<paramref name="last"/>), all of them equally likely. With one call there is no other.
+        /// </summary>
+        public static int PickTake(int count, int last, double u)
+        {
+            if (count <= 0) return -1;
+            if (count == 1) return 0;
+            bool skip = last >= 0 && last < count;
+            int choices = skip ? count - 1 : count;
+            int i = Math.Min((int)((u < 0.0 ? 0.0 : u) * choices), choices - 1);
+            return skip && i >= last ? i + 1 : i;
+        }
+
+        private static double Between(float lo, float hi, double u)
+        {
+            double a = Math.Max(0f, Math.Min(lo, hi)), b = Math.Max(0f, Math.Max(lo, hi));
+            return a + (b - a) * (u < 0.0 ? 0.0 : u > 1.0 ? 1.0 : u);
+        }
+
         /// <summary>How many voices a tuning asks for, within the cap.</summary>
         public static int VoiceCount(GullCallTuning t) => t == null ? 1 : Mathf.Clamp(t.MaxVoices, 1, MaxVoiceCap);
     }
@@ -236,9 +282,12 @@ namespace HiddenHarbours.Audio
     /// <summary>
     /// THE CHORUS — the call player's decisions, with no engine in them. At the environment tick it
     /// listens: it copies the birds near the view out of the presence (Core), keeps the ones of its own
-    /// bird that can be heard, and works out how often they call. On every frame it says which calls
-    /// start: which voice, which bird, which phrase (or which excerpt of a recording), panned to its
-    /// bird. A call with no free voice is skipped — that is the cap. No bird heard, no call.
+    /// bird that can be heard, and works out how often they call. The calls come in groups: the first
+    /// soon after gulls come into earshot, then each a drawn 12-40 s (the tuning's) after the last call
+    /// of the one before, as full as the chorus is busy. On every frame it says which calls start: which
+    /// voice, which bird, which call (never the same separate call twice running), which phrase or which
+    /// excerpt of a recording, panned to its bird. A call with no free voice is skipped — that is the cap.
+    /// No bird heard, no call, and the group waiting is dropped.
     ///
     /// <para>Its draws are its own seeded mulberry32, so a run here and a run in the editor draw the same
     /// calls. It allocates nothing after it is made.</para>
@@ -254,6 +303,8 @@ namespace HiddenHarbours.Audio
         private Rect _view;
         private double _clock;
         private double _nextCallAt = double.PositiveInfinity;
+        private int _groupLeft;      // calls still to come in the group under way (0: the next call opens a group)
+        private int _lastTake = -1;  // the separate call played last
         private uint _state;
 
         public GullChorus(int voices, int seed)
@@ -315,9 +366,18 @@ namespace HiddenHarbours.Audio
             }
             _rate = GullCallLogic.ChorusRate(raw, tuning != null ? tuning.MaxCallsPerSecond : 0f);
 
-            // The calls come as birds call, which forgets: drawing the next one afresh from now, at the
-            // new rate, is exactly right for a rate that changes in steps.
-            _nextCallAt = _rate > 0f ? _clock + GullCallLogic.GapSeconds(_rate, NextUnit()) : double.PositiveInfinity;
+            // Gulls just come into earshot: the first group soon. Gulls heard before: the schedule stands (a
+            // listen four times a second must not push the next group away). None heard: nothing waits.
+            if (!(_rate > 0f))
+            {
+                _nextCallAt = double.PositiveInfinity;
+                _groupLeft = 0;
+            }
+            else if (double.IsPositiveInfinity(_nextCallAt))
+            {
+                _nextCallAt = _clock + GullCallLogic.FirstGroupSeconds(tuning, NextUnit());
+                _groupLeft = 0;
+            }
         }
 
         /// <summary>
@@ -327,6 +387,14 @@ namespace HiddenHarbours.Audio
         /// </summary>
         public int Advance(double deltaSeconds, GullCallTuning tuning, GullCallPhrase[] phrases, float clipSeconds,
                            GullCallCue[] into)
+            => Advance(deltaSeconds, tuning, phrases, clipSeconds, null, into);
+
+        /// <summary>
+        /// As above, with <paramref name="takeSeconds"/> the lengths of the separate calls: when there are any,
+        /// every call is one of them, played whole, never the one played just before.
+        /// </summary>
+        public int Advance(double deltaSeconds, GullCallTuning tuning, GullCallPhrase[] phrases, float clipSeconds,
+                           float[] takeSeconds, GullCallCue[] into)
         {
             if (deltaSeconds > 0.0) _clock += deltaSeconds;
             if (into == null || tuning == null) return 0;
@@ -334,13 +402,17 @@ namespace HiddenHarbours.Audio
             int n = 0;
             while (_clock >= _nextCallAt && n < into.Length)
             {
-                _nextCallAt += GullCallLogic.GapSeconds(_rate, NextUnit());
-                if (TryCue(tuning, phrases, clipSeconds, out GullCallCue cue)) into[n++] = cue;
+                if (_groupLeft <= 0) _groupLeft = Math.Max(1, GullCallLogic.GroupSize(tuning, _rate, NextUnit()));
+                _groupLeft--;
+                if (TryCue(tuning, phrases, clipSeconds, takeSeconds, out GullCallCue cue)) into[n++] = cue;
+                _nextCallAt += _groupLeft > 0 ? GullCallLogic.CallSpacingSeconds(tuning, NextUnit())
+                                              : GullCallLogic.GroupGapSeconds(tuning, NextUnit());
             }
             return n;
         }
 
-        private bool TryCue(GullCallTuning t, GullCallPhrase[] phrases, float clipSeconds, out GullCallCue cue)
+        private bool TryCue(GullCallTuning t, GullCallPhrase[] phrases, float clipSeconds, float[] takeSeconds,
+                            out GullCallCue cue)
         {
             cue = default;
             if (_audible <= 0) return false;
@@ -352,7 +424,15 @@ namespace HiddenHarbours.Audio
             BirdAudible who = _near[bird];
 
             float start, length;
-            if (phrases != null && phrases.Length > 0)
+            int take = -1;
+            if (takeSeconds != null && takeSeconds.Length > 0)
+            {
+                take = GullCallLogic.PickTake(takeSeconds.Length, _lastTake, NextUnit());
+                _lastTake = take;
+                start = 0f;
+                length = Mathf.Max(0f, takeSeconds[take]);
+            }
+            else if (phrases != null && phrases.Length > 0)
             {
                 int p = GullCallLogic.PhraseOf(phrases, GullCallLogic.PickPhrase(who.Activity, NextUnit()));
                 if (p < 0) return false;
@@ -374,6 +454,7 @@ namespace HiddenHarbours.Audio
             {
                 Voice = voice,
                 BirdKey = who.Key,
+                Take = take,
                 ClipStartSeconds = start,
                 LengthSeconds = length,
                 DurationSeconds = duration,

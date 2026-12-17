@@ -11,7 +11,8 @@ namespace HiddenHarbours.Audio
     /// faded in and out, and as loud as its bird is heard. It hears the birds through Core
     /// (<see cref="IBirdPresence"/>) and never names the flock.
     ///
-    /// <para>The gull slot empty, the clip is the procedural loop and the calls are its four phrases
+    /// <para>With separate calls (the set's GullCalls) each call is one of them, played whole. Without, the
+    /// gull slot empty, the clip is the procedural loop and the calls are its four phrases
     /// (<see cref="ProceduralAudio.GullCallPhrases"/>); a recording in the slot plays as short excerpts.
     /// Allocation-free per frame.</para>
     /// </summary>
@@ -23,6 +24,8 @@ namespace HiddenHarbours.Audio
         private readonly GullCallTuning _tuning;
         private readonly AudioSource[] _voices;
         private readonly AudioClip _clip;
+        private readonly AudioClip[] _takes;
+        private readonly float[] _takeSeconds;
         private readonly GullCallPhrase[] _phrases;
         private readonly GullChorus _chorus;
         private readonly GullCallCue[] _cues;
@@ -48,11 +51,27 @@ namespace HiddenHarbours.Audio
         /// <param name="clip">What the voices play.</param>
         /// <param name="phrases">The procedural loop's phrase table, or null when the clip is a recording.</param>
         public GullCallPlayer(GullCallTuning tuning, AudioSource[] voices, AudioClip clip, GullCallPhrase[] phrases)
+            : this(tuning, voices, clip, phrases, null) { }
+
+        /// <param name="takes">The separate calls; when there are any, every call is one of them and
+        /// <paramref name="clip"/> and <paramref name="phrases"/> are not played.</param>
+        public GullCallPlayer(GullCallTuning tuning, AudioSource[] voices, AudioClip clip, GullCallPhrase[] phrases,
+                              AudioClip[] takes)
         {
             _tuning = tuning ?? new GullCallTuning();
             _voices = voices ?? Array.Empty<AudioSource>();
             _clip = clip;
             _phrases = phrases;
+            int usable = 0;
+            if (takes != null)
+                foreach (AudioClip t in takes)
+                    if (t != null) usable++;
+            _takes = new AudioClip[usable];
+            _takeSeconds = usable > 0 ? new float[usable] : null;
+            usable = 0;
+            if (takes != null)
+                foreach (AudioClip t in takes)
+                    if (t != null) { _takes[usable] = t; _takeSeconds[usable] = t.length; usable++; }
             _chorus = new GullChorus(Math.Max(1, _voices.Length), _tuning.Seed);
             _cues = new GullCallCue[_chorus.Voices];
             _startAt = new double[_voices.Length];
@@ -73,7 +92,7 @@ namespace HiddenHarbours.Audio
         /// <summary>Starts the calls that are due and runs every voice's fades (every frame, real time).</summary>
         public void Tick(float deltaSeconds)
         {
-            int started = _chorus.Advance(deltaSeconds, _tuning, _phrases, _clipSeconds, _cues);
+            int started = _chorus.Advance(deltaSeconds, _tuning, _phrases, _clipSeconds, _takeSeconds, _cues);
             for (int i = 0; i < started; i++) Begin(in _cues[i]);
 
             double now = _chorus.Clock;
@@ -102,16 +121,18 @@ namespace HiddenHarbours.Audio
         {
             if (cue.Voice < 0 || cue.Voice >= _voices.Length) return;
             AudioSource voice = _voices[cue.Voice];
-            if (voice == null || _clip == null) return;
+            bool take = cue.Take >= 0 && cue.Take < _takes.Length;
+            AudioClip clip = take ? _takes[cue.Take] : _clip;
+            if (voice == null || clip == null) return;
 
             voice.Stop();
-            voice.clip = _clip;
+            voice.clip = clip;
             voice.loop = false;
             voice.volume = 0f;   // the fade brings it up from the next frame
             voice.pitch = cue.Pitch;
             voice.panStereo = cue.Pan;
             voice.Play();
-            if (_clipFrequency > 0)
+            if (!take && _clipFrequency > 0)
                 voice.timeSamples = Mathf.Clamp(Mathf.RoundToInt(cue.ClipStartSeconds * _clipFrequency), 0,
                                                 Math.Max(0, _clipSamples - 1));
 

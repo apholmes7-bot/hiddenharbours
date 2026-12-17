@@ -52,6 +52,7 @@ namespace HiddenHarbours.Tests.Audio
             "CalmBed", "Gulls", "HullRow", "OutboardEngine", "WindTell", "ModerateSeaBed", "RoughSeaBed",
             "RodCreakLoop", "PayoutTickLoop", "StrainGroanLoop", "ReelClickLoop", "SurfaceThrashLoop",
             "RainOnGround", "RainOnWater", "TavernHearth",
+            "ShoreSand", "ShoreRocks", "SurfFar", "DockLapping", "Creek", "Hens",
         };
 
         /// <summary>The slots deliberately left empty — and they are empty for two different reasons.
@@ -68,7 +69,7 @@ namespace HiddenHarbours.Tests.Audio
             "HullRow", "HomeWarmth", "CastEntry",
         };
 
-        private const int ExpectedFilledSlots = 28;
+        private const int ExpectedFilledSlots = 34;
 
         // ---- fixture ----------------------------------------------------------------------------
 
@@ -102,6 +103,58 @@ namespace HiddenHarbours.Tests.Audio
                 .ToList();
         }
 
+        /// <summary>The songbird phrases (takes in the Outdoor block), as (name, clip).</summary>
+        private static List<(string Name, AudioClip Clip)> GullCalls()
+        {
+            var set = LoadSet();
+            var list = new List<(string Name, AudioClip Clip)>();
+            if (set.GullCalls == null) return list;
+            for (int i = 0; i < set.GullCalls.Length; i++) list.Add(("GullCalls[" + i + "]", set.GullCalls[i]));
+            return list;
+        }
+
+        /// <summary>
+        /// The gulls are separate calls, each its own short file cut from the gull bed with the bed's silence on
+        /// both sides, so a call is played whole and never the same one twice running. Several, mono, short, and
+        /// each starting and ending in silence (no click at the cut).
+        /// </summary>
+        [Test]
+        public void TheGullCalls_AreSeveralShortSeparateCalls_EachCutInSilence()
+        {
+            var calls = GullCalls();
+            Assert.That(calls.Count, Is.GreaterThanOrEqualTo(4), "a handful of calls, or the repeats show again");
+            var files = new HashSet<string>();
+            foreach (var (name, clip) in calls)
+            {
+                Assert.IsNotNull(clip, name + " is empty");
+                Assert.IsTrue(files.Add(AssetDatabase.GetAssetPath(clip)), name + ": the same file twice");
+                Assert.AreEqual(1, clip.channels, name + " is mono");
+                Assert.That(clip.length, Is.InRange(0.3f, 4.5f), name + ": one call, not a bed");
+                if (clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();
+                var d = new float[clip.samples];
+                Assert.IsTrue(clip.GetData(d, 0), name);
+                int edge = clip.frequency / 100;   // 10 ms
+                float ends = 0f, peak = 0f;
+                for (int i = 0; i < d.Length; i++)
+                {
+                    peak = Mathf.Max(peak, Mathf.Abs(d[i]));
+                    if (i < edge || i >= d.Length - edge) ends = Mathf.Max(ends, Mathf.Abs(d[i]));
+                }
+                Assert.Less(ends, 0.003f, name + ": the first and last 10 ms are the bed's silence, faded");
+                Assert.Less(peak, 0.9f, name + ": peaks " + peak);
+            }
+        }
+
+        private static List<(string Name, AudioClip Clip)> SongbirdPhrases()
+        {
+            var set = LoadSet();
+            var list = new List<(string Name, AudioClip Clip)>();
+            var phrases = set.Outdoor != null && set.Outdoor.Songbirds != null ? set.Outdoor.Songbirds.Phrases : null;
+            if (phrases == null) return list;
+            for (int i = 0; i < phrases.Length; i++) list.Add(("Outdoor.Songbirds.Phrases[" + i + "]", phrases[i]));
+            return list;
+        }
+
         private static float[] Samples(AudioClip clip, string slot)
         {
             if (clip.loadState != AudioDataLoadState.Loaded)
@@ -122,10 +175,10 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the slot inventory -----------------------------------------------------------------
 
         [Test]
-        public void SetHasThirtyOneSlots_OneForEachManifestRow()
+        public void SetHasThirtySevenSlots_OneForEachManifestRow()
         {
-            Assert.AreEqual(31, ClipFields().Count(),
-                "The manifest has 31 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water and the hearth. AudioClipSetDef must " +
+            Assert.AreEqual(37, ClipFields().Count(),
+                "The manifest has 37 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water, the hearth, and the six outdoor place loops (shore sand, shore rocks, far surf, dock lapping, creek, hens); the songbirds are phrases in the Outdoor block, not a slot. AudioClipSetDef must " +
                 "carry exactly one AudioClip field per slot.");
         }
 
@@ -192,6 +245,24 @@ namespace HiddenHarbours.Tests.Audio
                 "several bubbles filling at once share one slower cap");
         }
 
+        [Test]
+        public void Songbirds_AreEightSeparatePhrases_MonoShortAndDistinct()
+        {
+            var phrases = SongbirdPhrases();
+            Assert.AreEqual(8, phrases.Count, "the eight phrases the sound director picked, one take each");
+            var names = new HashSet<string>();
+            foreach (var (name, clip) in phrases)
+            {
+                Assert.IsNotNull(clip, $"{name}: an empty phrase");
+                Assert.IsTrue(names.Add(clip.name), $"{name}: {clip.name} twice — the takes are distinct");
+                Assert.AreEqual(1, clip.channels, $"{name}: mono");
+                Assert.AreEqual(RequiredHz, clip.frequency, $"{name}: {RequiredHz} Hz");
+                Assert.That(clip.length, Is.InRange(1f, 10f), $"{name}: a phrase, not a bed");
+                StringAssert.StartsWith("Assets/_Project/Audio/Ambient/Songbirds/", AssetDatabase.GetAssetPath(clip), name);
+                Samples(clip, name);
+            }
+        }
+
         // ---- the shape the runtime assumes ------------------------------------------------------
 
         [Test]
@@ -256,7 +327,7 @@ namespace HiddenHarbours.Tests.Audio
         public void CommittedAudioStaysUnderTheByteCeiling()
         {
             long total = 0;
-            foreach (var (name, clip) in FilledSlots())
+            foreach (var (name, clip) in FilledSlots().Concat(SongbirdPhrases()).Concat(GullCalls()))
             {
                 var assetPath = AssetDatabase.GetAssetPath(clip);
                 Assert.IsNotEmpty(assetPath, $"{name}: {clip.name} has no asset path.");
@@ -291,7 +362,7 @@ namespace HiddenHarbours.Tests.Audio
                                              "without it none of these files may be redistributed.");
 
             var text = File.ReadAllText(full);
-            foreach (var (name, clip) in FilledSlots())
+            foreach (var (name, clip) in FilledSlots().Concat(SongbirdPhrases()).Concat(GullCalls()))
             {
                 var file = Path.GetFileName(AssetDatabase.GetAssetPath(clip));
                 Assert.IsTrue(text.Contains(file),

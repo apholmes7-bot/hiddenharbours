@@ -15,6 +15,13 @@ MonoBehaviour:
   Id: audio.clip_set
   CalmBed: {fileID: 8300000, guid: bb2e65f96cac4a2e948010f970958368, type: 3}
   Gulls: {fileID: 8300000, guid: b06ad32a1d7542449276c7357d9a4353, type: 3}
+  GullCalls:
+  - {fileID: 8300000, guid: a85d35d00d494c9db712270a4e9f11cc, type: 3}
+  - {fileID: 8300000, guid: 8c0f5d31447d4345b239f4ea518b3b3b, type: 3}
+  - {fileID: 8300000, guid: 42bfdf651518422d8be2d401e89f01c7, type: 3}
+  - {fileID: 8300000, guid: 40e9f94a74aa42a9957ad8b5e626951b, type: 3}
+  - {fileID: 8300000, guid: 0eac1c169fe94674b567056cd9437e5e, type: 3}
+  - {fileID: 8300000, guid: 12d2e10dd1d4416391196230081d1adf, type: 3}
   HullRow: {fileID: 0}
   OutboardEngine: {fileID: 8300000, guid: 53a2d7c984444aefb73920fcc7f14af9, type: 3}
   WindTell: {fileID: 8300000, guid: 805cd99312b140d285f919a6d93ac161, type: 3}
@@ -46,8 +53,21 @@ MonoBehaviour:
   RainOnGround: {fileID: 8300000, guid: 9bf7c28e04f04bc1a43397924c2196c0, type: 3}
   RainOnWater: {fileID: 8300000, guid: e70be66cc8174e368516ecc42e15228f, type: 3}
   TavernHearth: {fileID: 8300000, guid: ace802336a964bffa26c1a5a95dc2a27, type: 3}
+  ShoreSand: {fileID: 8300000, guid: 07f366a77b4143ca8e5032e90406cb8a, type: 3}
+  ShoreRocks: {fileID: 8300000, guid: a4a8e2bdccdb49d1be35f0e72a3dc34f, type: 3}
+  SurfFar: {fileID: 8300000, guid: ee7076500a9e4e03bafce067f7aa733f, type: 3}
+  DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
+  Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
+  Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
   Songs: []
   SongGapSeconds: 4
+  MusicMix:
+    SongOutdoorsGain: 0.891
+    SongIndoorsGain: 0.794
+    VenueGain: 0.631
+    TalkDipDb: -2
+    TalkDipAttackSeconds: 0.3
+    TalkDipReleaseSeconds: 1.2
   OarStrokes:
     CatchGain: 0.8
     ReleaseGain: 0.8
@@ -68,7 +88,7 @@ MonoBehaviour:
   IndoorsAmbienceGain: 0.35
   IndoorsAmbienceBlendSeconds: 0.35
   TalkTicks:
-    Gain: 0.62
+    Gain: 0.414
     GainJitter: 0.13
     OverheardGain: 0.35
     InnerVoiceGain: 0
@@ -156,10 +176,6 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 8b5ef65c512f4bf3b41e410d0490d934, type: 3}
       - {fileID: 8300000, guid: 4646fc0dc0304af8b4fad451871895eb, type: 3}
       - {fileID: 8300000, guid: 68bde2474ddd41cea1b45b08217f0387, type: 3}
-      - {fileID: 8300000, guid: a7e4915163f4463aa15b6684fbda519e, type: 3}
-      - {fileID: 8300000, guid: 6126cf725f7c432e8e3c9b1b11af1cb4, type: 3}
-      - {fileID: 8300000, guid: bf94b2332c36449fae121fa1f68c5bec, type: 3}
-      - {fileID: 8300000, guid: 5018d240b5cf46a5a4aabc30e1427396, type: 3}
       Gain: 1.23
     - Surface: gravel
       Steps:
@@ -168,7 +184,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: bd9277ff5e5d4f6db68f83ffb3e54341, type: 3}
       - {fileID: 8300000, guid: bebe9f6b107241baaee8a9533f9b98ab, type: 3}
       - {fileID: 8300000, guid: 27df8a5506114fd2b4d713515e5ab4bf, type: 3}
-      Gain: 1.23
+      Gain: 0.871
     - Surface: grass
       Steps:
       - {fileID: 8300000, guid: a401d3f37998417ea03736f2ab796ba2, type: 3}
@@ -176,7 +192,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 40fca9bad8634cfa8af27abb75bf6505, type: 3}
       - {fileID: 8300000, guid: e53651168fd241698eae445baac5bcdc, type: 3}
       - {fileID: 8300000, guid: 1e98bddc0c764ef79561ac994f4c6a6d, type: 3}
-      Gain: 0.85
+      Gain: 0.358
     - Surface: shingle
       Steps:
       - {fileID: 8300000, guid: c34a5b113e5943e98ecd878ad3e9d95b, type: 3}
@@ -184,7 +200,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 332e3c62de104900a99a0a024b95d845, type: 3}
       - {fileID: 8300000, guid: 670901b5671f4f7195ca8991d80a7f85, type: 3}
       - {fileID: 8300000, guid: 259cb85e416e429a9f0a77b93137ed28, type: 3}
-      Gain: 0.92
+      Gain: 0.58
     - Surface: mud
       Steps:
       - {fileID: 8300000, guid: 6546f16082144304b2ad1678b0dded5c, type: 3}
@@ -192,14 +208,14 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 5e5b6276ba934c668c8bf195347bd952, type: 3}
       - {fileID: 8300000, guid: 1427ae5de95343299c78f89f3db90182, type: 3}
       - {fileID: 8300000, guid: 7b9bb09a54ff470c9e58e98d56d3058d, type: 3}
-      Gain: 0.57
+      Gain: 0.36
     - Surface: shallow_water
       Steps:
       - {fileID: 8300000, guid: 60fc742b2ee149f09e9ae5b73add3e55, type: 3}
       - {fileID: 8300000, guid: cd3a47380b6648468175a657b94d01fa, type: 3}
       - {fileID: 8300000, guid: 35a66e5c56344bc3a8f40da7155bc84a, type: 3}
       - {fileID: 8300000, guid: 63e66f7bff7648c1b44dbcb9b83a930e, type: 3}
-      Gain: 0.96
+      Gain: 0.606
     - Surface: boat_deck
       Steps:
       - {fileID: 8300000, guid: 280cb798758a483d8aabf277d0dcbe6f, type: 3}
@@ -208,7 +224,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 1c5e4231e4c74328a893b12df0d44026, type: 3}
       - {fileID: 8300000, guid: 81a4735d5abb4c93bc8807cc3b7773fe, type: 3}
       - {fileID: 8300000, guid: db2b502d9ce349518e980010d33c6603, type: 3}
-      Gain: 1.19
+      Gain: 1.414
     - Surface: snow
       Steps:
       - {fileID: 8300000, guid: 7d1eda00368241c5b8e50b5974f824f8, type: 3}
@@ -218,8 +234,8 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 3a63c59be2a64866be4f5467f88e3527, type: 3}
       Gain: 0.96
   Rain:
-    GroundGain: 0.5
-    WaterGain: 0.45
+    GroundGain: 0.594
+    WaterGain: 0.535
     IntensityExponent: 1.3
     FollowSeconds: 4
     ShoreRingMetres: 8
@@ -247,6 +263,145 @@ MonoBehaviour:
     TalkDuckDb: -6
     TalkDuckAttackSeconds: 0.3
     TalkDuckReleaseSeconds: 1
+  Outdoor:
+    RingMetres:
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    - 30
+    - 40
+    - 55
+    - 70
+    Rays: 16
+    RockZones:
+    - shingle
+    - shelf
+    - talus
+    - ledge
+    - rockweed
+    - musselbed
+    - oysterreef
+    - irishmoss
+    CreekRingMetres:
+    - 0
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    CreekRays: 8
+    CreekMinDepthMetres: 0.02
+    CreekSlopeStepMetres: 2
+    CreekMinSlope: 0.004
+    MaxPlaceLoops: 2
+    PlaceEaseSeconds: 5
+    HoldBias: 1.25
+    UnderTellFloor: 0.4
+    UnderTellKnee: 0.3
+    Places:
+    - Kind: 0
+      Gain: 0.284
+      FullMetres: 5
+      EarshotMetres: 28
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 1
+      Gain: 0.252
+      FullMetres: 4
+      EarshotMetres: 24
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 2
+      Gain: 0.221
+      FullMetres: 30
+      EarshotMetres: 75
+      CloseOutMetres: 6
+      CloseInMetres: 18
+      SeaFollow: 1
+      CalmLevel: 0.06
+      FullAtSeaState: 0.55
+      RoughGiveWay: 0.6
+    - Kind: 3
+      Gain: 0.158
+      FullMetres: 3
+      EarshotMetres: 16
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0.6
+      CalmLevel: 0.45
+      FullAtSeaState: 0.4
+      RoughGiveWay: 0.5
+    - Kind: 4
+      Gain: 0.221
+      FullMetres: 3
+      EarshotMetres: 18
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 5
+      Gain: 0.3
+      FullMetres: 4
+      EarshotMetres: 26
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    Songbirds:
+      Gain: 0.3
+      FullAfterSunriseHours: 0.5
+      GoesBeforeSunsetHours: 0.5
+      RampHours: 0.75
+      RainQuietFrom: 0.03
+      RainSilentAt: 0.25
+      WindQuietFromMs: 6
+      WindSilentMs: 10
+      SilentNearWaterMetres: 12
+      FullFromWaterMetres: 35
+      GullGiveWay: 0.8
+      GullKnee: 3
+      Phrases:
+      - {fileID: 8300000, guid: e379f3d1b5cc425581309ea31c187742, type: 3}
+      - {fileID: 8300000, guid: b8c3891d5c0c4508bf6d25e1e9f7895b, type: 3}
+      - {fileID: 8300000, guid: 6a5344922086428d95554fb4468364b4, type: 3}
+      - {fileID: 8300000, guid: f41c48c336044433b75546f3432f74b8, type: 3}
+      - {fileID: 8300000, guid: 9077867c64874223b23c533831ae3825, type: 3}
+      - {fileID: 8300000, guid: 0559e70b575f4b49a2634e0ea4898852, type: 3}
+      - {fileID: 8300000, guid: b9ecd11e94824515b9e40bb10b44b858, type: 3}
+      - {fileID: 8300000, guid: 421b4136b92947b68612ead4d2bb6a8d, type: 3}
+      SlotSeconds: 12
+      PhraseChance: 0.88
+      MinGapSeconds: 6
+      FadeSeconds: 0.9
+      FollowSeconds: 3
+      Seed: 41
+    Sea:
+      Gain: 0.794
+      FullMetres: 2
+      HalfMetresCalm: 12
+      HalfMetresRough: 26
+      Steepness: 3
+      FollowSeconds: 2
+      IndoorGain: 0.18
+      IndoorCutoffHz: 650
+      RoofSeconds: 0.8
+      BedGiveWayAtFullShore: 0.11
   OneShots:
     Seed: 61
     WorldVoices: 3
@@ -259,7 +414,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: 0fd942cea946451483b5288e76f7f0ca, type: 3}
-      Gain: 0.209
+      Gain: 0.331
       PitchJitter: 0.03
       GainJitter: 0.08
       DelaySeconds: 0
@@ -278,7 +433,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: be27bc94f41f4d0fa40e89718579aee9, type: 3}
-      Gain: 0.095
+      Gain: 0.151
       PitchJitter: 0.04
       GainJitter: 0.08
       DelaySeconds: 0
@@ -343,7 +498,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.138
+      Gain: 0.275
       PitchJitter: 0.06
       GainJitter: 0.15
       DelaySeconds: 0
@@ -366,7 +521,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.138
+      Gain: 0.275
       PitchJitter: 0.06
       GainJitter: 0.15
       DelaySeconds: 0
@@ -389,7 +544,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.123
+      Gain: 0.219
       PitchJitter: 0.06
       GainJitter: 0.15
       DelaySeconds: 0
@@ -412,7 +567,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.123
+      Gain: 0.49
       PitchJitter: 0.06
       GainJitter: 0.15
       DelaySeconds: 0
@@ -435,7 +590,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.138
+      Gain: 0.245
       PitchJitter: 0.06
       GainJitter: 0.15
       DelaySeconds: 0
@@ -458,7 +613,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
       - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
       - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
-      Gain: 0.123
+      Gain: 0.155
       PitchJitter: 0.05
       GainJitter: 0.1
       DelaySeconds: 0
@@ -479,7 +634,8 @@ MonoBehaviour:
       Takes:
       - {fileID: 8300000, guid: 21a247a9cccb4237805af8a220ee680b, type: 3}
       - {fileID: 8300000, guid: 0d7e4e587e884ac999dbb87634a1039a, type: 3}
-      Gain: 0.112
+      - {fileID: 8300000, guid: 534e313a98f843beac0f5afc5bbf9908, type: 3}
+      Gain: 0.281
       PitchJitter: 0.05
       GainJitter: 0.12
       DelaySeconds: 0
@@ -560,7 +716,7 @@ MonoBehaviour:
       Takes:
       - {fileID: 8300000, guid: 9e6dcd912e2a440b951437a0ca0c38e8, type: 3}
       - {fileID: 8300000, guid: 5ae256097a3a4dd48a829b3facd25370, type: 3}
-      Gain: 0.143
+      Gain: 0.18
       PitchJitter: 0.04
       GainJitter: 0.05
       DelaySeconds: 0
@@ -600,7 +756,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: 3dede34d070c41abb870a981bf0f707a, type: 3}
-      Gain: 0.251
+      Gain: 0.446
       PitchJitter: 0.02
       GainJitter: 0.06
       DelaySeconds: 0
@@ -621,7 +777,7 @@ MonoBehaviour:
       Takes:
       - {fileID: 8300000, guid: 76af2175a0bb4483b855e4a4fa394265, type: 3}
       - {fileID: 8300000, guid: e67f60d97b9c43d09c95136e1bccd490, type: 3}
-      Gain: 0.266
+      Gain: 0.316
       PitchJitter: 0.03
       GainJitter: 0.08
       DelaySeconds: 0
@@ -640,7 +796,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: b19c075965724b839756246765db5992, type: 3}
-      Gain: 0.224
+      Gain: 0.282
       PitchJitter: 0.02
       GainJitter: 0.06
       DelaySeconds: 0
@@ -659,7 +815,7 @@ MonoBehaviour:
       ContactFrame: 0
       Takes:
       - {fileID: 8300000, guid: 20e3a05db40f4b479ab8b5b8bb1da600, type: 3}
-      Gain: 0.248
+      Gain: 0.699
       PitchJitter: 0.02
       GainJitter: 0.06
       DelaySeconds: 0
@@ -681,7 +837,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 47d2e24abe7b411d8805f6c91b7488d8, type: 3}
       - {fileID: 8300000, guid: 6871e5eb0add4327b1635be3b3f94da0, type: 3}
       - {fileID: 8300000, guid: ba3688dcc369415581ca51272c470b93, type: 3}
-      Gain: 0.136
+      Gain: 0.171
       PitchJitter: 0.06
       GainJitter: 0.12
       DelaySeconds: 0
