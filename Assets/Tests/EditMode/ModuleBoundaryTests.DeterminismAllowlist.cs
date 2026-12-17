@@ -172,6 +172,9 @@ namespace HiddenHarbours.Tests.EditMode
             // PRESENTATION, current line(s) 726: a big-catch stinger also stamps the catch sting's gap, so the
             // haul's other fish stay quiet under it. Sound gating only.
             new SourceAllowance("Audio/AudioDirector.cs", "4e0c76ab39dd274445d74aa3cd179df998e805f3ebc5297a09d383ac97bbc160", 1),
+            // PRESENTATION, current line(s) 421: a footstep's wall-clock time, only to space villagers' steps so
+            // a crowd never stacks; sound gating only, never saved or read by game state.
+            new SourceAllowance("Audio/AudioDirector.cs", "c7e6a0d16ba6471f2273dff746fe4b865ad73f9679e2c1dfd386713aebe130a0", 1),
             // PRESENTATION, base line(s) 157: Fishing sound cooldown only.
             new SourceAllowance("Audio/FishingAudio.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.

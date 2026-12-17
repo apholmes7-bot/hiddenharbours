@@ -3,9 +3,9 @@ using UnityEngine;
 namespace HiddenHarbours.Audio
 {
     /// <summary>
-    /// The twenty-eight manifest slots as DATA (rule 2) — one serialized <see cref="AudioClip"/> per slot in
-    /// <c>Assets/_Project/Audio/AUDIO-MANIFEST.md</c>, fifteen for <see cref="AudioDirector"/> and thirteen
-    /// for <see cref="FishingAudio"/>.
+    /// The thirty-one manifest slots as DATA (rule 2) — one serialized <see cref="AudioClip"/> per slot in
+    /// <c>Assets/_Project/Audio/AUDIO-MANIFEST.md</c>, eighteen for <see cref="AudioDirector"/> and thirteen
+    /// for <see cref="FishingAudio"/>. The footsteps are takes per ground, held in <see cref="Footsteps"/>.
     ///
     /// <para><b>Why this exists.</b> Both players already generate a procedural placeholder for every
     /// slot they find empty. Slotting a real recording used to mean touching the player, which makes a
@@ -144,6 +144,16 @@ namespace HiddenHarbours.Audio
         [Tooltip("A distant fog signal, sounded on the deterministic game-clock schedule in thick fog.")]
         public AudioClip Foghorn;
 
+        [Header("Director — rain and the hearth (no placeholder, a null slot is SILENT)")]
+        [Tooltip("Rain falling on the ground: a seamless mono loop, even, no thunder, no traffic. Rain below says how it is heard.")]
+        public AudioClip RainOnGround;
+
+        [Tooltip("Rain falling on open water: a seamless mono loop, even. Heard at sea and by the shore.")]
+        public AudioClip RainOnWater;
+
+        [Tooltip("A quiet indoor fire: a seamless mono loop, crackle and hiss, no clatter. Hearth below says where and how.")]
+        public AudioClip TavernHearth;
+
         // ---- AudioDirector: the music bus (not a slot) --------------------------------------
 
         [Header("Director — music")]
@@ -182,5 +192,21 @@ namespace HiddenHarbours.Audio
                  "villager's pitch range, jitter and spacing. The public set's values are the ones played, " +
                  "with or without the private pack.")]
         public TalkTickTuning TalkTicks = new TalkTickTuning();
+
+        // ---- AudioDirector: footsteps, rain and the hearth (tunables and the steps) -------------
+
+        [Header("Director — footsteps (played on the frame a drawn foot comes down)")]
+        [Tooltip("The steps for each ground, which ground each terrain zone sounds as, and how the player's and " +
+                 "villagers' feet are heard. The steps live here, not in slots: a ground has several takes. The " +
+                 "public set's block is the one played, with or without the private pack.")]
+        public FootstepTuning Footsteps = new FootstepTuning();
+
+        [Header("Director — rain (follows the rain drawn on screen)")]
+        [Tooltip("How the two rain beds are heard. The public set's values are the ones played.")]
+        public RainAudioTuning Rain = new RainAudioTuning();
+
+        [Header("Director — the hearth (a venue's fire, inside only, while the evening is on)")]
+        [Tooltip("Where the fire is and how it is heard. The public set's values are the ones played.")]
+        public HearthAudioTuning Hearth = new HearthAudioTuning();
     }
 }

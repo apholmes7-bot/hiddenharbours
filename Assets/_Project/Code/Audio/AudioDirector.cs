@@ -82,6 +82,15 @@ namespace HiddenHarbours.Audio
         /// <inheritdoc/>
         public float MusicVolume    { get => _musicVolume;    set => _musicVolume    = Mathf.Clamp01(value); }
 
+        /// <summary>The footsteps' player (tests and captures read what it has voiced).</summary>
+        public FootstepPlayer Footsteps => _footsteps;
+
+        /// <summary>The rain beds' player (tests and captures).</summary>
+        public RainBedPlayer RainBeds => _rain;
+
+        /// <summary>The hearth's player (tests and captures).</summary>
+        public HearthPlayer Hearth => _hearth;
+
         [Header("Tuning")]
         [Tooltip("Wind/environment poll cadence (Hz). Matches the HUD's 4 Hz sampling — not per frame.")]
         [SerializeField] private float _envSampleHz = 4f;
@@ -119,6 +128,15 @@ namespace HiddenHarbours.Audio
         private TalkTickPlayer _talkPlayer;   // talk as the bubble fills (sfx): pooled one-shot voices
         private TalkTickTuning _talkTuning;
         private AudioClip _talkTick;          // the TalkTick slot (null = silent, no placeholder)
+        private FootstepPlayer _footsteps;    // a step on each drawn footfall (sfx): pooled one-shot voices
+        private FootstepTuning _footTuning;
+        private RainBedPlayer _rain;          // rain on the ground and on water (ambience), following the drawn rain
+        private RainAudioTuning _rainTuning;
+        private AudioClip _rainOnGround;      // the RainOnGround slot (null = silent, no placeholder)
+        private AudioClip _rainOnWater;       // the RainOnWater slot (null = silent)
+        private HearthPlayer _hearth;         // a venue's fire, inside only (ambience)
+        private HearthAudioTuning _hearthTuning;
+        private AudioClip _tavernHearth;        // the TavernHearth slot (null = silent)
         private AudioListener _listener;     // where the stroke sounds are heard from (found on demand)
         private float _nextListenerSearch;    // unscaled time before which a missing listener is not searched for again
         private AudioSource _engine;  // outboard-engine bed (ambience, aboard an engine hull)
@@ -247,6 +265,14 @@ namespace HiddenHarbours.Audio
             // Talk as the bubble fills: the soft tick and how it is heard.
             if (set.TalkTick   != null) _talkTick   = set.TalkTick;
             if (set.TalkTicks  != null) _talkTuning = set.TalkTicks;
+
+            // Footsteps, rain and the hearth: their recordings and how they are heard (null slots are silent).
+            if (set.Footsteps    != null) _footTuning   = set.Footsteps;
+            if (set.Rain         != null) _rainTuning   = set.Rain;
+            if (set.Hearth       != null) _hearthTuning = set.Hearth;
+            if (set.RainOnGround != null) _rainOnGround = set.RainOnGround;
+            if (set.RainOnWater  != null) _rainOnWater  = set.RainOnWater;
+            if (set.TavernHearth != null) _tavernHearth   = set.TavernHearth;
         }
 
         private void OnEnable()  => Subscribe();
@@ -275,6 +301,7 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<DialogueClosed>(OnDialogueClosed);
             EventBus.Subscribe<QuestStepCompleted>(OnQuestStepCompleted);
             EventBus.Subscribe<DialogueTypewriterTick>(OnTypewriterTick);
+            EventBus.Subscribe<FootPlanted>(OnFootPlanted);
             _subscribed = true;
         }
 
@@ -293,6 +320,7 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<DialogueClosed>(OnDialogueClosed);
             EventBus.Unsubscribe<QuestStepCompleted>(OnQuestStepCompleted);
             EventBus.Unsubscribe<DialogueTypewriterTick>(OnTypewriterTick);
+            EventBus.Unsubscribe<FootPlanted>(OnFootPlanted);
             _subscribed = false;
         }
 
@@ -332,6 +360,7 @@ namespace HiddenHarbours.Audio
                 _envTimer = _envSampleHz > 0f ? 1f / _envSampleHz : 0.25f;
                 SampleEnvironment();
                 SampleBoat();
+                SampleRainWater();
                 // The gulls are heard where they are: the birds near the view, at the same 4 Hz.
                 if (_gullPlayer != null) _gullPlayer.Listen(GameServices.BirdPresence);
             }
@@ -339,6 +368,57 @@ namespace HiddenHarbours.Audio
             ApplyMix();
             if (_gullPlayer != null) _gullPlayer.Tick(dt);
             if (_talkPlayer != null) _talkPlayer.Tick(Time.unscaledTimeAsDouble);
+            TickRainAndHearth();
+        }
+
+        // ---- rain and the hearth --------------------------------------------------------------
+
+        /// <summary>The rain beds follow the rain drawn on screen; the hearth burns while its venue's evening is on.</summary>
+        private void TickRainAndHearth()
+        {
+            float wall = WallFrame.DeltaSeconds;
+            float ambDucked = AudioDirectorLogic.DuckedGain(_ambienceVolume * _masterVolume, _duck);
+            if (_rain != null)
+                _rain.Tick(VisibleRain.Intensity01, wall, RainAudioLogic.Bus(ambDucked, _indoors01, _tell01, _rainTuning),
+                           _indoors01);
+            if (_hearth != null)
+            {
+                IMusicVenue venue = MusicVenues.Find(_hearthTuning.VenueId);
+                _hearth.Tick(venue, ListenerPosition(venue != null ? venue.Position : Vector2.zero), wall, ambDucked,
+                             _conversationsUp > 0);
+            }
+        }
+
+        /// <summary>How much water lies around the listener (at the 4 Hz sample): all of it at sea; ashore, the share
+        /// of a small ring of points the water stands over.</summary>
+        private void SampleRainWater()
+        {
+            if (_rain == null) return;
+            if (VisibleRain.Intensity01 <= 0f && _rain.Level <= 0f) return;   // a dry day reads no ground
+            bool aboard = AudioDirectorLogic.IsOnBoat(_mode);
+            int wet = 0, points = 0;
+            var terrain = GameServices.TidalTerrain;
+            var env = GameServices.Environment;
+            if (!aboard && terrain != null && env != null)
+            {
+                Vector2 at = ListenerPosition(Vector2.zero);
+                float water = env.WaterLevelAt(GameClockSeconds());
+                int ring = Mathf.Max(1, _rainTuning.ShoreSamples);
+                for (int k = 0; k <= ring; k++)
+                {
+                    Vector2 p = k == ring ? at : RainAudioLogic.RingPoint(at, _rainTuning.ShoreRingMetres, k, ring);
+                    if (terrain.ElevationAt(p) < water) wet++;
+                    points++;
+                }
+            }
+            _rain.SampledWaterShare = RainAudioLogic.WaterShare(aboard, _rainTuning.AtSeaWaterShare, wet, points);
+        }
+
+        // A foot came down on the frame the drawn walk plants it: the step, on the ground under it.
+        private void OnFootPlanted(FootPlanted e)
+        {
+            if (_footsteps == null) return;
+            _footsteps.Hear(in e, Time.unscaledTimeAsDouble, ListenerPosition(e.Position), Camera.main);
         }
 
         private void SampleEnvironment()
@@ -426,6 +506,8 @@ namespace HiddenHarbours.Audio
             if (_cue   != null) _cue.volume   = _sfxVolume * _masterVolume;          // one-shots at sfx volume
             // Talk ticks ride the sfx fader and give way under a cue, as the beds do.
             if (_talkPlayer != null) _talkPlayer.BusGain = AudioDirectorLogic.DuckedGain(_sfxVolume * _masterVolume, _duck);
+            // Footsteps too: sfx fader, giving way under a cue.
+            if (_footsteps != null) _footsteps.BusGain = AudioDirectorLogic.DuckedGain(_sfxVolume * _masterVolume, _duck);
             if (_stinger != null) _stinger.volume = _musicVolume * _masterVolume;   // the score's stingers ride the music fader
             // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
             if (_music != null)
@@ -894,7 +976,9 @@ namespace HiddenHarbours.Audio
             // The oars are one-shots on the stroke; the engine bed loops from boot at zero volume and fades in.
             BuildOarVoices();
             BuildTalkVoices();
-            _engine = MakeSource("Outboard", _outboardEngine, loop: true,  play: true);
+            BuildFootstepVoices();
+            BuildRainAndHearth();
+            _engine =MakeSource("Outboard", _outboardEngine, loop: true,  play: true);
             _tell   = MakeSource("WindTell", _windTell,       loop: true,  play: true);
             _cue    = MakeSource("Cue",      null,            loop: false, play: false);
             _music  = MakeSource("Music",    null,            loop: false, play: false); // one song at a time (TickMusic)
@@ -935,6 +1019,35 @@ namespace HiddenHarbours.Audio
             for (int i = 0; i < voices.Length; i++)
                 voices[i] = MakeSource(TalkTickPlayer.VoiceName(i), _talkTick, loop: false, play: false);
             _talkPlayer = new TalkTickPlayer(_talkTuning, voices, _talkTick);
+        }
+
+        /// <summary>The player's step voices and a smaller pool for villagers (the steps are the set's takes).</summary>
+        private void BuildFootstepVoices()
+        {
+            if (_footTuning == null) _footTuning = new FootstepTuning();
+            var player = new AudioSource[Mathf.Clamp(_footTuning.PlayerVoices, 1, 4)];
+            for (int i = 0; i < player.Length; i++)
+                player[i] = MakeSource(FootstepPlayer.VoiceName(true, i), null, loop: false, play: false);
+            var villager = new AudioSource[Mathf.Clamp(_footTuning.VillagerVoices, 0, 6)];
+            for (int i = 0; i < villager.Length; i++)
+                villager[i] = MakeSource(FootstepPlayer.VoiceName(false, i), null, loop: false, play: false);
+            _footsteps = new FootstepPlayer(_footTuning, player, villager);
+        }
+
+        /// <summary>The two rain beds (each with a low-pass for the roof) and the hearth's loop. Made stopped:
+        /// they start when the rain or the evening comes.</summary>
+        private void BuildRainAndHearth()
+        {
+            if (_rainTuning == null) _rainTuning = new RainAudioTuning();
+            if (_hearthTuning == null) _hearthTuning = new HearthAudioTuning();
+            var ground = MakeSource("RainOnGround", _rainOnGround, loop: true, play: false);
+            var water = MakeSource("RainOnWater", _rainOnWater, loop: true, play: false);
+            var groundLp = ground.gameObject.AddComponent<AudioLowPassFilter>();
+            var waterLp = water.gameObject.AddComponent<AudioLowPassFilter>();
+            groundLp.enabled = false;
+            waterLp.enabled = false;
+            _rain = new RainBedPlayer(_rainTuning, ground, water, groundLp, waterLp);
+            _hearth = new HearthPlayer(_hearthTuning, MakeSource("Hearth", _tavernHearth, loop: true, play: false));
         }
 
         private AudioSource MakeSource(string name, AudioClip clip, bool loop, bool play)

@@ -27,8 +27,8 @@ the owner's **private sound pack** installed lays a second set over this one (se
 
 | Bus | Director field | Notes |
 |---|---|---|
-| Ambience | `_ambienceVolume` | calm bed, moderate/rough sea layers, gulls, the oars on the stroke (one-shots), the aboard outboard bed (engine boats), wind tell, distant foghorn |
-| SFX | `_sfxVolume` | one-shot cues (sting, warmth) |
+| Ambience | `_ambienceVolume` | calm bed, moderate/rough sea layers, gulls, the oars on the stroke (one-shots), the aboard outboard bed (engine boats), wind tell, distant foghorn, the rain beds, the tavern's hearth |
+| SFX | `_sfxVolume` | one-shot cues (sting, warmth); the talk ticks and the footsteps |
 | Music | `_musicVolume` | the clip set's **songs**, one after another (`MusicCycle`, below); the public set ships none, so the bus is silent without the private sound pack |
 
 Cues **duck** the ambience/music beds under them; the calm bed also **thins** as the wind tell rises.
@@ -116,6 +116,10 @@ idles when moored and revs underway.
 | `_digStrike`  | `SFX/dig_strike.wav`  | no  | SFX | **the shovel's strike** — `JuiceMomentCue(DigImpact)`, the blade entering the ground (`timing.dig` `ImpactDelaySeconds` after the press), with the sand chunks (§4.3) | **real** — LICENSES.md row 20 |
 | `_castEntry`  | — | no  | SFX | **the line touches down** — `JuiceMomentCue(CastEntry)`, with the rings (§4.3) | **slot held — already voiced**, not unsourced: `FishingAudio` plays `_splashDown` on the same frame from the same call, so a clip here would double it. Waits on flag (a), the shared bus, so it can sit *under*. See LICENSES.md |
 | `_talkTick`   | `SFX/talk_tick.wav`   | no  | SFX | **talk as the bubble fills** — `DialogueTypewriterTick`, thinned to about every third letter, pitched per villager by a stable hash of the speaker id (the clip set's `TalkTicks`: 1.0–1.5, ±5 % per tick); overheard lines at 0.35 of the level, the player's thoughts silent (`InnerVoiceGain` 0); never from a bubble off the screen | **real** — LICENSES.md row 25 (Freesound preview copy; the full original replaces it under the same name). No placeholder: a null slot is silent |
+| `_rainOnGround` | `Ambient/rain_on_ground.ogg` | yes | Ambience | **rain on the ground** — follows the rain DRAWN on screen (Core `VisibleRain`, reported by the falling rain each tick), eased over `Rain.FollowSeconds`; shares the level with rain on water by how much water is around the listener; muffled and lowered under a roof; gives way to the wind tell from its first stretch (`Rain.UnderTellFloor`, `Rain.UnderTellKnee`) | **real** — LICENSES.md row 35 (Freesound preview copy). No placeholder: a null slot is silent |
+| `_rainOnWater` | `Ambient/rain_on_water.ogg` | yes | Ambience | **rain on open water** — as above; aboard it carries `Rain.AtSeaWaterShare` of the rain, ashore the share of a ring of points around the listener that lie under the water line | **real** — LICENSES.md row 34 (Freesound preview copy). Null = silent |
+| `_tavernHearth` | `Ambient/tavern_hearth.ogg` | yes | Ambience | **the tavern's hearth** — inside the barroom only, while the venue's evening is on (`IMusicVenue.MusicWanted`, the lamps and the hearth light lit), louder at the stone (`Hearth.OffsetMetres` from the venue) and fading across the room, dipping under talk as the band does | **real** — LICENSES.md row 36 (Freesound preview copy). Null = silent |
+| `Footsteps` (block, not a slot) | `SFX/Footsteps/step_<ground>_<n>.wav` | no | SFX | **a step on the frame a drawn foot comes down** (Core `FootPlanted`, from the walk/run clip's own plant frames): the ground from a deck, the water's depth, the building the player is in, then the painted terrain zone through `Footsteps.Zones`; the player clearly but softly, villagers quieter, distance-faded, on screen only, spaced and capped | **real** — LICENSES.md rows 26–33 (Freesound preview copies) |
 
 ## Rod-fight sound layer (Rod Fishing v2 — `FishingAudio`)
 
