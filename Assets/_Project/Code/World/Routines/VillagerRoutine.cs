@@ -265,10 +265,12 @@ namespace HiddenHarbours.World
             _reported = false;
             _nextShelterCheck = 0f;
             _headingHeld = false;
+            WalkerRoster.Join(this);   // so a door she walks up to opens for her (DoorLeaf)
         }
 
         void OnDisable()
         {
+            WalkerRoster.Leave(this);
             // A villager switched off mid-conversation must not come back still standing in it — the
             // overlay is per-conversation state and the conversation is over the moment she is gone.
             _hold.Cancel();

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46100d4bcfc4422fb7fd2f118d3828e5, type: 3}
+  m_Name: door.st_peters_tavern
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DoorLeafDef
+  Id: door.st_peters_tavern
+  ReachOutMetres: 2.2
+  ReachInMetres: 1.2
+  ReachAcrossMetres: 1.1
+  SweepInMetres: 1.1
+  SweepOutMetres: 0.45
+  SweepAcrossMetres: 0.8
+  OpenSeconds: 0.35
+  FastestOpenSeconds: 0.1
+  LingerSeconds: 0.6
+  CloseSeconds: 0.45
+  LeastArrivalSeconds: 0.05
+  SpillFromOpen: 0.25
+  Why: The Dory & Lantern's front door: swings in as someone comes up the step, shuts a moment after the last one is clear; never on anyone, never in the way of the walk.
