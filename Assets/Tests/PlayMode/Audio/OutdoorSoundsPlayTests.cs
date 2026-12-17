@@ -297,7 +297,10 @@ namespace HiddenHarbours.Tests.Audio
             var weather = new FootstepsRainHearthPlayTests.TestWeather { SeaState01 = 0.1f, Wind = 2f };
             var clock = new SetClock { Seconds = 3000d, Hour = 9f };
             Transform ears = Begin(weather, new Coast { Edge = -5000f }, clock);
-            ears.position = new Vector3(400f, 0f, 0f);
+            // The rain is drawn in a view: the ears carry the camera, so no scene's leftover one is relied on.
+            ears.gameObject.tag = "MainCamera";
+            ears.gameObject.AddComponent<Camera>().orthographic = true;
+            ears.position = new Vector3(400f, 0f, -10f);
             AudioSource birds = _director.transform.Find("Songbirds").GetComponent<AudioSource>();
             SongbirdTuning s = Resources.Load<AudioClipSetDef>("AudioClipSet").Outdoor.Songbirds;   // what the director plays
             float[] lengths = _director.Songbirds.Lengths;

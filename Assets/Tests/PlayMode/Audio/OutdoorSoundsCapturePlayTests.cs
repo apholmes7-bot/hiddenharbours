@@ -739,7 +739,7 @@ namespace HiddenHarbours.Tests.Audio
             var b = Building(StoreInsidePoint);
             Hour(OpenHour(b.door, 15.0));
             _sea.Visibility = 0.3f;
-            _sea.SeaState01 = 0.5f;
+            _sea.SeaState01 = 0.9f;   // a wet blow: the rain the weather draws comes from both
             _sea.WindMs = 5f;
             yield return Settle(b.outside + (b.outside - b.doorway).normalized * 18f, 8f);
             _notes.AppendLine($"rain drawn {VisibleRain.Intensity01:F2}");
