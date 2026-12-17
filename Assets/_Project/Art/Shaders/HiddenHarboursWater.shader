@@ -1053,6 +1053,10 @@ Shader "HiddenHarbours/Water"
         _StormFoamLaneStrength ("Storm foam lane strength (0 = off / today)", Range(0,2)) = 0.0
         _StormFoamLaneStretch  ("Storm foam lane along-wind stretch (thin lanes)", Float) = 6.0
         _StormFoamLaneScale    ("Storm foam lane scale (lanes/unit)", Float) = 0.3
+        // The lane FORM (the open-sea audit's foam tracks): x = share of the never-joining, broken, tapered lanes
+        // (0 = the ridged noise, bit-exact), y = pieces per lane-along unit, z = how broken (piece noise level),
+        // w = the blow's exponent over _Roughness (2 = the older ease-in). See StormFoamLaneRidge.
+        _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
 
         [Header(BOAT SPOTLIGHT REVEAL (searchlight not floodlamp   owner tunes here or on BoatSpotlight))]
         // The boat beam REVEALS the water rather than painting an amber slab on it: inside the cone the water's
@@ -2150,6 +2154,7 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStrength;
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
+                float4 _StormFoamLaneForm;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
                 // look on Water.mat: how strongly the cone multiply-lifts the water's own colour, the faint warm
                 // additive tint, and a gain that shapes the cone weight before the lift. col.rgb ONLY (P1, rule 5).
@@ -6170,6 +6175,50 @@ Shader "HiddenHarbours/Water"
                 return g1 - g2;
             }
 
+            // THE LANE FORM (the open-sea audit's foam tracks: long even ridges joined into H, U and zigzag shapes,
+            // because a ridge at |g1 - g2| = 0 is a CONTOUR of a 2D field, and contours close and join). The new
+            // form lays the lanes as the whole-number lines of a phase that only ever grows across the wind (a bend
+            // whose slope is under 1 by construction, so two lanes can never meet), gives each lane its own place
+            // in its cell and its own strength off the foam lattice, and cuts it along its length into pieces
+            // whose ends taper (width and amount both go to 0 at a piece's end). _StormFoamLaneForm: x = the share
+            // of the new form (0 = the ridge, bit-exact: not read), y = pieces per lane-along unit (one unit is
+            // _StormFoamLaneStretch / _StormFoamLaneScale metres), z = the piece noise level below which a lane is
+            // broken (higher = more broken), w = the blow's exponent over _Roughness (2 = the older ease-in;
+            // higher keeps a moderate blow milder while a full storm is unchanged).
+            #define STORM_LANE_BEND       0.6  // how far a lane bends across the wind, in lane spacings
+            #define STORM_LANE_BEND_FREQ  0.35 // the bend's frequency in lane units: 0.6 x 0.35 x 1.5 (the
+                                               // value noise's steepest slope) = 0.32 < 1, so the phase is
+                                               // monotone across the wind and lanes never join.
+            #define STORM_LANE_JITTER     0.5  // how far a lane sits off its cell's middle (x its hash - 0.5)
+            #define STORM_LANE_HALF       0.12 // a full lane's half-width, in lane spacings
+            #define STORM_LANE_TAPER      0.2  // the piece noise span over which a piece's end tapers in
+            #define STORM_LANE_VARY       0.6  // how much the lanes' strengths differ (0 = all equal)
+            #define STORM_LANE_LONG       0.9  // a lane whose hash is over this is one of the rare long streaks…
+            #define STORM_LANE_LONG_EASE  0.25 // …and is broken this much less
+            float StormFoamLaneRidge(float2 pp, float wander, float2 alongDir, float stretch, float t)
+            {
+                float ridge = 0.0;
+                [branch] if (_StormFoamLaneForm.x < 1.0)
+                    ridge = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, alongDir, stretch, t)) * 2.2), 5.0);
+                [branch] if (_StormFoamLaneForm.x <= 0.0)
+                    return ridge;
+                float laneAlong  = (dot(pp, alongDir) + wander * 0.6) / stretch - t * _Flow * 0.6;
+                float laneAcross = dot(pp, float2(-alongDir.y, alongDir.x));
+                float bend = (FoamValueNoise(float2(laneAlong, laneAcross) * STORM_LANE_BEND_FREQ) - 0.5) * STORM_LANE_BEND;
+                float ph = laneAcross + bend;
+                float idx = floor(ph);
+                float h = FoamHash21(float2(idx, 3.7));
+                float h2 = FoamHash21(float2(idx, 11.3));
+                float d = abs(frac(ph) - 0.5 - (h - 0.5) * STORM_LANE_JITTER);
+                float broken = saturate(_StormFoamLaneForm.z) - (h2 > STORM_LANE_LONG ? STORM_LANE_LONG_EASE : 0.0);
+                float s = FoamValueNoise(float2(laneAlong * max(_StormFoamLaneForm.y, 1e-3) + h2 * 17.0,
+                                                idx * 1.37 + t * _FoamEvolveSpeed));
+                float piece = smoothstep(broken, broken + STORM_LANE_TAPER, s);
+                float lane = pow(saturate(1.0 - d / max(STORM_LANE_HALF * piece, 1e-3)), 2.0) * piece
+                           * lerp(1.0 - STORM_LANE_VARY, 1.0, h);
+                return lerp(ridge, lane, saturate(_StormFoamLaneForm.x));
+            }
+
             float StormFoamLaneAmount(float2 worldXY, float dt, float t)
             {
                 if (_StormFoamLaneStrength <= 0.001)
@@ -6178,13 +6227,15 @@ Shader "HiddenHarbours/Water"
                 // MONOTONE wind gate: gone on calm, rising with _Roughness (the wind uniform), eased in so the
                 // lanes come up as the blow builds rather than snapping on.
                 float blow = saturate(_Roughness);
-                blow = blow * blow;                          // ease-in: they belong to a real wind, not a breeze
+                [branch] if (_StormFoamLaneForm.x > 0.0)     // the lane form's own rise (2 = this ease-in)
+                    blow = lerp(blow * blow, pow(blow, max(_StormFoamLaneForm.w, 1.0)), saturate(_StormFoamLaneForm.x));
+                else
+                    blow = blow * blow;                      // ease-in: they belong to a real wind, not a breeze
                 if (blow <= 0.001)
                     return 0.0;
 
                 // wind aniso basis (same idiom as the whitecaps): keep along-wind, compress cross-wind.
                 float2 wdir  = normalize(_WindDir.xy + float2(0, 1e-4));   // safe axis on a zero wind
-                float2 wperp = float2(-wdir.y, wdir.x);
                 float2 pp = Pixelize(worldXY * max(_StormFoamLaneScale, 1e-4));
 
                 // WANDER: a slow low-freq noise nudge along the wind so lanes drift/bend, not a ruler grid.
@@ -6192,15 +6243,10 @@ Shader "HiddenHarbours/Water"
 
                 // advance ALONG the wind over time; stretch the along-axis so lanes read long + thin.
                 float stretch = max(_StormFoamLaneStretch, 1.0);
-                float laneAlong  = (dot(pp, wdir) + wander * 0.6) / stretch - t * _Flow * 0.6;   // stream downwind
-                float laneAcross = dot(pp, wperp);
-                float2 laneUV = float2(laneAlong, laneAcross);
-
-                // THIN RIDGED-NOISE LANES across the wind (the pow(saturate(1-|g1-g2|k)) streak idiom), the
-                // pattern EVOLVING in place (the boil) via EvolvingField so lanes are not a fixed sliding stamp.
-                float g1 = EvolvingField(laneUV, float2(0, 0), 1.0, _FoamEvolveSpeed, t);
-                float g2 = ValueNoise(Pixelize(laneUV * 1.7 + 5.1));
-                float lanes = pow(saturate(1.0 - abs(g1 - g2) * 2.2), 5.0);   // higher exp => thinner, more defined veins
+                // THIN LANES across the wind: at _StormFoamLaneForm.x 0 the ridged-noise lanes (the
+                // pow(saturate(1-|g1-g2|k)) streak idiom, EVOLVING in place via EvolvingField, streaming
+                // downwind), the same arithmetic as before; above 0 the lane form (StormFoamLaneRidge's note).
+                float lanes = StormFoamLaneRidge(pp, wander, wdir, stretch, t);
                 // SHORE WHITECAPS: inside the shore band, blob by blob, the lanes swing onto the turned crest
                 // line (the same lanes laid in the two fixed crest bases either side of the shore's direction)
                 // and fewer of them stay as the water shallows. Share 0 and keep 1 leave them exactly as before.
@@ -6212,8 +6258,8 @@ Shader "HiddenHarbours/Water"
                     float2 ln0, ln1;
                     float lw;
                     ShoreCapBins(laneOffshore, ln0, ln1, lw);
-                    float l0 = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, float2(-ln0.y, ln0.x), stretch, t)) * 2.2), 5.0);
-                    float l1 = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, float2(-ln1.y, ln1.x), stretch, t)) * 2.2), 5.0);
+                    float l0 = StormFoamLaneRidge(pp, wander, float2(-ln0.y, ln0.x), stretch, t);
+                    float l1 = StormFoamLaneRidge(pp, wander, float2(-ln1.y, ln1.x), stretch, t);
                     float crestLanes = lerp(l0, l1, ShoreCapDissolve(ShoreCapNoise(worldXY, 41.7), lw));
                     lanes = lerp(lanes, crestLanes, ShoreCapDissolve(ShoreCapNoise(worldXY, 17.3), laneTurn));
                 }

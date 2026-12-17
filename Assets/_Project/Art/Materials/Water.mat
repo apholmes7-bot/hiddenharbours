@@ -373,5 +373,6 @@ Material:
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
     - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
+    - _StormFoamLaneForm: {r: 1, g: 5, b: 0.55, a: 3}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
