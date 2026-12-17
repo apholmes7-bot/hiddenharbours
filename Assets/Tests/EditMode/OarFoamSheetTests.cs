@@ -160,11 +160,47 @@ namespace HiddenHarbours.Tests.EditMode
             int rafts = src.IndexOf("BoatWakeEmitter.SharedFoamRafts;", System.StringComparison.Ordinal);
             Assert.Greater(joinedReturn, 0);
             Assert.Greater(rafts, joinedReturn, "the foam rafts are only reached with the oar dial off");
-            // And the dot is a round soft dot: bright at the centre, clear at the corners.
+            // And the largest dot is a hard fleck: on at the centre, clear at the corners. (It was a soft round
+            // dot, 8 texels with a radial alpha, until the 12-17 water pass: drawn at screen resolution that
+            // soft edge was a mixel beside the sea's hard art pixels.)
             float[] dot = DoryOarSplashEmitter.DotCoverage(DoryOarSplashEmitter.DotTextureSize);
             int n = DoryOarSplashEmitter.DotTextureSize;
             Assert.Greater(dot[(n / 2) * n + n / 2], 0.9f);
             Assert.AreEqual(0f, dot[0], 1e-6f);
+        }
+
+        [Test]
+        public void TheDroplets_AreWholeArtPixels_OnTheWorldsArtGrid()
+        {
+            // Every texel of every droplet picture is fully on or fully off: no soft edge.
+            for (int k = 1; k <= DoryOarSplashEmitter.MaxDropletPixels; k++)
+                foreach (float a in DoryOarSplashEmitter.DotCoverage(k))
+                    Assert.IsTrue(a == 0f || a == 1f, $"a {k}-pixel droplet has a part-covered texel ({a})");
+            CollectionAssert.AreEqual(new[] { 1f }, DoryOarSplashEmitter.DotCoverage(1), "one pixel is one pixel");
+            CollectionAssert.AreEqual(new[] { 1f, 1f, 1f, 1f }, DoryOarSplashEmitter.DotCoverage(2), "two pixels is a 2x2 block");
+            CollectionAssert.AreEqual(new[] { 0f, 1f, 0f, 1f, 1f, 1f, 0f, 1f, 0f }, DoryOarSplashEmitter.DotCoverage(3),
+                "three pixels is a cross: a drop, not a square");
+
+            // Its width is its size on the 32 px/m grid, one to three pixels: the dory's 0.09 m droplet is
+            // the 3-pixel cross, her 0.05 m drip two pixels, and nothing is drawn under one or over three.
+            Assert.AreEqual(3, DoryOarSplashEmitter.DropletPixels(0.09f));
+            Assert.AreEqual(2, DoryOarSplashEmitter.DropletPixels(0.05f));
+            Assert.AreEqual(1, DoryOarSplashEmitter.DropletPixels(0.004f));
+            Assert.AreEqual(3, DoryOarSplashEmitter.DropletPixels(0.5f));
+
+            // Its edges sit on whole multiples of 1/32 m in the world: an odd width centres on a pixel
+            // centre, an even one on a pixel corner.
+            const float px = 1f / 32f;
+            foreach (Vector2 p in new[] { new Vector2(10.013f, -3.29f), new Vector2(-0.001f, 0.0156f), new Vector2(120.4f, -150.77f) })
+                for (int k = 1; k <= DoryOarSplashEmitter.MaxDropletPixels; k++)
+                {
+                    Vector2 c = DoryOarSplashEmitter.SnapToArtGrid(p, k);
+                    float left = (c.x - k * 0.5f * px) / px, bottom = (c.y - k * 0.5f * px) / px;
+                    Assert.AreEqual(Mathf.Round(left), left, 1e-3f, $"a {k}-pixel droplet at {p} has its left edge off the grid");
+                    Assert.AreEqual(Mathf.Round(bottom), bottom, 1e-3f, $"a {k}-pixel droplet at {p} has its bottom edge off the grid");
+                    Assert.LessOrEqual(Mathf.Abs(c.x - p.x), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                    Assert.LessOrEqual(Mathf.Abs(c.y - p.y), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                }
         }
 
         [Test]
