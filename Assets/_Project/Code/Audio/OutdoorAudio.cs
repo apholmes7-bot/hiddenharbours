@@ -126,6 +126,9 @@ namespace HiddenHarbours.Audio
     [Serializable]
     public sealed class SeaNearnessTuning
     {
+        [Tooltip("The three sea beds' level at full nearness, as a share of the ambience bus.")]
+        [Range(0f, 1f)] public float Gain = 0.794f;   // -2 dB
+
         [Tooltip("Full within this many metres of open water (and on a wharf over it, and aboard).")]
         [Min(0f)] public float FullMetres = 2f;
 
@@ -215,16 +218,16 @@ namespace HiddenHarbours.Audio
         [Tooltip("One row per place loop.")]
         public PlaceLoopTuning[] Places =
         {
-            new PlaceLoopTuning { Kind = PlaceLoop.SandWash, Gain = 0.45f, FullMetres = 5f, EarshotMetres = 28f, SeaFollow = 1f,
+            new PlaceLoopTuning { Kind = PlaceLoop.SandWash, Gain = 0.284f, FullMetres = 5f, EarshotMetres = 28f, SeaFollow = 1f,
                                   CalmLevel = 0.12f, FullAtSeaState = 0.45f, RoughGiveWay = 0.7f },
-            new PlaceLoopTuning { Kind = PlaceLoop.RockWash, Gain = 0.4f, FullMetres = 4f, EarshotMetres = 24f, SeaFollow = 1f,
+            new PlaceLoopTuning { Kind = PlaceLoop.RockWash, Gain = 0.252f, FullMetres = 4f, EarshotMetres = 24f, SeaFollow = 1f,
                                   CalmLevel = 0.12f, FullAtSeaState = 0.45f, RoughGiveWay = 0.7f },
-            new PlaceLoopTuning { Kind = PlaceLoop.FarSurf, Gain = 0.35f, FullMetres = 30f, EarshotMetres = 75f,
+            new PlaceLoopTuning { Kind = PlaceLoop.FarSurf, Gain = 0.221f, FullMetres = 30f, EarshotMetres = 75f,
                                   CloseOutMetres = 6f, CloseInMetres = 18f, SeaFollow = 1f, CalmLevel = 0.06f,
                                   FullAtSeaState = 0.55f, RoughGiveWay = 0.6f },
-            new PlaceLoopTuning { Kind = PlaceLoop.DockLapping, Gain = 0.25f, FullMetres = 3f, EarshotMetres = 16f, SeaFollow = 0.6f,
+            new PlaceLoopTuning { Kind = PlaceLoop.DockLapping, Gain = 0.158f, FullMetres = 3f, EarshotMetres = 16f, SeaFollow = 0.6f,
                                   CalmLevel = 0.45f, FullAtSeaState = 0.4f, RoughGiveWay = 0.5f },
-            new PlaceLoopTuning { Kind = PlaceLoop.Creek, Gain = 0.35f, FullMetres = 3f, EarshotMetres = 18f, SeaFollow = 0f },
+            new PlaceLoopTuning { Kind = PlaceLoop.Creek, Gain = 0.221f, FullMetres = 3f, EarshotMetres = 18f, SeaFollow = 0f },
             new PlaceLoopTuning { Kind = PlaceLoop.Hens, Gain = 0.3f, FullMetres = 4f, EarshotMetres = 26f, SeaFollow = 0f },
         };
 

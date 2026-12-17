@@ -190,7 +190,8 @@ namespace HiddenHarbours.Tests.Audio
             ears.position = new Vector3(1f, 0f, 0f);
             yield return FootstepsRainHearthPlayTests.Seconds(5f);
             float water = Bed();
-            Assert.That(water, Is.GreaterThan(0.7f), "at the waterline: the bed as it was (bus 0.8)");
+            float seaGain = Resources.Load<AudioClipSetDef>("AudioClipSet").Outdoor.Sea.Gain;
+            Assert.That(water, Is.GreaterThan(0.7f * seaGain), "at the waterline: the bed at its level (bus 0.8 x the sea gain)");
 
             var marks = new List<string>();
             float last = water, x = 1f;
@@ -255,7 +256,7 @@ namespace HiddenHarbours.Tests.Audio
             // No terrain to ask: today's level.
             GameServices.TidalTerrain = null;
             yield return FootstepsRainHearthPlayTests.Seconds(4f);
-            Assert.That(Bed(), Is.GreaterThan(0.7f), "without an answer the bed keeps today's level");
+            Assert.That(Bed(), Is.GreaterThan(0.7f * seaGain), "without an answer the bed keeps its full level");
         }
 
         [UnityTest]

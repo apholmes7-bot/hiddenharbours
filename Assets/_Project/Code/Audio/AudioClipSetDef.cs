@@ -44,6 +44,11 @@ namespace HiddenHarbours.Audio
         [Tooltip("Sparse gull calls over true silence — the coast's voice, layered onto the bed.")]
         public AudioClip Gulls;
 
+        [Tooltip("The gulls' calls one by one, each its own short file over silence. When there are any, the calls " +
+                 "are these (a different one each time) and the Gulls slot is not played. A set that fills the Gulls " +
+                 "slot without calls of its own plays its own recording instead.")]
+        public AudioClip[] GullCalls = new AudioClip[0];
+
         [Tooltip("Oar stroke, aboard a rowed boat. Not looped any more: the catch and the release drip are " +
                  "CUT from it (OarStrokes below says where) and played on the frame the blades go in and come out.")]
         public AudioClip HullRow;
@@ -183,6 +188,11 @@ namespace HiddenHarbours.Audio
         [Tooltip("Seconds of silence between one song's end and the next song's start. The public set's " +
                  "value is the one played, with or without the private pack.")]
         [Min(0f)] public float SongGapSeconds = 4f;
+
+        [Tooltip("Where the music sits: the songs outdoors and indoors, a venue's band, and the ease back under " +
+                 "a conversation. Scales the music bus the players get; the player's music slider is not touched. " +
+                 "The public set's values are the ones played, with or without the private pack.")]
+        public MusicMixTuning MusicMix = new MusicMixTuning();
 
         // ---- AudioDirector: the oars on the stroke (tunables, not a slot) ---------------------
 

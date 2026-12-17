@@ -112,6 +112,7 @@ namespace HiddenHarbours.Audio
         [Header("Clips (placeholders generated if empty; slot owner SFX here later)")]
         [SerializeField] private AudioClip _calmBed;
         [SerializeField] private AudioClip _gulls;
+        private AudioClip[] _gullTakes = new AudioClip[0];   // the set's separate gull calls (played instead of _gulls)
         [SerializeField] private AudioClip _hullRow;          // oar stroke: the catch and release are cut from it
         [SerializeField] private AudioClip _outboardEngine;   // looping outboard-engine bed (engine boats)
         [SerializeField] private AudioClip _windTell;
@@ -198,6 +199,8 @@ namespace HiddenHarbours.Audio
         private double _lastFogGameSeconds;
         private bool _hasFogClockSample;
         private MusicCycle _songCycle;  // what the music bus plays next (null until the set is read)
+        private MusicMixTuning _musicMix = new MusicMixTuning();          // where the music sits (the set's MusicMix)
+        private float _musicTalkDip01;                                     // 0 .. 1, the music's ease back under a conversation
         private float _catchStingGain = 1f;     // the set's CatchStingGain (1 without a set: the old behaviour)
         private float _catchStingMinGap;        // the set's CatchStingMinGapSeconds (0 without a set)
         private double _lastCatchSting = double.NegativeInfinity;   // unscaled time the sting last played
@@ -272,6 +275,7 @@ namespace HiddenHarbours.Audio
 
             if (set.CalmBed        != null) _calmBed        = set.CalmBed;
             if (set.Gulls          != null) _gulls          = set.Gulls;
+            if (set.GullCalls      != null) _gullTakes      = set.GullCalls;   // the separate calls, played instead of the slot
             if (set.HullRow        != null) _hullRow        = set.HullRow;
             if (set.OutboardEngine != null) _outboardEngine = set.OutboardEngine;
             if (set.WindTell       != null) _windTell       = set.WindTell;
@@ -294,6 +298,7 @@ namespace HiddenHarbours.Audio
 
             // The music bus plays the set's songs in turn; the public set has none, so it stays silent.
             _songCycle = MusicCycle.For(set);
+            if (set.MusicMix != null) _musicMix = set.MusicMix;
 
             // How the oars are heard (levels, variation, earshot, where the sounds are cut).
             if (set.OarStrokes != null) _oarTuning = set.OarStrokes;
@@ -402,6 +407,9 @@ namespace HiddenHarbours.Audio
 
             // The music bus: one song through, the set's gap, then the next.
             TickMusic(dt);
+
+            // All the music eases back a little while a conversation is open on screen (an overheard line opens none).
+            _musicTalkDip01 = MusicMixLogic.StepTalk(_musicTalkDip01, _conversationsUp > 0, WallFrame.DeltaSeconds, _musicMix);
 
             // A venue's own music (the tavern's waltz): on while the venue wants it, muffled through its walls.
             TickVenueMusic();
@@ -734,7 +742,7 @@ namespace HiddenHarbours.Audio
             SeaNearnessTuning sea = _outdoorTuning != null ? _outdoorTuning.Sea : null;
             if (sea != null)
             {
-                seaBeds *= _seaNear01 * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, sea);
+                seaBeds *= Mathf.Clamp01(sea.Gain) * _seaNear01 * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, sea);
                 if (_placeLoops != null)
                     bedUnderShore = OutdoorAudioLogic.BedUnderShore(OutdoorAudioLogic.ShoreShare(_placeLoops.Mixer, _outdoorTuning), sea);
                 float cutoff = OutdoorAudioLogic.SeaRoofCutoff(_seaRoof01, sea);
@@ -777,7 +785,8 @@ namespace HiddenHarbours.Audio
             if (_stinger != null) _stinger.volume = _musicVolume * _masterVolume;   // the score's stingers ride the music fader
             // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
             if (_music != null)
-                _music.volume = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck) * SongBusYieldGain();
+                _music.volume = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck) * SongBusYieldGain()
+                                * MusicMixLogic.SongGain(_musicMix, _indoors01) * MusicMixLogic.TalkGain(_musicTalkDip01, _musicMix);
         }
 
         // ---- venue music (the tavern's waltz) -----------------------------------------------
@@ -805,7 +814,9 @@ namespace HiddenHarbours.Audio
         {
             _songBusYield = 0f;
             if (_venueMusic.Length == 0) return;
-            float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck);
+            // A venue's band sits at its own share of the bus, and eases back under a conversation with the songs.
+            float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck)
+                        * MusicMixLogic.VenueGain(_musicMix) * MusicMixLogic.TalkGain(_musicTalkDip01, _musicMix);
             float wall = WallFrame.DeltaSeconds;
             float capture = Time.captureDeltaTime;
             var clock = GameServices.Clock;
@@ -915,6 +926,8 @@ namespace HiddenHarbours.Audio
             double dsp = AudioSettings.dspTime;
             float dt = WallFrame.DeltaSeconds;
             float bus = AudioDirectorLogic.DuckedGain(_musicVolume * _masterVolume, _duck);
+            // The tunes in play (not the title's): the songs' share outdoors or under a roof, eased under talk.
+            float songBus = bus * MusicMixLogic.SongGain(_musicMix, _indoors01) * MusicMixLogic.TalkGain(_musicTalkDip01, _musicMix);
 
             // Who leads.
             int place = -1;
@@ -950,19 +963,19 @@ namespace HiddenHarbours.Audio
             }
 
             // The incoming tune first, so the ones giving way know its bar line.
-            TickTheme(lead, leadIndex, true, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+            TickTheme(lead, leadIndex, true, dsp, dt, lead == MusicLead.Title ? bus : songBus, hour, sunrise, sunset, indoors, venueYield);
             _enter = default;
             _handOverPending = false;   // a lead that was still sounding (coming back) needs no hold
             if (_title != null && !(lead == MusicLead.Title))
                 TickTheme(MusicLead.Title, 0, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
             for (int i = 0; i < _places.Length; i++)
                 if (!(lead == MusicLead.Place && leadIndex == i))
-                    TickTheme(MusicLead.Place, i, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+                    TickTheme(MusicLead.Place, i, false, dsp, dt, songBus, hour, sunrise, sunset, indoors, venueYield);
             if (_sea != null && lead != MusicLead.Sea)
-                TickTheme(MusicLead.Sea, 0, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+                TickTheme(MusicLead.Sea, 0, false, dsp, dt, songBus, hour, sunrise, sunset, indoors, venueYield);
             for (int i = 0; i < _regionThemes.Length; i++)
                 if (!(lead == MusicLead.Village && leadIndex == i))
-                    TickTheme(MusicLead.Village, i, false, dsp, dt, bus, hour, sunrise, sunset, indoors, venueYield);
+                    TickTheme(MusicLead.Village, i, false, dsp, dt, songBus, hour, sunrise, sunset, indoors, venueYield);
         }
 
         /// <summary>One theme's frame. <paramref name="leads"/> is whether it is the one tune wanted now.</summary>
@@ -1401,7 +1414,7 @@ namespace HiddenHarbours.Audio
             for (int i = 0; i < voices.Length; i++)
                 voices[i] = MakeSource(GullCallPlayer.VoiceName(i), _gulls, loop: false, play: false);
             _gullPlayer = new GullCallPlayer(_gullCalls, voices, _gulls,
-                                             gullSlotEmpty ? ProceduralAudio.GullCallPhrases : null);
+                                             gullSlotEmpty ? ProceduralAudio.GullCallPhrases : null, _gullTakes);
         }
 
         /// <summary>A few one-shot voices for the stroke sounds, and the catch and release cut from the

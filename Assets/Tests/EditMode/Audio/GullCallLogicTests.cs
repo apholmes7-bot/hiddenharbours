@@ -50,6 +50,7 @@ namespace HiddenHarbours.Tests.Audio
         private sealed class Heard
         {
             public readonly List<GullCallCue> Cues = new List<GullCallCue>();
+            public readonly List<double> At = new List<double>();   // each call's start, seconds into the run
             public int MostVoices;
             public float MostRate;
             public int Voices;
@@ -57,7 +58,7 @@ namespace HiddenHarbours.Tests.Audio
 
         /// <summary>The player's loop: listen at the tick, advance every frame.</summary>
         private static Heard Run(IBirdPresence presence, GullCallTuning tuning, double seconds, GullCallPhrase[] phrases,
-                                 float clipSeconds)
+                                 float clipSeconds, float[] takeSeconds = null)
         {
             var chorus = new GullChorus(GullCallLogic.VoiceCount(tuning), Seed);
             var into = new GullCallCue[8];
@@ -70,8 +71,8 @@ namespace HiddenHarbours.Tests.Audio
                     chorus.Listen(presence, tuning);
                     heard.MostRate = Math.Max(heard.MostRate, chorus.Rate);
                 }
-                int n = chorus.Advance(Frame, tuning, phrases, clipSeconds, into);
-                for (int i = 0; i < n; i++) heard.Cues.Add(into[i]);
+                int n = chorus.Advance(Frame, tuning, phrases, clipSeconds, takeSeconds, into);
+                for (int i = 0; i < n; i++) { heard.Cues.Add(into[i]); heard.At.Add(chorus.Clock); }
                 heard.MostVoices = Math.Max(heard.MostVoices, chorus.BusyVoices);
             }
             return heard;
@@ -191,11 +192,12 @@ namespace HiddenHarbours.Tests.Audio
                 was = chorus.Rate;
             }
 
-            // A crowd on a long recording: every voice in use, and never one more.
-            Heard recording = Run(Crowd(GullCallLogic.MaxHeardBirds, BirdActivity.Feeding), tuning, 60.0, null, 30f);
+            // A crowd on a long recording: never more at once than a group holds, and a group does fill.
+            Heard recording = Run(Crowd(GullCallLogic.MaxHeardBirds, BirdActivity.Feeding), tuning, 300.0, null, 30f);
             if (recording.Voices != 6) failures.Add("the chorus has " + recording.Voices + " voices");
-            if (recording.MostVoices > 6) failures.Add("a recording called on " + recording.MostVoices + " voices at once");
-            if (recording.MostVoices < 6) failures.Add("a crowd on a recording never filled the voices: " + recording.MostVoices);
+            if (recording.MostVoices > tuning.GroupCallsMax)
+                failures.Add("a recording called on " + recording.MostVoices + " voices at once, past a group of " + tuning.GroupCallsMax);
+            if (recording.MostVoices < 2) failures.Add("a crowd on a recording never overlapped two calls: " + recording.MostVoices);
 
             Heard loop = Run(Crowd(GullCallLogic.MaxHeardBirds, BirdActivity.Feeding), tuning, 60.0, LoopPhrases, LoopSeconds);
             if (loop.MostVoices > 6) failures.Add("the loop called on " + loop.MostVoices + " voices at once");
@@ -226,9 +228,10 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(Rate(BirdActivity.Feeding), Is.GreaterThan(Rate(BirdActivity.Aloft)), "ten feeding against ten aloft");
             Assert.That(Rate(BirdActivity.Aloft), Is.GreaterThan(Rate(BirdActivity.Resting)), "ten aloft against ten resting");
 
-            int fed = Run(Crowd(10, BirdActivity.Feeding), tuning, 60.0, LoopPhrases, LoopSeconds).Cues.Count;
-            int rested = Run(Crowd(10, BirdActivity.Resting), tuning, 60.0, LoopPhrases, LoopSeconds).Cues.Count;
-            Assert.That(fed, Is.GreaterThan(rested), "a minute of ten feeding birds against ten resting");
+            // The groups come as often either way; a busy flock fills them.
+            int fed = Run(Crowd(10, BirdActivity.Feeding), tuning, 600.0, LoopPhrases, LoopSeconds).Cues.Count;
+            int rested = Run(Crowd(10, BirdActivity.Resting), tuning, 600.0, LoopPhrases, LoopSeconds).Cues.Count;
+            Assert.That(fed, Is.GreaterThan(rested), "ten minutes of ten feeding birds against ten resting");
         }
 
         [Test]
@@ -310,6 +313,115 @@ namespace HiddenHarbours.Tests.Audio
                             failures.Add("a resting bird said more than a bark: " + cue.ClipStartSeconds);
             }
             GullAssert.None(failures, "the fallback does not play the loop's phrases");
+        }
+
+        /// <summary>The separate calls' lengths as the shipped cuts run (seconds): any six do for the logic.</summary>
+        private static readonly float[] Takes = { 3.95f, 1.51f, 1.01f, 1.57f, 1.17f, 0.93f };
+
+        /// <summary>
+        /// The beach listeners' one complaint: the same piercing calls, too close together. The calls now come in
+        /// groups of one to the tuning's most, the calls of a group a short spacing apart, each group a drawn
+        /// 12-40 s after the last call of the one before; the first group soon after gulls come into earshot.
+        /// </summary>
+        [Test]
+        public void TheCallsComeInSmallGroups_12To40SecondsApart()
+        {
+            GullCallTuning t = GullCallTuning.Default;
+            Assert.That(t.GroupGapMinSeconds, Is.EqualTo(12f), "the gap the desk asked for");
+            Assert.That(t.GroupGapMaxSeconds, Is.EqualTo(40f));
+            const double Tick = 1.0 / 60.0 + 1e-6;   // a call starts on the first frame at or after its time
+
+            var failures = new List<string>();
+            foreach ((string name, BirdActivity activity, int birds) in new[] { ("a feeding crowd", BirdActivity.Feeding, 64),
+                                                                                ("a few resting", BirdActivity.Resting, 3),
+                                                                                ("ten aloft", BirdActivity.Aloft, 10) })
+            {
+                Heard heard = Run(Crowd(birds, activity), t, 1800.0, null, 0f, Takes);
+                if (heard.Cues.Count == 0) { failures.Add(name + " never called"); continue; }
+                if (heard.At[0] > t.FirstGroupWithinSeconds + Tick)
+                    failures.Add(name + ": the first call came " + heard.At[0].ToString("0.00") + " s after the gulls came near");
+
+                int group = 1, groups = 1, biggest = 1;
+                for (int i = 1; i < heard.At.Count; i++)
+                {
+                    double gap = heard.At[i] - heard.At[i - 1];
+                    bool inGroup = gap >= t.CallSpacingMinSeconds - Tick && gap <= t.CallSpacingMaxSeconds + Tick;
+                    bool between = gap >= t.GroupGapMinSeconds - Tick && gap <= t.GroupGapMaxSeconds + Tick;
+                    if (inGroup) group++;
+                    else if (between) { groups++; group = 1; }
+                    else failures.Add(name + ": " + gap.ToString("0.00") + " s between two calls, neither a group's spacing nor a gap");
+                    biggest = Math.Max(biggest, group);
+                }
+                if (biggest > t.GroupCallsMax) failures.Add(name + ": a group of " + biggest);
+                double perMinute = heard.Cues.Count / 30.0;
+                if (perMinute > t.GroupCallsMax * 60.0 / t.GroupGapMinSeconds)
+                    failures.Add(name + ": " + perMinute.ToString("0.0") + " calls a minute");
+                if (activity == BirdActivity.Feeding && biggest < t.GroupCallsMax)
+                    failures.Add(name + ": a feeding crowd never filled a group (" + biggest + ")");
+                if (activity == BirdActivity.Resting && biggest > 1)
+                    failures.Add(name + ": a few resting birds called " + biggest + " together");
+                if (groups < 1800 / 50) failures.Add(name + ": only " + groups + " groups in half an hour");
+            }
+            GullAssert.None(failures, "the calls do not come in groups well apart");
+        }
+
+        [Test]
+        public void TheSeparateCalls_PlayWhole_NeverTheSameOneTwiceRunning_AndAllOfThemInTurn()
+        {
+            GullCallTuning t = GullCallTuning.Default;
+            Heard heard = Run(Crowd(64, BirdActivity.Feeding), t, 1800.0, LoopPhrases, LoopSeconds, Takes);
+            var failures = new List<string>();
+            var used = new int[Takes.Length];
+            for (int i = 0; i < heard.Cues.Count; i++)
+            {
+                GullCallCue c = heard.Cues[i];
+                if (c.Take < 0 || c.Take >= Takes.Length) { failures.Add("call " + i + " is take " + c.Take); continue; }
+                used[c.Take]++;
+                if (c.ClipStartSeconds != 0f || Math.Abs(c.LengthSeconds - Takes[c.Take]) > 1e-6f)
+                    failures.Add("call " + i + " plays " + c.ClipStartSeconds + " +" + c.LengthSeconds + " of take " + c.Take);
+                if (i > 0 && heard.Cues[i - 1].Take == c.Take) failures.Add("take " + c.Take + " twice running at call " + i);
+            }
+            for (int k = 0; k < used.Length; k++)
+                if (used[k] < heard.Cues.Count / Takes.Length / 2) failures.Add("take " + k + " played " + used[k] + " times of " + heard.Cues.Count);
+
+            // Seeded: the same seed hears the same calls.
+            Heard again = Run(Crowd(64, BirdActivity.Feeding), t, 1800.0, LoopPhrases, LoopSeconds, Takes);
+            if (again.Cues.Count != heard.Cues.Count) failures.Add("a second run made " + again.Cues.Count + " calls, not " + heard.Cues.Count);
+            else
+                for (int i = 0; i < heard.Cues.Count; i++)
+                    if (again.Cues[i].Take != heard.Cues[i].Take || again.At[i] != heard.At[i]) { failures.Add("a second run differs at call " + i); break; }
+
+            Assert.That(GullCallLogic.PickTake(1, 0, 0.5), Is.EqualTo(0), "one call: that one");
+            Assert.That(GullCallLogic.PickTake(0, -1, 0.5), Is.EqualTo(-1), "no calls: none");
+            for (int last = 0; last < 6; last++)
+                for (double u = 0.0; u < 1.0; u += 0.01)
+                    if (GullCallLogic.PickTake(6, last, u) == last) failures.Add("PickTake gave the last one back: " + last + " at " + u);
+            GullAssert.None(failures, "the separate calls are not dealt fairly");
+        }
+
+        [Test]
+        public void GullsGoneAndBack_TheWaitingGroupIsDropped_AndTheFirstComesSoonAgain()
+        {
+            GullCallTuning t = GullCallTuning.Default;
+            var chorus = new GullChorus(GullCallLogic.VoiceCount(t), Seed);
+            var into = new GullCallCue[8];
+            var near = Crowd(10, BirdActivity.Feeding);
+            chorus.Listen(near, t);
+            double first = double.NaN;
+            for (int f = 0; f < 60 * 60 && double.IsNaN(first); f++)
+                if (chorus.Advance(Frame, t, null, 0f, Takes, into) > 0) first = chorus.Clock;
+            Assert.That(first, Is.LessThanOrEqualTo(t.FirstGroupWithinSeconds + 0.02), "the first group comes soon");
+
+            chorus.Listen(EmptyBirdPresence.Instance, t);
+            int heardAway = 0;
+            for (int f = 0; f < 60 * 60; f++) heardAway += chorus.Advance(Frame, t, null, 0f, Takes, into);
+            Assert.That(heardAway, Is.EqualTo(0), "no gull near, no call");
+
+            chorus.Listen(near, t);
+            double back = chorus.Clock, again = double.NaN;
+            for (int f = 0; f < 60 * 60 && double.IsNaN(again); f++)
+                if (chorus.Advance(Frame, t, null, 0f, Takes, into) > 0) again = chorus.Clock;
+            Assert.That(again - back, Is.LessThanOrEqualTo(t.FirstGroupWithinSeconds + 0.02), "back in earshot, soon again");
         }
     }
 
