@@ -154,5 +154,57 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
         }
 
+        // ---- the left foam's own churn ------------------------------------------------------------------------
+
+        [Test]
+        public void TheLeftFoam_IsFrozenAtItsCrest_AndANewWaveReadsANewTime()
+        {
+            const float Period = 5.06f;
+            // the same crest seen a second later: its foam is a second older, its crest time the same
+            Assert.AreEqual(WaterSurface.LeftFoamCrestSeconds(100f, 1f, 0f, Period),
+                            WaterSurface.LeftFoamCrestSeconds(101f, 2f, 0f, Period), 1e-4f);
+            // as the next crest passes, the carry reads the time the last crest read: one pattern, no jump
+            float lastBefore = WaterSurface.LeftFoamCrestSeconds(104.9f, Period - 0.1f, 0f, Period);
+            float carryAfter = WaterSurface.LeftFoamCrestSeconds(105.1f, 0.1f, 1f, Period);
+            Assert.AreEqual(lastBefore, carryAfter, 1e-3f);
+            Assert.AreNotEqual(WaterSurface.LeftFoamCrestSeconds(105.1f, 0.1f, 0f, Period), carryAfter, "a new wave, a new time");
+        }
+
+        [Test]
+        public void TheLeftFoamChurn_EvensTheFine_AndAddsTheBroadSurvival()
+        {
+            Assert.AreEqual(0.5f, WaterSurface.LeftFoamChurnMix01(0.9f, 0.5f, 1f, 0.5f), 1e-6f);
+            Assert.AreEqual(0.75f, WaterSurface.LeftFoamChurnMix01(0.5f, 1f, 0.7f, 0.5f), 1e-6f, "a stretch that holds");
+            Assert.AreEqual(0.25f, WaterSurface.LeftFoamChurnMix01(0.5f, 0f, 0.7f, 0.5f), 1e-6f, "a stretch that drains");
+        }
+
+        [Test]
+        public void TheShader_ReadsTheLeftFoamsOwnChurn_ForTheLastCrestAndTheCarry()
+        {
+            string src = Src();
+            StringAssert.Contains("float LeftFoamCrestChurn(float2 worldXY, float crestT)", src);
+            StringAssert.Contains("float leftCrestT = t - leftFoamAgeS;", src);
+            StringAssert.Contains("leftChurnCarry = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT - leftFoamPeriodS), leftShare);", src);
+            StringAssert.Contains("* LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurnCarry, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);", src);
+            StringAssert.Contains("_WashLeftFoamForm  (\"Run-up wash: left foam churn (x share, y detail, z survival metres, w survival)\", Vector) = (0, 2, 8, 0.5)", src,
+                "share 0 = the surf's churn, bit-exact");
+            // no drift: the left foam stays where it was left
+            string body = src.Substring(IndexOf(src, "float LeftFoamCrestChurn(float2 worldXY, float crestT)"));
+            body = body.Substring(0, body.IndexOf("\n            }\n", System.StringComparison.Ordinal));
+            Assert.AreEqual(0, Regex.Matches(body, @"_Time|\bt\b").Count, "read only at its crest's time");
+            StringAssert.Contains("EvolvingField(turned, float2(0.0, 0.0),", body);
+        }
+
+        // ---- what the base sea ships -------------------------------------------------------------------------
+
+        [Test]
+        public void TheBaseSea_ShipsTheBeachSurf()
+        {
+            string mat = Mat();
+            StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}\n", mat);
+            StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 1, b: 0, a: 0}\n", mat);
+        }
     }
 }

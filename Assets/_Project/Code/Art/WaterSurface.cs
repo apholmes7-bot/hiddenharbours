@@ -2987,6 +2987,19 @@ namespace HiddenHarbours.Art
                                   Mathf.Lerp(churnRead, 0.5f, Mathf.Clamp01(even) * (1f - Mathf.Clamp01(tear))));
         }
 
+        /// <summary>
+        /// (the beach audit of 12-17, the like-sized bites back every wave) The time the left foam's own churn is frozen
+        /// at — the shader's <c>leftCrestT</c>: now less the foam's age (its crest's time), less a period for the carry.
+        /// Constant while that foam fades, a new value each wave.
+        /// </summary>
+        public static float LeftFoamCrestSeconds(float now, float leftFoamAgeSeconds, float periodsBack, float periodSeconds)
+            => now - leftFoamAgeSeconds - periodsBack * periodSeconds;
+
+        /// <summary>The left foam's own churn from its two fields — the shader's <c>LeftFoamCrestChurn</c> mix: the fine
+        /// field evened like the surf's, plus the broad survival field about its middle at <paramref name="survival"/>.</summary>
+        public static float LeftFoamChurnMix01(float fine, float broad, float even, float survival)
+            => Mathf.Lerp(fine, 0.5f, Mathf.Clamp01(even)) + (broad - 0.5f) * Mathf.Max(survival, 0f);
+
         static float HlslSmoothStep(float a, float b, float x)
         {
             float t = Mathf.Clamp01((x - a) / (b - a));

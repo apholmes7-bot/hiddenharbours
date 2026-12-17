@@ -467,6 +467,12 @@ Shader "HiddenHarbours/Water"
         _WashLeftFoamBreakup ("Run-up wash: how far the churn spreads each drain step in time (0 = whole band at once)", Range(0,2)) = 0
         _WashLeftFoamCarry ("Run-up wash: the previous crest's left foam keeps draining under the new one (0 = none)", Range(0,1)) = 0
         _WashLeftFoamJoin  ("Run-up wash: left foam top tone moves to the sheet's edge tone (0 = the wet film's)", Range(0,1)) = 0
+        // THE LEFT FOAM'S OWN CHURN (the beach audit of 12-17: the same rounded bites, the same size, back every wave):
+        // x = share of the left foam's own churn (0 = the surf's churn, bit-exact): a finer lattice turned off the
+        // world axes, frozen at its crest's time so each wave leaves its own remnant and it never moves while it fades;
+        // y = its detail over _SurfNoiseScale; z = metres of the broad survival field along the shore; w = its strength
+        // (long stretches that hold and others that drain away).
+        _WashLeftFoamForm  ("Run-up wash: left foam churn (x share, y detail, z survival metres, w survival)", Vector) = (0, 2, 8, 0.5)
         _SurfSheetBuildSeconds ("Surf: seconds the bore's sheet takes to build after its front passes (0 = instant)", Range(0,2)) = 0
         _SurfSheetSweepMps ("Surf: metres per second the sheet's front sweeps in to the waterline (0 = born over the band at once)", Range(0,10)) = 0
         _SurfSheetSweepFromMetres ("Surf: metres seaward of the waterline the sheet's sweep starts", Range(0,10)) = 0
@@ -2008,7 +2014,7 @@ Shader "HiddenHarbours/Water"
                 float  _WashLeftFoamDrainTones, _WashLeftFoamBreakup, _WashLeftFoamCarry, _WashLeftFoamJoin;
                 float4 _WashLeftFoamDrainCuts, _WashLeftFoamDrainLevels;
                 float  _SurfShoreLook;
-                float4 _SurfShoreAge;
+                float4 _SurfShoreAge, _WashLeftFoamForm;
                 float4 _SurfShoreLip;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
@@ -2893,6 +2899,31 @@ Shader "HiddenHarbours/Water"
 
                 // average the two out-of-phase pairs => a continuously MORPHING ~0..1 field (in-place evolution).
                 return (pair + pair2) * 0.5;
+            }
+
+            // THE LEFT FOAM'S OWN CHURN (the beach audit of 12-17: a row of like-sized rounded bites along the foam
+            // left on the sand, back at the same stage of every wave). The surf's churn there is one lattice octave
+            // of ~1.1 m cells on the world axes, evened, so only its like-sized maxima crossed the drain's cuts. This
+            // one is read _WashLeftFoamForm.y times finer on axes turned off the world's, plus a broad survival field
+            // _WashLeftFoamForm.z metres across at strength .w (stretches that hold, stretches that drain), and both
+            // are frozen at their crest's time (crestT = now less the foam's age): constant while that foam fades, so
+            // it never moves, and a new field for every wave. Evened by _WashSurfEven like the surf's, the broad
+            // field after it. ~0..1. Twin: WaterSurface.LeftFoamCrestSeconds (the clock), LeftFoamChurnMix01 (the mix).
+            float LeftFoamCrestChurn(float2 worldXY, float crestT)
+            {
+                const float2 axisA = float2(0.8, 0.6);                  // ~37 degrees off the world's axes
+                float2 turned = float2(dot(worldXY, axisA), dot(worldXY, float2(-axisA.y, axisA.x)));
+                float fine = EvolvingField(turned, float2(0.0, 0.0),
+                                           max(_SurfNoiseScale, 1e-3) * max(_WashLeftFoamForm.y, 1e-3), _SurfEvolveSpeed, crestT);
+                // the broad field is read on the art cell's own centre (no pixelize: at metres a cell its snap would
+                // be a quarter metre), cross-faded between two hashed lattice offsets by the same frozen clock
+                float zb = crestT * max(_SurfEvolveSpeed, 0.0) + 7.31;
+                float zbi = floor(zb);
+                float zbf = zb - zbi;
+                float2 pb = worldXY / max(_WashLeftFoamForm.z, 0.1);
+                float broad = lerp(FoamValueNoise(pb + Hash22(float2(zbi, 53.1)) * 8.0),
+                                   FoamValueNoise(pb + Hash22(float2(zbi + 1.0, 53.1)) * 8.0), zbf * zbf * (3.0 - 2.0 * zbf));
+                return lerp(fine, 0.5, saturate(_WashSurfEven)) + (broad - 0.5) * max(_WashLeftFoamForm.w, 0.0);
             }
 
             // Three-octave SYNCOPATED surface noise. Each octave has a DISTINCT (direction, rate) so the
@@ -7252,6 +7283,16 @@ Shader "HiddenHarbours/Water"
                     float leftChurn = EvolvingField(worldXY, float2(0.0, 0.0), max(_SurfNoiseScale, 1e-3), _SurfEvolveSpeed, t);
                     // The same marbling dial as the shore surf it was left by: 0 = the churn as read, bit-exact.
                     leftChurn = lerp(leftChurn, 0.5, saturate(_WashSurfEven));
+                    // Its own churn, frozen at its crest's time (the last crest's, and the carry's one period before),
+                    // by _WashLeftFoamForm.x. 0 = the surf's churn above for both, bit-exact.
+                    float leftChurnCarry = leftChurn;
+                    if (_WashLeftFoamForm.x > 0.001)
+                    {
+                        float leftShare = saturate(_WashLeftFoamForm.x);
+                        float leftCrestT = t - leftFoamAgeS;
+                        leftChurnCarry = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT - leftFoamPeriodS), leftShare);
+                        leftChurn = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT), leftShare);
+                    }
                     // THE ART GRID's left foam (owner, 2026-11-26: a calm high-water shore drew it as a solid pale
                     // band, rejected; the ground must show through): never the full-white core. The same shape, cut
                     // at the art cell by a hard threshold into flat translucent tones of its own ceiling: the wet
@@ -7268,7 +7309,7 @@ Shader "HiddenHarbours/Water"
                         leftFoamA = LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
                     if (leftFoamQ2 >= 0.0)
                         leftCarryA = saturate(_WashLeftFoamCarry)
-                                   * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
+                                   * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurnCarry, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
                     if (leftFoamOnly) { leftFoamA = max(leftFoamA, leftCarryA); leftCarryA = 0.0; }
                 }
 

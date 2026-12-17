@@ -378,6 +378,7 @@ Material:
     - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}
     - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}
+    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}
     - _SurfShoreLip: {r: 0.25, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
