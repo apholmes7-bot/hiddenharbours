@@ -1733,6 +1733,20 @@ namespace HiddenHarbours.Boats
                 _hasPrevLift = true;
 
                 float impact01 = BowImpactMath.Impact01(speed, encounter, in cfg);
+                // THE BROKEN WATER THE THROW COMES FROM: a small splash of the sea's one foam across the stem at
+                // the waterline, laid on every tick she cuts the water and by how hard, so the flecks rise out of
+                // white water instead of out of nothing. Through the Core seam the oars use; the V wake is not
+                // touched. Drawn where the droplets are drawn: the stem's lift and the tide's drawn rise on top.
+                float foam = aground ? 0f : BowImpactMath.WaterlineFoam(impact01, dt, in cfg);
+                if (foam > 0f)
+                {
+                    Vector2 across = bow.sqrMagnitude > 1e-8f ? new Vector2(-bow.y, bow.x).normalized : Vector2.right;
+                    Vector2 drawn = new Vector2(cutwater.x, cutwater.y + stemLift + _tideRise);
+                    float half = Mathf.Max(0f, cfg.WaterlineFoamHalfWidthMeters);
+                    FoamSplashes.Add(drawn - across * half, drawn + across * half,
+                                     cfg.WaterlineFoamRadiusMeters, foam, Mathf.Clamp01(impact01));
+                }
+
                 int count = BowImpactMath.BurstCount(impact01, aground, in cfg, dt, _bowDraw);
                 _bowDraw++;
                 if (count <= 0) return;

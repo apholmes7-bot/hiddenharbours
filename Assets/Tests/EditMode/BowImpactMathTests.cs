@@ -18,6 +18,25 @@ namespace HiddenHarbours.Tests.EditMode
     {
         static BowImpactConfig Cfg() => BowImpactConfig.Default;
 
+        // ==== the broken water the flecks come from (12-17 third review) =============================
+
+        [Test]
+        public void AThrow_LaysASmallSplashAtTheWaterline_ByItsSize_AndNothingWithoutOne()
+        {
+            var cfg = Cfg();
+            Assert.Greater(cfg.WaterlineFoamPerSecond, 0f, "the shipped bow lays broken water under its throw");
+            Assert.Greater(cfg.WaterlineFoamRadiusMeters, 0f);
+            const float dt = 1f / 30f;
+            Assert.AreEqual(0f, BowImpactMath.WaterlineFoam(1f, 0f, in cfg), 1e-6f, "no time, nothing laid");
+            Assert.AreEqual(0f, BowImpactMath.WaterlineFoam(0f, dt, in cfg), 1e-6f, "no impact, nothing laid");
+            float hard = BowImpactMath.WaterlineFoam(1f, dt, in cfg);
+            Assert.AreEqual(cfg.WaterlineFoamPerSecond * dt, hard, 1e-6f, "a rate: per second at full impact");
+            Assert.Less(BowImpactMath.WaterlineFoam(0.5f, dt, in cfg), hard, "a softer impact lays less");
+            Assert.LessOrEqual(BowImpactMath.WaterlineFoam(1f, 100f, in cfg), 1f);
+            cfg.WaterlineFoamPerSecond = 0f;
+            Assert.AreEqual(0f, BowImpactMath.WaterlineFoam(1f, dt, in cfg), 1e-6f, "0 = off, the look before");
+        }
+
         // ==== property 1: the SEA drives it, not the speed alone ======================================
 
         [Test]

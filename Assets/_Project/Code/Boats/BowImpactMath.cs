@@ -136,6 +136,17 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
+        /// The foam the cutwater lays over a tick of <paramref name="dt"/> seconds, by how hard she is cutting
+        /// the water (<see cref="BowImpactConfig.WaterlineFoamPerSecond"/> at full impact): 0 with no impact,
+        /// no time or the splash off, never above 1. Pure + static.
+        /// </summary>
+        public static float WaterlineFoam(float impact01, float dt, in BowImpactConfig cfg)
+        {
+            if (!(cfg.WaterlineFoamPerSecond > 0f) || !(cfg.WaterlineFoamRadiusMeters > 0f) || !(dt > 0f)) return 0f;
+            return Mathf.Clamp01(cfg.WaterlineFoamPerSecond * Mathf.Clamp01(impact01) * dt);
+        }
+
+        /// <summary>
         /// A droplet's birth diameter (m) from a uniform draw, biased SMALL:
         /// <c>size = min + (max − min) · u^bias</c>. With <see cref="BowImpactConfig.SizeBias"/> &gt; 1
         /// most of the throw is fine spray and the big readable gouts are rare — a splash, rather than a
@@ -280,6 +291,16 @@ namespace HiddenHarbours.Boats
                  "almost at once and the sea keeps it.")]
         public float VelocityDecay;
 
+        [Header("The broken water the throw comes from")]
+        [Tooltip("Foam laid per second into the sea's one foam sheet at the cutwater, at FULL impact (scaled by " +
+                 "how hard she is cutting the water): a small broken splash across the stem at the waterline that " +
+                 "the flecks rise out of. 0 = none, the look before the 12-17 third review (flecks over clear water).")]
+        public float WaterlineFoamPerSecond;
+        [Tooltip("Half that splash's width across the stem (m).")]
+        public float WaterlineFoamHalfWidthMeters;
+        [Tooltip("That splash's half-thickness (m): the radius of the capsule laid across the stem.")]
+        public float WaterlineFoamRadiusMeters;
+
         /// <summary>
         /// The shipped feel. <see cref="ThrowPerSecond"/> 34 over 6 slots at a 0.45 s life is a
         /// steady-state population near 15 against the 48-droplet pool, so the burstiest cluster fits
@@ -310,6 +331,12 @@ namespace HiddenHarbours.Boats
             FallFraction    = 0.35f,
             FallShrink      = 0.35f,
             VelocityDecay   = 0.10f,
+
+            // The 12-17 third review: "flecks need a small broken splash at the waterline to come from".
+            // Across a half-metre of stem, as thin as the oar's smear; the rate is bracketed in the review.
+            WaterlineFoamPerSecond       = 6f,
+            WaterlineFoamHalfWidthMeters = 0.25f,
+            WaterlineFoamRadiusMeters    = 0.16f,
         };
 
         /// <summary>The OFF side of the A/B: the shipped metered stream, keyed to speed alone.</summary>
