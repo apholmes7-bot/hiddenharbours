@@ -348,6 +348,8 @@ MonoBehaviour:
     RockLevelling: 1
     RockLevelReachMeters: 1.45
     BladeFloorMeters: 0.2
+    OarSettleSeconds: 0.8
+    OarSettleLiftDegrees: 10
   OarStow:
     Enabled: 1
     SweepDegrees: -95

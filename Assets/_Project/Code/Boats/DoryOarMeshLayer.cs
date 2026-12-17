@@ -161,6 +161,8 @@ namespace HiddenHarbours.Boats
             _portPhase = 0f;
             _starPhase = 0f;
             _bothIdleSeconds = 0f;
+            _portSettle = default;
+            _starSettle = default;
         }
 
         // Where the oars lie under power (owner 2026-11-22), and each oar's own oarlock (its fitting's
@@ -398,6 +400,20 @@ namespace HiddenHarbours.Boats
             PortPose = PoseFor(portColumn, portStyled);
             StarboardPose = PoseFor(starColumn, starStyled);
 
+            // EASED TO REST: an oar that stops rowing swings to trailing, and on to rest, over the station's
+            // settle time instead of in one frame. Only the drawn pose eases; the column (what the splash, the
+            // rower's body and the boat read) changes at once, as before.
+            if (_hasStation && !underPower)
+            {
+                PortPose = StepSettle(ref _portSettle, portColumn, PortPose, dt, in _station);
+                StarboardPose = StepSettle(ref _starSettle, starColumn, StarboardPose, dt, in _station);
+            }
+            else
+            {
+                _portSettle = default;
+                _starSettle = default;
+            }
+
             // The style's rest: the blades settle feathered over the water and the rower relaxes, by the
             // same weight, read off the same raw phase the warp held still.
             float portRest = IsStrokeColumn(portColumn) ? style.RestWeight(RowStrokeClock.StrokePhaseOfColumns(_portPhase)) : 0f;
@@ -407,6 +423,9 @@ namespace HiddenHarbours.Boats
                 PortPose = Rested(PortPose, portRest, _station.RestBladeDipDegrees);
                 StarboardPose = Rested(StarboardPose, starRest, _station.RestBladeDipDegrees);
             }
+            // Where each oar was drawn this frame: the next settle starts from here.
+            _portSettle.Shown = PortPose;
+            _starSettle.Shown = StarboardPose;
             bool portLeads = portRest >= starRest;
             _restWeight = Mathf.Max(portRest, starRest);
             _restBreath = _restWeight > 0f
@@ -459,6 +478,63 @@ namespace HiddenHarbours.Boats
             _star.LocalRotation = DoryOarMeshPose.Rotation(StarboardSide, DrawnStarboardPose);
             _port.FitmentOffsetMeters = _portShift;
             _star.FitmentOffsetMeters = _starShift;
+        }
+
+        /// <summary>One oar's swing into a pose it was not drawn in last frame.</summary>
+        private struct OarSettle
+        {
+            public int Column;              // the column it was last drawn for (Seen: a column was recorded)
+            public bool Seen;
+            public bool Easing;
+            public float Elapsed;           // seconds into the swing
+            public DoryOarMeshPose.Pose From;
+            public DoryOarMeshPose.Pose Shown;   // where it was drawn last frame (before the levelling)
+        }
+
+        private OarSettle _portSettle, _starSettle;
+
+        /// <summary>
+        /// Advance one oar's settle and return the pose to draw. A change INTO trailing or rest starts a swing
+        /// from wherever the oar was last drawn (even mid-swing, so trailing-then-rest is one continuous
+        /// movement); a change into a stroke draws the stroke at once, so a blade only ever splashes where it
+        /// is drawn. With no settle time the target is returned unchanged.
+        /// </summary>
+        private static DoryOarMeshPose.Pose StepSettle(ref OarSettle s, int column, DoryOarMeshPose.Pose target,
+                                                       float dt, in RowingStationConfig station)
+        {
+            if (!s.Seen || column != s.Column)
+            {
+                s.Easing = s.Seen && !IsStrokeColumn(column) && station.OarSettleSeconds > 0f;
+                s.From = s.Shown;
+                s.Elapsed = 0f;
+                s.Column = column;
+                s.Seen = true;
+            }
+            if (!s.Easing) return target;
+            s.Elapsed += Mathf.Max(0f, dt);
+            float t01 = s.Elapsed / station.OarSettleSeconds;
+            if (t01 >= 1f)
+            {
+                s.Easing = false;
+                return target;
+            }
+            return Settled(s.From, target, t01, station.OarSettleLiftDegrees);
+        }
+
+        /// <summary>
+        /// <b>An oar part way through its swing to rest.</b> Sweep and dip ease from <paramref name="from"/> to
+        /// <paramref name="to"/> (smoothstep on <paramref name="t01"/>: it starts and ends gently, as a pair
+        /// of hands does), and the blade is lifted by up to <paramref name="liftDegrees"/> of dip at the middle
+        /// of the swing, clear of the water. t 0 is <paramref name="from"/> exactly, t 1 is <paramref name="to"/>.
+        /// </summary>
+        public static DoryOarMeshPose.Pose Settled(in DoryOarMeshPose.Pose from, in DoryOarMeshPose.Pose to,
+                                                   float t01, float liftDegrees)
+        {
+            float t = Mathf.Clamp01(t01);
+            float s = t * t * (3f - 2f * t);
+            float lift = Mathf.Max(0f, liftDegrees) * Mathf.Sin(Mathf.PI * t);
+            return new DoryOarMeshPose.Pose(Mathf.Lerp(from.SweepDegrees, to.SweepDegrees, s),
+                                            Mathf.Lerp(from.DipDegrees, to.DipDegrees, s) - lift);
         }
 
         /// <summary>The port oar as DRAWN: <see cref="PortPose"/> turned in its oarlock against the

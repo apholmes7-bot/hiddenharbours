@@ -141,5 +141,55 @@ namespace HiddenHarbours.Tests.EditMode
                     $"(working {c.working}, other {c.otherWorking}, idle {c.idle}s).");
             }
         }
+
+        // ---- easing to rest (the 12-17 water pass) --------------------------------------------
+
+        /// <summary>
+        /// <b>Stopping rowing swings the oars in, it does not teleport them.</b> The state machine still
+        /// says "trailing" the moment the keys are let go (the columns above are untouched), but the drawn
+        /// oar travels from where it was to the trailing pose over the station's settle time: it starts
+        /// exactly where it was drawn, ends exactly on the rig's pose, and never moves more than a small
+        /// step a frame, where the old path swung 148 degrees between two frames.
+        /// </summary>
+        [Test]
+        public void SettlingToRest_StartsWhereTheOarWas_EndsOnTheRigsPose_AndMovesInSmallSteps()
+        {
+            DoryOarMeshPose.Pose from = DoryOarMeshLayer.PoseFor(3, 3.4f);
+            DoryOarMeshPose.Pose to = DoryOarMeshLayer.PoseFor(DoryOarMath.TrailingColumn, 0f);
+            RowingStationConfig station = RowingStationConfig.Default;
+            Assert.Greater(station.OarSettleSeconds, 0f, "the shipped station eases");
+
+            DoryOarMeshPose.Pose start = DoryOarMeshLayer.Settled(from, to, 0f, station.OarSettleLiftDegrees);
+            Assert.AreEqual(from.SweepDegrees, start.SweepDegrees, 1e-5f);
+            Assert.AreEqual(from.DipDegrees, start.DipDegrees, 1e-5f);
+            DoryOarMeshPose.Pose end = DoryOarMeshLayer.Settled(from, to, 1f, station.OarSettleLiftDegrees);
+            Assert.AreEqual(to.SweepDegrees, end.SweepDegrees, 1e-5f);
+            Assert.AreEqual(to.DipDegrees, end.DipDegrees, 1e-5f);
+
+            // At 60 fps, the largest step in sweep over the whole swing.
+            float frame = 1f / 60f, worst = 0f;
+            DoryOarMeshPose.Pose last = start;
+            for (float t = frame; t <= station.OarSettleSeconds + 1e-4f; t += frame)
+            {
+                DoryOarMeshPose.Pose now = DoryOarMeshLayer.Settled(from, to, t / station.OarSettleSeconds,
+                                                                    station.OarSettleLiftDegrees);
+                worst = Mathf.Max(worst, Mathf.Abs(now.SweepDegrees - last.SweepDegrees));
+                last = now;
+            }
+            float swing = Mathf.Abs(to.SweepDegrees - from.SweepDegrees);
+            Assert.Less(worst, swing * 0.1f,
+                $"no frame carries more than a tenth of the {swing:F0} degree swing (worst {worst:F2})");
+
+            // Half way, the blade is lifted clear: less dip than either end's straight blend.
+            DoryOarMeshPose.Pose mid = DoryOarMeshLayer.Settled(from, to, 0.5f, station.OarSettleLiftDegrees);
+            Assert.AreEqual(Mathf.Lerp(from.DipDegrees, to.DipDegrees, 0.5f) - station.OarSettleLiftDegrees,
+                            mid.DipDegrees, 1e-4f);
+
+            // A zero lift is a flat swing; t outside 0..1 is held at the ends.
+            Assert.AreEqual(Mathf.Lerp(from.DipDegrees, to.DipDegrees, 0.5f),
+                            DoryOarMeshLayer.Settled(from, to, 0.5f, 0f).DipDegrees, 1e-4f);
+            Assert.AreEqual(to.SweepDegrees, DoryOarMeshLayer.Settled(from, to, 3f, 10f).SweepDegrees, 1e-5f);
+        }
+
     }
 }

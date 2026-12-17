@@ -127,6 +127,17 @@ namespace HiddenHarbours.Boats
                  "only a dark loom showed; held here it rides the surface. The splash still reads the stroke's dip.")]
         public float BladeFloorMeters;
 
+        [Header("Easing the oars to rest")]
+        [Tooltip("Seconds an oar takes to swing from where it was drawn into its trailing or resting pose when the " +
+                 "rower stops (and from trailing on to rest). 0 = the old snap, a 148 degree swing in one frame. Only " +
+                 "the drawn oar eases: the splash, the rower's body and how she moves read the oar's state at once, " +
+                 "exactly as before.")]
+        [Min(0f)] public float OarSettleSeconds;
+
+        [Tooltip("How far the blade is lifted (degrees less dip) at the middle of that swing, as a rower lifts " +
+                 "the blades clear of the water to bring the oars in. 0 = a flat swing.")]
+        [Range(0f, 30f)] public float OarSettleLiftDegrees;
+
         public static RowingStationConfig Default => new RowingStationConfig
         {
             Enabled = true,
@@ -153,6 +164,8 @@ namespace HiddenHarbours.Boats
             RockLevelling = 1f,
             RockLevelReachMeters = 1.45f,
             BladeFloorMeters = 0.2f,
+            OarSettleSeconds = 0.8f,
+            OarSettleLiftDegrees = 10f,
         };
     }
 }
