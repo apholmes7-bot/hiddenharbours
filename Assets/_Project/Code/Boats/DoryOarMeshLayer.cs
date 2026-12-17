@@ -242,9 +242,10 @@ namespace HiddenHarbours.Boats
         /// <summary>
         /// <see cref="IRowingStation"/>: the grips where the oars were posed this frame, the seat and the
         /// braces, all in the hull's rig frame. Answers whenever the station is wired, rowed or not: a
-        /// rower resting on his oars stays sat on his thwart instead of standing up between strokes. A
-        /// trailing or shipped oar's grip is marked invalid: that hand lets go rather than chase a
-        /// handle out of reach.
+        /// rower resting on his oars stays sat on his thwart instead of standing up between strokes. An
+        /// oar's grip is valid while his hands are on it (<see cref="HandsOn"/>: rowing, trailing, or
+        /// swinging to rest, where a handle out of reach is reached toward with a straight arm); once it
+        /// lies at rest, or is stowed, it is marked invalid and that hand lets go.
         /// </summary>
         public bool TryGetRowingTargets(out RowingTargets targets)
         {
@@ -253,7 +254,7 @@ namespace HiddenHarbours.Boats
             // A stowed oar's lock point is where the stow laid it, not the tholes: the handle ends the
             // station reports are then where the handles are drawn. The hands take the DRAWN oars.
             targets = StationTargets(_portLock + _portShift, _starLock + _starShift, in _station,
-                                     DrawnPortPose, PortStroking, DrawnStarboardPose, StarboardStroking);
+                                     DrawnPortPose, PortHeld, DrawnStarboardPose, StarboardHeld);
             targets.LaybackDegrees *= _laybackScale;
             targets.RestWeight = _restWeight;
             targets.RestBreath = _restBreath;
@@ -436,6 +437,10 @@ namespace HiddenHarbours.Boats
             // can only splash on a frame it was drawn rowing.
             PortStroking = IsStrokeColumn(portColumn);
             StarboardStroking = IsStrokeColumn(starColumn);
+            // What the hands read: an oar is in his hands while it rows, while it trails and while it swings
+            // to rest; he lets go once it lies at rest (or is stowed under power).
+            PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing);
+            StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing);
             PortOarState = PortStroking ? portState : 0f;
             StarboardOarState = StarboardStroking ? starState : 0f;
 
@@ -478,6 +483,23 @@ namespace HiddenHarbours.Boats
             _star.LocalRotation = DoryOarMeshPose.Rotation(StarboardSide, DrawnStarboardPose);
             _port.FitmentOffsetMeters = _portShift;
             _star.FitmentOffsetMeters = _starShift;
+        }
+
+        /// <summary>True while the rower's hands are on the port oar: rowing, trailing, or swinging to rest.</summary>
+        public bool PortHeld { get; private set; }
+
+        /// <summary>True while the rower's hands are on the starboard oar (see <see cref="PortHeld"/>).</summary>
+        public bool StarboardHeld { get; private set; }
+
+        /// <summary>
+        /// Whether the hands are on an oar drawn for <paramref name="column"/>: always while it rows or trails,
+        /// and while it is still <paramref name="settling"/> into rest, so the hands carry the handles round
+        /// the swing; once it lies at rest he lets go. Under power the oars are shipped and never held.
+        /// </summary>
+        public static bool HandsOn(bool underPower, int column, bool settling)
+        {
+            if (underPower) return false;
+            return IsStrokeColumn(column) || column == DoryOarMath.TrailingColumn || settling;
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -203,6 +204,27 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(station.IdleBladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
             station.IdleBladeFloorMeters = 0f;
             Assert.AreEqual(station.BladeFloorMeters, DoryOarMeshLayer.BladeFloorFor(false, in station), 1e-6f);
+        }
+
+        /// <summary>The hands stay on an oar while it rows, trails and swings to rest, and let go once it
+        /// lies at rest (the 12-17 review: the handles swung past hands left in his lap).</summary>
+        [Test]
+        public void TheHands_HoldAnOar_UntilItLiesAtRest()
+        {
+            for (int c = 0; c < DoryOarMath.StrokeColumns; c++)
+                Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, c, false), $"rowing column {c}");
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, DoryOarMath.TrailingColumn, false), "trailing");
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, DoryOarMath.TrailingColumn, true), "swinging to trail");
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, DoryOarMath.RestingColumn, true), "swinging to rest");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(false, DoryOarMath.RestingColumn, false), "at rest: let go");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(true, 3, false), "under power the oars are never held");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(true, DoryOarMath.RestingColumn, true), "nor while stowing");
+
+            // The station hands the solver a grip exactly where the hands are on.
+            RowingTargets t = DoryOarMeshLayer.StationTargets(Vector3.left, Vector3.right, RowingStationConfig.Default,
+                DoryOarMeshPose.Trailing, true, DoryOarMeshPose.Resting, false);
+            Assert.IsTrue(t.PortGripValid);
+            Assert.IsFalse(t.StarboardGripValid);
         }
 
     }
