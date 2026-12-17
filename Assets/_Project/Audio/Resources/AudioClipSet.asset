@@ -46,6 +46,13 @@ MonoBehaviour:
   RainOnGround: {fileID: 8300000, guid: 9bf7c28e04f04bc1a43397924c2196c0, type: 3}
   RainOnWater: {fileID: 8300000, guid: e70be66cc8174e368516ecc42e15228f, type: 3}
   TavernHearth: {fileID: 8300000, guid: ace802336a964bffa26c1a5a95dc2a27, type: 3}
+  ShoreSand: {fileID: 8300000, guid: 07f366a77b4143ca8e5032e90406cb8a, type: 3}
+  ShoreRocks: {fileID: 8300000, guid: a4a8e2bdccdb49d1be35f0e72a3dc34f, type: 3}
+  SurfFar: {fileID: 8300000, guid: ee7076500a9e4e03bafce067f7aa733f, type: 3}
+  DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
+  Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
+  Songbirds: {fileID: 8300000, guid: bbfb8e8b3b4a4dfd84744d0804493edf, type: 3}
+  Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
   Songs: []
   SongGapSeconds: 4
   OarStrokes:

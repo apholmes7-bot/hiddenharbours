@@ -154,6 +154,28 @@ namespace HiddenHarbours.Audio
         [Tooltip("A quiet indoor fire: a seamless mono loop, crackle and hiss, no clatter. Hearth below says where and how.")]
         public AudioClip TavernHearth;
 
+        [Header("Director — outdoor places (no placeholder, a null slot is SILENT; Outdoor below says where)")]
+        [Tooltip("Small waves on a soft shore (sand, silt, mud): a seamless mono loop, no big splashes.")]
+        public AudioClip ShoreSand;
+
+        [Tooltip("Water on rocks, close: a seamless mono loop, the sharp ticks rounded.")]
+        public AudioClip ShoreRocks;
+
+        [Tooltip("The surf heard from back off the shore: a seamless mono loop, no gusts.")]
+        public AudioClip SurfFar;
+
+        [Tooltip("Water lapping under a wharf: a seamless mono loop, no birds.")]
+        public AudioClip DockLapping;
+
+        [Tooltip("A small brook running: a seamless mono loop, even.")]
+        public AudioClip Creek;
+
+        [Tooltip("Songbirds on a fair day: a mono loop heard in phrases with silences between.")]
+        public AudioClip Songbirds;
+
+        [Tooltip("Hens in a run: a seamless mono loop, clucks only, no rooster.")]
+        public AudioClip Hens;
+
         // ---- AudioDirector: the music bus (not a slot) --------------------------------------
 
         [Header("Director — music")]
@@ -208,6 +230,11 @@ namespace HiddenHarbours.Audio
         [Header("Director — the hearth (a venue's fire, inside only, while the evening is on)")]
         [Tooltip("Where the fire is and how it is heard. The public set's values are the ones played.")]
         public HearthAudioTuning Hearth = new HearthAudioTuning();
+
+        [Header("Director — outdoor places and the songbirds")]
+        [Tooltip("Where the shore, the wharf, the brook and the hens are heard, and when the songbirds sing. The " +
+                 "public set's values are the ones played.")]
+        public OutdoorAudioTuning Outdoor = new OutdoorAudioTuning();
 
         // ---- AudioDirector: one-shot cues on the moments that exist (tunables and the takes) -------
 

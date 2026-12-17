@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "HiddenHarbours.Core",
         "HiddenHarbours.Audio",
-        "HiddenHarbours.UI"
+        "HiddenHarbours.UI",
+        "HiddenHarbours.Tests.Support"
     ],
     "includePlatforms": [],
     "precompiledReferences": [
