@@ -216,6 +216,10 @@ the owning lanes rather than reached across:
 - **A building or home identity** (Core). Places are matched by area and `PlayerStorey.Indoors`; a bought
   home or the camper gets no home tune until Core can say "the player's home".
 
+## The sea beds follow how near the sea is
+
+The calm, moderate and rough sea beds (`_calmBed`, `_moderateSeaBed`, `_roughSeaBed`) are scaled by one nearness value, 0..1, from the open water's distance: the outdoor survey reads the tidal terrain under the tide at 4 Hz (so it follows the tide; a pond or a brook is not the sea), and the value eases over `Outdoor.Sea.FollowSeconds`. Full within `FullMetres` (the waterline, a wharf over the water) and always aboard; half at `FullMetres + HalfMetresCalm` in a calm, further in a rough sea (`HalfMetresRough`); near silent by 40-50 m. With no terrain or tide to ask (a scene without shore data) the beds keep their old level. Under a roof they take their own step (`RoofSeconds`, about 0.8 s) to `IndoorGain` through a `IndoorCutoffHz` low-pass, which combines with distance: a house on the shore keeps a soft murmur, one inland practically nothing. At the water's edge the shore loops carry the beach and the calm bed gives way by `BedGiveWayAtFullShore` so the two together sit where the bed alone did. The gulls are already placed (each call at its bird), the wind tell, the foghorn, the engine and the oars are unchanged.
+
 ## Wishlist (future, not wired this round)
 - **Thunder** (two approved recordings, far and close, held out of the build): the weather has no thunderstorm and no lightning yet, so there is no moment to put them on. They go in when the weather has one, and never over the rising-wind tell.
 - A light **music** stem for the harbour / title that the public set could ship (the Music bus plays the

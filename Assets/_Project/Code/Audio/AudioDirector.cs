@@ -158,6 +158,16 @@ namespace HiddenHarbours.Audio
         private SongbirdPlayer _songbirdPlayer;
         private readonly DirectorShoreGround _shoreGround = new DirectorShoreGround();
         private float _windMs;                // the wind's strength at the last sample (the songbirds fall quiet in it)
+        private float _seaNear01 = 1f;        // how near the sea is (eased): scales the three sea beds; 1 = today's level
+        private float _seaNearTarget = 1f;    // ...its target at the last 4 Hz sample
+        private float _seaRoof01;             // 0 outdoors .. 1 under a roof, for the sea beds (their own, slower step)
+        private AudioLowPassFilter[] _seaWalls = new AudioLowPassFilter[0];   // the walls' muffle on the three sea beds
+
+        /// <summary>How near the sea is now, 0..1 (eased; tests and captures).</summary>
+        public float SeaNearness => _seaNear01;
+
+        /// <summary>The sea beds' roof blend now, 0 outdoors .. 1 under a roof (tests and captures).</summary>
+        public float SeaRoof => _seaRoof01;
         private OneShotPlayer _oneShots;     // one-shot cues on the moments that already exist (sfx): pooled voices
         private OneShotTuning _oneShotTuning;
         private bool[] _inPlace = new bool[0];      // per cue: the player was in its place at the last look (PlaceEntered)
@@ -397,8 +407,16 @@ namespace HiddenHarbours.Audio
             TickVenueMusic();
 
             // Under a roof (a building has reported the player inside it) the outdoor beds duck.
-            _indoors01 = VenueMusicLogic.StepInside(_indoors01, PlayerStorey.Indoors, WallFrame.DeltaSeconds,
+            bool underRoof = PlayerStorey.Indoors;
+            _indoors01 = VenueMusicLogic.StepInside(_indoors01, underRoof, WallFrame.DeltaSeconds,
                                                     _indoorsAmbienceBlendSeconds);
+            // The sea beds: under a roof on their own, slower, muffled step; and toward how near the sea is.
+            SeaNearnessTuning sea = _outdoorTuning != null ? _outdoorTuning.Sea : null;
+            if (sea != null)
+            {
+                _seaRoof01 = VenueMusicLogic.StepInside(_seaRoof01, underRoof, WallFrame.DeltaSeconds, sea.RoofSeconds);
+                _seaNear01 = Mathf.MoveTowards(_seaNear01, _seaNearTarget, WallFrame.DeltaSeconds / sea.FollowSeconds);
+            }
 
             // The region's outdoor theme (St Peters village): the hour's mix, giving way to the venue above.
             TickRegionThemes();
@@ -493,9 +511,16 @@ namespace HiddenHarbours.Audio
             bool aboard = AudioDirectorLogic.IsOnBoat(_mode);
             Vector2 at = ListenerPosition(Vector2.zero);
             ShoreReading r = ShoreReading.None;
+            bool answered = false;
             if (!aboard && _shoreGround.Begin(t))
+            {
                 r = OutdoorAudioLogic.Survey(_shoreGround, at, t.RingMetres, t.Rays, t.CreekRingMetres, t.CreekRays);
+                answered = true;
+            }
             if (aboard) r.Water = 0f;
+            // How near the sea is: aboard, full; with no terrain or tide to ask, today's level (never silence at sea).
+            // The distance is the open water's: the nearer of the first wet ring and the waterline between rings.
+            _seaNearTarget = OutdoorAudioLogic.SeaNearnessTarget(aboard, answered, Mathf.Min(r.Water, r.Shore), _seaState01, t.Sea);
             _placeLoops.Reading = r;
             float hens = float.PositiveInfinity, share = 0f;
             if (!aboard) HenYards.TryNearestWithHensOut(at, out hens, out share);
@@ -559,6 +584,19 @@ namespace HiddenHarbours.Audio
             clips[(int)PlaceLoop.Hens] = _hens;
             _placeLoops = new PlaceLoopPlayer(voices, clips);
             _songbirdPlayer = new SongbirdPlayer(MakeSource("Songbirds", _songbirds, loop: true, play: false), _songbirds);
+        }
+
+        /// <summary>The walls' muffle on the three sea beds (off outdoors). After the beds are made.</summary>
+        private void BuildSeaWalls()
+        {
+            var beds = new[] { _bed, _moderateSea, _roughSea };
+            _seaWalls = new AudioLowPassFilter[beds.Length];
+            for (int i = 0; i < beds.Length; i++)
+            {
+                if (beds[i] == null) continue;
+                _seaWalls[i] = beds[i].gameObject.AddComponent<AudioLowPassFilter>();
+                _seaWalls[i].enabled = false;
+            }
         }
 
         // ---- rain and the hearth --------------------------------------------------------------
@@ -680,11 +718,33 @@ namespace HiddenHarbours.Audio
             // The outdoor beds (sea and gulls) duck under a roof; the tell, the horn, the oars and the engine do not.
             float outdoorBeds = ambDucked * AudioDirectorLogic.UnderRoofGain(_indoors01, _indoorsAmbienceGain);
 
-            if (_bed  != null) _bed.volume  = outdoorBeds * bedGain;
+            // The three sea beds follow how near the sea is, and come through walls muffled (their own roof);
+            // the calm bed gives way a little to a shore loop at the water's edge, which carries the beach.
+            float seaBeds = ambDucked;
+            float bedUnderShore = 1f;
+            SeaNearnessTuning sea = _outdoorTuning != null ? _outdoorTuning.Sea : null;
+            if (sea != null)
+            {
+                seaBeds *= _seaNear01 * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, sea);
+                if (_placeLoops != null)
+                    bedUnderShore = OutdoorAudioLogic.BedUnderShore(OutdoorAudioLogic.ShoreShare(_placeLoops.Mixer, _outdoorTuning), sea);
+                float cutoff = OutdoorAudioLogic.SeaRoofCutoff(_seaRoof01, sea);
+                for (int i = 0; i < _seaWalls.Length; i++)
+                {
+                    AudioLowPassFilter lp = _seaWalls[i];
+                    if (lp == null) continue;
+                    bool on = _seaRoof01 > 0f;
+                    if (lp.enabled != on) lp.enabled = on;
+                    if (on) lp.cutoffFrequency = cutoff;
+                }
+            }
+            else seaBeds = outdoorBeds;
+            if (_bed  != null) _bed.volume  = seaBeds * bedGain * bedUnderShore;
             // The gulls ride the ducked bus, but not the calm bed's thinning: in wind their own numbers fall.
+            // They are already placed (each call panned to its bird near the view), so they keep their own reach.
             if (_gullPlayer != null) _gullPlayer.BusGain = outdoorBeds;
-            if (_moderateSea != null) _moderateSea.volume = outdoorBeds * AudioDirectorLogic.ModerateSeaGain(_seaState01);
-            if (_roughSea != null) _roughSea.volume = outdoorBeds * AudioDirectorLogic.RoughSeaGain(_seaState01);
+            if (_moderateSea != null) _moderateSea.volume = seaBeds * AudioDirectorLogic.ModerateSeaGain(_seaState01);
+            if (_roughSea != null) _roughSea.volume = seaBeds * AudioDirectorLogic.RoughSeaGain(_seaState01);
             if (_fogHorn != null) _fogHorn.volume = amb * AudioDirectorLogic.FoghornAmbienceGain;
 
             // The oars and the engine ride the ambience bus and are NOT ducked (you're on the water); the
@@ -1322,6 +1382,7 @@ namespace HiddenHarbours.Audio
             _moderateSea = MakeSource("ModerateSea", _moderateSeaBed, loop: true, play: true);
             _roughSea = MakeSource("RoughSea", _roughSeaBed, loop: true, play: true);
             _fogHorn = MakeSource("Foghorn", null, loop: false, play: false);
+            BuildSeaWalls();
         }
 
         /// <summary>One one-shot voice per call at once: the player starts each call on a free one.</summary>

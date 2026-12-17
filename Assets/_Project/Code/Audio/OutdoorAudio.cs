@@ -118,6 +118,44 @@ namespace HiddenHarbours.Audio
         public int Seed = 41;
     }
 
+    /// <summary>How the three sea beds (calm, moderate, rough) follow how near the sea is and how they come through
+    /// walls (rule 6). The distance is the open water's, read from the tidal terrain under the tide at the
+    /// director's 4 Hz, so it follows the tide; still water (a pond, a brook) is not the sea.</summary>
+    [Serializable]
+    public sealed class SeaNearnessTuning
+    {
+        [Tooltip("Full within this many metres of open water (and on a wharf over it, and aboard).")]
+        [Min(0f)] public float FullMetres = 2f;
+
+        [Tooltip("Metres beyond the full distance at which the beds are at half, in a flat calm.")]
+        [Min(0.1f)] public float HalfMetresCalm = 12f;
+
+        [Tooltip("...and in the roughest sea (a rough sea carries further); eased between by the sea state seen.")]
+        [Min(0.1f)] public float HalfMetresRough = 26f;
+
+        [Tooltip("How steeply it falls past the half (higher: a sharper edge). 3 leaves about 3% at 40 m in a calm.")]
+        [Range(1f, 6f)] public float Steepness = 3f;
+
+        [Tooltip("Seconds for the nearness to move from none to full: walking never pumps the sea.")]
+        [Min(0.01f)] public float FollowSeconds = 2f;
+
+        [Header("Through walls")]
+        [Tooltip("The sea beds' level under a roof, as a share (the other outdoor beds keep IndoorsAmbienceGain).")]
+        [Range(0f, 1f)] public float IndoorGain = 0.18f;
+
+        [Tooltip("The low-pass on the sea beds under a roof, Hz: the walls take the hiss, a murmur is left.")]
+        [Min(100f)] public float IndoorCutoffHz = 650f;
+
+        [Tooltip("Seconds to move under a roof and back.")]
+        [Min(0.01f)] public float RoofSeconds = 0.8f;
+
+        [Header("The beach: the shore loops carry it")]
+        [Tooltip("How far the calm bed gives way at the water's edge when a shore loop (sand, rocks, far surf, " +
+                 "wharf) is at its full level, so the two together sit where the bed alone did. 0.11 is the power " +
+                 "the loudest wash adds (about 6.7 dB under the bed at the shipped levels).")]
+        [Range(0f, 1f)] public float BedGiveWayAtFullShore = 0.11f;
+    }
+
     /// <summary>
     /// The outdoor sounds (rule 6), owner-editable on the clip set (block <c>Outdoor</c>): the shore, the wharf,
     /// the creek and the hens as PLACE loops, at most two at once, easing in and out; and the songbirds.
@@ -190,6 +228,9 @@ namespace HiddenHarbours.Audio
 
         [Header("Songbirds")]
         public SongbirdTuning Songbirds = new SongbirdTuning();
+
+        [Header("The sea beds: how near the sea is, and through walls")]
+        public SeaNearnessTuning Sea = new SeaNearnessTuning();
 
         /// <summary>The row for <paramref name="kind"/>, or null.</summary>
         public PlaceLoopTuning For(PlaceLoop kind)
@@ -382,6 +423,51 @@ namespace HiddenHarbours.Audio
                 case PlaceLoop.Hens: return hens;
                 default: return float.PositiveInfinity;
             }
+        }
+
+        // ---- the sea beds' nearness ---------------------------------------------------------------------
+
+        /// <summary>
+        /// How near the sea is, 0..1, from the open water's distance: 1 within <c>FullMetres</c>, half at
+        /// <c>FullMetres + HalfMetres</c> (calm to rough by <paramref name="seaState01"/>), then falling as a power of
+        /// <c>Steepness</c>; 0 when no open water is in reach (+infinity). NaN (no answer) is 1: today's level.
+        /// </summary>
+        public static float SeaNearness(float waterMetres, float seaState01, SeaNearnessTuning t)
+        {
+            if (float.IsNaN(waterMetres)) return 1f;
+            if (float.IsPositiveInfinity(waterMetres)) return 0f;
+            float beyond = Mathf.Max(0f, waterMetres - t.FullMetres);
+            if (beyond <= 0f) return 1f;
+            float half = Mathf.Lerp(t.HalfMetresCalm, t.HalfMetresRough, Mathf.Clamp01(seaState01));
+            return 1f / (1f + Mathf.Pow(beyond / Mathf.Max(0.1f, half), t.Steepness));
+        }
+
+        /// <summary>The target the director eases toward: aboard, full (unchanged at sea); with no terrain or tide to
+        /// ask (<paramref name="answered"/> false), full: today's level, never silence; otherwise by distance.</summary>
+        public static float SeaNearnessTarget(bool aboard, bool answered, float waterMetres, float seaState01, SeaNearnessTuning t)
+            => aboard || !answered ? 1f : SeaNearness(waterMetres, seaState01, t);
+
+        /// <summary>The sea beds' gain under a roof (0 outdoors .. 1 inside), and the low-pass cutoff with it.</summary>
+        public static float SeaRoofGain(float roof01, SeaNearnessTuning t) => Mathf.Lerp(1f, t.IndoorGain, Mathf.Clamp01(roof01));
+
+        public static float SeaRoofCutoff(float roof01, SeaNearnessTuning t)
+            => Mathf.Lerp(22000f, t.IndoorCutoffHz, Mathf.Clamp01(roof01));
+
+        /// <summary>The calm bed's give-way to the shore loops: the share the loudest wash is up (0..1).</summary>
+        public static float BedUnderShore(float shoreShare01, SeaNearnessTuning t)
+            => 1f - t.BedGiveWayAtFullShore * Mathf.Clamp01(shoreShare01);
+
+        /// <summary>How far the wash loops are up, 0..1 (each place's level over its own gain, the largest).</summary>
+        public static float ShoreShare(PlaceLoopMixer m, OutdoorAudioTuning t)
+        {
+            float s = 0f;
+            for (int k = 0; k <= (int)PlaceLoop.DockLapping; k++)
+            {
+                PlaceLoopTuning p = t.For((PlaceLoop)k);
+                if (p == null || p.Gain <= 0f) continue;
+                s = Mathf.Max(s, m.LevelFor((PlaceLoop)k) / p.Gain);
+            }
+            return Mathf.Clamp01(s);
         }
 
         // ---- songbirds -------------------------------------------------------------------------------

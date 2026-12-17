@@ -17,9 +17,9 @@ namespace HiddenHarbours.Tests.Audio
     /// <summary>
     /// <b>Opt-in demo captures</b> (set <c>HH_SOUND_CAPTURE_DIR</c>; ignored otherwise) of the outdoor sounds in the
     /// real St Peters scene, from the game's own output at the shipped faders (Master 1, Ambience 0.8, SFX 1,
-    /// Music 0.6): each place twice, the full mix and the new sounds alone. Plus the calm bed at 0, -3 and -5 dB
-    /// ashore in a calm, by a test-only component that scales the bed's volume after the director's mix: nothing
-    /// shipped changes. The sea is held calm and the hour at 08:00 by a wrapper around the scene's own weather.
+    /// Music 0.6): each place twice, the full mix and the new sounds alone. Plus the sea beds by nearness: a walk
+    /// from the waterline through the village into the tavern, and the store visit, the home kitchen and the
+    /// notebook outside the home, each with the sea's level noted. The sea is held calm and the hour at 08:00 by a wrapper around the scene's own weather.
     /// </summary>
     public class OutdoorSoundsCapturePlayTests
     {
@@ -144,6 +144,7 @@ namespace HiddenHarbours.Tests.Audio
         {
             if (_envWas != null) GameServices.Environment = _envWas;
             _envWas = null;
+            PlayerStorey.Clear();
             foreach (var o in _made) if (o != null) Object.Destroy(o);
             _made.Clear();
             foreach (var l in _silenced) if (l != null) l.enabled = true;
@@ -294,12 +295,19 @@ namespace HiddenHarbours.Tests.Audio
                 _notes.AppendLine($"candidate ({c.x},{c.y}) water {w:F0} hens {h:F0}");
                 if (score > bestScore) { bestScore = score; best = c; }
             }
+            // The region's clock may stand still in a test scene: carry it forward with real time, so the
+            // songbirds' seeded phrases come and go as they do in play.
+            double clock0 = GameServices.Clock.TotalSeconds;
             foreach (bool alone in new[] { false, true })
             {
                 _mixer.NewAlone = alone;
                 yield return Settle(best, 5f);
-                yield return Capture(alone ? "outdoor_inland_birds_new_alone.wav" : "outdoor_inland_birds_full.wav", 40f, null);
+                double from = GameServices.Clock.TotalSeconds;
+                yield return Capture(alone ? "outdoor_inland_birds_new_alone.wav" : "outdoor_inland_birds_full.wav", 40f,
+                                     t => GameServices.Clock.SeekTo(from + t));
             }
+            _notes.AppendLine($"clock carried from {clock0:F0} s");
+            WriteNotes();
         }
 
         /// <summary>By the cove brook, where it runs down to the shore.</summary>
@@ -339,21 +347,76 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
-        /// <summary>The calm bed ashore in a calm at its shipped level, -3 dB and -5 dB (test-only scaling), the full
-        /// mix, at the beach's edge.</summary>
-        [UnityTest]
-        public IEnumerator Demo_CalmBedLevels_Ashore()
+        // ---- the sea by nearness: the village, and indoors ---------------------------------------------
+
+        private static readonly Vector2 StoreOutside = new Vector2(2.5f, 28f), StoreInside = new Vector2(2.5f, 35f);
+        private static readonly Vector2 HomeKitchen = new Vector2(84f, 27.5f);    // Ginny's cottage, ground floor
+        private static readonly Vector2 HomeYard = new Vector2(84f, 22f);         // outside her door: the notebook and the letter
+
+        private sealed class Roof { }
+        private readonly Roof _roof = new Roof();
+
+        private string SeaLine(string place)
         {
-            float d = WaterDistance(WestGapBeach, 80f, out Vector2 dir);
-            Vector2 edge = WestGapBeach + dir * Mathf.Max(0f, d - 4f);
-            foreach (float db in new[] { 0f, -3f, -5f })
+            float bed = _director.transform.Find("Bed").GetComponent<AudioSource>().volume;
+            float d = WaterDistance(_ears.position, 80f, out _);
+            return $"SEA {place}: water {(float.IsPositiveInfinity(d) ? ">80" : d.ToString("F0"))} m, nearness {_director.SeaNearness:F3}, " +
+                   $"roof {_director.SeaRoof:F2}, bed volume {bed:F4} (before: {(PlayerStorey.Indoors ? 0.8f * 0.35f : 0.8f):F3})";
+        }
+
+        /// <summary>From the waterline nearest the tavern, up through the village to the tavern and in: full mix.</summary>
+        [UnityTest]
+        public IEnumerator Demo_SeaWalk_WaterlineThroughTheVillageToTheTavernAndIn()
+        {
+            IMusicVenue tavern = MusicVenues.Find("tavern.st_peters");
+            Assert.IsNotNull(tavern, "St Peters registers its tavern");
+            Vector2 inside = tavern.Position;
+            float d = WaterDistance(inside, 120f, out Vector2 dir);
+            Assert.That(d, Is.LessThan(120f), "open water within 120 m of the tavern");
+            Vector2 water = inside + dir * Mathf.Max(0f, d - 1f);
+            float walk = (water - inside).magnitude / FootstepsRainHearthPlayTests.WalkMetresPerSecond;
+            _notes.AppendLine($"tavern at ({inside.x:F1},{inside.y:F1}); open water {d:F1} m along ({dir.x:F2},{dir.y:F2}); walk {walk:F1} s");
+            _mixer.NewAlone = false;
+            yield return Settle(water, 6f);
+            _notes.AppendLine(SeaLine("waterline"));
+            bool inDoors = false;
+            yield return Capture("outdoor_sea_walk_to_tavern_full.wav", walk + 12f, t =>
             {
-                _mixer.NewAlone = false;
-                _mixer.BedFactor = Mathf.Pow(10f, db / 20f);
-                yield return Settle(edge, 5f);
-                yield return Capture($"outdoor_calm_bed_{(db == 0f ? "shipped" : (-db).ToString("0") + "db_down")}.wav", 14f, null);
-            }
-            _mixer.BedFactor = 1f;
+                float k = Mathf.Clamp01(t / walk);
+                Put(Vector2.Lerp(water, inside, k));
+                if (!inDoors && (inside - (Vector2)_ears.position).magnitude < 3f)
+                {
+                    inDoors = true;
+                    PlayerStorey.Report(_roof, true, 0);
+                }
+            });
+            _notes.AppendLine(SeaLine("in the tavern"));
+            PlayerStorey.Report(_roof, false, 0);
+            WriteNotes();
+        }
+
+        /// <summary>The store visit (outside then in), the home kitchen and the notebook by Ginny's door, at the new
+        /// levels: full mix, the sea's level noted at each.</summary>
+        [UnityTest]
+        public IEnumerator Demo_SeaAtTheStoreTheKitchenAndTheNotebook()
+        {
+            _mixer.NewAlone = false;
+            yield return Settle(StoreOutside, 6f);
+            _notes.AppendLine(SeaLine("store, outside"));
+            yield return Capture("outdoor_sea_store_visit.wav", 14f, t =>
+            {
+                if (t >= 4f && !PlayerStorey.Indoors) { Put(StoreInside); PlayerStorey.Report(_roof, true, 0); }
+            });
+            _notes.AppendLine(SeaLine("store, inside"));
+            Put(HomeKitchen);
+            yield return FootstepsRainHearthPlayTests.Seconds(6f);
+            _notes.AppendLine(SeaLine("home kitchen"));
+            yield return Capture("outdoor_sea_home_kitchen.wav", 12f, null);
+            PlayerStorey.Report(_roof, false, 0);
+            yield return Settle(HomeYard, 6f);
+            _notes.AppendLine(SeaLine("notebook by the home door"));
+            yield return Capture("outdoor_sea_notebook_outside.wav", 12f, null);
+            WriteNotes();
         }
     }
 }

@@ -178,6 +178,71 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual(0, after, "back inland: every place loop stopped");
         }
 
+        private float Bed() => _director.transform.Find("Bed").GetComponent<AudioSource>().volume;
+
+        [UnityTest]
+        public IEnumerator SeaBeds_FollowHowNearTheSeaIs_ThroughWallsToo_AndKeepTodaysLevelWithoutTerrain()
+        {
+            var weather = new FootstepsRainHearthPlayTests.TestWeather { SeaState01 = 0f, Wind = 1f };
+            Transform ears = Begin(weather, new Coast { Edge = 0f }, new SetClock { Seconds = 5000d });
+            ears.position = new Vector3(1f, 0f, 0f);
+            yield return FootstepsRainHearthPlayTests.Seconds(5f);
+            float water = Bed();
+            Assert.That(water, Is.GreaterThan(0.7f), "at the waterline: the bed as it was (bus 0.8)");
+
+            var marks = new List<string>();
+            float last = water, x = 1f;
+            while (x < 60f)
+            {
+                yield return null;
+                x += 3f * Time.unscaledDeltaTime;   // the walk inland
+                ears.position = new Vector3(x, 0f, 0f);
+                float v = Bed();
+                Assert.That(v, Is.LessThanOrEqualTo(last + 0.002f), $"walking away it never rises (x {x:F1})");
+                last = v;
+                if (Time.frameCount % 30 == 0) marks.Add($"x{x:F0}:{v:F3}");
+            }
+            yield return FootstepsRainHearthPlayTests.Seconds(3f);
+            float inland = Bed();
+            ears.position = new Vector3(15f, 0f, 0f);
+            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            float mid = Bed();
+            Debug.Log($"[Sea test] walk: {string.Join(" ", marks)}; water {water:F3}, 15 m {mid:F3}, 60 m {inland:F4}");
+            Assert.That(inland, Is.LessThan(water * 0.05f), "60 m inland: near silent");
+            Assert.That(mid, Is.InRange(water * 0.25f, water * 0.75f), "15 m: about half");
+
+            // Indoors right on the shore: lower and muffled, eased over about 0.8 s.
+            ears.position = new Vector3(3f, 0f, 0f);
+            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            float outside = Bed();
+            PlayerStorey.Report(this, true, 0);
+            yield return FootstepsRainHearthPlayTests.Seconds(0.2f);
+            Assert.That(Bed(), Is.GreaterThan(outside * 0.4f), "it eases under the roof, no cut");
+            yield return FootstepsRainHearthPlayTests.Seconds(1f);
+            float inside = Bed();
+            var lp = _director.transform.Find("Bed").GetComponent<AudioLowPassFilter>();
+            Debug.Log($"[Sea test] shore house: outside {outside:F3}, inside {inside:F3}, low-pass {(lp != null && lp.enabled ? lp.cutoffFrequency : 0f):F0} Hz");
+            Assert.That(inside, Is.InRange(outside * 0.1f, outside * 0.3f), "a soft murmur");
+            Assert.That(lp != null && lp.enabled && lp.cutoffFrequency < 1000f, "muffled through the walls");
+            PlayerStorey.Clear();
+            yield return FootstepsRainHearthPlayTests.Seconds(1.2f);
+            Assert.That(lp.enabled, Is.False, "outdoors again: no muffle");
+
+            // The wind warning is unchanged inland, where the bed is gone.
+            ears.position = new Vector3(60f, 0f, 0f);
+            weather.Wind = 14f;
+            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            float tell = _director.transform.Find("WindTell").GetComponent<AudioSource>().volume;
+            Debug.Log($"[Sea test] inland in a blow: tell {tell:F3}, bed {Bed():F4}");
+            Assert.That(tell, Is.GreaterThan(0.1f), "the rising-wind warning stands clear inland");
+            weather.Wind = 1f;
+
+            // No terrain to ask: today's level.
+            GameServices.TidalTerrain = null;
+            yield return FootstepsRainHearthPlayTests.Seconds(4f);
+            Assert.That(Bed(), Is.GreaterThan(0.7f), "without an answer the bed keeps today's level");
+        }
+
         [UnityTest]
         public IEnumerator FlatCalm_LeavesTheWashNearlySilent()
         {
