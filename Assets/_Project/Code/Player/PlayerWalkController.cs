@@ -454,6 +454,8 @@ namespace HiddenHarbours.Player
             // HasArt reads only serialized data, so this is safe whichever component's Awake runs first.
             var isoSkin = GetComponent<HiddenHarbours.Core.IsoCharacterSprite>();
             _isoSkinOwnsSprite = isoSkin != null && isoSkin.HasArt;
+            // His sheet's footfalls are the player's own (heard clearly), not a passer-by's.
+            if (isoSkin != null) isoSkin.Footfalls = FootfallSource.Player;
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
             _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous; // don't tunnel the shore edge

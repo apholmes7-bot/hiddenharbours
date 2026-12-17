@@ -102,6 +102,14 @@ namespace HiddenHarbours.Core
         private float _heldHeadingDegrees;
         private bool _speedHeld;
         private float _heldSpeed;
+        private readonly FootPlantTracker _feet = new FootPlantTracker();
+
+        /// <summary>
+        /// Whose feet these are, for the footsteps (<see cref="FootPlanted"/>): a villager's unless the player's own
+        /// controller says otherwise. The sheet publishes its plants only while IT is what is drawn; a mesh figure
+        /// drawing instead hides this renderer (<c>forceRenderingOff</c>) and publishes its own.
+        /// </summary>
+        public FootfallSource Footfalls { get; set; }
 
         /// <summary>True when a complete skin is wired and this component is actually driving the renderer.
         /// Whoever else might write the sprite reads this to decide whether to stand down.</summary>
@@ -311,6 +319,24 @@ namespace HiddenHarbours.Core
             }
 
             Apply();
+            StepFeet();
+        }
+
+        /// <summary>The sheet's own footfalls: a plant on the frame the drawn walk or run lands a foot, only while
+        /// the sheet is the picture on screen (not suspended, not hidden, not stood down for a mesh figure).</summary>
+        private void StepFeet()
+        {
+            if (_suspendCount > 0 || _renderer == null || !_renderer.enabled || _renderer.forceRenderingOff ||
+                _visual == null || !_visual.HasAnyArt())
+            {
+                _feet.Reset();
+                return;
+            }
+            string key = _gait == CharacterGait.Walk ? FootPlants.WalkKey
+                       : _gait == CharacterGait.Run ? FootPlants.RunKey
+                       : null;
+            _feet.Step(key, _frame, _visual.FrameCountFor(_drawnStance, _gait), transform.position, Footfalls,
+                       _drawnStance == CharacterStance.Balance, GetEntityId().GetHashCode());
         }
 
         /// <summary>Resolve the current row + gait + frame and push the cell (only when it changed).</summary>
