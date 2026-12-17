@@ -441,8 +441,14 @@ namespace HiddenHarbours.World
                 {
                     if (s.Typewriter.Advance(dt) > 0) s.BodyText.text = s.Typewriter.VisibleText;
 
+                    // A bubble hidden because its speaker is off the screen is speech the player cannot
+                    // see: its ticks are taken (so the stride keeps its phase) but not published.
+                    bool seen = s.Root != null && s.Root.activeSelf;
+                    DialogueTickSource source = s.Kind == AmbientSpeechKind.InnerVoice
+                        ? DialogueTickSource.InnerVoice : DialogueTickSource.Overheard;
                     while (s.Typewriter.TryTakeTick(out int index, out char c))
-                        EventBus.Publish(new DialogueTypewriterTick(s.SpeakerId, s.Voice.TimbreId, index, c));
+                        if (seen)
+                            EventBus.Publish(new DialogueTypewriterTick(s.SpeakerId, s.Voice.TimbreId, index, c, source));
                 }
 
                 s.Elapsed += dt;

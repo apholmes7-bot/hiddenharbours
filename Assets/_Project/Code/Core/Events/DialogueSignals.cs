@@ -9,8 +9,7 @@ namespace HiddenHarbours.Core
     /// <para><b>Why the presenter publishes rather than plays.</b> The World module may not reach into
     /// Audio and Audio may not reach into World (CLAUDE.md rule 4), so the tick crosses through Core the
     /// same way <see cref="InteractPerformed"/> does. The presenter owns WHEN a character lands; the audio
-    /// lane owns what that sounds like, in its own later PR. Until it subscribes, a conversation is
-    /// silent and nothing else changes.</para>
+    /// lane owns what that sounds like (<c>Audio.TalkTickPlayer</c>, through the director).</para>
     ///
     /// <para><b>Not every character ticks.</b> The presenter emits on the voice's stride and skips
     /// whitespace (a space is not a syllable), so this is a handful of events per second and not one per
@@ -34,13 +33,40 @@ namespace HiddenHarbours.Core
         /// audio lane may want to know that without re-deriving it.</summary>
         public readonly char Character;
 
+        /// <summary>Which bubble is filling: the conversation the player is in, a line overheard, or the
+        /// player's own thought. The audio lane plays an overheard line quieter than the conversation and
+        /// the thought quieter still, and it cannot tell them apart from the speaker id alone (a thought
+        /// has none, and an overheard villager has the same id as when you talk to him).</summary>
+        public readonly DialogueTickSource Source;
+
         public DialogueTypewriterTick(string speakerId, string voiceId, int charIndex, char character)
+            : this(speakerId, voiceId, charIndex, character, DialogueTickSource.Conversation)
+        {
+        }
+
+        public DialogueTypewriterTick(string speakerId, string voiceId, int charIndex, char character,
+                                      DialogueTickSource source)
         {
             SpeakerId = speakerId;
             VoiceId = voiceId;
             CharIndex = charIndex;
             Character = character;
+            Source = source;
         }
+    }
+
+    /// <summary>Which bubble a <see cref="DialogueTypewriterTick"/> came from. Zero is the conversation, so
+    /// a tick built without a source reads as the one the player is in.</summary>
+    public enum DialogueTickSource
+    {
+        /// <summary>The conversation the player opened (the modal bubble).</summary>
+        Conversation = 0,
+
+        /// <summary>A villager talking where the player can see it, not to the player.</summary>
+        Overheard = 1,
+
+        /// <summary>The player's own thought.</summary>
+        InnerVoice = 2,
     }
 
     /// <summary>

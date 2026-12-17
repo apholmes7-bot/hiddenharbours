@@ -3,8 +3,8 @@ using UnityEngine;
 namespace HiddenHarbours.Audio
 {
     /// <summary>
-    /// The twenty-seven manifest slots as DATA (rule 2) — one serialized <see cref="AudioClip"/> per slot in
-    /// <c>Assets/_Project/Audio/AUDIO-MANIFEST.md</c>, fourteen for <see cref="AudioDirector"/> and thirteen
+    /// The twenty-eight manifest slots as DATA (rule 2) — one serialized <see cref="AudioClip"/> per slot in
+    /// <c>Assets/_Project/Audio/AUDIO-MANIFEST.md</c>, fifteen for <see cref="AudioDirector"/> and thirteen
     /// for <see cref="FishingAudio"/>.
     ///
     /// <para><b>Why this exists.</b> Both players already generate a procedural placeholder for every
@@ -85,6 +85,11 @@ namespace HiddenHarbours.Audio
 
         [Tooltip("The line touching down: JuiceMomentCue(CastEntry), with the rings.")]
         public AudioClip CastEntry;
+
+        [Header("Director — talk (no placeholder, a null slot is SILENT)")]
+        [Tooltip("The soft tick played as a speech bubble fills, about every third letter, pitched per " +
+                 "villager by TalkTicks below. One short, dry, mono hit.")]
+        public AudioClip TalkTick;
 
         // ---- FishingAudio: the rod fight ----------------------------------------------------
 
@@ -169,5 +174,13 @@ namespace HiddenHarbours.Audio
 
         [Tooltip("Seconds for the outdoor beds to duck as the player steps in, and to come back as he steps out.")]
         [Min(0.01f)] public float IndoorsAmbienceBlendSeconds = 0.35f;
+
+        // ---- AudioDirector: talk as the bubble fills (tunables, not a slot) --------------------
+
+        [Header("Director — talk ticks (played as a speech bubble fills)")]
+        [Tooltip("How talk is heard: levels for the conversation, overheard lines and thoughts, each " +
+                 "villager's pitch range, jitter and spacing. The public set's values are the ones played, " +
+                 "with or without the private pack.")]
+        public TalkTickTuning TalkTicks = new TalkTickTuning();
     }
 }

@@ -70,6 +70,7 @@ namespace HiddenHarbours.Audio
                 merged.CatchStingMinGapSeconds = publicSet.CatchStingMinGapSeconds;
                 merged.IndoorsAmbienceGain = publicSet.IndoorsAmbienceGain;
                 merged.IndoorsAmbienceBlendSeconds = publicSet.IndoorsAmbienceBlendSeconds;
+                merged.TalkTicks = publicSet.TalkTicks;
                 merged.Songs = SongsOf(publicSet);
                 CopyNonNullSlots(publicSet, merged);
             }

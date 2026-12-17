@@ -21,6 +21,9 @@ namespace HiddenHarbours.Audio
     ///   silent while nobody rows,</item>
     ///   <item>an engine boat's looping outboard BED while aboard, riding the boat's speed over
     ///   ground,</item>
+    ///   <item>TALK as a speech bubble fills: a soft tick about every third letter, pitched per villager,
+    ///   overheard lines quieter and the player's thoughts quieter still, heard through the Core
+    ///   <see cref="DialogueTypewriterTick"/> (<see cref="TalkTickPlayer"/>),</item>
     ///   <item>a CATCH STING on <see cref="FishCaught"/>,</item>
     ///   <item>"made it home" WARMTH on <see cref="CatchSold"/>, and on coming ashore — but the ashore
     ///   exhale is EARNED: it fires only when the sea had become a worry that trip (the rising-wind tell
@@ -113,7 +116,10 @@ namespace HiddenHarbours.Audio
         private GullCallPlayer _gullPlayer;   // gull calls (ambience): one-shot voices, one call each
         private OarStrokePlayer _oarPlayer;   // the oars on the stroke (ambience): pooled one-shot voices
         private OarStrokeAudioTuning _oarTuning;
-        private AudioListener _listener;      // where the stroke sounds are heard from (found on demand)
+        private TalkTickPlayer _talkPlayer;   // talk as the bubble fills (sfx): pooled one-shot voices
+        private TalkTickTuning _talkTuning;
+        private AudioClip _talkTick;          // the TalkTick slot (null = silent, no placeholder)
+        private AudioListener _listener;     // where the stroke sounds are heard from (found on demand)
         private float _nextListenerSearch;    // unscaled time before which a missing listener is not searched for again
         private AudioSource _engine;  // outboard-engine bed (ambience, aboard an engine hull)
         private AudioSource _tell;    // rising-wind tell (ambience, wind-driven)
@@ -237,6 +243,10 @@ namespace HiddenHarbours.Audio
 
             // How the oars are heard (levels, variation, earshot, where the sounds are cut).
             if (set.OarStrokes != null) _oarTuning = set.OarStrokes;
+
+            // Talk as the bubble fills: the soft tick and how it is heard.
+            if (set.TalkTick   != null) _talkTick   = set.TalkTick;
+            if (set.TalkTicks  != null) _talkTuning = set.TalkTicks;
         }
 
         private void OnEnable()  => Subscribe();
@@ -264,6 +274,7 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<DialogueOpened>(OnDialogueOpened);
             EventBus.Subscribe<DialogueClosed>(OnDialogueClosed);
             EventBus.Subscribe<QuestStepCompleted>(OnQuestStepCompleted);
+            EventBus.Subscribe<DialogueTypewriterTick>(OnTypewriterTick);
             _subscribed = true;
         }
 
@@ -281,6 +292,7 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<DialogueOpened>(OnDialogueOpened);
             EventBus.Unsubscribe<DialogueClosed>(OnDialogueClosed);
             EventBus.Unsubscribe<QuestStepCompleted>(OnQuestStepCompleted);
+            EventBus.Unsubscribe<DialogueTypewriterTick>(OnTypewriterTick);
             _subscribed = false;
         }
 
@@ -326,6 +338,7 @@ namespace HiddenHarbours.Audio
 
             ApplyMix();
             if (_gullPlayer != null) _gullPlayer.Tick(dt);
+            if (_talkPlayer != null) _talkPlayer.Tick(Time.unscaledTimeAsDouble);
         }
 
         private void SampleEnvironment()
@@ -411,6 +424,8 @@ namespace HiddenHarbours.Audio
 
             if (_tell  != null) _tell.volume  = amb * _tell01;                       // the warning itself rises
             if (_cue   != null) _cue.volume   = _sfxVolume * _masterVolume;          // one-shots at sfx volume
+            // Talk ticks ride the sfx fader and give way under a cue, as the beds do.
+            if (_talkPlayer != null) _talkPlayer.BusGain = AudioDirectorLogic.DuckedGain(_sfxVolume * _masterVolume, _duck);
             if (_stinger != null) _stinger.volume = _musicVolume * _masterVolume;   // the score's stingers ride the music fader
             // The song bus is live, ducks under cues, and yields to a venue's own music while that is heard.
             if (_music != null)
@@ -735,7 +750,19 @@ namespace HiddenHarbours.Audio
 
         // A conversation up on screen: a place tune whose rule says so turns to its quiet mix on its next bar.
         private void OnDialogueOpened(DialogueOpened e) => _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: true);
-        private void OnDialogueClosed(DialogueClosed e) => _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: false);
+        private void OnDialogueClosed(DialogueClosed e)
+        {
+            _conversationsUp = ScoreThemeLogic.ConversationCount(_conversationsUp, opened: false);
+            if (_talkPlayer != null) _talkPlayer.StopConversation();   // a closed conversation stops talking
+        }
+
+        // A letter of a speech bubble landed: the soft tick, thinned and pitched per speaker (TalkTickVoicing).
+        // The frame clock (unscaled), as the oars use, so a capture locked to the frame clock hears it in step.
+        private void OnTypewriterTick(DialogueTypewriterTick e)
+        {
+            if (_talkPlayer == null) return;
+            _talkPlayer.Hear(in e, Time.unscaledTimeAsDouble);
+        }
 
         // ---- events -------------------------------------------------------------------------
 
@@ -866,6 +893,7 @@ namespace HiddenHarbours.Audio
             BuildGullVoices(gullSlotEmpty);
             // The oars are one-shots on the stroke; the engine bed loops from boot at zero volume and fades in.
             BuildOarVoices();
+            BuildTalkVoices();
             _engine = MakeSource("Outboard", _outboardEngine, loop: true,  play: true);
             _tell   = MakeSource("WindTell", _windTell,       loop: true,  play: true);
             _cue    = MakeSource("Cue",      null,            loop: false, play: false);
@@ -897,6 +925,16 @@ namespace HiddenHarbours.Audio
             if (_oarPlayer.CatchClip == null)
                 Debug.LogWarning("[Audio] the oar-stroke clip could not be cut (a compressed recording must be " +
                                  "imported Decompress On Load); the oars are silent.");
+        }
+
+        /// <summary>A few one-shot voices for the talk ticks; the clip is the set's TalkTick (silent when empty).</summary>
+        private void BuildTalkVoices()
+        {
+            if (_talkTuning == null) _talkTuning = new TalkTickTuning();
+            var voices = new AudioSource[Mathf.Clamp(_talkTuning.Voices, 1, 8)];
+            for (int i = 0; i < voices.Length; i++)
+                voices[i] = MakeSource(TalkTickPlayer.VoiceName(i), _talkTick, loop: false, play: false);
+            _talkPlayer = new TalkTickPlayer(_talkTuning, voices, _talkTick);
         }
 
         private AudioSource MakeSource(string name, AudioClip clip, bool loop, bool play)
