@@ -499,6 +499,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 1.0681605, y: 4.1696286, z: 2.7419982}
     NormalMetres: {x: 0.9744837, y: 0.22445828, z: -0}
     LensMetres: {x: 1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.motor_yacht84_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -2.7005196, y: 8, z: 3.967196}
+    NormalMetres: {x: -0.93688047, y: 0.23340252, z: -0.26034245}
+    LensMetres: {x: -2.7379947, y: 8.009336, z: 3.9567823}
+  - HullId: hullmesh.motor_yacht84_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 2.700876, y: 8, z: 3.967196}
+    NormalMetres: {x: 0.93877196, y: 0.22586423, z: -0.26017794}
+    LensMetres: {x: 2.738427, y: 8.009034, z: 3.9567888}
   - HullId: hullmesh.oyster_skiff_iso
     Row: 0
     Mount: 0
