@@ -930,3 +930,51 @@ MonoBehaviour:
       EarshotMetres: 0
       FromMetres: 0
       InsideVenueId: 
+    - Id: cue.chair_sit
+      Moment: 5
+      Keys:
+      - sitDown
+      ContactFrame: 10
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.chair_stand
+      Moment: 5
+      Keys:
+      - standUp
+      ContactFrame: 3
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
