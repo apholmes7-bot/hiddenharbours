@@ -93,6 +93,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
             ("hullmesh.lobster_standard_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
             ("hullmesh.lobster_standard_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.punt_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, so they bolt flush there."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.SidelightMount.House, "A seiner carries them on her wheelhouse sides."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A dragger carries them on her wheelhouse sides."),
             ("hullmesh.side_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A side dragger carries them on her wheelhouse sides."),

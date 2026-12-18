@@ -133,15 +133,16 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(32, counted,
-                "fourteen rigs publish navMounts and they dress thirty-two hulls between them (the " +
-                "lobster generator alone makes eighteen; the dory shows one all-round white). A different number means a rig gained or " +
+            Assert.AreEqual(33, counted,
+                "fifteen rigs publish navMounts and they dress thirty-three hulls between them (the " +
+                "lobster generator alone makes eighteen; the dory shows one all-round white, the punt " +
+                "a red, a green and an all-round white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
                 string.Join(", ", missing) + ". Run Hidden Harbours / Rig Baking / Probe: boat lamp " +
-                "anchors and copy the rows in. (Absence IS data for the open boats — the punt, " +
-                "console, skiffs and zodiacs publish no mounts and carry no lamps — but those rigs " +
+                "anchors and copy the rows in. (Absence IS data for the open boats — the console, " +
+                "skiffs and zodiacs publish no mounts and carry no lamps — but those rigs " +
                 "are not counted here at all.)");
         }
 
@@ -491,8 +492,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(7, without,
-                "and seven are not — the dory (she has no house to con from), the side dragger, both stern trawlers, the coastal packet, the " +
+            Assert.AreEqual(8, without,
+                "and eight are not — the dory and the punt (open boats with no house " +
+                "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +
                 "the sea. Unblocking them is a per-hull throw: a preset change, not a measurement.");

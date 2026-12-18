@@ -118,6 +118,10 @@ MonoBehaviour:
     Mount: 2
     Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
       a pole at the game lens.'
+  - HullId: hullmesh.punt_iso
+    Mount: 0
+    Reason: Her red and green sit on the bow topsides just under the sheer, so they
+      bolt flush there.
   - HullId: hullmesh.purse_seiner_iso
     Mount: 2
     Reason: A seiner carries them on her wheelhouse sides.
@@ -421,6 +425,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 1.0681605, y: 4.1696286, z: 2.7419982}
     NormalMetres: {x: 0.9744837, y: 0.22445828, z: -0}
     LensMetres: {x: 1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.punt_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.5331162, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: -0.86835814, y: 0.31034783, z: -0.38683128}
+    LensMetres: {x: -0.56785053, y: 1.5724138, z: 0.47652736}
+  - HullId: hullmesh.punt_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.5331162, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: 0.86835814, y: 0.31034783, z: -0.38683128}
+    LensMetres: {x: 0.56785053, y: 1.5724138, z: 0.47652736}
   - HullId: hullmesh.purse_seiner_iso
     Row: 0
     Mount: 2

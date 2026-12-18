@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-6672715682801827042
+--- !u!43 &-6906748020116312411
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,7 +178,258 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!43 &-6226768953987284354
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: PuntMotorUpgradedPropMesh
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: hullprop.punt_motor_upgraded
+  SourceRigPath: docs/art/rigs/puntIsoRig.js
+  SourceFaceBuilder: motorFaces({variant:'upgraded',steer:0,tilt:0,part:'all'})
+  Mesh: {fileID: -6906748020116312411}
+  FixedMesh: {fileID: 6661801116768369385}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285557341
+    - serializedVersion: 2
+      rgba: 4287663230
+    - serializedVersion: 2
+      rgba: 4289835171
+    - serializedVersion: 2
+      rgba: 4291481026
+    - serializedVersion: 2
+      rgba: 4292863453
+    - serializedVersion: 2
+      rgba: 4293587182
+    - serializedVersion: 2
+      rgba: 4294179063
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282138381
+    - serializedVersion: 2
+      rgba: 4283323668
+    - serializedVersion: 2
+      rgba: 4284969756
+    - serializedVersion: 2
+      rgba: 4288324395
+    - serializedVersion: 2
+      rgba: 4289378377
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280048250
+    - serializedVersion: 2
+      rgba: 4280976552
+    - serializedVersion: 2
+      rgba: 4282036704
+    Offset: -3
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282138381
+    - serializedVersion: 2
+      rgba: 4283323668
+    - serializedVersion: 2
+      rgba: 4284969756
+    - serializedVersion: 2
+      rgba: 4288324395
+    - serializedVersion: 2
+      rgba: 4289378377
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279969587
+    - serializedVersion: 2
+      rgba: 4280759879
+    - serializedVersion: 2
+      rgba: 4281353822
+    - serializedVersion: 2
+      rgba: 4281683819
+    - serializedVersion: 2
+      rgba: 4282935946
+    - serializedVersion: 2
+      rgba: 4283660442
+    - serializedVersion: 2
+      rgba: 4283597737
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279969587
+    - serializedVersion: 2
+      rgba: 4280759879
+    - serializedVersion: 2
+      rgba: 4281353822
+    - serializedVersion: 2
+      rgba: 4281683819
+    - serializedVersion: 2
+      rgba: 4282935946
+    - serializedVersion: 2
+      rgba: 4283660442
+    - serializedVersion: 2
+      rgba: 4283597737
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279179296
+    - serializedVersion: 2
+      rgba: 4279509034
+    - serializedVersion: 2
+      rgba: 4280036410
+    Offset: -2
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: -2
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279111754
+    - serializedVersion: 2
+      rgba: 4279573116
+    - serializedVersion: 2
+      rgba: 4279968936
+    - serializedVersion: 2
+      rgba: 4280694479
+    - serializedVersion: 2
+      rgba: 4282144738
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285557341
+    - serializedVersion: 2
+      rgba: 4287663230
+    - serializedVersion: 2
+      rgba: 4289835171
+    - serializedVersion: 2
+      rgba: 4291481026
+    - serializedVersion: 2
+      rgba: 4292863453
+    - serializedVersion: 2
+      rgba: 4293587182
+    - serializedVersion: 2
+      rgba: 4294179063
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282409071
+    - serializedVersion: 2
+      rgba: 4283661197
+    - serializedVersion: 2
+      rgba: 4284978601
+    - serializedVersion: 2
+      rgba: 4286558147
+    - serializedVersion: 2
+      rgba: 4288267991
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282071347
+    - serializedVersion: 2
+      rgba: 4283649863
+    - serializedVersion: 2
+      rgba: 4285294430
+    - serializedVersion: 2
+      rgba: 4287267448
+    - serializedVersion: 2
+      rgba: 4288912788
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
+  Gain: 3
+  Bias: 2.7
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  FlatTones: 1
+  Keyline:
+    serializedVersion: 2
+    rgba: 4279835152
+  PivotPx: {x: 106, y: 94}
+  PxPerMetre: 32
+  CellW: 212
+  CellH: 168
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0, y: -2.66, z: 0.56}
+  MaxSteerDegrees: 32
+  SteerAxisLocal: {x: 0, y: 0, z: 0}
+  MaxTiltDegrees: 40
+  LateralMountsMeters: []
+  StandsOnDeck: 0
+--- !u!43 &6661801116768369385
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -356,202 +607,3 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
-  m_Name: PuntMotorUpgradedPropMesh
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
-  Id: hullprop.punt_motor_upgraded
-  SourceRigPath: docs/art/rigs/puntIsoRig.js
-  SourceFaceBuilder: motorFaces({variant:'upgraded',steer:0,tilt:0,part:'all'})
-  Mesh: {fileID: -6672715682801827042}
-  FixedMesh: {fileID: -6226768953987284354}
-  Ramps:
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4285557341
-    - serializedVersion: 2
-      rgba: 4287663230
-    - serializedVersion: 2
-      rgba: 4289835171
-    - serializedVersion: 2
-      rgba: 4291481026
-    - serializedVersion: 2
-      rgba: 4292863453
-    - serializedVersion: 2
-      rgba: 4293587182
-    - serializedVersion: 2
-      rgba: 4294179063
-    Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4282138381
-    - serializedVersion: 2
-      rgba: 4283323668
-    - serializedVersion: 2
-      rgba: 4284969756
-    - serializedVersion: 2
-      rgba: 4288324395
-    - serializedVersion: 2
-      rgba: 4289378377
-    Offset: -1
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4280048250
-    - serializedVersion: 2
-      rgba: 4280976552
-    - serializedVersion: 2
-      rgba: 4282036704
-    Offset: -3
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4282138381
-    - serializedVersion: 2
-      rgba: 4283323668
-    - serializedVersion: 2
-      rgba: 4284969756
-    - serializedVersion: 2
-      rgba: 4288324395
-    - serializedVersion: 2
-      rgba: 4289378377
-    Offset: -1
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279969587
-    - serializedVersion: 2
-      rgba: 4280759879
-    - serializedVersion: 2
-      rgba: 4281353822
-    - serializedVersion: 2
-      rgba: 4281683819
-    - serializedVersion: 2
-      rgba: 4282935946
-    - serializedVersion: 2
-      rgba: 4283660442
-    - serializedVersion: 2
-      rgba: 4283597737
-    Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279969587
-    - serializedVersion: 2
-      rgba: 4280759879
-    - serializedVersion: 2
-      rgba: 4281353822
-    - serializedVersion: 2
-      rgba: 4281683819
-    - serializedVersion: 2
-      rgba: 4282935946
-    - serializedVersion: 2
-      rgba: 4283660442
-    - serializedVersion: 2
-      rgba: 4283597737
-    Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279179296
-    - serializedVersion: 2
-      rgba: 4279509034
-    - serializedVersion: 2
-      rgba: 4280036410
-    Offset: -2
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279702288
-    - serializedVersion: 2
-      rgba: 4280754461
-    - serializedVersion: 2
-      rgba: 4282004011
-    - serializedVersion: 2
-      rgba: 4283319613
-    - serializedVersion: 2
-      rgba: 4284701778
-    - serializedVersion: 2
-      rgba: 4286281323
-    - serializedVersion: 2
-      rgba: 4288255114
-    Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279702288
-    - serializedVersion: 2
-      rgba: 4280754461
-    - serializedVersion: 2
-      rgba: 4282004011
-    - serializedVersion: 2
-      rgba: 4283319613
-    - serializedVersion: 2
-      rgba: 4284701778
-    - serializedVersion: 2
-      rgba: 4286281323
-    - serializedVersion: 2
-      rgba: 4288255114
-    Offset: -2
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279111754
-    - serializedVersion: 2
-      rgba: 4279573116
-    - serializedVersion: 2
-      rgba: 4279968936
-    - serializedVersion: 2
-      rgba: 4280694479
-    - serializedVersion: 2
-      rgba: 4282144738
-    Offset: -1
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4285557341
-    - serializedVersion: 2
-      rgba: 4287663230
-    - serializedVersion: 2
-      rgba: 4289835171
-    - serializedVersion: 2
-      rgba: 4291481026
-    - serializedVersion: 2
-      rgba: 4292863453
-    - serializedVersion: 2
-      rgba: 4293587182
-    - serializedVersion: 2
-      rgba: 4294179063
-    Offset: 0
-  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
-  Gain: 3
-  Bias: 2.7
-  Bayer16:
-  - 0.03125
-  - 0.53125
-  - 0.15625
-  - 0.65625
-  - 0.78125
-  - 0.28125
-  - 0.90625
-  - 0.40625
-  - 0.21875
-  - 0.71875
-  - 0.09375
-  - 0.59375
-  - 0.96875
-  - 0.46875
-  - 0.84375
-  - 0.34375
-  FlatTones: 1
-  Keyline:
-    serializedVersion: 2
-    rgba: 4279835152
-  PivotPx: {x: 106, y: 94}
-  PxPerMetre: 32
-  CellW: 212
-  CellH: 168
-  ElevationDeg: 40
-  PivotLocalMeters: {x: 0, y: -2.66, z: 0.56}
-  MaxSteerDegrees: 32
-  MaxTiltDegrees: 40
-  LateralMountsMeters: []
