@@ -31,9 +31,8 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>Deposits held per frame. Small on purpose: the buffer has eight slots for every foam
-        /// source in view, a rowed boat lays at most one deposit per oar, and a motored bow one splash a
-        /// frame while it throws (8 leaves the oars their room beside a few hulls under power).</summary>
-        public const int Capacity = 8;
+        /// source in view, and a rowed boat lays at most one deposit per oar.</summary>
+        public const int Capacity = 4;
 
         private static readonly Deposit[] s_Items = new Deposit[Capacity];
         private static int s_Count;

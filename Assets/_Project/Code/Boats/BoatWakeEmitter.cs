@@ -158,6 +158,10 @@ namespace HiddenHarbours.Boats
                  "sized against its own arithmetic: 34/s at a 0.45 s life is a steady-state population " +
                  "near 15, and 48 carries the burstiest cluster several times over without ever growing.")]
         [Min(0)] [SerializeField] private int _dropletPoolPerBoat = 48;
+        [Tooltip("Max live BOW-SHOULDER foam dots PER BOAT: the bow's own small allowance (its own fixed, recycled " +
+                 "pool, so it never takes a slot from the droplets or the sea's foam). A dot lives well under a " +
+                 "second beside the stem (BowImpactConfig.Shoulder*), so it never reaches the stern. 0 = none.")]
+        [Min(0)] [SerializeField] private int _shoulderPoolPerBoat = 64;
         [Tooltip("Max live STERN-ROLL crests PER BOAT (a fourth fixed, recycled pool — the wake wave's " +
                  "transom segment). Its own pool rather than a share of the crest pool so the arms' " +
                  "overlap law and the roll's much shorter life never compete for slots.")]
@@ -581,6 +585,7 @@ namespace HiddenHarbours.Boats
             // painted stern roll are not built: they were drawn lines standing in for those waves.
             bool painted = !PaintedCrestsRetired(GameServices.HullWaves);
             return new WakeRig(boat, source, _poolPerBoat, painted ? _linePoolPerBoat : 0, _dropletPoolPerBoat,
+                               _shoulderPoolPerBoat,
                                painted && _wave.TransomCrest ? _transomPoolPerBoat : 0,
                                BubblesDrawn(in _bubbles, GameServices.HullWaves) ? _bubblePoolPerBoat : 0,
                                _foamSprites,
@@ -1008,6 +1013,12 @@ namespace HiddenHarbours.Boats
             private readonly WakeParticleSystem _dropletSys;
             private readonly SpriteRenderer[] _dropletRenderers;
             private readonly Sprite[] _dropletDots;   // the oars' pixel droplets: one picture for all spray
+            // The BOW SHOULDER: short-lived foam dots laid along both sides of the stem at the waterline,
+            // carried with her and gone well before her stern (the 12-17 fourth review). Its own pool.
+            private readonly WakeParticleSystem _shoulderSys;
+            private readonly SpriteRenderer[] _shoulderRenderers;
+            private float _shoulderCarry;       // fractional shoulder dots carried between ticks
+            private uint _shoulderDraw;         // monotonic dot index -> the shoulder's deterministic dice
             // The STERN ROLL: the wake wave's transom segment — a fourth pooled stream. Its own pool
             // rather than a share of the crest pool because it lives a fraction as long and is drawn to a
             // different length rule; sharing would let a fast hull's rolls evict live arm crests and
@@ -1068,7 +1079,8 @@ namespace HiddenHarbours.Boats
             /// boat with no directional skin reads.</summary>
             private const float PlanViewElevationDegrees = 90f;
 
-            public WakeRig(BoatController boat, IWakeSource source, int pool, int linePool, int dropletPool, int transomPool,
+            public WakeRig(BoatController boat, IWakeSource source, int pool, int linePool, int dropletPool,
+                           int shoulderPool, int transomPool,
                            int bubblePool,
                            Sprite[][] foamRafts, Sprite crest, Sprite[] bubbleFilms,
                            Sprite[] tierSprites, Sprite[] spraySprites, Transform parent, string sortingLayer,
@@ -1140,6 +1152,16 @@ namespace HiddenHarbours.Boats
                     // Drawn as whole art pixels on the sea's lattice, the same flecks the oars throw: the
                     // soft round raft drawn at screen resolution was a mixel beside the sea's cells.
                     _dropletDots = DoryOarSplashEmitter.BuildDotSprites();
+                }
+
+                // The BOW SHOULDER: its own small pool, drawn with the same pixel dots, in the spray band.
+                int shp = Mathf.Max(0, shoulderPool);
+                if (shp > 0 && _fallbackSprite != null)
+                {
+                    _shoulderSys = new WakeParticleSystem(shp);
+                    _shoulderRenderers = BuildRenderers(shp, "bowShoulder", _fallbackSprite, sortingLayer,
+                                                        spraySortingOrder);
+                    if (_dropletDots == null) _dropletDots = DoryOarSplashEmitter.BuildDotSprites();
                 }
 
                 // The STERN ROLL: a fourth pooled slice, same crest sprite, same sorting band as the arms.
@@ -1434,6 +1456,12 @@ namespace HiddenHarbours.Boats
                     float dropletDecay = impact.Enabled ? impact.VelocityDecay : bowWave.DropletVelocityDecay;
                     _dropletSys.Step(current, dropletDecay, dt);
                     RenderDroplets(time, bowWave, sprayColor, in lift, in ramp, in palette, in impact);
+                }
+
+                if (_shoulderSys != null)
+                {
+                    _shoulderSys.Step(current, Mathf.Clamp01(impact.ShoulderVelocityRetention), dt);
+                    RenderShoulder(foamColor, impact.ShoulderAgeing, in lift, in ramp, in palette);
                 }
 
                 if (_bubbleSys != null && bubbles.Enabled)
@@ -1733,19 +1761,11 @@ namespace HiddenHarbours.Boats
                 _hasPrevLift = true;
 
                 float impact01 = BowImpactMath.Impact01(speed, encounter, in cfg);
-                // THE BROKEN WATER THE THROW COMES FROM: a small splash of the sea's one foam across the stem at
-                // the waterline, laid on every tick she cuts the water and by how hard, so the flecks rise out of
-                // white water instead of out of nothing. Through the Core seam the oars use; the V wake is not
-                // touched. Drawn where the droplets are drawn: the stem's lift and the tide's drawn rise on top.
-                float foam = aground ? 0f : BowImpactMath.WaterlineFoam(impact01, dt, in cfg);
-                if (foam > 0f)
-                {
-                    Vector2 across = bow.sqrMagnitude > 1e-8f ? new Vector2(-bow.y, bow.x).normalized : Vector2.right;
-                    Vector2 drawn = new Vector2(cutwater.x, cutwater.y + stemLift + _tideRise);
-                    float half = Mathf.Max(0f, cfg.WaterlineFoamHalfWidthMeters);
-                    FoamSplashes.Add(drawn - across * half, drawn + across * half,
-                                     cfg.WaterlineFoamRadiusMeters, foam, Mathf.Clamp01(impact01));
-                }
+                // THE BOW SHOULDER: the broken water she pushes aside, a short run of foam dots along both sides
+                // of the stem at the waterline. Not laid into the sea's foam sheet: what is laid there stays for
+                // seconds, and the hull drove over it and drew it out behind the transom as a white centre (the
+                // 12-17 fourth review). These are carried with her and gone long before her stern.
+                if (_shoulderSys != null) LayShoulder(cutwater, bow, speed, aground, in cfg, dt);
 
                 int count = BowImpactMath.BurstCount(impact01, aground, in cfg, dt, _bowDraw);
                 _bowDraw++;
@@ -1782,6 +1802,90 @@ namespace HiddenHarbours.Boats
                     // a droplet thrown hard keeps its brightness after the boat has driven past.
                     _dropletSys.EmitAt(at, v, in dcfg, 1f, BowImpactMath.SizeAt(uSize, in cfg),
                                        Mathf.Clamp01(impact01));
+                }
+            }
+
+            /// <summary>
+            /// Lay this tick's BOW-SHOULDER dots: along both sides of the stem, from the cutwater aft over
+            /// <see cref="BowImpactConfig.ShoulderLengthMeters"/>, flaring out to the hull's shoulder, by her
+            /// speed (<see cref="BowImpactMath.ShoulderOnset"/>, nothing at a rowing pace). Each is carried with her
+            /// at most of her speed and pushed a little outboard, and lives a fraction of a second.
+            /// Deterministic from its own dot counter (rule 5), capped by its own pool (rule 7).
+            /// </summary>
+            private void LayShoulder(Vector2 cutwater, Vector2 bow, float speed, bool aground,
+                                     in BowImpactConfig cfg, float dt)
+            {
+                float onset = aground ? 0f : BowImpactMath.ShoulderOnset(speed, in cfg);
+                int n = BowImpactMath.ShoulderCount(onset, dt, in cfg, ref _shoulderCarry);
+                if (n <= 0) return;
+                Vector2 fwd = bow.sqrMagnitude > 1e-8f ? bow.normalized : Vector2.up;
+                Vector2 across = new Vector2(-fwd.y, fwd.x);
+                float halfBeam = WakeHalfBeamMeters();
+
+                WakeConfig dcfg = default;
+                dcfg.Lifetime = Mathf.Max(0.05f, cfg.ShoulderLifetime);
+                dcfg.FoamSize = Mathf.Max(0.01f, cfg.ShoulderDotMeters);
+                dcfg.LifetimeJitter = Mathf.Clamp01(cfg.LifetimeJitter);
+                dcfg.SizeJitter = 0f;
+                dcfg.StartAlpha = 1f;
+                dcfg.FadePower = 1f;
+                dcfg.SpreadFactor = 1f;
+
+                for (int i = 0; i < n; i++)
+                {
+                    uint dice = _shoulderDraw * 0x9E3779B1u + 0x5BD1E995u;
+                    float side = (_shoulderDraw & 1u) == 0u ? 1f : -1f;
+                    _shoulderDraw++;
+                    float u = WakeParticleSystem.Hash01(dice);
+                    float jitter = WakeParticleSystem.Hash01(dice * 40503u + 11u) * 2f - 1f;
+                    Vector2 at = cutwater - fwd * (u * Mathf.Max(0f, cfg.ShoulderLengthMeters))
+                               + across * side * (BowImpactMath.ShoulderHalfWidth(u, halfBeam, in cfg)
+                                                  + jitter * Mathf.Max(0f, cfg.ShoulderScatterMeters));
+                    Vector2 v = fwd * (speed * Mathf.Clamp01(cfg.ShoulderCarry))
+                              + across * side * Mathf.Max(0f, cfg.ShoulderSpreadSpeed);
+                    _shoulderSys.EmitAt(at, v, in dcfg, 1f, 1f, onset);
+                }
+            }
+
+            /// <summary>Her watertight half-beam (m) through the hull presenter seam; 0 with no hull rig.</summary>
+            private float WakeHalfBeamMeters()
+            {
+                if (_host == null) return 0f;
+                var host = _host.GetComponent<BoatHullPresenterHost>();
+                if (host != null && host.Presenter != null) return host.Presenter.WatertightHalfBeamMeters;
+                return _hullFallback != null ? _hullFallback.WatertightHalfBeamMeters : 0f;
+            }
+
+            /// <summary>
+            /// Draw the live BOW-SHOULDER dots: the foam's own colour down the sea's age ramp, fading over their
+            /// short life, as whole art pixels riding the displaced sea like every other wake element.
+            /// </summary>
+            private void RenderShoulder(Color foamColor, float ageing, in SeaLift lift, in WakeAgeRamp ramp,
+                                        in SeaPaletteState palette)
+            {
+                WakeConfig rcfg = default;
+                rcfg.StartAlpha = 1f;
+                rcfg.FadePower = 1f;
+                rcfg.SpreadFactor = 1f;
+                var pool = _shoulderSys.Pool;
+                for (int i = 0; i < pool.Length; i++)
+                {
+                    var sr = _shoulderRenderers[i];
+                    ref readonly var p = ref pool[i];
+                    if (!p.Alive)
+                    {
+                        if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false);
+                        continue;
+                    }
+                    float life = WakeParticleSystem.Life01(p.Age, p.Lifetime);
+                    float depth = DepthUnder(in lift, in ramp, p.Pos);
+                    float ride = lift.LiftAt(p.Pos, depth);
+                    // Fresh water beside the stem: it walks only part of the way down the age ramp.
+                    var col = WakeFoamAgeing.Shade(foamColor, life * Mathf.Clamp01(ageing), p.Seed, in ramp, in palette,
+                                                   BodyUnder(in ramp, in palette, depth));
+                    col.a = WakeParticleSystem.LifeFade(life, rcfg) * p.BirthStrength;
+                    DoryOarSplashEmitter.PlacePixelDot(sr, _dropletDots,
+                        new Vector2(p.Pos.x, p.Pos.y + ride + _tideRise), p.BaseSize, col);
                 }
             }
 
