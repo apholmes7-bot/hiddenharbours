@@ -141,6 +141,9 @@ MonoBehaviour:
   - HullId: hullmesh.sport_fisher_skybridge_iso
     Mount: 0
     Reason: 'A sport fisher: flush on her bow topsides.'
+  - HullId: hullmesh.sport_skiff_iso
+    Mount: 0
+    Reason: 'A sport skiff: flush on her bow topsides, forward of the pulpit''s stanchions.'
   - HullId: hullmesh.stern_trawler_iso
     Mount: 2
     Reason: A trawler carries them on her bridge sides.
@@ -513,6 +516,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 2.7183652, y: 8.2, z: 3.7159896}
     NormalMetres: {x: 0.8296748, y: 0.26548016, z: -0.49108046}
     LensMetres: {x: 2.751552, y: 8.210619, z: 3.6963463}
+  - HullId: hullmesh.sport_skiff_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7728696, y: 1.96, z: 0.74840075}
+    NormalMetres: {x: -0.8415666, y: 0.37244686, z: -0.39121467}
+    LensMetres: {x: -0.80653226, y: 1.9748979, z: 0.73275214}
+  - HullId: hullmesh.sport_skiff_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7728696, y: 1.96, z: 0.74840075}
+    NormalMetres: {x: 0.8415666, y: 0.37244686, z: -0.39121467}
+    LensMetres: {x: 0.80653226, y: 1.9748979, z: 0.73275214}
   - HullId: hullmesh.stern_trawler_iso
     Row: 0
     Mount: 2
