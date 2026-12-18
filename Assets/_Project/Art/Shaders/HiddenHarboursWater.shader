@@ -1048,6 +1048,7 @@ Shader "HiddenHarbours/Water"
         _RainRingStrength  ("Rain ring strength (0 = off / today)", Range(0,2)) = 0.0
         _RainRingScale     ("Rain ring cell scale (cells/unit; BIGGER = smaller rings)", Float) = 6.0
         _RainRingDensity   ("Rain ring density (fraction of cells that ring)", Range(0,1)) = 0.35
+        _RainRingSeaBoost  ("Extra single strikes at sea (fraction, 0 = unchanged)", Range(0,1)) = 0
         _RainRingSpeed     ("Rain ring expansion speed (rings/sec)", Float) = 1.5
         _RainRingSpan      ("Single drop span in ring cells (0 = legacy rings)", Range(0,6)) = 0
         _RainRingAspect    ("Single drop height / width", Range(0.1,1)) = 1
@@ -2168,6 +2169,7 @@ Shader "HiddenHarbours/Water"
                 float  _RainRingStrength;
                 float  _RainRingScale;
                 float  _RainRingDensity;
+                float  _RainRingSeaBoost;
                 float  _RainRingSpeed;
                 float  _RainRingSpan;
                 float  _RainRingAspect;
@@ -6143,13 +6145,16 @@ Shader "HiddenHarbours/Water"
             // One strike per successful draw. The four corners of the containing square each own a
             // jittered site within half a square of that corner. No other site can reach this pixel:
             // the outer radius plus the half-pixel centre snap fits in the other half of the span.
-            float SingleRainRings(float2 worldXY, float t)
+            float SingleRainRings(float2 worldXY, float t, float seaReach)
             {
                 float ppu = max(_PixelsPerUnit, 1.0);
                 float spanPx = max(4.0, ppu * _RainRingSpan / max(_RainRingScale, 1e-4));
                 float2 pixel = floor(worldXY * ppu) + 0.5;
                 float2 baseSite = floor(pixel / spanPx);
                 float chance = saturate(_RainRingDensity) * saturate(_RainIntensity);
+                // Admit more of the same draws at sea. Cut-off water keeps the original strikes.
+                if (_RainRingSeaBoost > 0.0 && seaReach > 0.0)
+                    chance = saturate(chance * (1.0 + saturate(_RainRingSeaBoost) * seaReach));
                 float tones = max(1.0, round(_RainRingTones));
                 float light = 0.0;
                 [unroll]
@@ -6199,7 +6204,7 @@ Shader "HiddenHarbours/Water"
             // Returns the additive RGB (BEFORE the day/night compensation the caller applies). col.rgb ONLY:
             // never depth/clip/_WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5).
             #define RAINRING_TAPS 3
-            float3 RainRings(float2 worldXY, float dt, float t)
+            float3 RainRings(float2 worldXY, float dt, float t, float seaReach)
             {
                 if (_RainRingStrength <= 0.001 || _RainIntensity <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough - opt-in (rule 6): today's look
@@ -6209,7 +6214,7 @@ Shader "HiddenHarbours/Water"
                     // Rain lands on the surface even in shallow ponds. Keep the dry exclusion
                     // but let intensity set the strike count and the glint set each rim's light.
                     if (dt <= 0.0) return float3(0, 0, 0);
-                    return _RainRingColor.rgb * (SingleRainRings(worldXY, t) * saturate(_RainRingGlint) * saturate(_RainRingStrength));
+                    return _RainRingColor.rgb * (SingleRainRings(worldXY, t, seaReach) * saturate(_RainRingGlint) * saturate(_RainRingStrength));
                 }
 
                 float2 pp   = Pixelize(worldXY * max(_RainRingScale, 1e-4));
@@ -8907,7 +8912,7 @@ Shader "HiddenHarbours/Water"
                 // (hull planking, a tree, a wharf pile) are NOT light and stay pre-grade, dimming with the
                 // sea — that split is `post` vs `pre` from ObjectReflection, and it is 0 here by day because
                 // the compensation factor is ~1 then and the whole sample lands in `pre`.
-                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainRings(worldXY, dt, t);
+                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainRings(worldXY, dt, t, seaReach);
                 col.rgb += (dnSum > 1e-3)
                     ? lightContent / max(_DayNightTint.rgb,
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))

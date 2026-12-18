@@ -55,7 +55,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         /// preset carrying a different value can only surprise: it silently re-shapes the rings when applied.</summary>
         private static readonly string[] SharedShapeFloats =
         {
-            "_RainRingScale", "_RainRingDensity", "_RainRingSpeed",
+            "_RainRingScale", "_RainRingDensity", "_RainRingSeaBoost", "_RainRingSpeed",
             "_RainRingSpan", "_RainRingAspect", "_RainRingGlint", "_RainRingTones",
         };
 
@@ -181,7 +181,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(4f, water.GetFloat("_RainRingTones"));
             Assert.AreEqual(16f, water.GetFloat("_PixelsPerUnit") * water.GetFloat("_RainRingSpan")
                 / water.GetFloat("_RainRingScale"), 1e-5f);
-            Assert.Greater(water.GetFloat("_RainRingDensity"), 0f);
+            // Keep the cut-off pond density. At full sea reach, including the tidal creek,
+            // sustained rain gets a quarter more strikes without changing the rims.
+            Assert.AreEqual(0.35f, water.GetFloat("_RainRingDensity"), 1e-5f);
+            int boostIndex = shader.FindPropertyIndex("_RainRingSeaBoost");
+            Assert.GreaterOrEqual(boostIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(boostIndex));
+            Assert.AreEqual(0.25f, water.GetFloat("_RainRingSeaBoost"));
             Assert.Greater(water.GetFloat("_RainRingSpeed"), 0f);
         }
 

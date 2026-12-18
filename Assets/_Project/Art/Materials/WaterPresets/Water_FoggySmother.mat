@@ -157,6 +157,7 @@ Material:
     - _PixelsPerUnit: 32
     - _RainIntensity: 0
     - _RainRingDensity: 0.35
+    - _RainRingSeaBoost: 0.25
     - _RainRingScale: 6
     - _RainRingSpan: 3
     - _RainRingAspect: 0.53
