@@ -251,6 +251,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0f, RowingPoseSolver.HeldLetGo(new RowingPoseSolver.Targets()), 1e-6f);
             var onHull = new RowingTargets { PortGripValid = true, PortLetGo = 0.4f };
             Assert.AreEqual(0.4f, RowingFigureReader.LetGoOf(in onHull), 1e-6f);
+
+            // The 12-17 fourth review: "the far arm sticks straight out for a moment". The hand leaves the handle
+            // at once (eased out) while the body still comes up eased at both ends.
+            Assert.AreEqual(0f, RowingPoseSolver.LetGoHandEase(0f), 1e-6f);
+            Assert.AreEqual(1f, RowingPoseSolver.LetGoHandEase(1f), 1e-6f);
+            Assert.Greater(RowingPoseSolver.LetGoHandEase(0.1f), 2f * RowingPoseSolver.LetGoEase(0.1f),
+                           "the hand is well on its way while the body has barely begun");
+            Assert.Greater(RowingPoseSolver.LetGoHandEase(0.6f), RowingPoseSolver.LetGoHandEase(0.5f), "never goes back");
         }
 
         /// <summary>A shipped oar lies where the station ships it (the 12-17 fourth review: looms along the

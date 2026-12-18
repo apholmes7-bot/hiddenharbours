@@ -484,8 +484,11 @@ namespace HiddenHarbours.Core
             if (left ? t.HasGripLeft : t.HasGripRight)
             {
                 hand = left ? t.GripLeft : t.GripRight;
-                // LETTING GO: the hand travels from the grip to its rest on the thigh, eased at both ends.
-                float g = LetGoEase(left ? t.LetGoLeft : t.LetGoRight);
+                // LETTING GO: the hand travels from the grip to its rest on the thigh. It leaves the handle at
+                // once and slows into the lap (eased out), so an arm stretched to a far handle folds in from the
+                // first frame instead of staying straight while a two-ended ease gets going (the 12-17 fourth
+                // review: "the far arm sticks straight out for a moment"); the body comes up two-ended.
+                float g = LetGoHandEase(left ? t.LetGoLeft : t.LetGoRight);
                 if (g > 0f)
                 {
                     hand = Vector3.Lerp(hand, ThighRestPoint(world, in t, left), g);
@@ -511,6 +514,13 @@ namespace HiddenHarbours.Core
         {
             float g = Mathf.Clamp01(letGo01);
             return g * g * (3f - 2f * g);
+        }
+
+        /// <summary>A hand's let-go share: away from the handle at once, slowing into the lap (quadratic ease-out).</summary>
+        public static float LetGoHandEase(float letGo01)
+        {
+            float g = 1f - Mathf.Clamp01(letGo01);
+            return 1f - g * g;
         }
 
         /// <summary>The least let-go among the hands still on a grip (0 when none is letting go): how much of

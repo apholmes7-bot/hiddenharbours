@@ -356,7 +356,7 @@ MonoBehaviour:
     IdleOarsAheadOfSea: 1
     OarSettleSeconds: 0.8
     OarSettleLiftDegrees: 10
-    LetGoSeconds: 0.3
+    LetGoSeconds: 0.5
   OarStow:
     Enabled: 1
     SweepDegrees: -95

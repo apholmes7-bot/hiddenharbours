@@ -201,7 +201,7 @@ namespace HiddenHarbours.Boats
             IdleOarsAheadOfSea = true,
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
-            LetGoSeconds = 0.3f,
+            LetGoSeconds = 0.5f,
         };
     }
 }
