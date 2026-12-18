@@ -302,7 +302,7 @@
   const HX = 1.32, HY0 = 0.5, HY1 = 2.9, HZ0 = DECK, HZ1 = 2.98;   // half-width, aft y, fwd y, floor, eaves
   const ROOFZ = 3.02;
 const ROOF_AFT = 0.26;                                // the roof's overhang aft of the house's after wall, metres
-const LIFERING = { x: -0.83, z: 1.72, r0: 0.17, r1: 0.30, t: 0.07, n: 12 };   // on the after wall, port of the door
+const LIFERING = { x: -0.83, z: 1.72, r0: 0.17, r1: 0.30, t: 0.07, n: 16, band: 4 };   // on the after wall, port of the door; n segments, every band-th one white (four clean bands)
   const FYb = 2.54, FYt = 3.10;   // raked front wall bottom/top y — module scope since pass 3 (HOUSE reads them)
   const AY = HY0-0.03;
   // the sliding wheelhouse door — aft face, slides to starboard on an exterior track.
@@ -447,7 +447,7 @@ const LIFERING = { x: -0.83, z: 1.72, r0: 0.17, r1: 0.30, t: 0.07, n: 12 };   //
     // every face before it keeps its index) ----
     (function(){ const L=LIFERING, yw=AY-0.005, yf=yw-L.t;
       const P=(r,a,y)=>[L.x+r*Math.cos(a), y, L.z+r*Math.sin(a)];
-      for(let i=0;i<L.n;i++){ const a0=2*Math.PI*i/L.n, a1=2*Math.PI*(i+1)/L.n, am=(a0+a1)/2, m=(i%3===1)?'cream':'safe';
+      for(let i=0;i<L.n;i++){ const a0=2*Math.PI*i/L.n, a1=2*Math.PI*(i+1)/L.n, am=(a0+a1)/2, m=(i%L.band===1)?'cream':'safe';
         F.push(faceO([P(L.r0,a0,yf),P(L.r1,a0,yf),P(L.r1,a1,yf),P(L.r0,a1,yf)],[0,-1,0],m,0.5,0.04));
         F.push(faceO([P(L.r1,a0,yf),P(L.r1,a1,yf),P(L.r1,a1,yw),P(L.r1,a0,yw)],[Math.cos(am),0,Math.sin(am)],m,-0.3,0.04));
         F.push(faceO([P(L.r0,a0,yf),P(L.r0,a1,yf),P(L.r0,a1,yw),P(L.r0,a0,yw)],[-Math.cos(am),0,-Math.sin(am)],m,-0.6,0.04)); }
