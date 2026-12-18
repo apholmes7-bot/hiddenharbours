@@ -69,6 +69,7 @@ Material:
     - _CapAgeStrength: 1
     - _DepthBandDitherWin: 0.5
     - _PondDepthSoftening: 0.75
+    - _PondTuftDensity: 0.52
     - _CreekDepthSoftening: 0.75
     - _CreekBankReach: 32
     - _CreekBankLevel: 2.2

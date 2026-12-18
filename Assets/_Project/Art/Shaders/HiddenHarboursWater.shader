@@ -27,6 +27,7 @@ Shader "HiddenHarbours/Water"
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
         _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
         _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
         _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
         _CreekBankLevel ("Creek bank elevation above datum (m, 0 = off)", Float) = 0
@@ -1870,6 +1871,7 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
                 float  _PondDepthSoftening;
+                float  _PondTuftDensity;
                 float  _CreekDepthSoftening;
                 float  _CreekBankReach;
                 float  _CreekBankLevel;
@@ -3052,6 +3054,36 @@ Shader "HiddenHarbours/Water"
                 return worldXY + round(slope * depth * _ShallowsFloorRefraction * ppm) / ppm;
             }
 
+            // Per fragment, from the same reach as the still water above this floor.
+            static float hhPondTufts = 0.0;
+
+            // Six 16 x 8 drawings, two rows per word, bottom row in the low bits.
+            // One drawing fits a 24 x 16 art-pixel cell with 8 pixels of room to move on each axis.
+            bool PondTuft(float2 pixel, out bool root)
+            {
+                root = false;
+                const float2 cellSize = float2(24, 16);
+                // Slide each row by whole pixels to break up columns. Separate hash salts
+                // for the row, position, and drawing keep them independent of occupancy.
+                pixel.x += floor(cellSize.x * FoamHash21(float2(7, floor(pixel.y / cellSize.y))));
+                float2 cell = floor(pixel / cellSize);
+                if (FoamHash21(cell) >= hhPondTufts) return false;
+                float2 jitter = float2(FoamHash21(cell + float2(17, 5)), FoamHash21(cell + float2(3, 29)));
+                int2 p = int2(pixel - cell * cellSize - floor(jitter * (cellSize - float2(16, 8) + 1.0)));
+                if (any(p < 0) || p.x >= 16 || p.y >= 8) return false;
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 12.0);
+                if (pick >= 6) p.x = 15 - p.x;
+                int shape = pick % 6;
+                uint4 rows = uint4(0x07fc01e0u, 0x18cc0ddcu, 0x01022086u, 0u); // swept fan
+                if (shape == 1) rows = uint4(0x01e000c0u, 0x020003b0u, 0x00000400u, 0u); // sprout
+                if (shape == 2) rows = uint4(0x1f7c0738u, 0x619636ecu, 0x00000104u, 0u); // low mat
+                if (shape == 3) rows = uint4(0x07c00380u, 0x09b00de0u, 0x11101190u, 0x02000300u); // upright
+                if (shape == 4) rows = uint4(0x1fc00700u, 0x30f01bf0u, 0x00100038u, 0u); // folded
+                if (shape == 5) rows = uint4(0x073c0318u, 0x0a18172cu, 0x00000c00u, 0u); // pair
+                root = p.y < 2; // the bottom pair of rows in the drawing
+                return ((rows[p.y / 2] >> (p.x + (p.y & 1) * 16)) & 1u) != 0u;
+            }
+
             half4 ShallowsFloorBed(half4 bed, float2 worldXY, float2 slope, float depth, float level,
                                    float2 dwx, float2 dwy)
             {
@@ -3067,7 +3099,28 @@ Shader "HiddenHarbours/Water"
                 float w[HH_MAT_COUNT], intensity[HH_MAT_COUNT];
                 float2 suv = TSA_WarpUV(wpx, uv);
                 TSA_GroundWeights(wp, wpx, suv, e, w, intensity);
-                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy);
+                // The dune tile carries repeated fans. Reshape only those marks in its
+                // own share of the pond floor, before the wet tint and water column.
+                const int marram = 1;
+                float3 pondLayer = 0.0;
+                [branch]
+                if (hhPondTufts > 0.0 && w[marram] > 0.004) // TSA_KitAlbedo's visibility cutoff
+                {
+                    float3 tile = TSA_SampleMat(marram, wp, intensity[marram], dwx, dwy);
+                    // TerrainRelight.json, Marram ramp. Keep the light sand and its highlights.
+                    // The darker steps include both the blades and the brown strokes at their feet.
+                    // Cut halfway between the two sand steps #957b63 and #bd9877 in linear space.
+                    const float3 sand = pow((float3(189, 152, 119) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float shadeRed = pow((149.0 / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 leaf = pow((float3(108, 133, 88) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 baseLeaf = pow((float3(80, 101, 71) / 255.0 + 0.055) / 1.055, 2.4);
+                    bool root;
+                    if (PondTuft(floor(wp * ppm), root)) tile = root ? baseLeaf : leaf;
+                    else if (tile.r < (sand.r + shadeRed) * 0.5) tile = sand;
+                    pondLayer = w[marram] * tile;
+                    w[marram] = 0.0;
+                }
+                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy) + pondLayer;
                 ground = TSA_Macro(ground, wp);
                 ground = TSA_Wet(ground, e, level);
                 float a = lerp(bed.a, 1.0, hem);
@@ -6580,6 +6633,9 @@ Shader "HiddenHarbours/Water"
                 // the fetch factors zeroes every wave-field read below (lift, slope, crests, the swell read);
                 // the surf, the wash and the fringe are gated by name further down. Exactly 1 when unbound.
                 float seaReach = SeaReach01(worldXY, _WaterLevel);
+            #if defined(HH_SHALLOWS_FLOOR)
+                hhPondTufts = seaReach == 0.0 ? saturate(_PondTuftDensity) : 0.0;
+            #endif
                 waveFetchFactors.low *= seaReach;
                 waveFetchFactors.high *= seaReach;
                 float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
