@@ -391,5 +391,6 @@ Material:
     - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}
     - _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}
     - _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}
+    - _MoonFacet: {r: 1, g: 32, b: 3, a: 3}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

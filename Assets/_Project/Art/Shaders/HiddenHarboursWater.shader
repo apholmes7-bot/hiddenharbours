@@ -752,6 +752,7 @@ Shader "HiddenHarbours/Water"
         _StarStrength     ("Star sparkle strength (night, faint)", Range(0,1)) = 0.18
         _StarDensity      ("Star sparkle density (higher = more, smaller stars)", Float) = 7.0
         _StarGlint        ("Star glints (x share, y art px per m, z facet sharpness, w brightness)", Vector) = (0, 32, 3, 1)
+        _MoonFacet        ("Moon facets (x share, y art px per m, z facet sharpness, w facet length px)", Vector) = (0, 32, 3, 3)
         _StarTwinkleSpeed ("Star twinkle speed", Float) = 1.4
         _NightStart       ("Night content start (darkness 0..1 where moon/stars fade in)", Range(0,1)) = 0.35
         _NightSoftness    ("Night content dusk ramp width", Range(0,1)) = 0.3
@@ -2112,6 +2113,7 @@ Shader "HiddenHarbours/Water"
                 float  _StarStrength;
                 float  _StarDensity;
                 float4 _StarGlint;
+                float4 _MoonFacet;
                 float  _StarTwinkleSpeed;
                 float  _NightStart;
                 float  _NightSoftness;
@@ -5907,6 +5909,14 @@ Shader "HiddenHarbours/Water"
                     nightRGB += cloudTerm * night * moonlitVis;
                 }
 
+                // the moon facets' shaping (twin: MoonFacetMath): the hash seed, the tilt window a facet lights
+                // over (0.5 = a quarter of the turn: one facet in four at a time), the solid core and the
+                // ring the disc's facets fill, as shares of the disc's radius
+                #define MOON_FACET_SEED 47.3
+                #define MOON_FACET_LIT  0.5
+                #define MOON_FACET_CORE 0.45
+                #define MOON_FACET_EDGE 1.15
+                #define MOON_FACET_JAG  0.6   // the core's rim, run by run, between this share of its radius and all
                 // ---- (2) the LIVING MOON: a reflected disc (phase-shaped) + a vertical GLITTER PATH (night) --
                 // The moon RISES/ARCS/SETS across the night (its direction comes from MoonCycle via _MoonDir) and
                 // changes shape over the lunar month (the crescent/gibbous TERMINATOR comes from _MoonPhaseState),
@@ -5964,6 +5974,35 @@ Shader "HiddenHarbours/Water"
                     // a fast shimmer flicker so the path twinkles (broken light on moving water).
                     float shimmer = 0.6 + 0.4 * sin(t * 3.1 + (along + cross) * 1.3);
                     float pathMask = colSpan * lateral * glints * shimmer;
+
+                    // MOON FACETS (_MoonFacet; twin: MoonFacetMath): the disc's soft edge and the smooth ridged
+                    // path read as a blurred disc with smoke under it. Here both break into short runs of art
+                    // pixels (w long, each row shifted its own way) on the art grid, each lit when the moving
+                    // surface turns through its own angle (surf, the star glints' idiom), so they wink with the
+                    // water. The disc keeps a solid core; past it, and down the path, a facet lights only where
+                    // the old envelope is strong enough to hold it, so the light thins out as before. Flat tone,
+                    // no fade. Share 0 skips it, bit-exact.
+                    [branch] if (_MoonFacet.x > 0.0)
+                    {
+                        float fl = max(_MoonFacet.w, 1.0);
+                        float2 apx = floor(worldXY * max(_MoonFacet.y, 1e-3));
+                        float rowShift = floor(FoamHash21(float2(apx.y, MOON_FACET_SEED)) * fl);
+                        float2 fcell = float2(floor((apx.x + rowShift) / fl), apx.y);
+                        float fh = FoamHash21(fcell + MOON_FACET_SEED);
+                        float fh2 = FoamHash21(fcell + MOON_FACET_SEED * 2.0);
+                        float tilt = saturate(1.0 - abs(frac(surf * _MoonFacet.z + fh) - 0.5) * 4.0);
+                        float facetLit = step(MOON_FACET_LIT, tilt);
+                        // a facet lights a (1 - LIT) / 2 share of the time; the old envelope is scaled by its
+                        // inverse, so the path keeps its old darkness overall and the old glint lines' shape
+                        float keep = 2.0 / max(1.0 - MOON_FACET_LIT, 1e-3);
+                        // the core's own rim is jagged run by run, so no round edge is left anywhere
+                        float core = 1.0 - step(discR * MOON_FACET_CORE * lerp(MOON_FACET_JAG, 1.0, fh), dMoon);
+                        float ring = 1.0 - smoothstep(discR * MOON_FACET_CORE, discR * MOON_FACET_EDGE, dMoon);
+                        float discF = max(core, facetLit * step(fh2, ring * keep)) * litLimb;
+                        float pathF = facetLit * step(fh2, pathMask * keep);
+                        disc = lerp(disc, discF, saturate(_MoonFacet.x));
+                        pathMask = lerp(pathMask, pathF, saturate(_MoonFacet.x));
+                    }
 
                     // dim the whole moon by its live brightness (thin crescent / new moon = dim) and the night-up gate.
                     // NIGHT-gated content -> the compensated post-grade part (it must survive the overlay).

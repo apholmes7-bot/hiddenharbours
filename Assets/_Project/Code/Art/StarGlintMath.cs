@@ -40,5 +40,34 @@ namespace HiddenHarbours.Art
         /// facet at <c>_StarGlint.w</c>; share <c>_StarGlint.x</c> 0 returns it unchanged.</summary>
         public static float Glint(float star, float lit, float facet, Vector4 glint)
             => star * Mathf.Lerp(1f, lit * facet * glint.w, Mathf.Clamp01(glint.x));
+
+        // ---- the moon's facets (_MoonFacet; the shader's MOON_FACET_* defines) -------------------------------
+
+        /// <summary>The facet value (see <see cref="Facet"/>) above which a moon facet is lit.</summary>
+        public const float MoonFacetLit = 0.5f;
+
+        /// <summary>The disc's solid core and the ring its facets fill, as shares of the disc's radius.</summary>
+        public const float MoonFacetCore = 0.45f, MoonFacetEdge = 1.15f;
+
+        /// <summary>The core's jagged rim: each run's core reaches between this share of the core radius and all.</summary>
+        public const float MoonFacetJag = 0.6f;
+
+        /// <summary>Whether a run with hash <paramref name="hash01"/> at <paramref name="distance"/> from the
+        /// disc's centre (radius <paramref name="discRadius"/>) is inside the solid core.</summary>
+        public static bool InMoonCore(float distance, float discRadius, float hash01)
+            => distance < discRadius * MoonFacetCore * Mathf.Lerp(MoonFacetJag, 1f, Mathf.Clamp01(hash01));
+
+        /// <summary>The share of time a moon facet is lit: <see cref="Facet"/> is above <see cref="MoonFacetLit"/>
+        /// over (1 - lit) / 2 of each turn.</summary>
+        public static float MoonFacetOnShare => (1f - MoonFacetLit) * 0.5f;
+
+        /// <summary>The factor the old smooth envelope is scaled by before a facet's hash is tested against it, so
+        /// that lit share × factor = 1 and the path keeps its old darkness overall.</summary>
+        public static float MoonFacetKeep => 2f / Mathf.Max(1f - MoonFacetLit, 1e-3f);
+
+        /// <summary>A moon facet at one art pixel: lit (1) when its tilt has turned it to the moon and its hash
+        /// falls under the old envelope × <see cref="MoonFacetKeep"/>; flat, nothing between.</summary>
+        public static float MoonFacet(float envelope, float facet, float hash01)
+            => (facet >= MoonFacetLit ? 1f : 0f) * (hash01 <= envelope * MoonFacetKeep ? 1f : 0f);
     }
 }

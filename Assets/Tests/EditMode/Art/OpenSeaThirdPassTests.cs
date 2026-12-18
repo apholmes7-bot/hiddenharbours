@@ -165,6 +165,54 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}", Mat());
         }
 
+        // [moon] ---- the moon's facets -------------------------------------------------------------------------------
+
+        [Test]
+        public void TheMoonFacets_KeepThePathsDarknessOverall()
+        {
+            Assert.AreEqual(1f, StarGlintMath.MoonFacetOnShare * StarGlintMath.MoonFacetKeep, 1e-6f);
+            // over many hashes and tilts, a facet's mean light is the envelope's (while envelope × keep <= 1)
+            const int n = 200;
+            float env = 0.1f, sum = 0f;
+            for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                sum += StarGlintMath.MoonFacet(env, StarGlintMath.Facet(i / (float)n, 1f, 0f), (j + 0.5f) / n);
+            Assert.AreEqual(env, sum / (n * n), 0.01f);
+        }
+
+        [Test]
+        public void AMoonFacet_IsFlat_OnOrOff()
+        {
+            for (float e = 0f; e <= 1f; e += 0.1f)
+            for (float f = 0f; f <= 1f; f += 0.1f)
+            {
+                float v = StarGlintMath.MoonFacet(e, f, 0.37f);
+                Assert.IsTrue(v == 0f || v == 1f);
+            }
+        }
+
+        [Test]
+        public void TheShader_MirrorsTheMoonFacets()
+        {
+            string src = Shader();
+            StringAssert.Contains("#define MOON_FACET_LIT  0.5", src);
+            StringAssert.Contains("#define MOON_FACET_CORE 0.45", src);
+            StringAssert.Contains("#define MOON_FACET_EDGE 1.15", src);
+            StringAssert.Contains("#define MOON_FACET_JAG  0.6", src);
+            StringAssert.Contains("float core = 1.0 - step(discR * MOON_FACET_CORE * lerp(MOON_FACET_JAG, 1.0, fh), dMoon);", src);
+            Assert.AreEqual(StarGlintMath.MoonFacetJag, 0.6f, 0f);
+            Assert.IsTrue(StarGlintMath.InMoonCore(0.25f, 1f, 0f), "every run reaches the inner rim");
+            Assert.IsFalse(StarGlintMath.InMoonCore(0.3f, 1f, 0f), "a short run stops there");
+            Assert.IsTrue(StarGlintMath.InMoonCore(0.4f, 1f, 1f), "a long one reaches the outer rim");
+            StringAssert.Contains("float keep = 2.0 / max(1.0 - MOON_FACET_LIT, 1e-3);", src);
+            StringAssert.Contains("float pathF = facetLit * step(fh2, pathMask * keep);", src);
+            StringAssert.Contains("[branch] if (_MoonFacet.x > 0.0)", src);
+            StringAssert.Contains("- _MoonFacet: {r: 1, g: 32, b: 3, a: 3}", Mat());
+            Assert.AreEqual(StarGlintMath.MoonFacetLit, 0.5f, 0f);
+            Assert.AreEqual(StarGlintMath.MoonFacetCore, 0.45f, 0f);
+            Assert.AreEqual(StarGlintMath.MoonFacetEdge, 1.15f, 0f);
+        }
+
         // [particles] ---- rain and spray on the art grid --------------------------------------------------------
 
         [Test]
