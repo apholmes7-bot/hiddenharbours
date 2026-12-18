@@ -133,16 +133,16 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(46, counted,
-                "twenty-eight rigs publish navMounts and they dress forty-six hulls between them (the " +
+            Assert.AreEqual(48, counted,
+                "twenty-nine rigs publish navMounts and they dress forty-eight hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
-                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser and both motor yachts a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
+                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both motor yachts and both zodiacs a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
                 string.Join(", ", missing) + ". Run Hidden Harbours / Rig Baking / Probe: boat lamp " +
                 "anchors and copy the rows in. (Absence IS data for the open boats — the " +
-                "zodiacs, the jetski and the kayak publish no mounts and carry no lamps — but those rigs " +
+                "jetski and the kayak publish no mounts and carry no lamps — but those rigs " +
                 "are not counted here at all.)");
         }
 
@@ -492,8 +492,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(21, without,
-                "and twenty-one are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops and both motor yachts (no house published " +
+            Assert.AreEqual(23, without,
+                "and twenty-three are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +

@@ -161,6 +161,14 @@ MonoBehaviour:
     Mount: 2
     Reason: 'A tender''s lights are on her console''s sides, forward: her tubes take
       no fitting.'
+  - HullId: hullmesh.zodiac_frc_iso
+    Mount: 3
+    Reason: 'Her rig draws a small light board on each console side with its lens:
+      a tube takes no fitting.'
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Mount: 3
+    Reason: 'Her rig draws a small light board on each console side with its lens:
+      a tube takes no fitting.'
   DefaultMount: 0
   Mounts:
   - HullId: hullmesh.bowrider_iso
@@ -703,6 +711,30 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.3599999, y: 0.58999866, z: 0.9899995}
     NormalMetres: {x: 1, y: 0, z: 0}
     LensMetres: {x: 0.3999999, y: 0.58999866, z: 0.9899995}
+  - HullId: hullmesh.zodiac_frc_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -0.34402853, y: 0.856, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -0.34402853, y: 0.856, z: 1.12}
+  - HullId: hullmesh.zodiac_frc_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 0.34402853, y: 0.856, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0.34402853, y: 0.856, z: 1.12}
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -0.3441818, y: 0.925, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -0.3441818, y: 0.925, z: 1.12}
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 0.3441818, y: 0.925, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0.3441818, y: 0.925, z: 1.12}
   WorkLightChoices:
   - HullId: hullmesh.dory_iso
     Kind: 1
