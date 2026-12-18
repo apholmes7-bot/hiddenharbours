@@ -1236,6 +1236,7 @@ Shader "HiddenHarbours/Water"
         // the step is split into: the rim rises one tone and the foot falls one, so a dark face meets the water
         // above it through tones a few art cells wide. x and y both 0 = off (then the ease above holds).
         _EnvelopeTroughRim     ("Envelope trough rim (x dark rim width, y next foot width, z tones per step)", Vector) = (0, 0, 3, 0)
+        _SwellFaceEdge         ("Swell face edge (x strength, y luma half-width, z steps, w ripple share excluded)", Vector) = (0, 0.01, 6, 1)
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
         // ---- DE-REGULARIZING THE BANDS (owner judge pass 2026-08-01: "the large white bands are too
         // regular like a pattern"). The wave field is <=4 sine trains sharing one downwind axis at FIXED
@@ -2331,6 +2332,7 @@ Shader "HiddenHarbours/Water"
                 float  _EnvelopeBands;
                 float4 _EnvelopeTroughEase;
                 float4 _EnvelopeTroughRim;
+                float4 _SwellFaceEdge;
                 float  _EnvelopeBandPatchScale;
                 float  _EnvelopeBandPatchMin;
                 float  _EnvelopeBandWarp;
@@ -8425,6 +8427,7 @@ Shader "HiddenHarbours/Water"
                 // never enter the field the hulls ride (P1 integrity, CLAUDE.md rule 5). Nothing is saved.
                 // Three gates, each with an explicit off end, all twinned by WaterRipple.
                 // _RippleStrength = 0 is an EXACT passthrough: the whole block is skipped.
+                float faceRipple = 0.0;
                 if (_RippleStrength > 0.001)
                 {
                     float rWind = RippleWindGate();          // (1) no wind, no ripples — glass stays glass
@@ -8456,6 +8459,8 @@ Shader "HiddenHarbours/Water"
                             // Remap 0..1 -> -1..1 so troughs darken as well as crests lightening, bounded by
                             // RIPPLE_ADD_CEIL; the ADR 0015 palette guard-rail still owns the final colour.
                             col.rgb += (rBand * 2.0 - 1.0) * rAmp * RIPPLE_ADD_CEIL;
+                            [branch] if (_SwellFaceEdge.x > 0.0)
+                                faceRipple = (rBand * 2.0 - 1.0) * rAmp * RIPPLE_ADD_CEIL;
                         }
                     }
                 }
@@ -9481,6 +9486,36 @@ Shader "HiddenHarbours/Water"
                 float3 waterAlbedo = col.rgb;
 
                 col.rgb = PaletteGrade(col.rgb, dayNightLuma);
+
+                // OPEN-SEA SWELL FACE EDGE (WaterRipple.FaceEdgeDelta). At the near-black cutoff of
+                // PaletteScaleToLuma a ripple can switch the whole floor from grey to saturated blue.
+                // Cross that colour gap in flat steps on the broad face. Keep the ripple's value,
+                // the palette anchors and the deep centre. No change to the shared grade or albedo.
+                // Keep dusk and dawn exact. Fade with the existing sky weight as the sun climbs.
+                [branch] if (_SwellFaceEdge.x > 0.0 && lowSun < 1.0 && trainsLive && _SwellFaceShade > 0.001
+                            && _Chop > srLo && _Chop < _FaceRead.z && _SunElevation > _NightSunCutoff
+                            && dt >= 1.0 && swellKeep >= 1.0 && wakeFoam <= 0.001)
+                {
+                    float faceLuma = PaletteLuma(waterAlbedo);
+                    float faceFloor = PaletteValueFloorDayNight(_PaletteValueFloor, dayNightLuma, _PaletteNightFloor);
+                    float faceSteps = max(1.0, floor(_SwellFaceEdge.z + 0.5));
+                    float broad = faceLuma - 1e-4 - faceRipple * saturate(_SwellFaceEdge.w);
+                    float share = saturate(0.5 + 0.5 * broad / max(_SwellFaceEdge.y, 1e-5));
+                    float change = floor(share * faceSteps + 0.5) / faceSteps - (faceLuma > 1e-4 ? 1.0 : 0.0);
+                    if (change != 0.0 && faceLuma < faceFloor)
+                    {
+                        // Solve the saturation cap for the length of the colour vector at the floor.
+                        // The difference from grey has zero luma, so neither value nor anchor moves.
+                        float3 hue = waterAlbedo - faceLuma;
+                        float hiHue = max(hue.r, max(hue.g, hue.b));
+                        float loHue = min(hue.r, min(hue.g, hue.b));
+                        float cap = saturate(_PaletteSatCap);
+                        float gain = min(1.0 / max(faceLuma, 1e-4), cap / max((1.0 - cap) * hiHue - loHue, 1e-6));
+                        col.rgb += hue * (gain * faceFloor * change * saturate(_SwellFaceEdge.x) * (1.0 - lowSun)
+                                          * saturate(_PaletteGradeStrength) * (1.0 - saturate(_PalettePullStrength)));
+                    }
+                }
+
                 // Her waves' low-light share (see REAL WAVES FROM HULLS): after the grade, so the dusk
                 // value floor cannot flatten it. Exactly 0, and so a no-op, at noon or with no cycle.
                 col.rgb *= 1.0 + hullWaveLowLight * lowSunDilute;

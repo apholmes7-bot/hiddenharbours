@@ -220,6 +220,28 @@ namespace HiddenHarbours.Art
             return q + (rimUp - footDown) / (Mathf.Max(rim.z, 1f) * span);
         }
 
+        /// <summary>Open-sea swell face colour adjustment after the grade. The face chooses a flat
+        /// share of the capped colour at the floor. Only its difference from the old near-black
+        /// switch is added, leaving the brightness of the small ripples intact.</summary>
+        public static Vector3 FaceEdgeDelta(Vector3 albedo, float ripple, float floor, float satCap,
+                                            float grade, float pull, Vector4 edge, float lowSun = 0f)
+        {
+            if (edge.x <= 0f || lowSun >= 1f) return Vector3.zero;
+            float luma = WaterPaletteGrade.Luminance(albedo);
+            float steps = Mathf.Max(1f, Mathf.Floor(edge.z + 0.5f));
+            float broad = luma - 1e-4f - ripple * Mathf.Clamp01(edge.w);
+            float share = Mathf.Clamp01(0.5f + 0.5f * broad / Mathf.Max(edge.y, 1e-5f));
+            float change = Mathf.Floor(share * steps + 0.5f) / steps - (luma > 1e-4f ? 1f : 0f);
+            if (change == 0f || luma >= floor) return Vector3.zero;
+            Vector3 hue = albedo - Vector3.one * luma;
+            float hi = Mathf.Max(hue.x, Mathf.Max(hue.y, hue.z));
+            float lo = Mathf.Min(hue.x, Mathf.Min(hue.y, hue.z));
+            float cap = Mathf.Clamp01(satCap);
+            float gain = Mathf.Min(1f / Mathf.Max(luma, 1e-4f), cap / Mathf.Max((1f - cap) * hi - lo, 1e-6f));
+            return hue * (gain * floor * change * Mathf.Clamp01(edge.x) * (1f - lowSun) * Mathf.Clamp01(grade)
+                          * (1f - Mathf.Clamp01(pull)));
+        }
+
         /// <summary>
         /// The finished amplitude the band is drawn at: the master strength through all three gates.
         /// Pins the composition — a PRODUCT, so <b>any single gate at zero kills the layer</b> (no wind,

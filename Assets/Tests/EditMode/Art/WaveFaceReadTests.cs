@@ -32,6 +32,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void SwellFaceEdge_LeavesLowSunExact_AndFadesWithTheSky()
+        {
+            var edge = new Vector4(1f, 0.01f, 6f, 1f);
+            var blue = new Vector3(-0.0114f, 0f, 0.0299f);
+            Vector3 Delta(float elevation) => WaterRipple.FaceEdgeDelta(blue, 0f, 0.08f, 0.78f, 0.35f, 0.35f,
+                edge, WaterLowSun.Weight(elevation, Color.white, -0.2f, 0.35f, 0.5f));
+            Vector3 day = Delta(1f);
+            Assert.Greater(day.magnitude, 0f);
+            Assert.AreEqual(Vector3.zero, Delta(0.2f));
+            Assert.AreEqual(Vector3.zero, Delta(0.35f));
+            Assert.Less((Delta(0.425f) - day * 0.5f).magnitude, 1e-7f);
+        }
+
+        [Test]
         public void TheReadClimbsWithTheSea()
         {
             float moderate = WaveFaceReadMath.Gain(5.7f / 12f, Read);

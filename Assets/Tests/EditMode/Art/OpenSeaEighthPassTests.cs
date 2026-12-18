@@ -66,5 +66,52 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("lipField += _CapTipStrands.x * (strand - capField + _CapTipStrands.w);", src);
             StringAssert.Contains("- _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}", Mat());
         }
+
+        // [face] ---- flat colour steps at the edge of a dark swell ------------------------------------------------
+
+        static readonly Vector4 FaceEdge = new Vector4(1f, 0.01f, 6f, 1f);
+
+        [Test]
+        public void SwellFaceEdge_Off_KeepsThePassSevenGrade()
+        {
+            var off = new Vector4(0f, 0.01f, 6f, 1f);
+            var p = new WaterPaletteGradeParams { Strength = 0.35f, ValueFloor = 0.08f, ValueCeil = 1f,
+                SatCap = 0.78f, PullStrength = 0.35f, Deep = Vector3.one * 0.1f, Mid = Vector3.one * 0.3f,
+                Shallow = Vector3.one * 0.5f, Foam = Vector3.one };
+            foreach (float ripple in new[] { -0.004f, 0.004f })
+            {
+                Vector3 raw = new Vector3(-0.0114f, 0f, 0.0299f) + Vector3.one * ripple;
+                Vector3 old = WaterPaletteGrade.Grade(raw, p, 1f);
+                Assert.AreEqual(old, old + WaterRipple.FaceEdgeDelta(raw, ripple, p.ValueFloor, p.SatCap,
+                    p.Strength, p.PullStrength, off));
+            }
+        }
+
+        [Test]
+        public void SwellFaceEdge_HoldsOneToneAcrossTheCut_AndKeepsRippleLuma()
+        {
+            Vector3 blue = new Vector3(-0.0114f, 0f, 0.0299f); // zero Rec.601 luma
+            Vector3 Delta(float ripple) => WaterRipple.FaceEdgeDelta(blue + Vector3.one * ripple, ripple,
+                0.08f, 0.78f, 1f, 0f, FaceEdge);
+            Vector3 hue = WaterPaletteGrade.CapSaturation((blue + Vector3.one * 0.004f) * 20f, 0.78f)
+                        - Vector3.one * 0.08f;
+            Assert.Greater(hue.magnitude, 0f);
+            Assert.Less((Delta(-0.004f) - hue * 0.5f).magnitude, 1e-6f, "grey side gains half the capped colour");
+            Assert.Less((Delta(0.004f) + hue * 0.5f).magnitude, 1e-6f, "blue side gives up half");
+            Assert.AreEqual(0f, WaterPaletteGrade.Luminance(Delta(0.004f)), 1e-7f);
+        }
+
+        [Test]
+        public void SwellFaceEdge_DefaultOff_AndShipOnWater()
+        {
+            string src = Shader();
+            StringAssert.Contains("_SwellFaceEdge         (\"Swell face edge (x strength, y luma half-width, z steps, w ripple share excluded)\", Vector) = (0, 0.01, 6, 1)", src);
+            StringAssert.Contains("float4 _SwellFaceEdge;", src);
+            StringAssert.Contains("[branch] if (_SwellFaceEdge.x > 0.0)", src);
+            StringAssert.Contains("[branch] if (_SwellFaceEdge.x > 0.0 && lowSun < 1.0", src);
+            StringAssert.Contains("float broad = faceLuma - 1e-4 - faceRipple * saturate(_SwellFaceEdge.w);", src);
+            StringAssert.Contains("floor(share * faceSteps + 0.5) / faceSteps", src);
+            StringAssert.Contains("- _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}", Mat());
+        }
     }
 }
