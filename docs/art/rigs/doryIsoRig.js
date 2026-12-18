@@ -62,9 +62,11 @@
   const THWARTS = [0.34, 0.60], BOW_THWART_U = 0.80;
   const HANDLINE_U = 0.47;               // the hand-line chock on the rail, between the rowing thwarts
   const BAILER = { x: 0.20, y: -1.05 };  // the bailer's place on the boards, abaft the after thwart
-  // the all-round white lantern: its pole stands in a step on the starboard quarter knee (clear of the port-quarter
-  // ring and of the motor board aft of it). lens = the lantern's light, 0.45 m over the step's top: a short pole aft.
-  const LANTERN = { x: 0.245, y: -2.155, step: [0.035, 0.035, 0.026], stepTop: 0.731, pole: 0.45 };
+  // the all-round white lantern: a wooden staff stepped in a block on the bottom boards in her starboard stern sheets,
+  // inboard of the quarter knee and forward of the motor board, so the light stands over her own floor at every heading
+  // (on the knee it rose clear of her outline). lens = the lantern's light; foot = the lantern fitting's own post under it,
+  // which the staff is drawn up to meet.
+  const LANTERN = { x: 0.12, y: -1.95, step: [0.04, 0.04, 0.04], lens: 0.95, staffHalf: 0.016, foot: 0.18 };
   const NSEG = 18;                       // length segments
   const FR = [0, 0.36, 0.69, 1];         // strake edges up the side: garboard, broad strake, sheer strake
   const SEAM = 0.085;                    // the lap's shadow under each edge, as a share of the side's height
@@ -558,10 +560,12 @@
     SEC='bailer';
     { const u=(BAILER.y+L/2)/L, z=station(u).kz+FLOOR+BOARD_T; box([BAILER.x,BAILER.y,z+0.04],[0.06,0.085,0.04],'tin',0.4,0.02);
       box([BAILER.x,BAILER.y-0.125,z+0.055],[0.014,0.045,0.012],'tin',-0.6,0.02); }
-    // ---- the lantern step: a block on the starboard quarter knee the all-round lantern's pole stands in ----
+    // ---- the lantern step: a block on the bottom boards the all-round lantern's staff stands in, and the staff ----
     // (appended last so every face before it keeps its index)
     SEC='lantern_step';
-    box([LANTERN.x,LANTERN.y,LANTERN.stepTop-LANTERN.step[2]],LANTERN.step,'wood',0.4,0.02);
+    { const z0=station((LANTERN.y+L/2)/L).kz+FLOOR+BOARD_T, top=z0+LANTERN.step[2], up=LANTERN.lens-LANTERN.foot;
+      box([LANTERN.x,LANTERN.y,z0],LANTERN.step,'wood',0.4,0.02);
+      box([LANTERN.x,LANTERN.y,(top+up)/2],[LANTERN.staffHalf,LANTERN.staffHalf,(up-top)/2],'wood',0.6,0.02); }
   })();
 
   // ---- motor upgrade (state motor) ----
@@ -808,7 +812,7 @@
   // white under power too). Published as the masthead, so the anchor light is hoisted at the same lens.
   function navMounts(dir, opts){
     opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
-    const B=camBasis(opts), p=projVert(LANTERN.x, LANTERN.y, LANTERN.stepTop+LANTERN.pole, B);
+    const B=camBasis(opts), p=projVert(LANTERN.x, LANTERN.y, LANTERN.lens, B);
     return { mast: { x:p.sx, y:p.sy } };
   }
   // pilot foot-contact on the sole — rowing station (feet planted to work the oars), or the motor
@@ -835,7 +839,7 @@
     frames: ['hull', 'fit'], breasthook: ['hull', 'fit'], knees: ['hull', 'fit'], stern_knee: ['hull', 'fit'], tholes: ['hull', 'fit'], chock: ['hull', 'fit'],
     ring_bow: ['hull', 'fit'], ring_stern: ['hull', 'fit'], motor_board: ['hull', 'fit'],
     boards: ['main_deck', 'floor'], thwart_aft: ['main_deck', 'fit'], thwart_fwd: ['main_deck', 'fit'], thwart_bow: ['main_deck', 'fit'],
-    painter: ['main_deck', 'fit'], bailer: ['main_deck', 'fit'], bench: ['main_deck', 'fit'], lantern_step: ['hull', 'fit'] };
+    painter: ['main_deck', 'fit'], bailer: ['main_deck', 'fit'], bench: ['main_deck', 'fit'], lantern_step: ['main_deck', 'fit'] };
   const ORDER = ['N','NE','E','SE','S','SW','W','NW'];
   const FRAME = 'metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above';
   // the walker: radius = the largest collider of character rig 10.3's cast (0.23 m), stepTol = v3's, as on every layout hull
