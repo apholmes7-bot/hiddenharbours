@@ -372,6 +372,25 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void DrainDetail_SplitsTheLattices_AndKeepsThePatchRimAndSuppliedClock()
+        {
+            string src = Src();
+            StringAssert.Contains("_WashDrainDetail   (\"Wash drain: x medium, y fine, z bend (metres), w fine warp (x 0 = original)\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _WashDrainDetail;", src);
+            string body = src.Substring(IndexOf(src, "float WashDrainField(float2 worldXY, float seconds)"));
+            body = body.Substring(0, body.IndexOf("\n            }\n", System.StringComparison.Ordinal));
+            StringAssert.Contains("bool split = all(_WashDrainDetail.xyz > 0.0);", body);
+            StringAssert.Contains("if (split) detail = worldXY / max(_WashDrainDetail.z, 1e-3);", body);
+            StringAssert.Contains("float2 p = worldXY / max(_WashDrainPatches.z, 1e-3)", body);
+            StringAssert.Contains("float2 q = float2(p.x + p.y, p.y - p.x);", body);
+            StringAssert.Contains("p = worldXY / max(_WashDrainDetail.x, 1e-3)", body);
+            StringAssert.Contains("q = turned / max(_WashDrainDetail.y, 1e-3)", body);
+            StringAssert.Contains("float clockS = seconds * max(_SurfEvolveSpeed, 0.0);", body);
+            Assert.AreEqual(0, Regex.Matches(body, @"_Time|\bt\b").Count, "the sand supplies a frozen crest time");
+            StringAssert.Contains("float rimDepth = surfGateDepth - max(groundFrame.z, saturate(_ShoreSlopeFloor)) * _WashDrainPatches.z;", src);
+        }
+
+        [Test]
         public void DrainPatches_KeepTheLipLaceAndJoinReach_AndReadTheRimDirectly()
         {
             string src = Src();
@@ -587,6 +606,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
             StringAssert.Contains("\n    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}\n", mat,
                 "drain through connected gaps on water and freeze separate remnants per crest on sand");
+            StringAssert.Contains("\n    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}\n", mat,
+                "split large rounded openings into smaller irregular gaps on sand and water");
             StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n", mat,
                 "narrowed off the beach only and untorn by the old round tear: the arrival keeps its weight (the 12-17 verdict)");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);

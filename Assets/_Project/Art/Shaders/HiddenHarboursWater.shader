@@ -474,6 +474,7 @@ Shader "HiddenHarbours/Water"
         // (long stretches that hold and others that drain away).
         _WashLeftFoamForm  ("Run-up wash: left foam churn (x share, y detail, z survival metres, w survival)", Vector) = (0, 2, 8, 0.5)
         _WashDrainPatches  ("Wash drain: x sand contrast, y water share, z patch metres, w warp", Vector) = (0, 0, 0, 0)
+        _WashDrainDetail   ("Wash drain: x medium, y fine, z bend (metres), w fine warp (x 0 = original)", Vector) = (0, 0, 0, 0)
         _SurfSheetBuildSeconds ("Surf: seconds the bore's sheet takes to build after its front passes (0 = instant)", Range(0,2)) = 0
         _SurfSheetSweepMps ("Surf: metres per second the sheet's front sweeps in to the waterline (0 = born over the band at once)", Range(0,10)) = 0
         _SurfSheetSweepFromMetres ("Surf: metres seaward of the waterline the sheet's sweep starts", Range(0,10)) = 0
@@ -2041,6 +2042,7 @@ Shader "HiddenHarbours/Water"
                 float  _SurfShoreLook;
                 float4 _SurfShoreAge, _WashLeftFoamForm;
                 float4 _WashDrainPatches;
+                float4 _WashDrainDetail;
                 float4 _SurfShoreLip;
                 float4 _SurfShoreOpen, _SurfShoreResidue;
                 float4 _SurfLipTones;
@@ -2938,9 +2940,22 @@ Shader "HiddenHarbours/Water"
             float WashDrainField(float2 worldXY, float seconds)
             {
                 float2 detail = worldXY * max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0);
+                // Split the two reads across scales without shrinking the deposit rim. The finer
+                // lattice crosses the bends in the first so a broad hollow can hold strips of foam.
+                bool split = all(_WashDrainDetail.xyz > 0.0);
+                if (split) detail = worldXY / max(_WashDrainDetail.z, 1e-3);
                 float2 bend = float2(FoamValueNoise(detail), FoamValueNoise(float2(-detail.y, detail.x))) - 0.5;
                 float2 p = worldXY / max(_WashDrainPatches.z, 1e-3) + bend * _WashDrainPatches.w;
                 float2 q = float2(p.x + p.y, p.y - p.x);
+                if (split)
+                {
+                    p = worldXY / max(_WashDrainDetail.x, 1e-3) + bend * _WashDrainPatches.w;
+                    // Turn the fine grid halfway between the world axes and the diagonal. Bend it
+                    // across the medium grid so the cuts do not line up into diamonds.
+                    float2 axis = normalize(float2(1.0 + sqrt(2.0), 1.0));
+                    float2 turned = float2(dot(worldXY, axis), dot(worldXY, float2(-axis.y, axis.x)));
+                    q = turned / max(_WashDrainDetail.y, 1e-3) + float2(-bend.y, bend.x) * _WashDrainDetail.w;
+                }
                 float clockS = seconds * max(_SurfEvolveSpeed, 0.0);
                 float k = floor(clockS);
                 float a = lerp(FoamValueNoise(p + Hash22(float2(k, 37.2)) * 8.0),
