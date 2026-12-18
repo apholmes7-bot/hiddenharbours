@@ -424,6 +424,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Freeze(true);
                     yield return null; yield return null;
                     Save(tag + ".png", null, tag, boat);
+                    if (x.TryGetValue("time", out string tn)) TimeWater(tag, int.Parse(tn));
                     Freeze(false);
                     if (x.TryGetValue("closest", out string cl) && cl == "1")
                     {
@@ -727,6 +728,57 @@ namespace HiddenHarbours.Tests.PlayMode
             if (body != null) body.position = at;
             player.position = at;
         }
+
+        // ---------------------------------------------------------------- the water's frame cost
+        // time=N: the frozen frame rendered N times into the 1920 x 1080 target with the water on, off and on again,
+        // each render waited out on the GPU (a one-pixel readback), so a render's wall time is its GPU time plus
+        // the CPU submit. The water's cost is the on-minus-off difference. Logged, nothing on disk but the log.
+        void TimeWater(string tag, int n)
+        {
+            var water = new List<Renderer>(WaterRenderers());
+            var was = new List<bool>();
+            foreach (Renderer r in water) was.Add(r.enabled);
+            double Pass(bool on)
+            {
+                for (int i = 0; i < water.Count; i++) water[i].enabled = on && was[i];
+                ApplySet();
+                for (int i = 0; i < 5; i++) _cam.Render();
+                Sync();
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                for (int i = 0; i < n; i++) _cam.Render();
+                Sync();   // the queue drained: n renders back to back, GPU-bound when the GPU is the slower side
+                sw.Stop();
+                return sw.Elapsed.TotalMilliseconds / n;
+            }
+            var ons = new List<double>(); var offs = new List<double>();
+            for (int k = 0; k < 3; k++) { ons.Add(Pass(true)); offs.Add(Pass(false)); }
+            for (int i = 0; i < water.Count; i++) water[i].enabled = was[i];
+            // The 1080p render above is bound by the editor's CPU side (the water's share drowns in it). So the
+            // same view is also rendered into a target with BIG x BIG the pixels (same ortho view, so the same
+            // water at a finer pixel): the CPU work is unchanged and the GPU's grows BIG x BIG fold. The water's
+            // on-minus-off there, divided by BIG x BIG, is its GPU time at 1080p (its shading is per pixel).
+            const int big = 4;
+            var bigRt = new RenderTexture(W * big, H * big, 24, RenderTextureFormat.ARGBHalf);
+            RenderTexture keep = _cam.targetTexture;
+            RenderTexture keepRt = _rt;
+            _cam.targetTexture = bigRt; _rt = bigRt;
+            var bigOns = new List<double>(); var bigOffs = new List<double>();
+            for (int k = 0; k < 3; k++) { bigOns.Add(Pass(true)); bigOffs.Add(Pass(false)); }
+            for (int i = 0; i < water.Count; i++) water[i].enabled = was[i];
+            _cam.targetTexture = keep; _rt = keepRt;
+            bigRt.Release(); Object.Destroy(bigRt);
+            bigOns.Sort(); bigOffs.Sort();
+            _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                "  {0}: TIME {1}x3 renders at {2}x{3}: on {4:0.000}/{5:0.000}/{6:0.000} ms, off {7:0.000}/{8:0.000}/{9:0.000} ms, water at 1080p = (median on - median off) / {10} = {11:0.000} ms",
+                tag, n, W * big, H * big, bigOns[0], bigOns[1], bigOns[2], bigOffs[0], bigOffs[1], bigOffs[2],
+                big * big, (bigOns[1] - bigOffs[1]) / (big * big)));
+            ons.Sort(); offs.Sort();
+            _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                "  {0}: TIME {1}x3 back-to-back {2}x{3} renders, {4} water renderers: on {5:0.000}/{6:0.000}/{7:0.000} ms, off {8:0.000}/{9:0.000}/{10:0.000} ms, water (median on - median off) {11:0.000} ms",
+                tag, n, W, H, water.Count, ons[0], ons[1], ons[2], offs[0], offs[1], offs[2], ons[1] - offs[1]));
+        }
+
+        void Sync() => UnityEngine.Rendering.AsyncGPUReadback.Request(_rt, 0, 0, 1, 0, 1, 0, 1).WaitForCompletion();
 
         // ---------------------------------------------------------------- capture and notes
 
