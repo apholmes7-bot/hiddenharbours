@@ -684,7 +684,17 @@ MonoBehaviour:
       stands on a pole aft of her helm over the trap deck.'
     ReachMetres: 0
     StationShare: 0
+  - HullId: hullmesh.canoe_iso
+    Kind: 1
+    Reason: 'A canoe carries no wiring: a lantern on a short post on her forward
+      seat.'
+    ReachMetres: 0
+    StationShare: 0
   WorkLights:
+  - HullId: hullmesh.canoe_iso
+    Kind: 1
+    MountMetres: {x: 0, y: 1.0499998, z: 0.24999988}
+    LensMetres: {x: 0, y: 1.0499998, z: 0.4299999}
   - HullId: hullmesh.cape_islander_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.28500083, z: 3.015}
