@@ -133,10 +133,10 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(41, counted,
-                "twenty-three rigs publish navMounts and they dress forty-one hulls between them (the " +
+            Assert.AreEqual(42, counted,
+                "twenty-four rigs publish navMounts and they dress forty-two hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
-                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider and the go-fast a red, a green and an all-round white). A different number means a rig gained or " +
+                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast and the express cruiser a red, a green and an all-round white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
@@ -492,8 +492,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(16, without,
-                "and sixteen are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider and the go-fast (no house published " +
+            Assert.AreEqual(17, without,
+                "and seventeen are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast and the express cruiser (no house published " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +

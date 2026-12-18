@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/cruiserIsoRig.express_cruiser.walk.json
   SourceInteriorRig: docs/art/rigs/cruiserIsoRig.js
   SourceHullRig: docs/art/rigs/cruiserIsoRig.js
-  InteriorRigSha256: e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5
-  HullRigSha256: e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5
+  InteriorRigSha256: 7fc3490bea450a0970f2c1a12157a170200e77e8bbba1068d63b3e205e2e5b47
+  HullRigSha256: 7fc3490bea450a0970f2c1a12157a170200e77e8bbba1068d63b3e205e2e5b47
   PixelsPerMetre: 32
   CellPixels: {x: 400, y: 360}
   PivotPixels: {x: 200, y: 196}

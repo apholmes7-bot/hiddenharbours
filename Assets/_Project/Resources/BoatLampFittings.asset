@@ -223,6 +223,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
     NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
     LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.express_cruiser_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.0958519, y: 2.835, z: 1.9468896}
+    NormalMetres: {x: -0.9207189, y: 0.26714465, z: -0.2844477}
+    LensMetres: {x: -1.1326807, y: 2.8456857, z: 1.9355117}
+  - HullId: hullmesh.express_cruiser_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.0958519, y: 2.835, z: 1.9468896}
+    NormalMetres: {x: 0.9207189, y: 0.26714465, z: -0.2844477}
+    LensMetres: {x: 1.1326807, y: 2.8456857, z: 1.9355117}
   - HullId: hullmesh.go_fast_iso
     Row: 0
     Mount: 0
