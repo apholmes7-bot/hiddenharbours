@@ -402,6 +402,7 @@ Material:
     - _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}
     - _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}
     - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}
+    - _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}
     - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

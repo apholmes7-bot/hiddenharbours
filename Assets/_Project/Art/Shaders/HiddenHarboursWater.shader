@@ -1209,6 +1209,9 @@ Shader "HiddenHarbours/Water"
         _RainSpeckSoft         ("Rain specks softened (x share of their brightness taken away)", Vector) = (0, 0, 0, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
+        // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
+        // (a share of one band).
+        _EnvelopeTroughEase    ("Envelope trough edge eased (x share of a step, y rim width in bands)", Vector) = (0, 0.25, 0, 0)
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
         // ---- DE-REGULARIZING THE BANDS (owner judge pass 2026-08-01: "the large white bands are too
         // regular like a pattern"). The wave field is <=4 sine trains sharing one downwind axis at FIXED
@@ -2295,6 +2298,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
+                float4 _EnvelopeTroughEase;
                 float  _EnvelopeBandPatchScale;
                 float  _EnvelopeBandPatchMin;
                 float  _EnvelopeBandWarp;
@@ -8284,6 +8288,17 @@ Shader "HiddenHarbours/Water"
                         // marking them on a ruler.
                         vN = saturate(vN + (ValueNoise(patchUV * 2.3 + 31.7) - 0.5) * _EnvelopeBandWarp);
                         float q = BandValue01(vN, _EnvelopeBands, _EnvelopeBandDitherWin, bay);
+                        // EASED TROUGH EDGES (_EnvelopeTroughEase; twin: WaterRipple.TroughEased): each dark band
+                        // (under the mean level) met the next in one solid step, so a dark trough ended in a hard
+                        // stepped edge that read as land under the water. A dark band's rim, the last y of a band
+                        // before the next, takes x of a step up toward it, so the dark eases out in half steps;
+                        // each band's heart keeps its shade, so the swell keeps its contrast.
+                        [branch] if (_EnvelopeTroughEase.x > 0.0 && q < 0.5)
+                        {
+                            float troughSpan = max(_EnvelopeBands, 2.0) - 1.0;
+                            q += step(q * troughSpan + 0.5 - _EnvelopeTroughEase.y, saturate(vN) * troughSpan)
+                               * saturate(_EnvelopeTroughEase.x) / troughSpan;
+                        }
                         // (b) PATCHINESS of the band's local contribution: full inside a patch, fading to
                         // _EnvelopeBandPatchMin between them. At patchMin = 1 this is exactly 1 everywhere,
                         // i.e. today's wall-to-wall banding, bit for bit.

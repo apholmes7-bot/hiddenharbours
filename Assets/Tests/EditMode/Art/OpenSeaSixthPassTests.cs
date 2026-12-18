@@ -189,6 +189,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}", Mat());
         }
 
+        // [trough] ---- eased trough edges --------------------------------------------------------------------------
+
+        static readonly Vector4 Ease = new Vector4(0.75f, 0.35f, 0f, 0f);
+
+        [Test]
+        public void TheTroughRim_IsLifted_AndItsHeartAndTheCrestsAreNot()
+        {
+            const float bands = 7f;   // six steps
+            Assert.AreEqual(0.75f / 6f, WaterRipple.TroughEased(0f, 0.3f / 6f, bands, Ease), 1e-6f, "the deepest band's rim");
+            Assert.AreEqual(0f, WaterRipple.TroughEased(0f, 0.06f / 6f, bands, Ease), 1e-7f, "its heart keeps the dark");
+            Assert.AreEqual(0.5f, WaterRipple.TroughEased(0.5f, 3.4f / 6f, bands, Ease), 1e-7f, "the mean and up: untouched");
+            Assert.AreEqual(0f, WaterRipple.TroughEased(0f, 0.3f / 6f, bands, Vector4.zero), 1e-7f, "x 0");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheEase_AndTheMaterialShipsIt()
+        {
+            StringAssert.Contains("q += step(q * troughSpan + 0.5 - _EnvelopeTroughEase.y, saturate(vN) * troughSpan)", Shader());
+            StringAssert.Contains("- _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

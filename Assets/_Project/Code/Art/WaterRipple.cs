@@ -188,6 +188,21 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the envelope bands' EASED TROUGH EDGES (<c>_EnvelopeTroughEase</c>): the banded value
+        /// <paramref name="q"/> (from <see cref="Band01"/> of <paramref name="vN"/> in
+        /// <paramref name="bands"/> steps) of a dark band, under the mean level, is lifted x of a step toward the
+        /// next on its rim, the last y of a band before the next boundary (and the dithered-down cells past it),
+        /// so a dark trough eases out in half steps and no longer ends in one hard stepped edge. A band's heart
+        /// and every band from the mean up are unchanged; x 0 is <paramref name="q"/>.
+        /// </summary>
+        public static float TroughEased(float q, float vN, float bands, Vector4 ease)
+        {
+            if (ease.x <= 0f || q >= 0.5f) return q;
+            float span = Mathf.Max(bands, 2f) - 1f;
+            return q + (Mathf.Clamp01(vN) * span >= q * span + 0.5f - ease.y ? 1f : 0f) * Mathf.Clamp01(ease.x) / span;
+        }
+
+        /// <summary>
         /// The finished amplitude the band is drawn at: the master strength through all three gates.
         /// Pins the composition — a PRODUCT, so <b>any single gate at zero kills the layer</b> (no wind,
         /// or the deep lee with a zero floor, or a framing past the far edge with a zero floor), and
