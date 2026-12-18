@@ -173,7 +173,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("ccCrest -= _CapCrestBreak.x * smoothstep(CAP_BREAK_LO, CAP_BREAK_HI,", src);
             StringAssert.Contains("float amplitude = max(trains[i].w, 0.0) * FetchFactorAt(fetch, i);", src);
             StringAssert.Contains("steepest = max(steepest, amplitude * trains[i].z * fs);", src);
-            StringAssert.Contains("if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); }", src);
+            // the winner also hands out its travel (crestDir) for the crest lips (third pass); crest and face unchanged
+            StringAssert.Contains("if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }", src);
             StringAssert.Contains("float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);", src);
             StringAssert.Contains("float thetaS = phis[j] - k * shoreMetres;", src);
             StringAssert.Contains("CapOnCrest(saturate(ccCrest), ccFace,", src);

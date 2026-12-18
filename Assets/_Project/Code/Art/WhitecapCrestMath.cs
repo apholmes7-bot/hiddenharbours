@@ -114,5 +114,41 @@ namespace HiddenHarbours.Art
             cover = Mathf.Max(fresh, residual);
             age01 = fresh >= residual ? Mathf.Clamp01(behind * 0.5f * tear.w) : Mathf.Clamp01(tear.w);
         }
+
+        /// <summary>The share of a lip's band over which its foot rounds in (the shader's CAP_LIP_FOOT).</summary>
+        public const float LipFoot = 0.15f;
+
+        /// <summary>
+        /// A crest LIP at one point (the shader's CapLip, under <c>_CapLip</c> / <c>_CapLipShape</c>): the whole of
+        /// a band <paramref name="shape"/>.x times the cap's span, torn by <paramref name="lipField"/> (a field laid
+        /// along the crest) roughened by a <paramref name="shape"/>.y share of the wind field
+        /// <paramref name="fine"/>, so neighbouring flakes join into connected lips. Its core is fresh and its
+        /// foot <paramref name="shape"/>.z old, it ages <paramref name="shape"/>.w more once the crest has passed,
+        /// and its residual walks on to twice the caps' reach (<paramref name="tear"/>.w) for the sheet to hole.
+        /// <paramref name="lip"/>.w drops the tear's threshold in a building sea, not at all in a full storm.
+        /// The other arguments are <see cref="Cap"/>'s.
+        /// </summary>
+        public static void Lip(float hn, float primCos, float lipField, float fine, float soft, float roughness,
+                               Vector4 crest, float stormOnset, Vector4 tear, float span, Vector4 lip, Vector4 shape,
+                               out float cover, out float age01)
+        {
+            float rampSpan = Mathf.Max(crest.w - crest.z, 1e-3f);
+            float sea = Smoothstep(crest.z, crest.z + rampSpan, roughness);
+            float on = Smoothstep(crest.z, crest.z + rampSpan * OnSpan, roughness);
+            float onset = Mathf.Clamp01(Mathf.Lerp(crest.y, stormOnset, sea));
+            float up = Mathf.Clamp01((hn - onset) / Mathf.Max(span * shape.x, 1e-3f));
+            float behind = Mathf.Clamp01(primCos);
+            float thr = Mathf.Lerp(tear.x, tear.y, sea) - lip.w * (1f - sea);
+            float f = Mathf.Lerp(lipField, fine, Mathf.Clamp01(shape.y));
+            float torn = Smoothstep(thr - soft, thr + soft, f);
+            float body = torn * Smoothstep(0f, LipFoot, up) * on;
+            float tornOld = Smoothstep(thr + soft, thr + soft * 3f, f);
+            float down = Smoothstep(onset * 0.5f, Mathf.Max(onset, onset * 0.5f + 1e-3f), hn);
+            float residual = tornOld * behind * down * Mathf.Clamp01(tear.z) * on;
+            cover = Mathf.Max(body, residual);
+            float lipAge = (1f - up) * shape.z + behind * shape.w;
+            float oldAge = Mathf.Lerp(Mathf.Clamp01(tear.w * 2f), shape.z + shape.w, down);
+            age01 = Mathf.Clamp01(body >= residual ? lipAge : oldAge);
+        }
     }
 }

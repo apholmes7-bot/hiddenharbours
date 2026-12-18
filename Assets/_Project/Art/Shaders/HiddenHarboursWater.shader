@@ -1163,6 +1163,13 @@ Shader "HiddenHarbours/Water"
         _CapCrestSpan          ("Cap crest span (height over the onset for a full cap)", Range(0.01,1)) = 0.5
         _CapCrestStorm         ("Cap crest onset in a full storm", Range(0,1)) = 0.35
         _CapCrestBreak         ("Cap crest breaks (x depth, y noise cell metres)", Vector) = (0, 6, 0, 0)
+        // Crest lips: x share (0 = the torn flakes, exact), y how much longer a lip runs along the crest than
+        // across it, z the lip field's cell scale against the cap field's, w how far the tear's threshold drops
+        // in a building sea (none at a full storm).
+        _CapLip                ("Cap lips (x share, y along-crest length, z cell scale, w threshold drop)", Vector) = (0, 3, 1, 0)
+        // x the crest band's width against _CapCrestSpan, y the wind field's share that tears the lip's edges,
+        // z the age at a lip's foot (its core is fresh white), w the extra age once the crest has passed.
+        _CapLipShape           ("Cap lip shape (x band width, y torn edges, z foot age, w passed age)", Vector) = (2, 0.35, 0.4, 0.25)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2230,6 +2237,8 @@ Shader "HiddenHarbours/Water"
                 float  _CapCrestSpan;
                 float  _CapCrestStorm;
                 float4 _CapCrestBreak;
+                float4 _CapLip;
+                float4 _CapLipShape;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -4618,8 +4627,9 @@ Shader "HiddenHarbours/Water"
             // shore the crest is the turned one, blended as WaveFieldSample blends it, so a cap stays on the crest
             // the eye sees (ShoreFade01 still ends the caps at the waterline). Twin: WhitecapCrestMath.SteepCrest.
             void WaveCapCrest(float2 worldXY, float freqScale, FetchFactors fetch,
-                              out float crest, out float faceCos, out float localAmp)
+                              out float crest, out float faceCos, out float localAmp, out float2 crestDir)
             {
+                crestDir = float2(1.0, 0.0);   // the winning train's travel; its crest lies across it
                 float4 trains[WAVE_MAX_TRAINS] = { _WaveTrain0, _WaveTrain1, _WaveTrain2, _WaveTrain3,
                                                    _WaveTrain4, _WaveTrain5, _WaveTrain6, _WaveTrain7 };
                 float phis[WAVE_MAX_TRAINS] = { _WavePhases.x,  _WavePhases.y,  _WavePhases.z,  _WavePhases.w,
@@ -4653,7 +4663,7 @@ Shader "HiddenHarbours/Water"
                         float theta = k * dot(trains[j].xy, worldXY) + phis[j];
                         float thetaS = phis[j] - k * shoreMetres;   // the turned copy, as WaveFieldSample
                         float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);
-                        if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); }
+                        if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }
                     }
                 }
             }
@@ -4693,6 +4703,38 @@ Shader "HiddenHarbours/Water"
                 // ages stay inside the walk's white-to-blue reach (w at most): a cap thins and dies by its
                 // cover, never by walking through the darker-than-water deep stop
                 age01 = fresh >= residual ? saturate(behind * 0.5 * _CapTear.w) : saturate(_CapTear.w);
+            }
+
+            // CREST LIPS (_CapLip / _CapLipShape; twin: WhitecapCrestMath.Lip). The caps above are the top of a
+            // narrow crest band torn by the wind-streaked cap field: thin flakes all leaning the wind's way. A lip
+            // is the whole of a wider band (x _CapLipShape.x), torn by a field laid ALONG the crest (lipField,
+            // longer along it than across), its edges roughened by a share of the wind field (fine), so
+            // neighbouring flakes join into short connected lips of different sizes. Its core is fresh white and
+            // its foot older (z), it ages further once the crest has passed (w), and the residual down the back
+            // walks on to twice the caps' reach, where the one foam sheet's age tear opens it into holes.
+            #define CAP_LIP_FOOT 0.15   // the share of the band over which a lip's foot rounds in
+            void CapLip(float hn, float primCos, float lipField, float fine, float soft, float roughness,
+                        out float cover, out float age01)
+            {
+                float span = max(_CapCrest.w - _CapCrest.z, 1e-3);
+                float sea = smoothstep(_CapCrest.z, _CapCrest.z + span, roughness);
+                float on = smoothstep(_CapCrest.z, _CapCrest.z + span * CAP_ON_SPAN, roughness);
+                float onset = saturate(lerp(_CapCrest.y, _CapCrestStorm, sea));
+                float up = saturate((hn - onset) / max(_CapCrestSpan * _CapLipShape.x, 1e-3));
+                float behind = saturate(primCos);
+                // a building sea's lips come a little more readily (w), a storm's not at all: it has its own count
+                float thr = lerp(_CapTear.x, _CapTear.y, sea) - _CapLip.w * (1.0 - sea);
+                float f = lerp(lipField, fine, saturate(_CapLipShape.y));
+                float torn = smoothstep(thr - soft, thr + soft, f);
+                float body = torn * smoothstep(0.0, CAP_LIP_FOOT, up) * on;
+                float tornOld = smoothstep(thr + soft, thr + soft * 3.0, f);
+                float down = smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn);
+                float residual = tornOld * behind * down * saturate(_CapTear.z) * on;
+                cover = max(body, residual);
+                float lipAge = (1.0 - up) * _CapLipShape.z + behind * _CapLipShape.w;
+                // the residual walks on to twice the caps' reach (_CapTear.w), into the sheet's holes
+                float oldAge = lerp(saturate(_CapTear.w * 2.0), _CapLipShape.z + _CapLipShape.w, down);
+                age01 = saturate(body >= residual ? lipAge : oldAge);
             }
 
             // ---- ADR 0027 #3: the CONVERGENCE (Jacobian) gate ------------------------------------------------
@@ -8788,12 +8830,13 @@ Shader "HiddenHarbours/Water"
                         [branch] if (_CapCrest.x > 0.0)
                         {
                             float ccCover, ccAge, ccCrest, ccFace, ccLocalAmp;
+                            float2 ccDir;
                             // the crest of the steep waves (WaveCapCrest), and caps only where the sea HERE is big
                             // enough to break: past CAP_LOCAL_LO of the onset amplitude, whole by CAP_LOCAL_HI (a
                             // short threshold, not a fade: a faint cap is eaten by the sheet), so a sheltered
                             // corner's small waves stay uncapped however hard it blows
                             WaveCapCrest(Pixelize(worldXY), waveFreqScale, waveFetchFactors,
-                                         ccCrest, ccFace, ccLocalAmp);
+                                         ccCrest, ccFace, ccLocalAmp, ccDir);
                             // BROKEN CRESTS (_CapCrestBreak): one train's crest is a long line, and caps torn
                             // along it still read as one. A slow noise y metres across, drifting with the foam,
                             // lowers the crest by up to x where it is high, so the caps come in uneven runs with
@@ -8803,6 +8846,21 @@ Shader "HiddenHarbours/Water"
                                     FoamValueNoise(wp / max(_CapCrestBreak.y, 1e-3) + CAP_BREAK_SEED));
                             CapOnCrest(saturate(ccCrest), ccFace,
                                        capField, capSoft, saturate(_Roughness), ccCover, ccAge);
+                            // CREST LIPS (_CapLip): the same crest, torn by a field laid along it (CapLip's note).
+                            // Share 0 skips it, bit-exact.
+                            [branch] if (_CapLip.x > 0.0)
+                            {
+                                float2 lipAcross = normalize(ccDir + float2(1e-5, 0.0));
+                                float2 lipAlong = float2(-lipAcross.y, lipAcross.x);
+                                float lipField = EvolvingField(
+                                    float2(dot(wp, lipAlong) / max(_CapLip.y, 1.0), dot(wp, lipAcross)), float2(0, 0),
+                                    BandFreq(_NoiseScale) * 3.0 * _FoamBlobScale * max(_CapLip.z, 1e-3), _FoamEvolveSpeed, t);
+                                float lipCover, lipAge;
+                                CapLip(saturate(ccCrest), ccFace, lipField, capField, capSoft, saturate(_Roughness),
+                                       lipCover, lipAge);
+                                ccCover = lerp(ccCover, lipCover, saturate(_CapLip.x));
+                                ccAge = lerp(ccAge, lipAge, saturate(_CapLip.x));
+                            }
                             ccCover *= smoothstep(_WhitecapOnsetAmp * CAP_LOCAL_LO,
                                                   max(_WhitecapOnsetAmp * CAP_LOCAL_HI, 1e-3), ccLocalAmp);
                             capAge01 = lerp(capAge01, ccAge, saturate(_CapCrest.x));
