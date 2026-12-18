@@ -161,15 +161,30 @@ namespace HiddenHarbours.Art
         public static void LipAged(float hn, float primCos, float lipField, float fine, float soft, float roughness,
                                    Vector4 crest, float stormOnset, Vector4 tear, float span, Vector4 lip, Vector4 shape,
                                    Vector4 age, out float cover, out float age01)
+            => LipShaped(hn, primCos, lipField, fine, soft, roughness, crest, stormOnset, tear, span, lip, shape, age,
+                         new Vector4(0f, 0.15f, 0f, 0f), new Vector4(0f, 0.5f, 0.15f, 0f), out cover, out age01);
+
+        /// <summary>
+        /// <see cref="LipAged"/> under <c>_CapLipTaper</c> and <c>_CapTrail</c> (the shader's CapLip in full).
+        /// TAPER: where the tearing field stands within <paramref name="taper"/>.y of the tear (a flake's end) the
+        /// lip's height up the band is cut by up to x, so its ends thin to a point instead of standing as a blunt
+        /// tooth. TRAIL: behind a storm's crests only, torn foam lies from the onset down to
+        /// <paramref name="trail"/>.y of it where the wind field stands z under the tear, x its share, fresh at the
+        /// crest and as old as the residual's walk by the trough. Both x 0 is <see cref="LipAged"/>.
+        /// </summary>
+        public static void LipShaped(float hn, float primCos, float lipField, float fine, float soft, float roughness,
+                                     Vector4 crest, float stormOnset, Vector4 tear, float span, Vector4 lip, Vector4 shape,
+                                     Vector4 age, Vector4 taper, Vector4 trail, out float cover, out float age01)
         {
             float rampSpan = Mathf.Max(crest.w - crest.z, 1e-3f);
             float sea = Smoothstep(crest.z, crest.z + rampSpan, roughness);
             float on = Smoothstep(crest.z, crest.z + rampSpan * OnSpan, roughness);
             float onset = Mathf.Clamp01(Mathf.Lerp(crest.y, stormOnset, sea));
-            float up = Mathf.Clamp01((hn - onset) / Mathf.Max(span * shape.x, 1e-3f));
             float behind = Mathf.Clamp01(primCos);
             float thr = Mathf.Lerp(tear.x, tear.y, sea) - lip.w * (1f - sea);
             float f = Mathf.Lerp(lipField, fine, Mathf.Clamp01(shape.y));
+            float up = Mathf.Clamp01((hn - onset) / Mathf.Max(span * shape.x, 1e-3f))
+                     * (1f - Mathf.Clamp01(taper.x) * (1f - Mathf.Clamp01((f - thr) / Mathf.Max(taper.y, 1e-3f))));
             float torn = Smoothstep(thr - soft, thr + soft, f);
             float body = torn * Smoothstep(0f, LipFoot, up) * on;
             float tornOld = Smoothstep(thr + soft, thr + soft * 3f, f);
@@ -186,6 +201,18 @@ namespace HiddenHarbours.Art
                           * Smoothstep(onset * age.w * 0.5f, Mathf.Max(onset * age.w, 1e-3f), hn)
                           * (1f - body) * sea * Mathf.Clamp01(age.z) * on;
                 if (rem > cover) { cover = rem; age01 = Mathf.Clamp01(tear.w * 2f); }
+            }
+            if (trail.x > 0f)
+            {
+                float trailThr = thr - trail.z;
+                float t = Smoothstep(trailThr - soft, trailThr + soft, fine)
+                        * Smoothstep(onset * trail.y * 0.5f, Mathf.Max(onset * trail.y, 1e-3f), hn)
+                        * behind * (1f - body) * sea * Mathf.Clamp01(trail.x) * on;
+                if (t > cover)
+                {
+                    cover = t;
+                    age01 = Mathf.Clamp01(Mathf.Lerp(tear.w * 2f, shape.z + shape.w, Mathf.Clamp01(hn / Mathf.Max(onset, 1e-3f))));
+                }
             }
         }
     }

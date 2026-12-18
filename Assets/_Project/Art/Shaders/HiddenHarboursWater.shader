@@ -1181,6 +1181,12 @@ Shader "HiddenHarbours/Water"
         // x ages a lip's inside where the wind field is low (0 = white through), y the freshest age a lip keeps,
         // z the storm's old torn remnants between the caps (0 = none), w how far down the crest they reach.
         _CapLipAge             ("Cap lip ageing (x inside age, y age floor, z storm remnants, w remnant reach)", Vector) = (0, 0, 0, 0.5)
+        // x how much of a lip's height up the band is cut at a flake's end (0 = the even lip), y how far above the
+        // tear its field must stand for the lip's full thickness: so a lip thins to a point at its ends.
+        _CapLipTaper           ("Cap lip taper (x height cut at the ends, y field span to full thickness)", Vector) = (0, 0.15, 0, 0)
+        // x the share of torn foam left down a storm crest's back (0 = none), y how far down (a share of the
+        // onset), z how far under the tear the wind field may stand and still hold it.
+        _CapTrail             ("Cap trail (x share behind a storm's crests, y reach of the onset, z field drop under the tear)", Vector) = (0, 0.5, 0.15, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2257,6 +2263,8 @@ Shader "HiddenHarbours/Water"
                 float4 _CapLip;
                 float4 _CapLipShape;
                 float4 _CapLipAge;
+                float4 _CapLipTaper;
+                float4 _CapTrail;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -4753,6 +4761,12 @@ Shader "HiddenHarbours/Water"
                 // a building sea's lips come a little more readily (w), a storm's not at all: it has its own count
                 float thr = lerp(_CapTear.x, _CapTear.y, sea) - _CapLip.w * (1.0 - sea);
                 float f = lerp(lipField, fine, saturate(_CapLipShape.y));
+                // TAPERED LIPS (_CapLipTaper; twin: WhitecapCrestMath.LipShaped): every lip stood the whole band from
+                // the onset up, so a row of them read as upright blunt teeth. Where the tearing field stands only
+                // just over the tear (a flake's end, within y of it) the lip's height up the band is cut by up to
+                // x, so its ends thin to a point and its thickness follows the field along the crest. x 0 skips it.
+                [branch] if (_CapLipTaper.x > 0.0)
+                    up *= 1.0 - saturate(_CapLipTaper.x) * (1.0 - saturate((f - thr) / max(_CapLipTaper.y, 1e-3)));
                 float torn = smoothstep(thr - soft, thr + soft, f);
                 float body = torn * smoothstep(0.0, CAP_LIP_FOOT, up) * on;
                 float tornOld = smoothstep(thr + soft, thr + soft * 3.0, f);
@@ -4776,6 +4790,24 @@ Shader "HiddenHarbours/Water"
                               * smoothstep(onset * _CapLipAge.w * 0.5, max(onset * _CapLipAge.w, 1e-3), hn)
                               * (1.0 - body) * sea * saturate(_CapLipAge.z) * on;
                     if (rem > cover) { cover = rem; age01 = saturate(_CapTear.w * 2.0); }
+                }
+                // THE TRAIL BEHIND A BREAKING CREST (_CapTrail; twin: WhitecapCrestMath.LipShaped): a storm's caps
+                // left little behind them as they passed. x lays torn foam down the crest's back (behind it
+                // only), from the onset to y of it, where the wind field stands z under the tear: fresh at the
+                // crest, as old as the residual's walk by the trough, so the sheet's age tear breaks it into
+                // fragments. A storm's only (the sea's share). x 0 skips it, bit-exact.
+                [branch] if (_CapTrail.x > 0.0)
+                {
+                    float trailThr = thr - _CapTrail.z;
+                    float trail = smoothstep(trailThr - soft, trailThr + soft, fine)
+                                * smoothstep(onset * _CapTrail.y * 0.5, max(onset * _CapTrail.y, 1e-3), hn)
+                                * behind * (1.0 - body) * sea * saturate(_CapTrail.x) * on;
+                    if (trail > cover)
+                    {
+                        cover = trail;
+                        age01 = saturate(lerp(_CapTear.w * 2.0, _CapLipShape.z + _CapLipShape.w,
+                                              saturate(hn / max(onset, 1e-3))));
+                    }
                 }
             }
 
