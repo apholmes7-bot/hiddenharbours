@@ -208,6 +208,17 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(SprayEmitter.MaxPuffPixels, SprayEmitter.PuffPixels(100f));
         }
 
+        // [motes] ---- dust motes stay over land -------------------------------------------------------------------
+
+        [Test]
+        public void DustMotes_ShowOverDryGround_NotOverWater()
+        {
+            Assert.IsTrue(DustMotes.ShowsOver(0f), "the waterline is dry");
+            Assert.IsTrue(DustMotes.ShowsOver(-2f), "land");
+            Assert.IsFalse(DustMotes.ShowsOver(0.01f), "the sea");
+            Assert.IsFalse(DustMotes.ShowsOver(float.PositiveInfinity), "no terrain is open water");
+        }
+
         // [end]
     }
 }
