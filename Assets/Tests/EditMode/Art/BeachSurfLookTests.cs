@@ -148,12 +148,68 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
             string src = Src();
             StringAssert.Contains("float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));", src);
-            StringAssert.Contains("* (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));", src);
+            // The travelling lip measures both its cover and openings from the same position within the step.
+            StringAssert.Contains("* (1.0 - smoothstep(0.0, lipWidth, abs(lipAgeM - throwM)));", src);
             int tear = IndexOf(src, "surfLipTear = smoothstep(thr - soft, thr + soft,");
             int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
             Assert.Less(tear, evening, "the tear reads the churn before it is evened");
             StringAssert.Contains("if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);", src);
             StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
+        }
+
+        [Test]
+        public void LipTravel_ResolvesShorewardMotionWithinOneCrestTime()
+        {
+            // On a 1 in 4 slope these points share ageM = 0. Local speed scales with sqrt(depth).
+            // After one metre of travel at the outer speed, the second point takes the first's tone.
+            var travel = new Vector4(1f, 0.5f, 1f, 1f);
+            float Lip(float d, float ahead) => WaterSurface.ShoreSurfLipAgeM(ahead * Mathf.Sqrt(d), 0.25f,
+                d, d, 1f, 0.25f, 0f, 2f, 1f, 1f, travel);
+            Assert.AreEqual(0.25f, Lip(0.875f, 0.75f), 1e-6f);
+            Assert.AreEqual(1.25f, Lip(0.625f, 0.75f), 1e-6f, "shoreward point still ahead of the lip");
+            Assert.AreEqual(0.25f, Lip(0.625f, -0.25f), 1e-6f);
+            Assert.AreEqual(-0.75f, Lip(0.875f, -0.25f), 1e-6f, "the outer point is now in the tail");
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipBehind01(Lip(0.625f, 0.75f), 0.25f, 1f), 1e-6f);
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipBehind01(Lip(0.625f, -0.25f), 0.25f, 1f), 1e-6f);
+            string src = Src();
+            StringAssert.Contains("_SurfLipTravel     (\"Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share\", Vector) = (0, 0, 1, 0)", src);
+            StringAssert.Contains("float lipAgeM = anatomyAge;", src);
+            StringAssert.Contains("if (_SurfLipTravel.x > 0.0 && depth > 0.0 && boreBeat > 0.001 && surfLook > 0.0)", src);
+            StringAssert.Contains("float withinM = (outerM - surfGateDepth) / slopeM - ageM;", src);
+            StringAssert.Contains("float distanceM = anatomyAge * speedRatio + offsetM - throwM;", src);
+            StringAssert.Contains("lipAgeM = lerp(anatomyAge, throwM + distanceM * max(_SurfLipTravel.z, 0.05), lipTravel);", src);
+        }
+
+        [Test]
+        public void LipTravel_LeavesDryGroundAndSteadySurfAlone_AndBoundsTheProjection()
+        {
+            float Read(float share, float depth, float beat, float slope, float age) =>
+                WaterSurface.ShoreSurfLipAgeM(0.25f, 0.5f, depth, 0.25f, 1f, slope, age, 2f,
+                                               beat, 1f, new Vector4(share, 0.5f, 0.5f, 0.5f));
+            Assert.AreEqual(0.25f, Read(0f, 0.25f, 1f, 0.25f, 0f));
+            Assert.AreEqual(0.25f, Read(1f, 0f, 1f, 0.25f, 0f));
+            Assert.AreEqual(0.25f, Read(1f, 0.25f, 0f, 0.25f, 0f));
+            Assert.AreEqual(0.25f, Read(1f, 0.25f, 1f, 0.125f, 0f), "projection misses the march by more than one step");
+            Assert.AreEqual(0.625f, Read(1f, 0.25f, 1f, 0.25f, 0f), 1e-6f, "half agreement at a metre beyond the step");
+            Assert.AreEqual(0.375f, Read(1f, 0.25f, 1f, 0.25f, 2f), 1e-6f, "half share after one step");
+        }
+
+        [Test]
+        public void LipTravel_CarriesOnlyAcrossTheReset_AtTheOrdinaryCap()
+        {
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(0f, -1f, 0f, 0.3f));
+            Assert.AreEqual(0.8f, WaterSurface.ShoreSurfLipCarry01(0.8f, -1f, 0f, 0.3f));
+            Assert.AreEqual(0.4f, WaterSurface.ShoreSurfLipCarry01(0.8f, -1f, 0.15f, 0.3f), 1e-6f);
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(1f, -1f, 0.3f, 0.3f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(1f, 0f, 0.1f, 0.3f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(1f, -1f, 0f, 0f));
+            string src = Src();
+            int carry = IndexOf(src, "bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001");
+            int limit = IndexOf(src, "&& surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;");
+            int fade = IndexOf(src, "surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));");
+            int cap = IndexOf(src, "surfFresh = 0.0;");
+            int draw = IndexOf(src, "|| (lipOnly && surfLip > 0.001))");
+            Assert.That(carry < limit && limit < fade && fade < cap && cap < draw);
         }
 
         [Test]
@@ -227,7 +283,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string src = Src();
             StringAssert.Contains("_SurfShoreOpen     (\"Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag\", Vector) = (0, 0, 0, 0)", src);
             StringAssert.Contains("_SurfShoreResidue  (\"Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w unused\", Vector) = (0, 0, 0, 0)", src);
-            StringAssert.Contains("surfLipBehind = saturate((throwM + lipWidth - anatomyAge) / (2.0 * lipWidth));", src);
+            StringAssert.Contains("surfLipBehind = saturate((throwM + lipWidth - lipAgeM) / (2.0 * lipWidth));", src,
+                "the openings follow the travelling lip through the step");
             int open = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
             int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
             Assert.Less(open, evening, "the openings read the churn before it is evened");
@@ -297,6 +354,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);
             StringAssert.Contains("\n    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n", mat,
                 "keep the incoming lip full width and let the water show through its back");
+            StringAssert.Contains("\n    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n", mat,
+                "start whitening offshore and keep the lip full as it crosses the shallows");
             StringAssert.Contains("\n    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n", mat);
         }
     }

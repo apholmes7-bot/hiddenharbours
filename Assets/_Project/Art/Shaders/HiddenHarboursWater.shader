@@ -524,6 +524,7 @@ Shader "HiddenHarbours/Water"
         // Keep the lip's full reach. On its opening field the cut for white rises towards the back.
         // Below white use the shore edge tone for z, then the thinner w tone. Requires the shore openings.
         _SurfLipTones      ("Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover", Vector) = (0, 0, 0, 0)
+        _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
         // fresh to x here as it ages (0 = no openings, bit-exact), and its colour walks in y flat tones (0 = the smooth
@@ -2036,6 +2037,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfShoreLip;
                 float4 _SurfShoreOpen, _SurfShoreResidue;
                 float4 _SurfLipTones;
+                float4 _SurfLipTravel;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -6679,7 +6681,7 @@ Shader "HiddenHarbours/Water"
                 float surfLipBehind = 0.0, surfLipOpen = 1.0, surfSheetOpen = 1.0;
                 // The opening field itself (0.5 where it was never read), for the residue's own openings.
                 float surfOpenField = 0.5;
-                float surfLipTrail = 0.0;
+                float surfLipTrail = 0.0, lipTravel = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -7056,10 +7058,32 @@ Shader "HiddenHarbours/Water"
                             // weight): the share is taken only where the look is worn OFF the beach (the bars and
                             // ledges whose slabs it cured), so beside a beach the lip keeps its whole width.
                             float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));
+                            // Resolve the last fraction of a march step for the drawn lip only. On a plane
+                            // the distance in from the outer contour increases even where ageM stands still.
+                            // Use the speed there across the step so shallower pixels cannot whiten first.
+                            // Twin: WaterSurface.ShoreSurfLipAgeM. Barrel and pocket keep anatomyAge.
+                            float lipAgeM = anatomyAge;
+                            if (_SurfLipTravel.x > 0.0 && depth > 0.0 && boreBeat > 0.001 && surfLook > 0.0)
+                            {
+                                float outerM = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                float stepM = max(_BreakerParams.x, 0.05);
+                                float slopeM = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
+                                float withinM = (outerM - surfGateDepth) / slopeM - ageM;
+                                // Keep more of the local dwell time in the shallows. A bank can project
+                                // past the step, where the estimate no longer agrees with the march.
+                                float inner = lerp(1.0, saturate(_SurfLipTravel.w), saturate(ageM / stepM));
+                                float resolvedM = clamp(withinM, 0.0, stepM);
+                                float agreement = saturate(1.0 - abs(withinM - resolvedM) / stepM);
+                                float speedRatio = sqrt(max(outerM, 0.02) / max(surfEvalDepth, 0.02));
+                                float offsetM = resolvedM - saturate(_SurfLipTravel.y) * stepM;
+                                float distanceM = anatomyAge * speedRatio + offsetM - throwM;
+                                lipTravel = saturate(_SurfLipTravel.x) * boreBeat * surfLook * inner * agreement;
+                                lipAgeM = lerp(anatomyAge, throwM + distanceM * max(_SurfLipTravel.z, 0.05), lipTravel);
+                            }
                             surfLip = surfBreaking * surfPlunge
-                                    * (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));
+                                    * (1.0 - smoothstep(0.0, lipWidth, abs(lipAgeM - throwM)));
                             // Where in the lip this pixel stands: 0 at its leading (shoreward) edge, 1 at its back.
-                            surfLipBehind = saturate((throwM + lipWidth - anatomyAge) / (2.0 * lipWidth));
+                            surfLipBehind = saturate((throwM + lipWidth - lipAgeM) / (2.0 * lipWidth));
                             // A whole march step can share the same crest time. Estimate the distance back from
                             // its shoreward edge on the local slope. The last step ends at the waterline.
                             // Twin: WaterSurface.ShoreSurfLipTrail01. No change to the gate or either clock.
@@ -8373,7 +8397,18 @@ Shader "HiddenHarbours/Water"
                 //
                 // Glass stays sacred: _BreakerOuter.w is 0 on a dead-calm sea, so surfCover is 0 and this
                 // is one compare and out — no taps, no cost, no surf.
-                if (surfCover > 0.001 || surfBarrel > 0.001)
+                // The old sheet resets across a whole tap at the crest. Let its passing lip finish
+                // over the sheet build interval, at the ordinary cap. Never hold it up for the entire
+                // sweep delay, which painted a second solid band across shallow bars.
+                // Twin: WaterSurface.ShoreSurfLipCarry01. leftFoamAgeS is seconds since this crest.
+                bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001
+                            && surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;
+                if (lipOnly)
+                {
+                    surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));
+                    surfFresh = 0.0;
+                }
+                if (surfCover > 0.001 || surfBarrel > 0.001 || (lipOnly && surfLip > 0.001))
                 {
                     float strength = saturate(_SurfStrength);
 

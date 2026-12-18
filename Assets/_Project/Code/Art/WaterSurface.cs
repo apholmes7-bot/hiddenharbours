@@ -2992,8 +2992,8 @@ namespace HiddenHarbours.Art
         /// <summary>(the blind verdict of 12-17: round soft holes, an even veil behind) Where in the lip a pixel stands —
         /// the shader's <c>surfLipBehind</c>: 0 at the leading (shoreward) edge of the band centred
         /// <paramref name="throwM"/> past the break line, 1 at its back edge.</summary>
-        public static float ShoreSurfLipBehind01(float anatomyAge, float throwM, float lipWidth)
-            => Mathf.Clamp01((throwM + lipWidth - anatomyAge) / (2f * lipWidth));
+        public static float ShoreSurfLipBehind01(float lipAgeM, float throwM, float lipWidth)
+            => Mathf.Clamp01((throwM + lipWidth - lipAgeM) / (2f * lipWidth));
 
         /// <summary>The shore surf's opening field — the shader's <c>openField</c>: the churn as read, ragged by the
         /// finer second read at <paramref name="rag"/>.</summary>
@@ -3011,6 +3011,30 @@ namespace HiddenHarbours.Art
                 ? Mathf.Lerp(Mathf.Clamp01(front), Mathf.Clamp01(back), behind01)
                 : Mathf.Lerp(Mathf.Clamp01(front), Mathf.Max(Mathf.Clamp01(oldest), Mathf.Clamp01(front)),
                              1f - Mathf.Clamp01(agedShare));
+
+        /// <summary>Resolve the lip's position within a march step at the outer contour's speed.
+        /// The caller supplies the floored ground slope and the shore look share. Water only.</summary>
+        public static float ShoreSurfLipAgeM(float anatomyAge, float throwM, float depth, float gateDepth,
+                                             float outerM, float slope, float ageM, float stepMetres,
+                                             float beat, float look, Vector4 travel)
+        {
+            if (travel.x <= 0f || depth <= 0f || beat <= 0.001f || look <= 0f) return anatomyAge;
+            float stepM = Mathf.Max(stepMetres, 0.05f);
+            float withinM = (outerM - gateDepth) / Mathf.Max(slope, 1e-3f) - ageM;
+            float inner = Mathf.Lerp(1f, Mathf.Clamp01(travel.w), Mathf.Clamp01(ageM / stepM));
+            float resolvedM = Mathf.Clamp(withinM, 0f, stepM);
+            float agreement = Mathf.Clamp01(1f - Mathf.Abs(withinM - resolvedM) / stepM);
+            float speedRatio = Mathf.Sqrt(Mathf.Max(outerM, 0.02f) / Mathf.Max(depth, 0.02f));
+            float offsetM = resolvedM - Mathf.Clamp01(travel.y) * stepM;
+            float distanceM = anatomyAge * speedRatio + offsetM - throwM;
+            return Mathf.Lerp(anatomyAge, throwM + distanceM * Mathf.Max(travel.z, 0.05f),
+                              Mathf.Clamp01(travel.x) * beat * look * inner * agreement);
+        }
+
+        /// <summary>Share carried while the cover and barrel are absent at a crest reset.</summary>
+        public static float ShoreSurfLipCarry01(float travelShare, float frontAge, float crestAge, float buildSeconds)
+            => travelShare > 0f && frontAge < 0f && crestAge < buildSeconds
+                ? travelShare * (1f - HlslSmoothStep(0f, buildSeconds, crestAge)) : 0f;
 
         /// <summary>Distance behind the shoreward edge in march steps, bounded by the still waterline
         /// and scaled by the passing lip. At the lip centre a full step keeps the distance,
