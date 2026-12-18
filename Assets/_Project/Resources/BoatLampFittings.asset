@@ -643,6 +643,9 @@ MonoBehaviour:
   - HullId: hullmesh.coast_guard_lifeboat_iso
     Row: 6
     BracketMetres: {x: 0, y: -0.109999895, z: 0.00000047683716}
+  - HullId: hullmesh.dory_iso
+    Row: 0
+    BracketMetres: {x: 0, y: 0, z: -0.26999992}
   - HullId: hullmesh.lobster_boat_iso
     Row: 5
     BracketMetres: {x: -0.12, y: 0, z: -0.09500003}

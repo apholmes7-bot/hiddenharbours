@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.dory_iso
   SourceSidecar: docs/art/rigs/gameplay/doryIsoRig.dory_iso.walk.json
   SourceRig: docs/art/rigs/doryIsoRig.js
-  DerivedFromRigSha256: 05b812370522fba7de74d5a614f2f587cade79045ed1b36bc9bbc74be75bbed8
+  DerivedFromRigSha256: bd05090c260632ddd70e3269c8aacb4e10563ed793e26eadbbb02747e6b73b49
   LoaMeters: 4.5
   Areas:
   - Id: floor
