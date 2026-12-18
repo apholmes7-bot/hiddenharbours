@@ -526,6 +526,8 @@ Shader "HiddenHarbours/Water"
         // Keep the lip's full reach. On its opening field the cut for white rises towards the back.
         // Below white use the shore edge tone for z, then the thinner w tone. Requires the shore openings.
         _SurfLipTones      ("Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover", Vector) = (0, 0, 0, 0)
+        // The lip projected onto flooded sand shares a crest along the whole normal. Drain it in patches.
+        _SurfLipDrain      ("Flooded sand lip: x opening cut (0 = off), y age gain, z inland gain, w edge cover", Vector) = (0, 0, 0, 0)
         // All zero keeps the existing lip and residue. z draws from the local deposit up to one broad
         // freshness footprint seaward. With z enabled, w limits double coverage at this join.
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
@@ -2046,6 +2048,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfShoreLip;
                 float4 _SurfShoreOpen, _SurfShoreResidue;
                 float4 _SurfLipTones;
+                float4 _SurfLipDrain;
                 float4 _SurfLipTravel;
                 float4 _SurfJoin;
                 float4 _SurfBank;
@@ -8692,6 +8695,26 @@ Shader "HiddenHarbours/Water"
                                       : surfOpenField >= whiteCut - saturate(_SurfLipTones.z) ? edgeTone
                                       : min(edgeTone, saturate(_SurfLipTones.w));
                         lip = min(lip, strength * lerp(1.0, lipTone, shoreSurf));
+                    }
+                    // The projected lip misses the water's trail cut. As the crest passes, its signed
+                    // distance falls and surfLipBehind rises even before the swept sheet clock resets.
+                    // Carry the cut across the still line only as the last lip fades after a reset.
+                    // Twins: WaterSurface.ShoreSurfLipRelease01 and ShoreSurfSandLip01.
+                    if (_SurfLipDrain.x > 0.0 && lip > 0.0 && shoreSurf > 0.0 && _SurfBeatStrength > 0.001
+                        && _WashDrainPatches.z > 0.0 && (depth <= 0.0 || (lipOnly && surfShoreX < _SurfJoin.x
+                            && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfShoreAge.x > 0.0)))
+                    {
+                        float release = depth <= 0.0 ? 1.0 : smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS)
+                                      * (1.0 - smoothstep(0.0, _SurfJoin.x, surfShoreX));
+                        float drainSample = depth <= 0.0 ? WashDrainField(worldXY, t) : drainField;
+                        float cut = _SurfLipDrain.x + max(_SurfLipDrain.y, 0.0) * surfLipBehind
+                                  + max(_SurfLipDrain.z, 0.0) * washBeach;
+                        float edge = saturate(_SurfLipDrain.w);
+                        float sandTone = release < 1.0 && drainSample >= release ? 1.0
+                                       : drainSample < release * cut ? 0.0
+                                       : drainSample < release * (cut + saturate(_SurfLipTones.z))
+                                       ? min(edge, saturate(_SurfLipTones.w)) : edge;
+                        lip = min(lip, strength * sandTone);
                     }
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);

@@ -3072,6 +3072,27 @@ namespace HiddenHarbours.Art
                               Mathf.Clamp01(travel.x) * beat * look * inner * agreement);
         }
 
+        /// <summary>On the water side only drain the lip carried across a reset within the shore join.</summary>
+        public static float ShoreSurfLipRelease01(float depth, bool lipOnly, float shoreX, float reach,
+                                                  float age, float build)
+            => depth <= 0f ? 1f : lipOnly && shoreX < reach && build > 0f
+                ? HlslSmoothStep(0f, build, age) * (1f - HlslSmoothStep(0f, reach, shoreX)) : 0f;
+
+        /// <summary>Cap the projected lip on flooded sand with the drainage field. The caller supplies
+        /// the lip after its opening and tone cuts, on a beating shore with drain patches enabled.</summary>
+        public static float ShoreSurfSandLip01(float lip, float strength, float field, float behind, float beach,
+                                               Vector4 drain, Vector4 tones, float release)
+        {
+            if (drain.x <= 0f || lip <= 0f) return lip;
+            float cut = drain.x + Mathf.Max(drain.y, 0f) * behind + Mathf.Max(drain.z, 0f) * beach;
+            float edge = Mathf.Clamp01(drain.w);
+            float sandTone = release < 1f && field >= release ? 1f
+                           : field < release * cut ? 0f
+                           : field < release * (cut + Mathf.Clamp01(tones.z))
+                           ? Mathf.Min(edge, Mathf.Clamp01(tones.w)) : edge;
+            return Mathf.Min(lip, strength * sandTone);
+        }
+
         /// <summary>Join the approaching lip to its sand position at the still waterline.</summary>
         public static float ShoreSurfLipJoinM(float lipAge, float anatomyAge, float throwM, float shoreX,
                                                float shore, float reach)

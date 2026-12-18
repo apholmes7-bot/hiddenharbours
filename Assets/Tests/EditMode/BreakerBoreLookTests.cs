@@ -666,6 +666,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 block.SetVector("_SurfShoreOpen", Vector4.zero);
                 block.SetVector("_SurfLipTones", Vector4.zero);
+                block.SetVector("_SurfLipDrain", Vector4.zero);
                 block.SetVector("_SurfLipTravel", Vector4.zero);
                 block.SetVector("_SurfJoin", Vector4.zero);
                 block.SetVector("_SurfBank", Vector4.zero);

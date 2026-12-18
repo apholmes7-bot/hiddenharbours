@@ -588,6 +588,48 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(cap < sheet && sheet < recap && recap < draw, "the sheet must respect the same cap as the plain line");
         }
 
+        [Test]
+        public void SandLip_OnlyReleasesTheLastCarryOnTheWaterSide()
+        {
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipRelease01(0f, false, 0f, 0f, 0f, 0f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.01f, false, 0.1f, 0.75f, 0.2f, 0.3f),
+                "the incoming breaker over water keeps its full lip");
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.75f, 0.75f, 0.2f, 0.3f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.2f, 0.75f, 0f, 0.3f));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.375f, 0.75f, 0.15f, 0.3f), 1e-6f);
+        }
+
+        [Test]
+        public void SandLip_DrainsByHardStepsWithoutRestoringWhiteOrFillingTears()
+        {
+            var drain = new Vector4(0.07f, 0.76f, 0.18f, 0.52f);
+            var tones = new Vector4(0.27f, 1f, 0.14f, 0.27f);
+            Assert.AreEqual(0.93f, WaterSurface.ShoreSurfSandLip01(0.93f, 1f, 0f, 1f, 1f, Vector4.zero, tones, 1f));
+            Assert.AreEqual(0.93f, WaterSurface.ShoreSurfSandLip01(0.93f, 1f, 0f, 1f, 1f, drain, tones, 0f));
+            Assert.AreEqual(0.52f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.5f, 0.25f, 0f, drain, tones, 1f));
+            Assert.AreEqual(0.27f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.5f, 0.5f, 0f, drain, tones, 1f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.5f, 0.75f, 0f, drain, tones, 1f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.5f, 0.5f, 0.5f, drain, tones, 1f));
+            Assert.AreEqual(0.52f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 1f, 0.5f, 0f, drain, tones, 1f));
+            Assert.AreEqual(0.1f, WaterSurface.ShoreSurfSandLip01(0.1f, 1f, 1f, 0.5f, 0f, drain, tones, 1f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfSandLip01(0f, 1f, 1f, 0f, 0f, drain, tones, 1f));
+        }
+
+        [Test]
+        public void SandLip_UsesTheDrainFieldAfterTheLipTonesAndBeforeColour()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfLipDrain      (\"Flooded sand lip: x opening cut (0 = off), y age gain, z inland gain, w edge cover\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _SurfLipDrain;", src);
+            int tone = IndexOf(src, "lip = min(lip, strength * lerp(1.0, lipTone, shoreSurf));");
+            int gate = IndexOf(src, "if (_SurfLipDrain.x > 0.0 && lip > 0.0 && shoreSurf > 0.0 && _SurfBeatStrength > 0.001");
+            int carry = IndexOf(src, "depth <= 0.0 || (lipOnly && surfShoreX < _SurfJoin.x");
+            int field = IndexOf(src, "float drainSample = depth <= 0.0 ? WashDrainField(worldXY, t) : drainField;");
+            int cap = IndexOf(src, "lip = min(lip, strength * sandTone);");
+            int draw = IndexOf(src, "col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);");
+            Assert.That(tone < gate && gate < carry && carry < field && field < cap && cap < draw);
+        }
+
         // ---- what the base sea ships -------------------------------------------------------------------------
 
         [Test]
@@ -611,6 +653,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n", mat,
                 "narrowed off the beach only and untorn by the old round tear: the arrival keeps its weight (the 12-17 verdict)");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);
+            StringAssert.Contains("\n    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}\n", mat,
+                "break the projected sand lip into fading patches below the brightness of the incoming crest");
             StringAssert.Contains("\n    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n", mat,
                 "keep the incoming lip full width and let the water show through its back");
             StringAssert.Contains("\n    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n", mat,

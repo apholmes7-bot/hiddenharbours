@@ -26,7 +26,9 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "2a9838130dd40d182bc53789743671c9fadd73b1680dd524114fab76c886e110";
+        const string BaseWaterHash = "cedfc62aed3f4c859b71452558eadb6b4ba1631ddb9b925ae982fb2b70220dbc";
+        // Re-approved at the flooded sand lip (feat/beach-surf, 12-18). The projected lip and its last carry
+        // at the still line drain in patches. _SurfLipDrain at its default (0, 0, 0, 0) keeps the older arithmetic.
         // Re-approved at the finer beach drain (feat/beach-surf, 12-18). _WashDrainDetail splits the
         // sample grids for smaller gaps in the wash and sand foam. Its default (0, 0, 0, 0) keeps the older arithmetic.
         // Re-approved at the beach drain (feat/beach-surf, 12-18). _WashDrainPatches groups the frozen sand
@@ -325,7 +327,8 @@ namespace HiddenHarbours.Tests.EditMode
                     // _SurfBank tapers the lip and opens the foam left on shallow banks. _WashBend trims the wash stroke on tight bends.
                     // _WashDrainPatches groups the sand cuts and the old wash without changing the lip.
                     // _WashDrainDetail splits the two drain samples across scales without narrowing the deposit rim.
-                    // Exactly those thirteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    // _SurfLipDrain breaks the projected white cord on flooded sand as the crest passes.
+                    // Exactly those fourteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
@@ -334,6 +337,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n",
                                  "    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n",
                                  "    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n",
+                                 "    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}\n",
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
@@ -554,7 +558,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // ShoreDrainCut and ShoreDrainRimDepth for the sand remnants and the offshore wash.
                 // The _WashDrainPatches default keeps the older arithmetic.
                 // _WashDrainDetail changes only shader sampling. The twins still take the field as given.
-                Is.EqualTo("3c2507f5b67770eb3a3530ab35f8e229bbde255c1e5d5fd245225f05a567493c"));
+                // The flooded sand lip adds ShoreSurfLipRelease01 and ShoreSurfSandLip01 for the last carry
+                // and the projected lip's tone cap. The _SurfLipDrain default keeps the older arithmetic.
+                Is.EqualTo("645dc53d3ec42131c107d0a2bb8a99433f7cb3c1d43ab858279071179a9213bd"));
         }
 
         static void RequireGpu()
