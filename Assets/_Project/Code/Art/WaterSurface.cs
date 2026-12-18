@@ -3137,12 +3137,38 @@ namespace HiddenHarbours.Art
         public static float ShoreResidueJoinCover(float cover, float field, float weight, float localShare)
             => cover * (1f + Mathf.Clamp01(localShare) * field * weight);
 
+        /// <summary>Share remaining in the newest freshness interval of the local wash tent.</summary>
+        public static float ShoreDepositShare01(float localFresh, float tones)
+            => Mathf.Clamp01(1f - (1f - Mathf.Clamp01(localFresh)) * Mathf.Max(tones, 1f));
+
+        /// <summary>Patch threshold on the travelling lip. The caller supplies the first step's shore share.</summary>
+        public static float ShoreOverlapCut01(float behind, float shoreX, float stepMetres, float step, float bore, Vector4 overlap)
+        {
+            if (overlap.x <= 0f || step <= 0f) return 0f;
+            float trail = HlslSmoothStep(overlap.y, Mathf.Max(overlap.z, overlap.y + 1e-3f), behind);
+            float water = HlslSmoothStep(0f, Mathf.Max(stepMetres, 0.05f), shoreX);
+            return Mathf.Clamp01(overlap.x * step * trail * bore * water);
+        }
+
+        /// <summary>Keep the thin lip tone until the deposit can carry the newest colour on its own.</summary>
+        public static float ShoreOverlapLip(float lip, float strength, float thin, float field, float cut,
+                                            float cover, float ceiling, float edgeCut, float deposited)
+        {
+            if (cover < Mathf.Clamp01(ceiling) * Mathf.Clamp01(edgeCut) || field >= cut * deposited) return lip;
+            return Mathf.Min(lip, strength * (deposited >= 0.5f ? 0f : Mathf.Clamp01(thin))); // Fixed midpoint of the freshness share, set by rounding to the nearest tone.
+        }
+
+        public static float ShoreOverlapFreshness(float varied, float broad, float local, float gain, float step, float tones)
+            => gain > 0f && step > 0f ? varied + Mathf.Max(local - broad, 0f) * gain * step * ShoreDepositShare01(local, tones) : varied;
+
         /// <summary>Freshness before the residue's hard colour cuts, in breaking water only.</summary>
-        public static float ShoreResidueJoin01(float broad, float local, float field, float weight, Vector4 join)
+        public static float ShoreResidueJoin01(float broad, float local, float field, float weight, Vector4 join,
+                                                float recovery = 0f, float step = 0f, float tones = 1f)
         {
             if (join.y <= 0f && join.z <= 0f) return broad;
             float held = Mathf.Lerp(broad, Mathf.Max(broad, local), Mathf.Clamp01(join.z));
             float varied = held + (field - 0.5f) * Mathf.Max(join.y, 0f);
+            varied = ShoreOverlapFreshness(varied, broad, local, recovery, step, tones);
             return Mathf.Lerp(broad, Mathf.Clamp01(varied), weight);
         }
 
@@ -3219,7 +3245,7 @@ namespace HiddenHarbours.Art
                                               float tones, float even, Vector4 patches)
         {
             if (patches.z <= 0f || patches.y <= 0f) return original;
-            float deposited = Mathf.Clamp01(1f - (1f - Mathf.Clamp01(localFresh)) * Mathf.Max(tones, 1f));
+            float deposited = ShoreDepositShare01(localFresh, tones);
             float heldFresh = Mathf.Max(fresh, deposited) * breaking * Mathf.Clamp01(localFresh);
             return Mathf.Lerp(original, Mathf.Lerp(field, 0.5f, heldFresh * Mathf.Clamp01(even)), patches.y);
         }

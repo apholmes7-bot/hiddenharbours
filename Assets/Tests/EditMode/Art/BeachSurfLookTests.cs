@@ -459,6 +459,66 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void Overlap_ProtectsTheFrontStillLineAndQuietWater()
+        {
+            var overlap = new Vector4(1f, 0.25f, 0.75f, 0.5f);
+            float Cut(float behind, float x, float step, float bore) =>
+                WaterSurface.ShoreOverlapCut01(behind, x, 2f, step, bore, overlap);
+            Assert.AreEqual(0f, WaterSurface.ShoreOverlapCut01(1f, 2f, 2f, 1f, 1f, Vector4.zero));
+            Assert.AreEqual(0f, Cut(0.25f, 2f, 1f, 1f));
+            Assert.AreEqual(0f, Cut(1f, 0f, 1f, 1f));
+            Assert.AreEqual(0f, Cut(1f, 2f, 0f, 1f));
+            Assert.AreEqual(0f, Cut(1f, 2f, 1f, 0f));
+            Assert.AreEqual(0.0625f, Cut(0.5f, 1f, 0.5f, 0.5f), 1e-6f);
+            Assert.AreEqual(1f, Cut(0.75f, 2f, 1f, 1f));
+        }
+
+        [Test]
+        public void Overlap_LetsOnlyVisibleDepositsReplaceLipPatches()
+        {
+            float Lip(float cover, float field, float deposited) =>
+                WaterSurface.ShoreOverlapLip(0.8f, 1f, 0.27f, field, 0.5f, cover, 1f, 0.2f, deposited);
+            Assert.AreEqual(0.8f, Lip(0.19f, 0f, 1f));
+            Assert.AreEqual(0.8f, Lip(0.2f, 0f, 0f));
+            Assert.AreEqual(0.8f, Lip(0.2f, 0.25f, 0.5f), "a tie keeps the lip");
+            Assert.AreEqual(0.27f, Lip(0.2f, 0.1f, 0.25f));
+            Assert.AreEqual(0f, Lip(0.2f, 0.1f, 0.5f));
+            Assert.AreEqual(0f, WaterSurface.ShoreOverlapLip(0f, 1f, 0.27f, 0f, 1f, 1f, 1f, 0.2f, 0.25f));
+        }
+
+        [Test]
+        public void Overlap_RecoversOnlyLocalFreshnessLostByTheBroadRead()
+        {
+            float Recover(float broad, float local, float gain, float step) =>
+                WaterSurface.ShoreOverlapFreshness(0.5f, broad, local, gain, step, 3f);
+            Assert.AreEqual(0.5f, Recover(0f, 1f, 0f, 1f));
+            Assert.AreEqual(0.5f, Recover(0f, 1f, 1f, 0f));
+            Assert.AreEqual(0.5f, Recover(0f, 0.5f, 1f, 1f), "the older wash keeps its openings");
+            Assert.AreEqual(0.5f, Recover(1f, 0.75f, 1f, 1f));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreDepositShare01(0.75f, 3f));
+            Assert.AreEqual(0.53125f, Recover(0.25f, 0.75f, 0.5f, 0.5f));
+            var join = new Vector4(0f, 1f, 0.5f, 0f);
+            Assert.AreEqual(0.625f, WaterSurface.ShoreResidueJoin01(0.25f, 1f, 0.5f, 0.5f, join, 1f, 1f, 3f),
+                "saturate the recovered freshness before the breaking share");
+        }
+
+        [Test]
+        public void Overlap_DefaultOff_ReusesTheTentAndKeepsTheHardColourCut()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfOverlap       (\"Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _SurfOverlap;", src);
+            int gate = IndexOf(src, "if (_SurfOverlap.x > 0.0 && surfJoinStep > 0.0 && lip > 0.0 && lipTravel > 0.0");
+            int tap = IndexOf(src, "overlapCover = WashResidueCoverage(depositXY, overlapFresh);");
+            int cut = IndexOf(src, "drainField < cut * deposited");
+            int draw = IndexOf(src, "col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);");
+            int reuse = IndexOf(src, "wakeFoam = lerp(wakeFoam, overlapCover, washZone);");
+            int recover = IndexOf(src, "if (_SurfOverlap.w > 0.0 && surfJoinStep > 0.0)");
+            int tone = IndexOf(src, "floor(saturate(wakeFresh) * _SurfShoreResidue.y + 0.5)");
+            Assert.That(gate < tap && tap < cut && cut < draw && draw < reuse && reuse < recover && recover < tone);
+        }
+
+        [Test]
         public void SurfJoin_FullOverlapKeepsTheGreaterCoverage()
         {
             float capped = WaterSurface.ShoreSurfJoinLip01(1f, 0.5f, 0.5f, 0f, 1f);
@@ -643,6 +703,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "trim the wash at sharp bends while keeping straight stretches at full strength");
             StringAssert.Contains("\n    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n", mat,
                 "meet the sand lip at the still line and break up the seam with older foam while keeping the crest bright");
+            StringAssert.Contains("\n    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n", mat,
+                "interrupt the lip's straight back and close the dark channel over fresh deposits");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,
                 "give the fresh sheet a one-second window to keep the spring-low breaker visible before it drains");
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);

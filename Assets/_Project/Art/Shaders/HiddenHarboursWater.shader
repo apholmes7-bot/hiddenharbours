@@ -531,6 +531,7 @@ Shader "HiddenHarbours/Water"
         // All zero keeps the existing lip and residue. z draws from the local deposit up to one broad
         // freshness footprint seaward. With z enabled, w limits double coverage at this join.
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
+        _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
         _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
@@ -2051,6 +2052,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfLipDrain;
                 float4 _SurfLipTravel;
                 float4 _SurfJoin;
+                float4 _SurfOverlap;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float  _SurfSheetBuildSeconds;
@@ -5250,6 +5252,13 @@ Shader "HiddenHarbours/Water"
                 return saturate(cover * _WakeFoamStrength * saturate(_WashSheetOpacity));
             }
 
+            // One freshness interval below a new deposit. Halfway is the last hard colour cut.
+            // Twin: WaterSurface.ShoreDepositShare01.
+            float ShoreDepositShare01(float localFresh)
+            {
+                return saturate(1.0 - (1.0 - saturate(localFresh)) * max(_SurfShoreResidue.y, 1.0));
+            }
+
             // THE RESIDUE'S BROAD FRESHNESS (the blind verdict of 12-17, the dots): the buffer's freshness channel
             // averaged over four taps `metres` apart, so a single fresh cell lifts it by a quarter at most.
             float WashResidueFreshBroad(float2 worldXY, float metres)
@@ -6753,6 +6762,8 @@ Shader "HiddenHarbours/Water"
                 bool drainRim = false;
                 float surfLipTrail = 0.0, lipTravel = 0.0;
                 float surfJoinStep = 0.0, surfJoinLip = 0.0;
+                // Negative until the lip needs the wash's four-tap tent. Reuse it at the residue pass.
+                float overlapCover = -1.0, overlapFresh = 0.0;
                 float surfBank = 0.0, surfBankWhite = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
@@ -8716,6 +8727,25 @@ Shader "HiddenHarbours/Water"
                                        ? min(edge, saturate(_SurfLipTones.w)) : edge;
                         lip = min(lip, strength * sandTone);
                     }
+                    // Let old foam through the back of the travelling lip across the first march step.
+                    // The drain patches choose where the white ends. Keep the leading edge and sand intact.
+                    // Twins: ShoreOverlapCut01 and ShoreOverlapLip. The reach matches ShoreResidueReachM below.
+                    if (_SurfOverlap.x > 0.0 && surfJoinStep > 0.0 && lip > 0.0 && lipTravel > 0.0
+                        && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        float trail = smoothstep(_SurfOverlap.y, max(_SurfOverlap.z, _SurfOverlap.y + 1e-3), surfLipBehind);
+                        float water = smoothstep(0.0, max(_BreakerParams.x, 0.05), surfShoreX);
+                        float cut = saturate(_SurfOverlap.x * surfJoinStep * trail * surfBore * water);
+                        if (drainField < cut && _SurfShoreResidue.z > 0.0 && _SurfShoreLook > 0.0)
+                        {
+                            float reach = _SurfShoreResidue.z * saturate(_SurfJoin.z) * surfJoinStep * surfOpenField;
+                            float2 depositXY = worldXY - groundDir * (reach * saturate(_SurfShoreLook));
+                            overlapCover = WashResidueCoverage(depositXY, overlapFresh);
+                            float deposited = ShoreDepositShare01(overlapFresh);
+                            if (overlapCover >= saturate(_WakeFoamStrength) * saturate(_ShoreFoamEdgeCut) && drainField < cut * deposited)
+                                lip = min(lip, strength * (deposited >= 0.5 ? 0.0 : saturate(_SurfLipTones.w))); // Fixed midpoint of the freshness share, set by rounding to the nearest tone.
+                        }
+                    }
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);
@@ -9111,7 +9141,13 @@ Shader "HiddenHarbours/Water"
                     {
                         float reach = _SurfShoreResidue.z * saturate(_SurfJoin.z) * surfJoinStep * surfOpenField;
                         residueXY -= groundDir * (reach * saturate(_SurfShoreLook));
-                        wakeFoam = lerp(wakeFoam, WashResidueCoverage(residueXY, washFresh), washZone);
+                        if (overlapCover >= 0.0)
+                        {
+                            washFresh = overlapFresh;
+                            wakeFoam = lerp(wakeFoam, overlapCover, washZone);
+                        }
+                        else
+                            wakeFoam = lerp(wakeFoam, WashResidueCoverage(residueXY, washFresh), washZone);
                     }
                     else if (drainRim && washZone == 1.0 && _SurfShoreLook > 0.0)
                     {
@@ -9131,7 +9167,7 @@ Shader "HiddenHarbours/Water"
                     {
                         // The lip can pass before the sheet clock wraps. Keep a deposit in its
                         // newest tone through that reset, releasing it over one freshness step.
-                        float deposited = saturate(1.0 - (1.0 - saturate(washFresh)) * max(_SurfShoreResidue.y, 1.0));
+                        float deposited = ShoreDepositShare01(washFresh);
                         float heldFresh = max(surfFresh, deposited) * surfBreaking * saturate(washFresh);
                         float residueField = lerp(drainField, 0.5, heldFresh * saturate(_WashSurfEven));
                         surfOpenField = lerp(surfOpenField, residueField, saturate(_WashDrainPatches.y));
@@ -9153,6 +9189,10 @@ Shader "HiddenHarbours/Water"
                         wakeFoam *= 1.0 + saturate(_SurfJoin.z) * surfOpenField * residueLook * surfBreaking;
                         float held = lerp(wakeFresh, max(wakeFresh, washFresh), saturate(_SurfJoin.z));
                         float varied = held + (surfOpenField - 0.5) * max(_SurfJoin.y, 0.0);
+                        // Where the broad read straddles bare water, carry the deposit's own freshness
+                        // into the hard tone cut. Older patches keep draining. Twin: ShoreOverlapFreshness.
+                        if (_SurfOverlap.w > 0.0 && surfJoinStep > 0.0)
+                            varied += max(washFresh - wakeFresh, 0.0) * _SurfOverlap.w * surfJoinStep * ShoreDepositShare01(washFresh);
                         wakeFresh = lerp(wakeFresh, saturate(varied), residueLook * surfBreaking);
                     }
                     if (_SurfShoreResidue.y >= 1.0)
