@@ -65,6 +65,30 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Less(worst, 5f, "a dot dies within a few metres of the stem");
         }
 
+        [Test]
+        public void TheShoulder_TouchesTheStem_AndOpensAftIntoAWedge()
+        {
+            // The fifth review: "a faint detached dotted line"; it must touch the stem and scatter aft from there.
+            var cfg = Cfg();
+            const float halfBeam = 1.4f;
+            Assert.AreEqual(BowImpactMath.ShoulderHalfWidth(0f, halfBeam, in cfg),
+                            BowImpactMath.ShoulderOutboard(0f, 1f, halfBeam, in cfg), 1e-6f,
+                            "at the stem no spread: every dot is born against her stem");
+            Assert.AreEqual(BowImpactMath.ShoulderHalfWidth(1f, halfBeam, in cfg) + cfg.ShoulderScatterMeters,
+                            BowImpactMath.ShoulderOutboard(1f, 1f, halfBeam, in cfg), 1e-6f, "the whole spread at the end");
+            for (int i = 0; i <= 10; i++)
+            {
+                float a = i / 10f;
+                Assert.GreaterOrEqual(BowImpactMath.ShoulderOutboard(a, 0.37f, halfBeam, in cfg),
+                                      BowImpactMath.ShoulderHalfWidth(a, halfBeam, in cfg) - 1e-6f, "never inboard of her side");
+            }
+            Assert.Less(BowImpactMath.ShoulderAlong(0.5f, in cfg), 0.5f, "piled toward the stem");
+            Assert.AreEqual(0f, BowImpactMath.ShoulderAlong(0f, in cfg), 1e-6f);
+            Assert.AreEqual(1f, BowImpactMath.ShoulderAlong(1f, in cfg), 1e-6f);
+            cfg.ShoulderStemBias = 0f;
+            Assert.AreEqual(0.5f, BowImpactMath.ShoulderAlong(0.5f, in cfg), 1e-6f, "a bias under 1 is the even draw");
+        }
+
         // ==== property 1: the SEA drives it, not the speed alone ======================================
 
         [Test]

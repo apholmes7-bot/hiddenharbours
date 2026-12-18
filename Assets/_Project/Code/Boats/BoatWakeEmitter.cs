@@ -1836,11 +1836,13 @@ namespace HiddenHarbours.Boats
                     uint dice = _shoulderDraw * 0x9E3779B1u + 0x5BD1E995u;
                     float side = (_shoulderDraw & 1u) == 0u ? 1f : -1f;
                     _shoulderDraw++;
-                    float u = WakeParticleSystem.Hash01(dice);
-                    float jitter = WakeParticleSystem.Hash01(dice * 40503u + 11u) * 2f - 1f;
-                    Vector2 at = cutwater - fwd * (u * Mathf.Max(0f, cfg.ShoulderLengthMeters))
-                               + across * side * (BowImpactMath.ShoulderHalfWidth(u, halfBeam, in cfg)
-                                                  + jitter * Mathf.Max(0f, cfg.ShoulderScatterMeters));
+                    // Piled toward the stem and spread outboard from her side, opening aft: a wedge that touches
+                    // her stem at the waterline (the fifth review: "a faint detached dotted line").
+                    float u = BowImpactMath.ShoulderAlong(WakeParticleSystem.Hash01(dice), in cfg);
+                    float spread = WakeParticleSystem.Hash01(dice * 40503u + 11u);
+                    Vector2 at = cutwater + fwd * (Mathf.Max(0f, cfg.ShoulderLeadMeters)
+                                                   - u * Mathf.Max(0f, cfg.ShoulderLengthMeters))
+                               + across * side * BowImpactMath.ShoulderOutboard(u, spread, halfBeam, in cfg);
                     Vector2 v = fwd * (speed * Mathf.Clamp01(cfg.ShoulderCarry))
                               + across * side * Mathf.Max(0f, cfg.ShoulderSpreadSpeed);
                     _shoulderSys.EmitAt(at, v, in dcfg, 1f, 1f, onset);

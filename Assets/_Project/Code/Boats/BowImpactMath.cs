@@ -175,6 +175,26 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
+        /// Where along the shoulder a dot is born (0 = the cutwater, 1 = the end of the shoulder) from a uniform
+        /// draw <paramref name="u01"/>, piled toward the stem by <see cref="BowImpactConfig.ShoulderStemBias"/>
+        /// (<c>u^bias</c>): the foam is thickest where she cuts the water and thins aft, a wedge rather than an
+        /// even line. A bias of 1 or less is the even draw. Pure + static.
+        /// </summary>
+        public static float ShoulderAlong(float u01, in BowImpactConfig cfg)
+            => Mathf.Pow(Mathf.Clamp01(u01), Mathf.Max(1f, cfg.ShoulderStemBias));
+
+        /// <summary>
+        /// How far outboard of the centreline a shoulder dot is born: on her side at the waterline
+        /// (<see cref="ShoulderHalfWidth"/>) and out from it by <paramref name="out01"/> of
+        /// <see cref="BowImpactConfig.ShoulderScatterMeters"/>, a spread that opens from nothing at the stem to
+        /// its whole width at the end of the shoulder. Never inboard of her side, so the wedge touches the stem
+        /// and widens aft. Pure + static.
+        /// </summary>
+        public static float ShoulderOutboard(float along01, float out01, float halfBeamMeters, in BowImpactConfig cfg)
+            => ShoulderHalfWidth(along01, halfBeamMeters, in cfg)
+               + Mathf.Clamp01(out01) * Mathf.Max(0f, cfg.ShoulderScatterMeters) * Mathf.Sqrt(Mathf.Clamp01(along01));
+
+        /// <summary>
         /// A droplet's birth diameter (m) from a uniform draw, biased SMALL:
         /// <c>size = min + (max âˆ’ min) Â· u^bias</c>. With <see cref="BowImpactConfig.SizeBias"/> &gt; 1
         /// most of the throw is fine spray and the big readable gouts are rare â€” a splash, rather than a
@@ -334,8 +354,15 @@ namespace HiddenHarbours.Boats
         public float ShoulderStemHalfWidthMeters;
         [Tooltip("Share of her half-beam the shoulder flares out to at its aft end: her waterline's own half-width that far aft of the stem, so the dots are born against her side.")]
         public float ShoulderBeamShare;
-        [Tooltip("Random spread of each dot in and out from that line, metres either side: what makes it broken.")]
+        [Tooltip("How far out from her side the dots spread, metres, at the end of the shoulder; nothing at the " +
+                 "stem, so the foam touches her stem and opens aft into a broken wedge.")]
         public float ShoulderScatterMeters;
+        [Tooltip("How hard the dots pile toward the stem (the along-draw is raised to this power; 1 = even): the " +
+                 "wedge is thickest at her cutwater and thins aft.")]
+        public float ShoulderStemBias;
+        [Tooltip("How far forward of the bow-spray anchor the shoulder starts, metres: that anchor sits a little " +
+                 "aft of the drawn stem foot on some hulls, and the shoulder must start at the stem.")]
+        public float ShoulderLeadMeters;
         [Tooltip("Size of a dot, metres (whole art pixels on the 32 px/m grid).")]
         public float ShoulderDotMeters;
         [Tooltip("Seconds a dot lives: short, so it stays beside the stem.")]
@@ -383,15 +410,18 @@ namespace HiddenHarbours.Boats
 
             // The 12-17 fourth review: "a short broken foam shoulder running a little way aft along both
             // sides at the waterline". Bracketed in the review; see BowImpactMathTests for the arithmetic.
-            ShoulderPerSecond           = 120f,
+            // The fifth review: it must TOUCH the stem at the waterline and scatter aft from there, a wedge.
+            ShoulderPerSecond           = 300f,
             ShoulderOnsetSpeed          = 2.2f,
             ShoulderFullSpeed           = 4f,
             ShoulderLengthMeters        = 1.6f,
-            ShoulderStemHalfWidthMeters = 0.08f,
-            ShoulderBeamShare           = 0.42f,
-            ShoulderScatterMeters       = 0.1f,
+            ShoulderStemHalfWidthMeters = 0.03f,
+            ShoulderBeamShare           = 0.3f,
+            ShoulderScatterMeters       = 0.25f,
+            ShoulderStemBias            = 2f,
+            ShoulderLeadMeters          = 0.2f,
             ShoulderDotMeters           = 0.12f,
-            ShoulderLifetime            = 0.45f,
+            ShoulderLifetime            = 0.5f,
             ShoulderCarry               = 0.8f,
             ShoulderSpreadSpeed         = 0.5f,
             ShoulderVelocityRetention   = 0.3f,
