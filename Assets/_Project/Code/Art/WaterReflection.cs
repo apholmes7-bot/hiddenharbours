@@ -236,6 +236,15 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the shader's GLINTS THAT RIDE (<c>_SpecRide</c>): the point the specular sparkles' tilt noise
+        /// is read at. Its field had no time in it, so the sparkles stood still while the swell passed under
+        /// them; under x they run downwind with the waves at x metres a second. x 0 is the point itself.
+        /// Change one, change BOTH in the same PR.
+        /// </summary>
+        public static Vector2 SpecRidePoint(Vector2 world, Vector2 windDir, float t, Vector4 ride)
+            => ride.x > 0f ? world - (windDir + new Vector2(1e-4f, 0f)).normalized * (ride.x * t) : world;
+
+        /// <summary>
         /// Twin of the shader's SHORT CRISP GLINTS (<c>_SunStreakBreak</c>): the sun streak's ridge
         /// <paramref name="streak"/> (a contour of two noises, which drew long looping hairlines over a breeze)
         /// cut by a piece field <paramref name="piece01"/> laid <paramref name="brk"/>.y metres to the piece:

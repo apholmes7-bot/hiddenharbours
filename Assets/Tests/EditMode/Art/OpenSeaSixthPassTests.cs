@@ -210,6 +210,25 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}", Mat());
         }
 
+        // [ride] ---- sparkles that ride the waves -----------------------------------------------------------------
+
+        [Test]
+        public void TheSparkles_RunDownwind_AndOffStandStill()
+        {
+            var p = new Vector2(3f, -2f);
+            Assert.AreEqual(p, WaterReflection.SpecRidePoint(p, Vector2.right, 10f, Vector4.zero));
+            Vector2 moved = WaterReflection.SpecRidePoint(p, Vector2.right, 2f, new Vector4(1.5f, 0f, 0f, 0f));
+            Assert.AreEqual(p.x - 3f, moved.x, 1e-3f, "read 3 m upwind after 2 s at 1.5 m/s: the field ran 3 m downwind");
+            Assert.AreEqual(p.y, moved.y, 1e-3f);
+        }
+
+        [Test]
+        public void TheShader_CarriesTheRide_AndTheMaterialShipsIt()
+        {
+            StringAssert.Contains("gp = Pixelize((worldXY - normalize(_WindDir.xy + float2(1e-4, 0)) * (_SpecRide.x * t))", Shader());
+            StringAssert.Contains("- _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

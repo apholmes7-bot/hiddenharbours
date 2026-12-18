@@ -621,6 +621,8 @@ Shader "HiddenHarbours/Water"
         [Header(Specular glints (layer 4))]
         _SpecColor      ("Specular color", Color)       = (1.0, 0.98, 0.86, 1.0)
         _SpecAmount     ("Specular amount (0..1)", Range(0,1)) = 0.35
+        // x how fast (m/s, downwind) the sparkles' tilt field runs with the waves (0 = still, as before).
+        _SpecRide       ("Specular sparkles ride (x m/s downwind)", Vector) = (0, 0, 0, 0)
         _SpecSharpness  ("Specular sharpness", Float)   = 18
         _LightDir       ("Implied light dir (xy)", Vector) = (-0.6, 0.8, 0, 0)
 
@@ -2105,6 +2107,7 @@ Shader "HiddenHarbours/Water"
                 float  _ShoreNoiseBand;
                 float4 _SpecColor;
                 float  _SpecAmount;
+                float4 _SpecRide;
                 float  _SpecSharpness;
                 float4 _LightDir;
                 float4 _CausticColor;
@@ -8478,6 +8481,12 @@ Shader "HiddenHarbours/Water"
                     // ADR 0027 #4: the spec's normal-tilt read follows the surface band's effective
                     // frequency (BandFreq) — glints coarsen with the same growing sea, one meaning.
                     float2 gp = Pixelize(worldXY * BandFreq(_NoiseScale));
+                    // GLINTS THAT RIDE (_SpecRide; twin: WaterReflection.SpecRidePoint): the tilt noise above has no
+                    // time in it, so its sparkles stood in the same places while the swell passed under them, a
+                    // pale layer of grime. They now run downwind with the waves at x metres a second (0 = still).
+                    [branch] if (_SpecRide.x > 0.0)
+                        gp = Pixelize((worldXY - normalize(_WindDir.xy + float2(1e-4, 0)) * (_SpecRide.x * t))
+                                      * BandFreq(_NoiseScale));
                     float nx = ValueNoise(gp + float2(0.05, 0)) - ValueNoise(gp - float2(0.05, 0));
                     float ny = ValueNoise(gp + float2(0, 0.05)) - ValueNoise(gp - float2(0, 0.05));
                     float facing = saturate(dot(normalize(float2(nx, ny) + 1e-4), ld) * 0.5 + 0.5);
