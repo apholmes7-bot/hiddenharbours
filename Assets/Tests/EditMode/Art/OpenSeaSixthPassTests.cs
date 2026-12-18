@@ -239,6 +239,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("    - _EnvelopeBandWarp: 0.27\n", Mat());
         }
 
+        // [clouds] ---- shorter cloud bands -------------------------------------------------------------------------
+
+        [Test]
+        public void TheCloudSqueeze_OffIsTheOlder2Point5()
+        {
+            Assert.AreEqual(2.5f, WaterReflection.CloudSqueeze(Vector4.zero), 1e-7f);
+            Assert.AreEqual(1.2f, WaterReflection.CloudSqueeze(new Vector4(1.2f, 0f, 0f, 0f)), 1e-7f);
+        }
+
+        [Test]
+        public void TheShader_CarriesTheSqueeze_AndTheMaterialShipsIt()
+        {
+            StringAssert.Contains("capr.y *= _CloudForm.x / 2.5;", Shader());
+            StringAssert.Contains("- _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

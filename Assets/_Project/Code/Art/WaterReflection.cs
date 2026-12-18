@@ -221,6 +221,13 @@ namespace HiddenHarbours.Art
             => cameraSpeed * (1f - Mathf.Clamp01(share));
 
         /// <summary>
+        /// Twin of the shader's SHORTER CLOUD BANDS (<c>_CloudForm</c>): the cross-wind squeeze of the cloud
+        /// field. x 0 is the older 2.5, which drew one long soft diagonal sweep across calm water; a lower x
+        /// draws shorter, rounder clouds. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float CloudSqueeze(Vector4 form) => form.x > 0f ? form.x : 2.5f;
+
+        /// <summary>
         /// Twin of the shader's mirror share: how much sky a facet of slope length <paramref name="slope"/>
         /// returns, 1 on dead-flat water. <paramref name="scale"/> is <c>_MirrorTiltScale</c>;
         /// <paramref name="soft"/> (<c>_MirrorTiltSoft</c>) 0 reads <c>1/(1 + k|s|)</c>, whose cusp at zero

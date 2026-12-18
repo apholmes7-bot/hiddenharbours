@@ -690,6 +690,8 @@ Shader "HiddenHarbours/Water"
         // the broken form (0 = the loops, bit-exact), y the piece size (m), z the share of pieces dropped, w the
         // level a glint must reach to light: above it a flat crisp highlight, below it nothing.
         _SunStreakBreak        ("Sun streak pieces (x share, y piece size m, z dropped, w crisp level)", Vector) = (0, 0.5, 0.5, 0.5)
+        // x the cloud bands' cross-wind squeeze (0 = 2.5, as before). y, z, w unused.
+        _CloudForm             ("Cloud bands (x cross-wind squeeze; 0 = 2.5)", Vector) = (0, 0, 0, 0)
         // The broken glints read too faint and a breeze read as fog. x how much brighter a kept glint shines where
         // its facet faces the sun (0 = off), y how squarely it must face it (the cosine), z the least sun it keeps
         // when the sun is low (golden hour), w the light and dark the small faces take from the surface.
@@ -2134,6 +2136,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunStreakBreak;
                 float4 _SunGlintCrisp;
                 float4 _SunGlintSea;
+                float4 _CloudForm;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
                 float  _ObjectReflectWarp;
@@ -6021,6 +6024,11 @@ Shader "HiddenHarbours/Water"
                                                                   : _WorldSpaceCameraPos.xy * saturate(_CloudCameraShare);
                     float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);
                     float2 capr = float2(dot(cp, wdir), dot(cp, wperp) * 2.5);
+                    // SHORTER CLOUD BANDS (_CloudForm; twin: WaterReflection.CloudSqueeze): squeezed 2.5 across the
+                    // wind, the bands lay one long soft diagonal sweep across calm open water. x sets that squeeze
+                    // instead (lower = shorter, rounder clouds; 0 = 2.5, as before).
+                    [branch] if (_CloudForm.x > 0.0)
+                        capr.y *= _CloudForm.x / 2.5;
                     float clouds = Fbm(Pixelize(capr));            // 0..1 broad fractal field (pixelized inside Fbm)
                     // shape into bands: a soft threshold makes pale clumps with gaps of clear sky between.
                     float soft = lerp(0.05, 0.4, saturate(_CloudSoftness));
