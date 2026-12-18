@@ -2973,8 +2973,10 @@ namespace HiddenHarbours.Art
         /// <summary>(the beach audit of 12-17: the solid white band was the lip) The lip band's width under the
         /// surf look — the shader's <c>lipWidth</c>: <paramref name="lipWidth"/> (floored at 0.05 m) times
         /// <paramref name="widthShare"/> (floored at 0.05) by <paramref name="look01"/>. A share of 1 = as wide.</summary>
-        public static float ShoreSurfLipWidth(float lipWidth, float widthShare, float look01)
-            => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), look01);
+        /// <remarks>Second pass: the share is taken by the look worn OFF the beach, <paramref name="look01"/> less
+        /// <paramref name="shore01"/>, so beside a beach the lip keeps its whole width.</remarks>
+        public static float ShoreSurfLipWidth(float lipWidth, float widthShare, float look01, float shore01)
+            => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), Mathf.Clamp01(look01 - shore01));
 
         /// <summary>The shore lip's own tear — the shader's <c>surfLipTear</c>: the churn before its evening, evened
         /// only by <paramref name="even"/> times one less <paramref name="tear"/>, thresholded like the break.
@@ -2986,6 +2988,41 @@ namespace HiddenHarbours.Art
             return HlslSmoothStep(thr - s, thr + s,
                                   Mathf.Lerp(churnRead, 0.5f, Mathf.Clamp01(even) * (1f - Mathf.Clamp01(tear))));
         }
+
+        /// <summary>(the blind verdict of 12-17: round soft holes, an even veil behind) Where in the lip a pixel stands —
+        /// the shader's <c>surfLipBehind</c>: 0 at the leading (shoreward) edge of the band centred
+        /// <paramref name="throwM"/> past the break line, 1 at its back edge.</summary>
+        public static float ShoreSurfLipBehind01(float anatomyAge, float throwM, float lipWidth)
+            => Mathf.Clamp01((throwM + lipWidth - anatomyAge) / (2f * lipWidth));
+
+        /// <summary>The shore surf's opening field — the shader's <c>openField</c>: the churn as read, ragged by the
+        /// finer second read at <paramref name="rag"/>.</summary>
+        public static float ShoreSurfOpenField(float churnRead, float ragRead, float rag)
+            => Mathf.Lerp(churnRead, ragRead, Mathf.Clamp01(rag));
+
+        /// <summary>The shore surf's opening threshold — the shader's <c>lipThr</c> / <c>sheetThr</c>. In the lip
+        /// (<paramref name="inLip"/>) it grows from <paramref name="front"/> to <paramref name="back"/> by
+        /// <paramref name="behind01"/>; in the sheet from <paramref name="front"/> while fresh to the oldest
+        /// <paramref name="oldest"/> (never below front) as the aged share falls from 1. The field at or above it
+        /// stays foam (a step: 1 or 0).</summary>
+        public static float ShoreSurfOpenThreshold(bool inLip, float front, float back, float oldest,
+                                                   float behind01, float agedShare)
+            => inLip
+                ? Mathf.Lerp(Mathf.Clamp01(front), Mathf.Clamp01(back), behind01)
+                : Mathf.Lerp(Mathf.Clamp01(front), Mathf.Max(Mathf.Clamp01(oldest), Mathf.Clamp01(front)),
+                             1f - Mathf.Clamp01(agedShare));
+
+        /// <summary>(the blind verdict of 12-17: an even milky veil behind) The shore residue's opening threshold —
+        /// the shader's <c>residueThr</c>: from <paramref name="frontOpen"/> (_SurfShoreOpen.x) while fresh to
+        /// <paramref name="oldestOpen"/> (never below front) as the freshness falls to 0.</summary>
+        public static float ShoreResidueOpenThreshold(float frontOpen, float oldestOpen, float fresh01)
+            => Mathf.Lerp(Mathf.Clamp01(frontOpen), Mathf.Max(Mathf.Clamp01(oldestOpen), Mathf.Clamp01(frontOpen)),
+                          1f - Mathf.Clamp01(fresh01));
+
+        /// <summary>The shore residue's colour freshness in <paramref name="tones"/> flat steps — the shader's
+        /// <c>floor(saturate(wakeFresh) * y + 0.5) / y</c>. Under 1 tone = the smooth walk.</summary>
+        public static float ShoreResidueFreshTone(float fresh01, float tones)
+            => tones < 1f ? fresh01 : Mathf.Floor(Mathf.Clamp01(fresh01) * tones + 0.5f) / tones;
 
         /// <summary>
         /// (the beach audit of 12-17, the like-sized bites back every wave) The time the left foam's own churn is frozen

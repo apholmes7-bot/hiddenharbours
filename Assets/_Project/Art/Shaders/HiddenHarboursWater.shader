@@ -510,9 +510,24 @@ Shader "HiddenHarbours/Water"
         _SurfShoreAge      ("Shore surf by age: x fresh seconds, y older share, z fresh cap, w drain seconds", Vector) = (0, 1, 0, 1)
         // THE SHORE LIP (the same audit, proved by the layer captures: the solid white band was the LIP, drawn 1
         // across its whole _SurfLipWidth and broken only on the churn _WashSurfEven had already evened): x = its width
-        // under the surf look over _SurfLipWidth (1 = as wide), y = how much of the churn's own tear it keeps, read
+        // under the surf look worn off the beach (bars, ledges; beside a beach it keeps its width) over _SurfLipWidth
+        // (1 = as wide), y = how much of the churn's own tear it keeps, read
         // before the evening (0 = the evened break alone, bit-exact). z, w unused.
         _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused", Vector) = (1, 0, 0, 0)
+        // THE SHORE SURF'S OPENINGS (the blind verdict of 12-17: the torn lip's holes were round soft grey stains, the
+        // sheet behind an even milky veil): water opens through the shore surf where a ragged churn read falls under a
+        // threshold that grows with the foam's age, as a hard step on the art grid, so the holes are irregular, flat
+        // and change with the water. x = the share open at the lip's leading edge and in the fresh sheet, y = at the
+        // lip's back edge, z = in the oldest sheet (growing from x with the age dial's fall), w = the weight of the finer second read that rags the
+        // edges. y 0 = off, bit-exact. Twins: WaterSurface.ShoreSurfOpenThreshold / ShoreSurfOpenField.
+        _SurfShoreOpen     ("Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag", Vector) = (0, 0, 0, 0)
+        // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
+        // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
+        // fresh to x here as it ages (0 = no openings, bit-exact), and its colour walks in y flat tones (0 = the smooth
+        // walk, bit-exact), its freshness read over z metres so a lone fresh buffer cell (the dots) cannot lift a tone
+        // on its own (0 = the residue's own read). w unused. Twins: WaterSurface.ShoreResidueOpenThreshold /
+        // ShoreResidueFreshTone.
+        _SurfShoreResidue  ("Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w unused", Vector) = (0, 0, 0, 0)
         // THE SHORE FOAM'S MARBLING (the owner, 11-25: "the shoreline foam still exhibits marbling ... smoother and
         // less distracting"). The shore surf's whitewater is its churn thresholded, patches with water between them,
         // and the wash and the shore line then tear what is left with the one foam sheet's fine lace: together a
@@ -2016,6 +2031,7 @@ Shader "HiddenHarbours/Water"
                 float  _SurfShoreLook;
                 float4 _SurfShoreAge, _WashLeftFoamForm;
                 float4 _SurfShoreLip;
+                float4 _SurfShoreOpen, _SurfShoreResidue;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -5160,6 +5176,18 @@ Shader "HiddenHarbours/Water"
                 return saturate(cover * _WakeFoamStrength * saturate(_WashSheetOpacity));
             }
 
+            // THE RESIDUE'S BROAD FRESHNESS (the blind verdict of 12-17, the dots): the buffer's freshness channel
+            // averaged over four taps `metres` apart, so a single fresh cell lifts it by a quarter at most.
+            float WashResidueFreshBroad(float2 worldXY, float metres)
+            {
+                float2 uv = (worldXY - _HHFoamBufferWorld.xy) * _HHFoamBufferWorld.w;
+                float o = 0.5 * max(metres, 0.0) * _HHFoamBufferWorld.w;
+                return 0.25 * (SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2( o,  o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2(-o,  o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2( o, -o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2(-o, -o), 0).g);
+            }
+
             // ---- THE WAKE FOAM'S AGE RAMP (owner ask 2026-08-27) -----------------------------------------
             // TWIN of WakeFoamAgeing.Knots (Core/Environment/WakeFoamAgeing.cs). LINE-FOR-LINE with the C#
             // apart from the language: change one, change BOTH in the same PR. WakeFoamAgeingShaderTests
@@ -6642,6 +6670,11 @@ Shader "HiddenHarbours/Water"
                 float surfFrontAgeS = 1e4, surfFresh = 0.0, surfAgedShare = 1.0;
                 // The shore lip's own tear (the churn before its evening); 1 = whole.
                 float surfLipTear = 1.0;
+                // The shore surf's openings: how far behind the lip's leading edge (0 front .. 1 back), and the
+                // hard open masks of the lip and of the sheet behind it (1 = whole).
+                float surfLipBehind = 0.0, surfLipOpen = 1.0, surfSheetOpen = 1.0;
+                // The opening field itself (0.5 where it was never read), for the residue's own openings.
+                float surfOpenField = 0.5;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -7014,9 +7047,14 @@ Shader "HiddenHarbours/Water"
                             // throwM metres past the break line is that, stated directly.
                             // Under the surf look the band is _SurfShoreLip.x as wide (1 = as before, bit-exact).
                             // Twin: WaterSurface.ShoreSurfLipWidth.
-                            float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), surfLook);
+                            // Second pass (the blind verdict of 12-17: narrowed on the beach too, the arrival lost its
+                            // weight): the share is taken only where the look is worn OFF the beach (the bars and
+                            // ledges whose slabs it cured), so beside a beach the lip keeps its whole width.
+                            float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));
                             surfLip = surfBreaking * surfPlunge
                                     * (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));
+                            // Where in the lip this pixel stands: 0 at its leading (shoreward) edge, 1 at its back.
+                            surfLipBehind = saturate((throwM + lipWidth - anatomyAge) / (2.0 * lipWidth));
 
                             // THE BARREL: the hollow the thrown lip encloses, between the break line and
                             // where the lip lands. Dark because it is in the lip's shadow — that shadow
@@ -7076,6 +7114,28 @@ Shader "HiddenHarbours/Water"
                             if (_SurfShoreLip.y > 0.0)
                                 surfLipTear = smoothstep(thr - soft, thr + soft,
                                                          lerp(churnShore, 0.5, saturate(_WashSurfEven) * (1.0 - saturate(_SurfShoreLip.y))));
+                            // THE SHORE SURF'S OPENINGS: the churn as read (before the evening), ragged by a finer
+                            // second read SURF_OPEN_RAG_SCALE times smaller on its own clock, against a threshold
+                            // that grows across the lip from its leading edge (x) to its back (y), and in the sheet
+                            // behind from x while fresh to z as the age dial drains it (so the fresh sheet the
+                            // arrival is read on stays as whole as the lip's front). A step, not a ramp: the pixelized field makes
+                            // every opening hard-edged on the art grid, and the field boils, so they change with the
+                            // water. y 0 = never read. Twins: WaterSurface.ShoreSurfOpenField / ShoreSurfOpenThreshold.
+                            if (_SurfShoreOpen.y > 0.0)
+                            {
+                                #define SURF_OPEN_RAG_SCALE 2.3
+                                #define SURF_OPEN_RAG_SALT  float2(37.1, 11.7)
+                                float rag = EvolvingField(worldXY + SURF_OPEN_RAG_SALT, surfDrift,
+                                                          max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0) * SURF_OPEN_RAG_SCALE,
+                                                          _SurfEvolveSpeed, t);
+                                float openField = lerp(churnShore, rag, saturate(_SurfShoreOpen.w));
+                                float lipThr = lerp(saturate(_SurfShoreOpen.x), saturate(_SurfShoreOpen.y), surfLipBehind);
+                                float sheetThr = lerp(saturate(_SurfShoreOpen.x), max(saturate(_SurfShoreOpen.z), saturate(_SurfShoreOpen.x)),
+                                                      1.0 - saturate(surfAgedShare));
+                                surfOpenField = openField;
+                                surfLipOpen = step(lipThr, openField);
+                                surfSheetOpen = step(sheetThr, openField);
+                            }
                             // The marbling dial: the churn pulled toward its middle (0.5, where the field centres),
                             // so at 1 the threshold reads one even value and the cover is the bore's energy alone.
                             // 0 = the churn as read, bit-exact (lerp(a, b, 0) is a). The twin ShoreSurfCover01 takes
@@ -8395,6 +8455,8 @@ Shader "HiddenHarbours/Water"
                     // weight takes its aged share before the tone ladder, so the lip keeps the top tone and the sheet
                     // behind it steps down and drains. x 0 = bit-exact (the share is never read).
                     if (_SurfShoreAge.x > 0.0) cover *= lerp(1.0, surfAgedShare, shoreSurf * (1.0 - washBeach));
+                    // The sheet's openings, growing with its age (_SurfShoreOpen.y 0 = untouched, bit-exact).
+                    if (_SurfShoreOpen.y > 0.0) cover *= lerp(1.0, surfSheetOpen, shoreSurf * (1.0 - washBeach));
                     // In the wash: read against its smooth ceiling, laid at a stepped one (the sand's opacity on
                     // the sand, the full sheet off it), so the sheet is flat tones and its edge is a step.
                     if (washThin > 0.001)
@@ -8415,6 +8477,8 @@ Shader "HiddenHarbours/Water"
                               * strength * lerp(1.0, surfShoreBreak, shoreSurf);
                     // The shore lip torn on its own churn (_SurfShoreLip.y; 0 = untouched, bit-exact).
                     if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);
+                    // The lip's openings: small at its leading edge, larger behind (_SurfShoreOpen.y 0 = untouched).
+                    if (_SurfShoreOpen.y > 0.0) lip *= lerp(1.0, surfLipOpen, shoreSurf);
                     if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
@@ -8789,6 +8853,23 @@ Shader "HiddenHarbours/Water"
                     float washFresh;
                     wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
                     wakeFresh = lerp(wakeFresh, washFresh, washZone);
+                    // THE SHORE SURF'S OLDER FOAM (_SurfShoreResidue; each part 0 = untouched, bit-exact), under the
+                    // one surf look only: its freshness read broad (no lone fresh cell lifts a dot), its colour in
+                    // flat tones, and water opening through it on the surf's own field as it ages, before the tone
+                    // ladder below, so the openings are hard and the veil steps down into growing gaps.
+                    float residueLook = surfLook * saturate(_SurfShoreLook);
+                    if (_SurfShoreResidue.z > 0.0 && residueLook > 0.0)
+                        wakeFresh = lerp(wakeFresh, WashResidueFreshBroad(worldXY, _SurfShoreResidue.z), residueLook);
+                    if (_SurfShoreResidue.y >= 1.0)
+                        wakeFresh = lerp(wakeFresh, floor(saturate(wakeFresh) * _SurfShoreResidue.y + 0.5) / _SurfShoreResidue.y,
+                                         residueLook);
+                    if (_SurfShoreResidue.x > 0.0 && _SurfShoreOpen.y > 0.0)
+                    {
+                        float residueThr = lerp(saturate(_SurfShoreOpen.x),
+                                                max(saturate(_SurfShoreResidue.x), saturate(_SurfShoreOpen.x)),
+                                                1.0 - saturate(wakeFresh));
+                        wakeFoam *= lerp(1.0, step(residueThr, surfOpenField), residueLook);
+                    }
                     // THE ART GRID's tones on the wash's residue (owner ruling 2026-11-26): the blended
                     // coverage, relative to its own opacity ceiling, in flat tones chosen by a hard threshold.
                     // The residue's read itself stays smooth (its tent and its shape are untouched).

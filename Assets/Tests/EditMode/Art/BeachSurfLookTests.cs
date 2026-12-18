@@ -128,9 +128,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void TheLip_NarrowsUnderTheLook_AndAShareOfOneIsAsWide()
         {
-            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 1f, 1f), 1e-6f);
-            Assert.AreEqual(0.6f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 1f), 1e-6f);
-            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 0f), 1e-6f, "no look, no change");
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 1f, 1f, 0f), 1e-6f);
+            Assert.AreEqual(0.6f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 1f, 0f), 1e-6f, "a bar wearing the look: narrowed");
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 1f, 1f), 1e-6f,
+                "beside a beach the lip keeps its whole width: the arrival's weight (the blind verdict of 12-17)");
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfLipWidth(1.2f, 0.5f, 0f, 0f), 1e-6f, "no look, no change");
         }
 
         [Test]
@@ -145,13 +147,61 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTear01(0.9f, Even, 1f, Thr, Soft), 1e-6f, "a high churn stays white");
 
             string src = Src();
-            StringAssert.Contains("float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), surfLook);", src);
+            StringAssert.Contains("float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));", src);
             StringAssert.Contains("* (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));", src);
             int tear = IndexOf(src, "surfLipTear = smoothstep(thr - soft, thr + soft,");
             int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
             Assert.Less(tear, evening, "the tear reads the churn before it is evened");
             StringAssert.Contains("if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);", src);
             StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
+        }
+
+        // ---- the openings (the blind verdict: round soft holes, an even veil, dots) --------------------------
+
+        [Test]
+        public void TheOpenings_AreSmallAtTheFront_LargerBehind_AndLargestInTheOldestSheet()
+        {
+            const float Front = 0.15f, Back = 0.5f, Oldest = 0.8f;
+            float front = WaterSurface.ShoreSurfOpenThreshold(true, Front, Back, Oldest, 0f, 1f);
+            float back = WaterSurface.ShoreSurfOpenThreshold(true, Front, Back, Oldest, 1f, 1f);
+            float freshSheet = WaterSurface.ShoreSurfOpenThreshold(false, Front, Back, Oldest, 0f, 1f);
+            float oldSheet = WaterSurface.ShoreSurfOpenThreshold(false, Front, Back, Oldest, 0f, 0f);
+            Assert.AreEqual(Front, front, 1e-6f);
+            Assert.AreEqual(Back, back, 1e-6f);
+            Assert.AreEqual(front, freshSheet, 1e-6f, "the fresh sheet the arrival is read on is as whole as the lip's front");
+            Assert.AreEqual(Oldest, oldSheet, 1e-6f);
+            Assert.AreEqual(Front, WaterSurface.ShoreSurfOpenThreshold(false, Front, Back, 0.1f, 0f, 0f), 1e-6f,
+                "an oldest share under the front never closes the sheet again");
+            // where the lip stands: 0 at its leading (shoreward) edge, 1 at its back
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipBehind01(3.2f, 2f, 1.2f), 1e-6f);
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipBehind01(2f, 2f, 1.2f), 1e-6f);
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipBehind01(0.8f, 2f, 1.2f), 1e-6f);
+            Assert.AreEqual(0.7f, WaterSurface.ShoreSurfOpenField(0.6f, 0.8f, 0.5f), 1e-6f);
+            // the residue: from the front share while fresh to its own when oldest; flat colour tones
+            Assert.AreEqual(Front, WaterSurface.ShoreResidueOpenThreshold(Front, 0.65f, 1f), 1e-6f);
+            Assert.AreEqual(0.65f, WaterSurface.ShoreResidueOpenThreshold(Front, 0.65f, 0f), 1e-6f);
+            Assert.AreEqual(2f / 3f, WaterSurface.ShoreResidueFreshTone(0.6f, 3f), 1e-6f);
+            Assert.AreEqual(0.6f, WaterSurface.ShoreResidueFreshTone(0.6f, 0f), 1e-6f, "0 tones = the smooth walk");
+        }
+
+        [Test]
+        public void TheShader_OpensWithAHardStep_OnTheChurnBeforeItsEvening()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfShoreOpen     (\"Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("_SurfShoreResidue  (\"Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w unused\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("surfLipBehind = saturate((throwM + lipWidth - anatomyAge) / (2.0 * lipWidth));", src);
+            int open = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
+            int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
+            Assert.Less(open, evening, "the openings read the churn before it is evened");
+            StringAssert.Contains("surfSheetOpen = step(sheetThr, openField);", src);
+            StringAssert.Contains("if (_SurfShoreOpen.y > 0.0) lip *= lerp(1.0, surfLipOpen, shoreSurf);", src);
+            int sheet = IndexOf(src, "if (_SurfShoreOpen.y > 0.0) cover *= lerp(1.0, surfSheetOpen, shoreSurf * (1.0 - washBeach));");
+            int tone = IndexOf(src, "cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),");
+            Assert.Less(sheet, tone, "opened before the tone ladder");
+            int residue = IndexOf(src, "wakeFoam *= lerp(1.0, step(residueThr, surfOpenField), residueLook);");
+            int residueTone = IndexOf(src, "wakeFoam = ShoreToneHard(wakeFoam / washCeil) * washCeil;");
+            Assert.Less(residue, residueTone, "the residue is opened before its own tone ladder");
         }
 
         // ---- the left foam's own churn ------------------------------------------------------------------------
@@ -204,7 +254,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}\n", mat);
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
-            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 1, b: 0, a: 0}\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n", mat,
+                "narrowed off the beach only and untorn by the old round tear: the arrival keeps its weight (the 12-17 verdict)");
+            StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n", mat);
         }
     }
 }
