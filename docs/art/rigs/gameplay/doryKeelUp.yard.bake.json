@@ -5,7 +5,7 @@
   "key": "doryKeelUp",
   "rigVersion": "1.2.0",
   "rigSha256Lf": {
-    "docs/art/rigs/doryIsoRig.js": "624dad4d9473a6b74ee06358ccc49df67318751af1e6e08a1b282a00ba38ad24",
+    "docs/art/rigs/doryIsoRig.js": "cec69954945aa467239d700366b27fcfd6ceeb95c0d514cf0af7e7e506bb815f",
     "docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js": "ece926de42537ab4fe784b61a9c9353dd8e69bea0db23af9d7286103268c4278"
   },
   "dir": 2,
@@ -34,6 +34,6 @@
       35
     ],
     "ppu": 32,
-    "sha256": "adc19159bee0ac31a43e2777dcf3a78b6134a6fe6362266da3fecdffc4d53c9b"
+    "sha256": "4bf850f3177537929a3a3486effdfb0b48ff22708a56fce35efe3d3a1e913429"
   }
 }
