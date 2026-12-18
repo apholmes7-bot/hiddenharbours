@@ -987,7 +987,7 @@ MonoBehaviour:
     BandNoiseSizeMetres: 0.12
     Oar: 1
     OarRadius: 0.16
-    OarCatchRadius: 0.3
+    OarCatchRadius: 0.2
     OarPerSecond: 1
     OarCatch: 0.6
     OarCatchGrowSeconds: 0.1

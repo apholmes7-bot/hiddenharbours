@@ -265,7 +265,7 @@ MonoBehaviour:
     Enabled: 1
     BladeReachMeters: 1.45
     SplashReachMeters: 1.4
-    CatchEntryReachMeters: 0.95
+    CatchEntryReachMeters: 1.2
     MinStrength: 0.35
     SpeedShare: 0.35
     SpeedForFullSplash: 2
