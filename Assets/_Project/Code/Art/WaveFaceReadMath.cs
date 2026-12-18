@@ -50,5 +50,14 @@ namespace HiddenHarbours.Art
         public static float LowAdd(float faceSigned, float shade, float roughness, Vector4 low, float fullRough, float sunLow)
             => low.x <= 0f ? 0f
              : Mathf.Clamp(faceSigned * low.x, -1f, 1f) * Mathf.Clamp01(shade) * 0.15f * LowRamp(roughness, low, fullRough, sunLow);
+
+        /// <summary>
+        /// <see cref="LowAdd"/> under <c>_FaceReadLift</c> (the shader's ordinary-weather add): the ceiling raised
+        /// by <paramref name="lift"/>.x (never below 1, so 1 is the face shade's own) and the low sun's share kept
+        /// at <paramref name="lift"/>.y (clamped 0..1) of <paramref name="sunLow"/>. (1, 1) is <see cref="LowAdd"/>.
+        /// </summary>
+        public static float LowAddLifted(float faceSigned, float shade, float roughness, Vector4 low, float fullRough,
+                                         float sunLow, Vector4 lift)
+            => LowAdd(faceSigned, shade, roughness, low, fullRough, sunLow * Mathf.Clamp01(lift.y)) * Mathf.Max(lift.x, 1f);
     }
 }

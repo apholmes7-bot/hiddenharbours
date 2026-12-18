@@ -171,6 +171,7 @@ Shader "HiddenHarbours/Water"
         // where it starts, z = roughness where it is full. w unused.
         _FaceRead ("Face read in a building sea (x gain, y onset roughness, z full roughness)", Vector) = (0, 0.3, 0.9, 0)
         _FaceReadLow ("Face read in ordinary weather (x gain, y onset roughness, z full roughness, w low sun gain)", Vector) = (0, 0.1, 0.3, 0)
+        _FaceReadLift ("Face read lift (x ceiling multiplier, 1 = the face shade's own; y share of the low sun gain kept)", Vector) = (1, 1, 0, 0)
 
         [Header(Sun SIDE (the low sun colours the faces it rakes))]
         // Water-fidelity register row 11 — the owner: "the light needs to affect the environment".
@@ -1956,6 +1957,7 @@ Shader "HiddenHarbours/Water"
                 float  _SwellFaceShade;
                 float4 _FaceRead;
                 float4 _FaceReadLow;
+                float4 _FaceReadLift;
                 float  _SunSideStrength;
                 // Crest GLOW (gains 3): light through a thin crest at low sun, behind it.
                 float  _CrestGlowStrength;
@@ -7922,10 +7924,13 @@ Shader "HiddenHarbours/Water"
                     // flat, a low sun flattest. Here the facing is sharpened by x (clamped to the same -1..1) and
                     // added at the same ceiling, eased in from roughness y to z and lifted by w while the sun is
                     // low but up (SunGlitterGate). Calm stays below y. Share 0 skips it, bit-exact.
+                    // _FaceReadLift.x raises that ceiling (1 = the face shade's own); y keeps the low sun's
+                    // share of it in check (the sun lift is multiplied by y), so golden hour is not lifted twice.
                     [branch] if (_FaceReadLow.x > 0.0)
                         col.rgb += clamp(faceSigned * _FaceReadLow.x, -1.0, 1.0) * saturate(_SwellFaceShade) * 0.15
+                                 * max(_FaceReadLift.x, 1.0)
                                  * WaveFaceLowRamp(saturate(_Roughness), _FaceReadLow, _FaceRead.z,
-                                                   SunGlitterGate(_SunElevation));
+                                                   SunGlitterGate(_SunElevation) * saturate(_FaceReadLift.y));
                 }
 
                 // ---- THE LIGHT ON THE MOUND AT HER LEADING END (col.rgb ONLY) ----------------------------
