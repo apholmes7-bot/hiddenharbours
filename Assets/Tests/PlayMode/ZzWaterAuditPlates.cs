@@ -535,11 +535,16 @@ namespace HiddenHarbours.Tests.PlayMode
             return list;
         }
 
+        // Resources.FindObjectsOfTypeAll, not FindObjectsByType: the displaced sea's chunk renderers are
+        // DontSave objects, which FindObjectsByType never returns. Without them a set only reached the
+        // (disabled) flat renderer and arrived on the chunks a frame later through the block copy, so any
+        // value WaterSurface pushes every frame (_RainIntensity) was overwritten before the copy.
         static IEnumerable<Renderer> WaterRenderers()
         {
-            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            foreach (Renderer r in Resources.FindObjectsOfTypeAll<Renderer>())
             {
-                Material m = r != null ? r.sharedMaterial : null;
+                if (r == null || !r.gameObject.scene.IsValid()) continue;   // scene objects only, never assets
+                Material m = r.sharedMaterial;
                 if (m != null && m.shader != null && m.shader.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0
                     && m.shader.name.IndexOf("Overlay", StringComparison.OrdinalIgnoreCase) < 0)
                     yield return r;
