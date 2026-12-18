@@ -34,6 +34,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(new Vector2(-0.5f, 0.5f) / 32f, AmbientParticleMath.RainSpriteCentre(p, 1, 1));
         }
 
+        [Test]
+        public void ZeroContrastKeepsTheOriginalStrokeOpacity()
+        {
+            float width = RainConfig.Default.Size * AmbientParticleMath.RainPpu;
+            Assert.AreEqual(width / (1f + width), AmbientParticleMath.RainStreakInk(width, 0f));
+        }
+
+        [Test]
+        public void ContrastRecoversOnlyTheMissingOpacity()
+        {
+            Assert.AreEqual(0f, AmbientParticleMath.RainStreakInk(0f, 1f));
+            Assert.AreEqual(0.75f, AmbientParticleMath.RainStreakInk(1f, 0.5f));
+            Assert.AreEqual(0.875f, AmbientParticleMath.RainStreakInk(3f, 0.5f));
+            Assert.AreEqual(1f, AmbientParticleMath.RainStreakInk(3f, 1f));
+        }
+
         [TestCase(0f, 8, 0)]
         [TestCase(2f, 8, 1)]
         [TestCase(-2f, 8, -1)]

@@ -45,10 +45,19 @@ namespace HiddenHarbours.Art
     [DisallowMultipleComponent]
     public sealed class RainEmitter : MonoBehaviour
     {
-        [Tooltip("Every knob of the rain — pool, area, derived intensity, fall speed, wind slant, look, " +
+        [Tooltip("Rain pool, area, derived intensity, fall speed, wind slant, look, " +
                  "day/night fade. Defaults are DIALLED ON (2026-07-31): a genuine squall reads as rain, while " +
                  "the untouched two-onset gate keeps clear/light days DRY.")]
         [SerializeField] private RainConfig _config = RainConfig.Default;
+
+        [Tooltip("Base streak height in art pixels before length, variation and squall scaling. The atlas is built on Awake and caps the final height at one metre.")]
+        [Range(1, AmbientParticleMath.RainPpu)] [SerializeField] private int _streakRows = 8;
+
+        [Tooltip("Upper half of each streak, baked on Awake. 0 is transparent, 128 is half light and 255 matches the head.")]
+        [Range(0, byte.MaxValue)] [SerializeField] private int _streakTailAlpha = 160;
+
+        [Tooltip("Recover opacity lost to the one-pixel stroke. 0 keeps the original width response, 1 uses the full weather and lifetime opacity.")]
+        [Range(0f, 1f)] [SerializeField] private float _streakContrast = 0.8f;
 
         [Tooltip("Sorting order — rain draws ABOVE the water, the boats and ALL decor, whatever their Y. A " +
                  "SortingGroup + a small camera-ward z on each drop make this robust against the water " +
@@ -77,9 +86,6 @@ namespace HiddenHarbours.Art
 
         private Drop[] _pool;
         private SpriteRenderer[] _renderers;
-        // The old 16-row tapered line was above half light for its middle eight rows. Keep that
-        // visible length, including the existing jitter and the campaign squalls' double length.
-        private const int StreakRows = 8;
         private const float MinLengthScale = 0.7f;
         private const float LengthSpread = 0.6f;
         private Sprite[,] _streaks;
@@ -190,10 +196,9 @@ namespace HiddenHarbours.Art
 
             // The per-tick velocity: straight DOWN at FallSpeed, plus a sideways slant = wind(m/s)·WindResponse.
             Vector2 vel = new Vector2(windMs.x * _config.WindResponse, -_config.FallSpeed);
-            // Carry width in opacity. Against a one-cell stroke the configured 0.06 m gives
-            // close to the old core's 2/3 light. Wider local squalls approach full light.
+            // Carry width in opacity so the stroke stays one art pixel across at every slant.
             float widthPx = _config.Size * streak.x * AmbientParticleMath.RainPpu;
-            float ink = widthPx / (1f + widthPx);
+            float ink = AmbientParticleMath.RainStreakInk(widthPx, _streakContrast);
 
             for (int i = 0; i < _pool.Length; i++)
             {
@@ -213,7 +218,7 @@ namespace HiddenHarbours.Art
                 float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
                 float alpha = Mathf.Clamp01(_config.MaxAlpha * intensity * env01 * dayOpacity + moon * env01 * 0.5f);
 
-                int rows = Mathf.Clamp(Mathf.RoundToInt(StreakRows * d.Size * streak.y), 1, _streaks.GetLength(0) - 1);
+                int rows = Mathf.Clamp(Mathf.RoundToInt(_streakRows * d.Size * streak.y), 1, _streaks.GetLength(0) - 1);
                 int run = AmbientParticleMath.RainRun(vel, rows);
                 int span = Mathf.Abs(run);
                 sr.sprite = _streaks[rows, span];
@@ -268,7 +273,8 @@ namespace HiddenHarbours.Art
         private void BuildRainStreaks()
         {
             const int DoubleLength = 2; // StormRainStreakScale.y on the St Peters walls
-            int longest = Mathf.Clamp(Mathf.CeilToInt(StreakRows * _config.Length *
+            byte tailAlpha = (byte)Mathf.Clamp(_streakTailAlpha, 0, byte.MaxValue);
+            int longest = Mathf.Clamp(Mathf.CeilToInt(_streakRows * _config.Length *
                 (MinLengthScale + LengthSpread) * DoubleLength), 1, AmbientParticleMath.RainPpu);
             int side = longest * (longest + 1) / 2;
             _atlas = new Texture2D(side, side, TextureFormat.RGBA32, false, true)
@@ -288,8 +294,8 @@ namespace HiddenHarbours.Art
                     for (int y = 0; y < rows; y++)
                     {
                         int x = run - Mathf.RoundToInt(y * run / (float)Mathf.Max(1, rows - 1));
-                        // One cell per row, full head below and half-light tail above.
-                        byte light = y * 2 < rows ? byte.MaxValue : (byte)128;
+                        // One cell per row, full head below and a flat tail above.
+                        byte light = y * 2 < rows ? byte.MaxValue : tailAlpha;
                         px[(bottom + y) * side + left + x] = new Color32(255, 255, 255, light);
                     }
                     _streaks[rows, run] = Sprite.Create(_atlas, new Rect(left, bottom, run + 1, rows),

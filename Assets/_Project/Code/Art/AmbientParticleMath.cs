@@ -143,6 +143,15 @@ namespace HiddenHarbours.Art
             return (new Vector2(Mathf.Floor(corner.x + 0.5f), Mathf.Floor(corner.y + 0.5f)) + half) / RainPpu;
         }
 
+        // Restore a share of the opacity lost when a streak is drawn one cell wide.
+        // Wide squall streaks already have more opacity, so they get less of a lift.
+        public static float RainStreakInk(float widthPx, float contrast)
+        {
+            if (widthPx <= 0f) return 0f;
+            float ink = widthPx / (1f + widthPx);
+            return Mathf.Lerp(ink, 1f, contrast);
+        }
+
         // Signed travel from tail to head, at most one column per row so the stroke stays connected.
         public static int RainRun(Vector2 velocity, int rows)
         {
