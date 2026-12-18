@@ -156,6 +156,43 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
         }
 
+        [Test]
+        public void LipTrail_AdvancesWithTheCrest_AndKeepsTheShorewardEdge()
+        {
+            // A two metre step on a 1 in 4 slope, with the outer contour four metres offshore.
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipTrail01(2f, 0.5f, 1f, 0.25f, 0f, 2f, 1f));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipTrail01(3f, 0.75f, 1f, 0.25f, 0f, 2f, 0.25f));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipTrail01(3f, 0.75f, 1f, 0.25f, 0f, 2f, 0.5f));
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTrail01(3f, 0.75f, 1f, 0.25f, 0f, 2f, 1f));
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTrail01(4f, 1f, 1f, 0.25f, 0f, 2f, 1f));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipTrail01(1f, 0.25f, 1f, 0.25f, 2f, 2f, 0.5f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipTrail01(2f, 0.5f, 1f, 0.25f, 1f, 2f, 0.5f),
+                "the narrow rim crossing between full march steps keeps its front tone");
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipTrail01(0f, 0.1f, 1f, 0.25f, 4f, 2f, 0.5f));
+        }
+
+        [Test]
+        public void LipTones_StepDownWithoutErasingTheBody_AndZeroIsOff()
+        {
+            var tones = new Vector4(0.25f, 0.75f, 0.125f, 0.25f);
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(0f, 1f, 0.5f, Vector4.zero));
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(0f, 0f, 0.5f, new Vector4(0.27f, 0f, 0.14f, 0.27f)),
+                "a zero back cut alone bypasses the limit even when the front cut would thin the lip");
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(0.5f, 0.5f, 0.5f, tones));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipTone01(0.499f, 0.5f, 0.5f, tones));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipTone01(0.375f, 0.5f, 0.5f, tones));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipTone01(0.374f, 0.5f, 0.5f, tones));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipTone01(0.5f, 1f, 0.5f, tones));
+            string src = Src();
+            StringAssert.Contains("_SurfLipTones      (\"Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("surfLipTrail = saturate(stepBack * (2.0 * surfLipBehind));", src);
+            int tone = IndexOf(src, "lip = WashSurfTone(lip, strength, strength);");
+            int enabled = IndexOf(src, "if (_SurfLipTones.y > 0.0 && _SurfShoreOpen.y > 0.0 && shoreSurf > 0.0 && depth > 0.0)");
+            int limit = IndexOf(src, "lip = min(lip, strength * lerp(1.0, lipTone, shoreSurf));");
+            int draw = IndexOf(src, "col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);");
+            Assert.That(tone < enabled && enabled < limit && limit < draw, "only the existing toned lip can lose white");
+        }
+
         // ---- the openings (the blind verdict: round soft holes, an even veil, dots) --------------------------
 
         [Test]
@@ -252,11 +289,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             string mat = Mat();
             StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
-            StringAssert.Contains("\n    - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,
+                "give the fresh sheet a one-second window to keep the spring-low breaker visible before it drains");
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
             StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n", mat,
                 "narrowed off the beach only and untorn by the old round tear: the arrival keeps its weight (the 12-17 verdict)");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);
+            StringAssert.Contains("\n    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n", mat,
+                "keep the incoming lip full width and let the water show through its back");
             StringAssert.Contains("\n    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n", mat);
         }
     }

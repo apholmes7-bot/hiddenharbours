@@ -26,7 +26,10 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "eb26b9fae7bbc26ed043413dcef4446d777fbfa01c60a3749f7ee7276f6c9a76";
+        const string BaseWaterHash = "22ba83e9939ed7a871966eb3f5fde846fb9c16cc4ec33417ff981053b38234bf";
+        // Re-approved at the breaker band (feat/beach-surf, 12-17). The thrown lip over water steps down behind
+        // the crest after its wash tones (twins ShoreSurfLipTrail01 and ShoreSurfLipTone01). _SurfLipTones at
+        // its default (y 0) keeps the older arithmetic bit-exact. No bore, march, clock or sweep term moved.
         // Re-approved at the beach surf's second pass (feat/beach-surf, the blind verdict of 12-17: the arrival lost its
         // weight, the lip's holes were round soft stains, the sheet behind an even veil): the shore surf opens where its churn,
         // read before the evening and ragged by a finer second read, falls under a threshold growing from the lip's leading
@@ -298,16 +301,18 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorTiltSoft: 1$").Count, Is.EqualTo(1), files[i] + ": mirror knee");
                     yaml = yaml.Replace("    - _MirrorTiltSoft: 1\n", "");
                     // The beach surf (feat/beach-surf, the beach audit of 12-17): the base Water.mat gains the one surf look
-                    // _SurfShoreLook 1, the shore surf by age _SurfShoreAge (0.6, 0.45, 0.9, 1.5) and the left foam's own churn
+                    // _SurfShoreLook 1, the shore surf by age _SurfShoreAge (1, 0.45, 0.9, 1.5) with a full second of
+                    // fresh sheet to keep the breaker visible at spring low, and the left foam's own churn
                     // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 0, 0, 0: narrowed off the beach only,
                     // the round tear off after the blind verdict of 12-17), the openings _SurfShoreOpen (0.06, 0.3, 0.5, 0.5) and the older foam
-                    // _SurfShoreResidue (0.65, 3, 1, 0). Exactly those six new keys are authorized; they are stripped before the
-                    // hash. BeachSurfLookTests pins them.
+                    // _SurfShoreResidue (0.65, 3, 1, 0), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
+                    // Exactly those seven new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
-                                 "    - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}\n",
+                                 "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
                                  "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n",
                                  "    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n",
+                                 "    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n",
                                  "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
                     {
                         Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
@@ -510,7 +515,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // and the left foam's own churn; no existing twin moved; the pinned source includes them.
                 // Its second pass adds ShoreSurfLipBehind01, ShoreSurfOpenField, ShoreSurfOpenThreshold, ShoreResidueOpenThreshold
                 // and ShoreResidueFreshTone, the twins of the shore surf's openings and older foam; no existing twin moved.
-                Is.EqualTo("bc372bacc3b7fb07f2942f688f3baae184a77419cbe4dd99ba13a4cd44d41b81"));
+                // The breaker band (feat/beach-surf, 12-17) adds ShoreSurfLipTrail01 and ShoreSurfLipTone01 for the lip's
+                // moving tone cuts. No existing twin moved. The _SurfLipTones default keeps the older arithmetic.
+                Is.EqualTo("7a445e0874b02213978eff1e7abf1bf5377dee0e508c3de4b409c06dca162e03"));
         }
 
         static void RequireGpu()

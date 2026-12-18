@@ -665,6 +665,7 @@ namespace HiddenHarbours.Tests.EditMode
             if (d.SolidSheet)
             {
                 block.SetVector("_SurfShoreOpen", Vector4.zero);
+                block.SetVector("_SurfLipTones", Vector4.zero);
                 block.SetVector("_SurfShoreResidue", Vector4.zero);
             }
             block.SetFloat("_SwellFaceShade", d.FaceShade >= 0f ? d.FaceShade : ShippedFloat("_SwellFaceShade"));

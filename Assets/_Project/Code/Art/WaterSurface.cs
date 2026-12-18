@@ -3012,6 +3012,31 @@ namespace HiddenHarbours.Art
                 : Mathf.Lerp(Mathf.Clamp01(front), Mathf.Max(Mathf.Clamp01(oldest), Mathf.Clamp01(front)),
                              1f - Mathf.Clamp01(agedShare));
 
+        /// <summary>Distance behind the shoreward edge in march steps, bounded by the still waterline
+        /// and scaled by the passing lip. At the lip centre a full step keeps the distance,
+        /// while halfway between steps the narrow rim keeps its front tone.
+        /// Slope includes the same shore floor used to project the distance to the waterline.</summary>
+        public static float ShoreSurfLipTrail01(float shoreX, float gateDepth, float outerDepth, float slope,
+                                                 float ageM, float stepMetres, float lipBehind01)
+        {
+            float marchM = Mathf.Max(stepMetres, 0.05f);
+            float trailM = marchM + ageM + (gateDepth - outerDepth) / Mathf.Max(slope, 1e-3f);
+            float crossing = ageM / marchM - Mathf.Floor(ageM / marchM);
+            float stepBack = Mathf.Clamp01(Mathf.Min(shoreX, trailM) / marchM) * Mathf.Abs(2f * crossing - 1f);
+            return Mathf.Clamp01(stepBack * (2f * lipBehind01));
+        }
+
+        /// <summary>Upper bound on the water lip after its wash tones, with shore openings enabled.
+        /// The white cut rises behind the crest. A zero back cut keeps the whole lip.</summary>
+        public static float ShoreSurfLipTone01(float field, float behind01, float edgeTone, Vector4 tones)
+        {
+            if (tones.y <= 0f) return 1f;
+            float whiteCut = Mathf.Lerp(Mathf.Clamp01(tones.x), Mathf.Clamp01(tones.y), behind01);
+            float edge = Mathf.Clamp01(edgeTone);
+            return field >= whiteCut ? 1f : field >= whiteCut - Mathf.Clamp01(tones.z) ? edge
+                : Mathf.Min(edge, Mathf.Clamp01(tones.w));
+        }
+
         /// <summary>(the blind verdict of 12-17: an even milky veil behind) The shore residue's opening threshold —
         /// the shader's <c>residueThr</c>: from <paramref name="frontOpen"/> (_SurfShoreOpen.x) while fresh to
         /// <paramref name="oldestOpen"/> (never below front) as the freshness falls to 0.</summary>

@@ -521,6 +521,9 @@ Shader "HiddenHarbours/Water"
         // lip's back edge, z = in the oldest sheet (growing from x with the age dial's fall), w = the weight of the finer second read that rags the
         // edges. y 0 = off, bit-exact. Twins: WaterSurface.ShoreSurfOpenThreshold / ShoreSurfOpenField.
         _SurfShoreOpen     ("Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag", Vector) = (0, 0, 0, 0)
+        // Keep the lip's full reach. On its opening field the cut for white rises towards the back.
+        // Below white use the shore edge tone for z, then the thinner w tone. Requires the shore openings.
+        _SurfLipTones      ("Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover", Vector) = (0, 0, 0, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
         // fresh to x here as it ages (0 = no openings, bit-exact), and its colour walks in y flat tones (0 = the smooth
@@ -2032,6 +2035,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfShoreAge, _WashLeftFoamForm;
                 float4 _SurfShoreLip;
                 float4 _SurfShoreOpen, _SurfShoreResidue;
+                float4 _SurfLipTones;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -6675,6 +6679,7 @@ Shader "HiddenHarbours/Water"
                 float surfLipBehind = 0.0, surfLipOpen = 1.0, surfSheetOpen = 1.0;
                 // The opening field itself (0.5 where it was never read), for the residue's own openings.
                 float surfOpenField = 0.5;
+                float surfLipTrail = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -7055,6 +7060,22 @@ Shader "HiddenHarbours/Water"
                                     * (1.0 - smoothstep(0.0, lipWidth, abs(anatomyAge - throwM)));
                             // Where in the lip this pixel stands: 0 at its leading (shoreward) edge, 1 at its back.
                             surfLipBehind = saturate((throwM + lipWidth - anatomyAge) / (2.0 * lipWidth));
+                            // A whole march step can share the same crest time. Estimate the distance back from
+                            // its shoreward edge on the local slope. The last step ends at the waterline.
+                            // Twin: WaterSurface.ShoreSurfLipTrail01. No change to the gate or either clock.
+                            if (_SurfLipTones.y > 0.0 && depth > 0.0)
+                            {
+                                float outerDepth = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                float marchM = max(_BreakerParams.x, 0.05);
+                                float slope = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
+                                float trailM = marchM + ageM + (surfGateDepth - outerDepth) / slope;
+                                // The cut advances with the lip. At its centre the full step is in play.
+                                // A partial march tap already resolves a narrow moving rim between two wide
+                                // bands. Keep that rim white by reducing the trail at the midpoint of the crossing.
+                                float crossing = frac(ageM / marchM);
+                                float stepBack = saturate(min(surfShoreX, trailM) / marchM) * abs(2.0 * crossing - 1.0);
+                                surfLipTrail = saturate(stepBack * (2.0 * surfLipBehind));
+                            }
 
                             // THE BARREL: the hollow the thrown lip encloses, between the break line and
                             // where the lip lands. Dark because it is in the lip's shadow — that shadow
@@ -8480,6 +8501,17 @@ Shader "HiddenHarbours/Water"
                     // The lip's openings: small at its leading edge, larger behind (_SurfShoreOpen.y 0 = untouched).
                     if (_SurfShoreOpen.y > 0.0) lip *= lerp(1.0, surfLipOpen, shoreSurf);
                     if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);
+                    // Only limit the thrown white, never refill a tear or cut the swept sheet underneath.
+                    // Twin: WaterSurface.ShoreSurfLipTone01. Zero back cut leaves the original lip intact.
+                    if (_SurfLipTones.y > 0.0 && _SurfShoreOpen.y > 0.0 && shoreSurf > 0.0 && depth > 0.0)
+                    {
+                        float whiteCut = lerp(saturate(_SurfLipTones.x), saturate(_SurfLipTones.y), surfLipTrail);
+                        float edgeTone = saturate(_ShoreFoamEdgeTone);
+                        float lipTone = surfOpenField >= whiteCut ? 1.0
+                                      : surfOpenField >= whiteCut - saturate(_SurfLipTones.z) ? edgeTone
+                                      : min(edgeTone, saturate(_SurfLipTones.w));
+                        lip = min(lip, strength * lerp(1.0, lipTone, shoreSurf));
+                    }
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);
