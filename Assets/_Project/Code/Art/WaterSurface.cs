@@ -2998,6 +2998,25 @@ namespace HiddenHarbours.Art
             return cap;
         }
 
+        /// <summary>The upper half of the rise from chart datum to full high wash on an active run-up.</summary>
+        public static float HighWashShare01(float level, float boreEdgeBlend, Vector4 high)
+            => high.x > 0f && high.y > 0f && boreEdgeBlend > 0f ? HlslSmoothStep(0.5f * high.x, high.x, level) : 0f;
+
+        /// <summary>Reduce churn before the drain steps using the crest's fixed reach on the sand.</summary>
+        public static float HighWashChurn01(float churn, float depth, float crestQ, float patch, float share, Vector4 high)
+        {
+            if (share <= 0f || high.z <= 0f) return churn;
+            float gap = 1f - patch;
+            float loss = share * high.z * gap * gap;
+            return Mathf.Max(0f, churn - loss * Mathf.Clamp01(-depth / Mathf.Max(crestQ - depth, 1e-4f)));
+        }
+
+        /// <summary>Age of a surviving wash stroke before the shared sheet tear and palette walk.</summary>
+        public static float HighWashLipAge01(float age, float patch, float drain, float across, float edgeCut,
+                                             float whiteHold, float share, Vector4 high)
+            => share > 0f && high.w > 0f && 0.5f * (patch + drain) >= Mathf.Lerp(1f, high.w, share) + across * edgeCut
+                ? Mathf.Min(age, Mathf.Clamp01(whiteHold)) : age;
+
         /// <summary>Fraction across the drawn stroke from its inset towards the water.</summary>
         public static float WashLineAcross01(float edgeQ, float inset, float depth, float landDepth)
             => Mathf.Clamp01((edgeQ - inset) / Mathf.Max(depth - landDepth, 1e-4f));

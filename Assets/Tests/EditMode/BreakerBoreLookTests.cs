@@ -673,6 +673,7 @@ namespace HiddenHarbours.Tests.EditMode
                 block.SetVector("_SurfBank", Vector4.zero);
                 block.SetVector("_SurfBankTaper", Vector4.zero);
                 block.SetVector("_WashBend", Vector4.zero);
+                block.SetVector("_WashHighWater", Vector4.zero);
                 block.SetVector("_WashDrainPatches", Vector4.zero);
                 block.SetVector("_WashDrainDetail", Vector4.zero);
                 block.SetVector("_SurfShoreResidue", Vector4.zero);

@@ -534,6 +534,7 @@ Shader "HiddenHarbours/Water"
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
+        _WashHighWater     ("High wash: x full tide above datum m (0 off), y patch m, z outer sand loss, w white cut", Vector) = (0, 0, 0, 0)
         _SurfBankTaper     ("Bank tips: x lip cut floor, y left foam recovery, z back probe m, w turn to start narrowing (0 off)", Vector) = (0, 0, 0, 0)
         _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
@@ -2056,6 +2057,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfBank;
                 float4 _WashBend;
+                float4 _WashHighWater;
             float4 _SurfBankTaper;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
@@ -7520,7 +7522,7 @@ Shader "HiddenHarbours/Water"
                     // On the tide alone, like the surf it rides (a pond has no run-up; the depth composes once).
                     float washLandDepth = _WaterLevel - SeabedElevation(worldXY + warp + groundDir * washLipWidth);
                     // Twin: WaterSurface.WashLineAcross01. Keep the inset side of a narrowing stroke.
-                    if (_SurfBankTaper.w > 0.0)
+                    if (_SurfBankTaper.w > 0.0 || _WashHighWater.x > 0.0)
                         washAcross = saturate((washEdgeQ - washLipInset) / max(depth - washLandDepth, 1e-4));
                     if (washLandDepth + edgeSwash < washLipInset)
                         washLine = washOnSand * saturate(_WashLineOpacity);
@@ -7529,6 +7531,18 @@ Shader "HiddenHarbours/Water"
                 // lifted by how fresh it is), held still on the sand, so it thins and breaks into patches as it
                 // fades over _WashLeftFoamSeconds since its crest passed. Nothing travels; nothing rewinds.
                 // Twin: WaterSurface.LeftFoamFade01.
+                // The upper half of the rise from datum to full high wash. Read the sand once
+                // at the art cell, shared by the moving contact and the two stationary crests.
+                // Twins: HighWashShare01, HighWashChurn01 and HighWashLipAge01.
+                float highWash = 0.0;
+                float sandPatch = 0.0;
+                if (_WashHighWater.x > 0.0 && _WashHighWater.y > 0.0 && boreEdgeBlend > 0.0
+                    && (leftFoamOnly || leftCarryUnder || washLine > 0.0))
+                {
+                    // Use the upper half of the rise from chart datum to the full high-wash level.
+                    highWash = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
+                    if (highWash > 0.0) sandPatch = FoamValueNoise(worldXY / _WashHighWater.y);
+                }
                 float leftFoamA = 0.0;
                 float leftCarryA = 0.0;
                 if (leftFoamOnly || leftCarryUnder)
@@ -7568,6 +7582,15 @@ Shader "HiddenHarbours/Water"
                             leftChurn = saturate((leftChurn - cut) / span);
                             leftChurnCarry = saturate((leftChurnCarry - cut) / span);
                         }
+                    }
+                    // Lose cover towards each crest's own high mark, never relative to the retreating edge.
+                    if (highWash > 0.0 && _WashHighWater.z > 0.0)
+                    {
+                        // Squaring keeps the dense centres while opening the weaker margins.
+                        float gap = 1.0 - sandPatch;
+                        float loss = highWash * _WashHighWater.z * gap * gap;
+                        leftChurn = max(0.0, leftChurn - loss * saturate(-depth / max(leftFoamQ - depth, 1e-4)));
+                        leftChurnCarry = max(0.0, leftChurnCarry - loss * saturate(-depth / max(leftFoamQ2 - depth, 1e-4)));
                     }
                     // THE ART GRID's left foam (owner, 2026-11-26: a calm high-water shore drew it as a solid pale
                     // band, rejected; the ground must show through): never the full-white core. The same shape, cut
@@ -8831,6 +8854,15 @@ Shader "HiddenHarbours/Water"
                     }
                     washLine = min(washLine, washBendCap);
                 }
+                // Keep short white cores inside the surviving stroke. The cut rises across
+                // the line so each end tapers. Use the live wash here, never on the dry sand.
+                bool highWhite = false;
+                if (highWash > 0.0 && washLine > 0.0 && washLipSheet && _WashHighWater.w > 0.0)
+                {
+                    // Take the mean of the fixed sand patch and the live drain field.
+                    float contact = 0.5 * (sandPatch + WashDrainField(worldXY, t));
+                    highWhite = contact >= lerp(1.0, _WashHighWater.w, highWash) + washAcross * _ShoreFoamEdgeCut;
+                }
                 float3 washLineColor = _FoamColor.rgb;
                 if (washLine > 0.0 && washLipSheet)
                 {
@@ -8846,6 +8878,7 @@ Shader "HiddenHarbours/Water"
                     washLipAge01 *= 1.0 - saturate(_ShoreThinEdge.z)
                                         * smoothstep(washLipInset, max(max(_ShoreThinEdge.y, 0.0), washLipInset + 1e-4), washEdgeQ)
                                         * (1.0 - saturate(boreEdgeBlend));
+                    if (highWhite) washLipAge01 = min(washLipAge01, saturate(_WakeFoamWhiteHold));
                     washLine = saturate(_WashLineOpacity)
                              * FoamSheetCover(FoamSheetTear(washOnSand, washLipLace, washLipAge01, 0.0), sheetBay);
                     if (washBendCap < 1.0) washLine = min(washLine, washBendCap);

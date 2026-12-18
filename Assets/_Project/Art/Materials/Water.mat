@@ -391,6 +391,7 @@ Material:
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
     - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}
     - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}
+    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}
     - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

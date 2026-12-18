@@ -766,6 +766,73 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(tone < gate && gate < carry && carry < field && field < cap && cap < draw);
         }
 
+        // ---- high-water fringe -------------------------------------------------------------------------------
+
+        [Test]
+        public void HighWash_RequiresRunUpAndTheUpperHalfOfTheTideRange()
+        {
+            var high = new Vector4(1f, 0.5f, 1f, 0.5f);
+            Assert.AreEqual(0f, WaterSurface.HighWashShare01(1f, 1f, Vector4.zero));
+            Assert.AreEqual(0f, WaterSurface.HighWashShare01(1f, 0f, high));
+            Assert.AreEqual(0f, WaterSurface.HighWashShare01(-1f, 1f, high));
+            Assert.AreEqual(0f, WaterSurface.HighWashShare01(0.5f, 1f, high));
+            Assert.AreEqual(0.5f, WaterSurface.HighWashShare01(0.75f, 1f, high), 1e-6f);
+            Assert.AreEqual(1f, WaterSurface.HighWashShare01(1f, 1f, high));
+            high.y = 0f;
+            Assert.AreEqual(0f, WaterSurface.HighWashShare01(1f, 1f, high));
+        }
+
+        [Test]
+        public void HighWash_LosesMoreAtEachCrestsOuterMarkAndKeepsDensePatches()
+        {
+            var high = new Vector4(1f, 0.5f, 1f, 0.5f);
+            Assert.AreEqual(0.75f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0f, 0f, 0f, high));
+            Assert.AreEqual(0.75f, WaterSurface.HighWashChurn01(0.75f, 0f, 0f, 0f, 1f, high));
+            Assert.AreEqual(0.75f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0f, 1f, 1f, high));
+            Assert.AreEqual(0.5f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0f, 0.5f, 1f, high), 1e-6f, "at the outer mark");
+            Assert.AreEqual(0.625f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0.25f, 0.5f, 1f, high), 1e-6f, "same sand halfway up a longer run-up");
+            Assert.AreEqual(0f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0f, 0f, 1f, high));
+            high.z = 0f;
+            Assert.AreEqual(0.75f, WaterSurface.HighWashChurn01(0.75f, -0.25f, 0f, 0f, 1f, high));
+        }
+
+        [Test]
+        public void HighWash_WhiteCoreTapersAcrossTheStrokeAndNeverAgesFreshFoam()
+        {
+            var high = new Vector4(1f, 0.5f, 1f, 0.5f);
+            Assert.AreEqual(0.125f, WaterSurface.HighWashLipAge01(0.75f, 0.5f, 0.75f, 0.5f, 0.25f, 0.125f, 1f, high), "on the cut");
+            Assert.AreEqual(0.75f, WaterSurface.HighWashLipAge01(0.75f, 0.5f, 0.75f, 0.75f, 0.25f, 0.125f, 1f, high), "past the cut");
+            Assert.AreEqual(0.75f, WaterSurface.HighWashLipAge01(0.75f, 0.5f, 0.75f, 0f, 0.25f, 0.125f, 0.5f, high), "lower tide");
+            Assert.AreEqual(0.75f, WaterSurface.HighWashLipAge01(0.75f, 1f, 1f, 0f, 0.25f, 0.125f, 0f, high));
+            Assert.AreEqual(0.0625f, WaterSurface.HighWashLipAge01(0.0625f, 1f, 1f, 0f, 0.25f, 0.125f, 1f, high));
+            high.w = 0f;
+            Assert.AreEqual(0.75f, WaterSurface.HighWashLipAge01(0.75f, 1f, 1f, 0f, 0.25f, 0.125f, 1f, high));
+        }
+
+        [Test]
+        public void HighWash_UsesFixedSandBeforeDrainAndLiveContactBeforeTheSharedTear()
+        {
+            string src = Src();
+            StringAssert.Contains("_WashHighWater     (\"High wash: x full tide above datum m (0 off), y patch m, z outer sand loss, w white cut\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _WashHighWater;", src);
+            int tide = IndexOf(src, "highWash = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);");
+            int patch = IndexOf(src, "if (highWash > 0.0) sandPatch = FoamValueNoise(worldXY / _WashHighWater.y);");
+            int loss = IndexOf(src, "float loss = highWash * _WashHighWater.z * gap * gap;");
+            int crest = IndexOf(src, "leftChurn = max(0.0, leftChurn - loss * saturate(-depth / max(leftFoamQ - depth, 1e-4)));");
+            int carry = IndexOf(src, "leftChurnCarry = max(0.0, leftChurnCarry - loss * saturate(-depth / max(leftFoamQ2 - depth, 1e-4)));");
+            Assert.That(tide < patch && patch < loss && loss < crest && loss < carry);
+            Assert.Less(crest, IndexOf(src, "leftFoamA = LeftFoamToned(leftFoamSweptS,"));
+            Assert.Less(carry, IndexOf(src, "leftCarryA = saturate(_WashLeftFoamCarry)"));
+            int bend = IndexOf(src, "washLine = min(washLine, washBendCap);");
+            int gate = IndexOf(src, "if (highWash > 0.0 && washLine > 0.0 && washLipSheet && _WashHighWater.w > 0.0)");
+            int contact = IndexOf(src, "float contact = 0.5 * (sandPatch + WashDrainField(worldXY, t));");
+            int cut = IndexOf(src, "highWhite = contact >= lerp(1.0, _WashHighWater.w, highWash) + washAcross * _ShoreFoamEdgeCut;");
+            int age = IndexOf(src, "if (highWhite) washLipAge01 = min(washLipAge01, saturate(_WakeFoamWhiteHold));");
+            int tear = IndexOf(src, "* FoamSheetCover(FoamSheetTear(washOnSand, washLipLace, washLipAge01, 0.0), sheetBay);");
+            int colour = IndexOf(src, "washLineColor = FoamAgedColor(washLipAge01,");
+            Assert.That(bend < gate && gate < contact && contact < cut && cut < age && age < tear && tear < colour);
+        }
+
         // ---- what the base sea ships -------------------------------------------------------------------------
 
         [Test]
@@ -773,6 +840,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             string mat = Mat();
             StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
+            StringAssert.Contains("\n    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}\n", mat,
+                "vary the retained high-water foam and keep short white sections of the wash line");
             StringAssert.Contains("\n    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n", mat,
                 "break the bank lip, keep a remnant over the ridge and narrow the wash at turns");
             StringAssert.Contains("\n    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n", mat,
