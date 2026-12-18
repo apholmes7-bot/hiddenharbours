@@ -619,6 +619,8 @@ Shader "HiddenHarbours/Water"
         [Header(Caustics (layer 5  shallows))]
         _CausticColor   ("Caustic color", Color)        = (0.75, 0.95, 0.92, 1.0)
         _CausticAmount  ("Caustic amount (0..1)", Range(0,1)) = 0.3
+        _CausticShelter ("Caustic reduction in cut-off water", Range(0,1)) = 0
+        _CausticShadow  ("Caustic reduction in projected sun shadows", Range(0,1)) = 0
         _CausticScale   ("Caustic scale", Float)        = 0.9
         _CausticDepth   ("Caustic max depth (m)", Float) = 1.4
 
@@ -1499,6 +1501,9 @@ Shader "HiddenHarbours/Water"
             // a point receives at the drawn level, from the region's flooded sill map (SeaReachGlobals).
             // Unset or off the map it is exactly 1: every multiply by it is the older picture, bit for bit.
             #include "Assets/_Project/Art/Shaders/Include/SeaReach.hlsl"
+            // CausticShadowMask publishes the origin and size in art pixels. Zero size is unbound.
+            Texture2D<float> _HHCausticShadow;
+            float4 _HHCausticShadowRect;
             #include "Assets/_Project/Art/Shaders/Include/DaylightSwellRead.hlsl"
 
             // ==== W4-4b — THE FLOOR IN THE SHALLOWS (ruling 7 of 2026-10-10: "Shallows: 2B") ==================
@@ -2023,6 +2028,8 @@ Shader "HiddenHarbours/Water"
                 float4 _LightDir;
                 float4 _CausticColor;
                 float  _CausticAmount;
+                float  _CausticShelter;
+                float  _CausticShadow;
                 float  _CausticScale;
                 float  _CausticDepth;
                 // Sky reflections (sea-state-driven; col.rgb-only dressing).
@@ -7891,6 +7898,20 @@ Shader "HiddenHarbours/Water"
                     float causticDnSum = _DayNightTint.r + _DayNightTint.g + _DayNightTint.b;
                     float causticSunUp = (causticDnSum > 1e-3) ? saturate(_SunElevation) : 1.0;
                     float causticDay = lerp(1.0, causticSunUp, saturate(_CausticDayGate));
+                    // A still pool focuses less light. Use the same reconnection as the frozen net.
+                    // Seabed only, after both pattern sources. Twin: CausticMath.ShelteredPattern.
+                    if (_CausticShelter > 0.0 && seaReach < 1.0)
+                        caustic *= 1.0 - saturate(_CausticShelter) * (1.0 - seaReach);
+                    // Even a translucent sprite shadow blocks direct sunlight on the bed.
+                    if (_CausticShadow > 0.0 && _HHCausticShadowRect.z > 0.0)
+                    {
+                        float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                        if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw))
+                        {
+                            if (_HHCausticShadow.Load(int3(cell, 0)) < 1.0)
+                                caustic *= 1.0 - saturate(_CausticShadow);
+                        }
+                    }
                     // C2a: real column depth, RGB down-and-back absorption, same bands as the seabed.
                     // Owner look policy, ships at 1; zero clarity or inactive sigma is exactly one.
                     // One exp per channel only inside this shallow branch when clarity and sigma are active.

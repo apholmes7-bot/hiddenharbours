@@ -92,6 +92,8 @@ Material:
     - _CausticDepth: 1.4
     - _CausticScale: 0.9
     - _CausticShallowBias: 0
+    - _CausticShadow: 1
+    - _CausticShelter: 0.62
     - _CausticTexStrength: 0.78
     - _Chop: 0.12
     - _CloudDriftSpeed: 0.06

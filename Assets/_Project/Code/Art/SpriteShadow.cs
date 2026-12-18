@@ -711,6 +711,7 @@ namespace HiddenHarbours.Art
             // its own pooled quads from this caster's silhouette and touches nothing of this component's
             // — the sun shadow above is byte-identical with or without a lamp in range.
             LampShadowSystem.RegisterCaster(this);
+            CausticShadowMask.Register(_shadow);
         }
 
         private void OnDisable()
@@ -718,6 +719,7 @@ namespace HiddenHarbours.Art
             if (_shadow != null) _shadow.enabled = false;   // pooled, not destroyed — reused on re-enable
             if (_pool != null) _pool.enabled = false;
             LampShadowSystem.UnregisterCaster(this);
+            CausticShadowMask.Unregister(_shadow);
         }
 
         /// <summary>
