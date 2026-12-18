@@ -273,6 +273,7 @@
 // on the canopy's ridge at its after end (ridgeZ = the canopy's ZR). `foot` is the lantern fitting's own post.
 const NAV = { sideU: 0.80, inset: 0.08, rise: 0.05, white: { x: 0, y: -1.02 }, ridgeZ: 2.035, pole: 0.22, poleHalf: 0.018, foot: 0.18 };
 const ROD_HOLDER_U = [0.17, 0.25];                        // flush rod holders in the aft side decks, two a side
+const ROD_HOLDER = { flange: 0.046, tube: 0.03 };         // flange half-width and tube radius: a pixel or two at normal zoom
 const COOLER = { x: 0, y: 0.82, hx: 0.32, hy: 0.18, h: 0.42 };   // the cooler seat in front of the console
   const fz=(u)=>{ const st=station(u); return st.kz+st.dep-0.012; };            // foredeck: flush at the sheer
   const fw=(u)=>{ const st=station(u); return Math.max(0.02, st.ws-TH*1.5-0.014); }; // …cut inboard of the rail cap
@@ -434,13 +435,14 @@ const COOLER = { x: 0, y: 0.82, hx: 0.32, hy: 0.18, h: 0.42 };   // the cooler s
     // flush rod holders let into the aft side decks, two a side, raked outboard and aft
     for(const s of [-1,1]) for(const u of ROD_HOLDER_U){
       const st=station(u), zs=st.kz+st.dep, x=s*(st.ws-TH*0.7);
-      boxF([x,st.y,zs+0.006],[0.034,0.034,0.006],'moto',0.5,0.04);                                 // the flange
-      tubeF([x,st.y,zs-0.14],[x+s*0.03,st.y-0.05,zs+0.02],0.022,'blk',-0.2);                       // the tube, rim proud
+      boxF([x,st.y,zs+0.006],[ROD_HOLDER.flange,ROD_HOLDER.flange,0.006],'moto',0.5,0.04);                                 // the flange
+      tubeF([x,st.y,zs-0.14],[x+s*0.03,st.y-0.05,zs+0.02],ROD_HOLDER.tube,'blk',-0.2);                       // the tube, rim proud
     }
-    // the cooler seat in front of the console: a moulded box in her console colour, lid a shade proud, latches and handles
+    // the cooler seat in front of the console: a moulded box in her canopy's colour (her console's own merged with it), a
+    // liner-white lid a shade proud, latches and handles
     { const C=COOLER, top=DECK+C.h;
-      boxF([C.x,C.y,DECK+(C.h-0.04)/2],[C.hx,C.hy,(C.h-0.04)/2],'cons',-0.2);
-      boxF([C.x,C.y,top-0.02],[C.hx+0.012,C.hy+0.012,0.02],'cons',0.7);
+      boxF([C.x,C.y,DECK+(C.h-0.04)/2],[C.hx,C.hy,(C.h-0.04)/2],'canv',-0.2);
+      boxF([C.x,C.y,top-0.02],[C.hx+0.012,C.hy+0.012,0.02],'liner',0.7);
       for(const sx of [-1,1]) boxF([C.x+sx*C.hx*0.55,C.y+C.hy+0.014,top-0.06],[0.025,0.008,0.02],'iron',0.3,0.04);   // latches, forward face
       for(const sx of [-1,1]) tubeF([C.x+sx*(C.hx+0.02),C.y-0.08,top-0.10],[C.x+sx*(C.hx+0.02),C.y+0.08,top-0.10],0.014,'moto',0.2); }
   })();
