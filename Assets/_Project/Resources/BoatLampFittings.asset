@@ -526,6 +526,11 @@ MonoBehaviour:
     Kind: 0
     Reason: 'A working lobster boat: traps come over the rail aft of the house.'
     ReachMetres: 0
+  - HullId: hullmesh.cape_islander_iso
+    Kind: 0
+    Reason: 'She hauls and bands over her open after deck: a flood under her roof''s
+      after edge.'
+    ReachMetres: 0
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
@@ -580,6 +585,10 @@ MonoBehaviour:
     Reason: Shucks on deck through the night.
     ReachMetres: 0
   WorkLights:
+  - HullId: hullmesh.cape_islander_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.28500083, z: 3.015}
+    LensMetres: {x: 0, y: 0.28500083, z: 2.959}
   - HullId: hullmesh.dory_iso
     Kind: 1
     MountMetres: {x: 0, y: 1.356, z: 0.38599992}

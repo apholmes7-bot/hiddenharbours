@@ -299,6 +299,7 @@
   // wheelhouse envelope (boat coords): forward of amidships, over the whaleback foredeck
   const HX = 1.32, HY0 = 0.5, HY1 = 2.9, HZ0 = DECK, HZ1 = 2.98;   // half-width, aft y, fwd y, floor, eaves
   const ROOFZ = 3.02;
+const ROOF_AFT = 0.26;                                // the roof's overhang aft of the house's after wall, metres
   const FYb = 2.54, FYt = 3.10;   // raked front wall bottom/top y — module scope since pass 3 (HOUSE reads them)
   const AY = HY0-0.03;
   // the sliding wheelhouse door — aft face, slides to starboard on an exterior track.
@@ -398,7 +399,10 @@
     face([AL,[DOOR.x0,HY0,HZ0],[DOOR.x0,HY0,HZ1],ALt],'cream',-0.7);                          // port of the doorway
     face([[DOOR.x1,HY0,HZ0],AR,ARt,[DOOR.x1,HY0,HZ1]],'cream',-0.7);                          // stbd of the doorway
     face([[DOOR.x0,HY0,DOOR.z1],[DOOR.x1,HY0,DOOR.z1],[DOOR.x1,HY0,HZ1],[DOOR.x0,HY0,HZ1]],'cream',-0.7);  // header
-    boxF([0,(HY0+FYt)/2,ROOFZ+0.05],[HX+0.11,(FYt-HY0)/2+0.11,0.055],'cream',0.6);   // roof slab (overhangs the raked brow)
+    // roof slab: overhangs the raked brow forward, and runs ROOF_AFT out over the cockpit aft so the deck flood
+    // has a flat underside to bolt to clear of the door track
+    { const ya=HY0-ROOF_AFT, yf=FYt+0.11;
+      boxF([0,(ya+yf)/2,ROOFZ+0.05],[HX+0.11,(yf-ya)/2,0.055],'cream',0.6); }
     // raked-front proud panel helper (outward normal = forward + down, following the rake)
     const _rny=(HZ1-HZ0), _rnz=-(FYt-FYb), _rn=Math.hypot(_rny,_rnz), nY=_rny/_rn, nZ=_rnz/_rn;
     const yFront=(z)=> FYb + (FYt-FYb)*(z-HZ0)/(HZ1-HZ0);

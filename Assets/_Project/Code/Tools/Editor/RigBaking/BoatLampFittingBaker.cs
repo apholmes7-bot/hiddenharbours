@@ -43,11 +43,12 @@ namespace HiddenHarbours.Tools.RigBaking
         /// owner's). Deck lights go on the boats that are WORKED from an open after deck under a wheelhouse
         /// roof; a hull whose roof the bake finds no overhang on gets none and the bake says so. (The side
         /// dragger and both stern trawlers have no overhang: their after house wall runs up to the roof edge. The
-        /// Cape Islander's roof edge steps 0.6 m from its header to its underside: nothing flat to fix a flood to.)
+        /// Cape Islander's roof now runs out aft of her door track, so her flood bolts to its flat underside.)
         /// </summary>
         public static readonly (string HullId, BoatLampFittingSet.WorkLightKind Kind, string Reason)[] FirstWorkTable =
         {
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "A working lobster boat: traps come over the rail aft of the house."),
+            ("hullmesh.cape_islander_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "She hauls and bands over her open after deck: a flood under her roof's after edge."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
