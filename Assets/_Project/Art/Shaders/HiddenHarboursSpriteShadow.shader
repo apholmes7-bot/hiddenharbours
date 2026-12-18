@@ -377,6 +377,9 @@ Shader "HiddenHarbours/SpriteShadow"
                     float hullId = _HHHullScreenTex.Load(int3(int2(IN.positionCS.xy), 0)).a * 255.0;
                     if (hullId > _HHDeckOccluderId * 255.0 - 0.5 &&
                         hullId < _HHDeckOccluderIdTop * 255.0 + 0.5) discard;
+                    // AND IT FALLS ONLY ON HER: a man on her deck shades her, never the open sea past her
+                    // rail (the 12-17 seventh review: a moored skipper's shade lay on the water above him).
+                    if (hullId < 0.5) discard;
                 }
 
                 half mask;
