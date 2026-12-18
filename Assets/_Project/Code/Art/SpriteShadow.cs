@@ -394,6 +394,17 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>
+        /// Where the override's feet stand relative to the caster's, world metres (zero by default, and
+        /// ignored without an override). For a mesh figure drawn away from its hidden body: a moored
+        /// skipper stands on his deck while his body stays at the hull's pivot, and his shadow was cast from
+        /// the pivot, as a fragment of him clipped by the outline's window (the 12-17 sixth review: a hooked
+        /// mark on the wall by the doorway and dark fragments on the deck where he used to stand).
+        /// </summary>
+        public Vector3 SilhouetteFeetShift { get; set; }
+
+        private Vector3 CastShift => _silhouetteOverride != null ? SilhouetteFeetShift : Vector3.zero;
+
         /// <summary>Whether the caster's own visibility rules would show a shadow now, whatever its shape:
         /// an owner that traces an override asks this first, so nothing is traced for a shadow nobody
         /// sees (the rower at the oars, whose body is disabled off a walking deck).</summary>
@@ -749,9 +760,9 @@ namespace HiddenHarbours.Art
             bool flipX = _silhouetteOverride == null && _caster.flipX;   // an override is the drawn shape
             bool flipY = _silhouetteOverride == null && _caster.flipY;
 
-            Vector3 foot = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f));
+            Vector3 foot = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f)) + CastShift;
             LampShadowMath.SpriteWorldRect(
-                (Vector2)transform.position, transform.lossyScale, sprite.rect, sprite.pivot,
+                (Vector2)(transform.position + CastShift), transform.lossyScale, sprite.rect, sprite.pivot,
                 sprite.pixelsPerUnit, flipX, flipY, out Vector2 min, out Vector2 max);
 
             state.Foot = new Vector2(foot.x, foot.y);
@@ -1069,8 +1080,8 @@ namespace HiddenHarbours.Art
             // judged by the majority of its foot and its drawn bounds). Asked only when the profile has a
             // water rule at all, so a land-only profile does not sample the terrain.
             bool overWater = ShadowOnWater.AnyRule(look) &&
-                             (_caster != null ? ShadowOnWater.IsOverWater(transform.position, _caster.bounds)
-                                              : ShadowOnWater.IsOverWater(transform.position));
+                             (_caster != null ? ShadowOnWater.IsOverWater(transform.position + CastShift, _caster.bounds)
+                                              : ShadowOnWater.IsOverWater(transform.position + CastShift));
             lenMul = ShadowOnWater.LengthMultiplier(lenMul, overWater, look.WaterMaxLength);
             alpha *= ShadowOnWater.AlphaScale(elevation, overWater, look.HullWaterLowSunAlpha,
                                               look.HullWaterFullSunElevation, look.WaterAlpha);
@@ -1310,7 +1321,7 @@ namespace HiddenHarbours.Art
             // WORLD-space _ShadowDir in the vertex stage — stays correct even if the caster sprite itself
             // rotates (a top-down boat turning); only its on-screen size tracks the caster (localScale 1, so it
             // inherits the parent's scale and matches the caster's footprint).
-            Vector3 footWorld = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f));
+            Vector3 footWorld = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f)) + CastShift;
             if (_pixelSnap && _pixelsPerUnit > 0f)
             {
                 // Snap the WORLD anchor to the pixel grid so the swinging shadow stays crisp pixel art.
