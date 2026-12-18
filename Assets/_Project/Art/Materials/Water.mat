@@ -121,7 +121,7 @@ Material:
     - _DriftLineStretch: 5
     - _EnvelopeBandPatchMin: 0.5
     - _EnvelopeBandPatchScale: 0.025
-    - _EnvelopeBandWarp: 0.18
+    - _EnvelopeBandWarp: 0.27
     - _FbmDriftSpeed: -0.12
     - _FbmGateHi: 1
     - _FbmGateLo: 0.452

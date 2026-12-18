@@ -229,6 +229,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}", Mat());
         }
 
+        // [stripes] ---- the envelope bands wander further ---------------------------------------------------------
+
+        [Test]
+        public void TheEnvelopeBands_WanderFurther()
+        {
+            // 0.18 -> 0.27: the dither's regular diagonal rows thin out; still under two band widths
+            // (WaterBandRegularityTests), so it wanders the boundaries and re-shades no crest.
+            StringAssert.Contains("    - _EnvelopeBandWarp: 0.27\n", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }
