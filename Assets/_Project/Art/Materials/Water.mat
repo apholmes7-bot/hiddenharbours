@@ -406,5 +406,6 @@ Material:
     - _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}
     - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
     - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
+    - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

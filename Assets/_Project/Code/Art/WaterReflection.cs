@@ -281,6 +281,30 @@ namespace HiddenHarbours.Art
             return crispLit * (glintCos >= crisp.y ? 1f : 0f) * crisp.x * Mathf.Max(sunUp, Mathf.Clamp01(crisp.z));
         }
 
+        /// <summary>
+        /// Twin of TAMED GLINTS' cut (<c>_SunGlintTame</c>.y/z): the sun streak is cut into cells y art pixels
+        /// across, each kept only where its hash <paramref name="hash01"/> is at most z, so a breeze's glints are
+        /// short broken pieces, not hooks and loops of one stroke. z 1 or more keeps every cell (the pass-6 look).
+        /// </summary>
+        public static float GlintCutKept(float hash01, Vector4 tame)
+        {
+            if (tame.z >= 1f) return 1f;
+            return hash01 <= Mathf.Clamp01(tame.z) ? 1f : 0f;
+        }
+
+        /// <summary>
+        /// Twin of TAMED GLINTS' add (<c>_SunGlintTame</c>.x/w): the crisp glint's facing test
+        /// <paramref name="facingStep"/> (0 or 1, the swell slope against the sun) is eased toward 1 by x, so the
+        /// glints no longer come and go together with the swell (the whole-frame swing that made a light breeze
+        /// look busier than a moderate sea); each colour channel <paramref name="add"/> is then capped at w, so no
+        /// glint reads as a solid white chip. x 0 and w 0 are <c>facingStep * add</c> (the pass-6 look).
+        /// </summary>
+        public static float GlintTamed(float facingStep, float add, Vector4 tame)
+        {
+            float lit = add * Mathf.Lerp(facingStep, 1f, Mathf.Clamp01(tame.x));
+            return tame.w > 0f ? Mathf.Min(lit, tame.w) : lit;
+        }
+
         /// <summary>The share of the sky's colour in a crisp glint (the rest is the sun glitter's warm colour):
         /// 0 at the horizon, 1 from <see cref="SunGlintWarmEnd"/> up.</summary>
         public static float GlintSkyShare(float sunUp) => Mathf.Clamp01(sunUp / SunGlintWarmEnd);

@@ -699,6 +699,10 @@ Shader "HiddenHarbours/Water"
         // x the sea state (_Chop) where the crisp glints and face light begin, y where they are whole: a calm keeps
         // its mirror and a fog its grey; y 0 = no gate.
         _SunGlintSea          ("Sun glints, crisp, need a sea (x chop where they start, y chop where whole)", Vector) = (0, 0, 0, 0)
+        // x the share of the glints' sun-facing test taken from a fixed hash instead of the swell (the swell swung
+        // the whole frame from bare to covered), y the art cells of the cut that shortens the strokes and breaks
+        // their loops and big chips, z the share of cut cells kept, w the most a crisp glint adds (0 = no cap).
+        _SunGlintTame         ("Sun glints, tamed (x steady facing, y cut cells, z cut kept, w brightness cap)", Vector) = (0, 2, 1, 0)
 
         [Header(Object reflections (ADR 0027 num 8)   the HHReflect list warped by the wave field)]
         // Boats, wharf and bankside trees REFLECT in the water. _HHReflectTex is a fourth filtered
@@ -2136,6 +2140,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunStreakBreak;
                 float4 _SunGlintCrisp;
                 float4 _SunGlintSea;
+                float4 _SunGlintTame;
                 float4 _CloudForm;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
@@ -5721,6 +5726,15 @@ Shader "HiddenHarbours/Water"
                         float piece = FoamValueNoise(Pixelize(pp / max(_SunStreakBreak.y, 1e-3) + float2(t * 0.5, -t * 0.3))
                                                      + float2(13.7, 4.1));
                         float lit = step(saturate(_SunStreakBreak.w), streak) * step(saturate(_SunStreakBreak.z), piece);
+                        // TAMED GLINTS (_SunGlintTame.y/z; twin: WaterReflection.GlintCutKept): a piece still drew
+                        // hooks, loops and solid chips that read as whitecaps. Cells y art cells across, riding the
+                        // pieces' drift, keep only a z share of it, so strokes come short and loops and chips break.
+                        [branch] if (_SunGlintTame.z < 1.0)
+                        {
+                            float2 glintCut = floor((pp + float2(t * 0.5, -t * 0.3) * max(_SunStreakBreak.y, 1e-3))
+                                                    * (max(_PixelsPerUnit, 1.0) / max(_SunGlintTame.y, 1.0)));
+                            lit *= step(FoamHash21(glintCut + float2(57.3, 11.9)), saturate(_SunGlintTame.z));
+                        }
                         streak = lerp(streak, lit, saturate(_SunStreakBreak.x));
                         crispLit = lit;
                     }
@@ -5751,8 +5765,14 @@ Shader "HiddenHarbours/Water"
                         // the sun elevation by which a glint is wholly the sky's colour again
                         #define SUN_GLINT_WARM_END 0.25
                         float3 glintCol = lerp(_SunGlitterColor.rgb, sky, saturate(sunUp / SUN_GLINT_WARM_END));
-                        reflectionRGB += glintCol * crispLit * step(_SunGlintCrisp.y, glintCos)
-                                       * _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;
+                        // …and the facing comes x from a fixed share (the cut above) instead of the swell, whose
+                        // slope turned every piece at once, and the add is capped at w (twin: GlintTamed)
+                        float glintFacing = lerp(step(_SunGlintCrisp.y, glintCos), 1.0, saturate(_SunGlintTame.x));
+                        float3 glintAdd = glintCol * crispLit * glintFacing
+                                        * _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;
+                        [branch] if (_SunGlintTame.w > 0.0)
+                            glintAdd = min(glintAdd, _SunGlintTame.w);
+                        reflectionRGB += glintAdd;
                     }
                 }
 
