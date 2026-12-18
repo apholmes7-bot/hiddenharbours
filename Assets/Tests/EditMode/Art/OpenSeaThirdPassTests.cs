@@ -129,6 +129,42 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(StormFoamLaneMath.SwellFrequency, 2f, 0f);
         }
 
+        // [faces] ---- faces in ordinary weather ---------------------------------------------------------------------
+
+        static readonly Vector4 Low = new Vector4(4f, 0.1f, 0.3f, 2f);
+        const float FullRough = 0.9f;
+
+        [Test]
+        public void Calm_KeepsItsFaces_ExactlyAsTheyWere()
+        {
+            Assert.AreEqual(0f, WaveFaceReadMath.LowAdd(0.5f, 0.22f, 0.05f, Low, FullRough, 1f), 0f, "calm, even at a low sun");
+            Assert.AreEqual(0f, WaveFaceReadMath.LowAdd(0.5f, 0.22f, 0.4f, new Vector4(0f, 0.1f, 0.3f, 2f), FullRough, 1f), 0f, "share 0");
+        }
+
+        [Test]
+        public void ABreezeAndAModerateSea_ReadTheirFaces_AStormKeepsItsOwn()
+        {
+            float breeze = WaveFaceReadMath.LowAdd(0.1f, 0.22f, 0.253f, Low, FullRough, 0f);
+            float moderate = WaveFaceReadMath.LowAdd(0.1f, 0.22f, 0.475f, Low, FullRough, 0f);
+            float storm = WaveFaceReadMath.LowAdd(0.1f, 0.22f, 0.99f, Low, FullRough, 0f);
+            Assert.Greater(breeze, 0.005f);
+            Assert.Greater(moderate, 0.005f);
+            Assert.AreEqual(0f, storm, 1e-6f, "the dark storm water is left as approved");
+            Assert.LessOrEqual(moderate, 0.22f * 0.15f + 1e-6f, "never past the face shading's own ceiling");
+            Assert.Greater(WaveFaceReadMath.LowAdd(0.1f, 0.22f, 0.253f, Low, FullRough, 1f), breeze * 2f,
+                "a low sun reads them more: golden hour was the flattest");
+        }
+
+        [Test]
+        public void TheShader_MirrorsTheOrdinaryFaces()
+        {
+            string src = Shader();
+            StringAssert.Contains("[branch] if (_FaceReadLow.x > 0.0)", src);
+            StringAssert.Contains("col.rgb += clamp(faceSigned * _FaceReadLow.x, -1.0, 1.0) * saturate(_SwellFaceShade) * 0.15", src);
+            StringAssert.Contains("return smoothstep(low.y, zIn, roughness) * (1.0 - smoothstep(zIn, max(fullRough, zIn + 1e-3), roughness))", src);
+            StringAssert.Contains("- _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}", Mat());
+        }
+
         // [end]
     }
 }

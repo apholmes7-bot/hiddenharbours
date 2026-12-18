@@ -25,5 +25,30 @@ namespace HiddenHarbours.Art
             float t = Mathf.Clamp01((Mathf.Clamp01(roughness) - lo) / (hi - lo));
             return 1f + read.x * t * t * (3f - 2f * t);
         }
+
+        static float Smooth(float e0, float e1, float x)
+        {
+            float t = Mathf.Clamp01((x - e0) / (e1 - e0));
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>
+        /// The ordinary-weather face read's weight (the shader's WaveFaceLowRamp, under <c>_FaceReadLow</c>: x the
+        /// facing's sharpening, y..z the roughness it eases in over, w the low sun's lift): in from y to z, back out
+        /// by <paramref name="fullRough"/> (<c>_FaceRead.z</c>, so a storm keeps its own read), times 1 + w ×
+        /// <paramref name="sunLow"/> (SunGlitterGate, 0..1). Calm, below y, is exactly 0.
+        /// </summary>
+        public static float LowRamp(float roughness, Vector4 low, float fullRough, float sunLow)
+        {
+            float zIn = Mathf.Max(low.z, low.y + 1e-3f);
+            return Smooth(low.y, zIn, roughness) * (1f - Smooth(zIn, Mathf.Max(fullRough, zIn + 1e-3f), roughness))
+                   * (1f + Mathf.Max(low.w, 0f) * sunLow);
+        }
+
+        /// <summary>The ordinary-weather add at one point: the facing sharpened by <c>_FaceReadLow.x</c>, clamped to
+        /// -1..1, at the face shading's ceiling (shade × 0.15), times <see cref="LowRamp"/>. x &lt;= 0 adds 0.</summary>
+        public static float LowAdd(float faceSigned, float shade, float roughness, Vector4 low, float fullRough, float sunLow)
+            => low.x <= 0f ? 0f
+             : Mathf.Clamp(faceSigned * low.x, -1f, 1f) * Mathf.Clamp01(shade) * 0.15f * LowRamp(roughness, low, fullRough, sunLow);
     }
 }

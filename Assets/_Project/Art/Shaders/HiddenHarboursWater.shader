@@ -170,6 +170,7 @@ Shader "HiddenHarbours/Water"
         // Faces that read from Moderate up: x = extra swing at a full sea (0 = off, exact), y = roughness
         // where it starts, z = roughness where it is full. w unused.
         _FaceRead ("Face read in a building sea (x gain, y onset roughness, z full roughness)", Vector) = (0, 0.3, 0.9, 0)
+        _FaceReadLow ("Face read in ordinary weather (x gain, y onset roughness, z full roughness, w low sun gain)", Vector) = (0, 0.1, 0.3, 0)
 
         [Header(Sun SIDE (the low sun colours the faces it rakes))]
         // Water-fidelity register row 11 — the owner: "the light needs to affect the environment".
@@ -1953,6 +1954,7 @@ Shader "HiddenHarbours/Water"
                 // Swell FACE shading (lit face / shaded back off the wave field's analytic slope).
                 float  _SwellFaceShade;
                 float4 _FaceRead;
+                float4 _FaceReadLow;
                 float  _SunSideStrength;
                 // Crest GLOW (gains 3): light through a thin crest at low sun, behind it.
                 float  _CrestGlowStrength;
@@ -4670,6 +4672,16 @@ Shader "HiddenHarbours/Water"
                         if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }
                     }
                 }
+            }
+
+            // The ordinary-weather face read's weight (twin: WaveFaceReadMath.LowRamp): in from roughness low.y to
+            // low.z, back out by the building sea's full roughness (fullRough, _FaceRead.z: a storm keeps its own
+            // dark read), times 1 + low.w while the sun is low (sunLow, SunGlitterGate).
+            float WaveFaceLowRamp(float roughness, float4 low, float fullRough, float sunLow)
+            {
+                float zIn = max(low.z, low.y + 1e-3);
+                return smoothstep(low.y, zIn, roughness) * (1.0 - smoothstep(zIn, max(fullRough, zIn + 1e-3), roughness))
+                     * (1.0 + max(low.w, 0.0) * sunLow);
             }
 
             // The wind sets HOW MANY caps tear through (the threshold), never how faint they are: a cap drawn at a
@@ -7866,6 +7878,15 @@ Shader "HiddenHarbours/Water"
                         faceGain = 1.0 + _FaceRead.x * smoothstep(_FaceRead.y, max(_FaceRead.z, _FaceRead.y + 1e-3),
                                                                    saturate(_Roughness));
                     col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15 * faceGain;
+                    // ORDINARY WEATHER (_FaceReadLow; twin: WaveFaceReadMath.Low): a breeze's and a moderate sea's
+                    // slopes are small, so their facing stays near 0 and a gain on it does nothing: the faces read
+                    // flat, a low sun flattest. Here the facing is sharpened by x (clamped to the same -1..1) and
+                    // added at the same ceiling, eased in from roughness y to z and lifted by w while the sun is
+                    // low but up (SunGlitterGate). Calm stays below y. Share 0 skips it, bit-exact.
+                    [branch] if (_FaceReadLow.x > 0.0)
+                        col.rgb += clamp(faceSigned * _FaceReadLow.x, -1.0, 1.0) * saturate(_SwellFaceShade) * 0.15
+                                 * WaveFaceLowRamp(saturate(_Roughness), _FaceReadLow, _FaceRead.z,
+                                                   SunGlitterGate(_SunElevation));
                 }
 
                 // ---- THE LIGHT ON THE MOUND AT HER LEADING END (col.rgb ONLY) ----------------------------
