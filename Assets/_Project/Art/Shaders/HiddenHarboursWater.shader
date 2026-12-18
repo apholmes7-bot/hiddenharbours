@@ -524,6 +524,9 @@ Shader "HiddenHarbours/Water"
         // Keep the lip's full reach. On its opening field the cut for white rises towards the back.
         // Below white use the shore edge tone for z, then the thinner w tone. Requires the shore openings.
         _SurfLipTones      ("Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover", Vector) = (0, 0, 0, 0)
+        // All zero keeps the existing lip and residue. z draws from the local deposit up to one broad
+        // freshness footprint seaward. With z enabled, w limits double coverage at this join.
+        _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
@@ -2038,6 +2041,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfShoreOpen, _SurfShoreResidue;
                 float4 _SurfLipTones;
                 float4 _SurfLipTravel;
+                float4 _SurfJoin;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -6682,6 +6686,7 @@ Shader "HiddenHarbours/Water"
                 // The opening field itself (0.5 where it was never read), for the residue's own openings.
                 float surfOpenField = 0.5;
                 float surfLipTrail = 0.0, lipTravel = 0.0;
+                float surfJoinStep = 0.0, surfJoinLip = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -7079,6 +7084,11 @@ Shader "HiddenHarbours/Water"
                                 float distanceM = anatomyAge * speedRatio + offsetM - throwM;
                                 lipTravel = saturate(_SurfLipTravel.x) * boreBeat * surfLook * inner * agreement;
                                 lipAgeM = lerp(anatomyAge, throwM + distanceM * max(_SurfLipTravel.z, 0.05), lipTravel);
+                                // Meet the sand lip at the still line. Only bring the approaching edge closer,
+                                // so the back cannot linger as a second crest. Twin: ShoreSurfLipJoinM.
+                                if (_SurfJoin.x > 0.0 && lipAgeM > throwM)
+                                    lipAgeM = lerp(lipAgeM, clamp(anatomyAge, throwM, lipAgeM),
+                                                   surfShore * (1.0 - smoothstep(0.0, _SurfJoin.x, surfShoreX)));
                             }
                             surfLip = surfBreaking * surfPlunge
                                     * (1.0 - smoothstep(0.0, lipWidth, abs(lipAgeM - throwM)));
@@ -7178,6 +7188,15 @@ Shader "HiddenHarbours/Water"
                                 float sheetThr = lerp(saturate(_SurfShoreOpen.x), max(saturate(_SurfShoreOpen.z), saturate(_SurfShoreOpen.x)),
                                                       1.0 - saturate(surfAgedShare));
                                 surfOpenField = openField;
+                                // The first change of march tap separates the travelling lip from the deposit.
+                                // Project its neighbourhood onto the shore normal, falling to zero at the break
+                                // and by the second step. Twin: WaterSurface.ShoreSurfJoinStep01.
+                                if (_SurfJoin.z > 0.0 && depth > 0.0 && boreBeat > 0.001)
+                                {
+                                    float outer = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                    float rise = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_BreakerParams.x, 0.05);
+                                    surfJoinStep = surfShore * saturate(1.0 - abs((outer - surfGateDepth) / rise - 1.0));
+                                }
                                 surfLipOpen = step(lipThr, openField);
                                 surfSheetOpen = step(sheetThr, openField);
                             }
@@ -8540,6 +8559,18 @@ Shader "HiddenHarbours/Water"
                     // Twin: WaterSurface.ShoreSurfLipTone01. Zero back cut leaves the original lip intact.
                     if (_SurfLipTones.y > 0.0 && _SurfShoreOpen.y > 0.0 && shoreSurf > 0.0 && depth > 0.0)
                     {
+                        // A partial tap can hold the entire lip white where it meets the old foam.
+                        // Protect the outer tap through the lip centre. Across the next quarter of the lip
+                        // let its back take the same cut even where the marched distance drops to zero.
+                        // Twins: ShoreSurfJoinBack01 and ShoreSurfJoinTrail01.
+                        if (_SurfJoin.w > 0.0 && surfJoinStep > 0.0)
+                        {
+                            float stepM = max(_BreakerParams.x, 0.05);
+                            float trailing = saturate(4.0 * (surfLipBehind - 0.5));
+                            float surfJoinBack = saturate(_SurfJoin.w) * surfJoinStep * saturate(surfShoreX / stepM)
+                                               * max(saturate(2.0 * ageM / stepM), trailing);
+                            surfLipTrail = max(surfLipTrail, surfJoinBack);
+                        }
                         float whiteCut = lerp(saturate(_SurfLipTones.x), saturate(_SurfLipTones.y), surfLipTrail);
                         float edgeTone = saturate(_ShoreFoamEdgeTone);
                         float lipTone = surfOpenField >= whiteCut ? 1.0
@@ -8568,6 +8599,7 @@ Shader "HiddenHarbours/Water"
                     }
                     // v8: the shore surf in the water wears the same cap, so the sea reads through its foam too.
                     col.rgb = lerp(washUnder, col.rgb, lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
+                    surfJoinLip = lip * _SurfLipColor.a * lerp(1.0, washCapScale, max(washBeach, shoreSurf));
                 }
                 // THE WASH'S LEADING LINE: the one foam stroke on the run-up's edge, in the fringe's colour.
                 // THE LIP IS THE ONE FOAM (the owner's ruling of 11-19: one foam look): with a lip age published
@@ -8918,7 +8950,19 @@ Shader "HiddenHarbours/Water"
                 if (washZone > 0.001)
                 {
                     float washFresh;
-                    wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
+                    bool joinResidue = (_SurfJoin.y > 0.0 || _SurfJoin.z > 0.0) && depth > 0.0
+                                    && surfBreaking > 0.002 && surfFrontAgeS < 1e3 && _SurfShoreOpen.y > 0.0;
+                    // Read both residue taps from the same place, up to one freshness footprint
+                    // seaward. Only the wash's drawing moves. Leave the wake read at worldXY.
+                    float2 residueXY = worldXY;
+                    if (joinResidue && surfJoinStep > 0.0 && _SurfShoreResidue.z > 0.0 && _SurfShoreLook > 0.0)
+                    {
+                        float reach = _SurfShoreResidue.z * saturate(_SurfJoin.z) * surfJoinStep * surfOpenField;
+                        residueXY -= groundDir * (reach * saturate(_SurfShoreLook));
+                        wakeFoam = lerp(wakeFoam, WashResidueCoverage(residueXY, washFresh), washZone);
+                    }
+                    else
+                        wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
                     wakeFresh = lerp(wakeFresh, washFresh, washZone);
                     // THE SHORE SURF'S OLDER FOAM (_SurfShoreResidue; each part 0 = untouched, bit-exact), under the
                     // one surf look only: its freshness read broad (no lone fresh cell lifts a dot), its colour in
@@ -8926,7 +8970,19 @@ Shader "HiddenHarbours/Water"
                     // ladder below, so the openings are hard and the veil steps down into growing gaps.
                     float residueLook = surfLook * saturate(_SurfShoreLook);
                     if (_SurfShoreResidue.z > 0.0 && residueLook > 0.0)
-                        wakeFresh = lerp(wakeFresh, WashResidueFreshBroad(worldXY, _SurfShoreResidue.z), residueLook);
+                        wakeFresh = lerp(wakeFresh, WashResidueFreshBroad(residueXY, _SurfShoreResidue.z), residueLook);
+                    // The broad tap can straddle bare water at the back of the lip. Let the local tent
+                    // hold fresh patches across it. Vary the age cut, never the output colour or clock.
+                    // Twins: ShoreResidueJoin01, ShoreResidueJoinCover and ShoreResidueReachM.
+                    if (joinResidue && _SurfShoreResidue.y >= 1.0 && wakeFoam > 0.0)
+                    {
+                        // The full tent lands exactly on the edge cut. Give it headroom on the same
+                        // churn so the wake lace's rounding cannot decide which cells survive.
+                        wakeFoam *= 1.0 + saturate(_SurfJoin.z) * surfOpenField * residueLook * surfBreaking;
+                        float held = lerp(wakeFresh, max(wakeFresh, washFresh), saturate(_SurfJoin.z));
+                        float varied = held + (surfOpenField - 0.5) * max(_SurfJoin.y, 0.0);
+                        wakeFresh = lerp(wakeFresh, saturate(varied), residueLook * surfBreaking);
+                    }
                     if (_SurfShoreResidue.y >= 1.0)
                         wakeFresh = lerp(wakeFresh, floor(saturate(wakeFresh) * _SurfShoreResidue.y + 0.5) / _SurfShoreResidue.y,
                                          residueLook);
@@ -8943,6 +8999,13 @@ Shader "HiddenHarbours/Water"
                     float washCeil = saturate(_WakeFoamStrength);
                     if (_ShoreFoamTones >= 0.5 && washCeil > 1e-4)
                         wakeFoam = ShoreToneHard(wakeFoam / washCeil) * washCeil;
+                    // At the join the two tones describe one layer. Top the lip up to the residue's
+                    // coverage instead of doubling the white at its back. Twin: ShoreResidueOverLip.
+                    if (joinResidue && surfJoinStep > 0.0 && surfJoinLip > 0.0 && _SurfJoin.w > 0.0)
+                    {
+                        float topUp = saturate((wakeFoam - surfJoinLip) / max(1.0 - surfJoinLip, 1e-3));
+                        wakeFoam = lerp(wakeFoam, topUp, saturate(_SurfJoin.w) * residueLook);
+                    }
                 }
                 if (wakeFoam > 0.001)
                 {

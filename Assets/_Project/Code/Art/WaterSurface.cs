@@ -3031,6 +3031,59 @@ namespace HiddenHarbours.Art
                               Mathf.Clamp01(travel.x) * beat * look * inner * agreement);
         }
 
+        /// <summary>Join the approaching lip to its sand position at the still waterline.</summary>
+        public static float ShoreSurfLipJoinM(float lipAge, float anatomyAge, float throwM, float shoreX,
+                                               float shore, float reach)
+            => reach > 0f && lipAge > throwM
+                ? Mathf.Lerp(lipAge, Mathf.Clamp(anatomyAge, throwM, lipAge),
+                             shore * (1f - HlslSmoothStep(0f, reach, shoreX))) : lipAge;
+
+        /// <summary>First march boundary on the shore normal. The caller supplies the floored slope
+        /// used by ShoreSurfLipAgeM and enables this step only for a positive _SurfJoin.z.</summary>
+        public static float ShoreSurfJoinStep01(float outer, float gateDepth, float slope, float stepMetres, float shore)
+        {
+            float rise = Mathf.Max(slope, 1e-3f) * Mathf.Max(stepMetres, 0.05f);
+            return shore * Mathf.Clamp01(1f - Mathf.Abs((outer - gateDepth) / rise - 1f));
+        }
+
+        /// <summary>Keep the still line and the leading half of the outer tap clear of the join cut.
+        /// Carry the cut across the tap boundary behind the travelling lip's centre.</summary>
+        public static float ShoreSurfJoinBack01(float share, float step, float shoreX, float ageM, float stepMetres, float behind)
+        {
+            float stepM = Mathf.Max(stepMetres, 0.05f);
+            float trailing = Mathf.Clamp01(4f * (behind - 0.5f));
+            return Mathf.Clamp01(share) * step * Mathf.Clamp01(shoreX / stepM)
+                 * Mathf.Max(Mathf.Clamp01(2f * ageM / stepM), trailing);
+        }
+
+        public static float ShoreSurfJoinTrail01(float trail, float back) => Mathf.Max(trail, back);
+
+        public static float ShoreResidueReachM(float metres, float share, float step, float field, float look)
+            => Mathf.Max(metres, 0f) * Mathf.Clamp01(share) * step * field * Mathf.Clamp01(look);
+
+        /// <summary>Weight of the lip in the composite after the shore cover cap.</summary>
+        public static float ShoreSurfJoinLip01(float lip, float alpha, float capScale, float beach, float shoreSurf)
+            => lip * alpha * Mathf.Lerp(1f, capScale, Mathf.Max(beach, shoreSurf));
+
+        /// <summary>Use the capped lip weight from ShoreSurfJoinLip01 and the toned residue coverage.</summary>
+        public static float ShoreResidueOverLip(float cover, float lip, float share, float look)
+        {
+            float topUp = Mathf.Clamp01((cover - lip) / Mathf.Max(1f - lip, 1e-3f));
+            return Mathf.Lerp(cover, topUp, Mathf.Clamp01(share) * look);
+        }
+
+        public static float ShoreResidueJoinCover(float cover, float field, float weight, float localShare)
+            => cover * (1f + Mathf.Clamp01(localShare) * field * weight);
+
+        /// <summary>Freshness before the residue's hard colour cuts, in breaking water only.</summary>
+        public static float ShoreResidueJoin01(float broad, float local, float field, float weight, Vector4 join)
+        {
+            if (join.y <= 0f && join.z <= 0f) return broad;
+            float held = Mathf.Lerp(broad, Mathf.Max(broad, local), Mathf.Clamp01(join.z));
+            float varied = held + (field - 0.5f) * Mathf.Max(join.y, 0f);
+            return Mathf.Lerp(broad, Mathf.Clamp01(varied), weight);
+        }
+
         /// <summary>Share carried while the cover and barrel are absent at a crest reset.</summary>
         public static float ShoreSurfLipCarry01(float travelShare, float frontAge, float crestAge, float buildSeconds)
             => travelShare > 0f && frontAge < 0f && crestAge < buildSeconds
