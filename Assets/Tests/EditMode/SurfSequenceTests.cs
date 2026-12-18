@@ -26,7 +26,16 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "50000f8d58b107602616a315b9a5e93f418839d4830709ea33bd1f5d77d42af4";
+        const string BaseWaterHash = "eb26b9fae7bbc26ed043413dcef4446d777fbfa01c60a3749f7ee7276f6c9a76";
+        // Re-approved at the beach surf's second pass (feat/beach-surf, the blind verdict of 12-17: the arrival lost its
+        // weight, the lip's holes were round soft stains, the sheet behind an even veil): the shore surf opens where its churn,
+        // read before the evening and ragged by a finer second read, falls under a threshold growing from the lip's leading
+        // edge through its back into the older sheet (_SurfShoreOpen, a hard step; twins ShoreSurfLipBehind01,
+        // ShoreSurfOpenField, ShoreSurfOpenThreshold), and the bore's residue under the look opens on the same field as it
+        // ages, its colour in flat tones from a broad freshness read (_SurfShoreResidue; twins ShoreResidueOpenThreshold,
+        // ShoreResidueFreshTone); and the lip's width share is taken by the look worn off the beach only (surfLook less
+        // surfShore; twin ShoreSurfLipWidth gains the shore share). Both new dials at 0 are the first pass's arithmetic; no bore, march, clock, sweep,
+        // gate or run-up term moved and the hull reads nothing new.
         // Re-approved at the beach surf (feat/beach-surf, the beach audit of 12-17: a solid white band, a straight cut across
         // it, slabs on the bars at low tide, like-sized bites in the foam left on the sand): the shore surf's look is floored by
         // _SurfShoreLook on every breaker (surfLook; the shore zone still gates the box and the envelope reads, twin
@@ -290,12 +299,16 @@ namespace HiddenHarbours.Tests.EditMode
                     yaml = yaml.Replace("    - _MirrorTiltSoft: 1\n", "");
                     // The beach surf (feat/beach-surf, the beach audit of 12-17): the base Water.mat gains the one surf look
                     // _SurfShoreLook 1, the shore surf by age _SurfShoreAge (0.6, 0.45, 0.9, 1.5) and the left foam's own churn
-                    // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 1, 0, 0). Exactly those four new
-                    // keys are authorized; they are stripped before the hash. BeachSurfLookTests pins them.
+                    // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 0, 0, 0: narrowed off the beach only,
+                    // the round tear off after the blind verdict of 12-17), the openings _SurfShoreOpen (0.06, 0.3, 0.5, 0.5) and the older foam
+                    // _SurfShoreResidue (0.65, 3, 1, 0). Exactly those six new keys are authorized; they are stripped before the
+                    // hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 0.6, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
-                                 "    - _SurfShoreLip: {r: 0.25, g: 1, b: 0, a: 0}\n" })
+                                 "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n",
+                                 "    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n",
+                                 "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
                     {
                         Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
                         yaml = yaml.Replace(beachKey, "");
@@ -495,7 +508,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The beach surf (feat/beach-surf, 12-17) adds ShoreSurfLook01, ShoreSurfAgeRead, ShoreSurfFresh01, ShoreSurfAgedShare01,
                 // ShoreSurfFreshCap, LeftFoamCrestSeconds and LeftFoamChurnMix01, the CPU twins of the shader's one surf look, shore surf by age
                 // and the left foam's own churn; no existing twin moved; the pinned source includes them.
-                Is.EqualTo("d4b01563a1f946d432ace783b7dcf264564985c9091b590b88c1045ea9eb55d5"));
+                // Its second pass adds ShoreSurfLipBehind01, ShoreSurfOpenField, ShoreSurfOpenThreshold, ShoreResidueOpenThreshold
+                // and ShoreResidueFreshTone, the twins of the shore surf's openings and older foam; no existing twin moved.
+                Is.EqualTo("bc372bacc3b7fb07f2942f688f3baae184a77419cbe4dd99ba13a4cd44d41b81"));
         }
 
         static void RequireGpu()
