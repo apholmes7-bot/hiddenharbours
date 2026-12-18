@@ -59,6 +59,7 @@ MonoBehaviour:
   DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
   Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
   Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
+  MeadowWind: {fileID: 8300000, guid: f64b96d1ee7a433e97b083c34bd471f1, type: 3}
   Songs: []
   SongGapSeconds: 4
   MusicMix:
@@ -409,6 +410,19 @@ MonoBehaviour:
       FadeSeconds: 0.9
       FollowSeconds: 3
       Seed: 41
+    Meadow:
+      Gain: 0.2
+      Zones:
+      - grass
+      - marram
+      - sedge
+      RingMetres: 6
+      Points: 8
+      WindFromMs: 1
+      WindFullMs: 6
+      UnderTellFloor: 0.2
+      UnderTellKnee: 0.3
+      FollowSeconds: 4
     Sea:
       Gain: 0.794
       FullMetres: 2

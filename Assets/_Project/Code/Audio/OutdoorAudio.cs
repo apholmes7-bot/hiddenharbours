@@ -131,6 +131,47 @@ namespace HiddenHarbours.Audio
         public int Seed = 41;
     }
 
+    /// <summary>How the wind is heard in the grass (rule 6): on the meadow zones (the island's grass fields, the
+    /// marram on the dunes, the sedge), as the sim's wind rises from still to a fresh breeze, giving way to the
+    /// rising-wind tell. Not aboard; through the walls as the other outdoor beds.</summary>
+    [Serializable]
+    public sealed class MeadowWindTuning
+    {
+        [Tooltip("Level at full presence (standing in the grass in a fresh breeze), on the ambience bus.")]
+        [Range(0f, 1f)] public float Gain = 0.2f;
+
+        [Tooltip("The terrain zones that are long grass the wind moves (a mown lawn is not: it barely rustles).")]
+        public string[] Zones = { "grass", "marram", "sedge" };
+
+        [Tooltip("Metres around the listener the grass is looked for: the share of these points (and his own) on a " +
+                 "meadow zone is how much meadow is heard, so its edge fades instead of switching.")]
+        [Min(0f)] public float RingMetres = 6f;
+
+        [Tooltip("Points on that ring.")]
+        [Range(4, 16)] public int Points = 8;
+
+        [Tooltip("The wind (m/s) below which the grass is still: silent.")]
+        [Min(0f)] public float WindFromMs = 1f;
+
+        [Tooltip("The wind (m/s) at which the grass is full; eased between.")]
+        [Min(0f)] public float WindFullMs = 6f;
+
+        [Tooltip("Its level once the rising-wind tell is up, as a share (the tell is never masked).")]
+        [Range(0f, 1f)] public float UnderTellFloor = 0.2f;
+
+        [Tooltip("How far up the tell (0..1) it has given way all the way to the floor.")]
+        [Range(0.01f, 1f)] public float UnderTellKnee = 0.3f;
+
+        [Tooltip("Seconds for the grass to come up from silence to full, and to go: walking into a field is never a switch.")]
+        [Min(0.01f)] public float FollowSeconds = 4f;
+    }
+
+    /// <summary>Whether the ground at a point is meadow: the director answers it from Core's painted zones.</summary>
+    public interface IMeadowGround
+    {
+        bool Meadow(Vector2 p);
+    }
+
     /// <summary>How the three sea beds (calm, moderate, rough) follow how near the sea is and how they come through
     /// walls (rule 6). The distance is the open water's, read from the tidal terrain under the tide at the
     /// director's 4 Hz, so it follows the tide; still water (a pond, a brook) is not the sea.</summary>
@@ -244,6 +285,9 @@ namespace HiddenHarbours.Audio
 
         [Header("Songbirds")]
         public SongbirdTuning Songbirds = new SongbirdTuning();
+
+        [Header("The wind in the grass")]
+        public MeadowWindTuning Meadow = new MeadowWindTuning();
 
         [Header("The sea beds: how near the sea is, and through walls")]
         public SeaNearnessTuning Sea = new SeaNearnessTuning();
@@ -439,6 +483,32 @@ namespace HiddenHarbours.Audio
                 case PlaceLoop.Hens: return hens;
                 default: return float.PositiveInfinity;
             }
+        }
+
+        // ---- the wind in the grass ----------------------------------------------------------------------
+
+        /// <summary>The share (0..1) of the listener's own point and <c>Points</c> points on a ring of <c>RingMetres</c>
+        /// around him that lie on a meadow zone. No allocation.</summary>
+        public static float MeadowShare(IMeadowGround g, Vector2 at, MeadowWindTuning t)
+        {
+            if (g == null || t == null) return 0f;
+            int n = Mathf.Max(1, t.Points), hits = g.Meadow(at) ? 1 : 0;
+            for (int k = 0; k < n; k++)
+            {
+                float a = k * (Mathf.PI * 2f / n);
+                if (g.Meadow(at + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * t.RingMetres)) hits++;
+            }
+            return hits / (float)(n + 1);
+        }
+
+        /// <summary>The level the wind in the grass wants: its gain, the meadow around the listener, the wind from
+        /// still to full, giving way to the tell; nothing aboard.</summary>
+        public static float MeadowTarget(MeadowWindTuning t, float share01, float windMs, float tell01, bool aboard)
+        {
+            if (t == null || aboard) return 0f;
+            float wind = Ease01((windMs - t.WindFromMs) / Mathf.Max(0.01f, t.WindFullMs - t.WindFromMs));
+            float tell = Mathf.Lerp(1f, Mathf.Clamp01(t.UnderTellFloor), Mathf.Clamp01(tell01 / Mathf.Max(0.01f, t.UnderTellKnee)));
+            return t.Gain * Mathf.Clamp01(share01) * wind * tell;
         }
 
         // ---- the sea beds' nearness ---------------------------------------------------------------------

@@ -52,7 +52,7 @@ namespace HiddenHarbours.Tests.Audio
             "CalmBed", "Gulls", "HullRow", "OutboardEngine", "WindTell", "ModerateSeaBed", "RoughSeaBed",
             "RodCreakLoop", "PayoutTickLoop", "StrainGroanLoop", "ReelClickLoop", "SurfaceThrashLoop",
             "RainOnGround", "RainOnWater", "TavernHearth",
-            "ShoreSand", "ShoreRocks", "SurfFar", "DockLapping", "Creek", "Hens",
+            "ShoreSand", "ShoreRocks", "SurfFar", "DockLapping", "Creek", "Hens", "MeadowWind",
         };
 
         /// <summary>The slots deliberately left empty — and they are empty for two different reasons.
@@ -238,10 +238,10 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the slot inventory -----------------------------------------------------------------
 
         [Test]
-        public void SetHasThirtySevenSlots_OneForEachManifestRow()
+        public void SetHasThirtyEightSlots_OneForEachManifestRow()
         {
-            Assert.AreEqual(37, ClipFields().Count(),
-                "The manifest has 37 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water, the hearth, and the six outdoor place loops (shore sand, shore rocks, far surf, dock lapping, creek, hens); the songbirds are phrases in the Outdoor block, not a slot. AudioClipSetDef must " +
+            Assert.AreEqual(38, ClipFields().Count(),
+                "The manifest has 38 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water, the hearth, and the six outdoor place loops (shore sand, shore rocks, far surf, dock lapping, creek, hens) and the wind in the grass; the songbirds are phrases in the Outdoor block, not a slot. AudioClipSetDef must " +
                 "carry exactly one AudioClip field per slot.");
         }
 

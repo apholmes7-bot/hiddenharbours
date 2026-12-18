@@ -178,6 +178,9 @@ namespace HiddenHarbours.Audio
         [Tooltip("Hens in a run: a seamless mono loop, clucks only, no rooster.")]
         public AudioClip Hens;
 
+        [Tooltip("The wind in long grass: a seamless mono loop, airy, no birds or insects. Outdoor.Meadow says where and when.")]
+        public AudioClip MeadowWind;
+
         // ---- AudioDirector: the music bus (not a slot) --------------------------------------
 
         [Header("Director — music")]
