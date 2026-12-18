@@ -30,6 +30,9 @@ Shader "HiddenHarbours/Water"
         // PondShadow reads these once per camera, after the caustic mask.
         _PondShadowRelief ("Still water cast shadow reduction (0 = unchanged)", Range(0,1)) = 0
         _PondShadowWeather ("Still water shadow clear sky exponent (0 = unchanged)", Float) = 0
+        _CreekShadowKeep ("Cast shade retained below spring high water (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowKeep ("Local shade retained in pond rain (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowReach ("Wet canopy projection scale (0 = unchanged)", Range(0,1)) = 0
         _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
         _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
         _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
@@ -1520,6 +1523,7 @@ Shader "HiddenHarbours/Water"
             float4 _HHCausticShadowRect;
             float4 _HHPondShadow; // RGB loss under one crown, fraction to restore
             Texture2D<float> _HHPondScreen;
+            Texture2D<float> _HHPondCanopy; // short projection on the caustic art grid
             #include "Assets/_Project/Art/Shaders/Include/DaylightSwellRead.hlsl"
 
             // ==== W4-4b — THE FLOOR IN THE SHALLOWS (ruling 7 of 2026-10-10: "Shallows: 2B") ==================
@@ -1878,6 +1882,9 @@ Shader "HiddenHarbours/Water"
                 float  _PondDepthSoftening;
                 float  _PondShadowRelief;
                 float  _PondShadowWeather;
+                float  _CreekShadowKeep;
+                float  _PondRainShadowKeep;
+                float  _PondRainShadowReach;
                 float  _PondTuftDensity;
                 float  _CreekDepthSoftening;
                 float  _CreekBankReach;
@@ -9071,14 +9078,17 @@ Shader "HiddenHarbours/Water"
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))
                     : lightContent;
 
-                // Only the pond receives this colour. An opaque sprite in front of it takes
+                // Only the water receives this colour. An opaque sprite in front of it takes
                 // the original shade. Cancel the later shadow at its actual screen pixel and
                 // leave a lighter one on the caustic map's art cell. Both masks multiply on
                 // overlap, so cap each at one crown to match the visible pass's stencil.
-                // Only still water can raise the composed depth above the tidal depth.
+                // The still map includes a brook above the ebb. Below spring high water
+                // keep its own cast tone, independent of pond weather and column relief.
+                // At zero reach the warp is zero and depth + elevation is the still level.
+                bool creekShade = _CreekShadowKeep > 0.0 && _CreekBankLevel > 0.0 && depth + elevation <= _CreekBankLevel;
                 [branch]
-                if (_HHPondShadow.w > 0.0 && seaReach == 0.0 && depth > 0.0 && _HHCausticShadowRect.z > 0.0 &&
-                    depth > (_WaterLevel - elevation))
+                if ((_HHPondShadow.w > 0.0 || (creekShade && _HHPondShadow.r > 0.0)) && seaReach == 0.0 &&
+                    depth > 0.0 && _HHCausticShadowRect.z > 0.0 && depth > (_WaterLevel - elevation))
                 {
                     float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
                     uint width, height;
@@ -9093,7 +9103,23 @@ Shader "HiddenHarbours/Water"
                         // Twin: ShadowOnWater.PondChannel.
                         float3 shade = _HHPondShadow.rgb * (cast.x * (1.0 - _HHPondShadow.w));
                         float3 floorShare = min(pondColumn, col.rgb) * saturate(_PondShadowRelief);
-                        col.rgb = (col.rgb - shade * (col.rgb - floorShare)) / max(1.0 - _HHPondShadow.rgb * cast.y, 1e-6);
+                        float3 loss = shade * (col.rgb - floorShare);
+                        if (creekShade)
+                            loss = _HHPondShadow.rgb * (cast.x * saturate(_CreekShadowKeep)) * col.rgb;
+                        else if (_PondRainShadowKeep > 0.0 && _PondRainShadowReach > 0.0 && _RainIntensity > 0.0)
+                        {
+                            // A short silhouette meets the foot. Overlap takes the stronger tone once.
+                            _HHPondCanopy.GetDimensions(width, height);
+                            if (all(uint2(width, height) == uint2(_HHCausticShadowRect.zw)))
+                            {
+                                float localLoss = 1.0 - _HHPondCanopy.Load(int3(cell, 0));
+                                float canopy = saturate(localLoss / max(_HHPondShadow.r, 1e-6));
+                                // Ease in from dry. The caster already fades with the grey sky.
+                                float keep = min(sqrt(saturate(_RainIntensity)), saturate(_PondRainShadowKeep));
+                                loss = max(loss, _HHPondShadow.rgb * (canopy * keep) * col.rgb);
+                            }
+                        }
+                        col.rgb = (col.rgb - loss) / max(1.0 - _HHPondShadow.rgb * cast.y, 1e-6);
                     }
                 }
 

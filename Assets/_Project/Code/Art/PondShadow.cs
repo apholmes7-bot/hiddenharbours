@@ -10,6 +10,13 @@ namespace HiddenHarbours.Art
     {
         static readonly int Relief = Shader.PropertyToID("_PondShadowRelief");
         static readonly int Weather = Shader.PropertyToID("_PondShadowWeather");
+        static readonly int CreekKeep = Shader.PropertyToID("_CreekShadowKeep");
+        static readonly int BankLevel = Shader.PropertyToID("_CreekBankLevel");
+        static readonly int RainKeep = Shader.PropertyToID("_PondRainShadowKeep");
+        static readonly int RainReach = Shader.PropertyToID("_PondRainShadowReach");
+        static readonly int Canopy = Shader.PropertyToID("_HHPondCanopy");
+        static readonly List<SpriteRenderer> WetCasters = new List<SpriteRenderer>();
+        static RenderTexture _canopy;
         static readonly int Rain = Shader.PropertyToID("_RainIntensity");
         static readonly int Elevation = Shader.PropertyToID("_SunElevation");
         static readonly int Strength = Shader.PropertyToID("_ShadowStrength");
@@ -39,6 +46,12 @@ namespace HiddenHarbours.Art
             _push.Release();
             _push = null;
             ReleaseScreen();
+            WetCasters.Clear();
+            if (_canopy == null) return;
+            Shader.SetGlobalTexture(Canopy, Texture2D.whiteTexture);
+            _canopy.Release();
+            Object.Destroy(_canopy);
+            _canopy = null;
         }
 
         static void ReleaseScreen()
@@ -74,18 +87,52 @@ namespace HiddenHarbours.Art
             return true;
         }
 
+        // Replay only in rain, on CausticShadowMask's grid. Shorten each projection
+        // about its snapped pivot without moving a renderer or changing its block.
+        static bool DrawCanopy(Camera camera, Vector3 centre, float reach)
+        {
+            const int ppu = HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre;
+            const int guard = HiddenHarbours.Core.FigurePixelGrid.GuardTexels;
+            const int width = 1920 + 2 * guard, height = 1080 + 2 * guard;
+            if (_canopy == null)
+                _canopy = new RenderTexture(width, height, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear)
+                {
+                    name = "Pond rain canopy", filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave
+                };
+            if (!_canopy.IsCreated() && !_canopy.Create()) return false;
+            _push.SetRenderTarget(_canopy);
+            _push.ClearRenderTarget(false, true, Color.white);
+            var origin = new Vector3((Mathf.RoundToInt(centre.x * ppu) - width / 2) / (float)ppu,
+                (Mathf.RoundToInt(centre.y * ppu) - height / 2) / (float)ppu, centre.z);
+            var view = Matrix4x4.Scale(new Vector3(1f, 1f, -1f)) * Matrix4x4.Translate(-origin);
+            var projection = Matrix4x4.Ortho(0f, width / (float)ppu, 0f, height / (float)ppu,
+                camera.nearClipPlane, camera.farClipPlane);
+            foreach (SpriteRenderer r in WetCasters)
+            {
+                _push.SetViewProjectionMatrices(view * ShadowOnWater.CanopyProjection(r.transform.position, reach), projection);
+                _push.DrawRenderer(r, r.sharedMaterial, 0, 0);
+            }
+            _push.SetViewProjectionMatrices(camera.worldToCameraMatrix, camera.projectionMatrix);
+            _push.SetGlobalTexture(Canopy, _canopy);
+            return true;
+        }
+
         // Avoid a second draw of the visible casters where the still map is empty.
         // Read the maximum code over the whole filter footprint, including one guard
         // cell for grid snapping. Unknown texture formats fall back to the GPU test.
-        static bool MaySeeStillWater(Vector3 centre, float halfX, float halfY)
+        static bool MaySeeStillWater(Vector3 centre, float halfX, float halfY, out float highest)
         {
+            highest = float.PositiveInfinity;
             var map = StillWaterGlobals.CpuMap;
             var codes = new FoamTransportMap(map.Texture, map.Min, map.Size, 0f, 1f);
             if (!codes.TryReader(out var reader)) return true;
             float guard = 1f / HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre;
             var xs = reader.Axis(centre.x - halfX - guard, 2f * (halfX + guard), true, false);
             var ys = reader.Axis(centre.y - halfY - guard, 2f * (halfY + guard), false, false);
-            return reader.BoundOverSupport(xs, ys, false) > 0f;
+            float code = reader.BoundOverSupport(xs, ys, false);
+            highest = Mathf.Lerp(map.Low, map.High, code);
+            return code > 0f;
         }
 
         static float Read(Material mat, int id) => Block.HasFloat(id) ? Block.GetFloat(id)
@@ -101,13 +148,19 @@ namespace HiddenHarbours.Art
             water.GetPropertyBlock(Block);
             var look = SpriteShadow.SharedProfile;
             if (!look.ScreenSpaceShade) return;
-            float strength = Shader.GetGlobalFloat(Strength);
-            float reduction = ShadowOnWater.PondReduction(Read(mat, Relief), Read(mat, Weather),
-                Shader.GetGlobalFloat(Elevation), strength, Read(mat, Rain));
-            if (reduction <= 0f) return;
+            float strength = Shader.GetGlobalFloat(Strength), elevation = Shader.GetGlobalFloat(Elevation);
+            if (strength <= 0f || elevation <= 0f) return;
+            float rain = Read(mat, Rain);
+            float reduction = ShadowOnWater.PondReduction(Read(mat, Relief), Read(mat, Weather), elevation, strength, rain);
+            // The creek uses the same two masks even with both pond controls off.
+            float springHigh = Read(mat, CreekKeep) > 0f ? Read(mat, BankLevel) : 0f;
+            if (reduction <= 0f && springHigh <= 0f) return;
+            float reach = rain > 0f && reduction > 0f && Read(mat, RainKeep) > 0f ? Read(mat, RainReach) : 0f;
             Vector3 centre = camera.transform.position;
             float halfY = camera.orthographicSize, halfX = halfY * camera.aspect;
-            if (!MaySeeStillWater(centre, halfX, halfY)) return;
+            if (!MaySeeStillWater(centre, halfX, halfY, out float highest)) return;
+            // Skip the extra tree pass when the whole footprint lies below spring high.
+            bool needTrees = reach > 0f && (springHigh <= 0f || highest >= springHigh);
             int layers = camera.cullingMask;
             bool any = false;
             for (int i = 0; i < Casters.Count; ++i)
@@ -123,8 +176,20 @@ namespace HiddenHarbours.Art
                 if (!any && !BeginScreen(camera)) return;
                 any = true;
                 _push.DrawRenderer(r, material, 0, 0);
+                // The installer assigns the trunk rule after OnEnable. Read it live so
+                // a figure, post or house never gets a second, shortened silhouette.
+                if (needTrees && r.transform.parent != null &&
+                    r.transform.parent.TryGetComponent<SpriteShadow>(out var owner) && owner.CastsTrunkFoot)
+                    WetCasters.Add(r);
             }
             if (!any) return;
+            if (reach > 0f)
+            {
+                // An empty or unavailable canopy must leave the original pond pass intact.
+                if (WetCasters.Count == 0 || !DrawCanopy(camera, centre, reach))
+                    _push.SetGlobalTexture(Canopy, Texture2D.whiteTexture);
+                WetCasters.Clear();
+            }
             _push.SetGlobalTexture(Screen, _screen);
             // The visible stencil accepts just one caster, even under several crowns.
             Color tint = look.ShadowColor.linear;
