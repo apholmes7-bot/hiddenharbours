@@ -203,6 +203,24 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the envelope bands' RIM AND FOOT (<c>_EnvelopeTroughRim</c>): with x or y set it takes the place
+        /// of <see cref="TroughEased"/>. Across a band (inBand = vN × span - q × span, -0.5 at its foot, 0.5 at its
+        /// top) a dark band (q under the mean) rises one tone of z steps over its top x, and the next band up from
+        /// it (q above 0 and no further than half a step past the mean) falls one tone over its foot y, so the dark
+        /// face meets the water above it across two part tones a few art cells wide, its heart unchanged. x and y
+        /// both 0 are <see cref="TroughEased"/> under <paramref name="ease"/>.
+        /// </summary>
+        public static float TroughRimmed(float q, float vN, float bands, Vector4 rim, Vector4 ease)
+        {
+            if (rim.x <= 0f && rim.y <= 0f) return TroughEased(q, vN, bands, ease);
+            float span = Mathf.Max(bands, 2f) - 1f;
+            float inBand = Mathf.Clamp01(vN) * span - q * span;
+            float rimUp = q < 0.5f && inBand >= 0.5f - rim.x ? 1f : 0f;
+            float footDown = q > 0f && q < 0.5f + 0.5f / span && rim.y - 0.5f >= inBand ? 1f : 0f;
+            return q + (rimUp - footDown) / (Mathf.Max(rim.z, 1f) * span);
+        }
+
+        /// <summary>
         /// The finished amplitude the band is drawn at: the master strength through all three gates.
         /// Pins the composition — a PRODUCT, so <b>any single gate at zero kills the layer</b> (no wind,
         /// or the deep lee with a zero floor, or a framing past the far edge with a zero floor), and

@@ -146,3 +146,45 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}", Mat());
         }
 
+        // [rim] ---- a dark face's rim and the next band's foot ----------------------------------------------------
+
+        static readonly Vector4 Rim = new Vector4(0.35f, 0.35f, 3f, 0f);
+        static readonly Vector4 Ease = new Vector4(0.75f, 0.35f, 0f, 0f);
+        const float Bands = 7f;
+
+        [Test]
+        public void Rim_Off_IsTheEase()
+        {
+            for (float vN = 0f; vN <= 1f; vN += 0.01f)
+            {
+                float q = WaterRipple.Band01(vN, Bands, 0.2f, 0.5f);
+                Assert.AreEqual(WaterRipple.TroughEased(q, vN, Bands, Ease),
+                                WaterRipple.TroughRimmed(q, vN, Bands, new Vector4(0f, 0f, 3f, 0f), Ease), 1e-7f, "vN " + vN);
+            }
+        }
+
+        [Test]
+        public void Rim_CrossesTheDarkStep_InPartTones_AndKeepsTheHearts()
+        {
+            const float span = Bands - 1f;
+            float step = 1f / span;
+            // the darkest band's heart, top rim, the next band's foot and its heart
+            Assert.AreEqual(0f, WaterRipple.TroughRimmed(0f, 0.0f, Bands, Rim, Ease), 1e-6f, "the dark heart stays");
+            Assert.AreEqual(step / 3f, WaterRipple.TroughRimmed(0f, 0.4f / span, Bands, Rim, Ease), 1e-6f, "its top: a third up");
+            Assert.AreEqual(step - step / 3f, WaterRipple.TroughRimmed(step, 0.6f / span, Bands, Rim, Ease), 1e-6f,
+                            "the next band's foot: a third down");
+            Assert.AreEqual(step, WaterRipple.TroughRimmed(step, 1f / span, Bands, Rim, Ease), 1e-6f, "its heart stays");
+            Assert.AreEqual(4f * step, WaterRipple.TroughRimmed(4f * step, 3.6f / span, Bands, Rim, Ease), 1e-6f,
+                            "above the mean nothing moves");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheRim_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("bool troughRimOn = _EnvelopeTroughRim.x > 0.0 || _EnvelopeTroughRim.y > 0.0;", src);
+            StringAssert.Contains("q += (rimUp - footDown) / (max(_EnvelopeTroughRim.z, 1.0) * rimSpan);", src);
+            StringAssert.Contains("[branch] if (!troughRimOn && _EnvelopeTroughEase.x > 0.0 && q < 0.5)", src);
+            StringAssert.Contains("- _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}", Mat());
+        }
+

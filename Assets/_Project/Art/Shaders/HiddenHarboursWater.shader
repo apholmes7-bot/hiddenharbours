@@ -1228,6 +1228,10 @@ Shader "HiddenHarbours/Water"
         // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
         // (a share of one band).
         _EnvelopeTroughEase    ("Envelope trough edge eased (x share of a step, y rim width in bands)", Vector) = (0, 0.25, 0, 0)
+        // x the width (in bands) of a dark band's top rim, y the width of the next band's foot, z how many tones
+        // the step is split into: the rim rises one tone and the foot falls one, so a dark face meets the water
+        // above it through tones a few art cells wide. x and y both 0 = off (then the ease above holds).
+        _EnvelopeTroughRim     ("Envelope trough rim (x dark rim width, y next foot width, z tones per step)", Vector) = (0, 0, 3, 0)
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
         // ---- DE-REGULARIZING THE BANDS (owner judge pass 2026-08-01: "the large white bands are too
         // regular like a pattern"). The wave field is <=4 sine trains sharing one downwind axis at FIXED
@@ -2320,6 +2324,7 @@ Shader "HiddenHarbours/Water"
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
                 float4 _EnvelopeTroughEase;
+                float4 _EnvelopeTroughRim;
                 float  _EnvelopeBandPatchScale;
                 float  _EnvelopeBandPatchMin;
                 float  _EnvelopeBandWarp;
@@ -8348,7 +8353,22 @@ Shader "HiddenHarbours/Water"
                         // stepped edge that read as land under the water. A dark band's rim, the last y of a band
                         // before the next, takes x of a step up toward it, so the dark eases out in half steps;
                         // each band's heart keeps its shade, so the swell keeps its contrast.
-                        [branch] if (_EnvelopeTroughEase.x > 0.0 && q < 0.5)
+                        // RIM AND FOOT (_EnvelopeTroughRim; twin: WaterRipple.TroughRimmed): the eased rim was a
+                        // cell or two wide, so a dark face still met the water above it in a hard scalloped cut.
+                        // Here the dark band's top x rises one tone of z, and the next band's foot y (bands under
+                        // the mean) falls one, so the step is crossed in tones a few art cells wide and each dark
+                        // face keeps its heart. On, it takes the ease's place; x and y both 0 skips it.
+                        bool troughRimOn = _EnvelopeTroughRim.x > 0.0 || _EnvelopeTroughRim.y > 0.0;
+                        [branch] if (troughRimOn)
+                        {
+                            float rimSpan = max(_EnvelopeBands, 2.0) - 1.0;
+                            float inBand = saturate(vN) * rimSpan - q * rimSpan;   // -0.5 .. 0.5 across a band
+                            float rimUp = q < 0.5 ? step(0.5 - _EnvelopeTroughRim.x, inBand) : 0.0;
+                            float footDown = (q > 0.0 && q < 0.5 + 0.5 / rimSpan)
+                                           ? step(inBand, _EnvelopeTroughRim.y - 0.5) : 0.0;
+                            q += (rimUp - footDown) / (max(_EnvelopeTroughRim.z, 1.0) * rimSpan);
+                        }
+                        [branch] if (!troughRimOn && _EnvelopeTroughEase.x > 0.0 && q < 0.5)
                         {
                             float troughSpan = max(_EnvelopeBands, 2.0) - 1.0;
                             q += step(q * troughSpan + 0.5 - _EnvelopeTroughEase.y, saturate(vN) * troughSpan)
