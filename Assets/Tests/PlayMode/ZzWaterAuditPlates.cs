@@ -56,6 +56,7 @@ namespace HiddenHarbours.Tests.PlayMode
         Camera _cam;
         RenderTexture _rt;
         bool _noWater;
+        List<SetVal> _timeAb;
         Transform _anchor;
         string _out, _region;
         readonly StringBuilder _log = new StringBuilder();
@@ -441,7 +442,9 @@ namespace HiddenHarbours.Tests.PlayMode
                         if (!dry) ClearSet();
                         _set = keep;
                     }
+                    _timeAb = x.TryGetValue("timeab", out string tab) ? ParseSet(new Dictionary<string, string> { { "set", tab } }) : null;
                     if (x.TryGetValue("time", out string tn)) TimeWater(tag, int.Parse(tn));
+                    if (x.TryGetValue("gpu", out string gn)) yield return GpuTime(tag, int.Parse(gn), x);
                     Freeze(false);
                     if (x.TryGetValue("closest", out string cl) && cl == "1")
                     {
@@ -555,9 +558,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
         static IEnumerable<Renderer> WaterRenderers()
         {
-            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            // hidden hosts too: the displaced sea's chunks (what is actually drawn) are not found by FindObjectsByType
+            foreach (Renderer r in Resources.FindObjectsOfTypeAll<Renderer>())
             {
-                Material m = r != null ? r.sharedMaterial : null;
+                if (r == null || !r.gameObject.scene.IsValid()) continue;
+                Material m = r.sharedMaterial;
                 if (m != null && m.shader != null && m.shader.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0
                     && m.shader.name.IndexOf("Overlay", StringComparison.OrdinalIgnoreCase) < 0)
                     yield return r;
@@ -770,6 +775,38 @@ namespace HiddenHarbours.Tests.PlayMode
             var ons = new List<double>(); var offs = new List<double>();
             for (int k = 0; k < 3; k++) { ons.Add(Pass(true)); offs.Add(Pass(false)); }
             for (int i = 0; i < water.Count; i++) water[i].enabled = was[i];
+            // timeab=_Prop:v/... : the same GPU-bound big render with those dials (the base's), against the shipped
+            // ones, interleaved five times; its median difference is the dials' cost
+            if (_timeAb != null)
+            {
+                const int bigAb = 4;
+                var abRt = new RenderTexture(W * bigAb, H * bigAb, 24, RenderTextureFormat.ARGBHalf);
+                RenderTexture keepAb = _cam.targetTexture, keepAbRt = _rt;
+                _cam.targetTexture = abRt; _rt = abRt;
+                List<SetVal> shipped = _set;
+                var sh = new List<double>(); var bs = new List<double>();
+                for (int k = 0; k < 5; k++)
+                {
+                    // the order alternates, so neither set always pays for the other's warm-up
+                    if (k % 2 == 0)
+                    {
+                        _set = shipped; sh.Add(Pass(true));
+                        _set = _timeAb; bs.Add(Pass(true));
+                        ClearSet(); _set = shipped;
+                    }
+                    else
+                    {
+                        _set = _timeAb; bs.Add(Pass(true));
+                        ClearSet(); _set = shipped; sh.Add(Pass(true));
+                    }
+                }
+                _cam.targetTexture = keepAb; _rt = keepAbRt;
+                abRt.Release(); Object.Destroy(abRt);
+                sh.Sort(); bs.Sort();
+                _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                    "  {0}: TIMEAB {1}x5 renders at {2}x{3}, {4} water renderers: shipped {5:0.000} ms (min {6:0.000}), timeab dials {7:0.000} ms (min {8:0.000}); per 1080p frame (/ {9}): shipped - timeab = {10:0.000} ms",
+                    tag, n, W * bigAb, H * bigAb, water.Count, sh[2], sh[0], bs[2], bs[0], bigAb * bigAb, (sh[2] - bs[2]) / (bigAb * bigAb)));
+            }
             // The 1080p render above is bound by the editor's CPU side (the water's share drowns in it). So the
             // same view is also rendered into a target with BIG x BIG the pixels (same ortho view, so the same
             // water at a finer pixel): the CPU work is unchanged and the GPU's grows BIG x BIG fold. The water's
@@ -793,6 +830,68 @@ namespace HiddenHarbours.Tests.PlayMode
             _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
                 "  {0}: TIME {1}x3 back-to-back {2}x{3} renders, {4} water renderers: on {5:0.000}/{6:0.000}/{7:0.000} ms, off {8:0.000}/{9:0.000}/{10:0.000} ms, water (median on - median off) {11:0.000} ms",
                 tag, n, W, H, water.Count, ons[0], ons[1], ons[2], offs[0], offs[1], offs[2], ons[1] - offs[1]));
+        }
+
+        // gpu=N;gpuab=_Prop:v/... : the GPU's own frame time, read over N live frames of the game camera (its
+        // 1920 x 1080 target) at the frozen moment, in blocks: the shipped dials, the gpuab dials, and the water off
+        // (every water renderer, the displaced sea's chunks included), three rounds each. Two readers, both logged
+        // with how many frames gave a value: FrameTimingManager's gpuFrameTime and the "GPU Frame Time" recorder.
+        IEnumerator GpuTime(string tag, int n, Dictionary<string, string> x)
+        {
+#if UNITY_EDITOR
+            bool statsWere = UnityEditor.PlayerSettings.enableFrameTimingStats;
+            UnityEditor.PlayerSettings.enableFrameTimingStats = true;
+#endif
+            var rec = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render, "GPU Frame Time", 4);
+            List<SetVal> shipped = _set;
+            List<SetVal> other = x.TryGetValue("gpuab", out string ab) ? ParseSet(new Dictionary<string, string> { { "set", ab } }) : null;
+            string[] names = { "shipped", "gpuab", "nowater" };
+            var ftm = new List<double>[3]; var prof = new List<double>[3];
+            for (int b = 0; b < 3; b++) { ftm[b] = new List<double>(); prof[b] = new List<double>(); }
+            var timings = new FrameTiming[1];
+            const int settle = 20;
+            for (int round = 0; round < 3; round++)
+                for (int b = 0; b < 3; b++)
+                {
+                    if (b == 1 && other == null) continue;
+                    _set = b == 1 ? other : shipped;
+                    var dry = new List<Renderer>();
+                    if (b == 2)
+                        foreach (Renderer r in Resources.FindObjectsOfTypeAll<Renderer>())
+                        {
+                            Material m = r != null ? r.sharedMaterial : null;
+                            if (m == null || m.shader == null || !r.gameObject.scene.IsValid() || !r.enabled) continue;
+                            if (m.shader.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) < 0
+                                || m.shader.name.IndexOf("Overlay", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                            r.enabled = false; dry.Add(r);
+                        }
+                    for (int f = 0; f < settle + n; f++)
+                    {
+                        ApplySet();
+                        yield return null;
+                        FrameTimingManager.CaptureFrameTimings();
+                        if (f < settle) continue;
+                        if (FrameTimingManager.GetLatestTimings(1, timings) > 0 && timings[0].gpuFrameTime > 0.0)
+                            ftm[b].Add(timings[0].gpuFrameTime);
+                        if (rec.Valid && rec.LastValue > 0) prof[b].Add(rec.LastValue / 1e6);
+                    }
+                    foreach (Renderer r in dry) r.enabled = true;
+                    if (b == 1) { ClearSet(); }
+                }
+            _set = shipped;
+            rec.Dispose();
+#if UNITY_EDITOR
+            UnityEditor.PlayerSettings.enableFrameTimingStats = statsWere;
+#endif
+            string Med(List<double> v)
+            {
+                if (v.Count == 0) return "none";
+                v.Sort();
+                return string.Format(CultureInfo.InvariantCulture, "median {0:0.000} ms (p10 {1:0.000}, p90 {2:0.000}, {3} frames)",
+                    v[v.Count / 2], v[v.Count / 10], v[v.Count * 9 / 10], v.Count);
+            }
+            for (int b = 0; b < 3; b++)
+                _log.AppendLine($"  {tag}: GPU {names[b]}: FrameTimingManager {Med(ftm[b])}; GPU Frame Time recorder {Med(prof[b])}");
         }
 
         void Sync() => UnityEngine.Rendering.AsyncGPUReadback.Request(_rt, 0, 0, 1, 0, 1, 0, 1).WaitForCompletion();
