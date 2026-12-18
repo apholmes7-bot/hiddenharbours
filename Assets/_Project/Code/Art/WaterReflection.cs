@@ -248,6 +248,50 @@ namespace HiddenHarbours.Art
             return Mathf.Lerp(streak, lit, Mathf.Clamp01(brk.x));
         }
 
+        /// <summary>The sun elevation by which a crisp glint is wholly the sky's colour again (the shader's
+        /// <c>SUN_GLINT_WARM_END</c>); below it a glint takes the sun glitter's warm colour.</summary>
+        public const float SunGlintWarmEnd = 0.25f;
+
+        /// <summary>
+        /// Twin of the shader's CRISP GLINTS (<c>_SunGlintCrisp</c>): how much of the glint colour a kept streak
+        /// piece <paramref name="crispLit"/> (0 or 1) adds. Only where its facet faces the sun (the cosine
+        /// <paramref name="glintCos"/> of its downhill against the sun at least <paramref name="crisp"/>.y) it
+        /// shines x, flat, and keeps at least z of the sun when the sun is low, so golden hour is not empty.
+        /// x 0 adds nothing. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float CrispGlint(float crispLit, float glintCos, float sunUp, Vector4 crisp)
+        {
+            if (crisp.x <= 0f) return 0f;
+            return crispLit * (glintCos >= crisp.y ? 1f : 0f) * crisp.x * Mathf.Max(sunUp, Mathf.Clamp01(crisp.z));
+        }
+
+        /// <summary>The share of the sky's colour in a crisp glint (the rest is the sun glitter's warm colour):
+        /// 0 at the horizon, 1 from <see cref="SunGlintWarmEnd"/> up.</summary>
+        public static float GlintSkyShare(float sunUp) => Mathf.Clamp01(sunUp / SunGlintWarmEnd);
+
+        /// <summary>
+        /// Twin of the shader's FACES THAT CATCH THE LIGHT (<c>_SunGlintCrisp</c>.w): the factor on the sky a
+        /// small face returns, from the surface noise <paramref name="surf"/> (0..1) by w, on the tilted share
+        /// <paramref name="tiltShare"/> only, so a dead calm's mirror (tilt 0) is untouched. w 0 is 1.
+        /// Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float FaceLight(float surf, float tiltShare, Vector4 crisp)
+            => crisp.w > 0f ? 1f + Mathf.Clamp((surf - 0.5f) * 2f * crisp.w, -0.5f, 0.5f) * tiltShare : 1f;
+
+        /// <summary>
+        /// Twin of the shader's <c>glintSea</c> (<c>_SunGlintSea</c>): the share of the crisp glints and of the
+        /// face light kept at sea state <paramref name="chop"/> (0 glass .. 1 storm), a smoothstep from x to y,
+        /// so a calm keeps its mirror and a fog its grey. y 0 is no gate (1). The shader multiplies
+        /// <see cref="CrispGlint"/> by it, and the tilted share inside <see cref="FaceLight"/>.
+        /// Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float GlintSeaGate(float chop, Vector4 sea)
+        {
+            if (sea.y <= 0f) return 1f;
+            float s = Mathf.Clamp01((chop - sea.x) / Mathf.Max(sea.y - sea.x, 1e-5f));
+            return s * s * (3f - 2f * s);
+        }
+
         /// <summary>
         /// Twin of the shader's <c>CloudToneFlat</c>: the cloud cover (0..1) rounded to one of
         /// <paramref name="tones"/> flat tones above clear by hard thresholds, no dither. Fewer than one tone

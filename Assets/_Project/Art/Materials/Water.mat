@@ -398,5 +398,7 @@ Material:
     - _CapLipTaper: {r: 0.3, g: 0.03, b: 0, a: 0}
     - _CapTrail: {r: 1, g: 0.5, b: 0.15, a: 0}
     - _SunStreakBreak: {r: 1, g: 0.2, b: 0.7, a: 0.4}
+    - _SunGlintCrisp: {r: 2, g: 0.75, b: 1, a: 2}
+    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

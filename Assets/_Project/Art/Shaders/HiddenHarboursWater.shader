@@ -685,6 +685,13 @@ Shader "HiddenHarbours/Water"
         // the broken form (0 = the loops, bit-exact), y the piece size (m), z the share of pieces dropped, w the
         // level a glint must reach to light: above it a flat crisp highlight, below it nothing.
         _SunStreakBreak        ("Sun streak pieces (x share, y piece size m, z dropped, w crisp level)", Vector) = (0, 0.5, 0.5, 0.5)
+        // The broken glints read too faint and a breeze read as fog. x how much brighter a kept glint shines where
+        // its facet faces the sun (0 = off), y how squarely it must face it (the cosine), z the least sun it keeps
+        // when the sun is low (golden hour), w the light and dark the small faces take from the surface.
+        _SunGlintCrisp        ("Sun glints, crisp (x gain, y facing, z low-sun floor, w face light/dark)", Vector) = (0, 0.3, 0.3, 0)
+        // x the sea state (_Chop) where the crisp glints and face light begin, y where they are whole: a calm keeps
+        // its mirror and a fog its grey; y 0 = no gate.
+        _SunGlintSea          ("Sun glints, crisp, need a sea (x chop where they start, y chop where whole)", Vector) = (0, 0, 0, 0)
 
         [Header(Object reflections (ADR 0027 num 8)   the HHReflect list warped by the wave field)]
         // Boats, wharf and bankside trees REFLECT in the water. _HHReflectTex is a fourth filtered
@@ -2108,6 +2115,8 @@ Shader "HiddenHarbours/Water"
                 float  _ReflectionSunStreak;
                 float  _ReflectionSunSharp;
                 float4 _SunStreakBreak;
+                float4 _SunGlintCrisp;
+                float4 _SunGlintSea;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
                 float  _ObjectReflectWarp;
@@ -5632,6 +5641,17 @@ Shader "HiddenHarbours/Water"
                 // the rolling swell's lit faces catch more sky (one body catching one sky), modest weight.
                 float skyFace = lerp(0.8, 1.2, swellCrest);
                 float3 reflectionRGB = sky * band * skyFace;
+                // FACES THAT CATCH THE LIGHT (_SunGlintCrisp.w; twin: WaterReflection.FaceLight): a breeze's small
+                // faces all returned the same sky, so the sea read as fog. Each small face (the surface noise,
+                // which rides the water) returns a little more or less of it by w, on the tilted share only, so
+                // a dead calm's mirror is untouched. w 0 skips it.
+                // Both it and the crisp glints below need a sea (_SunGlintSea; twin: WaterReflection.GlintSeaGate):
+                // on a calm the kept streak pieces lay thick over the mirror, and a fog took a breeze's sparkle.
+                float glintSea = 1.0;
+                [branch] if (_SunGlintSea.y > 0.0)
+                    glintSea = smoothstep(_SunGlintSea.x, _SunGlintSea.y, _Chop);
+                [branch] if (_SunGlintCrisp.w > 0.0)
+                    reflectionRGB *= 1.0 + clamp((surf - 0.5) * 2.0 * _SunGlintCrisp.w, -0.5, 0.5) * tiltShare * glintSea;
 
                 // (3) the SUN STREAK / glitter: a BRIGHTER smear of broken glints STRETCHED along the sun
                 // direction (the classic "path of light to the sun" on calm water), fading out as the sun sets
@@ -5656,12 +5676,14 @@ Shader "HiddenHarbours/Water"
                     // contour of two noises, so over a breeze it drew long looping hairlines. Cut it into pieces y
                     // metres long that ride the glint field's own drift, drop a z share of them, and draw what is
                     // left flat: lit where the ridge passes w, dark elsewhere. x 0 skips it, bit-exact.
+                    float crispLit = 0.0;
                     [branch] if (_SunStreakBreak.x > 0.0)
                     {
                         float piece = FoamValueNoise(Pixelize(pp / max(_SunStreakBreak.y, 1e-3) + float2(t * 0.5, -t * 0.3))
                                                      + float2(13.7, 4.1));
                         float lit = step(saturate(_SunStreakBreak.w), streak) * step(saturate(_SunStreakBreak.z), piece);
                         streak = lerp(streak, lit, saturate(_SunStreakBreak.x));
+                        crispLit = lit;
                     }
                     // only when the sun is up (or the cycle is off, in which case _SunElevation is 0 -> treat as day).
                     float sunUp = cycleOn ? saturate(_SunElevation) : 1.0;
@@ -5678,6 +5700,21 @@ Shader "HiddenHarbours/Water"
                     // ripple to light it. _MirrorForm 0 leaves the shipped all-over glitter untouched.
                     float glitterTilt = lerp(1.0, tiltShare, saturate(_MirrorForm));
                     reflectionRGB += sky * streak * _ReflectionSunStreak * sunUp * glitterTilt;
+                    // CRISP GLINTS (_SunGlintCrisp; twin: WaterReflection.CrispGlint): the kept pieces were drawn
+                    // at the streak's own faint level, under the mirror's tilt share. Where a piece's facet faces
+                    // the sun (its downhill toward the sun, past cosine y) it shines x brighter, flat, and keeps
+                    // at least z of the sun when the sun is low, where it takes the sun glitter's warm colour
+                    // (a low sun's sky is too dark to light a glint). x 0 skips it.
+                    [branch] if (_SunGlintCrisp.x > 0.0)
+                    {
+                        float2 glintFace = -waveSlopeXY;
+                        float glintCos = dot(glintFace, sd) / max(length(glintFace), 1e-5);
+                        // the sun elevation by which a glint is wholly the sky's colour again
+                        #define SUN_GLINT_WARM_END 0.25
+                        float3 glintCol = lerp(_SunGlitterColor.rgb, sky, saturate(sunUp / SUN_GLINT_WARM_END));
+                        reflectionRGB += glintCol * crispLit * step(_SunGlintCrisp.y, glintCos)
+                                       * _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;
+                    }
                 }
 
                 return reflectionRGB * strength;
