@@ -269,6 +269,11 @@
   const OB = [ [0,1/3,'paint',0,0], [1/3,2/3,'paint',0,0], [2/3,0.79,'paint',0,0],
                [0.79,0.86,'gold',0.3,0.01], [0.86,0.94,'trim',0,0] ];
   const FORE_U = 0.80;                                      // foredeck bulkhead station
+// running lights: red and green flush on the bow topsides under the sheer, and an all-round white on a short pole
+// on the canopy's ridge at its after end (ridgeZ = the canopy's ZR). `foot` is the lantern fitting's own post.
+const NAV = { sideU: 0.80, inset: 0.08, rise: 0.05, white: { x: 0, y: -1.02 }, ridgeZ: 2.035, pole: 0.22, poleHalf: 0.018, foot: 0.18 };
+const ROD_HOLDER_U = [0.17, 0.25];                        // flush rod holders in the aft side decks, two a side
+const COOLER = { x: 0, y: 0.82, hx: 0.32, hy: 0.18, h: 0.42 };   // the cooler seat in front of the console
   const fz=(u)=>{ const st=station(u); return st.kz+st.dep-0.012; };            // foredeck: flush at the sheer
   const fw=(u)=>{ const st=station(u); return Math.max(0.02, st.ws-TH*1.5-0.014); }; // …cut inboard of the rail cap
   // the liner, stopped LINER_AFT short of the transom's plane: run onto that plane, its aft edge lay on the outside of
@@ -422,7 +427,27 @@
       const z0=DECK, z1=st.kz+st.dep-0.02, h0=innerHalf(u,z0)-0.004, h1=innerHalf(u,z1)-0.004;
       face([[-h1,y,z1],[h1,y,z1],[h0,y,z0],[-h0,y,z0]],'liner',-1.6);
     })();
+
+    // ---- pass-3 fit-out (appended so every face before keeps its index; her own materials only) ----
+    // the all-round white's pole, stood on the canopy's ridge at its after end, up to the lantern's own post
+    { const top=NAV.ridgeZ, h=NAV.pole; boxF([NAV.white.x,NAV.white.y,top+h/2],[NAV.poleHalf,NAV.poleHalf,h/2],'moto',0.3,0.02); }
+    // flush rod holders let into the aft side decks, two a side, raked outboard and aft
+    for(const s of [-1,1]) for(const u of ROD_HOLDER_U){
+      const st=station(u), zs=st.kz+st.dep, x=s*(st.ws-TH*0.7);
+      boxF([x,st.y,zs+0.006],[0.034,0.034,0.006],'moto',0.5,0.04);                                 // the flange
+      tubeF([x,st.y,zs-0.14],[x+s*0.03,st.y-0.05,zs+0.02],0.022,'blk',-0.2);                       // the tube, rim proud
+    }
+    // the cooler seat in front of the console: a moulded box in her console colour, lid a shade proud, latches and handles
+    { const C=COOLER, top=DECK+C.h;
+      boxF([C.x,C.y,DECK+(C.h-0.04)/2],[C.hx,C.hy,(C.h-0.04)/2],'cons',-0.2);
+      boxF([C.x,C.y,top-0.02],[C.hx+0.012,C.hy+0.012,0.02],'cons',0.7);
+      for(const sx of [-1,1]) boxF([C.x+sx*C.hx*0.55,C.y+C.hy+0.014,top-0.06],[0.025,0.008,0.02],'iron',0.3,0.04);   // latches, forward face
+      for(const sx of [-1,1]) tubeF([C.x+sx*(C.hx+0.02),C.y-0.08,top-0.10],[C.x+sx*(C.hx+0.02),C.y+0.08,top-0.10],0.014,'moto',0.2); }
   })();
+  function navLens(kind, side){
+    if(kind==='white') return [NAV.white.x, NAV.white.y, NAV.ridgeZ+NAV.pole+NAV.foot];
+    const st=station(NAV.sideU); return [side*(st.ws-NAV.inset), st.y, st.kz+st.dep+NAV.rise];
+  }
 
   // ---- rasterizer (shared recipe; G overrides cell geometry for future overlay layers) ----
   function normal(a,b,c){
@@ -643,12 +668,18 @@
   // pilot foot-contact on the sole, standing at the wheel just aft of the console — rides the wave
   const PILOT = { x:0, y:-0.55, z:DECK };
   const pilotStand = _anchor(PILOT);
+  // running lights, hull-cell px: red and green on the bow topsides, the all-round white on the canopy
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
+  }
 
   root.ConsoleIso = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'], PAINT, TRIM, GOLD, CANV, GLAS, WOOD, IRON, MOTO, KEY,
     render, ROCK, rock:rockMotion,
     motorMount, MOUNT, helmSeat, HELM, wheelHub, WHEEL_HUB, painter, PAINTER, sternEye, STERN_EYE,
     renderWheel, wheelFaces, WHEEL_GEO, WHEEL_LOCK,
-    TUBS, tubMounts, PILOT, pilotStand,
+    TUBS, tubMounts, PILOT, pilotStand, NAV, navMounts,
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, palette, rampFrom, chipWall, C_CAP };
 })(typeof globalThis!=='undefined'?globalThis:window);

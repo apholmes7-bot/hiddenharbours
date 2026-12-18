@@ -73,6 +73,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.cape_islander_iso", BoatLampFittingSet.SidelightMount.Hull, "Her nav points sit at the bow sheer, well forward of her house, so they bolt flush to the bow topsides."),
             ("hullmesh.coast_guard_lifeboat_iso", BoatLampFittingSet.SidelightMount.House, "A lifeboat's lights are on her wheelhouse sides, high and clear of the sea."),
             ("hullmesh.coastal_packet_iso", BoatLampFittingSet.SidelightMount.House, "A small ship: sidelights on the bridge sides."),
+            ("hullmesh.console_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, forward of the console, so they bolt flush there."),
             ("hullmesh.harbour_tug_iso", BoatLampFittingSet.SidelightMount.House, "A tug carries them on her wheelhouse sides, above her fendering."),
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.SidelightMount.Hull, "An open working lobster boat: flush on the bow topsides."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),

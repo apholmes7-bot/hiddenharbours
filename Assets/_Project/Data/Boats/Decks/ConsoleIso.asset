@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.console_iso
   SourceSidecar: docs/art/rigs/gameplay/consoleIsoRig.gameplay.json
   SourceRig: docs/art/rigs/consoleIsoRig.js
-  DerivedFromRigSha256: 4224a59981894f536278729fca13e62680239f9660fdd5c22801d0a9ab02ff9d
+  DerivedFromRigSha256: ab6c85ec0ea2778ef353fdbb5368021e706079bb9e364b2794b8f4125be72067
   LoaMeters: 7
   Areas:
   - Id: cockpit

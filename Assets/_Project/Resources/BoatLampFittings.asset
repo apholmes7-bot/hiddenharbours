@@ -48,6 +48,10 @@ MonoBehaviour:
   - HullId: hullmesh.coastal_packet_iso
     Mount: 2
     Reason: 'A small ship: sidelights on the bridge sides.'
+  - HullId: hullmesh.console_iso
+    Mount: 0
+    Reason: Her red and green sit on the bow topsides just under the sheer, forward
+      of the console, so they bolt flush there.
   - HullId: hullmesh.harbour_tug_iso
     Mount: 2
     Reason: A tug carries them on her wheelhouse sides, above her fendering.
@@ -185,6 +189,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 5, y: -20.609943, z: 10.929984}
     NormalMetres: {x: 1, y: 0, z: 0}
     LensMetres: {x: 5.04, y: -20.609943, z: 10.929984}
+  - HullId: hullmesh.console_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.72754574, y: 2.1, z: 0.65800077}
+    NormalMetres: {x: -0.87555796, y: 0.33486098, z: -0.34823337}
+    LensMetres: {x: -0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.console_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
+    NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
+    LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
   - HullId: hullmesh.harbour_tug_iso
     Row: 0
     Mount: 2
