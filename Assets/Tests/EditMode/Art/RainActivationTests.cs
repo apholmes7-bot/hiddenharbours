@@ -56,7 +56,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         private static readonly string[] SharedShapeFloats =
         {
             "_RainRingScale", "_RainRingDensity", "_RainRingSeaBoost", "_RainRingSpeed",
-            "_RainRingSpan", "_RainRingAspect", "_RainRingGlint", "_RainRingTones",
+            "_RainRingSpan", "_RainRingAspect", "_RainRingGlint", "_RainRingTones", "_RainRingArcSpread",
         };
 
         /// <summary>A representative squall the deterministic weather actually produces: real murk, real chop.
@@ -174,11 +174,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "A material without the single-drop settings must keep the old rings.");
 
             // The old five-pixel cell left flecks. Three cells give a 16-pixel span at 32 px/m,
-            // with room for a 15-pixel oval and its centre snap. The far arc fades a tone early.
+            // with room for a 15-pixel oval and its centre snap.
             Assert.AreEqual(3f, water.GetFloat("_RainRingSpan"));
             Assert.AreEqual(0.53f, water.GetFloat("_RainRingAspect"), 1e-5f);
             Assert.AreEqual(0.22f, water.GetFloat("_RainRingGlint"), 1e-5f);
             Assert.AreEqual(4f, water.GetFloat("_RainRingTones"));
+            // Zero keeps the near arc. A full turn lets the last tone survive on any side per drop.
+            int spreadIndex = shader.FindPropertyIndex("_RainRingArcSpread");
+            Assert.GreaterOrEqual(spreadIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(spreadIndex));
+            Assert.AreEqual(1f, water.GetFloat("_RainRingArcSpread"));
             Assert.AreEqual(16f, water.GetFloat("_PixelsPerUnit") * water.GetFloat("_RainRingSpan")
                 / water.GetFloat("_RainRingScale"), 1e-5f);
             // Keep the cut-off pond density. At full sea reach, including the tidal creek,

@@ -163,6 +163,7 @@ Material:
     - _RainRingAspect: 0.53
     - _RainRingGlint: 0.22
     - _RainRingTones: 4
+    - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.45
     - _ReflectionChopScatter: 2.2

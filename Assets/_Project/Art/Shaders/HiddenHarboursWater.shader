@@ -1054,6 +1054,7 @@ Shader "HiddenHarbours/Water"
         _RainRingAspect    ("Single drop height / width", Range(0.1,1)) = 1
         _RainRingGlint     ("Single drop peak light", Range(0,1)) = 1
         _RainRingTones     ("Single drop fade tones", Range(1,8)) = 1
+        _RainRingArcSpread ("Last arc direction spread (turns, 0 = near arc)", Range(0,1)) = 0
         _RainRingColor     ("Rain ring colour (pale cool white)", Color) = (0.86, 0.92, 0.98, 1.0)
 
         [Header(STORM FOAM LANES (downwind foam streaks in a blow   Arc C   default OFF))]
@@ -2175,6 +2176,7 @@ Shader "HiddenHarbours/Water"
                 float  _RainRingAspect;
                 float  _RainRingGlint;
                 float  _RainRingTones;
+                float  _RainRingArcSpread;
                 float4 _RainRingColor;
                 // Storm foam lanes (col.rgb; keyed to _WindDir/_Roughness — the blow) — Arc C, default OFF.
                 float  _StormFoamLaneStrength;
@@ -6182,8 +6184,21 @@ Shader "HiddenHarbours/Water"
                     float2 adjacent = (abs(delta) + 1.0) / axes;
                     float2 outside = adjacent * adjacent + q.yx * q.yx;
                     float rim = step(dot(q, q), 1.0) * (1.0 - step(max(outside.x, outside.y), 1.0));
-                    // The far arc fades one tone ahead of the near one. Crossings keep the brighter rim.
-                    float tone = ceil((1.0 - life) * tones) - step(1.0, delta.y);
+                    // Keep the far arc a tone dimmer until the last fade. Then turn the cut
+                    // about the centre by a fixed angle per strike. Crossings keep the brighter rim.
+                    float tone = ceil((1.0 - life) * tones);
+                    float fade = step(1.0, delta.y);
+                    if (_RainRingArcSpread > 0.0 && tone == 1.0)
+                    {
+                        const float fullTurn = 6.28318530718;
+                        // Mixed coordinate salts give a separate draw from the two jitter hashes.
+                        float angle = (FoamHash21(seed + float2(1.3, 7.9)) - 0.5) * fullTurn * saturate(_RainRingArcSpread);
+                        // Choose the angle on the unflattened ring so side arcs don't dominate.
+                        float2 axis = normalize(float2(sin(angle), cos(angle)) / axes);
+                        // Cut at the edge of the centre pixel, keeping the impact itself lit.
+                        fade = step(0.5, dot(delta, axis));
+                    }
+                    tone -= fade;
                     light = max(light, rim * tone / tones);
                 }
                 return light;
