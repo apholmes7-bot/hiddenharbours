@@ -416,9 +416,9 @@ MonoBehaviour:
     RigLocalMetres: {x: 0.39, y: 0.6, z: 1}
     IntensityScale: 1
   - Kind: 3
-    RigLocalMetres: {x: 0, y: -0.82, z: 2.17}
+    RigLocalMetres: {x: 0, y: -0.82, z: 2.074}
     IntensityScale: 1
   - Kind: 6
-    RigLocalMetres: {x: 0, y: -0.82, z: 2.17}
+    RigLocalMetres: {x: 0, y: -0.82, z: 2.074}
     IntensityScale: 1
   Panes: []

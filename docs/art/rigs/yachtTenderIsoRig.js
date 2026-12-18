@@ -149,8 +149,9 @@
   const POST = { x: 0.40, y0: -0.78, y1: -0.42, z: 0.96, seatZ: 1.05, backY: -0.66 }; // the leaning post: base, cushion top, backrest face
   const BSEAT = { x: 0.46, y0: 1.30, y1: 1.70, z: 0.78, seatZ: 0.86, xFwd: 0.30, yFwd: 1.98 }; // the bow seat and its forward box
   // running lights: red and green bolted flush on the console's sides, forward; the all-round white is the lamp kit's
-  // lantern standing on the block at the top of the leaning post's light pole (foot = the lantern's own post)
-  const NAV = { side: { y: 0.60, z: 1.00, proud: 0.03 }, white: { x: 0, y: -0.82, z: 1.99 }, foot: 0.18 };
+  // lantern seated on the block at the top of the leaning post's light pole: seat = the lantern's glass half-height plus
+  // its base plate (the lamp kit's lantern 0.06 + 0.024), so the base sits ON the block and its own stub is hidden in it
+  const NAV = { side: { y: 0.60, z: 1.00, proud: 0.03 }, white: { x: 0, y: -0.82, z: 1.99 }, seat: 0.084 };
 
   function build(o) {
     o = o || {}; const tilt = clamp01(o.tilt == null ? 0 : +o.tilt), F = []; let cRL = 'shell', cSec = 'hull';
@@ -276,7 +277,7 @@
     note: 'Step over the tube (top 0.82 over the keel, 0.40 over the sole): stepDown / stepUpNoGrip, both in the v9.2 range 0.06–1.30.' };
   // running lights, hull-cell px: red and green on the console's sides, the all-round white over the leaning post
   function navLens(kind, side) {
-    if (kind === 'white') return [NAV.white.x, NAV.white.y, NAV.white.z + NAV.foot];
+    if (kind === 'white') return [NAV.white.x, NAV.white.y, NAV.white.z + NAV.seat];
     return [side * (CON.x + NAV.side.proud), NAV.side.y, NAV.side.z]; }
   function navMounts(dir, opts) { const pt = (v) => project(v, dir, opts);
     return { port: pt(navLens('side', -1)), star: pt(navLens('side', 1)), mast: pt(navLens('white')) }; }

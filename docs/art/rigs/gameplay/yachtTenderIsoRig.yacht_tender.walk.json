@@ -5,7 +5,7 @@
  "hull": "yacht_tender",
  "label": "YACHT TENDER",
  "kind": "open",
- "derivedFromRigSha256": "e4ad4be40919aa2e57bdf780457533d1b9a926ec67f8ce79fa8d3a5d31cd77c1",
+ "derivedFromRigSha256": "95b30cfd11baf58cc5207aa0b347ab0ab3984f8bf9f255180622d637ea119545",
  "authoring": "Written by the rig: YachtTenderIso.byId('yacht_tender').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

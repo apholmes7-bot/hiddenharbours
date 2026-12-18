@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.yacht_tender_iso
   SourceSidecar: docs/art/rigs/gameplay/yachtTenderIsoRig.yacht_tender.walk.json
   SourceRig: docs/art/rigs/yachtTenderIsoRig.js
-  DerivedFromRigSha256: e4ad4be40919aa2e57bdf780457533d1b9a926ec67f8ce79fa8d3a5d31cd77c1
+  DerivedFromRigSha256: 95b30cfd11baf58cc5207aa0b347ab0ab3984f8bf9f255180622d637ea119545
   LoaMeters: 5.817
   Areas:
   - Id: cockpit
