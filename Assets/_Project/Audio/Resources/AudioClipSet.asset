@@ -241,7 +241,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 84e506aace584f2ebb2c8df3d39fd242, type: 3}
       - {fileID: 8300000, guid: 7d33637a605847e7aaccc344b0c82da5, type: 3}
       - {fileID: 8300000, guid: eedec9e7ee6a4f5b9305573f0133fc7d, type: 3}
-      Gain: 0.4
+      Gain: 0.5
     - Surface: wading
       Steps:
       - {fileID: 8300000, guid: cd90a051e6224d48a3ed1b49b5766a76, type: 3}
@@ -360,7 +360,7 @@ MonoBehaviour:
       FullAtSeaState: 0.4
       RoughGiveWay: 0.5
     - Kind: 4
-      Gain: 0.221
+      Gain: 0.19
       FullMetres: 3
       EarshotMetres: 18
       CloseOutMetres: 0
