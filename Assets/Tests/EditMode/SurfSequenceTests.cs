@@ -26,7 +26,10 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "7b789c6a3d42ad35b3cd026c619d2c09847aa7bdafcbf88f5737f1c25bb87bb2";
+        const string BaseWaterHash = "de5e20119b15c949d16ff891b2b24f876753e27e68863201925f39db93bca820";
+        // Re-approved at the low-tide bank tips (feat/beach-surf, 12-18). _SurfBankTaper breaks the wet lip
+        // at turns, retains broken foam on narrow banks and narrows the stroke approaching a bend.
+        // Its zero default keeps the older arithmetic. The sweep, wet edge and deposit clock are unchanged.
         // Re-approved at the surf overlap (feat/beach-surf, 12-18). The deposit shows through the lip in patches
         // and keeps its local freshness at the join. _SurfOverlap at its default (0, 0, 0, 0) keeps the older arithmetic.
         // Re-approved at the flooded sand lip (feat/beach-surf, 12-18). The projected lip and its last carry
@@ -331,7 +334,8 @@ namespace HiddenHarbours.Tests.EditMode
                     // _WashDrainDetail splits the two drain samples across scales without narrowing the deposit rim.
                     // _SurfLipDrain breaks the projected white cord on flooded sand as the crest passes.
                     // _SurfOverlap breaks the back of the travelling lip over the older wash.
-                    // Exactly those fifteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    // _SurfBankTaper breaks bank lips, keeps remnants over narrow bars and tapers the wash stroke.
+                    // Exactly those sixteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
@@ -345,6 +349,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
                                  "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
+                                 "    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n",
                                  "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
                                  "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
                     {
@@ -566,7 +571,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // and the projected lip's tone cap. The _SurfLipDrain default keeps the older arithmetic.
                 // The surf overlap adds ShoreOverlapCut01, ShoreOverlapLip, ShoreDepositShare01 and ShoreOverlapFreshness.
                 // ShoreResidueJoin01 recovers freshness before clamping. The _SurfOverlap default keeps the older arithmetic.
-                Is.EqualTo("996470c5fac60e2d879e6dcf346cc79368ce91a040e43fe0b5b275f90ef8b1a4"));
+                // The bank tips extend ShoreSurfBankCut, LeftFoamBankChurn01 and WashBendCap01 and add
+                // WashLineAcross01. The optional inputs preserve the previous results with _SurfBankTaper off.
+                Is.EqualTo("2c2534e97c9a7c9191d072aff4ff855a8563082cb2a26467840c1b9db906d719"));
         }
 
         static void RequireGpu()

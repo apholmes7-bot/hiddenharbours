@@ -621,6 +621,82 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void BankTaper_OpensOnlyTheWetBankLip_AndDelaysWhite()
+        {
+            float Cut(float bank, float floor, float depth, float distance, float field, out float white) =>
+                WaterSurface.ShoreSurfBankCut(0.125f, 0.5f, bank, 0.25f, 0.125f, out white, floor, depth, distance, field);
+            Assert.AreEqual(0.125f, Cut(0f, 0.5f, 1f, 1f, 0f, out float offshore));
+            Assert.AreEqual(0f, offshore);
+            Assert.AreEqual(0.25f, Cut(1f, 0f, 1f, 1f, 0f, out float disabled));
+            Assert.AreEqual(0.375f, disabled);
+            Assert.AreEqual(0.25f, Cut(1f, 0.5f, 0f, 1f, 0f, out float dry));
+            Assert.AreEqual(disabled, dry);
+            Assert.AreEqual(0.5f, Cut(1f, 0.5f, 1f, 0f, 0.5f, out float aligned));
+            Assert.AreEqual(0.75f, aligned);
+            Assert.AreEqual(0.75f, Cut(1f, 0.5f, 1f, 0.25f, 0.375f, out float turned));
+            Assert.AreEqual(1f, turned);
+            Assert.AreEqual(0.25f, Cut(1f, 0.5f, 1f, 0f, 1f, out _), "a high drain sample cannot fill an existing opening");
+        }
+
+        [Test]
+        public void BankTaper_RecoversLeftFoamOnlyWithWaterBeyondTheRidge()
+        {
+            var taper = new Vector4(0f, 1f, 2f, 0f);
+            float Churn(float backDepth) => WaterSurface.LeftFoamBankChurn01(0.625f, 1f, 0.5f, taper, backDepth, 1f);
+            Assert.AreEqual(0.25f, Churn(-1f));
+            Assert.AreEqual(0.25f, Churn(0f));
+            Assert.AreEqual(0.5f, Churn(0.25f), 1e-6f);
+            Assert.AreEqual(0.625f, Churn(0.5f), "full recovery stops at the original crest churn");
+            taper.y = 0f;
+            Assert.AreEqual(0.25f, Churn(1f));
+            taper.y = 1f;
+            taper.z = 0f;
+            Assert.AreEqual(0.25f, Churn(1f));
+        }
+
+        [Test]
+        public void BankTaper_NarrowsTheSeawardSideInHardStepsBeforeABend()
+        {
+            var bend = new Vector4(0.5f, 0.25f, 0.375f, 0.16f);
+            float Cap(float across, float farRise) => WaterSurface.WashBendCap01(0f, 0f, 0f, 1f, 0f, bend, 0.125f, across, 0.5f, farRise);
+            Assert.AreEqual(0f, WaterSurface.WashLineAcross01(0f, 0.125f, 0.5f, 0f));
+            Assert.AreEqual(0.25f, WaterSurface.WashLineAcross01(0.25f, 0.125f, 0.375f, -0.125f));
+            Assert.AreEqual(1f, WaterSurface.WashLineAcross01(1f, 0.125f, 0f, 0f));
+            Assert.AreEqual(1f, Cap(1f, 0f), "a straight stroke keeps its outermost cell");
+            Assert.AreEqual(1f, Cap(0.125f, 0.25f));
+            Assert.AreEqual(0.5f, Cap(0.25f, 0.25f));
+            Assert.AreEqual(0f, Cap(0.5f, 0.25f));
+            Assert.AreEqual(bend.w, WaterSurface.WashBendCap01(0f, 0.125f, 0f, 1f, 0f, bend, 0.125f, 0.25f, 0.5f, 0f),
+                "the edge tone cannot brighten the original bend cap");
+            Assert.AreEqual(1f, WaterSurface.WashBendCap01(0f, 0f, 0f, 1f, 0f, bend, 0f, 1f, 0.5f, 1f));
+        }
+
+        [Test]
+        public void BankTaper_DefaultsOff_AndUsesTheExistingDrainAndCrestCuts()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfBankTaper     (\"Bank tips: x lip cut floor, y left foam recovery, z back probe m, w turn to start narrowing (0 off)\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _SurfBankTaper;", src);
+            int sample = IndexOf(src, "if (readDrain) drainField = WashDrainField(worldXY, t);");
+            int wet = IndexOf(src, "if (_SurfBankTaper.x > 0.0 && depth > 0.0)");
+            int turn = IndexOf(src, "float turnAway = length(surfDir - groundDir);");
+            int tear = IndexOf(src, "bankCut = max(bankCut, tornCut + (0.5 - drainField));");
+            int thin = IndexOf(src, "surfBankWhite += surfBank * saturate(_SurfLipTones.z);");
+            int lip = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
+            Assert.That(sample < wet && wet < turn && turn < tear && tear < thin && thin < lip);
+            int probe = IndexOf(src, "float backDepth = _WaterLevel - SeabedElevation(worldXY + groundDir * _SurfBankTaper.z);");
+            int recover = IndexOf(src, "cut *= 1.0 - saturate(_SurfBankTaper.y) * smoothstep(");
+            Assert.Less(probe, recover);
+            Assert.Less(recover, IndexOf(src, "leftChurn = saturate((leftChurn - cut) / span);"));
+            Assert.Less(recover, IndexOf(src, "leftChurnCarry = saturate((leftChurnCarry - cut) / span);"));
+            int across = IndexOf(src, "washAcross = saturate((washEdgeQ - washLipInset) / max(depth - washLandDepth, 1e-4));");
+            int narrow = IndexOf(src, "float remaining = saturate((_WashBend.z - max(turn, farTurn)) / (_WashBend.z - _SurfBankTaper.w));");
+            int clear = IndexOf(src, "if (washAcross >= remaining) washBendCap = 0.0;");
+            int edge = IndexOf(src, "else if (washAcross >= remaining * remaining) washBendCap = min(washBendCap, saturate(_ShoreFoamEdgeTone));");
+            Assert.That(across < narrow && narrow < clear && clear < edge && edge < IndexOf(src, "washLine = min(washLine, washBendCap);"));
+        }
+
+        [Test]
         public void BankAndBend_DefaultOff_AndActBeforeTheFoamIsDrawn()
         {
             string src = Src();
@@ -697,6 +773,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             string mat = Mat();
             StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
+            StringAssert.Contains("\n    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n", mat,
+                "break the bank lip, keep a remnant over the ridge and narrow the wash at turns");
             StringAssert.Contains("\n    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n", mat,
                 "open the lip and retained foam over shallow bars and restore the full crest as the tide rises");
             StringAssert.Contains("\n    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n", mat,

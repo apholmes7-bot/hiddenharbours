@@ -534,6 +534,7 @@ Shader "HiddenHarbours/Water"
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
+        _SurfBankTaper     ("Bank tips: x lip cut floor, y left foam recovery, z back probe m, w turn to start narrowing (0 off)", Vector) = (0, 0, 0, 0)
         _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
@@ -2055,6 +2056,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfBank;
                 float4 _WashBend;
+            float4 _SurfBankTaper;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -7288,23 +7290,37 @@ Shader "HiddenHarbours/Water"
                                     float rise = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_BreakerParams.x, 0.05);
                                     surfJoinStep = surfShore * saturate(1.0 - abs((outer - surfGateDepth) / rise - 1.0));
                                 }
+                                // Share one art-cell sample between the bank tips and the draining sheet.
+                                bool readDrain = _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && depth > 0.0
+                                              && surfFrontAgeS < 1e3 && _SurfShoreAge.x > 0.0;
+                                if (readDrain) drainField = WashDrainField(worldXY, t);
                                 // Keep a connected centre on a bank, opening first at either margin.
                                 // Twin: WaterSurface.ShoreSurfBankCut.
                                 if (surfBank > 0.0 && _SurfBank.w > 0.0)
                                 {
                                     float margin = abs(2.0 * surfLipBehind - 1.0);
                                     float bankCut = saturate(_SurfBank.w) * (1.0 + margin);
+                                    // On tight returns the local normal turns away from the bank's broader slope.
+                                    // Break the lip there without thinning the swept sheet. Twin: ShoreSurfBankCut.
+                                    if (_SurfBankTaper.x > 0.0 && depth > 0.0)
+                                    {
+                                        float turnAway = length(surfDir - groundDir);
+                                        float tornCut = saturate(_SurfBankTaper.x) * (1.0 + margin + turnAway);
+                                        // Centre the 0..1 drain field on its neutral midpoint so 0.5 leaves tornCut unchanged.
+                                        bankCut = max(bankCut, tornCut + (0.5 - drainField));
+                                    }
                                     lipThr = lerp(lipThr, max(lipThr, bankCut), surfBank);
                                     // Leave one interval of edge tone between the opening and the white core.
                                     surfBankWhite = surfBank * (bankCut + saturate(_SurfLipTones.z));
+                                    // Leave another interval for thin foam along the torn edges.
+                                    if (_SurfBankTaper.x > 0.0 && depth > 0.0)
+                                        surfBankWhite += surfBank * saturate(_SurfLipTones.z);
                                 }
                                 surfLipOpen = step(lipThr, openField);
                                 // Keep the lip and new sheet on their own churn. Group the cuts in the
                                 // draining water with the deposit below. Twin: ShoreDrainShare01.
-                                if (_WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && depth > 0.0
-                                    && surfFrontAgeS < 1e3 && _SurfShoreAge.x > 0.0)
+                                if (readDrain)
                                 {
-                                    drainField = WashDrainField(worldXY, t);
                                     drainShare = saturate(_WashDrainPatches.y) * (1.0 - surfFresh);
                                     openField = lerp(openField, drainField, drainShare);
                                 }
@@ -7492,6 +7508,7 @@ Shader "HiddenHarbours/Water"
                 // drawn through the sheet itself. All-zero = the line at the drawn edge, bit-exact.
                 // Twins: BreakerMath.WashLipInsetMeters / WashLipDrawn / WashLipWidthMeters.
                 float washLine = 0.0;
+                float washAcross = 0.0;
                 float washLipInset = max(_ShoreThinEdge.y, 0.0) * saturate(_ShoreWashLip.x);
                 float washLipLace = 0.5;
                 bool washLipSheet = _ShoreWashLip.y > 0.0 || _ShoreWashLip.z > 0.0;
@@ -7502,6 +7519,9 @@ Shader "HiddenHarbours/Water"
                     if (_ShoreWashLip.w > 0.0) washLipWidth *= max(1.0 + _ShoreWashLip.w * (2.0 * washLipLace - 1.0), 0.0);
                     // On the tide alone, like the surf it rides (a pond has no run-up; the depth composes once).
                     float washLandDepth = _WaterLevel - SeabedElevation(worldXY + warp + groundDir * washLipWidth);
+                    // Twin: WaterSurface.WashLineAcross01. Keep the inset side of a narrowing stroke.
+                    if (_SurfBankTaper.w > 0.0)
+                        washAcross = saturate((washEdgeQ - washLipInset) / max(depth - washLandDepth, 1e-4));
                     if (washLandDepth + edgeSwash < washLipInset)
                         washLine = washOnSand * saturate(_WashLineOpacity);
                 }
@@ -7533,6 +7553,14 @@ Shader "HiddenHarbours/Water"
                     if (_SurfBank.x > 0.0 && _SurfBank.w > 0.0)
                     {
                         float cut = ShoreSurfBank01(worldXY, groundDir, surfLook) * saturate(_SurfBank.w);
+                        // Water beyond the ridge: retain more of both crests on this narrow strip.
+                        // Stay on the fixed bed and use the same drain ladder and ages.
+                        if (cut > 0.0 && _SurfBankTaper.y > 0.0 && _SurfBankTaper.z > 0.0)
+                        {
+                            float backDepth = _WaterLevel - SeabedElevation(worldXY + groundDir * _SurfBankTaper.z);
+                            // Reach full recovery at the same half-clear depth where ShoreSurfBank01 starts fading the bank.
+                            cut *= 1.0 - saturate(_SurfBankTaper.y) * smoothstep(0.0, 0.5 * max(_SurfBank.y, 1e-3), backDepth);
+                        }
                         // Stretch the surviving range back to full scale so the densest tongues stay visible.
                         if (cut > 0.0)
                         {
@@ -8787,6 +8815,20 @@ Shader "HiddenHarbours/Water"
                     float rightRise = abs(SeabedElevation(worldXY + warp + along) - elevation);
                     float turn = max(leftRise, rightRise) / max(_WashBend.x * max(shoreSlope, saturate(_ShoreSlopeFloor)), 1e-3);
                     washBendCap = turn < _WashBend.y ? 1.0 : turn < _WashBend.z ? saturate(_WashBend.w) : 0.0;
+                    // Peel the seaward side off the stroke as it approaches a tight bend.
+                    if (_SurfBankTaper.w > 0.0 && washBendCap > 0.0 && _WashBend.z > _SurfBankTaper.w)
+                    {
+                        // Look one more span along the tangent on either side for an approaching corner.
+                        float farLeft = abs(SeabedElevation(worldXY + warp - 2.0 * along) - elevation);
+                        float farRight = abs(SeabedElevation(worldXY + warp + 2.0 * along) - elevation);
+                        float farTurn = max(farLeft, farRight) / max(2.0 * _WashBend.x * max(shoreSlope, saturate(_ShoreSlopeFloor)), 1e-3);
+                        float remaining = saturate((_WashBend.z - max(turn, farTurn)) / (_WashBend.z - _SurfBankTaper.w));
+                        if (remaining < 1.0)
+                        {
+                            if (washAcross >= remaining) washBendCap = 0.0;
+                            else if (washAcross >= remaining * remaining) washBendCap = min(washBendCap, saturate(_ShoreFoamEdgeTone));
+                        }
+                    }
                     washLine = min(washLine, washBendCap);
                 }
                 float3 washLineColor = _FoamColor.rgb;

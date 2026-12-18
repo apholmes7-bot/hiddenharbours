@@ -2980,13 +2980,27 @@ namespace HiddenHarbours.Art
             => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), Mathf.Clamp01(look01 - shore01));
 
         /// <summary>Limit the wash stroke by the larger height change along the beach relative to the rise inland.</summary>
-        public static float WashBendCap01(float elevation, float left, float right, float slope, float slopeFloor, Vector4 bend)
+        public static float WashBendCap01(float elevation, float left, float right, float slope, float slopeFloor, Vector4 bend,
+                                          float startTurn = 0f, float across = 0f, float edgeTone = 1f, float farRise = 0f)
         {
             if (bend.x <= 0f) return 1f;
             float rise = Mathf.Max(Mathf.Abs(left - elevation), Mathf.Abs(right - elevation));
             float turn = rise / Mathf.Max(bend.x * Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
-            return turn < bend.y ? 1f : turn < bend.z ? Mathf.Clamp01(bend.w) : 0f;
+            float cap = turn < bend.y ? 1f : turn < bend.z ? Mathf.Clamp01(bend.w) : 0f;
+            if (startTurn > 0f && cap > 0f && bend.z > startTurn)
+            {
+                float farTurn = farRise / Mathf.Max(2f * bend.x * Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+                float remaining = Mathf.Clamp01((bend.z - Mathf.Max(turn, farTurn)) / (bend.z - startTurn));
+                if (remaining >= 1f) return cap;
+                if (across >= remaining) return 0f;
+                if (across >= remaining * remaining) return Mathf.Min(cap, Mathf.Clamp01(edgeTone));
+            }
+            return cap;
         }
+
+        /// <summary>Fraction across the drawn stroke from its inset towards the water.</summary>
+        public static float WashLineAcross01(float edgeQ, float inset, float depth, float landDepth)
+            => Mathf.Clamp01((edgeQ - inset) / Mathf.Max(depth - landDepth, 1e-4f));
 
         /// <summary>Measure the water over the higher of the two seabed samples diagonally offshore.</summary>
         public static float ShoreSurfBank01(float waterLevel, float left, float right, Vector2 groundDir, float look, Vector4 bank)
@@ -2998,24 +3012,37 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>Apply the bank opening to each crest before the left foam's drain cuts.</summary>
-        public static float LeftFoamBankChurn01(float churn, float bank01, float opening)
+        public static float LeftFoamBankChurn01(float churn, float bank01, float opening,
+                                                Vector4 taper = default, float backDepth = 0f, float clearDepth = 0f)
         {
             float cut = bank01 * Mathf.Clamp01(opening);
+            if (cut > 0f && taper.y > 0f && taper.z > 0f)
+                // Reach full recovery at the same half-clear depth where ShoreSurfBank01 starts fading the bank.
+                cut *= 1f - Mathf.Clamp01(taper.y) * HlslSmoothStep(0f, 0.5f * Mathf.Max(clearDepth, 1e-3f), backDepth);
             return cut > 0f ? Mathf.Clamp01((churn - cut) / Mathf.Max(1f - cut, 1e-3f)) : churn;
         }
 
         public static float ShoreSurfBankWidth(float width, float fullWidth, float bank01, float widthShare)
             => Mathf.Lerp(width, Mathf.Min(width, Mathf.Max(fullWidth, 0.05f) * Mathf.Max(widthShare, 0.05f)), bank01);
 
-        /// <summary>On a bank the lip opens from both margins. The white core starts one edge interval later.</summary>
+        /// <summary>Open the lip from both margins. Over water the taper adds one thin interval before
+        /// the edge tone. Use the distance between the two unit normals and the sheet's drain sample.</summary>
         public static float ShoreSurfBankCut(float cut, float behind, float bank01, float opening, float edgeInterval,
-                                             out float bankWhite)
+                                             out float bankWhite, float lipCutFloor = 0f, float depth = 0f,
+                                             float normalDistance = 0f, float drainField = 0.5f)
         {
             bankWhite = 0f;
             if (bank01 <= 0f || opening <= 0f) return cut;
             float margin = Mathf.Abs(2f * behind - 1f);
             float bankCut = Mathf.Clamp01(opening) * (1f + margin);
+            if (lipCutFloor > 0f && depth > 0f)
+            {
+                float tornCut = Mathf.Clamp01(lipCutFloor) * (1f + margin + normalDistance);
+                // Centre the 0..1 drain field on its neutral midpoint so 0.5 leaves tornCut unchanged.
+                bankCut = Mathf.Max(bankCut, tornCut + (0.5f - drainField));
+            }
             bankWhite = bank01 * (bankCut + Mathf.Clamp01(edgeInterval));
+            if (lipCutFloor > 0f && depth > 0f) bankWhite += bank01 * Mathf.Clamp01(edgeInterval);
             return Mathf.Lerp(cut, Mathf.Max(cut, bankCut), bank01);
         }
 
