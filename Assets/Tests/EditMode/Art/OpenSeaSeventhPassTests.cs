@@ -188,3 +188,24 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}", Mat());
         }
 
+        // [ground] ---- whole ground cells --------------------------------------------------------------------------
+
+        [Test]
+        public void GroundCells_Off_ChangeNothing_AndOn_ReadOneCellCentre()
+        {
+            Assert.AreEqual(1.2345f, WaterArtCell.NearestGroundCellY(1.2345f, 32f, false), 1e-7f);
+            float a = WaterArtCell.NearestGroundCellY(1.001f, 32f, true);
+            float b = WaterArtCell.NearestGroundCellY(1.030f, 32f, true);
+            Assert.AreEqual(a, b, 1e-6f, "two ground points in one art cell read the same centre");
+            Assert.AreEqual((32f + 0.5f) / 32f, a, 1e-6f);
+        }
+
+        [Test]
+        public void TheShader_CarriesTheGroundCells_AndTheMaterialShipsThem()
+        {
+            string src = Shader();
+            StringAssert.Contains("[branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5 && _ArtCellGround.x > 0.5)", src);
+            StringAssert.Contains("worldXY.y = (floor(worldXY.y * artPpu) + 0.5) / artPpu;", src);
+            StringAssert.Contains("- _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}", Mat());
+        }
+

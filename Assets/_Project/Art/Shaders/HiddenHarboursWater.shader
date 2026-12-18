@@ -50,6 +50,9 @@ Shader "HiddenHarbours/Water"
         // x 1: the art grid is the SCREEN's, where the wave has lifted the sea to, so a lifted cell never draws
         // in part cells (0 = the ground's grid, as before). y, z, w unused.
         _ArtCellSnap    ("Art cells where shown (x 1 = on the lifted sea's screen cells)", Vector) = (0, 0, 0, 0)
+        // x 1: each shown cell reads the centre of its nearest ground cell, so a cell split by the mesh's triangles
+        // cannot read two grounds (0 = off).
+        _ArtCellGround  ("Art cells read whole ground cells (x 1 = on)", Vector) = (0, 0, 0, 0)
 
         [Header(Surface distortion (layer 2))]
         _NoiseScale     ("Surface noise scale", Float)  = 0.35
@@ -1958,6 +1961,7 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBandDitherWin;
                 float  _ArtGridSnap;
                 float4 _ArtCellSnap;
+                float4 _ArtCellGround;
                 float  _ShoreFoamTones;
                 float  _ShoreFoamCut;
                 float  _ShoreFoamEdgeCut;
@@ -7024,6 +7028,13 @@ Shader "HiddenHarbours/Water"
                     float pxY = (cellY - shownY - (hhWorldDx.y + hhLiftD.x) * pxX) / syY;
                     worldXY.y = cellY - (IN.cellLift + hhLiftD.x * pxX + hhLiftD.y * pxY);
                 }
+                // WHOLE GROUND CELLS (_ArtCellGround.x; twin: WaterArtCell.NearestGroundCellY): that read-back is
+                // exact across one triangle, but a shown cell crossed by a triangle's edge took two slightly
+                // different grounds, and where a layer's own cell edge fell between them a single pixel of the
+                // cell drew the other colour. Rounded to its nearest ground cell's centre, a shown cell reads a
+                // point half a cell from every edge, so a tiny difference cannot split it. 0 skips it.
+                [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5 && _ArtCellGround.x > 0.5)
+                    worldXY.y = (floor(worldXY.y * artPpu) + 0.5) / artPpu;
 
                 // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
                 // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the

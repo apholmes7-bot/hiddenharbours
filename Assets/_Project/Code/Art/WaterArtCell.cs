@@ -24,5 +24,19 @@ namespace HiddenHarbours.Art
             float cellY = (Mathf.Floor((groundY + lift) * ppu) + 0.5f) / ppu;
             return cellY - lift;
         }
+
+        /// <summary>
+        /// Twin of WHOLE GROUND CELLS (<c>_ArtCellGround</c>.x): the shown cell's ground y is read back at the
+        /// centre of the ground art cell it falls in. Where a shown cell straddled two mesh triangles, its lift was
+        /// read on two planes and the cell split into two ground points, a stray pixel or a one-pixel line at
+        /// closest zoom; rounded to one ground cell, the whole cell takes one colour. Off returns
+        /// <paramref name="y"/> unchanged.
+        /// </summary>
+        public static float NearestGroundCellY(float y, float pixelsPerUnit, bool on)
+        {
+            if (!on) return y;
+            float ppu = Mathf.Max(pixelsPerUnit, 1f);
+            return (Mathf.Floor(y * ppu) + 0.5f) / ppu;
+        }
     }
 }
