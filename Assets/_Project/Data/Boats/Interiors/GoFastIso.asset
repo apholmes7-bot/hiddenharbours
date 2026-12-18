@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/goFastIsoRig.go_fast.walk.json
   SourceInteriorRig: docs/art/rigs/goFastIsoRig.js
   SourceHullRig: docs/art/rigs/goFastIsoRig.js
-  InteriorRigSha256: 77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef
-  HullRigSha256: 77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef
+  InteriorRigSha256: 1df309976f41962de9f9bee0bb4df5e51dd0ee526fcb15e15980b8669157217d
+  HullRigSha256: 1df309976f41962de9f9bee0bb4df5e51dd0ee526fcb15e15980b8669157217d
   PixelsPerMetre: 32
   CellPixels: {x: 464, y: 384}
   PivotPixels: {x: 232, y: 200}

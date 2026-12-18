@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.go_fast_iso
   SourceSidecar: docs/art/rigs/gameplay/goFastIsoRig.go_fast.walk.json
   SourceRig: docs/art/rigs/goFastIsoRig.js
-  DerivedFromRigSha256: 77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef
+  DerivedFromRigSha256: 1df309976f41962de9f9bee0bb4df5e51dd0ee526fcb15e15980b8669157217d
   LoaMeters: 12.36
   Areas:
   - Id: foredeck_1c

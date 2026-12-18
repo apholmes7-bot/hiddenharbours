@@ -282,6 +282,10 @@
   const halfAtZ=(u,z,inset)=>skin(1,u,fracAtZ(station(u),z),inset)[0];
   const sheerZ=(u)=>{ const st=station(u); return st.kz+st.dep; };
   const uOf=(y)=>(y+L/2)/L, yOf=(u)=>-L/2+u*L;
+  // running lights: red and green bolted flush on the bow topsides just under the sheer (the lamp kit's flush fittings,
+  // placed by the bake from these points); the all-round white is the kit's lantern on a short stainless pole stepped on
+  // the starboard side deck aft, beside the engine hatch, clear of the hatch's swing
+  const NAV = { side: { u: 0.80, inset: 0.08, rise: 0.05 }, white: { y: -5.30, inb: 0.14 }, top: 1.00, poleHalf: 0.016, foot: 0.18 };
   const QK=(FK-FC)/(1-FC);   // the topside crease in q
 
   // ---- deck, cockpit, hatch plan ---------------------------------------------------------------------
@@ -627,6 +631,8 @@
     // ---- stern cleats on the side decks, bow cleat, bow eye ---------------------------------------
     for(const s of [-1,1]){ const u=uOf(-5.55), x=xRail(u)-0.12; boxF([s*x,yOf(u),deckZ(u,x/xRail(u))+0.014],[0.022,0.065,0.012],'steel',0.5,-0.02); }
     boxF([0,yOf(0.955),deckZ(0.955,0)+0.016],[0.022,0.07,0.014],'steel',0.55,-0.03);
+    // ---- the all-round white's pole on the starboard side deck aft ----
+    { const p=navLens('white'); boxF([p[0],p[1],p[2]-NAV.foot-NAV.top/2],[NAV.poleHalf,NAV.poleHalf,NAV.top/2],'steel',0.3,-0.02); }
     boxF([0,5.22,0.92],[0.024,0.035,0.02],'steel',0.3,-0.03);
 
     TAG('foredeck','fit');
@@ -1748,7 +1754,17 @@
       qa:{ fitCheck:fitCheck(), surfaceFit:{ foredeck:fd.worst, engine_hatch:eh.worst, tol:0.02 } },
     };
   }
-  const HULL={ id:HULL_ID, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
+  // running lights' lens points (rig metres) and where they project, for the lamp rows
+  function navLens(kind, side){
+    if(kind==='white'){ const u=uOf(NAV.white.y), x=xRail(u)-NAV.white.inb; return [x, NAV.white.y, deckZ(u,x/xRail(u))+NAV.top+NAV.foot]; }
+    const u=NAV.side.u; return [side*(xOut(u)-NAV.side.inset), yOf(u), sheerZ(u)+NAV.side.rise];
+  }
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
+  }
+  const HULL={ id:HULL_ID, NAV, navLens, navMounts, DIRS:8, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY,
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL:WATERLINE, cockpitZ:SOLE, loa:L+0.46 };
   const HULLS={ go_fast:HULL };
@@ -1759,7 +1775,7 @@
     render, renderWheel, renderDrive, bounds, allFaces:(o)=>assemble(stateOf(o||{}), graphicOf(o||{})).F, wheelFaces, WHEEL_GEO, WHEEL_LOCK, WHEEL_HUB,
     ROCK, rock:rockMotion, PLANE, plane:planeMotion, TURN, turn:turnMotion, addPose:posesAdd,
     DRIVE, HATCH, SPEC, stateOf,
-    helmSeat:_anchor(HELM), codriverSeat:_anchor(CODRIVER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
+    NAV, navLens, navMounts, helmSeat:_anchor(HELM), codriverSeat:_anchor(CODRIVER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
     driveMounts:many(DRIVE_MOUNTS), painter:_anchor(PAINTER), sternEyes:many(STERN_EYES), grate:_anchor(GRATE),
     hinge:_anchor(HINGE), seats:many(SEATS),
     HELM, CODRIVER, SEATS, PILOT, DRIVE_MOUNTS, PAINTER, STERN_EYES, GRATE, HINGE,

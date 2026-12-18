@@ -223,6 +223,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
     NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
     LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.go_fast_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.86119163, y: 3.57, z: 1.5794849}
+    NormalMetres: {x: -0.98861283, y: 0.15048164, z: 0}
+    LensMetres: {x: -0.90073615, y: 3.5760193, z: 1.5794849}
+  - HullId: hullmesh.go_fast_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.86119163, y: 3.57, z: 1.5794849}
+    NormalMetres: {x: 0.98861283, y: 0.15048164, z: 0}
+    LensMetres: {x: 0.90073615, y: 3.5760193, z: 1.5794849}
   - HullId: hullmesh.harbour_tug_iso
     Row: 0
     Mount: 2
