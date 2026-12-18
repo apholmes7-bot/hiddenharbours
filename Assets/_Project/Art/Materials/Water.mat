@@ -407,5 +407,6 @@ Material:
     - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
     - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
     - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
+    - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

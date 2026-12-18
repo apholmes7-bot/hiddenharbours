@@ -1215,6 +1215,10 @@ Shader "HiddenHarbours/Water"
         _CapLipEnds            ("Cap lip ends (x cut, y reach, z growth, w break reach)", Vector) = (0, 0.15, 0, 0)
         // x the share of the rain rings' brightness taken away so close up they stop reading as snow (0 = off).
         _RainSpeckSoft         ("Rain specks softened (x share of their brightness taken away)", Vector) = (0, 0, 0, 0)
+        // x how far a moderate sea's crest is raised in small patches so it breaks in short separate sections
+        // (0 = off), y the patch noise's cell in metres, z the share of that noise under which nothing is raised,
+        // w the share of the onset height added to the local height there, so a lull between groups can break.
+        _CapCrestLift          ("Cap crest lift (x raise, y patch metres, z noise floor, w local height added)", Vector) = (0, 4, 0.7, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
@@ -2306,6 +2310,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapTrail;
                 float4 _CapLipEnds;
                 float4 _RainSpeckSoft;
+                float4 _CapCrestLift;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -9152,6 +9157,22 @@ Shader "HiddenHarbours/Water"
                             [branch] if (_CapCrestBreak.x > 0.0)
                                 ccCrest -= _CapCrestBreak.x * smoothstep(CAP_BREAK_LO, CAP_BREAK_HI,
                                     FoamValueNoise(wp / max(_CapCrestBreak.y, 1e-3) + CAP_BREAK_SEED));
+                            // SHORT SECTIONS BETWEEN (_CapCrestLift; twin: WhitecapCrestMath.CrestLifted): a moderate
+                            // sea's caps all followed the big crests, so some moments showed almost none. Small
+                            // patches y metres across, past z of a second slow noise riding with the foam, raise
+                            // the crest by up to x, so a lower crest breaks in a short separate section; the lift
+                            // fades out toward a storm, which has its own count. In a lull between wave groups the
+                            // local height kept every cap shut, so inside a patch w of the onset height is added to
+                            // the local height too. x 0 skips it, bit-exact.
+                            float ccLiftPatch = 0.0;
+                            [branch] if (_CapCrestLift.x > 0.0)
+                            {
+                                ccLiftPatch = (1.0 - smoothstep(_CapCrest.z, max(_CapCrest.w, _CapCrest.z + 1e-3), saturate(_Roughness)))
+                                            * smoothstep(saturate(_CapCrestLift.z), 1.0,
+                                                         FoamValueNoise(wp / max(_CapCrestLift.y, 1e-3) + CAP_BREAK_SEED * 2.3));
+                                ccCrest += _CapCrestLift.x * ccLiftPatch;
+                                ccLocalAmp += _CapCrestLift.w * _WhitecapOnsetAmp * ccLiftPatch;
+                            }
                             CapOnCrest(saturate(ccCrest), ccFace,
                                        capField, capSoft, saturate(_Roughness), ccCover, ccAge);
                             // CREST LIPS (_CapLip): the same crest, torn by a field laid along it (CapLip's note).

@@ -280,5 +280,24 @@ namespace HiddenHarbours.Art
                 }
             }
         }
+
+        /// <summary>
+        /// Twin of SHORT SECTIONS BETWEEN (<c>_CapCrestLift</c>): in a patch of the slow noise
+        /// <paramref name="noise01"/> past z (patch = (1 - the ramp to a storm) × smoothstep(z, 1, noise)), the
+        /// crest <paramref name="crest"/> is raised by x × patch and the local height
+        /// <paramref name="localAmp"/> by w × the onset height <paramref name="onsetAmp"/> × patch, so a moderate
+        /// sea's lull between wave groups still breaks in short separate sections. x 0 changes neither.
+        /// </summary>
+        public static void CrestLifted(float crest, float localAmp, float roughness, Vector4 capCrest, Vector4 lift,
+                                       float noise01, float onsetAmp, out float crestOut, out float localAmpOut)
+        {
+            crestOut = crest;
+            localAmpOut = localAmp;
+            if (lift.x <= 0f) return;
+            float patch = (1f - Smoothstep(capCrest.z, Mathf.Max(capCrest.w, capCrest.z + 1e-3f), roughness))
+                        * Smoothstep(Mathf.Clamp01(lift.z), 1f, noise01);
+            crestOut = crest + lift.x * patch;
+            localAmpOut = localAmp + lift.w * onsetAmp * patch;
+        }
     }
 }
