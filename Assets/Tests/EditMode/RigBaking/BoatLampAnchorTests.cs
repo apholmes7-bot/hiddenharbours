@@ -133,10 +133,10 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(35, counted,
-                "seventeen rigs publish navMounts and they dress thirty-five hulls between them (the " +
+            Assert.AreEqual(36, counted,
+                "eighteen rigs publish navMounts and they dress thirty-six hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
-                "the console skiff and the sport skiff a red, a green and an all-round white). A different number means a rig gained or " +
+                "the console skiff, the sport skiff and the sport skiff Mk2 a red, a green and an all-round white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
@@ -492,8 +492,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(10, without,
-                "and ten are not — the dory, the punt, the console skiff and the sport skiff (open boats with no house " +
+            Assert.AreEqual(11, without,
+                "and eleven are not — the dory, the punt, the console skiff, the sport skiff and the sport skiff Mk2 (open boats with no house " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +

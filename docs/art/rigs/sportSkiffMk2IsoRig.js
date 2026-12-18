@@ -465,6 +465,10 @@
   // T-top plan (octagon), tilted a touch down at the front
   const TT = { hx:0.68, ya:-1.30, yf:0.86, z:2.22, th:0.055, ch:0.20, tilt:0.06 };
   const ttZ=(y)=>TT.z - TT.tilt*((y-TT.ya)/(TT.yf-TT.ya));
+  // running lights: red and green flush on the bow topsides just under the sheer, the all-round white on a short
+  // stainless pole on the hard top, between the rocket-launcher rack and the electronics pod (the lamp kit's lantern
+  // stands on top of it; foot = the lantern's own post)
+  const NAV = { sideU: 0.78, inset: 0.08, rise: 0.05, white: { x: 0, y: -0.80 }, pole: 0.22, poleHalf: 0.018, foot: 0.18 };
   function ttPlan(dz, shrink){
     const hx=TT.hx-(shrink||0), ya=TT.ya+(shrink||0), yf=TT.yf-(shrink||0), c=TT.ch;
     const P=(x,y)=>[x,y,ttZ(y)+dz];
@@ -793,6 +797,8 @@
       tubeF([-0.60,ry+0.02,ttZ(ry)+0.02],[-0.62,ry-0.04,ttZ(ry)+0.54],0.026,'blk',0.5);
       // spreader light under the forward edge
       boxF([0,TT.yf-0.10,ttZ(TT.yf)-TT.th-0.03],[0.075,0.045,0.028],'steel',0.3,-0.02);
+      // the all-round white's pole on the hard top (the lantern's own post meets its top)
+      boxF([NAV.white.x,NAV.white.y,ttZ(NAV.white.y)+NAV.pole/2],[NAV.poleHalf,NAV.poleHalf,NAV.pole/2],'steel',0.3,-0.02);
       // depth-tested contact shadow, thrown down-light onto whatever is under the top
       const sh=ttPlan(0,0.02).map(([x,y])=>[x+0.30,y-0.24,DECK+0.004]);
       SHADOWS.push({v:sh, steps:1});
@@ -1012,13 +1018,23 @@
   }
   const PILOT = { x:0, y:-0.62, z:DECK };
   const pilotStand = _anchor(PILOT);
+  // running lights, hull-cell px: red and green on the bow topsides, the all-round white on the hard top
+  function navLens(kind, side){
+    if(kind==='white') return [NAV.white.x, NAV.white.y, ttZ(NAV.white.y)+NAV.pole+NAV.foot];
+    const st=station(NAV.sideU); return [side*(st.ws-NAV.inset), st.y, st.kz+st.dep+NAV.rise];
+  }
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
+  }
 
   root.SportSkiffMk2Iso = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'], PAINT, TRIM, STEEL, DECKF, CANV, GLAS, MOTO, KEY,
     render, ROCK, rock:rockMotion,
     renderWheel, wheelFaces, WHEEL_GEO, WHEEL_LOCK,
     motorMount, MOUNT, motorMounts, MOUNTS, helmSeat, HELM, wheelHub, WHEEL_HUB,
-    painter, PAINTER, sternEye, STERN_EYE, TUBS, tubMounts, PILOT, pilotStand,
+    painter, PAINTER, sternEye, STERN_EYE, TUBS, tubMounts, PILOT, pilotStand, NAV, navLens, navMounts,
     L, DECK, ZBOW, FC,
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, SLOTS,
     palette, rampFrom, chipWall, C_CAP };

@@ -112,6 +112,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.sport_fisher_convertible_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport fisher: flush on her bow topsides."),
             ("hullmesh.sport_fisher_skybridge_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport fisher: flush on her bow topsides."),
             ("hullmesh.sport_skiff_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport skiff: flush on her bow topsides, forward of the pulpit's stanchions."),
+            ("hullmesh.sport_skiff_mk2_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport skiff: flush on her bow topsides under the sheer."),
             ("hullmesh.stern_trawler_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
             ("hullmesh.stern_trawler_mk2_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
             ("hullmesh.tanker_iso", BoatLampFittingSet.SidelightMount.Rig, "Her rig already draws the sidelight boxes on her bridge-wing ends: only that one set remains."),
