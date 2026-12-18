@@ -39,7 +39,7 @@ namespace HiddenHarbours.Art
     /// Unity that the rain reads in front — a headless test can't catch mesh-vs-sprite depth.</para>
     ///
     /// <para><b>Performance (rule 7).</b> One fixed sprite pool (no per-frame allocation), one shared streak
-    /// sprite + material (batched), sim sampled once per throttled tick, MaxDrops capped. Cheap for the 60fps
+    /// atlas + material (batched), sim sampled once per throttled tick, MaxDrops capped. Cheap for the 60fps
     /// budget and mobile-portable.</para>
     /// </summary>
     [DisallowMultipleComponent]
@@ -77,7 +77,13 @@ namespace HiddenHarbours.Art
 
         private Drop[] _pool;
         private SpriteRenderer[] _renderers;
-        private Sprite _sprite;
+        // The old 16-row tapered line was above half light for its middle eight rows. Keep that
+        // visible length, including the existing jitter and the campaign squalls' double length.
+        private const int StreakRows = 8;
+        private const float MinLengthScale = 0.7f;
+        private const float LengthSpread = 0.6f;
+        private Sprite[,] _streaks;
+        private Texture2D _atlas;
         private float _tickTimer;
         private float _spawnCarry;
         private int _spawnCursor;
@@ -99,8 +105,7 @@ namespace HiddenHarbours.Art
 
         private void Awake()
         {
-            // A short crisp vertical streak (point-filtered) — one shared sprite so every drop batches.
-            _sprite = BuildRainStreak("Rain.Streak", 4, 16, 32);
+            BuildRainStreaks();
             // "Sort as 2D": make the sprite pool sort by sortingOrder against 2D content instead of falling back
             // to world-z, so the rain reliably reads in front of the water mesh (the #134 quirk).
             var group = gameObject.AddComponent<SortingGroup>();
@@ -123,7 +128,6 @@ namespace HiddenHarbours.Art
                 var go = new GameObject("drop");
                 go.transform.SetParent(transform, false);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = _sprite;
                 sr.sortingOrder = _sortingOrder;
                 go.SetActive(false);
                 _renderers[i] = sr;
@@ -186,8 +190,10 @@ namespace HiddenHarbours.Art
 
             // The per-tick velocity: straight DOWN at FallSpeed, plus a sideways slant = wind(m/s)·WindResponse.
             Vector2 vel = new Vector2(windMs.x * _config.WindResponse, -_config.FallSpeed);
-            // Rotate the streak sprite to lie along its travel so it reads as a slanted streak, not a tilted bar.
-            float slantDeg = Mathf.Atan2(vel.x, -vel.y) * Mathf.Rad2Deg;   // 0 = straight down
+            // Carry width in opacity. Against a one-cell stroke the configured 0.06 m gives
+            // close to the old core's 2/3 light. Wider local squalls approach full light.
+            float widthPx = _config.Size * streak.x * AmbientParticleMath.RainPpu;
+            float ink = widthPx / (1f + widthPx);
 
             for (int i = 0; i < _pool.Length; i++)
             {
@@ -207,13 +213,15 @@ namespace HiddenHarbours.Art
                 float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
                 float alpha = Mathf.Clamp01(_config.MaxAlpha * intensity * env01 * dayOpacity + moon * env01 * 0.5f);
 
-                var t = sr.transform;
-                // Nudge toward the camera (−z) so the streak draws in front of the water plane / boats.
-                t.position = new Vector3(d.Pos.x, d.Pos.y, -_cameraZOffset);
-                t.localScale = new Vector3(_config.Size * streak.x, d.Size * streak.y, 1f);
-                t.rotation = Quaternion.Euler(0f, 0f, slantDeg);
+                int rows = Mathf.Clamp(Mathf.RoundToInt(StreakRows * d.Size * streak.y), 1, _streaks.GetLength(0) - 1);
+                int run = AmbientParticleMath.RainRun(vel, rows);
+                int span = Mathf.Abs(run);
+                sr.sprite = _streaks[rows, span];
+                sr.flipX = run < 0;
+                Vector2 centre = AmbientParticleMath.RainSpriteCentre(d.Pos, span + 1, rows);
+                sr.transform.position = new Vector3(centre.x, centre.y, -_cameraZOffset);
                 Color col = _config.Color * tint;        // dim/warm with the day/night look
-                col.a = alpha;
+                col.a = alpha * ink;
                 sr.color = col;
                 if (!sr.gameObject.activeSelf) sr.gameObject.SetActive(true);
             }
@@ -234,7 +242,7 @@ namespace HiddenHarbours.Art
             Vector2 pos = center + new Vector2(
                 (hx * 2f - 1f) * _config.AreaHalfSize.x,
                 _config.AreaHalfSize.y * (0.6f + 0.6f * hy));   // top ~60%..120% of the half-height
-            float lenJit = 0.7f + 0.6f * hs;                    // per-drop streak length variety
+            float lenJit = MinLengthScale + LengthSpread * hs;   // per-drop streak length variety
 
             _pool[i] = new Drop
             {
@@ -255,40 +263,51 @@ namespace HiddenHarbours.Art
                     _renderers[i].gameObject.SetActive(false);
         }
 
-        // ==== procedural streak sprite (thin crisp vertical line; one shared instance → batched) ============
-
-        /// <summary>
-        /// A short crisp VERTICAL streak (the rain drop): a bright soft-tapered line up the centre of a thin
-        /// point-filtered texture, pointing +y so <see cref="Tick"/> can rotate it to its slanted travel. One
-        /// shared instance → every drop batches (rule 7). Kept local to the rain lane (no shared builder needed).
-        /// </summary>
-        private static Sprite BuildRainStreak(string name, int width, int height, int ppu)
+        // Each atlas band holds one length, with widths 1..rows for the possible wind slants.
+        // Bake once. A left wind just flips the same sprite. No fractional scale or rotation.
+        private void BuildRainStreaks()
         {
-            var tex = new Texture2D(width, height, TextureFormat.RGBA32, false, true)
+            const int DoubleLength = 2; // StormRainStreakScale.y on the St Peters walls
+            int longest = Mathf.Clamp(Mathf.CeilToInt(StreakRows * _config.Length *
+                (MinLengthScale + LengthSpread) * DoubleLength), 1, AmbientParticleMath.RainPpu);
+            int side = longest * (longest + 1) / 2;
+            _atlas = new Texture2D(side, side, TextureFormat.RGBA32, false, true)
             {
-                name = name,
+                name = "Rain.Streaks",
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
             };
-            float cx = (width - 1) * 0.5f;
-            var px = new Color32[width * height];
-            for (int y = 0; y < height; y++)
+            _streaks = new Sprite[longest + 1, longest];
+            var px = new Color32[side * side];
+            int bottom = 0;
+            for (int rows = 1; rows <= longest; rows++)
             {
-                // Taper the streak's alpha along its length so the head/tail feather rather than popping.
-                float ty = (height <= 1) ? 1f : y / (float)(height - 1);   // 0 bottom .. 1 top
-                float lengthFade = Mathf.SmoothStep(0f, 1f, 1f - Mathf.Abs(ty - 0.5f) * 2f);
-                for (int x = 0; x < width; x++)
+                int left = 0;
+                for (int run = 0; run < rows; run++)
                 {
-                    float dx = Mathf.Abs(x - cx) / Mathf.Max(0.5f, cx);   // 0 centre .. 1 edge
-                    float across = Mathf.Clamp01(1f - dx);               // bright core, soft edge
-                    float a = Mathf.Clamp01(across * lengthFade);
-                    byte alpha = (byte)Mathf.RoundToInt(a * 255f);
-                    px[y * width + x] = new Color32(255, 255, 255, alpha);
+                    for (int y = 0; y < rows; y++)
+                    {
+                        int x = run - Mathf.RoundToInt(y * run / (float)Mathf.Max(1, rows - 1));
+                        // One cell per row, full head below and half-light tail above.
+                        byte light = y * 2 < rows ? byte.MaxValue : (byte)128;
+                        px[(bottom + y) * side + left + x] = new Color32(255, 255, 255, light);
+                    }
+                    _streaks[rows, run] = Sprite.Create(_atlas, new Rect(left, bottom, run + 1, rows),
+                        new Vector2(0.5f, 0.5f), AmbientParticleMath.RainPpu, 0, SpriteMeshType.FullRect);
+                    left += run + 1;
                 }
+                bottom += rows;
             }
-            tex.SetPixels32(px);
-            tex.Apply(false, false);
-            return Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), ppu);
+            _atlas.SetPixels32(px);
+            _atlas.Apply(false, true);
+        }
+
+        private void OnDestroy()
+        {
+            if (_streaks != null)
+                foreach (Sprite sprite in _streaks)
+                    if (sprite != null) Destroy(sprite);
+            if (_atlas != null) Destroy(_atlas);
         }
     }
 }
