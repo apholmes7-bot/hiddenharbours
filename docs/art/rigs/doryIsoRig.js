@@ -743,7 +743,10 @@
                           v_add(v_add(P,v_mul(r,-rad)),v_mul(u,-rad)), v_add(v_add(P,v_mul(r,rad)),v_mul(u,-rad)) ];
     const P0=v_add(Hp,v_mul(ax,0.02)), P1=v_sub(Bt,v_mul(ax,O_BLEN)), faces=[];
     const r0=ring(P0,O_TS), r1=ring(P1,O_TS);
-    for(let k=0;k<4;k++){ const k2=(k+1)%4; faces.push({v:[r0[k],r0[k2],r1[k2],r1[k]],mat:'wood',b:0.3,db:-0.15}); }  // loom
+    // loom: wound so each face's normal points OUT of the shaft (the painter lights a face by its winding; the
+    // old order [r0k,r0k2,r1k2,r1k] turned every normal inward, so the top face read dark and the far faces
+    // fought the near ones for pixels along the silhouette)
+    for(let k=0;k<4;k++){ const k2=(k+1)%4; faces.push({v:[r1[k],r1[k2],r0[k2],r0[k]],mat:'wood',b:0.3,db:-0.15}); }
     // paddle-shaped blade: narrow throat -> shoulder swell -> rounded tip (width profile along blade)
     const prof=[[0,0.05],[0.25,0.085],[0.6,O_BW],[0.85,O_BW*0.92],[1,0.035]];
     let prev=null;
