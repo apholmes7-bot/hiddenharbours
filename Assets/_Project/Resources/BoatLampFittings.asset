@@ -559,6 +559,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 1.73, y: -6.4099965, z: 6.3100142}
     NormalMetres: {x: 1, y: 0, z: 0}
     LensMetres: {x: 1.77, y: -6.4099965, z: 6.3100142}
+  - HullId: hullmesh.sloop88_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.991756, y: 9.72, z: 3.689991}
+    NormalMetres: {x: -0.9186348, y: 0.22668943, z: -0.32360783}
+    LensMetres: {x: -2.0285013, y: 9.729068, z: 3.6770468}
+  - HullId: hullmesh.sloop88_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.9919598, y: 9.72, z: 3.689991}
+    NormalMetres: {x: 0.9184169, y: 0.22767517, z: -0.32353422}
+    LensMetres: {x: 2.0286965, y: 9.729107, z: 3.6770496}
   - HullId: hullmesh.sloop_iso
     Row: 0
     Mount: 0
