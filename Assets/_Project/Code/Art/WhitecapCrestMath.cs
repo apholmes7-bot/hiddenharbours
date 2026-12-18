@@ -281,6 +281,79 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>The <c>_CapEndsFray</c> that changes nothing: <see cref="LipFrayed"/> under it is
+        /// <see cref="LipEnded"/>.</summary>
+        public static readonly Vector4 FrayOff = new Vector4(0f, 2f, 0f, 0f);
+
+        /// <summary>
+        /// <see cref="LipEnded"/> under <c>_CapEndsFray</c> (the shader's CapLip in full; twin of FRAYED ENDS). With
+        /// x set, the tearing field first grows by <paramref name="fray"/>.w; within x of the field over the tear
+        /// (the share s = (f - thr) / x) the lip's height loses z × (1 - s), and a cell is kept only where its hash
+        /// <paramref name="frayHash01"/> is at most s to the power y, so a run's last cells narrow and break into
+        /// ever fewer fragments toward its tip. x 0 is <see cref="LipEnded"/>.
+        /// </summary>
+        public static void LipFrayed(float hn, float primCos, float lipField, float fine, float soft, float roughness,
+                                     Vector4 crest, float stormOnset, Vector4 tear, float span, Vector4 lip, Vector4 shape,
+                                     Vector4 age, Vector4 taper, Vector4 trail, Vector4 ends, float hash01,
+                                     Vector4 fray, float frayHash01, out float cover, out float age01)
+        {
+            float rampSpan = Mathf.Max(crest.w - crest.z, 1e-3f);
+            float sea = Smoothstep(crest.z, crest.z + rampSpan, roughness);
+            float on = Smoothstep(crest.z, crest.z + rampSpan * OnSpan, roughness);
+            float onset = Mathf.Clamp01(Mathf.Lerp(crest.y, stormOnset, sea));
+            float behind = Mathf.Clamp01(primCos);
+            float thr = Mathf.Lerp(tear.x, tear.y, sea) - lip.w * (1f - sea);
+            float f = Mathf.Lerp(lipField, fine, Mathf.Clamp01(shape.y));
+            float up = Mathf.Clamp01((hn - onset) / Mathf.Max(span * shape.x, 1e-3f))
+                     * (1f - Mathf.Clamp01(taper.x) * (1f - Mathf.Clamp01((f - thr) / Mathf.Max(taper.y, 1e-3f))));
+            if (ends.x > 0f || ends.w > 0f)
+            {
+                f += ends.z;
+                float endNear = 1f - Mathf.Clamp01((f - thr) / Mathf.Max(ends.y, 1e-3f));
+                up *= 1f - Mathf.Clamp01(ends.x) * endNear * endNear;
+            }
+            float frayShare = 1f;
+            if (fray.x > 0f)
+            {
+                f += fray.w;
+                frayShare = Mathf.Clamp01((f - thr) / fray.x);
+                up *= 1f - Mathf.Clamp01(fray.z) * (1f - frayShare);
+            }
+            float torn = Smoothstep(thr - soft, thr + soft, f);
+            float body = torn * Smoothstep(0f, LipFoot, up) * on;
+            if (ends.w > 0f && Mathf.Clamp01((f - thr) / Mathf.Max(ends.w, 1e-3f)) < hash01)
+                body = 0f;
+            if (fray.x > 0f && frayHash01 > Mathf.Pow(frayShare, Mathf.Max(fray.y, 1e-3f)))
+                body = 0f;
+            float tornOld = Smoothstep(thr + soft, thr + soft * 3f, f);
+            float down = Smoothstep(onset * 0.5f, Mathf.Max(onset, onset * 0.5f + 1e-3f), hn);
+            float residual = tornOld * behind * down * Mathf.Clamp01(tear.z) * on;
+            cover = Mathf.Max(body, residual);
+            float lipAge = (1f - up) * shape.z + behind * shape.w;
+            float oldAge = Mathf.Lerp(Mathf.Clamp01(tear.w * 2f), shape.z + shape.w, down);
+            lipAge = Mathf.Max(lipAge + age.x * (1f - fine), age.y);
+            age01 = Mathf.Clamp01(body >= residual ? lipAge : oldAge);
+            if (age.z > 0f)
+            {
+                float rem = Smoothstep(thr - soft, thr + soft, fine)
+                          * Smoothstep(onset * age.w * 0.5f, Mathf.Max(onset * age.w, 1e-3f), hn)
+                          * (1f - body) * sea * Mathf.Clamp01(age.z) * on;
+                if (rem > cover) { cover = rem; age01 = Mathf.Clamp01(tear.w * 2f); }
+            }
+            if (trail.x > 0f)
+            {
+                float trailThr = thr - trail.z;
+                float t = Smoothstep(trailThr - soft, trailThr + soft, fine)
+                        * Smoothstep(onset * trail.y * 0.5f, Mathf.Max(onset * trail.y, 1e-3f), hn)
+                        * behind * (1f - body) * sea * Mathf.Clamp01(trail.x) * on;
+                if (t > cover)
+                {
+                    cover = t;
+                    age01 = Mathf.Clamp01(Mathf.Lerp(tear.w * 2f, shape.z + shape.w, Mathf.Clamp01(hn / Mathf.Max(onset, 1e-3f))));
+                }
+            }
+        }
+
         /// <summary>
         /// Twin of SHORT SECTIONS BETWEEN (<c>_CapCrestLift</c>): in a patch of the slow noise
         /// <paramref name="noise01"/> past z (patch = (1 - the ramp to a storm) × smoothstep(z, 1, noise)), the

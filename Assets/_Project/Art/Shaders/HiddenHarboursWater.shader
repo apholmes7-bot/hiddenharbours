@@ -1219,6 +1219,10 @@ Shader "HiddenHarbours/Water"
         // (0 = off), y the patch noise's cell in metres, z the share of that noise under which nothing is raised,
         // w the share of the onset height added to the local height there, so a lull between groups can break.
         _CapCrestLift          ("Cap crest lift (x raise, y patch metres, z noise floor, w local height added)", Vector) = (0, 4, 0.7, 0)
+        // x the reach over the tear within which a lip's last cells fray away (0 = off), y how steeply the kept
+        // share rises toward the middle (2 = the square), z how much of the lip's height those cells lose, w how
+        // much the lip grows first (field) so the fray costs it no foam.
+        _CapEndsFray           ("Cap ends fray (x reach, y steepness, z narrowing, w growth)", Vector) = (0, 2, 0, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
@@ -2311,6 +2315,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapLipEnds;
                 float4 _RainSpeckSoft;
                 float4 _CapCrestLift;
+                float4 _CapEndsFray;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -4825,6 +4830,17 @@ Shader "HiddenHarbours/Water"
                     float endNear = 1.0 - saturate((f - thr) / max(_CapLipEnds.y, 1e-3));
                     up *= 1.0 - saturate(_CapLipEnds.x) * endNear * endNear;
                 }
+                // FRAYED ENDS (_CapEndsFray; twin: WhitecapCrestMath.LipFrayed): some runs still ended in thick
+                // even teeth. Within x of the field over the tear a lip's last cells lose z of their height and
+                // are kept only by a hash under their share of that reach raised to y, so the end narrows and
+                // breaks into ever fewer, smaller fragments toward its tip. x 0 skips it, bit-exact.
+                float frayShare = 1.0;
+                [branch] if (_CapEndsFray.x > 0.0)
+                {
+                    f += _CapEndsFray.w;   // w: the lip grows first, so what the frayed ends cost comes back
+                    frayShare = saturate((f - thr) / _CapEndsFray.x);
+                    up *= 1.0 - saturate(_CapEndsFray.z) * (1.0 - frayShare);
+                }
                 float torn = smoothstep(thr - soft, thr + soft, f);
                 float body = torn * smoothstep(0.0, CAP_LIP_FOOT, up) * on;
                 // …and its last cells break: within w of the field over the tear a cell is kept only by a hash
@@ -4832,6 +4848,9 @@ Shader "HiddenHarbours/Water"
                 [branch] if (_CapLipEnds.w > 0.0)
                     body *= step(FoamHash21(float2(lipField, fine) * 4096.0),
                                  saturate((f - thr) / max(_CapLipEnds.w, 1e-3)));
+                [branch] if (_CapEndsFray.x > 0.0)
+                    body *= step(FoamHash21(float2(fine, lipField) * 2048.0 + float2(7.1, 3.3)),
+                                 pow(frayShare, max(_CapEndsFray.y, 1e-3)));
                 float tornOld = smoothstep(thr + soft, thr + soft * 3.0, f);
                 float down = smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn);
                 float residual = tornOld * behind * down * saturate(_CapTear.z) * on;

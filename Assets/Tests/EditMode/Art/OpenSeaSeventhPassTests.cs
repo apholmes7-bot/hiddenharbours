@@ -93,3 +93,56 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}", Mat());
         }
 
+        // [fray] ---- frayed cap ends -------------------------------------------------------------------------------
+
+        static readonly Vector4 Tear = new Vector4(0.5f, 0.35f, 0.4f, 0.25f);
+        static readonly Vector4 LipV = new Vector4(1f, 3f, 1f, 0f);
+        static readonly Vector4 Shape = new Vector4(2f, 0.3f, 0.1f, 0.3f);
+        static readonly Vector4 Ends = new Vector4(0.15f, 0.05f, 0.065f, 0.012f);
+        static readonly Vector4 Fray = new Vector4(0.05f, 2f, 0.5f, 0.03f);
+
+        static float Body(float field, Vector4 fray, float frayHash, float hn = 0.95f)
+        {
+            WhitecapCrestMath.LipFrayed(hn, 0f, field, field, 0.01f, 0.6f, Crest, 0.45f, Tear, 0.2f, LipV, Shape,
+                                        Vector4.zero, Vector4.zero, Vector4.zero, Ends, 0f, fray, frayHash,
+                                        out float cover, out _);
+            return cover;
+        }
+
+        [Test]
+        public void Fray_Off_IsTheLipEnded()
+        {
+            foreach (float field in new[] { 0.3f, 0.45f, 0.5f, 0.6f })
+            {
+                WhitecapCrestMath.LipEnded(0.95f, 0f, field, field, 0.01f, 0.6f, Crest, 0.45f, Tear, 0.2f, LipV, Shape,
+                                           Vector4.zero, Vector4.zero, Vector4.zero, Ends, 0f, out float want, out _);
+                Assert.AreEqual(want, Body(field, WhitecapCrestMath.FrayOff, 0.99f), 1e-6f, "field " + field);
+            }
+        }
+
+        [Test]
+        public void Fray_BreaksTheLastCells_AndKeepsTheMiddle()
+        {
+            float middle = 0.8f;
+            Assert.Greater(Body(middle, WhitecapCrestMath.FrayOff, 0f), 0f, "a lip's middle stands");
+            Assert.AreEqual(Body(middle, WhitecapCrestMath.FrayOff, 0f), Body(middle, Fray, 0.99f), 1e-6f,
+                            "well inside a lip: kept whatever its hash");
+            int broken = 0;
+            for (float field = 0.3f; field < 0.6f; field += 0.002f)
+            {
+                if (Body(field, WhitecapCrestMath.FrayOff, 0.99f) <= 0f) continue;
+                if (Body(field, Fray, 0.99f) <= 0f && Body(field, Fray, 0f) > 0f) broken++;
+            }
+            Assert.Greater(broken, 0, "near a lip's end a high hash drops the cell and a low one keeps it: fragments");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheFray_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("frayShare = saturate((f - thr) / _CapEndsFray.x);", src);
+            StringAssert.Contains("up *= 1.0 - saturate(_CapEndsFray.z) * (1.0 - frayShare);", src);
+            StringAssert.Contains("pow(frayShare, max(_CapEndsFray.y, 1e-3)));", src);
+            StringAssert.Contains("- _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}", Mat());
+        }
+
