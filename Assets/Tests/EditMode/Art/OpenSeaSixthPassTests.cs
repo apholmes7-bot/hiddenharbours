@@ -75,6 +75,67 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _SunGlintCrisp: {r: 2, g: 0.75, b: 1, a: 2}", Mat());
         }
 
+        // [ends] ---- cap ends that thin and break ------------------------------------------------------------------
+
+        static readonly Vector4 Crest = new Vector4(1f, 0.7f, 0.38f, 1f);
+        static readonly Vector4 Tear = new Vector4(0.8f, 0.7f, 0.5f, 0.35f);
+        const float StormOnset = 0.4f, Span = 0.25f, Soft = 0.05f, Storm = 0.99f;
+        static readonly Vector4 Lip = new Vector4(1f, 3f, 0.8f, 0.06f);
+        static readonly Vector4 LipShape = new Vector4(2.5f, 0.2f, 0.15f, 0.2f);
+        static readonly Vector4 NoAge = new Vector4(0f, 0f, 0f, 0.5f);
+        static readonly Vector4 Taper = new Vector4(0.3f, 0.03f, 0f, 0f);
+        static readonly Vector4 Trail = new Vector4(1f, 0.5f, 0.15f, 0f);
+        static readonly Vector4 Ends = new Vector4(0.15f, 0.05f, 0.065f, 0.012f);
+
+        static float Shaped(float hn, float pc, float field, float rough)
+        {
+            WhitecapCrestMath.LipShaped(hn, pc, field, field, Soft, rough, Crest, StormOnset, Tear, Span, Lip,
+                                        LipShape, NoAge, Taper, Trail, out float cover, out _);
+            return cover;
+        }
+
+        static float Ended(float hn, float pc, float field, float rough, Vector4 ends, float hash01)
+        {
+            WhitecapCrestMath.LipEnded(hn, pc, field, field, Soft, rough, Crest, StormOnset, Tear, Span, Lip,
+                                       LipShape, NoAge, Taper, Trail, ends, hash01, out float cover, out _);
+            return cover;
+        }
+
+        [Test]
+        public void NoEnds_IsTheClosingPassLip()
+        {
+            foreach (float hn in new[] { 0.2f, 0.45f, 0.6f, 0.9f })
+                foreach (float pc in new[] { -1f, 0f, 1f })
+                    foreach (float field in new[] { 0.3f, 0.66f, 0.71f, 0.9f })
+                        foreach (float rough in new[] { 0.5f, Storm })
+                            Assert.AreEqual(Shaped(hn, pc, field, rough),
+                                            Ended(hn, pc, field, rough, WhitecapCrestMath.EndsOff, 0.99f), 1e-6f);
+        }
+
+        [Test]
+        public void TheEnds_BreakTheirLastCells_AndKeepTheMiddle_AndGrowBackWhatTheyCost()
+        {
+            float hn = StormOnset + Span * LipShape.x * 0.9f;     // high on the band, a storm: the tear is Tear.y
+            // the field as it stands after the lip grows by Ends.z: just over the tear is the very end
+            float end = Tear.y - Ends.z + Ends.w * 0.3f, middle = Tear.y + 0.2f, under = Tear.y - Soft - 0.02f;
+            Assert.AreEqual(0f, Ended(hn, 0f, end, Storm, Ends, 0.9f), 1e-6f, "the very end's cell, its hash high: broken");
+            Assert.Greater(Ended(hn, 0f, end, Storm, Ends, 0.1f), 0.2f, "its hash low: kept, so the end frays");
+            Assert.AreEqual(Shaped(hn, 0f, middle, Storm), Ended(hn, 0f, middle, Storm, Ends, 0.99f), 1e-6f,
+                            "the middle keeps its whole band, whatever its hash");
+            Assert.AreEqual(0f, Shaped(hn, 0f, under, Storm), 1e-6f, "under the torn fringe: no lip before");
+            Assert.Greater(Ended(hn, 0f, under, Storm, Ends, 0f), 0.1f, "the grown lip reaches it");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheEnds_AndTheMaterialShipsThem()
+        {
+            string src = Shader();
+            StringAssert.Contains("_CapLipEnds            (\"Cap lip ends", src);
+            StringAssert.Contains("up *= 1.0 - saturate(_CapLipEnds.x) * endNear * endNear;", src);
+            StringAssert.Contains("saturate((f - thr) / max(_CapLipEnds.w, 1e-3)));", src);
+            StringAssert.Contains("- _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

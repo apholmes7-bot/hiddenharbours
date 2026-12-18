@@ -1198,6 +1198,10 @@ Shader "HiddenHarbours/Water"
         // x the share of torn foam left down a storm crest's back (0 = none), y how far down (a share of the
         // onset), z how far under the tear the wind field may stand and still hold it.
         _CapTrail             ("Cap trail (x share behind a storm's crests, y reach of the onset, z field drop under the tear)", Vector) = (0, 0.5, 0.15, 0)
+        // x how much of a lip's height is cut toward its ends (0 = off), y how far along the field that reaches,
+        // z how much the lip grows first (field) so the ends cost it no foam, w the reach over which its last
+        // cells break into flecks (0 = none).
+        _CapLipEnds            ("Cap lip ends (x cut, y reach, z growth, w break reach)", Vector) = (0, 0.15, 0, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2279,6 +2283,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapLipAge;
                 float4 _CapLipTaper;
                 float4 _CapTrail;
+                float4 _CapLipEnds;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -4781,8 +4786,24 @@ Shader "HiddenHarbours/Water"
                 // x, so its ends thin to a point and its thickness follows the field along the crest. x 0 skips it.
                 [branch] if (_CapLipTaper.x > 0.0)
                     up *= 1.0 - saturate(_CapLipTaper.x) * (1.0 - saturate((f - thr) / max(_CapLipTaper.y, 1e-3)));
+                // ENDS THAT THIN AND BREAK (_CapLipEnds; twin: WhitecapCrestMath.LipEnded): the taper above only
+                // reached a flake's very end, so a run of caps still ended blunt. The lip first grows by z of the
+                // field, so what the ends lose its middle gains back; then, over y of the field from the tear, its
+                // height is cut by up to x on the square of the distance, steep at the very end and hardly at all
+                // in the middle, so it thins progressively toward both ends. x and w both 0 skips it.
+                [branch] if (_CapLipEnds.x > 0.0 || _CapLipEnds.w > 0.0)
+                {
+                    f += _CapLipEnds.z;
+                    float endNear = 1.0 - saturate((f - thr) / max(_CapLipEnds.y, 1e-3));
+                    up *= 1.0 - saturate(_CapLipEnds.x) * endNear * endNear;
+                }
                 float torn = smoothstep(thr - soft, thr + soft, f);
                 float body = torn * smoothstep(0.0, CAP_LIP_FOOT, up) * on;
+                // …and its last cells break: within w of the field over the tear a cell is kept only by a hash
+                // under its share of that reach, so the very end frays into separate flecks.
+                [branch] if (_CapLipEnds.w > 0.0)
+                    body *= step(FoamHash21(float2(lipField, fine) * 4096.0),
+                                 saturate((f - thr) / max(_CapLipEnds.w, 1e-3)));
                 float tornOld = smoothstep(thr + soft, thr + soft * 3.0, f);
                 float down = smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn);
                 float residual = tornOld * behind * down * saturate(_CapTear.z) * on;
