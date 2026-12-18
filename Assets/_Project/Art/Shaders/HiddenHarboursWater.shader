@@ -5909,7 +5909,7 @@ Shader "HiddenHarbours/Water"
                     nightRGB += cloudTerm * night * moonlitVis;
                 }
 
-                // the moon facets' shaping (twin: MoonFacetMath): the hash seed, the tilt window a facet lights
+                // the moon facets' shaping (twin: StarGlintMath.MoonFacet*): the hash seed, the tilt window a facet lights
                 // over (0.5 = a quarter of the turn: one facet in four at a time), the solid core and the
                 // ring the disc's facets fill, as shares of the disc's radius
                 #define MOON_FACET_SEED 47.3
@@ -5975,7 +5975,7 @@ Shader "HiddenHarbours/Water"
                     float shimmer = 0.6 + 0.4 * sin(t * 3.1 + (along + cross) * 1.3);
                     float pathMask = colSpan * lateral * glints * shimmer;
 
-                    // MOON FACETS (_MoonFacet; twin: MoonFacetMath): the disc's soft edge and the smooth ridged
+                    // MOON FACETS (_MoonFacet; twin: StarGlintMath.MoonFacet): the disc's soft edge and the smooth ridged
                     // path read as a blurred disc with smoke under it. Here both break into short runs of art
                     // pixels (w long, each row shifted its own way) on the art grid, each lit when the moving
                     // surface turns through its own angle (surf, the star glints' idiom), so they wink with the
@@ -7917,7 +7917,7 @@ Shader "HiddenHarbours/Water"
                         faceGain = 1.0 + _FaceRead.x * smoothstep(_FaceRead.y, max(_FaceRead.z, _FaceRead.y + 1e-3),
                                                                    saturate(_Roughness));
                     col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15 * faceGain;
-                    // ORDINARY WEATHER (_FaceReadLow; twin: WaveFaceReadMath.Low): a breeze's and a moderate sea's
+                    // ORDINARY WEATHER (_FaceReadLow; twin: WaveFaceReadMath.LowAdd): a breeze's and a moderate sea's
                     // slopes are small, so their facing stays near 0 and a gain on it does nothing: the faces read
                     // flat, a low sun flattest. Here the facing is sharpened by x (clamped to the same -1..1) and
                     // added at the same ceiling, eased in from roughness y to z and lifted by w while the sun is

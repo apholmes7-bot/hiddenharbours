@@ -26,7 +26,7 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "ba190f781528b0eab5984a9052d03f54f9b3e10e4b90e70d1abfba8d7b2fe453";
+        const string BaseWaterHash = "c617b28f29e5b05b05a75ecde6c9db391729990ec067f443e6a6f8d00fac4e2e";
         // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
         // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
         // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
