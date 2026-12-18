@@ -388,5 +388,7 @@ Material:
     - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
     - _CapLip: {r: 1, g: 3, b: 0.8, a: 0.06}
     - _CapLipShape: {r: 2.5, g: 0.2, b: 0.15, a: 0.2}
+    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}
+    - _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

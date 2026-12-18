@@ -94,6 +94,41 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(WhitecapCrestMath.LipFoot, 0.15f, 0f);
         }
 
+        // [lanes] ---- the storm lanes the caps leave ---------------------------------------------------------------
+
+        [Test]
+        public void ATrimmedLane_SwellsAndPinches_AndSomeAreDropped()
+        {
+            var vary = new Vector4(1f, 0.6f, 0.3f, 0.6f);
+            float d = StormFoamLaneMath.HalfWidth * 0.6f;
+            float pinched = StormFoamLaneMath.Trimmed(d, 1f, 1f, 0f, 1f, vary);
+            float swelled = StormFoamLaneMath.Trimmed(d, 1f, 1f, 1f, 1f, vary);
+            Assert.AreEqual(0f, pinched, 0f, "a pinch is narrower than the old even width");
+            Assert.Greater(swelled, StormFoamLaneMath.Lane01(d, 1f, 1f), "a swell is wider");
+            Assert.AreEqual(0f, StormFoamLaneMath.Trimmed(0f, 1f, 1f, 0.5f, 0.3f, vary), 0f, "a dropped lane");
+        }
+
+        [Test]
+        public void ATrimmedLane_IsOlderAtItsThinEnds()
+        {
+            Assert.Greater(StormFoamLaneMath.TrimmedAge(0.5f, 0.1f, 0.3f), StormFoamLaneMath.TrimmedAge(0.5f, 0.9f, 0.3f));
+            Assert.AreEqual(0.5f, StormFoamLaneMath.TrimmedAge(0.5f, 0.9f, 0f), 0f, "spread 0 is the old one age");
+        }
+
+        [Test]
+        public void TheShader_MirrorsTheTrimmedLanes()
+        {
+            string src = Shader();
+            StringAssert.Contains("#define STORM_LANE_SWELL_FREQ 2.0", src);
+            StringAssert.Contains("[branch] if (_StormLaneVary.x > 0.0)", src);
+            StringAssert.Contains("float halfW = STORM_LANE_HALF * pieceT * lerp(1.0 - _StormLaneVary.y, 1.0 + _StormLaneVary.y, swell);", src);
+            StringAssert.Contains("float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));", src);
+            StringAssert.Contains("* (0.5 - saturate(stormAmount * _FoamSheetStorm.y))), saturate(_StormLaneVary.x));", src);
+            StringAssert.Contains("- _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}", Mat());
+            StringAssert.Contains("- _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}", Mat());
+            Assert.AreEqual(StormFoamLaneMath.SwellFrequency, 2f, 0f);
+        }
+
         // [end]
     }
 }

@@ -1074,6 +1074,8 @@ Shader "HiddenHarbours/Water"
         // (0 = the ridged noise, bit-exact), y = pieces per lane-along unit, z = how broken (piece noise level),
         // w = the blow's exponent over _Roughness (2 = the older ease-in). See StormFoamLaneRidge.
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
+        _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
+        _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
 
         [Header(BOAT SPOTLIGHT REVEAL (searchlight not floodlamp   owner tunes here or on BoatSpotlight))]
         // The boat beam REVEALS the water rather than painting an amber slab on it: inside the cone the water's
@@ -2209,6 +2211,8 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
                 float4 _StormFoamLaneForm;
+                float4 _StormLaneVary;
+                float4 _StormLaneTrim;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
                 // look on Water.mat: how strongly the cone multiply-lifts the water's own colour, the faint warm
                 // additive tint, and a gain that shapes the cone weight before the lift. col.rgb ONLY (P1, rule 5).
@@ -6476,6 +6480,7 @@ Shader "HiddenHarbours/Water"
             #define STORM_LANE_VARY       0.6  // how much the lanes' strengths differ (0 = all equal)
             #define STORM_LANE_LONG       0.9  // a lane whose hash is over this is one of the rare long streaks…
             #define STORM_LANE_LONG_EASE  0.25 // …and is broken this much less
+            #define STORM_LANE_SWELL_FREQ 2.0  // how often a trimmed piece swells and pinches, against its pieces
             float StormFoamLaneRidge(float2 pp, float wander, float2 alongDir, float stretch, float t)
             {
                 float ridge = 0.0;
@@ -6497,6 +6502,23 @@ Shader "HiddenHarbours/Water"
                 float piece = smoothstep(broken, broken + STORM_LANE_TAPER, s);
                 float lane = pow(saturate(1.0 - d / max(STORM_LANE_HALF * piece, 1e-3)), 2.0) * piece
                            * lerp(1.0 - STORM_LANE_VARY, 1.0, h);
+                // WHAT THE CAPS LEAVE (_StormLaneVary / _StormLaneTrim): the pieces above are all one width and
+                // long, so the lanes read as a second foam beside the caps' and all alike. Here a share w of the
+                // lanes is dropped, the rest are cut shorter (x _StormLaneTrim.x pieces, broken y more) and their
+                // width swells and pinches along each piece by y. Share 0 skips it, bit-exact.
+                [branch] if (_StormLaneVary.x > 0.0)
+                {
+                    float pieces = max(_StormFoamLaneForm.y, 1e-3) * max(_StormLaneTrim.x, 1e-3);
+                    float sT = FoamValueNoise(float2(laneAlong * pieces + h2 * 17.0, idx * 1.37 + t * _FoamEvolveSpeed));
+                    float brokenT = saturate(broken + _StormLaneTrim.y);
+                    float pieceT = smoothstep(brokenT, brokenT + STORM_LANE_TAPER, sT);
+                    float swell = FoamValueNoise(float2(laneAlong * pieces * STORM_LANE_SWELL_FREQ + h * 31.0, idx * 2.11));
+                    float halfW = STORM_LANE_HALF * pieceT * lerp(1.0 - _StormLaneVary.y, 1.0 + _StormLaneVary.y, swell);
+                    float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));
+                    float trimmed = pow(saturate(1.0 - d / max(halfW, 1e-3)), 2.0) * pieceT
+                                  * lerp(1.0 - STORM_LANE_VARY, 1.0, h) * kept;
+                    lane = lerp(lane, trimmed, saturate(_StormLaneVary.x));
+                }
                 return lerp(ridge, lane, saturate(_StormFoamLaneForm.x));
             }
 
@@ -9037,6 +9059,11 @@ Shader "HiddenHarbours/Water"
                     if (stormAmount > 0.0)
                     {
                         float stormAge01 = saturate(_FoamSheetStorm.z);
+                        // the trimmed lanes' ages spread by z: a piece's thick heart younger, its tapered ends
+                        // older, so the streaks walk the one foam's tones instead of one grey (share 0: exact)
+                        [branch] if (_StormLaneVary.x > 0.0)
+                            stormAge01 = lerp(stormAge01, saturate(stormAge01 + _StormLaneVary.z
+                                              * (0.5 - saturate(stormAmount * _FoamSheetStorm.y))), saturate(_StormLaneVary.x));
                         float stormSheet = FoamSheetCover(FoamSheetTear(saturate(stormAmount * _FoamSheetStorm.y),
                                                                         FoamSheetLace(worldXY), stormAge01, 0.0), sheetBay);
                         float3 stormFoam = FoamAgedColor(stormAge01, _FoamColor.rgb, stormJoin, col.rgb);

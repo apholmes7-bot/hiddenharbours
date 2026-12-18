@@ -65,5 +65,28 @@ namespace HiddenHarbours.Art
             float profile = Mathf.Clamp01(1f - Mathf.Abs(distance) / half);
             return profile * profile * p * Mathf.Lerp(1f - Vary, 1f, Mathf.Clamp01(laneHash01));
         }
+
+        /// <summary>How often a trimmed piece swells and pinches, against its pieces (STORM_LANE_SWELL_FREQ).</summary>
+        public const float SwellFrequency = 2f;
+
+        /// <summary>
+        /// A lane left by the caps (<c>_StormLaneVary</c> x share, y width swell, w dropped; <c>_StormLaneTrim</c>):
+        /// <see cref="Lane01"/> with its half-width swelled by y × (2 swell01 - 1), and nothing at all when the
+        /// lane's own hash falls under the dropped share. The trim's shorter, more broken pieces arrive as
+        /// <paramref name="piece01"/>.
+        /// </summary>
+        public static float Trimmed(float distance, float piece01, float laneHash01, float swell01, float keepHash01, Vector4 vary)
+        {
+            if (keepHash01 < Mathf.Clamp01(vary.w)) return 0f;
+            float p = Mathf.Clamp01(piece01);
+            float half = Mathf.Max(HalfWidth * p * Mathf.Lerp(1f - vary.y, 1f + vary.y, Mathf.Clamp01(swell01)), 1e-3f);
+            float profile = Mathf.Clamp01(1f - Mathf.Abs(distance) / half);
+            return profile * profile * p * Mathf.Lerp(1f - Vary, 1f, Mathf.Clamp01(laneHash01));
+        }
+
+        /// <summary>A trimmed lane's age: the storm sheet's age plus z × (0.5 - its amount), so a thick heart is
+        /// younger and a tapered end older (clamped to 0..1).</summary>
+        public static float TrimmedAge(float stormAge, float amount01, float spread)
+            => Mathf.Clamp01(stormAge + spread * (0.5f - Mathf.Clamp01(amount01)));
     }
 }
