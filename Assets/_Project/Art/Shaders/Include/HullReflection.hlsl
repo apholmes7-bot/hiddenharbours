@@ -14,6 +14,16 @@ float4 _HHMeshReflectDepthRange;
 // moving water does (0 = the hull's 4x4 ordered dither instead). Twin: HullMeshReflection.FadeKeep /
 // FadeThreshold / FadeBlocks.
 float4 _HHMeshReflectFade;
+// THE FIGURE CUT (the 12-17 fifth review): a figure aboard a hull is mirrored only up to the top of her
+// own hull, x = that height in the same source-height terms as the fade, y = 1 on (0 = off, every
+// fragment drawn as before). Above it a figure's mirror image can only show as a fragment cut off by
+// her side's reflection (a lone patch of the rower's hair under a dory), so those fragments draw
+// nothing and block nothing. Twin: HullMeshReflection.FigureCutKeeps.
+float4 _HHMeshReflectFigureCut;
+bool HHMeshReflectFigureCutKeeps(float height)
+{
+    return _HHMeshReflectFigureCut.y < 0.5 || height <= _HHMeshReflectFigureCut.x;
+}
 float3 HHMeshReflectPoint(float3 p) { return mul(_HHMeshReflectMatrix, float4(p, 1)).xyz; }
 float HHMeshReflectFadeKeep(float height)
 {

@@ -666,6 +666,7 @@ Shader "HiddenHarbours/IsoFacet"
 #ifdef HH_FIGURE
                 bool hhUnder = _HHFigureWater.x > 0.5 && i.figureUp < _HHFigureWater.y;
                 if (hhUnder && (reflection || _HHFigureWaterLook.y < 0.5)) discard;
+                if (reflection && !HHMeshReflectFigureCutKeeps(i.reflectionHeight)) discard;
 #endif
 #ifndef HH_FIGURE
 #ifdef HH_FLAT_SEA_CUT
