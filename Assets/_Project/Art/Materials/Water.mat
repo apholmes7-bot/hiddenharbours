@@ -237,6 +237,7 @@ Material:
     - _LowSunWakeHold: 0.6
     - _SunSideStrength: 1.7
     - _SurfAgeStrength: 1
+    - _SurfArrivalCover: 0.47
     - _SurfBandDither: 0.7
     - _SurfBands: 4
     - _SurfBarrelBodyDark: 0.6

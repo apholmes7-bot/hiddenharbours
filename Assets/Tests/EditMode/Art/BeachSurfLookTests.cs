@@ -538,6 +538,47 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void SurfArrival_LiftsOnlyTheMovingBodyAndKeepsTheWhiteLip()
+        {
+            float Lip(float tone, float cover, float travel, float shoreX) =>
+                WaterSurface.ShoreArrivalLip(tone, 0.75f, cover, travel, shoreX, 1f, 0.5f, 0.25f, 0.625f);
+            Assert.AreEqual(0.25f, Lip(0.25f, 0f, 1f, 1f));
+            Assert.AreEqual(0.25f, Lip(0.25f, 0.5f, 0f, 1f));
+            Assert.AreEqual(0.25f, Lip(0.25f, 0.5f, 1f, 0.99f));
+            Assert.AreEqual(0.375f, Lip(0.25f, 0.5f, 1f, 1f));
+            Assert.AreEqual(0.46875f, Lip(0.375f, 0.5f, 1f, 1f));
+            Assert.AreEqual(0.75f, Lip(0.75f, 0.5f, 1f, 1f));
+            string src = Src();
+            StringAssert.Contains("_SurfArrivalCover  (\"Incoming beach foam: minimum tone in the crest and new wash (0 off)\", Range(0,1)) = 0", src);
+            StringAssert.Contains("float  _SurfArrivalCover;", src);
+            int body = IndexOf(src, "if (_SurfArrivalCover > 0.0 && lipTravel > 0.0 && surfShoreX >= _SurfJoin.x)");
+            Assert.That(body, Is.GreaterThan(IndexOf(src, "if (_SurfContrast.w > 0.0 && surfShore > 0.0 && surfBank <= 0.0")));
+            Assert.That(body, Is.LessThan(IndexOf(src, "if (_SurfOverlap.x > 0.0 && surfJoinStep > 0.0")));
+        }
+
+        [Test]
+        public void SurfArrival_NewWashReleasesInPatchesAndNeverFillsAnOpening()
+        {
+            float Wash(float foam, float share, float field, float shoreX = 1f, float breaking = 1f, float cover = 0.5f) =>
+                WaterSurface.ShoreArrivalWash(foam, 1f, cover, 0.625f, shoreX, 1f, breaking, field, share);
+            Assert.AreEqual(0.25f, Wash(0.25f, 1f, 1f, cover: 0f));
+            Assert.AreEqual(0f, Wash(0f, 1f, 1f));
+            Assert.AreEqual(0.5f, Wash(0.25f, 0.75f, 0.5f));
+            Assert.AreEqual(0.25f, Wash(0.25f, 0.75f, 0.49f));
+            Assert.AreEqual(0.25f, Wash(0.25f, 0.49f, 1f));
+            Assert.AreEqual(0.25f, Wash(0.25f, 1f, 0.5f, shoreX: 0.74f));
+            Assert.AreEqual(0.25f, Wash(0.25f, 1f, 0.5f, breaking: 0.74f));
+            Assert.AreEqual(0.625f, Wash(0.25f, 1f, 0f, cover: 1f));
+            string src = Src();
+            int wash = IndexOf(src, "if (_SurfArrivalCover > 0.0 && wakeFoam > 0.0 && surfBank <= 0.0 && _SurfBeatStrength > 0.001");
+            Assert.That(IndexOf(src, "&& _SurfDepositStrength > 0.0)"), Is.GreaterThan(wash));
+            int release = IndexOf(src, "if (hold >= 1.0 - 0.5 * drainField)");
+            Assert.That(wash, Is.GreaterThan(IndexOf(src, "if (drainField < cut) wakeFoam *= saturate(_SurfContrast.y);")));
+            Assert.That(release, Is.GreaterThan(wash));
+            Assert.That(release, Is.LessThan(IndexOf(src, "float topUp = saturate((wakeFoam - surfJoinLip)")));
+        }
+
+        [Test]
         public void SurfContrast_DepositStepsDownBeforeTheLipTopUp()
         {
             var contrast = new Vector4(0.5f, 0.75f, 0f, 0f);
@@ -894,6 +935,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "meet the sand lip at the still line and break up the seam with older foam while keeping the crest bright");
             StringAssert.Contains("\n    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n", mat,
                 "interrupt the lip's straight back and close the dark channel over fresh deposits");
+            StringAssert.Contains("\n    - _SurfArrivalCover: 0.47\n", mat,
+                "hold a full incoming sheet below the bright crest until the new deposit starts to drain");
             StringAssert.Contains("\n    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n", mat,
                 "separate the bright crest from the older wash without opening holes in the deposit");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,

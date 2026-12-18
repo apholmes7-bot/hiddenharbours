@@ -533,6 +533,7 @@ Shader "HiddenHarbours/Water"
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
+        _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
         _WashHighWater     ("High wash: x full tide above datum m (0 off), y patch m, z outer sand loss, w white cut", Vector) = (0, 0, 0, 0)
@@ -2057,6 +2058,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfJoin;
                 float4 _SurfOverlap;
                 float4 _SurfContrast;
+                float  _SurfArrivalCover;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -8785,7 +8787,20 @@ Shader "HiddenHarbours/Water"
                     // Twin: ShoreCrestUnderlay.
                     if (_SurfContrast.w > 0.0 && surfShore > 0.0 && surfBank <= 0.0 && _SurfLipTones.y > 0.0
                         && _SurfBeatStrength > 0.001 && washLip > 0.0 && washLip >= _ShoreFoamCut)
+                    {
                         lip = max(lip, strength * saturate(_SurfContrast.w) * saturate(_SurfLipTones.w));
+                        // Give the moving crest a solid body. Keep its white cut, banks and sand carry intact.
+                        // Twin: WaterSurface.ShoreArrivalLip.
+                        if (_SurfArrivalCover > 0.0 && lipTravel > 0.0 && surfShoreX >= _SurfJoin.x)
+                        {
+                            // As the body approaches the edge tone, keep a step up to the torn rim.
+                            float body = saturate(_SurfArrivalCover);
+                            float rim = body + saturate(_ShoreFoamEdgeTone) - saturate(_SurfLipTones.w);
+                            if (lip >= strength * saturate(_ShoreFoamEdgeTone))
+                                body = max(body, min(rim, saturate(_WashMaxCover)));
+                            lip = max(lip, strength * body);
+                        }
+                    }
                     // Let old foam through the back of the travelling lip across the first march step.
                     // The drain patches choose where the white ends. Keep the leading edge and sand intact.
                     // Twins: ShoreOverlapCut01 and ShoreOverlapLip. The reach matches ShoreResidueReachM below.
@@ -9316,6 +9331,17 @@ Shader "HiddenHarbours/Water"
                     {
                         float cut = saturate(_SurfContrast.x) * surfShore * surfBreaking;
                         if (drainField < cut) wakeFoam *= saturate(_SurfContrast.y);
+                        // Carry the crest's body tone into the first deposit tone. Keep its openings
+                        // and let the existing top-up join it to the lip. Twin: WaterSurface.ShoreArrivalWash.
+                        if (_SurfArrivalCover > 0.0 && wakeFoam > 0.0 && surfBank <= 0.0 && _SurfBeatStrength > 0.001
+                            && _SurfDepositStrength > 0.0)
+                        {
+                            // Release different patches through the newest half of the freshness interval.
+                            // The same cut feathers the two margins without a new shore-parallel seam.
+                            float hold = min(ShoreDepositShare01(washFresh), min(surfBreaking, surfShoreX / max(_SurfJoin.x, 1e-3)));
+                            if (hold >= 1.0 - 0.5 * drainField)
+                                wakeFoam = max(wakeFoam, min(washCeil, saturate(_SurfStrength) * saturate(_SurfArrivalCover)));
+                        }
                     }
                     // At the join the two tones describe one layer. Top the lip up to the residue's
                     // coverage instead of doubling the white at its back. Twin: ShoreResidueOverLip.

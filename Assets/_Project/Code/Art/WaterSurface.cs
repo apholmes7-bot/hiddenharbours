@@ -3255,6 +3255,28 @@ namespace HiddenHarbours.Art
             => relief > 0f && washLip > 0f && washLip >= cut
                 ? Mathf.Max(lip, strength * Mathf.Clamp01(relief) * Mathf.Clamp01(thin)) : lip;
 
+        /// <summary>Inside the formed beach crest, hold one flat tone outside the sand join before overlap.</summary>
+        public static float ShoreArrivalLip(float lip, float strength, float cover, float travel, float shoreX, float joinM,
+            float edgeTone, float thin, float washCap)
+        {
+            if (cover <= 0f || travel <= 0f || shoreX < joinM) return lip;
+            float body = Mathf.Clamp01(cover);
+            float rim = body + Mathf.Clamp01(edgeTone) - Mathf.Clamp01(thin);
+            if (lip >= strength * Mathf.Clamp01(edgeTone))
+                body = Mathf.Max(body, Mathf.Min(rim, Mathf.Clamp01(washCap)));
+            return Mathf.Max(lip, strength * body);
+        }
+
+        /// <summary>Release new wash in patches before its first freshness step and at either margin.</summary>
+        public static float ShoreArrivalWash(float foam, float strength, float cover, float ceiling, float shoreX,
+            float joinM, float breaking, float field, float depositShare)
+        {
+            if (cover <= 0f || foam <= 0f) return foam;
+            float hold = Mathf.Min(depositShare, Mathf.Min(breaking, shoreX / Mathf.Max(joinM, 1e-3f)));
+            return hold >= 1f - 0.5f * field
+                ? Mathf.Max(foam, Mathf.Min(ceiling, Mathf.Clamp01(strength) * Mathf.Clamp01(cover))) : foam;
+        }
+
         /// <summary>Only the top tone of the travelling lip can lift the cap.</summary>
         public static float ShoreCrestCapScale(float scale, float lip, float strength, float alpha, float heaviest,
             float crestCap, float field, float foamCut, float shoreX, float joinM)
