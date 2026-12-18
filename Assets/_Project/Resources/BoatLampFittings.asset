@@ -559,6 +559,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 1.73, y: -6.4099965, z: 6.3100142}
     NormalMetres: {x: 1, y: 0, z: 0}
     LensMetres: {x: 1.77, y: -6.4099965, z: 6.3100142}
+  - HullId: hullmesh.sloop_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.8807262, y: 3.384, z: 1.8472006}
+    NormalMetres: {x: -0.910379, y: 0.28885648, z: -0.29626355}
+    LensMetres: {x: -0.9171414, y: 3.3955543, z: 1.83535}
+  - HullId: hullmesh.sloop_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.8807262, y: 3.384, z: 1.8472006}
+    NormalMetres: {x: 0.910379, y: 0.28885648, z: -0.29626355}
+    LensMetres: {x: 0.9171414, y: 3.3955543, z: 1.83535}
   - HullId: hullmesh.sport_fisher_convertible_iso
     Row: 0
     Mount: 0
