@@ -99,6 +99,44 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.IsEmpty(bad, "lamps with no fitting at their point:\n" + string.Join("\n", bad));
         }
 
+        /// <summary>
+        /// The bracket a post is carried on with is DRAWN along the bracket the bake measured. The unit post
+        /// hangs down her rig's z from its top; laid onto the bracket with the wrong "down", a straight-down
+        /// drop came out lying fore-and-aft along her deck (the dory's lantern) and a level arm came out
+        /// standing on end (the lifeboat's). Every bracket vertex must sit within the post's half-width of
+        /// the foot-to-mount line, and the bar must reach the mount.
+        /// </summary>
+        [Test]
+        public void EveryBracket_IsDrawnAlongItsMeasuredBracket()
+        {
+            BoatLampFittingSet set = Set();
+            var bad = new List<string>();
+            int brackets = 0;
+            foreach (HullMeshDef hull in LampedHulls())
+                foreach (HullLampFittings.Placement p in HullLampFittings.Placements(set, hull))
+                {
+                    if (p.Flush || p.BracketMetres == Vector3.zero) continue;
+                    brackets++;
+                    Mesh built = HullLampFittings.Build(new List<HullLampFittings.Placement> { p }, set.PostUnit, set.PostEmbedMetres);
+                    int own = p.Fitting.Mesh.Mesh.vertexCount;
+                    Vector3[] v = built.vertices;
+                    Vector3 a = p.PostFootRigMetres, dir = p.BracketMetres.normalized;
+                    float reach = p.BracketMetres.magnitude, side = p.Fitting.PostHalfWidthMetres * 1.5f + 0.005f, far = float.MinValue;
+                    for (int i = own; i < v.Length; i++)
+                    {
+                        Vector3 d = v[i] - a;
+                        float along = Vector3.Dot(d, dir);
+                        far = Mathf.Max(far, along);
+                        float off = (d - along * dir).magnitude;
+                        if (off > side) { bad.Add($"{hull.Id} {p.Kind}: a bracket vertex stands {off:F3} m off its line"); break; }
+                    }
+                    if (far < reach - 0.005f) bad.Add($"{hull.Id} {p.Kind}: the bracket reaches {far:F3} m of {reach:F3} m");
+                    Object.DestroyImmediate(built);
+                }
+            Assert.Greater(brackets, 0, "no fitting is carried on a bracket, so this check checks nothing");
+            Assert.IsEmpty(bad, "brackets not drawn along their measured line:\n" + string.Join("\n", bad));
+        }
+
         [Test]
         public void EveryFittingPost_MeetsItsHull()
         {
