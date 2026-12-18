@@ -208,14 +208,16 @@ namespace HiddenHarbours.Boats
                                                    float turntable, float elevation, float waterline, Vector2 aft,
                                                    float heightToScreen)
         {
-            Vector3 blade = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
-                                                                _config.SplashReachMeters, waterline);
+            // Where the shaft meets the water when the blade there is already under, else the splash reach.
+            float splashReach = DoryOarSplashMath.SplashReachOnShaft(lockLocal.z - waterline, pose.DipDegrees,
+                                                                     _config.SplashReachMeters);
+            Vector3 blade = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose, splashReach, waterline);
             Vector3 tip = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
                                                               _config.BladeReachMeters, waterline);
             bool hasEntry = _config.CatchEntryReachMeters > 0f;
             Vector3 entry = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
-                                                                Mathf.Min(_config.CatchEntryReachMeters,
-                                                                          _config.SplashReachMeters), waterline);
+                                                                Mathf.Min(_config.CatchEntryReachMeters, splashReach),
+                                                                waterline);
             return new DoryOarSplashSystem.OarFrame
             {
                 Stroking = stroking,

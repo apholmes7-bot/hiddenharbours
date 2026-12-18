@@ -360,6 +360,16 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Vector3.zero, DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 1f, -1f), "never outboard");
         }
 
+        /// <summary>The 12-17 seventh review: with the blade under, the splash sits where the shaft meets the water.</summary>
+        [Test]
+        public void TheSplash_SitsWhereTheShaftMeetsTheWater_WhenTheBladeIsUnder()
+        {
+            Assert.AreEqual(1.4f, DoryOarSplashMath.SplashReachOnShaft(0.4f, 0f, 1.4f), 1e-6f, "level: the splash reach");
+            Assert.AreEqual(1.4f, DoryOarSplashMath.SplashReachOnShaft(0.4f, -10f, 1.4f), 1e-6f, "raised: the splash reach");
+            Assert.AreEqual(0.8f, DoryOarSplashMath.SplashReachOnShaft(0.4f, 30f, 1.4f), 1e-5f, "dipped deep: 0.4 / sin 30");
+            Assert.AreEqual(1.4f, DoryOarSplashMath.SplashReachOnShaft(0.4f, 10f, 1.4f), 1e-6f, "dipped shallow: never past the reach");
+        }
+
         /// <summary>The 12-17 sixth review: hands on the grips until the oars land, without a stretched arm. As an
         /// oar seats his hand slides down its loom toward the thole; rowing, it holds the handle.</summary>
         [Test]

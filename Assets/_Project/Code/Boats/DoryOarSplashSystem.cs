@@ -282,6 +282,20 @@ namespace HiddenHarbours.Boats
         public static float BladeHeightMeters(float lockHeightAboveWaterMeters, float reachMeters, float dipDegrees)
             => lockHeightAboveWaterMeters - Mathf.Max(0f, reachMeters) * Mathf.Sin(dipDegrees * Mathf.Deg2Rad);
 
+        /// <summary>
+        /// How far out along the oar the splash belongs (metres): <paramref name="splashReachMeters"/>, or nearer
+        /// the lock where the shaft itself meets the water when the oar dips deep enough that the blade there is
+        /// already under (the 12-17 seventh review: the splash sat clear of the shaft while the blade lay under
+        /// the surface). A level or raised oar keeps the splash reach.
+        /// </summary>
+        public static float SplashReachOnShaft(float lockHeightAboveWaterMeters, float dipDegrees, float splashReachMeters)
+        {
+            float reach = Mathf.Max(0f, splashReachMeters);
+            float sin = Mathf.Sin(dipDegrees * Mathf.Deg2Rad);
+            if (!(sin > 0f) || lockHeightAboveWaterMeters <= 0f) return reach;
+            return Mathf.Min(reach, lockHeightAboveWaterMeters / sin);
+        }
+
         /// <summary>True when the blade is at or under the surface.</summary>
         public static bool IsImmersed(float bladeHeightMeters) => bladeHeightMeters <= 0f;
 
