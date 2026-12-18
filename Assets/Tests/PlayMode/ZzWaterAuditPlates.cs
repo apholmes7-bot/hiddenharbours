@@ -55,6 +55,7 @@ namespace HiddenHarbours.Tests.PlayMode
         CameraFollow _follow;
         Camera _cam;
         RenderTexture _rt;
+        bool _noWater;
         Transform _anchor;
         string _out, _region;
         readonly StringBuilder _log = new StringBuilder();
@@ -321,6 +322,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _env.DevForceSeaState = false;
             _set = ParseSet(x);
             if (x.TryGetValue("hide", out string hideTypes)) Hide(hideTypes);
+            // nowater=1: the water renderers are switched off for the picture only (what is under the sea shows)
+            _noWater = x.ContainsKey("nowater");
             // lookat=<name part>: frame the nearest live object of that name (a buoy), at its place on the day
             Transform lookAt = null;
             if (x.TryGetValue("lookat", out string la))
@@ -424,6 +427,20 @@ namespace HiddenHarbours.Tests.PlayMode
                     Freeze(true);
                     yield return null; yield return null;
                     Save(tag + ".png", null, tag, boat);
+                    // ab=_Prop:v/... (same form as set=): the same frozen moment again with those dials, so a
+                    // layer is told apart on one frame instead of across two moments of a moving sea
+                    if (x.TryGetValue("ab", out string abs))
+                    {
+                        var keep = _set;
+                        bool dry = abs == "nowater";
+                        _set = dry ? keep : ParseSet(new Dictionary<string, string> { { "set", abs } });
+                        _noWater = dry || _noWater;
+                        for (int f = 0; f < 2; f++) { ApplySet(); yield return null; }
+                        Save(tag + "-ab.png", null, tag + "-ab", boat);
+                        _noWater = x.ContainsKey("nowater");
+                        if (!dry) ClearSet();
+                        _set = keep;
+                    }
                     if (x.TryGetValue("time", out string tn)) TimeWater(tag, int.Parse(tn));
                     Freeze(false);
                     if (x.TryGetValue("closest", out string cl) && cl == "1")
@@ -786,7 +803,21 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             WharfNightStage.AssertTheLensKeepsTheFigureGrid(_cam);
             ApplySet();
+            var dry = new List<Renderer>();
+            if (_noWater)
+                // every live water renderer, hidden hosts too: the displaced sea's chunks are what is drawn
+                foreach (Renderer r in Resources.FindObjectsOfTypeAll<Renderer>())
+                {
+                    Material m = r != null ? r.sharedMaterial : null;
+                    if (m == null || m.shader == null || !r.gameObject.scene.IsValid() || !r.enabled) continue;
+                    if (m.shader.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    _log.AppendLine($"  nowater sees '{r.name}' shader '{m.shader.name}' mat '{m.name}' layer {r.sortingLayerName}/{r.sortingOrder}");
+                    if (m.shader.name.IndexOf("Overlay", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                    r.enabled = false; dry.Add(r);
+                }
+                if (dry.Count > 0) _log.AppendLine($"  nowater: {dry.Count} water renderers off for the picture");
             _cam.Render();
+            foreach (Renderer r in dry) r.enabled = true;
             RenderTexture prev = RenderTexture.active;
             RenderTexture.active = _rt;
             var tex = new Texture2D(W, H, TextureFormat.RGBAFloat, false, true);
