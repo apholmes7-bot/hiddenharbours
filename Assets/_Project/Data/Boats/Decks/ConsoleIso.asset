@@ -50,9 +50,9 @@ MonoBehaviour:
   - Id: bow_1
     Type: cleat
     PositionMeters: {x: 0, y: 3.1, z: 1.047}
-  HasHelmStation: 0
-  HelmStationLocalMeters: {x: 0, y: 0, z: 0}
-  HelmStationSource: 
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0, y: -0.55, z: 0.28}
+  HelmStationSource: ANCHORS.helm
   WalkCenter: {x: 0, y: -0.5250001}
   WalkHalfExtents: {x: 0.935, y: 2.625}
   BoardingFreeboardMetres: 0.84
