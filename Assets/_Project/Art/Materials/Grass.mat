@@ -39,6 +39,8 @@ Material:
     - _IdleSway: 0.04
     - _PhaseGrid: 1
     - _PixelsPerUnit: 32
+    - _PondRootRows: 10
+    - _PondRootOpacity: 0.34
     - _SwayAmount: 0.22
     - _SwaySpeed: 2.2
     - _WindLean: 0.6
