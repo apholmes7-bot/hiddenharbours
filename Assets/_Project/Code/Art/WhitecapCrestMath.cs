@@ -281,6 +281,24 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>Coordinates for the foam noise in crest-aligned art cells, bent by the wind field.
+        /// The shader supplies the drifting point and the same unit axes as the lip.</summary>
+        public static Vector2 TipStrandUV(Vector2 wp, Vector2 along, Vector2 across, float pixelsPerUnit,
+                                          float capField, Vector4 strands)
+        {
+            float ppu = Mathf.Max(pixelsPerUnit, 1f);
+            return new Vector2(Vector2.Dot(wp, along) * ppu / Mathf.Max(strands.y, 1f),
+                               Vector2.Dot(wp, across) * ppu / Mathf.Max(strands.z, 1f) + capField);
+        }
+
+        /// <summary>Input to <see cref="LipFrayed"/> under <c>_CapTipStrands</c>. The strand sample is
+        /// FoamValueNoise at <see cref="TipStrandUV"/>. At zero strength the pass 7 field passes through.</summary>
+        public static float StrandField(float lipField, float capField, float strand, Vector4 strands)
+        {
+            if (strands.x <= 0f) return lipField;
+            return lipField + strands.x * (strand - capField + strands.w);
+        }
+
         /// <summary>The <c>_CapEndsFray</c> that changes nothing: <see cref="LipFrayed"/> under it is
         /// <see cref="LipEnded"/>.</summary>
         public static readonly Vector4 FrayOff = new Vector4(0f, 2f, 0f, 0f);

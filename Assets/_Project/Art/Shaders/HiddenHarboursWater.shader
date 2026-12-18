@@ -1226,6 +1226,7 @@ Shader "HiddenHarbours/Water"
         // share rises toward the middle (2 = the square), z how much of the lip's height those cells lose, w how
         // much the lip grows first (field) so the fray costs it no foam.
         _CapEndsFray           ("Cap ends fray (x reach, y steepness, z narrowing, w growth)", Vector) = (0, 2, 0, 0)
+        _CapTipStrands         ("Cap tip strands (x strength, y length cells, z width cells, w field bias)", Vector) = (0, 6, 2, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
@@ -2324,6 +2325,7 @@ Shader "HiddenHarbours/Water"
                 float4 _RainSpeckSoft;
                 float4 _CapCrestLift;
                 float4 _CapEndsFray;
+                float4 _CapTipStrands;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -9234,6 +9236,17 @@ Shader "HiddenHarbours/Water"
                                 float lipField = EvolvingField(
                                     float2(dot(wp, lipAlong) / max(_CapLip.y, 1.0), dot(wp, lipAcross)), float2(0, 0),
                                     BandFreq(_NoiseScale) * 3.0 * _FoamBlobScale * max(_CapLip.z, 1e-3), _FoamEvolveSpeed, t);
+                                // Trade some cross-cutting wind streaks for narrow strands along the crest.
+                                // The wind bends them across the lip. Its tear leaves shorter tips as the field
+                                // falls away (WhitecapCrestMath.TipStrandUV / StrandField). x 0 keeps pass 7.
+                                [branch] if (_CapTipStrands.x > 0.0)
+                                {
+                                    float2 strandUV = float2(dot(wp, lipAlong), dot(wp, lipAcross))
+                                                    * max(_PixelsPerUnit, 1.0) / max(_CapTipStrands.yz, 1.0);
+                                    strandUV.y += capField;
+                                    float strand = FoamValueNoise(strandUV);
+                                    lipField += _CapTipStrands.x * (strand - capField + _CapTipStrands.w);
+                                }
                                 float lipCover, lipAge;
                                 CapLip(saturate(ccCrest), ccFace, lipField, capField, capSoft, saturate(_Roughness),
                                        lipCover, lipAge);

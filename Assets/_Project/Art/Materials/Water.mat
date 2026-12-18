@@ -409,6 +409,7 @@ Material:
     - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
     - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}
     - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}
+    - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}
     - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}
     - _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
