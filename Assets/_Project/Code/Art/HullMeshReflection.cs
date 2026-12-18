@@ -63,6 +63,7 @@ namespace HiddenHarbours.Art
 
         internal static readonly int EndsId = Shader.PropertyToID("_HHMeshReflectEnds");
         internal static readonly int FigureCutId = Shader.PropertyToID("_HHMeshReflectFigureCut");
+        internal static readonly int FlatToneId = Shader.PropertyToID("_HHMeshReflectFlatTone");
 
         /// <summary>
         /// The figure cut for a hull's crew, packed for <c>_HHMeshReflectFigureCut</c>: (the highest any corner of
@@ -501,7 +502,11 @@ namespace HiddenHarbours.Art
                     var fitting = filter.GetComponentInParent<IsoFacetPropRenderer>();
                     if (fitting == null || !fitting.isActiveAndEnabled ||
                         filter.GetComponentInParent<IsoFacetHullRenderer>() != hull) continue;
+                    int firstFitting = output.Count;
                     fits = output.Add(filter.GetComponent<MeshRenderer>(), filter.sharedMesh, mirror, plane, camera);
+                    // Her fittings' mirror images take flat tones: their edge-on faces dithered into dotted edges.
+                    for (int p = firstFitting; p < output.Count; p++)
+                        output.Packets[p].Properties.SetFloat(FlatToneId, 1f);
                 }
                 // Her crew is mirrored only up to the top of her own hull beside them: above it a figure's mirror
                 // image can only show as a fragment her side's reflection cuts off (the fifth review's lone patch

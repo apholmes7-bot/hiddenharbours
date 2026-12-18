@@ -24,6 +24,10 @@ bool HHMeshReflectFigureCutKeeps(float height)
 {
     return _HHMeshReflectFigureCut.y < 0.5 || height <= _HHMeshReflectFigureCut.x;
 }
+// THE FLAT FITTING (the 12-17 sixth review): a fitting's mirror image (an oar, its pins) takes each face's
+// nearest tone with no ordered dither, 1 = on. Its thin faces stand edge-on to the mirror, where a tone
+// between two steps dithered into a dotted edge the real fitting never shows. 0 = off, as before.
+float _HHMeshReflectFlatTone;
 float3 HHMeshReflectPoint(float3 p) { return mul(_HHMeshReflectMatrix, float4(p, 1)).xyz; }
 float HHMeshReflectFadeKeep(float height)
 {

@@ -747,6 +747,8 @@ Shader "HiddenHarbours/IsoFacet"
 #endif
                 // Writers pack 1 for full Bayer and 0 for flat; Pack() defaults to 1 when a setup has no weights.
                 float thr = dith == 1.0 ? bay : (dith <= 0.0 ? 0.5 : 0.5 + (bay - 0.5) * dith);
+                // A fitting's mirror image takes the nearest tone, undithered (HullReflection.hlsl).
+                if (reflection && _HHMeshReflectFlatTone > 0.5) thr = 0.5;
                 float fbase = floor(i.fidx);
                 int idx = (int)fbase + ((i.fidx - fbase) > thr ? 1 : 0) + off;
 #ifdef HH_LEVEL_GATE
