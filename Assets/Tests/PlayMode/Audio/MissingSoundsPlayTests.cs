@@ -133,11 +133,14 @@ namespace HiddenHarbours.Tests.Audio
             _zones = new FootstepsRainHearthPlayTests.StripZones { From = new[] { -1000f, 0f }, Zone = new[] { "dirt", "grass" } };
             GroundZoneSources.Register(_zones);
 
-            ears.position = new Vector3(-100f, 0f, 0f);   // bare ground: the grass is 100 m off
-            yield return FootstepsRainHearthPlayTests.Seconds(1.5f);
+            // Far south of any region a scene may have left loaded, so only this test's strips answer. An earlier test
+            // may leave the director (it lives across scenes) with the grass up: it eases down over its seconds first.
+            const float South = -20000f;
+            ears.position = new Vector3(-3000f, South, 0f);   // bare ground: the grass is 3 km off
+            yield return FootstepsRainHearthPlayTests.Seconds(m.FollowSeconds + 1.5f);
             Assert.AreEqual(0f, director.MeadowLevel, 1e-4f, "no grass around: nothing");
 
-            ears.position = new Vector3(100f, 0f, 0f);    // in the field
+            ears.position = new Vector3(3000f, South, 0f);   // in the field
             yield return FootstepsRainHearthPlayTests.Seconds(0.5f);
             float early = director.MeadowLevel;
             yield return FootstepsRainHearthPlayTests.Seconds(m.FollowSeconds + 1f);
