@@ -26,6 +26,7 @@ Shader "HiddenHarbours/Water"
         // The band edges are dithered on the world-locked Bayer cell (no hard contour rings). 0 = the old
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
+        _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
 
         [Header(DEEP BLUE enrichment (bounded pull toward a rich navy in DEEP water   col.rgb only))]
         // The owner's "deep blues" ask (2026-07-08). The shipped material reads its base colour from his
@@ -1865,6 +1866,7 @@ Shader "HiddenHarbours/Water"
                 float  _DeepDepth;
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
+                float  _PondDepthSoftening;
                 float  _ArtGridSnap;
                 float  _ShoreFoamTones;
                 float  _ShoreFoamCut;
@@ -2526,6 +2528,22 @@ Shader "HiddenHarbours/Water"
                 float win = clamp(ditherWin, 1e-3, 1.0);
                 float e = saturate(((x - fb) - (0.5 - 0.5 * win)) / win);
                 return (fb + (e > bayer ? 1.0 : 0.0)) / (bands - 1.0);
+            }
+
+            // Twin: WaterAbsorption.PondDepthNeighbour. Return the other ramp stop and its RGB weight.
+            // Count the 4x4 thresholds strictly below BandValue01's edge fraction. Pull each stop toward
+            // the same coverage-weighted mean, preserving the tile's mean at constant depth and the solid bands.
+            float2 PondDepthNeighbour(float depth01, float chosen, float bands, float window, float seaReach, float strength)
+            {
+                if (strength <= 0.0 || seaReach > 0.0 || bands < 1.0 || window <= 0.0) return float2(chosen, 0.0);
+                float x = saturate(depth01) * bands;
+                float lo = floor(x);
+                float win = clamp(window, 1e-3, 1.0);
+                float e = saturate(((x - lo) - (0.5 - 0.5 * win)) / win);
+                float upper = ceil(e * 16.0 - 0.5) / 16.0;
+                if (upper <= 0.0 || upper >= 1.0) return float2(chosen, 0.0);
+                bool high = chosen * bands > lo + 0.5;
+                return float2((lo + (high ? 0.0 : 1.0)) / bands, (high ? 1.0 - upper : upper) * saturate(strength));
             }
 
             // THE SHORE FOAM'S HARD TONES (owner ruling 2026-11-26, "no mixels"; the dithered tones read as
@@ -7299,6 +7317,7 @@ Shader "HiddenHarbours/Water"
                 }
 
                 float dt = saturate((depth - _ShallowDepth) / max(_DeepDepth - _ShallowDepth, 1e-3));
+                float depthBeforeBands = dt;
                 // Posterize the depth ramp into N bands for the pixel read (0 bands = smooth).
                 // THE ART GRID (owner ruling 2026-11-26): the band edges are dithered on the world-locked Bayer
                 // cell (one art pixel) inside _DepthBandDitherWin of each rounding boundary, so a depth step is a
@@ -7353,6 +7372,25 @@ Shader "HiddenHarbours/Water"
                     // is NaN territory on some GPUs); at the cap the pull applies only at the very deepest dt.
                     float deepT = smoothstep(min(saturate(_DeepBlueStart), 0.99), 1.0, dt);
                     col.rgb = lerp(col.rgb, _DeepBlueColor.rgb, deepT * saturate(_DeepBlueStrength));
+                }
+
+                // Only a cut-off pool's mixed Bayer cells need the adjacent painted colour, with its own
+                // deep-blue tint. Keep the chosen cell's alpha and dt for every subsequent layer.
+                float2 neighbour = PondDepthNeighbour(depthBeforeBands, dt, _DepthBands, depthDitherWin, seaReach, _PondDepthSoftening);
+                [branch]
+                if (neighbour.y > 0.0)
+                {
+            #if defined(_USE_DEPTHRAMP)
+                    half3 other = SAMPLE_TEXTURE2D_LOD(_DepthRamp, sampler_DepthRamp, float2(neighbour.x, 0.5), 0).rgb;
+            #else
+                    half3 other = lerp(_ShallowColor.rgb, _DeepColor.rgb, neighbour.x);
+            #endif
+                    if (_DeepBlueStrength > 0.001)
+                    {
+                        float otherDeep = smoothstep(min(saturate(_DeepBlueStart), 0.99), 1.0, neighbour.x);
+                        other = lerp(other, _DeepBlueColor.rgb, otherDeep * saturate(_DeepBlueStrength));
+                    }
+                    col.rgb = lerp(col.rgb, other, neighbour.y);
                 }
 
                 // ---- THE WATER TYPE (ADR 0027 #7, gains 2; twin: WaterType) --------------------------------

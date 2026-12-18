@@ -153,6 +153,26 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// The adjacent depth ramp stop (x) and its RGB weight (y) before the seabed composite.
+        /// The chosen stop comes from WhitecapSalienceMath.BandValue01. Count the 4x4 Bayer
+        /// thresholds strictly below its edge fraction so both colours approach the same mean.
+        /// This leaves transmission and the depth key alone. Twin of the shader's PondDepthNeighbour.
+        /// </summary>
+        public static Vector2 PondDepthNeighbour(float depth01, float chosen, float bands, float window,
+                                                float seaReach, float strength)
+        {
+            if (strength <= 0f || seaReach > 0f || bands < 1f || window <= 0f) return new Vector2(chosen, 0f);
+            float x = Mathf.Clamp01(depth01) * bands;
+            float lo = Mathf.Floor(x);
+            float win = Mathf.Clamp(window, 1e-3f, 1f);
+            float e = Mathf.Clamp01(((x - lo) - (0.5f - 0.5f * win)) / win);
+            float upper = Mathf.Ceil(e * 16f - 0.5f) / 16f;
+            if (upper <= 0f || upper >= 1f) return new Vector2(chosen, 0f);
+            bool high = chosen * bands > lo + 0.5f;
+            return new Vector2((lo + (high ? 0f : 1f)) / bands, (high ? 1f - upper : upper) * Mathf.Clamp01(strength));
+        }
+
+        /// <summary>
         /// The twin of the water shader's <c>UnderWaterPropTransmission</c>, the column's ONE named exception
         /// (2026-11-17, the kelp beds): where a prop under the water (the weed) covers the bed, the column's own
         /// BANDED transmission is raised to <c>1 − clarity</c>, so the weed is read through less water than the
