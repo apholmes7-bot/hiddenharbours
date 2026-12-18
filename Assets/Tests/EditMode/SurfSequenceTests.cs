@@ -248,6 +248,17 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _PaletteValueFloor: 0\.16$").Count, Is.EqualTo(1), files[i] + ": f+e floor");
                     yaml = yaml.Replace("    - _PaletteValueFloor: 0.16\n", "    - _PaletteValueFloor: 0.07\n");
                 }
+                // [fogswell] Fog and rain keep a little swell (feat/open-sea-water, seventh pass: the centre water
+                // nearly featureless): Water_FoggySmother's _SwellFaceShade 0 -> 0.2 and _OceanSwellStrength
+                // 0.05 -> 0.1. Exactly those values are authorized; they map back before the hash.
+                // OpenSeaSeventhPassTests pins them.
+                if (files[i].EndsWith("Water_FoggySmother.mat", StringComparison.Ordinal))
+                {
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SwellFaceShade: 0\.2$").Count, Is.EqualTo(1), files[i] + ": fog face shade");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _OceanSwellStrength: 0\.1$").Count, Is.EqualTo(1), files[i] + ": fog swell");
+                    yaml = yaml.Replace("    - _SwellFaceShade: 0.2\n", "    - _SwellFaceShade: 0\n")
+                               .Replace("    - _OceanSwellStrength: 0.1\n", "    - _OceanSwellStrength: 0.05\n");
+                }
                 // Sunset water fix (11-21): the base Water.mat's ripple band 0.45 -> 0.25 (the diagonal
                 // grating it ruled across the sea) and its sun-glitter column 0.6 -> 0.25 (the orange
                 // worms at dusk). Exactly those two values are authorized; they are mapped back before the hash.

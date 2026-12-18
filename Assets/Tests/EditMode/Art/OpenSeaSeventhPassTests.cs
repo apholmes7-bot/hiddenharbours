@@ -209,3 +209,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}", Mat());
         }
 
+        // [fogswell] ---- a little swell kept in fog and rain -----------------------------------------------------
+
+        [Test]
+        public void TheFogPreset_KeepsALittleSwell_StillUnderTheClearSea()
+        {
+            string fog = File.ReadAllText(FogMatPath).Replace("\r\n", "\n");
+            StringAssert.Contains("    - _SwellFaceShade: 0.2\n", fog);
+            StringAssert.Contains("    - _OceanSwellStrength: 0.1\n", fog);
+            StringAssert.Contains("    - _SwellFaceShade: 0.22\n", Mat(), "fog stays muted: under the clear sea's face shade");
+            StringAssert.Contains("    - _OceanSwellStrength: 0.12\n", Mat());
+        }
+    }
+}
