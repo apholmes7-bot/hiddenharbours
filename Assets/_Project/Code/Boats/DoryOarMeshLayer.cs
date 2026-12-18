@@ -257,6 +257,16 @@ namespace HiddenHarbours.Boats
             targets = StationTargets(_portLock + _portShift, _starLock + _starShift, in _station,
                                      DrawnPortPose, PortHeld || _portLetGo < 1f,
                                      DrawnStarboardPose, StarboardHeld || _starLetGo < 1f);
+            // As an oar seats, his hand slides down its loom toward the thole and stays on it until it lands.
+            if (_station.ShippedGripInboardMeters > 0f)
+            {
+                targets.PortGrip = RowingStationMath.Grip(_portLock + _portShift,
+                    DoryOarMeshPose.Direction(PortSide, DrawnPortPose.SweepDegrees, DrawnPortPose.DipDegrees),
+                    HeldGripInboard(_station.GripInboardMeters, _station.ShippedGripInboardMeters, _portSeatWeight));
+                targets.StarboardGrip = RowingStationMath.Grip(_starLock + _starShift,
+                    DoryOarMeshPose.Direction(StarboardSide, DrawnStarboardPose.SweepDegrees, DrawnStarboardPose.DipDegrees),
+                    HeldGripInboard(_station.GripInboardMeters, _station.ShippedGripInboardMeters, _starSeatWeight));
+            }
             targets.PortLetGo = PortHeld ? 0f : _portLetGo;
             targets.StarboardLetGo = StarboardHeld ? 0f : _starLetGo;
             targets.LaybackDegrees *= _laybackScale;
@@ -264,6 +274,19 @@ namespace HiddenHarbours.Boats
             targets.RestBreath = _restBreath;
             return true;
         }
+
+        // How far each oar is seated at rest this frame (SeatWeight), taken with the pose: where his hand holds it.
+        private float _portSeatWeight, _starSeatWeight;
+
+        /// <summary>
+        /// How far inboard of the thole his hand holds a loom (metres): <paramref name="gripInboard"/> while
+        /// it rows, sliding to <paramref name="shippedGripInboard"/> (never further out than the handle) as it
+        /// seats at rest (<paramref name="seat01"/>, 0 rowing, 1 at rest). A shipped grip of 0 keeps the handle.
+        /// </summary>
+        public static float HeldGripInboard(float gripInboard, float shippedGripInboard, float seat01)
+            => shippedGripInboard > 0f
+                ? Mathf.Lerp(gripInboard, Mathf.Min(shippedGripInboard, gripInboard), Mathf.Clamp01(seat01))
+                : gripInboard;
 
         // The rower's style's rest this frame (RowingStyle.RestWeight / RestBreath), taken with the pose.
         private float _restWeight, _restBreath;
@@ -505,6 +528,8 @@ namespace HiddenHarbours.Boats
             float portSeat = level ? SeatWeight(portColumn, _portSettle.Easing, _portSettle.Elapsed, in _station) : 0f;
             float starSeat = level ? SeatWeight(starColumn, _starSettle.Easing, _starSettle.Elapsed, in _station) : 0f;
             // And laid in from the tholes as it seats, so its straight loom stays inside the curved gunwale.
+            _portSeatWeight = portSeat;
+            _starSeatWeight = starSeat;
             if (level)
             {
                 _portShift = ShippedShift(PortSide, portSeat, _station.ShippedInboardMeters);

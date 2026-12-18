@@ -349,6 +349,7 @@ MonoBehaviour:
     ShippedSweepDegrees: -88
     ShippedDipDegrees: 0
     ShippedInboardMeters: 0.1
+    ShippedGripInboardMeters: 0.15
     RockLevelling: 1
     RockLevelReachMeters: 1.45
     BladeFloorMeters: 0.2
@@ -358,7 +359,7 @@ MonoBehaviour:
     OarSettleSeconds: 0.8
     OarSettleLiftDegrees: 10
     LetGoSeconds: 0.7
-    HoldIntoRestShare: 0.4
+    HoldIntoRestShare: 1
   OarStow:
     Enabled: 1
     SweepDegrees: -95

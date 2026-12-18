@@ -125,6 +125,13 @@ namespace HiddenHarbours.Boats
                  "0 = through the tholes.")]
         [Min(0f)] public float ShippedInboardMeters;
 
+        [Tooltip("Where his hand holds an oar as it settles at rest: metres inboard of the thole along the " +
+                 "loom. The handle of a shipped oar swings out of his reach, so his hand slides down the loom " +
+                 "toward the thole as the oar seats and stays on it until it lands, instead of letting go " +
+                 "early or reaching with a straight arm (the 12-17 sixth review). Eased in with the swing to " +
+                 "rest. 0 = his hand stays at the handle.")]
+        [Min(0f)] public float ShippedGripInboardMeters;
+
         [Header("Holding the blades over the water")]
         [Tooltip("How much the oars are turned in their oarlocks against the hull's roll so each blade keeps " +
                  "its height over the water (1 = fully, as a rower does with his hands; 0 = the blades roll with " +

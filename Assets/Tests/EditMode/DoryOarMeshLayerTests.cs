@@ -360,5 +360,18 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Vector3.zero, DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 1f, -1f), "never outboard");
         }
 
+        /// <summary>The 12-17 sixth review: hands on the grips until the oars land, without a stretched arm. As an
+        /// oar seats his hand slides down its loom toward the thole; rowing, it holds the handle.</summary>
+        [Test]
+        public void TheHand_SlidesDownTheLoom_AsTheOarSeats()
+        {
+            Assert.AreEqual(0.55f, DoryOarMeshLayer.HeldGripInboard(0.55f, 0.25f, 0f), 1e-6f, "rowing: the handle");
+            Assert.AreEqual(0.4f, DoryOarMeshLayer.HeldGripInboard(0.55f, 0.25f, 0.5f), 1e-6f, "half seated: half way");
+            Assert.AreEqual(0.25f, DoryOarMeshLayer.HeldGripInboard(0.55f, 0.25f, 1f), 1e-6f, "seated: by the thole");
+            Assert.AreEqual(0.55f, DoryOarMeshLayer.HeldGripInboard(0.55f, 0f, 1f), 1e-6f, "0: the handle always");
+            Assert.AreEqual(0.55f, DoryOarMeshLayer.HeldGripInboard(0.55f, 0.9f, 1f), 1e-6f, "never past the handle");
+            Assert.AreEqual(0f, RowingStationConfig.Default.ShippedGripInboardMeters, 1e-6f, "the default keeps the handle");
+        }
+
     }
 }
