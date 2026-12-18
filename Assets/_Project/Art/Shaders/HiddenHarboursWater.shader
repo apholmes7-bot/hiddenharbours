@@ -473,6 +473,7 @@ Shader "HiddenHarbours/Water"
         // y = its detail over _SurfNoiseScale; z = metres of the broad survival field along the shore; w = its strength
         // (long stretches that hold and others that drain away).
         _WashLeftFoamForm  ("Run-up wash: left foam churn (x share, y detail, z survival metres, w survival)", Vector) = (0, 2, 8, 0.5)
+        _WashDrainPatches  ("Wash drain: x sand contrast, y water share, z patch metres, w warp", Vector) = (0, 0, 0, 0)
         _SurfSheetBuildSeconds ("Surf: seconds the bore's sheet takes to build after its front passes (0 = instant)", Range(0,2)) = 0
         _SurfSheetSweepMps ("Surf: metres per second the sheet's front sweeps in to the waterline (0 = born over the band at once)", Range(0,10)) = 0
         _SurfSheetSweepFromMetres ("Surf: metres seaward of the waterline the sheet's sweep starts", Range(0,10)) = 0
@@ -2039,6 +2040,7 @@ Shader "HiddenHarbours/Water"
                 float4 _WashLeftFoamDrainCuts, _WashLeftFoamDrainLevels;
                 float  _SurfShoreLook;
                 float4 _SurfShoreAge, _WashLeftFoamForm;
+                float4 _WashDrainPatches;
                 float4 _SurfShoreLip;
                 float4 _SurfShoreOpen, _SurfShoreResidue;
                 float4 _SurfLipTones;
@@ -2931,6 +2933,25 @@ Shader "HiddenHarbours/Water"
                 return (pair + pair2) * 0.5;
             }
 
+            // Fold the foam lattice at the shore churn's detail scale. Sample at art cell centres,
+            // with no second snap. Offset the two reads by half a cycle as in EvolvingField.
+            float WashDrainField(float2 worldXY, float seconds)
+            {
+                float2 detail = worldXY * max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0);
+                float2 bend = float2(FoamValueNoise(detail), FoamValueNoise(float2(-detail.y, detail.x))) - 0.5;
+                float2 p = worldXY / max(_WashDrainPatches.z, 1e-3) + bend * _WashDrainPatches.w;
+                float2 q = float2(p.x + p.y, p.y - p.x);
+                float clockS = seconds * max(_SurfEvolveSpeed, 0.0);
+                float k = floor(clockS);
+                float a = lerp(FoamValueNoise(p + Hash22(float2(k, 37.2)) * 8.0),
+                               FoamValueNoise(p + Hash22(float2(k + 1.0, 37.2)) * 8.0), smoothstep(0.0, 1.0, frac(clockS)));
+                clockS += 0.5;
+                k = floor(clockS);
+                float b = lerp(FoamValueNoise(q + Hash22(float2(k, 91.7)) * 8.0),
+                               FoamValueNoise(q + Hash22(float2(k + 1.0, 91.7)) * 8.0), smoothstep(0.0, 1.0, frac(clockS)));
+                return (a + b) * 0.5;
+            }
+
             // THE LEFT FOAM'S OWN CHURN (the beach audit of 12-17: a row of like-sized rounded bites along the foam
             // left on the sand, back at the same stage of every wave). The surf's churn there is one lattice octave
             // of ~1.1 m cells on the world axes, evened, so only its like-sized maxima crossed the drain's cuts. This
@@ -2953,7 +2974,15 @@ Shader "HiddenHarbours/Water"
                 float2 pb = worldXY / max(_WashLeftFoamForm.z, 0.1);
                 float broad = lerp(FoamValueNoise(pb + Hash22(float2(zbi, 53.1)) * 8.0),
                                    FoamValueNoise(pb + Hash22(float2(zbi + 1.0, 53.1)) * 8.0), zbf * zbf * (3.0 - 2.0 * zbf));
-                return lerp(fine, 0.5, saturate(_WashSurfEven)) + (broad - 0.5) * max(_WashLeftFoamForm.w, 0.0);
+                float churn = lerp(fine, 0.5, saturate(_WashSurfEven)) + (broad - 0.5) * max(_WashLeftFoamForm.w, 0.0);
+                // Keep the same cuts and lifetime for both crests. Twin: LeftFoamPatchChurn01.
+                if (_WashDrainPatches.x > 0.0 && _WashDrainPatches.z > 0.0)
+                {
+                    float shift = (WashDrainField(worldXY, crestT) - 0.5) * _WashDrainPatches.x;
+                    // Limit gains to the remaining headroom so an old patch still steps down.
+                    churn = saturate(churn + shift - max(shift, 0.0) * churn);
+                }
+                return churn;
             }
 
             // Three-octave SYNCOPATED surface noise. Each octave has a DISTINCT (direction, rate) so the
@@ -6702,6 +6731,8 @@ Shader "HiddenHarbours/Water"
                 float surfLipBehind = 0.0, surfLipOpen = 1.0, surfSheetOpen = 1.0;
                 // The opening field itself (0.5 where it was never read), for the residue's own openings.
                 float surfOpenField = 0.5;
+                float drainField = 0.5, drainShare = 0.0;
+                bool drainRim = false;
                 float surfLipTrail = 0.0, lipTravel = 0.0;
                 float surfJoinStep = 0.0, surfJoinLip = 0.0;
                 float surfBank = 0.0, surfBankWhite = 0.0;
@@ -6904,6 +6935,14 @@ Shader "HiddenHarbours/Water"
                         surfBoreEnv = FetchFactorAt(boreGateFactors, boreDominant);
                     }
                     surfBreaking = SurfBreaking01(surfGateDepth, surfBoreEnv);
+                    // The tent can still hold wash just outside the break. Limit the rim to one
+                    // patch beside a breaking beach, with the same slope floor as the sweep.
+                    if (_WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && surfShore > 0.0
+                        && surfBreaking <= 0.002 && depth > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfBeatStrength > 0.0)
+                    {
+                        float rimDepth = surfGateDepth - max(groundFrame.z, saturate(_ShoreSlopeFloor)) * _WashDrainPatches.z;
+                        drainRim = SurfBreaking01(max(rimDepth, 1e-3), surfBoreEnv) > 0.002;
+                    }
                     if (surfBreaking > 0.002 && dot(surfDir, surfDir) > 1e-6)
                     {
                         float travelS = 0.0;
@@ -7231,6 +7270,15 @@ Shader "HiddenHarbours/Water"
                                     surfBankWhite = surfBank * (bankCut + saturate(_SurfLipTones.z));
                                 }
                                 surfLipOpen = step(lipThr, openField);
+                                // Keep the lip and new sheet on their own churn. Group the cuts in the
+                                // draining water with the deposit below. Twin: ShoreDrainShare01.
+                                if (_WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && depth > 0.0
+                                    && surfFrontAgeS < 1e3 && _SurfShoreAge.x > 0.0)
+                                {
+                                    drainField = WashDrainField(worldXY, t);
+                                    drainShare = saturate(_WashDrainPatches.y) * (1.0 - surfFresh);
+                                    openField = lerp(openField, drainField, drainShare);
+                                }
                                 surfSheetOpen = step(sheetThr, openField);
                             }
                             // The marbling dial: the churn pulled toward its middle (0.5, where the field centres),
@@ -8568,6 +8616,9 @@ Shader "HiddenHarbours/Water"
                         washAge01 = saturate(surfAge01 + _FoamSheetWash.z * BeachSwashBackwash01(worldXY, depthC, t));
                         washTorn = FoamSheetShoreLace(worldXY);
                     }
+                    float lipLace = washTorn;
+                    if (drainShare > 0.0)
+                        washTorn = lerp(washTorn, 0.5 + (drainField - 0.5) * saturate(_ShoreLaceContrast), drainShare);
                     float washSheet = FoamSheetJoin(saturate(surfCoverDrawn), surfCoverDrawn * _FoamSheetWash.y,
                                                     washAge01, washTorn, surfSheetBay, _FoamSheetWash.x);
                     float cover = lerp(surfBanded, washSheet,
@@ -8593,6 +8644,7 @@ Shader "HiddenHarbours/Water"
                     // The lip is the newest foam in the frame: the sheet at age 0 (the lace only, no age tear).
                     float lipBanded = FoamSheetJoin(SurfBandValue(saturate(surfLip), surfBay), surfLip * _FoamSheetCaps.w,
                                                     0.0, surfTorn, surfSheetBay, _FoamSheetCaps.z);
+                    washTorn = lipLace;
                     float washLip = FoamSheetJoin(saturate(surfLip), surfLip * _FoamSheetWash.y,
                                                   0.0, washTorn, surfSheetBay, _FoamSheetWash.x);
                     float lip = lerp(lipBanded, washLip, washThin)
@@ -9023,9 +9075,29 @@ Shader "HiddenHarbours/Water"
                         residueXY -= groundDir * (reach * saturate(_SurfShoreLook));
                         wakeFoam = lerp(wakeFoam, WashResidueCoverage(residueXY, washFresh), washZone);
                     }
+                    else if (drainRim && washZone == 1.0 && _SurfShoreLook > 0.0)
+                    {
+                        // The full tent sits exactly on the edge cut. Read it directly here:
+                        // lerp(wake, tent, 1) can round below that cut in stripes of wake lace.
+                        wakeFoam = WashResidueCoverage(worldXY, washFresh);
+                        if (wakeFoam > 0.0)
+                            surfOpenField = lerp(surfOpenField, WashDrainField(worldXY, t), saturate(_WashDrainPatches.y));
+                    }
                     else
                         wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
                     wakeFresh = lerp(wakeFresh, washFresh, washZone);
+                    // Keep the join's original reach. Group the deposit's freshness and cuts
+                    // only after the tap, easing the extremes under freshly deposited foam.
+                    // Twins: ShoreDrainField01, ShoreDrainRimDepth and ShoreDrainCut.
+                    if (joinResidue && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        // The lip can pass before the sheet clock wraps. Keep a deposit in its
+                        // newest tone through that reset, releasing it over one freshness step.
+                        float deposited = saturate(1.0 - (1.0 - saturate(washFresh)) * max(_SurfShoreResidue.y, 1.0));
+                        float heldFresh = max(surfFresh, deposited) * surfBreaking * saturate(washFresh);
+                        float residueField = lerp(drainField, 0.5, heldFresh * saturate(_WashSurfEven));
+                        surfOpenField = lerp(surfOpenField, residueField, saturate(_WashDrainPatches.y));
+                    }
                     // THE SHORE SURF'S OLDER FOAM (_SurfShoreResidue; each part 0 = untouched, bit-exact), under the
                     // one surf look only: its freshness read broad (no lone fresh cell lifts a dot), its colour in
                     // flat tones, and water opening through it on the surf's own field as it ages, before the tone
@@ -9053,6 +9125,10 @@ Shader "HiddenHarbours/Water"
                         float residueThr = lerp(saturate(_SurfShoreOpen.x),
                                                 max(saturate(_SurfShoreResidue.x), saturate(_SurfShoreOpen.x)),
                                                 1.0 - saturate(wakeFresh));
+                        // Thin the outermost deposit through the sheet's old cut as the break
+                        // falls away. This keeps the clean tent from drawing a straight strip.
+                        if ((drainRim || joinResidue) && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0)
+                            residueThr = max(residueThr, saturate(_SurfShoreOpen.z) * (1.0 - surfBreaking) * saturate(_WashDrainPatches.y));
                         wakeFoam *= lerp(1.0, step(residueThr, surfOpenField), residueLook);
                     }
                     // THE ART GRID's tones on the wash's residue (owner ruling 2026-11-26): the blended

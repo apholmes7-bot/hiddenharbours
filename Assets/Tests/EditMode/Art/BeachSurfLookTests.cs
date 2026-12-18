@@ -339,6 +339,62 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("EvolvingField(turned, float2(0.0, 0.0),", body);
         }
 
+        [Test]
+        public void DrainPatches_SandCanClearCompletely_AndGainsOnlyUseRemainingHeadroom()
+        {
+            var patches = new Vector4(1f, 1f, 1f, 0f);
+            Assert.AreEqual(1.1f, WaterSurface.LeftFoamPatchChurn01(1.1f, 0f, Vector4.zero));
+            Assert.AreEqual(0f, WaterSurface.LeftFoamPatchChurn01(0.4f, 0f, patches));
+            Assert.AreEqual(0.5f, WaterSurface.LeftFoamPatchChurn01(0.5f, 0.5f, patches));
+            Assert.AreEqual(0.75f, WaterSurface.LeftFoamPatchChurn01(0.5f, 1f, patches));
+            patches.z = 0f;
+            Assert.AreEqual(0.4f, WaterSurface.LeftFoamPatchChurn01(0.4f, 0f, patches));
+        }
+
+        [Test]
+        public void DrainPatches_KeepTheFreshSheet_AndGroupTheOldDepositAcrossTheBreak()
+        {
+            var patches = new Vector4(1f, 1f, 1f, 0f);
+            Assert.AreEqual(0f, WaterSurface.ShoreDrainShare01(0f, Vector4.zero));
+            Assert.AreEqual(0f, WaterSurface.ShoreDrainShare01(1f, patches));
+            Assert.AreEqual(0.75f, WaterSurface.ShoreDrainShare01(0.25f, patches));
+            Assert.AreEqual(0.2f, WaterSurface.ShoreDrainField01(0.2f, 0f, 1f, 1f, 1f, 3f, 1f, Vector4.zero));
+            Assert.AreEqual(0.25f, WaterSurface.ShoreDrainField01(0.2f, 0f, 1f, 1f, 0.5f, 3f, 1f, patches));
+            Assert.AreEqual(0f, WaterSurface.ShoreDrainField01(0.2f, 0f, 1f, 1f, 0f, 3f, 1f, patches));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDrainField01(0.2f, 0f, 0f, 1f, 1f, 3f, 1f, patches),
+                "the newest deposit keeps its weight when the front clock resets");
+            Assert.AreEqual(0f, WaterSurface.ShoreDrainField01(0.2f, 0f, 0f, 1f, 0.5f, 3f, 1f, patches));
+            Assert.AreEqual(0.1f, WaterSurface.ShoreDrainCut(0.1f, 0.5f, 0f, Vector4.zero));
+            Assert.AreEqual(0.1f, WaterSurface.ShoreDrainCut(0.1f, 0.5f, 1f, patches));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDrainCut(0.1f, 0.5f, 0f, patches));
+            Assert.AreEqual(0.75f, WaterSurface.ShoreDrainRimDepth(1f, 0f, 0.25f, 1f));
+            Assert.AreEqual(1e-3f, WaterSurface.ShoreDrainRimDepth(0.25f, 0.5f, 0f, 1f));
+        }
+
+        [Test]
+        public void DrainPatches_KeepTheLipLaceAndJoinReach_AndReadTheRimDirectly()
+        {
+            string src = Src();
+            StringAssert.Contains("_WashDrainPatches  (\"Wash drain: x sand contrast, y water share, z patch metres, w warp\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _WashDrainPatches;", src);
+            StringAssert.Contains("float shift = (WashDrainField(worldXY, crestT) - 0.5) * _WashDrainPatches.x;", src);
+            StringAssert.Contains("churn = saturate(churn + shift - max(shift, 0.0) * churn);", src);
+            int lip = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
+            int mix = IndexOf(src, "openField = lerp(openField, drainField, drainShare);");
+            int sheet = IndexOf(src, "surfSheetOpen = step(sheetThr, openField);");
+            Assert.That(lip < mix && mix < sheet);
+            int saved = IndexOf(src, "float lipLace = washTorn;");
+            int aged = IndexOf(src, "washAge01, washTorn, surfSheetBay, _FoamSheetWash.x);");
+            int restored = IndexOf(src, "washTorn = lipLace;");
+            int crest = IndexOf(src, "0.0, washTorn, surfSheetBay, _FoamSheetWash.x);");
+            Assert.That(saved < aged && aged < restored && restored < crest);
+            int reach = IndexOf(src, "residueXY -= groundDir * (reach * saturate(_SurfShoreLook));");
+            int rim = IndexOf(src, "wakeFoam = WashResidueCoverage(worldXY, washFresh);");
+            int grouped = IndexOf(src, "surfOpenField = lerp(surfOpenField, residueField, saturate(_WashDrainPatches.y));");
+            int cut = IndexOf(src, "wakeFoam *= lerp(1.0, step(residueThr, surfOpenField), residueLook);");
+            Assert.That(reach < rim && rim < grouped && grouped < cut);
+        }
+
         // ---- the travelling lip and older wash ---------------------------------------------------------------
 
         [Test]
@@ -529,6 +585,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,
                 "give the fresh sheet a one-second window to keep the spring-low breaker visible before it drains");
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
+            StringAssert.Contains("\n    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}\n", mat,
+                "drain through connected gaps on water and freeze separate remnants per crest on sand");
             StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n", mat,
                 "narrowed off the beach only and untorn by the old round tear: the arrival keeps its weight (the 12-17 verdict)");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat);

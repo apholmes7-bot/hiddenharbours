@@ -379,6 +379,7 @@ Material:
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}
     - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}
     - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}
+    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}
     - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}
     - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}
     - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}

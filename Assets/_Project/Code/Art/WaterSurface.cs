@@ -3182,6 +3182,34 @@ namespace HiddenHarbours.Art
         public static float LeftFoamChurnMix01(float fine, float broad, float even, float survival)
             => Mathf.Lerp(fine, 0.5f, Mathf.Clamp01(even)) + (broad - 0.5f) * Mathf.Max(survival, 0f);
 
+        /// <summary>Apply the crest's frozen patch sample before bank erosion and the drain ladder.</summary>
+        public static float LeftFoamPatchChurn01(float churn, float field, Vector4 patches)
+        {
+            if (patches.x <= 0f || patches.z <= 0f) return churn;
+            float shift = (field - 0.5f) * patches.x;
+            return Mathf.Clamp01(churn + shift - Mathf.Max(shift, 0f) * churn);
+        }
+
+        /// <summary>Share of the patch field in the ageing sheet. The deposit uses the full share.</summary>
+        public static float ShoreDrainShare01(float fresh, Vector4 patches)
+            => patches.z > 0f ? Mathf.Clamp01(patches.y) * (1f - fresh) : 0f;
+
+        public static float ShoreDrainField01(float original, float field, float fresh, float breaking, float localFresh,
+                                              float tones, float even, Vector4 patches)
+        {
+            if (patches.z <= 0f || patches.y <= 0f) return original;
+            float deposited = Mathf.Clamp01(1f - (1f - Mathf.Clamp01(localFresh)) * Mathf.Max(tones, 1f));
+            float heldFresh = Mathf.Max(fresh, deposited) * breaking * Mathf.Clamp01(localFresh);
+            return Mathf.Lerp(original, Mathf.Lerp(field, 0.5f, heldFresh * Mathf.Clamp01(even)), patches.y);
+        }
+
+        public static float ShoreDrainCut(float cut, float oldest, float breaking, Vector4 patches)
+            => patches.z > 0f && patches.y > 0f
+                ? Mathf.Max(cut, Mathf.Clamp01(oldest) * (1f - breaking) * Mathf.Clamp01(patches.y)) : cut;
+
+        public static float ShoreDrainRimDepth(float gateDepth, float slope, float floor, float metres)
+            => Mathf.Max(gateDepth - Mathf.Max(slope, Mathf.Clamp01(floor)) * metres, 1e-3f);
+
         static float HlslSmoothStep(float a, float b, float x)
         {
             float t = Mathf.Clamp01((x - a) / (b - a));
