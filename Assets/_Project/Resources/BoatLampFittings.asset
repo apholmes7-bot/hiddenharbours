@@ -444,15 +444,15 @@ MonoBehaviour:
   - HullId: hullmesh.punt_iso
     Row: 0
     Mount: 0
-    SurfaceMetres: {x: -0.5331162, y: 1.56, z: 0.4920006}
-    NormalMetres: {x: -0.86835814, y: 0.31034783, z: -0.38683128}
-    LensMetres: {x: -0.56785053, y: 1.5724138, z: 0.47652736}
+    SurfaceMetres: {x: -0.54622793, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: -0.88120717, y: 0.30142912, z: -0.36416265}
+    LensMetres: {x: -0.5814762, y: 1.5720571, z: 0.4774341}
   - HullId: hullmesh.punt_iso
     Row: 1
     Mount: 0
-    SurfaceMetres: {x: 0.5331162, y: 1.56, z: 0.4920006}
-    NormalMetres: {x: 0.86835814, y: 0.31034783, z: -0.38683128}
-    LensMetres: {x: 0.56785053, y: 1.5724138, z: 0.47652736}
+    SurfaceMetres: {x: 0.54622793, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: 0.88120717, y: 0.30142912, z: -0.36416265}
+    LensMetres: {x: 0.5814762, y: 1.5720571, z: 0.4774341}
   - HullId: hullmesh.purse_seiner_iso
     Row: 0
     Mount: 2
