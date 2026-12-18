@@ -188,6 +188,12 @@ namespace HiddenHarbours.Boats
                  "review: the far arm seemed to grow out of his forehead). 1 = held through the whole swing.")]
         [Range(0f, 1f)] public float HoldIntoRestShare;
 
+        [Tooltip("The same share for the hand on the oar at the FAR gunwale as the boat is drawn. From the " +
+                 "camera that hand's path to its thole runs past his face, so it may come off a moment before " +
+                 "the near one (the 12-17 seventh review). Never later than Hold Into Rest Share. 1 = the same " +
+                 "as the near hand.")]
+        [Range(0f, 1f)] public float FarHandHoldIntoRestShare;
+
         public static RowingStationConfig Default => new RowingStationConfig
         {
             Enabled = true,
@@ -223,6 +229,7 @@ namespace HiddenHarbours.Boats
             OarSettleLiftDegrees = 10f,
             LetGoSeconds = 0.5f,
             HoldIntoRestShare = 1f,
+            FarHandHoldIntoRestShare = 1f,
         };
     }
 }

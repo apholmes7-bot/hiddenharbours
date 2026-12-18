@@ -360,6 +360,7 @@ MonoBehaviour:
     OarSettleLiftDegrees: 10
     LetGoSeconds: 0.7
     HoldIntoRestShare: 1
+    FarHandHoldIntoRestShare: 0.45
   OarStow:
     Enabled: 1
     SweepDegrees: -95

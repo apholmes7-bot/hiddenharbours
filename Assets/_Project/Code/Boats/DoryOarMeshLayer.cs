@@ -475,9 +475,13 @@ namespace HiddenHarbours.Boats
             // What the hands read: an oar is in his hands while it rows, while it trails and while it swings
             // to rest; he lets go once it lies at rest (or is stowed under power).
             float holdShare = _hasStation ? _station.HoldIntoRestShare : 1f;
+            // The hand on the far gunwale's oar may come off a moment sooner (FarHandHoldIntoRestShare).
+            float farShare = _hasStation ? Mathf.Min(holdShare, _station.FarHandHoldIntoRestShare) : 1f;
             float settleSeconds = _hasStation ? _station.OarSettleSeconds : 0f;
-            PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing, _portSettle.Elapsed, settleSeconds, holdShare);
-            StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing, _starSettle.Elapsed, settleSeconds, holdShare);
+            PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing, _portSettle.Elapsed, settleSeconds,
+                               DrawnFarSide(PortSide) ? farShare : holdShare);
+            StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing, _starSettle.Elapsed, settleSeconds,
+                                    DrawnFarSide(StarboardSide) ? farShare : holdShare);
             // And once he lets go, his hands and body come back to his lap over the station's let-go time.
             float letGoSeconds = _hasStation ? _station.LetGoSeconds : 0f;
             _portLetGo = StepLetGo(_portLetGo, PortHeld, underPower, dt, letGoSeconds);
@@ -734,6 +738,23 @@ namespace HiddenHarbours.Boats
         // The roll the hull's mesh is drawn at this frame, the rotation the oars inherit. The driver
         // runs its pose in its own LateUpdate; a frame's order between the two at most lags this by
         // one frame of a slow rock.
+        /// <summary>
+        /// True when <paramref name="side"/>'s gunwale is the FAR one on screen: its outboard direction, through
+        /// the hull's drawn turn (<paramref name="turntableRadians"/>) and the view's
+        /// <paramref name="elevationRadians"/>, points up the screen, away from the camera. Pure.
+        /// </summary>
+        public static bool IsFarSide(int side, float turntableRadians, float elevationRadians)
+            => MountedRockPoseMath.Project(new Vector3(Mathf.Sign(side), 0f, 0f), turntableRadians, 0f, 0f,
+                                           elevationRadians).y > 0f;
+
+        // Whether this side's gunwale is the far one as the hull is drawn now (false with no driver).
+        private bool DrawnFarSide(int side)
+        {
+            if (!_driverLooked) { _driver = GetComponent<MeshHullDriver>(); _driverLooked = true; }
+            if (_driver == null || !_driver.isActiveAndEnabled) return false;
+            return IsFarSide(side, _driver.CurrentDirUnits * (Mathf.PI / 4f), _driver.ElevationDegrees * Mathf.Deg2Rad);
+        }
+
         private float DrawnRollDegrees()
         {
             if (!_driverLooked) { _driver = GetComponent<MeshHullDriver>(); _driverLooked = true; }

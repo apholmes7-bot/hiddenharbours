@@ -370,6 +370,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1.4f, DoryOarSplashMath.SplashReachOnShaft(0.4f, 10f, 1.4f), 1e-6f, "dipped shallow: never past the reach");
         }
 
+        /// <summary>The 12-17 seventh review: the far hand may come off first. Exactly one gunwale is the far
+        /// one on screen whenever the hull is drawn across the view, and turning her half round swaps them.</summary>
+        [Test]
+        public void ExactlyOneGunwale_IsTheFarOne()
+        {
+            float elevation = 30f * Mathf.Deg2Rad;
+            foreach (float turn in new[] { 0.3f, 1.2f, 2f, 4f, 5.5f })
+            {
+                bool port = DoryOarMeshLayer.IsFarSide(DoryOarMeshLayer.PortSide, turn, elevation);
+                bool star = DoryOarMeshLayer.IsFarSide(DoryOarMeshLayer.StarboardSide, turn, elevation);
+                Assert.AreNotEqual(port, star, $"turn {turn}: one far, one near");
+                Assert.AreEqual(port, DoryOarMeshLayer.IsFarSide(DoryOarMeshLayer.StarboardSide, turn + Mathf.PI, elevation),
+                                $"turn {turn}: half round swaps them");
+            }
+            Assert.AreEqual(1f, RowingStationConfig.Default.FarHandHoldIntoRestShare, 1e-6f, "the default: as the near hand");
+        }
+
         /// <summary>The 12-17 sixth review: hands on the grips until the oars land, without a stretched arm. As an
         /// oar seats his hand slides down its loom toward the thole; rowing, it holds the handle.</summary>
         [Test]
