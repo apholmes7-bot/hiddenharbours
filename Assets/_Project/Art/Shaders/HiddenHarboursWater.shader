@@ -1035,9 +1035,9 @@ Shader "HiddenHarbours/Water"
         _DriftLineEdgeTone   ("Drift line edge tone (0..1 of the core)", Range(0,1)) = 0.5
 
         [Header(Surface RAIN RINGS (dimple rings   night visible   Arc C   default OFF))]
-        // Expanding concentric dimple RINGS stippled over the water where rain strikes the surface (P1 Sea
-        // Has Moods). Pixelized value-noise seeds the ring CENTRES per cell; each ring expands (frac-phase
-        // radius) with a thin bright edge, gated by _RainIntensity (DERIVED in C# from sea-state + visibility
+        // Surface impacts (P1 Sea Has Moods). Positive span draws one expanding art-pixel oval per strike.
+        // Intensity sets the strike count. At zero span the legacy concentric rings keep their original
+        // brightness response. Both paths use _RainIntensity (DERIVED in C# from sea-state + visibility
         // via AmbientParticleMath.RainIntensity and pushed as the _RainIntensity uniform — NOT re-derived here,
         // NOT hand-tuned). Masked to open water via the READ-ONLY depth key. col.rgb ONLY: never depth/clip/
         // _WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5). OWNER RULING (2026-07-05): the
@@ -1049,6 +1049,10 @@ Shader "HiddenHarbours/Water"
         _RainRingScale     ("Rain ring cell scale (cells/unit; BIGGER = smaller rings)", Float) = 6.0
         _RainRingDensity   ("Rain ring density (fraction of cells that ring)", Range(0,1)) = 0.35
         _RainRingSpeed     ("Rain ring expansion speed (rings/sec)", Float) = 1.5
+        _RainRingSpan      ("Single drop span in ring cells (0 = legacy rings)", Range(0,6)) = 0
+        _RainRingAspect    ("Single drop height / width", Range(0.1,1)) = 1
+        _RainRingGlint     ("Single drop peak light", Range(0,1)) = 1
+        _RainRingTones     ("Single drop fade tones", Range(1,8)) = 1
         _RainRingColor     ("Rain ring colour (pale cool white)", Color) = (0.86, 0.92, 0.98, 1.0)
 
         [Header(STORM FOAM LANES (downwind foam streaks in a blow   Arc C   default OFF))]
@@ -2165,6 +2169,10 @@ Shader "HiddenHarbours/Water"
                 float  _RainRingScale;
                 float  _RainRingDensity;
                 float  _RainRingSpeed;
+                float  _RainRingSpan;
+                float  _RainRingAspect;
+                float  _RainRingGlint;
+                float  _RainRingTones;
                 float4 _RainRingColor;
                 // Storm foam lanes (col.rgb; keyed to _WindDir/_Roughness — the blow) — Arc C, default OFF.
                 float  _StormFoamLaneStrength;
@@ -6132,7 +6140,51 @@ Shader "HiddenHarbours/Water"
             }
 
             // ---- SURFACE RAIN RINGS (col.rgb-only dressing; NIGHT-VISIBLE via post-grade compensation) -------
-            // Expanding concentric dimple RINGS where rain strikes the sea (P1). _RainIntensity is DERIVED in
+            // One strike per successful draw. The four corners of the containing square each own a
+            // jittered site within half a square of that corner. No other site can reach this pixel:
+            // the outer radius plus the half-pixel centre snap fits in the other half of the span.
+            float SingleRainRings(float2 worldXY, float t)
+            {
+                float ppu = max(_PixelsPerUnit, 1.0);
+                float spanPx = max(4.0, ppu * _RainRingSpan / max(_RainRingScale, 1e-4));
+                float2 pixel = floor(worldXY * ppu) + 0.5;
+                float2 baseSite = floor(pixel / spanPx);
+                float chance = saturate(_RainRingDensity) * saturate(_RainIntensity);
+                float tones = max(1.0, round(_RainRingTones));
+                float light = 0.0;
+                [unroll]
+                for (int j = 0; j < 4; j++)
+                {
+                    float2 site = baseSite + float2(j % 2, j / 2);
+                    float phase = FoamHash21(site + 0.5);
+                    float cycle = t * max(_RainRingSpeed, 0.0) + phase;
+                    // Only the integer cycle re-seeds the lottery and centre. The salts separate
+                    // the two coordinates from the draw. A live drop never moves with the clock.
+                    float2 seed = site + FoamHash21(float2(floor(cycle), phase));
+                    if (FoamHash21(seed) >= chance) continue;
+                    float2 jitter = float2(FoamHash21(seed + 1.3), FoamHash21(seed + 7.9)) - 0.5;
+                    float2 centre = floor((site + jitter) * spanPx) + 0.5;
+                    float2 delta = pixel - centre;
+                    float life = frac(cycle);
+                    // Each strike grows between linear and quadratic ease-out. Advance by whole
+                    // pixels so tiny changes of radius cannot flicker the corners of a young ring.
+                    float growth = life + FoamHash21(seed + 3.7) * life * (1.0 - life);
+                    float radius = round(growth * floor(0.5 * spanPx - 1.0));
+                    float2 axes = 0.5 + radius * float2(1.0, saturate(_RainRingAspect));
+                    // One art pixel of rim: inside the ellipse with at least one cardinal neighbour
+                    // outside. By symmetry only the two neighbours farther from the centre matter.
+                    float2 q = abs(delta) / axes;
+                    float2 adjacent = (abs(delta) + 1.0) / axes;
+                    float2 outside = adjacent * adjacent + q.yx * q.yx;
+                    float rim = step(dot(q, q), 1.0) * (1.0 - step(max(outside.x, outside.y), 1.0));
+                    // The far arc fades one tone ahead of the near one. Crossings keep the brighter rim.
+                    float tone = ceil((1.0 - life) * tones) - step(1.0, delta.y);
+                    light = max(light, rim * tone / tones);
+                }
+                return light;
+            }
+
+            // Legacy concentric dimples at zero span. _RainIntensity is DERIVED in
             // C# (AmbientParticleMath.RainIntensity of sea-state + visibility) and pushed as the uniform - this
             // helper NEVER re-derives it (WaterSurface owns the physics; the shader just draws). Mechanism, all
             // deterministic (reuses the shader ValueNoise/Hash21/Pixelize/_Time.y - no new RNG, rule 5):
@@ -6151,6 +6203,14 @@ Shader "HiddenHarbours/Water"
             {
                 if (_RainRingStrength <= 0.001 || _RainIntensity <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough - opt-in (rule 6): today's look
+
+                if (_RainRingSpan > 0.0)
+                {
+                    // Rain lands on the surface even in shallow ponds. Keep the dry exclusion
+                    // but let intensity set the strike count and the glint set each rim's light.
+                    if (dt <= 0.0) return float3(0, 0, 0);
+                    return _RainRingColor.rgb * (SingleRainRings(worldXY, t) * saturate(_RainRingGlint) * saturate(_RainRingStrength));
+                }
 
                 float2 pp   = Pixelize(worldXY * max(_RainRingScale, 1e-4));
                 float2 cell = floor(pp);                    // the ring-centre cell

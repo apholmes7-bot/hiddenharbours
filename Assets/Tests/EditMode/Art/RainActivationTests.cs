@@ -56,6 +56,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         private static readonly string[] SharedShapeFloats =
         {
             "_RainRingScale", "_RainRingDensity", "_RainRingSpeed",
+            "_RainRingSpan", "_RainRingAspect", "_RainRingGlint", "_RainRingTones",
         };
 
         /// <summary>A representative squall the deterministic weather actually produces: real murk, real chop.
@@ -159,8 +160,29 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "passthrough and a squall dimples nothing. This is the single knob that turns the rings on, and " +
                 "every scene builder assigns Water.mat to the Sea renderer, so 0 here means 0 everywhere.");
             Assert.LessOrEqual(strength, 1.5f,
-                $"_RainRingStrength {strength} is very high. The ring add is already multiplied by the derived " +
-                "_RainIntensity; past ~1 a heavy squall reads as white confetti rather than dimpled water.");
+                $"_RainRingStrength {strength} is very high. Heavy rain already brings more strikes.");
+        }
+
+        [Test]
+        public void SingleDrops_ShipAtArtScale_WithLegacyShaderDefault()
+        {
+            Material water = LoadMaterial(LiveWaterMatPath);
+            Shader shader = water.shader;
+            int spanIndex = shader.FindPropertyIndex("_RainRingSpan");
+            Assert.GreaterOrEqual(spanIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(spanIndex),
+                "A material without the single-drop settings must keep the old rings.");
+
+            // The old five-pixel cell left flecks. Three cells give a 16-pixel span at 32 px/m,
+            // with room for a 15-pixel oval and its centre snap. The far arc fades a tone early.
+            Assert.AreEqual(3f, water.GetFloat("_RainRingSpan"));
+            Assert.AreEqual(0.53f, water.GetFloat("_RainRingAspect"), 1e-5f);
+            Assert.AreEqual(0.22f, water.GetFloat("_RainRingGlint"), 1e-5f);
+            Assert.AreEqual(4f, water.GetFloat("_RainRingTones"));
+            Assert.AreEqual(16f, water.GetFloat("_PixelsPerUnit") * water.GetFloat("_RainRingSpan")
+                / water.GetFloat("_RainRingScale"), 1e-5f);
+            Assert.Greater(water.GetFloat("_RainRingDensity"), 0f);
+            Assert.Greater(water.GetFloat("_RainRingSpeed"), 0f);
         }
 
         // ==== the preset trap: "Apply water preset" must not be able to switch the rain off ================
@@ -202,8 +224,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     $"'{name}' carries _RainRingStrength 0. Applying this mood would turn the rain rings off for " +
                     "the whole game. Per-mood strength is fine — zero is not, because nothing tells the owner.");
                 Assert.LessOrEqual(strength, 1.5f,
-                    $"'{name}' carries _RainRingStrength {strength} — high enough to read as white confetti once " +
-                    "the derived _RainIntensity multiplies in.");
+                    $"'{name}' carries _RainRingStrength {strength}. Heavy rain already brings more strikes.");
             }
         }
 
