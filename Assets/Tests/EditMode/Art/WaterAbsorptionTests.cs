@@ -225,6 +225,37 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void CreekBanks_RequiresTwoHighOppositePairsWithinTheMap()
+        {
+            var map = new Rect(-100f, -100f, 200f, 200f);
+            var p = new Vector2(-17f, 6f);
+            bool Banks(System.Func<Vector2, float> bed) => WaterAbsorption.CreekBanks(p, map, 32f, 2.2f, bed);
+            Assert.IsTrue(Banks(q => Mathf.Abs(q.y - p.y) > 20f ? 3f : -1f), "channel");
+            Assert.IsTrue(Banks(q => Mathf.Abs(q.x - p.x) > 14f ? 3f : -1f), "rotated channel");
+            Assert.IsFalse(Banks(q => -1f), "open sea");
+            Assert.IsFalse(Banks(q => q.y > p.y ? 3f : -1f), "beach");
+            Assert.IsFalse(Banks(q => Mathf.Abs(q.y - p.y) > 20f ? 2.2f : -1f), "tidal bar");
+            Assert.IsFalse(Banks(q => Mathf.Abs(q.x - p.x) > 20f ? 3f : -1f), "one pair");
+            Assert.IsFalse(Banks(q => q.y >= p.y ? 3f : -1f), "four high probes but only one pair");
+            Assert.IsFalse(Banks(null));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(p, map, 0f, 2.2f, q => 3f));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(p, map, 32f, 0f, q => 3f));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(new Vector2(69f, 0f), map, 32f, 2.2f, q => 3f));
+        }
+
+        [Test]
+        public void DepthBandNeighbour_PondAndCreekDialsAreIndependent()
+        {
+            foreach (float reach in new[] { 0.0001f, 0.5f, 1f })
+            {
+                Assert.AreEqual(0f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, reach, 1f, 0f).y);
+                Assert.AreEqual(0.375f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, reach, 0f, 0.75f).y);
+            }
+            Assert.AreEqual(0f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, 0f, 0f, 1f).y);
+            Assert.AreEqual(0.375f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, 0f, 0.75f, 1f).y);
+        }
+
+        [Test]
         public void PondDepthNeighbour_ReducesContrastAndPreservesMeanAcrossEveryBayerThreshold()
         {
             const float strength = 0.75f;
@@ -239,6 +270,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 {
                     float stop = WhitecapSalienceMath.BandValue01(d, 6f, 0.5f, (cell + 0.5f) / 16f);
                     Vector2 other = WaterAbsorption.PondDepthNeighbour(d, stop, 5f, 0.5f, 0f, strength);
+                    Assert.AreEqual(other, WaterAbsorption.DepthBandNeighbour(d, stop, 5f, 0.5f, 1f, 0f, strength),
+                        "A banked tidal creek keeps the pond's Bayer contrast and mean.");
                     if (stop == hi) upperCount++;
                     if (other.y > 0f) Assert.AreEqual(stop == lo ? hi : lo, other.x);
                     float value = Mathf.Lerp(stop, other.x, other.y);

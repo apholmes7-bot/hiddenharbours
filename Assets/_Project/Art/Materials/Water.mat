@@ -69,6 +69,9 @@ Material:
     - _CapAgeStrength: 1
     - _DepthBandDitherWin: 0.5
     - _PondDepthSoftening: 0.75
+    - _CreekDepthSoftening: 0.75
+    - _CreekBankReach: 32
+    - _CreekBankLevel: 2.2
     - _DepthDitherWashMute: 1
     - _MirrorForm: 1
     - _MirrorSheen: 0.3125

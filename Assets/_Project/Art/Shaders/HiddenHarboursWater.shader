@@ -27,6 +27,9 @@ Shader "HiddenHarbours/Water"
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
         _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
+        _CreekBankLevel ("Creek bank elevation above datum (m, 0 = off)", Float) = 0
 
         [Header(DEEP BLUE enrichment (bounded pull toward a rich navy in DEEP water   col.rgb only))]
         // The owner's "deep blues" ask (2026-07-08). The shipped material reads its base colour from his
@@ -1867,6 +1870,9 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
                 float  _PondDepthSoftening;
+                float  _CreekDepthSoftening;
+                float  _CreekBankReach;
+                float  _CreekBankLevel;
                 float  _ArtGridSnap;
                 float  _ShoreFoamTones;
                 float  _ShoreFoamCut;
@@ -2530,12 +2536,13 @@ Shader "HiddenHarbours/Water"
                 return (fb + (e > bayer ? 1.0 : 0.0)) / (bands - 1.0);
             }
 
-            // Twin: WaterAbsorption.PondDepthNeighbour. Return the other ramp stop and its RGB weight.
+            // Twin: WaterAbsorption.DepthBandNeighbour. Return the other ramp stop and its RGB weight.
             // Count the 4x4 thresholds strictly below BandValue01's edge fraction. Pull each stop toward
             // the same coverage-weighted mean, preserving the tile's mean at constant depth and the solid bands.
-            float2 PondDepthNeighbour(float depth01, float chosen, float bands, float window, float seaReach, float strength)
+            float2 DepthBandNeighbour(float depth01, float chosen, float bands, float window, float seaReach, float pondStrength, float creekStrength)
             {
-                if (strength <= 0.0 || seaReach > 0.0 || bands < 1.0 || window <= 0.0) return float2(chosen, 0.0);
+                float strength = seaReach > 0.0 ? creekStrength : pondStrength;
+                if (strength <= 0.0 || bands < 1.0 || window <= 0.0) return float2(chosen, 0.0);
                 float x = saturate(depth01) * bands;
                 float lo = floor(x);
                 float win = clamp(window, 1e-3, 1.0);
@@ -2973,6 +2980,27 @@ Shader "HiddenHarbours/Water"
                 return lerp(_HeightMin, _HeightMax, r);
             #else
                 return _HeightMin;   // no height map => everywhere deep (uniform tint, no false shoreline)
+            #endif
+            }
+
+            // Twin: WaterAbsorption.CreekBanks. Probe a regular hexagon on the fixed bed. Two of
+            // its three diameters must cross high ground at BOTH ends. A single beach slope or a
+            // low bar cannot enclose the water this way. Keep clamped map edges out of the vote.
+            bool CreekBanks(float2 p)
+            {
+            #if defined(_USE_HEIGHTTEX)
+                float r = _CreekBankReach;
+                float2 local = p - _HeightWorldMin.xy;
+                if (r <= 0.0 || _CreekBankLevel <= 0.0 || any(min(local, _HeightWorldSize.xy - local) < r)) return false;
+                float2 a = float2(r, 0.0);
+                float2 b = float2(0.5, sqrt(3.0) * 0.5) * r;
+                float2 c = float2(-b.x, b.y);
+                bool x = min(SeabedElevation(p + a), SeabedElevation(p - a)) > _CreekBankLevel;
+                bool y = min(SeabedElevation(p + b), SeabedElevation(p - b)) > _CreekBankLevel;
+                bool z = min(SeabedElevation(p + c), SeabedElevation(p - c)) > _CreekBankLevel;
+                return (x && y) || (x && z) || (y && z);
+            #else
+                return false;
             #endif
             }
 
@@ -7374,9 +7402,15 @@ Shader "HiddenHarbours/Water"
                     col.rgb = lerp(col.rgb, _DeepBlueColor.rgb, deepT * saturate(_DeepBlueStrength));
                 }
 
-                // Only a cut-off pool's mixed Bayer cells need the adjacent painted colour, with its own
-                // deep-blue tint. Keep the chosen cell's alpha and dt for every subsequent layer.
-                float2 neighbour = PondDepthNeighbour(depthBeforeBands, dt, _DepthBands, depthDitherWin, seaReach, _PondDepthSoftening);
+                // Only mixed Bayer cells in tidal water need the bank probes. Cut-off pools keep
+                // their own setting. The adjacent colour changes RGB only, preserving alpha and dt.
+                float2 neighbour = DepthBandNeighbour(depthBeforeBands, dt, _DepthBands, depthDitherWin,
+                                                       seaReach, _PondDepthSoftening, _CreekDepthSoftening);
+                [branch]
+                if (neighbour.y > 0.0 && seaReach > 0.0)
+                {
+                    if (!CreekBanks(worldXY)) neighbour.y = 0.0;
+                }
                 [branch]
                 if (neighbour.y > 0.0)
                 {
