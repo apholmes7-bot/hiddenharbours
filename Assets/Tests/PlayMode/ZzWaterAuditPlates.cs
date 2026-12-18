@@ -423,7 +423,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     Freeze(true);
                     yield return null; yield return null;
-                    Save(tag + ".png", null, tag, boat);
+                    SaveFrozen(tag, x, boat);
                     Freeze(false);
                     if (x.TryGetValue("closest", out string cl) && cl == "1")
                     {
@@ -431,7 +431,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         yield return Arrive();
                         Freeze(true);
                         yield return null; yield return null;
-                        Save(tag + "-closest.png", null, tag + "-closest", boat);
+                        SaveFrozen(tag + "-closest", x, boat);
                         Freeze(false);
                     }
                 }
@@ -760,6 +760,25 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Object.DestroyImmediate(tex);
             return bytes;
+        }
+
+        // A still, and with "pair=_Dial:v/..." two more renders of the SAME frozen frame with no frame in between:
+        // <name>-pair.png with those dials laid over the set, then <name>-repeat.png with the set alone again, so an
+        // on/off comparison is exact (the repeat shows what an unchanged render of that frame gives).
+        void SaveFrozen(string name, Dictionary<string, string> x, BoatController boat)
+        {
+            Save(name + ".png", null, name, boat);
+            if (!x.TryGetValue("pair", out string pr)) return;
+            List<SetVal> keep = _set;
+            List<SetVal> pair = ParseSet(new Dictionary<string, string> { { "set", pr } });
+            var both = new List<SetVal>();
+            if (keep != null) both.AddRange(keep);
+            both.AddRange(pair);                       // applied in order, so the pair's values win
+            _set = both;
+            Save(name + "-pair.png", null, name + " pair", boat);
+            _set = pair; ClearSet();                   // the pair's dials back to the material's own values
+            _set = keep;
+            Save(name + "-repeat.png", null, name + " repeat", boat);
         }
 
         void Save(string file, string dir, string label, BoatController boat)
