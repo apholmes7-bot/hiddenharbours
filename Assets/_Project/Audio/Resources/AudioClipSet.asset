@@ -124,6 +124,8 @@ MonoBehaviour:
     WalkwaySurface: boat_deck
     FloorSurface: boat_deck
     WaterSurface: shallow_water
+    WadeDepthMetres: 0.25
+    WadeSurface: wading
     UnpaintedSurface: gravel
     Zones:
     - Zone: grass
@@ -131,11 +133,11 @@ MonoBehaviour:
     - Zone: marram
       Surface: grass
     - Zone: sand
-      Surface: 
+      Surface: sand
     - Zone: shingle
       Surface: shingle
     - Zone: ripple
-      Surface: 
+      Surface: sand
     - Zone: shelf
       Surface: shingle
     - Zone: silt
@@ -147,7 +149,7 @@ MonoBehaviour:
     - Zone: sedge
       Surface: grass
     - Zone: foreshore
-      Surface: 
+      Surface: sand
     - Zone: talus
       Surface: shingle
     - Zone: ledge
@@ -232,6 +234,20 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 9e04680ec69640e7a45214dc70565430, type: 3}
       - {fileID: 8300000, guid: 3a63c59be2a64866be4f5467f88e3527, type: 3}
       Gain: 0.96
+    - Surface: sand
+      Steps:
+      - {fileID: 8300000, guid: fda18ae745d946ffa80646110d6b2df1, type: 3}
+      - {fileID: 8300000, guid: 84e506aace584f2ebb2c8df3d39fd242, type: 3}
+      - {fileID: 8300000, guid: 7d33637a605847e7aaccc344b0c82da5, type: 3}
+      - {fileID: 8300000, guid: eedec9e7ee6a4f5b9305573f0133fc7d, type: 3}
+      Gain: 0.4
+    - Surface: wading
+      Steps:
+      - {fileID: 8300000, guid: cd90a051e6224d48a3ed1b49b5766a76, type: 3}
+      - {fileID: 8300000, guid: d84c1cf1f3044092b4033262120f0d4c, type: 3}
+      - {fileID: 8300000, guid: 23f4867cf45c44a780b11ac641c93872, type: 3}
+      - {fileID: 8300000, guid: 9604a48defd645cea5e9b2e887987ef0, type: 3}
+      Gain: 0.5
   Rain:
     GroundGain: 0.594
     WaterGain: 0.535
