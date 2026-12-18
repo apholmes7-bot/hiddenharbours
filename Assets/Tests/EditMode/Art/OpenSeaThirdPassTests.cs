@@ -229,7 +229,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     Assert.LessOrEqual(Mathf.Abs(col - prev), 1, "a stepped line: no gaps between rows");
                     prev = col;
                     byte a = RainEmitter.StreakTone(len, row);
-                    Assert.IsTrue(a == 255 || a == 128, "two flat tones, no ramp");
+                    Assert.IsTrue(a == RainEmitter.HeadTone || a == RainEmitter.TailTone, "two flat tones, no ramp");
                 }
             }
             Assert.AreEqual(RainEmitter.MinStreakPixels, RainEmitter.StreakPixels(0f));

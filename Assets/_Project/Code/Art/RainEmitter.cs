@@ -302,7 +302,11 @@ namespace HiddenHarbours.Art
             => Mathf.RoundToInt((length - 1 - row) * SlantSteps[slope]);
 
         /// <summary>The streak's alpha (0..255) in row <paramref name="row"/>: two flat tones, head and tail.</summary>
-        public static byte StreakTone(int length, int row) => row < Mathf.CeilToInt(length * HeadShare) ? (byte)255 : (byte)128;
+        public static byte StreakTone(int length, int row) => row < Mathf.CeilToInt(length * HeadShare) ? HeadTone : TailTone;
+
+        /// <summary>The head's and the tail's alpha in the sprite (the drop's own alpha multiplies them). A gale's
+        /// streaks at full tone competed with the sea under them; the head is now a little under full.</summary>
+        public const byte HeadTone = 190, TailTone = 90;
 
         Sprite[] _streaks;
 

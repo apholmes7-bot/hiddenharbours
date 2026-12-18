@@ -395,7 +395,7 @@ namespace HiddenHarbours.Art
             VisFull           = 0.40f,   // murk gate fully open once visibility falls to 0.40
             SeaOnset          = 0.30f,   // near-glass (sea <= 0.30) → no rain even in murk
             FallSpeed         = 14f,
-            WindResponse      = 0.35f,
+            WindResponse      = 0.9f,    // was 0.35: a gale's streaks read as straight needles; now they lean with it
             Length            = 0.9f,
             Size              = 0.06f,
             Lifetime          = 1.6f,
