@@ -33,8 +33,8 @@ MonoBehaviour:
     Strength: 2
   _deckLightColor: {r: 1, g: 0.86, b: 0.62, a: 1}
   _lantern:
-    ReachMetres: 1.6
-    Strength: 0.6
+    ReachMetres: 1.8
+    Strength: 1
   _lanternColor: {r: 1, g: 0.78, b: 0.48, a: 1}
   _poleFlood:
     ReachMetres: 3.6
