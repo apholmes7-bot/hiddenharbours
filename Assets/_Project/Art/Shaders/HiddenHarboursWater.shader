@@ -1175,6 +1175,9 @@ Shader "HiddenHarbours/Water"
         // x the crest band's width against _CapCrestSpan, y the wind field's share that tears the lip's edges,
         // z the age at a lip's foot (its core is fresh white), w the extra age once the crest has passed.
         _CapLipShape           ("Cap lip shape (x band width, y torn edges, z foot age, w passed age)", Vector) = (2, 0.35, 0.4, 0.25)
+        // x ages a lip's inside where the wind field is low (0 = white through), y the freshest age a lip keeps,
+        // z the storm's old torn remnants between the caps (0 = none), w how far down the crest they reach.
+        _CapLipAge             ("Cap lip ageing (x inside age, y age floor, z storm remnants, w remnant reach)", Vector) = (0, 0, 0, 0.5)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2249,6 +2252,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapCrestBreak;
                 float4 _CapLip;
                 float4 _CapLipShape;
+                float4 _CapLipAge;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -4754,7 +4758,21 @@ Shader "HiddenHarbours/Water"
                 float lipAge = (1.0 - up) * _CapLipShape.z + behind * _CapLipShape.w;
                 // the residual walks on to twice the caps' reach (_CapTear.w), into the sheet's holes
                 float oldAge = lerp(saturate(_CapTear.w * 2.0), _CapLipShape.z + _CapLipShape.w, down);
+                // AGEING INSIDE A LIP (_CapLipAge; twin: WhitecapCrestMath.LipAged): a lip was white through, a
+                // solid brilliant shape. x ages it where the wind field is low, so its inside walks into the
+                // mid tones and the sheet's age tear breaks it; y keeps its freshest part off pure white.
+                lipAge = max(lipAge + _CapLipAge.x * (1.0 - fine), _CapLipAge.y);
                 age01 = saturate(body >= residual ? lipAge : oldAge);
+                // REMNANTS BETWEEN THE CAPS: a storm's water between its big caps was empty. z lays old, torn
+                // foam along the wind field there, from w of the onset down the back and front alike (none in
+                // a building sea: the sea's share), aged to twice the caps' reach so the sheet breaks it up.
+                [branch] if (_CapLipAge.z > 0.0)
+                {
+                    float rem = smoothstep(thr - soft, thr + soft, fine)
+                              * smoothstep(onset * _CapLipAge.w * 0.5, max(onset * _CapLipAge.w, 1e-3), hn)
+                              * (1.0 - body) * sea * saturate(_CapLipAge.z) * on;
+                    if (rem > cover) { cover = rem; age01 = saturate(_CapTear.w * 2.0); }
+                }
             }
 
             // ---- ADR 0027 #3: the CONVERGENCE (Jacobian) gate ------------------------------------------------

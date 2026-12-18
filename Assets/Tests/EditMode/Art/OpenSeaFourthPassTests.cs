@@ -58,6 +58,71 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _FaceReadLift: {r: 3.5, g: 0.4, b: 0, a: 0}", Mat());
         }
 
+        // [caps] ---- caps that age inside, and remnants between them ---------------------------------------------
+
+        static readonly Vector4 Crest = new Vector4(1f, 0.7f, 0.38f, 1f);
+        static readonly Vector4 Tear = new Vector4(0.8f, 0.7f, 0.5f, 0.35f);
+        const float StormOnset = 0.4f, Span = 0.25f, Soft = 0.05f;
+        static readonly Vector4 Lip = new Vector4(1f, 3f, 0.8f, 0.06f);
+        static readonly Vector4 LipShape = new Vector4(2.5f, 0.2f, 0.15f, 0.2f);
+        static readonly Vector4 Age = new Vector4(0.35f, 0.08f, 0.6f, 0.5f);
+
+        [Test]
+        public void NoAgeing_IsTheThirdPassLip()
+        {
+            var off = new Vector4(0f, 0f, 0f, 0.5f);
+            foreach (float hn in new[] { 0.2f, 0.45f, 0.6f, 0.9f })
+                foreach (float pc in new[] { 0f, 0.5f, 1f })
+                    foreach (float fine in new[] { 0.3f, 0.75f, 1f })
+                        foreach (float rough in new[] { 0.5f, 0.99f })
+                        {
+                            WhitecapCrestMath.Lip(hn, pc, 0.9f, fine, Soft, rough, Crest, StormOnset, Tear, Span, Lip, LipShape,
+                                                  out float c0, out float a0);
+                            WhitecapCrestMath.LipAged(hn, pc, 0.9f, fine, Soft, rough, Crest, StormOnset, Tear, Span, Lip,
+                                                      LipShape, off, out float c1, out float a1);
+                            Assert.AreEqual(c0, c1, 1e-6f);
+                            Assert.AreEqual(a0, a1, 1e-6f);
+                        }
+        }
+
+        [Test]
+        public void ALipsInside_WalksIntoTheMidTones_AndItsCoreIsOffPureWhite()
+        {
+            WhitecapCrestMath.LipAged(1f, 0f, 1f, 1f, Soft, 0.99f, Crest, StormOnset, Tear, Span, Lip, LipShape, Age,
+                                      out float coreCover, out float coreAge);
+            WhitecapCrestMath.LipAged(1f, 0f, 1f, 0.5f, Soft, 0.99f, Crest, StormOnset, Tear, Span, Lip, LipShape, Age,
+                                      out float inCover, out float inAge);
+            Assert.Greater(coreCover, 0.9f, "the core is still whole");
+            Assert.GreaterOrEqual(coreAge, Age.y - 1e-6f, "never under the floor: off pure white");
+            Assert.Greater(inAge, coreAge + 0.05f, "where the wind field is lower the inside is older");
+        }
+
+        [Test]
+        public void AStorm_LeavesRemnantsBetweenItsCaps_ABuildingSeaDoesNot()
+        {
+            // between the caps: under the onset, where no lip stands
+            float hn = StormOnset * 0.45f;
+            WhitecapCrestMath.LipAged(hn, 0f, 0.2f, 1f, Soft, 0.99f, Crest, StormOnset, Tear, Span, Lip, LipShape, Age,
+                                      out float storm, out float stormAge);
+            WhitecapCrestMath.Lip(hn, 0f, 0.2f, 1f, Soft, 0.99f, Crest, StormOnset, Tear, Span, Lip, LipShape,
+                                  out float before, out _);
+            Assert.Greater(storm, before + 0.2f, "old foam lies between the storm's caps");
+            Assert.AreEqual(Mathf.Clamp01(Tear.w * 2f), stormAge, 1e-6f, "aged to twice the caps' reach");
+            WhitecapCrestMath.LipAged(hn, 0f, 0.2f, 1f, Soft, Crest.z, Crest, StormOnset, Tear, Span, Lip, LipShape, Age,
+                                      out float building, out _);
+            Assert.AreEqual(0f, building, 1e-6f, "none at the caps' first roughness");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheAgeing_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("_CapLipAge             (\"Cap lip ageing", src);
+            StringAssert.Contains("lipAge = max(lipAge + _CapLipAge.x * (1.0 - fine), _CapLipAge.y);", src);
+            StringAssert.Contains("twin: WhitecapCrestMath.LipAged", src);
+            StringAssert.Contains("- _CapLipAge: {r: 0.35, g: 0.08, b: 0.6, a: 0.5}", Mat());
+        }
+
         // [end]
     }
 }
