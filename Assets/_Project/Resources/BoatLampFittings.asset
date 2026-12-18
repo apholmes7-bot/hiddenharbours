@@ -157,6 +157,10 @@ MonoBehaviour:
     Mount: 3
     Reason: 'Her rig already draws the sidelight boxes on her bridge-wing ends: only
       that one set remains.'
+  - HullId: hullmesh.yacht_tender_iso
+    Mount: 2
+    Reason: 'A tender''s lights are on her console''s sides, forward: her tubes take
+      no fitting.'
   DefaultMount: 0
   Mounts:
   - HullId: hullmesh.cape_islander_iso
@@ -579,6 +583,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 8.5, y: -34.5, z: 21.15}
     NormalMetres: {x: 0, y: 0, z: 0}
     LensMetres: {x: 8.5, y: -34.5, z: 21.15}
+  - HullId: hullmesh.yacht_tender_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -0.3599999, y: 0.58999866, z: 0.9899994}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -0.3999999, y: 0.58999866, z: 0.9899994}
+  - HullId: hullmesh.yacht_tender_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 0.3599999, y: 0.58999866, z: 0.9899995}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 0.3999999, y: 0.58999866, z: 0.9899995}
   WorkLightChoices:
   - HullId: hullmesh.dory_iso
     Kind: 1

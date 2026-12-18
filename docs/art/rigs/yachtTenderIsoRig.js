@@ -148,6 +148,9 @@
   const WHEEL = { hub: [0, CON.y0 - 0.03, 1.10], R: 0.16, r: 0.02 };                   // the wheel: hub, rim radius, rim tube
   const POST = { x: 0.40, y0: -0.78, y1: -0.42, z: 0.96, seatZ: 1.05, backY: -0.66 }; // the leaning post: base, cushion top, backrest face
   const BSEAT = { x: 0.46, y0: 1.30, y1: 1.70, z: 0.78, seatZ: 0.86, xFwd: 0.30, yFwd: 1.98 }; // the bow seat and its forward box
+  // running lights: red and green bolted flush on the console's sides, forward; the all-round white is the lamp kit's
+  // lantern standing on the block at the top of the leaning post's light pole (foot = the lantern's own post)
+  const NAV = { side: { y: 0.60, z: 1.00, proud: 0.03 }, white: { x: 0, y: -0.82, z: 1.99 }, foot: 0.18 };
 
   function build(o) {
     o = o || {}; const tilt = clamp01(o.tilt == null ? 0 : +o.tilt), F = []; let cRL = 'shell', cSec = 'hull';
@@ -219,7 +222,7 @@
       for (let k = 0; k < NW; k++) { const a0 = k / NW * 2 * Math.PI, a1 = (k + 1) / NW * 2 * Math.PI;
         tubeQ([wc[0] + R * Math.cos(a0), wc[1], wc[2] + R * Math.sin(a0)], [wc[0] + R * Math.cos(a1), wc[1], wc[2] + R * Math.sin(a1)], WHEEL.r, WHEEL.r, 'iron', 0.3); }
       tubeQ([0, y0, 1.10], [0, y0 - 0.04, 1.10], 0.03, 0.03, 'iron', 0.1); }
-    // ---- leaning post with stern light, bow seat ----
+    // ---- leaning post with the all-round white's pole and block, bow seat ----
     sec('post');
     boxQ(-POST.x, POST.x, POST.y0, POST.y1, SOLE, POST.z, 'cream', 0.0);
     boxQ(-0.38, 0.38, -0.76, -0.44, POST.z, POST.seatZ, 'leath', 0.25);
@@ -271,6 +274,12 @@
     note: 'Standing console: the helmsman stands between the console and the leaning post. v9.2 drive (seated) needs a 0.25–0.29 m seat, so the tender is driven standing.' };
   const BOARD = { tubeTop: TUBE_Z + TUBE_R, sole: SOLE, points: [{ id: 'port_mid', stand: [-0.45, -0.9, SOLE], over: [-1.1, -0.9] }, { id: 'stbd_mid', stand: [0.45, -0.9, SOLE], over: [1.1, -0.9] }, { id: 'bow', stand: [0, 2.0, SOLE], over: [0, 2.8] }],
     note: 'Step over the tube (top 0.82 over the keel, 0.40 over the sole): stepDown / stepUpNoGrip, both in the v9.2 range 0.06–1.30.' };
+  // running lights, hull-cell px: red and green on the console's sides, the all-round white over the leaning post
+  function navLens(kind, side) {
+    if (kind === 'white') return [NAV.white.x, NAV.white.y, NAV.white.z + NAV.foot];
+    return [side * (CON.x + NAV.side.proud), NAV.side.y, NAV.side.z]; }
+  function navMounts(dir, opts) { const pt = (v) => project(v, dir, opts);
+    return { port: pt(navLens('side', -1)), star: pt(navLens('side', 1)), mast: pt(navLens('white')) }; }
   const FLOAT = { waterlineZ: FLOAT_Z, note: 'She floats with her keel 0.30 m under the water: world keel z = water − 0.30.' };
 
   // ==================================================================================================
@@ -457,7 +466,7 @@
   }
 
   const API = { W: G.W, H: G.H, PX, DIRS: 8, pivot: { x: G.cx, y: G.cy }, order: ORDER.slice(), defaultElev: DEFAULT_ELEV,
-    PAINTS, paintRamps, matsFor, defaultPaint: 'grey', DIMS, LIFT, HELM, BOARD, FLOAT, faces, render, ROCK, rock, project,
+    PAINTS, paintRamps, matsFor, defaultPaint: 'grey', DIMS, LIFT, HELM, BOARD, FLOAT, faces, render, ROCK, rock, project, NAV, navLens, navMounts,
     _paint, _toRGBA, camBasis, projVert, KEY,
     // pass 3: the hull, through byId('yacht_tender'); the global carries her members under the same names
     id: HULL_ID, label: LABEL, kind: 'open', hullIds: [HULL_ID], defaultHull: HULL_ID, LV, RO, GHOST_ROLES,

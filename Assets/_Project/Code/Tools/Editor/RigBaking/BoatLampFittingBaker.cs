@@ -116,6 +116,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.stern_trawler_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
             ("hullmesh.stern_trawler_mk2_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
             ("hullmesh.tanker_iso", BoatLampFittingSet.SidelightMount.Rig, "Her rig already draws the sidelight boxes on her bridge-wing ends: only that one set remains."),
+            ("hullmesh.yacht_tender_iso", BoatLampFittingSet.SidelightMount.House, "A tender's lights are on her console's sides, forward: her tubes take no fitting."),
         };
 
         /// <summary>Where the hulls whose lamps are fitted live.</summary>
