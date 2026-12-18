@@ -136,6 +136,40 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}", Mat());
         }
 
+        // [cells] ---- the art grid where the sea is shown ---------------------------------------------------------
+
+        const float Ppu = 32f;
+
+        [Test]
+        public void NoLift_IsTheGroundArtGrid_BitForBit()
+        {
+            foreach (float g in new[] { -3.17f, 0f, 0.01f, 12.345f })
+                Assert.AreEqual(WaterArtCell.ShownCellGroundY(g, 0f, Ppu, false),
+                                WaterArtCell.ShownCellGroundY(g, 0f, Ppu, true), 1e-6f);
+        }
+
+        [Test]
+        public void TwoPointsShownInOneScreenCell_AreShadedAlike()
+        {
+            float lift = 0.4f / Ppu;                                    // the wave lifts the sea 0.4 of a cell
+            float a = 100.2f / Ppu - lift, b = 100.9f / Ppu - lift;   // both shown in screen cell 100
+            Assert.AreNotEqual(WaterArtCell.ShownCellGroundY(a, lift, Ppu, false),
+                               WaterArtCell.ShownCellGroundY(b, lift, Ppu, false), "the ground grid splits them");
+            Assert.AreEqual(WaterArtCell.ShownCellGroundY(a, lift, Ppu, true),
+                            WaterArtCell.ShownCellGroundY(b, lift, Ppu, true), 1e-6f, "the shown grid does not");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheShownGrid_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("float  cellLift   : TEXCOORD2;", src);
+            StringAssert.Contains("OUT.cellLift = lift;", src);
+            StringAssert.Contains("OUT.cellLift = 0.0;", src);
+            StringAssert.Contains("worldXY.y = cellY - (IN.cellLift + hhLiftD.x * pxX + hhLiftD.y * pxY);", src);
+            StringAssert.Contains("- _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

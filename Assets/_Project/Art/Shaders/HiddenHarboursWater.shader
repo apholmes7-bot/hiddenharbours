@@ -47,6 +47,9 @@ Shader "HiddenHarbours/Water"
         // art cell it lies in, so the whole sea (the shore band, the foam, the swell) changes colour only on
         // art-pixel edges. 0 = each screen pixel shaded where it is (the old read).
         [Toggle] _ArtGridSnap ("Shade on the art pixel grid", Float) = 1
+        // x 1: the art grid is the SCREEN's, where the wave has lifted the sea to, so a lifted cell never draws
+        // in part cells (0 = the ground's grid, as before). y, z, w unused.
+        _ArtCellSnap    ("Art cells where shown (x 1 = on the lifted sea's screen cells)", Vector) = (0, 0, 0, 0)
 
         [Header(Surface distortion (layer 2))]
         _NoiseScale     ("Surface noise scale", Float)  = 0.35
@@ -1512,6 +1515,7 @@ Shader "HiddenHarbours/Water"
                 float4 positionCS : SV_POSITION;
                 float2 uv         : TEXCOORD0;
                 float2 worldXY    : TEXCOORD1;   // world-space XY (metres; 1 unit = 1 m at PPU 32)
+                float  cellLift   : TEXCOORD2;   // the drawn lift (m) the displaced stage moved this point up by
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -1928,6 +1932,7 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
                 float  _ArtGridSnap;
+                float4 _ArtCellSnap;
                 float  _ShoreFoamTones;
                 float  _ShoreFoamCut;
                 float  _ShoreFoamEdgeCut;
@@ -6904,6 +6909,7 @@ Shader "HiddenHarbours/Water"
                 OUT.positionCS = pos.positionCS;
                 OUT.uv = IN.uv;
                 OUT.worldXY = pos.positionWS.xy;
+                OUT.cellLift = 0.0;
                 return OUT;
             }
 
@@ -6919,6 +6925,27 @@ Shader "HiddenHarbours/Water"
                 hhWorldDy = ddy(IN.worldXY);
                 float artPpu = max(_PixelsPerUnit, 1.0);
                 float2 worldXY = (_ArtGridSnap > 0.5) ? (floor(IN.worldXY * artPpu) + 0.5) / artPpu : IN.worldXY;
+                // ON THE SCREEN'S ART CELLS (_ArtCellSnap.x; twin: WaterArtCell.ShownCellGroundY): the displaced
+                // stage lifts the sea up the screen by the wave, so a GROUND art cell landed across the screen's
+                // art grid, a whole cell taller or shorter than its neighbour and stepped where the lift
+                // changed: foam and highlights drew in part cells. Snapped where it is SHOWN (ground + lift) and
+                // read back at that cell's ground, each screen art cell is one colour. The lift is read at the
+                // cell's centre (its screen gradients, linear across a triangle), so every pixel of the cell
+                // lands on the same ground point. No lift (the flat pass, the shore's faded edge) is the snap
+                // above, bit for bit; 0 skips it.
+                float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));
+                [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5)
+                {
+                    float shownY = IN.worldXY.y + IN.cellLift;
+                    float cellY = (floor(shownY * artPpu) + 0.5) / artPpu;
+                    float sxX = hhWorldDx.x;                       // ground x per screen pixel across
+                    float syY = hhWorldDy.y + hhLiftD.y;           // shown y per screen pixel down
+                    sxX = abs(sxX) > 1e-7 ? sxX : 1e-7;
+                    syY = abs(syY) > 1e-7 ? syY : 1e-7;
+                    float pxX = (worldXY.x - IN.worldXY.x) / sxX;
+                    float pxY = (cellY - shownY - (hhWorldDx.y + hhLiftD.x) * pxX) / syY;
+                    worldXY.y = cellY - (IN.cellLift + hhLiftD.x * pxX + hhLiftD.y * pxY);
+                }
 
                 // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
                 // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
@@ -9545,6 +9572,7 @@ Shader "HiddenHarbours/Water"
                 OUT.positionCS = TransformWorldToHClip(ws);
                 OUT.uv = IN.uv;
                 OUT.worldXY = ground;   // frag paints AND clips at the ground position — the lift
+                OUT.cellLift = lift;    // (the art grid reads it: frag's ON THE SCREEN'S ART CELLS)
                 return OUT;             // moves pixels, never the waterline contour.
             }
 
