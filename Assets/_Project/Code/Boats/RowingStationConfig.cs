@@ -118,6 +118,13 @@ namespace HiddenHarbours.Boats
         [Tooltip("And its dip, degrees (positive = blade down). 0 lays the loom level on its thole, over the rail.")]
         [Range(-20f, 30f)] public float ShippedDipDegrees;
 
+        [Tooltip("How far a shipped oar is laid in from its tholes toward the centreline, metres. Its loom is " +
+                 "straight and the gunwale curves in toward both ends, so a loom laid through the tholes passes " +
+                 "outside the planking at its ends (the 12-17 fifth review: the handle's square end showed " +
+                 "through the outside of the hull under the rower's boots). Eased in with the swing to rest. " +
+                 "0 = through the tholes.")]
+        [Min(0f)] public float ShippedInboardMeters;
+
         [Header("Holding the blades over the water")]
         [Tooltip("How much the oars are turned in their oarlocks against the hull's roll so each blade keeps " +
                  "its height over the water (1 = fully, as a rower does with his hands; 0 = the blades roll with " +

@@ -502,6 +502,12 @@ namespace HiddenHarbours.Boats
             // the whole rocking cycle instead of being held level over the water above it.
             float portSeat = level ? SeatWeight(portColumn, _portSettle.Easing, _portSettle.Elapsed, in _station) : 0f;
             float starSeat = level ? SeatWeight(starColumn, _starSettle.Easing, _starSettle.Elapsed, in _station) : 0f;
+            // And laid in from the tholes as it seats, so its straight loom stays inside the curved gunwale.
+            if (level)
+            {
+                _portShift = ShippedShift(PortSide, portSeat, _station.ShippedInboardMeters);
+                _starShift = ShippedShift(StarboardSide, starSeat, _station.ShippedInboardMeters);
+            }
             DrawnPortPose = level ? DoryOarMeshPose.Levelled(PortSide, PortPose, _portLock, roll,
                                         _station.RockLevelReachMeters, _station.RockLevelling * (1f - portSeat),
                                         _waterlineZ, BladeFloorAt(portIdle, in _station)) : PortPose;
@@ -575,6 +581,15 @@ namespace HiddenHarbours.Boats
             if (underPower) return false;
             return IsStrokeColumn(column) || column == DoryOarMath.TrailingColumn || settling;
         }
+
+        /// <summary>
+        /// Where a shipped oar's whole fitting is laid, in the hull's rig metres: <paramref name="inboardMeters"/>
+        /// in from its tholes toward the centreline, by how far it is seated (<paramref name="seat01"/>, 0 rowing,
+        /// 1 at rest). The loom is straight and the gunwale curves in toward both ends, so a loom through the
+        /// tholes stands outside the planking at its ends.
+        /// </summary>
+        public static Vector3 ShippedShift(int side, float seat01, float inboardMeters)
+            => new Vector3(-Mathf.Sign(side) * Mathf.Max(0f, inboardMeters) * Mathf.Clamp01(seat01), 0f, 0f);
 
         /// <summary>
         /// The floor a blade is held over (metres above the design waterline): the rowing floor while it

@@ -329,5 +329,19 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(t.StarboardGripValid);
         }
 
+        /// <summary>The 12-17 fifth review: the near handle's square end showed through the outside of her hull. A
+        /// shipped oar is laid in toward the centreline by the station's distance as it seats, never outboard.</summary>
+        [Test]
+        public void AShippedOar_IsLaidInFromItsTholes_AsItSeats()
+        {
+            Vector3 port = DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 1f, 0.08f);
+            Vector3 star = DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.StarboardSide, 1f, 0.08f);
+            Assert.AreEqual(new Vector3(0.08f, 0f, 0f), port, "port (-x) moves toward +x, the centreline");
+            Assert.AreEqual(new Vector3(-0.08f, 0f, 0f), star, "starboard (+x) moves toward -x");
+            Assert.AreEqual(0.04f, DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 0.5f, 0.08f).x, 1e-6f, "eased in");
+            Assert.AreEqual(Vector3.zero, DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 0f, 0.08f), "rowing: none");
+            Assert.AreEqual(Vector3.zero, DoryOarMeshLayer.ShippedShift(DoryOarMeshLayer.PortSide, 1f, -1f), "never outboard");
+        }
+
     }
 }
