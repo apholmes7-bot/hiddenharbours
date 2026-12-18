@@ -527,6 +527,8 @@ Shader "HiddenHarbours/Water"
         // All zero keeps the existing lip and residue. z draws from the local deposit up to one broad
         // freshness footprint seaward. With z enabled, w limits double coverage at this join.
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
+        _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
+        _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
         _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
         // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
@@ -2042,6 +2044,8 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfLipTones;
                 float4 _SurfLipTravel;
                 float4 _SurfJoin;
+                float4 _SurfBank;
+                float4 _WashBend;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -3578,6 +3582,19 @@ Shader "HiddenHarbours/Water"
             }
 
             // ==== TWIN A (end) ====
+
+            // Read the higher bank diagonally offshore. A flooded bank gives the lip its full width again.
+            // Twin: WaterSurface.ShoreSurfBank01.
+            float ShoreSurfBank01(float2 origin, float2 groundDir, float look)
+            {
+                if (_SurfBank.x <= 0.0 || look <= 0.0 || dot(groundDir, groundDir) < 1e-6) return 0.0;
+                float2 offshore = origin - groundDir * _SurfBank.x;
+                float2 across = float2(-groundDir.y, groundDir.x) * _SurfBank.x;
+                float bankHeight = max(SeabedElevation(offshore + across), SeabedElevation(offshore - across));
+                float bankDepth = _WaterLevel - bankHeight;
+                float clearDepth = max(_SurfBank.y, 1e-3);
+                return look * (1.0 - smoothstep(0.5 * clearDepth, clearDepth, bankDepth));
+            }
 
             // ---- the STEER's shore direction: ShoreDir, only where a real shore lies uphill ----------------
             // ShoreDir is unit length wherever the bed has ANY slope, so the swell/foam steer also turned on
@@ -6687,6 +6704,7 @@ Shader "HiddenHarbours/Water"
                 float surfOpenField = 0.5;
                 float surfLipTrail = 0.0, lipTravel = 0.0;
                 float surfJoinStep = 0.0, surfJoinLip = 0.0;
+                float surfBank = 0.0, surfBankWhite = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
@@ -7063,6 +7081,11 @@ Shader "HiddenHarbours/Water"
                             // weight): the share is taken only where the look is worn OFF the beach (the bars and
                             // ledges whose slabs it cured), so beside a beach the lip keeps its whole width.
                             float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));
+                            // On the sand the lip inherits its bank from the same still-line point as the bore.
+                            // Twin: WaterSurface.ShoreSurfBankWidth.
+                            surfBank = ShoreSurfBank01(depth > 0.0 ? worldXY + warp : surfEvalXY, groundDir, surfLook);
+                            if (surfBank > 0.0)
+                                lipWidth = lerp(lipWidth, min(lipWidth, max(_SurfLipWidth, 0.05) * max(_SurfBank.z, 0.05)), surfBank);
                             // Resolve the last fraction of a march step for the drawn lip only. On a plane
                             // the distance in from the outer contour increases even where ageM stands still.
                             // Use the speed there across the step so shallower pixels cannot whiten first.
@@ -7196,6 +7219,16 @@ Shader "HiddenHarbours/Water"
                                     float outer = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
                                     float rise = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_BreakerParams.x, 0.05);
                                     surfJoinStep = surfShore * saturate(1.0 - abs((outer - surfGateDepth) / rise - 1.0));
+                                }
+                                // Keep a connected centre on a bank, opening first at either margin.
+                                // Twin: WaterSurface.ShoreSurfBankCut.
+                                if (surfBank > 0.0 && _SurfBank.w > 0.0)
+                                {
+                                    float margin = abs(2.0 * surfLipBehind - 1.0);
+                                    float bankCut = saturate(_SurfBank.w) * (1.0 + margin);
+                                    lipThr = lerp(lipThr, max(lipThr, bankCut), surfBank);
+                                    // Leave one interval of edge tone between the opening and the white core.
+                                    surfBankWhite = surfBank * (bankCut + saturate(_SurfLipTones.z));
                                 }
                                 surfLipOpen = step(lipThr, openField);
                                 surfSheetOpen = step(sheetThr, openField);
@@ -7416,6 +7449,20 @@ Shader "HiddenHarbours/Water"
                         float leftCrestT = t - leftFoamAgeS;
                         leftChurnCarry = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT - leftFoamPeriodS), leftShare);
                         leftChurn = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT), leftShare);
+                    }
+                    // The crest and its carry drain through their own frozen churn beside a shallow bank.
+                    // Sample at the fixed art cell so chop and the live lip cannot move the openings.
+                    // Twin: WaterSurface.LeftFoamBankChurn01.
+                    if (_SurfBank.x > 0.0 && _SurfBank.w > 0.0)
+                    {
+                        float cut = ShoreSurfBank01(worldXY, groundDir, surfLook) * saturate(_SurfBank.w);
+                        // Stretch the surviving range back to full scale so the densest tongues stay visible.
+                        if (cut > 0.0)
+                        {
+                            float span = max(1.0 - cut, 1e-3);
+                            leftChurn = saturate((leftChurn - cut) / span);
+                            leftChurnCarry = saturate((leftChurnCarry - cut) / span);
+                        }
                     }
                     // THE ART GRID's left foam (owner, 2026-11-26: a calm high-water shore drew it as a solid pale
                     // band, rejected; the ground must show through): never the full-white core. The same shape, cut
@@ -8572,6 +8619,7 @@ Shader "HiddenHarbours/Water"
                             surfLipTrail = max(surfLipTrail, surfJoinBack);
                         }
                         float whiteCut = lerp(saturate(_SurfLipTones.x), saturate(_SurfLipTones.y), surfLipTrail);
+                        if (surfBankWhite > 0.0) whiteCut = max(whiteCut, surfBankWhite);
                         float edgeTone = saturate(_ShoreFoamEdgeTone);
                         float lipTone = surfOpenField >= whiteCut ? 1.0
                                       : surfOpenField >= whiteCut - saturate(_SurfLipTones.z) ? edgeTone
@@ -8608,6 +8656,19 @@ Shader "HiddenHarbours/Water"
                 // length, whole as the wash runs up and torn as it draws back, and it takes the one colour walk
                 // (FoamAgedColor at the shore line's strength), so it is lit like the foam beside it. Both 0 =
                 // the solid line in _FoamColor, bit-exact. Twin: BreakerMath.WashLipAge01.
+                // A straight beach has equal heights along the tangent, even on a steep slope.
+                // Where the contour turns away, thin the stroke and drop the sharpest tips.
+                // Only the line already drawn can lose cover. Twin: WaterSurface.WashBendCap01.
+                float washBendCap = 1.0;
+                if (_WashBend.x > 0.0 && washLine > 0.0)
+                {
+                    float2 along = float2(-groundDir.y, groundDir.x) * _WashBend.x;
+                    float leftRise = abs(SeabedElevation(worldXY + warp - along) - elevation);
+                    float rightRise = abs(SeabedElevation(worldXY + warp + along) - elevation);
+                    float turn = max(leftRise, rightRise) / max(_WashBend.x * max(shoreSlope, saturate(_ShoreSlopeFloor)), 1e-3);
+                    washBendCap = turn < _WashBend.y ? 1.0 : turn < _WashBend.z ? saturate(_WashBend.w) : 0.0;
+                    washLine = min(washLine, washBendCap);
+                }
                 float3 washLineColor = _FoamColor.rgb;
                 if (washLine > 0.0 && washLipSheet)
                 {
@@ -8625,6 +8686,7 @@ Shader "HiddenHarbours/Water"
                                         * (1.0 - saturate(boreEdgeBlend));
                     washLine = saturate(_WashLineOpacity)
                              * FoamSheetCover(FoamSheetTear(washOnSand, washLipLace, washLipAge01, 0.0), sheetBay);
+                    if (washBendCap < 1.0) washLine = min(washLine, washBendCap);
                     washLineColor = FoamAgedColor(washLipAge01, _FoamColor.rgb, _FoamSheetShore.x, col.rgb);
                 }
                 col.rgb = lerp(col.rgb, washLineColor, washLine);

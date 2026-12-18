@@ -668,6 +668,8 @@ namespace HiddenHarbours.Tests.EditMode
                 block.SetVector("_SurfLipTones", Vector4.zero);
                 block.SetVector("_SurfLipTravel", Vector4.zero);
                 block.SetVector("_SurfJoin", Vector4.zero);
+                block.SetVector("_SurfBank", Vector4.zero);
+                block.SetVector("_WashBend", Vector4.zero);
                 block.SetVector("_SurfShoreResidue", Vector4.zero);
             }
             block.SetFloat("_SwellFaceShade", d.FaceShade >= 0f ? d.FaceShade : ShippedFloat("_SwellFaceShade"));

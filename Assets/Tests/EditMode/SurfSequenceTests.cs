@@ -26,7 +26,10 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "183466bc43b948a7e3100868d09bf63af27ce3ef9cd1d39ade836b263086de44";
+        const string BaseWaterHash = "cb11c431936db6e6fb00585983c9ef648fa62924cc27b47510ff1afae95ccb00";
+        // Re-approved at low tide and the bars (feat/beach-surf, 12-18). _SurfBank tapers the lip and opens
+        // the foam left on shallow banks. _WashBend caps the wash line at tight turns. Both at their defaults
+        // (x 0) keep the older arithmetic. No edge, clip, march, clock or deposit term moved.
         // Re-approved at the beach surf join (feat/beach-surf, 12-18). The travelling lip meets the sand
         // at the still line and overlaps the older wash on the surf's opening field. _SurfJoin at its default
         // (0, 0, 0, 0) keeps the older arithmetic. No march, deposit or clock moved.
@@ -314,7 +317,8 @@ namespace HiddenHarbours.Tests.EditMode
                     // _SurfShoreResidue (0.65, 3, 1, 0), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
                     // _SurfLipTravel (1, 0.36, 0.68, 0.85) resolves the lip within a step so its whitening travels shoreward.
                     // _SurfJoin (0.75, 0.83, 0.6, 0.78) joins the lip at the still line and overlaps the older wash.
-                    // Exactly those nine new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    // _SurfBank tapers the lip and opens the foam left on shallow banks. _WashBend trims the wash stroke on tight bends.
+                    // Exactly those eleven new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
@@ -323,6 +327,8 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n",
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
+                                 "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
+                                 "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
                                  "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
                     {
                         Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
@@ -532,7 +538,10 @@ namespace HiddenHarbours.Tests.EditMode
                 // The shore join adds ShoreSurfLipJoinM, ShoreSurfJoinStep01, ShoreSurfJoinBack01,
                 // ShoreSurfJoinTrail01, ShoreSurfJoinLip01, ShoreResidueReachM, ShoreResidueOverLip,
                 // ShoreResidueJoinCover and ShoreResidueJoin01. The _SurfJoin default keeps the older arithmetic.
-                Is.EqualTo("2d35eed1acade026d71e77b76232abcb51fa981a7a9aeed08374f16a28b0ab53"));
+                // The low-tide pass adds ShoreSurfBank01, ShoreSurfBankWidth, ShoreSurfBankCut,
+                // LeftFoamBankChurn01 and WashBendCap01. ShoreSurfLipTone01 takes the bank's white cut.
+                // The _SurfBank and _WashBend defaults keep the older arithmetic.
+                Is.EqualTo("cc4cdd362c535cb1d5df4b49b3a9123129ffb210f44c11f5ad2b14ea9d2868f4"));
         }
 
         static void RequireGpu()

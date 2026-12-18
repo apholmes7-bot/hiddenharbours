@@ -420,6 +420,99 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(shifted < local && local < broad && broad < varied && varied < tone && tone < cover && cover < overlap);
         }
 
+        [Test]
+        public void Bank_UsesTheHigherSide_AndReleasesTheLipAsTheTideRises()
+        {
+            var bank = new Vector4(4f, 0.5f, 0.38f, 0.36f);
+            float Share(float level, float left, float right) =>
+                WaterSurface.ShoreSurfBank01(level, left, right, Vector2.up, 1f, bank);
+            Assert.AreEqual(1f, Share(0.25f, 0f, -2f));
+            Assert.AreEqual(1f, Share(0.25f, -2f, 0f));
+            Assert.AreEqual(0.5f, Share(0.375f, -2f, 0f), 1e-6f);
+            Assert.AreEqual(0f, Share(0.5f, 0f, -2f));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfBank01(0f, 1f, 1f, Vector2.zero, 1f, bank));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfBank01(0f, 1f, 1f, Vector2.up, 0f, bank));
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfBank01(0f, 1f, 1f, Vector2.up, 1f, Vector4.zero));
+            Assert.AreEqual(1.2f, WaterSurface.ShoreSurfBankWidth(1.2f, 1.2f, 0f, bank.z));
+            Assert.AreEqual(0.456f, WaterSurface.ShoreSurfBankWidth(1.2f, 1.2f, 1f, bank.z), 1e-6f);
+            Assert.AreEqual(0.3f, WaterSurface.ShoreSurfBankWidth(0.3f, 1.2f, 1f, bank.z), 1e-6f,
+                "the bank cannot widen an already narrow lip");
+        }
+
+        [Test]
+        public void Bank_OpensBothMarginsFirst_AndKeepsDenseFoamOnTheSand()
+        {
+            float Cut(float behind, float share, out float white) =>
+                WaterSurface.ShoreSurfBankCut(0.2f, behind, share, 0.36f, 0.14f, out white);
+            Assert.AreEqual(0.2f, Cut(0f, 0f, out float off));
+            Assert.AreEqual(0f, off);
+            Assert.AreEqual(0.36f, Cut(0.5f, 1f, out float core), 1e-6f);
+            Assert.AreEqual(0.5f, core, 1e-6f);
+            Assert.AreEqual(0.72f, Cut(0f, 1f, out float front), 1e-6f);
+            Assert.AreEqual(0.72f, Cut(1f, 1f, out float back), 1e-6f);
+            Assert.AreEqual(0.86f, front, 1e-6f);
+            Assert.AreEqual(front, back);
+            var tones = new Vector4(0.27f, 1f, 0.14f, 0.27f);
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(0.8f, 0f, 0.5f, tones, off));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreSurfLipTone01(0.8f, 0f, 0.5f, tones, front),
+                "the opening leaves an interval of edge tone before the bank turns white");
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(front, 0f, 0.5f, tones, front));
+            Assert.AreEqual(0.27f, WaterSurface.ShoreSurfLipTone01(0.8f, 1f, 0.5f, tones, front),
+                "a bank cannot lower the back cut and brighten the trailing foam");
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipTone01(0.8f, 0f, 0.5f, Vector4.zero, front));
+            Assert.AreEqual(0.28f, Cut(0.5f, 0.5f, out float partialWhite), 1e-6f);
+            Assert.AreEqual(0.25f, partialWhite, 1e-6f);
+            Assert.AreEqual(0.8f, WaterSurface.ShoreSurfBankCut(0.8f, 0.5f, 1f, 0.36f, 0.14f, out _), 1e-6f);
+            Assert.AreEqual(0.4f, WaterSurface.LeftFoamBankChurn01(0.4f, 0f, 0.36f));
+            Assert.AreEqual(0f, WaterSurface.LeftFoamBankChurn01(0.3f, 1f, 0.36f));
+            Assert.AreEqual(0.5f, WaterSurface.LeftFoamBankChurn01(0.68f, 1f, 0.36f), 1e-6f);
+            Assert.AreEqual(1f, WaterSurface.LeftFoamBankChurn01(1f, 1f, 0.36f));
+            Assert.AreEqual(0f, WaterSurface.LeftFoamBankChurn01(1f, 1f, 1f));
+        }
+
+        [Test]
+        public void WashBend_CapsTheStrokeAtTurns_AndPreservesStraightStretches()
+        {
+            var bend = new Vector4(0.5f, 0.18f, 0.38f, 0.16f);
+            float Cap(float left, float right, float slope) =>
+                WaterSurface.WashBendCap01(0f, left, right, slope, 0.15f, bend);
+            Assert.AreEqual(1f, Cap(0f, 0f, 1f));
+            Assert.AreEqual(1f, Cap(0.01f, 0f, 0f), "the slope floor protects a flat");
+            Assert.AreEqual(bend.w, Cap(0.09f, 0f, 1f));
+            Assert.AreEqual(bend.w, Cap(0f, -0.125f, 1f));
+            Assert.AreEqual(0f, Cap(-0.19f, 0f, 1f));
+            Assert.AreEqual(0f, Cap(0f, 0.125f, 0.5f));
+            Assert.AreEqual(1f, WaterSurface.WashBendCap01(0f, 1f, -1f, 0f, 0f, Vector4.zero));
+        }
+
+        [Test]
+        public void BankAndBend_DefaultOff_AndActBeforeTheFoamIsDrawn()
+        {
+            string src = Src();
+            StringAssert.Contains("_SurfBank          (\"Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("_WashBend          (\"Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("max(SeabedElevation(offshore + across), SeabedElevation(offshore - across))", src);
+            StringAssert.Contains("float4 _SurfBank;", src);
+            StringAssert.Contains("float4 _WashBend;", src);
+            int sample = IndexOf(src, "surfBank = ShoreSurfBank01(depth > 0.0 ? worldXY + warp : surfEvalXY, groundDir, surfLook);");
+            int width = IndexOf(src, "lipWidth = lerp(lipWidth, min(lipWidth,");
+            int position = IndexOf(src, "surfLipBehind = saturate((throwM + lipWidth - lipAgeM)");
+            int cut = IndexOf(src, "lipThr = lerp(lipThr, max(lipThr, bankCut), surfBank);");
+            int open = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
+            Assert.That(sample < width && width < position && position < cut && cut < open);
+            Assert.Less(IndexOf(src, "whiteCut = max(whiteCut, surfBankWhite);"), IndexOf(src, "float lipTone = surfOpenField >= whiteCut"));
+            int fixedCell = IndexOf(src, "ShoreSurfBank01(worldXY, groundDir, surfLook)");
+            int last = IndexOf(src, "leftChurn = saturate((leftChurn - cut) / span);");
+            int carry = IndexOf(src, "leftChurnCarry = saturate((leftChurnCarry - cut) / span);");
+            int drain = IndexOf(src, "leftFoamA = LeftFoamToned(leftFoamSweptS,");
+            Assert.That(fixedCell < last && last < drain && fixedCell < carry && carry < drain);
+            int cap = IndexOf(src, "washLine = min(washLine, washBendCap);");
+            int sheet = IndexOf(src, "if (washLine > 0.0 && washLipSheet)");
+            int recap = IndexOf(src, "if (washBendCap < 1.0) washLine = min(washLine, washBendCap);");
+            int draw = IndexOf(src, "col.rgb = lerp(col.rgb, washLineColor, washLine);");
+            Assert.That(cap < sheet && sheet < recap && recap < draw, "the sheet must respect the same cap as the plain line");
+        }
+
         // ---- what the base sea ships -------------------------------------------------------------------------
 
         [Test]
@@ -427,6 +520,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             string mat = Mat();
             StringAssert.Contains("\n    - _SurfShoreLook: 1\n", mat);
+            StringAssert.Contains("\n    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n", mat,
+                "open the lip and retained foam over shallow bars and restore the full crest as the tide rises");
+            StringAssert.Contains("\n    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n", mat,
+                "trim the wash at sharp bends while keeping straight stretches at full strength");
             StringAssert.Contains("\n    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n", mat,
                 "meet the sand lip at the still line and break up the seam with older foam while keeping the crest bright");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,

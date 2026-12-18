@@ -2974,9 +2974,50 @@ namespace HiddenHarbours.Art
         /// surf look — the shader's <c>lipWidth</c>: <paramref name="lipWidth"/> (floored at 0.05 m) times
         /// <paramref name="widthShare"/> (floored at 0.05) by <paramref name="look01"/>. A share of 1 = as wide.</summary>
         /// <remarks>Second pass: the share is taken by the look worn OFF the beach, <paramref name="look01"/> less
-        /// <paramref name="shore01"/>, so beside a beach the lip keeps its whole width.</remarks>
+        /// <paramref name="shore01"/>, so beside a beach the lip keeps its whole width before
+        /// <see cref="ShoreSurfBankWidth"/> applies the local shallow-bank limit.</remarks>
         public static float ShoreSurfLipWidth(float lipWidth, float widthShare, float look01, float shore01)
             => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), Mathf.Clamp01(look01 - shore01));
+
+        /// <summary>Limit the wash stroke by the larger height change along the beach relative to the rise inland.</summary>
+        public static float WashBendCap01(float elevation, float left, float right, float slope, float slopeFloor, Vector4 bend)
+        {
+            if (bend.x <= 0f) return 1f;
+            float rise = Mathf.Max(Mathf.Abs(left - elevation), Mathf.Abs(right - elevation));
+            float turn = rise / Mathf.Max(bend.x * Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+            return turn < bend.y ? 1f : turn < bend.z ? Mathf.Clamp01(bend.w) : 0f;
+        }
+
+        /// <summary>Measure the water over the higher of the two seabed samples diagonally offshore.</summary>
+        public static float ShoreSurfBank01(float waterLevel, float left, float right, Vector2 groundDir, float look, Vector4 bank)
+        {
+            if (bank.x <= 0f || look <= 0f || groundDir.sqrMagnitude < 1e-6f) return 0f;
+            float bankDepth = waterLevel - Mathf.Max(left, right);
+            float clearDepth = Mathf.Max(bank.y, 1e-3f);
+            return look * (1f - HlslSmoothStep(0.5f * clearDepth, clearDepth, bankDepth));
+        }
+
+        /// <summary>Apply the bank opening to each crest before the left foam's drain cuts.</summary>
+        public static float LeftFoamBankChurn01(float churn, float bank01, float opening)
+        {
+            float cut = bank01 * Mathf.Clamp01(opening);
+            return cut > 0f ? Mathf.Clamp01((churn - cut) / Mathf.Max(1f - cut, 1e-3f)) : churn;
+        }
+
+        public static float ShoreSurfBankWidth(float width, float fullWidth, float bank01, float widthShare)
+            => Mathf.Lerp(width, Mathf.Min(width, Mathf.Max(fullWidth, 0.05f) * Mathf.Max(widthShare, 0.05f)), bank01);
+
+        /// <summary>On a bank the lip opens from both margins. The white core starts one edge interval later.</summary>
+        public static float ShoreSurfBankCut(float cut, float behind, float bank01, float opening, float edgeInterval,
+                                             out float bankWhite)
+        {
+            bankWhite = 0f;
+            if (bank01 <= 0f || opening <= 0f) return cut;
+            float margin = Mathf.Abs(2f * behind - 1f);
+            float bankCut = Mathf.Clamp01(opening) * (1f + margin);
+            bankWhite = bank01 * (bankCut + Mathf.Clamp01(edgeInterval));
+            return Mathf.Lerp(cut, Mathf.Max(cut, bankCut), bank01);
+        }
 
         /// <summary>The shore lip's own tear — the shader's <c>surfLipTear</c>: the churn before its evening, evened
         /// only by <paramref name="even"/> times one less <paramref name="tear"/>, thresholded like the break.
@@ -3004,7 +3045,7 @@ namespace HiddenHarbours.Art
         /// (<paramref name="inLip"/>) it grows from <paramref name="front"/> to <paramref name="back"/> by
         /// <paramref name="behind01"/>; in the sheet from <paramref name="front"/> while fresh to the oldest
         /// <paramref name="oldest"/> (never below front) as the aged share falls from 1. The field at or above it
-        /// stays foam (a step: 1 or 0).</summary>
+        /// stays foam. For the lip, apply <see cref="ShoreSurfBankCut"/> to this threshold before the step.</summary>
         public static float ShoreSurfOpenThreshold(bool inLip, float front, float back, float oldest,
                                                    float behind01, float agedShare)
             => inLip
@@ -3104,11 +3145,13 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>Upper bound on the water lip after its wash tones, with shore openings enabled.
-        /// The white cut rises behind the crest. A zero back cut keeps the whole lip.</summary>
-        public static float ShoreSurfLipTone01(float field, float behind01, float edgeTone, Vector4 tones)
+        /// The white cut rises behind the crest. A zero back cut keeps the whole lip.
+        /// <paramref name="bankWhite"/> is the minimum white cut from <see cref="ShoreSurfBankCut"/>.</summary>
+        public static float ShoreSurfLipTone01(float field, float behind01, float edgeTone, Vector4 tones, float bankWhite = 0f)
         {
             if (tones.y <= 0f) return 1f;
             float whiteCut = Mathf.Lerp(Mathf.Clamp01(tones.x), Mathf.Clamp01(tones.y), behind01);
+            if (bankWhite > 0f) whiteCut = Mathf.Max(whiteCut, bankWhite);
             float edge = Mathf.Clamp01(edgeTone);
             return field >= whiteCut ? 1f : field >= whiteCut - Mathf.Clamp01(tones.z) ? edge
                 : Mathf.Min(edge, Mathf.Clamp01(tones.w));
