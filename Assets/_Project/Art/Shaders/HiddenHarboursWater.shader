@@ -1079,6 +1079,9 @@ Shader "HiddenHarbours/Water"
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
         _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
+        // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
+        // field's size (m), z = its change rate against the foam's boil. See the storm-lane compose.
+        _StormLaneAge          ("Storm lanes age on the water (x ageing reach, y field size m, z rate x the foam boil)", Vector) = (0, 3, 2, 0)
 
         [Header(BOAT SPOTLIGHT REVEAL (searchlight not floodlamp   owner tunes here or on BoatSpotlight))]
         // The boat beam REVEALS the water rather than painting an amber slab on it: inside the cone the water's
@@ -2222,6 +2225,7 @@ Shader "HiddenHarbours/Water"
                 float4 _StormFoamLaneForm;
                 float4 _StormLaneVary;
                 float4 _StormLaneTrim;
+                float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
                 // look on Water.mat: how strongly the cone multiply-lifts the water's own colour, the faint warm
                 // additive tint, and a gain that shapes the cone weight before the lift. col.rgb ONLY (P1, rule 5).
@@ -9147,6 +9151,13 @@ Shader "HiddenHarbours/Water"
                         [branch] if (_StormLaneVary.x > 0.0)
                             stormAge01 = lerp(stormAge01, saturate(stormAge01 + _StormLaneVary.z
                                               * (0.5 - saturate(stormAmount * _FoamSheetStorm.y))), saturate(_StormLaneVary.x));
+                        // LANES AGE ON THE WATER (_StormLaneAge; twin: StormFoamLaneMath.Aged): a piece's heart
+                        // stayed young, so it slid along as one pale lens that never changed. A slow field, y metres
+                        // across and changing z times the foam's boil, adds up to x to its age as it travels, so
+                        // the sheet's age tear opens it and the walk fades it, part by part. x 0 skips it, bit-exact.
+                        [branch] if (_StormLaneAge.x > 0.0)
+                            stormAge01 = saturate(stormAge01 + _StormLaneAge.x * EvolvingField(worldXY, float2(0, 0),
+                                                  1.0 / max(_StormLaneAge.y, 1e-3), _FoamEvolveSpeed * _StormLaneAge.z, t));
                         float stormSheet = FoamSheetCover(FoamSheetTear(saturate(stormAmount * _FoamSheetStorm.y),
                                                                         FoamSheetLace(worldXY), stormAge01, 0.0), sheetBay);
                         float3 stormFoam = FoamAgedColor(stormAge01, _FoamColor.rgb, stormJoin, col.rgb);

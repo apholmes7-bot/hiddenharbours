@@ -123,6 +123,30 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _CapLipAge: {r: 0.35, g: 0.08, b: 0.6, a: 0.5}", Mat());
         }
 
+        // [lanes] ---- storm lanes age on the water -----------------------------------------------------------------
+
+        [Test]
+        public void TheLanesAgeing_IsOffAtZero_AndAddsItsReach()
+        {
+            var off = new Vector4(0f, 3f, 2f, 0f);
+            var on = new Vector4(0.6f, 3f, 2f, 0f);
+            Assert.AreEqual(0.27f, StormFoamLaneMath.Aged(0.27f, 0.9f, off), 1e-7f);
+            Assert.AreEqual(0.27f + 0.6f * 0.5f, StormFoamLaneMath.Aged(0.27f, 0.5f, on), 1e-6f);
+            Assert.AreEqual(1f, StormFoamLaneMath.Aged(0.7f, 1f, on), 1e-7f);
+            // a heart (the trimmed age's youngest) can now reach the sheet's full age tear, at half its age
+            Assert.GreaterOrEqual(StormFoamLaneMath.Aged(StormFoamLaneMath.TrimmedAge(0.4f, 1f, 0.3f), 0.6f, on), 0.5f);
+        }
+
+        [Test]
+        public void TheShader_CarriesTheLanesAgeing_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("_StormLaneAge          (\"Storm lanes age on the water", src);
+            StringAssert.Contains("twin: StormFoamLaneMath.Aged", src);
+            StringAssert.Contains("stormAge01 = saturate(stormAge01 + _StormLaneAge.x * EvolvingField(", src);
+            StringAssert.Contains("- _StormLaneAge: {r: 0.6, g: 3, b: 2, a: 0}", Mat());
+        }
+
         // [end]
     }
 }

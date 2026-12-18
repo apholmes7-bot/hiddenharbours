@@ -88,5 +88,12 @@ namespace HiddenHarbours.Art
         /// younger and a tapered end older (clamped to 0..1).</summary>
         public static float TrimmedAge(float stormAge, float amount01, float spread)
             => Mathf.Clamp01(stormAge + spread * (0.5f - Mathf.Clamp01(amount01)));
+
+        /// <summary>A lane's age once it has travelled (the shader's storm-lane compose, under
+        /// <c>_StormLaneAge</c>): its age plus <paramref name="age"/>.x times the slow field's value there
+        /// (<paramref name="field01"/>, 0..1), clamped to 0..1, so the sheet's age tear opens a piece part by part
+        /// and the walk fades it. x &lt;= 0 returns the age unchanged.</summary>
+        public static float Aged(float stormAge, float field01, Vector4 age)
+            => age.x <= 0f ? stormAge : Mathf.Clamp01(stormAge + age.x * field01);
     }
 }
