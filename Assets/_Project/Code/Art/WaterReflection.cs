@@ -304,6 +304,14 @@ namespace HiddenHarbours.Art
             return Mathf.Floor(Mathf.Clamp01(cover01) * n + 0.5f) / n;
         }
 
+        /// <summary>
+        /// Twin of the shader's SOFTER RAIN SPECKS (<c>_RainSpeckSoft</c>): the share of the rain rings'
+        /// brightness kept. Up close a ring is a few art cells across, so a storm's rings drew as pale crosses
+        /// and specks that read as snow; x takes that share away. x 0 keeps them whole. Change one, change BOTH
+        /// in the same PR.
+        /// </summary>
+        public static float RainSpeckKept(Vector4 soft) => soft.x > 0f ? 1f - Mathf.Clamp01(soft.x) : 1f;
+
         /// <summary>The sun elevation by which the golden-hour gate has fully risen (the shader's
         /// <c>SUN_GLITTER_RISE_END</c>): the glitter fades in just above the horizon.</summary>
         public const float SunGlitterRiseEnd = 0.02f;

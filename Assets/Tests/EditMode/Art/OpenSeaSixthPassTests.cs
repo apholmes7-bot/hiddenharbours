@@ -170,6 +170,25 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}", Mat());
         }
 
+        // [rain] ---- softer rain specks ----------------------------------------------------------------------------
+
+        [Test]
+        public void RainSpecks_KeepTheirShare()
+        {
+            Assert.AreEqual(1f, WaterReflection.RainSpeckKept(Vector4.zero), 1e-7f);
+            Assert.AreEqual(0.25f, WaterReflection.RainSpeckKept(new Vector4(0.75f, 0f, 0f, 0f)), 1e-6f);
+        }
+
+        [Test]
+        public void TheShader_SoftensTheRingsOnItsOwnDial_AndTheMaterialShipsIt()
+        {
+            string src = Shader();
+            StringAssert.Contains("objReflPost + RainSpecks(worldXY, dt, t);", src);
+            StringAssert.Contains("float3 rings = RainRings(worldXY, dt, t);", src);
+            StringAssert.Contains("rings *= 1.0 - saturate(_RainSpeckSoft.x);", src);
+            StringAssert.Contains("- _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}", Mat());
+        }
+
         // [end] ------------------------------------------------------------------------------------------------------
     }
 }

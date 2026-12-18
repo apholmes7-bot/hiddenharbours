@@ -1205,6 +1205,8 @@ Shader "HiddenHarbours/Water"
         // z how much the lip grows first (field) so the ends cost it no foam, w the reach over which its last
         // cells break into flecks (0 = none).
         _CapLipEnds            ("Cap lip ends (x cut, y reach, z growth, w break reach)", Vector) = (0, 0.15, 0, 0)
+        // x the share of the rain rings' brightness taken away so close up they stop reading as snow (0 = off).
+        _RainSpeckSoft         ("Rain specks softened (x share of their brightness taken away)", Vector) = (0, 0, 0, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
@@ -2289,6 +2291,7 @@ Shader "HiddenHarbours/Water"
                 float4 _CapLipTaper;
                 float4 _CapTrail;
                 float4 _CapLipEnds;
+                float4 _RainSpeckSoft;
                 float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
@@ -6767,6 +6770,17 @@ Shader "HiddenHarbours/Water"
                 return _FoamColor.rgb * amount * 0.25;                        // crisp streaks (was 0.4), tinted to the foam
             }
 
+            // SOFTER RAIN SPECKS (_RainSpeckSoft; twin: WaterReflection.RainSpeckKept): a ring here is a few art
+            // cells across, so up close a storm's rings drew as pale crosses and specks that read as snow over the
+            // wave faces. x takes that share of their brightness away (0 = the rings as RainRings draws them).
+            float3 RainSpecks(float2 worldXY, float dt, float t)
+            {
+                float3 rings = RainRings(worldXY, dt, t);
+                [branch] if (_RainSpeckSoft.x > 0.0)
+                    rings *= 1.0 - saturate(_RainSpeckSoft.x);
+                return rings;
+            }
+
             // ---- CURRENT DRIFT LINES (col.rgb-only dressing; reads the tidal set — Arc C, default OFF) --------
             // Faint foam streaks aligned with the tidal CURRENT so the player reads which way the sea is setting
             // (P1). The aniso basis is built from _FlowDir (the CURRENT axis, NOT the wind) — _FlowDir/_Flow are
@@ -9411,7 +9425,7 @@ Shader "HiddenHarbours/Water"
                 // (hull planking, a tree, a wharf pile) are NOT light and stay pre-grade, dimming with the
                 // sea — that split is `post` vs `pre` from ObjectReflection, and it is 0 here by day because
                 // the compensation factor is ~1 then and the whole sample lands in `pre`.
-                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainRings(worldXY, dt, t);
+                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainSpecks(worldXY, dt, t);
                 col.rgb += (dnSum > 1e-3)
                     ? lightContent / max(_DayNightTint.rgb,
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))
