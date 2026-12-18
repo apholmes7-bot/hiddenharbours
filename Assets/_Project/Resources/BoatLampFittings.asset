@@ -223,6 +223,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 2.09, y: 2.2099984, z: 7.6600137}
     NormalMetres: {x: 1, y: 0, z: 0}
     LensMetres: {x: 2.1299999, y: 2.2099984, z: 7.6600137}
+  - HullId: hullmesh.lease_scow_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.4913963, y: 2.4, z: 0.8435207}
+    NormalMetres: {x: -0.9980972, y: 0.019464506, z: -0.058508147}
+    LensMetres: {x: -1.5313202, y: 2.4007788, z: 0.8411804}
+  - HullId: hullmesh.lease_scow_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.4914455, y: 2.4, z: 0.8435207}
+    NormalMetres: {x: 0.99792635, y: 0.019663088, z: -0.061289802}
+    LensMetres: {x: 1.5313625, y: 2.4007866, z: 0.8410691}
   - HullId: hullmesh.lobster_boat_iso
     Row: 0
     Mount: 0
