@@ -158,19 +158,23 @@ namespace HiddenHarbours.Tools.RigBaking
         }
 
         /// <summary>
-        /// A POLE FLOOD: its pole stepped on her open working deck on the centreline, its head
-        /// <paramref name="headHeight"/> above that step. From <paramref name="stationY"/> the search steps aft and
-        /// takes the first spot that is her working DECK (her lowest open boards aft of the station, not a house roof, a
-        /// console, a hatch or a box standing on them)
+        /// A POLE FLOOD: its pole stepped on her open working deck, its head <paramref name="headHeight"/> above that
+        /// step. From <paramref name="stationY"/> the search steps aft and takes the first spot that is her working DECK
+        /// (her lowest open boards aft of the station, not a house roof, a console, a hatch or a box standing on them)
         /// with open air straight up past the head over the whole of the head's footprint (no roof, no rail, no
-        /// windscreen in the way). Her rigging is looked through for the deck but not for the air: a pole may not
-        /// stand inside an arch.
+        /// windscreen in the way). Where a house stands just forward of that spot, the pole is moved out to the house's
+        /// after CORNER on <paramref name="side"/> (<paramref name="cornerInset"/> in from its side wall), so her door
+        /// stays clear; with no house there it stays on her centreline. Her rigging is looked through for the deck but
+        /// not for the air: a pole may not stand inside an arch.
         /// </summary>
         /// <param name="stationY">Where to start looking, rig metres along her length.</param>
         /// <param name="headHeight">How far above the step the head's centre (the fitting's origin) stands, metres.</param>
         /// <param name="headHalf">The head's half-size across and along her (x, y), metres: the air it needs.</param>
         /// <param name="headTop">How far the head stands above its own centre, metres.</param>
-        public static Result PoleFlood(SidelightMountProbe.HullShape s, float stationY, float headHeight, Vector2 headHalf, float headTop)
+        /// <param name="side">+1 her starboard corner, -1 her port.</param>
+        /// <param name="cornerInset">How far in from the house's side wall the pole stands, metres.</param>
+        public static Result PoleFlood(SidelightMountProbe.HullShape s, float stationY, float headHeight, Vector2 headHalf, float headTop,
+                                       int side = 1, float cornerInset = 0.1f)
         {
             bool[] skip = RiggingSkip(s);
             float y0 = s.Bounds.min.y + EndClear, y1 = s.Bounds.max.y - EndClear;
@@ -179,11 +183,7 @@ namespace HiddenHarbours.Tools.RigBaking
             float top = s.Bounds.max.z + 1f;
             for (int i = 0; i < n; i++)
             {
-                float y = y0 + i * Step;
-                h[i] = float.NaN;
-                if (LampMountGeometry.Raycast(new Vector3(0f, y, top), Vector3.back, s.V, s.T, skip, top - s.Bounds.min.z + 1f,
-                                              out float d, out _, out Vector3 nn) && nn.z >= DownMin)
-                    h[i] = top - d;
+                h[i] = DeckAt(s, skip, 0f, y0 + i * Step, top);
             }
             int start = Mathf.Clamp(Mathf.FloorToInt((stationY - y0) / Step), 0, n - 1);
             // Her working deck is her LOWEST open boards between her transom and the station: anything standing higher
@@ -191,27 +191,69 @@ namespace HiddenHarbours.Tools.RigBaking
             float floor = float.MaxValue;
             for (int i = 0; i <= start; i++) if (!float.IsNaN(h[i])) floor = Mathf.Min(floor, h[i]);
             if (floor == float.MaxValue) return new Result { Note = "nothing of her under her centreline aft of the station" };
+            float sgn = side < 0 ? -1f : 1f;
             for (int i = start; i >= 0; i--)
             {
                 if (float.IsNaN(h[i])) continue;
                 if (h[i] >= floor + ThwartRise) continue;   // raised above her working deck
                 float y = y0 + i * Step;
-                var step = new Vector3(0f, y, h[i]);
+                float x = 0f;
+                string where = "on her centreline";
+                float wall = HouseHalfWidthAhead(s, y, floor + HouseLookUpMetres);
+                if (wall > 0f)
+                {
+                    x = sgn * Mathf.Max(0f, wall - cornerInset);
+                    where = $"at her house's {(sgn > 0 ? "starboard" : "port")} after corner ({wall:F2} m out, {cornerInset:F2} m in from its side)";
+                }
+                float z = x == 0f ? h[i] : DeckAt(s, skip, x, y, top);
+                if (float.IsNaN(z) || z >= floor + ThwartRise) continue;
                 float rise = headHeight + headTop;
                 bool clear = true;
                 for (int k = 0; k < 5 && clear; k++)
                 {
-                    Vector3 at = TopPoint(k, y, new Vector2(headHalf.y, headHalf.x), h[i] + ClearStartMetres);
+                    Vector3 at = TopPoint(k, y, new Vector2(headHalf.y, headHalf.x), z + ClearStartMetres) + new Vector3(x, 0f, 0f);
                     if (LampMountGeometry.Raycast(at, Vector3.forward, s.V, s.T, null, rise - ClearStartMetres, out _, out _, out _))
                         clear = false;
                 }
                 if (!clear) continue;
+                var step = new Vector3(x, y, z);
                 return new Result { Found = true, Mount = step, Lens = step + new Vector3(0f, 0f, headHeight),
-                                    Note = $"stepped on her deck at {y:F2} m ({stationY - y:F2} m aft of where it was looked for), {h[i]:F2} m up" };
+                                    Note = $"stepped on her deck at {y:F2} m ({stationY - y:F2} m aft of where it was looked for), {z:F2} m up, {where}" };
             }
-            return new Result { Note = $"no clear deck on her centreline aft of {stationY:F2} m" };
+            return new Result { Note = $"no clear deck aft of {stationY:F2} m" };
         }
 
+        /// <summary>How far above her working deck her house's after wall is felt for, metres (about a door's middle).</summary>
+        public const float HouseLookUpMetres = 1.0f;
+        /// <summary>How close forward of the step a wall must stand to be the house the pole stands at, metres.</summary>
+        public const float HouseNearMetres = 0.6f;
+
+        /// <summary>The highest up-facing top of her under (x, y), looking through her rigging; NaN where nothing is.</summary>
+        static float DeckAt(SidelightMountProbe.HullShape s, bool[] skip, float x, float y, float top)
+        {
+            if (LampMountGeometry.Raycast(new Vector3(x, y, top), Vector3.back, s.V, s.T, skip, top - s.Bounds.min.z + 1f,
+                                          out float d, out _, out Vector3 nn) && nn.z >= DownMin)
+                return top - d;
+            return float.NaN;
+        }
+
+        /// <summary>The half-width of a house wall standing just forward of <paramref name="y"/> at height
+        /// <paramref name="z"/>: rays run forward from her centreline outward and the outermost one that meets a wall
+        /// within <see cref="HouseNearMetres"/> marks its side. 0 when no wall stands there.</summary>
+        static float HouseHalfWidthAhead(SidelightMountProbe.HullShape s, float y, float z)
+        {
+            float edge = 0f;
+            bool seenCentre = false;
+            for (float x = 0f; x <= s.Bounds.max.x; x += Step)
+            {
+                bool hit = LampMountGeometry.Raycast(new Vector3(x, y, z), Vector3.up, s.V, s.T, null, HouseNearMetres,
+                                                     out _, out _, out _);
+                if (x == 0f) { seenCentre = hit; if (!hit) return 0f; }
+                if (!hit) break;
+                edge = x;
+            }
+            return seenCentre ? edge : 0f;
+        }
         /// <summary>How far above her deck the pole flood's air is looked at from (the step itself is her).</summary>
         public const float ClearStartMetres = 0.05f;
 

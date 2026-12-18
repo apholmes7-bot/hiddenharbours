@@ -233,6 +233,14 @@ namespace HiddenHarbours.Core
                  "1 = her stem): the bake steps aft from there to the first clear spot on her working deck.")]
         [Range(0f, 1f)] public float PoleFloodStationShare = 0.6f;
 
+        [Tooltip("Which side of her house a pole flood stands at, when a house stands just forward of its step: +1 her " +
+                 "starboard corner, -1 her port. The pole is stepped at that after corner so her door stays clear.")]
+        [Range(-1, 1)] public int PoleFloodSide = 1;
+
+        [Tooltip("How far in from her house's side wall the pole stands at that corner, metres: enough for the pole and " +
+                 "its clamp, not so far that it crosses the door.")]
+        [Min(0f)] public float PoleFloodCornerInsetMetres = 0.1f;
+
         /// <summary>Where this hull's pole flood is looked for first: her row's own station, else the set's.</summary>
         public float PoleStationFor(string hullId)
         {

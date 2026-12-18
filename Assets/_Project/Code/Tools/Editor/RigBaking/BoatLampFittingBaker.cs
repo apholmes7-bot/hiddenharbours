@@ -300,7 +300,8 @@ namespace HiddenHarbours.Tools.RigBaking
                         Bounds head = fit.Mesh.Mesh.bounds;
                         float station = Mathf.Lerp(shape.Bounds.min.y, shape.Bounds.max.y, set.PoleStationFor(hull.Id));
                         r = WorkLightProbe.PoleFlood(shape, station, set.PoleFloodHeadMetres,
-                                                     new Vector2(head.extents.x, head.extents.y), head.max.z);
+                                                     new Vector2(head.extents.x, head.extents.y), head.max.z,
+                                                     set.PoleFloodSide, set.PoleFloodCornerInsetMetres);
                         break;
                     }
                 }
