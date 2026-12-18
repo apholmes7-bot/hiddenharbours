@@ -223,6 +223,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
     NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
     LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.expedition_yacht120_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -3.39748, y: 12.5, z: 6.8442874}
+    NormalMetres: {x: -0.9217085, y: 0.1903339, z: -0.33797404}
+    LensMetres: {x: -3.4343483, y: 12.507613, z: 6.8307686}
+  - HullId: hullmesh.expedition_yacht120_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 3.40035, y: 12.5, z: 6.8442874}
+    NormalMetres: {x: 0.9329714, y: 0.1911472, z: -0.30500352}
+    LensMetres: {x: 3.437669, y: 12.507646, z: 6.832087}
   - HullId: hullmesh.express_cruiser_iso
     Row: 0
     Mount: 0
